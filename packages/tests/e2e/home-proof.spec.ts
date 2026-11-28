@@ -64,6 +64,33 @@ test.describe('HomeProof — section « preuves »', () => {
         }
     })
 
+    for (const width of [1440, 390]) {
+        test(`registre : le bloc libellé + source est centré sur l'encre du chiffre (${ width } px)`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 900 })
+            await page.goto('/')
+            await page.evaluate(() => document.fonts.ready)
+            const gaps = await page.evaluate(() => [...document.querySelectorAll('.home-proof__item')].map(li => {
+                const v = li.querySelector('.home-proof__value')!
+                const t = li.querySelector('.home-proof__text')!.getBoundingClientRect()
+                // boîte d'encre du chiffre : baseline (sonde) ± métriques réelles des glyphes
+                const probe = document.createElement('span')
+                probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'
+                v.insertBefore(probe, v.firstChild)
+                const baseline = probe.getBoundingClientRect().bottom
+                probe.remove()
+                const cs = getComputedStyle(v)
+                const ctx = document.createElement('canvas').getContext('2d')!
+                ctx.font = `${ cs.fontWeight } ${ cs.fontSize } ${ cs.fontFamily }`
+                const m = ctx.measureText(v.textContent!.trim())
+                const inkCenter = baseline - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2
+                return Math.abs((t.top + t.bottom) / 2 - inkCenter)
+            }))
+            expect(gaps).toHaveLength(EXPECTED.length - 1)
+            // 1,5 px : métriques de police et antialiasing varient selon l'OS (1,14 px mesuré en CI Linux) ; l'ancien rendu baseline est à 29,6 px minimum
+            for (const g of gaps) expect(g).toBeLessThanOrEqual(1.5)
+        })
+    }
+
     test('le chiffre des familles reste dans le vide de l\'enso, sans toucher le trait', async ({ page }) => {
         const geometry = await page.evaluate(() => {
             const ring = document.querySelector('.home-proof__ring')!.getBoundingClientRect()
