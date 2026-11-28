@@ -29,7 +29,9 @@
             </template>
         </enso-page-header>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="header"
             class="privacy-block"
             aria-labelledby="privacy-collect-title"
         >
@@ -45,9 +47,11 @@
                     {{ t('privacy.collect.body', 'There is no analytics, no tracking pixel and no third-party measurement script anywhere on this site. Nothing records which pages you visit, how long you stay, or where you arrived from. No visitor account exists, so nothing is attached to an identity.') }}
                 </p>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="overlay"
             class="privacy-block"
             aria-labelledby="privacy-cookies-title"
         >
@@ -76,9 +80,11 @@
                     {{ t('privacy.cookies.admin', 'A separate session cookie exists for the private administration area. It is created by logging in there and never by browsing the public site.') }}
                 </p>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="overlay"
             class="privacy-block"
             aria-labelledby="privacy-storage-title"
         >
@@ -94,9 +100,11 @@
                     {{ t('privacy.storage.body', 'The theme builder saves your work in progress in your browser, under the key origam_theme_builder_state, alongside origam-theme and origam-mode for your appearance choice. These entries never leave the browser: they are not sent to any server, and clearing the site data removes them.') }}
                 </p>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="overlay"
             class="privacy-block"
             aria-labelledby="privacy-forms-title"
         >
@@ -112,9 +120,11 @@
                     {{ t('privacy.forms.body', 'This site carries a single form — the property panel of the theme builder — and it submits nothing: it edits a preview inside the page. The search field filters a catalogue your browser has already downloaded, so what you type into it is never sent anywhere.') }}
                 </p>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="overlay"
             class="privacy-block"
             aria-labelledby="privacy-third-party-title"
         >
@@ -140,9 +150,11 @@
                     {{ t('privacy.third_party.links', 'The other external addresses on this site — the GitHub repository, the donation page, Discord — are ordinary links. Nothing is requested from them unless you click.') }}
                 </p>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="overlay"
             class="privacy-block"
             aria-labelledby="privacy-method-title"
         >
@@ -166,7 +178,7 @@
                     {{ reviewedLine }}
                 </p>
             </origam-container>
-        </section>
+        </enso-section>
     </article>
 </template>
 
@@ -223,8 +235,6 @@
     }
 
     .privacy-block {
-        padding-block-end: var(--origam-space---12, 3rem);
-
         &__inner {
             --origam-container---max-width: calc(var(--home-container-max) + 2 * var(--site-gutter));
         }

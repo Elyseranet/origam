@@ -46,6 +46,9 @@ const MARKETING_GREEN_SPECS = [
     // #1587 — pages éditoriales enso : en-tête Vallée, scène Crépuscule en fin de page, rythme de fonds.
     'editorial-pages.spec.ts',
 
+    // #1620 — rythme de fonds et jonctions (EnsoSection) sur les pages hors fiches et installation.
+    'enso-section-rhythm.spec.ts',
+
     // #1554 (T2) — bord gauche, ecart de section et trait d'eyebrow communs a la home.
     'home-foundations.spec.ts',
 

@@ -29,7 +29,9 @@
             </template>
         </enso-page-header>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="header"
             class="legal-notice__section"
             aria-labelledby="legal-publisher-title"
         >
@@ -54,9 +56,11 @@
                     </div>
                 </dl>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="overlay"
             class="legal-notice__section"
             aria-labelledby="legal-host-title"
         >
@@ -81,9 +85,11 @@
                     </div>
                 </dl>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="overlay"
             class="legal-notice__section"
             aria-labelledby="legal-content-title"
         >
@@ -105,7 +111,7 @@
                     </nuxt-link>
                 </p>
             </origam-container>
-        </section>
+        </enso-section>
     </article>
 </template>
 
@@ -134,14 +140,8 @@
     .legal-notice {
         --site-gutter: var(--home-gutter);
 
-        padding-block-end: var(--origam-space---12, 3rem);
-
         &__inner {
             --origam-container---max-width: calc(var(--home-container-max) + 2 * var(--site-gutter));
-        }
-
-        &__section {
-            padding-block: var(--origam-space---8, 2rem);
         }
 
         &__list {

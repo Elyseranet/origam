@@ -29,16 +29,21 @@
       </template>
     </enso-page-header>
 
-    <origam-container class="catalog-index__body home-container">
-      <slot name="default" />
+    <enso-section
+      surface="overlay"
+      after="header"
+    >
+      <origam-container class="catalog-index__body home-container">
+        <slot name="default" />
 
-      <div
-        class="catalog-index__groups"
-        :data-cy="`${dataCy}-grid`"
-      >
-        <slot name="groups" />
-      </div>
-    </origam-container>
+        <div
+          class="catalog-index__groups"
+          :data-cy="`${dataCy}-grid`"
+        >
+          <slot name="groups" />
+        </div>
+      </origam-container>
+    </enso-section>
   </article>
 </template>
 
@@ -99,7 +104,6 @@ defineExpose({})
 
         display: grid;
         gap: 56px;
-        padding-block: 0 var(--origam-space---24, 6rem);
     }
 
     &__groups {

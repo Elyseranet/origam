@@ -29,9 +29,10 @@
             </template>
         </enso-page-header>
 
-        <section
+        <enso-section
+            :surface="give.surface"
+            :after="give.after"
             class="support-section support-give"
-            :class="give.classes"
             aria-labelledby="support-give-title"
         >
             <origam-container class="support-give__inner home-container">
@@ -81,11 +82,12 @@
                     </div>
                 </div>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            :surface="what.surface"
+            :after="what.after"
             class="support-section support-what"
-            :class="what.classes"
             aria-labelledby="support-what-title"
         >
             <origam-container class="support-what__inner home-container">
@@ -111,7 +113,7 @@
                     {{ t('support.what.alt', 'Not in a position to give? Reporting a precise bug, improving a documentation page or telling someone about origam helps just as much.') }}
                 </p>
             </origam-container>
-        </section>
+        </enso-section>
 
         <home-cta
             surface="overlay"
@@ -141,7 +143,7 @@
         { title: t('support.hero.title', 'Support origam') }
     ])
 
-    const sectionViews = editorialSectionViews(SUPPORT_SECTIONS, 'support-section')
+    const sectionViews = editorialSectionViews(SUPPORT_SECTIONS)
     const give = sectionViews[0]!
     const what = sectionViews[1]!
     const { public: publicConfig } = useRuntimeConfig()
@@ -166,21 +168,6 @@
 
     .support {
         @include editorial.editorial-page;
-    }
-
-    .support-section {
-        &--default {
-            @include editorial.editorial-section(default, 40px, 120px);
-        }
-
-        &--overlay {
-            @include editorial.editorial-section(overlay, 40px, 120px);
-        }
-
-        &--flush::before {
-            inset-block-start: -50px;
-            block-size: 51px;
-        }
     }
 
     .support-give,

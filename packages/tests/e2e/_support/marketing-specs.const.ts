@@ -41,6 +41,7 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-theming-enso-header.spec.ts',
     '**/catalog-detail-enso.spec.ts',
     '**/editorial-pages.spec.ts',
+    '**/enso-section-rhythm.spec.ts',
     '**/theming-feedback-tokens.spec.ts',
     '**/home-*.spec.ts',
     '**/why-origam.spec.ts',

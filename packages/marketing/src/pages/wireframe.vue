@@ -30,7 +30,9 @@
       </template>
     </enso-page-header>
 
-    <section
+    <enso-section
+      surface="overlay"
+      after="header"
       class="wireframe-gallery"
       aria-labelledby="wireframe-gallery-title"
       data-cy="wireframe-gallery"
@@ -693,7 +695,7 @@
           </origam-grid-item>
         </origam-grid>
       </origam-container>
-    </section>
+    </enso-section>
 
     <section
       class="wireframe-cta"
@@ -783,8 +785,6 @@ useSeoMeta({
 }
 
 .wireframe-gallery {
-    padding-block: var(--origam-space---16, 4rem) var(--origam-space---24, 6rem);
-
     &__inner {
         --origam-container---max-width: calc(var(--home-container-max) + 2 * var(--site-gutter));
     }

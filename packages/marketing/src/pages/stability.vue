@@ -29,11 +29,12 @@
             </template>
         </enso-page-header>
 
-        <section
+        <enso-section
             v-for="section in sections"
             :key="section.id"
+            :surface="section.surface"
+            :after="section.after"
             class="stability-section"
-            :class="section.classes"
             :aria-labelledby="`stability-${ section.id }-title`"
             :data-cy="`stability-section-${ section.id }`"
         >
@@ -69,7 +70,7 @@
                     {{ t(section.link.labelKey, section.link.labelFallback) }}
                 </origam-btn>
             </origam-container>
-        </section>
+        </enso-section>
 
         <home-cta
             surface="overlay"
@@ -99,7 +100,7 @@
         { title: t('nav.stability', 'Stability') }
     ])
 
-    const sections = computed(() => editorialSectionViews(STABILITY_SECTIONS, 'stability-section'))
+    const sections = computed(() => editorialSectionViews(STABILITY_SECTIONS))
 
     useSeoMeta({
         title: () => t('stability.meta.title', 'Stability and versioning · origam design system'),
@@ -117,19 +118,6 @@
     }
 
     .stability-section {
-        &--default {
-            @include editorial.editorial-section(default, 40px, 120px);
-        }
-
-        &--overlay {
-            @include editorial.editorial-section(overlay, 40px, 120px);
-        }
-
-        &--flush::before {
-            inset-block-start: -50px;
-            block-size: 51px;
-        }
-
         &__inner {
             display: grid;
             justify-items: start;

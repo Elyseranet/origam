@@ -61,7 +61,9 @@
             </template>
         </enso-page-header>
 
-        <section
+        <enso-section
+            surface="default"
+            after="header"
             class="roadmap-status"
             aria-labelledby="roadmap-status-title"
             data-cy="roadmap-status"
@@ -171,9 +173,11 @@
                     </template>
                 </origam-sheet>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="default"
             class="roadmap-delivered"
             aria-labelledby="roadmap-delivered-title"
             data-cy="roadmap-delivered"
@@ -297,9 +301,11 @@
                     </template>
                 </origam-sheet>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="default"
+            after="overlay"
             class="roadmap-phases"
             aria-labelledby="roadmap-phases-title"
             data-cy="roadmap-phases"
@@ -420,9 +426,11 @@
                     </details>
                 </div>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="default"
             class="roadmap-catalogue"
             aria-labelledby="roadmap-catalogue-title"
             data-cy="roadmap-catalogue"
@@ -544,7 +552,7 @@
                     </template>
                 </origam-empty-state>
             </origam-container>
-        </section>
+        </enso-section>
 
         <home-cta
             surface="overlay"
@@ -875,8 +883,6 @@
     }
 
     .roadmap-status {
-        @include editorial.editorial-section(default, 40px, 120px, $wash: false);
-
         /*
           ⛔ The padding goes through the component's OWN vars, not through
           `<origam-sheet padding="6">`. The prop is not ignored by accident —
@@ -944,8 +950,6 @@
     }
 
     .roadmap-delivered {
-        @include editorial.editorial-section(overlay, 40px, 120px);
-
         &__panel {
             display: block;
             --origam-sheet---padding-block-start: var(--origam-space---6, 1.5rem);
@@ -1039,8 +1043,6 @@
     }
 
     .roadmap-phases {
-        @include editorial.editorial-section(default, 40px, 120px);
-
         &__list {
             display: flex;
             flex-direction: column;
@@ -1168,8 +1170,6 @@
     }
 
     .roadmap-catalogue {
-        @include editorial.editorial-section(overlay, 40px, 120px);
-
         &__groups {
             list-style: none;
             padding: 0;

@@ -227,7 +227,9 @@
       />
     </div>
 
-    <section
+    <enso-section
+      surface="overlay"
+      after="default"
       class="theming__output"
       aria-labelledby="theming-output-title"
       data-cy="theming-output"
@@ -253,7 +255,7 @@
           data-cy="theming-generated-code"
         />
       </output>
-    </section>
+    </enso-section>
   </article>
 </template>
 
@@ -537,6 +539,9 @@
     }
 
     &__body {
+      // Au-dessus du lavis de la bande « Generated theme » (EnsoSection, z-index 1).
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: 14rem 1fr 20rem;
       grid-auto-rows: min-content;
@@ -587,9 +592,7 @@
       display: flex;
       flex-direction: column;
       gap: var(--origam-space---2);
-      padding: var(--origam-space---4);
-      background-color: var(--origam-color__surface---default);
-      border-block-start: 1px solid var(--origam-color__border---subtle);
+      padding-inline: var(--origam-space---4);
       overflow: visible;
     }
 

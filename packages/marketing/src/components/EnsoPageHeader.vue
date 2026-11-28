@@ -131,7 +131,9 @@ defineExpose({})
     --site-gutter: var(--home-gutter);
     --enso-page-header---fade: var(--origam-color__neutral---950);
 
+    // `z-index: 2` : la bande qui suit (`EnsoSection`) peint son lavis court SOUS l'en-tête, jamais sur son texte.
     position: relative;
+    z-index: 2;
     isolation: isolate;
     overflow: clip;
 

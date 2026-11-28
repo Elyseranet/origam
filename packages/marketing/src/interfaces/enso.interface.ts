@@ -1,6 +1,7 @@
 import type { ENSO_PAGE_HEADER_FAMILY, ENSO_PAGE_HEADER_PLANE } from '~/enums/enso-page-header.enum'
+import type { ENSO_SECTION_SURFACE } from '~/enums/enso-section.enum'
 import type { IHeroVisual } from '~/interfaces/hero.interface'
-import type { TEnsoArtVars, TEnsoMode } from '~/types/enso.type'
+import type { TEnsoArtVars, TEnsoMode, TEnsoSectionAfter } from '~/types/enso.type'
 
 /** Illustration du kit enso livrée en deux variantes, choisies par le mode de la page. */
 export interface IEnsoArt {
@@ -111,5 +112,17 @@ export interface IEnsoPageHeaderSlots {
     eyebrow?: () => unknown
     title?: () => unknown
     intro?: () => unknown
+    default?: () => unknown
+}
+
+export interface IEnsoSectionProps {
+    /** Fond de la bande. */
+    surface?: `${ENSO_SECTION_SURFACE}`
+    /** Ce qui précède : la surface de la bande d'avant, ou `header` juste sous `EnsoPageHeader`. Absent : aucune jonction. */
+    after?: TEnsoSectionAfter
+}
+
+/** `default` : le contenu de la bande. */
+export interface IEnsoSectionSlots {
     default?: () => unknown
 }
