@@ -5,8 +5,9 @@
  * - La page charge sans erreur JS console (200, 0 erreur)
  * - Le H1 hero est rendu par OrigamTitle (.origam-title)
  * - Les blocs de code sont rendus par OrigamCode (.origam-code)
- * - La table peer-deps est un OrigamTable (.origam-table)
- * - Les avatars des étapes sont des OrigamAvatar (.origam-avatar)
+ * - Cinq bandes enso (#1622) en alternance gauche/droite, sceau numéroté, fonds du rythme
+ * - Les dépendances pairs sont des OrigamCard
+ * - Aucun débordement horizontal à 390 px
  * - Les boutons CTA sont des OrigamBtn (.origam-btn)
  * - Audit a11y axe-core : 0 violation critical/serious
  *
@@ -45,10 +46,10 @@ test.describe('installation — DS-first', () => {
 
     test('les titres de section h2 sont des OrigamTitle', async ({ page }) => {
         const sectionTitles = page.locator(
-            '#installation-steps-title, #installation-peer-deps-title, #installation-cta-title'
+            '#installation-install-title, #installation-register-title, #installation-use-title, #installation-theming-title, #installation-nuxt-title, #installation-peer-deps-title, #installation-cta-title'
         )
         const count = await sectionTitles.count()
-        expect(count).toBeGreaterThanOrEqual(3)
+        expect(count).toBe(7)
         for (let i = 0; i < count; i++) {
             await expect(sectionTitles.nth(i)).toHaveClass(/origam-title/)
         }
@@ -63,7 +64,7 @@ test.describe('installation — DS-first', () => {
     test('les OrigamTabs npm/pnpm/yarn vivent dans le header du bloc install', async ({ page }) => {
         const code = page.locator('[data-cy="installation-code-install"]')
         await expect(code).toHaveClass(/origam-code/)
-        const tabs = code.locator('.origam-code__header .installation-step__pm-tabs .origam-tab')
+        const tabs = code.locator('.origam-code__header .installation-band__tabs .origam-tab')
         await expect(tabs).toHaveCount(3)
         await expect(tabs.nth(0)).toHaveText('npm')
         await expect(code.locator('[data-cy="installation-code-install-copy"]')).toBeVisible()
@@ -74,10 +75,10 @@ test.describe('installation — DS-first', () => {
         const code = page.locator('[data-cy="installation-code-install"]')
         await expect(code).toContainText('npm install origam')
 
-        await code.locator('.installation-step__pm-tabs .origam-tab', { hasText: 'pnpm' }).first().click()
+        await code.locator('.installation-band__tabs .origam-tab', { hasText: 'pnpm' }).first().click()
         await expect(code).toContainText('pnpm add origam')
 
-        await code.locator('.installation-step__pm-tabs .origam-tab', { hasText: 'yarn' }).first().click()
+        await code.locator('.installation-band__tabs .origam-tab', { hasText: 'yarn' }).first().click()
         await expect(code).toContainText('yarn add origam')
     })
 
@@ -96,27 +97,73 @@ test.describe('installation — DS-first', () => {
         await expect(codeNuxt).toHaveClass(/origam-code/)
     })
 
-    test('la table peer-deps est un OrigamTable (.origam-table)', async ({ page }) => {
-        const table = page.locator('[data-cy="installation-peer-deps-table"]')
-        await expect(table).toBeVisible()
-        await expect(table).toHaveClass(/origam-table/)
-    })
-
-    test('la table peer-deps contient 3 lignes (vue, vue-i18n, vue-router)', async ({ page }) => {
-        const rows = page.locator('[data-cy^="peer-dep-"]')
-        await expect(rows).toHaveCount(3)
+    test('les dépendances pairs sont trois cartes OrigamCard (vue, vue-i18n, vue-router)', async ({ page }) => {
+        const list = page.locator('[data-cy="installation-peer-deps-list"]')
+        await expect(list).toBeVisible()
+        await expect(page.locator('[data-cy^="peer-dep-"] .origam-card')).toHaveCount(3)
         await expect(page.locator('[data-cy="peer-dep-vue"]')).toBeVisible()
         await expect(page.locator('[data-cy="peer-dep-vue-i18n"]')).toBeVisible()
         await expect(page.locator('[data-cy="peer-dep-vue-router"]')).toBeVisible()
+        await expect(page.locator('[data-cy="peer-dep-vue"] .origam-chip')).toHaveText('Required')
+        await expect(page.locator('[data-cy="peer-dep-vue-i18n"] .origam-chip')).toHaveText('Optional')
     })
 
-    test('les avatars des étapes sont des OrigamAvatar (.origam-avatar)', async ({ page }) => {
-        const avatars = page.locator('.installation-step__avatar')
-        const count = await avatars.count()
-        expect(count).toBeGreaterThanOrEqual(5)
-        for (let i = 0; i < count; i++) {
-            await expect(avatars.nth(i)).toHaveClass(/origam-avatar/)
+    test('cinq bandes en alternance droite/gauche, chacune avec son sceau numéroté', async ({ page }) => {
+        const ids = ['install', 'register', 'use', 'theming', 'nuxt']
+        for (const [index, id] of ids.entries()) {
+            const band = page.locator(`[data-cy="installation-step-${ id }"]`)
+            await expect(band).toHaveClass(/enso-section/)
+            const geometry = await band.evaluate((el) => {
+                const art = el.querySelector('[data-cy="installation-art"]')!.getBoundingClientRect()
+                const text = el.querySelector('.installation-band__text')!.getBoundingClientRect()
+                const seal = el.querySelector('[data-cy="installation-seal"]')!.getBoundingClientRect()
+                return { artLeft: art.left, textLeft: text.left, sealWidth: seal.width, sealText: el.querySelector('[data-cy="installation-seal"]')!.textContent!.trim() }
+            })
+            // Bandes 1, 3, 5 : texte à gauche, illustration à droite ; 2 et 4 : l'inverse (maquette E2).
+            if (index % 2 === 0) expect(geometry.artLeft).toBeGreaterThan(geometry.textLeft)
+            else expect(geometry.artLeft).toBeLessThan(geometry.textLeft)
+            expect(geometry.sealWidth).toBeGreaterThanOrEqual(96)
+            expect(geometry.sealText).toBe(String(index + 1))
         }
+    })
+
+    test('les fonds suivent le rythme : default, overlay, default, sunken, default, overlay', async ({ page }) => {
+        const surfaces = await page.locator('[data-cy="page-installation"] > [data-enso-section]').evaluateAll(els => els.map(el => (el as HTMLElement).dataset.surface))
+        expect(surfaces).toEqual(['default', 'overlay', 'default', 'sunken', 'default', 'overlay'])
+    })
+
+    test('chaque bloc de code est copiable et les onglets de thématisation changent le code', async ({ page }) => {
+        for (const id of ['install', 'register', 'use', 'theming', 'nuxt']) {
+            const band = page.locator(`[data-cy="installation-step-${ id }"]`)
+            await expect(band.locator('.origam-code .origam-btn')).toHaveCount(1)
+        }
+        const theming = page.locator('[data-cy="installation-step-theming"]')
+        await expect(theming.locator('.installation-band__tabs .origam-tab')).toHaveCount(3)
+        await expect(theming).toContainText('data-theme')
+        await theming.locator('.installation-band__tabs .origam-tab', { hasText: 'useTheme' }).first().click()
+        await expect(theming).toContainText('toggle()')
+    })
+
+    test('le bloc de code est une île sombre lisible, même en thème clair', async ({ page }) => {
+        const code = page.locator('[data-cy="installation-code-register"]')
+        const tones = await code.evaluate((el) => {
+            const luminance = (rgb: string): number => {
+                const [r, g, b] = (rgb.match(/\d+(\.\d+)?/g) ?? ['255', '255', '255']).map(Number)
+                return (0.2126 * r! + 0.7152 * g! + 0.0722 * b!) / 255
+            }
+            const token = el.querySelector('.origam-code__code span') as HTMLElement
+            return { bg: luminance(getComputedStyle(el).backgroundColor), fg: luminance(getComputedStyle(token).color) }
+        })
+        expect(tones.bg).toBeLessThan(0.25)
+        expect(tones.fg).toBeGreaterThan(0.5)
+    })
+
+    test('aucun débordement horizontal à 390 px', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 })
+        await page.goto(BASE)
+        await page.waitForLoadState('networkidle')
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+        expect(overflow).toBeLessThanOrEqual(0)
     })
 
     test('l\'eyebrow du hero est celui de l\'en-tete commun (#1587), sans pastille', async ({ page }) => {

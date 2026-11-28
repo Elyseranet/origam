@@ -17,6 +17,8 @@ const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../public/brand/en
 
 const HERO = 'hero-parallax/hero'
 const BRUSH = 'brushes/brushes'
+/** `ONLY=<nom>` : ne regénère que ce fichier (les AVIF déjà livrés restent octet pour octet). */
+const ONLY = process.env.ONLY
 
 /** `scope` : sous-dossier de sortie ; `mode` : `{mode}` du chemin source remplacé par light/dark. */
 const JOBS = [
@@ -27,6 +29,8 @@ const JOBS = [
     { name: 'brush-violet-07', src: `${BRUSH}/violet/brushstroke-07.png`, scope: 'shared', widths: [1200] },
     { name: 'dry-02', src: `${BRUSH}/dry-brush-02.png`, scope: 'shared', widths: [1200] },
     { name: 'dry-05', src: `${BRUSH}/dry-brush-05.png`, scope: 'shared', widths: [1200] },
+    /* Bourgeon de /installation (#1622) : l'angle gauche de la branche horizontale (même ratio 440 x 306 que la maquette). */
+    { name: 'sakura-corner', src: 'brushes/sakura/branches/sakura-branch-horizontal.png', scope: 'shared', widths: [220, 440], extract: { left: 176, top: 270, width: 657, height: 457 } },
     ...['light', 'dark'].flatMap(mode => [
         { name: 'cta-mountains', src: `${HERO}/${mode}/02-mountains/mountain-range-misty-${mode}.png`, scope: mode, widths: [800, 1600, 2136] },
         { name: 'cta-ridge', src: `${HERO}/${mode}/03-landscape/forest-ridge-${mode}.png`, scope: mode, widths: [800, 1600, 1983] },
@@ -45,13 +49,15 @@ async function write (pipeline, scope, name, width, quality) {
     console.log(`${scope}/${name}-${width}.avif ${info.width}x${info.height} ${info.size}`)
 }
 
-for (const job of JOBS) {
+for (const job of JOBS.filter(j => !ONLY || j.name === ONLY)) {
     for (const width of job.widths) {
         let img = sharp(join(KIT, job.src))
         if (job.extract) img = img.extract(job.extract)
         await write(img, job.scope, job.name, width, 50)
     }
 }
+
+if (ONLY) process.exit(0)
 
 /* § 0.1 — disque solaire : alpha = écart au papier sur le canal bleu, couleur dé-prémultipliée. */
 const PAPER = [253, 245, 238]

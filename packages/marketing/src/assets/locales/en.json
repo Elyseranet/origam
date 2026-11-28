@@ -1077,36 +1077,35 @@
         },
         "steps": {
             "eyebrow": "STEP BY STEP",
-            "title_line1": "Three steps,",
-            "title_line2": "then two if you need them.",
-            "subtitle": "From package to first rendered component.",
-            "list_label": "Installation steps",
             "install": {
-                "title": "1. Install",
+                "title": "Install",
                 "description": "Add origam to your project with your preferred package manager.",
                 "pm_label": "Package manager",
                 "copy": "Copy",
                 "copied": "Copied"
             },
             "register": {
-                "title": "2. Register the plugin",
+                "title": "Register the plugin",
                 "description": "Import the token sheets and register origam as a Vue plugin in your entry file.",
                 "note": "createOrigam() accepts an optional options bag to configure icons, locale, display, SSR, aliases and more. By default, all components and directives are registered globally — but no theme is installed until you pass one explicitly, as shown above."
             },
             "use": {
-                "title": "3. Use a component",
+                "title": "Use a component",
                 "description": "All components are globally registered. Drop any Origam component into your templates — no per-file import needed."
             },
             "theming": {
-                "title": "4. Theming",
+                "title": "Theming",
                 "description": "origam ships with light and dark themes. Switch statically via an HTML attribute, or at runtime with the useTheme composable.",
+                "eyebrow": "If you need it",
+                "tabs_label": "Theming examples",
+                "tab_scoped": "Sub-tree",
                 "sub_static": "Static switch — HTML attribute (omit to follow system preference):",
                 "sub_runtime": "Runtime switch — useTheme composable:",
                 "sub_scoped": "Scoped sub-tree override:",
                 "note": "Import origam/tokens/css/dark once at boot to enable the dark token sheet."
             },
             "nuxt": {
-                "title": "5. Nuxt integration",
+                "title": "Nuxt integration",
                 "description": "Using Nuxt 3 or Nuxt 4? The official origam Nuxt module is included in the same package — no extra install required.",
                 "note": "The Nuxt module is delivered as a sub-export (origam/nuxt) — no separate package to install. It auto-imports all components and composables, and resolves themes SSR-safely."
             }
@@ -1115,6 +1114,8 @@
             "eyebrow": "REQUIREMENTS",
             "title": "Peer dependencies.",
             "subtitle": "origam has a minimal footprint. Vue 3 is the only mandatory peer — everything else is optional and tree-shaken when unused.",
+            "tag_required": "Required",
+            "tag_optional": "Optional",
             "table_caption": "Peer dependencies",
             "col_pkg": "Package",
             "col_required": "Required",

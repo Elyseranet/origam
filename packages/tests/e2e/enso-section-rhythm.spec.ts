@@ -1,5 +1,5 @@
 /**
- * enso-section-rhythm.spec.ts — rythme de fonds et jonctions des pages hors fiches et installation (#1620)
+ * enso-section-rhythm.spec.ts — rythme de fonds et jonctions des pages hors fiches (#1620), dont /installation (#1622)
  *
  * Règle (`EnsoSection`) : la bande qui ENTRE peint la jonction dans sa propre couleur.
  *   vers overlay -> lavis montant ; retour vers default -> bord de pinceau sec ; vers sunken -> double
@@ -40,6 +40,7 @@ const PAGES: IPageContract[] = [
     { path: '/roadmap', surfaces: ['default', 'overlay', 'default', 'overlay'] },
     { path: '/changelog', surfaces: ['default', 'overlay'] },
     { path: '/support', surfaces: ['default', 'overlay'] },
+    { path: '/installation', surfaces: ['default', 'overlay', 'default', 'sunken', 'default', 'overlay'] },
     ...['components', 'composables', 'consts', 'directives', 'enums', 'interfaces', 'types', 'utils'].map(slug => ({ path: `/${ slug }`, surfaces: ['overlay'] as Surface[] }))
 ]
 
