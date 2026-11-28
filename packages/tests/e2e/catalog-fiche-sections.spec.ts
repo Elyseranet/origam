@@ -45,6 +45,13 @@ async function open (page: Page, route: string, slug: string, mode: 'light' | 'd
     await page.goto(`/${ route }/${ slug }`, { waitUntil: 'load' })
     await page.locator('[data-cy="catalog-fiche"]').waitFor({ state: 'attached', timeout: 30_000 })
     await page.evaluate(() => document.fonts.ready)
+    // Nuxt remet la page en haut à la fin de la navigation initiale : un défilement posé avant la fin de
+    // l'hydratation est annulé (mesuré, 390 px, scripts ralentis : strip à 72 px, puis scrollY 0 et strip à 471 px, sa
+    // place naturelle). On n'agit donc qu'une fois l'hydratation finie, comme un lecteur qui défile après le chargement.
+    await page.waitForFunction(() => {
+        const w = window as unknown as { useNuxtApp?: () => { isHydrating: boolean } }
+        return w.useNuxtApp !== undefined && !w.useNuxtApp().isHydrating
+    }, undefined, { timeout: 30_000 })
 }
 
 for (const mode of ['light', 'dark'] as const) {
