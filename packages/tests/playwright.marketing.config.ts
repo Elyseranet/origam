@@ -43,6 +43,9 @@ const MARKETING_GREEN_SPECS = [
     // #1586 — fiches du catalogue [slug] (8 familles) : en-tête Vallée, un seul bord gauche, pas de décor dans le corps, 390 px, axe.
     'catalog-detail-enso.spec.ts',
 
+    // #1621 — fiches en vraies sections titrées, sommaire « rail d'encre » (bande de puces à 390), lien Source (#1617).
+    'catalog-fiche-sections.spec.ts',
+
     // #1587 — pages éditoriales enso : en-tête Vallée, scène Crépuscule en fin de page, rythme de fonds.
     'editorial-pages.spec.ts',
 

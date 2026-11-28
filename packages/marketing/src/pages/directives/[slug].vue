@@ -87,11 +87,11 @@
 
           <div class="directive-hero__bottom">
             <nav
-              v-if="displayDoc?.storyUrl"
               class="directive-hero__actions"
               :aria-label="t('directives.detail.external_links_label', 'External resources')"
             >
               <origam-btn
+                v-if="displayDoc?.storyUrl"
                 :href="displayDoc.storyUrl"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -104,7 +104,7 @@
               </origam-btn>
 
               <origam-btn
-                :href="`https://github.com/origam-io/origam/blob/main/packages/ds/src/directives/${directiveName}/origam-${slug}.directive.ts`"
+                :href="sourceUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="text"
@@ -141,312 +141,215 @@
         :slug="slug"
       />
 
-      <origam-container class="home-container">
-        <div class="directive-detail__layout">
-          <aside
-            v-if="tocSections.length > 0"
-            class="directive-toc"
-            :aria-label="t('directives.detail.toc_label', 'Table of contents')"
-            data-cy="directive-toc"
+      <catalog-fiche
+        :sections="tocSections"
+        family="directive"
+      >
+        <catalog-band
+          v-if="displayDoc?.signatureCode"
+          id="section-signature"
+          class="directive-signature"
+          :eyebrow="t('directives.detail.signature.eyebrow', 'API')"
+          :title="t('directives.detail.signature.title', 'Signature')"
+          :lead="t('directives.detail.signature.desc', 'All accepted forms of the directive binding.')"
+          data-cy="directive-signature-section"
+        >
+
+          <origam-code
+            :code="displayDoc.signatureCode"
+            :lang="displayDoc.signatureLang"
+            copyable
+            :line-numbers="true"
+            rounded="lg"
+            class="directive-signature__code"
+            :data-cy="`directive-signature-${slug}`"
+          />
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasArgs"
+          id="section-args"
+          class="directive-args"
+          :eyebrow="t('directives.detail.args.eyebrow', 'API')"
+          :title="t('directives.detail.args.title', 'Value / Arguments')"
+          :lead="t('directives.detail.args.desc', 'Shape of the binding value and each property in the options object.')"
+          data-cy="directive-args"
+        >
+
+          <row-list
+            :items="displayDoc?.args ?? []"
+            row-prefix="directive-arg-row"
+            :aria-label="t('directives.detail.args.table_caption', `${directiveName} value shape`)"
+            :data-cy="`directive-args-table-${slug}`"
+          />
+
+          <p
+            v-if="hasNote"
+            class="directive-note"
           >
-            <p class="directive-toc__heading">
-              {{ t('directives.detail.toc_heading', 'On this page') }}
-            </p>
+            {{ t(displayDoc?.noteKey ?? '', displayDoc?.noteFallback ?? '') }}
+          </p>
+        </catalog-band>
 
-            <origam-grid
-              tag="ul"
-              columns="1"
-              gap="0.25rem"
-              class="directive-toc__list"
+        <catalog-band
+          v-if="hasModifiers"
+          id="section-modifiers"
+          class="directive-modifiers"
+          :eyebrow="t('directives.detail.modifiers.eyebrow', 'API')"
+          :title="t('directives.detail.modifiers.title', 'Modifiers')"
+          :lead="t('directives.detail.modifiers.desc', 'Dot-suffix modifiers that alter the directive behaviour.')"
+          data-cy="directive-modifiers"
+        >
+
+          <row-list
+            :items="displayDoc?.modifiers ?? []"
+            row-prefix="directive-modifier-row"
+            :aria-label="t('directives.detail.modifiers.table_caption', `${directiveName} modifiers`)"
+            :data-cy="`directive-modifiers-table-${slug}`"
+          >
+            <template #name="{ label }">.{{ label }}</template>
+          </row-list>
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasExamples"
+          id="section-examples"
+          class="directive-examples"
+          :eyebrow="t('directives.detail.examples.eyebrow', 'Usage')"
+          :title="t('directives.detail.examples.title', 'Examples')"
+          :lead="t('directives.detail.examples.desc', 'Ready-to-paste code snippets for your templates.')"
+          data-cy="directive-examples"
+        >
+
+          <div class="directive-examples__list">
+            <div
+              v-for="example in displayDoc?.examples"
+              :key="example.titleFallback"
+              class="directive-examples__item"
+              :data-cy="`directive-example-${example.titleFallback.toLowerCase().replace(/[^a-z0-9]/g, '-')}`"
             >
-              <origam-grid-item
-                v-for="section in tocSections"
-                :key="section.id"
-                tag="li"
-                class="directive-toc__item"
-                :class="{ 'directive-toc__item--active': activeSection === section.id }"
+              <origam-title
+                tag="h3"
+                class="directive-examples__item-title"
               >
-                <a
-                  class="directive-toc__link"
-                  :href="`#${section.id}`"
-                  :aria-current="activeSection === section.id ? 'true' : undefined"
-                  @click.prevent="scrollToSection(section.id)"
-                >
-                  {{ section.label }}
-                </a>
-              </origam-grid-item>
-            </origam-grid>
-          </aside>
-
-          <div class="directive-detail__body">
-            <section
-              v-if="displayDoc?.signatureCode"
-              id="section-signature"
-              class="directive-section directive-signature"
-              aria-labelledby="directive-signature-title"
-              data-cy="directive-signature-section"
-            >
-              <header class="directive-section__header">
-                <p class="directive-section__eyebrow home-eyebrow">
-                  {{ t('directives.detail.signature.eyebrow', 'API') }}
-                </p>
-                <origam-title
-                  id="directive-signature-title"
-                  tag="h2"
-                  class="directive-section__title"
-                >
-                  {{ t('directives.detail.signature.title', 'Signature') }}
-                </origam-title>
-                <p class="directive-section__desc">
-                  {{ t('directives.detail.signature.desc', 'All accepted forms of the directive binding.') }}
-                </p>
-              </header>
+                {{ t(example.titleKey, example.titleFallback) }}
+              </origam-title>
 
               <origam-code
-                :code="displayDoc.signatureCode"
-                :lang="displayDoc.signatureLang"
+                :code="example.code"
+                :lang="example.lang"
                 copyable
                 :line-numbers="true"
                 rounded="lg"
-                class="directive-signature__code"
-                :data-cy="`directive-signature-${slug}`"
+                class="directive-examples__code"
               />
-            </section>
-
-            <section
-              v-if="hasArgs"
-              id="section-args"
-              class="directive-section directive-args"
-              aria-labelledby="directive-args-title"
-              data-cy="directive-args"
-            >
-              <header class="directive-section__header">
-                <p class="directive-section__eyebrow home-eyebrow">
-                  {{ t('directives.detail.args.eyebrow', 'API') }}
-                </p>
-                <origam-title
-                  id="directive-args-title"
-                  tag="h2"
-                  class="directive-section__title"
-                >
-                  {{ t('directives.detail.args.title', 'Value / Arguments') }}
-                </origam-title>
-                <p class="directive-section__desc">
-                  {{ t('directives.detail.args.desc', 'Shape of the binding value and each property in the options object.') }}
-                </p>
-              </header>
-
-              <row-list
-                :items="displayDoc?.args ?? []"
-                row-prefix="directive-arg-row"
-                :aria-label="t('directives.detail.args.table_caption', `${directiveName} value shape`)"
-                :data-cy="`directive-args-table-${slug}`"
-              />
-
-              <p
-                v-if="hasNote"
-                class="directive-note"
-              >
-                {{ t(displayDoc?.noteKey ?? '', displayDoc?.noteFallback ?? '') }}
-              </p>
-            </section>
-
-            <section
-              v-if="hasModifiers"
-              id="section-modifiers"
-              class="directive-section directive-modifiers"
-              aria-labelledby="directive-modifiers-title"
-              data-cy="directive-modifiers"
-            >
-              <header class="directive-section__header">
-                <p class="directive-section__eyebrow home-eyebrow">
-                  {{ t('directives.detail.modifiers.eyebrow', 'API') }}
-                </p>
-                <origam-title
-                  id="directive-modifiers-title"
-                  tag="h2"
-                  class="directive-section__title"
-                >
-                  {{ t('directives.detail.modifiers.title', 'Modifiers') }}
-                </origam-title>
-                <p class="directive-section__desc">
-                  {{ t('directives.detail.modifiers.desc', 'Dot-suffix modifiers that alter the directive behaviour.') }}
-                </p>
-              </header>
-
-              <row-list
-                :items="displayDoc?.modifiers ?? []"
-                row-prefix="directive-modifier-row"
-                :aria-label="t('directives.detail.modifiers.table_caption', `${directiveName} modifiers`)"
-                :data-cy="`directive-modifiers-table-${slug}`"
-              >
-                <template #name="{ label }">.{{ label }}</template>
-              </row-list>
-            </section>
-
-            <section
-              v-if="hasExamples"
-              id="section-examples"
-              class="directive-section directive-examples"
-              aria-labelledby="directive-examples-title"
-              data-cy="directive-examples"
-            >
-              <header class="directive-section__header">
-                <p class="directive-section__eyebrow home-eyebrow">
-                  {{ t('directives.detail.examples.eyebrow', 'Usage') }}
-                </p>
-                <origam-title
-                  id="directive-examples-title"
-                  tag="h2"
-                  class="directive-section__title"
-                >
-                  {{ t('directives.detail.examples.title', 'Examples') }}
-                </origam-title>
-                <p class="directive-section__desc">
-                  {{ t('directives.detail.examples.desc', 'Ready-to-paste code snippets for your templates.') }}
-                </p>
-              </header>
-
-              <div class="directive-examples__list">
-                <div
-                  v-for="example in displayDoc?.examples"
-                  :key="example.titleFallback"
-                  class="directive-examples__item"
-                  :data-cy="`directive-example-${example.titleFallback.toLowerCase().replace(/[^a-z0-9]/g, '-')}`"
-                >
-                  <origam-title
-                    tag="h3"
-                    class="directive-examples__item-title"
-                  >
-                    {{ t(example.titleKey, example.titleFallback) }}
-                  </origam-title>
-
-                  <origam-code
-                    :code="example.code"
-                    :lang="example.lang"
-                    copyable
-                    :line-numbers="true"
-                    rounded="lg"
-                    class="directive-examples__code"
-                  />
-                </div>
-              </div>
-            </section>
-
-            <section
-              v-if="hasRelated"
-              id="section-related"
-              class="directive-section directive-related"
-              aria-labelledby="directive-related-title"
-              data-cy="directive-related"
-            >
-              <header class="directive-section__header">
-                <p class="directive-section__eyebrow home-eyebrow">
-                  {{ t('directives.detail.related.eyebrow', 'Ecosystem') }}
-                </p>
-                <origam-title
-                  id="directive-related-title"
-                  tag="h2"
-                  class="directive-section__title"
-                >
-                  {{ t('directives.detail.related.title', 'Related elements') }}
-                </origam-title>
-                <p class="directive-section__desc">
-                  {{ t('directives.detail.related.desc', 'DS components that use this directive internally or that commonly pair with it.') }}
-                </p>
-              </header>
-
-              <origam-grid
-                tag="ul"
-                columns="repeat(auto-fill, minmax(200px, 1fr))"
-                gap="1rem"
-                class="directive-related__grid"
-                data-cy="directive-related-grid"
-              >
-                <origam-grid-item
-                  v-for="item in displayDoc?.related"
-                  :key="item.slug"
-                  tag="li"
-                  class="directive-related__item"
-                >
-                  <nuxt-link
-                    :to="item.kind === 'directive' ? `/directives/${item.slug}` : `/components/${item.slug}`"
-                    class="directive-related__link"
-                    :aria-label="`${item.name} — ${t(item.descriptionKey, item.descriptionFallback)}`"
-                    :data-cy="`directive-related-card-${item.slug}`"
-                  >
-                    <origam-card
-                      rounded="lg"
-                      class="directive-related__card"
-                    >
-                      <template #default>
-                        <div class="directive-related__card-inner">
-                          <div class="directive-related__card-head">
-                            <origam-chip
-                              :color="item.kind === 'directive' ? 'secondary' : 'primary'"
-                              size="x-small"
-                              pill
-                              class="directive-related__kind-chip"
-                            >
-                              {{ item.kind === 'directive' ? t('directives.detail.related.kind_directive', 'directive') : t('directives.detail.related.kind_component', 'component') }}
-                            </origam-chip>
-                          </div>
-
-                          <origam-title
-                            tag="h3"
-                            class="directive-related__card-name"
-                          >
-                            {{ item.name }}
-                          </origam-title>
-
-                          <p class="directive-related__card-desc">
-                            {{ t(item.descriptionKey, item.descriptionFallback) }}
-                          </p>
-                        </div>
-                      </template>
-                    </origam-card>
-                  </nuxt-link>
-                </origam-grid-item>
-              </origam-grid>
-            </section>
-
-            <section
-              v-if="!displayDoc && catalogEntry"
-              class="directive-section directive-no-doc"
-              aria-labelledby="directive-no-doc-title"
-              data-cy="directive-no-doc"
-            >
-              <origam-card
-                rounded="lg"
-                class="directive-no-doc__card"
-              >
-                <template #default>
-                  <div class="directive-no-doc__inner">
-                    <origam-icon
-                      icon="mdi-book-open-page-variant-outline"
-                      color="primary"
-                      class="directive-no-doc__icon"
-                      aria-hidden="true"
-                    />
-
-                    <origam-title
-                      id="directive-no-doc-title"
-                      tag="h2"
-                      class="directive-no-doc__title"
-                    >
-                      {{ t('directives.detail.no_doc.title', 'Documentation coming soon') }}
-                    </origam-title>
-
-                    <p class="directive-no-doc__desc">
-                      {{ t('directives.detail.no_doc.desc', 'The detailed API reference for this directive is being written.') }}
-                    </p>
-                  </div>
-                </template>
-              </origam-card>
-            </section>
+            </div>
           </div>
-        </div>
-      </origam-container>
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasRelated"
+          id="section-related"
+          class="directive-related"
+          :eyebrow="t('directives.detail.related.eyebrow', 'Ecosystem')"
+          :title="t('directives.detail.related.title', 'Related elements')"
+          :lead="t('directives.detail.related.desc', 'DS components that use this directive internally or that commonly pair with it.')"
+          data-cy="directive-related"
+        >
+
+          <origam-grid
+            tag="ul"
+            columns="repeat(auto-fill, minmax(200px, 1fr))"
+            gap="1rem"
+            class="directive-related__grid"
+            data-cy="directive-related-grid"
+          >
+            <origam-grid-item
+              v-for="item in displayDoc?.related"
+              :key="item.slug"
+              tag="li"
+              class="directive-related__item"
+            >
+              <nuxt-link
+                :to="item.kind === 'directive' ? `/directives/${item.slug}` : `/components/${item.slug}`"
+                class="directive-related__link"
+                :aria-label="`${item.name} — ${t(item.descriptionKey, item.descriptionFallback)}`"
+                :data-cy="`directive-related-card-${item.slug}`"
+              >
+                <origam-card
+                  rounded="lg"
+                  class="directive-related__card"
+                >
+                  <template #default>
+                    <div class="directive-related__card-inner">
+                      <div class="directive-related__card-head">
+                        <origam-chip
+                          :color="item.kind === 'directive' ? 'secondary' : 'primary'"
+                          size="x-small"
+                          pill
+                          class="directive-related__kind-chip"
+                        >
+                          {{ item.kind === 'directive' ? t('directives.detail.related.kind_directive', 'directive') : t('directives.detail.related.kind_component', 'component') }}
+                        </origam-chip>
+                      </div>
+
+                      <origam-title
+                        tag="h3"
+                        class="directive-related__card-name"
+                      >
+                        {{ item.name }}
+                      </origam-title>
+
+                      <p class="directive-related__card-desc">
+                        {{ t(item.descriptionKey, item.descriptionFallback) }}
+                      </p>
+                    </div>
+                  </template>
+                </origam-card>
+              </nuxt-link>
+            </origam-grid-item>
+          </origam-grid>
+        </catalog-band>
+
+        <origam-container
+          v-if="!displayDoc && catalogEntry"
+          class="home-container directive-detail__no-doc"
+        >
+        <section
+          class="directive-no-doc"
+          aria-labelledby="directive-no-doc-title"
+          data-cy="directive-no-doc"
+        >
+          <origam-card
+            rounded="lg"
+            class="directive-no-doc__card"
+          >
+            <template #default>
+              <div class="directive-no-doc__inner">
+                <origam-icon
+                  icon="mdi-book-open-page-variant-outline"
+                  color="primary"
+                  class="directive-no-doc__icon"
+                  aria-hidden="true"
+                />
+
+                <origam-title
+                  id="directive-no-doc-title"
+                  tag="h2"
+                  class="directive-no-doc__title"
+                >
+                  {{ t('directives.detail.no_doc.title', 'Documentation coming soon') }}
+                </origam-title>
+
+                <p class="directive-no-doc__desc">
+                  {{ t('directives.detail.no_doc.desc', 'The detailed API reference for this directive is being written.') }}
+                </p>
+              </div>
+            </template>
+          </origam-card>
+        </section>
+        </origam-container>
+      </catalog-fiche>
 
       <origam-container class="home-container">
         <catalog-prev-next
@@ -459,11 +362,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useCopy } from '~/composables/useCopy'
 import { useReferenceDoc } from '~/composables/useApiReference'
+import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IDirectiveDoc } from '~/interfaces/directive-doc.interface'
 
 const { t } = useT()
@@ -483,6 +387,7 @@ const hasRelated   = computed(() => (displayDoc.value?.related?.length ?? 0) > 0
 const hasNote      = computed(() => !!displayDoc.value?.noteKey || !!displayDoc.value?.noteFallback)
 
 const directiveName         = computed(() => displayDoc.value?.name ?? catalogEntry.value?.name ?? slug.value)
+const sourceUrl           = computed(() => githubSourceUrl(`packages/ds/src/directives/${directiveName.value}/origam-${slug.value}.directive.ts`))
 const directiveDescKey      = computed(() => displayDoc.value?.descriptionKey ?? catalogEntry.value?.descriptionKey ?? '')
 const directiveDescFallback = computed(() => displayDoc.value?.descriptionFallback ?? catalogEntry.value?.descriptionFallback ?? '')
 
@@ -495,42 +400,6 @@ const tocSections = computed(() => {
     if (hasExamples.value)  sections.push({ id: 'section-examples',  label: t('directives.detail.examples.title', 'Examples') })
     if (hasRelated.value)   sections.push({ id: 'section-related',   label: t('directives.detail.related.title', 'Related elements') })
     return sections
-})
-
-const activeSection = ref('')
-
-let intersectionObserver: IntersectionObserver | null = null
-
-const initIntersectionObserver = () => {
-    if (intersectionObserver) intersectionObserver.disconnect()
-    intersectionObserver = new IntersectionObserver(
-        (entries) => {
-            for (const entry of entries) {
-                if (entry.isIntersecting) {
-                    activeSection.value = entry.target.id
-                    break
-                }
-            }
-        },
-        { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
-    )
-    tocSections.value.forEach(({ id }) => {
-        const el = document.getElementById(id)
-        if (el) intersectionObserver!.observe(el)
-    })
-}
-
-const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-onMounted(() => {
-    initIntersectionObserver()
-})
-
-onUnmounted(() => {
-    intersectionObserver?.disconnect()
 })
 
 /* ── SEO ──────────────────────────────────────────────────────────── */
@@ -548,24 +417,6 @@ useSeoMeta({
     flex-direction: column;
     min-block-size: 60vh;
 
-    &__layout {
-        display: grid;
-        grid-template-columns: 212px 1fr;
-        gap: var(--origam-space---12, 3rem);
-        padding-block: var(--origam-space---10, 2.5rem) var(--origam-space---20, 5rem);
-        align-items: start;
-
-        @media (max-width: 1024px) {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    &__body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--origam-space---20, 5rem);
-        min-inline-size: 0;
-    }
 }
 
 .directive-detail-not-found {
@@ -650,115 +501,6 @@ useSeoMeta({
         @media (max-width: 768px) {
             display: none;
         }
-    }
-}
-
-.directive-toc {
-    position: sticky;
-    top: calc(var(--origam-layout---position-top, 0px) + var(--origam-space---8, 2rem));
-    padding-block-end: var(--origam-space---8, 2rem);
-
-    @media (max-width: 1024px) {
-        position: static;
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---4, 1rem);
-        flex-wrap: wrap;
-        border-block-end: 1px solid var(--origam-color__border---default);
-        padding-block-end: var(--origam-space---4, 1rem);
-    }
-
-    &__heading {
-        margin: 0 0 var(--origam-space---3, 0.75rem);
-        padding-inline-start: var(--origam-space---3, 0.75rem);
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        font-weight: 700;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        color: var(--origam-color__text---tertiary);
-
-        @media (max-width: 1024px) {
-            margin: 0;
-            white-space: nowrap;
-        }
-    }
-
-    &__list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-
-        @media (max-width: 1024px) {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--origam-space---2, 0.5rem);
-        }
-    }
-
-    &__item {
-        list-style: none;
-    }
-
-    &__link {
-        display: block;
-        font-size: var(--origam-font__size---md, 0.875rem);
-        font-weight: 400;
-        color: var(--origam-color__text---secondary);
-        padding: var(--origam-space---1, 0.25rem) var(--origam-space---3, 0.75rem);
-        border-radius: var(--origam-radius---md, 8px);
-        border-inline-start: 2px solid transparent;
-        text-decoration: none;
-        transition: color 100ms, border-color 100ms, background 100ms;
-
-        &:hover {
-            color: var(--origam-color__text---primary);
-            background: var(--origam-color__action--primary---bgSubtle);
-        }
-
-        @media (max-width: 1024px) {
-            border-inline-start: none;
-            border-block-end: 2px solid transparent;
-        }
-    }
-
-    &__item--active &__link {
-        color: var(--origam-color__action--primary---fgSubtle);
-        border-inline-start-color: var(--origam-color__action--primary---bg);
-        font-weight: 600;
-
-        @media (max-width: 1024px) {
-            border-inline-start: none;
-            border-block-end-color: var(--origam-color__action--primary---bg);
-        }
-    }
-}
-
-.directive-section {
-    &__header {
-        padding-block-end: var(--origam-space---4, 1rem);
-        border-block-end: 1px solid var(--origam-color__border---default);
-        margin-block-end: var(--origam-space---6, 1.5rem);
-    }
-
-    &__eyebrow {
-        margin: 0 0 var(--origam-space---2, 0.5rem);
-    }
-
-    &__title {
-        display: block;
-        font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-        font-weight: 700;
-        color: var(--origam-color__text---ink);
-        letter-spacing: var(--home-ls-title);
-        margin: 0 0 var(--origam-space---2, 0.5rem);
-    }
-
-    &__desc {
-        margin: var(--origam-space---3, 0.75rem) 0 0;
-        font-size: var(--origam-font__size---md, 0.875rem);
-        color: var(--origam-color__text---secondary);
-        line-height: 1.6;
-        max-inline-size: 60ch;
     }
 }
 

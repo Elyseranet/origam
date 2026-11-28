@@ -314,19 +314,19 @@ test.describe('/components/btn — page détail', () => {
         expect(await current.getAttribute('href')).toBe('/components')
     })
 
-    test('le ToC flottant liste les nouvelles sections enrichies', async ({ page }) => {
+    test('le sommaire liste les bandes de la fiche', async ({ page }) => {
         const toc = page.locator('[data-cy="component-toc"]')
         await expect(toc).toBeVisible()
 
-        const tocLinks = toc.locator('.component-toc__link')
+        const tocLinks = toc.locator('[data-cy="component-toc-link"]')
         const count = await tocLinks.count()
-        expect(count).toBeGreaterThanOrEqual(8)
+        expect(count).toBeGreaterThanOrEqual(7)
 
         const labels = await tocLinks.allTextContents()
         const normalized = labels.map(l => l.trim().toLowerCase())
-        expect(normalized.some(l => l.includes('anatomy') || l.includes('anatomie'))).toBeTruthy()
-        expect(normalized.some(l => l.includes('playground'))).toBeTruthy()
-        expect(normalized.some(l => l.includes('css'))).toBeTruthy()
+        for (const band of ['structure', 'api', 'style', 'accessibility', 'try it', 'usage']) {
+            expect(normalized, band).toContain(band)
+        }
     })
 
     test('audit a11y axe-core /components/btn — 0 violation critical/serious', async ({ page }) => {

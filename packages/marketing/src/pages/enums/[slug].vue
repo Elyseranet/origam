@@ -100,7 +100,7 @@
               :aria-label="t('enums.detail.external_links_label', 'External resources')"
             >
               <origam-btn
-                :href="`https://github.com/origam-io/origam/blob/main/${displayDoc.sourceFile}`"
+                :href="sourceUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="text"
@@ -120,266 +120,178 @@
         :slug="slug"
       />
 
-      <origam-container class="home-container">
-        <div class="enum-detail__layout">
-          <aside
-            v-if="tocSections.length > 0"
-            class="enum-toc"
-            :aria-label="t('enums.detail.toc_label', 'Table of contents')"
-            data-cy="enum-toc"
+      <catalog-fiche
+        :sections="tocSections"
+        family="enum"
+      >
+        <catalog-band
+          id="section-definition"
+          class="enum-definition"
+          :eyebrow="t('enums.detail.definition.eyebrow', 'TypeScript')"
+          :title="t('enums.detail.definition.title', 'Definition')"
+          :lead="t('enums.detail.definition.desc', 'The TypeScript definition as found in the origam source. Click the copy icon to copy the snippet.')"
+          data-cy="enum-definition"
+        >
+
+          <div
+            v-if="displayDoc?.definition"
+            class="enum-definition__code-wrap"
+            data-cy="enum-definition-code"
           >
-            <p class="enum-toc__heading">
-              {{ t('enums.detail.toc_heading', 'On this page') }}
-            </p>
+            <origam-code
+              :code="displayDoc.definition"
+              lang="typescript"
+              copyable
+              :line-numbers="true"
+              class="enum-definition__code"
+            />
+          </div>
 
-            <origam-grid
-              tag="ul"
-              columns="1"
-              gap="0.25rem"
-              class="enum-toc__list"
+          <div
+            v-else
+            class="enum-definition__no-doc"
+          >
+            <origam-card class="enum-no-doc__card">
+              <template #default>
+                <div class="enum-no-doc__inner">
+                  <origam-icon
+                    icon="mdi-book-open-page-variant-outline"
+                    color="primary"
+                    class="enum-no-doc__icon"
+                    aria-hidden="true"
+                  />
+                  <origam-title
+                    tag="h3"
+                    class="enum-no-doc__title"
+                  >
+                    {{ t('enums.detail.no_doc.title', 'Documentation coming soon') }}
+                  </origam-title>
+                  <p class="enum-no-doc__desc">
+                    {{ t('enums.detail.no_doc.desc', 'The detailed API reference for this enum is being written.') }}
+                  </p>
+                </div>
+              </template>
+            </origam-card>
+          </div>
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasValues"
+          id="section-values"
+          class="enum-values"
+          :eyebrow="t('enums.detail.values.eyebrow', 'Members')"
+          :title="t('enums.detail.values.title', 'Members')"
+          :lead="t('enums.detail.values.desc', 'All members of this enum. Click a value to copy it to clipboard.')"
+          data-cy="enum-values"
+        >
+
+          <row-list
+            :items="displayDoc?.values ?? []"
+            row-prefix="enum-value"
+            data-cy="enum-values-list"
+          />
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasUsedBy"
+          id="section-used-by"
+          class="enum-used-by"
+          :eyebrow="t('enums.detail.used_by.eyebrow', 'Ecosystem')"
+          :title="t('enums.detail.used_by.title', 'Used by')"
+          :lead="t('enums.detail.used_by.desc', 'Components and props that accept this enum as a value.')"
+          data-cy="enum-used-by"
+        >
+
+          <origam-grid
+            tag="ul"
+            columns="repeat(auto-fill, minmax(200px, 1fr))"
+            gap="1rem"
+            class="enum-used-by__grid"
+            data-cy="enum-used-by-grid"
+          >
+            <origam-grid-item
+              v-for="ref in displayDoc?.usedBy"
+              :key="`${ref.slug}-${ref.propName}`"
+              tag="li"
+              class="enum-used-by__item"
             >
-              <origam-grid-item
-                v-for="section in tocSections"
-                :key="section.id"
-                tag="li"
-                class="enum-toc__item"
-                :class="{ 'enum-toc__item--active': activeSection === section.id }"
+              <nuxt-link
+                :to="`/components/${ref.slug}`"
+                class="enum-used-by__link"
+                :aria-label="`${ref.name} — prop: ${ref.propName}`"
+                :data-cy="`enum-used-by-card-${ref.slug}`"
               >
-                <a
-                  class="enum-toc__link"
-                  :href="`#${section.id}`"
-                  :aria-current="activeSection === section.id ? 'true' : undefined"
-                  @click.prevent="scrollToSection(section.id)"
-                >
-                  {{ section.label }}
-                </a>
-              </origam-grid-item>
-            </origam-grid>
-          </aside>
-
-          <div class="enum-detail__body">
-            <section
-              id="section-definition"
-              class="enum-section enum-definition"
-              aria-labelledby="enum-definition-title"
-              data-cy="enum-definition"
-            >
-              <header class="enum-section__header">
-                <p class="enum-section__eyebrow home-eyebrow">
-                  {{ t('enums.detail.definition.eyebrow', 'TypeScript') }}
-                </p>
-                <origam-title
-                  id="enum-definition-title"
-                  tag="h2"
-                  class="enum-section__title"
-                >
-                  {{ t('enums.detail.definition.title', 'Definition') }}
-                </origam-title>
-                <p class="enum-section__desc">
-                  {{ t('enums.detail.definition.desc', 'The TypeScript definition as found in the origam source. Click the copy icon to copy the snippet.') }}
-                </p>
-              </header>
-
-              <div
-                v-if="displayDoc?.definition"
-                class="enum-definition__code-wrap"
-                data-cy="enum-definition-code"
-              >
-                <origam-code
-                  :code="displayDoc.definition"
-                  lang="typescript"
-                  copyable
-                  :line-numbers="true"
-                  class="enum-definition__code"
-                />
-              </div>
-
-              <div
-                v-else
-                class="enum-definition__no-doc"
-              >
-                <origam-card class="enum-no-doc__card">
+                <origam-card class="enum-used-by__card">
                   <template #default>
-                    <div class="enum-no-doc__inner">
-                      <origam-icon
-                        icon="mdi-book-open-page-variant-outline"
-                        color="primary"
-                        class="enum-no-doc__icon"
-                        aria-hidden="true"
-                      />
-                      <origam-title
-                        tag="h3"
-                        class="enum-no-doc__title"
-                      >
-                        {{ t('enums.detail.no_doc.title', 'Documentation coming soon') }}
-                      </origam-title>
-                      <p class="enum-no-doc__desc">
-                        {{ t('enums.detail.no_doc.desc', 'The detailed API reference for this enum is being written.') }}
+                    <div class="enum-used-by__card-inner">
+                      <div class="enum-used-by__card-head">
+                        <origam-title
+                          tag="h3"
+                          class="enum-used-by__card-name"
+                        >
+                          {{ ref.name }}
+                        </origam-title>
+
+                        <origam-icon
+                          icon="mdi-arrow-right"
+                          size="16"
+                          class="enum-used-by__card-arrow"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <p class="enum-used-by__card-prop">
+                        <origam-code
+                          :code="`prop: ${ref.propName}`"
+                          lang="plaintext"
+                          compact
+                          :copyable="false"
+                          class="enum-used-by__card-prop-code"
+                        />
                       </p>
                     </div>
                   </template>
                 </origam-card>
-              </div>
-            </section>
+              </nuxt-link>
+            </origam-grid-item>
+          </origam-grid>
+        </catalog-band>
 
-            <section
-              v-if="hasValues"
-              id="section-values"
-              class="enum-section enum-values"
-              aria-labelledby="enum-values-title"
-              data-cy="enum-values"
+        <catalog-band
+          v-if="hasExamples"
+          id="section-examples"
+          class="enum-examples"
+          :eyebrow="t('enums.detail.examples.eyebrow', 'Usage')"
+          :title="t('enums.detail.examples.title', 'Examples')"
+          :lead="t('enums.detail.examples.desc', 'Ready-to-paste code snippets using this enum.')"
+          data-cy="enum-examples"
+        >
+
+          <div class="enum-examples__list">
+            <div
+              v-for="example in displayDoc?.examples"
+              :key="example.titleFallback"
+              class="enum-examples__item"
+              :data-cy="`enum-example-${example.titleFallback.toLowerCase().replace(/[^a-z0-9]/g, '-')}`"
             >
-              <header class="enum-section__header">
-                <p class="enum-section__eyebrow home-eyebrow">
-                  {{ t('enums.detail.values.eyebrow', 'Members') }}
-                </p>
-                <origam-title
-                  id="enum-values-title"
-                  tag="h2"
-                  class="enum-section__title"
-                >
-                  {{ t('enums.detail.values.title', 'Members') }}
-                </origam-title>
-                <p class="enum-section__desc">
-                  {{ t('enums.detail.values.desc', 'All members of this enum. Click a value to copy it to clipboard.') }}
-                </p>
-              </header>
-
-              <row-list
-                :items="displayDoc?.values ?? []"
-                row-prefix="enum-value"
-                data-cy="enum-values-list"
-              />
-            </section>
-
-            <section
-              v-if="hasUsedBy"
-              id="section-used-by"
-              class="enum-section enum-used-by"
-              aria-labelledby="enum-used-by-title"
-              data-cy="enum-used-by"
-            >
-              <header class="enum-section__header">
-                <p class="enum-section__eyebrow home-eyebrow">
-                  {{ t('enums.detail.used_by.eyebrow', 'Ecosystem') }}
-                </p>
-                <origam-title
-                  id="enum-used-by-title"
-                  tag="h2"
-                  class="enum-section__title"
-                >
-                  {{ t('enums.detail.used_by.title', 'Used by') }}
-                </origam-title>
-                <p class="enum-section__desc">
-                  {{ t('enums.detail.used_by.desc', 'Components and props that accept this enum as a value.') }}
-                </p>
-              </header>
-
-              <origam-grid
-                tag="ul"
-                columns="repeat(auto-fill, minmax(200px, 1fr))"
-                gap="1rem"
-                class="enum-used-by__grid"
-                data-cy="enum-used-by-grid"
+              <origam-title
+                tag="h3"
+                class="enum-examples__item-title"
               >
-                <origam-grid-item
-                  v-for="ref in displayDoc?.usedBy"
-                  :key="`${ref.slug}-${ref.propName}`"
-                  tag="li"
-                  class="enum-used-by__item"
-                >
-                  <nuxt-link
-                    :to="`/components/${ref.slug}`"
-                    class="enum-used-by__link"
-                    :aria-label="`${ref.name} — prop: ${ref.propName}`"
-                    :data-cy="`enum-used-by-card-${ref.slug}`"
-                  >
-                    <origam-card class="enum-used-by__card">
-                      <template #default>
-                        <div class="enum-used-by__card-inner">
-                          <div class="enum-used-by__card-head">
-                            <origam-title
-                              tag="h3"
-                              class="enum-used-by__card-name"
-                            >
-                              {{ ref.name }}
-                            </origam-title>
+                {{ t(example.titleKey, example.titleFallback) }}
+              </origam-title>
 
-                            <origam-icon
-                              icon="mdi-arrow-right"
-                              size="16"
-                              class="enum-used-by__card-arrow"
-                              aria-hidden="true"
-                            />
-                          </div>
-
-                          <p class="enum-used-by__card-prop">
-                            <origam-code
-                              :code="`prop: ${ref.propName}`"
-                              lang="plaintext"
-                              compact
-                              :copyable="false"
-                              class="enum-used-by__card-prop-code"
-                            />
-                          </p>
-                        </div>
-                      </template>
-                    </origam-card>
-                  </nuxt-link>
-                </origam-grid-item>
-              </origam-grid>
-            </section>
-
-            <section
-              v-if="hasExamples"
-              id="section-examples"
-              class="enum-section enum-examples"
-              aria-labelledby="enum-examples-title"
-              data-cy="enum-examples"
-            >
-              <header class="enum-section__header">
-                <p class="enum-section__eyebrow home-eyebrow">
-                  {{ t('enums.detail.examples.eyebrow', 'Usage') }}
-                </p>
-                <origam-title
-                  id="enum-examples-title"
-                  tag="h2"
-                  class="enum-section__title"
-                >
-                  {{ t('enums.detail.examples.title', 'Examples') }}
-                </origam-title>
-                <p class="enum-section__desc">
-                  {{ t('enums.detail.examples.desc', 'Ready-to-paste code snippets using this enum.') }}
-                </p>
-              </header>
-
-              <div class="enum-examples__list">
-                <div
-                  v-for="example in displayDoc?.examples"
-                  :key="example.titleFallback"
-                  class="enum-examples__item"
-                  :data-cy="`enum-example-${example.titleFallback.toLowerCase().replace(/[^a-z0-9]/g, '-')}`"
-                >
-                  <origam-title
-                    tag="h3"
-                    class="enum-examples__item-title"
-                  >
-                    {{ t(example.titleKey, example.titleFallback) }}
-                  </origam-title>
-
-                  <origam-code
-                    :code="example.code"
-                    :lang="example.lang"
-                    copyable
-                    :line-numbers="true"
-                    class="enum-examples__code"
-                  />
-                </div>
-              </div>
-            </section>
+              <origam-code
+                :code="example.code"
+                :lang="example.lang"
+                copyable
+                :line-numbers="true"
+                class="enum-examples__code"
+              />
+            </div>
           </div>
-        </div>
-      </origam-container>
+        </catalog-band>
+      </catalog-fiche>
 
       <origam-container class="home-container">
         <catalog-prev-next
@@ -392,10 +304,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useReferenceDoc } from '~/composables/useApiReference'
+import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IEnumDoc } from '~/interfaces/enums-catalog.interface'
 
 const { t } = useT()
@@ -404,6 +317,7 @@ const route = useRoute()
 const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IEnumDoc>('enum', slug)
+const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))
 
 const hasValues   = computed(() => (displayDoc.value?.values?.length ?? 0) > 0)
 const hasExamples = computed(() => (displayDoc.value?.examples?.length ?? 0) > 0)
@@ -423,38 +337,6 @@ const tocSections = computed(() => {
     return sections
 })
 
-const activeSection = ref('')
-let intersectionObserver: IntersectionObserver | null = null
-
-const initIntersectionObserver = () => {
-    if (intersectionObserver) intersectionObserver.disconnect()
-    intersectionObserver = new IntersectionObserver(
-        (entries) => {
-            for (const entry of entries) {
-                if (entry.isIntersecting) {
-                    activeSection.value = entry.target.id
-                    break
-                }
-            }
-        },
-        { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
-    )
-    tocSections.value.forEach(({ id }) => {
-        const el = document.getElementById(id)
-        if (el) intersectionObserver!.observe(el)
-    })
-}
-
-const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-onMounted(initIntersectionObserver)
-onUnmounted(() => {
-    intersectionObserver?.disconnect()
-})
-
 useSeoMeta({
     title: () => t('enums.detail.meta.title', `${enumName.value} · origam API enums`, { name: enumName.value }),
     description: () => t(enumDescKey.value, enumDescFallback.value),
@@ -469,24 +351,6 @@ useSeoMeta({
     flex-direction: column;
     min-block-size: 60vh;
 
-    &__layout {
-        display: grid;
-        grid-template-columns: 212px 1fr;
-        gap: var(--origam-space---12, 3rem);
-        padding-block: var(--origam-space---10, 2.5rem) var(--origam-space---20, 5rem);
-        align-items: start;
-
-        @media (max-width: 1024px) {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    &__body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--origam-space---20, 5rem);
-        min-inline-size: 0;
-    }
 }
 
 .enum-detail-not-found {
@@ -553,114 +417,6 @@ useSeoMeta({
         display: flex;
         gap: var(--origam-space---2, 0.5rem);
         flex-wrap: wrap;
-    }
-}
-
-.enum-toc {
-    position: sticky;
-    top: calc(var(--origam-layout---position-top, 0px) + var(--origam-space---8, 2rem));
-    padding-block-end: var(--origam-space---8, 2rem);
-
-    @media (max-width: 1024px) {
-        position: static;
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--origam-space---2, 0.5rem);
-        align-items: center;
-    }
-
-    &__heading {
-        margin: 0 0 var(--origam-space---3, 0.75rem);
-        padding-inline-start: var(--origam-space---3, 0.75rem);
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        font-weight: 700;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        color: var(--origam-color__text---tertiary);
-
-        @media (max-width: 1024px) {
-            padding-inline-start: 0;
-        }
-    }
-
-    &__list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-
-        @media (max-width: 1024px) {
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            gap: var(--origam-space---1, 0.25rem);
-        }
-    }
-
-    &__item {
-        list-style: none;
-    }
-
-    &__link {
-        display: block;
-        font-size: var(--origam-font__size---md, 0.875rem);
-        font-weight: 400;
-        color: var(--origam-color__text---secondary);
-        padding: var(--origam-space---1, 0.25rem) var(--origam-space---3, 0.75rem);
-        border-radius: var(--origam-radius---md, 8px);
-        border-inline-start: 2px solid transparent;
-        text-decoration: none;
-        transition: color 100ms, border-color 100ms, background 100ms;
-
-        &:hover {
-            color: var(--origam-color__text---primary);
-            background: var(--origam-color__action--primary---bgSubtle);
-        }
-
-        @media (max-width: 1024px) {
-            border-inline-start: none;
-            border-block-end: 2px solid transparent;
-            padding: var(--origam-space---1, 0.25rem) var(--origam-space---2, 0.5rem);
-        }
-    }
-
-    &__item--active &__link {
-        color: var(--origam-color__action--primary---fgSubtle);
-        border-inline-start-color: var(--origam-color__action--primary---bg);
-        font-weight: 600;
-
-        @media (max-width: 1024px) {
-            border-inline-start-color: transparent;
-            border-block-end-color: var(--origam-color__action--primary---bg);
-        }
-    }
-}
-
-.enum-section {
-    &__header {
-        padding-block-end: var(--origam-space---4, 1rem);
-        border-block-end: 1px solid var(--origam-color__border---default);
-        margin-block-end: var(--origam-space---6, 1.5rem);
-    }
-
-    &__eyebrow {
-        margin: 0 0 var(--origam-space---2, 0.5rem);
-    }
-
-    &__title {
-        display: block;
-        font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-        font-weight: 700;
-        color: var(--origam-color__text---ink);
-        letter-spacing: var(--home-ls-title);
-        margin: 0 0 var(--origam-space---2, 0.5rem);
-    }
-
-    &__desc {
-        margin: var(--origam-space---3, 0.75rem) 0 0;
-        font-size: var(--origam-font__size---md, 0.875rem);
-        color: var(--origam-color__text---secondary);
-        line-height: 1.6;
-        max-inline-size: 60ch;
     }
 }
 

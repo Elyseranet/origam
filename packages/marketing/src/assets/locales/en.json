@@ -291,8 +291,6 @@
             "external_links_label": "External resources",
             "story_link": "View story",
             "doc_link": "Full docs",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "not_found": {
                 "title": "Component not found",
                 "desc": "No component matches the slug",
@@ -312,7 +310,6 @@
             },
             "css_vars": {
                 "title": "CSS variables",
-                "eyebrow": "Customisation",
                 "desc": "CSS custom properties exposed by this component. Override them to customise the component without losing theme compatibility.",
                 "col_variable": "Variable",
                 "col_default": "Default",
@@ -320,7 +317,6 @@
             },
             "exposed": {
                 "title": "Exposed members",
-                "eyebrow": "API",
                 "desc": "Properties and methods accessible via template ref (defineExpose). Use them for programmatic control.",
                 "col_name": "Name",
                 "col_type": "Type",
@@ -328,14 +324,13 @@
             },
             "composable": {
                 "title": "Composable",
-                "eyebrow": "API",
                 "desc": "Headless composable for using this component logic without the template.",
                 "signature_label": "Signature",
                 "usage_label": "Usage"
             },
             "a11y": {
                 "title": "Accessibility",
-                "eyebrow": "Inclusion",
+                "eyebrow": "Accessibility",
                 "desc": "ARIA roles, keyboard navigation and focus management. Sourced from the real component template.",
                 "roles_label": "ARIA roles",
                 "keyboard_label": "Keyboard interactions",
@@ -345,7 +340,6 @@
             },
             "tokens": {
                 "title": "Design tokens",
-                "eyebrow": "Foundation",
                 "desc": "Excerpt from this component's token declarations — the --origam-<component>---<property> variables, declared in its hand-maintained token sheet with no build step.",
                 "col_token": "Token path",
                 "col_value": "Value",
@@ -356,7 +350,7 @@
             },
             "playground": {
                 "title": "Playground",
-                "eyebrow": "Interactive",
+                "eyebrow": "Try it",
                 "desc": "Edit props live and see the component update in real time. The generated code snippet updates as you change values.",
                 "preview_label": "Live preview",
                 "code_label": "Generated code",
@@ -368,7 +362,10 @@
                 "reason": {
                     "needs_parent": "This is an internal sub-part: it is injected by its parent component and cannot render on its own. See the parent component page for a live example.",
                     "portal": "This component teleports its surface to the end of <body> once activated, so it never renders inside this preview box. Use the props panel and the generated snippet, then try it in your own page."
-                }
+                },
+                "eyebrow": "Preview",
+                "title": "Variants, rendered live",
+                "desc": "The documented variants of this component, mounted by the same engine as the playground."
             },
             "examples": {
                 "title": "Examples",
@@ -377,19 +374,16 @@
             },
             "family": {
                 "title": "Family",
-                "eyebrow": "Ecosystem",
                 "desc": "Components from the same folder that share conventions and often compose together."
             },
             "related": {
                 "title": "Related elements",
-                "eyebrow": "Ecosystem",
                 "desc": "Components and directives from different folders that collaborate with this one.",
                 "kind_component": "component",
                 "kind_directive": "directive"
             },
             "props": {
                 "title": "Props",
-                "eyebrow": "API",
                 "desc": "All props accepted by this component, with their type, default value and description.",
                 "table_caption": "Props",
                 "col_name": "Name",
@@ -399,7 +393,6 @@
             },
             "emits": {
                 "title": "Emits",
-                "eyebrow": "API",
                 "desc": "Events emitted by this component.",
                 "table_caption": "Events",
                 "col_event": "Event",
@@ -408,7 +401,6 @@
             },
             "slots": {
                 "title": "Slots",
-                "eyebrow": "API",
                 "desc": "Content slots exposed by this component.",
                 "table_caption": "Slots",
                 "col_slot": "Slot",
@@ -431,6 +423,21 @@
                 "beta": "beta",
                 "experimental": "experimental",
                 "deprecated": "deprecated"
+            },
+            "api": {
+                "eyebrow": "API",
+                "title": "Props, slots, events",
+                "desc": "What the component accepts, emits and exposes."
+            },
+            "style": {
+                "eyebrow": "Style",
+                "title": "CSS variables and tokens",
+                "desc": "What a theme can override when no prop is enough."
+            },
+            "ecosystem": {
+                "eyebrow": "Ecosystem",
+                "title": "Family and neighbours",
+                "desc": "The components that ship alongside this one, and the elements it works with."
             }
         },
         "playground": {
@@ -670,8 +677,6 @@
                 "title": "{name} · origam composables"
             },
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "consumed_label": "Consumed interfaces",
             "hero": {
                 "source_label": "Source",
@@ -739,8 +744,6 @@
                 "title": "{name} · origam constants"
             },
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "hero": {
                 "source_label": "Source"
             },
@@ -832,8 +835,6 @@
             },
             "category": "Directive",
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "hero": {
                 "story_label": "Story",
                 "source_label": "Source",
@@ -904,8 +905,6 @@
                 "title": "{name} · origam API enums"
             },
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "hero": {
                 "source_label": "Source"
             },
@@ -1164,8 +1163,6 @@
                 "title": "{name} · origam API interfaces"
             },
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "hero": {
                 "source_label": "Source"
             },
@@ -1297,6 +1294,9 @@
         "prev_next_label": "Previous and next in this family",
         "previous": "Previous",
         "next": "Next"
+    },
+    "catalog_fiche": {
+        "toc_heading": "On this page"
     },
     "roadmap": {
         "meta": {
@@ -1921,8 +1921,6 @@
                 "title": "{name} · origam API types"
             },
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "hero": {
                 "source_label": "Source"
             },
@@ -1986,8 +1984,6 @@
                 "title": "{name} · origam utils"
             },
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "hero": {
                 "stable_label": "stable",
                 "source_label": "Source",

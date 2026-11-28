@@ -291,8 +291,6 @@
             "external_links_label": "Ressources externes",
             "story_link": "Voir la story",
             "doc_link": "Documentation complète",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "not_found": {
                 "title": "Composant introuvable",
                 "desc": "Aucun composant ne correspond au slug",
@@ -312,7 +310,6 @@
             },
             "css_vars": {
                 "title": "Variables CSS",
-                "eyebrow": "Personnalisation",
                 "desc": "Propriétés CSS personnalisées exposées par ce composant. Surchargez-les pour personnaliser sans perdre la compatibilité avec le thème.",
                 "col_variable": "Variable",
                 "col_default": "Défaut",
@@ -320,7 +317,6 @@
             },
             "exposed": {
                 "title": "Membres exposés",
-                "eyebrow": "API",
                 "desc": "Propriétés et méthodes accessibles via ref template (defineExpose). Utilisés pour le contrôle programmatique.",
                 "col_name": "Nom",
                 "col_type": "Type",
@@ -328,14 +324,13 @@
             },
             "composable": {
                 "title": "Composable",
-                "eyebrow": "API",
                 "desc": "Composable headless pour utiliser la logique de ce composant sans le template.",
                 "signature_label": "Signature",
                 "usage_label": "Utilisation"
             },
             "a11y": {
                 "title": "Accessibilité",
-                "eyebrow": "Inclusion",
+                "eyebrow": "Accessibilité",
                 "desc": "Rôles ARIA, navigation clavier et gestion du focus. Sourcé depuis le template réel du composant.",
                 "roles_label": "Rôles ARIA",
                 "keyboard_label": "Interactions clavier",
@@ -345,7 +340,6 @@
             },
             "tokens": {
                 "title": "Design tokens",
-                "eyebrow": "Fondation",
                 "desc": "Extrait des tokens de ce composant — les variables --origam-<composant>---<propriété>, déclarées dans sa feuille de tokens tenue à la main, sans étape de build.",
                 "col_token": "Chemin du token",
                 "col_value": "Valeur",
@@ -356,7 +350,7 @@
             },
             "playground": {
                 "title": "Playground",
-                "eyebrow": "Interactif",
+                "eyebrow": "Essayer",
                 "desc": "Modifiez les props en direct et observez le composant se mettre à jour. Le snippet de code généré suit vos changements.",
                 "preview_label": "Aperçu en direct",
                 "code_label": "Code généré",
@@ -368,7 +362,10 @@
                 "reason": {
                     "needs_parent": "Sous-partie interne : elle est injectée par son composant parent et ne peut pas se rendre seule. Voir la fiche du composant parent pour un exemple vivant.",
                     "portal": "Ce composant téléporte sa surface à la fin de <body> une fois activé : il ne se rend donc jamais dans cette boîte d’aperçu. Utilisez le panneau de props et le snippet généré, puis essayez-le dans votre page."
-                }
+                },
+                "eyebrow": "Aperçu",
+                "title": "Les variantes, en direct",
+                "desc": "Les variantes documentées de ce composant, montées par le même moteur que le playground."
             },
             "examples": {
                 "title": "Exemples",
@@ -377,19 +374,16 @@
             },
             "family": {
                 "title": "Famille",
-                "eyebrow": "Écosystème",
                 "desc": "Composants du même dossier qui partagent les conventions et se composent souvent ensemble."
             },
             "related": {
                 "title": "Éléments liés",
-                "eyebrow": "Écosystème",
                 "desc": "Composants et directives d'autres dossiers qui collaborent avec celui-ci.",
                 "kind_component": "composant",
                 "kind_directive": "directive"
             },
             "props": {
                 "title": "Props",
-                "eyebrow": "API",
                 "desc": "Toutes les props acceptées par ce composant, avec leur type, valeur par défaut et description.",
                 "table_caption": "Props",
                 "col_name": "Nom",
@@ -399,7 +393,6 @@
             },
             "emits": {
                 "title": "Emits",
-                "eyebrow": "API",
                 "desc": "Événements émis par ce composant.",
                 "table_caption": "Événements",
                 "col_event": "Événement",
@@ -408,7 +401,6 @@
             },
             "slots": {
                 "title": "Slots",
-                "eyebrow": "API",
                 "desc": "Emplacements de contenu exposés par ce composant.",
                 "table_caption": "Slots",
                 "col_slot": "Slot",
@@ -431,6 +423,21 @@
                 "beta": "bêta",
                 "experimental": "expérimental",
                 "deprecated": "déprécié"
+            },
+            "api": {
+                "eyebrow": "API",
+                "title": "Props, slots, événements",
+                "desc": "Ce que le composant accepte, émet et expose."
+            },
+            "style": {
+                "eyebrow": "Style",
+                "title": "Variables CSS et tokens",
+                "desc": "Ce qu’un thème peut surcharger quand aucune prop ne suffit."
+            },
+            "ecosystem": {
+                "eyebrow": "Écosystème",
+                "title": "Famille et voisins",
+                "desc": "Les composants livrés avec celui-ci, et les éléments avec lesquels il travaille."
             }
         },
         "playground": {
@@ -670,8 +677,6 @@
                 "title": "{name} · composables origam"
             },
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "consumed_label": "Interfaces consommées",
             "hero": {
                 "source_label": "Source",
@@ -739,8 +744,6 @@
                 "title": "{name} · constantes origam"
             },
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "hero": {
                 "source_label": "Source"
             },
@@ -832,8 +835,6 @@
             },
             "category": "Directive",
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "hero": {
                 "story_label": "Story",
                 "source_label": "Source",
@@ -904,8 +905,6 @@
                 "title": "{name} · enums API origam"
             },
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "hero": {
                 "source_label": "Source"
             },
@@ -1164,8 +1163,6 @@
                 "title": "{name} · interfaces API origam"
             },
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "hero": {
                 "source_label": "Source"
             },
@@ -1291,6 +1288,9 @@
         "prev_next_label": "Précédent et suivant dans cette famille",
         "previous": "Précédent",
         "next": "Suivant"
+    },
+    "catalog_fiche": {
+        "toc_heading": "Sur cette page"
     },
     "reference": {
         "row_list": {
@@ -1921,8 +1921,6 @@
                 "title": "{name} · types API origam"
             },
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "hero": {
                 "source_label": "Source"
             },
@@ -1986,8 +1984,6 @@
                 "title": "{name} · utils origam"
             },
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "hero": {
                 "stable_label": "stable",
                 "source_label": "Source",

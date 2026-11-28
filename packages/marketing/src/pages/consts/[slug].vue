@@ -100,7 +100,7 @@
               :aria-label="t('consts.detail.external_links_label', 'External resources')"
             >
               <origam-btn
-                :href="`https://github.com/origam-io/origam/blob/main/${displayDoc.sourceFile}`"
+                :href="sourceUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="text"
@@ -120,246 +120,158 @@
         :slug="slug"
       />
 
-      <origam-container class="home-container">
-        <div class="const-detail__layout">
-          <aside
-            v-if="tocSections.length > 0"
-            class="const-toc"
-            :aria-label="t('consts.detail.toc_label', 'Table of contents')"
-            data-cy="const-toc"
+      <catalog-fiche
+        :sections="tocSections"
+        family="const"
+      >
+        <catalog-band
+          id="section-definition"
+          class="const-definition"
+          :eyebrow="t('consts.detail.definition.eyebrow', 'TypeScript')"
+          :title="t('consts.detail.definition.title', 'Definition')"
+          :lead="t('consts.detail.definition.desc', 'The TypeScript definition as found in the origam source. Click the copy icon to copy the snippet.')"
+          data-cy="const-definition"
+        >
+
+          <div
+            v-if="displayDoc?.definition"
+            class="const-definition__code-wrap"
+            data-cy="const-definition-code"
           >
-            <p class="const-toc__heading">
-              {{ t('consts.detail.toc_heading', 'On this page') }}
-            </p>
-
-            <origam-grid
-              tag="ul"
-              columns="1"
-              gap="0.25rem"
-              class="const-toc__list"
-            >
-              <origam-grid-item
-                v-for="section in tocSections"
-                :key="section.id"
-                tag="li"
-                class="const-toc__item"
-                :class="{ 'const-toc__item--active': activeSection === section.id }"
-              >
-                <a
-                  class="const-toc__link"
-                  :href="`#${section.id}`"
-                  :aria-current="activeSection === section.id ? 'true' : undefined"
-                  @click.prevent="scrollToSection(section.id)"
-                >
-                  {{ section.label }}
-                </a>
-              </origam-grid-item>
-            </origam-grid>
-          </aside>
-
-          <div class="const-detail__body">
-            <section
-              id="section-definition"
-              class="const-section const-definition"
-              aria-labelledby="const-definition-title"
-              data-cy="const-definition"
-            >
-              <header class="const-section__header">
-                <p class="const-section__eyebrow home-eyebrow">
-                  {{ t('consts.detail.definition.eyebrow', 'TypeScript') }}
-                </p>
-                <origam-title
-                  id="const-definition-title"
-                  tag="h2"
-                  class="const-section__title"
-                >
-                  {{ t('consts.detail.definition.title', 'Definition') }}
-                </origam-title>
-                <p class="const-section__desc">
-                  {{ t('consts.detail.definition.desc', 'The TypeScript definition as found in the origam source. Click the copy icon to copy the snippet.') }}
-                </p>
-              </header>
-
-              <div
-                v-if="displayDoc?.definition"
-                class="const-definition__code-wrap"
-                data-cy="const-definition-code"
-              >
-                <origam-code
-                  :code="displayDoc.definition"
-                  lang="typescript"
-                  copyable
-                  :line-numbers="true"
-                  class="const-definition__code"
-                />
-              </div>
-
-              <div
-                v-if="hasValue"
-                class="const-definition__scalar"
-                data-cy="const-scalar-value"
-              >
-                <p class="const-definition__scalar-label">
-                  {{ t('consts.detail.definition.value_label', 'Resolved value') }}
-                </p>
-                <origam-code
-                  :code="displayDoc?.value ?? ''"
-                  lang="typescript"
-                  compact
-                  copyable
-                  class="const-definition__scalar-code"
-                />
-              </div>
-            </section>
-
-            <section
-              v-if="hasValues"
-              id="section-values"
-              class="const-section const-values"
-              aria-labelledby="const-values-title"
-              data-cy="const-values"
-            >
-              <header class="const-section__header">
-                <p class="const-section__eyebrow home-eyebrow">
-                  {{ t('consts.detail.values.eyebrow', 'Entries') }}
-                </p>
-                <origam-title
-                  id="const-values-title"
-                  tag="h2"
-                  class="const-section__title"
-                >
-                  {{ t('consts.detail.values.title', 'Values') }}
-                </origam-title>
-                <p class="const-section__desc">
-                  {{ t('consts.detail.values.desc', 'All entries in this constant. Click a value to copy it to clipboard.') }}
-                </p>
-              </header>
-
-              <row-list
-                :items="displayDoc?.values ?? []"
-                row-prefix="const-value"
-                data-cy="const-values-list"
-              />
-            </section>
-
-            <section
-              v-if="hasUsedBy"
-              id="section-used-by"
-              class="const-section const-used-by"
-              aria-labelledby="const-used-by-title"
-              data-cy="const-used-by"
-            >
-              <header class="const-section__header">
-                <p class="const-section__eyebrow home-eyebrow">
-                  {{ t('consts.detail.used_by.eyebrow', 'Ecosystem') }}
-                </p>
-                <origam-title
-                  id="const-used-by-title"
-                  tag="h2"
-                  class="const-section__title"
-                >
-                  {{ t('consts.detail.used_by.title', 'Used by') }}
-                </origam-title>
-                <p class="const-section__desc">
-                  {{ t('consts.detail.used_by.desc', 'Composables and components that consume this constant.') }}
-                </p>
-              </header>
-
-              <origam-grid
-                tag="ul"
-                columns="repeat(auto-fill, minmax(200px, 1fr))"
-                gap="1rem"
-                class="const-used-by__grid"
-                data-cy="const-used-by-grid"
-              >
-                <origam-grid-item
-                  v-for="ref in usedByEntries"
-                  :key="ref.name"
-                  tag="li"
-                  class="const-used-by__item"
-                >
-                  <component
-                    :is="ref.tag"
-                    :to="ref.to"
-                    class="const-used-by__link"
-                    :aria-label="ref.name"
-                    :data-cy="`const-used-by-card-${ref.name}`"
-                  >
-                    <origam-card class="const-used-by__card">
-                      <template #default>
-                        <div class="const-used-by__card-inner">
-                          <origam-title
-                            tag="h3"
-                            class="const-used-by__card-name"
-                          >
-                            {{ ref.name }}
-                          </origam-title>
-
-                          <origam-icon
-                            v-if="ref.linkable"
-                            icon="mdi-arrow-right"
-                            size="16"
-                            class="const-used-by__card-arrow"
-                            aria-hidden="true"
-                          />
-                        </div>
-                      </template>
-                    </origam-card>
-                  </component>
-                </origam-grid-item>
-              </origam-grid>
-            </section>
-
-            <section
-              v-if="hasExamples"
-              id="section-examples"
-              class="const-section const-examples"
-              aria-labelledby="const-examples-title"
-              data-cy="const-examples"
-            >
-              <header class="const-section__header">
-                <p class="const-section__eyebrow home-eyebrow">
-                  {{ t('consts.detail.examples.eyebrow', 'Usage') }}
-                </p>
-                <origam-title
-                  id="const-examples-title"
-                  tag="h2"
-                  class="const-section__title"
-                >
-                  {{ t('consts.detail.examples.title', 'Examples') }}
-                </origam-title>
-                <p class="const-section__desc">
-                  {{ t('consts.detail.examples.desc', 'Ready-to-paste code snippets using this constant.') }}
-                </p>
-              </header>
-
-              <div class="const-examples__list">
-                <div
-                  v-for="example in displayDoc?.examples"
-                  :key="example.titleFallback"
-                  class="const-examples__item"
-                  :data-cy="`const-example-${example.titleFallback.toLowerCase().replace(/[^a-z0-9]/g, '-')}`"
-                >
-                  <origam-title
-                    tag="h3"
-                    class="const-examples__item-title"
-                  >
-                    {{ t(example.titleKey, example.titleFallback) }}
-                  </origam-title>
-
-                  <origam-code
-                    :code="example.code"
-                    :lang="example.lang"
-                    copyable
-                    :line-numbers="true"
-                    class="const-examples__code"
-                  />
-                </div>
-              </div>
-            </section>
+            <origam-code
+              :code="displayDoc.definition"
+              lang="typescript"
+              copyable
+              :line-numbers="true"
+              class="const-definition__code"
+            />
           </div>
-        </div>
-      </origam-container>
+
+          <div
+            v-if="hasValue"
+            class="const-definition__scalar"
+            data-cy="const-scalar-value"
+          >
+            <p class="const-definition__scalar-label">
+              {{ t('consts.detail.definition.value_label', 'Resolved value') }}
+            </p>
+            <origam-code
+              :code="displayDoc?.value ?? ''"
+              lang="typescript"
+              compact
+              copyable
+              class="const-definition__scalar-code"
+            />
+          </div>
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasValues"
+          id="section-values"
+          class="const-values"
+          :eyebrow="t('consts.detail.values.eyebrow', 'Entries')"
+          :title="t('consts.detail.values.title', 'Values')"
+          :lead="t('consts.detail.values.desc', 'All entries in this constant. Click a value to copy it to clipboard.')"
+          data-cy="const-values"
+        >
+
+          <row-list
+            :items="displayDoc?.values ?? []"
+            row-prefix="const-value"
+            data-cy="const-values-list"
+          />
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasUsedBy"
+          id="section-used-by"
+          class="const-used-by"
+          :eyebrow="t('consts.detail.used_by.eyebrow', 'Ecosystem')"
+          :title="t('consts.detail.used_by.title', 'Used by')"
+          :lead="t('consts.detail.used_by.desc', 'Composables and components that consume this constant.')"
+          data-cy="const-used-by"
+        >
+
+          <origam-grid
+            tag="ul"
+            columns="repeat(auto-fill, minmax(200px, 1fr))"
+            gap="1rem"
+            class="const-used-by__grid"
+            data-cy="const-used-by-grid"
+          >
+            <origam-grid-item
+              v-for="ref in usedByEntries"
+              :key="ref.name"
+              tag="li"
+              class="const-used-by__item"
+            >
+              <component
+                :is="ref.tag"
+                :to="ref.to"
+                class="const-used-by__link"
+                :aria-label="ref.name"
+                :data-cy="`const-used-by-card-${ref.name}`"
+              >
+                <origam-card class="const-used-by__card">
+                  <template #default>
+                    <div class="const-used-by__card-inner">
+                      <origam-title
+                        tag="h3"
+                        class="const-used-by__card-name"
+                      >
+                        {{ ref.name }}
+                      </origam-title>
+
+                      <origam-icon
+                        v-if="ref.linkable"
+                        icon="mdi-arrow-right"
+                        size="16"
+                        class="const-used-by__card-arrow"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </template>
+                </origam-card>
+              </component>
+            </origam-grid-item>
+          </origam-grid>
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasExamples"
+          id="section-examples"
+          class="const-examples"
+          :eyebrow="t('consts.detail.examples.eyebrow', 'Usage')"
+          :title="t('consts.detail.examples.title', 'Examples')"
+          :lead="t('consts.detail.examples.desc', 'Ready-to-paste code snippets using this constant.')"
+          data-cy="const-examples"
+        >
+
+          <div class="const-examples__list">
+            <div
+              v-for="example in displayDoc?.examples"
+              :key="example.titleFallback"
+              class="const-examples__item"
+              :data-cy="`const-example-${example.titleFallback.toLowerCase().replace(/[^a-z0-9]/g, '-')}`"
+            >
+              <origam-title
+                tag="h3"
+                class="const-examples__item-title"
+              >
+                {{ t(example.titleKey, example.titleFallback) }}
+              </origam-title>
+
+              <origam-code
+                :code="example.code"
+                :lang="example.lang"
+                copyable
+                :line-numbers="true"
+                class="const-examples__code"
+              />
+            </div>
+          </div>
+        </catalog-band>
+      </catalog-fiche>
 
       <origam-container class="home-container">
         <catalog-prev-next
@@ -372,10 +284,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useReferenceDoc } from '~/composables/useApiReference'
+import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IConstDoc } from '~/interfaces/consts-catalog.interface'
 
 const { t } = useT()
@@ -384,6 +297,7 @@ const route = useRoute()
 const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IConstDoc>('const', slug)
+const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))
 
 const hasValues   = computed(() => (displayDoc.value?.values?.length ?? 0) > 0)
 const hasValue    = computed(() => !hasValues.value && !!displayDoc.value?.value)
@@ -414,38 +328,6 @@ const tocSections = computed(() => {
     return sections
 })
 
-const activeSection = ref('')
-let intersectionObserver: IntersectionObserver | null = null
-
-const initIntersectionObserver = () => {
-    if (intersectionObserver) intersectionObserver.disconnect()
-    intersectionObserver = new IntersectionObserver(
-        (entries) => {
-            for (const entry of entries) {
-                if (entry.isIntersecting) {
-                    activeSection.value = entry.target.id
-                    break
-                }
-            }
-        },
-        { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
-    )
-    tocSections.value.forEach(({ id }) => {
-        const el = document.getElementById(id)
-        if (el) intersectionObserver!.observe(el)
-    })
-}
-
-const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-onMounted(initIntersectionObserver)
-onUnmounted(() => {
-    intersectionObserver?.disconnect()
-})
-
 useSeoMeta({
     title: () => t('consts.detail.meta.title', `${constName.value} · origam constants`, { name: constName.value }),
     description: () => t(constDescKey.value, constDescFallback.value),
@@ -460,24 +342,6 @@ useSeoMeta({
     flex-direction: column;
     min-block-size: 60vh;
 
-    &__layout {
-        display: grid;
-        grid-template-columns: 212px 1fr;
-        gap: var(--origam-space---12, 3rem);
-        padding-block: var(--origam-space---10, 2.5rem) var(--origam-space---20, 5rem);
-        align-items: start;
-
-        @media (max-width: 1024px) {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    &__body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--origam-space---20, 5rem);
-        min-inline-size: 0;
-    }
 }
 
 .const-detail-not-found {
@@ -544,114 +408,6 @@ useSeoMeta({
         display: flex;
         gap: var(--origam-space---2, 0.5rem);
         flex-wrap: wrap;
-    }
-}
-
-.const-toc {
-    position: sticky;
-    top: calc(var(--origam-layout---position-top, 0px) + var(--origam-space---8, 2rem));
-    padding-block-end: var(--origam-space---8, 2rem);
-
-    @media (max-width: 1024px) {
-        position: static;
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--origam-space---2, 0.5rem);
-        align-items: center;
-    }
-
-    &__heading {
-        margin: 0 0 var(--origam-space---3, 0.75rem);
-        padding-inline-start: var(--origam-space---3, 0.75rem);
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        font-weight: 700;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        color: var(--origam-color__text---tertiary);
-
-        @media (max-width: 1024px) {
-            padding-inline-start: 0;
-        }
-    }
-
-    &__list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-
-        @media (max-width: 1024px) {
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            gap: var(--origam-space---1, 0.25rem);
-        }
-    }
-
-    &__item {
-        list-style: none;
-    }
-
-    &__link {
-        display: block;
-        font-size: var(--origam-font__size---md, 0.875rem);
-        font-weight: 400;
-        color: var(--origam-color__text---secondary);
-        padding: var(--origam-space---1, 0.25rem) var(--origam-space---3, 0.75rem);
-        border-radius: var(--origam-radius---md, 8px);
-        border-inline-start: 2px solid transparent;
-        text-decoration: none;
-        transition: color 100ms, border-color 100ms, background 100ms;
-
-        &:hover {
-            color: var(--origam-color__text---primary);
-            background: var(--origam-color__action--primary---bgSubtle);
-        }
-
-        @media (max-width: 1024px) {
-            border-inline-start: none;
-            border-block-end: 2px solid transparent;
-            padding: var(--origam-space---1, 0.25rem) var(--origam-space---2, 0.5rem);
-        }
-    }
-
-    &__item--active &__link {
-        color: var(--origam-color__action--primary---fgSubtle);
-        border-inline-start-color: var(--origam-color__action--primary---bg);
-        font-weight: 600;
-
-        @media (max-width: 1024px) {
-            border-inline-start-color: transparent;
-            border-block-end-color: var(--origam-color__action--primary---bg);
-        }
-    }
-}
-
-.const-section {
-    &__header {
-        padding-block-end: var(--origam-space---4, 1rem);
-        border-block-end: 1px solid var(--origam-color__border---default);
-        margin-block-end: var(--origam-space---6, 1.5rem);
-    }
-
-    &__eyebrow {
-        margin: 0 0 var(--origam-space---2, 0.5rem);
-    }
-
-    &__title {
-        display: block;
-        font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-        font-weight: 700;
-        color: var(--origam-color__text---ink);
-        letter-spacing: var(--home-ls-title);
-        margin: 0 0 var(--origam-space---2, 0.5rem);
-    }
-
-    &__desc {
-        margin: var(--origam-space---3, 0.75rem) 0 0;
-        font-size: var(--origam-font__size---md, 0.875rem);
-        color: var(--origam-color__text---secondary);
-        line-height: 1.6;
-        max-inline-size: 60ch;
     }
 }
 

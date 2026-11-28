@@ -112,7 +112,10 @@ for (const family of FAMILIES) {
                         eyebrow: left('[data-cy="page-header-eyebrow"]'),
                         title: left('[data-cy="page-header-title"]'),
                         crumb: textLeft('.catalog-breadcrumb button, .catalog-breadcrumb a'),
-                        body: box('article .home-container:not(.enso-page-header__inner)')
+                        // Dans une fiche à sommaire, le corps est décalé de la colonne du rail (#1621) : c'est le RAIL qui tient le bord gauche.
+                        body: document.querySelector('article .home-container:not(.enso-page-header__inner):not(.catalog-band__in--toc)')
+                            ? box('article .home-container:not(.enso-page-header__inner):not(.catalog-band__in--toc)')
+                            : left('.catalog-toc-col')
                     }
                 })
 
