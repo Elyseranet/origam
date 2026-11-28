@@ -85,10 +85,18 @@
     </origam-container>
 
     <!-- ─────────────────────────────── DEMO ─────────────────────────── -->
-    <why-origam-theme-demo />
+    <enso-section
+      surface="sunken"
+      after="default"
+      data-cy="why-band-demo"
+    >
+      <why-origam-theme-demo />
+    </enso-section>
 
     <!-- ────────────────────────────── STRENGTHS ─────────────────────── -->
-    <section
+    <enso-section
+      surface="default"
+      after="sunken"
       class="why-strengths"
       aria-labelledby="why-strengths-title"
     >
@@ -160,10 +168,12 @@
           </origam-grid>
         </origam-sheet>
       </origam-container>
-    </section>
+    </enso-section>
 
     <!-- ───────────────────────────── WEAKNESSES ─────────────────────── -->
-    <section
+    <enso-section
+      surface="default"
+      after="default"
       class="why-weaknesses-wrap"
       aria-labelledby="why-weaknesses-title"
     >
@@ -219,10 +229,12 @@
           </li>
         </ul>
       </origam-container>
-    </section>
+    </enso-section>
 
     <!-- ───────────────────────────── USE CASES ──────────────────────── -->
-    <section
+    <enso-section
+      surface="sunken"
+      after="default"
       class="why-usecases"
       aria-labelledby="why-usecases-title"
     >
@@ -302,7 +314,7 @@
           </origam-grid-item>
         </origam-grid>
       </origam-container>
-    </section>
+    </enso-section>
 
     <!-- ─────────────────────────────── CTA ──────────────────────────── -->
     <section
@@ -427,6 +439,9 @@ function identityKey (themeKey: string): string {
             --site-gutter: var(--home-gutter);
 
             padding-block-end: var(--origam-space---6, 1.5rem);
+            // Au-dessus du lavis de la bande qui suit (EnsoSection, z-index 1) : il monte sous cette ligne, jamais dessus.
+            position: relative;
+            z-index: 2;
         }
 
         &__actions {
@@ -470,8 +485,6 @@ function identityKey (themeKey: string): string {
 
     /* ────────────────────────────── STRENGTHS ───────────────────────────── */
     .why-strengths {
-        padding-block: var(--origam-space---24, 6rem);
-
         &__header {
             margin-block-end: var(--origam-space---10, 2.5rem);
         }
@@ -542,10 +555,6 @@ function identityKey (themeKey: string): string {
     }
 
     /* ───────────────────────────── WEAKNESSES ───────────────────────────── */
-    .why-weaknesses-wrap {
-        padding-block: var(--origam-space---24, 6rem);
-    }
-
     .why-weaknesses {
         &__header {
             margin-block-end: var(--origam-space---8, 2rem);
@@ -592,10 +601,6 @@ function identityKey (themeKey: string): string {
 
     /* ────────────────────────────── USE CASES ───────────────────────────── */
     .why-usecases {
-        padding-block: var(--origam-space---24, 6rem);
-        background: var(--origam-color__surface---sunken);
-        border-block-start: 1px solid var(--origam-color__border---subtle);
-
         &__header {
             margin-block-end: var(--origam-space---8, 2rem);
         }

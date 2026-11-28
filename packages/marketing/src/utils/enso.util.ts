@@ -1,4 +1,6 @@
-import { ENSO_DEMO_MODES, ENSO_GALLERY, ENSO_PAPER_TILE_WIDTH, ENSO_PAPER_WASHI, ENSO_PETAL_FLIGHTS, ENSO_PETAL_WIDTH } from '~/consts/enso.const'
+import { ENSO_DEMO_MODES, ENSO_GALLERY, ENSO_MASK_BRUSH_VIOLET_04, ENSO_MASK_BRUSH_VIOLET_07, ENSO_MASK_DRY_02, ENSO_PAPER_TILE_WIDTH, ENSO_PAPER_WASHI, ENSO_PETAL_FLIGHTS, ENSO_PETAL_WIDTH } from '~/consts/enso.const'
+import { ENSO_SECTION_JUNCTION, ENSO_SECTION_SURFACE } from '~/enums/enso-section.enum'
+import type { TEnsoSectionAfter } from '~/types/enso.type'
 import type { IEnsoArt, IEnsoDemoColumn, IEnsoPetalView, IEnsoSharedArt, IEnsoSrcsetCandidate } from '~/interfaces/enso.interface'
 import { CTA_PLANES } from '~/consts/cta.const'
 import { HERO_PLANES } from '~/consts/hero.const'
@@ -122,4 +124,38 @@ export function heroPlaneViews (): IHeroPlaneView[] {
         mouseX: plane.mouseX,
         mouseY: plane.mouseY
     }))
+}
+
+/**
+ * Jonction que peint une bande de surface `surface` posée après `after` : la bande qui entre peint la
+ * jonction dans sa propre couleur. Sous l'en-tête, un lavis court ; entre deux fonds identiques, rien.
+ */
+export function ensoSectionJunction (after: TEnsoSectionAfter | undefined, surface: `${ENSO_SECTION_SURFACE}`): ENSO_SECTION_JUNCTION {
+    if (after === undefined || after === surface) {
+        return ENSO_SECTION_JUNCTION.NONE
+    }
+    if (after === 'header') {
+        return surface === ENSO_SECTION_SURFACE.DEFAULT ? ENSO_SECTION_JUNCTION.NONE : ENSO_SECTION_JUNCTION.HEADER
+    }
+
+    return {
+        [ENSO_SECTION_SURFACE.OVERLAY]: ENSO_SECTION_JUNCTION.WASH,
+        [ENSO_SECTION_SURFACE.DEFAULT]: ENSO_SECTION_JUNCTION.EDGE,
+        [ENSO_SECTION_SURFACE.SUNKEN]: ENSO_SECTION_JUNCTION.DOUBLE
+    }[surface]
+}
+
+/** Masques de pinceau qu'une jonction réclame (variables CSS lues par `EnsoSection`) ; les autres jonctions n'en ont pas. */
+export function ensoSectionMaskVars (junction: ENSO_SECTION_JUNCTION): TEnsoArtVars {
+    switch (junction) {
+        case ENSO_SECTION_JUNCTION.EDGE:
+            return { '--enso-section-mask-edge': ensoMaskUrl(ENSO_MASK_DRY_02) }
+        case ENSO_SECTION_JUNCTION.DOUBLE:
+            return {
+                '--enso-section-mask-first': ensoMaskUrl(ENSO_MASK_BRUSH_VIOLET_04),
+                '--enso-section-mask-second': ensoMaskUrl(ENSO_MASK_BRUSH_VIOLET_07)
+            }
+        default:
+            return {}
+    }
 }

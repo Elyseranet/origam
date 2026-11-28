@@ -408,10 +408,6 @@
     }
 
     .why-demo {
-        padding-block: var(--origam-space---24, 6rem);
-        background: var(--origam-color__surface---sunken);
-        border-block: 1px solid var(--origam-color__border---subtle);
-
         &__header {
             margin-block-end: var(--origam-space---10, 2.5rem);
         }

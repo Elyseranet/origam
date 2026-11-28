@@ -49,7 +49,9 @@
       </template>
     </enso-page-header>
 
-    <section
+    <enso-section
+      surface="default"
+      after="header"
       class="changelog-intro"
       aria-labelledby="changelog-versions-title"
       data-cy="changelog-versions"
@@ -88,9 +90,11 @@
             />
           </div>
       </origam-container>
-    </section>
+    </enso-section>
 
-    <section
+    <enso-section
+      surface="overlay"
+      after="default"
       class="changelog-list"
       aria-labelledby="changelog-versions-title"
     >
@@ -187,7 +191,7 @@
           </article>
         </div>
       </origam-container>
-    </section>
+    </enso-section>
 
     <home-cta
       surface="overlay"
@@ -308,16 +312,11 @@ const currentVersionLabel = computed(() =>
 }
 
 .changelog-intro {
-    @include editorial.editorial-section(default, 40px, 120px, $wash: false);
-
     &__control {
         max-inline-size: 26rem;
     }
 }
 
-.changelog-list {
-    @include editorial.editorial-section(overlay, 40px, 120px);
-}
 
 .changelog-release {
     max-inline-size: 56rem;
