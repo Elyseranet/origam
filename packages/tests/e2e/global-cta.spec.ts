@@ -19,16 +19,17 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
 const SAMPLE = [
-    { type: 'accueil', path: '/', sky: 'themes' },
+    { type: 'accueil', path: '/', sky: 'sunken' },
     { type: 'éditoriale', path: '/installation', sky: 'overlay' },
     { type: 'éditoriale (fr)', path: '/fr/support', sky: 'overlay' },
     { type: 'fiche composant', path: '/components/avatar', sky: 'default' },
     { type: 'fiche composable', path: '/composables/use-use-audio-player', sky: 'default' },
-    { type: 'légale', path: '/legal', sky: 'default' },
-    { type: 'confidentialité', path: '/privacy', sky: 'default' },
-    { type: 'contact', path: '/contact', sky: 'default' },
+    { type: 'légale', path: '/legal', sky: 'overlay' },
+    { type: 'confidentialité', path: '/privacy', sky: 'overlay' },
+    { type: 'contact', path: '/contact', sky: 'overlay' },
     { type: 'pourquoi origam', path: '/why-origam', sky: 'sunken' },
-    { type: 'wireframe', path: '/wireframe', sky: 'default' }
+    { type: 'wireframe', path: '/wireframe', sky: 'overlay' },
+    { type: 'theming', path: '/theming', sky: 'overlay' }
 ] as const
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -73,7 +74,7 @@ for (const entry of SAMPLE) {
         test(`le ciel part de la surface « ${ entry.sky } » déclarée par la page`, async ({ page }) => {
             await open(page, entry.path)
             const sky = await page.locator('section.home-cta').evaluate(el => el.style.getPropertyValue('--home-cta-bg'))
-            if (entry.sky === 'themes') expect(sky).toBe('')
+            if (entry.sky === 'sunken') expect(sky).toBe('')
             else expect(sky).toContain(`--origam-color__surface---${ entry.sky }`)
         })
 
