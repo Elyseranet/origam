@@ -1,6 +1,7 @@
 import { ENSO_DEMO_MODES, ENSO_GALLERY, ENSO_MASK_BRUSH_VIOLET_04, ENSO_MASK_BRUSH_VIOLET_07, ENSO_MASK_DRY_02, ENSO_PAPER_TILE_WIDTH, ENSO_PAPER_WASHI, ENSO_PETAL_FLIGHTS, ENSO_PETAL_WIDTH } from '~/consts/enso.const'
 import { ENSO_SECTION_JUNCTION, ENSO_SECTION_SURFACE } from '~/enums/enso-section.enum'
 import type { TEnsoSectionAfter } from '~/types/enso.type'
+import type { TCatalogFicheRhythm } from '~/types/catalog-fiche.type'
 import type { IEnsoArt, IEnsoDemoColumn, IEnsoPetalView, IEnsoSharedArt, IEnsoSrcsetCandidate } from '~/interfaces/enso.interface'
 import { CTA_PLANES } from '~/consts/cta.const'
 import { HERO_PLANES } from '~/consts/hero.const'
@@ -158,4 +159,20 @@ export function ensoSectionMaskVars (junction: ENSO_SECTION_JUNCTION): TEnsoArtV
         default:
             return {}
     }
+}
+
+/**
+ * Rythme d'une fiche : les bandes alternent `default` / `overlay` dans l'ordre de la page,
+ * celles de `sunkenIds` sont posées sur `sunken`. La première suit l'en-tête de page.
+ */
+export function ensoFicheRhythm (ids: readonly string[], sunkenIds: readonly string[]): TCatalogFicheRhythm {
+    const surfaces = ids.map((id, index) => {
+        if (sunkenIds.includes(id)) {
+            return ENSO_SECTION_SURFACE.SUNKEN
+        }
+
+        return index % 2 === 0 ? ENSO_SECTION_SURFACE.DEFAULT : ENSO_SECTION_SURFACE.OVERLAY
+    })
+
+    return Object.fromEntries(ids.map((id, index) => [id, { surface: surfaces[index], after: index === 0 ? 'header' : surfaces[index - 1] }]))
 }

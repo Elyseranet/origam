@@ -1,6 +1,6 @@
 /**
  * marketing-catalog-related-families.spec.ts — l'encart « Same subject in the
- * other families » des fiches de référence, en index de lignes (#1172, piste B).
+ * other families » (dans la bande Écosystème de la fiche depuis #1621) des fiches de référence, en index de lignes (#1172, piste B).
  *
  * ⛔ Vise le site Nuxt (`baseURL` de la config marketing), jamais Histoire :
  * il figure dans `MARKETING_SPEC_PATTERNS` ET dans la liste verte. Il lit la
@@ -52,6 +52,17 @@ test.describe('Encart « même sujet » en lignes (#1172)', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/components/btn', { waitUntil: 'load' })
         await expect(page.locator('[data-cy="catalog-related"]')).toBeVisible()
+    })
+
+    test('l\'encart est DANS la bande Écosystème de la fiche (#1621), jamais au-dessus, sans h2 propre', async ({ page }) => {
+        const related = page.locator('[data-cy="catalog-related"]')
+        const band = page.locator('[data-cy="catalog-fiche"] > #section-ecosystem')
+        await expect(band.locator('[data-cy="catalog-related"]')).toHaveCount(1)
+        expect(await related.evaluate(el => el.closest('[data-enso-section]')?.id)).toBe('section-ecosystem')
+        // La bande porte le h2 ; l'encart n'en ajoute pas.
+        await expect(related.locator('h2')).toHaveCount(0)
+        // Rien entre l'en-tête de page et la fiche.
+        expect(await page.evaluate(() => document.querySelector('[data-cy="enso-page-header"]')!.nextElementSibling?.getAttribute('data-cy'))).toBe('catalog-fiche')
     })
 
     test('une ligne par famille liée, chacune avec titre, compteur et liste nommée', async ({ page }) => {

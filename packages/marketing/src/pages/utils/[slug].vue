@@ -102,7 +102,7 @@
               :aria-label="t('utils.detail.external_links_label', 'External resources')"
             >
               <origam-btn
-                :href="`https://github.com/origam-io/origam/blob/main/${displayDoc.sourceFile}`"
+                :href="sourceUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="text"
@@ -133,295 +133,201 @@
         </template>
       </enso-page-header>
 
-      <catalog-related-families
-        kind="util"
-        :slug="slug"
-      />
+      <catalog-fiche
+        :sections="tocSections"
+        family="util"
+      >
+        <catalog-band
+          id="section-signature"
+          class="util-signature"
+          :eyebrow="t('utils.detail.signature.eyebrow', 'API')"
+          :title="t('utils.detail.signature.title', 'Signature')"
+          :lead="t('utils.detail.signature.desc', 'Full TypeScript signature sourced from the util file.')"
+          data-cy="util-signature"
+        >
 
-      <origam-container class="home-container">
-        <div class="util-detail__layout">
-          <aside
-            v-if="tocSections.length > 0"
-            class="util-toc"
-            :aria-label="t('utils.detail.toc_label', 'Table of contents')"
-            data-cy="util-toc"
+          <origam-code
+            v-if="displayDoc?.signature"
+            :code="displayDoc.signature"
+            lang="typescript"
+            copyable
+            :line-numbers="true"
+            class="util-signature__code"
+            data-cy="util-signature-code"
+          />
+
+          <div
+            v-if="hasNote"
+            class="util-note"
+            role="note"
+            data-cy="util-note"
           >
-            <p class="util-toc__heading">
-              {{ t('utils.detail.toc_heading', 'On this page') }}
+            <origam-icon
+              icon="mdi-information-outline"
+              size="16"
+              class="util-note__icon"
+              aria-hidden="true"
+            />
+            <p class="util-note__text">
+              {{ displayDoc?.noteFallback }}
             </p>
+          </div>
+        </catalog-band>
 
-            <origam-grid
-              tag="ul"
-              columns="1"
-              gap="0.25rem"
-              class="util-toc__list"
+        <catalog-band
+          v-if="hasParams"
+          id="section-params"
+          class="util-params"
+          :eyebrow="t('utils.detail.params.eyebrow', 'API')"
+          :title="t('utils.detail.params.title', 'Parameters')"
+          :lead="t('utils.detail.params.desc', 'Input parameters accepted by this util.')"
+          data-cy="util-params"
+        >
+
+          <row-list
+            :items="displayDoc?.params ?? []"
+            row-prefix="param-row"
+            data-cy="util-params-table"
+          />
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasReturns"
+          id="section-returns"
+          class="util-returns"
+          :eyebrow="t('utils.detail.returns.eyebrow', 'API')"
+          :title="t('utils.detail.returns.title', 'Return value')"
+          :lead="t('utils.detail.returns.desc', 'The value returned by this util.')"
+          data-cy="util-returns"
+        >
+
+          <row-list
+            :items="displayDoc?.returns ? [displayDoc.returns] : []"
+            row-prefix="util-return-row"
+            data-cy="util-returns-table"
+          >
+            <template #item="{ item }">
+              <dt class="prop-list__dt">
+                <origam-code
+                  :code="typeof item.type === 'string' ? item.type : (item.type?.label ?? '')"
+                  lang="typescript"
+                  compact
+                  :copyable="false"
+                  class="prop-list__return-type-code"
+                />
+              </dt>
+              <dd class="prop-list__dd">
+                {{ item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback }}
+              </dd>
+            </template>
+          </row-list>
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasExamples"
+          id="section-examples"
+          class="util-examples"
+          :eyebrow="t('utils.detail.examples.eyebrow', 'Usage')"
+          :title="t('utils.detail.examples.title', 'Examples')"
+          :lead="t('utils.detail.examples.desc', 'Ready-to-paste usage snippets.')"
+          data-cy="util-examples"
+        >
+
+          <div class="util-examples__list">
+            <div
+              v-for="example in displayDoc?.examples"
+              :key="example.titleFallback"
+              class="util-examples__item"
+              :data-cy="`util-example-${example.titleFallback.toLowerCase().replace(/[^a-z0-9]/g, '-')}`"
             >
-              <origam-grid-item
-                v-for="section in tocSections"
-                :key="section.id"
-                tag="li"
-                class="util-toc__item"
-                :class="{ 'util-toc__item--active': activeSection === section.id }"
+              <origam-title
+                tag="h3"
+                class="util-examples__item-title"
               >
-                <a
-                  class="util-toc__link"
-                  :href="`#${section.id}`"
-                  :aria-current="activeSection === section.id ? 'true' : undefined"
-                  @click.prevent="scrollToSection(section.id)"
-                >
-                  {{ section.label }}
-                </a>
-              </origam-grid-item>
-            </origam-grid>
-          </aside>
-
-          <div class="util-detail__body">
-            <section
-              id="section-signature"
-              class="util-section util-signature"
-              aria-labelledby="util-signature-title"
-              data-cy="util-signature"
-            >
-              <header class="util-section__header">
-                <p class="util-section__eyebrow home-eyebrow">
-                  {{ t('utils.detail.signature.eyebrow', 'API') }}
-                </p>
-                <origam-title
-                  id="util-signature-title"
-                  tag="h2"
-                  class="util-section__title"
-                >
-                  {{ t('utils.detail.signature.title', 'Signature') }}
-                </origam-title>
-                <p class="util-section__desc">
-                  {{ t('utils.detail.signature.desc', 'Full TypeScript signature sourced from the util file.') }}
-                </p>
-              </header>
+                {{ t(example.titleKey, example.titleFallback) }}
+              </origam-title>
 
               <origam-code
-                v-if="displayDoc?.signature"
-                :code="displayDoc.signature"
-                lang="typescript"
+                :code="example.code"
+                :lang="example.lang"
                 copyable
                 :line-numbers="true"
-                class="util-signature__code"
-                data-cy="util-signature-code"
+                class="util-examples__code"
               />
-
-              <div
-                v-if="hasNote"
-                class="util-note"
-                role="note"
-                data-cy="util-note"
-              >
-                <origam-icon
-                  icon="mdi-information-outline"
-                  size="16"
-                  class="util-note__icon"
-                  aria-hidden="true"
-                />
-                <p class="util-note__text">
-                  {{ displayDoc?.noteFallback }}
-                </p>
-              </div>
-            </section>
-
-            <section
-              v-if="hasParams"
-              id="section-params"
-              class="util-section util-params"
-              aria-labelledby="util-params-title"
-              data-cy="util-params"
-            >
-              <header class="util-section__header">
-                <p class="util-section__eyebrow home-eyebrow">
-                  {{ t('utils.detail.params.eyebrow', 'API') }}
-                </p>
-                <origam-title
-                  id="util-params-title"
-                  tag="h2"
-                  class="util-section__title"
-                >
-                  {{ t('utils.detail.params.title', 'Parameters') }}
-                </origam-title>
-                <p class="util-section__desc">
-                  {{ t('utils.detail.params.desc', 'Input parameters accepted by this util.') }}
-                </p>
-              </header>
-
-              <row-list
-                :items="displayDoc?.params ?? []"
-                row-prefix="param-row"
-                data-cy="util-params-table"
-              />
-            </section>
-
-            <section
-              v-if="hasReturns"
-              id="section-returns"
-              class="util-section util-returns"
-              aria-labelledby="util-returns-title"
-              data-cy="util-returns"
-            >
-              <header class="util-section__header">
-                <p class="util-section__eyebrow home-eyebrow">
-                  {{ t('utils.detail.returns.eyebrow', 'API') }}
-                </p>
-                <origam-title
-                  id="util-returns-title"
-                  tag="h2"
-                  class="util-section__title"
-                >
-                  {{ t('utils.detail.returns.title', 'Return value') }}
-                </origam-title>
-                <p class="util-section__desc">
-                  {{ t('utils.detail.returns.desc', 'The value returned by this util.') }}
-                </p>
-              </header>
-
-              <row-list
-                :items="displayDoc?.returns ? [displayDoc.returns] : []"
-                row-prefix="util-return-row"
-                data-cy="util-returns-table"
-              >
-                <template #item="{ item }">
-                  <dt class="prop-list__dt">
-                    <origam-code
-                      :code="typeof item.type === 'string' ? item.type : (item.type?.label ?? '')"
-                      lang="typescript"
-                      compact
-                      :copyable="false"
-                      class="prop-list__return-type-code"
-                    />
-                  </dt>
-                  <dd class="prop-list__dd">
-                    {{ item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback }}
-                  </dd>
-                </template>
-              </row-list>
-            </section>
-
-            <section
-              v-if="hasExamples"
-              id="section-examples"
-              class="util-section util-examples"
-              aria-labelledby="util-examples-title"
-              data-cy="util-examples"
-            >
-              <header class="util-section__header">
-                <p class="util-section__eyebrow home-eyebrow">
-                  {{ t('utils.detail.examples.eyebrow', 'Usage') }}
-                </p>
-                <origam-title
-                  id="util-examples-title"
-                  tag="h2"
-                  class="util-section__title"
-                >
-                  {{ t('utils.detail.examples.title', 'Examples') }}
-                </origam-title>
-                <p class="util-section__desc">
-                  {{ t('utils.detail.examples.desc', 'Ready-to-paste usage snippets.') }}
-                </p>
-              </header>
-
-              <div class="util-examples__list">
-                <div
-                  v-for="example in displayDoc?.examples"
-                  :key="example.titleFallback"
-                  class="util-examples__item"
-                  :data-cy="`util-example-${example.titleFallback.toLowerCase().replace(/[^a-z0-9]/g, '-')}`"
-                >
-                  <origam-title
-                    tag="h3"
-                    class="util-examples__item-title"
-                  >
-                    {{ t(example.titleKey, example.titleFallback) }}
-                  </origam-title>
-
-                  <origam-code
-                    :code="example.code"
-                    :lang="example.lang"
-                    copyable
-                    :line-numbers="true"
-                    class="util-examples__code"
-                  />
-                </div>
-              </div>
-            </section>
-
-            <section
-              v-if="hasRelated"
-              id="section-related"
-              class="util-section util-related"
-              aria-labelledby="util-related-title"
-              data-cy="util-related"
-            >
-              <header class="util-section__header">
-                <p class="util-section__eyebrow home-eyebrow">
-                  {{ t('utils.detail.related.eyebrow', 'Ecosystem') }}
-                </p>
-                <origam-title
-                  id="util-related-title"
-                  tag="h2"
-                  class="util-section__title"
-                >
-                  {{ t('utils.detail.related.title', 'Related utils') }}
-                </origam-title>
-                <p class="util-section__desc">
-                  {{ t('utils.detail.related.desc', 'Other helpers that pair naturally with this one.') }}
-                </p>
-              </header>
-
-              <origam-grid
-                tag="ul"
-                columns="repeat(auto-fill, minmax(200px, 1fr))"
-                gap="1rem"
-                class="util-related__grid"
-                data-cy="util-related-grid"
-              >
-                <origam-grid-item
-                  v-for="relSlug in displayDoc?.related"
-                  :key="relSlug"
-                  tag="li"
-                  class="util-related__item"
-                >
-                  <nuxt-link
-                    :to="`/utils/${relSlug}`"
-                    class="util-related__link"
-                    :data-cy="`util-related-card-${relSlug}`"
-                  >
-                    <origam-card class="util-related__card">
-                      <template #default>
-                        <div class="util-related__card-inner">
-                          <div class="util-related__card-head">
-                            <origam-title
-                              tag="h3"
-                              class="util-related__card-name"
-                            >
-                              {{ relatedEntry(relSlug)?.name ?? relSlug }}
-                            </origam-title>
-
-                            <origam-icon
-                              icon="mdi-arrow-right"
-                              size="16"
-                              class="util-related__card-arrow"
-                              aria-hidden="true"
-                            />
-                          </div>
-
-                          <p class="util-related__card-desc">
-                            {{ relatedEntry(relSlug)?.descriptionFallback ?? '' }}
-                          </p>
-                        </div>
-                      </template>
-                    </origam-card>
-                  </nuxt-link>
-                </origam-grid-item>
-              </origam-grid>
-            </section>
+            </div>
           </div>
-        </div>
-      </origam-container>
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasRelated"
+          id="section-related"
+          class="util-related"
+          :eyebrow="t('utils.detail.related.eyebrow', 'Ecosystem')"
+          :title="t('utils.detail.related.title', 'Related utils')"
+          :lead="t('utils.detail.related.desc', 'Other helpers that pair naturally with this one.')"
+          data-cy="util-related"
+        >
+
+          <origam-grid
+            tag="ul"
+            columns="repeat(auto-fill, minmax(200px, 1fr))"
+            gap="1rem"
+            class="util-related__grid"
+            data-cy="util-related-grid"
+          >
+            <origam-grid-item
+              v-for="relSlug in displayDoc?.related"
+              :key="relSlug"
+              tag="li"
+              class="util-related__item"
+            >
+              <nuxt-link
+                :to="`/utils/${relSlug}`"
+                class="util-related__link"
+                :data-cy="`util-related-card-${relSlug}`"
+              >
+                <origam-card class="util-related__card">
+                  <template #default>
+                    <div class="util-related__card-inner">
+                      <div class="util-related__card-head">
+                        <origam-title
+                          tag="h3"
+                          class="util-related__card-name"
+                        >
+                          {{ relatedEntry(relSlug)?.name ?? relSlug }}
+                        </origam-title>
+
+                        <origam-icon
+                          icon="mdi-arrow-right"
+                          size="16"
+                          class="util-related__card-arrow"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <p class="util-related__card-desc">
+                        {{ relatedEntry(relSlug)?.descriptionFallback ?? '' }}
+                      </p>
+                    </div>
+                  </template>
+                </origam-card>
+              </nuxt-link>
+            </origam-grid-item>
+          </origam-grid>
+        </catalog-band>
+        <catalog-band
+          v-if="hasRelatedFamilies"
+          id="section-ecosystem"
+          :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          data-cy="catalog-ecosystem"
+        >
+          <catalog-related-families
+            kind="util"
+            :slug="slug"
+          />
+        </catalog-band>
+      </catalog-fiche>
 
       <origam-container class="home-container">
         <catalog-prev-next
@@ -434,11 +340,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useCopy } from '~/composables/useCopy'
 import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
+import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IUtilDoc, IUtilEntry } from '~/interfaces/utils-catalog.interface'
 
 const { t } = useT()
@@ -448,6 +356,9 @@ const { copy: copyText, copied: importCopied } = useCopy()
 const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IUtilDoc>('util', slug)
+const relatedProps = reactive({ kind: 'util' as const, slug })
+const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
+const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))
 
 const { data: allEntriesData } = await useReferenceCatalog<IUtilEntry>('util')
 const allEntries = computed<IUtilEntry[]>(() => allEntriesData.value ?? [])
@@ -475,45 +386,10 @@ const tocSections = computed(() => {
     if (hasReturns.value)  sections.push({ id: 'section-returns',  label: t('utils.detail.returns.title',  'Return value') })
     if (hasExamples.value) sections.push({ id: 'section-examples', label: t('utils.detail.examples.title', 'Examples') })
     if (hasRelated.value)  sections.push({ id: 'section-related',  label: t('utils.detail.related.title',  'Related utils') })
+    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
 })
 
-const activeSection = ref('')
-let intersectionObserver: IntersectionObserver | null = null
-
-const initIntersectionObserver = () => {
-    if (intersectionObserver) intersectionObserver.disconnect()
-    intersectionObserver = new IntersectionObserver(
-        (entries) => {
-            for (const entry of entries) {
-                if (entry.isIntersecting) {
-                    activeSection.value = entry.target.id
-                    break
-                }
-            }
-        },
-        { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
-    )
-    tocSections.value.forEach(({ id }) => {
-        const el = document.getElementById(id)
-        if (el) intersectionObserver!.observe(el)
-    })
-}
-
-const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-onMounted(() => { initIntersectionObserver() })
-onUnmounted(() => { intersectionObserver?.disconnect() })
-
-useSeoMeta({
-    title: () => t('utils.detail.meta.title', `${utilName.value} · origam utils`, { name: utilName.value }),
-    description: () => utilDescFb.value,
-    ogTitle: () => t('utils.detail.meta.title', `${utilName.value} · origam utils`, { name: utilName.value }),
-    ogDescription: () => utilDescFb.value,
-})
 </script>
 
 <style scoped lang="scss">
@@ -522,20 +398,6 @@ useSeoMeta({
     flex-direction: column;
     min-block-size: 60vh;
 
-    &__layout {
-        display: grid;
-        grid-template-columns: 212px 1fr;
-        gap: var(--origam-space---12, 3rem);
-        padding-block: var(--origam-space---10, 2.5rem) var(--origam-space---20, 5rem);
-        align-items: start;
-    }
-
-    &__body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--origam-space---20, 5rem);
-        min-inline-size: 0;
-    }
 }
 
 .util-detail-not-found {
@@ -620,81 +482,6 @@ useSeoMeta({
         overflow: hidden;
         text-overflow: ellipsis;
         max-inline-size: 40ch;
-    }
-}
-
-.util-toc {
-    position: sticky;
-    top: calc(var(--origam-layout---position-top, 0px) + var(--origam-space---8, 2rem));
-    padding-block-end: var(--origam-space---8, 2rem);
-
-    &__heading {
-        margin: 0 0 var(--origam-space---3, 0.75rem);
-        padding-inline-start: var(--origam-space---3, 0.75rem);
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        font-weight: 700;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        color: var(--origam-color__text---tertiary);
-    }
-
-    &__list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    &__item {
-        list-style: none;
-
-        &--active .util-toc__link {
-            color: var(--origam-color__action--primary---bg);
-            border-inline-start-color: var(--origam-color__action--primary---bg);
-            font-weight: var(--origam-font__weight---semibold, 600);
-        }
-    }
-
-    &__link {
-        display: block;
-        padding: var(--origam-space---1\.5, 0.375rem) var(--origam-space---3, 0.75rem);
-        font-size: var(--origam-font__size---md, 0.875rem);
-        font-weight: var(--origam-font__weight---medium, 500);
-        color: var(--origam-color__text---secondary);
-        text-decoration: none;
-        border-radius: var(--origam-radius---sm, 4px);
-        border-inline-start: 2px solid transparent;
-        transition: color 100ms, border-color 100ms, background-color 100ms;
-
-        &:hover {
-            color: var(--origam-color__action--primary---fgSubtle);
-            background: var(--origam-color__surface---sunken);
-        }
-    }
-}
-
-.util-section {
-    &__header {
-        margin-block-end: var(--origam-space---6, 1.5rem);
-    }
-
-    &__eyebrow {
-        margin: 0 0 var(--origam-space---2, 0.5rem);
-    }
-
-    &__title {
-        margin: 0 0 var(--origam-space---3, 0.75rem);
-        display: block;
-        font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-        font-weight: var(--origam-font__weight---bold, 700);
-        letter-spacing: var(--home-ls-title);
-        color: var(--origam-color__text---primary);
-    }
-
-    &__desc {
-        margin: 0;
-        font-size: var(--origam-font__size---lg, 1rem);
-        line-height: 1.65;
-        color: var(--origam-color__text---secondary);
     }
 }
 
@@ -884,14 +671,4 @@ useSeoMeta({
     }
 }
 
-@media (max-width: 1080px) {
-    .util-detail__layout {
-        grid-template-columns: 1fr;
-    }
-
-    .util-toc {
-        position: static;
-        display: none;
-    }
-}
 </style>
