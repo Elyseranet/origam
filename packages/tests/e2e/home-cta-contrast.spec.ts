@@ -43,7 +43,9 @@ async function settled (page: Page, cy: string): Promise<void> {
 
 async function minRatio (page: Page, cy: string): Promise<number> {
     const loc = page.locator(`[data-cy="${ cy }"]`)
-    await loc.scrollIntoViewIfNeeded()
+    // Centré, jamais « si besoin » : un élément déjà dans le viewport mais sous la barre collante (le titre du CTA,
+    // remonté par la commande copiable, #1619) serait capturé sous elle, et le ratio mesuré serait celui de la barre.
+    await loc.evaluate(el => el.scrollIntoView({ block: 'center' }))
     await settled(page, cy)
     const fg = await loc.evaluate(el => getComputedStyle(el).color)
     const box = await loc.evaluate(el => {

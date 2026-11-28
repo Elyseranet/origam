@@ -67,8 +67,11 @@ for (const entry of SAMPLE) {
 
             const copy = page.locator('[data-cy="cta-copy"]')
             await copy.scrollIntoViewIfNeeded()
-            await copy.click()
-            expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('npm i origam')
+            // Avant l'hydratation (serveur de dev) le clic n'atteint aucun gestionnaire : on clique jusqu'à la réponse.
+            await expect(async () => {
+                await copy.click()
+                expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('npm i origam')
+            }).toPass({ timeout: 20_000 })
         })
 
         test(`le ciel part de la surface « ${ entry.sky } » déclarée par la page`, async ({ page }) => {

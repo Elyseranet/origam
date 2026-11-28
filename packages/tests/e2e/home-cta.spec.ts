@@ -46,8 +46,12 @@ test.describe('HomeCta — CTA « Crépuscule »', () => {
         const btn = page.locator('[data-cy="cta-copy"]')
         await btn.scrollIntoViewIfNeeded()
         await expect(btn).toContainText('Copy')
-        await btn.click()
-        await expect(btn).toContainText('Copied')
+        // Un clic avant l'hydratation (serveur de dev : elle arrive tard) n'atteint aucun gestionnaire : on clique
+        // jusqu'à ce que le composant réponde.
+        await expect(async () => {
+            await btn.click()
+            await expect(btn).toContainText('Copied', { timeout: 1_500 })
+        }).toPass({ timeout: 20_000 })
         expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('npm i origam')
     })
 
