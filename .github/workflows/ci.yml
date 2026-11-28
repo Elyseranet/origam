@@ -649,6 +649,7 @@ jobs:
 
     env:
       MARKETING_GREEN_ONLY: '1'
+      MARKETING_SERVE_BUILD: '1'
       NUXT_DB_HOST: localhost
       NUXT_DB_PORT: '5432'
       NUXT_DB_NAME: origam_docs
@@ -706,6 +707,15 @@ jobs:
       # `build-marketing` job's own comment on this same failure mode).
       - name: Build library (marketing imports `origam`)
         run: pnpm -F origam build
+
+      # #1639 — les specs tournent contre le build de production servi, pas
+      # `nuxt dev` (hydratation tardive, suite lente et instable). Un build par
+      # shard : un artefact partage ne ferait pas gagner de temps pour un build
+      # d'~1,5 min (mesure dans la PR).
+      - name: Build marketing (Nuxt, served by Playwright)
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: pnpm -F @origam/marketing build
 
       - name: Run Playwright (marketing nav/footer, chromium)
         run: pnpm -F @origam/tests exec playwright test --config=playwright.marketing.config.ts --project=chromium --shard=${{ matrix.shard }}/4

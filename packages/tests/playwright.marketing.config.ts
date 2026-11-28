@@ -296,7 +296,11 @@ export default defineConfig({
     ],
 
     webServer: {
-        command: 'NUXT_IGNORE_LOCK=1 pnpm -F @origam/marketing dev',
+        // #1639 — `MARKETING_SERVE_BUILD=1` (CI) sert le build de production : c'est le rendu que recoivent
+        // les visiteurs, et il hydrate bien avant `nuxt dev`. En local le defaut reste `nuxt dev`.
+        command: process.env.MARKETING_SERVE_BUILD === '1'
+            ? `PORT=${ new URL(MARKETING_BASE_URL).port || '3000' } node packages/marketing/.output/server/index.mjs`
+            : 'NUXT_IGNORE_LOCK=1 pnpm -F @origam/marketing dev',
         cwd: REPO_ROOT,
         // ⛔ Must follow `baseURL`, never a hardcoded :3000. With
         // `reuseExistingServer: true`, a probe on :3000 that finds ANOTHER
