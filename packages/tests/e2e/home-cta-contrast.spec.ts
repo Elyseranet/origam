@@ -43,9 +43,21 @@ async function settled (page: Page, cy: string): Promise<void> {
 
 async function minRatio (page: Page, cy: string): Promise<number> {
     const loc = page.locator(`[data-cy="${ cy }"]`)
-    // Centré, jamais « si besoin » : un élément déjà dans le viewport mais sous la barre collante (le titre du CTA,
-    // remonté par la commande copiable, #1619) serait capturé sous elle, et le ratio mesuré serait celui de la barre.
-    await loc.evaluate(el => el.scrollIntoView({ block: 'center' }))
+    // Centré et INSTANTANÉ : `html { scroll-behavior: smooth }` (base.css) fait défiler `scrollIntoView` en douceur, et la
+    // capture partait en plein défilement, l'élément sous la barre collante (encre sombre sur barre sombre : ratio 1,00 sur
+    // « Copier », 1,08 sur le bouton du hero, en sombre). `scrollIntoViewIfNeeded` ne centre pas non plus un élément déjà
+    // visible mais caché par la barre (le titre du CTA, remonté par la commande copiable, #1619). On vérifie enfin que
+    // l'élément est bien celui qui est peint au centre de sa boîte.
+    await loc.evaluate(async (el) => {
+        el.scrollIntoView({ block: 'center', behavior: 'instant' })
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    })
+    const covered = await loc.evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+        return top === null || !el.contains(top)
+    })
+    expect(covered, `${ cy } : un autre élément (la barre collante ?) est peint par-dessus`).toBe(false)
     await settled(page, cy)
     const fg = await loc.evaluate(el => getComputedStyle(el).color)
     const box = await loc.evaluate(el => {
