@@ -1,5 +1,6 @@
 import type { ENSO_SECTION_SURFACE } from '~/enums/enso-section.enum'
 import type { IEnsoArt, IEnsoSharedArt } from '~/interfaces/enso.interface'
+import type { TEnsoArtVars, TEnsoSectionAfter } from '~/types/enso.type'
 
 /**
  * Interfaces for the /installation page.
@@ -59,3 +60,17 @@ export interface IInstallationPeerDep {
     usedByKey: string
 }
 
+
+/** Une bande prête pour le template : sens, numéro de sceau, bande précédente et variables d'illustration. */
+export interface IInstallationStepView extends IInstallationStep {
+    after: TEnsoSectionAfter
+    artVars: TEnsoArtVars
+    flipped: boolean
+    number: number
+    hasTabs: boolean
+}
+
+export interface IInstallationPeerDepView extends IInstallationPeerDep {
+    tagKey: string
+    tagFallback: string
+}

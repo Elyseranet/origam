@@ -31,12 +31,12 @@
     </enso-page-header>
 
     <enso-section
-      v-for="(step, index) in stepViews"
+      v-for="step in stepViews"
       :key="step.id"
       :surface="step.surface"
       :after="step.after"
       class="installation-band"
-      :class="{ 'installation-band--flipped': index % 2 === 0 }"
+      :class="{ 'installation-band--flipped': step.flipped }"
       :aria-labelledby="`installation-${ step.id }-title`"
       :data-cy="`installation-step-${ step.id }`"
     >
@@ -57,7 +57,7 @@
             :style="sealVars"
             data-cy="installation-seal"
           >
-            <span class="installation-band__number">{{ index + 1 }}</span>
+            <span class="installation-band__number">{{ step.number }}</span>
           </span>
         </div>
 
@@ -85,7 +85,7 @@
             v-if="activeSnippet(step).subKey"
             class="installation-band__sub"
           >
-            {{ t(activeSnippet(step).subKey!, activeSnippet(step).subFallback) }}
+            {{ snippetSub(activeSnippet(step)) }}
           </p>
 
           <origam-theme-provider
@@ -101,19 +101,20 @@
             >
               <template #header="{ copy, copied }">
                 <origam-tabs
-                  v-if="step.snippets.length > 1"
+                  v-if="step.hasTabs"
                   v-model="activeValues[step.id]"
                   variant="underline"
                   color="primary"
                   class="installation-band__tabs"
-                  :aria-label="t(step.tabsLabelKey!, step.tabsLabelFallback)"
+                  :aria-label="t(step.tabsLabelKey ?? '', step.tabsLabelFallback)"
                 >
                   <origam-tab
                     v-for="snippet in step.snippets"
                     :key="snippet.value"
                     :value="snippet.value"
+                    :data-cy="`installation-tab-${ snippet.value }`"
                   >
-                    {{ snippet.label ?? t(snippet.labelKey!, snippet.labelFallback) }}
+                    {{ tabLabel(snippet) }}
                   </origam-tab>
                 </origam-tabs>
 
@@ -131,7 +132,7 @@
                   :data-cy="`${ activeSnippet(step).dataCy }-copy`"
                   @click="copy"
                 >
-                  {{ copied ? t('installation.steps.install.copied', 'Copied') : t('installation.steps.install.copy', 'Copy') }}
+                  {{ copyLabel(copied) }}
                 </origam-btn>
               </template>
             </origam-code>
@@ -149,7 +150,7 @@
 
     <enso-section
       :surface="INSTALLATION_PEER_DEPS_SURFACE"
-      :after="INSTALLATION_STEPS[INSTALLATION_STEPS.length - 1]!.surface"
+      :after="peerDepsAfter"
       class="installation-peer-deps"
       aria-labelledby="installation-peer-deps-title"
       data-cy="installation-peer-deps"
@@ -199,7 +200,7 @@
                 :color="dep.mandatory ? 'primary' : undefined"
                 class="installation-peer-deps__tag"
               >
-                {{ dep.mandatory ? t('installation.peer_deps.tag_required', 'Required') : t('installation.peer_deps.tag_optional', 'Optional') }}
+                {{ t(dep.tagKey, dep.tagFallback) }}
               </origam-chip>
 
               <origam-code
@@ -248,11 +249,18 @@ import { computed, reactive } from 'vue'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
 import { ENSO_SEAL } from '~/consts/enso.const'
-import { INSTALLATION_PEER_DEPS, INSTALLATION_PEER_DEPS_SURFACE, INSTALLATION_STEPS } from '~/consts/installation.const'
+import { INSTALLATION_PEER_DEPS_SURFACE, INSTALLATION_STEPS } from '~/consts/installation.const'
 import { INSTALLATION_CTA_ACTIONS } from '~/consts/editorial-cta.const'
-import type { IInstallationSnippet, IInstallationStep } from '~/interfaces/installation.interface'
+import type { IInstallationSnippet, IInstallationStepView } from '~/interfaces/installation.interface'
 import { ensoArtVars } from '~/utils/enso.util'
+import { installationPeerDepViews, installationStepViews } from '~/utils/installation.util'
 
+/*********************************************************
+ * Global
+ *
+ * @description
+ * Traduction, liens localisés et fil d'Ariane de la page.
+ ********************************************************/
 const { t } = useT()
 const { localeHref } = useLocaleHref()
 
@@ -262,6 +270,12 @@ const breadcrumbItems = computed(() => [
     { title: t('nav.installation', 'Installation') }
 ])
 
+/*********************************************************
+ * SEO
+ *
+ * @description
+ * Titre et description de la page, dans la langue courante.
+ ********************************************************/
 useSeoMeta({
     title: () => t('installation.meta.title', 'Installation · origam design system'),
     description: () => t('installation.meta.description', 'Install origam with npm i origam, register the plugin and render your first component. 97 Vue 3 families, Nuxt module included.'),
@@ -269,20 +283,40 @@ useSeoMeta({
     ogDescription: () => t('installation.meta.description', 'Install origam with npm i origam, register the plugin and render your first component. 97 Vue 3 families, Nuxt module included.')
 })
 
-const peerDeps = computed(() => INSTALLATION_PEER_DEPS)
-
-/** Chaque bande porte son fond, la bande qui la précède (`after` d'`EnsoSection`) et ses variables d'illustration. */
-const stepViews = INSTALLATION_STEPS.map((step, index) => ({
-    ...step,
-    after: index === 0 ? 'header' as const : INSTALLATION_STEPS[index - 1]!.surface,
-    artVars: ensoArtVars(step.art, step.artWidth)
-}))
+/*********************************************************
+ * Bandes
+ *
+ * @description
+ * Les cinq bandes (fond, illustration, sceau, code) et les dépendances pairs, construites une fois
+ * par `installation.util.ts` ; `peerDepsAfter` est le fond de la dernière bande, d'où part le lavis.
+ ********************************************************/
+const stepViews = installationStepViews()
+const peerDeps = installationPeerDepViews()
+const peerDepsAfter = INSTALLATION_STEPS[INSTALLATION_STEPS.length - 1]!.surface
 const sealVars = ensoArtVars(ENSO_SEAL, 340)
 
-/** Onglet actif de chaque bande ; une bande à un seul extrait n'a pas d'onglet. */
+/*********************************************************
+ * Onglets de code
+ *
+ * @description
+ * Onglet actif de chaque bande ; une bande à un seul extrait n'a pas d'onglet et montre son nom de fichier.
+ ********************************************************/
 const activeValues = reactive<Record<string, string>>(Object.fromEntries(INSTALLATION_STEPS.map(step => [step.id, step.snippets[0]!.value])))
-const activeSnippet = (step: IInstallationStep): IInstallationSnippet =>
+
+const activeSnippet = (step: IInstallationStepView): IInstallationSnippet =>
     step.snippets.find(snippet => snippet.value === activeValues[step.id]) ?? step.snippets[0]!
+
+const tabLabel = (snippet: IInstallationSnippet): string => snippet.label ?? t(snippet.labelKey ?? '', snippet.labelFallback)
+const snippetSub = (snippet: IInstallationSnippet): string => t(snippet.subKey ?? '', snippet.subFallback)
+const copyLabel = (copied: boolean): string => (copied ? t('installation.steps.install.copied', 'Copied') : t('installation.steps.install.copy', 'Copy'))
+
+/*********************************************************
+ * Expose
+ *
+ * @description
+ * Rien à piloter depuis l'extérieur.
+ ********************************************************/
+defineExpose({})
 </script>
 
 <style scoped lang="scss">
@@ -296,7 +330,6 @@ const activeSnippet = (step: IInstallationStep): IInstallationSnippet =>
     @include editorial.editorial-header;
 }
 
-// Une bande : l'illustration d'un côté avec son sceau, le texte et le code de l'autre ; une bande sur deux est inversée.
 .installation-band {
     &__stage {
         display: grid;
@@ -336,7 +369,6 @@ const activeSnippet = (step: IInstallationStep): IInstallationSnippet =>
             block-size: 300px;
         }
 
-        // Le bourgeon garde sa taille d'origine et se fond vers le haut et la droite.
         &--faded {
             inline-size: min(100%, 440px);
             block-size: 306px;
@@ -345,7 +377,6 @@ const activeSnippet = (step: IInstallationStep): IInstallationSnippet =>
         }
     }
 
-    // Le grand sceau : l'enso du kit, le chiffre de l'étape dedans (même motif que le « 97 » de la home).
     &__seal {
         --installation-seal-size: 150px;
 
@@ -410,7 +441,6 @@ const activeSnippet = (step: IInstallationStep): IInstallationSnippet =>
         max-inline-size: 60ch;
     }
 
-    // Le bloc de code est une île sombre dans les deux modes (`origam-theme-provider mode="dark"`).
     &__ink {
         margin-block-start: 10px;
         min-inline-size: 0;
@@ -430,7 +460,6 @@ const activeSnippet = (step: IInstallationStep): IInstallationSnippet =>
 
         box-shadow: 0 24px 60px -34px color-mix(in srgb, var(--origam-color__neutral---900) 80%, transparent);
 
-        // Sur l'île sombre, la coloration est celle du thème sombre de shiki, même sous un thème clair.
         :deep(.origam-code__code span) {
             color: var(--shiki-dark);
         }
