@@ -1077,36 +1077,35 @@
         },
         "steps": {
             "eyebrow": "ÉTAPE PAR ÉTAPE",
-            "title_line1": "Trois étapes,",
-            "title_line2": "puis deux au besoin.",
-            "subtitle": "Du paquet au premier composant affiché.",
-            "list_label": "Étapes d'installation",
             "install": {
-                "title": "1. Installer",
+                "title": "Installer",
                 "description": "Ajoutez origam à votre projet avec votre gestionnaire de paquets préféré.",
                 "pm_label": "Gestionnaire de paquets",
                 "copy": "Copier",
                 "copied": "Copié"
             },
             "register": {
-                "title": "2. Enregistrer le plugin",
+                "title": "Enregistrer le plugin",
                 "description": "Importez les feuilles de tokens et enregistrez origam comme plugin Vue dans votre fichier d'entrée.",
                 "note": "createOrigam() accepte un sac d'options facultatif pour configurer les icônes, la locale, l'affichage, le SSR, les alias et plus encore. Par défaut, tous les composants et directives sont enregistrés globalement — mais aucun thème n'est installé tant que vous n'en passez pas un explicitement, comme ci-dessus."
             },
             "use": {
-                "title": "3. Utiliser un composant",
+                "title": "Utiliser un composant",
                 "description": "Tous les composants sont enregistrés globalement. Placez n'importe quel composant Origam dans vos templates — aucun import par fichier nécessaire."
             },
             "theming": {
-                "title": "4. Thématisation",
+                "title": "Thématisation",
                 "description": "origam est livré avec des thèmes clair et sombre. Basculez statiquement via un attribut HTML, ou à l'exécution avec le composable useTheme.",
+                "eyebrow": "Au besoin",
+                "tabs_label": "Exemples de thématisation",
+                "tab_scoped": "Sous-arbre",
                 "sub_static": "Bascule statique — attribut HTML (omettre pour suivre la préférence système) :",
                 "sub_runtime": "Bascule à l'exécution — composable useTheme :",
                 "sub_scoped": "Surcharge de sous-arbre :",
                 "note": "Importez origam/tokens/css/dark une fois au démarrage pour activer la feuille de tokens sombre."
             },
             "nuxt": {
-                "title": "5. Intégration Nuxt",
+                "title": "Intégration Nuxt",
                 "description": "Vous utilisez Nuxt 3 ou Nuxt 4 ? Le module Nuxt officiel origam est inclus dans le même package — pas d'installation supplémentaire.",
                 "note": "Le module Nuxt est livré en sous-export (origam/nuxt) — aucun package séparé à installer. Il auto-importe tous les composants et composables, et résout les thèmes de manière SSR-safe."
             }
@@ -1115,6 +1114,8 @@
             "eyebrow": "PRÉREQUIS",
             "title": "Dépendances pairs.",
             "subtitle": "origam a une empreinte minimale. Vue 3 est le seul peer obligatoire — tout le reste est optionnel et tree-shaké quand non utilisé.",
+            "tag_required": "Obligatoire",
+            "tag_optional": "Optionnel",
             "table_caption": "Dépendances pairs",
             "col_pkg": "Package",
             "col_required": "Requis",

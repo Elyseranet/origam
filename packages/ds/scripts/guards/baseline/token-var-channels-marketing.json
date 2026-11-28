@@ -43,8 +43,6 @@
     "packages/marketing/src/pages/directives/[slug].vue::--origam-shadow---card-elevated",
     "packages/marketing/src/pages/enums/[slug].vue::--origam-color__text---ink",
     "packages/marketing/src/pages/enums/[slug].vue::--origam-layout---position-top",
-    "packages/marketing/src/pages/installation.vue::--origam-font-size---sm",
-    "packages/marketing/src/pages/installation.vue::--origam-font-size---xl",
     "packages/marketing/src/pages/interfaces/[slug].vue::--origam-color__text---ink",
     "packages/marketing/src/pages/interfaces/[slug].vue::--origam-layout---position-top",
     "packages/marketing/src/pages/privacy.vue::--origam-font-size---sm",

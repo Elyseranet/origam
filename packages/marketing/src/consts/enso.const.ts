@@ -198,6 +198,14 @@ export const ENSO_SUN_DISC: IEnsoSharedArt = {
     srcset: '/brand/enso/shared/sun-disc-270.avif 270w, /brand/enso/shared/sun-disc-540.avif 540w'
 }
 
+/** Bourgeon de /installation (#1622) : l'angle gauche de la branche horizontale du kit, identique dans les deux modes. */
+export const ENSO_SAKURA_CORNER: IEnsoSharedArt = {
+    width: 440,
+    height: 306,
+    src: '/brand/enso/shared/sakura-corner-440.avif',
+    srcset: '/brand/enso/shared/sakura-corner-220.avif 220w, /brand/enso/shared/sakura-corner-440.avif 440w'
+}
+
 export const ENSO_SEAL: IEnsoSharedArt = {
     width: 680,
     height: 661,
