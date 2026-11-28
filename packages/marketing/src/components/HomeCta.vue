@@ -2,7 +2,8 @@
   <section
     class="home-cta"
     :style="skyStyle"
-    :aria-labelledby="titleId"
+    aria-labelledby="cta-title"
+    data-cy="cta"
   >
     <origam-parallax
       class="home-cta__scene"
@@ -27,51 +28,90 @@
 
     <div class="home-cta__copy">
       <origam-title
-        :id="titleId"
+        id="cta-title"
         tag="h2"
         class="home-cta__title"
         data-cy="cta-title"
       >
-        {{ heading }}
+        {{ t('cta.title', 'Install origam.') }}
       </origam-title>
 
       <p
         class="home-cta__description"
         data-cy="cta-description"
       >
-        {{ body }}
+        {{ t('cta.description', 'One command, then the plugin and a first component. On Nuxt, one module to add.') }}
       </p>
 
-      <nav
-        class="home-cta__actions"
-        :aria-label="actionsAria"
+      <div
+        class="home-cta__command"
+        role="group"
+        :aria-label="t('cta.command_label', 'Install command')"
+        data-cy="cta-command"
       >
+        <span
+          class="home-cta__prompt"
+          aria-hidden="true"
+        >$</span>
+        <code
+          class="home-cta__code"
+          data-cy="cta-command-text"
+        >{{ CTA_INSTALL_COMMAND }}</code>
         <origam-btn
-          v-for="(action, index) in actions"
-          :key="action.key"
           v-bind="CTA_BTN"
-          class="home-cta__btn"
-          :class="{ 'home-cta__btn--line': index > 0 }"
-          :variant="index === 0 ? 'flat' : 'outlined'"
-          :bg-color="index === 0 ? CTA_SUN_COLOR : undefined"
-          :color="index === 0 ? CTA_INK_COLOR : CTA_LINE_COLOR"
-          :href="action.localized ? localeHref(action.href) : action.href"
-          :target="action.external ? '_blank' : undefined"
-          :rel="action.external ? 'noopener noreferrer' : undefined"
-          :data-cy="action.dataCy"
+          class="home-cta__btn home-cta__copy-btn"
+          variant="flat"
+          :bg-color="CTA_SUN_COLOR"
+          :color="CTA_INK_COLOR"
+          :prepend-icon="copyIcon"
+          data-cy="cta-copy"
+          @click="handleCopy"
         >
-          {{ t(action.labelKey, action.labelFallback) }}
+          {{ copyLabel }}
         </origam-btn>
-      </nav>
+      </div>
+
+      <p
+        class="home-cta__alternatives"
+        data-cy="cta-alternatives"
+      >
+        {{ t('cta.alternatives', 'or') }}
+        <template
+          v-for="(command, index) in CTA_INSTALL_ALTERNATIVES"
+          :key="command"
+        >
+          <span
+            v-if="index > 0"
+            aria-hidden="true"
+          > · </span>
+          <code>{{ command }}</code>
+        </template>
+      </p>
+
+      <origam-btn
+        v-bind="CTA_BTN"
+        class="home-cta__btn home-cta__btn--line"
+        variant="outlined"
+        :color="CTA_LINE_COLOR"
+        :prepend-icon="MDI_ICONS.GITHUB"
+        :href="MARKETING_DEFAULTS.githubRepo"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cy="cta-github"
+      >
+        {{ t('cta.github', 'View the GitHub repository') }}
+      </origam-btn>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useLocaleHref } from '~/composables/useLocaleHref'
+import { MDI_ICONS } from 'origam/enums'
+import { useCopy } from '~/composables/useCopy'
 import { useT } from '~/composables/useT'
-import { CTA_BTN, CTA_HOME_ACTIONS, CTA_INK_COLOR, CTA_LINE_COLOR, CTA_SUN_COLOR, CTA_SURFACE_BG } from '~/consts/cta.const'
+import { CTA_BTN, CTA_INK_COLOR, CTA_INSTALL_ALTERNATIVES, CTA_INSTALL_COMMAND, CTA_LINE_COLOR, CTA_SUN_COLOR, CTA_SURFACE_BG } from '~/consts/cta.const'
+import { MARKETING_DEFAULTS } from '~/consts/marketing.const'
 import type { ICtaProps } from '~/interfaces/cta.interface'
 import { ctaPlaneViews } from '~/utils/enso.util'
 
@@ -79,30 +119,19 @@ import { ctaPlaneViews } from '~/utils/enso.util'
  * Props, emits & slots
  *
  * @description
- * Bande finale « Crépuscule » (#1596) : pleine largeur, sans carte ni pinceau.
- * Le ciel descend de la couleur de la thématisation vers le violet profond ;
- * trois plans de paysage montent du bas ; le texte est centré dans le ciel, là
- * où aucun plan ne passe. Elle suit le mode du site (`data-mode`).
- *
- * Sans prop, c'est la bande de la home. Une page éditoriale (#1587) la reprend avec
- * son titre, sa description et ses boutons, et `surface` : le fond de la section qui
- * la précède, d'où le ciel part. Le premier bouton est l'action principale.
+ * Bande finale « Crépuscule » (#1596), globale depuis #1619 : une seule instance, dans
+ * `layouts/default.vue`, entre le contenu et le pied de page. Pleine largeur, sans carte ni
+ * pinceau : le ciel descend de la surface de la dernière section de la page vers le violet
+ * profond, trois plans de paysage montent du bas, le texte est centré dans le ciel. Elle suit
+ * le mode du site (`data-mode`). Le texte est le même partout : installer origam.
  ********************************************************/
-const props = withDefaults(defineProps<ICtaProps>(), {
-    title: undefined,
-    description: undefined,
-    actionsLabel: undefined,
-    surface: undefined,
-    titleId: 'cta-title',
-    actions: () => CTA_HOME_ACTIONS
-})
+const props = defineProps<ICtaProps>()
 
 defineEmits([])
 
 defineSlots<Record<string, never>>()
 
 const { t } = useT()
-const { localeHref } = useLocaleHref()
 
 /*********************************************************
  * Plans
@@ -117,16 +146,22 @@ const { localeHref } = useLocaleHref()
 const planes = ctaPlaneViews()
 
 /*********************************************************
- * Texte & ciel
+ * Copie & ciel
  *
  * @description
- * Les textes de la home sont le repli des props. `skyStyle` ne pose rien sans `surface`
- * (le ciel garde alors les fonds de la feuille, clair ET sombre).
+ * `useCopy` remet `copied` à faux après 2 s : le bouton passe de « Copier » à « Copié » le
+ * temps de la confirmation. `skyStyle` pose le fond de départ du ciel : la surface de la
+ * dernière section de la page.
  ********************************************************/
-const heading = computed(() => props.title ?? t('home.cta.title', 'Ready to build your interfaces?'))
-const body = computed(() => props.description ?? t('home.cta.description', 'npm i origam, then the plugin and a first component. On Nuxt, one module to add.'))
-const actionsAria = computed(() => props.actionsLabel ?? t('home.cta.actions_label', 'Get started'))
-const skyStyle = computed(() => (props.surface ? { '--home-cta-bg': CTA_SURFACE_BG[props.surface] } : undefined))
+const { copied, copy } = useCopy()
+
+const copyLabel = computed(() => (copied.value ? t('cta.copied', 'Copied') : t('cta.copy', 'Copy')))
+const copyIcon = computed(() => (copied.value ? MDI_ICONS.CHECK : MDI_ICONS.CONTENT_COPY))
+const skyStyle = computed(() => ({ '--home-cta-bg': CTA_SURFACE_BG[props.surface] }))
+
+const handleCopy = () => {
+    copy(CTA_INSTALL_COMMAND)
+}
 
 /*********************************************************
  * Expose
@@ -160,7 +195,7 @@ defineExpose({})
     display: flex;
     flex-direction: column;
     overflow: clip;
-    min-block-size: 50rem;
+    min-block-size: 53rem;
     background: linear-gradient(180deg, var(--home-cta-sky));
     color: var(--origam-color__text---primary);
 
@@ -239,22 +274,59 @@ defineExpose({})
         color: var(--origam-color__text---primary);
     }
 
-    &__actions {
+    &__command {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        min-block-size: 60px;
+        padding: 6px 6px 6px 22px;
+        border: 1.5px solid color-mix(in srgb, var(--home-cta-line) 45%, transparent);
+        border-radius: 14px;
+        background: color-mix(in srgb, var(--origam-color__surface---raised) 88%, transparent);
+        box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--home-cta-deep-end) 60%, transparent);
+        font-family: var(--origam-font__family---mono, monospace);
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--origam-color__text---primary);
+    }
+
+    &__prompt {
+        margin-inline-end: 10px;
+        color: var(--home-cta-line);
+        user-select: none;
+    }
+
+    &__code {
+        margin-inline-end: 18px;
+        font: inherit;
+    }
+
+    &__alternatives {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 12px;
+        gap: 0 0.6em;
+        margin: -6px 0 0;
+        font-size: 13.5px;
+        color: var(--origam-color__text---primary);
+        opacity: 0.85;
 
-        .home-cta__btn {
-            --origam-btn---min-height: 48px;
-            --origam-btn---font-size: 15px;
-            --origam-btn---border-radius: 10px;
+        code {
+            font-family: var(--origam-font__family---mono, monospace);
+            font-size: 13px;
         }
+    }
 
-        .home-cta__btn--line {
-            --origam-btn---border-color: var(--home-cta-line);
-            --origam-btn---border-width: 1.5px;
-        }
+    .home-cta__btn {
+        --origam-btn---min-height: 48px;
+        --origam-btn---font-size: 15px;
+        --origam-btn---border-radius: 10px;
+    }
+
+    .home-cta__btn--line {
+        --origam-btn---border-color: var(--home-cta-line);
+        --origam-btn---border-width: 1.5px;
     }
 }
 
@@ -264,6 +336,15 @@ defineExpose({})
 
         &__copy {
             padding-block-start: 56px;
+        }
+
+        &__command {
+            padding-inline-start: 16px;
+            font-size: 15px;
+        }
+
+        &__code {
+            margin-inline-end: 8px;
         }
 
         &__plane {

@@ -19,6 +19,8 @@
   import { useT } from '~/composables/useT'
   import { useGithubStars } from '~/composables/useGithubStars'
   import { useGlobalSearch } from '~/composables/useGlobalSearch'
+  import { CTA_DEFAULT_SURFACE } from '~/consts/cta.const'
+  import type { TCtaSurface } from '~/types/cta.type'
   import { ensoArtVars, ensoPaperVars } from '~/utils/enso.util'
 
   const { t } = useT()
@@ -102,6 +104,9 @@
 
 
   const route = useRoute()
+
+  // Surface de la dernière section, déclarée par la page (`definePageMeta({ ctaSurface })`) : le ciel du CTA en part.
+  const ctaSurface = computed(() => (route.meta.ctaSurface as TCtaSurface | undefined) ?? CTA_DEFAULT_SURFACE)
 
   // `route.path` ALWAYS carries the locale prefix (`/fr/roadmap`); a nav entry
   // holds a raw path (`/roadmap`). Comparing the two raw made the highlight
@@ -415,6 +420,8 @@
     >
       <slot/>
     </origam-main>
+
+    <home-cta :surface="ctaSurface"/>
 
     <site-footer/>
   </origam-app>

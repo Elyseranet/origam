@@ -196,6 +196,8 @@
      * of which have to go through `t()` rather than being inlined.
      ********************************************************/
     const { t } = useT()
+
+    definePageMeta({ ctaSurface: 'overlay' })
     const { localeHref } = useLocaleHref()
 
     const breadcrumbItems = computed(() => [

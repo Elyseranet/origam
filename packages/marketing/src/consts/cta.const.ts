@@ -1,17 +1,24 @@
 import { ENSO_CTA_FOREGROUND, ENSO_CTA_MOUNTAINS, ENSO_CTA_RIDGE } from '~/consts/enso.const'
-import type { ICtaAction, ICtaPlane, TCtaSurface } from '~/interfaces/cta.interface'
+import { INSTALLATION_PACKAGE_MANAGERS } from '~/consts/installation.const'
+import type { ICtaPlane } from '~/interfaces/cta.interface'
+import type { TCtaSurface } from '~/types/cta.type'
 
 /**
  * Constants for the HomeCta section.
- * CTA_START_HREF is also used by why-origam.vue (installation entry point).
+ * CTA_START_HREF is the installation entry point (the hero's primary button).
  */
 export const CTA_START_HREF = '/installation'
 
-/** Primary CTA of the closing band: the component catalogue. */
-export const CTA_COMPONENTS_HREF = '/components'
+/** Commande copiable du CTA global (#1619). */
+export const CTA_INSTALL_COMMAND = 'npm i origam'
 
-/** Secondary CTA of the closing band: the documentation (VitePress, a static site served under `/docs/`). */
-export const CTA_DOCS_HREF = '/docs/'
+/** Les mêmes, pour les autres gestionnaires : en ligne fine sous la commande (données de l'installation). */
+export const CTA_INSTALL_ALTERNATIVES: readonly string[] = INSTALLATION_PACKAGE_MANAGERS
+    .filter(manager => manager.value !== 'npm')
+    .map(manager => manager.code)
+
+/** Surface de la dernière section quand la page ne déclare rien (`definePageMeta({ ctaSurface })`) : le fond du site. */
+export const CTA_DEFAULT_SURFACE: TCtaSurface = 'default'
 
 /** Sun accent (kit A1) has no DS intent: primitive ramp from #1514. */
 export const CTA_SUN_COLOR = 'var(--origam-color__sun---500)'
@@ -37,7 +44,7 @@ export const CTA_BTN = {
 /**
  * Plans du paysage du CTA « Crépuscule » (#1596), du plus lointain au plus proche.
  * Course du défilement (chemin JS de l'hôte) : de −vitesse × H à +vitesse × H (H = hauteur de la
- * section, 800 px), soit ±13 / ±8 / ±4 px, les valeurs de la maquette
+ * section, 848 px depuis #1619), soit ±14 / ±9 / ±4 px (±13 / ±8 / ±4 sur les 800 px de la maquette)
  * (`--cy × k` avec k = 0,22 / 0,14 / 0,06 et `--cy` de −60 à 60).
  */
 export const CTA_PLANES: readonly ICtaPlane[] = [
@@ -46,14 +53,8 @@ export const CTA_PLANES: readonly ICtaPlane[] = [
     { key: 'foreground', art: ENSO_CTA_FOREGROUND, displayWidth: 1600, speed: -0.0045 }
 ]
 
-/** Boutons de la bande de la home : composants (soleil), puis documentation (contour). */
-export const CTA_HOME_ACTIONS: readonly ICtaAction[] = [
-    { key: 'components', labelKey: 'home.cta.cta_docs', labelFallback: 'Explore the components', href: CTA_COMPONENTS_HREF, localized: true, dataCy: 'cta-btn-components' },
-    { key: 'docs', labelKey: 'home.cta.cta_read_docs', labelFallback: 'Read the documentation', href: CTA_DOCS_HREF, localized: false, dataCy: 'cta-btn-docs' }
-]
-
-/** Fond de départ du ciel, par surface de la section précédente (`var()` littéraux : gardés par `token-var-channels`). */
-export const CTA_SURFACE_BG: Record<TCtaSurface, string> = {
-    sunken: 'var(--origam-color__surface---sunken)',
+/** Fond de départ du ciel, par surface de la dernière section (`var()` littéraux : gardés par `token-var-channels`). `sunken` n'y est pas : la feuille du CTA suit le mode. */
+export const CTA_SURFACE_BG: Partial<Record<TCtaSurface, string>> = {
+    default: 'var(--origam-color__surface---default)',
     overlay: 'var(--origam-color__surface---overlay)'
 }

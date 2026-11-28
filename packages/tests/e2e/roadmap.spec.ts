@@ -81,7 +81,7 @@ test.describe('roadmap — DS-first', () => {
 
     test('les titres de section sont des OrigamTitle (h2)', async ({ page }) => {
         const sectionTitles = page.locator(
-            '#roadmap-status-title, #roadmap-delivered-title, #roadmap-phases-title, #roadmap-catalogue-title, #roadmap-cta-title'
+            '#roadmap-status-title, #roadmap-delivered-title, #roadmap-phases-title, #roadmap-catalogue-title'
         )
         const count = await sectionTitles.count()
         expect(count).toBeGreaterThanOrEqual(4)
@@ -467,16 +467,6 @@ test.describe('roadmap — DS-first', () => {
 
         await expect(page.locator('[data-cy="roadmap-catalogue-component-audio"]')).toHaveCount(1)
         await expect(page.getByText('OrigamSound')).toHaveCount(0)
-    })
-
-    test('les boutons CTA sont des OrigamBtn (.origam-btn)', async ({ page }) => {
-        await page.locator('[data-cy="roadmap-cta"]').scrollIntoViewIfNeeded()
-        const btns = page.locator('[data-cy="roadmap-cta-github"], [data-cy="roadmap-cta-changelog"]')
-        const count = await btns.count()
-        expect(count).toBe(2)
-        for (let i = 0; i < count; i++) {
-            await expect(btns.nth(i)).toHaveClass(/origam-btn/)
-        }
     })
 
     test('l\'eyebrow du hero est celui de l\'en-tete commun (#1587), sans pastille', async ({ page }) => {

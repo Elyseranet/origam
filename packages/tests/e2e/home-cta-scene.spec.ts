@@ -19,11 +19,11 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
 const PLANES = ['mountains', 'ridge', 'foreground'] as const
-/** Course maximale du parallaxe de chaque plan (px) : vitesse × hauteur de la section (800 px). */
+/** Course maximale du parallaxe de chaque plan (px) : vitesse × hauteur de la section (848 px depuis #1619 : la commande copiable allonge le texte). */
 /** Alpha en dessous duquel un pixel est invisible (moins d'un niveau sur 255). */
 const ALPHA_INVISIBLE = 1 / 255
-const MAX_SHIFT_PX = { mountains: 13.2, ridge: 8.4, foreground: 3.6 }
-const TEXTS = ['cta-title', 'cta-description', 'cta-btn-components', 'cta-btn-docs']
+const MAX_SHIFT_PX = { mountains: 14, ridge: 8.9, foreground: 3.8 }
+const TEXTS = ['cta-title', 'cta-description', 'cta-command', 'cta-alternatives', 'cta-github']
 
 async function openCta (page: Page, mode: 'light' | 'dark'): Promise<void> {
     const baseURL = test.info().project.use.baseURL!

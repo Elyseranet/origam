@@ -49,9 +49,9 @@ test.describe('why-origam — redesign', () => {
     })
 
     test('les titres de section sont des OrigamTitle (h2)', async ({ page }) => {
-        const sectionTitles = page.locator('#why-demo-title, #why-strengths-title, #why-weaknesses-title, #why-usecases-title, #why-cta-title')
+        const sectionTitles = page.locator('#why-demo-title, #why-strengths-title, #why-weaknesses-title, #why-usecases-title')
         const count = await sectionTitles.count()
-        expect(count).toBeGreaterThanOrEqual(5)
+        expect(count).toBeGreaterThanOrEqual(4)
         for (let i = 0; i < count; i++) {
             await expect(sectionTitles.nth(i)).toHaveClass(/origam-title/)
         }
@@ -108,16 +108,6 @@ test.describe('why-origam — redesign', () => {
     test('les colonnes use-cases sont au nombre de 2 (fits / no-fits)', async ({ page }) => {
         const cols = page.locator('.why-usecases__col')
         await expect(cols).toHaveCount(2)
-    })
-
-    test('les boutons CTA finaux sont 3 OrigamBtn (install, components, theming)', async ({ page }) => {
-        const btns = page.locator('[data-cy="why-cta-install"], [data-cy="why-cta-components"], [data-cy="why-cta-theming"]')
-        const count = await btns.count()
-        expect(count).toBe(3)
-        for (let i = 0; i < count; i++) {
-            await expect(btns.nth(i)).toHaveClass(/origam-btn/)
-        }
-        await expect(page.locator('[data-cy="why-cta-theming"]')).toHaveAttribute('href', '/theming')
     })
 
     test.describe('démo de theming (WhyOrigamThemeDemo)', () => {

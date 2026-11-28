@@ -272,6 +272,8 @@
   import ThemeBuilderControls from '~/components/ThemeBuilderControls.vue'
 
   const { t } = useT()
+
+  definePageMeta({ ctaSurface: 'overlay' })
   const route = useRoute()
   const { localeHref } = useLocaleHref()
 

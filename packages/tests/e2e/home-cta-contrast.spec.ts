@@ -14,8 +14,8 @@ import type { Page } from '@playwright/test'
 // #1515 — le site rend toujours `origam` (le cookie de marque est ignoré).
 const THEMES = ['origam']
 const MODES = ['light', 'dark']
-// #1596 — le CTA « Crépuscule » : titre et description sur le ciel peint, deux boutons.
-const CTAS = ['hero-cta-start', 'cta-btn-components', 'cta-btn-docs', 'cta-title', 'cta-description']
+// #1596 — le CTA « Crépuscule » (#1619) : titre et description sur le ciel peint, bouton Copier et bouton du dépôt.
+const CTAS = ['hero-cta-start', 'cta-copy', 'cta-github', 'cta-title', 'cta-description', 'cta-alternatives']
 const AA = 4.5
 
 /**

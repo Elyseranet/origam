@@ -192,16 +192,6 @@
         </div>
       </origam-container>
     </enso-section>
-
-    <home-cta
-      surface="overlay"
-      title-id="changelog-cta-title"
-      :title="t('changelog.cta.title', 'Stay in the loop.')"
-      :description="t('changelog.cta.description', 'Watch the repository on GitHub to be notified of every new release.')"
-      :actions-label="t('changelog.cta.actions_label', 'Follow origam')"
-      :actions="CHANGELOG_CTA_ACTIONS"
-      data-cy="changelog-cta"
-    />
   </article>
 </template>
 
@@ -212,13 +202,15 @@ import {
     CHANGELOG_VERSIONS,
     CHANGELOG_TYPE_COLOR,
     CHANGELOG_HIGHLIGHT_COLOR,
-    CHANGELOG_HIGHLIGHT_ICON
+    CHANGELOG_HIGHLIGHT_ICON,
+    EDITORIAL_CHANGELOG_HREF
 } from '~/consts/changelog.const'
-import { CHANGELOG_CTA_ACTIONS, EDITORIAL_CHANGELOG_HREF } from '~/consts/editorial-cta.const'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 
 const { t } = useT()
 const { localeHref } = useLocaleHref()
+definePageMeta({ ctaSurface: 'overlay' })
+
 
 const breadcrumbItems = computed(() => [
     { title: t('nav.home', 'Home'), to: localeHref('/') },

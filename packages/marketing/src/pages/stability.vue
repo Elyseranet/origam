@@ -71,15 +71,6 @@
                 </origam-btn>
             </origam-container>
         </enso-section>
-
-        <home-cta
-            surface="overlay"
-            :title="t('stability.cta.title', 'Every change is written down.')"
-            :description="t('stability.cta.description', 'The CHANGELOG records every release and every break; the roadmap says what comes next.')"
-            :actions-label="t('stability.cta.actions_label', 'Follow the changes to origam')"
-            :actions="STABILITY_CTA_ACTIONS"
-            data-cy="stability-cta"
-        />
     </article>
 </template>
 
@@ -87,12 +78,13 @@
     import { computed } from 'vue'
     import { useLocaleHref } from '~/composables/useLocaleHref'
     import { useT } from '~/composables/useT'
-    import { STABILITY_CTA_ACTIONS } from '~/consts/editorial-cta.const'
     import { STABILITY_SECTIONS } from '~/consts/stability.const'
     import { editorialSectionViews } from '~/utils/editorial.util'
 
     const { t } = useT()
     const { localeHref } = useLocaleHref()
+    definePageMeta({ ctaSurface: 'overlay' })
+
 
     const breadcrumbItems = computed(() => [
         { title: t('nav.home', 'Home'), to: localeHref('/') },

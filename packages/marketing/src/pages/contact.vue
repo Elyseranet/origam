@@ -204,6 +204,8 @@
      * source the footer links already read.
      ********************************************************/
     const { t } = useT()
+
+    definePageMeta({ ctaSurface: 'overlay' })
     const { localeHref } = useLocaleHref()
 
     const breadcrumbItems = computed(() => [
