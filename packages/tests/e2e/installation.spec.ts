@@ -48,7 +48,7 @@ test.describe('installation — DS-first', () => {
             '#installation-install-title, #installation-register-title, #installation-use-title, #installation-theming-title, #installation-nuxt-title, #installation-peer-deps-title'
         )
         const count = await sectionTitles.count()
-        expect(count).toBe(7)
+        expect(count).toBe(6)
         for (let i = 0; i < count; i++) {
             await expect(sectionTitles.nth(i)).toHaveClass(/origam-title/)
         }

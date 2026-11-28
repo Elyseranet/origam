@@ -1,5 +1,4 @@
 import { ENSO_CTA_FOREGROUND, ENSO_CTA_MOUNTAINS, ENSO_CTA_RIDGE } from '~/consts/enso.const'
-import { INSTALLATION_PACKAGE_MANAGERS } from '~/consts/installation.const'
 import type { ICtaPlane } from '~/interfaces/cta.interface'
 import type { TCtaSurface } from '~/types/cta.type'
 
@@ -15,10 +14,8 @@ export const CTA_INSTALL_COMMAND = 'npm i origam'
 /** Invite de commande affichée avant la commande (décorative : jamais copiée). */
 export const CTA_INSTALL_PROMPT = '$'
 
-/** Les mêmes, pour les autres gestionnaires : en ligne fine sous la commande (données de l'installation). */
-export const CTA_INSTALL_ALTERNATIVES: readonly string[] = INSTALLATION_PACKAGE_MANAGERS
-    .filter(manager => manager.value !== 'npm')
-    .map(manager => manager.code)
+/** Les mêmes, pour les autres gestionnaires : en ligne fine sous la commande. */
+export const CTA_INSTALL_ALTERNATIVES: readonly string[] = ['pnpm add origam', 'yarn add origam']
 
 /** Surface de la dernière section quand la page ne déclare rien (`definePageMeta({ ctaSurface })`) : le fond du site. */
 export const CTA_DEFAULT_SURFACE: TCtaSurface = 'default'
