@@ -40,7 +40,7 @@ const ORIGAM_SRC_TSCONFIG = {
 
 export default defineNuxtConfig({
     compatibilityDate: '2026-05-27',
-    devtools: { enabled: true },
+    devtools: { enabled: !process.env.CI },
     ssr: true,
 
     // Project convention (cf. CLAUDE.md) — srcDir is `src/`, not Nuxt 4's

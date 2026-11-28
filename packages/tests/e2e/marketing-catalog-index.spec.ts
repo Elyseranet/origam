@@ -38,8 +38,13 @@ async function openIndex (page: Page, route: string, mode: 'light' | 'dark'): Pr
     ])
     await page.goto(`/${ route }`, { waitUntil: 'load' })
     await page.locator(`[data-cy^="${ route === 'directives' ? 'directive' : route }-card-"]`).first().waitFor({ state: 'visible', timeout: 30_000 })
-    // Hydratation terminee avant de saisir : un `fill` sur le HTML serveur est perdu.
-    await page.waitForLoadState('networkidle')
+    // Hydratation terminee avant de saisir : un `fill` ou un clic sur le HTML serveur est perdu.
+    // `networkidle` n'en est pas la preuve (500 ms sans requete, pendant que le fil principal hydrate
+    // encore sur un runner lent, #1636) : on attend l'etat de Nuxt lui-meme.
+    await page.waitForFunction(() => {
+        const w = window as unknown as { useNuxtApp?: () => { isHydrating: boolean } }
+        return w.useNuxtApp !== undefined && !w.useNuxtApp().isHydrating
+    })
 }
 
 for (const { route, grouped } of PAGES) {
