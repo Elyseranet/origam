@@ -143,9 +143,8 @@ test.describe('HomeCta — scène de paysage', () => {
     })
 
     test.describe('prefers-reduced-motion: reduce', () => {
-        test.use({ reducedMotion: 'reduce' })
-
         test('les plans ne bougent pas', async ({ page }) => {
+            await page.emulateMedia({ reducedMotion: 'reduce' })
             await openCta(page, 'light')
 
             const shifts = () => Promise.all(PLANES.map(p => layerShift(page, p)))
