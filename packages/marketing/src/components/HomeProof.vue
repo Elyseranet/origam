@@ -200,7 +200,7 @@ defineExpose({})
             display: grid;
             grid-template-columns: 9.5rem minmax(0, 1fr);
             gap: 24px;
-            align-items: baseline;
+            align-items: center;
             padding-block: 18px;
         }
     }
@@ -210,6 +210,8 @@ defineExpose({})
         font-weight: var(--origam-font__weight---bold, 700);
         letter-spacing: -0.04em;
         line-height: 1;
+        // boîte réduite à la hauteur de capitale : le centrage vertical porte sur l'encre du chiffre
+        text-box: trim-both cap alphabetic;
         font-variant-numeric: tabular-nums;
         color: var(--origam-color__text---primary);
     }
