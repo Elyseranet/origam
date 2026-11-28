@@ -601,13 +601,13 @@ jobs:
   test-e2e-marketing:
     name: E2E tests — marketing nav/footer (Playwright / Chromium)
     runs-on: ubuntu-latest
-    # Sharded in 2 like `test-e2e` above (Playwright `--shard=i/N`) - #1260:
-    # the single job took 18-22 min for a 25 min timeout and was cancelled
-    # under runner load. Timeout kept per shard.
+    # Sharded in 4 like `test-e2e` above (Playwright `--shard=i/N`). #1260
+    # went 1 -> 2 when the single job hit its 25 min timeout; #1628 went
+    # 2 -> 4 when shard 2 (383 tests, 1 worker) was cancelled at 25 min again.
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     timeout-minutes: 25
     # MARKETING_GREEN_ONLY: run only the specs verified green + stable on
     #   this config (MARKETING_GREEN_SPECS in playwright.marketing.config.ts)
@@ -708,7 +708,7 @@ jobs:
         run: pnpm -F origam build
 
       - name: Run Playwright (marketing nav/footer, chromium)
-        run: pnpm -F @origam/tests exec playwright test --config=playwright.marketing.config.ts --project=chromium --shard=${{ matrix.shard }}/2
+        run: pnpm -F @origam/tests exec playwright test --config=playwright.marketing.config.ts --project=chromium --shard=${{ matrix.shard }}/4
 
       - name: Upload Playwright report
         if: always()
