@@ -35,7 +35,7 @@ test.describe('HomeCta — CTA « Crépuscule »', () => {
     })
 
     test('la commande npm i origam est affichee, avec pnpm et yarn en ligne fine', async ({ page }) => {
-        await expect(page.locator('[data-cy="cta-command-text"]')).toHaveText('npm i origam')
+        await expect(page.locator('[data-cy="cta-command"] .origam-code__code')).toHaveText('npm i origam')
         const alternatives = page.locator('[data-cy="cta-alternatives"]')
         await expect(alternatives).toContainText('pnpm add origam')
         await expect(alternatives).toContainText('yarn add origam')

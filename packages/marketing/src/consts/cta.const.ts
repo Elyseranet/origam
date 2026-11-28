@@ -12,6 +12,9 @@ export const CTA_START_HREF = '/installation'
 /** Commande copiable du CTA global (#1619). */
 export const CTA_INSTALL_COMMAND = 'npm i origam'
 
+/** Invite de commande affichée avant la commande (décorative : jamais copiée). */
+export const CTA_INSTALL_PROMPT = '$'
+
 /** Les mêmes, pour les autres gestionnaires : en ligne fine sous la commande (données de l'installation). */
 export const CTA_INSTALL_ALTERNATIVES: readonly string[] = INSTALLATION_PACKAGE_MANAGERS
     .filter(manager => manager.value !== 'npm')

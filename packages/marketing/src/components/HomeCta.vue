@@ -43,20 +43,16 @@
         {{ t('cta.description', 'One command, then the plugin and a first component. On Nuxt, one module to add.') }}
       </p>
 
-      <div
+      <origam-code
         class="home-cta__command"
-        role="group"
-        :aria-label="t('cta.command_label', 'Install command')"
+        compact
+        :copyable="false"
+        lang="bash"
+        :prompt="CTA_INSTALL_PROMPT"
+        :code="CTA_INSTALL_COMMAND"
+        :scroller-aria-label="t('cta.command_label', 'Install command')"
         data-cy="cta-command"
       >
-        <span
-          class="home-cta__prompt"
-          aria-hidden="true"
-        >$</span>
-        <code
-          class="home-cta__code"
-          data-cy="cta-command-text"
-        >{{ CTA_INSTALL_COMMAND }}</code>
         <origam-btn
           v-bind="CTA_BTN"
           class="home-cta__btn home-cta__copy-btn"
@@ -69,7 +65,7 @@
         >
           {{ copyLabel }}
         </origam-btn>
-      </div>
+      </origam-code>
 
       <p
         class="home-cta__alternatives"
@@ -110,7 +106,7 @@ import { computed } from 'vue'
 import { MDI_ICONS } from 'origam/enums'
 import { useCopy } from '~/composables/useCopy'
 import { useT } from '~/composables/useT'
-import { CTA_BTN, CTA_INK_COLOR, CTA_INSTALL_ALTERNATIVES, CTA_INSTALL_COMMAND, CTA_LINE_COLOR, CTA_SUN_COLOR, CTA_SURFACE_BG } from '~/consts/cta.const'
+import { CTA_BTN, CTA_INK_COLOR, CTA_INSTALL_ALTERNATIVES, CTA_INSTALL_COMMAND, CTA_INSTALL_PROMPT, CTA_LINE_COLOR, CTA_SUN_COLOR, CTA_SURFACE_BG } from '~/consts/cta.const'
 import { MARKETING_DEFAULTS } from '~/consts/marketing.const'
 import type { ICtaProps } from '~/interfaces/cta.interface'
 import { ctaPlaneViews } from '~/utils/enso.util'
@@ -274,32 +270,25 @@ defineExpose({})
         color: var(--origam-color__text---primary);
     }
 
-    &__command {
-        display: flex;
-        align-items: center;
-        gap: 4px;
+    .home-cta__command {
+        --origam-code---background-color: color-mix(in srgb, var(--origam-color__surface---raised) 88%, transparent);
+        --origam-code---border-color: color-mix(in srgb, var(--home-cta-line) 45%, transparent);
+        --origam-code---border-width: 1.5px;
+        --origam-code---border-radius: 14px;
+        --origam-code---color: var(--origam-color__text---primary);
+        --origam-code---font-size: 18px;
+        --origam-code__prompt---color: var(--home-cta-line);
+        --origam-code__compact---padding-block: 6px;
+        --origam-code__compact---padding-inline: 22px 6px;
+        --origam-code__compact---gap: 10px;
+
         min-block-size: 60px;
-        padding: 6px 6px 6px 22px;
-        border: 1.5px solid color-mix(in srgb, var(--home-cta-line) 45%, transparent);
-        border-radius: 14px;
-        background: color-mix(in srgb, var(--origam-color__surface---raised) 88%, transparent);
         box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--home-cta-deep-end) 60%, transparent);
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: 18px;
         font-weight: 600;
-        line-height: 1;
-        color: var(--origam-color__text---primary);
     }
 
-    &__prompt {
-        margin-inline-end: 10px;
-        color: var(--home-cta-line);
-        user-select: none;
-    }
-
-    &__code {
-        margin-inline-end: 18px;
-        font: inherit;
+    .home-cta__copy-btn {
+        margin-inline-start: 8px;
     }
 
     &__alternatives {
@@ -338,13 +327,9 @@ defineExpose({})
             padding-block-start: 56px;
         }
 
-        &__command {
-            padding-inline-start: 16px;
-            font-size: 15px;
-        }
-
-        &__code {
-            margin-inline-end: 8px;
+        .home-cta__command {
+            --origam-code---font-size: 15px;
+            --origam-code__compact---padding-inline: 16px 6px;
         }
 
         &__plane {

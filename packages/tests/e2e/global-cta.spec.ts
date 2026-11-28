@@ -61,7 +61,7 @@ for (const entry of SAMPLE) {
             await open(page, entry.path)
 
             await expect(page.locator('h2#cta-title')).toHaveText(/Install origam\.|Installez origam\./)
-            await expect(page.locator('[data-cy="cta-command-text"]')).toHaveText('npm i origam')
+            await expect(page.locator('[data-cy="cta-command"] .origam-code__code')).toHaveText('npm i origam')
             await expect(page.locator('[data-cy="cta-github"]')).toHaveAttribute('href', REPO_URL)
 
             const copy = page.locator('[data-cy="cta-copy"]')
