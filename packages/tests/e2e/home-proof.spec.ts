@@ -86,7 +86,8 @@ test.describe('HomeProof — section « preuves »', () => {
                 return Math.abs((t.top + t.bottom) / 2 - inkCenter)
             }))
             expect(gaps).toHaveLength(EXPECTED.length - 1)
-            for (const g of gaps) expect(g).toBeLessThanOrEqual(1)
+            // 1,5 px : métriques de police et antialiasing varient selon l'OS (1,14 px mesuré en CI Linux) ; l'ancien rendu baseline est à 29,6 px minimum
+            for (const g of gaps) expect(g).toBeLessThanOrEqual(1.5)
         })
     }
 
