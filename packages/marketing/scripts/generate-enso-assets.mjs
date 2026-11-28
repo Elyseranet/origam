@@ -57,6 +57,68 @@ for (const job of JOBS.filter(j => !ONLY || j.name === ONLY)) {
     }
 }
 
+/* Coucher de soleil (#1623) : trois dérivés du kit, générés seulement si `ONLY` les nomme (ou absent). */
+const want = name => !ONLY || ONLY === name
+const PAPER_SKY = [253, 245, 238]
+const SKY = join(KIT, `${HERO}/light/01-sky/sky-sun-clouds-light.png`)
+
+/** Alpha = écart au papier sur le canal `channel`, couleur dé-prémultipliée. */
+function unpaper (data, channel, span, floor) {
+    const rgba = Buffer.alloc((data.length / 3) * 4)
+    for (let i = 0, j = 0; i < data.length; i += 3, j += 4) {
+        let a = Math.min(1, Math.max(0, (PAPER_SKY[channel] - data[i + channel]) / span))
+        a = Math.max(0, (a - floor) / (1 - floor))
+        for (let k = 0; k < 3; k++) rgba[j + k] = a > 0.01 ? Math.min(255, Math.max(0, (data[i + k] - PAPER_SKY[k] * (1 - a)) / a)) : 0
+        rgba[j + 3] = Math.round(a * 255)
+    }
+    return rgba
+}
+
+if (want('sun-set')) {
+    /* Disque seul : le même détourage que `sun-disc`, puis découpe au cercle (plus aucun reste de papier). */
+    const { data, info } = await sharp(SKY).extract({ left: 2950, top: 90, width: 720, height: 660 }).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+    const out = unpaper(data, 2, 200, 0.04)
+    const { width: W, height: H } = info
+    let x0 = W, x1 = 0, y0 = H
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = (y * W + x) * 4
+        if (out[i + 3] > 180 && out[i] > 200 && out[i + 2] < 120) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y) }
+    }
+    const cx = (x0 + x1) / 2, r = (x1 - x0) / 2, cy = y0 + r
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const d = Math.hypot(x - cx, y - cy), i = (y * W + x) * 4
+        out[i + 3] = Math.round(out[i + 3] * (d <= r ? 1 : d >= r + 6 ? 0 : 1 - (d - r) / 6))
+    }
+    const side = Math.ceil(2 * r + 14), left = Math.max(0, Math.round(cx - side / 2)), top = Math.max(0, Math.round(cy - side / 2))
+    const disc = await sharp(out, { raw: { width: W, height: H, channels: 4 } }).extract({ left, top, width: Math.min(side, W - left), height: Math.min(side, H - top) }).resize(540).png().toBuffer()
+    for (const width of [270, 540]) await write(sharp(disc), 'shared', 'sun-set', width, 70)
+}
+
+if (want('sil-mountains')) {
+    /* Silhouette opaque du plan `cta-mountains` : pleine sous la crête, colonne par colonne (voisines à ±3 px), crête relevée de 3 px. */
+    const { data, info } = await sharp(join(KIT, `${HERO}/light/02-mountains/mountain-range-misty-light.png`)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+    const { width: W, height: H } = info
+    const crest = new Int32Array(W).fill(H)
+    for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if (data[(y * W + x) * 4 + 3] > 8) { crest[x] = y; break }
+    const out = Buffer.alloc(W * H * 4)
+    for (let x = 0; x < W; x++) {
+        let t = crest[x]
+        for (let k = -3; k <= 3; k++) if (x + k >= 0 && x + k < W) t = Math.min(t, crest[x + k])
+        for (let y = Math.max(0, t - 3); y < H; y++) out[(y * W + x) * 4 + 3] = 255
+    }
+    await write(sharp(out, { raw: { width: W, height: H, channels: 4 } }), 'shared', 'sil-mountains', 1600, 85)
+}
+
+if (want('cloud-1')) {
+    /* Nuage de l'en-tête éditorial : le premier nuage du ciel du kit (clair), détouré sur le canal vert. */
+    const { data, info } = await sharp(SKY).extract({ left: 0, top: 50, width: 1180, height: 420 }).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+    const sheet = await sharp(unpaper(data, 1, 90, 0.2), { raw: { width: info.width, height: info.height, channels: 4 } }).resize(900).png().toBuffer()
+    const meta = await sharp(sheet).metadata()
+    const half = await sharp(sheet).extract({ left: 0, top: 0, width: 460, height: meta.height }).png().toBuffer()
+    const cloud = await sharp(half).trim({ threshold: 5 }).png().toBuffer()
+    for (const width of [250, 500]) await write(sharp(cloud), 'shared', 'cloud-1', width, 60)
+}
+
 if (ONLY) process.exit(0)
 
 /* § 0.1 — disque solaire : alpha = écart au papier sur le canal bleu, couleur dé-prémultipliée. */

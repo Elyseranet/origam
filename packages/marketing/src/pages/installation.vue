@@ -252,7 +252,7 @@ import { installationPeerDepViews, installationStepViews } from '~/utils/install
  ********************************************************/
 const { t } = useT()
 
-definePageMeta({ ctaSurface: 'overlay' })
+definePageMeta({ ctaSurface: 'overlay', ctaPetals: true })
 const { localeHref } = useLocaleHref()
 
 const breadcrumbItems = computed(() => [

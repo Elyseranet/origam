@@ -140,7 +140,7 @@
 
     const donateUrl = computed(() => publicConfig.donateUrl)
     const hasDonateUrl = computed(() => donateUrl.value.length > 0)
-    definePageMeta({ ctaSurface: 'overlay' })
+    definePageMeta({ ctaSurface: 'overlay', ctaPetals: true })
 
 
     const qrAriaLabel = computed(() => t('a11y.donate_qr', 'QR code linking to the donation page'))

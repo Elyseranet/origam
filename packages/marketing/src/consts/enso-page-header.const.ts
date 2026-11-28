@@ -1,5 +1,5 @@
 import { ENSO_PAGE_HEADER_FAMILY, ENSO_PAGE_HEADER_PLANE } from '~/enums/enso-page-header.enum'
-import { ENSO_CTA_FOREGROUND, ENSO_CTA_RIDGE, ENSO_HERO_LANDSCAPE, ENSO_PAGE_FOREGROUND, ENSO_PAGE_TEMPLE } from '~/consts/enso.const'
+import { ENSO_CLOUD, ENSO_CTA_FOREGROUND, ENSO_CTA_RIDGE, ENSO_HERO_LANDSCAPE, ENSO_PAGE_FOREGROUND, ENSO_PAGE_TEMPLE } from '~/consts/enso.const'
 import type { IEnsoPageHeaderPlane } from '~/interfaces/enso.interface'
 
 /**
@@ -35,3 +35,11 @@ export const ENSO_PAGE_HEADER_PLANES: Record<ENSO_PAGE_HEADER_FAMILY, readonly I
         { key: FRONT, art: ENSO_HERO_LANDSCAPE, displayWidth: 700, speed: ENSO_PAGE_HEADER_SPEED_FRONT }
     ]
 }
+
+/**
+ * Dosage D1 « Brume légère » (#1623) : seules les pages éditoriales portent un nuage dans l'en-tête, côté paysage.
+ * Les autres familles n'ont que le coucher de soleil du CTA. Le nuage dérive plus lentement que le paysage (`speed`).
+ */
+export const ENSO_PAGE_HEADER_CLOUD_FAMILIES: readonly ENSO_PAGE_HEADER_FAMILY[] = [ENSO_PAGE_HEADER_FAMILY.EDITORIAL]
+
+export const ENSO_PAGE_HEADER_CLOUD = { art: ENSO_CLOUD, displayWidth: 250, speed: 0.18 } as const

@@ -574,7 +574,7 @@
     import { groupComponentsByCategory } from '~/utils/components-catalog.util'
     import type { IComponentEntry } from '~/interfaces/components-catalog.interface'
     import type { IRoadmapCatalogueGroup } from '~/interfaces/roadmap.interface'
-    definePageMeta({ ctaSurface: 'overlay' })
+    definePageMeta({ ctaSurface: 'overlay', ctaPetals: true })
 
 
     /*********************************************************
