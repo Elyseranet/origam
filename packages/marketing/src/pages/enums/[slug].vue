@@ -115,11 +115,6 @@
         </template>
       </enso-page-header>
 
-      <catalog-related-families
-        kind="enum"
-        :slug="slug"
-      />
-
       <catalog-fiche
         :sections="tocSections"
         family="enum"
@@ -291,6 +286,18 @@
             </div>
           </div>
         </catalog-band>
+        <catalog-band
+          v-if="hasRelatedFamilies"
+          id="section-ecosystem"
+          :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          data-cy="catalog-ecosystem"
+        >
+          <catalog-related-families
+            kind="enum"
+            :slug="slug"
+          />
+        </catalog-band>
       </catalog-fiche>
 
       <origam-container class="home-container">
@@ -304,10 +311,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useReferenceDoc } from '~/composables/useApiReference'
+import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IEnumDoc } from '~/interfaces/enums-catalog.interface'
 
@@ -317,6 +325,8 @@ const route = useRoute()
 const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IEnumDoc>('enum', slug)
+const relatedProps = reactive({ kind: 'enum' as const, slug })
+const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
 const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))
 
 const hasValues   = computed(() => (displayDoc.value?.values?.length ?? 0) > 0)
@@ -334,6 +344,7 @@ const tocSections = computed(() => {
     if (hasValues.value)   sections.push({ id: 'section-values',   label: t('enums.detail.values.title', 'Members') })
     if (hasUsedBy.value)   sections.push({ id: 'section-used-by',  label: t('enums.detail.used_by.title', 'Used by') })
     if (hasExamples.value) sections.push({ id: 'section-examples', label: t('enums.detail.examples.title', 'Examples') })
+    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
 })
 

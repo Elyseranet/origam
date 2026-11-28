@@ -74,6 +74,7 @@ import type { ICatalogTocProps } from '~/interfaces/catalog-fiche.interface'
  * Sommaire collant d'une fiche (#1621, option C1 « rail d'encre »). Une seule liste de
  * sections, deux mises en page : un rail vertical dans la gouttière à gauche (≥ 1025 px),
  * une bande collante de puces défilantes en dessous. Le CSS choisit laquelle se voit.
+ * `nav` / `ol` / `a` natifs : `origam-list` rend un listbox, qui n'a pas la sémantique d'un sommaire (exception « ol d'un sommaire » de la règle tout-Origam).
  ********************************************************/
 const props = defineProps<ICatalogTocProps>()
 

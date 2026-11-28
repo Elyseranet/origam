@@ -157,11 +157,6 @@
         </template>
       </enso-page-header>
 
-      <catalog-related-families
-        kind="component"
-        :slug="slug"
-      />
-
       <catalog-fiche
         :sections="tocSections"
         family="component"
@@ -946,6 +941,10 @@
             </origam-grid>
           </section>
 
+          <catalog-related-families
+            kind="component"
+            :slug="slug"
+          />
         </catalog-band>
 
         <origam-container
@@ -1000,7 +999,7 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref, shallowRef, watch, onMounted } from 'vue'
+  import { computed, reactive, ref, shallowRef, watch, onMounted } from 'vue'
   import { useRoute } from 'vue-router'
   import { Playground, PlaygroundSceneNode } from '@origam/playground/components'
   import { catalogNameOfTag } from '@origam/playground/catalog'
@@ -1011,6 +1010,7 @@
   import { useT } from '~/composables/useT'
   import { useCopy } from '~/composables/useCopy'
   import { useReferenceDoc } from '~/composables/useApiReference'
+  import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
   import { usePlaygroundHost } from '~/composables/usePlaygroundHost'
   import {
     COMPONENT_PLAYGROUND_OVERLAY_ATTACH,
@@ -1038,6 +1038,8 @@
   const slug = computed(() => route.params.slug as string)
 
   const { data: displayDoc } = await useReferenceDoc<IComponentDoc>('component', slug)
+  const relatedProps = reactive({ kind: 'component' as const, slug })
+  const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
 
   const catalogEntry = computed(() => displayDoc.value)
 
@@ -1088,7 +1090,7 @@
   /* ── Bandes de la fiche ───────────────────────────────────────────── */
   const hasApi = computed(() => hasProps.value || hasSlots.value || hasEmits.value || hasExposed.value || hasComposable.value)
   const hasStyle = computed(() => hasCssVars.value || hasTokens.value)
-  const hasEcosystem = computed(() => hasFamily.value || hasRelated.value)
+  const hasEcosystem = computed(() => hasFamily.value || hasRelated.value || hasRelatedFamilies.value)
 
   /* En-tête de chaque bande : l'eyebrow nomme la bande, il est aussi l'entrée du sommaire. */
   const bands = computed(() => ({

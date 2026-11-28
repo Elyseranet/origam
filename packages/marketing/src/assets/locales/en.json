@@ -1288,7 +1288,6 @@
     },
     "catalog_nav": {
         "family_menu_label": "Change family — current: {name}",
-        "related_title": "Same subject in the other families",
         "related_show_all": "Show all {count}",
         "related_show_fewer": "Show fewer",
         "prev_next_label": "Previous and next in this family",
@@ -1296,7 +1295,9 @@
         "next": "Next"
     },
     "catalog_fiche": {
-        "toc_heading": "On this page"
+        "toc_heading": "On this page",
+        "ecosystem_eyebrow": "Ecosystem",
+        "ecosystem_title": "The same subject in the other families"
     },
     "roadmap": {
         "meta": {

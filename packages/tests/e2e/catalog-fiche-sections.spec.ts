@@ -187,6 +187,18 @@ test.describe('bande de puces — 390 px', () => {
     })
 })
 
+test.describe('familles liées : dans la bande Écosystème', () => {
+    test('une fiche de type (sans bande Ecosystem propre) reçoit une bande Écosystème en dernier, qui porte l\'encart', async ({ page }) => {
+        await page.setViewportSize({ width: 1440, height: 900 })
+        await open(page, MEDIUM.route, MEDIUM.slug)
+
+        const last = page.locator('[data-cy="catalog-fiche"] > [data-enso-section]').last()
+        await expect(last).toHaveAttribute('id', 'section-ecosystem')
+        await expect(last.locator('[data-cy="catalog-related"]')).toHaveCount(1)
+        await expect(page.locator(`[data-cy="${ MEDIUM.family }-toc-link"]`).last()).toHaveText('Ecosystem')
+    })
+})
+
 test.describe('sous trois bandes : aucun sommaire', () => {
     test('une fiche de deux bandes n\'a ni rail ni bande de puces', async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 900 })

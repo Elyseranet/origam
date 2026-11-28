@@ -131,11 +131,6 @@
         </template>
       </enso-page-header>
 
-      <catalog-related-families
-        kind="composable"
-        :slug="slug"
-      />
-
       <catalog-fiche
         :sections="tocSections"
         family="composable"
@@ -376,6 +371,18 @@
             </origam-grid-item>
           </origam-grid>
         </catalog-band>
+        <catalog-band
+          v-if="hasRelatedFamilies"
+          id="section-ecosystem"
+          :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          data-cy="catalog-ecosystem"
+        >
+          <catalog-related-families
+            kind="composable"
+            :slug="slug"
+          />
+        </catalog-band>
       </catalog-fiche>
 
       <origam-container class="home-container">
@@ -389,11 +396,12 @@
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue'
+  import { computed, reactive } from 'vue'
   import { useRoute } from 'vue-router'
   import { useT } from '~/composables/useT'
   import { useCopy } from '~/composables/useCopy'
   import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
+  import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
   import { githubSourceUrl } from '~/utils/github-source.util'
   import type { IComposableDoc, IComposableEntry } from '~/interfaces/composables-catalog.interface'
 
@@ -404,6 +412,8 @@
   const slug = computed(() => route.params.slug as string)
 
   const { data: displayDoc } = await useReferenceDoc<IComposableDoc>('composable', slug)
+  const relatedProps = reactive({ kind: 'composable' as const, slug })
+  const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
 
   const catalogEntry = computed(() => displayDoc.value)
 
@@ -447,6 +457,7 @@
       id: 'section-related',
       label: t('composables.detail.related.title', 'Related composables')
     })
+    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
   })
 
