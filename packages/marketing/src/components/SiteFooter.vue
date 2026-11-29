@@ -152,6 +152,16 @@ const { public: publicConfig } = useRuntimeConfig()
 const brandName = computed(() => t('brand.name', 'origam'))
 
 /*********************************************************
+ * Jonction avec le CTA
+ *
+ * @description
+ * Le pied de page remonte de 2px sous le CTA (`margin-block-start`, feuille de style) :
+ * à une échelle d'écran non entière, deux boîtes qui se touchent laissent une rangée
+ * de pixels à cheval, où ~20 % du fond du `body` transparaît en ligne claire (#1642).
+ * Le niveau 1 et le bas du CTA ont la même couleur : le recouvrement est invisible.
+ ********************************************************/
+
+/*********************************************************
  * Marque & pinceau
  *
  * @description
@@ -196,6 +206,7 @@ defineExpose({})
     --site-footer-muted: color-mix(in srgb, var(--origam-color__primary---50) 77%, var(--origam-color__brand-deep---start));
 
     position: relative;
+    margin-block-start: -2px;
     overflow-x: clip;
     line-height: 1.6;
     color: var(--site-footer-fg);
