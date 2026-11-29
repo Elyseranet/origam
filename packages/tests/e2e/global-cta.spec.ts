@@ -126,3 +126,53 @@ test('le layout admin ne porte pas le CTA', () => {
     const layout = readFileSync(resolve(__dirname, '../../marketing/src/layouts/admin.vue'), 'utf8')
     expect(layout).not.toMatch(/home-cta|HomeCta/)
 })
+
+/**
+ * #1642 — aucune ligne claire à la jonction CTA / pied de page.
+ *
+ * Sur une échelle d'écran non entière (zoom 125 %, Windows), le bas du CTA tombe à une
+ * fraction de pixel physique : la rangée à cheval est couverte à ~73 % par le CTA puis ~27 %
+ * par le pied de page, et ~20 % du fond du `body` (clair) transparaît. Mesuré à dpr 1,25 :
+ * écart de luminance moyenne d'une rangée à ses voisines = 11,8 avant correctif ; <= 0,7
+ * partout ailleurs (le bruit du paysage). Seuil à 3 : > 4x le bruit, < 1/3 de la couture.
+ */
+const SEAM_MAX_DEVIATION = 3
+for (const dpr of [1, 1.25, 1.5]) {
+    test.describe(`#1642 — jonction CTA / pied de page (dpr ${ dpr })`, () => {
+        test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: dpr })
+
+        for (const fraction of [0, 0.25, 0.5, 0.75]) {
+            test(`aucune rangée ne s'écarte de ses voisines (décalage ${ fraction }px)`, async ({ page }) => {
+                await open(page, '/installation')
+                await page.evaluate(f => {
+                    document.querySelector('main')!.style.paddingBottom = `${ 40 + f }px`
+                }, fraction)
+                for (let i = 0; i < 2; i++) {
+                    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+                    await page.waitForTimeout(700)
+                }
+                const top = await page.evaluate(() => document.querySelector('footer.site-footer')!.getBoundingClientRect().top)
+                const buf = await page.screenshot()
+                const worst = await page.evaluate(async ([b64, y0]) => {
+                    const img = new Image()
+                    img.src = `data:image/png;base64,${ b64 }`
+                    await img.decode()
+                    const ctx = new OffscreenCanvas(img.width, img.height).getContext('2d')!
+                    ctx.drawImage(img, 0, 0)
+                    const rows: number[] = []
+                    const from = Math.round(y0 as number) - 6
+                    for (let y = from; y < from + 12; y++) {
+                        const d = ctx.getImageData(0, y, img.width, 1).data
+                        let sum = 0
+                        for (let k = 0; k < img.width; k++) sum += 0.2126 * d[k * 4] + 0.7152 * d[k * 4 + 1] + 0.0722 * d[k * 4 + 2]
+                        rows.push(sum / img.width)
+                    }
+                    let max = 0
+                    for (let i = 1; i < rows.length - 1; i++) max = Math.max(max, Math.abs(rows[i] - (rows[i - 1] + rows[i + 1]) / 2))
+                    return max
+                }, [buf.toString('base64'), top * dpr] as const)
+                expect(worst, `écart maximal d'une rangée à ses voisines : ${ worst.toFixed(2) }`).toBeLessThan(SEAM_MAX_DEVIATION)
+            })
+        }
+    })
+}
