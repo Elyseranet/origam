@@ -175,13 +175,6 @@
         "panel": {
             "full_link": "Full changelog on GitHub"
         },
-        "cta": {
-            "title": "Stay in the loop.",
-            "description": "Watch the repository on GitHub to be notified of every new release.",
-            "cta_github": "Star on GitHub",
-            "cta_fulllog": "Read full CHANGELOG",
-            "actions_label": "Follow origam"
-        },
         "versions": {
             "v260": {
                 "summary": "The bracket + a11y + theming release. v-contrast directive, OrigamBracket double-elimination, two-axis theming engine, monorepo migration. 170 commits.",
@@ -809,6 +802,15 @@
             "body": "This project publishes no email address, and none is hidden behind a form on this site. Requests made in the open are answered in the open: there is no private channel, and no commitment on response time."
         }
     },
+    "cta": {
+        "title": "Install origam.",
+        "description": "One command, then the plugin and a first component. On Nuxt, one module to add.",
+        "command_label": "Install command",
+        "copy": "Copy",
+        "copied": "Copied",
+        "alternatives": "or",
+        "github": "View the GitHub repository"
+    },
     "directives": {
         "meta": {
             "title": "Directives · origam design system",
@@ -1038,13 +1040,6 @@
             "cta_builder": "Open the Theme Builder",
             "note": "The npm package ships the base origam theme. The others are examples, to open in the Theme Builder."
         },
-        "cta": {
-            "title": "Ready to build your interfaces?",
-            "cta_docs": "Explore the components →",
-            "cta_read_docs": "Read the documentation",
-            "actions_label": "Get started",
-            "description": "npm i origam, then the plugin and a first component. On Nuxt, one module to add."
-        },
         "proof": {
             "eyebrow": "Measured in the code",
             "title": "What the repository lets you verify",
@@ -1123,14 +1118,6 @@
             "vue_i18n_used_by": "Optional — locale composable",
             "vue_router_used_by": "Optional — link components",
             "node_note": "Node >= 22 is required to build origam from source. Consumers need only Vue 3.5+ at runtime."
-        },
-        "cta": {
-            "title": "Ready to build?",
-            "description": "Explore the full component catalogue, browse interactive stories, or dive into the source on GitHub.",
-            "cta_components": "Browse components",
-            "cta_github": "View on GitHub",
-            "cta_stability": "Stability and versioning",
-            "actions_label": "Explore origam"
         }
     },
     "interfaces": {
@@ -1548,13 +1535,6 @@
             "large": "L",
             "xlarge": "XL"
         },
-        "cta": {
-            "title": "Follow the progress.",
-            "description": "Star the repository on GitHub to stay updated. Contributions and feedback are welcome.",
-            "cta_github": "Star on GitHub",
-            "cta_changelog": "Read CHANGELOG",
-            "actions_label": "Follow origam"
-        },
         "catalogue": {
             "eyebrow": "THE WHOLE CATALOGUE IS SHIPPED",
             "title_line1": "{count} components",
@@ -1617,11 +1597,6 @@
                 "p1": "This page describes how versions are numbered and announced. origam publishes no long-term-support line, no support window and no guaranteed response time.",
                 "eyebrow": "Limits"
             }
-        },
-        "cta": {
-            "title": "Every change is written down.",
-            "description": "The CHANGELOG records every release and every break; the roadmap says what comes next.",
-            "actions_label": "Follow the changes to origam"
         }
     },
     "support": {
@@ -1645,12 +1620,6 @@
             "body": "Donations buy maintenance time: answering issues, keeping dependencies patched, testing across browsers, and writing the documentation that makes a component usable rather than merely shipped. They are not a support contract and they buy no priority — they simply make the unglamorous work sustainable.",
             "alt": "Not in a position to give? Reporting a precise bug, improving a documentation page or telling someone about origam helps just as much.",
             "eyebrow": "What it funds"
-        },
-        "cta": {
-            "title": "Keep origam moving.",
-            "description": "origam is free and will stay free. A donation, a precise bug report or a word to a colleague all help.",
-            "actions_label": "Support origam",
-            "cta_issues": "Report a bug"
         }
     },
     "theming": {
@@ -2153,14 +2122,6 @@
                 "title": "Needing ready-made templates",
                 "description": "If you rely on admin themes or a template marketplace, Origam does not offer one today."
             }
-        },
-        "cta": {
-            "title": "Ready to try it?",
-            "description": "Install origam and see how far the defaults take you.",
-            "cta_components": "Browse components",
-            "cta_install": "Get started",
-            "cta_theming": "Open the theme builder",
-            "actions_label": "Try origam"
         }
     },
     "wireframe": {
@@ -2219,13 +2180,6 @@
         "card": {
             "components_label": "Components used",
             "chips_label": "Components used in this wireframe"
-        },
-        "cta": {
-            "title": "Start building.",
-            "description": "All 218 components are available today. Install origam and compose any layout in minutes.",
-            "actions_label": "Explore origam",
-            "cta_components": "Browse components",
-            "cta_install": "Installation guide"
         }
     },
     "legal_notice": {

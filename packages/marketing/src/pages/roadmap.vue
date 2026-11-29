@@ -553,16 +553,6 @@
                 </origam-empty-state>
             </origam-container>
         </enso-section>
-
-        <home-cta
-            surface="overlay"
-            title-id="roadmap-cta-title"
-            :title="t('roadmap.cta.title', 'Follow the progress.')"
-            :description="t('roadmap.cta.description', 'Star the repository on GitHub to stay updated. Contributions and feedback are welcome.')"
-            :actions-label="t('roadmap.cta.actions_label', 'Follow origam')"
-            :actions="ROADMAP_CTA_ACTIONS"
-            data-cy="roadmap-cta"
-        />
     </article>
 </template>
 
@@ -580,11 +570,12 @@
         ROADMAP_PHASES,
         ROADMAP_CATALOGUE_FALLBACK_CATEGORY
     } from '~/consts/roadmap.const'
-    import { ROADMAP_CTA_ACTIONS } from '~/consts/editorial-cta.const'
     import { useLocaleHref } from '~/composables/useLocaleHref'
     import { groupComponentsByCategory } from '~/utils/components-catalog.util'
     import type { IComponentEntry } from '~/interfaces/components-catalog.interface'
     import type { IRoadmapCatalogueGroup } from '~/interfaces/roadmap.interface'
+    definePageMeta({ ctaSurface: 'overlay' })
+
 
     /*********************************************************
      * Global

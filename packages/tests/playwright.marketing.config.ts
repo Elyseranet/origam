@@ -46,11 +46,14 @@ const MARKETING_GREEN_SPECS = [
     // #1621 — fiches en vraies sections titrées, sommaire « rail d'encre » (bande de puces à 390), lien Source (#1617).
     'catalog-fiche-sections.spec.ts',
 
-    // #1587 — pages éditoriales enso : en-tête Vallée, scène Crépuscule en fin de page, rythme de fonds.
+    // #1587 — pages éditoriales enso : en-tête Vallée, scène Crépuscule globale (#1619), rythme de fonds.
     'editorial-pages.spec.ts',
 
     // #1620 — rythme de fonds et jonctions (EnsoSection) sur les pages hors fiches et installation.
     'enso-section-rhythm.spec.ts',
+
+    // #1619 — le CTA « Crépuscule » est global : une instance entre le contenu et le pied de page, sur les pages de chaque type.
+    'global-cta.spec.ts',
 
     // #1554 (T2) — bord gauche, ecart de section et trait d'eyebrow communs a la home.
     'home-foundations.spec.ts',

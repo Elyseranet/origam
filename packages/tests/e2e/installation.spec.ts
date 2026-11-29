@@ -8,7 +8,6 @@
  * - Cinq bandes enso (#1622) en alternance gauche/droite, sceau numéroté, fonds du rythme
  * - Les dépendances pairs sont des OrigamCard
  * - Aucun débordement horizontal à 390 px
- * - Les boutons CTA sont des OrigamBtn (.origam-btn)
  * - Audit a11y axe-core : 0 violation critical/serious
  *
  * Run :
@@ -46,10 +45,10 @@ test.describe('installation — DS-first', () => {
 
     test('les titres de section h2 sont des OrigamTitle', async ({ page }) => {
         const sectionTitles = page.locator(
-            '#installation-install-title, #installation-register-title, #installation-use-title, #installation-theming-title, #installation-nuxt-title, #installation-peer-deps-title, #installation-cta-title'
+            '#installation-install-title, #installation-register-title, #installation-use-title, #installation-theming-title, #installation-nuxt-title, #installation-peer-deps-title'
         )
         const count = await sectionTitles.count()
-        expect(count).toBe(7)
+        expect(count).toBe(6)
         for (let i = 0; i < count; i++) {
             await expect(sectionTitles.nth(i)).toHaveClass(/origam-title/)
         }
@@ -170,16 +169,6 @@ test.describe('installation — DS-first', () => {
         const badge = page.locator('[data-cy="page-header-eyebrow"] [data-cy="installation-hero-badge"]')
         await expect(badge).toBeVisible()
         await expect(page.locator('[data-cy="page-installation"] .origam-chip.installation-hero__badge')).toHaveCount(0)
-    })
-
-    test('les boutons CTA sont des OrigamBtn (.origam-btn)', async ({ page }) => {
-        await page.locator('[data-cy="installation-cta"]').scrollIntoViewIfNeeded()
-        const btns = page.locator('[data-cy="installation-cta-components"], [data-cy="installation-cta-github"]')
-        const count = await btns.count()
-        expect(count).toBe(2)
-        for (let i = 0; i < count; i++) {
-            await expect(btns.nth(i)).toHaveClass(/origam-btn/)
-        }
     })
 
     test('zéro balise h1/h2/h3/h4 native non Origam dans le contenu de la page', async ({ page }) => {

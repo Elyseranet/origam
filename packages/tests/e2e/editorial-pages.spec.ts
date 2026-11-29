@@ -3,10 +3,10 @@
  *
  * Contrat, sur installation, stabilité, roadmap, changelog et support :
  *  - l'en-tête commun « Vallée » de la famille `editorial` : un seul h1, relié à son id ;
- *  - la page se TERMINE par la scène « Crépuscule » (`section.home-cta`), dernier enfant de
- *    l'`<article>`, dont le ciel part du fond de la section qui la précède (`surface=overlay`) :
+ *  - la scène « Crépuscule » (`section.home-cta`) est globale (#1619) : elle suit le `<main>`, hors de
+ *    l'`<article>`, et son ciel part du fond de la dernière section (`ctaSurface: 'overlay'`) :
  *    ce fond est bien `surface---overlay`, sans quoi le ciel aurait une couture ;
- *  - le titre de la scène est celui de la page ;
+ *  - son titre est le texte unique du site ;
  *  - les fonds alternent (une section `overlay` avant la scène, et une `default` s'il y en a plusieurs) ;
  *  - aucun débordement horizontal à 1440 et à 390 px, clair comme sombre ;
  *  - axe : 0 violation critical/serious.
@@ -17,11 +17,11 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
 const PAGES = [
-    { path: '/installation', scene: 'Ready to build?', root: 'page-installation', title: 'installation-title', cta: 'installation-cta-title' },
-    { path: '/stability', scene: 'Every change is written down.', root: 'page-stability', title: 'stability-title', cta: 'cta-title' },
-    { path: '/roadmap', scene: 'Follow the progress.', root: 'page-roadmap', title: 'roadmap-title', cta: 'roadmap-cta-title' },
-    { path: '/changelog', scene: 'Stay in the loop.', root: 'page-changelog', title: 'changelog-title', cta: 'changelog-cta-title' },
-    { path: '/support', scene: 'Keep origam moving.', root: 'page-support', title: 'support-title', cta: 'cta-title' }
+    { path: '/installation', root: 'page-installation', title: 'installation-title' },
+    { path: '/stability', root: 'page-stability', title: 'stability-title' },
+    { path: '/roadmap', root: 'page-roadmap', title: 'roadmap-title' },
+    { path: '/changelog', root: 'page-changelog', title: 'changelog-title' },
+    { path: '/support', root: 'page-support', title: 'support-title' }
 ] as const
 
 const VIEWPORTS = [{ width: 1440, height: 900 }, { width: 390, height: 844 }] as const
@@ -58,35 +58,37 @@ for (const entry of PAGES) {
             await expect(page.locator(`h1#${ entry.title }`)).toBeVisible()
         })
 
-        test('la scène Crépuscule clôt la page et part du fond overlay de la section précédente', async ({ page }) => {
+        test('la scène Crépuscule globale suit la page et part du fond overlay de sa dernière section', async ({ page }) => {
             await open(page, entry.path, 'light')
 
             const closing = await page.locator(`[data-cy="${ entry.root }"]`).evaluate((article) => {
                 const last = article.lastElementChild as HTMLElement
-                const previous = last.previousElementSibling as HTMLElement
+                const scene = document.querySelector('section.home-cta') as HTMLElement
                 return {
-                    lastIsScene: last.matches('section.home-cta'),
-                    labelledBy: last.getAttribute('aria-labelledby'),
-                    skyFrom: last.style.getPropertyValue('--home-cta-bg'),
-                    previousBg: getComputedStyle(previous).backgroundColor
+                    sceneInsideArticle: article.contains(scene),
+                    sceneFollowsMain: article.closest('main')!.nextElementSibling === scene,
+                    labelledBy: scene.getAttribute('aria-labelledby'),
+                    skyFrom: scene.style.getPropertyValue('--home-cta-bg'),
+                    lastBg: getComputedStyle(last).backgroundColor
                 }
             })
 
-            expect(closing.lastIsScene).toBe(true)
-            expect(closing.labelledBy).toBe(entry.cta)
+            expect(closing.sceneInsideArticle).toBe(false)
+            expect(closing.sceneFollowsMain).toBe(true)
+            expect(closing.labelledBy).toBe('cta-title')
             expect(closing.skyFrom).toContain('--origam-color__surface---overlay')
-            expect(closing.previousBg).toBe((await surfaceColors(page)).overlay)
+            expect(closing.lastBg).toBe((await surfaceColors(page)).overlay)
         })
 
-        test('la scène porte le titre propre à la page, pas celui de la home', async ({ page }) => {
+        test('la scène porte le texte unique du site, pas un titre propre à la page', async ({ page }) => {
             await open(page, entry.path, 'light')
-            await expect(page.locator(`h2#${ entry.cta }`)).toHaveText(entry.scene)
+            await expect(page.locator('h2#cta-title')).toHaveText('Install origam.')
         })
 
-        test('les fonds alternent : une section overlay avant la scène, et une default quand il y en a plusieurs', async ({ page }) => {
+        test('les fonds alternent : une section overlay en fin de page, et une default quand il y en a plusieurs', async ({ page }) => {
             await open(page, entry.path, 'light')
             const colors = await surfaceColors(page)
-            const backgrounds = await page.locator(`[data-cy="${ entry.root }"] > section:not(.home-cta)`)
+            const backgrounds = await page.locator(`[data-cy="${ entry.root }"] > section`)
                 .evaluateAll(sections => sections.map(s => getComputedStyle(s).backgroundColor))
 
             expect(backgrounds).toContain(colors.overlay)

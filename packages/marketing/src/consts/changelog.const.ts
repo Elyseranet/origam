@@ -9,6 +9,10 @@
  * The colour / icon maps below stay hand-maintained: they are design choices,
  * not changelog content.
  */
+import { MARKETING_DEFAULTS } from '~/consts/marketing.const'
+
+/** Lien vers le CHANGELOG du dépôt. */
+export const EDITORIAL_CHANGELOG_HREF = `${MARKETING_DEFAULTS.githubRepo}/blob/main/CHANGELOG.md`
 export { CHANGELOG_VERSIONS } from '~/consts/changelog-versions.const'
 
 export const CHANGELOG_TYPE_COLOR = {

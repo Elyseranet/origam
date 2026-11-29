@@ -315,62 +315,6 @@
         </origam-grid>
       </origam-container>
     </enso-section>
-
-    <!-- ─────────────────────────────── CTA ──────────────────────────── -->
-    <section
-      class="why-cta"
-      aria-labelledby="why-cta-title"
-      data-cy="why-cta"
-    >
-      <div class="why-cta__inner">
-        <origam-title
-          id="why-cta-title"
-          tag="h2"
-          class="why-cta__title"
-        >
-          {{ t('why_origam.cta.title', 'Ready to try it?') }}
-        </origam-title>
-
-        <p class="why-cta__desc">
-          {{ t('why_origam.cta.description', 'Install origam and see how far the defaults take you.') }}
-        </p>
-
-        <nav
-          class="why-cta__actions"
-          :aria-label="t('why_origam.cta.actions_label', 'Try origam')"
-        >
-          <origam-btn
-            class="why-cta__btn why-cta__btn--primary"
-            variant="text"
-            append-icon="mdi-arrow-right"
-            :href="CTA_START_HREF"
-            data-cy="why-cta-install"
-          >
-            {{ t('why_origam.cta.cta_install', 'Get started') }}
-          </origam-btn>
-
-          <origam-btn
-            class="why-cta__btn why-cta__btn--secondary"
-            variant="text"
-            prepend-icon="mdi-view-grid-outline"
-            href="/components"
-            data-cy="why-cta-components"
-          >
-            {{ t('why_origam.cta.cta_components', 'Browse components') }}
-          </origam-btn>
-
-          <origam-btn
-            class="why-cta__btn why-cta__btn--secondary"
-            variant="text"
-            prepend-icon="mdi-palette-swatch-outline"
-            href="/theming"
-            data-cy="why-cta-theming"
-          >
-            {{ t('why_origam.cta.cta_theming', 'Open the theme builder') }}
-          </origam-btn>
-        </nav>
-      </div>
-    </section>
   </article>
 </template>
 
@@ -384,10 +328,11 @@ import {
     WHY_USE_CASES
 } from '~/consts/why-origam.const'
 import { WHY_DEMO_THEMES } from '~/consts/why-origam-demo.const'
-import { CTA_START_HREF } from '~/consts/cta.const'
 
 const { t } = useT()
 const { localeHref } = useLocaleHref()
+
+definePageMeta({ ctaSurface: 'sunken' })
 
 const breadcrumbItems = computed(() => [
     { title: t('nav.home', 'Home'), to: localeHref('/') },
@@ -656,108 +601,10 @@ function identityKey (themeKey: string): string {
         }
     }
 
-    /* ───────────────────────────────── CTA ──────────────────────────────── */
-    .why-cta {
-        position: relative;
-        padding-block: var(--origam-space---30, 7.5rem);
-        padding-inline: var(--origam-space---6, 1.5rem);
-        overflow: hidden;
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset-inline: 0;
-            inset-block-start: 0;
-            block-size: 280px;
-            background-image: var(--origam-gradient---cta-glow-top);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        &__inner {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: var(--origam-space---5, 1.25rem);
-            /*
-              54rem, not 48: the three buttons measure 201 + 265 + 295 px plus
-              two 12px gaps = 785, which overflowed a 768px box by 17px and
-              dropped the third CTA onto a lonely second line.
-            */
-            max-inline-size: 54rem;
-            margin-inline: auto;
-            text-align: center;
-        }
-
-        &__title {
-            margin: 0;
-            font-family: var(--origam-font-family---heading);
-            --origam-title---font-size: clamp(2rem, 5.5vw, var(--origam-font-size---cta, 4rem));
-            font-weight: var(--origam-font-weight---extrabold, 800);
-            letter-spacing: var(--origam-letter-spacing---hero, -0.045em);
-            line-height: var(--origam-line-height---hero, 0.95);
-            color: var(--origam-color__text---ink, #0a0a0a);
-        }
-
-        &__desc {
-            margin: 0;
-            font-size: var(--origam-font-size---lg, 1.125rem);
-            color: var(--origam-color__text---secondary, #525252);
-            max-inline-size: 36rem;
-        }
-
-        &__actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: var(--origam-space---3, 0.75rem);
-            margin-block-start: var(--origam-space---2, 0.5rem);
-        }
-
-        /*
-          Marketing button tokens are already declared per brand in
-          `assets/css/themes/*.css`, so the CTA follows the active identity
-          without a second vocabulary.
-        */
-        &__btn {
-            --origam-btn---height: 52px;
-            --origam-btn---density: 0px;
-            --origam-btn---density-padding-x: var(--origam-space---6, 1.5rem);
-            --origam-btn---font-size: 1rem;
-            --origam-btn---font-weight: 400;
-            --origam-btn---border-radius: var(--origam-radius---btn, 10px);
-
-            &--primary {
-                background-image: var(--origam-gradient---btn-primary);
-                background-color: var(--origam-color---btn-primary-bg, transparent);
-                box-shadow: var(--origam-shadow---btn-primary);
-                --origam-btn---color: var(--origam-color---btn-primary-text);
-            }
-
-            &--secondary {
-                background-image: var(--origam-gradient---btn-secondary);
-                background-color: var(--origam-color---btn-secondary-bg);
-                box-shadow: var(--origam-shadow---btn-secondary);
-                border: 1px solid var(--origam-color---btn-secondary-border);
-                --origam-btn---color: var(--origam-color---btn-secondary-text);
-                --origam-btn---density-padding-x: var(--origam-space---4, 1rem);
-            }
-        }
-    }
-
     @media (max-width: 768px) {
         .why-section {
             &__title {
                 font-size: clamp(1.75rem, 7vw, 3rem);
-            }
-        }
-
-        .why-cta {
-            &__title {
-                --origam-title---font-size: clamp(2rem, 8vw, 4rem);
             }
         }
 

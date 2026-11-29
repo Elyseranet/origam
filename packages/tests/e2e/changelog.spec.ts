@@ -47,10 +47,10 @@ test.describe('changelog — DS-first', () => {
 
     test('les titres de section h2 sont des OrigamTitle (.origam-title)', async ({ page }) => {
         const sectionTitles = page.locator(
-            '#changelog-versions-title, #changelog-cta-title'
+            '#changelog-versions-title'
         )
         const count = await sectionTitles.count()
-        expect(count).toBeGreaterThanOrEqual(2)
+        expect(count).toBeGreaterThanOrEqual(1)
         for (let i = 0; i < count; i++) {
             await expect(sectionTitles.nth(i)).toHaveClass(/origam-title/)
         }
@@ -135,16 +135,6 @@ test.describe('changelog — DS-first', () => {
         const ctaLink = page.locator('[data-cy="changelog-full-link"]')
         await expect(ctaLink).toBeVisible()
         await expect(ctaLink).toHaveClass(/origam-btn/)
-    })
-
-    test('les boutons CTA sont des OrigamBtn (.origam-btn)', async ({ page }) => {
-        await page.locator('[data-cy="changelog-cta"]').scrollIntoViewIfNeeded()
-        const btns = page.locator('[data-cy="changelog-cta-github"], [data-cy="changelog-cta-fulllog"]')
-        const count = await btns.count()
-        expect(count).toBe(2)
-        for (let i = 0; i < count; i++) {
-            await expect(btns.nth(i)).toHaveClass(/origam-btn/)
-        }
     })
 
     test('aucun <h1> natif brut (hors composant origam-title)', async ({ page }) => {

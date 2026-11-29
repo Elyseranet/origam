@@ -26,11 +26,6 @@
       id="themes"
       data-cy="section-themes"
     />
-
-    <home-cta
-      id="cta"
-      data-cy="section-cta"
-    />
   </article>
 </template>
 
@@ -38,6 +33,8 @@
 import { useT } from '~/composables/useT'
 
 const { t } = useT()
+
+definePageMeta({ ctaSurface: 'sunken' })
 
 useSeoMeta({
     title: () => t('home.meta.title', 'origam · the Vue 3 design system that folds to your brand'),

@@ -14,8 +14,8 @@ import type { Page } from '@playwright/test'
 // #1515 — le site rend toujours `origam` (le cookie de marque est ignoré).
 const THEMES = ['origam']
 const MODES = ['light', 'dark']
-// #1596 — le CTA « Crépuscule » : titre et description sur le ciel peint, deux boutons.
-const CTAS = ['hero-cta-start', 'cta-btn-components', 'cta-btn-docs', 'cta-title', 'cta-description']
+// #1596 — le CTA « Crépuscule » (#1619) : titre et description sur le ciel peint, bouton Copier et bouton du dépôt.
+const CTAS = ['hero-cta-start', 'cta-copy', 'cta-github', 'cta-title', 'cta-description', 'cta-alternatives']
 const AA = 4.5
 
 /**
@@ -43,7 +43,21 @@ async function settled (page: Page, cy: string): Promise<void> {
 
 async function minRatio (page: Page, cy: string): Promise<number> {
     const loc = page.locator(`[data-cy="${ cy }"]`)
-    await loc.scrollIntoViewIfNeeded()
+    // Centré et INSTANTANÉ : `html { scroll-behavior: smooth }` (base.css) fait défiler `scrollIntoView` en douceur, et la
+    // capture partait en plein défilement, l'élément sous la barre collante (encre sombre sur barre sombre : ratio 1,00 sur
+    // « Copier », 1,08 sur le bouton du hero, en sombre). `scrollIntoViewIfNeeded` ne centre pas non plus un élément déjà
+    // visible mais caché par la barre (le titre du CTA, remonté par la commande copiable, #1619). On vérifie enfin que
+    // l'élément est bien celui qui est peint au centre de sa boîte.
+    await loc.evaluate(async (el) => {
+        el.scrollIntoView({ block: 'center', behavior: 'instant' })
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    })
+    const covered = await loc.evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+        return top === null || !el.contains(top)
+    })
+    expect(covered, `${ cy } : un autre élément (la barre collante ?) est peint par-dessus`).toBe(false)
     await settled(page, cy)
     const fg = await loc.evaluate(el => getComputedStyle(el).color)
     const box = await loc.evaluate(el => {

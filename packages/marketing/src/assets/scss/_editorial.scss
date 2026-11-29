@@ -32,7 +32,7 @@ $editorial-surfaces: (
  * pseudo-élément posé au-dessus du bord haut : trois efflorescences inégales qui finissent
  * pleines, dans la couleur de CETTE section, donc il se lit dans les deux sens
  * (default vers overlay, ou l'inverse). Le bas fait `$pad-end` : le lavis de la section
- * suivante y monte et ne doit pas couvrir le texte. La dernière (suivie de la scène) n'a
+ * suivante y monte et ne doit pas couvrir le texte. La dernière (suivie de la scène globale, hors de la page) n'a
  * pas de lavis dessous : `$pad-last`.
  */
 @mixin editorial-section($surface: default, $pad-start: 40px, $pad-end: 120px, $wash: true, $pad-last: 60px) {
@@ -43,7 +43,7 @@ $editorial-surfaces: (
     padding-block: $pad-start $pad-end;
     background-color: $bg;
 
-    &:has(+ .home-cta) {
+    &:last-child {
         padding-block-end: $pad-last;
     }
 
@@ -71,7 +71,7 @@ $editorial-surfaces: (
     @media (max-width: 768px) {
         padding-block: $pad-start calc(#{$pad-end} * 0.6);
 
-        &:has(+ .home-cta) {
+        &:last-child {
             padding-block-end: calc(#{$pad-last} * 0.6);
         }
 

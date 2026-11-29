@@ -97,19 +97,6 @@ test.describe('Wireframe page — /wireframe', () => {
         }
     })
 
-    test('section CTA présente avec les deux boutons d\'action', async ({ page }) => {
-        const cta = page.locator('[data-cy="wireframe-cta"]')
-        await expect(cta).toBeVisible()
-
-        const btnComponents = page.locator('[data-cy="wireframe-cta-components"]')
-        await expect(btnComponents).toBeVisible()
-        await expect(btnComponents).toHaveAttribute('href', '/components')
-
-        const btnInstall = page.locator('[data-cy="wireframe-cta-install"]')
-        await expect(btnInstall).toBeVisible()
-        await expect(btnInstall).toHaveAttribute('href', '/installation')
-    })
-
     test('wireframes visibles sous le thème geek', async ({ page }) => {
         await page.evaluate(() => {
             document.documentElement.setAttribute('data-theme', 'geek')

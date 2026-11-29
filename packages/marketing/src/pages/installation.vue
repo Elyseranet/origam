@@ -231,16 +231,6 @@
         </p>
       </origam-container>
     </enso-section>
-
-    <home-cta
-      surface="overlay"
-      title-id="installation-cta-title"
-      :title="t('installation.cta.title', 'Ready to build?')"
-      :description="t('installation.cta.description', 'Explore the full component catalogue, browse interactive stories, or dive into the source on GitHub.')"
-      :actions-label="t('installation.cta.actions_label', 'Explore origam')"
-      :actions="INSTALLATION_CTA_ACTIONS"
-      data-cy="installation-cta"
-    />
   </article>
 </template>
 
@@ -250,7 +240,6 @@ import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
 import { ENSO_SEAL } from '~/consts/enso.const'
 import { INSTALLATION_PEER_DEPS_SURFACE, INSTALLATION_STEPS } from '~/consts/installation.const'
-import { INSTALLATION_CTA_ACTIONS } from '~/consts/editorial-cta.const'
 import type { IInstallationSnippet, IInstallationStepView } from '~/interfaces/installation.interface'
 import { ensoArtVars } from '~/utils/enso.util'
 import { installationPeerDepViews, installationStepViews } from '~/utils/installation.util'
@@ -262,6 +251,8 @@ import { installationPeerDepViews, installationStepViews } from '~/utils/install
  * Traduction, liens localisés et fil d'Ariane de la page.
  ********************************************************/
 const { t } = useT()
+
+definePageMeta({ ctaSurface: 'overlay' })
 const { localeHref } = useLocaleHref()
 
 const breadcrumbItems = computed(() => [

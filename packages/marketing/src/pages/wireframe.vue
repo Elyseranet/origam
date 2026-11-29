@@ -696,53 +696,6 @@
         </origam-grid>
       </origam-container>
     </enso-section>
-
-    <section
-      class="wireframe-cta"
-      aria-labelledby="wireframe-cta-title"
-      data-cy="wireframe-cta"
-    >
-      <div class="wireframe-cta__inner">
-        <enso-section-title
-          id="wireframe-cta-title"
-          tag="h2"
-        >
-          {{ t('wireframe.cta.title', 'Start building.') }}
-        </enso-section-title>
-
-        <p class="wireframe-cta__desc">
-          {{ t('wireframe.cta.description', 'All 218 components are available today. Install origam and compose any layout in minutes.') }}
-        </p>
-
-        <nav
-          class="wireframe-cta__actions"
-          :aria-label="t('wireframe.cta.actions_label', 'Explore origam')"
-        >
-          <origam-btn
-            variant="flat"
-            bg-color="primary"
-            size="large"
-            rounded="lg"
-            prepend-icon="mdi-view-grid-outline"
-            href="/components"
-            data-cy="wireframe-cta-components"
-          >
-            {{ t('wireframe.cta.cta_components', 'Browse components') }}
-          </origam-btn>
-
-          <origam-btn
-            variant="outlined"
-            size="large"
-            rounded="lg"
-            prepend-icon="mdi-book-open-outline"
-            href="/installation"
-            data-cy="wireframe-cta-install"
-          >
-            {{ t('wireframe.cta.cta_install', 'Installation guide') }}
-          </origam-btn>
-        </nav>
-      </div>
-    </section>
   </article>
 </template>
 
@@ -752,6 +705,8 @@ import { WIREFRAMES } from '~/consts/wireframes.const'
 
 const { t } = useT()
 const { localeHref } = useLocaleHref()
+
+definePageMeta({ ctaSurface: 'overlay' })
 
 const breadcrumbItems = computed(() => [
     { title: t('nav.home', 'Home'), to: localeHref('/') },
@@ -882,37 +837,6 @@ useSeoMeta({
         --origam-chip---background-color: var(--origam-color__surface---sunken, #f5f5f5);
         font-family: var(--origam-font__family---mono, monospace);
         font-size: 0.65rem;
-    }
-}
-
-.wireframe-cta {
-    padding-block: var(--origam-space---16, 4rem);
-    padding-inline: var(--origam-space---6, 1.5rem);
-
-    &__inner {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--origam-space---6, 1.5rem);
-        max-inline-size: 48rem;
-        margin-inline: auto;
-        text-align: center;
-    }
-
-    &__desc {
-        margin: 0;
-        font-size: var(--origam-font-size---lg, 1.125rem);
-        color: var(--origam-color__text---secondary, #525252);
-        max-inline-size: 36rem;
-    }
-
-    &__actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: var(--origam-space---3, 0.75rem);
-        margin-block-start: var(--origam-space---2, 0.5rem);
     }
 }
 

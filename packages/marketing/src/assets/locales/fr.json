@@ -175,13 +175,6 @@
         "panel": {
             "full_link": "Journal complet sur GitHub"
         },
-        "cta": {
-            "title": "Restez informé.",
-            "description": "Suivez le dépôt sur GitHub pour être notifié de chaque nouvelle version.",
-            "cta_github": "Étoile sur GitHub",
-            "cta_fulllog": "Lire le CHANGELOG complet",
-            "actions_label": "Suivre origam"
-        },
         "versions": {
             "v260": {
                 "summary": "La version bracket + a11y + thématisation. Directive v-contrast, OrigamBracket double-élimination, moteur de thème biaxial, migration monorepo. 170 commits.",
@@ -809,6 +802,15 @@
             "body": "Ce projet ne publie aucune adresse e-mail, et aucune n’est dissimulée derrière un formulaire sur ce site. Les demandes faites à découvert reçoivent une réponse à découvert : il n’y a pas de canal privé, ni d’engagement sur le délai de réponse."
         }
     },
+    "cta": {
+        "title": "Installez origam.",
+        "description": "Une commande, puis le plugin et un premier composant. Sous Nuxt, un module à ajouter.",
+        "command_label": "Commande d'installation",
+        "copy": "Copier",
+        "copied": "Copié",
+        "alternatives": "ou",
+        "github": "Voir le dépôt GitHub"
+    },
     "directives": {
         "meta": {
             "title": "Directives · origam design system",
@@ -1038,13 +1040,6 @@
             "cta_builder": "Ouvrir le Theme Builder",
             "note": "Le paquet npm livre le thème de base origam. Les autres sont des exemples, à ouvrir dans le Theme Builder."
         },
-        "cta": {
-            "title": "Prêt à construire vos interfaces ?",
-            "cta_docs": "Explorer les composants →",
-            "cta_read_docs": "Lire la documentation",
-            "actions_label": "Pour commencer",
-            "description": "npm i origam, puis le plugin et un premier composant. Sous Nuxt, un module à ajouter."
-        },
         "proof": {
             "eyebrow": "Mesuré dans le code",
             "title": "Ce que le dépôt permet de vérifier",
@@ -1123,14 +1118,6 @@
             "vue_i18n_used_by": "Optionnel — composable locale",
             "vue_router_used_by": "Optionnel — composants lien",
             "node_note": "Node >= 22 est requis pour compiler origam depuis les sources. Les consommateurs n'ont besoin que de Vue 3.5+ à l'exécution."
-        },
-        "cta": {
-            "title": "Prêt à construire ?",
-            "description": "Explorez le catalogue complet de composants, parcourez les stories interactives ou plongez dans le code source sur GitHub.",
-            "cta_components": "Parcourir les composants",
-            "cta_github": "Voir sur GitHub",
-            "cta_stability": "Stabilité et versionnement",
-            "actions_label": "Explorer origam"
         }
     },
     "interfaces": {
@@ -1548,13 +1535,6 @@
             "large": "L",
             "xlarge": "XL"
         },
-        "cta": {
-            "title": "Suivez l'avancement.",
-            "description": "Mettez une étoile au dépôt sur GitHub pour rester informé. Les contributions et retours sont les bienvenus.",
-            "cta_github": "Star sur GitHub",
-            "cta_changelog": "Lire le CHANGELOG",
-            "actions_label": "Suivre origam"
-        },
         "catalogue": {
             "eyebrow": "TOUT LE CATALOGUE EST LIVRÉ",
             "title_line1": "{count} composants",
@@ -1617,11 +1597,6 @@
                 "p1": "Cette page décrit comment les versions sont numérotées et annoncées. origam ne publie aucune ligne à support long terme, aucune fenêtre de support et aucun délai de réponse garanti.",
                 "eyebrow": "Limites"
             }
-        },
-        "cta": {
-            "title": "Chaque changement est consigné.",
-            "description": "Le CHANGELOG consigne chaque version et chaque rupture ; la feuille de route dit ce qui vient ensuite.",
-            "actions_label": "Suivre les changements d'origam"
         }
     },
     "support": {
@@ -1645,12 +1620,6 @@
             "body": "Les dons achètent du temps de maintenance : répondre aux tickets, garder les dépendances à jour, tester sur les différents navigateurs, et écrire la documentation qui rend un composant utilisable plutôt que simplement livré. Ce n’est pas un contrat de support et cela n’achète aucune priorité — cela rend seulement le travail ingrat soutenable.",
             "alt": "Pas en mesure de donner ? Signaler un bug précis, améliorer une page de documentation ou parler d’origam autour de vous aide tout autant.",
             "eyebrow": "Ce que ça finance"
-        },
-        "cta": {
-            "title": "Faites avancer origam.",
-            "description": "origam est libre et le restera. Un don, un bug bien décrit ou un mot à un collègue aident autant.",
-            "actions_label": "Soutenir origam",
-            "cta_issues": "Signaler un bug"
         }
     },
     "theming": {
@@ -2153,14 +2122,6 @@
                 "title": "Besoin de templates prêts à l'emploi",
                 "description": "Si vous comptez sur des thèmes d'administration ou un marché de templates, Origam n'en propose pas aujourd'hui."
             }
-        },
-        "cta": {
-            "title": "Prêt à l'essayer ?",
-            "description": "Installez origam et voyez jusqu'où vont les valeurs par défaut.",
-            "cta_components": "Parcourir les composants",
-            "cta_install": "Commencer",
-            "cta_theming": "Ouvrir le générateur de thème",
-            "actions_label": "Essayer origam"
         }
     },
     "wireframe": {
@@ -2219,13 +2180,6 @@
         "card": {
             "components_label": "Composants utilisés",
             "chips_label": "Composants utilisés dans ce wireframe"
-        },
-        "cta": {
-            "title": "Commencez à construire.",
-            "description": "Les 218 composants sont tous disponibles dès aujourd'hui. Installez origam et composez n'importe quelle mise en page en quelques minutes.",
-            "actions_label": "Explorer origam",
-            "cta_components": "Parcourir les composants",
-            "cta_install": "Guide d'installation"
         }
     },
     "legal_notice": {

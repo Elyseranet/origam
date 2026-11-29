@@ -120,6 +120,8 @@
     import { useLegal } from '~/composables/useLegal'
 
     const { t } = useT()
+
+    definePageMeta({ ctaSurface: 'overlay' })
     const { localeHref } = useLocaleHref()
     const { publisherRows, hostRows } = useLegal()
 
