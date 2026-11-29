@@ -42,6 +42,7 @@
  * and to disappear entirely afterwards.
  */
 
+import { catalogGroupId } from './catalog-index.util'
 import type {
     IComponentCatalogGroup,
     IComponentEntry
@@ -115,4 +116,9 @@ export function groupComponentsByCategory (
     }
 
     return groups
+}
+
+/** DOM id of a catalogue category group (`Form & Input` -> `components-category-form---input`), the target of the home library links. */
+export function categoryAnchor (category: string): string {
+    return catalogGroupId('components-category', category)
 }

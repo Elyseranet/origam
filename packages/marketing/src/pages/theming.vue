@@ -3,6 +3,32 @@
     class="theming"
     data-cy="page-theming"
   >
+    <enso-page-header
+      family="tool"
+      title-id="theming-title"
+    >
+      <template #breadcrumb>
+        <origam-breadcrumb
+          :items="breadcrumbItems"
+          divider="/"
+          :border="0"
+          data-cy="theming-breadcrumb"
+        />
+      </template>
+
+      <template #eyebrow>
+        {{ t('nav.theming', 'Theming') }}
+      </template>
+
+      <template #title>
+        {{ t('theming.title', 'Theme Builder') }}
+      </template>
+
+      <template #intro>
+        {{ t('theming.lead', 'Pick a component, tune its props and CSS tokens, watch the preview update, then export a ready-to-register theme module.') }}
+      </template>
+    </enso-page-header>
+
     <origam-alert
       status="warning"
       border
@@ -14,29 +40,11 @@
       :text="t('theming.dev_banner.text', 'The Theme Builder is under active development — some features may be incomplete or change.')"
     />
 
-    <header
+    <section
       class="theming__topbar"
       :aria-label="t('theming.topbar.label', 'Theme builder toolbar')"
       data-cy="theming-topbar"
     >
-      <div class="theming__brand">
-                <span
-                  class="theming__brand-badge"
-                  aria-hidden="true"
-                >{{ t('theming.topbar.badge', 'TB') }}</span>
-        <origam-title
-          tag="h1"
-          class="theming__brand-title"
-        >
-          {{ t('theming.title', 'Theme Builder') }}
-        </origam-title>
-      </div>
-
-      <span
-        class="theming__divider"
-        aria-hidden="true"
-      />
-
       <origam-text-field
         v-model="state.name"
         :label="t('theming.name.label', 'Name')"
@@ -132,7 +140,7 @@
           {{ t('theming.export_ts', 'Export .ts') }}
         </origam-btn>
       </div>
-    </header>
+    </section>
 
     <origam-dialog
       v-model="importOpen"
@@ -219,7 +227,9 @@
       />
     </div>
 
-    <section
+    <enso-section
+      surface="overlay"
+      after="default"
       class="theming__output"
       aria-labelledby="theming-output-title"
       data-cy="theming-output"
@@ -245,13 +255,14 @@
           data-cy="theming-generated-code"
         />
       </output>
-    </section>
+    </enso-section>
   </article>
 </template>
 
 <script setup lang="ts">
   import { computed, onMounted, ref, watch } from 'vue'
 
+  import { useLocaleHref } from '~/composables/useLocaleHref'
   import { useT } from '~/composables/useT'
   import { useThemeBuilder } from '~/composables/useThemeBuilder'
   import type { TEditMode } from '~/interfaces/theme-builder.interface'
@@ -261,6 +272,16 @@
   import ThemeBuilderControls from '~/components/ThemeBuilderControls.vue'
 
   const { t } = useT()
+
+  definePageMeta({ ctaSurface: 'overlay' })
+  const route = useRoute()
+  const { localeHref } = useLocaleHref()
+
+  const breadcrumbItems = computed(() => [
+    { title: t('nav.home', 'Home'), to: localeHref('/') },
+    { title: t('nav.theming', 'Theming') },
+    { title: t('theming.title', 'Theme Builder') }
+  ])
 
   const {
     entries,
@@ -287,6 +308,7 @@
     downloadJson,
     importTheme,
     seedPreset,
+    seedFromQuery,
     clearPreset,
     loadStorage,
     startAutoPersist
@@ -294,6 +316,7 @@
 
   onMounted(() => {
     loadStorage()
+    seedFromQuery(route.query.preset, route.query.mode)
     startAutoPersist()
   })
 
@@ -398,31 +421,31 @@
   .theming {
     display: flex;
     flex-direction: column;
-    min-height: calc(100vh - var(--origam-app-bar---height, 4rem));
+    min-height: calc(100vh - var(--marketing-header-height));
 
     &__dev-banner {
       flex: none;
-      margin: var(--origam-space---4, 1rem);
+      margin: var(--origam-space---4);
       margin-block-end: 0;
     }
 
     &__topbar {
       display: flex;
       align-items: center;
-      gap: var(--origam-spacing-4, 1rem);
+      gap: var(--origam-space---4);
       flex: 0 0 auto;
-      margin-block-start: var(--origam-spacing-4, 1rem);
-      padding: var(--origam-spacing-4, 1rem) var(--origam-spacing-5, 1.25rem);
+      margin-block-start: var(--origam-space---4);
+      padding: var(--origam-space---4) var(--origam-space---5);
       min-height: 4rem;
-      background-color: var(--origam-color-surface-default);
-      border-block-end: 1px solid var(--origam-color-border-default);
-      overflow-x: auto;
+      background-color: var(--origam-color__surface---default);
+      border-block-end: 1px solid var(--origam-color__border---default);
+      flex-wrap: wrap;
       --origam-field---font-size: 0.75rem;
       --origam-field---padding-top: 0px;
       --origam-field---padding-bottom: 0px;
       --origam-field---padding-start: 8px;
       --origam-field---padding-end: 8px;
-      --origam-field---border-radius: 4px;
+      --origam-field---border-radius: var(--origam-radius---sm);
       --origam-input---font-size: 0.75rem;
       --origam-input__control---height-sm: 28px;
       --origam-select---min-width: 0;
@@ -443,38 +466,15 @@
       }
     }
 
-    &__brand {
-      display: flex;
-      align-items: center;
-      gap: var(--origam-spacing-2, 0.5rem);
-      flex: 0 0 auto;
-    }
-
-    &__brand-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      inline-size: 1.375rem;
-      block-size: 1.375rem;
-      border-radius: var(--origam-radius-sm, 0.25rem);
-      background-color: var(--origam-color__action--primary---bg, #7c3aed);
-      color: var(--origam-color__action--primary---fg, #ffffff);
-      font-size: 0.625rem;
-      font-weight: var(--origam-font-weight-bold, 800);
-    }
-
-    &__brand-title {
-      margin: 0;
-      font-size: var(--origam-font-size-sm, 0.8125rem);
-      font-weight: var(--origam-font-weight-bold, 700);
-      white-space: nowrap;
-    }
-
     &__divider {
       flex: 0 0 auto;
       inline-size: 1px;
       block-size: 1.375rem;
-      background-color: var(--origam-color-border-default);
+      background-color: var(--origam-color__border---default);
+
+      @media (max-width: 48rem) {
+        display: none;
+      }
     }
 
     &__field {
@@ -500,15 +500,15 @@
     &__mods {
       display: flex;
       align-items: center;
-      gap: var(--origam-spacing-1, 0.25rem);
+      gap: var(--origam-space---1);
       flex: 0 0 auto;
       margin: 0;
-      font-size: var(--origam-font-size-xs, 0.75rem);
-      color: var(--origam-color-text-subtle);
+      font-size: var(--origam-font__size---xs);
+      color: var(--origam-color__text---secondary);
       white-space: nowrap;
 
       strong {
-        color: var(--origam-color-text-default);
+        color: var(--origam-color__text---primary);
         font-variant-numeric: tabular-nums;
       }
     }
@@ -517,21 +517,23 @@
       inline-size: 6px;
       block-size: 6px;
       border-radius: 50%;
-      background-color: var(--origam-color__action--primary---bg, #7c3aed);
+      background-color: var(--origam-color__action--primary---bg);
     }
 
     &__actions {
       display: flex;
       align-items: center;
-      gap: var(--origam-spacing-1, 0.25rem);
-      flex: 0 0 auto;
+      flex-wrap: wrap;
+      gap: var(--origam-space---1);
+      flex: 0 1 auto;
+      max-inline-size: 100%;
     }
 
     &__import-dialog {
       display: flex;
       flex-direction: column;
-      gap: var(--origam-spacing-3, 0.75rem);
-      padding: var(--origam-spacing-4, 1rem);
+      gap: var(--origam-space---3);
+      padding: var(--origam-space---4);
     }
 
     &__import-text {
@@ -539,6 +541,9 @@
     }
 
     &__body {
+      // Au-dessus du lavis de la bande « Generated theme » (EnsoSection, z-index 1).
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: 14rem 1fr 20rem;
       grid-auto-rows: min-content;
@@ -567,17 +572,17 @@
       min-width: 0;
       min-height: 0;
       overflow: visible;
-      padding: var(--origam-spacing-4, 1rem);
-      background-color: var(--origam-color-surface-sunken, var(--origam-color-surface-subtle));
-      border-inline: 1px solid var(--origam-color-border-default);
+      padding: var(--origam-space---4);
+      background-color: var(--origam-color__surface---sunken);
+      border-inline: 1px solid var(--origam-color__border---default);
       position: sticky;
-      top: var(--origam-app-bar---height, 4rem);
-      max-height: calc(100vh - var(--origam-app-bar---height, 4rem));
+      top: var(--marketing-header-height);
+      max-height: calc(100vh - var(--marketing-header-height));
       overflow-y: auto;
 
       @media (max-width: 48rem) {
         border-inline: none;
-        border-block: 1px solid var(--origam-color-border-default);
+        border-block: 1px solid var(--origam-color__border---default);
         position: static;
         max-height: none;
         overflow-y: visible;
@@ -588,29 +593,27 @@
       flex: 0 0 auto;
       display: flex;
       flex-direction: column;
-      gap: var(--origam-spacing-2, 0.5rem);
-      padding: var(--origam-spacing-4, 1rem);
-      background-color: var(--origam-color-surface-default);
-      border-block-start: 1px solid var(--origam-color-border-subtle, var(--origam-color-border-default));
+      gap: var(--origam-space---2);
+      padding-inline: var(--origam-space---4);
       overflow: visible;
     }
 
     &__output-head {
       display: flex;
       align-items: baseline;
-      gap: var(--origam-spacing-3, 0.75rem);
+      gap: var(--origam-space---3);
       flex: 0 0 auto;
     }
 
     &__output-title {
       margin: 0;
-      font-size: var(--origam-font-size-sm, 0.8125rem);
+      font-size: var(--origam-font__size---sm);
     }
 
     &__output-hint {
       margin: 0;
-      font-size: var(--origam-font-size-xs, 0.75rem);
-      color: var(--origam-color-text-subtle);
+      font-size: var(--origam-font__size---xs);
+      color: var(--origam-color__text---secondary);
     }
 
     &__output-code {

@@ -54,9 +54,10 @@ test.describe('Wireframe page — /wireframe', () => {
         ).toHaveLength(0)
     })
 
-    test('hero section présente avec aria-labelledby correct', async ({ page }) => {
-        const hero = page.locator('.wireframe-hero')
+    test('en-tête commun présent, famille catalogue, h1 relié', async ({ page }) => {
+        const hero = page.locator('[data-cy="enso-page-header"]')
         await expect(hero).toBeVisible()
+        await expect(hero).toHaveAttribute('data-family', 'catalog')
 
         const title = page.locator('#wireframe-title')
         await expect(title).toBeVisible()
@@ -94,19 +95,6 @@ test.describe('Wireframe page — /wireframe', () => {
             const count = await chips.count()
             expect(count, `Card "${id}" devrait avoir au moins un chip`).toBeGreaterThan(0)
         }
-    })
-
-    test('section CTA présente avec les deux boutons d\'action', async ({ page }) => {
-        const cta = page.locator('[data-cy="wireframe-cta"]')
-        await expect(cta).toBeVisible()
-
-        const btnComponents = page.locator('[data-cy="wireframe-cta-components"]')
-        await expect(btnComponents).toBeVisible()
-        await expect(btnComponents).toHaveAttribute('href', '/components')
-
-        const btnInstall = page.locator('[data-cy="wireframe-cta-install"]')
-        await expect(btnInstall).toBeVisible()
-        await expect(btnInstall).toHaveAttribute('href', '/installation')
     })
 
     test('wireframes visibles sous le thème geek', async ({ page }) => {

@@ -37,12 +37,25 @@
     --origam-font-weight---extrabold: 800;
 
     /* ── Heading font-family (overridden per brand) ──────────────────────── */
-    --origam-font-family---heading: Inter, 'Helvetica Neue', Arial, sans-serif;
+    --origam-font-family---heading: Sora, Inter, 'Helvetica Neue', Arial, sans-serif;
 
     /* ── Radii ───────────────────────────────────────────────────────────── */
     --origam-radius---card: 10px;
     --origam-radius---btn: 10px;
     --origam-radius---pill: 9999px;
+
+    /* ── Home enso (#1592) : violet profond du crépuscule du CTA et du pied de page.
+       Marketing-only, identiques dans les deux modes ; `---ink` est l'encre du
+       niveau 2 du pied de page (redéclarée en sombre plus bas). */
+    --origam-color__brand-deep---start: #3d1a7f;
+    --origam-color__brand-deep---end: #2a1063;
+    --origam-color__brand-deep---ink: #1b1127;
+
+    /* ── Home enso (#1594) : encre des sources en monospace (maquette v12 `--muted`). */
+    --origam-color__text---source: #4a4157;
+
+    /* ── Header height — 72px, source unique (layouts/default.vue `:height="72"`, #1554 T10) ── */
+    --marketing-header-height: 4.5rem;
 
     /* ── Spaces (marketing-specific scale beyond DS primitives) ─────────── */
     --origam-space---24: 6rem;
@@ -65,6 +78,12 @@
        Défaut ORIGAM (ex-sobre) = encre solide (dégradé dégénéré) pour que le titre du
        hero et les valeurs KPI restent VISIBLES sur le thème par défaut.
        Les thèmes de marque (material/glass/geek/…) les surchargent. */
+    /* Halos / grille du hero et glow du CTA : aucun par défaut (identité origam).
+       Lus SANS repli par les pages du site ; avant #1515 seules les feuilles de
+       marque (retirées) les déclaraient. */
+    --origam-gradient---hero-glow: none;
+    --origam-gradient---hero-grid: none;
+    --origam-gradient---cta-glow-top: none;
     --origam-gradient---hero-title: linear-gradient(var(--origam-color__text---ink, #0a0a0a), var(--origam-color__text---ink, #0a0a0a));
     --origam-gradient---kpi-value: linear-gradient(var(--origam-color__text---ink, #0a0a0a), var(--origam-color__text---ink, #0a0a0a));
 
@@ -114,14 +133,8 @@
     --origam-code__compact---color: var(--origam-color__text---secondary);
 }
 
-/* Hero install pill — the DS compact OrigamCode ships no inner padding/gap,
-   so "$ npm install origam [copy]" sits flush against the pill edges. Give it
-   breathing room + spacing between prompt / code / copy. Applies to every
-   theme (the cramping is theme-independent). */
-[data-cy="hero-install-command"] {
-    --origam-code__compact---padding-block: 0.75rem;
-    --origam-code__compact---padding-inline: 1.125rem;
-    --origam-code__compact---gap: 0.5rem;
-    padding: 0.75rem 1.125rem !important;
-    column-gap: 0.5rem;
+/* Encre du pied de page en sombre : plus profonde que `surface---default` (#1b1127). */
+:root:root[data-mode='dark'] {
+    --origam-color__brand-deep---ink: #0e0915;
+    --origam-color__text---source: #c3b8d6;
 }

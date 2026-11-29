@@ -22,6 +22,61 @@ const MARKETING_GREEN_SPECS = [
     // #1428 — contraste AA des CTA primaires, 8 marques x 2 modes.
     'home-cta-contrast.spec.ts',
 
+    // #1596 — CTA « Crepuscule » (contrat, paysage et parallaxe, aucun pixel sous le texte)
+    // et pied de page sur deux niveaux (liens, couleurs, AA, jonction sans couture, axe).
+    'home-cta.spec.ts',
+    'home-cta-scene.spec.ts',
+
+    // #1623 — coucher de soleil du CTA (descente au defilement, frise portee par la scene, fige sous reduced-motion)
+    // et dosage D1 (nuage d'en-tete et petales sur les pages editoriales seulement).
+    'home-cta-sunset.spec.ts',
+    'site-footer.spec.ts',
+
+    // #1585 — les 8 index du catalogue (en-tete commun, aucun decor au milieu, axe, clair/sombre).
+    'marketing-catalog-index.spec.ts',
+
+    // #1584 — en-tête commun « Vallée » (décor par famille, parallaxe, aucun pixel sous le texte).
+    'enso-page-header.spec.ts',
+
+    // #1588 — pages legal, privacy, contact, wireframe : en-tête commun, aucun reste de l'ancien hero, axe, alignement du corps.
+    'enso-legal-pages.spec.ts',
+
+    // #1589 — 5/5 puis 25/25 sous `--repeat-each=5`, build de production servi, chromium, port isole.
+    'marketing-theming-enso-header.spec.ts',
+
+    // #1586 — fiches du catalogue [slug] (8 familles) : en-tête Vallée, un seul bord gauche, pas de décor dans le corps, 390 px, axe.
+    'catalog-detail-enso.spec.ts',
+
+    // #1621 — fiches en vraies sections titrées, sommaire « rail d'encre » (bande de puces à 390), lien Source (#1617).
+    'catalog-fiche-sections.spec.ts',
+
+    // #1587 — pages éditoriales enso : en-tête Vallée, scène Crépuscule globale (#1619), rythme de fonds.
+    'editorial-pages.spec.ts',
+
+    // #1620 — rythme de fonds et jonctions (EnsoSection) sur les pages hors fiches et installation.
+    'enso-section-rhythm.spec.ts',
+
+    // #1619 — le CTA « Crépuscule » est global : une instance entre le contenu et le pied de page, sur les pages de chaque type.
+    'global-cta.spec.ts',
+
+    // #1554 (T2) — bord gauche, ecart de section et trait d'eyebrow communs a la home.
+    'home-foundations.spec.ts',
+
+    // #1595 — rythme de fonds et transitions T1/T2/T3, clair et sombre (27 passed en --repeat-each=3).
+    'home-rhythm.spec.ts',
+
+    // #1593 — parallaxe du hero enso : pointeur x/y, defilement, tactile, reduced-motion.
+    // Admise : 40 passed en `--repeat-each=5 --retries=0`, serveur de dev isole.
+    'home-hero-parallax.spec.ts',
+
+    // #1517 — la vitrine des themes ouvre le Theme Builder avec le theme precharge.
+    'home-themes-builder-link.spec.ts',
+
+    // #1545 — la section « preuves » affiche les chiffres que le build mesure
+    // dans le dépôt (le spec refait la mesure et compare). Admise : 25 passed
+    // en `--repeat-each=5 --retries=0`, 20,1 s, serveur de dev isolé.
+    'home-proof.spec.ts',
+
     // #953 — le catalogue ne peut plus se vider en silence.
     //
     // Ce spec existait depuis longtemps et n'etait execute par AUCUN job :
@@ -129,6 +184,15 @@ const MARKETING_GREEN_SPECS = [
     // `waitForTimeout` : c'est ce qui rendrait le fichier instable en CI, où
     // la machine est plus lente que la nôtre.
     'marketing-primary-nav.spec.ts',
+    'marketing-site-chrome.spec.ts',
+
+    // #1571 — chrome enso : header opaque papier / encre (fond calcule, pas de
+    // flou), decors `aria-hidden` (trait du header, panorama du footer), lien
+    // actif souligne au pinceau. Clair et sombre via le cookie de mode.
+    // Mesure d'admission : 30/30 en `--repeat-each=5 --retries=0` contre un
+    // build de production (port isole). Pas de controle positif contre le
+    // parent : non mesure.
+    'marketing-enso-chrome.spec.ts',
 
     // #1032 — la palette ⌘K couvre les 8 familles et se filtre par famille ;
     // le rail de navigation n'existe plus.
@@ -184,7 +248,12 @@ const MARKETING_GREEN_SPECS = [
 
     // #1172 — encart « même sujet » en index de lignes, repli au-delà de 12.
     // Mesure d'admission : voir la PR (A/B rouge sur le parent, repeat-each).
-    'marketing-catalog-related-families.spec.ts'
+    'marketing-catalog-related-families.spec.ts',
+
+    // #1517 lot 4B — les 6 cartes de la bibliotheque de la home ouvrent une VRAIE
+    // categorie du catalogue (depend de la base, comme components.spec.ts).
+    // Mesure d'admission : voir la PR #1534 (rouge sur la coquille de develop).
+    'home-library.spec.ts'
 ]
 
 /*
@@ -234,7 +303,11 @@ export default defineConfig({
     ],
 
     webServer: {
-        command: 'NUXT_IGNORE_LOCK=1 pnpm -F @origam/marketing dev',
+        // #1639 — `MARKETING_SERVE_BUILD=1` (CI) sert le build de production : c'est le rendu que recoivent
+        // les visiteurs, et il hydrate bien avant `nuxt dev`. En local le defaut reste `nuxt dev`.
+        command: process.env.MARKETING_SERVE_BUILD === '1'
+            ? `PORT=${ new URL(MARKETING_BASE_URL).port || '3000' } node packages/marketing/.output/server/index.mjs`
+            : 'NUXT_IGNORE_LOCK=1 pnpm -F @origam/marketing dev',
         cwd: REPO_ROOT,
         // ⛔ Must follow `baseURL`, never a hardcoded :3000. With
         // `reuseExistingServer: true`, a probe on :3000 that finds ANOTHER

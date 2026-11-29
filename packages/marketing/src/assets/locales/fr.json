@@ -2,19 +2,17 @@
     "a11y": {
         "skip_to_content": "Aller au contenu",
         "toggle_theme": "Basculer entre thème clair et sombre",
-        "toggle_brand_theme": "Changer de thème",
         "search": "Rechercher dans la documentation",
         "star_count": "Étoiles GitHub",
         "language": "Changer de langue",
-        "themes_chips_list": "Thèmes disponibles",
         "showcase_grid": "Vitrine des composants",
         "showcase_chip_list": "Intentions des chips",
         "playground_toolbar": "Barre d'outils de l'éditeur",
         "themes_tooling": "Compatibilité des outils",
         "themes_preview_tiles": "Aperçus des thèmes",
         "roadmap_effort": "Effort",
-        "donate": "Soutenir origam par un don",
-        "donate_qr": "Code QR menant à la page de dons"
+        "donate_qr": "Code QR menant à la page de dons",
+        "github": "origam sur GitHub"
     },
     "admin": {
         "appbar": {
@@ -128,6 +126,10 @@
         "name": "origam",
         "tagline": "Le design system Vue 3 qui marche, tout simplement."
     },
+    "catalog_index": {
+        "jump_label": "Catégories",
+        "jump_select_label": "Aller à…"
+    },
     "changelog": {
         "meta": {
             "title": "Journal des versions · origam design system",
@@ -172,13 +174,6 @@
         },
         "panel": {
             "full_link": "Journal complet sur GitHub"
-        },
-        "cta": {
-            "title": "Restez informé.",
-            "description": "Suivez le dépôt sur GitHub pour être notifié de chaque nouvelle version.",
-            "cta_github": "Étoile sur GitHub",
-            "cta_fulllog": "Lire le CHANGELOG complet",
-            "actions_label": "Suivre origam"
         },
         "versions": {
             "v260": {
@@ -260,11 +255,7 @@
         "search_page_wireframe": "Wireframe de design et aperçus de composants",
         "search_page_theming": "Générateur de thèmes visuel — personnaliser les design tokens",
         "search_page_why_origam": "Décisions de conception et philosophie",
-        "search_page_stability": "Numéros de version, cadence des releases et politique de dépréciation",
-        "star_count": "4.2k",
-        "theme": "Thème",
-        "theme_active": "Thème : {label}",
-        "theme_select_label": "Choisir le thème"
+        "search_page_stability": "Numéros de version, cadence des releases et politique de dépréciation"
     },
     "components": {
         "meta": {
@@ -272,7 +263,6 @@
             "description": "Parcourez 218 composants Vue 3 accessibles et pilotés par tokens, groupés par catégorie. Cliquez sur un composant pour voir son API, ses props, emits, slots et exemples."
         },
         "hero": {
-            "badge": "218 composants — Vue 3",
             "title_line1": "Catalogue de",
             "title_line2": "composants.",
             "subtitle": "Chaque composant d'origam est accessible, piloté par tokens et thémable. Explorez-les par catégorie, lisez l'API et voyez-les en action.",
@@ -284,8 +274,6 @@
             "count_filtered_match": "composants correspondent"
         },
         "catalog": {
-            "eyebrow": "PARCOURIR PAR CATÉGORIE",
-            "title": "Tous les composants.",
             "empty_title": "Aucun composant trouvé",
             "empty_desc": "Aucun composant ne correspond à votre recherche. Essayez un autre terme."
         },
@@ -296,8 +284,6 @@
             "external_links_label": "Ressources externes",
             "story_link": "Voir la story",
             "doc_link": "Documentation complète",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "not_found": {
                 "title": "Composant introuvable",
                 "desc": "Aucun composant ne correspond au slug",
@@ -317,7 +303,6 @@
             },
             "css_vars": {
                 "title": "Variables CSS",
-                "eyebrow": "Personnalisation",
                 "desc": "Propriétés CSS personnalisées exposées par ce composant. Surchargez-les pour personnaliser sans perdre la compatibilité avec le thème.",
                 "col_variable": "Variable",
                 "col_default": "Défaut",
@@ -325,7 +310,6 @@
             },
             "exposed": {
                 "title": "Membres exposés",
-                "eyebrow": "API",
                 "desc": "Propriétés et méthodes accessibles via ref template (defineExpose). Utilisés pour le contrôle programmatique.",
                 "col_name": "Nom",
                 "col_type": "Type",
@@ -333,14 +317,13 @@
             },
             "composable": {
                 "title": "Composable",
-                "eyebrow": "API",
                 "desc": "Composable headless pour utiliser la logique de ce composant sans le template.",
                 "signature_label": "Signature",
                 "usage_label": "Utilisation"
             },
             "a11y": {
                 "title": "Accessibilité",
-                "eyebrow": "Inclusion",
+                "eyebrow": "Accessibilité",
                 "desc": "Rôles ARIA, navigation clavier et gestion du focus. Sourcé depuis le template réel du composant.",
                 "roles_label": "Rôles ARIA",
                 "keyboard_label": "Interactions clavier",
@@ -350,7 +333,6 @@
             },
             "tokens": {
                 "title": "Design tokens",
-                "eyebrow": "Fondation",
                 "desc": "Extrait des tokens de ce composant — les variables --origam-<composant>---<propriété>, déclarées dans sa feuille de tokens tenue à la main, sans étape de build.",
                 "col_token": "Chemin du token",
                 "col_value": "Valeur",
@@ -361,7 +343,7 @@
             },
             "playground": {
                 "title": "Playground",
-                "eyebrow": "Interactif",
+                "eyebrow": "Essayer",
                 "desc": "Modifiez les props en direct et observez le composant se mettre à jour. Le snippet de code généré suit vos changements.",
                 "preview_label": "Aperçu en direct",
                 "code_label": "Code généré",
@@ -373,7 +355,10 @@
                 "reason": {
                     "needs_parent": "Sous-partie interne : elle est injectée par son composant parent et ne peut pas se rendre seule. Voir la fiche du composant parent pour un exemple vivant.",
                     "portal": "Ce composant téléporte sa surface à la fin de <body> une fois activé : il ne se rend donc jamais dans cette boîte d’aperçu. Utilisez le panneau de props et le snippet généré, puis essayez-le dans votre page."
-                }
+                },
+                "eyebrow": "Aperçu",
+                "title": "Les variantes, en direct",
+                "desc": "Les variantes documentées de ce composant, montées par le même moteur que le playground."
             },
             "examples": {
                 "title": "Exemples",
@@ -382,19 +367,16 @@
             },
             "family": {
                 "title": "Famille",
-                "eyebrow": "Écosystème",
                 "desc": "Composants du même dossier qui partagent les conventions et se composent souvent ensemble."
             },
             "related": {
                 "title": "Éléments liés",
-                "eyebrow": "Écosystème",
                 "desc": "Composants et directives d'autres dossiers qui collaborent avec celui-ci.",
                 "kind_component": "composant",
                 "kind_directive": "directive"
             },
             "props": {
                 "title": "Props",
-                "eyebrow": "API",
                 "desc": "Toutes les props acceptées par ce composant, avec leur type, valeur par défaut et description.",
                 "table_caption": "Props",
                 "col_name": "Nom",
@@ -404,7 +386,6 @@
             },
             "emits": {
                 "title": "Emits",
-                "eyebrow": "API",
                 "desc": "Événements émis par ce composant.",
                 "table_caption": "Événements",
                 "col_event": "Événement",
@@ -413,7 +394,6 @@
             },
             "slots": {
                 "title": "Slots",
-                "eyebrow": "API",
                 "desc": "Emplacements de contenu exposés par ce composant.",
                 "table_caption": "Slots",
                 "col_slot": "Slot",
@@ -436,6 +416,21 @@
                 "beta": "bêta",
                 "experimental": "expérimental",
                 "deprecated": "déprécié"
+            },
+            "api": {
+                "eyebrow": "API",
+                "title": "Props, slots, événements",
+                "desc": "Ce que le composant accepte, émet et expose."
+            },
+            "style": {
+                "eyebrow": "Style",
+                "title": "Variables CSS et tokens",
+                "desc": "Ce qu’un thème peut surcharger quand aucune prop ne suffit."
+            },
+            "ecosystem": {
+                "eyebrow": "Écosystème",
+                "title": "Famille et voisins",
+                "desc": "Les composants livrés avec celui-ci, et les éléments avec lesquels il travaille."
             }
         },
         "playground": {
@@ -656,7 +651,6 @@
             "description": "Parcourez 80+ composables regroupés par domaine. Chacun expose une signature documentée, des paramètres, des valeurs de retour et des exemples d'usage."
         },
         "hero": {
-            "badge": "80+ composables — Vue 3",
             "title_line1": "Catalogue de",
             "title_line2": "composables.",
             "subtitle": "Chaque composable d'origam est documenté avec sa vraie signature TypeScript, ses paramètres et ses valeurs de retour — extraits directement du code source du DS.",
@@ -668,8 +662,6 @@
             "count_domains": "domaines"
         },
         "catalog": {
-            "eyebrow": "PARCOURIR PAR DOMAINE",
-            "title": "Tous les composables.",
             "empty_title": "Aucun composable trouvé",
             "empty_desc": "Aucun composable ne correspond à « {query} ». Essayez un autre terme."
         },
@@ -678,8 +670,6 @@
                 "title": "{name} · composables origam"
             },
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "consumed_label": "Interfaces consommées",
             "hero": {
                 "source_label": "Source",
@@ -728,7 +718,6 @@
             "description": "Parcourez les constantes SCREAMING_SNAKE_CASE exportées par origam. Cliquez sur une constante pour voir sa définition, ses valeurs et les parties du DS qui l'utilisent."
         },
         "hero": {
-            "badge": "Constantes exportées",
             "title_line1": "API",
             "title_line2": "constantes.",
             "subtitle": "Chaque constante SCREAMING_SNAKE_CASE exportée par origam. Entièrement documentée avec ses définitions, ses valeurs et des références croisées vers les parties du DS qui les utilisent.",
@@ -740,8 +729,6 @@
             "count_categories": "catégories"
         },
         "catalog": {
-            "eyebrow": "PARCOURIR PAR CATÉGORIE",
-            "title": "Toutes les constantes.",
             "empty_title": "Aucune constante trouvée",
             "empty_desc": "Aucune constante ne correspond à « {query} ». Essayez un autre terme."
         },
@@ -750,8 +737,6 @@
                 "title": "{name} · constantes origam"
             },
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "hero": {
                 "source_label": "Source"
             },
@@ -817,13 +802,21 @@
             "body": "Ce projet ne publie aucune adresse e-mail, et aucune n’est dissimulée derrière un formulaire sur ce site. Les demandes faites à découvert reçoivent une réponse à découvert : il n’y a pas de canal privé, ni d’engagement sur le délai de réponse."
         }
     },
+    "cta": {
+        "title": "Installez origam.",
+        "description": "Une commande, puis le plugin et un premier composant. Sous Nuxt, un module à ajouter.",
+        "command_label": "Commande d'installation",
+        "copy": "Copier",
+        "copied": "Copié",
+        "alternatives": "ou",
+        "github": "Voir le dépôt GitHub"
+    },
     "directives": {
         "meta": {
             "title": "Directives · origam design system",
             "description": "Six directives runtime qui étendent les templates Vue : détection de clic à l'extérieur, application du contraste, classes au survol, suivi d'intersection, effets d'ondulation et gestes tactiles/swipe."
         },
         "hero": {
-            "badge": "6 directives — Vue 3",
             "title_line1": "Directives de",
             "title_line2": "template.",
             "subtitle": "Six directives runtime qui étendent n'importe quel template Vue. De la détection de clic à l'extérieur aux effets d'ondulation, en passant par les gestes swipe, le suivi de viewport, les classes au survol et l'application du contraste WCAG.",
@@ -834,8 +827,6 @@
             "count_total": "directives — enregistrées globalement"
         },
         "catalog": {
-            "eyebrow": "RÉFÉRENCE API",
-            "title": "Toutes les directives.",
             "empty_title": "Aucune directive trouvée",
             "empty_desc": "Aucune directive ne correspond à « {query} ». Essayez un autre terme.",
             "card_tag": "directive"
@@ -846,8 +837,6 @@
             },
             "category": "Directive",
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "hero": {
                 "story_label": "Story",
                 "source_label": "Source",
@@ -899,7 +888,6 @@
             "description": "Parcourez les enums TypeScript utilisés dans les props d'origam. Cliquez sur un enum pour voir sa définition, ses membres et les composants qui l'utilisent."
         },
         "hero": {
-            "badge": "Enums TypeScript",
             "title_line1": "API",
             "title_line2": "énumérations.",
             "subtitle": "Chaque enum TypeScript utilisé dans les props d'origam. Entièrement documenté avec ses définitions, ses membres et des références croisées vers les composants qui les utilisent.",
@@ -911,8 +899,6 @@
             "count_categories": "catégories"
         },
         "catalog": {
-            "eyebrow": "PARCOURIR PAR CATÉGORIE",
-            "title": "Tous les enums.",
             "empty_title": "Aucun enum trouvé",
             "empty_desc": "Aucun enum ne correspond à « {query} ». Essayez un autre terme."
         },
@@ -921,8 +907,6 @@
                 "title": "{name} · enums API origam"
             },
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "hero": {
                 "source_label": "Source"
             },
@@ -962,162 +946,80 @@
         }
     },
     "footer": {
-        "tagline": "Le design system Vue 3 qui marche, tout simplement.",
-        "product": {
-            "title": "Produit",
-            "charts": "Graphiques",
-            "themes": "Thèmes"
-        },
-        "resources": {
-            "title": "Ressources",
+        "brand_tagline": "DESIGN SYSTEM",
+        "social": {
             "github": "GitHub",
-            "discord": "Discord",
-            "discussions": "Discussions",
-            "twitter": "Twitter",
-            "support": "Soutenir origam"
+            "x": "X",
+            "youtube": "YouTube"
         },
         "legal": {
-            "title": "Mentions légales",
-            "license": "Licence MIT",
+            "title": "Informations légales",
             "privacy": "Confidentialité",
             "contact": "Contact",
+            "support": "Soutenir origam",
             "legal_notice": "Mentions légales"
         },
-        "copyright": "© 2026 origam · MIT",
-        "made_with": "Fait avec origam, par des humains.",
-        "donate": "Soutenir origam"
+        "copyright": "© 2026 Elysera · Licence MIT · Fait avec origam"
     },
     "home": {
         "meta": {
-            "title": "origam · design system Vue 3",
-            "description": "218 composants. 26 primitives de graphiques. Accessibilité complète. Design tokens prêts à l'emploi. Conçu pour Vue 3 avec une DX TypeScript-first."
+            "title": "origam · le design system Vue 3 qui se plie à votre marque",
+            "description": "97 familles de composants Vue 3, des formulaires aux graphiques. Un thème est un objet : vous réglez d'abord les props, puis les tokens. Licence MIT."
         },
         "hero": {
-            "badge": "v{version} — 26 graphiques livrés, conforme WCAG 2.1 AA",
-            "title_line1": "Le design system Vue 3",
-            "title_line2": "qui marche, tout simplement.",
-            "subtitle": "218 composants. 26 primitives de graphiques. Accessibilité complète. Design tokens prêts à l'emploi. Conçu pour Vue 3 avec une DX TypeScript-first.",
-            "cta_components": "Parcourir les composants",
-            "cta_github": "Star sur GitHub",
-            "install": "npm install origam",
-            "copy": "Copier",
-            "copied": "Copié",
-            "ctas_label": "Appels à l'action du hero"
+            "eyebrow": "DESIGN SYSTEM VUE 3",
+            "title": "Le design system Vue 3 qui se plie à votre marque",
+            "tagline": "Les props d'abord, le CSS ensuite.",
+            "description": "97 familles de composants, des formulaires aux graphiques, et un module Nuxt dans le même paquet. Un thème est un objet : une seule écriture pour tout le catalogue.",
+            "cta_start": "Installer",
+            "cta_github": "Voir sur GitHub",
+            "ctas_label": "Appels à l'action du hero",
+            "proof": "Licence MIT · Vue 3.5+ · Module Nuxt inclus",
+            "install": "npm i origam"
         },
-        "kpis": {
-            "title": "origam en chiffres",
-            "components_value": "218",
-            "components_label": "Composants",
-            "charts_value": "26",
-            "charts_label": "Primitives de graphiques",
-            "a11y_value": "100%",
-            "a11y_label": "WCAG 2.1 AA",
-            "size_value": "<50ko",
-            "size_label": "Tree-shakable",
-            "license_value": "MIT",
-            "license_label": "Open source",
-            "npm_downloads_label": "téléchargements npm / semaine",
-            "github_stars_label": "étoiles GitHub"
-        },
-        "features": {
-            "eyebrow": "CE QU'IL Y A DEDANS",
-            "title": "Tout ce que vous attendez. Rien de superflu.",
-            "title_line1": "Tout ce que vous attendez.",
-            "title_line2": "Rien de superflu.",
-            "subtitle": "Une boîte à outils complète pour livrer des apps Vue 3 — des primitives atomiques à la dataviz complexe, chaque pièce testée, thémée et conforme a11y.",
-            "charts": {
-                "title": "26 primitives de graphiques",
-                "description": "Ligne, aire, barre, donut, chandelier, heatmap — une couverture digne de Highcharts, sans la licence."
+        "benefits": {
+            "label": "Pourquoi Origam",
+            "components": {
+                "title": "Un catalogue entier",
+                "description": "97 familles, dont 29 types de graphiques"
             },
-            "a11y": {
-                "title": "Vérifié WCAG 2.1 AA",
-                "description": "Chaque composant est livré avec des tests d'accessibilité axe-core + Playwright. Clavier, lecteurs d'écran, mouvement : couverts."
+            "theming": {
+                "title": "Thème par les props",
+                "description": "Un seul objet de thème règle tout le catalogue"
             },
-            "tokens": {
-                "title": "Design tokens",
-                "description": "Multi-thème via un objet de thème props-first. createOrigam() le résout sur tout le catalogue, sans qu'aucun composant n'ait à s'y abonner — basculez entre clair, sombre ou votre propre marque à l'exécution, sans remontage."
+            "accessibility": {
+                "title": "Accessibilité testée",
+                "description": "Testé automatiquement avec axe-core sur 220 stories"
             },
-            "typescript": {
-                "title": "TypeScript d'abord",
-                "description": "Mode strict, inférence de types complète, génériques sur Data Table/List. Votre IDE vous remerciera."
-            },
-            "css": {
-                "title": "CSS d'abord",
-                "description": "Container queries, :has(), color-mix(), view-transition-name. On utilise le CSS moderne pour que vous n'ayez pas à le réinventer."
-            },
-            "composition": {
-                "title": "Composition API",
-                "description": "Construit sur script setup + Composition API. Composables headless exposés quand vous devez descendre au bas niveau."
+            "ecosystem": {
+                "title": "Vue, Nuxt, SSR",
+                "description": "Module Nuxt et rendu serveur dans le même paquet"
             }
         },
         "playground": {
-            "eyebrow": "EXEMPLE DE CODE",
             "title": "Quelques lignes, de vrais composants.",
-            "file": "App.vue",
-            "caption": "L'aperçu affiche le rendu du code montré à gauche."
+            "btn_primary": "Primaire",
+            "btn_secondary": "Secondaire",
+            "btn_ghost": "Fantôme"
         },
-        "showcase": {
-            "eyebrow": "VITRINE",
-            "title": "218 composants. Une seule âme.",
-            "title_line1": "218 composants.",
-            "title_line2": "Une seule âme.",
-            "view_all": "Voir tout",
-            "data_table": {
-                "title": "Data Table",
-                "caption": "Triable · filtrable · virtualisé",
-                "badge": "Data",
-                "col_project": "PROJET",
-                "col_name": "Nom",
-                "col_owner": "Responsable",
-                "col_status": "Statut",
-                "row_menu": "Actions de ligne",
-                "row1_name": "Version Aurora",
-                "row1_owner": "Arnaud",
-                "row1_status": "Livré",
-                "row2_name": "Tokens v2",
-                "row2_owner": "Léa",
-                "row2_status": "En revue",
-                "row3_name": "Audit a11y",
-                "row3_owner": "Jade",
-                "row3_status": "Livré",
-                "row4_name": "Moteur de graphiques",
-                "row4_owner": "Marc",
-                "row4_status": "Brouillon",
-                "row5_name": "Nouveau thème",
-                "row5_owner": "Romi",
-                "row5_status": "En revue"
-            },
-            "chart_line": {
-                "title": "Chart Line",
-                "caption": "+12,4 % ce mois-ci"
-            },
-            "switch": {
-                "title": "Switch",
-                "caption": "inset · plat · défaut",
-                "state_off": "Désactivé",
-                "state_on": "Activé"
-            },
-            "chips": {
-                "title": "Chips",
-                "caption": "6 intentions",
-                "primary": "Primaire",
-                "neutral": "Neutre",
-                "success": "Succès",
-                "warning": "Avertissement",
-                "danger": "Danger",
-                "info": "Info"
-            },
-            "avatar_group": {
-                "title": "Groupe d'avatars",
-                "caption": "+3 membres"
-            }
+        "library": {
+            "eyebrow": "Un catalogue complet",
+            "title": "Du formulaire au graphique.",
+            "text": "97 familles de composants dans un seul paquet, graphiques compris : aucune bibliothèque à brancher à côté.",
+            "forms": "Formulaires",
+            "navigation": "Navigation",
+            "data": "Données",
+            "charts": "Graphiques",
+            "charts_hint": "{count} types, de la ligne à la heatmap",
+            "feedback": "Alertes et états",
+            "overlays": "Fenêtres et menus",
+            "layout": "Mise en page"
         },
         "themes": {
             "eyebrow": "THÉMATISATION",
-            "title_line1": "Un design system.",
-            "title_line2": "Toutes les marques.",
-            "subtitle": "Design tokens tenus à la main, props-first — multi-thème nativement. Basculez entre clair, sombre ou votre marque à l'exécution, sans remontage.",
-            "chip_origam": "Origam",
+            "title_line1": "Un objet de thème.",
+            "title_line2": "Une identité par marque.",
+            "subtitle": "Huit identités, écrites avec l'objet de thème public, comme le sera la vôtre. Claires ou sombres, elles changent à l'exécution.",
             "chip_glass": "Glass",
             "chip_geek": "Geek",
             "chip_cartoon": "Cartoon",
@@ -1126,67 +1028,78 @@
             "chip_ecom": "Ecom",
             "chip_apple": "Apple",
             "tooling_label": "Outillage",
-            "tooling_theming": "→ theming props-first, tout le catalogue",
-            "tooling_tokens": "→ CSS/SCSS tenus à la main, sans build",
+            "tooling_theming": "→ les props d'abord, tout le catalogue",
+            "tooling_tokens": "→ tokens en CSS/SCSS simples, sans étape de build",
             "preview_light": "light.json",
             "preview_dark": "dark.json",
             "preview_brand_a": "brand-a.json",
             "preview_brand_b": "brand-b.json",
-            "preview_button": "Bouton",
-            "actions_label": "Essayer le générateur de thème",
-            "cta_builder": "Essayer le générateur de thème"
+            "preview_open": "Personnaliser",
+            "preview_open_aria": "Personnaliser le thème {theme} dans le Theme Builder",
+            "actions_label": "Ouvrir le Theme Builder",
+            "cta_builder": "Ouvrir le Theme Builder",
+            "note": "Le paquet npm livre le thème de base origam. Les autres sont des exemples, à ouvrir dans le Theme Builder."
         },
-        "cta": {
-            "title": "Prêt à livrer plus vite ?",
-            "description": "Démarrez votre projet Vue 3 avec origam en 30 secondes.",
-            "cta_start": "Commencer",
-            "cta_docs": "Lire la doc",
-            "actions_label": "Commencer"
+        "proof": {
+            "eyebrow": "Mesuré dans le code",
+            "title": "Ce que le dépôt permet de vérifier",
+            "intro": "Des chiffres mesurés dans le code, à chaque publication.",
+            "families_label": "familles de composants",
+            "charts_label": "types de graphiques",
+            "a11y_label": "stories testées avec axe-core",
+            "unit_label": "fichiers de tests unitaires",
+            "e2e_label": "fichiers de tests e2e",
+            "license_label": "licence libre",
+            "families_definition": "Un dossier de premier niveau de packages/ds/src/components.",
+            "charts_definition": "Une valeur de l'énumération CHART_TYPE.",
+            "a11y_definition": "Une entrée de SWEPT_STORIES, balayée sur sa variante par défaut ; seules les violations serious et critical bloquent.",
+            "unit_definition": "Un fichier *.spec.ts sous packages/tests/TU : des fichiers, pas un nombre de tests.",
+            "e2e_definition": "Un fichier *.spec.ts sous packages/tests/e2e : des fichiers, pas un nombre de tests.",
+            "license_definition": "Le champ license du paquet publié."
         }
     },
     "installation": {
         "meta": {
             "title": "Installation · origam design system",
-            "description": "Lancez origam en quelques minutes. Installez le package npm, enregistrez le plugin et commencez à construire avec 218 composants Vue 3 accessibles."
+            "description": "Installez origam avec npm i origam, enregistrez le plugin et affichez votre premier composant. 97 familles Vue 3, module Nuxt inclus."
         },
         "hero": {
             "badge": "npm install origam",
             "title_line1": "Prêt à tourner",
             "title_line2": "en quelques minutes.",
-            "subtitle": "Installez origam, enregistrez le plugin et commencez à construire avec 218 composants Vue 3 accessibles et pilotés par tokens."
+            "subtitle": "Installez origam, enregistrez le plugin et construisez avec 97 familles de composants Vue 3."
         },
         "steps": {
             "eyebrow": "ÉTAPE PAR ÉTAPE",
-            "title_line1": "Cinq étapes.",
-            "title_line2": "C'est parti.",
-            "subtitle": "De zéro à une app Vue 3 entièrement thémée avec origam — sans boilerplate.",
-            "list_label": "Étapes d'installation",
             "install": {
-                "title": "1. Installer",
+                "title": "Installer",
                 "description": "Ajoutez origam à votre projet avec votre gestionnaire de paquets préféré.",
                 "pm_label": "Gestionnaire de paquets",
                 "copy": "Copier",
                 "copied": "Copié"
             },
             "register": {
-                "title": "2. Enregistrer le plugin",
+                "title": "Enregistrer le plugin",
                 "description": "Importez les feuilles de tokens et enregistrez origam comme plugin Vue dans votre fichier d'entrée.",
                 "note": "createOrigam() accepte un sac d'options facultatif pour configurer les icônes, la locale, l'affichage, le SSR, les alias et plus encore. Par défaut, tous les composants et directives sont enregistrés globalement — mais aucun thème n'est installé tant que vous n'en passez pas un explicitement, comme ci-dessus."
             },
             "use": {
-                "title": "3. Utiliser un composant",
+                "title": "Utiliser un composant",
                 "description": "Tous les composants sont enregistrés globalement. Placez n'importe quel composant Origam dans vos templates — aucun import par fichier nécessaire."
             },
             "theming": {
-                "title": "4. Thématisation",
+                "title": "Thématisation",
                 "description": "origam est livré avec des thèmes clair et sombre. Basculez statiquement via un attribut HTML, ou à l'exécution avec le composable useTheme.",
+                "eyebrow": "Au besoin",
+                "tabs_label": "Exemples de thématisation",
+                "tab_scoped": "Sous-arbre",
                 "sub_static": "Bascule statique — attribut HTML (omettre pour suivre la préférence système) :",
                 "sub_runtime": "Bascule à l'exécution — composable useTheme :",
                 "sub_scoped": "Surcharge de sous-arbre :",
                 "note": "Importez origam/tokens/css/dark une fois au démarrage pour activer la feuille de tokens sombre."
             },
             "nuxt": {
-                "title": "5. Intégration Nuxt",
+                "title": "Intégration Nuxt",
                 "description": "Vous utilisez Nuxt 3 ou Nuxt 4 ? Le module Nuxt officiel origam est inclus dans le même package — pas d'installation supplémentaire.",
                 "note": "Le module Nuxt est livré en sous-export (origam/nuxt) — aucun package séparé à installer. Il auto-importe tous les composants et composables, et résout les thèmes de manière SSR-safe."
             }
@@ -1195,6 +1108,8 @@
             "eyebrow": "PRÉREQUIS",
             "title": "Dépendances pairs.",
             "subtitle": "origam a une empreinte minimale. Vue 3 est le seul peer obligatoire — tout le reste est optionnel et tree-shaké quand non utilisé.",
+            "tag_required": "Obligatoire",
+            "tag_optional": "Optionnel",
             "table_caption": "Dépendances pairs",
             "col_pkg": "Package",
             "col_required": "Requis",
@@ -1203,14 +1118,6 @@
             "vue_i18n_used_by": "Optionnel — composable locale",
             "vue_router_used_by": "Optionnel — composants lien",
             "node_note": "Node >= 22 est requis pour compiler origam depuis les sources. Les consommateurs n'ont besoin que de Vue 3.5+ à l'exécution."
-        },
-        "cta": {
-            "title": "Prêt à construire ?",
-            "description": "Explorez le catalogue complet de composants, parcourez les stories interactives ou plongez dans le code source sur GitHub.",
-            "cta_components": "Parcourir les composants",
-            "cta_github": "Voir sur GitHub",
-            "cta_stability": "Stabilité et versionnement",
-            "actions_label": "Explorer origam"
         }
     },
     "interfaces": {
@@ -1219,7 +1126,6 @@
             "description": "Parcourez les interfaces TypeScript de props utilisées à travers les composants origam. Cliquez sur une interface pour voir sa définition, ses propriétés et les composants qui l'utilisent."
         },
         "hero": {
-            "badge": "Interfaces TypeScript",
             "title_line1": "Interfaces",
             "title_line2": "API.",
             "subtitle": "Chaque interface de props utilisée à travers les composants origam. Entièrement documentée avec définitions, propriétés, chaînes d'héritage et références croisées vers les composants qui les utilisent.",
@@ -1231,8 +1137,6 @@
             "count_categories": "catégories"
         },
         "catalog": {
-            "eyebrow": "PARCOURIR PAR CATÉGORIE",
-            "title": "Toutes les interfaces.",
             "empty_title": "Aucune interface trouvée",
             "empty_desc": "Aucune interface ne correspond à « {query} ». Essayez un autre terme."
         },
@@ -1246,8 +1150,6 @@
                 "title": "{name} · interfaces API origam"
             },
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "hero": {
                 "source_label": "Source"
             },
@@ -1291,6 +1193,7 @@
         }
     },
     "nav": {
+        "home": "Accueil",
         "components": "Composants",
         "docs": "Docs",
         "stories": "Stories",
@@ -1317,7 +1220,9 @@
         "a11y": {
             "open_section": "Ouvrir le menu {section}",
             "nav_primary": "Navigation principale",
-            "sitemap": "Plan du site"
+            "sitemap": "Plan du site",
+            "open_menu": "Ouvrir le menu de navigation",
+            "mobile_menu": "Menu de navigation"
         }
     },
     "privacy": {
@@ -1338,7 +1243,7 @@
             "title": "Cookies",
             "intro": "La navigation sur ce site ne pose de cookies que pour deux choses, toutes deux des préférences que vous avez choisies vous-même :",
             "locale": "origam_locale — la langue d’affichage, pour que le site ne revienne pas à l’anglais à votre prochaine visite.",
-            "theme": "origam-theme et origam-mode — le thème et l’apparence claire ou sombre que vous avez sélectionnés.",
+            "theme": "origam-mode — l’apparence claire ou sombre que vous avez sélectionnée.",
             "admin": "Un cookie de session distinct existe pour l’espace d’administration privé. Il est créé en s’y connectant, jamais en naviguant sur le site public."
         },
         "storage": {
@@ -1351,7 +1256,7 @@
         },
         "third_party": {
             "title": "Aucun tiers",
-            "body": "Rien, sur les pages de ce site, n’est chargé depuis le serveur d’une autre entreprise. Les polices de caractères — Fraunces, Inter et JetBrains Mono — sont servies par ce site lui-même, depuis son propre dossier /fonts. Elles étaient auparavant demandées à Google Fonts, ce qui révélait votre adresse IP et votre navigateur à Google sur chaque page ; cette requête n’existe plus. Les dix-neuf pages publiques ont été chargées une à une avec le journal réseau ouvert, et aucune n’a contacté d’autre hôte que celui-ci.",
+            "body": "Rien, sur les pages de ce site, n’est chargé depuis le serveur d’une autre entreprise. Les polices de caractères — Sora, Inter, Fraunces et JetBrains Mono — sont servies par ce site lui-même, depuis son propre dossier /fonts. Elles étaient auparavant demandées à Google Fonts, ce qui révélait votre adresse IP et votre navigateur à Google sur chaque page ; cette requête n’existe plus. Les dix-neuf pages publiques ont été chargées une à une avec le journal réseau ouvert, et aucune n’a contacté d’autre hôte que celui-ci.",
             "embeds": "Une exception, mesurée et nommée : les stories de composants publiées sous /stories sont une compilation séparée, produite par un outil tiers ; ouvrir cette page charge sa police d’interface depuis Google Fonts et ses icônes depuis api.iconify.design. On y accède en suivant un lien, jamais en naviguant sur le site. La documentation de référence sous /docs est elle aussi une compilation séparée ; elle n’a pas été mesurée, rien n’en est donc affirmé ici.",
             "links": "Les autres adresses externes de ce site — le dépôt GitHub, la page de don, Discord — sont de simples liens. Rien ne leur est demandé tant que vous ne cliquez pas."
         },
@@ -1364,12 +1269,16 @@
     },
     "catalog_nav": {
         "family_menu_label": "Changer de famille — actuelle : {name}",
-        "related_title": "Même sujet dans les autres familles",
         "related_show_all": "Tout afficher ({count})",
         "related_show_fewer": "Afficher moins",
         "prev_next_label": "Précédent et suivant dans cette famille",
         "previous": "Précédent",
         "next": "Suivant"
+    },
+    "catalog_fiche": {
+        "toc_heading": "Sur cette page",
+        "ecosystem_eyebrow": "Écosystème",
+        "ecosystem_title": "Le même sujet dans les autres familles"
     },
     "reference": {
         "row_list": {
@@ -1383,7 +1292,7 @@
             "description": "Où en est origam aujourd'hui, ce qui a été livré, et ce qui arrive. Public, honnête, mis à jour à chaque release."
         },
         "hero": {
-            "badge": "v{version} — Vague 4 livrée",
+            "badge": "v{version} — publiée sur npm",
             "title_line1": "Feuille de route.",
             "title_line2": "Honnête & publique.",
             "subtitle": "origam est un design system Vue 3 en phase de démarrage. Voici où nous en sommes aujourd'hui, ce que nous avons livré, et ce qui arrive.",
@@ -1400,17 +1309,15 @@
             "monorepo": "Monorepo en place — 5 packages pnpm workspace (ds, docs, marketing, stories, tests), la bibliothèque publiant toujours depuis packages/ds",
             "bundle_monitoring": "Aucun suivi de la taille du bundle — aucun budget de poids n'est imposé sur les sous-exports",
             "wave4_shipped": "Wave 4 livrée — 13 composants + support des dégradés + OrigamTextMask (v2.6.0)",
-            "ci_pipeline": "Chaîne d'intégration complète — 20 jobs répartis sur 5 workflows : lint, gardes d'architecture, garde des migrations, vérification des types, tests unitaires, builds, contrôle i18n, contrôle de dérive du changelog, e2e, e2e marketing, a11y des composants, a11y marketing et régression visuelle",
             "docs_deployed": "Documentation et stories déployées — la référence VitePress et le build Histoire répondent tous deux en HTTP 200",
-            "unit_tests": "7 192 tests unitaires au vert sur 564 fichiers de specs — 77,8 % des instructions et 79,9 % des lignes couvertes",
-            "e2e_specs": "256 fichiers de specs Playwright pour 218 stories — chaque famille de composants a son garde-fou e2e",
-            "guards": "29 gardes d'architecture sur 29 au vert, et 16 auto-tests sur 16 prouvant que les détecteurs mesurent encore",
+            "unit_tests": "{unit} fichiers de tests unitaires et {e2e} fichiers de tests e2e",
+            "guards": "{guards} garde-fous d'architecture",
             "inspection": "Inspectés le 1er septembre 2026 : 216 composants sur 8 critères — rendu, canal du thème, réactivité, résolution des props, emits, sémantique, cohérence story et doc, chaînes en dur : zéro défaut à cette date",
             "sonarqube": "SonarQube branché avec la couverture des tests unitaires et une quality gate qui bloque sur la sécurité et la criticité",
             "dependency_automation": "Mises à jour de dépendances automatisées — Dependabot ouvre chaque semaine des pull requests groupées pour npm et GitHub Actions",
             "a11y_sweep": "Les overlays n'ont toujours pas d'assertions de piège au focus — un seul composant de toute la famille est couvert, alors que le balayage par composant barre désormais la CI sur une baseline de violations vide",
             "visual_regression": "La régression visuelle est seulement amorcée — la suite en conteneur épinglé ne couvre qu'un composant pour l'instant",
-            "measured_on": "Mesuré sur le dépôt le 25 septembre 2026",
+            "measured_on": "Mesuré le {date}",
             "live_title": "En place aujourd’hui ({count})",
             "pending_title": "Pas encore ({count})"
         },
@@ -1428,7 +1335,7 @@
             "stories": "stories interactives",
             "themes": "thèmes de base (clair + sombre)",
             "token_tiers": "niveaux de design tokens",
-            "measured_on": "Compté dans l’arbre source du dépôt le 25 septembre 2026"
+            "measured_on": "Mesuré le {date}"
         },
         "waves": {
             "wave1": {
@@ -1455,10 +1362,10 @@
         "phases": {
             "eyebrow": "LA SUITE",
             "title": "Une roadmap par phases.",
-            "subtitle": "Chaque phase s’appuie sur la précédente. L’ordre reflète de vraies dépendances techniques, pas des jalons arbitraires. Dépliez une phase pour lire chaque chantier en entier.",
+            "subtitle": "Chaque phase s'appuie sur la précédente. L'ordre suit les dépendances techniques, pas un calendrier.",
             "short_term": {
-                "eyebrow": "Q3 2026",
-                "title": "Court terme",
+                "eyebrow": "Prochainement",
+                "title": "Phase 1",
                 "a11y_audit": {
                     "title": "Audit d'accessibilité des overlays",
                     "description": "Le balayage axe par composant barre la CI sur une baseline de violations vide : la passe automatisée est donc couverte. Ce qui manque est le contrat propre aux overlays — le piège au focus, sa restitution, aria-modal et la touche Échap ne sont assertés que pour Dialog, Select et la palette de commandes ; Menu, menu contextuel, Tooltip, Drawer, Sheet et Snackbar n’en ont aucun."
@@ -1481,8 +1388,8 @@
                 }
             },
             "mid_term": {
-                "eyebrow": "Q4 2026 / Q1 2027",
-                "title": "Moyen terme",
+                "eyebrow": "Ensuite",
+                "title": "Phase 2",
                 "v3": {
                     "title": "v3.0.0 — Strategy B",
                     "description": "Suppression des retours *Styles quand la valeur est tokenisée. Les classes utilitaires deviennent l'unique API. ~2× moins de calcul réactif."
@@ -1549,8 +1456,8 @@
                 }
             },
             "long_term": {
-                "eyebrow": "> 6 MOIS",
-                "title": "Long terme",
+                "eyebrow": "Plus tard",
+                "title": "Phase 3",
                 "vapor": {
                     "title": "Vue Vapor mode (exploratoire)",
                     "description": "Compilation sans virtual DOM — ~40 % moins d'overhead runtime. POC sur 5 composants pivots, benchmarks d'abord."
@@ -1628,13 +1535,6 @@
             "large": "L",
             "xlarge": "XL"
         },
-        "cta": {
-            "title": "Suivez l'avancement.",
-            "description": "Mettez une étoile au dépôt sur GitHub pour rester informé. Les contributions et retours sont les bienvenus.",
-            "cta_github": "Star sur GitHub",
-            "cta_changelog": "Lire le CHANGELOG",
-            "actions_label": "Suivre origam"
-        },
         "catalogue": {
             "eyebrow": "TOUT LE CATALOGUE EST LIVRÉ",
             "title_line1": "{count} composants",
@@ -1657,39 +1557,45 @@
         "hero": {
             "badge": "Politique de versionnement",
             "title": "Stabilité et versionnement",
-            "lead": "Un numéro de version élevé et des releases fréquentes ne signifient pas qu’origam casse souvent. Cette page explique ce que signifie le numéro, comment les releases sont publiées et où les changements sont consignés."
+            "lead": "Un numéro de version élevé et des releases fréquentes ne signifient pas qu'origam casse souvent : 143 versions publiées depuis juillet 2025. Cette page dit ce que le numéro signifie et où lire les changements."
         },
         "sections": {
             "number": {
                 "title": "Ce que signifie le numéro 2.x",
                 "p1": "Le numéro 2.x est historique. En pratique, origam est un projet pré-1.0 qui porte une étiquette 2.x.",
-                "p2": "En dessous de la 3.0.0, les numéros mineur et correctif relèvent de la comptabilité, pas d’un contrat de compatibilité."
+                "p2": "En dessous de la 3.0.0, les numéros mineur et correctif relèvent de la comptabilité, pas d’un contrat de compatibilité.",
+                "eyebrow": "Le numéro"
             },
             "cadence": {
                 "title": "Pourquoi les releases sont fréquentes",
                 "p1": "Chaque changement fusionné dans le paquet publié obtient sa propre release corrective. Les changements ne sont pas retenus pour être groupés dans une release hebdomadaire ou mensuelle : le numéro de correctif grimpe donc vite.",
-                "p2": "Un correctif est une correction de bug. Une mineure est une fonctionnalité de taille moyenne, à impact limité sur l’usage existant. Les changements qui ne touchent pas le paquet publié, comme ce site, la documentation, les tests ou l’outillage, ne produisent aucune release."
+                "p2": "Un correctif est une correction de bug. Une mineure est une fonctionnalité de taille moyenne, à impact limité sur l’usage existant. Les changements qui ne touchent pas le paquet publié, comme ce site, la documentation, les tests ou l’outillage, ne produisent aucune release.",
+                "eyebrow": "Cadence"
             },
             "breaking": {
                 "title": "Comment sortent les ruptures",
                 "p1": "Jusqu’à la 3.0.0, une rupture peut sortir dans une version mineure. Elle est alors documentée explicitement et honnêtement dans le CHANGELOG.",
                 "p2": "Le CHANGELOG est l’endroit à consulter avant de monter de version mineure.",
-                "cta": "Lire le changelog"
+                "cta": "Lire le changelog",
+                "eyebrow": "Ruptures"
             },
             "major": {
                 "title": "Ce que sera la 3.0.0",
                 "p1": "La 3.0.0 est réservée à la séparation du paquet en modules. Ce sera la première rupture majeure annoncée.",
                 "p2": "Rien d’autre ne sort sous ce numéro : ni un lot de corrections de bugs, ni une mise à jour de dépendance. Cette page ne donne pas de date.",
-                "cta": "Voir la roadmap"
+                "cta": "Voir la roadmap",
+                "eyebrow": "Prochaine majeure"
             },
             "deprecation": {
                 "title": "Politique de dépréciation",
                 "p1": "Il n’y a pas de long cycle de dépréciation. Au stade actuel du projet, la rupture nette est préférée à une couche de compatibilité : une API dépréciée est retirée dès que quelqu’un s’en occupe, dans une version mineure, et le retrait est consigné dans le CHANGELOG.",
-                "p2": "Les dépréciations annoncées pour la prochaine majeure ne sont pas retenues jusqu’à la 3.0.0. C’est une règle pour le stade actuel du projet, pas une garantie permanente."
+                "p2": "Les dépréciations annoncées pour la prochaine majeure ne sont pas retenues jusqu’à la 3.0.0. C’est une règle pour le stade actuel du projet, pas une garantie permanente.",
+                "eyebrow": "Dépréciation"
             },
             "limits": {
                 "title": "Ce que cette page ne promet pas",
-                "p1": "Cette page décrit comment les versions sont numérotées et annoncées. origam ne publie aucune ligne à support long terme, aucune fenêtre de support et aucun délai de réponse garanti."
+                "p1": "Cette page décrit comment les versions sont numérotées et annoncées. origam ne publie aucune ligne à support long terme, aucune fenêtre de support et aucun délai de réponse garanti.",
+                "eyebrow": "Limites"
             }
         }
     },
@@ -1706,12 +1612,14 @@
         "give": {
             "title": "Faire un don",
             "hint": "Scannez le code avec votre téléphone, ou utilisez le bouton ci-dessous. Les paiements passent par PayPal — aucun compte n’est nécessaire pour donner par carte.",
-            "cta": "Donner via PayPal"
+            "cta": "Donner via PayPal",
+            "eyebrow": "Donner"
         },
         "what": {
             "title": "Ce que ça change",
             "body": "Les dons achètent du temps de maintenance : répondre aux tickets, garder les dépendances à jour, tester sur les différents navigateurs, et écrire la documentation qui rend un composant utilisable plutôt que simplement livré. Ce n’est pas un contrat de support et cela n’achète aucune priorité — cela rend seulement le travail ingrat soutenable.",
-            "alt": "Pas en mesure de donner ? Signaler un bug précis, améliorer une page de documentation ou parler d’origam autour de vous aide tout autant."
+            "alt": "Pas en mesure de donner ? Signaler un bug précis, améliorer une page de documentation ou parler d’origam autour de vous aide tout autant.",
+            "eyebrow": "Ce que ça finance"
         }
     },
     "theming": {
@@ -1719,7 +1627,7 @@
             "title": "Theme builder · origam design system",
             "description": "Configurez visuellement un thème origam par défaut — éditez les props et les tokens CSS des composants avec un aperçu en direct, puis exportez un module de thème prêt à l'emploi."
         },
-        "eyebrow": "Theme builder",
+        "eyebrow": "Theme Builder",
         "title": "Theme Builder",
         "lead": "Choisissez un composant, ajustez ses props et ses tokens CSS, observez l'aperçu se mettre à jour, puis exportez un module de thème prêt à enregistrer.",
         "name": {
@@ -1960,7 +1868,6 @@
             "description": "Parcourez les types TypeScript et les enums utilisés à travers les props d'origam. Cliquez sur un type pour voir sa définition, ses valeurs et les composants qui l'utilisent."
         },
         "hero": {
-            "badge": "Types & enums TypeScript",
             "title_line1": "Types",
             "title_line2": "API.",
             "subtitle": "Chaque type TypeScript et enum utilisé à travers les props d'origam. Entièrement documenté avec définitions, valeurs acceptées et références croisées vers les composants qui les utilisent.",
@@ -1972,8 +1879,6 @@
             "count_categories": "catégories"
         },
         "catalog": {
-            "eyebrow": "PARCOURIR PAR CATÉGORIE",
-            "title": "Tous les types.",
             "empty_title": "Aucun type trouvé",
             "empty_desc": "Aucun type ne correspond à « {query} ». Essayez un autre terme."
         },
@@ -1986,8 +1891,6 @@
                 "title": "{name} · types API origam"
             },
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "hero": {
                 "source_label": "Source"
             },
@@ -2032,7 +1935,6 @@
             "description": "Parcourez les utils origam groupés par catégorie. Chacun expose une signature TypeScript documentée, ses paramètres, sa valeur de retour et des exemples d'usage."
         },
         "hero": {
-            "badge": "Utils — TypeScript",
             "title_line1": "Catalogue",
             "title_line2": "d'utilitaires.",
             "subtitle": "Chaque util origam est documenté avec sa véritable signature TypeScript, ses paramètres et sa valeur de retour — extraits directement du code source du DS.",
@@ -2044,8 +1946,6 @@
             "count_categories": "catégories"
         },
         "catalog": {
-            "eyebrow": "PARCOURIR PAR CATÉGORIE",
-            "title": "Tous les utils.",
             "empty_title": "Aucun util trouvé",
             "empty_desc": "Aucun util ne correspond à « {query} ». Essayez un autre terme."
         },
@@ -2054,8 +1954,6 @@
                 "title": "{name} · utils origam"
             },
             "external_links_label": "Ressources externes",
-            "toc_label": "Table des matières",
-            "toc_heading": "Sur cette page",
             "hero": {
                 "stable_label": "stable",
                 "source_label": "Source",
@@ -2102,11 +2000,11 @@
             "badge": "Honnête par conception",
             "title_line1": "Pourquoi origam ?",
             "title_line2": "Une réponse honnête.",
-            "subtitle": "Nous avons construit origam pour les équipes Vue 3 qui accordent de l'importance à la qualité du design, à l'accessibilité et à la cohérence par tokens. Voici ce que nous faisons bien — et où nous progressons encore.",
+            "subtitle": "Origam s'adresse aux développeurs Vue 3 qui veulent thématiser par les props et décliner une même base en plusieurs identités. Voici ce qu'il fait bien, et ce qui lui manque encore.",
             "actions_label": "Explorer les preuves",
             "cta_demo": "Voir la démo",
-            "cta_comparison": "Comparer avec le reste",
-            "identities_label": "Identités de marque livrées avec le site"
+            "identities_label": "Identités de marque livrées avec le site",
+            "cta_use_cases": "Quand le choisir"
         },
         "demo": {
             "eyebrow": "VOIR LA DÉMO",
@@ -2153,15 +2051,15 @@
             },
             "theming": {
                 "title": "Theming, props d'abord",
-                "description": "Chaque thème est un objet IOrigamTheme dont le bloc components configure d'abord les props des composants, les tokens sémantiques ensuite. Un seul résolveur (ADR-005) l'applique aux 218 composants sans aucune inscription requise. Deux axes indépendants, data-theme x data-mode : 8 thèmes basculent à l'exécution sans remontage."
+                "description": "Un thème est un objet IOrigamTheme : son bloc components règle d'abord les props des composants, les tokens sémantiques ensuite. Un seul résolveur (ADR-005) l'applique à tout le catalogue, sans inscription par composant. Le paquet livre le thème de base ; les 7 autres identités du site sont des exemples écrits avec la même API."
             },
             "charts": {
-                "title": "218 composants + 26 primitives de graphiques",
-                "description": "Des boutons atomiques aux graphiques ligne, aire, donut, heatmap et chandelier — dans un seul package cohérent."
+                "title": "97 familles, 29 types de graphiques",
+                "description": "Du bouton atomique aux graphiques en ligne, aire, donut, heatmap et chandelier, dans un seul paquet cohérent."
             },
             "a11y": {
-                "title": "218/218 composants testés en accessibilité",
-                "description": "axe-core + Playwright balaient chaque composant — la variante par défaut plus 7 variantes d'intention — et la baseline est à zéro violation depuis le 2026-09-23. Ça couvre la variante par défaut, pas tous les états ; les défauts moderate/minor ne bloquent pas la porte."
+                "title": "Testé avec axe-core sur 220 stories",
+                "description": "Un balayage axe-core parcourt chaque story du catalogue, sur sa variante par défaut, à chaque CI ; seules les violations serious et critical bloquent. C'est un contrôle automatisé, pas un audit de conformité WCAG."
             },
             "css": {
                 "title": "Architecture CSS-first",
@@ -2169,7 +2067,7 @@
             },
             "treeshake": {
                 "title": "Vous payez ce que le composant fait",
-                "description": "Build ESM-first : vous n'importez que ce que vous utilisez. Mesuré sur de vrais builds Vite — Divider pèse environ 7 ko gzip, Btn environ 35 ko car il embarque icônes, transitions et loader, DataTable environ 172 ko car il embarque tri, pagination et groupement."
+                "description": "Build ESM : on n'importe que ce qu'on utilise."
             },
             "composables": {
                 "title": "Composables headless",
@@ -2180,32 +2078,6 @@
                 "description": "Pas de frais de licence, pas de restrictions d'usage. origam est et restera open source."
             }
         },
-        "comparison": {
-            "eyebrow": "COMPARAISON HONNÊTE",
-            "title": "Comment se positionne origam ?",
-            "subtitle": "Un aperçu fonctionnalité par fonctionnalité des principaux design systems de l'écosystème Vue. Les appréciations sont les nôtres et peuvent être obsolètes — vérifiez toujours auprès de la documentation actuelle des projets.",
-            "disclaimer": "Certaines appréciations reflètent notre interprétation de la documentation publique disponible. Les concurrents évoluent vite — vérifiez leurs docs.",
-            "col_library": "Bibliothèque",
-            "col_vue_native": "Vue 3 natif",
-            "col_theming_props_first": "Theming props d'abord",
-            "col_a11y_tested": "A11y testée",
-            "col_css_first": "CSS-first",
-            "col_tree_shakable": "Tree-shakable",
-            "col_charts": "Graphiques inclus",
-            "origam": "origam",
-            "vuetify": "Vuetify",
-            "vuetify_note": "Design system Material Design mature, grande communauté et riche écosystème.",
-            "prime_vue": "PrimeVue",
-            "prime_vue_note": "Très grand nombre de composants. Tokens de design conformes DTCG via PrimeOne 3.0 — mais pas de résolveur de theming props-first.",
-            "quasar": "Quasar",
-            "quasar_note": "Framework multi-plateforme complet (web, Cordova, Electron). Un périmètre différent.",
-            "element_plus": "Element Plus",
-            "element_plus_note": "Populaire dans la communauté de développeurs chinoise, large couverture de composants.",
-            "naive_ui": "Naive UI",
-            "naive_ui_note": "TypeScript-first, personnalisation du thème par JS, léger.",
-            "yes": "Oui",
-            "no": "Non"
-        },
         "weaknesses": {
             "eyebrow": "SOYONS HONNÊTES",
             "title": "Là où nous progressons encore.",
@@ -2213,8 +2085,8 @@
             "title_line2": "progressons encore.",
             "subtitle": "origam est jeune. C'est un atout en termes de fraîcheur d'API — et une contrainte en termes de maturité.",
             "community": {
-                "title": "Pas encore de communauté externe",
-                "description": "origam n'a aucun consommateur externe à ce jour, donc pas encore de communauté à l'extérieur — pas de trace Stack Overflow accumulée, pas de marché de templates tiers. C'est l'état honnête d'un design system jeune et construit en interne, pas une comparaison avec des bibliothèques ayant des années d'usage externe en production."
+                "title": "Une communauté encore à bâtir",
+                "description": "Origam est jeune et maintenu par une seule personne : peu de ressources tierces, pas de marché de templates. C'est l'état d'un design system qui commence, pas un défaut caché."
             },
             "templates": {
                 "title": "Moins de templates prêts à l'emploi",
@@ -2240,24 +2112,16 @@
             },
             "dataviz": {
                 "title": "UI riche en données avec graphiques",
-                "description": "26 primitives de graphiques — ligne, aire, barre, donut, heatmap, chandelier — thémés et accessibles, en un seul install."
+                "description": "29 types de graphiques (ligne, aire, barre, donut, heatmap, chandelier), thémables et testés avec axe-core, dans une seule installation."
             },
             "migration": {
-                "title": "Migration d'une grande base Vuetify 2",
-                "description": "Si vous avez des milliers de composants Vuetify à migrer, Vuetify 3 sera un chemin moins accidenté qu'origam."
+                "title": "Migrer une grande base existante",
+                "description": "Migrer des milliers de composants d'une autre bibliothèque demandera beaucoup de travail : Origam n'est pas le chemin le plus court."
             },
             "ecosystem": {
-                "title": "Besoin d'un grand marché de templates tiers",
-                "description": "Si vous comptez sur des thèmes admin prêts à l'emploi ou des templates marketplace, Vuetify ou PrimeVue ont un catalogue plus large aujourd'hui."
+                "title": "Besoin de templates prêts à l'emploi",
+                "description": "Si vous comptez sur des thèmes d'administration ou un marché de templates, Origam n'en propose pas aujourd'hui."
             }
-        },
-        "cta": {
-            "title": "Prêt à l'essayer ?",
-            "description": "Installez origam en 30 secondes et voyez jusqu'où les valeurs par défaut vous emmènent.",
-            "cta_components": "Parcourir les composants",
-            "cta_install": "Commencer",
-            "cta_theming": "Ouvrir le générateur de thème",
-            "actions_label": "Essayer origam"
         }
     },
     "wireframe": {
@@ -2316,17 +2180,11 @@
         "card": {
             "components_label": "Composants utilisés",
             "chips_label": "Composants utilisés dans ce wireframe"
-        },
-        "cta": {
-            "title": "Commencez à construire.",
-            "description": "Les 218 composants sont tous disponibles dès aujourd'hui. Installez origam et composez n'importe quelle mise en page en quelques minutes.",
-            "actions_label": "Explorer origam",
-            "cta_components": "Parcourir les composants",
-            "cta_install": "Guide d'installation"
         }
     },
     "legal_notice": {
         "title": "Mentions légales",
+        "eyebrow": "Informations légales",
         "intro": "Informations sur l’éditeur et l’hébergeur de ce site.",
         "to_complete": "À compléter",
         "publisher_title": "Éditeur",
@@ -2350,5 +2208,18 @@
         "field_host_address": "Adresse",
         "field_host_phone": "Téléphone",
         "field_host_country": "Pays"
+    },
+    "enso_demo": {
+        "title": "Fondations enso",
+        "intro": "Page de contrôle de la refonte enso : les décors partagés et chaque illustration convertie, en clair et en sombre côte à côte.",
+        "mode_light": "Clair",
+        "mode_dark": "Sombre",
+        "stage_eyebrow": "Marque dorée d'eyebrow",
+        "stage_text": "Papier washi, titre, pétales qui tombent et nouveaux assets dessous.",
+        "gallery_label": "Illustrations converties",
+        "meta": {
+            "title": "Fondations enso · origam",
+            "description": "Page de contrôle interne des assets de la refonte enso."
+        }
     }
 }

@@ -33,6 +33,17 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-theming-toggle-vs-split-parity.spec.ts',
     '**/marketing-theme-live-switch.spec.ts',
     '**/marketing-primary-nav.spec.ts',
+    '**/marketing-site-chrome.spec.ts',
+    '**/marketing-enso-chrome.spec.ts',
+    '**/site-footer.spec.ts',
+    '**/enso-page-header.spec.ts',
+    '**/enso-legal-pages.spec.ts',
+    '**/marketing-theming-enso-header.spec.ts',
+    '**/catalog-detail-enso.spec.ts',
+    '**/catalog-fiche-sections.spec.ts',
+    '**/editorial-pages.spec.ts',
+    '**/enso-section-rhythm.spec.ts',
+    '**/global-cta.spec.ts',
     '**/theming-feedback-tokens.spec.ts',
     '**/home-*.spec.ts',
     '**/why-origam.spec.ts',
@@ -58,5 +69,6 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/api-docs-generated.spec.ts',
     '**/marketing-playground-host.spec.ts',
     '**/marketing-theming-preview-width.spec.ts',
-    '**/marketing-theming-split-overlay-attach.spec.ts'
+    '**/marketing-theming-split-overlay-attach.spec.ts',
+    '**/marketing-catalog-index.spec.ts'
 ]

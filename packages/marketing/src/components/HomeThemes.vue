@@ -1,266 +1,233 @@
 <template>
   <section
     class="home-themes"
+    :style="washStyle"
     aria-labelledby="themes-title"
   >
-    <origam-grid
-      tag="div"
-      columns="repeat(auto-fit, minmax(320px, 1fr))"
-      gap="xl"
-      align-items="center"
-      class="home-themes__grid"
-    >
-      <origam-grid-item
+    <div class="home-container">
+      <origam-grid
         tag="div"
-        class="home-themes__text-col"
+        columns="var(--home-themes---cols)"
+        gap="var(--origam-space---12)"
+        align-items="center"
+        class="home-themes__grid"
       >
-        <p class="home-themes__eyebrow">
-          {{ t('home.themes.eyebrow', 'THEMING') }}
-        </p>
-
-        <origam-title
-          id="themes-title"
-          tag="h2"
-          class="home-themes__title"
+        <origam-grid-item
+          tag="div"
+          class="home-themes__text-col"
         >
-          <span class="home-themes__title-line">{{ t('home.themes.title_line1', 'One design system.') }}</span>
-          <span class="home-themes__title-line">{{ t('home.themes.title_line2', 'Every brand.') }}</span>
-        </origam-title>
+          <p class="home-themes__eyebrow home-eyebrow">
+            {{ t('home.themes.eyebrow', 'THEMING') }}
+          </p>
 
-        <p class="home-themes__subtitle">
-          {{ t('home.themes.subtitle', 'Hand-maintained, props-first design tokens — multi-theme out of the box. Switch between light, dark or your custom brand at runtime, with zero remount.') }}
-        </p>
+          <enso-section-title id="themes-title">
+            <span class="home-themes__title-line">{{ t('home.themes.title_line1', 'One theme object.') }}</span>
+            <span class="home-themes__title-line">{{ t('home.themes.title_line2', 'One identity per brand.') }}</span>
+          </enso-section-title>
 
-        <div
-          class="home-themes__chips"
-          role="group"
-          :aria-label="t('a11y.themes_chips_list', 'Available themes')"
-        >
-          <div
-            v-for="chip in THEME_CHIPS"
-            :key="chip.key"
-            class="home-themes__chip-item"
+          <p class="home-themes__subtitle">
+            {{ t('home.themes.subtitle', 'Eight identities, written with the public theme object, as yours will be. Light or dark, they switch at runtime.') }}
+          </p>
+
+          <p
+            class="home-themes__note"
+            data-cy="themes-note"
           >
-            <origam-chip
-              type="button"
-              class="home-themes__chip"
-              :aria-pressed="chip.key === theme"
-              :data-active="chip.key === theme"
-              :data-cy="`themes-chip-${chip.key}`"
-              @click="setTheme(chip.key)"
+            {{ t('home.themes.note', 'The npm package ships the base origam theme. The others are examples, to open in the Theme Builder.') }}
+          </p>
+
+          <p
+            class="home-themes__tooling"
+            :aria-label="t('a11y.themes_tooling', 'Tooling compatibility')"
+          >
+                      <span
+                        v-for="(pill, index) in THEMES_TOOLING_TEXT"
+                        :key="pill.key"
+                        class="home-themes__tooling-item"
+                      >
+                          <span v-if="index > 0" aria-hidden="true" class="home-themes__tooling-sep">·</span>
+                          {{ t(pill.labelKey, pill.labelFallback) }}
+                      </span>
+          </p>
+
+          <nav
+            class="home-themes__actions"
+            :aria-label="t('home.themes.actions_label', 'Open the Theme Builder')"
+          >
+            <origam-btn
+              class="home-themes__btn"
+              variant="text"
+              size="x-large"
+              font-weight="semibold"
+              append-icon="mdi-arrow-right"
+              :href="HOME_THEMES_BUILDER_HREF"
+              data-cy="themes-cta-builder"
             >
-              {{ t(chip.labelKey, chip.labelFallback) }}
-            </origam-chip>
-          </div>
-        </div>
+              {{ t('home.themes.cta_builder', 'Open the Theme Builder') }}
+            </origam-btn>
+          </nav>
+        </origam-grid-item>
 
-        <p
-          class="home-themes__tooling"
-          :aria-label="t('a11y.themes_tooling', 'Tooling compatibility')"
+        <origam-grid-item
+          tag="div"
+          class="home-themes__previews-col"
         >
-                    <span
-                      v-for="(pill, index) in THEMES_TOOLING_TEXT"
-                      :key="pill.key"
-                      class="home-themes__tooling-item"
-                    >
-                        <span v-if="index > 0" aria-hidden="true" class="home-themes__tooling-sep">·</span>
-                        {{ t(pill.labelKey, pill.labelFallback) }}
-                    </span>
-        </p>
-
-        <nav
-          class="home-themes__actions"
-          :aria-label="t('home.themes.actions_label', 'Try the theme builder')"
-        >
-          <origam-btn
-            class="home-themes__btn"
-            variant="text"
-            append-icon="mdi-arrow-right"
-            :href="HOME_THEMES_BUILDER_HREF"
-            data-cy="themes-cta-builder"
+          <origam-grid
+            tag="ul"
+            columns="var(--home-themes---tiles)"
+            gap="0.875rem"
+            :aria-label="t('a11y.themes_preview_tiles', 'Theme preview tiles')"
+            class="home-themes__previews"
           >
-            {{ t('home.themes.cta_builder', 'Try the theme builder') }}
-          </origam-btn>
-        </nav>
-      </origam-grid-item>
-
-      <origam-grid-item
-        tag="div"
-        class="home-themes__previews-col"
-      >
-        <origam-grid
-          tag="ul"
-          :columns="2"
-          gap="sm"
-          :aria-label="t('a11y.themes_preview_tiles', 'Theme preview tiles')"
-          class="home-themes__previews"
-        >
-          <origam-grid-item
-            v-for="tile in THEME_PREVIEW_TILES"
-            :key="tile.key"
-            tag="li"
-            class="home-themes__preview-item"
-            :data-cy="`themes-preview-${tile.key}`"
-          >
-            <origam-theme-provider
-              :theme="tile.theme"
-              :mode="tile.mode"
+            <origam-grid-item
+              v-for="tile in THEME_PREVIEW_TILES"
+              :key="tile.key"
+              tag="li"
+              class="home-themes__preview-item"
+              :data-cy="`themes-preview-${tile.key}`"
             >
-              <origam-sheet
-                :data-cy="`themes-tile-surface-${tile.key}`"
-                rounded="lg"
-                tag="article"
-                border
-                border-color="var(--origam-color__border---ghost)"
-                class="home-themes__preview-tile"
+              <origam-theme-provider
+                :theme="tile.theme"
+                :mode="tile.mode"
               >
-                <figure class="home-themes__preview-figure">
-                  <figcaption class="home-themes__preview-label">
-                    {{ t(tile.labelKey, tile.labelFallback) }}
-                  </figcaption>
+                <origam-sheet
+                  :data-cy="`themes-tile-surface-${tile.key}`"
+                  rounded="lg"
+                  tag="article"
+                  :elevation="tile.elevation"
+                  border
+                  border-color="var(--origam-color__border---subtle)"
+                  class="home-themes__preview-tile"
+                >
+                  <figure class="home-themes__preview-figure">
+                    <figcaption class="home-themes__preview-label">
+                      {{ t(tile.labelKey, tile.labelFallback) }}
+                    </figcaption>
 
-                  <div
-                    class="home-themes__skeleton"
-                    aria-hidden="true"
-                  >
-                    <span class="home-themes__skeleton-bar home-themes__skeleton-bar--long" />
-                    <span class="home-themes__skeleton-bar home-themes__skeleton-bar--short" />
-                  </div>
-
-                  <div class="home-themes__preview-footer">
-                    <origam-btn
-                      color="primary"
-                      size="small"
-                      class="home-themes__preview-btn"
-                      data-cy="themes-tile-button"
+                    <div
+                      class="home-themes__skeleton"
+                      aria-hidden="true"
                     >
-                      {{ t('home.themes.preview_button', 'Button') }}
-                    </origam-btn>
-                  </div>
-                </figure>
-              </origam-sheet>
-            </origam-theme-provider>
-          </origam-grid-item>
-        </origam-grid>
-      </origam-grid-item>
-    </origam-grid>
+                      <span class="home-themes__skeleton-bar home-themes__skeleton-bar--long" />
+                      <span class="home-themes__skeleton-bar home-themes__skeleton-bar--short" />
+                    </div>
+
+                    <div class="home-themes__preview-footer">
+                      <origam-btn
+                        color="primary"
+                        size="small"
+                        append-icon="mdi-arrow-right"
+                        :href="tile.href"
+                        :aria-label="t('home.themes.preview_open_aria', 'Customize the {theme} theme in the Theme Builder', { theme: t(tile.labelKey, tile.labelFallback) })"
+                        class="home-themes__preview-btn"
+                        data-cy="themes-tile-button"
+                      >
+                        {{ t('home.themes.preview_open', 'Customize') }}
+                      </origam-btn>
+                    </div>
+                  </figure>
+                </origam-sheet>
+              </origam-theme-provider>
+            </origam-grid-item>
+          </origam-grid>
+        </origam-grid-item>
+      </origam-grid>
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { useTheme } from 'origam/composables'
 import { useT } from '~/composables/useT'
+import { ENSO_MASK_BRUSH_VIOLET_04, ENSO_MASK_BRUSH_VIOLET_07 } from '~/consts/enso.const'
 import {
     THEMES_TOOLING_TEXT,
-    THEME_CHIPS,
     THEME_PREVIEW_TILES,
     HOME_THEMES_BUILDER_HREF
 } from '~/consts/themes-showcase.const'
+import { ensoMaskUrl } from '~/utils/enso.util'
 
 const { t } = useT()
-const { theme, setTheme } = useTheme()
+
+/*********************************************************
+ * Double lavis (T3)
+ *
+ * @description
+ * Deux passes de pinceau au-dessus de la section ; masques servis depuis la
+ * même origine, seul leur alpha compte.
+ ********************************************************/
+const washStyle = {
+    '--home-mask-wash-first': ensoMaskUrl(ENSO_MASK_BRUSH_VIOLET_04),
+    '--home-mask-wash-second': ensoMaskUrl(ENSO_MASK_BRUSH_VIOLET_07)
+}
 </script>
 
 <style scoped lang="scss">
 .home-themes {
-    width: 100%;
-    padding-block: var(--origam-space---24, 6rem);
-    padding-inline: var(--origam-space---14, 3.5rem);
-    box-sizing: border-box;
+    // Clair : sunken ; sombre : overlay (le sunken sombre est trop proche de l'encre).
+    --home-themes---bg: var(--origam-color__surface---sunken);
+    --home-themes---cols: minmax(0, 1fr) minmax(0, 1.1fr);
+    --home-themes---tiles: repeat(2, minmax(0, 1fr));
+
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    padding-block: 90px 40px;
+    background-color: var(--home-themes---bg);
+
+    // T3 (bibliotheque -> thematisation) : deux passes de pinceau, la premiere translucide, la seconde pleine.
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset-inline: -6%;
+        pointer-events: none;
+        background-color: var(--home-themes---bg);
+    }
+
+    &::before {
+        inset-block-start: -96px;
+        block-size: 130px;
+        opacity: 0.5;
+        transform: scaleX(-1);
+        mask: var(--home-mask-wash-first) 0 0 / 100% 100% no-repeat, linear-gradient(#000 0 0) 0 100% / 100% 40% no-repeat;
+    }
+
+    &::after {
+        inset-block-start: -56px;
+        block-size: 112px;
+        mask: var(--home-mask-wash-second) 0 0 / 100% 100% no-repeat, linear-gradient(#000 0 0) 0 100% / 100% 50% no-repeat;
+    }
 
     &__text-col {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: var(--origam-space---6, 1.5rem);
+        gap: var(--origam-space---3, 0.75rem);
     }
 
     &__eyebrow {
         margin: 0;
-        font-size: var(--origam-font-size---xs, 0.75rem);
-        font-weight: var(--origam-font__weight---semibold, 600);
-        color: var(--origam-color__action--primary---fgSubtle, #6d28d9);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
     }
 
-    &__title {
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        font-size: var(--origam-font-size---section, 3rem);
-        font-weight: var(--origam-font__weight---bold, 700);
-        letter-spacing: var(--origam-letter-spacing---tight, -0.03em);
-        line-height: 1.05;
-        color: var(--origam-color__text---primary, #0a0a0a);
+    &__title-line {
+        display: block;
     }
 
     &__subtitle {
         margin: 0;
         max-inline-size: 34rem;
-        font-size: var(--origam-font__size---lg, 1rem);
+        font-size: var(--home-fs-body);
         line-height: 1.6;
         color: var(--origam-color__text---secondary, #525252);
     }
 
-    &__chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--origam-space---4, 1rem);
-        list-style: none;
+    &__note {
         margin: 0;
-        padding: 0;
-        padding-inline-end: var(--origam-space---2, 0.5rem);
-        padding-block-end: var(--origam-space---2, 0.5rem);
-    }
-
-    &__chip-item {
-        list-style: none;
-    }
-
-    &__chip {
-        display: inline-flex;
-        align-items: center;
-        padding-block: var(--origam-space---1, 0.25rem);
-        padding-inline: var(--origam-space---3, 0.75rem);
-        border-radius: 999px;
-        border: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.12));
-        background-color: var(--origam-color__surface---default, #ffffff);
-        color: var(--origam-color__text---secondary, #525252);
-        font-size: var(--origam-font-size---sm, 0.875rem);
-        font-family: inherit;
-        font-weight: 500;
-        line-height: 1.4;
-        cursor: pointer;
-        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-
-        &:hover {
-            background-color: var(--origam-color__surface---raised, rgba(0, 0, 0, 0.04));
-            border-color: var(--origam-color__border---strong, rgba(0, 0, 0, 0.24));
-            color: var(--origam-color__text---primary, #0a0a0a);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--origam-color__action--primary---bg, #7c3aed);
-            outline-offset: 2px;
-        }
-
-        &[data-active="true"],
-        &[aria-pressed="true"] {
-            background-color: var(--origam-color__action--primary---bg, #7c3aed);
-            border-color: var(--origam-color__action--primary---bg, #7c3aed);
-            /*
-             * OrigamChip binds its resting-state `color` prop as an
-             * INLINE style (useBothColor resolves it to
-             * --origam-color__action--primary---fgSubtle) — inline
-             * styles always outrank any selector regardless of
-             * specificity. Without `!important` this rule never
-             * actually repaints the selected chip's text, leaving a
-             * near-illegible subtle-violet-on-violet pairing on every
-             * theme that doesn't declare its own override. See #28.
-             */
-            color: var(--origam-color__action--primary---fg, #ffffff) !important;
-        }
+        max-inline-size: 34rem;
+        font-size: var(--home-fs-small);
+        line-height: 1.6;
+        color: var(--origam-color__text---secondary);
     }
 
     &__tooling {
@@ -269,13 +236,14 @@ const { theme, setTheme } = useTheme()
         flex-wrap: wrap;
         align-items: center;
         gap: var(--origam-space---2, 0.5rem);
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: 0.84375rem;
+        line-height: 1.9;
         font-family: var(--origam-font__family---mono, 'JetBrains Mono', monospace);
-        color: var(--origam-color__text---tertiary, #737373);
+        color: var(--origam-color__text---secondary);
     }
 
     &__tooling-sep {
-        color: var(--origam-color__text---tertiary, #737373);
+        color: inherit;
         user-select: none;
     }
 
@@ -283,7 +251,11 @@ const { theme, setTheme } = useTheme()
         margin-block-start: var(--origam-space---2, 0.5rem);
     }
 
+    // Lien de la maquette v12 : 15 px, 600, 0,02em. Aucun cran de `fontSize` ne vaut 15 px : variables du bouton.
     &__btn {
+        --origam-btn---font-size: 0.9375rem;
+        --origam-btn---letter-spacing: 0.02em;
+
         padding-inline: 0;
     }
 
@@ -297,10 +269,13 @@ const { theme, setTheme } = useTheme()
         list-style: none;
     }
 
+    // Tuile de la maquette v12 : 16 px de padding, 104 px mini, libellé mono 14 px, deux barres de 6 px.
     &__preview-tile {
+        min-block-size: 6.5rem;
         padding: var(--origam-space---4, 1rem);
         overflow: hidden;
-        background-color: var(--origam-color__surface---default);
+        background-color: var(--origam-color__surface---raised);
+        color: var(--origam-color__text---primary);
     }
 
     &__preview-figure {
@@ -311,10 +286,9 @@ const { theme, setTheme } = useTheme()
     }
 
     &__preview-label {
-        font-size: var(--origam-font-size---xs, 0.75rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
         font-weight: var(--origam-font__weight---semibold, 600);
-        letter-spacing: 0.04em;
-        color: var(--origam-color__text---secondary, #525252);
+        color: inherit;
         font-family: var(--origam-font__family---mono, 'JetBrains Mono', monospace);
     }
 
@@ -326,17 +300,17 @@ const { theme, setTheme } = useTheme()
 
     &__skeleton-bar {
         display: block;
-        height: 10px;
-        border-radius: var(--origam-radius---sm, 4px);
-        background-color: var(--origam-color__neutral---300, #d4d4d4);
+        height: 6px;
+        border-radius: 3px;
+        background-color: currentColor;
+        opacity: 0.18;
 
         &--long {
             width: 100%;
         }
 
         &--short {
-            width: 72%;
-            background-color: var(--origam-color__neutral---200, #e5e5e5);
+            width: 60%;
         }
     }
 
@@ -346,13 +320,39 @@ const { theme, setTheme } = useTheme()
     }
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 1024px) {
     .home-themes {
-        padding-inline: var(--origam-space---6, 1.5rem);
-
-        &__title {
-            font-size: clamp(1.75rem, 8vw, 3rem);
-        }
+        --home-themes---cols: minmax(0, 1fr);
     }
+}
+
+@media (max-width: 480px) {
+    .home-themes {
+        --home-themes---tiles: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .home-themes::before {
+        inset-block-start: -60px;
+        block-size: 80px;
+    }
+
+    .home-themes::after {
+        inset-block-start: -36px;
+        block-size: 72px;
+    }
+}
+</style>
+
+<style>
+[data-mode='dark'] .home-themes {
+  --home-themes---bg: var(--origam-color__surface---overlay);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) .home-themes {
+    --home-themes---bg: var(--origam-color__surface---overlay);
+  }
 }
 </style>

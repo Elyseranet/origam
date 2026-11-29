@@ -2,244 +2,212 @@
   <section
     id="playground"
     class="home-playground"
+    :style="edgeStyle"
     aria-labelledby="playground-heading"
   >
-    <header class="home-playground__intro">
-      <p class="home-playground__eyebrow">
-        {{ t('home.playground.eyebrow', 'CODE EXAMPLE') }}
-      </p>
-
-      <origam-title
+    <div class="home-container">
+      <h2
         id="playground-heading"
-        tag="h2"
-        class="home-playground__title"
+        class="home-playground__sr-title"
       >
         {{ t('home.playground.title', 'A few lines, real components.') }}
-      </origam-title>
-    </header>
+      </h2>
 
-    <figure class="home-playground__window">
+      <!-- shortcut: rounded="2xl" n'émet aucune classe (DS #1567), à remplacer quand #1567 sera corrigé -->
       <origam-sheet
         tag="div"
-        :rounded="PLAYGROUND_FRAME_RADIUS"
-        :style="PLAYGROUND_FRAME_VARS"
-        border
-        border-color="var(--origam-color__border---default)"
-        class="home-playground__frame"
+        rounded="var(--origam-radius---2xl)"
+        bg-color="var(--origam-color__surface---sunken)"
+        class="home-playground__block"
       >
-        <div
-          class="home-playground__toolbar"
-          role="toolbar"
-          :aria-label="t('a11y.playground_toolbar', 'Editor toolbar')"
+        <origam-theme-provider
+          mode="dark"
+          class="home-playground__window"
         >
-                    <span
-                      class="home-playground__traffic"
-                      aria-hidden="true"
-                    >
-                        <span class="home-playground__dot home-playground__dot--red" />
-                        <span class="home-playground__dot home-playground__dot--yellow" />
-                        <span class="home-playground__dot home-playground__dot--green" />
-                    </span>
-
-          <span class="home-playground__tab">
-                        {{ t('home.playground.file', 'App.vue') }}
-                    </span>
-        </div>
-
-        <div class="home-playground__panes">
           <origam-code
-            :code="PLAYGROUND_SNIPPET"
+            :code="snippet"
             lang="vue"
-            line-numbers
-            copyable
-            rounded="none"
+            rounded="xl"
             class="home-playground__code"
             data-cy="playground-code"
-          />
-
-          <div class="home-playground__preview">
-            <origam-card
-              tag="div"
-              rounded="lg"
-              border
-              inert
-              lang="en"
-              class="home-playground__preview-card"
-              data-cy="playground-preview"
-            >
-              <origam-title tag="h3">
-                {{ PLAYGROUND_SAMPLE.title }}
-              </origam-title>
-              <p class="home-playground__preview-text">
-                {{ PLAYGROUND_SAMPLE.text }}
-              </p>
-              <origam-btn
-                color="primary"
-                append-icon="mdi-arrow-right"
-                class="home-playground__preview-btn"
+          >
+            <template #header>
+              <span
+                class="home-playground__dots"
+                aria-hidden="true"
               >
-                {{ PLAYGROUND_SAMPLE.cta }}
-              </origam-btn>
-            </origam-card>
-          </div>
-        </div>
-      </origam-sheet>
+                <origam-icon
+                  v-for="tone in dots"
+                  :key="tone"
+                  icon="mdi-circle"
+                  :color="tone"
+                  :size="12"
+                />
+              </span>
+              <origam-icon
+                icon="mdi-vuejs"
+                color="success"
+                :size="28"
+                class="home-playground__logo"
+                aria-hidden="true"
+              />
+            </template>
+          </origam-code>
+        </origam-theme-provider>
 
-      <figcaption class="home-playground__caption">
-        {{ t('home.playground.caption', 'The preview renders the code shown on the left.') }}
-      </figcaption>
-    </figure>
+        <!-- shortcut: rounded="2xl" n'émet aucune classe (DS #1567), à remplacer quand #1567 sera corrigé -->
+        <origam-sheet
+          tag="div"
+          rounded="var(--origam-radius---2xl)"
+          elevation="sm"
+          bg-color="var(--origam-color__surface---raised)"
+          class="home-playground__variants"
+          data-cy="playground-preview"
+        >
+          <origam-btn
+            v-for="button in buttons"
+            :key="button.key"
+            v-bind="button.props"
+            :data-cy="`playground-btn-${button.key}`"
+          >
+            {{ labels[button.key] }}
+          </origam-btn>
+        </origam-sheet>
+      </origam-sheet>
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useT } from '~/composables/useT'
-import {
-    PLAYGROUND_FRAME_RADIUS,
-    PLAYGROUND_FRAME_VARS,
-    PLAYGROUND_SAMPLE,
-    PLAYGROUND_SNIPPET
-} from '~/consts/playground.const'
+import { ENSO_MASK_DRY_02 } from '~/consts/enso.const'
+import { HOME_DEMO_BUTTONS, HOME_DEMO_CODE_BUTTON, HOME_DEMO_DOTS } from '~/consts/playground.const'
+import { buildHomeDemoSnippet } from '~/utils/home-demo.util'
+import { ensoMaskUrl } from '~/utils/enso.util'
 
 const { t } = useT()
+
+/*********************************************************
+ * Code window
+ *
+ * @description
+ * The window stays dark in both modes (brand kit A1), via
+ * <origam-theme-provider mode="dark">. shortcut: OrigamCode picks its
+ * syntax colours from `html[data-mode]` only, so the style block forces
+ * `--shiki-dark` inside `.home-playground__window`; drop it once #1532 is fixed.
+ ********************************************************/
+
+const buttons = HOME_DEMO_BUTTONS
+
+const dots = HOME_DEMO_DOTS
+
+const labels = computed(() =>
+    Object.fromEntries(buttons.map(({ key, labelKey, labelFallback }) => [key, t(labelKey, labelFallback)]))
+)
+
+const snippet = computed(() => buildHomeDemoSnippet(HOME_DEMO_CODE_BUTTON, t(HOME_DEMO_CODE_BUTTON.labelKey, HOME_DEMO_CODE_BUTTON.labelFallback)))
+
+/*********************************************************
+ * Bord peint (T2)
+ *
+ * @description
+ * Le geste inversé de `dry-02` qui déborde sur la bibliothèque ; masque
+ * servi depuis la même origine, seul son alpha compte.
+ ********************************************************/
+const edgeStyle = { '--home-mask-edge': ensoMaskUrl(ENSO_MASK_DRY_02) }
+
+defineEmits([])
+
+defineSlots<Record<string, never>>()
+
+defineExpose({})
 </script>
 
 <style scoped lang="scss">
 .home-playground {
-    padding-block: var(--origam-space---24, 6rem);
-    padding-inline: var(--origam-space---6, 1.5rem);
-    max-width: 72rem;
-    margin-inline: auto;
-    width: 100%;
-    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    overflow-x: clip;
+    padding-block: 88px 120px;
+    background-color: var(--origam-color__surface---overlay);
 
-    &__intro {
-        text-align: center;
-        margin-block-end: var(--origam-space---12, 3rem);
+    // T2 (demo -> bibliotheque) : la lavande deborde sur le papier par un geste inverse (dry-02, bas plein a 50 %).
+    &::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset-inline: -4%;
+        inset-block-end: -70px;
+        block-size: 140px;
+        pointer-events: none;
+        background-color: var(--origam-color__surface---overlay);
+        transform: scaleY(-1);
+        mask: var(--home-mask-edge) 0 0 / 100% 100% no-repeat, linear-gradient(#000 0 0) 0 100% / 100% 50% no-repeat;
     }
 
-    &__eyebrow {
-        margin: 0 0 var(--origam-space---3, 0.75rem);
-        font-size: var(--origam-font-size---xs, 0.75rem);
-        font-weight: var(--origam-font__weight---semibold, 600);
-        color: var(--origam-color__action--primary---fgSubtle, #6d28d9);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
+    &__sr-title {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
-    &__title {
-        margin: 0;
-        font-size: var(--origam-font-size---section, 3rem);
-        font-weight: var(--origam-font__weight---bold, 700);
-        line-height: 1;
-        letter-spacing: var(--origam-letter-spacing---tight, -0.03em);
-        color: var(--origam-color__text---primary, #0a0a0a);
+    &__block {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        gap: var(--origam-space---6, 1.5rem);
+        align-items: center;
+        padding: var(--origam-space---8, 2rem) var(--origam-space---12, 3rem);
     }
 
     &__window {
-        margin: 0;
-    }
-
-    &__frame {
-        overflow: hidden;
-    }
-
-    &__toolbar {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---3, 0.75rem);
-        padding: var(--origam-space---2, 0.5rem) var(--origam-space---4, 1rem);
-        background-color: var(--origam-color__surface---overlay, #f5f5f5);
-        border-block-end: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-    }
-
-    &__traffic {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---1, 0.25rem);
-        flex-shrink: 0;
-    }
-
-    &__dot {
-        display: block;
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-
-        &--red    { background-color: #FF5F57; }
-        &--yellow { background-color: #FFBC2E; }
-        &--green  { background-color: #28C840; }
-    }
-
-    &__tab {
-        flex: 1;
-        font-size: var(--origam-font-size---sm, 0.875rem);
-        font-weight: var(--origam-font__weight---medium, 500);
-        color: var(--origam-color__text---secondary, #525252);
-        font-family: var(--origam-font__family---mono, ui-monospace, monospace);
-    }
-
-    &__panes {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        min-block-size: 320px;
+        /* The window is 18 px / 1.8 like the mockup at x1.8; scoped here, not on every OrigamCode. */
+        --origam-code---font-size: var(--origam-font__size---xl, 1.125rem);
+        --origam-code---line-height: 1.8;
     }
 
     &__code {
-        --origam-code---border-width: 0;
-        border-inline-end: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
         overflow: hidden;
-        font-size: var(--origam-font-size---sm, 0.875rem);
     }
 
-    &__preview {
-        display: grid;
-        place-items: center;
-        padding: var(--origam-space---8, 2.5rem);
-        background-color: var(--origam-color__surface---raised, #fafafa);
-        background-image: radial-gradient(var(--origam-color__border---default, rgba(0, 0, 0, 0.08)) 1.5px, transparent 1.5px);
-        background-size: 18px 18px;
+    &__dots {
+        display: inline-flex;
+        gap: var(--origam-space---2, 0.5rem);
     }
 
-    &__preview-card {
+    /* The Vue logo sits in the window bar, right-aligned, level with the dots. */
+    &__logo {
+        margin-inline-start: auto;
+    }
+
+    &__window :deep(.origam-code__code span) {
+        color: var(--shiki-dark);
+    }
+
+    &__variants {
         display: flex;
-        flex-direction: column;
-        gap: var(--origam-space---3, 0.75rem);
-        align-items: flex-start;
-        max-inline-size: 22rem;
-        padding: var(--origam-space---6, 1.5rem);
-    }
-
-    &__preview-text {
-        margin: 0;
-        font-size: var(--origam-font-size---sm, 0.875rem);
-        line-height: 1.5;
-        color: var(--origam-color__text---secondary, #525252);
-    }
-
-    &__preview-btn {
-        margin-block-start: var(--origam-space---2, 0.5rem);
-    }
-
-    &__caption {
-        display: block;
-        margin-block-start: var(--origam-space---4, 1rem);
-        font-size: var(--origam-font-size---sm, 0.875rem);
-        color: var(--origam-color__text---secondary, #525252);
-        text-align: center;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: var(--origam-space---4, 1rem);
+        padding: var(--origam-space---10, 2.5rem) var(--origam-space---6, 1.5rem);
     }
 }
 
-@media (max-width: 800px) {
-    .home-playground {
-        &__panes {
-            grid-template-columns: 1fr;
-        }
+@media (max-width: 768px) {
+    .home-playground::after {
+        inset-block-end: -44px;
+        block-size: 88px;
+    }
+}
 
-        &__code {
-            border-inline-end: 0;
-            border-block-end: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-        }
+@media (max-width: 1024px) {
+    .home-playground__block {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--origam-space---4, 1rem);
     }
 }
 </style>

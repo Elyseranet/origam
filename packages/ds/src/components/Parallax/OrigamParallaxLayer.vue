@@ -35,7 +35,9 @@
 		tag: 'div',
 		speed: 1,
 		offsetX: 0,
-		offsetY: 0
+		offsetY: 0,
+		mouseX: undefined,
+		mouseY: undefined
 	})
 
 	const { filterProps } = useProps<IParallaxLayerProps>(props)
@@ -79,6 +81,8 @@
 			speed: props.speed ?? 1,
 			offsetX: props.offsetX ?? 0,
 			offsetY: props.offsetY ?? 0,
+			mouseX: props.mouseX,
+			mouseY: props.mouseY,
 			target: layerRef.value
 		}
 		parallax.register(registry)
@@ -105,12 +109,14 @@
 	 * so there's no ADR-005 ordering concern here to defer against.
 	 ********************************************************/
 	watch(
-		() => [props.speed, props.offsetX, props.offsetY] as const,
-		([speed, offsetX, offsetY]) => {
+		() => [props.speed, props.offsetX, props.offsetY, props.mouseX, props.mouseY] as const,
+		([speed, offsetX, offsetY, mouseX, mouseY]) => {
 			parallax.update(registryToken, {
 				speed: speed ?? 1,
 				offsetX: offsetX ?? 0,
-				offsetY: offsetY ?? 0
+				offsetY: offsetY ?? 0,
+				mouseX,
+				mouseY
 			})
 		}
 	)
@@ -136,7 +142,8 @@
 		return [
 			'origam-parallax__layer',
 			{
-				'origam-parallax__layer--css-driven': parallax.cssScrollDriven.value,
+				'origam-parallax__layer--css-driven': parallax.cssEligible.value,
+				[`origam-parallax__layer--${parallax.direction.value}`]: true,
 				'origam-parallax__layer--reduced-motion': parallax.reducedMotion.value
 			},
 			props.class
@@ -166,25 +173,53 @@
 		) !important;
 	}
 
+	/*
+	 * #1603 — the `--css-driven` class only says the layer is ELIGIBLE
+	 * (props-only: identical on the server and on the first client render);
+	 * this `@supports` is the browser feature test, and the animation runs
+	 * before hydration. The axis follows `direction`, like the JS path
+	 * (`composeLayerTransform`): vertical and both scroll on Y, horizontal on X.
+	 */
 	@supports (animation-timeline: scroll()) {
 		.origam-parallax__layer--css-driven {
-			animation: origam-parallax-layer linear both;
+			animation: origam-parallax-layer-y linear both;
 			animation-timeline: view();
 			animation-range: cover 0% cover 100%;
 		}
 
-		@keyframes origam-parallax-layer {
+		.origam-parallax__layer--css-driven.origam-parallax__layer--horizontal {
+			animation-name: origam-parallax-layer-x;
+		}
+
+		@keyframes origam-parallax-layer-y {
 			from {
 				transform: translate3d(
-					calc(var(--origam-parallax__layer---offset-x, 0px) + var(--origam-parallax__layer---speed, 1) * -50%),
+					var(--origam-parallax__layer---offset-x, 0px),
 					calc(var(--origam-parallax__layer---offset-y, 0px) + var(--origam-parallax__layer---speed, 1) * -50%),
 					0
 				);
 			}
 			to {
 				transform: translate3d(
-					calc(var(--origam-parallax__layer---offset-x, 0px) + var(--origam-parallax__layer---speed, 1) * 50%),
+					var(--origam-parallax__layer---offset-x, 0px),
 					calc(var(--origam-parallax__layer---offset-y, 0px) + var(--origam-parallax__layer---speed, 1) * 50%),
+					0
+				);
+			}
+		}
+
+		@keyframes origam-parallax-layer-x {
+			from {
+				transform: translate3d(
+					calc(var(--origam-parallax__layer---offset-x, 0px) + var(--origam-parallax__layer---speed, 1) * -50%),
+					var(--origam-parallax__layer---offset-y, 0px),
+					0
+				);
+			}
+			to {
+				transform: translate3d(
+					calc(var(--origam-parallax__layer---offset-x, 0px) + var(--origam-parallax__layer---speed, 1) * 50%),
+					var(--origam-parallax__layer---offset-y, 0px),
 					0
 				);
 			}

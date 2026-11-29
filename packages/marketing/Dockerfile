@@ -39,11 +39,6 @@ COPY packages/marketing/package.json packages/marketing/package.json
 # marketing hosts @origam/playground: prop-group classification (#1141), the
 # engine and its committed catalogue (#1145).
 COPY packages/playground/package.json packages/playground/package.json
-# `pnpm.patchedDependencies` (root package.json, #1065) reads this directory
-# during install. Without it the image failed at `pnpm install
-# --frozen-lockfile` — ENOENT `patches/@nuxt__devtools@3.4.2.patch`,
-# measured while verifying #1145.
-COPY patches ./patches
 
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
@@ -73,6 +68,13 @@ COPY packages/playground packages/playground
 # to RESOLVE, not the tests to exist.
 COPY packages/tests/TU/tsconfig.json packages/tests/TU/tsconfig.json
 COPY packages/tests/e2e/tsconfig.json packages/tests/e2e/tsconfig.json
+
+# generate-build-stats.mjs (run by `pnpm -F @origam/marketing build`, #1545)
+# COUNTS spec files and reads the a11y story list: it needs the test trees, not
+# only their tsconfigs. If one is missing the script fails and so does the build.
+COPY packages/tests/TU packages/tests/TU
+COPY packages/tests/e2e packages/tests/e2e
+COPY packages/tests/a11y packages/tests/a11y
 
 # --- Tools stage: deps + source + tsx, WITHOUT the heavy lib/embeds/nuxt build.
 #     Consumed by the docker-compose `migrate` service to run the TypeORM

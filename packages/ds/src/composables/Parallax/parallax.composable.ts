@@ -3,7 +3,9 @@ import { computed, onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue'
 import { useCssSupport } from '../Commons/cssSupport.composable'
 
 import {
+    PARALLAX_FINE_POINTER_QUERY,
     PARALLAX_MOUSE_AMPLITUDE_FACTOR,
+    PARALLAX_MOUSE_SMOOTHING,
     PARALLAX_SPRING_DAMPING,
     PARALLAX_TRANSFORM_PRECISION
 } from '../../consts/Parallax/parallax.const'
@@ -13,7 +15,7 @@ import {
     PARALLAX_LAYER_VAR_SPEED
 } from '../../consts/Parallax/parallax-layer.const'
 
-import { PARALLAX_DIRECTION, PARALLAX_EASING } from '../../enums/Parallax/parallax.enum'
+import { PARALLAX_DIRECTION, PARALLAX_EASING, PARALLAX_ORIGIN } from '../../enums/Parallax/parallax.enum'
 
 import type { IParallaxLayerRegistry } from '../../interfaces/Parallax/parallax-layer.interface'
 import type { IUseParallaxRuntimeOptions } from '../../interfaces/Parallax/parallax.interface'
@@ -21,36 +23,59 @@ import type { TParallaxDirection } from '../../types/Parallax/parallax.type'
 
 export type { IUseParallaxRuntimeOptions } from '../../interfaces/Parallax/parallax.interface'
 
-/**
- * Detect `prefers-reduced-motion: reduce` once at mount time. We watch the
- * media query so the runtime honours user OS-level changes without a page
- * reload. Returns a SSR-safe ref (defaults to `false` server-side).
- */
-function usePrefersReducedMotion (): Ref<boolean> {
+/*********************************************************
+ * useMediaQuery
+ *
+ * @description
+ * Tracks a media query so the runtime honours OS-level changes (reduced
+ * motion, pointer capabilities) without a page reload.
+ * @description
+ * #1603 — the query is read AFTER mount, never at setup: a server render has
+ * no `matchMedia`, so reading it during the client's first render produced a
+ * tree (`--reduced-motion` classes) the server HTML did not contain — a
+ * hydration mismatch. `false` until mounted keeps both renders identical.
+ ********************************************************/
+function useMediaQuery (query: string): Ref<boolean> {
     const flag = ref(false)
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-        return flag
-    }
-
-    const mql = window.matchMedia('(prefers-reduced-motion: reduce)')
-    flag.value = mql.matches
-
+    let mql: MediaQueryList | null = null
     const onChange = (ev: MediaQueryListEvent) => { flag.value = ev.matches }
-    mql.addEventListener('change', onChange)
+
+    onMounted(() => {
+        if (typeof window.matchMedia !== 'function') return
+        mql = window.matchMedia(query)
+        flag.value = mql.matches
+        mql.addEventListener('change', onChange)
+    })
 
     onBeforeUnmount(() => {
-        mql.removeEventListener('change', onChange)
+        mql?.removeEventListener('change', onChange)
     })
 
     return flag
+}
+
+/*********************************************************
+ * hasScrollContainerAncestor (#1603)
+ *
+ * @description
+ * Does an ancestor of `host` act as a scroll container? A `view()` timeline
+ * binds to the NEAREST one (CSS offers no way to pick another), so an
+ * `overflow: hidden | auto | scroll` ancestor freezes the progress. The host
+ * itself is `overflow: clip` (not a scroller). `html` / `body` are skipped:
+ * their overflow propagates to the viewport.
+ ********************************************************/
+function hasScrollContainerAncestor (host: HTMLElement): boolean {
+    for (let el = host.parentElement; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+        const { overflowX, overflowY } = getComputedStyle(el)
+        if (/hidden|auto|scroll/.test(overflowX + overflowY)) return true
+    }
+    return false
 }
 
 /**
  * Compose the per-frame transform string for a single layer.
  *
  * @param progress    scroll progress in `[0, 1]` (clamped beyond viewport).
- * @param mouseRatio  current mouse-ratio (each axis in `[-1, 1]`); only used
- *                    when direction === 'both' and mouse mode is active.
  * @param direction   axis selector.
  * @param layer       registered layer descriptor (speed + static offsets).
  * @param hostHeight  host element height (px) — used to convert progress to
@@ -59,7 +84,6 @@ function usePrefersReducedMotion (): Ref<boolean> {
  */
 function composeLayerTransform (
     progress: number,
-    mouseRatio: { x: number, y: number },
     direction: TParallaxDirection,
     layer: IParallaxLayerRegistry,
     hostHeight: number,
@@ -76,9 +100,8 @@ function composeLayerTransform (
             tx += centred * hostWidth * layer.speed
             break
         case PARALLAX_DIRECTION.BOTH:
-            // For "both" we mix scroll-progress on Y and mouse-ratio on X
-            // when available. mouseRatio.x defaults to 0 (no mouse data).
-            tx += mouseRatio.x * hostWidth * PARALLAX_MOUSE_AMPLITUDE_FACTOR * layer.speed
+            // The pointer is applied separately (`translate`, see
+            // `applyMouse`): here "both" scrolls on Y like "vertical".
             ty += centred * hostHeight * layer.speed
             break
         case PARALLAX_DIRECTION.VERTICAL:
@@ -102,15 +125,35 @@ function composeLayerTransform (
 export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
     const { supports } = useCssSupport()
 
+    /*********************************************************
+     * cssEligible / cssScrollDriven (#1603)
+     *
+     * @description
+     * The CSS scroll-driven path needs a linear easing (the only timing function
+     * that maps cleanly to the timeline), the viewport origin (the `view()`
+     * timeline has no "page top" geometry) and no scroll-container ancestor.
+     * @description
+     * `cssEligible` is the SSR-SAFE half of that decision: it depends on props
+     * only, so the `--css-driven` classes are identical on the server and on the
+     * first client render, and the stylesheet's `@supports (animation-timeline)`
+     * does the feature test (no hydration mismatch, and the animation runs before
+     * hydration). `cssScrollDriven` adds the client-only check and drives the JS
+     * fallback.
+     ********************************************************/
+    const scrollAncestor = ref(false)
+    const cssEligible = computed(() =>
+        options.easing.value === PARALLAX_EASING.LINEAR
+        && (options.origin?.value ?? PARALLAX_ORIGIN.VIEWPORT) === PARALLAX_ORIGIN.VIEWPORT
+        && !scrollAncestor.value
+    )
     // `animation-timeline: scroll()` — Chromium-first feature (Chrome 115+,
-    // Edge 115+, Safari TP). We branch to CSS when supported AND the easing
-    // is "linear" (the only timing function that maps cleanly to the
-    // scroll-driven animation timeline without a JS interpolation step).
+    // Edge 115+, Safari TP).
     const cssScrollDriven = computed(() =>
-        supports('animation-timeline: scroll()') && options.easing.value === PARALLAX_EASING.LINEAR
+        cssEligible.value && supports('animation-timeline: scroll()')
     )
 
-    const reducedMotion = usePrefersReducedMotion()
+    const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+    const finePointer = useMediaQuery(PARALLAX_FINE_POINTER_QUERY)
 
     const layers = ref<IParallaxLayerRegistry[]>([])
     const progress = ref(0)
@@ -169,30 +212,30 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
      * re-published here too, or the CSS animation keeps interpolating
      * against the stale amplitude until the layer re-enters the viewport.
      ********************************************************/
-    const update = (id: symbol, patch: Pick<IParallaxLayerRegistry, 'speed' | 'offsetX' | 'offsetY'>) => {
+    const update = (id: symbol, patch: Pick<IParallaxLayerRegistry, 'speed' | 'offsetX' | 'offsetY' | 'mouseX' | 'mouseY'>) => {
         const layer = layers.value.find(l => l.id === id)
         if (!layer) return
 
         layer.speed = patch.speed
         layer.offsetX = patch.offsetX
         layer.offsetY = patch.offsetY
+        layer.mouseX = patch.mouseX
+        layer.mouseY = patch.mouseY
 
         if (cssScrollDriven.value) {
             publishLayerVars(layer)
         }
     }
 
-    const updateProgress = () => {
-        const host = options.target.value
-        if (!host) return
-        const rect = host.getBoundingClientRect()
-        const vh = window.innerHeight || document.documentElement.clientHeight
-        // Raw progress: 0 = host top reached viewport bottom, 1 = host
-        // bottom passed viewport top. Cleaner than scrollY math for nested
-        // scroll containers.
-        const total = rect.height + vh
-        const distanceFromTop = vh - rect.top
-        let p = distanceFromTop / total
+    /*********************************************************
+     * progressAt
+     *
+     * @description
+     * Raw progress: 0 = host top reached viewport bottom, 1 = host bottom passed
+     * viewport top. Cleaner than scrollY math for nested scroll containers.
+     ********************************************************/
+    const progressAt = (top: number, height: number, vh: number) => {
+        let p = (vh - top) / (height + vh)
         if (p < 0) p = 0
         if (p > 1) p = 1
 
@@ -205,9 +248,17 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
             // Re-normalise the remaining range to [0, 1].
             p = (p - t) / (1 - t)
         }
+        return p
+    }
 
-        progress.value = p
-        options.onProgress?.(p)
+    const viewportHeight = () => window.innerHeight || document.documentElement.clientHeight
+
+    const updateProgress = () => {
+        const host = options.target.value
+        if (!host) return
+        const rect = host.getBoundingClientRect()
+        progress.value = progressAt(rect.top, rect.height, viewportHeight())
+        options.onProgress?.(progress.value)
     }
 
     const applyLayerTransforms = () => {
@@ -218,6 +269,19 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
         const easing = options.easing.value
         const isSpring = easing === PARALLAX_EASING.SPRING
 
+        /*********************************************************
+         * page-top origin (#1603)
+         *
+         * @description
+         * Measures from the host's position at `scrollY = 0`, so the offset is zero
+         * at rest whatever the window height, and identical to the server render (no
+         * offset, no jump).
+         ********************************************************/
+        const pageTop = options.origin?.value === PARALLAX_ORIGIN.PAGE_TOP
+        const effective = pageTop
+            ? progress.value - progressAt(rect.top + window.scrollY, rect.height, viewportHeight()) + 0.5
+            : progress.value
+
         for (const layer of layers.value) {
             // Disabled / reduced-motion → snap to offset only, no movement.
             if (options.disabled.value || reducedMotion.value) {
@@ -226,8 +290,7 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
             }
 
             const target = composeLayerTransform(
-                progress.value,
-                mouseRatio.value,
+                effective,
                 dir,
                 layer,
                 rect.height,
@@ -321,21 +384,85 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
         }
     }
 
+    /*********************************************************
+     * Pointer — #1591
+     *
+     * @description
+     * The pointer drives the CSS `translate` property, NOT `transform`: it
+     * composes with the scroll movement (JS `transform` or CSS keyframes)
+     * without either overwriting the other, so the pointer works on both
+     * paths — including `easing="linear"` where the browser owns
+     * `transform`. A CSS `transition` on `translate` does the smoothing.
+     * @description
+     * Per-layer amplitude (px at the host edge): `mouseX` / `mouseY` when
+     * set; otherwise the legacy rule — `direction="both"` slides X by
+     * `host width × 0.5 × speed`, Y stays still.
+     * @description
+     * `syncMouse` installs / removes the single `mousemove` listener and
+     * resets the layers when it goes away.
+     ********************************************************/
+    const mouseAmplitude = (layer: IParallaxLayerRegistry, hostWidth: number) => ({
+        x: layer.mouseX ?? (options.direction.value === PARALLAX_DIRECTION.BOTH
+            ? hostWidth * PARALLAX_MOUSE_AMPLITUDE_FACTOR * layer.speed
+            : 0),
+        y: layer.mouseY ?? 0
+    })
+
+    const mouseEnabled = computed(() =>
+        !options.disabled.value
+        && !reducedMotion.value
+        && finePointer.value
+        && (options.direction.value === PARALLAX_DIRECTION.BOTH
+            || layers.value.some(l => l.mouseX != null || l.mouseY != null))
+    )
+
     const onMouseMove = (event: MouseEvent) => {
-        if (options.direction.value !== PARALLAX_DIRECTION.BOTH) return
         const host = options.target.value
         if (!host) return
         const rect = host.getBoundingClientRect()
+        if (!rect.width || !rect.height) return
         // mouseRatio expressed in [-1, 1] from the centre.
-        const cx = rect.left + rect.width / 2
-        const cy = rect.top + rect.height / 2
-        mouseRatio.value = {
-            x: (event.clientX - cx) / (rect.width / 2),
-            y: (event.clientY - cy) / (rect.height / 2)
+        const x = Math.max(-1, Math.min(1, (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)))
+        const y = Math.max(-1, Math.min(1, (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)))
+        mouseRatio.value = { x, y }
+        for (const layer of layers.value) {
+            const amp = mouseAmplitude(layer, rect.width)
+            layer.target.style.translate = `${(x * amp.x).toFixed(PARALLAX_TRANSFORM_PRECISION)}px ${(y * amp.y).toFixed(PARALLAX_TRANSFORM_PRECISION)}px`
         }
-        if (rafId == null && isInViewport) {
-            rafId = requestAnimationFrame(tick)
+    }
+
+    const syncMouse = () => {
+        const host = options.target.value
+        if (!host) return
+        host.removeEventListener('mousemove', onMouseMove)
+        if (mouseEnabled.value) {
+            host.addEventListener('mousemove', onMouseMove, { passive: true })
+            for (const layer of layers.value) {
+                layer.target.style.transition = `translate ${PARALLAX_MOUSE_SMOOTHING}ms ease-out`
+            }
+            return
         }
+        mouseRatio.value = { x: 0, y: 0 }
+        for (const layer of layers.value) {
+            layer.target.style.translate = ''
+            layer.target.style.transition = ''
+        }
+    }
+
+    /*********************************************************
+     * syncScroll (#1603)
+     *
+     * @description
+     * Under `prefers-reduced-motion` the layers never move, so the `scroll` /
+     * `resize` listeners only matter when someone listens to `@scroll-progress`
+     * (the progress is still reported).
+     ********************************************************/
+    const syncScroll = () => {
+        window.removeEventListener('scroll', onScroll)
+        window.removeEventListener('resize', onScroll)
+        if (reducedMotion.value && !options.wantsProgress?.()) return
+        window.addEventListener('scroll', onScroll, { passive: true })
+        window.addEventListener('resize', onScroll, { passive: true })
     }
 
     const startCss = () => {
@@ -351,6 +478,8 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
     onMounted(() => {
         const host = options.target.value
         if (!host) return
+
+        scrollAncestor.value = hasScrollContainerAncestor(host)
 
         // Intersection observer — fires enter / leave + toggles the rAF loop.
         observer = new IntersectionObserver((entries) => {
@@ -371,11 +500,10 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
         }, { threshold: 0 })
         observer.observe(host)
 
-        window.addEventListener('scroll', onScroll, { passive: true })
-        window.addEventListener('resize', onScroll, { passive: true })
+        syncScroll()
+        syncMouse()
 
         if (!cssScrollDriven.value) {
-            host.addEventListener('mousemove', onMouseMove, { passive: true })
             /*********************************************************
              * Premier rendu a progress=0 — handle desormais capture (#753)
              *
@@ -410,6 +538,9 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
         host?.removeEventListener('mousemove', onMouseMove)
     })
 
+    watch([mouseEnabled, () => layers.value.length], syncMouse)
+    watch(reducedMotion, syncScroll)
+
     // Watch the direction / easing — if the CSS branch flips at runtime
     // (very unlikely but possible if a layer is added late), re-publish the
     // CSS variables and stop the rAF loop.
@@ -430,6 +561,7 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
         progress,
         mouseRatio,
         cssScrollDriven,
+        cssEligible,
         reducedMotion,
         register,
         unregister,

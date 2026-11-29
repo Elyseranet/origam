@@ -1,6 +1,6 @@
 <template>
   <article
-    class="type-detail"
+    class="type-detail home"
     :data-cy="`page-type-${slug}`"
   >
     <div
@@ -46,341 +46,261 @@
     </div>
 
     <template v-else>
-      <div
-        class="type-hero"
-        aria-labelledby="type-title"
+      <enso-page-header
+        family="catalog"
+        title-id="type-title"
       >
-        <origam-container class="type-hero__container">
+        <template #breadcrumb>
           <catalog-breadcrumb
             kind="type"
             :name="typeName"
           />
+        </template>
 
-          <div class="type-hero__identity">
-            <div class="type-hero__title-row">
-              <origam-title
-                id="type-title"
-                tag="h1"
-                class="type-hero__title"
-              >
-                {{ typeName }}
-              </origam-title>
+        <template #eyebrow>
+          {{ t('nav.types', 'Types') }}
+        </template>
 
-              <origam-chip
-                :color="typeKind === 'enum' ? 'secondary' : 'primary'"
-                size="small"
-                variant="outlined"
-                class="type-hero__kind-chip"
-              >
-                {{ typeKind === 'enum' ? t('types.kind.enum', 'enum') : t('types.kind.type', 'type') }}
-              </origam-chip>
+        <template #title>
+          {{ typeName }}
+        </template>
 
-              <origam-chip
-                v-if="typeCategory"
-                size="small"
-                variant="tonal"
-                class="type-hero__category-chip"
-              >
-                {{ typeCategory }}
-              </origam-chip>
-            </div>
+        <template
+          v-if="typeDescKey || typeDescFallback"
+          #intro
+        >
+          {{ t(typeDescKey, typeDescFallback) }}
+        </template>
 
-            <p class="type-hero__desc">
-              {{ t(typeDescKey, typeDescFallback) }}
-            </p>
+        <template #default>
+          <div class="type-hero__chips">
+            <origam-chip
+              :color="typeKind === 'enum' ? 'secondary' : 'primary'"
+              size="small"
+              variant="outlined"
+              class="type-hero__kind-chip"
+            >
+              {{ typeKind === 'enum' ? t('types.kind.enum', 'enum') : t('types.kind.type', 'type') }}
+            </origam-chip>
 
-            <div class="type-hero__bottom">
-              <nav
-                v-if="displayDoc?.sourceFile"
-                class="type-hero__actions"
-                :aria-label="t('types.detail.external_links_label', 'External resources')"
-              >
-                <origam-btn
-                  :href="`https://github.com/origam-io/origam/blob/main/${displayDoc.sourceFile}`"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="text"
-                  size="small"
-                  prepend-icon="mdi-github"
-                  data-cy="type-source-link"
-                >
-                  {{ t('types.detail.hero.source_label', 'Source') }}
-                </origam-btn>
-              </nav>
-            </div>
+            <origam-chip
+              v-if="typeCategory"
+              size="small"
+              variant="tonal"
+              class="type-hero__category-chip"
+            >
+              {{ typeCategory }}
+            </origam-chip>
           </div>
-        </origam-container>
-      </div>
 
-      <catalog-related-families
-        kind="type"
-        :slug="slug"
-      />
+          <div class="type-hero__bottom">
+            <nav
+              v-if="displayDoc?.sourceFile"
+              class="type-hero__actions"
+              :aria-label="t('types.detail.external_links_label', 'External resources')"
+            >
+              <origam-btn
+                :href="sourceUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="text"
+                size="small"
+                prepend-icon="mdi-github"
+                data-cy="type-source-link"
+              >
+                {{ t('types.detail.hero.source_label', 'Source') }}
+              </origam-btn>
+            </nav>
+          </div>
+        </template>
+      </enso-page-header>
 
-      <origam-container>
-        <div class="type-detail__layout">
-          <aside
-            v-if="tocSections.length > 0"
-            class="type-toc"
-            :aria-label="t('types.detail.toc_label', 'Table of contents')"
-            data-cy="type-toc"
+      <catalog-fiche
+        :sections="tocSections"
+        family="type"
+      >
+        <catalog-band
+          id="section-definition"
+          class="type-definition"
+          :eyebrow="t('types.detail.definition.eyebrow', 'TypeScript')"
+          :title="t('types.detail.definition.title', 'Definition')"
+          :lead="t('types.detail.definition.desc', 'The TypeScript definition as found in the origam source. Click the copy icon to copy the snippet.')"
+          data-cy="type-definition"
+        >
+
+          <div
+            v-if="displayDoc?.definition"
+            class="type-definition__code-wrap"
+            data-cy="type-definition-code"
           >
-            <p class="type-toc__heading">
-              {{ t('types.detail.toc_heading', 'On this page') }}
-            </p>
+            <origam-code
+              :code="displayDoc.definition"
+              lang="typescript"
+              copyable
+              :line-numbers="true"
+              class="type-definition__code"
+            />
+          </div>
 
-            <origam-grid
-              tag="ul"
-              columns="1"
-              gap="0.25rem"
-              class="type-toc__list"
+          <div
+            v-else
+            class="type-definition__no-doc"
+          >
+            <origam-card class="type-no-doc__card">
+              <template #default>
+                <div class="type-no-doc__inner">
+                  <origam-icon
+                    icon="mdi-book-open-page-variant-outline"
+                    color="primary"
+                    class="type-no-doc__icon"
+                    aria-hidden="true"
+                  />
+                  <origam-title
+                    tag="h3"
+                    class="type-no-doc__title"
+                  >
+                    {{ t('types.detail.no_doc.title', 'Documentation coming soon') }}
+                  </origam-title>
+                  <p class="type-no-doc__desc">
+                    {{ t('types.detail.no_doc.desc', 'The detailed API reference for this type is being written.') }}
+                  </p>
+                </div>
+              </template>
+            </origam-card>
+          </div>
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasValues"
+          id="section-values"
+          class="type-values"
+          :eyebrow="typeKind === 'enum' ? t('types.detail.values.eyebrow_enum', 'Members') : t('types.detail.values.eyebrow', 'Accepted')"
+          :title="typeKind === 'enum' ? t('types.detail.values.title_enum', 'Members') : t('types.detail.values.title', 'Values')"
+          :lead="typeKind === 'enum' ? t('types.detail.values.desc_enum', 'All members of this enum. Click a value to copy it to clipboard.') : t('types.detail.values.desc', 'Accepted string literal values for this type. Click a value to copy it.')"
+          data-cy="type-values"
+        >
+
+          <row-list
+            :items="displayDoc?.values ?? []"
+            row-prefix="type-value"
+            data-cy="type-values-list"
+          />
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasUsedBy"
+          id="section-used-by"
+          class="type-used-by"
+          :eyebrow="t('types.detail.used_by.eyebrow', 'Ecosystem')"
+          :title="t('types.detail.used_by.title', 'Used by')"
+          :lead="t('types.detail.used_by.desc', 'Components and props that accept this type as a value.')"
+          data-cy="type-used-by"
+        >
+
+          <origam-grid
+            tag="ul"
+            columns="repeat(auto-fill, minmax(200px, 1fr))"
+            gap="1rem"
+            class="type-used-by__grid"
+            data-cy="type-used-by-grid"
+          >
+            <origam-grid-item
+              v-for="ref in displayDoc?.usedBy"
+              :key="`${ref.slug}-${ref.propName}`"
+              tag="li"
+              class="type-used-by__item"
             >
-              <origam-grid-item
-                v-for="section in tocSections"
-                :key="section.id"
-                tag="li"
-                class="type-toc__item"
-                :class="{ 'type-toc__item--active': activeSection === section.id }"
+              <nuxt-link
+                :to="`/components/${ref.slug}`"
+                class="type-used-by__link"
+                :aria-label="`${ref.name} — prop: ${ref.propName}`"
+                :data-cy="`type-used-by-card-${ref.slug}`"
               >
-                <a
-                  class="type-toc__link"
-                  :href="`#${section.id}`"
-                  :aria-current="activeSection === section.id ? 'true' : undefined"
-                  @click.prevent="scrollToSection(section.id)"
-                >
-                  {{ section.label }}
-                </a>
-              </origam-grid-item>
-            </origam-grid>
-          </aside>
-
-          <div class="type-detail__body">
-            <section
-              id="section-definition"
-              class="type-section type-definition"
-              aria-labelledby="type-definition-title"
-              data-cy="type-definition"
-            >
-              <header class="type-section__header">
-                <p class="type-section__eyebrow">
-                  {{ t('types.detail.definition.eyebrow', 'TypeScript') }}
-                </p>
-                <origam-title
-                  id="type-definition-title"
-                  tag="h2"
-                  class="type-section__title"
-                >
-                  {{ t('types.detail.definition.title', 'Definition') }}
-                </origam-title>
-                <p class="type-section__desc">
-                  {{ t('types.detail.definition.desc', 'The TypeScript definition as found in the origam source. Click the copy icon to copy the snippet.') }}
-                </p>
-              </header>
-
-              <div
-                v-if="displayDoc?.definition"
-                class="type-definition__code-wrap"
-                data-cy="type-definition-code"
-              >
-                <origam-code
-                  :code="displayDoc.definition"
-                  lang="typescript"
-                  copyable
-                  :line-numbers="true"
-                  class="type-definition__code"
-                />
-              </div>
-
-              <div
-                v-else
-                class="type-definition__no-doc"
-              >
-                <origam-card class="type-no-doc__card">
+                <origam-card class="type-used-by__card">
                   <template #default>
-                    <div class="type-no-doc__inner">
-                      <origam-icon
-                        icon="mdi-book-open-page-variant-outline"
-                        color="primary"
-                        class="type-no-doc__icon"
-                        aria-hidden="true"
-                      />
-                      <origam-title
-                        tag="h3"
-                        class="type-no-doc__title"
-                      >
-                        {{ t('types.detail.no_doc.title', 'Documentation coming soon') }}
-                      </origam-title>
-                      <p class="type-no-doc__desc">
-                        {{ t('types.detail.no_doc.desc', 'The detailed API reference for this type is being written.') }}
+                    <div class="type-used-by__card-inner">
+                      <div class="type-used-by__card-head">
+                        <origam-title
+                          tag="h3"
+                          class="type-used-by__card-name"
+                        >
+                          {{ ref.name }}
+                        </origam-title>
+
+                        <origam-icon
+                          icon="mdi-arrow-right"
+                          size="16"
+                          class="type-used-by__card-arrow"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <p class="type-used-by__card-prop">
+                        <origam-code
+                          :code="`prop: ${ref.propName}`"
+                          lang="plaintext"
+                          compact
+                          :copyable="false"
+                          class="type-used-by__card-prop-code"
+                        />
                       </p>
                     </div>
                   </template>
                 </origam-card>
-              </div>
-            </section>
+              </nuxt-link>
+            </origam-grid-item>
+          </origam-grid>
+        </catalog-band>
 
-            <section
-              v-if="hasValues"
-              id="section-values"
-              class="type-section type-values"
-              aria-labelledby="type-values-title"
-              data-cy="type-values"
+        <catalog-band
+          v-if="hasExamples"
+          id="section-examples"
+          class="type-examples"
+          :eyebrow="t('types.detail.examples.eyebrow', 'Usage')"
+          :title="t('types.detail.examples.title', 'Examples')"
+          :lead="t('types.detail.examples.desc', 'Ready-to-paste code snippets using this type.')"
+          data-cy="type-examples"
+        >
+
+          <div class="type-examples__list">
+            <div
+              v-for="example in displayDoc?.examples"
+              :key="example.titleFallback"
+              class="type-examples__item"
+              :data-cy="`type-example-${example.titleFallback.toLowerCase().replace(/[^a-z0-9]/g, '-')}`"
             >
-              <header class="type-section__header">
-                <p class="type-section__eyebrow">
-                  {{ typeKind === 'enum' ? t('types.detail.values.eyebrow_enum', 'Members') : t('types.detail.values.eyebrow', 'Accepted') }}
-                </p>
-                <origam-title
-                  id="type-values-title"
-                  tag="h2"
-                  class="type-section__title"
-                >
-                  {{ typeKind === 'enum' ? t('types.detail.values.title_enum', 'Members') : t('types.detail.values.title', 'Values') }}
-                </origam-title>
-                <p class="type-section__desc">
-                  {{ typeKind === 'enum'
-                  ? t('types.detail.values.desc_enum', 'All members of this enum. Click a value to copy it to clipboard.')
-                  : t('types.detail.values.desc', 'Accepted string literal values for this type. Click a value to copy it.') }}
-                </p>
-              </header>
-
-              <row-list
-                :items="displayDoc?.values ?? []"
-                row-prefix="type-value"
-                data-cy="type-values-list"
-              />
-            </section>
-
-            <section
-              v-if="hasUsedBy"
-              id="section-used-by"
-              class="type-section type-used-by"
-              aria-labelledby="type-used-by-title"
-              data-cy="type-used-by"
-            >
-              <header class="type-section__header">
-                <p class="type-section__eyebrow">
-                  {{ t('types.detail.used_by.eyebrow', 'Ecosystem') }}
-                </p>
-                <origam-title
-                  id="type-used-by-title"
-                  tag="h2"
-                  class="type-section__title"
-                >
-                  {{ t('types.detail.used_by.title', 'Used by') }}
-                </origam-title>
-                <p class="type-section__desc">
-                  {{ t('types.detail.used_by.desc', 'Components and props that accept this type as a value.') }}
-                </p>
-              </header>
-
-              <origam-grid
-                tag="ul"
-                columns="repeat(auto-fill, minmax(200px, 1fr))"
-                gap="1rem"
-                class="type-used-by__grid"
-                data-cy="type-used-by-grid"
+              <origam-title
+                tag="h3"
+                class="type-examples__item-title"
               >
-                <origam-grid-item
-                  v-for="ref in displayDoc?.usedBy"
-                  :key="`${ref.slug}-${ref.propName}`"
-                  tag="li"
-                  class="type-used-by__item"
-                >
-                  <nuxt-link
-                    :to="`/components/${ref.slug}`"
-                    class="type-used-by__link"
-                    :aria-label="`${ref.name} — prop: ${ref.propName}`"
-                    :data-cy="`type-used-by-card-${ref.slug}`"
-                  >
-                    <origam-card class="type-used-by__card">
-                      <template #default>
-                        <div class="type-used-by__card-inner">
-                          <div class="type-used-by__card-head">
-                            <origam-title
-                              tag="h3"
-                              class="type-used-by__card-name"
-                            >
-                              {{ ref.name }}
-                            </origam-title>
+                {{ t(example.titleKey, example.titleFallback) }}
+              </origam-title>
 
-                            <origam-icon
-                              icon="mdi-arrow-right"
-                              size="16"
-                              class="type-used-by__card-arrow"
-                              aria-hidden="true"
-                            />
-                          </div>
-
-                          <p class="type-used-by__card-prop">
-                            <origam-code
-                              :code="`prop: ${ref.propName}`"
-                              lang="plaintext"
-                              compact
-                              :copyable="false"
-                              class="type-used-by__card-prop-code"
-                            />
-                          </p>
-                        </div>
-                      </template>
-                    </origam-card>
-                  </nuxt-link>
-                </origam-grid-item>
-              </origam-grid>
-            </section>
-
-            <section
-              v-if="hasExamples"
-              id="section-examples"
-              class="type-section type-examples"
-              aria-labelledby="type-examples-title"
-              data-cy="type-examples"
-            >
-              <header class="type-section__header">
-                <p class="type-section__eyebrow">
-                  {{ t('types.detail.examples.eyebrow', 'Usage') }}
-                </p>
-                <origam-title
-                  id="type-examples-title"
-                  tag="h2"
-                  class="type-section__title"
-                >
-                  {{ t('types.detail.examples.title', 'Examples') }}
-                </origam-title>
-                <p class="type-section__desc">
-                  {{ t('types.detail.examples.desc', 'Ready-to-paste code snippets using this type.') }}
-                </p>
-              </header>
-
-              <div class="type-examples__list">
-                <div
-                  v-for="example in displayDoc?.examples"
-                  :key="example.titleFallback"
-                  class="type-examples__item"
-                  :data-cy="`type-example-${example.titleFallback.toLowerCase().replace(/[^a-z0-9]/g, '-')}`"
-                >
-                  <origam-title
-                    tag="h3"
-                    class="type-examples__item-title"
-                  >
-                    {{ t(example.titleKey, example.titleFallback) }}
-                  </origam-title>
-
-                  <origam-code
-                    :code="example.code"
-                    :lang="example.lang"
-                    copyable
-                    :line-numbers="true"
-                    class="type-examples__code"
-                  />
-                </div>
-              </div>
-            </section>
+              <origam-code
+                :code="example.code"
+                :lang="example.lang"
+                copyable
+                :line-numbers="true"
+                class="type-examples__code"
+              />
+            </div>
           </div>
-        </div>
-      </origam-container>
+        </catalog-band>
+        <catalog-band
+          v-if="hasRelatedFamilies"
+          id="section-ecosystem"
+          :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          data-cy="catalog-ecosystem"
+        >
+          <catalog-related-families
+            kind="type"
+            :slug="slug"
+          />
+        </catalog-band>
+      </catalog-fiche>
 
-      <origam-container>
+      <origam-container class="home-container">
         <catalog-prev-next
           kind="type"
           :slug="slug"
@@ -391,10 +311,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useReferenceDoc } from '~/composables/useApiReference'
+import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+import { githubSourceUrl } from '~/utils/github-source.util'
 import type { ITypeDoc } from '~/interfaces/types-catalog.interface'
 
 const { t } = useT()
@@ -403,6 +325,9 @@ const route = useRoute()
 const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<ITypeDoc>('type', slug)
+const relatedProps = reactive({ kind: 'type' as const, slug })
+const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
+const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))
 
 const catalogEntry = computed(() => displayDoc.value)
 
@@ -422,39 +347,8 @@ const tocSections = computed(() => {
     if (hasValues.value)   sections.push({ id: 'section-values',   label: typeKind.value === 'enum' ? t('types.detail.values.title_enum', 'Members') : t('types.detail.values.title', 'Values') })
     if (hasUsedBy.value)   sections.push({ id: 'section-used-by',  label: t('types.detail.used_by.title', 'Used by') })
     if (hasExamples.value) sections.push({ id: 'section-examples', label: t('types.detail.examples.title', 'Examples') })
+    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
-})
-
-const activeSection = ref('')
-let intersectionObserver: IntersectionObserver | null = null
-
-const initIntersectionObserver = () => {
-    if (intersectionObserver) intersectionObserver.disconnect()
-    intersectionObserver = new IntersectionObserver(
-        (entries) => {
-            for (const entry of entries) {
-                if (entry.isIntersecting) {
-                    activeSection.value = entry.target.id
-                    break
-                }
-            }
-        },
-        { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
-    )
-    tocSections.value.forEach(({ id }) => {
-        const el = document.getElementById(id)
-        if (el) intersectionObserver!.observe(el)
-    })
-}
-
-const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-onMounted(initIntersectionObserver)
-onUnmounted(() => {
-    intersectionObserver?.disconnect()
 })
 
 useSeoMeta({
@@ -471,24 +365,6 @@ useSeoMeta({
     flex-direction: column;
     min-block-size: 60vh;
 
-    &__layout {
-        display: grid;
-        grid-template-columns: 212px 1fr;
-        gap: var(--origam-space---12, 3rem);
-        padding-block: var(--origam-space---10, 2.5rem) var(--origam-space---20, 5rem);
-        align-items: start;
-
-        @media (max-width: 1024px) {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    &__body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--origam-space---20, 5rem);
-        min-inline-size: 0;
-    }
 }
 
 .type-detail-not-found {
@@ -505,14 +381,14 @@ useSeoMeta({
         display: block;
         font-size: var(--origam-font-size---section, 2rem);
         font-weight: var(--origam-font__weight---bold, 700);
-        color: var(--origam-color__text---primary, #0a0a0a);
+        color: var(--origam-color__text---primary);
         margin: 0;
     }
 
     &__desc {
         margin: 0;
         font-size: var(--origam-font__size---lg, 1rem);
-        color: var(--origam-color__text---secondary, #525252);
+        color: var(--origam-color__text---secondary);
         display: flex;
         align-items: center;
         gap: var(--origam-space---2, 0.5rem);
@@ -526,61 +402,11 @@ useSeoMeta({
 }
 
 .type-hero {
-    position: relative;
-    background: color-mix(in srgb, var(--origam-color__surface---raised, #ffffff) 62%, transparent);
-    border-block-end: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-    overflow: hidden;
-
-    &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background-image: var(--origam-gradient---hero-grid);
-        background-size: 32px 32px;
-        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, transparent 100%);
-        pointer-events: none;
-    }
-
-    &::after {
-        content: '';
-        position: absolute;
-        inset-inline: 0;
-        inset-block-start: 0;
-        block-size: 100%;
-        background: var(--origam-gradient---hero-glow);
-        opacity: 0.45;
-        pointer-events: none;
-    }
-
-    &__container {
-        position: relative;
-        z-index: 1;
-        padding-block: var(--origam-space---5, 1.25rem) var(--origam-space---8, 2rem);
-    }
-
-    &__identity {
-        padding-block: var(--origam-space---8, 2rem) var(--origam-space---6, 1.5rem);
-        display: flex;
-        flex-direction: column;
-        gap: var(--origam-space---4, 1rem);
-    }
-
-    &__title-row {
+    &__chips {
         display: flex;
         align-items: center;
-        gap: var(--origam-space---3, 0.75rem);
+        gap: var(--origam-space---2, 0.5rem);
         flex-wrap: wrap;
-    }
-
-    &__title {
-        margin: 0;
-        font-size: clamp(2.25rem, 5vw, 2.75rem);
-        font-weight: 800;
-        letter-spacing: -0.045em;
-        line-height: 1;
-        color: var(--origam-color__text---ink, #0a0a0a);
-        display: block;
-        font-family: var(--origam-font__family---mono, monospace);
     }
 
     &__kind-chip {
@@ -591,15 +417,7 @@ useSeoMeta({
     }
 
     &__category-chip {
-        font-size: var(--origam-font-size---xs, 0.75rem);
-    }
-
-    &__desc {
-        margin: 0;
-        max-inline-size: 52ch;
-        font-size: var(--origam-font__size---lg, 1rem);
-        line-height: 1.65;
-        color: var(--origam-color__text---secondary, #525252);
+        font-size: var(--origam-font__size---sm, 0.75rem);
     }
 
     &__bottom {
@@ -613,119 +431,6 @@ useSeoMeta({
         display: flex;
         gap: var(--origam-space---2, 0.5rem);
         flex-wrap: wrap;
-    }
-}
-
-.type-toc {
-    position: sticky;
-    top: calc(var(--origam-layout---position-top, 0px) + var(--origam-space---8, 2rem));
-    padding-block-end: var(--origam-space---8, 2rem);
-
-    @media (max-width: 1024px) {
-        position: static;
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--origam-space---2, 0.5rem);
-        align-items: center;
-    }
-
-    &__heading {
-        margin: 0 0 var(--origam-space---3, 0.75rem);
-        padding-inline-start: var(--origam-space---3, 0.75rem);
-        font-size: var(--origam-font-size---xs, 0.75rem);
-        font-weight: 700;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        color: var(--origam-color__text---tertiary, #737373);
-
-        @media (max-width: 1024px) {
-            padding-inline-start: 0;
-        }
-    }
-
-    &__list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-
-        @media (max-width: 1024px) {
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            gap: var(--origam-space---1, 0.25rem);
-        }
-    }
-
-    &__item {
-        list-style: none;
-    }
-
-    &__link {
-        display: block;
-        font-size: var(--origam-font-size---sm, 0.875rem);
-        font-weight: 400;
-        color: var(--origam-color__text---secondary, #525252);
-        padding: var(--origam-space---1, 0.25rem) var(--origam-space---3, 0.75rem);
-        border-radius: var(--origam-radius---md, 8px);
-        border-inline-start: 2px solid transparent;
-        text-decoration: none;
-        transition: color 100ms, border-color 100ms, background 100ms;
-
-        &:hover {
-            color: var(--origam-color__text---primary, #0a0a0a);
-            background: var(--origam-color__action--primary---bgSubtle, rgba(124, 58, 237, 0.08));
-        }
-
-        @media (max-width: 1024px) {
-            border-inline-start: none;
-            border-block-end: 2px solid transparent;
-            padding: var(--origam-space---1, 0.25rem) var(--origam-space---2, 0.5rem);
-        }
-    }
-
-    &__item--active &__link {
-        color: var(--origam-color__action--primary---fgSubtle, #6d28d9);
-        border-inline-start-color: var(--origam-color__action--primary---bg, #7c3aed);
-        font-weight: 600;
-
-        @media (max-width: 1024px) {
-            border-inline-start-color: transparent;
-            border-block-end-color: var(--origam-color__action--primary---bg, #7c3aed);
-        }
-    }
-}
-
-.type-section {
-    &__header {
-        padding-block-end: var(--origam-space---4, 1rem);
-        border-block-end: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-        margin-block-end: var(--origam-space---6, 1.5rem);
-    }
-
-    &__eyebrow {
-        margin: 0 0 var(--origam-space---1, 0.25rem);
-        font-size: var(--origam-font-size---xs, 0.75rem);
-        font-weight: 700;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        color: var(--origam-color__action--primary---fgSubtle, #6d28d9);
-    }
-
-    &__title {
-        display: block;
-        font-size: var(--origam-font-size---xl, 1.25rem);
-        font-weight: 700;
-        color: var(--origam-color__text---ink, #0a0a0a);
-        letter-spacing: -0.02em;
-        margin: 0 0 var(--origam-space---2, 0.5rem);
-    }
-
-    &__desc {
-        margin: var(--origam-space---3, 0.75rem) 0 0;
-        font-size: var(--origam-font-size---sm, 0.875rem);
-        color: var(--origam-color__text---secondary, #525252);
-        line-height: 1.6;
-        max-inline-size: 60ch;
     }
 }
 
@@ -757,14 +462,14 @@ useSeoMeta({
         display: block;
         font-size: var(--origam-font__size---lg, 1rem);
         font-weight: 700;
-        color: var(--origam-color__text---primary, #0a0a0a);
+        color: var(--origam-color__text---primary);
         margin: 0;
     }
 
     &__desc {
         margin: 0;
-        font-size: var(--origam-font-size---sm, 0.875rem);
-        color: var(--origam-color__text---secondary, #525252);
+        font-size: var(--origam-font__size---md, 0.875rem);
+        color: var(--origam-color__text---secondary);
     }
 }
 
@@ -780,11 +485,11 @@ useSeoMeta({
         grid-template-columns: minmax(0, 240px) 1fr;
         gap: var(--origam-space---4, 1rem);
         padding-block: var(--origam-space---3, 0.75rem);
-        border-block-end: 1px solid var(--origam-color__border---subtle, rgba(0, 0, 0, 0.04));
+        border-block-end: 1px solid var(--origam-color__border---subtle);
         align-items: start;
 
         &:first-child {
-            border-block-start: 1px solid var(--origam-color__border---subtle, rgba(0, 0, 0, 0.04));
+            border-block-start: 1px solid var(--origam-color__border---subtle);
         }
 
         @media (max-width: 600px) {
@@ -803,14 +508,14 @@ useSeoMeta({
         display: inline-flex;
         align-items: center;
         gap: var(--origam-space---2, 0.5rem);
-        --origam-btn---font-size: var(--origam-font-size---sm, 0.875rem);
+        --origam-btn---font-size: var(--origam-font__size---md, 0.875rem);
     }
 
     &__value-mono {
         font-family: var(--origam-font__family---mono, monospace);
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
         font-weight: 600;
-        color: var(--origam-color__action--primary---fgSubtle, #6d28d9);
+        color: var(--origam-color__action--primary---fgSubtle);
     }
 
     &__copy-icon {
@@ -820,9 +525,9 @@ useSeoMeta({
 
     &__dd {
         margin: 0;
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
         line-height: 1.6;
-        color: var(--origam-color__text---secondary, #525252);
+        color: var(--origam-color__text---secondary);
         padding-block-start: var(--origam-space---1, 0.25rem);
     }
 }
@@ -848,11 +553,11 @@ useSeoMeta({
 
         &:hover .type-used-by__card {
             transform: translateY(-2px);
-            box-shadow: var(--origam-shadow---md, 0 4px 12px rgba(0, 0, 0, 0.1));
+            box-shadow: var(--origam-shadow---md);
         }
 
         &:focus-visible {
-            outline: 2px solid var(--origam-color__action--primary---bg, #7c3aed);
+            outline: 2px solid var(--origam-color__action--primary---bg);
             outline-offset: 2px;
         }
     }
@@ -881,13 +586,13 @@ useSeoMeta({
         font-size: var(--origam-font__size---lg, 1rem);
         font-weight: 600;
         font-family: var(--origam-font__family---mono, monospace);
-        color: var(--origam-color__text---primary, #0a0a0a);
+        color: var(--origam-color__text---primary);
         margin: 0;
     }
 
     &__card-arrow {
         flex-shrink: 0;
-        color: var(--origam-color__text---tertiary, #737373);
+        color: var(--origam-color__text---tertiary);
     }
 
     &__card-prop {
@@ -910,7 +615,7 @@ useSeoMeta({
         display: block;
         font-size: var(--origam-font__size---lg, 1rem);
         font-weight: 600;
-        color: var(--origam-color__text---primary, #0a0a0a);
+        color: var(--origam-color__text---primary);
         margin: 0 0 var(--origam-space---3, 0.75rem);
     }
 }

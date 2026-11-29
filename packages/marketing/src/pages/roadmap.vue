@@ -3,41 +3,33 @@
         class="roadmap"
         data-cy="page-roadmap"
     >
-        <section
-            class="roadmap-hero"
-            aria-labelledby="roadmap-title"
+        <enso-page-header
+            family="editorial"
+            title-id="roadmap-title"
         >
-            <origam-container class="roadmap-hero__inner">
-                <origam-chip
-                    class="roadmap-hero__badge"
-                    :style="ROADMAP_HERO_BADGE_VARS"
-                    color="primary"
-                    border
-                    border-color="var(--origam-color__action--primary---bg)"
-                    size="small"
-                    pill
-                    data-cy="roadmap-hero-badge"
-                >
-                    <template #default>
-                        {{ heroBadge }}
-                    </template>
-                </origam-chip>
+            <template #breadcrumb>
+                <origam-breadcrumb
+                    :items="breadcrumbItems"
+                    divider="/"
+                    :border="0"
+                    data-cy="roadmap-breadcrumb"
+                />
+            </template>
 
-                <origam-title
-                    id="roadmap-title"
-                    tag="h1"
-                    class="roadmap-hero__title"
-                >
-                    <template #default>
-                        <span class="roadmap-hero__title-line">{{ t('roadmap.hero.title_line1', 'Roadmap.') }}</span>
-                        <span class="roadmap-hero__title-line roadmap-hero__title-line--accent">{{ t('roadmap.hero.title_line2', 'Honest & public.') }}</span>
-                    </template>
-                </origam-title>
+            <template #eyebrow>
+                <span data-cy="roadmap-hero-badge">{{ heroBadge }}</span>
+            </template>
 
-                <p class="roadmap-hero__subtitle">
-                    {{ t('roadmap.hero.subtitle', 'origam is an early-stage Vue 3 design system. Here is where we stand today, what we have already shipped, and what is on the horizon.') }}
-                </p>
+            <template #title>
+                {{ t('roadmap.hero.title_line1', 'Roadmap.') }}
+                {{ t('roadmap.hero.title_line2', 'Honest & public.') }}
+            </template>
 
+            <template #intro>
+                {{ t('roadmap.hero.subtitle', 'origam is an early-stage Vue 3 design system. Here is where we stand today, what we have already shipped, and what is on the horizon.') }}
+            </template>
+
+            <template #default>
                 <nav
                     class="roadmap-hero__actions"
                     :aria-label="t('roadmap.hero.actions_label', 'Explore the roadmap')"
@@ -66,17 +58,19 @@
                         </template>
                     </origam-btn>
                 </nav>
-            </origam-container>
-        </section>
+            </template>
+        </enso-page-header>
 
-        <section
+        <enso-section
+            surface="default"
+            after="header"
             class="roadmap-status"
             aria-labelledby="roadmap-status-title"
             data-cy="roadmap-status"
         >
-            <origam-container>
+            <origam-container class="home-container">
                 <header class="roadmap-status__header roadmap-section">
-                    <p class="roadmap-section__eyebrow">
+                    <p class="home-eyebrow">
                         {{ t('roadmap.status.eyebrow', 'WHERE WE STAND') }}
                     </p>
 
@@ -86,8 +80,8 @@
                         class="roadmap-section__title"
                     >
                         <template #default>
-                            <span class="roadmap-section__title-line">{{ statusTitleLine1 }}</span>
-                            <span class="roadmap-section__title-line roadmap-section__title-line--muted">{{ statusTitleLine2 }}</span>
+                            {{ statusTitleLine1 }}
+                            {{ statusTitleLine2 }}
                         </template>
                     </origam-title>
 
@@ -112,7 +106,7 @@
                             data-cy="roadmap-status-measured"
                         >
                             <template #default>
-                                {{ t('roadmap.status.measured_on', 'Measured against the repository on 25 September 2026') }}
+                                {{ measuredOnLabel }}
                             </template>
                         </origam-chip>
 
@@ -179,16 +173,18 @@
                     </template>
                 </origam-sheet>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="default"
             class="roadmap-delivered"
             aria-labelledby="roadmap-delivered-title"
             data-cy="roadmap-delivered"
         >
-            <origam-container>
+            <origam-container class="home-container">
                 <header class="roadmap-delivered__header roadmap-section">
-                    <p class="roadmap-section__eyebrow">
+                    <p class="home-eyebrow">
                         {{ t('roadmap.delivered.eyebrow', 'ALREADY SHIPPED') }}
                     </p>
 
@@ -198,8 +194,8 @@
                         class="roadmap-section__title"
                     >
                         <template #default>
-                            <span class="roadmap-section__title-line">{{ t('roadmap.delivered.title_line1', 'A full design system.') }}</span>
-                            <span class="roadmap-section__title-line roadmap-section__title-line--muted">{{ t('roadmap.delivered.title_line2', 'Already in production.') }}</span>
+                            {{ t('roadmap.delivered.title_line1', 'A full design system.') }}
+                            {{ t('roadmap.delivered.title_line2', 'Already in production.') }}
                         </template>
                     </origam-title>
 
@@ -216,7 +212,7 @@
                     data-cy="roadmap-overview-measured"
                 >
                     <template #default>
-                        {{ t('roadmap.overview.measured_on', 'Counted from the repository source tree on 25 September 2026') }}
+                        {{ overviewMeasuredOnLabel }}
                     </template>
                 </origam-chip>
 
@@ -305,23 +301,25 @@
                     </template>
                 </origam-sheet>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="default"
+            after="overlay"
             class="roadmap-phases"
             aria-labelledby="roadmap-phases-title"
             data-cy="roadmap-phases"
         >
-            <origam-container>
+            <origam-container class="home-container">
                 <header class="roadmap-phases__header roadmap-section">
-                    <p class="roadmap-section__eyebrow">
+                    <p class="home-eyebrow">
                         {{ t('roadmap.phases.eyebrow', "WHAT'S NEXT") }}
                     </p>
 
                     <origam-title
                         id="roadmap-phases-title"
                         tag="h2"
-                        class="roadmap-section__title roadmap-section__title--single"
+                        class="roadmap-section__title"
                     >
                         <template #default>
                             {{ t('roadmap.phases.title', 'A phased roadmap.') }}
@@ -428,16 +426,18 @@
                     </details>
                 </div>
             </origam-container>
-        </section>
+        </enso-section>
 
-        <section
+        <enso-section
+            surface="overlay"
+            after="default"
             class="roadmap-catalogue"
             aria-labelledby="roadmap-catalogue-title"
             data-cy="roadmap-catalogue"
         >
-            <origam-container>
+            <origam-container class="home-container">
                 <header class="roadmap-catalogue__header roadmap-section">
-                    <p class="roadmap-section__eyebrow">
+                    <p class="home-eyebrow">
                         {{ t('roadmap.catalogue.eyebrow', 'THE WHOLE CATALOGUE IS SHIPPED') }}
                     </p>
 
@@ -447,8 +447,8 @@
                         class="roadmap-section__title"
                     >
                         <template #default>
-                            <span class="roadmap-section__title-line">{{ catalogueTitleLine1 }}</span>
-                            <span class="roadmap-section__title-line roadmap-section__title-line--muted">{{ t('roadmap.catalogue.title_line2', 'already shipped.') }}</span>
+                            {{ catalogueTitleLine1 }}
+                            {{ t('roadmap.catalogue.title_line2', 'already shipped.') }}
                         </template>
                     </origam-title>
 
@@ -552,62 +552,7 @@
                     </template>
                 </origam-empty-state>
             </origam-container>
-        </section>
-
-        <section
-            class="roadmap-cta"
-            aria-labelledby="roadmap-cta-title"
-            data-cy="roadmap-cta"
-        >
-            <div class="roadmap-cta__inner">
-                <origam-title
-                    id="roadmap-cta-title"
-                    tag="h2"
-                    class="roadmap-cta__title"
-                >
-                    <template #default>
-                        {{ t('roadmap.cta.title', 'Follow the progress.') }}
-                    </template>
-                </origam-title>
-
-                <p class="roadmap-cta__desc">
-                    {{ t('roadmap.cta.description', 'Star the repository on GitHub to stay updated. Contributions and feedback are welcome.') }}
-                </p>
-
-                <nav
-                    class="roadmap-cta__actions"
-                    :aria-label="t('roadmap.cta.actions_label', 'Follow origam')"
-                >
-                    <origam-btn
-                        class="roadmap-cta__btn roadmap-cta__btn--primary"
-                        variant="text"
-                        prepend-icon="mdi-github"
-                        :href="githubHref"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-cy="roadmap-cta-github"
-                    >
-                        <template #default>
-                            {{ t('roadmap.cta.cta_github', 'Star on GitHub') }}
-                        </template>
-                    </origam-btn>
-
-                    <origam-btn
-                        class="roadmap-cta__btn roadmap-cta__btn--secondary"
-                        variant="text"
-                        prepend-icon="mdi-file-document-outline"
-                        :href="changelogHref"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-cy="roadmap-cta-changelog"
-                    >
-                        <template #default>
-                            {{ t('roadmap.cta.cta_changelog', 'Read CHANGELOG') }}
-                        </template>
-                    </origam-btn>
-                </nav>
-            </div>
-        </section>
+        </enso-section>
     </article>
 </template>
 
@@ -615,19 +560,22 @@
     import { computed } from 'vue'
     import { useT } from '~/composables/useT'
     import { useVersion } from '~/composables/useVersion'
+    import { BUILD_STATS } from '~/consts/build-stats.const'
+    import { formatMeasuredOn } from '~/utils/build-stats.util'
     import { useReferenceCatalog, useReferenceCategories } from '~/composables/useApiReference'
     import {
-        ROADMAP_HERO_BADGE_VARS,
         ROADMAP_STATUS_ITEMS,
         ROADMAP_OVERVIEW_STATS,
         ROADMAP_DELIVERED_WAVES,
         ROADMAP_PHASES,
         ROADMAP_CATALOGUE_FALLBACK_CATEGORY
     } from '~/consts/roadmap.const'
-    import { MARKETING_DEFAULTS } from '~/consts/marketing.const'
+    import { useLocaleHref } from '~/composables/useLocaleHref'
     import { groupComponentsByCategory } from '~/utils/components-catalog.util'
     import type { IComponentEntry } from '~/interfaces/components-catalog.interface'
     import type { IRoadmapCatalogueGroup } from '~/interfaces/roadmap.interface'
+    definePageMeta({ ctaSurface: 'overlay', ctaPetals: true })
+
 
     /*********************************************************
      * Global
@@ -639,8 +587,15 @@
      * registry, build-time fallback) — the same one the home hero reads, so a
      * release only requires bumping the package, never editing a badge string.
      ********************************************************/
-    const { t } = useT()
+    const { t, locale } = useT()
     const { version } = useVersion()
+    const { localeHref } = useLocaleHref()
+
+    const breadcrumbItems = computed(() => [
+        { title: t('nav.home', 'Home'), to: localeHref('/') },
+        { title: t('nav.sections.introduction', 'Introduction') },
+        { title: t('nav.roadmap', 'Roadmap') }
+    ])
 
     useSeoMeta({
         title: () => t('roadmap.meta.title', 'Roadmap · origam design system'),
@@ -673,7 +628,7 @@
      * all. `roadmap.status.npm_published` is the one consuming it today.
      ********************************************************/
     const heroBadge = computed(() =>
-        t('roadmap.hero.badge', `v${ version.value } — Wave 4 shipped`, { version: version.value })
+        t('roadmap.hero.badge', `v${ version.value } — published on npm`, { version: version.value })
     )
 
     const statusTitleLine1 = computed(() =>
@@ -684,7 +639,30 @@
         t('roadmap.status.title_line2', 'stands.', { version: version.value })
     )
 
-    const statusParams = computed(() => ({ version: version.value }))
+    const statusParams = computed(() => ({
+        version: version.value,
+        unit: BUILD_STATS.unitTestFiles,
+        e2e: BUILD_STATS.e2eTestFiles,
+        guards: BUILD_STATS.architectureGuards
+    }))
+
+    /*********************************************************
+     * Measurement date
+     *
+     * @description
+     * #1545 — the two pills used to carry a date typed into the locale
+     * (« 25 September 2026 »), which aged with every PR. The date is now the
+     * one BUILD_STATS was measured on, rendered in the active language.
+     ********************************************************/
+    const measuredOn = computed(() => formatMeasuredOn(BUILD_STATS.measuredOn, locale.value))
+
+    const measuredOnLabel = computed(() =>
+        t('roadmap.status.measured_on', `Measured on ${ measuredOn.value }`, { date: measuredOn.value })
+    )
+
+    const overviewMeasuredOnLabel = computed(() =>
+        t('roadmap.overview.measured_on', `Measured on ${ measuredOn.value }`, { date: measuredOn.value })
+    )
 
     /*********************************************************
      * Status — two columns instead of nineteen identical rows
@@ -746,8 +724,6 @@
     /*********************************************************
      * Outbound links
      ********************************************************/
-    const githubHref = computed(() => MARKETING_DEFAULTS.githubRepo)
-    const changelogHref = computed(() => `${ MARKETING_DEFAULTS.githubRepo }/blob/main/CHANGELOG.md`)
 
     /*********************************************************
      * Shipped catalogue
@@ -837,10 +813,10 @@
 </script>
 
 <style scoped lang="scss">
-    @use '../assets/scss/why-section' as why;
+    @use '../assets/scss/editorial';
 
     .roadmap-section {
-        @include why.why-section-header;
+        @include editorial.editorial-header;
 
         /*
           The site chrome is a FIXED app bar. Without this, the hero's two
@@ -848,18 +824,17 @@
           bar covers it — measured in Chromium before this rule:
           `#roadmap-status-title` landed at `top: 0` under a 56 px bar, i.e.
           the reader jumps to a section whose title is invisible. The token
-          carries the bar height (64 px), the extra rung is breathing room.
+          carries the bar height (56 px), the extra rung is breathing room.
         */
         &__title {
             scroll-margin-block-start: calc(
-                var(--origam-app-bar---height, 64px) + var(--origam-space---6, 1.5rem)
+                var(--marketing-header-height) + var(--origam-space---6, 1.5rem)
             );
         }
     }
 
     .roadmap {
-        display: flex;
-        flex-direction: column;
+        @include editorial.editorial-page;
     }
 
     .roadmap-measured {
@@ -890,94 +865,15 @@
     }
 
     .roadmap-hero {
-        position: relative;
-        padding-block: var(--origam-space---20, 5rem) var(--origam-space---10, 2.5rem);
-        overflow: hidden;
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: var(--origam-gradient---hero-grid);
-            background-size: 64px 64px;
-            background-position: center top;
-            -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
-            mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        &::after {
-            content: '';
-            position: absolute;
-            inset-inline: 0;
-            inset-block-start: 0;
-            block-size: 260px;
-            background-image: var(--origam-gradient---hero-glow);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        &__inner {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: var(--origam-space---5, 1.25rem);
-            text-align: center;
-        }
-
-        &__badge {
-            --origam-chip---background-color: transparent;
-        }
-
-        &__title {
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font-size: var(--origam-font-size---hero, 5.25rem);
-            font-weight: var(--origam-font-weight---extrabold, 800);
-            line-height: var(--origam-line-height---hero, 0.95);
-            letter-spacing: var(--origam-letter-spacing---hero, -0.045em);
-            padding-block-end: 0.1em;
-            color: var(--origam-color__text---ink, #0a0a0a);
-        }
-
-        &__title-line {
-            display: block;
-
-            &--accent {
-                color: var(--origam-color__action--primary---fgSubtle, #6d28d9);
-            }
-        }
-
-        &__subtitle {
-            margin: 0;
-            max-inline-size: 40rem;
-            font-size: var(--origam-font-size---lg, 1.125rem);
-            line-height: var(--origam-line-height---relaxed, 1.7);
-            color: var(--origam-color__text---secondary, #525252);
-        }
-
         &__actions {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            justify-content: center;
             gap: var(--origam-space---3, 0.75rem);
         }
     }
 
     .roadmap-status {
-        padding-block: var(--origam-space---24, 6rem);
-        border-block: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-
-        &__header {
-            margin-block-end: var(--origam-space---10, 2.5rem);
-        }
-
         /*
           ⛔ The padding goes through the component's OWN vars, not through
           `<origam-sheet padding="6">`. The prop is not ignored by accident —
@@ -998,10 +894,9 @@
 
         /*
           `success---fg` is the ON-SATURATED foreground (white on a green
-          fill); under the `geek` identity it resolves to `#000000`, which is
-          why this rule reads `fgSubtle` — the intent's own hue, meant for a
-          neutral surface, `#166534`. /why-origam's `use_cases` column still
-          uses `---fg` here and paints a black rule instead of a green one.
+          fill), which can be near-black in some identities, hence why this rule
+          reads `fgSubtle` — the intent's own hue, meant for a
+          neutral surface.
         */
         &__col {
             padding-inline-start: var(--origam-space---5, 1.25rem);
@@ -1046,12 +941,6 @@
     }
 
     .roadmap-delivered {
-        padding-block: var(--origam-space---24, 6rem);
-
-        &__header {
-            margin-block-end: var(--origam-space---8, 2rem);
-        }
-
         &__panel {
             display: block;
             --origam-sheet---padding-block-start: var(--origam-space---6, 1.5rem);
@@ -1067,7 +956,7 @@
 
         &__wave-title {
             margin: 0 0 var(--origam-space---4, 1rem);
-            font-size: var(--origam-font-size---sm, 0.875rem) !important;
+            --origam-title---font-size: var(--origam-font-size---sm, 0.875rem);
             font-weight: var(--origam-font__weight---semibold, 600);
             text-transform: uppercase;
             letter-spacing: var(--origam-letter-spacing---wide, 0.08em);
@@ -1145,13 +1034,6 @@
     }
 
     .roadmap-phases {
-        padding-block: var(--origam-space---24, 6rem);
-        border-block: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-
-        &__header {
-            margin-block-end: var(--origam-space---10, 2.5rem);
-        }
-
         &__list {
             display: flex;
             flex-direction: column;
@@ -1199,7 +1081,7 @@
             margin: 0;
             flex: 1 1 auto;
             min-inline-size: 0;
-            font-size: var(--origam-font-size---lg, 1.125rem) !important;
+            --origam-title---font-size: var(--origam-font-size---lg, 1.125rem);
             font-weight: var(--origam-font__weight---bold, 700);
             color: var(--origam-color__text---primary, #0a0a0a);
         }
@@ -1279,12 +1161,6 @@
     }
 
     .roadmap-catalogue {
-        padding-block: var(--origam-space---24, 6rem);
-
-        &__header {
-            margin-block-end: var(--origam-space---6, 1.5rem);
-        }
-
         &__groups {
             list-style: none;
             padding: 0;
@@ -1307,7 +1183,7 @@
         &__group-title {
             display: block;
             margin: 0;
-            font-size: var(--origam-font__size---lg, 1rem) !important;
+            --origam-title---font-size: var(--origam-font__size---lg, 1rem);
             font-weight: var(--origam-font__weight---semibold, 600);
             color: var(--origam-color__text---primary, #0a0a0a);
         }
@@ -1357,94 +1233,6 @@
         }
     }
 
-    .roadmap-cta {
-        position: relative;
-        padding-block: var(--origam-space---30, 7.5rem);
-        padding-inline: var(--origam-space---6, 1.5rem);
-        overflow: hidden;
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset-inline: 0;
-            inset-block-start: 0;
-            block-size: 280px;
-            background-image: var(--origam-gradient---cta-glow-top);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        &__inner {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: var(--origam-space---6, 1.5rem);
-            max-inline-size: 48rem;
-            margin-inline: auto;
-            text-align: center;
-        }
-
-        &__title {
-            margin: 0;
-            font-size: var(--origam-font-size---cta, 4rem) !important;
-            font-weight: var(--origam-font-weight---extrabold, 800);
-            letter-spacing: var(--origam-letter-spacing---hero, -0.045em);
-            line-height: var(--origam-line-height---hero, 0.95);
-            color: var(--origam-color__text---ink, #0a0a0a);
-        }
-
-        &__desc {
-            margin: 0;
-            font-size: var(--origam-font-size---lg, 1.125rem);
-            color: var(--origam-color__text---secondary, #525252);
-            max-inline-size: 36rem;
-        }
-
-        &__actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: var(--origam-space---3, 0.75rem);
-            margin-block-start: var(--origam-space---2, 0.5rem);
-        }
-
-        &__btn {
-            --origam-btn---height: 52px;
-            --origam-btn---density: 0px;
-            --origam-btn---density-padding-x: var(--origam-space---6, 1.5rem);
-            --origam-btn---font-size: 1rem;
-            --origam-btn---font-weight: 400;
-            --origam-btn---border-radius: var(--origam-radius---btn, 10px);
-
-            &--primary {
-                background-image: var(--origam-gradient---btn-primary);
-                background-color: var(--origam-color---btn-primary-bg, transparent);
-                box-shadow: var(--origam-shadow---btn-primary);
-                --origam-btn---color: var(--origam-color---btn-primary-text);
-            }
-
-            &--secondary {
-                background-image: var(--origam-gradient---btn-secondary);
-                background-color: var(--origam-color---btn-secondary-bg);
-                box-shadow: var(--origam-shadow---btn-secondary);
-                border: 1px solid var(--origam-color---btn-secondary-border);
-                --origam-btn---color: var(--origam-color---btn-secondary-text);
-                --origam-btn---density-padding-x: var(--origam-space---4, 1rem);
-            }
-        }
-    }
-
-    @media (max-width: 1080px) {
-        .roadmap-hero {
-            &__title {
-                font-size: clamp(2.5rem, 9vw, 5.25rem);
-            }
-        }
-    }
-
     @media (max-width: 48rem) {
         .roadmap-status__columns,
         .roadmap-delivered__waves,
@@ -1461,12 +1249,6 @@
         */
         .roadmap-overview {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .roadmap-cta {
-            &__title {
-                font-size: clamp(2rem, 8vw, 4rem) !important;
-            }
         }
 
         .roadmap-phases {

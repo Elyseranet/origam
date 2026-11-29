@@ -1,6 +1,6 @@
 <template>
   <article
-    class="composable-detail"
+    class="composable-detail home"
     :data-cy="`page-composable-${slug}`"
   >
     <div
@@ -46,441 +46,346 @@
     </div>
 
     <template v-else>
-      <div
-        class="composable-hero"
-        aria-labelledby="composable-title"
+      <enso-page-header
+        family="catalog"
+        title-id="composable-title"
       >
-        <origam-container class="composable-hero__container">
+        <template #breadcrumb>
           <catalog-breadcrumb
             kind="composable"
             :name="composableName"
           />
+        </template>
 
-          <div class="composable-hero__identity">
-            <div class="composable-hero__title-row">
-              <origam-title
-                id="composable-title"
-                tag="h1"
-                class="composable-hero__title"
-              >
-                {{ composableName }}
-              </origam-title>
+        <template #eyebrow>
+          {{ t('nav.composables', 'Composables') }}
+        </template>
 
-              <origam-chip
-                color="primary"
-                size="small"
-                variant="outlined"
-                class="composable-hero__domain-chip"
-              >
-                {{ composableDomain }}
-              </origam-chip>
+        <template #title>
+          {{ composableName }}
+        </template>
 
-              <origam-chip
-                size="small"
-                color="success"
-                variant="outlined"
-                prepend-icon="mdi-circle"
-                class="composable-hero__status-chip"
-              >
-                {{ t('composables.detail.hero.stable_label', 'stable') }}
-              </origam-chip>
-            </div>
+        <template
+          v-if="composableDescFb"
+          #intro
+        >
+          {{ composableDescFb }}
+        </template>
 
-            <p class="composable-hero__desc">
-              {{ composableDescFb }}
-            </p>
+        <template #default>
+          <div class="composable-hero__chips">
+            <origam-chip
+              color="primary"
+              size="small"
+              variant="outlined"
+              class="composable-hero__domain-chip"
+            >
+              {{ composableDomain }}
+            </origam-chip>
 
-            <div class="composable-hero__bottom">
-              <nav
-                class="composable-hero__actions"
-                :aria-label="t('composables.detail.external_links_label', 'External resources')"
-              >
-                <origam-btn
-                  :href="`https://github.com/origam-io/origam/blob/main/packages/ds/src/composables/${composableDomain}/${composableName.replace(/^use/, '').replace(/([A-Z])/g, (m) => m.toLowerCase())}.composable.ts`"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="text"
-                  size="small"
-                  prepend-icon="mdi-github"
-                  data-cy="composable-source-link"
-                >
-                  {{ t('composables.detail.hero.source_label', 'Source') }}
-                </origam-btn>
-              </nav>
+            <origam-chip
+              size="small"
+              color="success"
+              variant="outlined"
+              prepend-icon="mdi-circle"
+              class="composable-hero__status-chip"
+            >
+              {{ t('composables.detail.hero.stable_label', 'stable') }}
+            </origam-chip>
+          </div>
 
+          <div class="composable-hero__bottom">
+            <nav
+              class="composable-hero__actions"
+              :aria-label="t('composables.detail.external_links_label', 'External resources')"
+            >
               <origam-btn
-                class="composable-hero__import"
+                :href="sourceUrl"
+                target="_blank"
+                rel="noopener noreferrer"
                 variant="text"
                 size="small"
-                :aria-label="t('composables.detail.hero.import_label', 'Copy import statement')"
-                :data-cy="`composable-import-btn-${slug}`"
-                @click="copyImport"
+                prepend-icon="mdi-github"
+                data-cy="composable-source-link"
               >
-                <span class="composable-hero__import-text">{{ importStatement }}</span>
-                <origam-icon
-                  :icon="importCopied ? 'mdi-check' : 'mdi-content-copy'"
-                  size="14"
-                  aria-hidden="true"
-                />
+                {{ t('composables.detail.hero.source_label', 'Source') }}
               </origam-btn>
+            </nav>
+
+            <origam-btn
+              class="composable-hero__import"
+              variant="text"
+              size="small"
+              :aria-label="`${importStatement} — ${t('composables.detail.hero.import_label', 'Copy import statement')}`"
+              :data-cy="`composable-import-btn-${slug}`"
+              @click="copyImport"
+            >
+              <span class="composable-hero__import-text">{{ importStatement }}</span>
+              <origam-icon
+                :icon="importCopied ? 'mdi-check' : 'mdi-content-copy'"
+                size="14"
+                aria-hidden="true"
+              />
+            </origam-btn>
+          </div>
+        </template>
+      </enso-page-header>
+
+      <catalog-fiche
+        :sections="tocSections"
+        family="composable"
+      >
+        <catalog-band
+          id="section-signature"
+          class="composable-signature"
+          :eyebrow="t('composables.detail.signature.eyebrow', 'API')"
+          :title="t('composables.detail.signature.title', 'Signature')"
+          :lead="t('composables.detail.signature.desc', 'Full TypeScript signature sourced from the composable file.')"
+          data-cy="composable-signature"
+        >
+
+          <template v-if="displayDoc?.signature">
+            <origam-code
+              :code="displayDoc.signature"
+              lang="typescript"
+              copyable
+              :line-numbers="true"
+              class="composable-signature__code"
+              data-cy="composable-signature-code"
+            />
+          </template>
+
+          <template v-else-if="!displayDoc && catalogEntry">
+            <div class="composable-no-doc__inner">
+              <origam-icon
+                icon="mdi-book-open-page-variant-outline"
+                color="primary"
+                class="composable-no-doc__icon"
+                aria-hidden="true"
+              />
+
+              <origam-title
+                tag="h3"
+                class="composable-no-doc__title"
+              >
+                {{ t('composables.detail.no_doc.title', 'Documentation coming soon') }}
+              </origam-title>
+
+              <p class="composable-no-doc__desc">
+                {{
+                  t('composables.detail.no_doc.desc', 'The detailed API reference for this composable is being written.')
+                }}
+              </p>
+            </div>
+          </template>
+
+          <div
+            v-if="hasNote"
+            class="composable-note"
+            role="note"
+            data-cy="composable-note"
+          >
+            <origam-icon
+              icon="mdi-information-outline"
+              size="16"
+              class="composable-note__icon"
+              aria-hidden="true"
+            />
+            <p class="composable-note__text">
+              {{ displayDoc?.noteFallback }}
+            </p>
+          </div>
+
+          <div
+            v-if="hasConsumed"
+            class="composable-consumed"
+            data-cy="composable-consumed-interfaces"
+          >
+            <p class="composable-consumed__label">
+              {{ t('composables.detail.consumed_label', 'Consumed interfaces') }}
+            </p>
+            <div class="composable-consumed__chips">
+              <origam-chip
+                v-for="iface in displayDoc?.consumedInterfaces"
+                :key="iface"
+                size="small"
+                variant="tonal"
+                color="primary"
+                class="composable-consumed__chip"
+              >
+                {{ iface }}
+              </origam-chip>
             </div>
           </div>
-        </origam-container>
-      </div>
+        </catalog-band>
 
-      <catalog-related-families
-        kind="composable"
-        :slug="slug"
-      />
+        <catalog-band
+          v-if="hasParams"
+          id="section-params"
+          class="composable-params"
+          :eyebrow="t('composables.detail.params.eyebrow', 'API')"
+          :title="t('composables.detail.params.title', 'Parameters')"
+          :lead="t('composables.detail.params.desc', 'Input parameters accepted by this composable.')"
+          data-cy="composable-params"
+        >
 
-      <origam-container>
-        <div class="composable-detail__layout">
-          <aside
-            v-if="tocSections.length > 0"
-            class="composable-toc"
-            :aria-label="t('composables.detail.toc_label', 'Table of contents')"
-            data-cy="composable-toc"
+          <row-list
+            :items="displayDoc?.params ?? []"
+            row-prefix="param-row"
+            data-cy="composable-params-table"
+          />
+        </catalog-band>
+
+        <catalog-band
+          v-if="hasReturns"
+          id="section-returns"
+          class="composable-returns"
+          :eyebrow="t('composables.detail.returns.eyebrow', 'API')"
+          :title="t('composables.detail.returns.title', 'Return values')"
+          :lead="t('composables.detail.returns.desc', 'Properties and methods exposed by the composable return object.')"
+          data-cy="composable-returns"
+        >
+
+          <row-list
+            :items="displayDoc?.returns ?? []"
+            row-prefix="return-row"
+            data-cy="composable-returns-table"
           >
-            <p class="composable-toc__heading">
-              {{ t('composables.detail.toc_heading', 'On this page') }}
-            </p>
+            <template #item="{ item }">
+              <dt class="prop-list__dt">
+                <div class="prop-list__name-btn">
+                  <span class="prop-list__name-mono">{{ item.label }}</span>
+                  <origam-clipboard
+                    size="x-small"
+                    elevation="0"
+                    :value="item.label"
+                    class="prop-list__copy-icon"
+                    :aria-label="`${t('reference.row_list.copy_label', 'Copy')} ${item.label}`"
+                  />
+                </div>
 
-            <origam-grid
-              tag="ul"
-              columns="1"
-              gap="0.25rem"
-              class="composable-toc__list"
-            >
-              <origam-grid-item
-                v-for="section in tocSections"
-                :key="section.id"
-                tag="li"
-                class="composable-toc__item"
-                :class="{ 'composable-toc__item--active': activeSection === section.id }"
-              >
-                <a
-                  class="composable-toc__link"
-                  :href="`#${section.id}`"
-                  :aria-current="activeSection === section.id ? 'true' : undefined"
-                  @click.prevent="scrollToSection(section.id)"
-                >
-                  {{ section.label }}
-                </a>
-              </origam-grid-item>
-            </origam-grid>
-          </aside>
-
-          <div class="composable-detail__body">
-            <section
-              id="section-signature"
-              class="composable-section composable-signature"
-              aria-labelledby="composable-signature-title"
-              data-cy="composable-signature"
-            >
-              <header class="composable-section__header">
-                <p class="composable-section__eyebrow">
-                  {{ t('composables.detail.signature.eyebrow', 'API') }}
-                </p>
-                <origam-title
-                  id="composable-signature-title"
-                  tag="h2"
-                  class="composable-section__title"
-                >
-                  {{ t('composables.detail.signature.title', 'Signature') }}
-                </origam-title>
-                <p class="composable-section__desc">
-                  {{
-                    t('composables.detail.signature.desc', 'Full TypeScript signature sourced from the composable file.')
-                  }}
-                </p>
-              </header>
-
-              <template v-if="displayDoc?.signature">
                 <origam-code
-                  :code="displayDoc.signature"
+                  :code="typeof item.type === 'string' ? item.type : (item.type?.label ?? '')"
                   lang="typescript"
-                  copyable
-                  :line-numbers="true"
-                  class="composable-signature__code"
-                  data-cy="composable-signature-code"
+                  compact
+                  :copyable="false"
+                  class="prop-list__return-type-code"
                 />
-              </template>
+              </dt>
+              <dd class="prop-list__dd">
+                {{ item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback }}
+              </dd>
+            </template>
+          </row-list>
+        </catalog-band>
 
-              <template v-else-if="!displayDoc && catalogEntry">
-                <div class="composable-no-doc__inner">
-                  <origam-icon
-                    icon="mdi-book-open-page-variant-outline"
-                    color="primary"
-                    class="composable-no-doc__icon"
-                    aria-hidden="true"
-                  />
+        <catalog-band
+          v-if="hasExamples"
+          id="section-examples"
+          class="composable-examples"
+          :eyebrow="t('composables.detail.examples.eyebrow', 'Usage')"
+          :title="t('composables.detail.examples.title', 'Examples')"
+          :lead="t('composables.detail.examples.desc', 'Ready-to-paste usage snippets.')"
+          data-cy="composable-examples"
+        >
 
-                  <origam-title
-                    tag="h3"
-                    class="composable-no-doc__title"
-                  >
-                    {{ t('composables.detail.no_doc.title', 'Documentation coming soon') }}
-                  </origam-title>
-
-                  <p class="composable-no-doc__desc">
-                    {{
-                      t('composables.detail.no_doc.desc', 'The detailed API reference for this composable is being written.')
-                    }}
-                  </p>
-                </div>
-              </template>
-
-              <div
-                v-if="hasNote"
-                class="composable-note"
-                role="note"
-                data-cy="composable-note"
-              >
-                <origam-icon
-                  icon="mdi-information-outline"
-                  size="16"
-                  class="composable-note__icon"
-                  aria-hidden="true"
-                />
-                <p class="composable-note__text">
-                  {{ displayDoc?.noteFallback }}
-                </p>
-              </div>
-
-              <div
-                v-if="hasConsumed"
-                class="composable-consumed"
-                data-cy="composable-consumed-interfaces"
-              >
-                <p class="composable-consumed__label">
-                  {{ t('composables.detail.consumed_label', 'Consumed interfaces') }}
-                </p>
-                <div class="composable-consumed__chips">
-                  <origam-chip
-                    v-for="iface in displayDoc?.consumedInterfaces"
-                    :key="iface"
-                    size="small"
-                    variant="tonal"
-                    color="primary"
-                    class="composable-consumed__chip"
-                  >
-                    {{ iface }}
-                  </origam-chip>
-                </div>
-              </div>
-            </section>
-
-            <section
-              v-if="hasParams"
-              id="section-params"
-              class="composable-section composable-params"
-              aria-labelledby="composable-params-title"
-              data-cy="composable-params"
+          <div class="composable-examples__list">
+            <div
+              v-for="example in displayDoc?.examples"
+              :key="example.titleFallback"
+              class="composable-examples__item"
+              :data-cy="`composable-example-${example.titleFallback.toLowerCase().replace(/[^a-z0-9]/g, '-')}`"
             >
-              <header class="composable-section__header">
-                <p class="composable-section__eyebrow">
-                  {{ t('composables.detail.params.eyebrow', 'API') }}
-                </p>
-                <origam-title
-                  id="composable-params-title"
-                  tag="h2"
-                  class="composable-section__title"
-                >
-                  {{ t('composables.detail.params.title', 'Parameters') }}
-                </origam-title>
-                <p class="composable-section__desc">
-                  {{ t('composables.detail.params.desc', 'Input parameters accepted by this composable.') }}
-                </p>
-              </header>
+              <origam-title
+                tag="h3"
+                class="composable-examples__item-title"
+              >
+                {{ example.titleFallback }}
+              </origam-title>
 
-              <row-list
-                :items="displayDoc?.params ?? []"
-                row-prefix="param-row"
-                data-cy="composable-params-table"
+              <origam-code
+                :code="example.code"
+                :lang="example.lang"
+                copyable
+                :line-numbers="true"
+                class="composable-examples__code"
               />
-            </section>
-
-            <section
-              v-if="hasReturns"
-              id="section-returns"
-              class="composable-section composable-returns"
-              aria-labelledby="composable-returns-title"
-              data-cy="composable-returns"
-            >
-              <header class="composable-section__header">
-                <p class="composable-section__eyebrow">
-                  {{ t('composables.detail.returns.eyebrow', 'API') }}
-                </p>
-                <origam-title
-                  id="composable-returns-title"
-                  tag="h2"
-                  class="composable-section__title"
-                >
-                  {{ t('composables.detail.returns.title', 'Return values') }}
-                </origam-title>
-                <p class="composable-section__desc">
-                  {{
-                    t('composables.detail.returns.desc', 'Properties and methods exposed by the composable return object.')
-                  }}
-                </p>
-              </header>
-
-              <row-list
-                :items="displayDoc?.returns ?? []"
-                row-prefix="return-row"
-                data-cy="composable-returns-table"
-              >
-                <template #item="{ item }">
-                  <dt class="prop-list__dt">
-                    <div class="prop-list__name-btn">
-                      <span class="prop-list__name-mono">{{ item.label }}</span>
-                      <origam-clipboard
-                        size="x-small"
-                        elevation="0"
-                        :value="item.label"
-                        class="prop-list__copy-icon"
-                        :aria-label="`${t('reference.row_list.copy_label', 'Copy')} ${item.label}`"
-                      />
-                    </div>
-
-                    <origam-code
-                      :code="typeof item.type === 'string' ? item.type : (item.type?.label ?? '')"
-                      lang="typescript"
-                      compact
-                      :copyable="false"
-                      class="prop-list__return-type-code"
-                    />
-                  </dt>
-                  <dd class="prop-list__dd">
-                    {{ item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback }}
-                  </dd>
-                </template>
-              </row-list>
-            </section>
-
-            <section
-              v-if="hasExamples"
-              id="section-examples"
-              class="composable-section composable-examples"
-              aria-labelledby="composable-examples-title"
-              data-cy="composable-examples"
-            >
-              <header class="composable-section__header">
-                <p class="composable-section__eyebrow">
-                  {{ t('composables.detail.examples.eyebrow', 'Usage') }}
-                </p>
-                <origam-title
-                  id="composable-examples-title"
-                  tag="h2"
-                  class="composable-section__title"
-                >
-                  {{ t('composables.detail.examples.title', 'Examples') }}
-                </origam-title>
-                <p class="composable-section__desc">
-                  {{ t('composables.detail.examples.desc', 'Ready-to-paste usage snippets.') }}
-                </p>
-              </header>
-
-              <div class="composable-examples__list">
-                <div
-                  v-for="example in displayDoc?.examples"
-                  :key="example.titleFallback"
-                  class="composable-examples__item"
-                  :data-cy="`composable-example-${example.titleFallback.toLowerCase().replace(/[^a-z0-9]/g, '-')}`"
-                >
-                  <origam-title
-                    tag="h3"
-                    class="composable-examples__item-title"
-                  >
-                    {{ example.titleFallback }}
-                  </origam-title>
-
-                  <origam-code
-                    :code="example.code"
-                    :lang="example.lang"
-                    copyable
-                    :line-numbers="true"
-                    class="composable-examples__code"
-                  />
-                </div>
-              </div>
-            </section>
-
-            <section
-              v-if="hasRelated"
-              id="section-related"
-              class="composable-section composable-related"
-              aria-labelledby="composable-related-title"
-              data-cy="composable-related"
-            >
-              <header class="composable-section__header">
-                <p class="composable-section__eyebrow">
-                  {{ t('composables.detail.related.eyebrow', 'Ecosystem') }}
-                </p>
-                <origam-title
-                  id="composable-related-title"
-                  tag="h2"
-                  class="composable-section__title"
-                >
-                  {{ t('composables.detail.related.title', 'Related composables') }}
-                </origam-title>
-                <p class="composable-section__desc">
-                  {{ t('composables.detail.related.desc', 'Other composables that pair naturally with this one.') }}
-                </p>
-              </header>
-
-              <origam-grid
-                tag="ul"
-                columns="repeat(auto-fill, minmax(200px, 1fr))"
-                gap="1rem"
-                class="composable-related__grid"
-                data-cy="composable-related-grid"
-              >
-                <origam-grid-item
-                  v-for="relSlug in displayDoc?.related"
-                  :key="relSlug"
-                  tag="li"
-                  class="composable-related__item"
-                >
-                  <nuxt-link
-                    :to="`/composables/${relSlug}`"
-                    class="composable-related__link"
-                    :data-cy="`composable-related-card-${relSlug}`"
-                  >
-                    <origam-card class="composable-related__card">
-                      <template #default>
-                        <div class="composable-related__card-inner">
-                          <div class="composable-related__card-head">
-                            <origam-title
-                              tag="h3"
-                              class="composable-related__card-name"
-                            >
-                              {{ composablesCatalog.find(e => e.slug === relSlug)?.name ?? relSlug }}
-                            </origam-title>
-
-                            <origam-icon
-                              icon="mdi-arrow-right"
-                              size="16"
-                              class="composable-related__card-arrow"
-                              aria-hidden="true"
-                            />
-                          </div>
-
-                          <p class="composable-related__card-desc">
-                            {{ composablesCatalog.find(e => e.slug === relSlug)?.descriptionFallback ?? '' }}
-                          </p>
-                        </div>
-                      </template>
-                    </origam-card>
-                  </nuxt-link>
-                </origam-grid-item>
-              </origam-grid>
-            </section>
+            </div>
           </div>
-        </div>
-      </origam-container>
+        </catalog-band>
 
-      <origam-container>
+        <catalog-band
+          v-if="hasRelated"
+          id="section-related"
+          class="composable-related"
+          :eyebrow="t('composables.detail.related.eyebrow', 'Ecosystem')"
+          :title="t('composables.detail.related.title', 'Related composables')"
+          :lead="t('composables.detail.related.desc', 'Other composables that pair naturally with this one.')"
+          data-cy="composable-related"
+        >
+
+          <origam-grid
+            tag="ul"
+            columns="repeat(auto-fill, minmax(200px, 1fr))"
+            gap="1rem"
+            class="composable-related__grid"
+            data-cy="composable-related-grid"
+          >
+            <origam-grid-item
+              v-for="relSlug in displayDoc?.related"
+              :key="relSlug"
+              tag="li"
+              class="composable-related__item"
+            >
+              <nuxt-link
+                :to="`/composables/${relSlug}`"
+                class="composable-related__link"
+                :data-cy="`composable-related-card-${relSlug}`"
+              >
+                <origam-card class="composable-related__card">
+                  <template #default>
+                    <div class="composable-related__card-inner">
+                      <div class="composable-related__card-head">
+                        <origam-title
+                          tag="h3"
+                          class="composable-related__card-name"
+                        >
+                          {{ composablesCatalog.find(e => e.slug === relSlug)?.name ?? relSlug }}
+                        </origam-title>
+
+                        <origam-icon
+                          icon="mdi-arrow-right"
+                          size="16"
+                          class="composable-related__card-arrow"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <p class="composable-related__card-desc">
+                        {{ composablesCatalog.find(e => e.slug === relSlug)?.descriptionFallback ?? '' }}
+                      </p>
+                    </div>
+                  </template>
+                </origam-card>
+              </nuxt-link>
+            </origam-grid-item>
+          </origam-grid>
+        </catalog-band>
+        <catalog-band
+          v-if="hasRelatedFamilies"
+          id="section-ecosystem"
+          :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          data-cy="catalog-ecosystem"
+        >
+          <catalog-related-families
+            kind="composable"
+            :slug="slug"
+          />
+        </catalog-band>
+      </catalog-fiche>
+
+      <origam-container class="home-container">
         <catalog-prev-next
           kind="composable"
           :slug="slug"
@@ -491,11 +396,13 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref, onMounted, onUnmounted } from 'vue'
+  import { computed, reactive } from 'vue'
   import { useRoute } from 'vue-router'
   import { useT } from '~/composables/useT'
   import { useCopy } from '~/composables/useCopy'
   import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
+  import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+  import { githubSourceUrl } from '~/utils/github-source.util'
   import type { IComposableDoc, IComposableEntry } from '~/interfaces/composables-catalog.interface'
 
   const { t } = useT()
@@ -505,6 +412,8 @@
   const slug = computed(() => route.params.slug as string)
 
   const { data: displayDoc } = await useReferenceDoc<IComposableDoc>('composable', slug)
+  const relatedProps = reactive({ kind: 'composable' as const, slug })
+  const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
 
   const catalogEntry = computed(() => displayDoc.value)
 
@@ -520,6 +429,8 @@
 
   const composableName = computed(() => displayDoc.value?.name ?? catalogEntry.value?.name ?? slug.value)
   const composableDomain = computed(() => displayDoc.value?.domain ?? catalogEntry.value?.domain ?? '')
+  const sourceFileName = computed(() => composableName.value.replace(/^use/, '').replace(/([A-Z])/g, m => m.toLowerCase()))
+  const sourceUrl = computed(() => githubSourceUrl(`packages/ds/src/composables/${composableDomain.value}/${sourceFileName.value}.composable.ts`))
   const composableDescFb = computed(() => displayDoc.value?.descriptionFallback ?? catalogEntry.value?.descriptionFallback ?? '')
 
   const importStatement = computed(() => `import { ${ composableName.value } } from 'origam'`)
@@ -546,41 +457,8 @@
       id: 'section-related',
       label: t('composables.detail.related.title', 'Related composables')
     })
+    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
-  })
-
-  const activeSection = ref('')
-  let intersectionObserver: IntersectionObserver | null = null
-
-  const initIntersectionObserver = () => {
-    if (intersectionObserver) intersectionObserver.disconnect()
-    intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            activeSection.value = entry.target.id
-            break
-          }
-        }
-      },
-      { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
-    )
-    tocSections.value.forEach(({ id }) => {
-      const el = document.getElementById(id)
-      if (el) intersectionObserver!.observe(el)
-    })
-  }
-
-  const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
-  onMounted(() => {
-    initIntersectionObserver()
-  })
-  onUnmounted(() => {
-    intersectionObserver?.disconnect()
   })
 
   /* ── SEO ──────────────────────────────────────────────────────────── */
@@ -598,13 +476,6 @@
     flex-direction: column;
     min-block-size: 60vh;
 
-    &__layout {
-      display: grid;
-      grid-template-columns: 212px 1fr;
-      gap: var(--origam-space---12, 3rem);
-      padding-block: var(--origam-space---10, 2.5rem) var(--origam-space---20, 5rem);
-      align-items: start;
-    }
   }
 
   .composable-detail-not-found {
@@ -621,14 +492,14 @@
       display: block;
       font-size: var(--origam-font-size---section, 2rem);
       font-weight: var(--origam-font__weight---bold, 700);
-      color: var(--origam-color__text---primary, #0a0a0a);
+      color: var(--origam-color__text---primary);
       margin: 0;
     }
 
     &__desc {
       margin: 0;
       font-size: var(--origam-font__size---lg, 1rem);
-      color: var(--origam-color__text---secondary, #525252);
+      color: var(--origam-color__text---secondary);
       display: flex;
       align-items: center;
       gap: var(--origam-space---2, 0.5rem);
@@ -642,62 +513,12 @@
   }
 
   .composable-hero {
-    position: relative;
-    background: color-mix(in srgb, var(--origam-color__surface---raised, #ffffff) 62%, transparent);
-    border-block-end: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-    overflow: hidden;
-
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: var(--origam-gradient---hero-grid);
-      background-size: 32px 32px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, transparent 100%);
-      pointer-events: none;
-    }
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset-inline: 0;
-      inset-block-start: 0;
-      block-size: 100%;
-      background: var(--origam-gradient---hero-glow);
-      opacity: 0.45;
-      pointer-events: none;
-    }
-
-    &__container {
-      position: relative;
-      z-index: 1;
-      padding-block: var(--origam-space---5, 1.25rem) var(--origam-space---8, 2rem);
-    }
-
-    &__identity {
-      padding-block: var(--origam-space---8, 2rem) var(--origam-space---6, 1.5rem);
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-space---4, 1rem);
-    }
-
-    &__title-row {
-      display: flex;
-      align-items: center;
-      gap: var(--origam-space---3, 0.75rem);
-      flex-wrap: wrap;
-    }
-
-    &__title {
-      margin: 0;
-      font-size: clamp(2.25rem, 5vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.045em;
-      line-height: 1;
-      color: var(--origam-color__text---ink, #0a0a0a);
-      display: block;
-      font-family: var(--origam-font__family---mono, monospace);
-    }
+      &__chips {
+          display: flex;
+          align-items: center;
+          gap: var(--origam-space---2, 0.5rem);
+          flex-wrap: wrap;
+      }
 
     &__domain-chip {
       font-family: var(--origam-font__family---mono, monospace);
@@ -707,15 +528,7 @@
     }
 
     &__status-chip {
-      font-size: var(--origam-font-size---xs, 0.75rem);
-    }
-
-    &__desc {
-      margin: 0;
-      max-inline-size: 52ch;
-      font-size: var(--origam-font__size---lg, 1rem);
-      line-height: 1.65;
-      color: var(--origam-color__text---secondary, #525252);
+      font-size: var(--origam-font__size---sm, 0.75rem);
     }
 
     &__bottom {
@@ -733,111 +546,21 @@
 
     &__import {
       font-family: var(--origam-font__family---mono, monospace);
-      font-size: var(--origam-font-size---xs, 0.75rem);
-      border: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-      background: var(--origam-color__surface---sunken, #f5f5f5);
+      font-size: var(--origam-font__size---sm, 0.75rem);
+      border: 1px solid var(--origam-color__border---default);
+      background: var(--origam-color__surface---sunken);
       border-radius: var(--origam-radius---btn, 4px);
       white-space: nowrap;
-      --origam-btn---font-size: var(--origam-font-size---xs, 0.75rem);
+      --origam-btn---font-size: var(--origam-font__size---sm, 0.75rem);
     }
 
     &__import-text {
       font-family: var(--origam-font__family---mono, monospace);
-      font-size: var(--origam-font-size---xs, 0.75rem);
+      font-size: var(--origam-font__size---sm, 0.75rem);
       overflow: hidden;
       text-overflow: ellipsis;
       max-inline-size: 40ch;
-    }
-  }
-
-  .composable-toc {
-    position: sticky;
-    top: calc(var(--origam-layout---position-top, 0px) + var(--origam-space---8, 2rem));
-    padding-block-end: var(--origam-space---8, 2rem);
-
-    &__heading {
-      margin: 0 0 var(--origam-space---3, 0.75rem);
-      padding-inline-start: var(--origam-space---3, 0.75rem);
-      font-size: var(--origam-font-size---xs, 0.75rem);
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--origam-color__text---tertiary, #737373);
-    }
-
-    &__list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    &__item {
-      list-style: none;
-
-      &--active .composable-toc__link {
-        color: var(--origam-color__action--primary---bg, #7c3aed);
-        border-inline-start-color: var(--origam-color__action--primary---bg, #7c3aed);
-        font-weight: var(--origam-font__weight---semibold, 600);
-      }
-    }
-
-    &__link {
-      display: block;
-      padding: var(--origam-space---1\.5, 0.375rem) var(--origam-space---3, 0.75rem);
-      font-size: var(--origam-font-size---sm, 0.875rem);
-      font-weight: var(--origam-font__weight---medium, 500);
-      color: var(--origam-color__text---secondary, #525252);
-      text-decoration: none;
-      border-radius: var(--origam-radius---sm, 4px);
-      border-inline-start: 2px solid transparent;
-      transition: color 100ms, border-color 100ms, background-color 100ms;
-
-      &:hover {
-        color: var(--origam-color__action--primary---fgSubtle, #6d28d9);
-        background: var(--origam-color__surface---sunken, #f5f5f5);
-      }
-    }
-  }
-
-  .composable-section {
-    padding-block-end: var(--origam-space---12, 3rem);
-    border-block-end: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-    margin-block-end: var(--origam-space---12, 3rem);
-
-    &:last-child {
-      border-block-end: none;
-      margin-block-end: 0;
-    }
-
-    &__header {
-      margin-block-end: var(--origam-space---6, 1.5rem);
-    }
-
-    &__eyebrow {
-      margin: 0 0 var(--origam-space---2, 0.5rem);
-      font-size: var(--origam-font-size---xs, 0.75rem);
-      font-weight: var(--origam-font__weight---semibold, 600);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--origam-color__action--primary---fgSubtle, #6d28d9);
-    }
-
-    &__title {
-      margin: 0 0 var(--origam-space---3, 0.75rem);
-      display: block;
-      font-size: clamp(1.25rem, 3vw, 1.5rem);
-      font-weight: var(--origam-font__weight---bold, 700);
-      letter-spacing: -0.02em;
-      color: var(--origam-color__text---primary, #0a0a0a);
-    }
-
-    &__desc {
-      margin: 0;
-      font-size: var(--origam-font__size---lg, 1rem);
-      line-height: 1.65;
-      color: var(--origam-color__text---secondary, #525252);
-    }
-  }
+    }  }
 
   .composable-signature {
     &__code {
@@ -850,21 +573,21 @@
     gap: var(--origam-space---3, 0.75rem);
     padding: var(--origam-space---4, 1rem);
     margin-block-start: var(--origam-space---4, 1rem);
-    background: var(--origam-color__action--primary---bgSubtle, #ede9fe);
+    background: var(--origam-color__action--primary---bgSubtle);
     border-radius: var(--origam-radius---md, 8px);
-    border-inline-start: 3px solid var(--origam-color__action--primary---bg, #7c3aed);
+    border-inline-start: 3px solid var(--origam-color__action--primary---bg);
 
     &__icon {
       flex-shrink: 0;
-      color: var(--origam-color__action--primary---bg, #7c3aed);
+      color: var(--origam-color__action--primary---bg);
       margin-block-start: 2px;
     }
 
     &__text {
       margin: 0;
-      font-size: var(--origam-font-size---sm, 0.875rem);
+      font-size: var(--origam-font__size---md, 0.875rem);
       line-height: 1.6;
-      color: var(--origam-color__text---primary, #0a0a0a);
+      color: var(--origam-color__text---primary);
     }
   }
 
@@ -877,11 +600,11 @@
 
     &__label {
       margin: 0;
-      font-size: var(--origam-font-size---xs, 0.75rem);
+      font-size: var(--origam-font__size---sm, 0.75rem);
       font-weight: var(--origam-font__weight---semibold, 600);
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--origam-color__text---tertiary, #737373);
+      color: var(--origam-color__text---tertiary);
     }
 
     &__chips {
@@ -903,15 +626,15 @@
 
     &__title {
       display: block;
-      font-size: var(--origam-font-size---lg, 1.125rem);
+      font-size: var(--origam-font__size---xl, 1.125rem);
       font-weight: var(--origam-font__weight---semibold, 600);
-      color: var(--origam-color__text---primary, #0a0a0a);
+      color: var(--origam-color__text---primary);
       margin: 0;
     }
 
     &__desc {
       margin: 0;
-      color: var(--origam-color__text---secondary, #525252);
+      color: var(--origam-color__text---secondary);
     }
   }
 
@@ -922,7 +645,7 @@
 
     &__item {
       padding-block: var(--origam-space---4, 1rem);
-      border-block-end: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
+      border-block-end: 1px solid var(--origam-color__border---default);
 
       &:last-child {
         border-block-end: none;
@@ -939,9 +662,9 @@
 
     &__dd {
       margin: 0;
-      font-size: var(--origam-font-size---sm, 0.875rem);
+      font-size: var(--origam-font__size---md, 0.875rem);
       line-height: 1.55;
-      color: var(--origam-color__text---secondary, #525252);
+      color: var(--origam-color__text---secondary);
       padding-inline-start: var(--origam-space---2, 0.5rem);
     }
 
@@ -956,9 +679,9 @@
 
     &__name-mono {
       font-family: var(--origam-font__family---mono, monospace);
-      font-size: var(--origam-font-size---sm, 0.875rem);
+      font-size: var(--origam-font__size---md, 0.875rem);
       font-weight: var(--origam-font__weight---semibold, 600);
-      color: var(--origam-color__text---primary, #0a0a0a);
+      color: var(--origam-color__text---primary);
     }
 
     &__copy-icon {
@@ -977,8 +700,8 @@
 
     &__default {
       font-family: var(--origam-font__family---mono, monospace);
-      font-size: var(--origam-font-size---xs, 0.75rem);
-      color: var(--origam-color__text---tertiary, #737373);
+      font-size: var(--origam-font__size---sm, 0.75rem);
+      color: var(--origam-color__text---tertiary);
     }
 
     &__return-type-code {
@@ -997,7 +720,7 @@
       display: block;
       font-size: var(--origam-font__size---lg, 1rem);
       font-weight: var(--origam-font__weight---semibold, 600);
-      color: var(--origam-color__text---primary, #0a0a0a);
+      color: var(--origam-color__text---primary);
       margin: 0 0 var(--origam-space---3, 0.75rem);
     }
   }
@@ -1021,13 +744,13 @@
       block-size: 100%;
 
       &:focus-visible {
-        outline: 2px solid var(--origam-color__action--primary---bg, #7c3aed);
+        outline: 2px solid var(--origam-color__action--primary---bg);
         outline-offset: 2px;
       }
 
       &:hover .composable-related__card {
         transform: translateY(-2px);
-        box-shadow: var(--origam-shadow---md, 0 4px 12px rgba(0, 0, 0, 0.1));
+        box-shadow: var(--origam-shadow---md);
       }
     }
 
@@ -1052,34 +775,24 @@
     &__card-name {
       display: block;
       flex: 1;
-      font-size: var(--origam-font-size---sm, 0.875rem);
+      font-size: var(--origam-font__size---md, 0.875rem);
       font-weight: var(--origam-font__weight---semibold, 600);
       font-family: var(--origam-font__family---mono, monospace);
-      color: var(--origam-color__text---primary, #0a0a0a);
+      color: var(--origam-color__text---primary);
       margin: 0;
     }
 
     &__card-arrow {
       flex-shrink: 0;
-      color: var(--origam-color__text---tertiary, #737373);
+      color: var(--origam-color__text---tertiary);
     }
 
     &__card-desc {
       margin: 0;
-      font-size: var(--origam-font-size---xs, 0.75rem);
+      font-size: var(--origam-font__size---sm, 0.75rem);
       line-height: 1.5;
-      color: var(--origam-color__text---secondary, #525252);
+      color: var(--origam-color__text---secondary);
     }
   }
 
-  @media (max-width: 1080px) {
-    .composable-detail__layout {
-      grid-template-columns: 1fr;
-    }
-
-    .composable-toc {
-      position: static;
-      display: none;
-    }
-  }
 </style>

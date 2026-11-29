@@ -35,11 +35,15 @@ const GREEN_SPECS = [
     // #1097 — verifiee verte et stable avant inscription : 13/13 puis 65/65 sous `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
     // Avant le correctif (mesure sur le parent) : cursor `pointer`, remplissage violet de marque, `plain` a 0.7.
     'btn-disabled.spec.ts',
+    // #1555 — 4/4 puis 20/20 sous `--repeat-each=5`, E2E_STATIC=1, chromium, port isole ; rouge sur le parent (9999px sur Btn, BtnGroup, BtnToggle).
+    'btn-radius-1555.spec.ts',
     // #1179 — verifiee verte et stable avant inscription : 9/9 puis 45/45 sous
     // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
     'code-group.spec.ts',
     'controls-loading-no-skeleton.spec.ts',
     'chip.spec.ts',
+    // #1090 — reflet wave borne a la barre ; RED sur le parent puis vert.
+    'data-table-skeleton-wave.spec.ts',
     // #957 — verifiee verte et stable avant inscription : 6/6 puis 30/30 sous
     // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
     'chip-affix-gutter.spec.ts',
@@ -86,9 +90,18 @@ const GREEN_SPECS = [
     'tooltip.spec.ts',
     // #1357 — Echap pris en compte des l'ouverture ; rouge sur le parent.
     'overlay-escape-1357.spec.ts',
+    // #1454 — Drawer temporary : aria-modal, piege a focus, Echap, retour du focus ; rouge sur le parent.
+    'drawer-temporary-a11y-1454.spec.ts',
+    // #1066 — Entree sur un ListItem href/to sans `link` navigue ; rouge sur le parent.
+    'list-item-enter-link.spec.ts',
+    // #1177 — conteneur du ripple : absolu, clippe, hote inchange ; rouge sur le parent (position: static).
+    'ripple-container.spec.ts',
     // wave 2
     'divider.spec.ts',
     'kbd.spec.ts',
+    // #1591 — souris x/y par plan, linear, tactile, reduced-motion ; rouge sur develop (3/5), verte 15/15 sous `--repeat-each=3`, E2E_STATIC=1, chromium, port isole.
+    'parallax-axes.spec.ts',
+    'parallax-origin.spec.ts',
     'title.spec.ts',
     'breadcrumb.spec.ts',
     'text-field.spec.ts',
@@ -161,6 +174,8 @@ const GREEN_SPECS = [
     'textarea-richtext.spec.ts',
     // #1267 — tokens kv de DataList : defauts inchanges + effet mesure par token.
     'data-list-kv-tokens.spec.ts',
+    // #1128 — le <dl> ne peint plus de surface (fond transparent, couleur heritee, overflow visible). RED/GREEN mesure.
+    'data-list-surface.spec.ts',
     // #1245 - jetons typo des en-tetes Table/DataTable : defauts inchanges + effet.
     'table-header-typography-tokens.spec.ts',
     'defaults-provider.spec.ts',
@@ -433,7 +448,9 @@ const GREEN_SPECS = [
     // `E2E_STATIC=1`, chromium, port isolé, load average < 10.
     'token-channels-c2-594-595.spec.ts',
     // #1149 — labels du champ sans l'id de l'input ; verte (E2E_STATIC=1, chromium, port isole) ; rouge sur le parent.
-    'field-label-id.spec.ts'
+    'field-label-id.spec.ts',
+    // #1424 — ids uniques dans le sandbox Histoire (harnais : idPrefix par app) ; verte (E2E_STATIC=1, chromium, port isole) ; rouge sans histoire.setup.ts corrige.
+    'story-sandbox-ids.spec.ts'
 ]
 
 /**

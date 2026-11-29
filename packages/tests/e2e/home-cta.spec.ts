@@ -1,160 +1,97 @@
 /**
- * home-cta.spec.ts — T7 HomeCta section (DS-first rebuild)
+ * home-cta.spec.ts — CTA « Crépuscule » pleine largeur (#1596, maquette v12), global depuis #1619 (B1)
  *
- * Asserts the rebuilt, DS-first CTA contract:
- *  - bare <section> (no Card wrapper) with the cta-glow gradient background
- *  - H2 via OrigamTitle, aria target on a <span id> (OrigamTitle drops id)
- *  - install snippet rendered by OrigamCode `copyable` (no manual copy btn,
- *    no useCopy) — copy control is the DS button [data-cy="origam-code-copy"]
- *  - "Read docs" OrigamBtn linking to CTA_DOCS_HREF, carrying the shared Hero
- *    glow (cf. `packages/marketing/src/consts/cta.const.ts` — source de vérité
- *    des deux cibles ; elles ont changé le 2026-06-17, voir plus bas)
+ * Contrat :
+ *  - <section> labellee par le H2 #cta-title, qui SUIT le mode du site (ciel
+ *    clair en clair, ciel sombre en sombre — plus de sous-arbre force) ;
+ *  - la commande `npm i origam` en heros, un bouton « Copier » (soleil) qui la place dans le
+ *    presse-papiers, pnpm / yarn en ligne fine, et un bouton contour vers le depot GitHub ;
+ *  - aucune image dans la section : le decor (ciel en degrade + trois plans de paysage) est un
+ *    fond CSS decoratif `aria-hidden` ;
+ *  - le titre et la description sont lisibles AA sur le ciel peint (mesure par
+ *    pixels : home-cta-contrast.spec.ts).
  *
- * Prerequisites: marketing dev server at http://localhost:3000 (or
- * MARKETING_BASE_URL env var). Run with:
- *   pnpm -F @origam/tests playwright test --config=playwright.marketing.config.ts
- *   e2e/home-cta.spec.ts
+ * Le paysage et le parallaxe sont couverts par home-cta-scene.spec.ts, la presence sur toutes
+ * les pages par global-cta.spec.ts.
  */
 
 import { expect, test } from '@playwright/test'
 
 import { applyBrand } from './_support/marketing-theme'
 
-test.describe('HomeCta section — T7 (DS-first)', () => {
+test.describe('HomeCta — CTA « Crépuscule »', () => {
 
     test.beforeEach(async ({ page }) => {
-        await page.goto('/', { waitUntil: 'networkidle' })
+        await page.goto('/', { waitUntil: 'load' })
+        await page.locator('section.home-cta').waitFor({ state: 'attached' })
     })
 
-    // ── 1. Section presence & labelling ───────────────────────────────────
-
-    test('section has aria-labelledby pointing to #cta-title', async ({ page }) => {
+    test('la section est labellee par le H2 #cta-title, unique', async ({ page }) => {
         const section = page.locator('section.home-cta')
         await expect(section).toBeVisible()
         await expect(section).toHaveAttribute('aria-labelledby', 'cta-title')
-
-        // OrigamTitle now carries the `id` on its rendered <h2> root (DS fix),
-        // so the aria-labelledby target IS the heading element itself.
-        const target = page.locator('h2#cta-title')
-        await expect(target).toBeVisible()
+        await expect(page.locator('section.home-cta h2')).toHaveCount(1)
+        await expect(page.locator('h2#cta-title')).toContainText('Install origam.')
     })
 
-    // ── 2. H2 title ────────────────────────────────────────────────────────
-
-    test('h2 renders "Ready to ship faster?" from i18n', async ({ page }) => {
-        const title = page.locator('section.home-cta h2')
-        await expect(title).toBeVisible()
-        await expect(title).toContainText('Ready to ship faster?')
+    test('la commande npm i origam est affichee, avec pnpm et yarn en ligne fine', async ({ page }) => {
+        await expect(page.locator('[data-cy="cta-command"] .origam-code__code')).toHaveText('npm i origam', { timeout: 30_000 })
+        const alternatives = page.locator('[data-cy="cta-alternatives"]')
+        await expect(alternatives).toContainText('pnpm add origam')
+        await expect(alternatives).toContainText('yarn add origam')
     })
 
-    test('section contains a single <h2> element', async ({ page }) => {
-        const headings = page.locator('section.home-cta h2')
-        await expect(headings).toHaveCount(1)
+    test('« Copier » place la commande dans le presse-papiers puis confirme', async ({ page, context }) => {
+        await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+        const btn = page.locator('[data-cy="cta-copy"]')
+        await btn.scrollIntoViewIfNeeded()
+        await expect(btn).toContainText('Copy')
+        // Un clic avant l'hydratation (serveur de dev : elle arrive tard) n'atteint aucun gestionnaire : on clique
+        // jusqu'à ce que le composant réponde.
+        await expect(async () => {
+            await btn.click()
+            await expect(btn).toContainText('Copied', { timeout: 1_500 })
+        }).toPass({ timeout: 20_000 })
+        expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('npm i origam')
     })
 
-    // ── 3. Description ─────────────────────────────────────────────────────
-
-    test('description <p> is visible and non-empty', async ({ page }) => {
-        const desc = page.locator('section.home-cta p.home-cta__description')
-        await expect(desc).toBeVisible()
-        await expect(desc).toContainText('origam in 30 seconds')
-    })
-
-    // ── 4. Read docs CTA (OrigamBtn) ───────────────────────────────────────
-
-    // ⛔ Cibles recalées sur `packages/marketing/src/consts/cta.const.ts`.
-    //
-    // Le produit a délibérément retargeté les deux CTA le 2026-06-17
-    // (`ddb07005b`, « nav 404-availability gating ») : `/docs` → `/components`
-    // et `/docs/getting-started` → `/installation`, c'est-à-dire vers deux
-    // vraies pages Nuxt au lieu de deux chemins du site statique VitePress. La
-    // spec n'a jamais suivi : elle est rouge depuis trois mois, et rien ne l'a
-    // dit — elle n'est exécutée par aucun job de CI (#824, #835).
-    //
-    // La cible d'un CTA est une décision produit : on continue de l'épingler,
-    // mais sur la valeur réellement servie, pas sur celle d'avant le retarget.
-    test('Read docs button renders and links to /components', async ({ page }) => {
-        const btn = page.locator('[data-cy="cta-btn-docs"]')
+    test('« Voir le depot GitHub » mene au depot, dans un nouvel onglet', async ({ page }) => {
+        const btn = page.locator('[data-cy="cta-github"]')
         await expect(btn).toBeVisible()
-        await expect(btn).toContainText('Read docs')
-        await expect(btn).toHaveAttribute('href', '/components')
+        await expect(btn).toHaveAttribute('href', 'https://github.com/Elyseranet/origam')
+        await expect(btn).toHaveAttribute('target', '_blank')
+        await expect(btn).toHaveAttribute('rel', /noopener/)
     })
 
-    test('Read docs button is keyboard-focusable', async ({ page }) => {
-        const btn = page.locator('[data-cy="cta-btn-docs"]')
-        await btn.focus()
-        await expect(btn).toBeFocused()
+    test('la description est rendue', async ({ page }) => {
+        await expect(page.locator('[data-cy="cta-description"]')).toContainText('One command')
     })
 
-    // ── 5. Get started CTA (OrigamBtn) ────────────────────────────────────
-
-    test('Get started button renders and links to /installation', async ({ page }) => {
-        const btn = page.locator('[data-cy="cta-btn-start"]')
-        await expect(btn).toBeVisible()
-        await expect(btn).toContainText('Get started')
-        await expect(btn).toHaveAttribute('href', '/installation')
+    test('les deux boutons se focalisent au clavier', async ({ page }) => {
+        for (const cy of ['cta-copy', 'cta-github']) {
+            const btn = page.locator(`[data-cy="${ cy }"]`)
+            await btn.focus()
+            await expect(btn).toBeFocused()
+        }
     })
 
-    test('Get started button is keyboard-focusable', async ({ page }) => {
-        const btn = page.locator('[data-cy="cta-btn-start"]')
-        await btn.focus()
-        await expect(btn).toBeFocused()
+    test('aucune image dans la section : le decor est un fond CSS', async ({ page }) => {
+        await expect(page.locator('section.home-cta')).toHaveCount(1)
+        await expect(page.locator('section.home-cta img')).toHaveCount(0)
     })
 
-    // NOTE: install snippet (OrigamCode + copy button) a été supprimé de la section
-    // CTA lors du rework v5-phase1. La section ne contient plus qu'un <nav> avec
-    // deux OrigamBtn ("Get started" + "Read docs"). Les clés i18n home.cta.install /
-    // home.cta.copy / home.cta.copied ont été supprimées intentionnellement.
-
-    // ── 6. origam computed-style assertions (≥3) ────────────────────────────
-
-    test('origam — la section CTA a un <nav> contenant exactement 2 boutons', async ({ page }) => {
-        const nav = page.locator('section.home-cta nav.home-cta__actions')
-        await expect(nav).toBeVisible()
-        const btns = await nav.locator('a, button').count()
-        expect(btns).toBe(2)
-    })
-
-    // ⛔ Les tests « origam — … » DEMANDENT le thème origam (identité ex-« sobre », thème supprimé), ils ne l'héritent
-    // plus du défaut du site. Ils s'appuyaient sur le fait que `sobre` était le
-    // thème par défaut ; ce défaut a bougé deux fois (`sobre` → `origam` le
-    // 2026-06-27, puis `origam` → `geek` le 2026-09-17) et ces tests sont
-    // devenus rouges à chaque fois sans que leur objet ait changé. Voir
-    // `_support/marketing-theme.ts`.
-    test('origam — le H2 CTA est à la taille display cta (64px)', async ({ page }) => {
-        await applyBrand(page, 'origam')
-
-        const title = page.locator('section.home-cta h2.home-cta__title')
-        const styles = await title.evaluate(el => {
-            const s = getComputedStyle(el)
-            return { size: s.fontSize, color: s.color }
+    for (const mode of ['light', 'dark'] as const) {
+        test(`la section suit le mode du site (${ mode }) : aucun sous-arbre force`, async ({ page }) => {
+            await applyBrand(page, 'origam', mode)
+            await expect(page.locator('section.home-cta')).toHaveCount(1)
+            await expect(page.locator('[data-mode] > section.home-cta')).toHaveCount(0)
+            const sky = await page.locator('section.home-cta').evaluate(el => getComputedStyle(el).backgroundImage)
+            expect(sky).toContain('linear-gradient')
         })
-        // --origam-font-size---cta = 4rem = 64px
-        expect(styles.size).toBe('64px')
-        // origam text---primary = #0A0A0A = rgb(10, 10, 10)
-        expect(styles.color).toBe('rgb(10, 10, 10)')
-    })
+    }
 
-    test('origam — le H2 CTA est peint avec la couleur texte-ink', async ({ page }) => {
-        await applyBrand(page, 'origam')
-
-        const title = page.locator('section.home-cta h2.home-cta__title')
-        const color = await title.evaluate(el => getComputedStyle(el).color)
-        // origam text---ink = #0A0A0A = rgb(10, 10, 10)
-        expect(color).toBe('rgb(10, 10, 10)')
-    })
-
-    // ── 7. No raw i18n key leakage ─────────────────────────────────────────
-
-    test('no raw i18n key appears in the section text', async ({ page }) => {
-        const section = page.locator('section.home-cta')
-        const text = await section.textContent()
-        expect(text).not.toContain('home.cta.')
-    })
-
-    // ── 8. No legacy manual-copy artefacts ─────────────────────────────────
-
-    test('no leftover manual copy button (replaced by OrigamCode)', async ({ page }) => {
-        await expect(page.locator('[data-cy="cta-copy-btn"]')).toHaveCount(0)
+    test('aucune cle i18n brute dans la section', async ({ page }) => {
+        const text = await page.locator('section.home-cta').textContent()
+        expect(text).not.toMatch(/\bcta\.[a-z_]+/)
     })
 })

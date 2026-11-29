@@ -8,31 +8,25 @@
   import type { INavLink, INavSection } from '~/interfaces/nav.interface'
 
   import { SKIP_LINK_HREF, SKIP_LINK_TARGET_ID } from '~/consts/a11y.const'
-  import { FOOTER_COLUMNS, FOOTER_GRID_COLUMNS, NAV_SECTIONS, NAV_THEMING_LINK } from '~/consts/nav.const'
-  import { SEARCH_SHORTCUT, GITHUB_STARS_MIN_DISPLAY } from '~/consts/chrome.const'
+  import { NAV_SECTIONS, NAV_THEMING_LINK } from '~/consts/nav.const'
+  import { GITHUB_STARS_MIN_DISPLAY } from '~/consts/adoption.const'
+  import { SEARCH_SHORTCUT } from '~/consts/chrome.const'
   import { CATALOG_FAMILIES } from '~/consts/catalog-family.const'
   import { GLOBAL_SEARCH_ALL_FAMILY } from '~/consts/global-search.const'
+  import { ENSO_BRUSH, ENSO_NAV_BRUSH_WIDTH, ENSO_BAR_BRUSH_WIDTH } from '~/consts/enso.const'
   import { MARKETING_DEFAULTS } from '~/consts/marketing.const'
-  import { THEME_CHIPS } from '~/consts/themes-showcase.const'
   import { useLocaleHref } from '~/composables/useLocaleHref'
   import { useT } from '~/composables/useT'
-  import { useVersion } from '~/composables/useVersion'
   import { useGithubStars } from '~/composables/useGithubStars'
   import { useGlobalSearch } from '~/composables/useGlobalSearch'
+  import { CTA_DEFAULT_SURFACE } from '~/consts/cta.const'
+  import type { TCtaSurface } from '~/types/cta.type'
+  import { ensoArtVars, ensoPaperVars } from '~/utils/enso.util'
 
   const { t } = useT()
   const { localeHref, navLinkHref } = useLocaleHref()
-  const { versionTag } = useVersion()
-  const { public: publicConfig } = useRuntimeConfig()
 
-  // The donation entry is opt-in: it appears only once NUXT_PUBLIC_DONATE_URL
-  // is set on the deployment, so no placeholder link is ever shipped.
-  const donateUrl = computed(() => publicConfig.donateUrl)
-  const hasDonateUrl = computed(() => donateUrl.value.length > 0)
-  const donateLabel = computed(() => t('footer.donate', 'Support origam'))
-  const donateAriaLabel = computed(() => t('a11y.donate', 'Support origam with a donation'))
-
-  const { theme, setTheme, resolvedMode, toggleMode } = useTheme()
+  const { resolvedMode, toggleMode } = useTheme()
   const { stars } = useGithubStars()
   const showGithubStars = computed(() => stars.value !== null && stars.value >= GITHUB_STARS_MIN_DISPLAY)
 
@@ -98,23 +92,23 @@
   const searchAriaLabel = computed(() => t('a11y.search', 'Search the documentation'))
   const starCountAriaLabel = computed(() => t('a11y.star_count', 'GitHub stars'))
   const themeAriaLabel = computed(() => t('a11y.toggle_theme', 'Toggle light and dark mode'))
-  const themeMenuAriaLabel = computed(() => t('a11y.toggle_brand_theme', 'Switch brand theme'))
-  const themeSelectLabel = computed(() => t('chrome.theme_select_label', 'Select brand theme'))
-
-  const activeThipLabel = computed(() => {
-    const active = THEME_CHIPS.find(c => c.key === theme.value)
-    return active ? t(active.labelKey, active.labelFallback) : t('chrome.theme', 'Theme')
-  })
-  const themeMenuLabel = computed(() => t('chrome.theme_active', 'Theme: {label}', { label: activeThipLabel.value }))
 
   const primaryNavAriaLabel = computed(() => t('nav.a11y.nav_primary', 'Primary navigation'))
+  const githubLabel = computed(() => t('nav.github', 'GitHub'))
+  const githubAriaLabel = computed(() => t('a11y.github', 'origam on GitHub'))
+  const mobileMenuAriaLabel = computed(() => t('nav.a11y.open_menu', 'Open the navigation menu'))
+  const mobileListAriaLabel = computed(() => t('nav.a11y.mobile_menu', 'Navigation menu'))
   const themingLabel = computed(() => t(NAV_THEMING_LINK.i18nKey, NAV_THEMING_LINK.i18nFallback))
   const sectionAriaLabel = (section: { titleKey: string; titleFallback: string }) =>
     t('nav.a11y.open_section', 'Open {section} menu', { section: t(section.titleKey, section.titleFallback) })
 
-  const sitemapAriaLabel = computed(() => t('nav.a11y.sitemap', 'Site map'))
 
   const route = useRoute()
+
+  // Surface de la dernière section, déclarée par la page (`definePageMeta({ ctaSurface })`) : le ciel du CTA en part.
+  // Dosage D1 (#1623) : les pages éditoriales déclarent `ctaPetals`, le CTA y ajoute ses pétales.
+  const ctaPetals = computed(() => route.meta.ctaPetals === true)
+  const ctaSurface = computed(() => (route.meta.ctaSurface as TCtaSurface | undefined) ?? CTA_DEFAULT_SURFACE)
 
   // `route.path` ALWAYS carries the locale prefix (`/fr/roadmap`); a nav entry
   // holds a raw path (`/roadmap`). Comparing the two raw made the highlight
@@ -136,6 +130,13 @@
     return section.items.some(isLinkActive)
   }
 
+  // Fond papier de page : `enso-art` + texture sur <body>, donc aussi pour les
+  // menus téléportés hors de l'arbre du layout (ils héritent de <body>).
+  useHead({ bodyAttrs: { class: 'enso-art', style: ensoPaperVars() } })
+
+  const navBrushVars = ensoArtVars(ENSO_BRUSH, ENSO_NAV_BRUSH_WIDTH)
+  const barBrushVars = ensoArtVars(ENSO_BRUSH, ENSO_BAR_BRUSH_WIDTH)
+
 </script>
 
 <template>
@@ -147,33 +148,24 @@
       {{ t('a11y.skip_to_content', 'Skip to content') }}
     </a>
 
-    <origam-app-bar class="site-appbar">
+    <origam-app-bar
+      class="site-appbar"
+      :height="72"
+    >
       <template #prepend>
         <nuxt-link
           :to="localeHref('/')"
           class="brand"
           data-cy="brand-home"
         >
-          <img
-            class="brand__logo"
-            :src="MARKETING_DEFAULTS.logoPath"
-            alt=""
-            width="26"
-            height="26"
-          >
-          <span class="brand__name">{{ brandName }}</span>
-          <origam-chip
-            class="brand__version"
-            size="x-small"
-            color="primary"
-            border
-          >{{ versionTag }}</origam-chip>
+          <site-logo :alt="brandName"/>
         </nuxt-link>
       </template>
 
       <template #content>
         <nav
-          class="primary-nav"
+          class="primary-nav enso-art"
+          :style="navBrushVars"
           :aria-label="primaryNavAriaLabel"
         >
           <origam-menu
@@ -228,11 +220,16 @@
       </template>
 
       <template #append>
+        <span
+          class="site-appbar__brush enso-art"
+          :style="barBrushVars"
+          aria-hidden="true"
+          data-cy="appbar-brush"
+        />
         <div class="appbar-actions">
           <button
             class="search-trigger"
             type="button"
-            :aria-label="searchAriaLabel"
             data-cy="search-trigger"
             @click="openPalette"
           >
@@ -257,7 +254,7 @@
 
           <origam-btn
             v-if="showGithubStars"
-            class="appbar-actions__btn"
+            class="appbar-actions__btn appbar-actions__stars"
             :href="MARKETING_DEFAULTS.githubRepo"
             target="_blank"
             variant="outlined"
@@ -273,10 +270,23 @@
           </origam-btn>
 
           <origam-btn
+            v-else
+            class="appbar-actions__btn appbar-actions__btn--icon appbar-actions__github"
+            :href="MARKETING_DEFAULTS.githubRepo"
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="text"
+            :icon="MDI_ICONS.GITHUB"
+            :aria-label="githubAriaLabel"
+            data-cy="nav-github"
+          />
+
+          <origam-btn
             class="appbar-actions__btn appbar-actions__btn--icon"
             :icon="themeIcon"
             variant="outlined"
             :aria-label="themeAriaLabel"
+            data-cy="nav-mode-toggle"
             @click="toggleMode"
           />
 
@@ -311,41 +321,56 @@
           </origam-menu>
 
           <origam-menu
-            class="appbar-menu appbar-menu--theme"
+            class="appbar-menu appbar-menu--mobile"
             location="bottom"
           >
-            <template #activator="{ props }">
+            <template #activator="{ props: menuProps }">
               <origam-btn
-                class="appbar-actions__btn"
+                class="appbar-burger"
                 variant="outlined"
-                data-cy="theme-switcher-trigger"
-                :aria-label="themeMenuAriaLabel"
-                :text="themeMenuLabel"
-                :append-icon="MDI_ICONS.CHEVRON_DOWN"
-                v-bind="props"
-              >
-                <template #prepend>
-                  <span
-                    class="theme-switcher__swatch"
-                    :data-theme-swatch="theme"
-                    aria-hidden="true"
-                  />
-                </template>
-              </origam-btn>
+                :icon="MDI_ICONS.MENU"
+                :aria-label="mobileMenuAriaLabel"
+                data-cy="nav-mobile-trigger"
+                v-bind="menuProps"
+              />
             </template>
 
             <template #default>
               <origam-list
                 nav
-                :aria-label="themeSelectLabel"
+                :aria-label="mobileListAriaLabel"
               >
+                <template
+                  v-for="section in NAV_SECTIONS"
+                  :key="section.titleKey"
+                >
+                  <origam-list-subheader :title="t(section.titleKey, section.titleFallback)"/>
+                  <origam-list-item
+                    v-for="item in section.items"
+                    :key="item.href"
+                    :title="t(item.i18nKey, item.i18nFallback)"
+                    :href="navLinkHref(item)"
+                  />
+                </template>
+                <origam-divider/>
                 <origam-list-item
-                  v-for="chip in THEME_CHIPS"
-                  :key="chip.key"
-                  :title="t(chip.labelKey, chip.labelFallback)"
-                  :active="chip.key === theme"
-                  :data-cy="`theme-menu-${chip.key}`"
-                  @click="setTheme(chip.key)"
+                  :title="themingLabel"
+                  :href="navLinkHref(NAV_THEMING_LINK)"
+                />
+                <origam-list-item
+                  :title="githubLabel"
+                  :href="MARKETING_DEFAULTS.githubRepo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+                <origam-divider/>
+                <origam-list-subheader :title="languageAriaLabel"/>
+                <origam-list-item
+                  v-for="loc in availableLocales"
+                  :key="loc.code"
+                  :title="loc.name"
+                  :active="loc.code === locale"
+                  @click="changeLocale(loc.code)"
                 />
               </origam-list>
             </template>
@@ -398,138 +423,12 @@
       <slot/>
     </origam-main>
 
-    <footer class="site-footer">
-      <origam-grid
-        class="site-footer__top"
-        :columns="FOOTER_GRID_COLUMNS"
-        gap="xl"
-        tag="div"
-      >
-        <div class="site-footer__brand">
-          <nuxt-link
-            :to="localeHref('/')"
-            class="brand"
-            :aria-label="brandName"
-          >
-            <img
-              class="brand__logo"
-              :src="MARKETING_DEFAULTS.logoPath"
-              :alt="brandName"
-              width="26"
-              height="26"
-            >
-            <span class="brand__name">{{ brandName }}</span>
-          </nuxt-link>
-          <p class="site-footer__tagline">{{ t('footer.tagline', 'The Vue 3 design system that just works.') }}</p>
-        </div>
+    <home-cta
+      :surface="ctaSurface"
+      :petals="ctaPetals"
+    />
 
-        <nav
-          v-for="column in FOOTER_COLUMNS"
-          :key="column.titleKey"
-          class="site-footer__column"
-          :aria-label="t(column.titleKey, column.titleFallback)"
-        >
-          <origam-title
-            tag="h2"
-            class="site-footer__column-title"
-            :text="t(column.titleKey, column.titleFallback)"
-          />
-          <origam-grid
-            tag="ul"
-            columns="1"
-            gap="0"
-            class="site-footer__list"
-          >
-            <origam-grid-item
-              v-for="link in column.links"
-              :key="link.href"
-              tag="li"
-            >
-              <a
-                v-if="link.external"
-                :href="link.href"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="site-footer__link"
-              >
-                {{ t(link.i18nKey, link.i18nFallback) }}
-              </a>
-              <nuxt-link
-                v-else
-                :to="localeHref(link.href)"
-                class="site-footer__link"
-              >
-                {{ t(link.i18nKey, link.i18nFallback) }}
-              </nuxt-link>
-            </origam-grid-item>
-          </origam-grid>
-        </nav>
-      </origam-grid>
-
-      <origam-divider class="site-footer__rule"/>
-
-      <!--
-        Items flagged `external` in NAV_SECTIONS (Stories, Docs) are separate
-        static sites, not app routes: they keep a plain anchor and are never
-        localised. See nav.const.ts for the why. #760
-
-        ⛔ Keep this note OUTSIDE the v-for, and free of angle brackets: dev
-        SSR preserves template comments (production strips them), so a comment
-        inside the loop is emitted once per item — and one containing a literal
-        anchor tag made `marketing-nav-ssr.spec.ts` count 30 links instead of
-        15, green in prod and red in dev.
-      -->
-      <nav
-        class="site-footer__sitemap"
-        data-cy="footer-sitemap"
-        :aria-label="sitemapAriaLabel"
-      >
-        <template
-          v-for="section in NAV_SECTIONS"
-          :key="section.titleKey"
-        >
-          <h3 class="site-footer__sitemap-title">{{ t(section.titleKey, section.titleFallback) }}</h3>
-          <ul class="site-footer__sitemap-list">
-            <li
-              v-for="item in section.items"
-              :key="item.href"
-            >
-              <a
-                v-if="item.external"
-                :href="item.href"
-                class="site-footer__link"
-              >
-                {{ t(item.i18nKey, item.i18nFallback) }}
-              </a>
-              <nuxt-link
-                v-else
-                :to="localeHref(item.href)"
-                class="site-footer__link"
-              >
-                {{ t(item.i18nKey, item.i18nFallback) }}
-              </nuxt-link>
-            </li>
-          </ul>
-        </template>
-      </nav>
-
-      <origam-divider class="site-footer__rule"/>
-
-      <div class="site-footer__bottom">
-        <p class="site-footer__line">{{ t('footer.copyright', '© 2026 origam · MIT') }}</p>
-        <p class="site-footer__line">{{ t('footer.made_with', 'Made with origam, by humans.') }}</p>
-        <a
-          v-if="hasDonateUrl"
-          :href="donateUrl"
-          :aria-label="donateAriaLabel"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="site-footer__link"
-        >
-          {{ donateLabel }}
-        </a>
-      </div>
-    </footer>
+    <site-footer/>
   </origam-app>
 </template>
 
@@ -554,34 +453,25 @@
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--origam-space---2, 0.5rem);
-    font-weight: 700;
-
-    &__logo {
-      flex: none;
-      inline-size: 26px;
-      block-size: 26px;
-    }
-
-    &__name {
-      font-size: var(--origam-font-size---lg, 1.125rem);
-    }
-
-    &__version {
-      font-size: var(--origam-font-size---xs, 0.75rem);
-      font-weight: 500;
-      color: var(--origam-color__text---secondary, #525252);
-      padding-inline: var(--origam-space---1, 0.25rem);
-      border-radius: var(--origam-radius---sm, 0.25rem);
-      background-color: var(--origam-color__surface---variant, rgba(0, 0, 0, 0.04));
-    }
   }
 
   .site-appbar {
-    --origam-toolbar---background: var(--origam-appbar---bg);
-    backdrop-filter: saturate(1.4) blur(16px);
-    -webkit-backdrop-filter: saturate(1.4) blur(16px);
-    border-block-end: 1px solid var(--origam-color__border---ghost, rgba(0, 0, 0, 0.08));
+    --origam-toolbar---padding-inline: var(--site-gutter);
+    // Papier washi OPAQUE (la couleur de surface sous la texture) : un fond
+    // transparent laissait le contenu défiler visiblement dessous. #1571
+    --origam-toolbar---background: var(--enso-art) 0 0 / var(--enso-paper---tile, 512px) repeat, var(--origam-color__surface---default);
+    --origam-appbar---backdrop-filter: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    &__brush {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: 6px;
+      background: var(--enso-art) center / 100% 100% no-repeat;
+      pointer-events: none;
+    }
   }
 
   .primary-nav {
@@ -600,8 +490,8 @@
       --origam-btn---font-weight: 500;
       --origam-btn---color: var(--origam-color__text---secondary, #525252);
       --origam-btn---padding-inline: var(--origam-space---3, 0.75rem);
-      --origam-btn---height: 34px;
-      --origam-btn---min-height: 34px;
+      --origam-btn---height: 38px;
+      --origam-btn---min-height: 38px;
       --origam-btn---background-color: transparent;
       --origam-btn---overlay-opacity-hover: 0.06;
       position: relative;
@@ -626,10 +516,10 @@
           content: '';
           position: absolute;
           inset-inline: var(--origam-btn---padding-inline, 0.75rem);
-          inset-block-end: 4px;
-          block-size: 2px;
-          border-radius: var(--origam-radius---xs, 1px);
-          background-color: var(--origam-color__action--primary---bg, currentColor);
+          inset-block-end: 2px;
+          block-size: 6px;
+          background: var(--enso-art) center / 100% 100% no-repeat;
+          pointer-events: none;
         }
       }
     }
@@ -658,7 +548,16 @@
     }
   }
 
-  .appbar-search-btn {
+  .appbar-actions .appbar-burger {
+    --origam-btn---padding-inline: 0;
+    --origam-btn---font-size: 18px;
+    --origam-btn---border-radius: 10px;
+    --origam-btn---border-color: var(--origam-color__border---default, rgba(0, 0, 0, 0.12));
+    --origam-btn---color: var(--origam-color__text---primary, #0a0a0a);
+    display: none;
+  }
+
+  .appbar-actions .appbar-search-btn {
     --origam-btn---padding-inline: 0;
     --origam-btn---font-size: 18px;
     --origam-btn---border-radius: 10px;
@@ -713,122 +612,6 @@
     }
   }
 
-  .theme-switcher {
-    &__swatch {
-      display: inline-block;
-      inline-size: 16px;
-      block-size: 16px;
-      border-radius: var(--origam-radius---sm, 4px);
-      background: linear-gradient(135deg, var(--origam-color__action--primary---bg, #7c3aed), var(--origam-color__text---ink, #0a0a0a));
-    }
-  }
-
-  .site-footer {
-    display: flex;
-    flex-direction: column;
-    gap: var(--origam-space---6, 1.5rem);
-    padding: var(--origam-space---10, 4rem) var(--origam-space---6, 1.5rem) var(--origam-space---6, 1.5rem);
-    border-block-start: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-    color: var(--origam-color__text---secondary, #525252);
-
-    &__top {
-      align-items: start;
-    }
-
-    &__brand {
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-space---3, 0.75rem);
-      max-inline-size: 22rem;
-    }
-
-    &__tagline {
-      margin: 0;
-      font-size: var(--origam-font-size---md, 1rem);
-      line-height: 1.5;
-      color: var(--origam-color__text---secondary, #525252);
-    }
-
-    &__column {
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-space---2, 0.5rem);
-    }
-
-    &__column-title {
-      --origam-title---font-size: var(--origam-font-size---xs, 0.75rem);
-      --origam-title---color: var(--origam-color__text---secondary, #525252);
-      --origam-title---font-weight: 600;
-      --origam-title---letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    &__list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-space---2, 0.5rem);
-    }
-
-    &__link {
-      font-size: var(--origam-font-size---sm, 0.875rem);
-      color: var(--origam-color__text---secondary, #525252);
-      text-decoration: none;
-      transition: color 0.15s ease;
-
-      &:hover,
-      &:focus-visible {
-        color: var(--origam-color__action--primary---bg, #7c3aed);
-      }
-    }
-
-    &__sitemap {
-      display: grid;
-      grid-auto-flow: column;
-      grid-template-rows: auto auto;
-      gap: var(--origam-space---2, 0.5rem) var(--origam-space---8, 2rem);
-      align-content: start;
-    }
-
-    &__sitemap-title {
-      margin: 0;
-      font-size: var(--origam-font-size---xs, 0.75rem);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--origam-color__text---secondary, #525252);
-    }
-
-    &__sitemap-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-space---2, 0.5rem);
-    }
-
-    &__rule {
-      --origam-divider---opacity: 1;
-      --origam-divider---border-top-width: 1px;
-      --origam-divider---color: var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-    }
-
-    &__bottom {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: var(--origam-space---2, 0.5rem);
-    }
-
-    &__line {
-      margin: 0;
-      font-size: var(--origam-font-size---sm, 0.875rem);
-    }
-  }
-
   /*
     ⛔ LA NAV PRINCIPALE EST RETIREE SOUS 600px — #1032.
 
@@ -853,48 +636,54 @@
     CLIPPE — elles etaient deja invisibles tout en restant dans la
     tabulation.
   */
-  @media (max-width: 37.4375rem) {
-    .primary-nav {
+  /*
+    #1516 — le seuil passe de 600px à 1120px (`responsive.md` du kit : la nav
+    tient sur une ligne à partir de 1120px, mesuré). En dessous, la navigation, la
+    langue, GitHub et le CTA quittent la barre (display: none, donc aussi la
+    tabulation) et vivent dans le menu `.appbar-burger`. Le mode clair / sombre
+    et la recherche restent dans la barre à toute largeur.
+  */
+  @media (max-width: 79.9375rem) {
+    .appbar-actions .search-trigger {
       display: none;
     }
 
-    .appbar-actions > :not(.appbar-search-btn) {
-      display: none;
-    }
-
-    .appbar-search-btn {
+    .appbar-actions .appbar-search-btn {
       display: inline-flex;
       flex: none;
+      inline-size: 38px;
+      block-size: 38px;
+      --origam-btn---height: 38px;
+      --origam-btn---min-height: 38px;
+    }
+  }
+
+  @media (max-width: 69.9375rem) {
+    .primary-nav,
+    .appbar-actions .appbar-actions__stars,
+    .appbar-actions .appbar-actions__github,
+    .appbar-actions .appbar-actions__btn--lang {
+      display: none;
+    }
+
+    .appbar-actions .appbar-burger {
+      display: inline-flex;
+      flex: none;
+      inline-size: 38px;
+      block-size: 38px;
+      --origam-btn---height: 38px;
+      --origam-btn---min-height: 38px;
+    }
+  }
+
+  @media (max-width: 39.9375rem) {
+    .appbar-actions .appbar-search-btn,
+    .appbar-actions .appbar-burger,
+    .appbar-actions__btn--icon {
       inline-size: 44px;
       block-size: 44px;
       --origam-btn---height: 44px;
       --origam-btn---min-height: 44px;
-    }
-  }
-
-  /*
-    ⛔ LE DEBORDEMENT HORIZONTAL DU PIED DE PAGE — #1032.
-
-    Mesure du 2026-10-02, 17 des 18 pages du marketing debordaient de
-    exactement 11px a 400px de large, et la cause n'est PAS la navigation :
-    c'est cette grille. `FOOTER_GRID_COLUMNS = '2fr 1fr 1fr 1fr'` est une
-    valeur unique — `IGridProps.columns` n'a aucune declinaison par palier —
-    donc les quatre colonnes ne se replient jamais et la derniere sort du
-    viewport.
-
-    `OrigamGrid` pose `--origam-grid---template-columns` en style INLINE
-    (`OrigamGrid.vue:172`), qu'aucune regle de feuille ne peut surcharger ;
-    on surcharge donc `grid-template-columns` directement, que son SCSS lit
-    via cette variable (`:262`).
-  */
-  @media (max-width: 40rem) {
-    .site-footer__sitemap {
-      grid-auto-flow: row;
-      grid-template-rows: none;
-    }
-
-    .site-footer__top {
-      grid-template-columns: 1fr;
     }
   }
 
@@ -931,14 +720,36 @@
     ne garde plus que ce qui lui est propre (famille et interlettrage).
   */
   :root {
-    --appbar-nav---font-size: 13px;
+    --appbar-nav---font-size: 15px;
+    --site-gutter: 20px;
   }
+
+  @media (min-width: 40rem) {
+    :root {
+      --site-gutter: 32px;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    :root {
+      --site-gutter: 48px;
+    }
+  }
+
 
   .appbar-menu .origam-list-item__title {
     font-size: var(--appbar-nav---font-size);
   }
 
+  body.enso-art {
+    background-image: var(--enso-art), var(--origam-page---background-image, none);
+    background-size: var(--enso-paper---tile, 512px), auto;
+    background-repeat: repeat, repeat;
+  }
+
   .appbar-menu .origam-menu__content {
+    background: var(--enso-art) 0 0 / var(--enso-paper---tile, 512px) repeat, var(--origam-color__surface---default);
+    border: 1px solid var(--origam-color__border---default);
     min-width: 200px;
     width: 200px;
     /*
@@ -992,15 +803,6 @@
     font-weight: 600;
   }
 
-  /* `geek` ne garde que ce qui lui est PROPRE : la taille vient de la regle
-     generale ci-dessus (son ancien `font-size: 0.8125rem` valait deja 13px,
-     c'est-a-dire la meme valeur — il etait la source cachee de la seule
-     identite alignee). */
-  [data-theme="geek"] .appbar-menu .origam-list-item__title {
-    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
-    letter-spacing: -0.01em;
-  }
-
   /*
     ⛔ LARGEUR PILOTEE PAR LE CONTENU — il y avait ici `min-width: 180px` ET
     `width: 180px`, donc une largeur FIXE, pas un plancher.
@@ -1031,5 +833,13 @@
 
   .appbar-menu--nav .origam-list-item {
     text-decoration: none;
+  }
+
+  .appbar-menu--mobile .origam-menu__content {
+    min-width: 14rem;
+    width: max-content;
+    max-width: min(20rem, 90vw);
+    max-height: 80vh;
+    overflow-y: auto;
   }
 </style>

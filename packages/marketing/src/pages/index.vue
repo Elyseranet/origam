@@ -1,18 +1,15 @@
 <template>
   <article class="home">
-    <home-hero
-      id="hero"
-      data-cy="section-hero"
+    <home-hero />
+
+    <home-proof
+      id="proof"
+      data-cy="section-proof"
     />
 
-    <home-kpis
-      id="kpis"
-      data-cy="section-kpis"
-    />
-
-    <home-features
-      id="features"
-      data-cy="section-features"
+    <home-benefits
+      id="benefits"
+      data-cy="section-benefits"
     />
 
     <home-playground
@@ -20,19 +17,14 @@
       data-cy="section-playground"
     />
 
-    <home-showcase
-      id="showcase"
-      data-cy="section-showcase"
+    <home-library
+      id="library"
+      data-cy="section-library"
     />
 
     <home-themes
       id="themes"
       data-cy="section-themes"
-    />
-
-    <home-cta
-      id="cta"
-      data-cy="section-cta"
     />
   </article>
 </template>
@@ -42,11 +34,13 @@ import { useT } from '~/composables/useT'
 
 const { t } = useT()
 
+definePageMeta({ ctaSurface: 'sunken' })
+
 useSeoMeta({
-    title: () => t('home.meta.title', 'origam · Vue 3 design system'),
-    description: () => t('home.meta.description', 'Build your entire Vue 3 design system in minutes.'),
-    ogTitle: () => t('home.meta.title', 'origam · Vue 3 design system'),
-    ogDescription: () => t('home.meta.description', 'Build your entire Vue 3 design system in minutes.')
+    title: () => t('home.meta.title', 'origam · the Vue 3 design system that folds to your brand'),
+    description: () => t('home.meta.description', '97 Vue 3 component families, from forms to charts. A theme is one object: you set props first, then tokens. MIT licensed.'),
+    ogTitle: () => t('home.meta.title', 'origam · the Vue 3 design system that folds to your brand'),
+    ogDescription: () => t('home.meta.description', '97 Vue 3 component families, from forms to charts. A theme is one object: you set props first, then tokens. MIT licensed.')
 })
 </script>
 
@@ -54,5 +48,6 @@ useSeoMeta({
 .home {
     display: flex;
     flex-direction: column;
+    --home-hero-fade: var(--origam-color__surface---default);
 }
 </style>

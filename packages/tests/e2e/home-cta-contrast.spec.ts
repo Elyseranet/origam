@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test'
 
 /**
  * #1428 — le texte des CTA primaires de l'accueil reste lisible (WCAG AA,
- * 4,5:1) sur la surface RÉELLEMENT peinte, pour les 8 marques x 2 modes.
+ * 4,5:1) sur la surface RÉELLEMENT peinte, pour le thème du site (origam) x 2 modes.
  *
  * Mesure : le texte est rendu transparent, le bouton est capturé, et le ratio
  * est calculé entre la couleur de texte résolue et chaque pixel sous la boîte
@@ -11,9 +11,11 @@ import type { Page } from '@playwright/test'
  * `background-color` serait aveugle à un dégradé (glass : texte blanc sur
  * `#a78bfa`, 2,72:1).
  */
-const THEMES = ['origam', 'geek', 'glass', 'cartoon', 'apple', 'editorial', 'material', 'ecom']
+// #1515 — le site rend toujours `origam` (le cookie de marque est ignoré).
+const THEMES = ['origam']
 const MODES = ['light', 'dark']
-const CTAS = ['hero-cta-components', 'cta-btn-start']
+// #1596 — le CTA « Crépuscule » (#1619) : titre et description sur le ciel peint, bouton Copier et bouton du dépôt.
+const CTAS = ['hero-cta-start', 'cta-copy', 'cta-github', 'cta-title', 'cta-description', 'cta-alternatives']
 const AA = 4.5
 
 /**
@@ -41,7 +43,21 @@ async function settled (page: Page, cy: string): Promise<void> {
 
 async function minRatio (page: Page, cy: string): Promise<number> {
     const loc = page.locator(`[data-cy="${ cy }"]`)
-    await loc.scrollIntoViewIfNeeded()
+    // Centré et INSTANTANÉ : `html { scroll-behavior: smooth }` (base.css) fait défiler `scrollIntoView` en douceur, et la
+    // capture partait en plein défilement, l'élément sous la barre collante (encre sombre sur barre sombre : ratio 1,00 sur
+    // « Copier », 1,08 sur le bouton du hero, en sombre). `scrollIntoViewIfNeeded` ne centre pas non plus un élément déjà
+    // visible mais caché par la barre (le titre du CTA, remonté par la commande copiable, #1619). On vérifie enfin que
+    // l'élément est bien celui qui est peint au centre de sa boîte.
+    await loc.evaluate(async (el) => {
+        el.scrollIntoView({ block: 'center', behavior: 'instant' })
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    })
+    const covered = await loc.evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+        return top === null || !el.contains(top)
+    })
+    expect(covered, `${ cy } : un autre élément (la barre collante ?) est peint par-dessus`).toBe(false)
     await settled(page, cy)
     const fg = await loc.evaluate(el => getComputedStyle(el).color)
     const box = await loc.evaluate(el => {
@@ -50,7 +66,10 @@ async function minRatio (page: Page, cy: string): Promise<number> {
         const o = el.getBoundingClientRect()
         return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height, ow: o.width }
     })
-    await loc.evaluate(el => el.style.setProperty('color', 'transparent', 'important'))
+    await loc.evaluate((el) => {
+        // Le texte d'un titre vit dans des descendants qui portent leur propre couleur.
+        for (const node of [el, ...el.querySelectorAll<HTMLElement>('*')]) node.style.setProperty('color', 'transparent', 'important')
+    })
     await expect.poll(() => loc.evaluate(el => getComputedStyle(el.querySelector('.origam-btn__content') ?? el).color)).toMatch(/rgba\(0, 0, 0, 0\)|transparent/)
     await settled(page, cy)
     const buf = await loc.screenshot()
@@ -76,7 +95,8 @@ async function minRatio (page: Page, cy: string): Promise<number> {
         for (const fy of [0.2, 0.5, 0.8]) {
             const y = Math.floor((b.y + b.h * fy) * dpr)
             const d = ctx.getImageData(0, y, img.width, 1).data
-            for (let k = Math.floor(b.x * dpr); k < (b.x + b.w) * dpr; k += 2) {
+            // Borné à la largeur de l'image : une boîte de largeur fractionnaire (le titre du CTA) déborde d'un pixel.
+            for (let k = Math.floor(b.x * dpr); k < Math.min(img.width, (b.x + b.w) * dpr); k += 2) {
                 min = Math.min(min, ratio(f, [d[k * 4], d[k * 4 + 1], d[k * 4 + 2]]))
             }
         }
@@ -94,7 +114,7 @@ test.describe('#1428 — CTA primaires de l\'accueil : contraste AA', () => {
                     { name: 'origam-mode', value: mode, url: baseURL }
                 ])
                 await page.goto('/')
-                await page.locator('[data-cy="hero-cta-components"]').waitFor()
+                await page.locator('[data-cy="hero-cta-start"]').waitFor()
 
                 for (const cy of CTAS) {
                     const min = await minRatio(page, cy)

@@ -18,11 +18,130 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [2.48.2] - 2026-11-27
+
+### Fixed — `OrigamParallax` : origine du défilement, hydratation SSR, axe du chemin CSS, ancêtre défilant (#1603)
+
+- **Nouvelle prop `origin`** sur `OrigamParallax` (`'viewport'` par défaut, comportement inchangé ; `'page-top'`) : avec `page-top`, le décalage au repos vaut 0 quelle que soit la hauteur de fenêtre, et le rendu serveur et client coïncident (plus de saut après hydratation). Enum `PARALLAX_ORIGIN`, type `TParallaxOrigin`. `page-top` passe par le chemin JS.
+- **Hydratation** : sous `prefers-reduced-motion: reduce`, les classes `--reduced-motion` n'apparaissaient que côté client (« Hydration class mismatch » mesuré sous Nuxt SSR) ; `useMediaQuery` lit désormais `matchMedia` après montage. La classe `--css-driven` dérive des props seules, le support étant testé par `@supports` en CSS : plus de mismatch, et l'animation tourne avant l'hydratation.
+- **Chemin CSS** : en `direction="vertical"`, les keyframes translataient aussi l'axe X (36 px mesurés). Keyframes séparés par axe.
+- **Ancêtre `overflow: hidden/auto`** : il devenait le scroller de la `view()` timeline et figeait la progression ; détecté au montage, le composant bascule sur le chemin JS. Limite documentée : un ancêtre qui devient défilant après le montage n'est pas détecté.
+- **Reduced-motion** : plus d'écouteurs `scroll` / `resize` posés sans raison (sauf si `@scroll-progress` est écouté). Le gestionnaire `mousemove` legacy ne mesure plus l'hôte quand aucun `OrigamParallaxElement` ne s'y est enregistré.
+- Vérifié : `parallax-origin.spec.ts` 7 rouges sur 10 avant le correctif, 10/10 après ; TU d'hydratation 3 rouges sur 4 avant, 4/4 après ; 35 specs e2e parallax vertes.
+
+## [2.48.1] - 2026-11-27
+
+### Fixed — `OrigamParallaxLayer` : souris sur les deux axes, amplitudes par plan, défilement par défaut (#1591)
+
+- **Nouvelles props additives** `mouseX` / `mouseY` sur `OrigamParallaxLayer` : déplacement en px atteint quand le pointeur touche le bord de l'hôte, indépendant de `speed` (qui reste le ratio de défilement). Sans ces props, le comportement est inchangé.
+- **Souris en Y** : en `direction="both"`, la position verticale du pointeur était calculée puis jamais appliquée. Corrigé.
+- **Souris ignorée en `easing="linear"`** quand `animation-timeline` est supporté (aucun `mousemove` posé). La souris écrit désormais la propriété CSS `translate`, qui se compose avec `transform` : elle marche sur le chemin CSS comme sur le chemin JS, lissée par `transition: translate 400ms`.
+- **Défilement figé en configuration par défaut** : `overflow: hidden` sur l'hôte en faisait le scroller de la `view()` timeline des plans (progression bloquée à 0,5). Remplacé par `overflow: clip`.
+- **Tactile / accessibilité** : l'écouteur de souris n'est posé qu'avec `(hover: hover) and (pointer: fine)`, et jamais sous `prefers-reduced-motion: reduce` ni `disabled`.
+- Vérifié : spec e2e `parallax-axes.spec.ts`, 3 tests rouges sur la version précédente, 5/5 (×3) après le correctif.
+
+## [2.48.0] - 2026-11-26
+
+### Changed — BREAKING visuel (dérogation assumée) : boutons en rectangles arrondis de 12 px au lieu de pilules (#1555)
+
+Le rendu par défaut de **toute** app change : `OrigamBtn`, `OrigamBtnGroup` et `OrigamBtnToggle` passent de la pilule (9999 px, #1514) à un rectangle aux coins arrondis de **12 px**. La maquette du brand kit montre des rectangles arrondis ; son CSS (`border-radius: 999px`) contredisait l'image, et #1514 avait suivi le CSS. On suit désormais l'image.
+
+- Tokens `--origam-btn---border-radius` et `--origam-btn-group---border-radius` = `var(--origam-radius---lg)` (était `var(--origam-radius---full)`), dans `light.css` / `dark.css` et leurs jumeaux SCSS ; `main.css` régénéré. Même canal que #1514 : par token, pas par prop `rounded` du thème (la dérogation PROPS-FIRST reste actée, défaut du mécanisme suivi dans #1523).
+- Mesuré en navigateur (Histoire statique, Chromium) : Btn seul, BtnGroup et BtnToggle à 12 px sur les quatre coins (9999 px avant) ; les segments d'un groupe restent carrés et le groupe les clippe (`overflow: hidden`), donc aucun coin ne déborde. Les Btn imbriqués qui fixent leur propre rayon ne bougent pas : action d'`OrigamInlineEdit`, `OrigamPagination` et copie d'`OrigamCode` restent à 4 px.
+- Inchangés : `--origam-btn---border-radius-icon` (bouton icône rond) et la prop `rounded`, qui l'emporte toujours sur le défaut.
+- Pour retrouver la pilule : `rounded="full"` sur l'instance, ou redéclarer `--origam-btn---border-radius` / `--origam-btn-group---border-radius` à `var(--origam-radius---full)`.
+
+## [2.47.0] - 2026-11-26
+
+### Changed — BREAKING (dérogation assumée, minor) : le thème par défaut prend l'identité du brand kit A1 (#1514)
+
+Le rendu par défaut de **toute** app change, que l'on passe par `createOrigam()` (thème runtime `origam.theme.ts`) ou par `origam/styles` seul (`primitive.css`, `light.css`, `dark.css` et leurs jumeaux SCSS) : les deux sources restent alignées (#615).
+
+- **Couleurs, mode clair** : page papier `#f7f5ef` (était `#ffffff`), `raised` `#fffaf7`, `overlay` / `sunken` lavande `#f5edff` / `#e9e0ff`, texte encre `#1b1127` (était `#0a0a0a`). Action primaire violet `#6a56f6` (était `#7c3aed`), survol `#614edd`. Le violet posé en **texte** (liens `ghost`, `fgSubtle`, tonal) est `#614edd` et non `#6a56f6` : `#6a56f6` mesure 4,51:1 sur papier et 3,88:1 sur lavande ; `#614edd` est la teinte la plus proche qui tient AA sur toutes les surfaces claires (min 4,55:1).
+- **Couleurs, mode sombre** : page encre `#1b1127` (était `#0a0a0a`). `raised` / `overlay` / `disabled` / `sunken` et les trois bordures sont dérivés de l'encre par mélange sRGB à pas fixes (formule en commentaire dans le thème). Violet en texte `#9284f8` (min 4,58:1 sur les surfaces sombres).
+- **`text.tertiary` clair** s'aligne sur `secondary` (`#525252`) : l'ancien `#737373` mesure 4,35:1 sur papier (même choix que #1044 en sombre).
+- **`feedback.success` / `feedback.warning` `fgSubtle` clair** descendent d'un cran (`#166534`, `#92400e`) : le cran 700 mesurait 3,96:1 sur la lavande `#e9e0ff`. En sombre, la feuille aligne `feedback.danger.fgSubtle` sur le thème (`#f87171`) : `red-400` mesurait 4,10:1 sur `overlay`.
+- **`OrigamSnackbarItem`** : l'opacité du message (`--origam-snackbar-item__message---opacity`) passe de 0,85 à 1. Sur le papier, le texte feedback atténué tombait sous AA (info 4,24:1 mesuré par axe).
+- **`OrigamBracketMatch`** : les matchs terminés (`--status-completed`) ne sont plus atténués (`opacity: 0.95` retiré). L'atténuation faisait tomber le nom du vainqueur à 4,41:1 ; il mesure 4,78:1 en clair et 5,56:1 en sombre (même raisonnement que #513).
+- **Primitives** : la rampe `--origam-color__primary---*` est recalculée autour de `#6a56f6` (600) ; nouvelle rampe `--origam-color__sun---*` (500 = `#ffc529`), branchée sur **aucun** composant — l'intention `accent` est #1522.
+- **Rayons** : `--origam-radius---md` passe de 8 à 10 px (`lg` 12, `xl` 16, `2xl` 24 inchangés). **`OrigamBtn`, `OrigamBtnGroup` et `OrigamBtnToggle` sont en pilule par défaut**, via les tokens `--origam-btn---border-radius` et `--origam-btn-group---border-radius` = `var(--origam-radius---full)` (feuilles `light.css` / `dark.css`). Dérogation assumée à PROPS-FIRST : une prop `rounded` dans le bloc `components` du thème est émise en style inline et confisque le rayon des Btn imbriqués (mesuré : le bouton d'action d'`OrigamInlineEdit` passait de 4 à 9999 px). Le défaut du mécanisme est suivi dans #1523. Les composants qui fixent leur propre rayon de bouton (Pagination, Code, BottomNav, InlineEdit…) le gardent.
+- **Ombres** : `md` = ombre « carte » du kit (`0 8px 24px rgba(27,17,39,.10)`), `lg` = « flottante » (`0 16px 40px rgba(27,17,39,.16)`) ; `xs` / `sm` / `xl` en rampe sur l'encre. Les ombres de marque (`btn-primary`, `glow-primary`) suivent le nouveau violet.
+- **Typographie** : `--origam-font__family---sans` = `'Sora', Inter, ui-sans-serif, system-ui, sans-serif`. Le DS n'embarque toujours aucun `@font-face` : Sora n'est rendue que si l'app la charge, sinon le repli s'applique.
+- Hors périmètre : la sémantique des intentions Btn (`secondary` reste gris plein), les gris neutres, l'intention `accent`.
+
+## [2.46.1] - 2026-11-26
+
+### Fixed — le reflet `wave` du squelette de `OrigamDataTable` reste dans la barre (#1090)
+
+- Cause : la cellule `<td>` est l'hôte du squelette ; son `::after` (la barre) était réduit à la largeur de la colonne, pas le `::before` (le reflet, `inset: 0` + `translateX`), qui couvrait toute la cellule.
+- Correctif (CSS seul, `OrigamDataTableRows.vue`) : le `::before` partage la boîte exacte de la barre et balaie par `background-position`. Sous `prefers-reduced-motion`, aucun reflet n'est peint. Spec : `data-table-skeleton-wave.spec.ts`.
+
+## [2.46.0] - 2026-11-26
+
+### Fixed — `TShikiHighlighter` accepte un highlighter `shiki/core` (#1136)
+
+- Cause : `codeToHtml` y déclarait `themes?` et `defaultColor?: false | string` optionnels. Les paramètres d'une fonction étant contravariants, `{ themes?: … }` n'est pas assignable au `CodeOptionsMultipleThemes` de shiki (où `themes` est requis) : ni `createHighlighterCore` (`shiki/core`) ni même `createHighlighter` ne satisfaisaient le type, malgré la doc.
+- Correctif : `themes` et `defaultColor: false` deviennent requis — `useCode()` les passe toujours. Un highlighter `shiki/core` s'utilise sans cast. Test de type : `packages/ds/src/types/Code/code.type-test.ts` (vérifié par `pnpm -F origam type-check`).
+
+### Fixed — `rounded` par coin : une valeur non reconnue passe verbatim, comme `padding*` (#1022)
+
+- Cause : `resolveRoundedCornerValue` filtrait par `CUSTOM_BORDER_RADIUS_REGEX` puis jetait en silence ce qu'elle ne reconnaissait pas (`"0"` sans unité, rayon elliptique `"10px 4px"`), là où `resolveSpacingValue` renvoie la chaîne telle quelle. Désormais tout ce qui n'est pas un échelon, un nom de variante ou un nombre est émis verbatim ; `shaped` / `shaped-invert` restent `null`. Le navigateur écarte lui-même une valeur invalide.
+
+### Fixed — `useUnsupportedProp` voit désormais une prop morte posée par un thème (#1483)
+
+- Cause : le prédicat était évalué dans un `watchEffect` créé dans `setup()`, donc avant le `beforeCreate` où le résolveur de thème (ADR-005) écrit `instance.props` ; une prop morte réglée par `theme.components` n'avertissait jamais. L'évaluation démarre maintenant en `onBeforeMount` (toujours réactive, dédoublonnage par (composant, prop) inchangé).
+
+## [2.45.0] - 2026-11-25
+
+### Changed — `OrigamDataList` ne peint plus de surface ; `text` optionnel sur DataTitle / DataText (#1128) — rupture assumée
+
+- Cause : `light.css` / `dark.css` (et jumeaux SCSS) déclaraient `--origam-data-list---background-color: surface`, `---color: text-primary` et `---overflow: hidden` sur `:root`. Ces tokens héritent, donc un `<dl>` posé sur un fond coloré ou un dégradé devenait un bloc opaque, et `--origam-data-list---color: inherit` ne servait à rien.
+- **Rupture** : ces trois tokens valent désormais `transparent` / `inherit` / `visible`. Pour retrouver une surface : `bg-color` / `color`, et `--origam-data-list---overflow: hidden` pour que `rounded` coupe le débordement (voir la doc).
+- `text` devient optionnel sur `OrigamDataTitle` et `OrigamDataText` (le slot par défaut suffit ; plus d'avertissement « Missing required prop »).
+
+### Fixed — `OrigamListItem` : Entrée sur un item `href` / `to` sans prop `link` navigue (#1066)
+
+- Cause : `handleKeyDown` n'ignorait que `props.link && link.isLink`. Sans `link`, un item `href` / `to` (rendu en `<a>`) voyait son Entrée interceptée : `preventDefault()` annulait l'activation native, puis `navigate(e)` de vue-router abandonne un événement `defaultPrevented`. Aucune navigation au clavier (WCAG 2.1.1) ; le menu de l'app bar marketing était touché.
+- Correctif : un item portant `href` / `to` laisse Entrée au `<a>` natif. Le contournement par la prop `link` n'est plus nécessaire.
+- Test : `list-item-enter-link.spec.ts` — rouge sur le code parent (`defaultPrevented` = true), vert après.
+
+### Fixed — Ripple : `.origam-ripple__container` n'était stylé par aucune feuille (#1177)
+
+- Cause : la directive `v-ripple` ajoute `span.origam-ripple__container > span.origam-ripple__animation` à son hôte, mais aucune règle CSS ne ciblait ces classes. Le conteneur restait `position: static` dans le flux (largeur d'un `OrigamBtn` 77,0 → 78,1 px à l'appui) et l'ondulation n'avait ni fond ni opacité.
+- Correctif : nouvelle feuille `assets/scss/_ripple.scss`, transmise par `main.scss` (donc par `origam/styles`) : conteneur absolu, `overflow: hidden`, `pointer-events: none`, rayon hérité de l'hôte ; ondulation en `currentColor` avec ses états `--enter` / `--in` / `--out`, sans transition sous `prefers-reduced-motion`.
+- Pas de nouvelle variable `--origam-*`.
+- Vérifié : `e2e/ripple-container.spec.ts` rouge avant (`position: static`), vert après.
+
+## [2.44.1] - 2026-11-25
+
 ### Security — `useStyle` : une valeur de style ne peut plus sortir de sa déclaration (#1113)
 
 - Cause : `toDeclarations` (`style.composable.ts`) concaténait `clé: valeur` tel quel dans le texte du `<style>` injecté en `<head>`. Une valeur libre (`color`, `bgColor`, dimension, prop `style`…) contenant `red; } body { … } .x {` fermait la règle `#id { … }` et injectait des règles arbitraires dans la page (mesuré sous jsdom : 3 règles parsées au lieu d'une). Les 147 composants qui appellent `useStyle` étaient concernés.
 - Correctif : validation à la source unique, `toDeclarations`, via `toSafeCssDeclaration` / `toSafeCssDeclarations` (`utils/Commons/style.util.ts`). Une déclaration est écartée si son nom n'est pas un nom de propriété (`--custom` ou `[-]ident`) ou si sa valeur, chaînes entre guillemets et corps de `url(…)` masqués, contient `;` `{` `}` `<` `>` `@` `\`, un retour ligne, un commentaire, un guillemet non fermé ou `expression(`. Une chaîne `style` est découpée sur ses `;` hors chaînes / `url(…)` et chaque déclaration est validée séparément : les déclarations saines voisines restent émises. Restent acceptés : longueurs, `var(--origam-…, fallback)`, `calc()`, `clamp()`, `color-mix()`, `rgb()` / `oklch()` / `#hex`, `!important`, `font-family` entre guillemets, `url(…)` y compris `data:` (même pouvoir qu'un attribut `style` en ligne).
 - Test : `style-injection.spec.ts` — 21 échecs sur le code parent, 49/49 après ; suite TU complète verte.
+
+### Fixed — thème de base `origam` : plus de `variant` sur `origam-chip`, prop que Chip ne déclare pas (#1475)
+- Cause : `origamLightTheme` / `origamDarkTheme` posaient `variant: 'outlined'` sur `origam-chip`. Le résolveur de thème (ADR-005) ignore une prop non déclarée et émet un avertissement dev : config morte, et un `console.warn` à chaque chargement chez tout consommateur.
+- Correctif : clé retirée des deux thèmes. Rendu inchangé (la clé n'était jamais appliquée).
+- Test : `theme-components-declared-props-1475.spec.ts` vérifie, sur le descripteur de props compilé, que tout le bloc `components` du thème de base ne nomme que des props déclarées — rouge sur le parent (`origam-chip.variant`), vert après.
+
+### Fixed — avertissements `useUnsupportedProp` émis à tort (#1476)
+
+- Cause : même défaut que #1157 — un prédicat `!== undefined` (ou `=== true` sur une prop à défaut `true`) est vrai dès le montage, car Vue convertit une prop booléenne absente en `false` et `withDefaults` fixe une valeur. L'avertissement « has no effect » partait à chaque montage, sans que le consommateur ait rien passé.
+- Correctif : chaque prédicat compare à la valeur par défaut réelle. `OrigamVideo` `showCenterControls` (défaut `true`) ; `OrigamAudio` `waveformColor` (défaut `'currentColor'`) ; `OrigamDatePickerControls` `active`, `OrigamListChildren` `returnObject`, `OrigamChartRadar` `showTooltip` (booléens). Les 18 autres composants appelants ont été mesurés : aucun défaut.
+- Test : `packages/tests/TU/components/Commons/unsupported-prop-predicates.spec.ts` — 7 cas rouges sur le parent, verts ; contrôle positif (prop morte réellement passée => 1 avertissement) pour chaque appel.
+
+### Fixed — `OrigamExpansionPanel` : titre rendu côté serveur et ids stables à l'hydratation (#1469)
+
+- Cause : les props du header / du content venaient de template refs (`ref.value?.filterProps`), `undefined` côté serveur : ni titre ni props relayées dans le HTML servi. Les ids `expansion-panel-header-N` / `-content-N` dérivaient du compteur de module de `useGroupItem` (valeur différente serveur / client, écart d'hydratation).
+- Correctif : `filterPropsOf(OrigamExpansionPanelHeader|Content, …)` (définition statique, comme `OrigamTextareaField`) ; le panel fournit `uid: getUid()` (`useId`) et header / content en dérivent leurs ids. Sans changement d'API publique. Le corps reste lazy par conception : `eager` pour le mettre dans le HTML serveur. Le titre et l'id stable sont toujours rendus côté serveur ; le contenu n'est dans le HTML serveur (masqué) qu'avec `eager`, sinon il est monté à la première ouverture.
+- Test : `OrigamExpansionPanel.ssr-1469.spec.ts` (`renderToString`) — rouge sur le commit parent, vert après.
+
+### Fixed — `OrigamDrawer` : un tiroir `temporary` avec voile est maintenant modal (#1454)
+
+- Cause : le tiroir `temporary` bloquait la page par son voile mais n'exposait ni `aria-modal`, ni piège à focus, ni fermeture sur Échap (la doc l'annonçait pourtant).
+- Correctif : quand `temporary` et `scrim`, le tiroir porte `role="dialog"` + `aria-modal="true"`, prend le focus à l'ouverture, referme Tab / Maj+Tab sur lui-même, se ferme sur Échap s'il est au sommet de `useStack` (même pile que la famille Overlay), et rend le focus à l'élément précédent. `:ref="rootEl"` devient `ref="rootEl"` (la ref n'était pas peuplée). Sans API nouvelle ; `:scrim="false"` reste non modal.
+- Test : `drawer-temporary-a11y-1454.spec.ts` — rouge sur le commit parent (`aria-modal` absent), vert après.
 
 ## [2.44.0] - 2026-11-25
 

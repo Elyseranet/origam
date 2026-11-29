@@ -18,13 +18,98 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
-        version: 'Unreleased',
-        date: null,
-        type: 'unreleased',
-        summaryKey: 'changelog.versions.unreleased.summary',
+        version: '2.48.2',
+        date: '2026-11-27',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v2482.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
-            { type: 'fixed', textKey: 'changelog.versions.unreleased.h1', textFallback: 'useStyle : une valeur de style ne peut plus sortir de sa déclaration (#1113)' }
+            { type: 'fixed', textKey: 'changelog.versions.v2482.h1', textFallback: 'OrigamParallax : origine du défilement, hydratation SSR, axe du chemin CSS, ancêtre défilant (#1603)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.48.1',
+        date: '2026-11-27',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v2481.summary',
+        summaryFallback: '1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2481.h1', textFallback: 'OrigamParallaxLayer : souris sur les deux axes, amplitudes par plan, défilement par défaut (#1591)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.48.0',
+        date: '2026-11-26',
+        type: 'minor',
+        summaryKey: 'changelog.versions.v2480.summary',
+        summaryFallback: '1 change. See the full changelog for detail.',
+        highlights: [
+            { type: 'changed', textKey: 'changelog.versions.v2480.h1', textFallback: 'BREAKING visuel (dérogation assumée) : boutons en rectangles arrondis de 12 px au lieu de pilules (#1555)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.47.0',
+        date: '2026-11-26',
+        type: 'minor',
+        summaryKey: 'changelog.versions.v2470.summary',
+        summaryFallback: '1 change. See the full changelog for detail.',
+        highlights: [
+            { type: 'changed', textKey: 'changelog.versions.v2470.h1', textFallback: 'BREAKING (dérogation assumée, minor) : le thème par défaut prend l\'identité du brand kit A1 (#1514)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.46.1',
+        date: '2026-11-26',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v2461.summary',
+        summaryFallback: '1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2461.h1', textFallback: 'le reflet wave du squelette de OrigamDataTable reste dans la barre (#1090)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.46.0',
+        date: '2026-11-26',
+        type: 'minor',
+        summaryKey: 'changelog.versions.v2460.summary',
+        summaryFallback: '3 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2460.h1', textFallback: 'TShikiHighlighter accepte un highlighter shiki/core (#1136)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2460.h2', textFallback: 'rounded par coin : une valeur non reconnue passe verbatim, comme padding* (#1022)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2460.h3', textFallback: 'useUnsupportedProp voit désormais une prop morte posée par un thème (#1483)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.45.0',
+        date: '2026-11-25',
+        type: 'minor',
+        summaryKey: 'changelog.versions.v2450.summary',
+        summaryFallback: '1 change and 2 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'changed', textKey: 'changelog.versions.v2450.h1', textFallback: 'OrigamDataList ne peint plus de surface ; text optionnel sur DataTitle / DataText (#1128) — rupture assumée' },
+            { type: 'fixed', textKey: 'changelog.versions.v2450.h2', textFallback: 'OrigamListItem : Entrée sur un item href / to sans prop link navigue (#1066)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2450.h3', textFallback: 'Ripple : .origam-ripple__container n\'était stylé par aucune feuille (#1177)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.44.1',
+        date: '2026-11-25',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v2441.summary',
+        summaryFallback: '5 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2441.h1', textFallback: 'useStyle : une valeur de style ne peut plus sortir de sa déclaration (#1113)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2441.h2', textFallback: 'thème de base origam : plus de variant sur origam-chip, prop que Chip ne déclare pas (#1475)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2441.h3', textFallback: 'avertissements useUnsupportedProp émis à tort (#1476)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2441.h4', textFallback: 'OrigamExpansionPanel : titre rendu côté serveur et ids stables à l\'hydratation (#1469)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2441.h5', textFallback: 'OrigamDrawer : un tiroir temporary avec voile est maintenant modal (#1454)' }
         ]
     },
     {
