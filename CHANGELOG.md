@@ -16,7 +16,13 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
-## [Unreleased]
+## [2.48.3] - 2026-11-29
+
+### Fixed — `OrigamOverlay` : Échap dans un select ouvert d'un dialogue ne ferme plus le dialogue (#1492)
+
+- Cause : le `keydown` du select ferme son menu avant les écouteurs `window` ; le menu quitte `GLOBAL_STACK` au microtask suivant, et le dialog, qui lit `globalTop` de façon synchrone depuis #1357, se croyait au sommet de la pile. Régression introduite en 2.44.0.
+- Correctif : le sommet de pile est photographié une fois par événement, en capture sur `window` (`KEYDOWN_STACK_TOP`) ; `OrigamOverlay.handleKeydown` s'y réfère. `globalTop` reste synchrone.
+- Vérifié : TU `overlay-escape-stack-1492.spec.ts` et e2e Chromium « select dans un dialog », rouges avant, verts après.
 
 ### Added — `OrigamTreeview` : prop `mandatory` (#1161)
 
