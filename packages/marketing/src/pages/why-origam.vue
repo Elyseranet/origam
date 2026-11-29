@@ -332,7 +332,7 @@ import { WHY_DEMO_THEMES } from '~/consts/why-origam-demo.const'
 const { t } = useT()
 const { localeHref } = useLocaleHref()
 
-definePageMeta({ ctaSurface: 'sunken' })
+definePageMeta({ ctaSurface: 'sunken', ctaPetals: true })
 
 const breadcrumbItems = computed(() => [
     { title: t('nav.home', 'Home'), to: localeHref('/') },

@@ -206,6 +206,30 @@ export const ENSO_SAKURA_CORNER: IEnsoSharedArt = {
     srcset: '/brand/enso/shared/sakura-corner-220.avif 220w, /brand/enso/shared/sakura-corner-440.avif 440w'
 }
 
+/** Disque du coucher de soleil du CTA (#1623) : le disque seul du ciel du kit, détouré au cercle. */
+export const ENSO_SUN_SET: IEnsoSharedArt = {
+    width: 540,
+    height: 533,
+    src: '/brand/enso/shared/sun-set-540.avif',
+    srcset: '/brand/enso/shared/sun-set-270.avif 270w, /brand/enso/shared/sun-set-540.avif 540w'
+}
+
+/** Silhouette opaque du plan `ENSO_CTA_MOUNTAINS` (#1623), même cadre que lui : cache le soleil sous la crête. */
+export const ENSO_SIL_MOUNTAINS: IEnsoSharedArt = {
+    width: 1600,
+    height: 401,
+    src: '/brand/enso/shared/sil-mountains-1600.avif',
+    srcset: '/brand/enso/shared/sil-mountains-1600.avif 1600w'
+}
+
+/** Nuage de l'en-tête éditorial (#1623) : le premier nuage du ciel du kit. */
+export const ENSO_CLOUD: IEnsoSharedArt = {
+    width: 500,
+    height: 305,
+    src: '/brand/enso/shared/cloud-1-500.avif',
+    srcset: '/brand/enso/shared/cloud-1-250.avif 250w, /brand/enso/shared/cloud-1-500.avif 500w'
+}
+
 export const ENSO_SEAL: IEnsoSharedArt = {
     width: 680,
     height: 661,
@@ -369,6 +393,8 @@ export const ENSO_GALLERY: readonly IEnsoGalleryItem[] = [
     { name: 'ENSO_BRUSH', art: ENSO_BRUSH },
     { name: 'ENSO_GOLD_TICK', art: ENSO_GOLD_TICK },
     { name: 'ENSO_SUN_DISC', art: ENSO_SUN_DISC },
+    { name: 'ENSO_SUN_SET', art: ENSO_SUN_SET },
+    { name: 'ENSO_CLOUD', art: ENSO_CLOUD },
     { name: 'ENSO_SEAL', art: ENSO_SEAL },
     { name: 'ENSO_MASK_BRUSH_DRY', art: ENSO_MASK_BRUSH_DRY },
     { name: 'ENSO_MASK_BRUSH_VIOLET_04', art: ENSO_MASK_BRUSH_VIOLET_04 },

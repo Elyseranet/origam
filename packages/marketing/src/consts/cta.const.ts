@@ -48,10 +48,16 @@ export const CTA_BTN = {
  * (`--cy × k` avec k = 0,22 / 0,14 / 0,06 et `--cy` de −60 à 60).
  */
 export const CTA_PLANES: readonly ICtaPlane[] = [
-    { key: 'mountains', art: ENSO_CTA_MOUNTAINS, displayWidth: 1600, speed: -0.0165 },
+    { key: 'mountains', art: ENSO_CTA_MOUNTAINS, displayWidth: 1600, speed: -0.0165, silhouette: true },
     { key: 'ridge', art: ENSO_CTA_RIDGE, displayWidth: 1600, speed: -0.0105 },
     { key: 'foreground', art: ENSO_CTA_FOREGROUND, displayWidth: 1600, speed: -0.0045 }
 ]
+
+/** Largeur d'affichage maximale du disque du coucher de soleil (px CSS) : choisit le fichier 1x / 2x. */
+export const CTA_SUN_DISPLAY_WIDTH = 210
+
+/** Dosage D1 « Brume légère » (#1623) : nombre de pétales de la scène sur les pages éditoriales. */
+export const CTA_PETAL_COUNT = 5
 
 /** Fond de départ du ciel, par surface de la dernière section (`var()` littéraux : gardés par `token-var-channels`). `sunken` n'y est pas : la feuille du CTA suit le mode. */
 export const CTA_SURFACE_BG: Partial<Record<TCtaSurface, string>> = {

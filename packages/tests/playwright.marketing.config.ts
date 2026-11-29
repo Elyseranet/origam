@@ -26,6 +26,10 @@ const MARKETING_GREEN_SPECS = [
     // et pied de page sur deux niveaux (liens, couleurs, AA, jonction sans couture, axe).
     'home-cta.spec.ts',
     'home-cta-scene.spec.ts',
+
+    // #1623 — coucher de soleil du CTA (descente au defilement, frise portee par la scene, fige sous reduced-motion)
+    // et dosage D1 (nuage d'en-tete et petales sur les pages editoriales seulement).
+    'home-cta-sunset.spec.ts',
     'site-footer.spec.ts',
 
     // #1585 — les 8 index du catalogue (en-tete commun, aucun decor au milieu, axe, clair/sombre).

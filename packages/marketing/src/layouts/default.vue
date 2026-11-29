@@ -106,6 +106,8 @@
   const route = useRoute()
 
   // Surface de la dernière section, déclarée par la page (`definePageMeta({ ctaSurface })`) : le ciel du CTA en part.
+  // Dosage D1 (#1623) : les pages éditoriales déclarent `ctaPetals`, le CTA y ajoute ses pétales.
+  const ctaPetals = computed(() => route.meta.ctaPetals === true)
   const ctaSurface = computed(() => (route.meta.ctaSurface as TCtaSurface | undefined) ?? CTA_DEFAULT_SURFACE)
 
   // `route.path` ALWAYS carries the locale prefix (`/fr/roadmap`); a nav entry
@@ -421,7 +423,10 @@
       <slot/>
     </origam-main>
 
-    <home-cta :surface="ctaSurface"/>
+    <home-cta
+      :surface="ctaSurface"
+      :petals="ctaPetals"
+    />
 
     <site-footer/>
   </origam-app>

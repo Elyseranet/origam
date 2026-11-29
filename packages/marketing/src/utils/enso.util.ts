@@ -1,14 +1,14 @@
-import { ENSO_DEMO_MODES, ENSO_GALLERY, ENSO_MASK_BRUSH_VIOLET_04, ENSO_MASK_BRUSH_VIOLET_07, ENSO_MASK_DRY_02, ENSO_PAPER_TILE_WIDTH, ENSO_PAPER_WASHI, ENSO_PETAL_FLIGHTS, ENSO_PETAL_WIDTH } from '~/consts/enso.const'
+import { ENSO_DEMO_MODES, ENSO_SIL_MOUNTAINS, ENSO_SUN_SET, ENSO_GALLERY, ENSO_MASK_BRUSH_VIOLET_04, ENSO_MASK_BRUSH_VIOLET_07, ENSO_MASK_DRY_02, ENSO_PAPER_TILE_WIDTH, ENSO_PAPER_WASHI, ENSO_PETAL_FLIGHTS, ENSO_PETAL_WIDTH } from '~/consts/enso.const'
 import { ENSO_SECTION_JUNCTION, ENSO_SECTION_SURFACE } from '~/enums/enso-section.enum'
 import type { TEnsoSectionAfter } from '~/types/enso.type'
 import type { TCatalogFicheRhythm } from '~/types/catalog-fiche.type'
 import type { IEnsoArt, IEnsoDemoColumn, IEnsoPetalView, IEnsoSharedArt, IEnsoSrcsetCandidate } from '~/interfaces/enso.interface'
-import { CTA_PLANES } from '~/consts/cta.const'
+import { CTA_PLANES, CTA_SUN_DISPLAY_WIDTH } from '~/consts/cta.const'
 import { HERO_PLANES } from '~/consts/hero.const'
 import type { ICtaPlaneView } from '~/interfaces/cta.interface'
 import type { IHeroPlaneView, IHeroVisual } from '~/interfaces/hero.interface'
 import type { TEnsoArtVars } from '~/types/enso.type'
-import { ENSO_PAGE_HEADER_PLANES } from '~/consts/enso-page-header.const'
+import { ENSO_PAGE_HEADER_CLOUD, ENSO_PAGE_HEADER_CLOUD_FAMILIES, ENSO_PAGE_HEADER_PLANES } from '~/consts/enso-page-header.const'
 import type { ENSO_PAGE_HEADER_FAMILY } from '~/enums/enso-page-header.enum'
 import type { IEnsoPageHeaderPlaneView } from '~/interfaces/enso.interface'
 
@@ -100,8 +100,17 @@ export function ctaPlaneViews (): ICtaPlaneView[] {
         key: plane.key,
         speed: plane.speed,
         classes: ['enso-art', `home-cta__plane--${plane.key}`],
-        style: ensoArtVars(plane.art, plane.displayWidth)
+        style: ensoArtVars(plane.art, plane.displayWidth),
+        silhouette: plane.silhouette === true
     }))
+}
+
+/** Coucher de soleil du CTA (#1623) : variables du disque (`--enso-art-*`) et masque de silhouette de la crête (`--home-cta-sil`). */
+export function ctaSunsetVars (): { sun: TEnsoArtVars, sil: TEnsoArtVars } {
+    return {
+        sun: ensoArtVars(ENSO_SUN_SET, CTA_SUN_DISPLAY_WIDTH),
+        sil: { '--home-cta-sil': ensoMaskUrl(ENSO_SIL_MOUNTAINS) }
+    }
 }
 
 /** Plans du décor de l'en-tête de page d'une famille, prêts à poser sur une `OrigamParallaxLayer`. */
@@ -112,6 +121,20 @@ export function ensoPageHeaderPlaneViews (family: `${ENSO_PAGE_HEADER_FAMILY}`):
         classes: ['enso-art', `enso-page-header__plane--${plane.key}`],
         style: ensoArtVars(plane.art, plane.displayWidth)
     }))
+}
+
+/** Nuage de l'en-tête d'une famille (dosage D1, #1623), `null` pour les familles sans nuage. */
+export function ensoPageHeaderCloudView (family: `${ENSO_PAGE_HEADER_FAMILY}`): IEnsoPageHeaderPlaneView | null {
+    if (!ENSO_PAGE_HEADER_CLOUD_FAMILIES.includes(family as ENSO_PAGE_HEADER_FAMILY)) {
+        return null
+    }
+
+    return {
+        key: 'cloud',
+        speed: ENSO_PAGE_HEADER_CLOUD.speed,
+        classes: ['enso-art', 'enso-page-header__cloud'],
+        style: ensoArtVars(ENSO_PAGE_HEADER_CLOUD.art, ENSO_PAGE_HEADER_CLOUD.displayWidth)
+    }
 }
 
 /** Plans du hero (#1593) : variables d'art, puis `speed` / `mouseX` / `mouseY` pour OrigamParallaxLayer. */

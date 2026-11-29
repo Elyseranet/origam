@@ -209,7 +209,7 @@ import { useLocaleHref } from '~/composables/useLocaleHref'
 
 const { t } = useT()
 const { localeHref } = useLocaleHref()
-definePageMeta({ ctaSurface: 'overlay' })
+definePageMeta({ ctaSurface: 'overlay', ctaPetals: true })
 
 
 const breadcrumbItems = computed(() => [

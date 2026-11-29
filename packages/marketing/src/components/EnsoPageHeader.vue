@@ -27,6 +27,26 @@
       </origam-parallax-layer>
     </origam-parallax>
 
+    <origam-parallax
+      v-if="cloud"
+      class="enso-page-header__sky"
+      origin="page-top"
+      easing="ease-out"
+      aria-hidden="true"
+      data-cy="page-header-sky"
+    >
+      <origam-parallax-layer
+        class="enso-page-header__layer"
+        :speed="cloud.speed"
+        data-cy="page-header-cloud"
+      >
+        <div
+          :class="cloud.classes"
+          :style="cloud.style"
+        />
+      </origam-parallax-layer>
+    </origam-parallax>
+
     <origam-container class="enso-page-header__inner home-container">
       <div class="enso-page-header__copy">
         <div
@@ -70,7 +90,7 @@
 
 <script setup lang="ts">
 import { computed, useId } from 'vue'
-import { ensoPageHeaderPlaneViews } from '~/utils/enso.util'
+import { ensoPageHeaderCloudView, ensoPageHeaderPlaneViews } from '~/utils/enso.util'
 import type { IEnsoPageHeaderProps, IEnsoPageHeaderSlots } from '~/interfaces/enso.interface'
 
 /*********************************************************
@@ -116,6 +136,7 @@ const hasIntro = computed(() => Boolean(slots.intro))
  * `prefers-reduced-motion` par le DS.
  ********************************************************/
 const planes = computed(() => ensoPageHeaderPlaneViews(props.family))
+const cloud = computed(() => ensoPageHeaderCloudView(props.family))
 
 /*********************************************************
  * Expose
@@ -212,6 +233,23 @@ defineExpose({})
         pointer-events: none;
     }
 
+    &__sky {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    &__cloud {
+        position: absolute;
+        inset-block-start: 6%;
+        inset-inline-end: 6%;
+        inline-size: min(20vw, 250px);
+        aspect-ratio: var(--enso-art-ratio);
+        background: var(--enso-art) center / 100% 100% no-repeat;
+        opacity: 0.6;
+    }
+
     &__plane {
         position: absolute;
         inset-inline-start: 0;
@@ -279,6 +317,10 @@ defineExpose({})
             translate: none;
         }
     }
+}
+
+:root[data-mode='dark'] .enso-page-header__cloud {
+    filter: brightness(1.25) saturate(0.8);
 }
 
 @media (prefers-reduced-motion: no-preference) {

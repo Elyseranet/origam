@@ -7,10 +7,20 @@
   >
     <origam-parallax
       class="home-cta__scene"
-      easing="ease-out"
       aria-hidden="true"
       data-cy="cta-scene"
     >
+      <div
+        class="home-cta__glow"
+        data-cy="cta-glow"
+      />
+
+      <div
+        class="home-cta__sun enso-art"
+        :style="sunset.sun"
+        data-cy="cta-sun"
+      />
+
       <origam-parallax-layer
         v-for="plane in planes"
         :key="plane.key"
@@ -19,11 +29,25 @@
         :data-cy="`cta-plane-${plane.key}`"
       >
         <div
+          v-if="plane.silhouette"
+          class="home-cta__sil"
+          :style="sunset.sil"
+          data-cy="cta-sil"
+        />
+
+        <div
           class="home-cta__plane"
           :class="plane.classes"
           :style="plane.style"
         />
       </origam-parallax-layer>
+
+      <enso-petals
+        v-if="petals"
+        class="home-cta__petals"
+        :count="CTA_PETAL_COUNT"
+        data-cy="cta-petals"
+      />
     </origam-parallax>
 
     <div class="home-cta__copy">
@@ -106,10 +130,10 @@ import { computed } from 'vue'
 import { MDI_ICONS } from 'origam/enums'
 import { useCopy } from '~/composables/useCopy'
 import { useT } from '~/composables/useT'
-import { CTA_BTN, CTA_INK_COLOR, CTA_INSTALL_ALTERNATIVES, CTA_INSTALL_COMMAND, CTA_INSTALL_PROMPT, CTA_LINE_COLOR, CTA_SUN_COLOR, CTA_SURFACE_BG } from '~/consts/cta.const'
+import { CTA_BTN, CTA_PETAL_COUNT, CTA_INK_COLOR, CTA_INSTALL_ALTERNATIVES, CTA_INSTALL_COMMAND, CTA_INSTALL_PROMPT, CTA_LINE_COLOR, CTA_SUN_COLOR, CTA_SURFACE_BG } from '~/consts/cta.const'
 import { MARKETING_DEFAULTS } from '~/consts/marketing.const'
 import type { ICtaProps } from '~/interfaces/cta.interface'
-import { ctaPlaneViews } from '~/utils/enso.util'
+import { ctaPlaneViews, ctaSunsetVars } from '~/utils/enso.util'
 
 /*********************************************************
  * Props, emits & slots
@@ -135,11 +159,13 @@ const { t } = useT()
  * @description
  * Les plans de `CTA_PLANES` avec leurs variables CSS (`--enso-art-*`), statiques.
  * Chacun est posé dans une `OrigamParallaxLayer` : le défilement les déplace à
- * leur vitesse, sans pointeur (le CTA ne réagit pas à la souris). `easing="ease-out"`
- * choisit le chemin JS du DS : le chemin CSS (`linear`) anime aussi l'axe X, et pose
- * sa classe `--css-driven` côté client seulement (hydration mismatch).
+ * leur vitesse, sans pointeur (le CTA ne réagit pas à la souris). Chemin CSS du DS (`linear`,
+ * corrigé par #1603) : `view()` tourne avant l'hydratation, sans timer JS. Le soleil descend sur
+ * la frise `--home-cta-dusk` de la scène (`view-timeline`), pas sur lui-même ; sa silhouette
+ * (`home-cta__sil`) est posée DANS la couche des montagnes : elle suit le plan à chaque image.
  ********************************************************/
 const planes = ctaPlaneViews()
+const sunset = ctaSunsetVars()
 
 /*********************************************************
  * Copie & ciel
@@ -185,6 +211,7 @@ defineExpose({})
     --home-cta-line: var(--origam-color__primary---600);
     --home-cta-ink: var(--origam-color__brand-deep---ink);
     --home-cta-foreground-filter: brightness(0.55) saturate(1.1);
+    --home-cta-glow-mix: 50%;
 
     position: relative;
     isolation: isolate;
@@ -213,10 +240,47 @@ defineExpose({})
         position: absolute;
         inset: 0;
         pointer-events: none;
+        container-type: size;
+        view-timeline: --home-cta-dusk block;
     }
 
     &__layer {
         pointer-events: none;
+    }
+
+    &__sun {
+        --home-cta-sun-size: clamp(110px, 14cqw, 210px);
+
+        position: absolute;
+        inset-inline-end: calc(21cqw - var(--home-cta-sun-size) / 2);
+        inset-block-end: calc(10px + 18.8cqw - var(--home-cta-sun-size) / 2);
+        inline-size: var(--home-cta-sun-size);
+        aspect-ratio: var(--enso-art-ratio);
+        background: var(--enso-art) center / contain no-repeat;
+        translate: 0 0;
+    }
+
+    &__glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.5;
+        background: radial-gradient(
+            ellipse 34% 22% at 79% calc(100% - 10px - 18.8cqw),
+            color-mix(in srgb, var(--origam-color__sun---500) var(--home-cta-glow-mix), transparent),
+            transparent 70%
+        );
+    }
+
+    &__sil {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, var(--home-cta-sky));
+        mask: var(--home-cta-sil) 50% calc(100% - 10px) / 106% auto no-repeat;
+    }
+
+    &__petals {
+        --enso-petals---size: 26px;
     }
 
     &__plane {
@@ -332,6 +396,26 @@ defineExpose({})
             --origam-code__compact---padding-inline: 16px 6px;
         }
 
+        &__sun {
+            --home-cta-sun-size: 90px;
+
+            inset-inline-end: 15px;
+            inset-block-end: calc(280px - var(--home-cta-sun-size) / 2);
+        }
+
+        &__glow {
+            background: radial-gradient(
+                ellipse 60% 16% at 85% calc(100% - 280px),
+                color-mix(in srgb, var(--origam-color__sun---500) var(--home-cta-glow-mix), transparent),
+                transparent 70%
+            );
+        }
+
+        &__sil {
+            mask-size: auto 220px;
+            mask-position: 50% calc(100% - 100px);
+        }
+
         &__plane {
             inset-inline-start: 50%;
             inline-size: auto;
@@ -354,6 +438,58 @@ defineExpose({})
         }
     }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .home-cta__sun {
+            animation: home-cta-set linear both;
+            animation-timeline: --home-cta-dusk;
+            animation-range: entry 0% exit 20%;
+        }
+
+        .home-cta__glow {
+            animation: home-cta-glow linear both;
+            animation-timeline: --home-cta-dusk;
+            animation-range: entry 0% exit 20%;
+        }
+
+        @keyframes home-cta-set {
+            0% {
+                translate: 0 -190%;
+            }
+
+            30% {
+                translate: 0 -120%;
+            }
+
+            55% {
+                translate: 0 -50%;
+            }
+
+            78% {
+                translate: 0 0;
+            }
+
+            100% {
+                translate: 0 36%;
+            }
+        }
+
+        @keyframes home-cta-glow {
+            from {
+                opacity: 0.05;
+            }
+
+            70% {
+                opacity: 0.75;
+            }
+
+            to {
+                opacity: 0.45;
+            }
+        }
+    }
+}
 </style>
 
 <style lang="scss">
@@ -368,6 +504,7 @@ defineExpose({})
         var(--home-cta-deep-end) 100%;
     --home-cta-line: var(--origam-color__primary---500);
     --home-cta-foreground-filter: none;
+    --home-cta-glow-mix: 36%;
     --home-cta-ink: var(--origam-color__surface---default);
 }
 

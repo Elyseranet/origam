@@ -10,9 +10,8 @@
  *  - AUCUN pixel de paysage sous le texte ni sous un bouton : mesuré en
  *    comparant, pour chaque élément de texte, le rendu avec et sans les plans.
  *
- * La scène utilise le chemin JS du parallaxe (`easing="ease-out"`) : le chemin CSS du DS
- * (`linear`) anime aussi l'axe X et pose sa classe `--css-driven` côté client seulement
- * (hydration mismatch). Un test vérifie donc que le décalage est vertical seulement.
+ * La scène utilise le chemin CSS du parallaxe (`linear`, corrigé par #1603) : un test vérifie que
+ * le décalage reste vertical seulement.
  */
 
 import { expect, test } from '@playwright/test'
