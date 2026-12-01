@@ -46,7 +46,7 @@ import { requireMarketingDb } from './_support/require-marketing-db'
 requireMarketingDb()
 
 // #1515 — le site rend toujours `origam` : le cookie de marque est ignoré.
-const BRAND_THEMES = ['origam'] as const
+const BRAND_THEMES = ['enso'] as const
 
 async function applyBrand (page: Page, theme: string): Promise<void> {
     await page.context().addCookies([
@@ -157,7 +157,7 @@ test.describe('Theme Builder · lot B — Color/Rounded/Elevation/Border render 
 })
 
 test.describe('Theme Builder · lot D — Color select chrome matches the Rounded select chrome (both are `<origam-select>`)', () => {
-    const THEMES = ['origam'] as const
+    const THEMES = ['enso'] as const
     const MODES = ['light', 'dark'] as const
 
     for (const theme of THEMES) {

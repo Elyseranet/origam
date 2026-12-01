@@ -5,8 +5,8 @@ const BASE_URL = process.env.MARKETING_BASE_URL ?? 'http://localhost:3000'
 
 // #1515 — le site rend toujours `origam` : le cookie de marque est ignoré.
 const THEMES = [
-  { name: 'origam', mode: 'light' },
-  { name: 'origam', mode: 'dark' }
+  { name: 'enso', mode: 'light' },
+  { name: 'enso', mode: 'dark' }
 ]
 
 async function setTheme (page: import('@playwright/test').Page, theme: string, mode: string) {
@@ -67,7 +67,7 @@ for (const { name, mode } of THEMES) {
 
 test.describe('primary-nav active state (route-driven)', () => {
   test('section trigger gets aria-current + active class when a child route is open', async ({ page }) => {
-    await setTheme(page, 'origam', 'light')
+    await setTheme(page, 'enso', 'light')
     await page.goto(`${BASE_URL}/roadmap`, { waitUntil: 'load' })
 
     const introBtn = page.locator('[data-cy="nav-section-introduction"]')
@@ -81,7 +81,7 @@ test.describe('primary-nav active state (route-driven)', () => {
   })
 
   test('direct link (theming) gets aria-current + active class on its own route', async ({ page }) => {
-    await setTheme(page, 'origam', 'light')
+    await setTheme(page, 'enso', 'light')
     await page.goto(`${BASE_URL}/theming`, { waitUntil: 'load' })
 
     const themingBtn = page.locator('[data-cy="nav-theming"]')
@@ -97,7 +97,7 @@ test.describe('primary-nav active state (route-driven)', () => {
     // plain `.primary-nav__link--active` custom-property override, so a
     // naive fix silently loses the color change (only the underline/weight
     // would show). This asserts the two are genuinely different colors.
-    await setTheme(page, 'origam', 'light')
+    await setTheme(page, 'enso', 'light')
     await page.goto(`${BASE_URL}/roadmap`, { waitUntil: 'load' })
 
     const active = page.locator('[data-cy="nav-section-introduction"]')
@@ -110,7 +110,7 @@ test.describe('primary-nav active state (route-driven)', () => {
   })
 
   test('keyboard focus stays visible on a nav link', async ({ page }) => {
-    await setTheme(page, 'origam', 'light')
+    await setTheme(page, 'enso', 'light')
     await page.goto(`${BASE_URL}/`, { waitUntil: 'load' })
     const link = page.locator('[data-cy="nav-section-introduction"]')
     await link.waitFor({ state: 'visible' })
@@ -177,8 +177,8 @@ test.describe('primary-nav active state (route-driven)', () => {
 // qui ne dépend d'aucune valeur — donc qui survit au changement de couleurs
 // et de rayons du thème `origam`. (Voir plus bas : le rung partagé n'est pas vrai pour origam.)
 const MENU_SHAPE = [
-  { name: 'origam', mode: 'light' },
-  { name: 'origam', mode: 'dark' }
+  { name: 'enso', mode: 'light' },
+  { name: 'enso', mode: 'dark' }
 ]
 
 for (const { name, mode } of MENU_SHAPE) {
@@ -285,8 +285,8 @@ for (const { name, mode } of MENU_SHAPE) {
 // #1515 — voir MENU_SHAPE : la règle (même rayon que le menu de nav) est gardée,
 // les valeurs par marque ne sont plus atteignables sur le site entier.
 const SELECT_MENU_SHAPE = [
-  { name: 'origam', mode: 'light' },
-  { name: 'origam', mode: 'dark' }
+  { name: 'enso', mode: 'light' },
+  { name: 'enso', mode: 'dark' }
 ]
 
 for (const { name, mode } of SELECT_MENU_SHAPE) {
