@@ -70066,12 +70066,12 @@
         "signature": null,
         "tag": "origam-code-group",
         "value": null,
-        "source_file": "packages/ds/src/components/CodeGroup/OrigamCodeGroup.vue",
+        "source_file": "packages/ds/src/components/Code/OrigamCodeGroup.vue",
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-codegroup--design",
-        "doc_url": "/docs/components/CodeGroup/OrigamCodeGroup.html",
+        "doc_url": "/docs/components/Code/OrigamCodeGroup.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {

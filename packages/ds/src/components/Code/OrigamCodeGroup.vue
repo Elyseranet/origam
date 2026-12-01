@@ -61,7 +61,7 @@
 	import { computed, useSlots } from 'vue'
 
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
-	import OrigamCode from '../Code/OrigamCode.vue'
+	import OrigamCode from './OrigamCode.vue'
 	import OrigamTab from '../Tabs/OrigamTab.vue'
 	import OrigamTabPanel from '../Tabs/OrigamTabPanel.vue'
 	import OrigamTabPanels from '../Tabs/OrigamTabPanels.vue'
@@ -82,9 +82,9 @@
 		ICodeGroupEmits,
 		ICodeGroupProps,
 		ICodeGroupSlots
-	} from '../../interfaces/CodeGroup/code-group.interface'
+	} from '../../interfaces/Code/code-group.interface'
 
-	import { findCodeGroupItem, resolveCodeGroupItems } from '../../utils/CodeGroup/code-group.util'
+	import { findCodeGroupItem, resolveCodeGroupItems } from '../../utils/Code/code-group.util'
 
 	/*********************************************************
 	 * Global
