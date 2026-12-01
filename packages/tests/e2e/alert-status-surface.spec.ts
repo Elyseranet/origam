@@ -53,4 +53,30 @@ test.describe('OrigamAlert — status surface (#1654)', () => {
         expect(probe.expected).not.toBe(statusBg)
         expect(probe.actual).toBe(probe.expected)
     })
+
+    // Non-regression: the default `statusForcesIntent = true` still forces the
+    // intent on the other consumers of useStateEffect (Btn here).
+    test('Btn: status still forces its intent over an explicit bgColor', async ({ page }) => {
+        await page.goto('/stories/story/components-stories-btn-origambtn-story-vue')
+        await page.waitForLoadState('networkidle')
+        await page.getByText('Design', { exact: true }).first().click()
+        await page.waitForTimeout(800)
+        await selectHstOption(page, 'Bg Color', 'Warning')
+        await selectHstOption(page, 'Status', 'Error')
+        await page.waitForTimeout(500)
+        const btn = page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-btn').first()
+        await expect(btn).toBeVisible({ timeout: 20000 })
+        const r = await btn.evaluate((el) => {
+            const p = el.ownerDocument.createElement('div')
+            p.style.backgroundColor = 'var(--origam-color__feedback--danger---bg)'
+            el.parentElement!.appendChild(p)
+            const danger = getComputedStyle(p).backgroundColor
+            p.style.backgroundColor = 'var(--origam-color__feedback--warning---bg)'
+            const warning = getComputedStyle(p).backgroundColor
+            p.remove()
+            return { actual: getComputedStyle(el).backgroundColor, danger, warning }
+        })
+        expect(r.danger).not.toBe(r.warning)
+        expect(r.actual).toBe(r.danger)
+    })
 })
