@@ -121,7 +121,7 @@ The styles are bound inline on that element via `useTypography(props, 'alert__ti
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `status` | `TStatus` | — | Semantic intent (`info`, `success`, `warning`, `error`). Paints the surface and selects the default icon. |
+| `status` | `TStatus` | — | Semantic intent (`info`, `success`, `warning`, `error`). Paints the surface through the `--origam-alert--{status}---bg/fg` tokens (`error` reads `danger`), so a theme can redeclare them; an explicit `color` / `bgColor` wins over the status. Also selects the default icon. |
 | `statusIconPosition` | `TStatusPosition` | — | Which adjacent slot the status icon occupies. |
 | `icon` | `TIcon` | — | Explicit icon, overriding the one implied by `status`. |
 | `prependIcon` | `TIcon` | — | Icon in the prepend (left) column. |
