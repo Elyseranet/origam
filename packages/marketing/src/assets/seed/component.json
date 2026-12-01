@@ -420,7 +420,7 @@
               "label": "success",
               "props": {
                 "text": "Operation completed.",
-                "color": "success",
+                "status": "success",
                 "title": "Success",
                 "prependIcon": "mdi-check-circle"
               }
@@ -429,7 +429,7 @@
               "label": "danger",
               "props": {
                 "text": "Something went wrong.",
-                "color": "danger",
+                "status": "error",
                 "title": "Error",
                 "prependIcon": "mdi-alert-circle"
               }
@@ -438,7 +438,7 @@
               "label": "warning",
               "props": {
                 "text": "Review your settings.",
-                "color": "warning",
+                "status": "warning",
                 "title": "Warning",
                 "prependIcon": "mdi-alert"
               }
@@ -447,7 +447,7 @@
               "label": "info",
               "props": {
                 "text": "Update available.",
-                "color": "info",
+                "status": "info",
                 "title": "Info",
                 "prependIcon": "mdi-information"
               }

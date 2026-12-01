@@ -1,10 +1,10 @@
 /**
- * Les sous-arbres rendent leur thème, et le site reste `origam` (#275, #1515)
+ * Les sous-arbres rendent leur thème, et le site reste `enso` (#275, #1515, #1649)
  *
  * ## Contrat (#1515, décision propriétaire 2026-11-26)
  *
  * Le site n'a plus de sélecteur de thème de marque : `<html data-theme>` reste
- * `origam`. Les 8 marques restent enregistrées pour les SOUS-ARBRES
+ * `enso`. Les 8 marques restent enregistrées pour les SOUS-ARBRES
  * (`<OrigamThemeProvider theme="…">`) : la démo de `/why-origam` et les tuiles
  * de la home.
  *
@@ -72,7 +72,7 @@ test.describe('Sous-arbres — les props suivent la marque du sous-arbre, le sit
         await pickIdentity(page, 'cartoon')
         const cartoon = await stageButtonStyle(page)
 
-        expect(await siteTheme(page), '<html data-theme> ne doit pas suivre l\'identité du stage').toBe('origam')
+        expect(await siteTheme(page), '<html data-theme> ne doit pas suivre l\'identité du stage').toBe('enso')
         expect(
             cartoon,
             'rayon / ombre (props `rounded` / `elevation` résolues par theme.components) doivent changer avec l\'identité du sous-arbre'
@@ -82,7 +82,7 @@ test.describe('Sous-arbres — les props suivent la marque du sous-arbre, le sit
 
         await pickIdentity(page, 'geek')
         expect(await stageButtonStyle(page), 'une 2e bascule ne doit pas rester collée sur cartoon').not.toEqual(cartoon)
-        expect(await siteTheme(page)).toBe('origam')
+        expect(await siteTheme(page)).toBe('enso')
     })
 
     test('revenir à origam restitue le style d\'origine', async ({ page }) => {
@@ -94,7 +94,7 @@ test.describe('Sous-arbres — les props suivent la marque du sous-arbre, le sit
         await pickIdentity(page, 'origam')
 
         expect(await stageButtonStyle(page)).toEqual(original)
-        expect(await siteTheme(page)).toBe('origam')
+        expect(await siteTheme(page)).toBe('enso')
     })
 
     test('les 8 marques restent enregistrées : chacune est proposée et rend son propre data-theme', async ({ page }) => {
@@ -103,7 +103,7 @@ test.describe('Sous-arbres — les props suivent la marque du sous-arbre, le sit
         for (const key of brands) {
             await pickIdentity(page, key)
             expect(await stageTheme(page), `le stage doit porter data-theme="${ key }"`).toBe(key)
-            expect(await siteTheme(page)).toBe('origam')
+            expect(await siteTheme(page)).toBe('enso')
         }
     })
 })

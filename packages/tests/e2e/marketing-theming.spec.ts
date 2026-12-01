@@ -60,7 +60,7 @@ async function getBodyBg (page: Page): Promise<string> {
 
 // #1515 — le site rend toujours `origam` (le cookie de marque est ignoré) ; les 8 marques
 // restent enregistrées pour les sous-arbres, couverts par marketing-theme-live-switch.spec.ts.
-const BRANDS = ['origam'] as const
+const BRANDS = ['enso'] as const
 const MODES  = ['light', 'dark'] as const
 
 // ═══════════════════════════════════════════════════════════════════════════
