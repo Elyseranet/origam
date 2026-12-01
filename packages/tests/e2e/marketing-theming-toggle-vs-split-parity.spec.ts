@@ -46,8 +46,8 @@ import { requireMarketingDb } from './_support/require-marketing-db'
 // #835 — voir marketing-theme-builder.spec.ts pour le contexte complet.
 requireMarketingDb()
 
-// #1515 — le site rend toujours `origam` : plus de menu de marque.
-const THEMES = ['origam']
+// #1515 — le site rend toujours `enso` : plus de menu de marque.
+const THEMES = ['enso']
 const MODES = ['light', 'dark'] as const
 
 // .origam-btn transitions box-shadow/background/transform over 0.28s (see
