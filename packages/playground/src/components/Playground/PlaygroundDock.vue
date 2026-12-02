@@ -7,7 +7,6 @@
         <div class="pg-dock__bar">
             <origam-tabs
                     v-model="tab"
-                    density="compact"
                     :aria-label="dockLabel"
             >
                 <origam-tab
@@ -19,6 +18,7 @@
                         aria-controls="pg-dock-body"
                         :data-cy="item.dataCy"
                         @click="handleTab(item.id)"
+                        @keydown.enter.space="handleTab(item.id)"
                 />
             </origam-tabs>
         </div>
@@ -51,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-    import { computed, ref } from 'vue'
+    import { computed, ref, watch } from 'vue'
     import { useT } from '../../composables/I18n/useT'
     import type { IPlaygroundDockSlots } from '../../interfaces/Components/playground-dock.interface'
 
@@ -78,11 +78,23 @@
         { id: 'events' as const, label: t('playground.dock.events', 'Events'), dataCy: 'playground-dock-tab-events' }
     ])
 
-    /* Le clic sur l'onglet déjà actif replie le panneau ; sur un autre, il l'ouvre. */
+    /*
+     * Cliquer l'onglet dont le panneau est ouvert le replie ; cliquer un autre l'ouvre. `v-model` a déjà
+     * posé `tab` quand le clic arrive : on compare donc à `openedTab`, le dernier panneau réellement ouvert.
+     */
+    const openedTab = ref<'code' | 'snippets' | 'events' | null>(null)
+
     const handleTab = (id: 'code' | 'snippets' | 'events') => {
-        open.value = tab.value === id && open.value ? false : true
+        const isClosing = open.value && openedTab.value === id
+
+        open.value = !isClosing
+        openedTab.value = isClosing ? null : id
         tab.value = id
     }
+
+    watch(tab, (next) => {
+        if (open.value) openedTab.value = next
+    })
 
     defineExpose({})
 </script>
