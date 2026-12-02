@@ -1317,7 +1317,8 @@
         "row_list": {
             "required": "required",
             "copy_label": "Copy",
-            "default_label": "Default"
+            "default_label": "Default",
+            "undocumented": "Not documented yet"
         }
     },
     "catalog_nav": {
