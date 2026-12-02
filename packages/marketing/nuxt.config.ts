@@ -188,7 +188,10 @@ export default defineNuxtConfig({
         '~/assets/css/base.css',
         '~/assets/css/home.css',
         // #1570 — choix clair / sombre des décors enso (`.enso-art`) selon `data-mode`.
-        '~/assets/css/enso.css'
+        '~/assets/css/enso.css',
+        // Icônes aquarelle Origam (sprites WebP dans public/brand/icons/) :
+        // `<i class="og og-c-button" />`, taille via `--og-size`. Généré par build_sprite.py.
+        '~/assets/css/origam-icons.css'
     ],
 
     runtimeConfig: {
