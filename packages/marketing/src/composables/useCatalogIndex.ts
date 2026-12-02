@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { CATALOG_API_KINDS, CATALOG_CARD_SEED_KEY, CATALOG_HIGHLIGHT_MAX, CATALOG_INDEX_ROUTES, CATALOG_SHAPE_WEIGHTS, CATALOG_TILE_MAX_LISTED, CATALOG_TILE_MAX_USER_ICONS } from '~/consts/catalog-mosaic.const'
+import { CATALOG_API_KINDS, CATALOG_CARD_SEED_KEY, CATALOG_INDEX_ROUTES, CATALOG_SHAPE_WEIGHTS, CATALOG_TILE_MAX_LISTED, CATALOG_TILE_MAX_USER_ICONS } from '~/consts/catalog-mosaic.const'
 import { CATALOG_CATEGORY_ICONS } from '~/consts/catalog-icon.const'
 import { CATALOG_CATEGORY_PASTEL, CATALOG_PASTEL_FALLBACK } from '~/consts/catalog-tile.const'
 import { CATALOG_FILTER_FACET, CATALOG_QUERY_KEY } from '~/enums/catalog-mosaic.enum'
@@ -117,10 +117,9 @@ export async function useCatalogIndex (kind: TReferenceKind) {
 
     // Le tirage porte sur TOUTES les entrées, pas sur les visibles : filtrer ne change le format d'aucune carte.
     const draws = computed(() => drawCardFormats(
-        entries.value.map(entry => ({ slug: entry.slug, shapes: entry.tileShapes ?? ['square'], highlightable: entry.highlightable ?? false })),
+        entries.value.map(entry => ({ slug: entry.slug, shapes: entry.tileShapes ?? ['square'] })),
         seed.value,
-        CATALOG_SHAPE_WEIGHTS[CATALOG_API_KINDS.includes(kind) || kind === 'directive' ? 'api' : 'component'],
-        CATALOG_HIGHLIGHT_MAX
+        CATALOG_SHAPE_WEIGHTS[CATALOG_API_KINDS.includes(kind) || kind === 'directive' ? 'api' : 'component']
     ))
 
     const toTile = (entry: ICatalogEntry): ICatalogTile => {
@@ -143,7 +142,6 @@ export async function useCatalogIndex (kind: TReferenceKind) {
             description,
             cols: draw?.shape === 'horizontal' ? 2 : 1,
             rows: draw?.shape === 'vertical' ? 2 : 1,
-            highlight: draw?.highlight ?? false,
             tags,
             family,
             usedBy: (entry.usedBy ?? []).slice(0, CATALOG_TILE_MAX_LISTED).map(user => ({ slug: user.slug, name: user.name, icon: catalogIcon('component', user.slug) })),

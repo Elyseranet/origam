@@ -8,11 +8,11 @@ import { buildEntryExtras, componentCapabilities } from '../../../marketing/src/
 
 describe('componentTileSize : formats possibles', () => {
     it('avec une aquarelle : les trois formats et la mise en avant sont possibles', () => {
-        expect(componentTileSize({ hasWatercolor: true })).toEqual({ tileShapes: ['square', 'horizontal', 'vertical'], highlightable: true })
+        expect(componentTileSize({ hasWatercolor: true })).toEqual({ tileShapes: ['square', 'horizontal', 'vertical'] })
     })
 
     it('sans aquarelle : carré seulement, jamais de mise en avant (on n\'invente pas d\'image)', () => {
-        expect(componentTileSize({ hasWatercolor: false })).toEqual({ tileShapes: ['square'], highlightable: false })
+        expect(componentTileSize({ hasWatercolor: false })).toEqual({ tileShapes: ['square'] })
     })
 })
 
@@ -23,7 +23,7 @@ describe('apiTileSize : formats possibles', () => {
         [3, ['square', 'horizontal']],
         [40, ['square', 'horizontal']]
     ])('%i composants → %j, jamais de vertical ni de mise en avant', (usedByComponentCount, tileShapes) => {
-        expect(apiTileSize({ usedByComponentCount })).toEqual({ tileShapes, highlightable: false })
+        expect(apiTileSize({ usedByComponentCount })).toEqual({ tileShapes })
     })
 })
 
@@ -87,7 +87,7 @@ describe('buildEntryExtras', () => {
             usedBy: []
         }, 'btn')
 
-        expect(extras).toMatchObject({ tileShapes: ['square', 'horizontal', 'vertical'], highlightable: true, previewVariantCount: 1, capabilities: ['events', 'keyboard'] })
+        expect(extras).toMatchObject({ tileShapes: ['square', 'horizontal', 'vertical'], previewVariantCount: 1, capabilities: ['events', 'keyboard'] })
         expect(extras.tags.map(t => `${t.type}:${t.key}`)).toEqual(['category:Form & Input', 'capability:events', 'capability:keyboard'])
         expect(extras.tags[0].labelKey).toBe('catalog_categories.component.form_input')
     })
@@ -95,7 +95,7 @@ describe('buildEntryExtras', () => {
     it('une entrée API : taille issue de used_by seul, pas de capacité', () => {
         const extras = buildEntryExtras('type', 'Layout', { kindExtra: null, hasEmits: false, familyCount: 0, usedByComponentCount: 3, valueCount: 5, values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }] }, 'intent')
 
-        expect(extras).toMatchObject({ tileShapes: ['square', 'horizontal'], highlightable: false, capabilities: [], values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }], previewVariants: [] })
+        expect(extras).toMatchObject({ tileShapes: ['square', 'horizontal'], capabilities: [], values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }], previewVariants: [] })
     })
 
     it('sans catégorie : pas de tag catégorie', () => {
@@ -138,6 +138,6 @@ describe('variantes documentées', () => {
     })
 
     it('sans aquarelle, des variantes ne donnent aucun format de plus', () => {
-        expect(buildEntryExtras('component', 'X', measures([{ label: 'a', props: {} }]), 'no-such-component')).toMatchObject({ tileShapes: ['square'], highlightable: false })
+        expect(buildEntryExtras('component', 'X', measures([{ label: 'a', props: {} }]), 'no-such-component')).toMatchObject({ tileShapes: ['square'] })
     })
 })

@@ -1,3 +1,4 @@
+import type { ICatalogAirTile } from '~/interfaces/catalog-air.interface'
 import type { IComponentPreviewVariant } from '~/interfaces/components-catalog.interface'
 import type { CATALOG_FILTER_FACET } from '~/enums/catalog-mosaic.enum'
 import type { ICatalogEntryExtras } from '~/interfaces/catalog-tile.interface'
@@ -29,14 +30,11 @@ export interface ICatalogCardDrawInput {
     slug: string
     /** Formats possibles (`square` toujours possible). */
     shapes: TCatalogCardShape[]
-    /** Peut être mise en avant si elle tombe en horizontal. */
-    highlightable: boolean
 }
 
 /** Le format tiré pour une entrée. */
 export interface ICatalogCardDraw {
     shape: TCatalogCardShape
-    highlight: boolean
 }
 
 /** Une catégorie prête à s'afficher : tuile de la bande ou tag. */
@@ -72,14 +70,12 @@ export interface ICatalogTile {
     category: string | null
     /** Libellé traduit de la catégorie (vide sans catégorie). */
     categoryLabel: string
-    /** Teinte de la carte mise en avant. */
+    /** Teinte du point de la carte. */
     pastel: TCatalogPastel
     /** Texte déjà résolu ; `null` quand l'entrée n'est pas documentée. */
     description: string | null
     cols: TCatalogTileSpan
     rows: TCatalogTileSpan
-    /** Variante de l'horizontale : pastel, branche de cerisier. */
-    highlight: boolean
     tags: ICatalogFilterTag[]
     family: string[]
     usedBy: ICatalogUsedBy[]
@@ -181,6 +177,15 @@ export interface ICatalogMosaicProps {
     kind: TReferenceKind
     dataCy: string
     activeTags: string[]
+}
+
+/** Une entrée du rendu de la mosaïque : une carte, ou une tuile d'air avec ses cases explicites (hors une colonne). */
+export interface ICatalogMosaicEntry {
+    key: string
+    tile?: ICatalogTile
+    air?: ICatalogAirTile
+    column?: string
+    row?: string
 }
 
 export interface ICatalogMosaicEmits {

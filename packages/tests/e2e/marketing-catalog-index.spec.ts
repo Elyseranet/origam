@@ -7,7 +7,7 @@
  *    recherche « Je cherche … » et sceau enso qui porte le total ;
  *  - AUCUN regroupement : pas de titre de groupe, une seule mosaïque de tuiles (h3) ;
  *  - les cartes sont carrées (1x1, texte seul), horizontales (2x1, planche à gauche) ou verticales (1x2, planche
- *    en haut) ; la mise en avant est une horizontale ; jamais de 2x2 (`data-tile`, `data-shape`). Le DOM est dans l'ordre
+ *    en haut) ; jamais de 2x2 (`data-tile`, `data-shape`). Le DOM est dans l'ordre
  *    visuel (ligne par ligne) : Tab suit la lecture, une tuile n'a qu'un lien (son nom) puis ses tags ;
  *  - le filtrage combine recherche, catégories et tags, se lit dans l'URL, s'annonce par `aria-live` ;
  *  - une colonne à 390 px, deux entre 601 et 1000 px, quatre au-delà ; pas de débordement ; axe sans violation.
@@ -69,6 +69,62 @@ async function corners (page: Page, route: string): Promise<Array<{ slug: string
             size: el.getAttribute('data-tile')!
         }
     }), route)
+}
+
+/** Mesures de la mosaïque d'une liste : tuiles d'air, pas d'une rangée, chevauchements et cases vides. */
+async function airReport (page: Page, route: string) {
+    return page.evaluate(prefix => {
+        const grid = document.querySelector<HTMLElement>(`[data-cy="${ prefix }-grid"]`)!
+        const gridRect = grid.getBoundingClientRect()
+        const gap = parseFloat(getComputedStyle(grid).columnGap)
+        const unitWidth = (gridRect.width - 3 * gap) / 4
+        const items = [...grid.children].map(el => ({ el: el as HTMLElement, rect: el.getBoundingClientRect(), air: (el as HTMLElement).dataset.cy === `${ prefix }-air` }))
+        const unitHeight = items.find(item => !item.air && item.el.querySelector('[data-tile="1x1"]'))!.rect.height
+        const pitch = unitHeight + gap
+        const top = (rect: DOMRect) => rect.top + window.scrollY
+        const gridTop = top(gridRect)
+        const lastBottom = Math.max(...items.map(item => item.rect.bottom))
+        const overlaps: string[] = []
+
+        items.forEach((a, i) => items.slice(i + 1).forEach(b => {
+            const x = Math.min(a.rect.right, b.rect.right) - Math.max(a.rect.left, b.rect.left)
+            const y = Math.min(a.rect.bottom, b.rect.bottom) - Math.max(a.rect.top, b.rect.top)
+
+            if (x > 1 && y > 1) overlaps.push(`${ a.el.dataset.cy } x ${ b.el.dataset.cy }`)
+        }))
+
+        // Cases : chaque colonne x rangée, hors dernière rangée, doit être couverte par une tuile.
+        const rows = Math.round((lastBottom - gridRect.top - window.scrollY * 0 - 0) / pitch)
+        let holes = 0
+
+        for (let r = 0; r < rows - 1; r++) {
+            for (let c = 0; c < 4; c++) {
+                const x = gridRect.left + c * (unitWidth + gap) + unitWidth / 2
+                const y = gridRect.top + r * pitch + unitHeight / 2
+
+                if (!items.some(item => x >= item.rect.left && x <= item.rect.right && y >= item.rect.top && y <= item.rect.bottom)) holes++
+            }
+        }
+
+        return {
+            gap,
+            unitWidth,
+            unitHeight,
+            pitch,
+            gridTop,
+            gridBottom: lastBottom + window.scrollY,
+            airs: items.filter(item => item.air).map(item => ({
+                top: top(item.rect),
+                bottom: item.rect.bottom + window.scrollY,
+                width: item.rect.width,
+                height: item.rect.height,
+                side: item.rect.left - gridRect.left < unitWidth ? 'left' : 'right'
+            })),
+            overlaps,
+            holes,
+            overflow: document.documentElement.scrollWidth > window.innerWidth
+        }
+    }, route)
 }
 
 for (const { route, categorised } of PAGES) {
@@ -328,8 +384,7 @@ test.describe('cartes v4 (composants)', () => {
                 // Le format est tiré : une horizontale peut n'avoir aucune famille, une verticale aucune variante. Sa ligne, si elle existe, dit la bonne chose.
                 horizontalOk: cards.filter(el => shape(el) === 'horizontal').every(el => { const line = el.querySelector('.catalog-tile__line')?.textContent; return !line || /sub-component/.test(line) }),
                 verticalOk: cards.filter(el => shape(el) === 'vertical').every(el => { const line = el.querySelector('.catalog-tile__line')?.textContent; return !line || /variant/.test(line) }),
-                highlightNotHorizontal: cards.filter(el => el.dataset.highlight !== undefined && shape(el) !== 'horizontal').length,
-                highlights: cards.filter(el => el.dataset.highlight !== undefined).length
+                highlights: document.querySelectorAll('[data-highlight], .catalog-tile--highlight').length
             }
         })
 
@@ -339,32 +394,107 @@ test.describe('cartes v4 (composants)', () => {
         expect(report.previews, 'les aperçus de composants restent sur les fiches').toBe(0)
         expect(report.horizontalOk, 'l\'horizontal porte la famille').toBe(true)
         expect(report.verticalOk, 'le vertical porte les variantes').toBe(true)
-        expect(report.highlightNotHorizontal, 'la mise en avant est une variante de l\'horizontale').toBe(0)
-        expect(report.highlights).toBeGreaterThan(0)
+        expect(report.highlights, 'la mise en avant des cartes est supprimée').toBe(0)
     })
 
-    test('les cartes mises en avant sont espacées d\'au moins 3 rangées, pastel et branche de cerisier posés', async ({ page }) => {
+    test('tuiles d\'air : toutes les 6 rangées à partir de la 3e, 2x1 en alternance gauche/droite, jamais la dernière, sans chevauchement ni trou', async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 900 })
         await openIndex(page, 'components')
 
-        const boxes = await corners(page, 'components')
-        const unit = boxes.find(b => b.size === '1x1')!
-        const pitch = unit.height + 16
-        const highlighted = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('article[data-highlight]')].map(el => ({
-            slug: el.dataset.cy!,
-            top: Math.round(el.getBoundingClientRect().top + window.scrollY),
-            background: getComputedStyle(el).backgroundColor,
-            branch: getComputedStyle(el, '::before').backgroundImage
-        })))
+        const report = await airReport(page, 'components')
+        const pitch = report.pitch
 
-        expect(highlighted.length).toBeGreaterThan(1)
-        for (let i = 1; i < highlighted.length; i++) {
-            expect(highlighted[i]!.top - highlighted[i - 1]!.top, `${ highlighted[i - 1]!.slug } puis ${ highlighted[i]!.slug }`).toBeGreaterThanOrEqual(3 * pitch - 2)
+        expect(report.airs.length).toBeGreaterThan(1)
+        // Rangées 1-indexées : 3, 9, 15…
+        expect(report.airs.map(air => Math.round((air.top - report.gridTop) / pitch) + 1)).toEqual(report.airs.map((_, i) => 3 + 6 * i))
+        expect(report.airs.map(air => air.side)).toEqual(report.airs.map((_, i) => i % 2 === 0 ? 'left' : 'right'))
+        for (const air of report.airs) {
+            expect(Math.round(air.width), 'une tuile d\'air couvre 2 colonnes').toBe(Math.round(2 * report.unitWidth + report.gap))
+            expect(Math.round(air.height), 'et une rangée').toBe(Math.round(report.unitHeight))
+            expect(air.bottom, 'jamais sur la dernière rangée').toBeLessThan(report.gridBottom - 1)
         }
-        for (const card of highlighted) {
-            expect(card.background, card.slug).not.toBe('rgba(0, 0, 0, 0)')
-            expect(card.branch, `${ card.slug } : branche de cerisier`).toContain('sakura-corner')
+        expect(report.overlaps, 'aucune tuile n\'en recouvre une autre').toEqual([])
+        expect(report.holes, 'aucune case vide hors de la dernière rangée').toBe(0)
+        expect(report.overflow, 'aucun débordement horizontal').toBe(false)
+    })
+
+    test('tuiles d\'air : décor pur — aria-hidden, inert, non focalisables, sans lien ni bouton, images en lazy', async ({ page }) => {
+        await page.setViewportSize({ width: 1440, height: 900 })
+        await openIndex(page, 'components')
+
+        const report = await page.evaluate(() => {
+            const airs = [...document.querySelectorAll<HTMLElement>('[data-cy="components-air"]')]
+
+            return airs.map(air => ({
+                hidden: air.getAttribute('aria-hidden'),
+                inert: air.hasAttribute('inert'),
+                pointer: getComputedStyle(air.firstElementChild!).pointerEvents,
+                focusables: air.querySelectorAll('a, button, input, select, textarea, [tabindex]').length,
+                text: (air.textContent ?? '').trim(),
+                imgs: [...air.querySelectorAll('img')].map(img => ({ loading: img.loading, alt: img.alt, shown: getComputedStyle(img).display !== 'none' }))
+            }))
+        })
+
+        expect(report.length).toBeGreaterThan(1)
+        for (const air of report) {
+            expect(air.hidden).toBe('true')
+            expect(air.inert).toBe(true)
+            expect(air.pointer).toBe('none')
+            expect(air.focusables).toBe(0)
+            expect(air.text, 'une tuile d\'air n\'a aucun contenu').toBe('')
+            expect(air.imgs.length).toBeGreaterThan(0)
+            expect(air.imgs.every(img => img.loading === 'lazy' && img.alt === '')).toBe(true)
         }
+
+        // Tab ne s'arrête jamais sur une tuile d'air.
+        for (let i = 0; i < 40; i++) {
+            await page.keyboard.press('Tab')
+            expect(await page.evaluate(() => document.activeElement?.closest('[data-cy="components-air"]') !== null)).toBe(false)
+        }
+    })
+
+    test('tuiles d\'air : le filtre recalcule les positions, et il n\'y en a aucune sous 6 rangées', async ({ page }) => {
+        await page.setViewportSize({ width: 1440, height: 900 })
+        await openIndex(page, 'components')
+        const full = await page.locator('[data-cy="components-air"]').count()
+
+        await page.locator('[data-cy="components-search"] input').fill('field')
+        await expect.poll(() => tiles(page, 'components').count()).toBeLessThan(40)
+        const filtered = await tiles(page, 'components').count()
+        const report = await airReport(page, 'components')
+
+        expect(full).toBeGreaterThan(1)
+        expect(report.airs.map(air => Math.round((air.top - report.gridTop) / report.pitch) + 1)).toEqual(report.airs.map((_, i) => 3 + 6 * i))
+
+        await page.locator('[data-cy="components-search"] input').fill('btn')
+        await expect.poll(() => tiles(page, 'components').count()).toBeLessThan(Math.min(filtered, 12))
+        expect(await page.locator('[data-cy="components-air"]').count(), 'moins de 6 rangées : aucune tuile').toBe(0)
+    })
+
+    test('tuiles d\'air : une sur deux à 390 px, en bandeau de 96 px, avant la première carte de sa rangée', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 900 })
+        await openIndex(page, 'components')
+
+        const report = await page.evaluate(() => {
+            const items = [...document.querySelectorAll<HTMLElement>('[data-cy="components-grid"] > li')]
+            const airs = items.map((el, index) => ({ el, index })).filter(({ el }) => el.dataset.cy === 'components-air')
+
+            return {
+                ranks: airs.map(({ el }) => Number(el.dataset.airRank)),
+                heights: airs.map(({ el }) => Math.round(el.getBoundingClientRect().height)),
+                widths: airs.map(({ el }) => Math.round(el.getBoundingClientRect().width)),
+                gridWidth: Math.round(document.querySelector('[data-cy="components-grid"]')!.getBoundingClientRect().width),
+                domBeforeVisual: items.every((el, i) => i === 0 || el.getBoundingClientRect().top >= items[i - 1]!.getBoundingClientRect().top - 1),
+                overflow: document.documentElement.scrollWidth > window.innerWidth
+            }
+        })
+
+        expect(report.ranks.length).toBeGreaterThan(1)
+        expect(report.ranks.every(rank => rank % 2 === 0), 'rangs pairs seulement').toBe(true)
+        expect(report.heights.every(height => height === 96)).toBe(true)
+        expect(report.widths.every(width => width === report.gridWidth)).toBe(true)
+        expect(report.domBeforeVisual, 'l\'ordre du DOM est l\'ordre visuel').toBe(true)
+        expect(report.overflow).toBe(false)
     })
 
     test('390 px : chaque format garde sa planche (colonne de 118 px à gauche, rangée de 150 px en haut)', async ({ page }) => {
@@ -384,7 +514,7 @@ test.describe('cartes v4 (composants)', () => {
 
 test.describe('formats tirés au hasard', () => {
     const shapesOf = (page: Page, route: string) => page.evaluate(prefix => [...document.querySelectorAll<HTMLElement>(`article[data-cy^="${ prefix }-card-"]`)]
-        .map(el => `${ el.dataset.cy!.slice(prefix.length + 6) }:${ el.dataset.shape }${ el.dataset.highlight !== undefined ? '*' : '' }`), route)
+        .map(el => `${ el.dataset.cy!.slice(prefix.length + 6) }:${ el.dataset.shape }`), route)
 
     for (const route of ['components', 'types']) {
         test(`/${ route } : le serveur et l'hydratation rendent les mêmes formats, sans « Hydration mismatch »`, async ({ page }) => {
@@ -398,7 +528,7 @@ test.describe('formats tirés au hasard', () => {
             await hydrated(page)
 
             const server = [...html.matchAll(new RegExp(`data-cy="${ route }-card-([^"]+)"[^>]*?data-shape="(\\w+)"([^>]*)>`, 'g'))]
-                .map(match => `${ match[1] }:${ match[2] }${ match[3]!.includes('data-highlight') ? '*' : '' }`)
+                .map(match => `${ match[1] }:${ match[2] }`)
             const client = await shapesOf(page, route)
 
             expect(server.length).toBeGreaterThan(3)
@@ -443,7 +573,7 @@ test.describe('formats tirés au hasard', () => {
 
 test.describe('cartes v4 (listes API)', () => {
     for (const route of ['types', 'enums', 'interfaces']) {
-        test(`/${ route } : carré par défaut, horizontal dès 3 composants distincts, ni vertical ni mise en avant`, async ({ page }) => {
+        test(`/${ route } : carré par défaut, horizontal dès 3 composants distincts, jamais vertical`, async ({ page }) => {
             await page.setViewportSize({ width: 1440, height: 900 })
             await openIndex(page, route)
 
@@ -452,14 +582,12 @@ test.describe('cartes v4 (listes API)', () => {
 
                 return {
                     shapes: [...new Set(cards.map(el => el.dataset.shape))].sort(),
-                    highlights: cards.filter(el => el.dataset.highlight !== undefined).length,
                     horizontalUsers: cards.filter(el => el.dataset.shape === 'horizontal').map(el => Number(/used by (\d+)/.exec(el.querySelector('.catalog-tile__line')?.textContent ?? '')?.[1] ?? 0)),
                     squaresWithPlate: cards.filter(el => el.dataset.shape === 'square' && el.querySelector('.catalog-tile__plate')).length
                 }
             }, route)
 
             expect(report.shapes).not.toContain('vertical')
-            expect(report.highlights).toBe(0)
             expect(report.squaresWithPlate).toBe(0)
             for (const users of report.horizontalUsers) expect(users).toBeGreaterThanOrEqual(3)
         })

@@ -42,10 +42,13 @@ export const EXTERNAL_CACHE_TTL_SECONDS = 3600
  * v5 (#1680) : `tileCols` / `tileRows` / `highlight` laissent la place à `tileShapes` (formats possibles) et `highlightable` ;
  * le format affiché est tiré au rendu. Une entrée v4 porte l'ancien contrat.
  *
+ * v6 (#1680) : `highlightable` disparaît (la mise en avant des cartes est supprimée, remplacée par les tuiles d'air posées
+ * au rendu) ; une entrée v5 porte encore ce champ.
+ *
  * Inutile en revanche pour un changement qui ne modifie pas la forme (valeur
  * corrigée, requête optimisée) : le TTL suffit.
  */
-export const REFERENCE_CACHE_FORMAT_VERSION = 'v5'
+export const REFERENCE_CACHE_FORMAT_VERSION = 'v6'
 
 /**
  * Préfixe de stockage (unstorage) sous lequel Nitro écrit les entrées des

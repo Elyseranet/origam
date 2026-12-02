@@ -158,6 +158,17 @@
     --origam-color__plate---b: #f4ece1;
     --origam-color__plate---c: #ebe0f2;
     --catalog-tile__sakura---opacity: 0.95;
+    /* Tuiles d'air du catalogue (#1680) : opacité de chaque couche des 6 textures. */
+    --catalog-air__petal---opacity: 0.85;
+    --catalog-air__petal-drift---opacity: 0.8;
+    --catalog-air__brush-soft---opacity: 0.22;
+    --catalog-air__brush-faint---opacity: 0.12;
+    --catalog-air__brush---opacity: 0.42;
+    --catalog-air__circle---opacity: 0.38;
+    --catalog-air__ridge---opacity: 0.7;
+    --catalog-air__sun---opacity: 0.75;
+    --catalog-air__tick---opacity: 0.6;
+    --catalog-air__washi---opacity: 0.35;
 }
 
 /* Encre du pied de page et pastels des cartes en sombre : plus profonde que `surface---default` (#1b1127). */
@@ -171,6 +182,7 @@
     --origam-color__plate---b: #e2d6ec;
     --origam-color__plate---c: #cdbfdc;
     --catalog-tile__sakura---opacity: 0.8;
+    --catalog-air__washi---opacity: 0.25;
     --origam-color__brand-deep---ink: #0e0915;
     --origam-color__text---source: #c3b8d6;
 }

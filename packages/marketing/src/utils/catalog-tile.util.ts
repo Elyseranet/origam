@@ -9,18 +9,17 @@ import { API_TILE_MIN_COMPONENTS, OWN_COMPONENT_NAME } from '../consts/catalog-t
 import type { IApiTileInput, ICatalogComponentRef, ICatalogTileSize, IComponentTileInput, IUsedByRelation } from '../interfaces/catalog-tile.interface'
 
 /**
- * Composants : avec une aquarelle, les trois formats sont possibles et la mise en avant aussi (elle tombe sur un
- * horizontal) ; sans, carré seulement.
+ * Composants : avec une aquarelle, les trois formats sont possibles ; sans, carré seulement.
  */
 export function componentTileSize ({ hasWatercolor }: IComponentTileInput): ICatalogTileSize {
     return hasWatercolor
-        ? { tileShapes: ['square', 'horizontal', 'vertical'], highlightable: true }
-        : { tileShapes: ['square'], highlightable: false }
+        ? { tileShapes: ['square', 'horizontal', 'vertical'] }
+        : { tileShapes: ['square'] }
 }
 
-/** Listes API : carré, ou horizontal dès 3 composants distincts (leurs aquarelles sur la planche) ; ni vertical ni mise en avant. */
+/** Listes API : carré, ou horizontal dès 3 composants distincts (leurs aquarelles sur la planche) ; jamais vertical. */
 export function apiTileSize ({ usedByComponentCount }: IApiTileInput): ICatalogTileSize {
-    return { tileShapes: usedByComponentCount >= API_TILE_MIN_COMPONENTS ? ['square', 'horizontal'] : ['square'], highlightable: false }
+    return { tileShapes: usedByComponentCount >= API_TILE_MIN_COMPONENTS ? ['square', 'horizontal'] : ['square'] }
 }
 
 /**

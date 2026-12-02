@@ -7,8 +7,6 @@ import type { TCatalogCapability, TCatalogCardShape, TCatalogTagType } from '../
 export interface ICatalogTileSize {
     /** Formats possibles, `square` toujours inclus : une carte sans image n'invente jamais de planche. */
     tileShapes: TCatalogCardShape[]
-    /** Peut être mise en avant : elle a une aquarelle, donc peut tomber en horizontal. */
-    highlightable: boolean
 }
 
 /** Mesures dont dépend la taille d'une tuile de composant. */

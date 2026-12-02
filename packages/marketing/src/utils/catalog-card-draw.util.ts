@@ -43,29 +43,20 @@ function pickShape (shapes: readonly TCatalogCardShape[], weights: Readonly<Reco
 }
 
 /**
- * Tire le format de chaque carte parmi ceux qu'elle peut porter, puis désigne au plus `maxHighlights` cartes mises en avant
- * parmi celles qui sont tombées en horizontal ET sont éligibles. Une carte qui ne peut être que carrée le reste.
+ * Tire le format de chaque carte parmi ceux qu'elle peut porter. Une carte qui ne peut être que carrée le reste.
  */
 export function drawCardFormats (
     items: readonly ICatalogCardDrawInput[],
     seed: number,
-    weights: Readonly<Record<TCatalogCardShape, number>>,
-    maxHighlights: number
+    weights: Readonly<Record<TCatalogCardShape, number>>
 ): Map<string, ICatalogCardDraw> {
     const draws = new Map<string, ICatalogCardDraw>()
 
     for (const item of items) {
         const allowed = item.shapes.length > 0 ? item.shapes : (['square'] as const)
 
-        draws.set(item.slug, { shape: pickShape(allowed, weights, unitFor(seed, item.slug, 'shape')), highlight: false })
+        draws.set(item.slug, { shape: pickShape(allowed, weights, unitFor(seed, item.slug, 'shape')) })
     }
-
-    items
-        .filter(item => item.highlightable && draws.get(item.slug)?.shape === 'horizontal')
-        .map(item => ({ slug: item.slug, rank: unitFor(seed, item.slug, 'highlight') }))
-        .sort((a, b) => a.rank - b.rank || a.slug.localeCompare(b.slug, 'en'))
-        .slice(0, Math.max(0, maxHighlights))
-        .forEach(({ slug }) => { draws.get(slug)!.highlight = true })
 
     return draws
 }

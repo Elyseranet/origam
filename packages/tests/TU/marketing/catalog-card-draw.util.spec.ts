@@ -12,8 +12,7 @@ const ALL = ['square', 'horizontal', 'vertical'] as const
 const entries = (count: number, withArt: (i: number) => boolean = () => true): ICatalogCardDrawInput[] =>
     Array.from({ length: count }, (_, i) => ({
         slug: `entry-${ i }`,
-        shapes: withArt(i) ? [...ALL] : ['square'],
-        highlightable: withArt(i)
+        shapes: withArt(i) ? [...ALL] : ['square']
     }))
 
 describe('unitFor', () => {
@@ -29,77 +28,56 @@ describe('unitFor', () => {
     it('même (graine, slug, sel) → même valeur ; une autre graine ou un autre sel → une autre', () => {
         expect(unitFor(42, 'btn', 'shape')).toBe(unitFor(42, 'btn', 'shape'))
         expect(unitFor(42, 'btn', 'shape')).not.toBe(unitFor(43, 'btn', 'shape'))
-        expect(unitFor(42, 'btn', 'shape')).not.toBe(unitFor(42, 'btn', 'highlight'))
+        expect(unitFor(42, 'btn', 'shape')).not.toBe(unitFor(42, 'btn', 'other'))
     })
 })
 
 describe('drawCardFormats', () => {
-    it('même graine → même tirage, au format près et à la mise en avant près', () => {
+    it('même graine → même tirage', () => {
         const items = entries(95)
 
-        expect([...drawCardFormats(items, 123456, WEIGHTS, 9)]).toEqual([...drawCardFormats(items, 123456, WEIGHTS, 9)])
+        expect([...drawCardFormats(items, 123456, WEIGHTS)]).toEqual([...drawCardFormats(items, 123456, WEIGHTS)])
     })
 
     it('une autre graine change le tirage', () => {
         const items = entries(95)
-        const shapes = (seed: number) => [...drawCardFormats(items, seed, WEIGHTS, 9).values()].map(draw => draw.shape).join()
+        const shapes = (seed: number) => [...drawCardFormats(items, seed, WEIGHTS).values()].map(draw => draw.shape).join()
 
         expect(shapes(1)).not.toBe(shapes(2))
     })
 
     it('une carte garde son format quand la liste est filtrée', () => {
         const items = entries(95)
-        const full = drawCardFormats(items, 777, WEIGHTS, 0)
-        const filtered = drawCardFormats(items.filter((_, i) => i % 3 === 0), 777, WEIGHTS, 0)
+        const full = drawCardFormats(items, 777, WEIGHTS)
+        const filtered = drawCardFormats(items.filter((_, i) => i % 3 === 0), 777, WEIGHTS)
 
         for (const [slug, draw] of filtered) expect(draw.shape).toBe(full.get(slug)!.shape)
     })
 
-    it('une carte sans aquarelle n\'est jamais horizontale, verticale ni mise en avant', () => {
+    it('une carte sans aquarelle n\'est jamais horizontale ni verticale', () => {
         const items = entries(300, i => i % 2 === 0)
 
         for (const seed of [1, 99, 123456789]) {
-            const draws = drawCardFormats(items, seed, WEIGHTS, 9)
+            const draws = drawCardFormats(items, seed, WEIGHTS)
 
             for (const item of items.filter(i => i.shapes.length === 1)) {
-                expect(draws.get(item.slug)).toEqual({ shape: 'square', highlight: false })
+                expect(draws.get(item.slug)).toEqual({ shape: 'square' })
             }
         }
     })
 
     it('une liste API (carré ou horizontal) ne tire jamais de vertical', () => {
-        const items: ICatalogCardDrawInput[] = Array.from({ length: 200 }, (_, i) => ({ slug: `t-${ i }`, shapes: ['square', 'horizontal'], highlightable: false }))
-        const draws = [...drawCardFormats(items, 5, { square: 1, horizontal: 1, vertical: 0 }, 9).values()]
+        const items: ICatalogCardDrawInput[] = Array.from({ length: 200 }, (_, i) => ({ slug: `t-${ i }`, shapes: ['square', 'horizontal'] }))
+        const draws = [...drawCardFormats(items, 5, { square: 1, horizontal: 1, vertical: 0 }).values()]
 
         expect(draws.some(draw => draw.shape === 'vertical')).toBe(false)
         expect(draws.some(draw => draw.shape === 'horizontal')).toBe(true)
-        expect(draws.some(draw => draw.highlight)).toBe(false)
-    })
-
-    it('la mise en avant est bornée, éligible et tombe toujours sur un horizontal', () => {
-        const items = entries(95)
-
-        for (const seed of [3, 4, 5, 6, 7]) {
-            const draws = drawCardFormats(items, seed, WEIGHTS, 9)
-            const highlighted = [...draws.values()].filter(draw => draw.highlight)
-
-            expect(highlighted.length).toBe(9)
-            expect(highlighted.every(draw => draw.shape === 'horizontal')).toBe(true)
-        }
-
-        expect([...drawCardFormats(items, 3, WEIGHTS, 0).values()].some(draw => draw.highlight)).toBe(false)
-    })
-
-    it('la mise en avant ne dépasse pas le nombre d\'horizontales éligibles', () => {
-        const draws = drawCardFormats(entries(4), 11, { square: 0, horizontal: 1, vertical: 0 }, 9)
-
-        expect([...draws.values()].filter(draw => draw.highlight)).toHaveLength(4)
     })
 
     it('donne « de tout » : les trois formats sortent sur une liste de 83 aquarelles, dans la proportion des poids', () => {
         const counts = { square: 0, horizontal: 0, vertical: 0 }
 
-        for (const draw of drawCardFormats(entries(83), 2026, WEIGHTS, 9).values()) counts[draw.shape]++
+        for (const draw of drawCardFormats(entries(83), 2026, WEIGHTS).values()) counts[draw.shape]++
 
         expect(counts.square).toBeGreaterThan(20)
         expect(counts.horizontal).toBeGreaterThan(14)
@@ -107,7 +85,7 @@ describe('drawCardFormats', () => {
     })
 
     it('des poids à zéro retombent sur le carré', () => {
-        const draws = drawCardFormats(entries(10), 1, { square: 0, horizontal: 0, vertical: 0 }, 9)
+        const draws = drawCardFormats(entries(10), 1, { square: 0, horizontal: 0, vertical: 0 })
 
         expect([...draws.values()].every(draw => draw.shape === 'square')).toBe(true)
     })

@@ -76,5 +76,3 @@ export const CATALOG_SHAPE_WEIGHTS: Readonly<Record<'component' | 'api', Readonl
     api: { square: 1, horizontal: 1, vertical: 0 }
 }
 
-/** Cartes mises en avant au plus par liste, parmi les horizontales éligibles (≈ 1 sur 10 de /components). */
-export const CATALOG_HIGHLIGHT_MAX = 9

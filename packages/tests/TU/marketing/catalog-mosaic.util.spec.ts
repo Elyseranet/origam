@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { filterTiles, layoutMosaic, normalizeSearch, orderMosaic } from '../../../marketing/src/utils/catalog-mosaic.util'
 import type { ICatalogTile } from '../../../marketing/src/interfaces/catalog-index.interface'
 
-interface IBox { name: string, cols: number, rows: number, highlight?: boolean }
+interface IBox { name: string, cols: number, rows: number }
 
-const box = (name: string, cols = 1, rows = 1, highlight = false): IBox => ({ name, cols, rows, highlight })
+const box = (name: string, cols = 1, rows = 1): IBox => ({ name, cols, rows })
 
 /** Rejoue le placement « première case libre après la précédente » du navigateur, sans `dense`, et compte les cases sautées. */
 function browserHoles (items: IBox[], columns: number): number {
@@ -51,48 +51,30 @@ function browserHoles (items: IBox[], columns: number): number {
 }
 
 describe('layoutMosaic : cartes v4', () => {
-    const rowOf = (ordered: IBox[], name: string, columns = 4) => {
-        const occupied = new Set<string>()
-        let row = 0
-        let col = 0
+    it('contourne les cases réservées (tuiles d\'air) sans trou, et rend la case de chaque carte', () => {
+        const items = Array.from({ length: 20 }, (_, i) => box(`c${ String(i).padStart(2, '0') }`))
+        const reserved = [{ row: 1, col: 0, cols: 2 }, { row: 3, col: 2, cols: 2 }]
+        const { placements, holes } = layoutMosaic(items, 4, reserved)
 
-        for (const item of ordered) {
-            const cols = Math.min(item.cols, columns)
+        expect(holes).toBe(0)
+        expect(placements).toHaveLength(20)
+        // Aucune carte ne se pose sur une case réservée, aucune case n'est prise deux fois.
+        const taken = new Set<string>(reserved.flatMap(slot => Array.from({ length: slot.cols }, (_, k) => `${ slot.row }:${ slot.col + k }`)))
 
-            for (;;) {
-                if (col + cols > columns) { row++; col = 0; continue }
+        for (const placement of placements) {
+            const key = `${ placement.row }:${ placement.col }`
 
-                let free = true
-
-                for (let r = row; r < row + item.rows; r++) for (let c = col; c < col + cols; c++) if (occupied.has(`${ r }:${ c }`)) free = false
-
-                if (free) break
-
-                col++
-            }
-
-            for (let r = row; r < row + item.rows; r++) for (let c = col; c < col + cols; c++) occupied.add(`${ r }:${ c }`)
-
-            if (item.name === name) return row
-
-            col += cols
+            expect(taken.has(key), key).toBe(false)
+            taken.add(key)
         }
+    })
 
-        return -1
-    }
+    it('l\'ordre rendu est l\'ordre de lecture des placements (rangée puis colonne)', () => {
+        const items = [box('a'), box('b', 2), box('c'), box('d'), box('e', 2), box('f'), box('g'), box('h'), box('i')]
+        const { ordered, placements } = layoutMosaic(items, 4, [{ row: 1, col: 2, cols: 2 }])
+        const reading = [...placements].sort((x, y) => x.row - y.row || x.col - y.col).map(p => p.item)
 
-    it('espace les cartes mises en avant d\'au moins 3 rangées, sans perdre ni dupliquer une carte', () => {
-        const items = [
-            box('hi1', 2, 1, true), box('hi2', 2, 1, true), box('hi3', 2, 1, true),
-            ...Array.from({ length: 40 }, (_, i) => box(`s${ String(i).padStart(2, '0') }`))
-        ]
-        const ordered = orderMosaic(items, 4)
-        const rows = ['hi1', 'hi2', 'hi3'].map(name => rowOf(ordered, name))
-
-        expect(ordered).toHaveLength(items.length)
-        expect(rows[1]! - rows[0]!).toBeGreaterThanOrEqual(3)
-        expect(rows[2]! - rows[1]!).toBeGreaterThanOrEqual(3)
-        expect(browserHoles(ordered, 4)).toBe(0)
+        expect(ordered).toEqual(reading)
     })
 
     it('une carte verticale (1 × 2) ne laisse aucun trou et le DOM suit le placement', () => {
@@ -104,22 +86,6 @@ describe('layoutMosaic : cartes v4', () => {
         expect(ordered.map(i => i.name)).toHaveLength(items.length)
     })
 
-    it('s\'il ne reste que des cartes mises en avant trop proches, les suivantes perdent leur mise en avant : ni grappe, ni trou', () => {
-        const { ordered, holes } = layoutMosaic([box('hi1', 2, 1, true), box('hi2', 2, 1, true), box('hi3', 2, 1, true)], 4)
-
-        expect(ordered).toHaveLength(3)
-        expect(holes).toBe(0)
-        expect(ordered.map(i => i.highlight)).toEqual([true, false, false])
-        expect(browserHoles(ordered, 4)).toBe(0)
-    })
-
-    it('les mises en avant restantes sont toutes espacées d\'au moins 3 rangées, même quand la fin de liste n\'a plus de carrés', () => {
-        const items = [...Array.from({ length: 8 }, (_, i) => box(`s${ i }`)), ...Array.from({ length: 6 }, (_, i) => box(`z-hi${ i }`, 2, 1, true))]
-        const ordered = orderMosaic(items, 4)
-        const rows = ordered.filter(i => i.highlight).map(i => rowOf(ordered, i.name))
-
-        for (let i = 1; i < rows.length; i++) expect(rows[i]! - rows[i - 1]!).toBeGreaterThanOrEqual(3)
-    })
 })
 
 describe('layoutMosaic', () => {

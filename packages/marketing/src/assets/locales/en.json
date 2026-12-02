@@ -174,7 +174,6 @@
             "one": "{count} variant",
             "other": "{count} variants"
         },
-        "highlighted_label": "featured",
         "values_label": {
             "one": "{count} documented value",
             "other": "{count} documented values"

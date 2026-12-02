@@ -11,7 +11,6 @@
     :data-cy="dataCy"
     :data-tile="`${tile.cols}x${tile.rows}`"
     :data-shape="shape"
-    :data-highlight="tile.highlight || undefined"
   >
     <span
       v-if="hasPlate"
@@ -36,10 +35,6 @@
           aria-hidden="true"
         />
         <span class="catalog-tile__eyebrow-text">{{ tile.categoryLabel }}</span>
-        <span
-          v-if="tile.highlight"
-          class="catalog-tile__sr"
-        >, {{ highlightedLabel }}</span>
       </p>
 
       <span
@@ -116,7 +111,7 @@ import type { ICatalogFilterTag, ICatalogTileEmits, ICatalogTileProps } from '~/
  *
  * @description
  * Une carte de la mosaïque, en trois formats : carré (texte seul), horizontal (planche à gauche) et vertical
- * (planche en haut). La mise en avant est une variante de l'horizontale. Une carte n'a qu'UNE cible de
+ * (planche en haut). Une carte n'a qu'UNE cible de
  * navigation, son nom, étendue à toute la carte par un pseudo-élément ; les tags sont des boutons posés
  * au-dessus (un bouton ne peut pas vivre dans un lien). Aucun aperçu de composant ici : ils restent sur la fiche.
  ********************************************************/
@@ -145,18 +140,17 @@ const plateIcons = computed(() => (hasUsers.value ? props.tile.usedByIcons : [pr
 const tileClasses = computed(() => [
     `catalog-tile--${ shape.value }`,
     `catalog-tile--pastel-${ props.tile.pastel }`,
-    { 'catalog-tile--api': isApi.value, 'catalog-tile--compact': props.compact, 'catalog-tile--highlight': props.tile.highlight }
+    { 'catalog-tile--api': isApi.value, 'catalog-tile--compact': props.compact }
 ])
 
-const backgroundColor = computed(() => (props.tile.highlight ? `var(--origam-color__pastel--${ props.tile.pastel }---bg)` : 'var(--origam-color__surface---raised)'))
-const borderColor = computed(() => (props.tile.highlight ? `var(--origam-color__pastel--${ props.tile.pastel }---border)` : 'var(--origam-color__border---subtle)'))
+const backgroundColor = 'var(--origam-color__surface---raised)'
+const borderColor = 'var(--origam-color__border---subtle)'
 
 /*********************************************************
  * Contenu
  ********************************************************/
 const description = computed(() => props.tile.description ?? t('catalog_index.not_documented', 'Not documented yet'))
 const showEyebrow = computed(() => !isApi.value && props.tile.categoryLabel !== '')
-const highlightedLabel = computed(() => t('catalog_index.highlighted_label', 'featured'))
 
 const tags = computed(() => props.tile.tags.slice(0, CATALOG_TILE_MAX_TAGS))
 const showTags = computed(() => tags.value.length > 0)
@@ -354,25 +348,12 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         text-overflow: ellipsis;
     }
 
-    &--highlight &__eyebrow-text {
-        color: var(--origam-color__text---primary);
-    }
-
     &__dot {
         flex: none;
         inline-size: 8px;
         block-size: 8px;
         border-radius: 50%;
         background: var(--catalog-tile---dot);
-    }
-
-    &__sr {
-        position: absolute;
-        inline-size: 1px;
-        block-size: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
     }
 
     &__nature {
@@ -405,10 +386,6 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
 
     &--horizontal &__name {
         --origam-title---font-size: 19px;
-    }
-
-    &--highlight &__name {
-        --origam-title---font-size: 21px;
     }
 
     &__link {
@@ -505,28 +482,6 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         --origam-chip---color: var(--origam-color__action--primary---fg);
     }
 
-    &--highlight {
-        --catalog-tile---icon: 124px;
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset-block-start: -12px;
-            inset-inline-start: -14px;
-            z-index: 3;
-            inline-size: 150px;
-            block-size: 110px;
-            background: image-set(url('/brand/enso/shared/sakura-corner-220.avif') 1x, url('/brand/enso/shared/sakura-corner-440.avif') 2x) left top / contain no-repeat;
-            opacity: var(--catalog-tile__sakura---opacity);
-            pointer-events: none;
-            transform: scaleX(-1);
-        }
-    }
-
-    &--highlight &__plate {
-        background: radial-gradient(circle at 50% 42%, var(--origam-color__plate---a) 0 34%, var(--origam-color__plate---b) 70%, color-mix(in srgb, var(--catalog-tile---dot) 30%, var(--origam-color__plate---b)) 100%);
-    }
-
     &--compact {
         --catalog-tile---users-icon: 44px;
 
@@ -546,11 +501,6 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
             :deep(.origam-card__content) {
                 grid-template-rows: 150px auto;
             }
-        }
-
-        &.catalog-tile--highlight::before {
-            inline-size: 96px;
-            block-size: 70px;
         }
 
         &.catalog-tile--square .catalog-tile__desc {
