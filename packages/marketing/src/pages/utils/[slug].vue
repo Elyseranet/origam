@@ -114,21 +114,11 @@
               </origam-btn>
             </nav>
 
-            <origam-btn
-              class="util-hero__import"
-              variant="text"
-              size="small"
-              :aria-label="`${importStatement} — ${t('utils.detail.hero.import_label', 'Copy import statement')}`"
+            <catalog-import-button
+              v-if="displayDoc?.importStatement"
+              :statement="displayDoc.importStatement"
               :data-cy="`util-import-btn-${slug}`"
-              @click="copyImport"
-            >
-              <span class="util-hero__import-text">{{ importStatement }}</span>
-              <origam-icon
-                :icon="importCopied ? 'mdi-check' : 'mdi-content-copy'"
-                size="14"
-                aria-hidden="true"
-              />
-            </origam-btn>
+            />
           </div>
         </template>
       </enso-page-header>
@@ -343,7 +333,6 @@
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
-import { useCopy } from '~/composables/useCopy'
 import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
@@ -351,7 +340,6 @@ import type { IUtilDoc, IUtilEntry } from '~/interfaces/utils-catalog.interface'
 
 const { t } = useT()
 const route = useRoute()
-const { copy: copyText, copied: importCopied } = useCopy()
 
 const slug = computed(() => route.params.slug as string)
 
@@ -375,9 +363,7 @@ const utilDescFb  = computed(() => displayDoc.value?.descriptionFallback ?? '')
 
 const relatedEntry = (relSlug: string) => allEntries.value.find(e => e.slug === relSlug)
 
-const importStatement = computed(() => `import { ${utilName.value} } from 'origam'`)
 
-const copyImport = () => copyText(importStatement.value)
 
 const tocSections = computed(() => {
     const sections: { id: string; label: string }[] = []
@@ -466,23 +452,6 @@ const tocSections = computed(() => {
         flex-wrap: wrap;
     }
 
-    &__import {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        border: 1px solid var(--origam-color__border---default);
-        background: var(--origam-color__surface---sunken);
-        border-radius: var(--origam-radius---btn, 4px);
-        white-space: nowrap;
-        --origam-btn---font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__import-text {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-inline-size: 40ch;
-    }
 }
 
 .util-signature {

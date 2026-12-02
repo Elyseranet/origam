@@ -104,6 +104,12 @@
               </origam-btn>
             </nav>
 
+            <catalog-import-button
+              v-if="displayDoc?.importStatement"
+              :statement="displayDoc.importStatement"
+              :data-cy="`directive-import-btn-${slug}`"
+            />
+
             <origam-btn
               v-if="displayDoc?.signatureSummary"
               class="directive-hero__signature-btn"

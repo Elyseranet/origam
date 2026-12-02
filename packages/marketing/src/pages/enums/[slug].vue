@@ -111,6 +111,12 @@
                 {{ t('enums.detail.hero.source_label', 'Source') }}
               </origam-btn>
             </nav>
+
+            <catalog-import-button
+              v-if="displayDoc?.importStatement"
+              :statement="displayDoc.importStatement"
+              :data-cy="`enum-import-btn-${slug}`"
+            />
           </div>
         </template>
       </enso-page-header>

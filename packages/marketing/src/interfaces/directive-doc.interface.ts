@@ -11,6 +11,7 @@
 
 import type { IComponentRelated } from '~/interfaces/components-catalog.interface'
 import type { IReferenceRow } from '~/interfaces/reference-row.interface'
+import type { ICatalogImportable } from './catalog-import.interface'
 
 /** A runnable code snippet shown in the Examples section */
 export interface IDirectiveExample {
@@ -26,7 +27,7 @@ export interface IDirectiveExample {
  * Full documentation object for one directive.
  * Consumed by /directives/[slug].vue.
  */
-export interface IDirectiveDoc {
+export interface IDirectiveDoc extends ICatalogImportable {
     /** kebab-case slug — matches the URL segment and the filename */
     slug: string
     /** Display name including the v- prefix, e.g. "v-click-outside" */

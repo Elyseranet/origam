@@ -112,6 +112,12 @@ test.describe('Types — detail /types/color', () => {
         await expect(page.locator('[data-cy="breadcrumb-category-type"]')).toHaveAttribute('href', '/types')
     })
 
+    test('§5.1 — bouton import : `import type` sur le sous-chemin origam/types', async ({ page }) => {
+        const importBtn = page.locator('[data-cy="type-import-btn-color"]')
+        await expect(importBtn).toBeVisible()
+        await expect(importBtn).toContainText("import type { TColor } from 'origam/types'")
+    })
+
     test('kind chip shows "type"', async ({ page }) => {
         const kindChip = page.locator('.type-hero__kind-chip')
         await expect(kindChip).toBeVisible()

@@ -1,4 +1,5 @@
 import type { IReferenceRow } from '~/interfaces/reference-row.interface'
+import type { ICatalogImportable } from './catalog-import.interface'
 
 /**
  * Catalog entry — one row in the flat component list displayed on /components.
@@ -75,7 +76,7 @@ export interface IComponentRelated {
  * Per-component documentation data — drives the /components/[slug].vue template.
  * One file per component under src/consts/components/{slug}.const.ts.
  */
-export interface IComponentDoc {
+export interface IComponentDoc extends ICatalogImportable {
     /** Must match the catalog entry slug exactly */
     slug: string
     /** Display name (PascalCase) */

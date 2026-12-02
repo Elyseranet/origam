@@ -1324,7 +1324,9 @@
     "catalog_fiche": {
         "toc_heading": "Sur cette page",
         "ecosystem_eyebrow": "Écosystème",
-        "ecosystem_title": "Le même sujet dans les autres catégories"
+        "ecosystem_title": "Le même sujet dans les autres catégories",
+        "import_label": "Copier la ligne d’import",
+        "import_copied": "Copié"
     },
     "reference": {
         "row_list": {

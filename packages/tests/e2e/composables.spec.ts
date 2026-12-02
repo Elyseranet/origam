@@ -112,6 +112,8 @@ test.describe('Composable detail — /composables/use-color', () => {
         const importBtn = page.locator(`[data-cy="composable-import-btn-${FIRST_SLUG}"]`)
         await expect(importBtn).toBeVisible()
         await expect(importBtn).toHaveAttribute('aria-label')
+        // §5.1 — la racine `origam` n'exporte aucun composable : sous-chemin canonique.
+        await expect(importBtn).toContainText("from 'origam/composables'")
     })
 
     test('table of contents is rendered', async ({ page }) => {

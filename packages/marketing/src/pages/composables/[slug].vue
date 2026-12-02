@@ -112,21 +112,11 @@
               </origam-btn>
             </nav>
 
-            <origam-btn
-              class="composable-hero__import"
-              variant="text"
-              size="small"
-              :aria-label="`${importStatement} — ${t('composables.detail.hero.import_label', 'Copy import statement')}`"
+            <catalog-import-button
+              v-if="displayDoc?.importStatement"
+              :statement="displayDoc.importStatement"
               :data-cy="`composable-import-btn-${slug}`"
-              @click="copyImport"
-            >
-              <span class="composable-hero__import-text">{{ importStatement }}</span>
-              <origam-icon
-                :icon="importCopied ? 'mdi-check' : 'mdi-content-copy'"
-                size="14"
-                aria-hidden="true"
-              />
-            </origam-btn>
+            />
           </div>
         </template>
       </enso-page-header>
@@ -399,7 +389,6 @@
   import { computed, reactive } from 'vue'
   import { useRoute } from 'vue-router'
   import { useT } from '~/composables/useT'
-  import { useCopy } from '~/composables/useCopy'
   import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
   import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
   import { githubSourceUrl } from '~/utils/github-source.util'
@@ -407,7 +396,6 @@
 
   const { t } = useT()
   const route = useRoute()
-  const { copy: copyText, copied: importCopied } = useCopy()
 
   const slug = computed(() => route.params.slug as string)
 
@@ -433,9 +421,7 @@
   const sourceUrl = computed(() => githubSourceUrl(`packages/ds/src/composables/${composableDomain.value}/${sourceFileName.value}.composable.ts`))
   const composableDescFb = computed(() => displayDoc.value?.descriptionFallback ?? catalogEntry.value?.descriptionFallback ?? '')
 
-  const importStatement = computed(() => `import { ${ composableName.value } } from 'origam'`)
 
-  const copyImport = () => copyText(importStatement.value)
 
   /* ── ToC ──────────────────────────────────────────────────────────── */
   const tocSections = computed(() => {
@@ -543,24 +529,7 @@
       gap: var(--origam-space---2, 0.5rem);
       flex-wrap: wrap;
     }
-
-    &__import {
-      font-family: var(--origam-font__family---mono, monospace);
-      font-size: var(--origam-font__size---sm, 0.75rem);
-      border: 1px solid var(--origam-color__border---default);
-      background: var(--origam-color__surface---sunken);
-      border-radius: var(--origam-radius---btn, 4px);
-      white-space: nowrap;
-      --origam-btn---font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__import-text {
-      font-family: var(--origam-font__family---mono, monospace);
-      font-size: var(--origam-font__size---sm, 0.75rem);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-inline-size: 40ch;
-    }  }
+  }
 
   .composable-signature {
     &__code {
