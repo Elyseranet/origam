@@ -35,11 +35,12 @@
               {{ group.label }}
             </template>
           </origam-title>
-          <origam-chip
-            size="x-small"
-            :text="countLabel(group)"
+          <p
+            class="catalog-related__count"
             :data-cy="`catalog-related-count-${group.kind}`"
-          />
+          >
+            {{ countLabel(group) }}
+          </p>
         </origam-col>
 
         <origam-col
@@ -70,24 +71,29 @@
                 :data-cy="`catalog-related-link-${group.kind}-${entry.slug}`"
               />
             </origam-grid-item>
+            <origam-grid-item
+              v-if="group.isCollapsible"
+              tag="li"
+              class="catalog-related__more"
+            >
+              <origam-btn
+                v-if="group.isCollapsible"
+                variant="text"
+                size="small"
+                :border="false"
+                :elevation="0"
+                :append-icon="group.toggleIcon"
+                :aria-expanded="group.isOpen"
+                :aria-controls="group.listId"
+                :data-cy="`catalog-related-toggle-${group.kind}`"
+                @click="handleToggle(group.kind)"
+              >
+                <template #default>
+                  {{ group.toggleLabel }}
+                </template>
+              </origam-btn>
+            </origam-grid-item>
           </origam-grid>
-
-          <origam-btn
-            v-if="group.isCollapsible"
-            variant="text"
-            size="small"
-            :border="false"
-            :elevation="0"
-            :append-icon="group.toggleIcon"
-            :aria-expanded="group.isOpen"
-            :aria-controls="group.listId"
-            :data-cy="`catalog-related-toggle-${group.kind}`"
-            @click="handleToggle(group.kind)"
-          >
-            <template #default>
-              {{ group.toggleLabel }}
-            </template>
-          </origam-btn>
         </origam-col>
       </origam-row>
     </origam-grid>
@@ -144,3 +150,24 @@ const handleToggle = (kind: TReferenceKind) => {
  ********************************************************/
 defineExpose({})
 </script>
+
+<style lang="scss" scoped>
+    .catalog-related {
+        &__count {
+            margin: var(--catalog-related__count---margin, 2px 0 0);
+            font-size: var(--catalog-related__count---font-size, 0.8125rem);
+            color: var(--origam-color__text---secondary);
+        }
+
+        &__more {
+            align-self: center;
+        }
+    }
+</style>
+
+<style>
+    :root {
+        --catalog-related__count---margin: 2px 0 0;
+        --catalog-related__count---font-size: 0.8125rem;
+    }
+</style>

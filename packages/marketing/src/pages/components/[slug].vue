@@ -296,6 +296,27 @@
               class="component-slots__layout"
               :class="{ 'component-slots__layout--with-schema': hasSlotZones }"
             >
+              <figure
+                v-if="hasSlotZones"
+                ref="slotSchemaRef"
+                class="component-slots__schema"
+                :class="{ 'component-slots__schema--active': activeZoneNums.length > 0 }"
+                aria-hidden="true"
+                data-cy="component-slots-schema"
+                @click="handleSchemaClick"
+              >
+                <svg
+                  :viewBox="displayDoc?.anatomy?.svgViewBox ?? '0 0 700 260'"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="component-slots__svg"
+                >
+                  <g v-html="displayDoc?.anatomy?.svg" />
+                </svg>
+                <figcaption class="component-slots__schema-caption">
+                  {{ t('components.detail.slots.schema_hint', 'Hover or focus a slot to see where its content goes.') }}
+                </figcaption>
+              </figure>
+
               <row-list
                 :items="displayDoc?.slots ?? []"
                 row-prefix="slot-row"
@@ -306,6 +327,7 @@
                 <template #item="{ item }">
                   <dt
                     class="prop-list__dt"
+                    :class="{ 'component-slots__name--active': activeSlot === item.label }"
                     :data-slot="item.label"
                   >
                     <span class="prop-list__name-mono">#{{ item.label }}</span>
@@ -318,12 +340,6 @@
                       copyable
                       class="prop-list__slot-props-code"
                     />
-                    <span
-                      v-else
-                      class="prop-list__default"
-                      aria-hidden="true"
-                    >—</span>
-
                     <origam-btn
                       v-if="slotZones[item.label]"
                       size="x-small"
@@ -338,6 +354,11 @@
                     >
                       {{ slotZoneLabel(item.label) }}
                     </origam-btn>
+                    <span
+                      v-else-if="hasSlotZones"
+                      class="component-slots__no-zone"
+                      :data-cy="`slot-no-zone-${item.label}`"
+                    >{{ t('components.detail.slots.no_zone', 'No zone on the diagram') }}</span>
                   </dt>
                   <dd class="prop-list__dd">
                     <template v-if="rowDescription(item)">{{ rowDescription(item) }}</template>
@@ -348,26 +369,6 @@
                   </dd>
                 </template>
               </row-list>
-
-              <figure
-                v-if="hasSlotZones"
-                ref="slotSchemaRef"
-                class="component-slots__schema"
-                :class="{ 'component-slots__schema--active': activeZoneNums.length > 0 }"
-                aria-hidden="true"
-                data-cy="component-slots-schema"
-              >
-                <svg
-                  :viewBox="displayDoc?.anatomy?.svgViewBox ?? '0 0 700 260'"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="component-slots__svg"
-                >
-                  <g v-html="displayDoc?.anatomy?.svg" />
-                </svg>
-                <figcaption class="component-slots__schema-caption">
-                  {{ t('components.detail.slots.schema_hint', 'Hover or focus a slot to see where its content goes.') }}
-                </figcaption>
-              </figure>
             </div>
           </section>
 
@@ -823,6 +824,12 @@
             data-cy="component-family"
           >
             <header class="component-subsection__header">
+              <origam-icon
+                icon="mdi-view-grid-outline"
+                size="16"
+                class="component-ecosystem__icon"
+                aria-hidden="true"
+              />
               <origam-title
                 id="component-family-title"
                 tag="h3"
@@ -830,8 +837,11 @@
               >
                 {{ t('components.detail.family.title', 'Family') }}
               </origam-title>
-              <p class="component-subsection__desc">
-                {{ t('components.detail.family.desc', 'These components belong to the same folder and work together.') }}
+              <p
+                class="component-ecosystem__count"
+                data-cy="component-family-count"
+              >
+                {{ familyCountLabel }}
               </p>
             </header>
 
@@ -893,6 +903,12 @@
             data-cy="component-related"
           >
             <header class="component-subsection__header">
+              <origam-icon
+                icon="mdi-link-variant"
+                size="16"
+                class="component-ecosystem__icon"
+                aria-hidden="true"
+              />
               <origam-title
                 id="component-related-title"
                 tag="h3"
@@ -900,8 +916,11 @@
               >
                 {{ t('components.detail.related.title', 'Related elements') }}
               </origam-title>
-              <p class="component-subsection__desc">
-                {{ t('components.detail.related.desc', 'Components and directives from different folders that collaborate with this one.') }}
+              <p
+                class="component-ecosystem__count"
+                data-cy="component-related-count"
+              >
+                {{ relatedCountLabel }}
               </p>
             </header>
 
@@ -968,6 +987,12 @@
             data-cy="component-cross-categories"
           >
             <header class="component-subsection__header">
+              <origam-icon
+                icon="mdi-layers-outline"
+                size="16"
+                class="component-ecosystem__icon"
+                aria-hidden="true"
+              />
               <origam-title
                 id="component-cross-categories-title"
                 tag="h3"
@@ -975,8 +1000,11 @@
               >
                 {{ t('components.detail.cross_categories.title', 'In the other categories') }}
               </origam-title>
-              <p class="component-subsection__desc">
-                {{ t('components.detail.cross_categories.desc', 'Composables, types, interfaces and more that share this component\'s subject, grouped by category.') }}
+              <p
+                class="component-ecosystem__count"
+                data-cy="component-cross-categories-count"
+              >
+                {{ crossCountLabel }}
               </p>
             </header>
 
@@ -1068,7 +1096,7 @@
   import type { IComponentDoc } from '~/interfaces/components-catalog.interface'
   import type { IReferenceRow } from '~/interfaces/reference-row.interface'
 
-  const { t } = useT()
+  const { t, tn } = useT()
   const { localeHref } = useLocaleHref()
 
   const rowDescription = (item: IReferenceRow): string => (
@@ -1086,7 +1114,7 @@
 
   const { data: displayDoc } = await useReferenceDoc<IComponentDoc>('component', slug)
   const relatedProps = reactive({ kind: 'component' as const, slug })
-  const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
+  const { hasRelated: hasRelatedCategories, groups: relatedCategoryGroups } = useCatalogRelatedCategories(relatedProps)
 
   const catalogEntry = computed(() => displayDoc.value)
 
@@ -1130,6 +1158,16 @@
     activeSlot.value = slot && slotZones.value[slot] ? slot : null
   }
 
+  /* Sens inverse : toucher une pastille du schéma sélectionne la première ligne de slot qui la porte. */
+  const handleSchemaClick = (event: MouseEvent) => {
+    const label = (event.target as Element | null)?.closest('circle, text')
+    const marker = label?.tagName.toLowerCase() === 'circle' ? label.nextElementSibling : label
+    const num = Number(marker?.textContent?.trim())
+    const slot = Object.keys(slotZones.value).find(name => slotZones.value[name].includes(num))
+
+    if (slot) activeSlot.value = slot
+  }
+
   // Le SVG arrive en v-html : ses pastilles (cercle + numéro) sont allumées à la main.
   watch([activeZoneNums, slotSchemaRef], ([nums, root]) => {
     if (!root) return
@@ -1168,6 +1206,31 @@
     displayDoc.value?.family ?? catalogEntry.value?.family ?? []
   )
   const relatedItems = computed(() => displayDoc.value?.related ?? [])
+
+  /*********************************************************
+   * Écosystème — compteurs en toutes lettres (§4.8)
+   *
+   * @description
+   * Chaque bloc dit combien il porte, dans une phrase et non dans une puce :
+   * « 2 composants livrés avec Card », « 24 références sur 4 catégories ».
+   ********************************************************/
+  const familyCountLabel = computed(() => tn('components.detail.family.count', familyMembers.value.length, {
+    one: '{count} component shipped with this one',
+    other: '{count} components shipped with this one'
+  }))
+  const relatedCountLabel = computed(() => tn('components.detail.related.count', relatedItems.value.length, {
+    one: '{count} element from another family that works alongside it',
+    other: '{count} elements from other families that work alongside it'
+  }))
+  const crossCountLabel = computed(() => {
+    const groups = relatedCategoryGroups.value
+    const references = groups.reduce((sum, group) => sum + Number(group.count), 0)
+    const refs = tn('components.detail.cross_categories.references', references, { one: '{count} reference', other: '{count} references' })
+    const categories = tn('components.detail.cross_categories.categories', groups.length, { one: '{count} category', other: '{count} categories' })
+
+    return t('components.detail.cross_categories.summary', '{refs} across {categories}', { refs, categories })
+      .replace('{refs}', refs).replace('{categories}', categories)
+  })
 
   const componentName = computed(() => displayDoc.value?.name ?? catalogEntry.value?.name ?? slug.value)
   const componentTag = computed(() => displayDoc.value?.tag ?? `origam-${ slug.value }`)
@@ -1493,6 +1556,32 @@
     }
   }
 
+  /* ── ÉCOSYSTÈME : titre + compteur en toutes lettres (§4.8) ── */
+  .component-subsection__header:has(.component-ecosystem__icon) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--origam-space---1, 0.25rem) var(--origam-space---2, 0.625rem);
+  }
+
+  .component-ecosystem {
+    &__icon {
+      inline-size: 22px;
+      block-size: 22px;
+      padding: 3px;
+      border-radius: var(--origam-radius---md, 7px);
+      background: var(--origam-color__action--primary---bgSubtle);
+      color: var(--origam-color__action--primary---fgSubtle);
+      flex: none;
+    }
+
+    &__count {
+      margin: 0;
+      font-size: var(--origam-font__size---sm, 0.8125rem);
+      color: var(--origam-color__text---secondary);
+    }
+  }
+
   /* ── TABLES (anatomy + a11y keyboard + tokens — conservés) ── */
   .component-tokens__table,
   .component-a11y__keyboard-table {
@@ -1795,7 +1884,7 @@
 
       &--with-schema {
         @media (min-width: 64rem) {
-          grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
           align-items: start;
         }
       }
@@ -1803,6 +1892,20 @@
 
     &__zone {
       margin-inline-start: auto;
+    }
+
+    &__no-zone {
+      margin-inline-start: auto;
+      font-size: var(--origam-font__size---sm, 0.75rem);
+      color: var(--origam-color__text---tertiary);
+    }
+
+    &__name--active {
+      box-shadow: inset 3px 0 0 var(--origam-color__action--primary---bg);
+    }
+
+    &__layout :deep(.prop-list__item:has(.component-slots__name--active)) {
+      background: var(--origam-color__action--primary---bgSubtle);
     }
 
     &__schema {
@@ -1816,10 +1919,9 @@
       border-radius: var(--origam-radius---lg, 8px);
       background: var(--origam-color__surface---raised);
 
-      // Sous 64rem le schéma passe au-dessus de la liste et reste collé sous la barre : un tap plus bas
-      // dans la liste doit allumer une zone que l'on voit.
+      // Sous 64rem le schéma passe au-dessus de la liste (il la précède dans le DOM) et reste collé sous la
+      // barre : un tap plus bas dans la liste doit allumer une zone que l'on voit.
       @media (max-width: 63.99rem) {
-        order: -1;
         z-index: 1;
         inset-block-start: calc(var(--origam-space---20, 5rem) + var(--origam-space---10, 2.5rem));
       }
@@ -1830,6 +1932,10 @@
 
       &--active :deep(:is(circle, text):not(.is-zone-active)) {
         opacity: 0.25;
+      }
+
+      :deep(:is(circle, text)) {
+        cursor: pointer;
       }
 
       :deep(circle.is-zone-active) {
@@ -1938,7 +2044,8 @@
       --pg---height: var(--component-playground__engine---height, 44rem);
 
       border: 1px solid var(--origam-color__border---default);
-      border-radius: var(--origam-radius---card, 4px);
+      border-radius: var(--origam-radius---lg, 12px);
+      overflow: hidden;
 
       /*
        * `contain: layout` makes the preview stage the CONTAINING BLOCK for any

@@ -73,6 +73,36 @@ for (const mode of ['light', 'dark'] as const) {
             })
         }
 
+        test('card : le schéma est à gauche de la liste et reste collé en défilant (direction A)', async ({ page }) => {
+            await page.setViewportSize({ width: 1280, height: 800 })
+            await open(page, 'card', mode)
+            const schema = page.locator('[data-cy="component-slots-schema"]')
+            const list = page.locator('[data-cy="component-slots-table"]')
+            await schema.scrollIntoViewIfNeeded()
+            const [s, l] = await Promise.all([schema.boundingBox(), list.boundingBox()])
+            expect(s!.x + s!.width).toBeLessThanOrEqual(l!.x + 1)
+            expect(await schema.evaluate(el => getComputedStyle(el).position)).toBe('sticky')
+        })
+
+        test('card : toucher une pastille du schéma sélectionne la ligne du slot (sens inverse)', async ({ page }) => {
+            await open(page, 'card', mode)
+            const marker = page.locator('[data-cy="component-slots-schema"] circle').first()
+            await marker.scrollIntoViewIfNeeded()
+            await marker.dispatchEvent('click')
+            await expect(lit(page).first()).toBeVisible()
+            await expect(page.locator('.component-slots__name--active')).toHaveCount(1)
+            const active = await page.locator('.component-slots__name--active').getAttribute('data-slot')
+            await expect(page.locator(`[data-cy="slot-zone-${ active }"]`)).toHaveAttribute('aria-pressed', 'true')
+        })
+
+        test('card : un slot sans zone le dit dans sa ligne', async ({ page }) => {
+            await open(page, 'card', mode)
+            const note = page.locator('[data-cy^="slot-no-zone-"]').first()
+            await expect(note).toBeVisible()
+            const slot = (await note.getAttribute('data-cy'))!.replace('slot-no-zone-', '')
+            await expect(page.locator(`[data-cy="slot-zone-${ slot }"]`)).toHaveCount(0)
+        })
+
         test('alert : un slot sans zone garde sa ligne, sans bouton', async ({ page }) => {
             await open(page, 'alert', mode)
             const rows = page.locator('[data-cy="component-slots-table"] [data-slot]')

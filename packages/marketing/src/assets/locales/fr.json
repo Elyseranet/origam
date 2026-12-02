@@ -405,13 +405,19 @@
             },
             "family": {
                 "title": "Famille",
-                "desc": "Composants du même dossier qui partagent les conventions et se composent souvent ensemble."
+                "count": {
+                    "one": "{count} composant livré avec celui-ci",
+                    "other": "{count} composants livrés avec celui-ci"
+                }
             },
             "related": {
                 "title": "Éléments liés",
-                "desc": "Composants et directives d'autres dossiers qui collaborent avec celui-ci.",
                 "kind_component": "composant",
-                "kind_directive": "directive"
+                "kind_directive": "directive",
+                "count": {
+                    "one": "{count} élément d’une autre famille qui travaille avec lui",
+                    "other": "{count} éléments d’autres familles qui travaillent avec lui"
+                }
             },
             "props": {
                 "title": "Props",
@@ -440,7 +446,8 @@
                 "zone_label": "Zone {nums}",
                 "zones_label": "Zones {nums}",
                 "zone_aria": "{zones} : où #{slot} s’affiche dans le schéma d’anatomie",
-                "schema_hint": "Survolez ou sélectionnez un slot pour voir où va son contenu."
+                "schema_hint": "Survolez, sélectionnez ou touchez un slot, ou choisissez une zone du schéma, pour relier les deux.",
+                "no_zone": "Pas de zone sur le schéma"
             },
             "hero": {
                 "props_count": "{count} props",
@@ -476,7 +483,15 @@
             },
             "cross_categories": {
                 "title": "Dans les autres catégories",
-                "desc": "Composables, types, interfaces… qui partagent le sujet de ce composant, rangés par catégorie."
+                "references": {
+                    "one": "{count} référence",
+                    "other": "{count} références"
+                },
+                "categories": {
+                    "one": "{count} catégorie",
+                    "other": "{count} catégories"
+                },
+                "summary": "{refs} sur {categories}"
             }
         },
         "playground": {

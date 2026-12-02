@@ -58,7 +58,6 @@
     "playground.host.scene_error_render_timeout": "Nothing rendered in time.",
     "playground.prop_control.state_set": "set",
     "playground.prop_control.state_default": "default: {value}",
-    "playground.prop_control.reset": "Reset",
     "playground.prop_control.reset_aria": "Reset {name} to its default",
     "playground.prop_control.coercion_label": "Write as",
     "playground.prop_control.not_editable": "Not editable here — this prop takes a function.",

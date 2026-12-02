@@ -405,13 +405,19 @@
             },
             "family": {
                 "title": "Family",
-                "desc": "Components from the same folder that share conventions and often compose together."
+                "count": {
+                    "one": "{count} component shipped with this one",
+                    "other": "{count} components shipped with this one"
+                }
             },
             "related": {
                 "title": "Related elements",
-                "desc": "Components and directives from different folders that collaborate with this one.",
                 "kind_component": "component",
-                "kind_directive": "directive"
+                "kind_directive": "directive",
+                "count": {
+                    "one": "{count} element from another family that works alongside it",
+                    "other": "{count} elements from other families that work alongside it"
+                }
             },
             "props": {
                 "title": "Props",
@@ -440,7 +446,8 @@
                 "zone_label": "Zone {nums}",
                 "zones_label": "Zones {nums}",
                 "zone_aria": "{zones}: where #{slot} renders in the anatomy diagram",
-                "schema_hint": "Hover or focus a slot to see where its content goes."
+                "schema_hint": "Hover, focus or tap a slot, or pick a zone on the diagram, to link the two.",
+                "no_zone": "No zone on the diagram"
             },
             "hero": {
                 "props_count": "{count} props",
@@ -476,7 +483,15 @@
             },
             "cross_categories": {
                 "title": "In the other categories",
-                "desc": "Composables, types, interfaces and more that share this component's subject, grouped by category."
+                "references": {
+                    "one": "{count} reference",
+                    "other": "{count} references"
+                },
+                "categories": {
+                    "one": "{count} category",
+                    "other": "{count} categories"
+                },
+                "summary": "{refs} across {categories}"
             }
         },
         "playground": {
