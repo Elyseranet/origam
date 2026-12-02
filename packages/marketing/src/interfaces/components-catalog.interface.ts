@@ -241,6 +241,12 @@ export interface IComponentAnatomyLegendItem {
     /** Description with optional inline code snippets */
     descriptionKey: string
     descriptionFallback: string
+    /**
+     * Slots whose content lands in this zone (§4.3). Written when the annotated
+     * snippet cannot say so (no `anatomy.code`, or a composite whose template has
+     * no BEM class) ; otherwise the zone is deduced from the snippet.
+     */
+    slots?: string[]
 }
 
 /**
