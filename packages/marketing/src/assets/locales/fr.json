@@ -1377,7 +1377,8 @@
         "row_list": {
             "required": "requis",
             "copy_label": "Copier",
-            "default_label": "Défaut"
+            "default_label": "Défaut",
+            "undocumented": "Pas encore documenté"
         }
     },
     "roadmap": {

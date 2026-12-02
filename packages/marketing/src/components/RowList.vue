@@ -106,7 +106,11 @@
               name="description"
               v-bind="{ descriptionKey: view.item.descriptionKey, descriptionFallback: view.item.descriptionFallback }"
             >
-              {{ view.item.descriptionKey ? t(view.item.descriptionKey, view.item.descriptionFallback) : view.item.descriptionFallback }}
+              <template v-if="view.description">{{ view.description }}</template>
+              <span
+                v-else
+                class="prop-list__undocumented"
+              >{{ t('reference.row_list.undocumented', 'Not documented yet') }}</span>
             </slot>
           </dd>
         </slot>
@@ -149,6 +153,8 @@
       typeKind,
       typeHref: referenceTypePath(typeKind, typeSlug) ? localeHref(referenceTypePath(typeKind, typeSlug)) : '',
       dataCy: `${props.rowPrefix}-${suffix}`,
+      // Sans texte, la ligne le dit (§5.4) plutôt que de laisser une description vide.
+      description: ((item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback) ?? '').trim(),
       copyValue: props.copyValue ? props.copyValue(item) : item.label,
     }
   }))
@@ -273,6 +279,11 @@
       line-height: 1.6;
       color: var(--origam-color__text---secondary);
       padding-inline-start: 0;
+    }
+
+    &__undocumented {
+      font-style: italic;
+      color: var(--origam-color__text---secondary);
     }
 
     &__slot-props-code,
