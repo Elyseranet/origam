@@ -493,13 +493,14 @@
     .pg__layout--narrow {
         --pg-inspector---width: 100%;
 
-        grid-template-areas: 'topbar' 'preview' 'sheetbar' 'dock';
+        grid-template-areas: 'topbar' 'drawer' 'preview' 'sheetbar' 'dock';
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto minmax(var(--pg-preview---stacked-min-height, 240px), 1fr) auto auto;
+        grid-template-rows: auto minmax(min-content, auto) minmax(var(--pg-preview---stacked-min-height, 240px), 1fr) auto auto;
         overflow-y: auto;
 
         :deep(.pg-drawer) {
-            display: none;
+            width: 100%;
+            max-height: var(--pg-drawer---stacked-max-height, 20rem);
         }
     }
 

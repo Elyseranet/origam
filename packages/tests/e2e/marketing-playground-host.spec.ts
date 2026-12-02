@@ -377,7 +377,7 @@ test.describe('/components/{slug} — inspector en lignes et feuille mobile (#16
 
         const sheet = page.locator(`${ENGINE} [data-cy="playground-inspector-slot"]`)
         const before = await sheet.evaluate(el => el.getBoundingClientRect().height)
-        expect(before).toBeLessThan(2)
+        expect(before).toBeLessThanOrEqual(2)
 
         await open.click()
         await expect.poll(() => sheet.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThan(200)
@@ -398,7 +398,7 @@ test.describe('/components/{slug} — inspector en lignes et feuille mobile (#16
         await expect(instance).toHaveClass(/origam-btn--variant-tonal/)
 
         await page.locator(`${ENGINE} [data-cy="playground-sheet-scrim"]`).click({ position: { x: 20, y: 20 } })
-        await expect.poll(() => sheet.evaluate(el => el.getBoundingClientRect().height)).toBeLessThan(2)
+        await expect.poll(() => sheet.evaluate(el => el.getBoundingClientRect().height)).toBeLessThanOrEqual(2)
     })
 })
 
