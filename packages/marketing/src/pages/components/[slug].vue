@@ -340,7 +340,11 @@
                     </origam-btn>
                   </dt>
                   <dd class="prop-list__dd">
-                    {{ item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback }}
+                    <template v-if="rowDescription(item)">{{ rowDescription(item) }}</template>
+                    <span
+                      v-else
+                      class="prop-list__undocumented"
+                    >{{ t('reference.row_list.undocumented', 'Not documented yet') }}</span>
                   </dd>
                 </template>
               </row-list>
@@ -418,7 +422,11 @@
                   </origam-chip>
                 </dt>
                 <dd class="prop-list__dd">
-                  {{ item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback }}
+                  <template v-if="rowDescription(item)">{{ rowDescription(item) }}</template>
+                    <span
+                      v-else
+                      class="prop-list__undocumented"
+                    >{{ t('reference.row_list.undocumented', 'Not documented yet') }}</span>
                 </dd>
               </template>
             </row-list>
@@ -713,7 +721,7 @@
               v-model:scene="playgroundScene"
               :registry="hostEntry.registry"
               :theme="playgroundTheme"
-              :mode="playgroundMode"
+              :mode="playgroundResolvedMode"
               embedded
               class="component-playground__engine"
               data-cy="component-playground-engine"
@@ -1062,6 +1070,10 @@
 
   const { t } = useT()
   const { localeHref } = useLocaleHref()
+
+  const rowDescription = (item: IReferenceRow): string => (
+    (item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback) ?? ''
+  ).trim()
   const route = useRoute()
   const { copy: copyText, copied: importCopied } = useCopy()
 
@@ -1270,9 +1282,12 @@
    * (follow the site) until the Light / Dark / Auto group says otherwise
    * (#1173). Neither ever changes the site itself.
    */
-  const { theme: siteTheme } = useTheme()
+  const { theme: siteTheme, resolvedMode: siteMode } = useTheme()
   const playgroundTheme = ref<string>(siteTheme.value)
   const playgroundMode = ref<TMode>(COLOR_MODE.AUTO)
+  const playgroundResolvedMode = computed<TMode>(() =>
+    playgroundMode.value === COLOR_MODE.AUTO ? siteMode.value : playgroundMode.value
+  )
 
   const playgroundThemeItems = computed(() =>
     PLAYGROUND_HOST_THEMES.map(theme => ({ title: t(theme.labelKey, theme.labelFallback), value: theme.key }))
@@ -1570,6 +1585,11 @@
           opacity: 1;
         }
       }
+    }
+
+    &__undocumented {
+      font-style: italic;
+      color: var(--origam-color__text---secondary);
     }
 
     &__dt {

@@ -74,11 +74,12 @@ test.describe('/components/btn — props table (#1169)', () => {
         await expect(link.locator('.prop-list__type-chip')).toHaveText('boolean | TIcon')
     })
 
-    test('`block` shows its type `boolean` and its default `false`', async ({ page }) => {
+    test('`block` shows its type `boolean` and its default `false` (preceded by the visible « Default » label)', async ({ page }) => {
         const row = page.locator('[data-cy="prop-row-block"]')
 
         await expect(row.locator('dt .prop-list__type-chip')).toHaveText('boolean')
-        await expect(row.locator('dt .prop-list__default')).toHaveText('false')
+        await expect(row.locator('dt .prop-list__default')).toHaveText(/^default\s+false$/i)
+        await expect(row.locator('dt .prop-list__default-label')).toHaveText(/^default$/i)
     })
 
     test('the copy button still copies the paste-ready attribute', async ({ page }) => {
