@@ -101,6 +101,7 @@ describe('Playground — embedded chrome (#1173)', { timeout: MOUNT_TEST_TIMEOUT
         several.unmount()
     })
 
+    // Décision propriétaire (#1683, commentaire du 2026-12-02) : la maquette §4.7 A lève #1173 pour le compteur de groupe.
     it('the inspector has no tally or chip counter; a group counts its props in words (#1683)', () => {
         const wrapper = mountPlayground(sceneOf([btn('a')]))
 

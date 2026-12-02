@@ -99,6 +99,7 @@ test.describe('playground — layout (#1173)', () => {
 })
 
 test.describe('playground — inspector and toggle (#1173)', () => {
+    // Décision propriétaire (#1683, commentaire du 2026-12-02) : la maquette §4.7 A lève #1173 pour le compteur de groupe.
     test('the inspector has no tally or chip, groups count their props in words, search stays', async ({ page }) => {
         await openComponent(page, 'OrigamBtn')
 
