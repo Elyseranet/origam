@@ -14,6 +14,8 @@ const REPO_ROOT = resolve(__dirname, '..', '..')
  * goes green. A local run with no env var still executes the whole suite.
  */
 const GREEN_SPECS = [
+    // #1674 — verte 20/20 (--repeat-each=5, E2E_STATIC=1, chromium, port isole) ; A/B : 3 cas rouges sans le correctif.
+    'color-injection.spec.ts',
     // #1131 — verte 4/4 (E2E_STATIC=1, chromium, port isole) ; temoin de non-regression : l'oklab() transitoire n'est PAS reproduit en navigateur, la spec ne l'a jamais vue rouge.
     'contrast-oklab-alert.spec.ts',
     'btn.spec.ts',
