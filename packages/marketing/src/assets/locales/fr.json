@@ -291,7 +291,7 @@
             },
             "no_doc": {
                 "title": "Documentation à venir",
-                "desc": "La référence API détaillée de ce composant est en cours de rédaction. Consultez les stories Histoire ou la doc VitePress en attendant."
+                "desc": "La référence API détaillée de ce composant est en cours de rédaction. En attendant, le code source sur GitHub fait foi."
             },
             "anatomy": {
                 "title": "Anatomie",

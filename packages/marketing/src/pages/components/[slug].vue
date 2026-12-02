@@ -99,31 +99,6 @@
               class="component-hero__actions"
               :aria-label="t('components.detail.external_links_label', 'External resources')"
             >
-              <origam-btn
-                v-if="displayDoc?.docUrl"
-                :href="displayDoc.docUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="outlined"
-                size="small"
-                prepend-icon="mdi-file-document-outline"
-                data-cy="component-doc-link"
-              >
-                {{ t('components.detail.hero.docs_label', 'Docs') }}
-              </origam-btn>
-
-              <origam-btn
-                v-if="displayDoc?.storyUrl"
-                :href="displayDoc.storyUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="outlined"
-                size="small"
-                prepend-icon="mdi-play-circle-outline"
-                data-cy="component-story-link"
-              >
-                {{ t('components.detail.hero.story_label', 'Story') }}
-              </origam-btn>
 
               <origam-btn
                 :href="sourceUrl"
@@ -978,7 +953,7 @@
 
                   <p class="component-no-doc__desc">
                     {{
-                      t('components.detail.no_doc.desc', 'The detailed API reference for this component is being written. Check the Histoire stories or VitePress docs in the meantime.')
+                      t('components.detail.no_doc.desc', 'The detailed API reference for this component is being written. In the meantime, the source on GitHub is the reference.')
                     }}
                   </p>
                 </div>
