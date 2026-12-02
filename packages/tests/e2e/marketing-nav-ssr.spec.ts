@@ -70,10 +70,10 @@ const PAGES_WITH_BASELINE: IPageBaseline[] = [
     { path: '/support', baselineInternalLinks: 2 }
 ]
 
-// All 16 NAV_SECTIONS hrefs, in NAV_SECTIONS order (3 sections: introduction,
-// getting_started, features). Confirmed stable, slash-final included for
-// '/stories/' and '/docs/' — sourced from
-// packages/marketing/src/consts/nav.const.ts.
+// All 14 NAV_SECTIONS hrefs, in NAV_SECTIONS order (3 sections: introduction,
+// getting_started, features) — sourced from
+// packages/marketing/src/consts/nav.const.ts. Stories / Docs were removed
+// with packages/stories and packages/docs.
 const STABLE_SITEMAP_HREFS = [
     '/why-origam',
     '/stability',
@@ -88,9 +88,7 @@ const STABLE_SITEMAP_HREFS = [
     '/enums',
     '/interfaces',
     '/utils',
-    '/consts',
-    '/stories/',
-    '/docs/'
+    '/consts'
 ]
 
 // 3 sections → 3 <h3> + 3 <ul>.
@@ -219,7 +217,7 @@ test.describe('Nav & footer sitemap — presence in the HTML served, no JS', () 
         }
     })
 
-    test('the footer sitemap has exactly 16 links and 3 sections (NAV_SECTIONS size), no JS', async ({ request }) => {
+    test('the footer sitemap has exactly 14 links and 3 sections (NAV_SECTIONS size), no JS', async ({ request }) => {
         const res = await request.get('/')
         const html = await res.text()
 

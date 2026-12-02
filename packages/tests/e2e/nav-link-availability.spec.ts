@@ -46,7 +46,8 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 // rendu — la garder est neutre, mais elle ne prouve rien de plus).
 const DEAD_HREFS = ['/figma-plugin']
 
-const LIVE_LABELS_BY_TEXT = ['Docs', 'Stories']
+// #1679 — Histoire et VitePress ne sont plus liés depuis le site.
+const REMOVED_LABELS_BY_TEXT = ['Docs', 'Stories']
 
 /**
  * Les TROIS activateurs de méga-menu, et eux seuls.
@@ -226,13 +227,14 @@ test.describe('Nav link availability — masquage des liens 404', () => {
         }
     })
 
-    test('"Docs" et "Stories" apparaissent dans les menus, par libellé (href non testé — peut pointer hors origine)', async ({ page }) => {
+    test('"Docs" et "Stories" n\'apparaissent plus dans les menus (#1679)', async ({ page }) => {
         const labels = await collectAllNavLabels(page)
-        for (const label of LIVE_LABELS_BY_TEXT) {
+        expect(labels.length, 'aucun libellé collecté : la mesure ne mesure rien').toBeGreaterThan(0)
+        for (const label of REMOVED_LABELS_BY_TEXT) {
             expect(
-                labels.some(l => l.includes(label)),
-                `Aucun lien de menu/footer n'a le libellé "${label}" — labels trouvés : ${JSON.stringify(labels)}`
-            ).toBe(true)
+                labels.filter(l => l.includes(label)),
+                `Un lien de menu/footer porte encore le libellé "${label}"`
+            ).toEqual([])
         }
     })
 

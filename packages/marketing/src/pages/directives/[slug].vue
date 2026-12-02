@@ -90,18 +90,6 @@
               class="directive-hero__actions"
               :aria-label="t('directives.detail.external_links_label', 'External resources')"
             >
-              <origam-btn
-                v-if="displayDoc?.storyUrl"
-                :href="displayDoc.storyUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="outlined"
-                size="small"
-                prepend-icon="mdi-play-circle-outline"
-                data-cy="directive-story-link"
-              >
-                {{ t('directives.detail.hero.story_label', 'Story') }}
-              </origam-btn>
 
               <origam-btn
                 :href="sourceUrl"

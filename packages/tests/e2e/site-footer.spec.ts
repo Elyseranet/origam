@@ -48,11 +48,12 @@ function contrast (page: Page, fg: string, bg: string): Promise<number> {
 
 test.describe('SiteFooter — deux niveaux', () => {
 
-    test('un seul <footer> : plan du site (16 liens) dans le niveau 2, plus de panorama', async ({ page }) => {
+    test('un seul <footer> : plan du site (14 liens) dans le niveau 2, plus de panorama', async ({ page }) => {
         await openHome(page, 'light')
         await expect(page.locator('footer.site-footer')).toHaveCount(1)
         await expect(page.locator('[data-cy="footer-art"]')).toHaveCount(0)
-        await expect(page.locator('.site-footer__legal [data-cy="footer-sitemap"] a')).toHaveCount(16)
+        await expect(page.locator('.site-footer__legal [data-cy="footer-sitemap"] a')).toHaveCount(14)
+        await expect(page.locator('.site-footer__legal [data-cy="footer-legal"] a')).toHaveCount(4)
     })
 
     test('niveau 1 : le logo mène à l\'accueil, aucune rangée de liens, deux réseaux au moins', async ({ page }) => {
@@ -84,11 +85,12 @@ test.describe('SiteFooter — deux niveaux', () => {
         await expect(page.locator('footer.site-footer')).not.toContainText(/LEGAL_|home\.cta\.|footer\./)
     })
 
-    test('FR : liens localisés, copyright traduit, site de documentation brut', async ({ page }) => {
+    test('FR : liens localisés, copyright traduit, plus de lien Docs', async ({ page }) => {
         await openHome(page, 'light', '/fr')
 
         const hrefs = await page.locator('footer.site-footer a').evaluateAll(els => els.map(el => el.getAttribute('href')))
-        expect(hrefs).toEqual(expect.arrayContaining(['/fr', '/fr/components', '/docs/', '/fr/legal', '/fr/privacy', '/fr/contact', '/fr/support']))
+        expect(hrefs).toEqual(expect.arrayContaining(['/fr', '/fr/components', '/fr/legal', '/fr/privacy', '/fr/contact', '/fr/support']))
+        expect(hrefs.filter(h => h === '/docs/' || h === '/stories/')).toEqual([])
         await expect(page.locator('[data-cy="footer-copyright"]')).toHaveText('© 2026 Elysera · Licence MIT · Fait avec origam')
     })
 
@@ -180,14 +182,52 @@ test.describe('SiteFooter — deux niveaux', () => {
         })
     }
 
-    test('390 px : une colonne centrée, aucun débordement horizontal', async ({ page }) => {
+    test('bureau : quatre colonnes 1 : 1 : 2 : 1, Fonctionnalités en 2 × 4, légal en 4e colonne (F1, #1679)', async ({ page }) => {
+        await openHome(page, 'light')
+        const r = await page.locator('footer.site-footer').evaluate(el => {
+            const cols = [...el.querySelectorAll('.site-footer__sitemap > .site-footer__col'), el.querySelector('.site-footer__col--legal')!]
+                .map(c => c.getBoundingClientRect())
+            const feat = [...el.querySelectorAll('.site-footer__col--wide a')].map(a => Math.round(a.getBoundingClientRect().left))
+            return { widths: cols.map(c => c.width), lefts: cols.map(c => c.left), feat: new Set(feat).size, legalTitle: el.querySelector('.site-footer__col--legal h3')!.textContent, h: el.getBoundingClientRect().height }
+        })
+        expect(r.widths[2]).toBeGreaterThan(r.widths[0] * 1.9)
+        expect(r.widths[1]).toBeCloseTo(r.widths[0], 0)
+        expect(r.widths[3]).toBeCloseTo(r.widths[0], 0)
+        expect([...r.lefts].sort((a, b) => a - b)).toEqual(r.lefts)
+        expect(r.feat).toBe(2)
+        expect(r.legalTitle).toBe('Information')
+        expect(r.h).toBeLessThan(430)
+    })
+
+    test('390 px : deux colonnes, Fonctionnalités en pleine largeur, aucun débordement horizontal', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 900 })
         await openHome(page, 'light')
 
-        const cols = await page.locator('.site-footer__bar').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)
-        expect(cols).toBe(1)
+        const r = await page.locator('footer.site-footer').evaluate(el => ({
+            cols: getComputedStyle(el.querySelector('.site-footer__cols')!).gridTemplateColumns.split(' ').length,
+            featW: el.querySelector('.site-footer__col--wide')!.getBoundingClientRect().width,
+            h: el.getBoundingClientRect().height
+        }))
+        expect(r.cols).toBe(2)
+        expect(r.featW).toBeGreaterThan(330)
+        expect(r.h).toBeLessThan(820)
         const overflow = await page.evaluate(() => (document.scrollingElement as Element).scrollWidth - document.documentElement.clientWidth)
         expect(overflow).toBeLessThanOrEqual(0)
+    })
+
+    test('texte >= 14 px partout, titres h3 plus forts que les liens (#1679)', async ({ page }) => {
+        await openHome(page, 'light')
+        const r = await page.locator('footer').first().evaluate(el => {
+            const size = (e: Element) => parseFloat(getComputedStyle(e).fontSize)
+            const texts = [...el.querySelectorAll('*')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent?.trim()))
+            return {
+                min: Math.min(...texts.map(size)),
+                h3: Math.min(...[...el.querySelectorAll('h3')].map(size)),
+                link: Math.max(...[...el.querySelectorAll('h3 + ul a, h3 ~ ul a')].map(size))
+            }
+        })
+        expect(r.min).toBeGreaterThanOrEqual(14)
+        expect(r.h3).toBeGreaterThan(r.link)
     })
 
     test('HTML serveur : le pied de page est rendu sans JavaScript', async ({ request }) => {

@@ -32,7 +32,7 @@ const MENUS = [
     'nav-section-features'
 ] as const
 
-/** Les deux seules entrées de NAV_SECTIONS qui ne sont pas des routes Nuxt. */
+/** Anciennes entrées non-Nuxt (Histoire / VitePress), retirées : le test vérifie leur absence. */
 const EXTERNAL_ITEMS = ['nav-item-stories', 'nav-item-docs']
 
 interface INavAnchor {
@@ -118,14 +118,13 @@ test.describe('Barre de navigation — localisation des liens (#809)', () => {
         expect(unprefixed.map(l => `${ l.where }=${ l.href }`)).toEqual([])
     })
 
-    test('les deux cibles non-Nuxt restent SANS préfixe de locale', async ({ page }) => {
+    test('plus aucune entrée Stories / Docs (packages supprimés)', async ({ page }) => {
         await gotoHydrated(page, '/fr/roadmap')
 
         const links = await collectHeaderLinks(page)
-        const external = links.filter(l => EXTERNAL_ITEMS.includes(l.where))
 
-        expect(external).toHaveLength(2)
-        expect(external.map(l => l.href).sort()).toEqual(['/docs/', '/stories/'])
+        expect(links.filter(l => EXTERNAL_ITEMS.includes(l.where))).toEqual([])
+        expect(links.filter(l => l.href === '/stories/' || l.href === '/docs/')).toEqual([])
     })
 
     test('suivre un lien FR mène à la page FR — URL, langue et h1', async ({ page }) => {
@@ -194,7 +193,7 @@ test.describe('Barre de navigation — localisation des liens (#809)', () => {
         )
 
         const notLocalised = footer.filter(
-            href => href !== '/fr' && !href.startsWith('/fr/') && !href.startsWith('/fr#') && !['/stories/', '/docs/'].includes(href)
+            href => href !== '/fr' && !href.startsWith('/fr/') && !href.startsWith('/fr#')
         )
 
         expect(notLocalised).toEqual([])
