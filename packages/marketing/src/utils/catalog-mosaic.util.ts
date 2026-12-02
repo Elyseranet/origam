@@ -4,7 +4,12 @@ import type { ICatalogFilters, ICatalogTile } from '~/interfaces/catalog-index.i
 interface ISpan {
     cols: number
     rows: number
+    /** Tuile mise en avant : deux d'entre elles sont espacées d'au moins `HIGHLIGHT_MIN_GAP_ROWS` rangées. */
+    highlight?: boolean
 }
+
+/** Rangées minimum entre deux tuiles mises en avant, pour qu'elles restent des accents et non un motif. */
+export const HIGHLIGHT_MIN_GAP_ROWS = 3
 
 /** Résultat du placement : l'ordre à rendre et le nombre de cases sautées faute de tuile qui y tienne (hors fin de grille). */
 export interface IMosaicLayout<T> {
@@ -19,6 +24,7 @@ export interface IMosaicLayout<T> {
  * tient pas dans la fin d'une rangée laisse donc un trou. On simule ce placement : à chaque case libre, on prend la PREMIÈRE
  * tuile restante qui y tient, ce qui déplace le moins possible l'ordre alphabétique d'entrée. Quand aucune ne tient, la case reste
  * vide, exactement comme le navigateur le ferait.
+ * Une tuile mise en avant n'est prise que si la précédente est à 3 rangées au moins (sauf s'il ne reste qu'elles).
  *
  * @param items tuiles dans leur ordre de lecture souhaité (alphabétique)
  * @param columns colonnes de la grille ; à 1 colonne l'ordre ne bouge pas
@@ -26,7 +32,7 @@ export interface IMosaicLayout<T> {
 export function layoutMosaic<T extends ISpan> (items: readonly T[], columns: number): IMosaicLayout<T> {
     if (columns <= 1) return { ordered: [...items], holes: 0 }
 
-    const remaining = items.map(item => ({ item, cols: Math.min(item.cols, columns), rows: item.rows }))
+    const remaining = items.map(item => ({ item, cols: Math.min(item.cols, columns), rows: item.rows, highlight: item.highlight }))
     const ordered: T[] = []
     const occupied: boolean[][] = []
     const isFree = (row: number, col: number) => !occupied[row]?.[col]
@@ -47,6 +53,7 @@ export function layoutMosaic<T extends ISpan> (items: readonly T[], columns: num
 
     let position = 0
     let holes = 0
+    let lastHighlightRow = -HIGHLIGHT_MIN_GAP_ROWS
 
     while (remaining.length > 0) {
         const row = Math.floor(position / columns)
@@ -57,7 +64,9 @@ export function layoutMosaic<T extends ISpan> (items: readonly T[], columns: num
             continue
         }
 
-        const index = remaining.findIndex(entry => fits(entry, row, col))
+        const spaced = (entry: ISpan) => !entry.highlight || row - lastHighlightRow >= HIGHLIGHT_MIN_GAP_ROWS
+        const onlyHighlights = remaining.every(entry => entry.item.highlight)
+        const index = remaining.findIndex(entry => fits(entry, row, col) && (onlyHighlights || spaced(entry)))
 
         if (index === -1) {
             mark(row, col)
@@ -71,6 +80,8 @@ export function layoutMosaic<T extends ISpan> (items: readonly T[], columns: num
         for (let r = row; r < row + entry!.rows; r++) {
             for (let c = col; c < col + entry!.cols; c++) mark(r, c)
         }
+
+        if (entry!.item.highlight) lastHighlightRow = row
 
         ordered.push(entry!.item)
         position += entry!.cols

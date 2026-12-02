@@ -14,8 +14,9 @@ export const CATALOG_COUNT_FALLBACKS: Readonly<Record<TReferenceKind, IPluralFal
 }
 
 /** Replis des libellés chiffrés d'une tuile (`catalog_index.<clé>.one|other`). */
-export const CATALOG_TILE_FALLBACKS: Readonly<Record<'values' | 'usedBy' | 'family', IPluralFallback>> = {
+export const CATALOG_TILE_FALLBACKS: Readonly<Record<'values' | 'usedBy' | 'family' | 'variants', IPluralFallback>> = {
     values: { one: '{count} documented value', other: '{count} documented values' },
     usedBy: { one: 'used by {count} component', other: 'used by {count} components' },
-    family: { one: '{count} sub-component', other: '{count} sub-components' }
+    family: { one: '{count} sub-component', other: '{count} sub-components' },
+    variants: { one: '{count} variant', other: '{count} variants' }
 }

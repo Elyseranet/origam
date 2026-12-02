@@ -1,7 +1,7 @@
 import type { IComponentPreviewVariant } from '~/interfaces/components-catalog.interface'
 import type { CATALOG_FILTER_FACET } from '~/enums/catalog-mosaic.enum'
 import type { ICatalogEntryExtras } from '~/interfaces/catalog-tile.interface'
-import type { TCatalogTileSpan } from '~/types/catalog-tile.type'
+import type { TCatalogPastel, TCatalogTileSpan } from '~/types/catalog-tile.type'
 import type { TReferenceKind } from '~/types/api-reference.type'
 
 /**
@@ -55,19 +55,29 @@ export interface ICatalogTile {
     to: string
     icon: string
     category: string | null
+    /** Libellé traduit de la catégorie (vide sans catégorie). */
+    categoryLabel: string
+    /** Teinte de la carte mise en avant. */
+    pastel: TCatalogPastel
     /** Texte déjà résolu ; `null` quand l'entrée n'est pas documentée. */
     description: string | null
     cols: TCatalogTileSpan
     rows: TCatalogTileSpan
+    /** Variante de l'horizontale : pastel, branche de cerisier. */
+    highlight: boolean
     tags: ICatalogFilterTag[]
     family: string[]
     usedBy: ICatalogUsedBy[]
     /** Slug de TOUS les composants qui l'emploient (`usedBy` n'en montre que quelques-uns). */
+    /** Aquarelles distinctes des composants qui l'emploient (celles qui existent), pour la planche d'une carte horizontale. */
+    usedByIcons: string[]
     usedBySlugs: string[]
     usedByCount: number
     values: string[]
     valuesCount: number
-    previews: IComponentPreviewVariant[]
+    /** Variantes documentées (total) et leurs premiers noms. */
+    variantsCount: number
+    variants: string[]
     /** Pastille de nature (« enum », « type »…) ; `null` quand la liste n'en distingue pas. */
     nature: string | null
     /** Texte minuscule et sans accent sur lequel la recherche porte. */
@@ -173,11 +183,6 @@ export interface ICatalogTileProps {
 
 export interface ICatalogTileEmits {
     (e: 'tag', tag: ICatalogFilterTag): void
-}
-
-export interface ICatalogTilePreviewProps {
-    slug: string
-    variants: IComponentPreviewVariant[]
 }
 
 export interface ICatalogIndexEmptyProps {

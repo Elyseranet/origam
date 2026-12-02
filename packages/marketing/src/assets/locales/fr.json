@@ -170,7 +170,11 @@
         "clear_all": "Tout effacer",
         "remove_filter": "Retirer le filtre {label}",
         "not_documented": "Pas encore documenté",
-        "previews_label": "variantes : {labels}",
+        "variants_label": {
+            "one": "{count} variante",
+            "other": "{count} variantes"
+        },
+        "highlighted_label": "mis en avant",
         "values_label": {
             "one": "{count} valeur documentée",
             "other": "{count} valeurs documentées"

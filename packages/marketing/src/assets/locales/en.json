@@ -170,7 +170,11 @@
         "clear_all": "Clear all",
         "remove_filter": "Remove the {label} filter",
         "not_documented": "Not documented yet",
-        "previews_label": "variants: {labels}",
+        "variants_label": {
+            "one": "{count} variant",
+            "other": "{count} variants"
+        },
+        "highlighted_label": "featured",
         "values_label": {
             "one": "{count} documented value",
             "other": "{count} documented values"

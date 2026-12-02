@@ -64,10 +64,10 @@ test.describe('/components — catalogue', () => {
         await expect(page.locator('[data-cy="components-grid"]')).toHaveCount(1)
     })
 
-    test('les familles sont des listes de sous-composants sur les tuiles larges', async ({ page }) => {
-        const families = page.locator('article[data-cy^="components-card-"] ul.catalog-tile__family')
+    test('la famille tient sur une ligne mono des cartes horizontales', async ({ page }) => {
+        const families = page.locator('article[data-cy^="components-card-"][data-shape="horizontal"] .catalog-tile__line')
         expect(await families.count()).toBeGreaterThan(0)
-        await expect(families.first().locator('li').first()).toBeVisible()
+        await expect(families.first()).toContainText(/sub-component/)
     })
 
     test('audit a11y axe-core /components — 0 violation critical/serious', async ({ page }) => {

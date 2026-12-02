@@ -1,7 +1,8 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { CATALOG_INDEX_ROUTES, CATALOG_TILE_MAX_LISTED, CATALOG_TILE_MAX_PREVIEWS } from '~/consts/catalog-mosaic.const'
+import { CATALOG_INDEX_ROUTES, CATALOG_TILE_MAX_LISTED, CATALOG_TILE_MAX_USER_ICONS } from '~/consts/catalog-mosaic.const'
 import { CATALOG_CATEGORY_ICONS } from '~/consts/catalog-icon.const'
+import { CATALOG_CATEGORY_PASTEL, CATALOG_PASTEL_FALLBACK } from '~/consts/catalog-tile.const'
 import { CATALOG_FILTER_FACET, CATALOG_QUERY_KEY } from '~/enums/catalog-mosaic.enum'
 import { useReferenceCatalog, useReferenceCategoryTiles } from '~/composables/useApiReference'
 import { useT } from '~/composables/useT'
@@ -15,7 +16,7 @@ import type {
 } from '~/interfaces/catalog-index.interface'
 import type { ICatalogCategoryTile } from '~/interfaces/catalog-tile.interface'
 import type { TReferenceKind } from '~/types/api-reference.type'
-import { catalogIcon } from '~/utils/catalog-icon.util'
+import { catalogComponentIcon, catalogIcon } from '~/utils/catalog-icon.util'
 import { filterTiles, normalizeSearch } from '~/utils/catalog-mosaic.util'
 
 /*********************************************************
@@ -55,6 +56,18 @@ export async function useCatalogIndex (kind: TReferenceKind) {
     ])
 
     const entries = computed(() => ((catalogData.value ?? []) as ICatalogEntry[]).filter(entry => !entry.parentSlug))
+
+    // La famille d'un composant = ses entrées dont `parentSlug` est lui : la même source que la règle de taille (`familyCount`),
+    // donc le nombre affiché ne contredit jamais la carte horizontale qu'il a déclenchée.
+    const familyByParent = computed(() => {
+        const byParent = new Map<string, string[]>()
+
+        for (const entry of (catalogData.value ?? []) as ICatalogEntry[]) {
+            if (entry.parentSlug) byParent.set(entry.parentSlug, [...(byParent.get(entry.parentSlug) ?? []), entry.name])
+        }
+
+        return byParent
+    })
 
     /*********************************************************
      * Catégories
@@ -100,7 +113,7 @@ export async function useCatalogIndex (kind: TReferenceKind) {
         const category = entry.category ?? null
         const description = entry.descriptionFallback ? t(entry.descriptionKey ?? '', entry.descriptionFallback) : null
         const tags = (entry.tags ?? []).filter(tag => kind !== 'component' || tag.type !== 'category').map(toTag)
-        const family = (entry.family ?? []).map(member => member.name)
+        const family = familyByParent.value.get(entry.slug) ?? []
         const values = entry.values ?? []
         const nature = kind === 'type' ? t(entry.kind === 'enum' ? 'types.kind.enum' : 'types.kind.type', entry.kind === 'enum' ? 'enum' : 'type') : null
 
@@ -110,17 +123,22 @@ export async function useCatalogIndex (kind: TReferenceKind) {
             to: `${ CATALOG_INDEX_ROUTES[kind] }/${ entry.slug }`,
             icon: catalogIcon(kind, entry.slug),
             category,
+            categoryLabel: category ? categoryLabel(category) : '',
+            pastel: CATALOG_CATEGORY_PASTEL[category ?? ''] ?? CATALOG_PASTEL_FALLBACK,
             description,
             cols: entry.tileCols ?? 1,
             rows: entry.tileRows ?? 1,
+            highlight: entry.highlight ?? false,
             tags,
             family,
             usedBy: (entry.usedBy ?? []).slice(0, CATALOG_TILE_MAX_LISTED).map(user => ({ slug: user.slug, name: user.name, icon: catalogIcon('component', user.slug) })),
+            usedByIcons: [...new Set((entry.usedBy ?? []).map(user => catalogComponentIcon(user.slug)).filter((icon): icon is string => icon !== null))].slice(0, CATALOG_TILE_MAX_USER_ICONS),
             usedBySlugs: (entry.usedBy ?? []).map(user => user.slug),
             usedByCount: entry.usedByComponentCount ?? entry.usedBy?.length ?? 0,
             values: values.slice(0, CATALOG_TILE_MAX_LISTED * 2),
             valuesCount: entry.valueCount ?? values.length,
-            previews: (entry.previewVariants ?? []).slice(0, CATALOG_TILE_MAX_PREVIEWS),
+            variantsCount: entry.previewVariantCount ?? 0,
+            variants: (entry.previewVariants ?? []).map(variant => variant.label),
             nature,
             haystack: normalizeSearch([entry.name, description ?? '', categoryLabel(category), ...tags.map(tag => tag.label), ...family, ...values].join(' '))
         }

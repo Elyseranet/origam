@@ -6,50 +6,62 @@
     rounded="lg"
     elevation="none"
     border
-    border-color="var(--origam-color__border---subtle)"
-    bg-color="var(--origam-color__surface---raised)"
+    :border-color="borderColor"
+    :bg-color="backgroundColor"
     :data-cy="dataCy"
     :data-tile="`${tile.cols}x${tile.rows}`"
+    :data-shape="shape"
+    :data-highlight="tile.highlight || undefined"
   >
     <span
-      v-if="hasArt"
-      class="catalog-tile__art"
+      v-if="hasPlate"
+      class="catalog-tile__plate"
+      :class="{ 'catalog-tile__plate--users': hasUsers }"
       aria-hidden="true"
     >
-      <i :class="['og', tile.icon, 'catalog-tile__icon']" />
+      <i
+        v-for="icon in plateIcons"
+        :key="icon"
+        :class="['og', icon, 'catalog-tile__icon']"
+      />
     </span>
 
     <div class="catalog-tile__body">
-      <div class="catalog-tile__head">
+      <p
+        v-if="showEyebrow"
+        class="catalog-tile__eyebrow"
+      >
         <i
-          v-if="showIcon"
-          :class="['og', tile.icon, 'catalog-tile__icon']"
+          class="catalog-tile__dot"
           aria-hidden="true"
         />
+        <span class="catalog-tile__eyebrow-text">{{ tile.categoryLabel }}</span>
+        <span
+          v-if="tile.highlight"
+          class="catalog-tile__sr"
+        >, {{ highlightedLabel }}</span>
+      </p>
 
-        <div class="catalog-tile__title">
-          <span
-            v-if="tile.nature && isWide"
-            class="catalog-tile__nature"
-          >{{ tile.nature }}</span>
+      <span
+        v-if="tile.nature"
+        class="catalog-tile__nature"
+      >{{ tile.nature }}</span>
 
-          <origam-title
-            tag="h3"
-            class="catalog-tile__name"
-            :class="{ 'catalog-tile__name--code': isApi }"
-          >
-            <origam-btn
-              :to="href"
-              variant="text"
-              :ripple="false"
-              class="catalog-tile__link"
-              :data-cy="`${dataCy}-link`"
-            >
-              {{ tile.name }}
-            </origam-btn>
-          </origam-title>
-        </div>
-      </div>
+      <origam-title
+        tag="h3"
+        class="catalog-tile__name"
+        :class="{ 'catalog-tile__name--code': isApi }"
+      >
+        <origam-btn
+          :to="href"
+          variant="text"
+          :ripple="false"
+          class="catalog-tile__link"
+          :data-cy="`${dataCy}-link`"
+        >
+          {{ tile.name }}
+        </origam-btn>
+      </origam-title>
 
       <p
         class="catalog-tile__desc"
@@ -58,69 +70,12 @@
         {{ description }}
       </p>
 
-      <catalog-tile-preview
-        v-if="showPreview"
-        :slug="tile.slug"
-        :variants="tile.previews"
-      />
-
       <p
-        v-if="showPreview"
-        class="catalog-tile__label"
+        v-if="hasLine"
+        class="catalog-tile__line"
       >
-        {{ previewLabel }}
+        <b>{{ lineLabel }}</b> · {{ lineItems }}
       </p>
-
-      <ul
-        v-if="showValues"
-        class="catalog-tile__values"
-        :aria-label="valuesLabel"
-      >
-        <li
-          v-for="value in tile.values"
-          :key="value"
-        >
-          <code>{{ value }}</code>
-        </li>
-      </ul>
-
-      <p
-        v-if="showUsedBy"
-        class="catalog-tile__label"
-      >
-        {{ usedByLabel }}
-      </p>
-
-      <ul
-        v-if="showUsedBy && !compact"
-        class="catalog-tile__used"
-        :aria-label="usedByLabel"
-      >
-        <li
-          v-for="user in tile.usedBy"
-          :key="user.slug"
-          class="catalog-tile__used-item"
-        >
-          <i
-            :class="['og', user.icon, 'catalog-tile__used-icon']"
-            aria-hidden="true"
-          />
-          <span class="catalog-tile__label">{{ user.name }}</span>
-        </li>
-      </ul>
-
-      <ul
-        v-if="showFamily"
-        class="catalog-tile__family"
-        :aria-label="familyLabel"
-      >
-        <li
-          v-for="member in tile.family"
-          :key="member"
-        >
-          {{ member }}
-        </li>
-      </ul>
 
       <ul
         v-if="showTags"
@@ -160,11 +115,10 @@ import type { ICatalogFilterTag, ICatalogTileEmits, ICatalogTileProps } from '~/
  * Props, emits & slots
  *
  * @description
- * Une tuile de la mosaïque. Sa taille (`cols` × `rows`) n'est jamais décorative : la largeur sert la
- * famille (ou les composants qui l'emploient), la hauteur sert les aperçus (ou les valeurs). Une tuile
- * n'a qu'UNE cible de navigation, son nom, étendue à toute la tuile par un pseudo-élément ; les tags
- * sont des boutons posés au-dessus (un bouton ne peut pas vivre dans un lien). À une colonne (`compact`)
- * la taille se traduit en richesse du contenu.
+ * Une carte de la mosaïque, en trois formats : carré (texte seul), horizontal (planche à gauche) et vertical
+ * (planche en haut). La mise en avant est une variante de l'horizontale. Une carte n'a qu'UNE cible de
+ * navigation, son nom, étendue à toute la carte par un pseudo-élément ; les tags sont des boutons posés
+ * au-dessus (un bouton ne peut pas vivre dans un lien). Aucun aperçu de composant ici : ils restent sur la fiche.
  ********************************************************/
 const props = defineProps<ICatalogTileProps>()
 
@@ -173,47 +127,69 @@ const emits = defineEmits<ICatalogTileEmits>()
 defineSlots<Record<string, never>>()
 
 /*********************************************************
- * Contenu
+ * Format
  ********************************************************/
 const { t, tn } = useT()
 const { localeHref } = useLocaleHref()
 
-// Pas de ripple sur le lien du nom : à l'appui il pose `position: relative` en inline et son ::after n'étend plus le lien à toute la tuile.
+// Pas de ripple sur le lien du nom : à l'appui il pose `position: relative` en inline et son ::after n'étend plus le lien à toute la carte.
 const href = computed(() => localeHref(props.tile.to))
 const isApi = computed(() => CATALOG_API_KINDS.includes(props.kind) || props.kind === 'directive')
-const isWide = computed(() => props.tile.cols === 2)
-const isTall = computed(() => props.tile.rows === 2)
-const isTiny = computed(() => !isWide.value && !isTall.value)
-
-const description = computed(() => props.tile.description ?? t('catalog_index.not_documented', 'Not documented yet'))
-
-const showIcon = computed(() => !hasArt.value && !(isApi.value && isWide.value))
-const hasArt = computed(() => isWide.value && !isTall.value && !isApi.value && !props.compact)
-const showPreview = computed(() => isTall.value && props.tile.previews.length > 0)
-const showValues = computed(() => isTall.value && isApi.value && props.tile.values.length > 0 && !(props.compact && isTiny.value))
-const showUsedBy = computed(() => isWide.value && isApi.value && props.tile.usedByCount > 0)
-const showFamily = computed(() => isWide.value && !isApi.value && props.tile.family.length > 0)
-const tags = computed(() => props.tile.tags.slice(0, CATALOG_TILE_MAX_TAGS))
-const showTags = computed(() => tags.value.length > 0 && !(props.compact && isTiny.value))
+const isHorizontal = computed(() => props.tile.cols === 2)
+const isVertical = computed(() => props.tile.rows === 2)
+const shape = computed(() => (isHorizontal.value ? 'horizontal' : isVertical.value ? 'vertical' : 'square'))
+const hasPlate = computed(() => isHorizontal.value || isVertical.value)
+const hasUsers = computed(() => isApi.value && isHorizontal.value && props.tile.usedByIcons.length > 0)
+const plateIcons = computed(() => (hasUsers.value ? props.tile.usedByIcons : [props.tile.icon]))
 
 const tileClasses = computed(() => [
-    `catalog-tile--c${ props.tile.cols }`,
-    `catalog-tile--r${ props.tile.rows }`,
-    { 'catalog-tile--api': isApi.value, 'catalog-tile--compact': props.compact }
+    `catalog-tile--${ shape.value }`,
+    `catalog-tile--pastel-${ props.tile.pastel }`,
+    { 'catalog-tile--api': isApi.value, 'catalog-tile--compact': props.compact, 'catalog-tile--highlight': props.tile.highlight }
 ])
 
+const backgroundColor = computed(() => (props.tile.highlight ? `var(--origam-color__pastel--${ props.tile.pastel }---bg)` : 'var(--origam-color__surface---raised)'))
+const borderColor = computed(() => (props.tile.highlight ? `var(--origam-color__pastel--${ props.tile.pastel }---border)` : 'var(--origam-color__border---subtle)'))
+
 /*********************************************************
- * Libellés
+ * Contenu
  ********************************************************/
-const previewLabel = computed(() => t('catalog_index.previews_label', 'variants: {labels}', { labels: props.tile.previews.map(variant => variant.label).join(' · ') }))
-const valuesLabel = computed(() => tn('catalog_index.values_label', props.tile.valuesCount, CATALOG_TILE_FALLBACKS.values))
-const usedByLabel = computed(() => tn('catalog_index.used_by_label', props.tile.usedByCount, CATALOG_TILE_FALLBACKS.usedBy))
-const familyLabel = computed(() => tn('catalog_index.family_label', props.tile.family.length, CATALOG_TILE_FALLBACKS.family))
-const tagsLabel = computed(() => t('catalog_index.tags_label', 'Filter by tag'))
+const description = computed(() => props.tile.description ?? t('catalog_index.not_documented', 'Not documented yet'))
+const showEyebrow = computed(() => !isApi.value && props.tile.categoryLabel !== '')
+const highlightedLabel = computed(() => t('catalog_index.highlighted_label', 'featured'))
+
+const tags = computed(() => props.tile.tags.slice(0, CATALOG_TILE_MAX_TAGS))
+const showTags = computed(() => tags.value.length > 0)
+
+/*********************************************************
+ * Ligne mono
+ *
+ * @description
+ * Une seule ligne, tronquée par des points de suspension : la famille (horizontal), les variantes (vertical),
+ * les valeurs documentées (carré d'une liste API) ou les composants qui l'emploient (horizontal d'une liste API).
+ ********************************************************/
+const line = computed(() => {
+    if (isApi.value) {
+        return isHorizontal.value
+            ? { label: tn('catalog_index.used_by_label', props.tile.usedByCount, CATALOG_TILE_FALLBACKS.usedBy), items: props.tile.usedBy.map(user => user.name).join(', ') }
+            : { label: tn('catalog_index.values_label', props.tile.valuesCount, CATALOG_TILE_FALLBACKS.values), items: props.tile.values.join(' | ') }
+    }
+
+    if (isHorizontal.value) return { label: tn('catalog_index.family_label', props.tile.family.length, CATALOG_TILE_FALLBACKS.family), items: props.tile.family.join(', ') }
+    if (isVertical.value) return { label: tn('catalog_index.variants_label', props.tile.variantsCount, CATALOG_TILE_FALLBACKS.variants), items: props.tile.variants.join(', ') }
+
+    return { label: '', items: '' }
+})
+
+const lineLabel = computed(() => line.value.label)
+const lineItems = computed(() => line.value.items)
+const hasLine = computed(() => line.value.items !== '')
 
 /*********************************************************
  * Tags
  ********************************************************/
+const tagsLabel = computed(() => t('catalog_index.tags_label', 'Filter by tag'))
+
 const isActive = (tag: ICatalogFilterTag) => props.activeTags.includes(tag.key)
 
 const handleTag = (tag: ICatalogFilterTag) => {
@@ -230,24 +206,38 @@ defineExpose({})
 </script>
 
 <style scoped lang="scss">
+$pastels: sakura, lavande, ciel, abricot, matcha;
+
 .catalog-tile {
-    --catalog-tile---pad: 16px;
+    --catalog-tile---dot: var(--origam-color__action--primary---bg);
+    --catalog-tile---icon: 112px;
+    --catalog-tile---users-icon: 52px;
 
     --origam-card---display: block;
-    --origam-card__content---display: flex;
-    --origam-card__content---gap: 18px;
+    --origam-card__content---display: grid;
 
     position: relative;
     block-size: 100%;
     min-block-size: 0;
-    padding: var(--catalog-tile---pad);
+    padding: 0;
     overflow: hidden;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+
+    @each $pastel in $pastels {
+        &--pastel-#{$pastel} {
+            --catalog-tile---dot: var(--origam-color__pastel--#{$pastel}---dot);
+        }
+    }
 
     :deep(.origam-card__content) {
         block-size: 100%;
         min-inline-size: 0;
+        min-block-size: 0;
     }
-    transition: border-color 0.15s ease, transform 0.15s ease;
+
+    &--api {
+        --catalog-tile---dot: var(--origam-color__pastel--lavande---dot);
+    }
 
     &:hover,
     &:has(:focus-visible) {
@@ -262,84 +252,127 @@ defineExpose({})
         outline-offset: 2px;
     }
 
-    &--c2.catalog-tile--r2 {
-        --catalog-tile---pad: 20px;
+    &--horizontal :deep(.origam-card__content) {
+        grid-template-columns: 42% 1fr;
+    }
 
-        background: radial-gradient(120% 90% at 85% 0%, color-mix(in srgb, var(--origam-color__action--primary---bg) 16%, var(--origam-color__surface---overlay)), var(--origam-color__surface---overlay) 60%);
+    &--vertical :deep(.origam-card__content) {
+        grid-template-rows: 47% 1fr;
+    }
 
-        &::before {
+    &__plate {
+        position: relative;
+        display: grid;
+        place-items: center;
+        margin: 10px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: radial-gradient(circle at 50% 42%, var(--origam-color__plate---a) 0 30%, var(--origam-color__plate---b) 62%, var(--origam-color__plate---c) 100%);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--origam-color__plate---c) 60%, transparent);
+
+        &::after {
             content: '';
             position: absolute;
-            inset-block-start: -6px;
-            inset-inline-end: -8px;
-            inline-size: 150px;
-            block-size: 110px;
-            background: image-set(url('/brand/enso/shared/sakura-corner-220.avif') 1x, url('/brand/enso/shared/sakura-corner-440.avif') 2x) right top / contain no-repeat;
-            opacity: 0.55;
-            pointer-events: none;
+            inset: auto 14% 14%;
+            block-size: 22%;
+            background: image-set(url('/brand/enso/shared/brush-violet-480.avif') 1x, url('/brand/enso/shared/brush-violet-960.avif') 2x) center / 100% 100% no-repeat;
+            opacity: 0.22;
+        }
+
+        &--users {
+            grid-template-columns: repeat(2, auto);
+            gap: 4px 10px;
+            align-content: center;
+            justify-content: center;
+
+            &::after {
+                display: none;
+            }
         }
     }
 
-    &__art {
-        display: grid;
-        flex: 0 0 132px;
-        place-items: center;
-        border-radius: 10px;
-        background: radial-gradient(90% 80% at 40% 35%, color-mix(in srgb, var(--origam-color__action--primary---bg) 14%, var(--origam-color__surface---raised)), var(--origam-color__surface---sunken));
+    &--horizontal &__plate {
+        margin: 10px 0 10px 10px;
+    }
 
-        .catalog-tile__icon {
-            --og-size: 104px;
-        }
+    &--vertical &__plate {
+        margin: 10px 10px 0;
+    }
+
+    &__icon {
+        --og-size: var(--catalog-tile---icon);
+
+        position: relative;
+        z-index: 1;
+    }
+
+    &__plate--users &__icon {
+        --og-size: var(--catalog-tile---users-icon);
     }
 
     &__body {
         display: flex;
-        flex: 1;
         flex-direction: column;
-        gap: 8px;
+        gap: 7px;
+        min-block-size: 0;
         min-inline-size: 0;
+        padding: 18px;
 
         > * {
             flex-shrink: 0;
         }
     }
 
-    &__head {
+    &--square &__body {
+        block-size: 100%;
+    }
+
+    &--horizontal &__body {
+        padding: 18px 18px 16px 16px;
+    }
+
+    &--vertical &__body {
+        padding: 14px 16px 16px;
+    }
+
+    &__eyebrow {
         display: flex;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    &--c2.catalog-tile--r2 &__head {
-        flex-direction: row;
         align-items: center;
-        gap: 16px;
+        gap: 8px;
+        margin: 0;
+        overflow: hidden;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--origam-color__text---source);
     }
 
-    &__icon {
-        --og-size: 44px;
+    &__eyebrow-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
-    &--r2:not(&--c2) &__icon {
-        --og-size: 56px;
+    &--highlight &__eyebrow-text {
+        color: var(--origam-color__text---primary);
     }
 
-    &--c2.catalog-tile--r2 &__icon {
-        --og-size: 96px;
+    &__dot {
+        flex: none;
+        inline-size: 8px;
+        block-size: 8px;
+        border-radius: 50%;
+        background: var(--catalog-tile---dot);
     }
 
-    &--api &__icon {
-        --og-size: 32px;
-    }
-
-    &--api.catalog-tile--r2:not(.catalog-tile--c2) &__icon {
-        --og-size: 36px;
-    }
-
-    &__title {
-        display: grid;
-        gap: 4px;
-        min-inline-size: 0;
+    &__sr {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
     &__nature {
@@ -349,11 +382,10 @@ defineExpose({})
         border-radius: 999px;
         font: 500 11px/1 var(--origam-font__family---mono, ui-monospace, Menlo, monospace);
         color: var(--origam-color__action--primary---fgSubtle);
-        inline-size: fit-content;
     }
 
     &__name {
-        --origam-title---font-size: 16px;
+        --origam-title---font-size: 17px;
         --origam-title---font-weight: 600;
         --origam-title---letter-spacing: normal;
         --origam-title---line-height: 1.25;
@@ -362,7 +394,7 @@ defineExpose({})
         color: var(--origam-color__text---primary);
 
         &--code {
-            --origam-title---font-size: 14.5px;
+            --origam-title---font-size: 15px;
 
             font-family: var(--origam-font__family---mono, ui-monospace, Menlo, monospace);
             overflow: hidden;
@@ -371,22 +403,12 @@ defineExpose({})
         }
     }
 
-    &--c2 &__name {
+    &--horizontal &__name {
         --origam-title---font-size: 19px;
     }
 
-    &--c2.catalog-tile--r2 &__name {
-        --origam-title---font-size: 28px;
-        --origam-title---font-weight: 700;
-        --origam-title---letter-spacing: -0.01em;
-    }
-
-    &--api.catalog-tile--c2 &__name--code {
-        --origam-title---font-size: 17px;
-    }
-
-    &--api.catalog-tile--c2.catalog-tile--r2 &__name--code {
-        --origam-title---font-size: 22px;
+    &--highlight &__name {
+        --origam-title---font-size: 21px;
     }
 
     &__link {
@@ -409,11 +431,24 @@ defineExpose({})
         text-overflow: inherit;
         overflow: hidden;
 
+        // Un conteneur flex ne pose pas de points de suspension sur son texte : le nom long (API) se tronque dans un bloc.
+        &,
+        :deep(.origam-btn__loader),
+        :deep(.origam-btn__content) {
+            display: block;
+        }
+
+        :deep(.origam-btn__content) {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
         &::after {
             content: '';
             position: absolute;
             inset: 0;
-            border-radius: 12px;
+            z-index: 1;
+            border-radius: 14px;
         }
     }
 
@@ -425,84 +460,44 @@ defineExpose({})
         line-height: 1.5;
         color: var(--origam-color__text---source);
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        line-clamp: 2;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
 
         &--none {
             font-style: italic;
         }
     }
 
-    &--r2:not(&--api) &__desc {
-        -webkit-line-clamp: 3;
-        line-clamp: 3;
-    }
-
-    &--c2.catalog-tile--r2 &__desc {
-        font-size: 14.5px;
+    &--horizontal &__desc,
+    &--vertical &__desc,
+    &--api &__desc {
         -webkit-line-clamp: 2;
         line-clamp: 2;
     }
 
-    &__label {
+    &__line {
         margin: 0;
-        font: 500 11px/1.3 var(--origam-font__family---mono, ui-monospace, Menlo, monospace);
+        overflow: hidden;
+        font: 500 11px/1.4 var(--origam-font__family---mono, ui-monospace, Menlo, monospace);
+        text-overflow: ellipsis;
+        white-space: nowrap;
         color: var(--origam-color__text---source);
-    }
 
-    &__values,
-    &__family,
-    &__used,
-    &__tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    &__values {
-        gap: 5px;
-
-        code {
-            padding: 5px 7px;
-            border-radius: 6px;
-            font: 500 11.5px/1 var(--origam-font__family---mono, ui-monospace, Menlo, monospace);
-            background: var(--origam-color__action--primary---bgSubtle);
+        b {
+            font-weight: 600;
             color: var(--origam-color__text---primary);
         }
     }
 
-    &__family li {
-        padding: 6px 8px;
-        border-radius: 6px;
-        font: 500 11.5px/1 var(--origam-font__family---mono, ui-monospace, Menlo, monospace);
-        background: var(--origam-color__action--primary---bgSubtle);
-        color: var(--origam-color__text---primary);
-    }
-
-    &__used {
-        align-items: center;
-    }
-
-    &__used-item {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-    }
-
-    &__used-icon {
-        --og-size: 40px;
-
-        border-radius: 8px;
-        background-color: var(--origam-color__surface---sunken);
-    }
-
     &__tags {
         position: relative;
-        z-index: 1;
-        margin-block-start: auto;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: auto 0 0;
+        padding: 0;
+        list-style: none;
     }
 
     &__tag--on {
@@ -510,26 +505,57 @@ defineExpose({})
         --origam-chip---color: var(--origam-color__action--primary---fg);
     }
 
+    &--highlight {
+        --catalog-tile---icon: 124px;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset-block-start: -12px;
+            inset-inline-start: -14px;
+            z-index: 3;
+            inline-size: 150px;
+            block-size: 110px;
+            background: image-set(url('/brand/enso/shared/sakura-corner-220.avif') 1x, url('/brand/enso/shared/sakura-corner-440.avif') 2x) left top / contain no-repeat;
+            opacity: var(--catalog-tile__sakura---opacity);
+            pointer-events: none;
+            transform: scaleX(-1);
+        }
+    }
+
+    &--highlight &__plate {
+        background: radial-gradient(circle at 50% 42%, var(--origam-color__plate---a) 0 34%, var(--origam-color__plate---b) 70%, color-mix(in srgb, var(--catalog-tile---dot) 30%, var(--origam-color__plate---b)) 100%);
+    }
+
     &--compact {
-        &.catalog-tile--c1.catalog-tile--r1 {
-            --origam-card__content---flex-direction: column;
+        --catalog-tile---users-icon: 44px;
 
-            padding: 12px 14px;
+        &.catalog-tile--horizontal {
+            --catalog-tile---icon: 84px;
 
-            .catalog-tile__head {
-                flex-direction: row;
-                align-items: center;
-                gap: 12px;
-            }
+            min-block-size: 176px;
 
-            .catalog-tile__desc {
-                -webkit-line-clamp: 1;
-                line-clamp: 1;
+            :deep(.origam-card__content) {
+                grid-template-columns: 118px 1fr;
             }
         }
 
-        &.catalog-tile--c2:not(.catalog-tile--r2) {
-            --origam-card__content---flex-direction: column;
+        &.catalog-tile--vertical {
+            --catalog-tile---icon: 96px;
+
+            :deep(.origam-card__content) {
+                grid-template-rows: 150px auto;
+            }
+        }
+
+        &.catalog-tile--highlight::before {
+            inline-size: 96px;
+            block-size: 70px;
+        }
+
+        &.catalog-tile--square .catalog-tile__desc {
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
         }
     }
 }

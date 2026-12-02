@@ -133,8 +133,44 @@
     --origam-code__compact---color: var(--origam-color__text---secondary);
 }
 
-/* Encre du pied de page en sombre : plus profonde que `surface---default` (#1b1127). */
+/*
+ * Cartes du catalogue (#1680, v4). Cinq pastels, un par famille de catégories, et la planche qui porte l'aquarelle.
+ * La planche reste CLAIRE en sombre : les aquarelles sont peintes pour un fond clair, comme un tirage encadré.
+ * `-dot` est la pastille de la carte ; `-border` en dérive, donc il suit la pastille.
+ */
+:root:root {
+    --origam-color__pastel--sakura---bg: #fbe4ee;
+    --origam-color__pastel--lavande---bg: #ece4ff;
+    --origam-color__pastel--ciel---bg: #e1ecfb;
+    --origam-color__pastel--abricot---bg: #fde8d4;
+    --origam-color__pastel--matcha---bg: #e3f0dc;
+    --origam-color__pastel--sakura---dot: #d9779f;
+    --origam-color__pastel--lavande---dot: #8d7be0;
+    --origam-color__pastel--ciel---dot: #6f9bd8;
+    --origam-color__pastel--abricot---dot: #e09a5c;
+    --origam-color__pastel--matcha---dot: #7fae6a;
+    --origam-color__pastel--sakura---border: color-mix(in srgb, var(--origam-color__pastel--sakura---dot) 45%, transparent);
+    --origam-color__pastel--lavande---border: color-mix(in srgb, var(--origam-color__pastel--lavande---dot) 45%, transparent);
+    --origam-color__pastel--ciel---border: color-mix(in srgb, var(--origam-color__pastel--ciel---dot) 45%, transparent);
+    --origam-color__pastel--abricot---border: color-mix(in srgb, var(--origam-color__pastel--abricot---dot) 45%, transparent);
+    --origam-color__pastel--matcha---border: color-mix(in srgb, var(--origam-color__pastel--matcha---dot) 45%, transparent);
+    --origam-color__plate---a: #fffdf8;
+    --origam-color__plate---b: #f4ece1;
+    --origam-color__plate---c: #ebe0f2;
+    --catalog-tile__sakura---opacity: 0.95;
+}
+
+/* Encre du pied de page et pastels des cartes en sombre : plus profonde que `surface---default` (#1b1127). */
 :root:root[data-mode='dark'] {
+    --origam-color__pastel--sakura---bg: #3a2230;
+    --origam-color__pastel--lavande---bg: #2f2545;
+    --origam-color__pastel--ciel---bg: #1f2a3d;
+    --origam-color__pastel--abricot---bg: #35261a;
+    --origam-color__pastel--matcha---bg: #202d1d;
+    --origam-color__plate---a: #f3ebf7;
+    --origam-color__plate---b: #e2d6ec;
+    --origam-color__plate---c: #cdbfdc;
+    --catalog-tile__sakura---opacity: 0.8;
     --origam-color__brand-deep---ink: #0e0915;
     --origam-color__text---source: #c3b8d6;
 }

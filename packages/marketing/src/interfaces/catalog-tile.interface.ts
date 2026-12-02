@@ -1,9 +1,10 @@
 import type { TCatalogCapability, TCatalogTagType, TCatalogTileSpan } from '../types/catalog-tile.type'
 
-/** Taille d'une tuile de la mosaïque, en cases de grille. */
+/** Taille d'une tuile de la mosaïque, en cases de grille, et si elle est mise en avant (variante de l'horizontale). */
 export interface ICatalogTileSize {
     tileCols: TCatalogTileSpan
     tileRows: TCatalogTileSpan
+    highlight: boolean
 }
 
 /** Mesures dont dépend la taille d'une tuile de composant. */
@@ -12,16 +13,14 @@ export interface IComponentTileInput {
     familyCount: number
     /** Nombre d'aperçus de variantes (`kind_extra.previewVariants`). */
     previewVariantCount: number
+    /** Le composant a son aquarelle `og-c-*` (alias compris) : sans elle, la carte est carrée, texte seul. */
+    hasWatercolor: boolean
 }
 
 /** Mesures dont dépend la taille d'une tuile d'une liste API. */
 export interface IApiTileInput {
     /** Composants DISTINCTS qui utilisent l'entrée (relation `used_by`, doublons écartés). */
     usedByComponentCount: number
-    /** Valeurs documentées (`doc_value`). */
-    valueCount: number
-    values: string[]
-    usedBy: ICatalogComponentRef[]
 }
 
 /** Un tag filtrable posé sur une tuile. */

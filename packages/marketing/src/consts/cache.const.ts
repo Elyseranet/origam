@@ -36,10 +36,13 @@ export const EXTERNAL_CACHE_TTL_SECONDS = 3600
  * v3 (#1680) : les entrées gagnent `previewVariants`, `values` et `usedBy`, et la taille d'une tuile de
  * composant ne compte plus que les aperçus qui se rendent ; une entrée v2 n'a ni ces champs ni cette règle.
  *
+ * v4 (#1680) : les entrées gagnent `highlight`, la taille suit les cartes v4 (plus de 2×2, aquarelle exigée) ; une entrée v3
+ * n'a pas ce champ et porte l'ancienne règle de taille.
+ *
  * Inutile en revanche pour un changement qui ne modifie pas la forme (valeur
  * corrigée, requête optimisée) : le TTL suffit.
  */
-export const REFERENCE_CACHE_FORMAT_VERSION = 'v3'
+export const REFERENCE_CACHE_FORMAT_VERSION = 'v4'
 
 /**
  * Préfixe de stockage (unstorage) sous lequel Nitro écrit les entrées des

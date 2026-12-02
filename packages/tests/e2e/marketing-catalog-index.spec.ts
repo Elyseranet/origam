@@ -6,7 +6,8 @@
  *  - l'en-tête commun « Vallée » : fil d'Ariane, eyebrow, UN h1 relié à son id, intro, phrase de
  *    recherche « Je cherche … » et sceau enso qui porte le total ;
  *  - AUCUN regroupement : pas de titre de groupe, une seule mosaïque de tuiles (h3) ;
- *  - les tuiles couvrent 1 ou 2 colonnes et 1 ou 2 rangées (`data-tile`), et le DOM est dans l'ordre
+ *  - les cartes sont carrées (1x1, texte seul), horizontales (2x1, planche à gauche) ou verticales (1x2, planche
+ *    en haut) ; la mise en avant est une horizontale ; jamais de 2x2 (`data-tile`, `data-shape`). Le DOM est dans l'ordre
  *    visuel (ligne par ligne) : Tab suit la lecture, une tuile n'a qu'un lien (son nom) puis ses tags ;
  *  - le filtrage combine recherche, catégories et tags, se lit dans l'URL, s'annonce par `aria-live` ;
  *  - une colonne à 390 px, deux entre 601 et 1000 px, quatre au-delà ; pas de débordement ; axe sans violation.
@@ -30,7 +31,7 @@ const PAGES = [
 ] as const
 
 const MODES = ['light', 'dark'] as const
-const TILE_SIZES = ['1x1', '1x2', '2x1', '2x2']
+const TILE_SIZES = ['1x1', '1x2', '2x1']
 
 async function openIndex (page: Page, route: string, mode: 'light' | 'dark' = 'light', query = ''): Promise<void> {
     const baseURL = test.info().project.use.baseURL!
@@ -113,7 +114,7 @@ for (const { route, categorised } of PAGES) {
             await expect(page).toHaveURL(new RegExp(`/${ route }/[a-z0-9]`), { timeout: 60_000 })
         })
 
-        test('les tailles sont toutes l\'une des quatre, et une tuile double est réellement plus grande', async ({ page }) => {
+        test('les tailles sont toutes l\'une des trois (jamais 2x2), et une tuile double est réellement plus grande', async ({ page }) => {
             await page.setViewportSize({ width: 1440, height: 900 })
             await openIndex(page, route)
 
@@ -296,32 +297,113 @@ test.describe('combinaison de filtres (composants)', () => {
         await expect(page.locator('[data-cy^="components-active-"]')).toHaveCount(2)
 
         await page.locator('[data-cy="components-search"] input').fill('field')
+        // La recherche s'applique après l'URL : attendre le recul du compte au lieu de le lire au vol.
+        await expect.poll(() => all.count()).toBeLessThan(filtered)
         const narrowed = await all.count()
-        expect(narrowed).toBeLessThan(filtered)
         for (let i = 0; i < narrowed; i++) await expect(all.nth(i)).toContainText(/field/i)
     })
 })
 
-test.describe('tuiles hautes (composants)', () => {
-    test('une tuile n\'est haute que si au moins un aperçu se rend vraiment', async ({ page }) => {
-        test.slow()
+test.describe('cartes v4 (composants)', () => {
+    test('trois formats : le carré n\'a pas d\'image, l\'horizontal et le vertical posent l\'aquarelle sur une planche, aucun aperçu de composant', async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 900 })
         await openIndex(page, 'components')
 
-        const tall = page.locator('article[data-tile$="x2"]')
-        const total = await tall.count()
-        expect(total).toBeGreaterThan(5)
-        // Les aperçus ne se rendent qu'à l'approche de l'écran : on amène chaque tuile haute à l'écran.
-        for (let i = 0; i < total; i++) {
-            await tall.nth(i).evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
-            await page.waitForTimeout(150)
-        }
+        const report = await page.evaluate(() => {
+            const cards = [...document.querySelectorAll<HTMLElement>('article[data-cy^="components-card-"]')]
+            const shape = (el: HTMLElement) => el.dataset.shape
+            const plateIcon = (el: HTMLElement) => el.querySelector<HTMLElement>('.catalog-tile__plate i')
+            const broken = (el: HTMLElement) => {
+                const icon = plateIcon(el)
+                const box = icon?.getBoundingClientRect()
+                return !icon || !box || box.width < 40 || getComputedStyle(icon).backgroundImage === 'none'
+            }
 
-        const empty = await page.evaluate(() => [...document.querySelectorAll('article[data-tile$="x2"]')]
-            .filter(tile => ![...tile.querySelectorAll('.catalog-preview__item')].some(item => item.getBoundingClientRect().height >= 4))
-            .map(tile => tile.getAttribute('data-cy')))
-        expect(empty, 'tuiles hautes sans aucun aperçu visible').toEqual([])
+            return {
+                total: cards.length,
+                shapes: [...new Set(cards.map(shape))].sort(),
+                squaresWithPlate: cards.filter(el => shape(el) === 'square' && el.querySelector('.catalog-tile__plate')).length,
+                platesWithoutArt: cards.filter(el => shape(el) !== 'square' && broken(el)).map(el => el.dataset.cy),
+                previews: document.querySelectorAll('[class*="catalog-preview"]').length,
+                horizontalOk: cards.filter(el => shape(el) === 'horizontal').every(el => /sub-component/.test(el.querySelector('.catalog-tile__line')?.textContent ?? '')),
+                verticalOk: cards.filter(el => shape(el) === 'vertical').every(el => /variant/.test(el.querySelector('.catalog-tile__line')?.textContent ?? '')),
+                highlightNotHorizontal: cards.filter(el => el.dataset.highlight !== undefined && shape(el) !== 'horizontal').length,
+                highlights: cards.filter(el => el.dataset.highlight !== undefined).length
+            }
+        })
+
+        expect(report.shapes).toEqual(['horizontal', 'square', 'vertical'])
+        expect(report.squaresWithPlate, 'un carré est du texte seul').toBe(0)
+        expect(report.platesWithoutArt, 'planche sans aquarelle visible').toEqual([])
+        expect(report.previews, 'les aperçus de composants restent sur les fiches').toBe(0)
+        expect(report.horizontalOk, 'l\'horizontal porte la famille').toBe(true)
+        expect(report.verticalOk, 'le vertical porte les variantes').toBe(true)
+        expect(report.highlightNotHorizontal, 'la mise en avant est une variante de l\'horizontale').toBe(0)
+        expect(report.highlights).toBeGreaterThan(0)
     })
+
+    test('les cartes mises en avant sont espacées d\'au moins 3 rangées, pastel et branche de cerisier posés', async ({ page }) => {
+        await page.setViewportSize({ width: 1440, height: 900 })
+        await openIndex(page, 'components')
+
+        const boxes = await corners(page, 'components')
+        const unit = boxes.find(b => b.size === '1x1')!
+        const pitch = unit.height + 16
+        const highlighted = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('article[data-highlight]')].map(el => ({
+            slug: el.dataset.cy!,
+            top: Math.round(el.getBoundingClientRect().top + window.scrollY),
+            background: getComputedStyle(el).backgroundColor,
+            branch: getComputedStyle(el, '::before').backgroundImage
+        })))
+
+        expect(highlighted.length).toBeGreaterThan(1)
+        for (let i = 1; i < highlighted.length; i++) {
+            expect(highlighted[i]!.top - highlighted[i - 1]!.top, `${ highlighted[i - 1]!.slug } puis ${ highlighted[i]!.slug }`).toBeGreaterThanOrEqual(3 * pitch - 2)
+        }
+        for (const card of highlighted) {
+            expect(card.background, card.slug).not.toBe('rgba(0, 0, 0, 0)')
+            expect(card.branch, `${ card.slug } : branche de cerisier`).toContain('sakura-corner')
+        }
+    })
+
+    test('390 px : chaque format garde sa planche (colonne de 118 px à gauche, rangée de 150 px en haut)', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 900 })
+        await openIndex(page, 'components')
+
+        const widths = await page.evaluate(() => ({
+            horizontal: Math.round(document.querySelector('article[data-shape="horizontal"] .catalog-tile__plate')!.getBoundingClientRect().width),
+            vertical: Math.round(document.querySelector('article[data-shape="vertical"] .catalog-tile__plate')!.getBoundingClientRect().height)
+        }))
+
+        // La colonne et la rangée mesurent 118 et 150 px ; la planche y perd sa marge de 10 px.
+        expect(widths.horizontal).toBe(118 - 10)
+        expect(widths.vertical).toBe(150 - 10)
+    })
+})
+
+test.describe('cartes v4 (listes API)', () => {
+    for (const route of ['types', 'enums', 'interfaces']) {
+        test(`/${ route } : carré par défaut, horizontal dès 3 composants distincts, ni vertical ni mise en avant`, async ({ page }) => {
+            await page.setViewportSize({ width: 1440, height: 900 })
+            await openIndex(page, route)
+
+            const report = await page.evaluate(prefix => {
+                const cards = [...document.querySelectorAll<HTMLElement>(`article[data-cy^="${ prefix }-card-"]`)]
+
+                return {
+                    shapes: [...new Set(cards.map(el => el.dataset.shape))].sort(),
+                    highlights: cards.filter(el => el.dataset.highlight !== undefined).length,
+                    horizontalUsers: cards.filter(el => el.dataset.shape === 'horizontal').map(el => Number(/used by (\d+)/.exec(el.querySelector('.catalog-tile__line')?.textContent ?? '')?.[1] ?? 0)),
+                    squaresWithPlate: cards.filter(el => el.dataset.shape === 'square' && el.querySelector('.catalog-tile__plate')).length
+                }
+            }, route)
+
+            expect(report.shapes).not.toContain('vertical')
+            expect(report.highlights).toBe(0)
+            expect(report.squaresWithPlate).toBe(0)
+            for (const users of report.horizontalUsers) expect(users).toBeGreaterThanOrEqual(3)
+        })
+    }
 })
 
 test.describe('« lié à [composant] »', () => {
@@ -332,10 +414,10 @@ test.describe('« lié à [composant] »', () => {
             const uses = page.locator(`[data-cy="${ route }-uses"]`)
             await expect(uses).toBeVisible()
 
-            // Un composant réellement lié à une entrée de la liste : le nom de la 1re aquarelle « utilisé par » d'une tuile large.
+            // Un composant réellement lié à une entrée de la liste : le 1er nom de la ligne « utilisé par » d'une carte horizontale.
             const slug = await page.evaluate(prefix => {
-                const link = document.querySelector(`article[data-cy^="${ prefix }-card-"] ul[aria-label] .catalog-tile__used-item`)
-                return link?.textContent?.trim() ?? null
+                const line = document.querySelector(`article[data-cy^="${ prefix }-card-"][data-shape="horizontal"] .catalog-tile__line`)
+                return line?.textContent?.split(' · ')[1]?.split(', ')[0]?.trim() ?? null
             }, route)
             test.skip(slug === null, 'aucune tuile large avec ses composants dans cette liste')
 

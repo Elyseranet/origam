@@ -1,28 +1,31 @@
 /**
  * catalog-tile.util.ts — taille des tuiles de la mosaïque (#1680). Pur : aucune lecture de base.
  *
- * Une tuile est plus grande parce qu'elle a quelque chose de plus à montrer :
- * la largeur porte la famille (composants) ou les composants qui l'utilisent (listes API),
- * la hauteur porte les aperçus (composants) ou les valeurs documentées (listes API).
+ * Trois formats : carré (texte seul), horizontal (image à gauche : la famille ou les composants qui
+ * l'utilisent), vertical (image en haut : les variantes). La mise en avant n'est pas un 4e format.
  */
 
-import { API_TILE_MIN_COMPONENTS, API_TILE_MIN_VALUES, COMPONENT_TILE_MIN_FAMILY, OWN_COMPONENT_NAME } from '../consts/catalog-tile.const'
+import { API_TILE_MIN_COMPONENTS, COMPONENT_TILE_MIN_FAMILY, OWN_COMPONENT_NAME } from '../consts/catalog-tile.const'
 import type { IApiTileInput, ICatalogComponentRef, ICatalogTileSize, IComponentTileInput, IUsedByRelation } from '../interfaces/catalog-tile.interface'
 
-/** Composants : 2 de large à partir de 2 sous-composants, 2 de haut dès qu'il y a un aperçu de variante. */
-export function componentTileSize ({ familyCount, previewVariantCount }: IComponentTileInput): ICatalogTileSize {
+/**
+ * Composants (v4) : horizontal 2×1 = aquarelle ET au moins 2 sous-composants ; vertical 1×2 = aquarelle et variantes
+ * documentées, sans cette famille ; carré 1×1 = tout le reste. La mise en avant est un horizontal qui a aussi des variantes.
+ */
+export function componentTileSize ({ familyCount, previewVariantCount, hasWatercolor }: IComponentTileInput): ICatalogTileSize {
+    const horizontal = hasWatercolor && familyCount >= COMPONENT_TILE_MIN_FAMILY
+    const vertical = hasWatercolor && !horizontal && previewVariantCount > 0
+
     return {
-        tileCols: familyCount >= COMPONENT_TILE_MIN_FAMILY ? 2 : 1,
-        tileRows: previewVariantCount > 0 ? 2 : 1
+        tileCols: horizontal ? 2 : 1,
+        tileRows: vertical ? 2 : 1,
+        highlight: horizontal && previewVariantCount > 0
     }
 }
 
-/** Listes API : 2 de large à partir de 3 composants distincts, 2 de haut à partir de 4 valeurs documentées. */
-export function apiTileSize ({ usedByComponentCount, valueCount }: IApiTileInput): ICatalogTileSize {
-    return {
-        tileCols: usedByComponentCount >= API_TILE_MIN_COMPONENTS ? 2 : 1,
-        tileRows: valueCount >= API_TILE_MIN_VALUES ? 2 : 1
-    }
+/** Listes API : carré, horizontal à partir de 3 composants distincts ; ni vertical ni mise en avant. */
+export function apiTileSize ({ usedByComponentCount }: IApiTileInput): ICatalogTileSize {
+    return { tileCols: usedByComponentCount >= API_TILE_MIN_COMPONENTS ? 2 : 1, tileRows: 1, highlight: false }
 }
 
 /**

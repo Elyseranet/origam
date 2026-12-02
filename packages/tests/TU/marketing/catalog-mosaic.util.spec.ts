@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { filterTiles, layoutMosaic, normalizeSearch, orderMosaic } from '../../../marketing/src/utils/catalog-mosaic.util'
 import type { ICatalogTile } from '../../../marketing/src/interfaces/catalog-index.interface'
 
-interface IBox { name: string, cols: number, rows: number }
+interface IBox { name: string, cols: number, rows: number, highlight?: boolean }
 
-const box = (name: string, cols = 1, rows = 1): IBox => ({ name, cols, rows })
+const box = (name: string, cols = 1, rows = 1, highlight = false): IBox => ({ name, cols, rows, highlight })
 
 /** Rejoue le placement « première case libre après la précédente » du navigateur, sans `dense`, et compte les cases sautées. */
 function browserHoles (items: IBox[], columns: number): number {
@@ -49,6 +49,68 @@ function browserHoles (items: IBox[], columns: number): number {
 
     return holes
 }
+
+describe('layoutMosaic : cartes v4', () => {
+    const rowOf = (ordered: IBox[], name: string, columns = 4) => {
+        const occupied = new Set<string>()
+        let row = 0
+        let col = 0
+
+        for (const item of ordered) {
+            const cols = Math.min(item.cols, columns)
+
+            for (;;) {
+                if (col + cols > columns) { row++; col = 0; continue }
+
+                let free = true
+
+                for (let r = row; r < row + item.rows; r++) for (let c = col; c < col + cols; c++) if (occupied.has(`${ r }:${ c }`)) free = false
+
+                if (free) break
+
+                col++
+            }
+
+            for (let r = row; r < row + item.rows; r++) for (let c = col; c < col + cols; c++) occupied.add(`${ r }:${ c }`)
+
+            if (item.name === name) return row
+
+            col += cols
+        }
+
+        return -1
+    }
+
+    it('espace les cartes mises en avant d\'au moins 3 rangées, sans perdre ni dupliquer une carte', () => {
+        const items = [
+            box('hi1', 2, 1, true), box('hi2', 2, 1, true), box('hi3', 2, 1, true),
+            ...Array.from({ length: 40 }, (_, i) => box(`s${ String(i).padStart(2, '0') }`))
+        ]
+        const ordered = orderMosaic(items, 4)
+        const rows = ['hi1', 'hi2', 'hi3'].map(name => rowOf(ordered, name))
+
+        expect(ordered).toHaveLength(items.length)
+        expect(rows[1]! - rows[0]!).toBeGreaterThanOrEqual(3)
+        expect(rows[2]! - rows[1]!).toBeGreaterThanOrEqual(3)
+        expect(browserHoles(ordered, 4)).toBe(0)
+    })
+
+    it('une carte verticale (1 × 2) ne laisse aucun trou et le DOM suit le placement', () => {
+        const items = [box('a'), box('v', 1, 2), box('b'), box('c'), box('d'), box('e'), box('f'), box('g')]
+        const { ordered, holes } = layoutMosaic(items, 4)
+
+        expect(holes).toBe(0)
+        expect(browserHoles(ordered, 4)).toBe(0)
+        expect(ordered.map(i => i.name)).toHaveLength(items.length)
+    })
+
+    it('s\'il ne reste que des cartes mises en avant, l\'espacement cède plutôt que de laisser des cases vides', () => {
+        const { ordered } = layoutMosaic([box('hi1', 2, 1, true), box('hi2', 2, 1, true), box('hi3', 2, 1, true)], 4)
+
+        expect(ordered).toHaveLength(3)
+        expect(browserHoles(ordered, 4)).toBe(0)
+    })
+})
 
 describe('layoutMosaic', () => {
     it('keeps the input order when everything is 1 × 1', () => {
