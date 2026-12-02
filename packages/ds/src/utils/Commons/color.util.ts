@@ -15,6 +15,8 @@ import type { TIntent } from '../../types/Commons/intent.type'
 import { chunk, clamp, has, int, padEnd } from './commons.util'
 import { consoleWarn } from './console.util'
 
+const UNSAFE_CSS_VALUE = /[;{}\\<>@]|\/\*|\b(?:url|image|image-set|src|expression)\s*\(/i
+
 /*********************************************************
  * isCssColor
  *
@@ -39,9 +41,14 @@ import { consoleWarn } from './console.util'
  * `useElevation`'s equivalent custom-value detector
  * (`CUSTOM_BOX_SHADOW_REGEX`) already listed `color-mix` — this brings
  * `isCssColor` in line with it.
+ *
+ * @description
+ * #1674 — the value is interpolated into `prop: ${color}`, so anything that can
+ * end the declaration (`;`), escape the block (`{ }` `\` `<` `>`), open a
+ * comment or fetch a resource (`url(`…) is refused.
  ********************************************************/
 export function isCssColor (color?: string | null | false): boolean {
-    return !!color && (
+    return !!color && !UNSAFE_CSS_VALUE.test(color) && (
         /^(#|var\(--|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix|color)\()/i.test(color) ||
         CSS_NAMED_COLORS.has(color.toLowerCase())
     )

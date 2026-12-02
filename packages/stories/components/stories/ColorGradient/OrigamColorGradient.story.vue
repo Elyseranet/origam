@@ -171,6 +171,30 @@
 				</StoryGroup>
 			</template>
 		</Variant>
+		<Variant title="Injection guard">
+			<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; align-items: flex-start;">
+				<origam-btn
+						bg-color="#ff0080"
+						text="Legit hex"
+						data-cy="inj-btn-legit"
+				/>
+				<origam-btn
+						bg-color="#ff0080; position: fixed; inset: 0; z-index: 99"
+						text="Injected bg"
+						data-cy="inj-btn-bg"
+				/>
+				<origam-btn
+						color="#ff0080; outline: 9px solid red"
+						text="Injected fg"
+						data-cy="inj-btn-fg"
+				/>
+				<origam-title
+						color="#ff0080; position: fixed; inset: 0"
+						text="Injected title"
+						data-cy="inj-title"
+				/>
+			</div>
+		</Variant>
 	</Story>
 </template>
 
