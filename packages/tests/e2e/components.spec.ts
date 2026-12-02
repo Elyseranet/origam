@@ -3,7 +3,7 @@
  *
  * Vérifie que /components et /components/{slug} fonctionnent correctement :
  * - /components charge sans erreur JS console
- * - /components affiche des OrigamCard cliquables vers /components/*
+ * - /components affiche des tuiles OrigamCard dont le nom est un lien vers /components/*
  * - /components/btn charge avec Props OrigamTable non vide
  * - /components/btn affiche la section composants liés (BtnGroup/BtnToggle)
  * - Zéro HTML brut interdit (pas de h1..h6, ul/li natifs au niveau page)
@@ -47,40 +47,27 @@ test.describe('/components — catalogue', () => {
         await expect(page.locator('[data-cy="components-hero-badge"]')).toBeVisible()
     })
 
-    test('les cards de composants sont des OrigamCard et ont un lien vers /components/*', async ({ page }) => {
-        const cardLinks = page.locator('[data-cy^="components-card-"]')
-        const count = await cardLinks.count()
+    test('les tuiles de composants sont des OrigamCard (article) dont le nom est un lien vers /components/*', async ({ page }) => {
+        const tiles = page.locator('article[data-cy^="components-card-"]')
+        const count = await tiles.count()
         expect(count).toBeGreaterThan(10)
 
-        const firstCardLink = cardLinks.first()
-        await expect(firstCardLink).toHaveClass(/origam-card/)
+        const firstTile = tiles.first()
+        await expect(firstTile).toHaveClass(/origam-card/)
 
-        const href = await firstCardLink.evaluate((el) => (el as HTMLAnchorElement).href)
+        const href = await firstTile.locator('h3 a').evaluate((el) => (el as HTMLAnchorElement).href)
         expect(href).toMatch(/\/components\/[a-z]/)
     })
 
-    test('le catalogue est groupé par catégorie avec des OrigamTitle h2', async ({ page }) => {
-        const categoryTitles = page.locator('.catalog-group__title')
-        const count = await categoryTitles.count()
-        expect(count).toBeGreaterThanOrEqual(5)
-        for (let i = 0; i < count; i++) {
-            await expect(categoryTitles.nth(i)).toHaveClass(/origam-title/)
-        }
+    test('le catalogue n\'est pas regroupé : aucun titre de groupe, une seule mosaïque', async ({ page }) => {
+        await expect(page.locator('main h2')).toHaveCount(0)
+        await expect(page.locator('[data-cy="components-grid"]')).toHaveCount(1)
     })
 
-    test('la grid de composants est présente dans chaque catégorie', async ({ page }) => {
-        const grids = page.locator('.catalog-group__grid')
-        const count = await grids.count()
-        expect(count).toBeGreaterThanOrEqual(5)
-    })
-
-    test('les chips famille sont des OrigamChip sur les composants avec famille', async ({ page }) => {
-        const familyChips = page.locator('[data-cy^="components-card-"] .origam-chip')
-        const count = await familyChips.count()
-        expect(count).toBeGreaterThan(0)
-        for (let i = 0; i < Math.min(count, 5); i++) {
-            await expect(familyChips.nth(i)).toHaveClass(/origam-chip/)
-        }
+    test('les familles sont des listes de sous-composants sur les tuiles larges', async ({ page }) => {
+        const families = page.locator('article[data-cy^="components-card-"] ul.catalog-tile__family')
+        expect(await families.count()).toBeGreaterThan(0)
+        await expect(families.first().locator('li').first()).toBeVisible()
     })
 
     test('audit a11y axe-core /components — 0 violation critical/serious', async ({ page }) => {
