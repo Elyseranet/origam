@@ -1,18 +1,18 @@
-import type { TCatalogCapability, TCatalogTagType, TCatalogTileSpan } from '../types/catalog-tile.type'
+import type { TCatalogCapability, TCatalogCardShape, TCatalogTagType } from '../types/catalog-tile.type'
 
-/** Taille d'une tuile de la mosaïque, en cases de grille, et si elle est mise en avant (variante de l'horizontale). */
+/**
+ * Ce qu'une entrée PEUT être. Le format réel est tiré au rendu, à partir d'une graine (`drawCardFormats`) : la donnée
+ * ne dit que les formats possibles, jamais celui qui s'affiche.
+ */
 export interface ICatalogTileSize {
-    tileCols: TCatalogTileSpan
-    tileRows: TCatalogTileSpan
-    highlight: boolean
+    /** Formats possibles, `square` toujours inclus : une carte sans image n'invente jamais de planche. */
+    tileShapes: TCatalogCardShape[]
+    /** Peut être mise en avant : elle a une aquarelle, donc peut tomber en horizontal. */
+    highlightable: boolean
 }
 
 /** Mesures dont dépend la taille d'une tuile de composant. */
 export interface IComponentTileInput {
-    /** Nombre de sous-composants (entrées dont `parent_slug` vaut ce composant). */
-    familyCount: number
-    /** Nombre d'aperçus de variantes (`kind_extra.previewVariants`). */
-    previewVariantCount: number
     /** Le composant a son aquarelle `og-c-*` (alias compris) : sans elle, la carte est carrée, texte seul. */
     hasWatercolor: boolean
 }

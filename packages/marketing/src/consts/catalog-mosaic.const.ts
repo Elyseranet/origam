@@ -2,6 +2,7 @@ import type { TReferenceKind } from '~/types/api-reference.type'
 import { ENSO_BRUSH_IVORY, ENSO_BRUSH_VIOLET } from '~/consts/enso.const'
 import type { IEnsoArt } from '~/interfaces/enso.interface'
 import type { TCatalogMosaicColumns } from '~/types/catalog-mosaic.type'
+import type { TCatalogCardShape } from '~/types/catalog-tile.type'
 
 /** Colonnes de la mosaïque : bureau, tablette (601 à 1000 px) et mobile (600 px et moins). */
 export const CATALOG_MOSAIC_COLUMNS: Readonly<Record<'DESKTOP' | 'TABLET' | 'MOBILE', TCatalogMosaicColumns>> = {
@@ -65,3 +66,15 @@ export const CATALOG_PHRASE_BRUSH: IEnsoArt = {
 
 /** Largeur d'affichage (px) du pinceau de la phrase : choisit le fichier 1x / 2x. */
 export const CATALOG_PHRASE_BRUSH_WIDTH = 420
+
+/** Clé `useState` de la graine du tirage des formats : tirée une fois par requête côté serveur, relue telle quelle à l'hydratation. */
+export const CATALOG_CARD_SEED_KEY = 'catalog-card-seed'
+
+/** Poids du tirage du format, parmi les formats qu'une carte peut porter. Composants avec aquarelle : de tout, le carré un peu devant. */
+export const CATALOG_SHAPE_WEIGHTS: Readonly<Record<'component' | 'api', Readonly<Record<TCatalogCardShape, number>>>> = {
+    component: { square: 4, horizontal: 3, vertical: 3 },
+    api: { square: 1, horizontal: 1, vertical: 0 }
+}
+
+/** Cartes mises en avant au plus par liste, parmi les horizontales éligibles (≈ 1 sur 10 de /components). */
+export const CATALOG_HIGHLIGHT_MAX = 9

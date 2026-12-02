@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { CATALOG_INDEX_ROUTES, CATALOG_TILE_MAX_LISTED, CATALOG_TILE_MAX_USER_ICONS } from '~/consts/catalog-mosaic.const'
+import { CATALOG_API_KINDS, CATALOG_CARD_SEED_KEY, CATALOG_HIGHLIGHT_MAX, CATALOG_INDEX_ROUTES, CATALOG_SHAPE_WEIGHTS, CATALOG_TILE_MAX_LISTED, CATALOG_TILE_MAX_USER_ICONS } from '~/consts/catalog-mosaic.const'
 import { CATALOG_CATEGORY_ICONS } from '~/consts/catalog-icon.const'
 import { CATALOG_CATEGORY_PASTEL, CATALOG_PASTEL_FALLBACK } from '~/consts/catalog-tile.const'
 import { CATALOG_FILTER_FACET, CATALOG_QUERY_KEY } from '~/enums/catalog-mosaic.enum'
@@ -17,6 +17,7 @@ import type {
 import type { ICatalogCategoryTile } from '~/interfaces/catalog-tile.interface'
 import type { TReferenceKind } from '~/types/api-reference.type'
 import { catalogComponentIcon, catalogIcon } from '~/utils/catalog-icon.util'
+import { drawCardFormats } from '~/utils/catalog-card-draw.util'
 import { filterTiles, normalizeSearch } from '~/utils/catalog-mosaic.util'
 
 /*********************************************************
@@ -42,6 +43,11 @@ export async function useCatalogIndex (kind: TReferenceKind) {
     const { t } = useT()
     const route = useRoute()
     const router = useRouter()
+
+    // Avant le premier `await` : après lui, `useNuxtApp()` n'a plus de contexte.
+    // Une graine par requête serveur (tirée dans l'init de `useState`, jamais au rendu), transmise au client par l'état Nuxt :
+    // SSR et hydratation tirent les mêmes formats, la visite reste stable, un nouveau chargement en tire d'autres.
+    const seed = useState<number>(CATALOG_CARD_SEED_KEY, () => Math.floor(Math.random() * 2 ** 32))
 
     /*********************************************************
      * Données
@@ -109,7 +115,16 @@ export async function useCatalogIndex (kind: TReferenceKind) {
         label: tag.type === 'category' ? categoryLabel(tag.key) : t(tag.labelKey, tag.labelFallback)
     })
 
+    // Le tirage porte sur TOUTES les entrées, pas sur les visibles : filtrer ne change le format d'aucune carte.
+    const draws = computed(() => drawCardFormats(
+        entries.value.map(entry => ({ slug: entry.slug, shapes: entry.tileShapes ?? ['square'], highlightable: entry.highlightable ?? false })),
+        seed.value,
+        CATALOG_SHAPE_WEIGHTS[CATALOG_API_KINDS.includes(kind) || kind === 'directive' ? 'api' : 'component'],
+        CATALOG_HIGHLIGHT_MAX
+    ))
+
     const toTile = (entry: ICatalogEntry): ICatalogTile => {
+        const draw = draws.value.get(entry.slug)
         const category = entry.category ?? null
         const description = entry.descriptionFallback ? t(entry.descriptionKey ?? '', entry.descriptionFallback) : null
         const tags = (entry.tags ?? []).filter(tag => kind !== 'component' || tag.type !== 'category').map(toTag)
@@ -126,9 +141,9 @@ export async function useCatalogIndex (kind: TReferenceKind) {
             categoryLabel: category ? categoryLabel(category) : '',
             pastel: CATALOG_CATEGORY_PASTEL[category ?? ''] ?? CATALOG_PASTEL_FALLBACK,
             description,
-            cols: entry.tileCols ?? 1,
-            rows: entry.tileRows ?? 1,
-            highlight: entry.highlight ?? false,
+            cols: draw?.shape === 'horizontal' ? 2 : 1,
+            rows: draw?.shape === 'vertical' ? 2 : 1,
+            highlight: draw?.highlight ?? false,
             tags,
             family,
             usedBy: (entry.usedBy ?? []).slice(0, CATALOG_TILE_MAX_LISTED).map(user => ({ slug: user.slug, name: user.name, icon: catalogIcon('component', user.slug) })),

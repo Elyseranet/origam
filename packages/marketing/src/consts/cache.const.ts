@@ -39,10 +39,13 @@ export const EXTERNAL_CACHE_TTL_SECONDS = 3600
  * v4 (#1680) : les entrées gagnent `highlight`, la taille suit les cartes v4 (plus de 2×2, aquarelle exigée) ; une entrée v3
  * n'a pas ce champ et porte l'ancienne règle de taille.
  *
+ * v5 (#1680) : `tileCols` / `tileRows` / `highlight` laissent la place à `tileShapes` (formats possibles) et `highlightable` ;
+ * le format affiché est tiré au rendu. Une entrée v4 porte l'ancien contrat.
+ *
  * Inutile en revanche pour un changement qui ne modifie pas la forme (valeur
  * corrigée, requête optimisée) : le TTL suffit.
  */
-export const REFERENCE_CACHE_FORMAT_VERSION = 'v4'
+export const REFERENCE_CACHE_FORMAT_VERSION = 'v5'
 
 /**
  * Préfixe de stockage (unstorage) sous lequel Nitro écrit les entrées des

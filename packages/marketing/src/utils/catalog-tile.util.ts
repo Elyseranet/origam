@@ -1,31 +1,26 @@
 /**
  * catalog-tile.util.ts — taille des tuiles de la mosaïque (#1680). Pur : aucune lecture de base.
  *
- * Trois formats : carré (texte seul), horizontal (image à gauche : la famille ou les composants qui
- * l'utilisent), vertical (image en haut : les variantes). La mise en avant n'est pas un 4e format.
+ * Trois formats : carré (texte seul), horizontal (image à gauche), vertical (image en haut). La donnée dit les formats
+ * possibles ; le tirage au rendu choisit (`catalog-card-draw.util.ts`).
  */
 
-import { API_TILE_MIN_COMPONENTS, COMPONENT_TILE_MIN_FAMILY, OWN_COMPONENT_NAME } from '../consts/catalog-tile.const'
+import { API_TILE_MIN_COMPONENTS, OWN_COMPONENT_NAME } from '../consts/catalog-tile.const'
 import type { IApiTileInput, ICatalogComponentRef, ICatalogTileSize, IComponentTileInput, IUsedByRelation } from '../interfaces/catalog-tile.interface'
 
 /**
- * Composants (v4) : horizontal 2×1 = aquarelle ET au moins 2 sous-composants ; vertical 1×2 = aquarelle et variantes
- * documentées, sans cette famille ; carré 1×1 = tout le reste. La mise en avant est un horizontal qui a aussi des variantes.
+ * Composants : avec une aquarelle, les trois formats sont possibles et la mise en avant aussi (elle tombe sur un
+ * horizontal) ; sans, carré seulement.
  */
-export function componentTileSize ({ familyCount, previewVariantCount, hasWatercolor }: IComponentTileInput): ICatalogTileSize {
-    const horizontal = hasWatercolor && familyCount >= COMPONENT_TILE_MIN_FAMILY
-    const vertical = hasWatercolor && !horizontal && previewVariantCount > 0
-
-    return {
-        tileCols: horizontal ? 2 : 1,
-        tileRows: vertical ? 2 : 1,
-        highlight: horizontal && previewVariantCount > 0
-    }
+export function componentTileSize ({ hasWatercolor }: IComponentTileInput): ICatalogTileSize {
+    return hasWatercolor
+        ? { tileShapes: ['square', 'horizontal', 'vertical'], highlightable: true }
+        : { tileShapes: ['square'], highlightable: false }
 }
 
-/** Listes API : carré, horizontal à partir de 3 composants distincts ; ni vertical ni mise en avant. */
+/** Listes API : carré, ou horizontal dès 3 composants distincts (leurs aquarelles sur la planche) ; ni vertical ni mise en avant. */
 export function apiTileSize ({ usedByComponentCount }: IApiTileInput): ICatalogTileSize {
-    return { tileCols: usedByComponentCount >= API_TILE_MIN_COMPONENTS ? 2 : 1, tileRows: 1, highlight: false }
+    return { tileShapes: usedByComponentCount >= API_TILE_MIN_COMPONENTS ? ['square', 'horizontal'] : ['square'], highlightable: false }
 }
 
 /**

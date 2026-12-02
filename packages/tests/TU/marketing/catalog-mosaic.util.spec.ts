@@ -104,11 +104,21 @@ describe('layoutMosaic : cartes v4', () => {
         expect(ordered.map(i => i.name)).toHaveLength(items.length)
     })
 
-    it('s\'il ne reste que des cartes mises en avant, l\'espacement cède plutôt que de laisser des cases vides', () => {
-        const { ordered } = layoutMosaic([box('hi1', 2, 1, true), box('hi2', 2, 1, true), box('hi3', 2, 1, true)], 4)
+    it('s\'il ne reste que des cartes mises en avant trop proches, les suivantes perdent leur mise en avant : ni grappe, ni trou', () => {
+        const { ordered, holes } = layoutMosaic([box('hi1', 2, 1, true), box('hi2', 2, 1, true), box('hi3', 2, 1, true)], 4)
 
         expect(ordered).toHaveLength(3)
+        expect(holes).toBe(0)
+        expect(ordered.map(i => i.highlight)).toEqual([true, false, false])
         expect(browserHoles(ordered, 4)).toBe(0)
+    })
+
+    it('les mises en avant restantes sont toutes espacées d\'au moins 3 rangées, même quand la fin de liste n\'a plus de carrés', () => {
+        const items = [...Array.from({ length: 8 }, (_, i) => box(`s${ i }`)), ...Array.from({ length: 6 }, (_, i) => box(`z-hi${ i }`, 2, 1, true))]
+        const ordered = orderMosaic(items, 4)
+        const rows = ordered.filter(i => i.highlight).map(i => rowOf(ordered, i.name))
+
+        for (let i = 1; i < rows.length; i++) expect(rows[i]! - rows[i - 1]!).toBeGreaterThanOrEqual(3)
     })
 })
 

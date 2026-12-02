@@ -1,9 +1,6 @@
 import type { TCatalogCapability, TCatalogPastel } from '../types/catalog-tile.type'
 
-/** Composants : carte horizontale à partir de ce nombre de sous-composants (`parent_slug`), si l'aquarelle existe. */
-export const COMPONENT_TILE_MIN_FAMILY = 2
-
-/** Listes API : largeur 2 à partir de ce nombre de composants DISTINCTS qui utilisent l'entrée. */
+/** Listes API : horizontal possible à partir de ce nombre de composants DISTINCTS qui utilisent l'entrée. */
 export const API_TILE_MIN_COMPONENTS = 3
 
 /** Capacités exposées en tags, dans l'ordre d'affichage, avec leur clé i18n. */

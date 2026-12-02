@@ -325,8 +325,9 @@ test.describe('cartes v4 (composants)', () => {
                 squaresWithPlate: cards.filter(el => shape(el) === 'square' && el.querySelector('.catalog-tile__plate')).length,
                 platesWithoutArt: cards.filter(el => shape(el) !== 'square' && broken(el)).map(el => el.dataset.cy),
                 previews: document.querySelectorAll('[class*="catalog-preview"]').length,
-                horizontalOk: cards.filter(el => shape(el) === 'horizontal').every(el => /sub-component/.test(el.querySelector('.catalog-tile__line')?.textContent ?? '')),
-                verticalOk: cards.filter(el => shape(el) === 'vertical').every(el => /variant/.test(el.querySelector('.catalog-tile__line')?.textContent ?? '')),
+                // Le format est tiré : une horizontale peut n'avoir aucune famille, une verticale aucune variante. Sa ligne, si elle existe, dit la bonne chose.
+                horizontalOk: cards.filter(el => shape(el) === 'horizontal').every(el => { const line = el.querySelector('.catalog-tile__line')?.textContent; return !line || /sub-component/.test(line) }),
+                verticalOk: cards.filter(el => shape(el) === 'vertical').every(el => { const line = el.querySelector('.catalog-tile__line')?.textContent; return !line || /variant/.test(line) }),
                 highlightNotHorizontal: cards.filter(el => el.dataset.highlight !== undefined && shape(el) !== 'horizontal').length,
                 highlights: cards.filter(el => el.dataset.highlight !== undefined).length
             }
@@ -378,6 +379,65 @@ test.describe('cartes v4 (composants)', () => {
         // La colonne et la rangée mesurent 118 et 150 px ; la planche y perd sa marge de 10 px.
         expect(widths.horizontal).toBe(118 - 10)
         expect(widths.vertical).toBe(150 - 10)
+    })
+})
+
+test.describe('formats tirés au hasard', () => {
+    const shapesOf = (page: Page, route: string) => page.evaluate(prefix => [...document.querySelectorAll<HTMLElement>(`article[data-cy^="${ prefix }-card-"]`)]
+        .map(el => `${ el.dataset.cy!.slice(prefix.length + 6) }:${ el.dataset.shape }${ el.dataset.highlight !== undefined ? '*' : '' }`), route)
+
+    for (const route of ['components', 'types']) {
+        test(`/${ route } : le serveur et l'hydratation rendent les mêmes formats, sans « Hydration mismatch »`, async ({ page }) => {
+            await page.setViewportSize({ width: 1440, height: 900 })
+            const messages: string[] = []
+            page.on('console', message => messages.push(message.text()))
+
+            const response = await page.goto(`/${ route }`, { waitUntil: 'load' })
+            const html = await response!.text()
+            await page.locator(`[data-cy^="${ route }-card-"]`).first().waitFor({ state: 'visible', timeout: 30_000 })
+            await hydrated(page)
+
+            const server = [...html.matchAll(new RegExp(`data-cy="${ route }-card-([^"]+)"[^>]*?data-shape="(\\w+)"([^>]*)>`, 'g'))]
+                .map(match => `${ match[1] }:${ match[2] }${ match[3]!.includes('data-highlight') ? '*' : '' }`)
+            const client = await shapesOf(page, route)
+
+            expect(server.length).toBeGreaterThan(3)
+            expect(client).toEqual(server)
+            expect(messages.filter(text => /hydrat/i.test(text)), 'avertissements d\'hydratation').toEqual([])
+        })
+    }
+
+    test('deux chargements donnent deux mosaïques différentes', async ({ page }) => {
+        await openIndex(page, 'components')
+        const first = await shapesOf(page, 'components')
+        await page.reload({ waitUntil: 'load' })
+        await page.locator('[data-cy^="components-card-"]').first().waitFor({ state: 'visible', timeout: 30_000 })
+        await hydrated(page)
+
+        expect(await shapesOf(page, 'components')).not.toEqual(first)
+    })
+
+    test('filtrer ne re-tire rien : une carte garde son format', async ({ page }) => {
+        await openIndex(page, 'components')
+        const before = new Map((await shapesOf(page, 'components')).map(entry => [entry.split(':')[0]!, entry]))
+        const total = before.size
+
+        await page.locator('[data-cy="components-search"] input').fill('field')
+        await expect.poll(() => tiles(page, 'components').count()).toBeLessThan(total)
+
+        const after = await shapesOf(page, 'components')
+        expect(after.length).toBeGreaterThan(0)
+        for (const entry of after) expect(entry, 'même format qu\'avant le filtre').toBe(before.get(entry.split(':')[0]!))
+    })
+
+    test('une carte sans aquarelle reste carrée, quel que soit le tirage', async ({ page }) => {
+        await openIndex(page, 'components')
+
+        const wrong = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('article[data-cy^="components-card-"]')]
+            .filter(el => el.dataset.shape !== 'square' && !el.querySelector('.catalog-tile__plate i[class*="og-c-"]'))
+            .map(el => el.dataset.cy))
+
+        expect(wrong).toEqual([])
     })
 })
 

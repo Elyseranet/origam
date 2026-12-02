@@ -6,47 +6,24 @@ import { describe, expect, it } from 'vitest'
 import { apiTileSize, componentTileSize, countDistinctComponents, distinctComponents } from '../../../marketing/src/utils/catalog-tile.util'
 import { buildEntryExtras, componentCapabilities } from '../../../marketing/src/utils/catalog-entry-extras.util'
 
-describe('componentTileSize (cartes v4)', () => {
-    const size = (familyCount: number, previewVariantCount: number, hasWatercolor = true) => componentTileSize({ familyCount, previewVariantCount, hasWatercolor })
-
-    it('carré 1 × 1 sans famille ni variante', () => {
-        expect(size(0, 0)).toEqual({ tileCols: 1, tileRows: 1, highlight: false })
+describe('componentTileSize : formats possibles', () => {
+    it('avec une aquarelle : les trois formats et la mise en avant sont possibles', () => {
+        expect(componentTileSize({ hasWatercolor: true })).toEqual({ tileShapes: ['square', 'horizontal', 'vertical'], highlightable: true })
     })
 
-    it('un seul sous-composant sans variante reste carré', () => {
-        expect(size(1, 0)).toEqual({ tileCols: 1, tileRows: 1, highlight: false })
-    })
-
-    it('2 sous-composants et une aquarelle : horizontal 2 × 1', () => {
-        expect(size(2, 0)).toEqual({ tileCols: 2, tileRows: 1, highlight: false })
-    })
-
-    it('une variante, sans famille : vertical 1 × 2', () => {
-        expect(size(0, 1)).toEqual({ tileCols: 1, tileRows: 2, highlight: false })
-    })
-
-    it('un seul sous-composant avec variantes : vertical (la famille ne fait pas l\'horizontal)', () => {
-        expect(size(1, 3)).toEqual({ tileCols: 1, tileRows: 2, highlight: false })
-    })
-
-    it('famille ET variantes : horizontal mis en avant, jamais 2 × 2', () => {
-        expect(size(24, 6)).toEqual({ tileCols: 2, tileRows: 1, highlight: true })
-    })
-
-    it('sans aquarelle : carré quoi qu\'il y ait à montrer', () => {
-        expect(size(24, 6, false)).toEqual({ tileCols: 1, tileRows: 1, highlight: false })
-        expect(size(0, 4, false)).toEqual({ tileCols: 1, tileRows: 1, highlight: false })
+    it('sans aquarelle : carré seulement, jamais de mise en avant (on n\'invente pas d\'image)', () => {
+        expect(componentTileSize({ hasWatercolor: false })).toEqual({ tileShapes: ['square'], highlightable: false })
     })
 })
 
-describe('apiTileSize', () => {
+describe('apiTileSize : formats possibles', () => {
     it.each([
-        [0, 1],
-        [2, 1],
-        [3, 2],
-        [40, 2]
-    ])('%i composants → %i colonne(s), toujours 1 rangée, jamais mis en avant', (usedByComponentCount, tileCols) => {
-        expect(apiTileSize({ usedByComponentCount })).toEqual({ tileCols, tileRows: 1, highlight: false })
+        [0, ['square']],
+        [2, ['square']],
+        [3, ['square', 'horizontal']],
+        [40, ['square', 'horizontal']]
+    ])('%i composants → %j, jamais de vertical ni de mise en avant', (usedByComponentCount, tileShapes) => {
+        expect(apiTileSize({ usedByComponentCount })).toEqual({ tileShapes, highlightable: false })
     })
 })
 
@@ -110,7 +87,7 @@ describe('buildEntryExtras', () => {
             usedBy: []
         }, 'btn')
 
-        expect(extras).toMatchObject({ tileCols: 2, tileRows: 1, highlight: true, previewVariantCount: 1, capabilities: ['events', 'keyboard'] })
+        expect(extras).toMatchObject({ tileShapes: ['square', 'horizontal', 'vertical'], highlightable: true, previewVariantCount: 1, capabilities: ['events', 'keyboard'] })
         expect(extras.tags.map(t => `${t.type}:${t.key}`)).toEqual(['category:Form & Input', 'capability:events', 'capability:keyboard'])
         expect(extras.tags[0].labelKey).toBe('catalog_categories.component.form_input')
     })
@@ -118,7 +95,7 @@ describe('buildEntryExtras', () => {
     it('une entrée API : taille issue de used_by seul, pas de capacité', () => {
         const extras = buildEntryExtras('type', 'Layout', { kindExtra: null, hasEmits: false, familyCount: 0, usedByComponentCount: 3, valueCount: 5, values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }] }, 'intent')
 
-        expect(extras).toMatchObject({ tileCols: 2, tileRows: 1, highlight: false, capabilities: [], values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }], previewVariants: [] })
+        expect(extras).toMatchObject({ tileShapes: ['square', 'horizontal'], highlightable: false, capabilities: [], values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }], previewVariants: [] })
     })
 
     it('sans catégorie : pas de tag catégorie', () => {
@@ -154,23 +131,13 @@ describe('previewVariants / values', () => {
 describe('variantes documentées', () => {
     const measures = (previewVariants: unknown[]) => ({ kindExtra: { previewVariants }, hasEmits: false, familyCount: 0, usedByComponentCount: 0, valueCount: 0, values: [], usedBy: [] })
 
-    it('une variante suffit pour le vertical d\'un composant qui a son aquarelle', () => {
-        expect(buildEntryExtras('component', 'X', measures([{ label: 'a', props: {} }]), 'btn')).toMatchObject({ tileCols: 1, tileRows: 2, previewVariantCount: 1 })
-    })
-
     it('les variantes comptent même si elles ne se rendraient pas seules (Bracket, ExpansionPanel : plus aucun aperçu dans les cartes)', () => {
         for (const slug of ['bracket', 'expansion-panel', 'audio']) {
             expect(buildEntryExtras('component', 'X', measures([{ label: 'a', props: { src: 'x' } }]), slug)).toMatchObject({ previewVariantCount: 1 })
         }
     })
 
-    it('sans aquarelle, des variantes ne font ni vertical ni mise en avant', () => {
-        expect(buildEntryExtras('component', 'X', measures([{ label: 'a', props: {} }]), 'no-such-component')).toMatchObject({ tileCols: 1, tileRows: 1, highlight: false })
-    })
-
-    it('famille ET variantes avec aquarelle : mise en avant, horizontale', () => {
-        const m = { ...measures([{ label: 'a', props: {} }]), familyCount: 3 }
-
-        expect(buildEntryExtras('component', 'X', m, 'btn')).toMatchObject({ tileCols: 2, tileRows: 1, highlight: true })
+    it('sans aquarelle, des variantes ne donnent aucun format de plus', () => {
+        expect(buildEntryExtras('component', 'X', measures([{ label: 'a', props: {} }]), 'no-such-component')).toMatchObject({ tileShapes: ['square'], highlightable: false })
     })
 })

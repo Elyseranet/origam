@@ -1,7 +1,7 @@
 import type { IComponentPreviewVariant } from '~/interfaces/components-catalog.interface'
 import type { CATALOG_FILTER_FACET } from '~/enums/catalog-mosaic.enum'
 import type { ICatalogEntryExtras } from '~/interfaces/catalog-tile.interface'
-import type { TCatalogPastel, TCatalogTileSpan } from '~/types/catalog-tile.type'
+import type { TCatalogCardShape, TCatalogPastel, TCatalogTileSpan } from '~/types/catalog-tile.type'
 import type { TReferenceKind } from '~/types/api-reference.type'
 
 /**
@@ -22,6 +22,21 @@ export interface ICatalogEntry extends Partial<ICatalogEntryExtras> {
     /** Premières valeurs documentées. */
     values?: string[]
     previewVariants?: IComponentPreviewVariant[]
+}
+
+/** Ce que la donnée dit d'une entrée pour le tirage de son format. */
+export interface ICatalogCardDrawInput {
+    slug: string
+    /** Formats possibles (`square` toujours possible). */
+    shapes: TCatalogCardShape[]
+    /** Peut être mise en avant si elle tombe en horizontal. */
+    highlightable: boolean
+}
+
+/** Le format tiré pour une entrée. */
+export interface ICatalogCardDraw {
+    shape: TCatalogCardShape
+    highlight: boolean
 }
 
 /** Une catégorie prête à s'afficher : tuile de la bande ou tag. */

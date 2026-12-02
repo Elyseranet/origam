@@ -24,7 +24,7 @@ export interface IMosaicLayout<T> {
  * tient pas dans la fin d'une rangée laisse donc un trou. On simule ce placement : à chaque case libre, on prend la PREMIÈRE
  * tuile restante qui y tient, ce qui déplace le moins possible l'ordre alphabétique d'entrée. Quand aucune ne tient, la case reste
  * vide, exactement comme le navigateur le ferait.
- * Une tuile mise en avant n'est prise que si la précédente est à 3 rangées au moins (sauf s'il ne reste qu'elles).
+ * Une tuile mise en avant n'est prise que si la précédente est à 3 rangées au moins (s'il ne reste qu'elles, celles qui ne le sont pas perdent leur mise en avant).
  *
  * @param items tuiles dans leur ordre de lecture souhaité (alphabétique)
  * @param columns colonnes de la grille ; à 1 colonne l'ordre ne bouge pas
@@ -67,6 +67,9 @@ export function layoutMosaic<T extends ISpan> (items: readonly T[], columns: num
         const spaced = (entry: ISpan) => !entry.highlight || row - lastHighlightRow >= HIGHLIGHT_MIN_GAP_ROWS
         const onlyHighlights = remaining.every(entry => entry.item.highlight)
         const index = remaining.findIndex(entry => fits(entry, row, col) && (onlyHighlights || spaced(entry)))
+        // Il ne reste que des mises en avant et aucune n'est assez éloignée : plutôt que des cases vides ou un espacement rompu,
+        // la tuile prend sa place SANS mise en avant (la rareté vaut mieux que la grappe).
+        const demoted = index !== -1 && remaining[index]!.highlight === true && !spaced(remaining[index]!)
 
         if (index === -1) {
             mark(row, col)
@@ -81,9 +84,9 @@ export function layoutMosaic<T extends ISpan> (items: readonly T[], columns: num
             for (let c = col; c < col + entry!.cols; c++) mark(r, c)
         }
 
-        if (entry!.item.highlight) lastHighlightRow = row
+        if (entry!.item.highlight && !demoted) lastHighlightRow = row
 
-        ordered.push(entry!.item)
+        ordered.push(demoted ? { ...entry!.item, highlight: false } : entry!.item)
         position += entry!.cols
     }
 

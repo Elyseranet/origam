@@ -64,8 +64,8 @@ test.describe('/components — catalogue', () => {
         await expect(page.locator('[data-cy="components-grid"]')).toHaveCount(1)
     })
 
-    test('la famille tient sur une ligne mono des cartes horizontales', async ({ page }) => {
-        const families = page.locator('article[data-cy^="components-card-"][data-shape="horizontal"] .catalog-tile__line')
+    test('la famille, quand elle existe, tient sur une ligne mono des cartes horizontales', async ({ page }) => {
+        const families = page.locator('article[data-cy^="components-card-"][data-shape="horizontal"] .catalog-tile__line', { hasText: /sub-component/ })
         expect(await families.count()).toBeGreaterThan(0)
         await expect(families.first()).toContainText(/sub-component/)
     })
