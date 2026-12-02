@@ -100,8 +100,10 @@ test.describe('/components/{slug} — playground engine (#1145)', () => {
         expect(cartoon.mode).toBe(origam.mode)
         expect(cartoon.look).not.toBe(origam.look)
 
-        /* #1173 — Light / Dark / Auto group; Auto pins no `data-mode` (follows the site). */
-        expect(cartoon.mode).toBeNull()
+        /* #1173 / #1683 / #1696 — Light / Dark / Auto group; Auto resolves to the SITE's mode. A branded
+           provider re-declares the whole token set (light), so an unpinned `data-mode` would stay light. */
+        const siteMode = () => page.evaluate(() => document.documentElement.dataset.mode)
+        expect(cartoon.mode).toBe(await siteMode())
 
         await page.locator('[data-cy="component-playground-mode-dark"]').click()
         await expect.poll(async () => (await read()).mode).toBe('dark')
@@ -115,8 +117,24 @@ test.describe('/components/{slug} — playground engine (#1145)', () => {
         expect(light.look).not.toBe(dark.look)
 
         await page.locator('[data-cy="component-playground-mode-auto"]').click()
-        await expect.poll(async () => (await read()).mode).toBeNull()
+        await expect.poll(async () => (await read()).mode).toBe(await siteMode())
     })
+
+    for (const mode of ['light', 'dark'] as const) {
+        test(`btn: the preview in Auto follows the site mode — ${mode} (#1683, #1696)`, async ({ page, context, baseURL }) => {
+            await context.addCookies([{ name: 'origam-mode', value: mode, url: baseURL! }])
+            await openFiche(page, 'btn')
+
+            const read = () => page.evaluate(() => {
+                const root = document.querySelector('[data-cy="component-playground-engine"]') as HTMLElement
+                return { siteMode: document.documentElement.dataset.mode, providerMode: root.dataset.mode }
+            })
+
+            /* #1696 — the DS provider itself resolves `auto` to the site's mode under a brand. */
+            await expect.poll(async () => (await read()).providerMode).toBe(mode)
+            expect((await read()).siteMode).toBe(mode)
+        })
+    }
 
     test('window-item renders inside the Window snippet', async ({ page }) => {
         await openFiche(page, 'window-item')
