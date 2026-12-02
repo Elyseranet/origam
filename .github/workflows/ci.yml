@@ -921,7 +921,7 @@ jobs:
     # bump there without bumping this tag re-introduces the exact drift
     # this job exists to eliminate.
     container:
-      image: mcr.microsoft.com/playwright:v1.59.1-jammy
+      image: mcr.microsoft.com/playwright:v1.65.2-jammy
     env:
       E2E_STATIC: '1'
     steps:
