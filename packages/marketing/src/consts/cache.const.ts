@@ -30,10 +30,13 @@ export const EXTERNAL_CACHE_TTL_SECONDS = 3600
  * `/components/alert` après #1046). Avec une nouvelle version, la clé change :
  * l'ancienne entrée n'est plus lue et la requête recalcule la réponse.
  *
+ * v2 (#1680) : les entrées du catalogue gagnent `tileCols`, `tileRows`, `tags`… et la catégorie
+ * des composables devient dérivée ; une entrée v1 n'a pas ces champs.
+ *
  * Inutile en revanche pour un changement qui ne modifie pas la forme (valeur
  * corrigée, requête optimisée) : le TTL suffit.
  */
-export const REFERENCE_CACHE_FORMAT_VERSION = 'v1'
+export const REFERENCE_CACHE_FORMAT_VERSION = 'v2'
 
 /**
  * Préfixe de stockage (unstorage) sous lequel Nitro écrit les entrées des
@@ -47,10 +50,11 @@ export const REFERENCE_CACHE_FORMAT_VERSION = 'v1'
  */
 export const NITRO_HANDLERS_CACHE_STORAGE_BASE = 'cache:nitro:handlers'
 
-/** Valeurs de l'option `name` des 4 handlers de référence — répertoire de leurs entrées dans le stockage. */
+/** Valeurs de l'option `name` des 5 handlers de référence — répertoire de leurs entrées dans le stockage. */
 export const REFERENCE_CACHE_NAMES = {
     catalog: 'reference-catalog',
     doc: 'reference-doc',
     categories: 'reference-categories',
-    neighbours: 'reference-neighbours'
+    neighbours: 'reference-neighbours',
+    categoryTiles: 'reference-category-tiles'
 } as const

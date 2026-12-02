@@ -1,4 +1,4 @@
-import type { TReferenceKind } from '~/types/api-reference.type'
+import type { TReferenceKind } from '../types/api-reference.type'
 
 /**
  * Icônes aquarelle disponibles dans le sprite des composants (`og-c-*`).
