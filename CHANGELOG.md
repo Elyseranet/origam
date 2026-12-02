@@ -16,6 +16,12 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.48.7] - 2026-12-02
+
+### Changed — dépendances Vue (#1666)
+
+- `vue` 3.5.45 → 3.5.46 et le groupe `@vue/*` / `vue-router` (Dependabot). Dans le manifeste publié, seule la `devDependency` `vue` change ; les `peerDependencies` sont inchangées, aucun changement de comportement attendu du DS.
+
 ## [2.48.6] - 2026-12-02
 
 ### Fixed — `OrigamMenu` (et Select, Autocomplete, Combobox, ContextMenu) : ouvrir le menu à la souris ne fait plus défiler la page tout en haut (#1693)
