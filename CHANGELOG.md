@@ -16,6 +16,15 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.48.5] - 2026-12-02
+
+### Fixed — `OrigamAlert` : la surface par statut suit les tokens `--origam-alert--{status}---bg/fg`, et un `bgColor` / `color` explicite l'emporte (#1654)
+
+- Cause : `useStateEffect` forçait l'intention du statut sur `bgColor` et vidait `color` ; la déclaration inline, émise par `useStyle` en règle par id (spécificité 1,0,0), écrasait la règle SCSS qui lisait déjà les tokens de statut. Un thème ne pouvait donc obtenir ni alerte tonale ni surface propre.
+- Correctif : nouveau paramètre `statusForcesIntent` de `useStateEffect` (défaut `true`, comportement inchangé pour les autres composants) ; `OrigamAlert` passe `false`.
+- ⚠️ Changement de comportement sur l'Alert : un `bgColor` / `color` passé avec un `status` n'est plus écrasé par le statut.
+- Vérifié : e2e `alert-status-surface.spec.ts`, rouge sur le parent, vert après ; non-régression Btn (le statut garde son intention forcée).
+
 ## [2.48.4] - 2026-12-02
 
 ### Changed — `OrigamCodeGroup` rangé avec `OrigamCode` dans `components/Code/` (#1670)

@@ -18,6 +18,17 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.48.5',
+        date: '2026-12-02',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v2485.summary',
+        summaryFallback: '1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2485.h1', textFallback: 'OrigamAlert : la surface par statut suit les tokens --origam-alert--{status}---bg/fg, et un bgColor / color explicite l\'emporte (#1654)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.48.4',
         date: '2026-12-02',
         type: 'patch',
