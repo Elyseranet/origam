@@ -7,8 +7,8 @@
  * - Les deux liens d'ancrage du hero sont des OrigamBtn et atterrissent SOUS
  *   l'app bar fixe (et non dessous, cachés)
  * - Le panneau de statut partitionne les 14 items en deux colonnes
- * - Les vagues 1-3 livrées tiennent dans UN panneau à trois sous-listes
- * - Les 4 phases sont des <details> natifs, « short term » ouvert par défaut
+ * - Le déjà-livré renvoie au changelog (plus de liste de vagues, #1648)
+ * - Les 3 phases sont des <details> natifs, « short term » ouvert par défaut
  * - Les avatars des phases sont des OrigamAvatar
  * - La section « catalogue livré » rend TOUTES les catégories servies par
  *   l'API et une puce cliquable par composant, sans compte gravé nulle part
@@ -145,7 +145,7 @@ test.describe('roadmap — DS-first', () => {
      * rendrait tautologique, les titres de colonnes étant dérivés du même
      * tableau.
      */
-    test('le panneau de statut partitionne les 12 items en deux colonnes', async ({ page }) => {
+    test('le panneau de statut partitionne les 11 items en deux colonnes', async ({ page }) => {
         const panel = page.locator('[data-cy="roadmap-status-panel"]')
         await expect(panel).toBeVisible()
         await expect(panel).toHaveClass(/origam-sheet/)
@@ -158,7 +158,7 @@ test.describe('roadmap — DS-first', () => {
 
         expect(liveCount).toBeGreaterThan(0)
         expect(pendingCount).toBeGreaterThan(0)
-        expect(liveCount + pendingCount).toBe(12)
+        expect(liveCount + pendingCount).toBe(11)
     })
 
     test('la date de mesure est rendue en pastille, pas noyée dans la prose', async ({ page }) => {
@@ -187,9 +187,10 @@ test.describe('roadmap — DS-first', () => {
     test('#1545 — les phases sont ordonnées, sans trimestre', async ({ page }) => {
         const phases = page.locator('[data-cy^="roadmap-phase-"]')
         await expect(page.locator('[data-cy="page-roadmap"]')).not.toContainText(/Q[1-4] 20\d\d|> 6 MONTHS/)
-        await expect(phases.filter({ hasText: 'Phase 1' }).first()).toContainText('Coming up')
-        await expect(phases.filter({ hasText: 'Phase 2' }).first()).toContainText('After that')
-        await expect(phases.filter({ hasText: 'Phase 3' }).first()).toContainText('Later')
+        await expect(phases.nth(0)).toContainText('In progress')
+        await expect(phases.nth(1)).toContainText('Next')
+        await expect(phases.nth(2)).toContainText('Later')
+        await expect(phases.nth(2)).toContainText('no announced date')
     })
 
     test('la section statut contient des OrigamIcon', async ({ page }) => {
@@ -236,27 +237,11 @@ test.describe('roadmap — DS-first', () => {
     })
 
     /*
-     * Les vagues 1-3 tiennent dans UN panneau. La vague 4 n'y est plus : elle
-     * avait sa section dédiée 200 px plus bas, avec plus de détail. Le test
-     * vérifie les deux moitiés de cette décision — trois sous-listes ici, et
-     * aucune duplication du nom d'un composant de la vague 4 dans ce panneau.
+     * Le déjà-livré n'est plus détaillé ici : la page renvoie au changelog.
      */
-    test('les vagues livrées tiennent dans un panneau à trois sous-listes', async ({ page }) => {
-        const panel = page.locator('[data-cy="roadmap-delivered-waves"]')
-        await expect(panel).toBeVisible()
-        await expect(panel).toHaveClass(/origam-sheet/)
-
-        const waves = panel.locator('.roadmap-delivered__wave')
-        await expect(waves).toHaveCount(3)
-
-        for (let i = 0; i < 3; i++) {
-            const items = waves.nth(i).locator('.roadmap-delivered__wave-item')
-            expect(await items.count()).toBeGreaterThan(0)
-        }
-
-        // OrigamQRCode n'appartient qu'à la vague 4 : sa présence ici
-        // signalerait le retour du doublon que la refonte a supprimé.
-        await expect(panel.getByText('OrigamQRCode')).toHaveCount(0)
+    test('le déjà-livré renvoie au changelog, sans liste de vagues (#1648)', async ({ page }) => {
+        await expect(page.locator('[data-cy="roadmap-delivered-waves"]')).toHaveCount(0)
+        await expect(page.locator('[data-cy="roadmap-delivered-changelog"]')).toHaveAttribute('href', /\/changelog$/)
     })
 
     /*
@@ -266,11 +251,11 @@ test.describe('roadmap — DS-first', () => {
      * clavier et sans JS. Écart au skill `origam` assumé et documenté dans
      * la PR ; le skill `semantic-html` le prescrit explicitement.
      */
-    test('les 4 phases sont des <details> natifs', async ({ page }) => {
+    test('les 3 phases sont des <details> natifs', async ({ page }) => {
         const phases = page.locator('[data-cy^="roadmap-phase-"]')
-        await expect(phases).toHaveCount(4)
+        await expect(phases).toHaveCount(3)
 
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < 3; i++) {
             const tag = await phases.nth(i).evaluate(el => el.tagName)
             expect(tag).toBe('DETAILS')
             await expect(phases.nth(i).locator('> summary')).toHaveCount(1)
@@ -297,9 +282,9 @@ test.describe('roadmap — DS-first', () => {
         await expect(mid).toHaveJSProperty('open', false)
 
         const items = mid.locator('.roadmap-phases__item')
-        await expect(items).toHaveCount(16)
+        await expect(items).toHaveCount(9)
 
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < 9; i++) {
             const title = await items.nth(i).locator('.roadmap-phases__item-title').textContent()
             const desc = await items.nth(i).locator('.roadmap-phases__item-desc').textContent()
             expect((title ?? '').trim().length).toBeGreaterThan(0)
@@ -330,8 +315,8 @@ test.describe('roadmap — DS-first', () => {
 
     test('le summary annonce le nombre d\'items de sa phase', async ({ page }) => {
         const counts = page.locator('.roadmap-phases__summary-count')
-        await expect(counts).toHaveCount(4)
-        for (let i = 0; i < 4; i++) {
+        await expect(counts).toHaveCount(3)
+        for (let i = 0; i < 3; i++) {
             await expect(counts.nth(i)).toHaveText(/\d+/)
         }
     })

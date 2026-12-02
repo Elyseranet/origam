@@ -1,6 +1,5 @@
 import type {
     IRoadmapStatusItem,
-    IRoadmapWave,
     IRoadmapPhase,
     IRoadmapStat
 } from '~/interfaces/roadmap.interface'
@@ -63,7 +62,6 @@ export const ROADMAP_STATUS_ITEMS: IRoadmapStatusItem[] = [
     { labelKey: 'roadmap.status.sonarqube', done: true },
     { labelKey: 'roadmap.status.dependency_automation', done: true },
     { labelKey: 'roadmap.status.monorepo', done: true },
-    { labelKey: 'roadmap.status.wave4_shipped', done: true },
     { labelKey: 'roadmap.status.a11y_sweep', done: false },
     { labelKey: 'roadmap.status.visual_regression', done: false },
     { labelKey: 'roadmap.status.bundle_monitoring', done: false }
@@ -89,78 +87,12 @@ export const ROADMAP_OVERVIEW_STATS: IRoadmapStat[] = [
 ]
 
 /**
- * Delivered waves 1 to 3 — sourced from CHANGELOG.md.
- *
- * ⛔ Wave 4 is NOT here, and no longer anywhere on this page as a WAVE. It was
- * first a fourth entry of this array, then its own section driven by
- * `ROADMAP_WAVE4_COMPONENTS` — 15 hand-written rows under the heading
- * "15 components & features / already shipped". That heading is what a reader
- * counted, and it read as "origam ships 15 components" while the whole
- * catalogue is published. The section is now the LIVE catalogue grouped by
- * category (see `ROADMAP_CATALOGUE_FALLBACK_CATEGORY` at the bottom of this
- * file); wave 4's 15 members are in it, alongside every other component, each
- * a link to its own API page. `roadmap.status.wave4_shipped` still records
- * that the wave landed — that is a fact about the release, not a component
- * count.
- *
- * The three that remain are old, entirely delivered, and low-value to read
- * line by line today, so they share ONE compact panel with three sub-lists
- * instead of three cards. The `IRoadmapWave` shape is unchanged — only the
- * name (`ROADMAP_WAVES` → `ROADMAP_DELIVERED_WAVES`) and the membership moved,
- * so a future reader cannot mistake this for "every wave ever shipped".
- */
-export const ROADMAP_DELIVERED_WAVES: IRoadmapWave[] = [
-    {
-        titleKey: 'roadmap.waves.wave1.title',
-        items: [
-            { nameKey: 'roadmap.waves.wave1.tabs', done: true },
-            { nameKey: 'roadmap.waves.wave1.command_palette', done: true },
-            { nameKey: 'roadmap.waves.wave1.snackbar_stack', done: true },
-            { nameKey: 'roadmap.waves.wave1.bracket', done: true }
-        ]
-    },
-    {
-        titleKey: 'roadmap.waves.wave2.title',
-        items: [
-            { nameKey: 'roadmap.waves.wave2.parallax', done: true },
-            { nameKey: 'roadmap.waves.wave2.code', done: true },
-            { nameKey: 'roadmap.waves.wave2.textarea_richtext', done: true },
-            { nameKey: 'roadmap.waves.wave2.text_field_mask', done: true }
-        ]
-    },
-    {
-        titleKey: 'roadmap.waves.wave3.title',
-        items: [
-            { nameKey: 'roadmap.waves.wave3.nuxt_module', done: true },
-            { nameKey: 'roadmap.waves.wave3.ssr_safety', done: true },
-            { nameKey: 'roadmap.waves.wave3.monorepo', done: true }
-        ]
-    }
-]
-
-/**
- * Roadmap phases — only what is NOT delivered yet.
- *
- * Removed from short-term on 2026-09-15, because each was measured as done
- * and now appears in ROADMAP_STATUS_ITEMS instead:
- *   - `ci`                    → 17 CI jobs across 5 workflows
- *   - `deployment`            → VitePress + Histoire answer HTTP 200
- *   - `ci_e2e`                → the job no longer times out (E2E_STATIC + 4 shards)
- *   - `tu_audit`              → 0 spec left in src/__tests__, 77.94 % branches
- *                               on composables/Commons (target was 70 %)
- *   - `dependency_automation` → .github/dependabot.yml, grouped weekly PRs
- * Previously removed for the same reason: Nuxt module and SSR
- * useCssSupportClient (v2.3.0), which live in Wave 3 above.
- *
- * Only technical-public items remain: no KPI thresholds, no marketing tactics.
- *
- * ⛔ Removed on 2026-09-25, same instruction as the five status entries above:
- * `public_domain` (where the docs are HOSTED is infrastructure, not library
- * roadmap). `api_audit` and `e2e_gate` were KEPT — the work is real — but
- * their copy no longer states the internal accounting the owner does not want
- * published (a missing v2→v3 migration guide "blocking the v3 tag", when no
- * v3 exists; "81 of 256 specs gated"). Say what the library will do, not how
- * many of our own files are wired into our own CI.
+ * The three horizons of /roadmap — ONLY what the owner has committed to
+ * (#1648, decision of 2026-12-02), each item carrying its ticket in its
+ * description. Not on this page, on purpose: internal tooling, what is already
+ * shipped (the changelog says it), and promises with no commitment. The ids
+ * keep their historical spelling (`short-term`, `mid-term`, `long-term`) —
+ * they now read « In progress / Next / Later ».
  */
 export const ROADMAP_PHASES: IRoadmapPhase[] = [
     {
@@ -169,41 +101,22 @@ export const ROADMAP_PHASES: IRoadmapPhase[] = [
         titleKey: 'roadmap.phases.short_term.title',
         intent: 'primary',
         icon: 'mdi-rocket-launch-outline',
-        // The nearest and the most actionable phase, so it is the one that
-        // renders expanded — every other `<details>` starts closed. This is the
-        // ONLY place the default-open choice lives; the template reads the flag
-        // rather than testing `phase.id === 'short-term'`.
         defaultOpen: true,
         items: [
             {
-                titleKey: 'roadmap.phases.short_term.e2e_gate.title',
-                descriptionKey: 'roadmap.phases.short_term.e2e_gate.description',
-                icon: 'mdi-test-tube',
-                effortKey: 'roadmap.effort.large'
+                titleKey: 'roadmap.phases.short_term.variant_preset.title',
+                descriptionKey: 'roadmap.phases.short_term.variant_preset.description',
+                icon: 'mdi-tune-variant'
             },
             {
-                titleKey: 'roadmap.phases.short_term.api_audit.title',
-                descriptionKey: 'roadmap.phases.short_term.api_audit.description',
-                icon: 'mdi-file-search-outline',
-                effortKey: 'roadmap.effort.large'
+                titleKey: 'roadmap.phases.short_term.playground.title',
+                descriptionKey: 'roadmap.phases.short_term.playground.description',
+                icon: 'mdi-play-box-outline'
             },
             {
-                titleKey: 'roadmap.phases.short_term.a11y_audit.title',
-                descriptionKey: 'roadmap.phases.short_term.a11y_audit.description',
-                icon: 'mdi-human-wheelchair',
-                effortKey: 'roadmap.effort.medium'
-            },
-            {
-                titleKey: 'roadmap.phases.short_term.sonarqube.title',
-                descriptionKey: 'roadmap.phases.short_term.sonarqube.description',
-                icon: 'mdi-shield-check-outline',
-                effortKey: 'roadmap.effort.medium'
-            },
-            {
-                titleKey: 'roadmap.phases.short_term.bundle_size.title',
-                descriptionKey: 'roadmap.phases.short_term.bundle_size.description',
-                icon: 'mdi-package-variant-closed',
-                effortKey: 'roadmap.effort.small'
+                titleKey: 'roadmap.phases.short_term.theme_builder.title',
+                descriptionKey: 'roadmap.phases.short_term.theme_builder.description',
+                icon: 'mdi-palette-outline'
             }
         ]
     },
@@ -215,100 +128,49 @@ export const ROADMAP_PHASES: IRoadmapPhase[] = [
         icon: 'mdi-layers-outline',
         items: [
             {
-                titleKey: 'roadmap.phases.mid_term.v3.title',
-                descriptionKey: 'roadmap.phases.mid_term.v3.description',
-                icon: 'mdi-lightning-bolt-outline',
-                effortKey: 'roadmap.effort.xlarge'
+                titleKey: 'roadmap.phases.mid_term.btn_content_justify.title',
+                descriptionKey: 'roadmap.phases.mid_term.btn_content_justify.description',
+                icon: 'mdi-format-align-left'
             },
             {
-                titleKey: 'roadmap.phases.mid_term.modularization.title',
-                descriptionKey: 'roadmap.phases.mid_term.modularization.description',
-                icon: 'mdi-puzzle-outline',
-                effortKey: 'roadmap.effort.xlarge'
+                titleKey: 'roadmap.phases.mid_term.overlay_a11y.title',
+                descriptionKey: 'roadmap.phases.mid_term.overlay_a11y.description',
+                icon: 'mdi-human-wheelchair'
             },
             {
-                titleKey: 'roadmap.phases.mid_term.accent_color.title',
-                descriptionKey: 'roadmap.phases.mid_term.accent_color.description',
-                icon: 'mdi-palette-outline',
-                effortKey: 'roadmap.effort.medium'
-            },
-            {
-                titleKey: 'roadmap.phases.mid_term.list_semantics.title',
-                descriptionKey: 'roadmap.phases.mid_term.list_semantics.description',
-                icon: 'mdi-format-list-bulleted',
-                effortKey: 'roadmap.effort.medium'
-            },
-            {
-                titleKey: 'roadmap.phases.mid_term.wizard_form.title',
-                descriptionKey: 'roadmap.phases.mid_term.wizard_form.description',
-                icon: 'mdi-stairs',
-                effortKey: 'roadmap.effort.medium'
-            },
-            {
-                titleKey: 'roadmap.phases.mid_term.page.title',
-                descriptionKey: 'roadmap.phases.mid_term.page.description',
-                icon: 'mdi-page-layout-header-footer',
-                effortKey: 'roadmap.effort.small'
-            },
-            {
-                titleKey: 'roadmap.phases.mid_term.section.title',
-                descriptionKey: 'roadmap.phases.mid_term.section.description',
-                icon: 'mdi-view-agenda-outline',
-                effortKey: 'roadmap.effort.medium'
-            },
-            {
-                titleKey: 'roadmap.phases.mid_term.motion_tokens.title',
-                descriptionKey: 'roadmap.phases.mid_term.motion_tokens.description',
-                icon: 'mdi-animation-play-outline',
-                effortKey: 'roadmap.effort.medium'
-            },
-            {
-                titleKey: 'roadmap.phases.mid_term.background_directive.title',
-                descriptionKey: 'roadmap.phases.mid_term.background_directive.description',
-                icon: 'mdi-image-multiple-outline',
-                effortKey: 'roadmap.effort.large'
-            },
-            {
-                titleKey: 'roadmap.phases.mid_term.textmask_stroke.title',
-                descriptionKey: 'roadmap.phases.mid_term.textmask_stroke.description',
-                icon: 'mdi-format-color-text',
-                effortKey: 'roadmap.effort.medium'
-            },
-            {
-                titleKey: 'roadmap.phases.mid_term.theming_completion.title',
-                descriptionKey: 'roadmap.phases.mid_term.theming_completion.description',
-                icon: 'mdi-palette-swatch-outline',
-                effortKey: 'roadmap.effort.large'
-            },
-            {
-                titleKey: 'roadmap.phases.mid_term.vrt.title',
-                descriptionKey: 'roadmap.phases.mid_term.vrt.description',
-                icon: 'mdi-image-compare',
-                effortKey: 'roadmap.effort.medium'
-            },
-            {
-                titleKey: 'roadmap.phases.mid_term.turborepo.title',
-                descriptionKey: 'roadmap.phases.mid_term.turborepo.description',
-                icon: 'mdi-rocket-outline',
-                effortKey: 'roadmap.effort.small'
-            },
-            {
-                titleKey: 'roadmap.phases.mid_term.variant_presets.title',
-                descriptionKey: 'roadmap.phases.mid_term.variant_presets.description',
-                icon: 'mdi-tune-variant',
-                effortKey: 'roadmap.effort.large'
+                titleKey: 'roadmap.phases.mid_term.admin_content.title',
+                descriptionKey: 'roadmap.phases.mid_term.admin_content.description',
+                icon: 'mdi-pencil-outline'
             },
             {
                 titleKey: 'roadmap.phases.mid_term.add_more.title',
                 descriptionKey: 'roadmap.phases.mid_term.add_more.description',
-                icon: 'mdi-playlist-plus',
-                effortKey: 'roadmap.effort.medium'
+                icon: 'mdi-plus-box-outline'
             },
             {
-                titleKey: 'roadmap.phases.mid_term.content_justify.title',
-                descriptionKey: 'roadmap.phases.mid_term.content_justify.description',
-                icon: 'mdi-align-horizontal-center',
-                effortKey: 'roadmap.effort.small'
+                titleKey: 'roadmap.phases.mid_term.wizard_form.title',
+                descriptionKey: 'roadmap.phases.mid_term.wizard_form.description',
+                icon: 'mdi-stairs'
+            },
+            {
+                titleKey: 'roadmap.phases.mid_term.page.title',
+                descriptionKey: 'roadmap.phases.mid_term.page.description',
+                icon: 'mdi-page-layout-header-footer'
+            },
+            {
+                titleKey: 'roadmap.phases.mid_term.section.title',
+                descriptionKey: 'roadmap.phases.mid_term.section.description',
+                icon: 'mdi-view-agenda-outline'
+            },
+            {
+                titleKey: 'roadmap.phases.mid_term.figure.title',
+                descriptionKey: 'roadmap.phases.mid_term.figure.description',
+                icon: 'mdi-image-text'
+            },
+            {
+                titleKey: 'roadmap.phases.mid_term.commons.title',
+                descriptionKey: 'roadmap.phases.mid_term.commons.description',
+                icon: 'mdi-folder-outline'
             }
         ]
     },
@@ -320,100 +182,14 @@ export const ROADMAP_PHASES: IRoadmapPhase[] = [
         icon: 'mdi-telescope',
         items: [
             {
-                titleKey: 'roadmap.phases.long_term.vapor.title',
-                descriptionKey: 'roadmap.phases.long_term.vapor.description',
-                icon: 'mdi-speedometer',
-                effortKey: 'roadmap.effort.xlarge'
+                titleKey: 'roadmap.phases.long_term.modules.title',
+                descriptionKey: 'roadmap.phases.long_term.modules.description',
+                icon: 'mdi-puzzle-outline'
             },
             {
-                titleKey: 'roadmap.phases.long_term.web_components.title',
-                descriptionKey: 'roadmap.phases.long_term.web_components.description',
-                icon: 'mdi-web',
-                effortKey: 'roadmap.effort.large'
-            },
-            {
-                titleKey: 'roadmap.phases.long_term.theme_builder.title',
-                descriptionKey: 'roadmap.phases.long_term.theme_builder.description',
-                icon: 'mdi-palette-swatch-outline',
-                effortKey: 'roadmap.effort.xlarge'
-            },
-            {
-                titleKey: 'roadmap.phases.long_term.marketing_db.title',
-                descriptionKey: 'roadmap.phases.long_term.marketing_db.description',
-                icon: 'mdi-database-sync-outline',
-                effortKey: 'roadmap.effort.xlarge'
-            },
-            {
-                titleKey: 'roadmap.phases.long_term.marketing_cms.title',
-                descriptionKey: 'roadmap.phases.long_term.marketing_cms.description',
-                icon: 'mdi-view-dashboard-edit-outline',
-                effortKey: 'roadmap.effort.xlarge'
-            },
-            {
-                titleKey: 'roadmap.phases.long_term.server_components.title',
-                descriptionKey: 'roadmap.phases.long_term.server_components.description',
-                icon: 'mdi-server-outline',
-                effortKey: 'roadmap.effort.medium'
-            },
-            {
-                titleKey: 'roadmap.phases.long_term.ai_figma.title',
-                descriptionKey: 'roadmap.phases.long_term.ai_figma.description',
-                icon: 'mdi-auto-fix',
-                effortKey: 'roadmap.effort.large'
-            },
-            {
-                titleKey: 'roadmap.phases.long_term.maintenance_eol.title',
-                descriptionKey: 'roadmap.phases.long_term.maintenance_eol.description',
-                icon: 'mdi-calendar-clock-outline'
-            }
-        ]
-    },
-    {
-        id: 'ongoing',
-        eyebrowKey: 'roadmap.phases.ongoing.eyebrow',
-        titleKey: 'roadmap.phases.ongoing.title',
-        intent: 'secondary',
-        icon: 'mdi-refresh',
-        items: [
-            {
-                titleKey: 'roadmap.phases.ongoing.dependencies.title',
-                descriptionKey: 'roadmap.phases.ongoing.dependencies.description',
-                icon: 'mdi-update'
-            },
-            {
-                titleKey: 'roadmap.phases.ongoing.doc.title',
-                descriptionKey: 'roadmap.phases.ongoing.doc.description',
-                icon: 'mdi-book-open-page-variant-outline'
-            },
-            {
-                titleKey: 'roadmap.phases.ongoing.performance.title',
-                descriptionKey: 'roadmap.phases.ongoing.performance.description',
-                icon: 'mdi-speedometer'
-            },
-            {
-                titleKey: 'roadmap.phases.ongoing.refactor.title',
-                descriptionKey: 'roadmap.phases.ongoing.refactor.description',
-                icon: 'mdi-broom'
-            },
-            {
-                titleKey: 'roadmap.phases.ongoing.quality_gate.title',
-                descriptionKey: 'roadmap.phases.ongoing.quality_gate.description',
-                icon: 'mdi-check-decagram-outline'
-            },
-            {
-                titleKey: 'roadmap.phases.ongoing.changelog.title',
-                descriptionKey: 'roadmap.phases.ongoing.changelog.description',
-                icon: 'mdi-file-document-edit-outline'
-            },
-            {
-                titleKey: 'roadmap.phases.ongoing.test_as_you_build.title',
-                descriptionKey: 'roadmap.phases.ongoing.test_as_you_build.description',
-                icon: 'mdi-clipboard-check-outline'
-            },
-            {
-                titleKey: 'roadmap.phases.ongoing.security.title',
-                descriptionKey: 'roadmap.phases.ongoing.security.description',
-                icon: 'mdi-shield-lock-outline'
+                titleKey: 'roadmap.phases.long_term.migration.title',
+                descriptionKey: 'roadmap.phases.long_term.migration.description',
+                icon: 'mdi-file-search-outline'
             }
         ]
     }

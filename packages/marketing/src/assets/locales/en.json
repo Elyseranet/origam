@@ -1288,12 +1288,12 @@
     "roadmap": {
         "meta": {
             "title": "Roadmap · origam design system",
-            "description": "Where origam is today, what has been delivered, and what is coming next. Public, honest, updated with each release."
+            "description": "Where origam is today, what has been delivered, and what is coming next. Public, updated with each release."
         },
         "hero": {
             "badge": "v{version} — published on npm",
             "title_line1": "Roadmap.",
-            "title_line2": "Honest & public.",
+            "title_line2": "Public.",
             "subtitle": "origam is an early-stage Vue 3 design system. Here is where we stand today, what we have already shipped, and what is on the horizon.",
             "actions_label": "Explore the roadmap",
             "cta_status": "See where we stand",
@@ -1303,11 +1303,10 @@
             "eyebrow": "WHERE WE STAND",
             "title_line1": "Where {version}",
             "title_line2": "stands.",
-            "subtitle": "An honest snapshot of what works, what is in progress, and what is still missing — every line below was measured, not transcribed.",
+            "subtitle": "A snapshot of what works, what is in progress, and what is still missing — every line below was measured, not transcribed.",
             "npm_published": "Published on npm — origam {version}, released automatically with sigstore provenance",
             "monorepo": "Monorepo in place — 5 pnpm workspace packages (ds, docs, marketing, stories, tests), the library still publishing from packages/ds",
             "bundle_monitoring": "No bundle-size monitoring — no size budget is enforced on any sub-export",
-            "wave4_shipped": "Wave 4 shipped — 13 components + gradient support + OrigamTextMask (v2.6.0)",
             "docs_deployed": "Documentation and stories deployed — the VitePress reference and the Histoire build both answer HTTP 200",
             "unit_tests": "{unit} unit test files and {e2e} e2e test files",
             "guards": "{guards} architecture guards",
@@ -1323,8 +1322,8 @@
         "delivered": {
             "eyebrow": "ALREADY SHIPPED",
             "title_line1": "A full design system.",
-            "title_line2": "Already in production.",
-            "subtitle": "origam is not starting from zero — here is the scope already shipped on npm, with the latest waves below."
+            "subtitle": "Everything already shipped is written down release by release in the changelog.",
+            "cta_changelog": "Read the changelog"
         },
         "overview": {
             "label": "What origam already is",
@@ -1336,197 +1335,79 @@
             "token_tiers": "design-token tiers",
             "measured_on": "Measured on {date}"
         },
-        "waves": {
-            "wave1": {
-                "title": "Wave 1 — New components",
-                "tabs": "Tabs / Tab / TabPanel / TabPanels — 3 variants, 2 orientations, ARIA WAI-ARIA APG, lazy panel mount",
-                "command_palette": "CommandPalette (⌘K) — fuzzy match, useHotkey cross-platform, reuses OrigamKbd",
-                "snackbar_stack": "SnackbarStack — 8 locations, FIFO max stack, useSnackbarStack singleton, role=status/alert per intent",
-                "bracket": "Bracket (tournament bracket) — 3 variants (single-elim, double-elim, round-robin), SVG connectors"
-            },
-            "wave2": {
-                "title": "Wave 2 — Enrichments",
-                "parallax": "OrigamParallax — multi-layer, direction, easing, CSS-first scroll-driven animation",
-                "code": "OrigamCode — Shiki syntax highlighting, 14 languages, 2 themes, line numbers, copy, filename",
-                "textarea_richtext": "OrigamTextareaField — rich mode contenteditable editor with 9 toolbar commands",
-                "text_field_mask": "OrigamTextField — mask engine with 13 built-in patterns + Luhn + IBAN mod-97"
-            },
-            "wave3": {
-                "title": "Wave 3 — Infrastructure",
-                "nuxt_module": "Official Nuxt module (sub-export origam/nuxt) — auto-import, SSR-safe theme plugin",
-                "ssr_safety": "SSR safety audit + useCssSupportClient + OrigamClientOnly",
-                "monorepo": "pnpm monorepo — 5 packages (ds, marketing, stories, docs, tests)"
-            }
-        },
         "phases": {
             "eyebrow": "WHAT'S NEXT",
-            "title": "A phased roadmap.",
-            "subtitle": "Each phase builds on the previous one. The order follows technical dependencies, not a calendar.",
+            "title": "Three horizons.",
+            "subtitle": "Only what is committed, each item with its ticket. Open a horizon to read every item in full.",
+            "items_count": "{count} items",
             "short_term": {
-                "eyebrow": "Coming up",
-                "title": "Phase 1",
-                "a11y_audit": {
-                    "title": "Overlay a11y audit",
-                    "description": "The per-component axe sweep gates CI on an empty violation baseline, so the automated pass is covered. What is missing is the overlay-specific contract: focus trap, focus restoration, aria-modal and Escape are asserted for Dialog, Select and the command palette — Menu, contextual menu, Tooltip, Drawer, Sheet and Snackbar have none."
+                "eyebrow": "Horizon 1",
+                "title": "In progress",
+                "variant_preset": {
+                    "title": "Variant as a props preset",
+                    "description": "A component variant becomes a preset of props instead of CSS rules. Kbd is converted; Btn, BtnGroup and Chip follow. Tickets #1011, #1027, #1116."
                 },
-                "bundle_size": {
-                    "title": "Bundle-size monitoring",
-                    "description": "No size budget is enforced today. Add size-limit on every sub-export with automatic pull-request comments, and set the threshold from a fresh measurement of the published tarball — 1 864 944 B when measured on 25 September 2026."
+                "playground": {
+                    "title": "One playground for component pages and the Theme Builder",
+                    "description": "Component pages and the Theme Builder preview components with the same playground engine. Tickets #1145, #1056."
                 },
-                "api_audit": {
-                    "title": "API audit before the module split",
-                    "description": "Sweep the public surface before packages/ds is split into modules: a full deprecation inventory, the missing {'@'}deprecated markers completed, and a codemod for the mechanical renames."
-                },
-                "sonarqube": {
-                    "title": "SonarQube — clear the remaining debt",
-                    "description": "Unit-test coverage is wired into the scan and the quality gate is armed, blocking on security and critical issues. What remains is the verdict itself: an A rating on all four axes and zero open debt. Pull-request analysis stays out of scope while the server runs Community Edition, which analyses a single branch."
-                },
-                "e2e_gate": {
-                    "title": "Every e2e spec blocking in CI",
-                    "description": "Every component family already has Playwright coverage. Bring the whole suite into the blocking gate, wave by wave, fixing the instability instead of skipping it."
+                "theme_builder": {
+                    "title": "Theme Builder: summary, download, global variables",
+                    "description": "The generated theme becomes a summary with a .ts or .json download, labels follow semantic tokens, and global theme variables become editable. Ticket #1686."
                 }
             },
             "mid_term": {
-                "eyebrow": "After that",
-                "title": "Phase 2",
-                "v3": {
-                    "title": "v3.0.0 — Strategy B",
-                    "description": "Remove *Styles returns when the value is tokenised. Utility classes become the sole API. ~2× less reactive computation."
+                "eyebrow": "Horizon 2",
+                "title": "Next",
+                "btn_content_justify": {
+                    "title": "Button content alignment",
+                    "description": "OrigamBtn always centres its content. A contentJustify prop will align it to the start or stretch it. Ticket #1111."
                 },
-                "modularization": {
-                    "title": "Modular sub-exports (origam/core, origam/form, origam/chart, …)",
-                    "description": "Split the published library into tree-shakable sub-exports by domain, so an app only pays for what it actually imports. The existing origam barrel stays available for backward compatibility."
+                "overlay_a11y": {
+                    "title": "Overlay accessibility audit",
+                    "description": "Audit of Dialog, Menu, Tooltip, Drawer, Snackbar and the other overlays: focus trap, focus restoration, Escape handling, announcements, ARIA roles. Ticket #1710."
                 },
-                "motion_tokens": {
-                    "title": "Motion & a11y media tokens",
-                    "description": "tokens/semantic/motion.json — durations, easings. Auto 0ms if prefers-reduced-motion. High-contrast ramp."
-                },
-                "vrt": {
-                    "title": "Visual regression testing",
-                    "description": "Playwright toHaveScreenshot() per Variant, or Chromatic / Lost-Pixel. Baseline on main, diff blocks PR."
-                },
-                "accent_color": {
-                    "title": "accentColor rename (breaking v3)",
-                    "description": "bgColor → accentColor prop rename, aligned with the CSS accent-color standard. Full deprecation path included."
-                },
-                "list_semantics": {
-                    "title": "Semantic list variants (OrigamList)",
-                    "description": "OrigamList / OrigamListItem render div role=\"listbox\" today. A new variant prop (unordered → ul/li, ordered → ol/li, nav, listbox) will emit real ul/ol/li semantics, replacing the boolean nav prop."
-                },
-                "turborepo": {
-                    "title": "Turborepo build cache",
-                    "description": "Replace raw pnpm -r scripts with Turborepo pipelines. Remote cache drastically cuts CI rebuild time."
-                },
-                "variant_presets": {
-                    "title": "variant as a preset of real props",
-                    "description": "Turn each visual variant into a transparent, fully overridable preset of component props instead of hardcoded styling — piloted on OrigamBlockquote, then generalized."
+                "admin_content": {
+                    "title": "Edit the site content from the admin",
+                    "description": "The section texts of this site become editable from the admin instead of being fixed in translation files. Ticket #1544."
                 },
                 "add_more": {
-                    "title": "OrigamAddMore — form field repeater",
-                    "description": "A new form component for repeating a group of fields with an 'Add more' action, min/max bounds, and full keyboard and screen-reader support."
-                },
-                "content_justify": {
-                    "title": "OrigamBtn — contentJustify prop",
-                    "description": "A props-first way to control how a button's content aligns inside its layout, for buttons that don't rely on the prepend/append icon slots."
-                },
-                "background_directive": {
-                    "title": "v-background directive",
-                    "description": "Compose one or several backgrounds on any element — image or color gradient (tokenised intents + custom). Per-layer position, size, repeat and a simple mask. Each layer renders as a pseudo-element (default, zero extra DOM) or an injected div, switchable in the directive config."
-                },
-                "textmask_stroke": {
-                    "title": "TextMask — colored stroke & fill",
-                    "description": "Extend OrigamTextMask with an outlined mode: transparent text with a colored per-letter stroke (-webkit-text-stroke) and/or a distinct fill, for outline-only and contrasted headline effects. Stays real, selectable text; CSS-first with a solid fallback."
-                },
-                "theming_completion": {
-                    "title": "Complete the /theming builder",
-                    "description": "The marketing theme builder shipped as a partial V1 (~14 core components, tokens capped, modals/slot-driven not previewable). Finish it: cover all editable components, handle overlay/slot-driven previews, lift the token cap, and rework the UI — the current ergonomics are clearly not good enough. Stays data-driven and DS-first."
+                    "title": "New component: OrigamAddMore",
+                    "description": "Planned, not implemented yet. Scope still to be defined. Ticket #1711."
                 },
                 "wizard_form": {
-                    "title": "OrigamWizardForm — multi-step form",
-                    "description": "Composes the existing OrigamForm and OrigamStepper — no reimplementation of validation or step navigation. Per-step validation blocks progression until the active step is valid; a single v-model aggregates every step's values."
+                    "title": "New component: OrigamWizardForm",
+                    "description": "Planned, not implemented yet. Steps, validation and integration still to be defined. Ticket #1712."
                 },
                 "page": {
-                    "title": "OrigamPage — page wrapper",
-                    "description": "A deliberately simple structural wrapper with three optional zones — header, content, footer — rendered as real semantic elements. No imposed scroll or sticky behaviour, just a consistent page skeleton on top of the DS spacing tokens."
+                    "title": "New component: OrigamPage",
+                    "description": "Planned, not implemented yet. Scope still to be defined. Ticket #1713."
                 },
                 "section": {
-                    "title": "OrigamSection — section schemas",
-                    "description": "OrigamSection was removed from the repository on 2026-08-26 — it was an empty 14-line shell with no shipped value. This milestone creates it from scratch: predefined section schemas such as hero, split, centered or full-bleed, as overridable prop presets on a real section element, props-first."
+                    "title": "New component: OrigamSection",
+                    "description": "Planned, not implemented yet. Scope still to be defined. Ticket #1714."
+                },
+                "figure": {
+                    "title": "Image component with figure and figcaption",
+                    "description": "OrigamImg has no figure or figcaption support. A new component or an extension will add captions and credits. Ticket #1715."
+                },
+                "commons": {
+                    "title": "Order components and sub-components",
+                    "description": "Internal building blocks with no standalone rendering (Input, Field, Overlay, Picker…) move to a Commons folder. Ticket #1716."
                 }
             },
             "long_term": {
-                "eyebrow": "Later",
-                "title": "Phase 3",
-                "vapor": {
-                    "title": "Vue Vapor mode (exploratory)",
-                    "description": "No-virtual-DOM compilation — ~40 % less runtime overhead. POC on 5 pivot components, benchmarks first."
+                "eyebrow": "Horizon 3",
+                "title": "Later",
+                "modules": {
+                    "title": "3.0.0: split into modules, no announced date",
+                    "description": "The design system is split into modules. 3.0.0 is reserved for this split, and no date is announced. Ticket #1708."
                 },
-                "web_components": {
-                    "title": "Web Components export",
-                    "description": "origam/elements sub-export via defineCustomElement. Cross-framework demo (React, Svelte, Angular)."
-                },
-                "theme_builder": {
-                    "title": "Theme Builder UI",
-                    "description": "Standalone app consuming origam itself: edit primitive tokens, preview components in real time, export brand JSON."
-                },
-                "marketing_db": {
-                    "title": "Marketing — database + auto DS sync",
-                    "description": "Persist the whole reference catalogue (components, composables, types, enums, interfaces, utils, consts) in a database (Nitro + TypeORM / PostgreSQL) instead of static glob files. A sync job reads the DS source and upserts the DB on every release, so the reference docs follow the design system automatically. Editorial content lives in the same tables with a DS-auto vs edited flag."
-                },
-                "marketing_cms": {
-                    "title": "Marketing — admin backend (CMS)",
-                    "description": "A back-office to manage all site content when auto-generation falls short: edit any page (reference + editorial), reorder, publish/hide, without touching code. Fully translatable (DB-driven i18n, per-locale completeness) and built with origam itself — a full-scale DS showcase. Auth + roles, change audit, pre-publish guardrail. Stack: Nitro + TypeORM/PostgreSQL + Redis."
-                },
-                "server_components": {
-                    "title": "Vue Server Components",
-                    "description": "Track the Vue compiler ecosystem and align with a React-Server-Components-style pattern once it stabilizes."
-                },
-                "ai_figma": {
-                    "title": "AI-assisted generation (Figma → code)",
-                    "description": "Make the Figma plugin bidirectional — turning Figma designs into origam components automatically speeds up new component creation."
-                },
-                "maintenance_eol": {
-                    "title": "Maintenance & EOL policy",
-                    "description": "A documented LTS policy: after v3.0 ships, the v2.x branch keeps receiving security and critical bugfixes for a defined window."
+                "migration": {
+                    "title": "API audit and migration guide",
+                    "description": "An audit of the public API and a migration guide, ahead of 3.0.0. Ticket #1709."
                 }
-            },
-            "ongoing": {
-                "eyebrow": "EVERY SPRINT",
-                "title": "Continuous hygiene",
-                "dependencies": {
-                    "title": "Dependency hygiene",
-                    "description": "Weekly automated dependency updates; zero high or critical vulnerability tolerated at merge time."
-                },
-                "doc": {
-                    "title": "Documentation coverage",
-                    "description": "No component merges without its doc page. Quarterly audit of the documentation links."
-                },
-                "performance": {
-                    "title": "Performance budget",
-                    "description": "Bundle-size checks block any PR that exceeds its budget; every changed component is profiled before merge."
-                },
-                "refactor": {
-                    "title": "Boy-scout refactors",
-                    "description": "Any PR touching a component with legacy patterns (hardcoded colors, inline-only styling) migrates it before merge."
-                },
-                "quality_gate": {
-                    "title": "Code-quality gate",
-                    "description": "Static analysis, strict linting, and type-checking run on every PR — no unexplained escape hatches."
-                },
-                "changelog": {
-                    "title": "Changelog discipline",
-                    "description": "The changelog is updated with every pull request, not just at release time."
-                },
-                "test_as_you_build": {
-                    "title": "Test-as-you-build",
-                    "description": "Every new story ships with its end-to-end coverage in the same pull request — checked automatically in CI."
-                },
-                "security": {
-                    "title": "Security checks on every PR",
-                    "description": "Secret scanning on every pull request, plus a dedicated security review for any change to server code, services, or build configuration."
-                }
-            },
-            "items_count": "{count} items"
+            }
         },
         "effort": {
             "small": "S",
@@ -1556,7 +1437,7 @@
         "hero": {
             "badge": "Versioning policy",
             "title": "Stability and versioning",
-            "lead": "A high version number and frequent releases do not mean origam breaks often: 143 versions published since July 2025. This page says what the number means and where changes are written down."
+            "lead": "A high version number and frequent releases do not mean origam breaks often: {count} versions are documented in the changelog. This page says what the number means and where changes are written down."
         },
         "sections": {
             "number": {
@@ -1573,10 +1454,12 @@
             },
             "breaking": {
                 "title": "How breaking changes ship",
-                "p1": "Until 3.0.0, a breaking change can ship in a minor release. It is then documented explicitly and honestly in the CHANGELOG.",
+                "p1": "Until 3.0.0, a breaking change can ship in a minor release. It is then documented explicitly in the CHANGELOG.",
                 "p2": "The CHANGELOG is where to look before upgrading across a minor version.",
                 "cta": "Read the changelog",
-                "eyebrow": "Breaking changes"
+                "eyebrow": "Breaking changes",
+                "p3": "A patch never contains a breaking change. If a release breaks something, it is a minor, and the CHANGELOG says so.",
+                "p4": "To rule out any surprise, pin the exact version of origam in your package.json, with no ^ or ~ in front of it (npm install origam --save-exact), and read the CHANGELOG before moving to the next minor."
             },
             "major": {
                 "title": "What 3.0.0 will be",
@@ -1594,7 +1477,8 @@
             "limits": {
                 "title": "What this page does not promise",
                 "p1": "This page describes how versions are numbered and announced. origam publishes no long-term-support line, no support window and no guaranteed response time.",
-                "eyebrow": "Limits"
+                "eyebrow": "Limits",
+                "p2": "I am the only maintainer of origam."
             }
         }
     },
@@ -1993,12 +1877,12 @@
     "why_origam": {
         "meta": {
             "title": "Why origam? · Vue 3 design system",
-            "description": "An honest look at what origam is, what makes it different, and when you should — or shouldn't — choose it."
+            "description": "What origam is, what makes it different, and when to choose it, or not."
         },
         "hero": {
-            "badge": "Honest by design",
+            "badge": "Theming by props",
             "title_line1": "Why origam?",
-            "title_line2": "An honest answer.",
+            "title_line2": "Props first, CSS second.",
             "subtitle": "Origam is for Vue 3 developers who want to theme through props and ship one base in several identities. Here is what it does well, and what it still lacks.",
             "actions_label": "Explore the proof",
             "cta_demo": "See it run",
@@ -2050,14 +1934,14 @@
             },
             "theming": {
                 "title": "Theming, props-first",
-                "description": "A theme is an IOrigamTheme object: its components block sets component props first, semantic tokens second. A single resolver (ADR-005) applies it across the whole catalogue with no per-component opt-in. The package ships the base theme; the site's 7 other identities are examples written with the same API."
+                "description": "A theme is an IOrigamTheme object: its components block sets component props first, semantic tokens second. A single resolver (ADR-005) applies it across the whole catalogue with no per-component opt-in. The package ships the base theme; the site's {count} other identities are examples written with the same API."
             },
             "charts": {
-                "title": "97 families, 29 chart types",
+                "title": "{families} families, {charts} chart types",
                 "description": "From the atomic button to line, area, donut, heatmap and candlestick charts, in one coherent package."
             },
             "a11y": {
-                "title": "Tested with axe-core on 220 stories",
+                "title": "Tested with axe-core on {count} stories",
                 "description": "An axe-core sweep runs over every story in the catalogue, on its default variant, on every CI run; only serious and critical violations block. It is an automated check, not a WCAG conformance audit."
             },
             "css": {
@@ -2078,14 +1962,14 @@
             }
         },
         "weaknesses": {
-            "eyebrow": "LET'S BE HONEST",
+            "eyebrow": "WHAT IS MISSING",
             "title": "Where we're still growing.",
             "title_line1": "Where we're",
             "title_line2": "still growing.",
             "subtitle": "origam is young. That's a strength in terms of API freshness — and a constraint in terms of maturity.",
             "community": {
                 "title": "A community still to build",
-                "description": "Origam is young and maintained by one person: few third-party resources, no template marketplace. It is the state of a design system that is just starting, not a hidden flaw."
+                "description": "origam is young and maintained by one person: me. That means few third-party resources and no template marketplace. It is the state of a design system that is just starting, not a hidden flaw."
             },
             "templates": {
                 "title": "Fewer ready-made templates",
@@ -2111,7 +1995,7 @@
             },
             "dataviz": {
                 "title": "Data-heavy UI with charts",
-                "description": "29 chart types (line, area, bar, donut, heatmap, candlestick), themeable and tested with axe-core, in a single install."
+                "description": "{count} chart types (line, area, bar, donut, heatmap, candlestick), themeable and tested with axe-core, in a single install."
             },
             "migration": {
                 "title": "Migrating a large existing codebase",

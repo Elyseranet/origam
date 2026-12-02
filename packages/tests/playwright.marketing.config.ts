@@ -162,6 +162,12 @@ const MARKETING_GREEN_SPECS = [
     // `OrigamAudio` — jamais `OrigamSound`, qui n'a jamais ete un export.
     'roadmap.spec.ts',
 
+    // #1648 — contenu des pages Introduction : chiffres calculés (familles,
+    // versions du changelog), « honnête » et « en production » absents,
+    // engagement « un patch ne contient jamais de rupture », EN et FR.
+    // 8/8 sous chromium, serveur de dev isolé sur un port à nous.
+    'intro-content.spec.ts',
+
     // #944 — la forme du menu déroulant sous les 8 identités. Le fichier
     // existait depuis longtemps SANS être gardé : il était inscrit dans
     // `e2e/_support/baseline/spec-coverage.json` comme non exécuté, donc la
