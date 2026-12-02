@@ -16,7 +16,12 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
-## [Unreleased]
+## [2.48.4] - 2026-12-02
+
+### Changed — `OrigamCodeGroup` rangé avec `OrigamCode` dans `components/Code/` (#1670)
+
+- Le composant et ses consts, interfaces, types et utils quittent le dossier `CodeGroup/` pour la famille `Code/`, comme Btn/BtnGroup. API publique inchangée : `OrigamCodeGroup` et `TOrigamCodeGroup` restent exportés par les barrels. Seul un import profond d'un chemin interne de `dist/` (`components/CodeGroup/…`) casserait.
+
 
 ### Fixed — `fontStyle` peint sur `OrigamTitle` et `OrigamTextMask` (#1119)
 
