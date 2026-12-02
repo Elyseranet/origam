@@ -65,8 +65,8 @@
                   >
                     <template v-if="view.item.type">
                       <nuxt-link
-                        v-if="view.isTypeRef && view.typeKind !== 'primitive' && view.typeSlug"
-                        :to="`/types/${view.typeSlug}`"
+                        v-if="view.typeHref"
+                        :to="view.typeHref"
                         class="prop-list__type-link"
                       >
                         <origam-chip
@@ -95,7 +95,7 @@
                     <span
                       v-if="view.item.value && view.item.value !== 'undefined'"
                       class="prop-list__default"
-                    >{{ view.item.value }}</span>
+                    ><span class="prop-list__default-label">{{ t('reference.row_list.default_label', 'Default') }}</span> {{ view.item.value }}</span>
                   </slot>
                 </origam-col>
               </origam-row>
@@ -118,6 +118,7 @@
 <script setup lang="ts">
   import type { StyleValue } from "vue";
   import type { IRowListEmits, IRowListProps, IRowListSlots } from "~/interfaces/row-list.interface";
+  import { referenceTypePath } from "~/utils/reference-row.util";
 
   const props = withDefaults(defineProps<IRowListProps>(), {
     items: () => [],
@@ -129,6 +130,7 @@
   defineSlots<IRowListSlots>()
 
   const { t } = useT()
+  const { localeHref } = useLocaleHref()
 
   // One decomposed view per row, computed once per render — avoids
   // re-narrowing `item.type` (IComponentTypeRef | string | undefined)
@@ -137,12 +139,15 @@
   const viewItems = computed(() => props.items.map((item, index) => {
     const isTypeRef = !!item.type && typeof item.type === 'object'
     const suffix = item.label ? item.label.replace(/[^a-z0-9]/gi, '-') : String(index)
+    const typeKind = isTypeRef ? (item.type as { kind: string }).kind : 'primitive'
+    const typeSlug = isTypeRef ? (item.type as { slug: string }).slug : ''
     return {
       item,
       isTypeRef,
       typeLabel: !item.type ? '' : (isTypeRef ? (item.type as { label: string }).label : (item.type as string)),
-      typeSlug: isTypeRef ? (item.type as { slug: string }).slug : '',
-      typeKind: isTypeRef ? (item.type as { kind: string }).kind : 'primitive',
+      typeSlug,
+      typeKind,
+      typeHref: referenceTypePath(typeKind, typeSlug) ? localeHref(referenceTypePath(typeKind, typeSlug)) : '',
       dataCy: `${props.rowPrefix}-${suffix}`,
       copyValue: props.copyValue ? props.copyValue(item) : item.label,
     }
@@ -250,10 +255,19 @@
       font-family: var(--origam-font__family---mono, monospace);
       font-size: var(--origam-font__size---sm, 0.75rem);
       color: var(--origam-color__text---tertiary);
-      white-space: nowrap;
+      overflow-wrap: anywhere;
+    }
+
+    &__default-label {
+      font-family: inherit;
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--origam-color__text---secondary);
     }
 
     &__dd {
+      max-inline-size: 72ch;
       margin: 0;
       font-size: var(--origam-font__size---md, 0.875rem);
       line-height: 1.6;

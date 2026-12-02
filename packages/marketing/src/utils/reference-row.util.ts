@@ -19,3 +19,15 @@ export function propCopyAttr (row: IReferenceRow): string {
 
     return isBoolean ? kebab : `:${ kebab }=""`
 }
+
+/** Chemin (sans locale) de la page d'une référence de type : `/enums/…` pour un enum, `/types/…` sinon ; `''` pour un primitif ou sans slug. */
+export function referenceTypePath (kind: string, slug: string): string {
+    if (kind === 'primitive' || !slug) return ''
+
+    return `${ kind === 'enum' ? '/enums' : '/types' }/${ slug }`
+}
+
+/** Vrai pour un type de membre appelable (`() => void`, `<T>(x: T) => …`) : la fiche l'affiche `nom()` (§4.4). */
+export function isCallableType (type: IReferenceRow['type']): boolean {
+    return typeof type === 'string' && type.includes('=>')
+}

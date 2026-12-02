@@ -436,7 +436,11 @@
                 "table_caption": "Slots",
                 "col_slot": "Slot",
                 "col_slot_props": "Props du slot",
-                "col_description": "Description"
+                "col_description": "Description",
+                "zone_label": "Zone {nums}",
+                "zones_label": "Zones {nums}",
+                "zone_aria": "Montrer où #{slot} s’affiche dans le schéma d’anatomie ({zones})",
+                "schema_hint": "Survolez ou sélectionnez un slot pour voir où va son contenu."
             },
             "hero": {
                 "props_count": "{count} props",
@@ -1321,7 +1325,8 @@
     "reference": {
         "row_list": {
             "required": "requis",
-            "copy_label": "Copier"
+            "copy_label": "Copier",
+            "default_label": "Défaut"
         }
     },
     "roadmap": {

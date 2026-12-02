@@ -33,7 +33,8 @@ export const EXTERNAL_CACHE_TTL_SECONDS = 3600
  * Inutile en revanche pour un changement qui ne modifie pas la forme (valeur
  * corrigée, requête optimisée) : le TTL suffit.
  */
-export const REFERENCE_CACHE_FORMAT_VERSION = 'v1'
+// v2 : lignes exposed / cssVars / tokens normalisées en IReferenceRow, liens de type morts retirés.
+export const REFERENCE_CACHE_FORMAT_VERSION = 'v2'
 
 /**
  * Préfixe de stockage (unstorage) sous lequel Nitro écrit les entrées des

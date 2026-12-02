@@ -38,7 +38,7 @@ import {
 import { REFERENCE_CACHE_NAMES, REFERENCE_CACHE_TTL_SECONDS } from '../../../../consts/cache.const'
 import { referenceDocCacheKey } from '../../../../utils/reference-cache.util'
 import { resolveLocale } from '../../../../utils/reference-locale.util'
-import { mapComponentDoc, mapComposableDoc, mapConstDoc, mapDirectiveDoc, mapEnumDoc, mapInterfaceDoc, mapTypeDoc, mapUtilDoc } from '../../../../utils/reference-mappers.util'
+import { dropDeadTypeRef, mapComponentDoc, mapComposableDoc, mapConstDoc, mapDirectiveDoc, mapEnumDoc, mapInterfaceDoc, mapTypeDoc, mapUtilDoc } from '../../../../utils/reference-mappers.util'
 import type { IComponentChildren, IComposableChildren, IConstChildren, IDirectiveChildren, IEnumChildren, IInterfaceChildren, ITypeChildren, IUtilChildren } from '../../../../interfaces/reference-mappers.interface'
 import type { TDescriptionsBySlug } from '../../../../types/api-reference.type'
 import type { TLocaleCode } from '../../../../types/i18n.type'
@@ -224,6 +224,25 @@ async function fetchDescriptionsBySlug (
     return map
 }
 
+/**
+ * `kind:slug` des pages type / enum qui existent parmi les références données
+ * (une requête). Sert à ne jamais rendre un lien de type mort (§4.2).
+ */
+async function fetchLiveTypeRefs (db: any, refs: Array<[unknown, unknown]>): Promise<Set<string>> {
+    const wanted = refs.filter(([kind, slug]) => (kind === 'type' || kind === 'enum') && slug) as Array<[string, string]>
+    if (wanted.length === 0) return new Set()
+
+    const rows: any[] = await db
+        .getRepository(DocEntry)
+        .createQueryBuilder('e')
+        .select(['e.kind', 'e.slug'])
+        .where('e.orphaned_at IS NULL')
+        .andWhere('e.kind IN (:...kinds) AND e.slug IN (:...slugs)', { kinds: ['type', 'enum'], slugs: [...new Set(wanted.map(([, slug]) => slug))] })
+        .getMany()
+
+    return new Set(rows.map(row => `${ row.kind }:${ row.slug }`))
+}
+
 // ─── Kind-specific doc builders ────────────────────────────────────────────
 
 async function buildComponentDoc (db: any, entry: any, entryId: string, locale: TLocaleCode) {
@@ -248,7 +267,19 @@ async function buildComponentDoc (db: any, entry: any, entryId: string, locale: 
         [...new Set(slugsToFetch)],
     )
 
-    const ch: IComponentChildren = { props, emits, slots, examples, relations, descriptionsBySlug }
+    const known = await fetchLiveTypeRefs(db, [
+        ...props.map((p: any) => [p.type_kind, p.type_slug]),
+        ...emits.map((e: any) => [e.payload_kind, e.payload_slug]),
+    ])
+
+    const ch: IComponentChildren = {
+        props: props.map((p: any) => dropDeadTypeRef(p, 'type_kind', 'type_slug', known)),
+        emits: emits.map((e: any) => dropDeadTypeRef(e, 'payload_kind', 'payload_slug', known)),
+        slots,
+        examples,
+        relations,
+        descriptionsBySlug
+    }
     return mapComponentDoc(entry, ch, locale)
 }
 

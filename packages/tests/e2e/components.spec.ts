@@ -192,6 +192,23 @@ test.describe('/components/btn — page détail', () => {
         const rows = exposedList.locator('.prop-list__item')
         const count = await rows.count()
         expect(count).toBeGreaterThanOrEqual(1)
+
+        // §4.4 — chaque membre exposé montre son NOM (pas seulement son type).
+        const names = await exposedList.locator('.prop-list__name-mono').allTextContents()
+        expect(names).toHaveLength(count)
+        for (const name of names) expect(name.trim()).not.toBe('')
+    })
+
+    test('§4.3 — focus d’une zone de slot : la zone s’allume sur le schéma et dans la légende', async ({ page }) => {
+        const zone = page.locator('[data-cy="slot-zone-prepend"]')
+        await expect(zone).toBeVisible()
+
+        await zone.focus()
+        await expect(page.locator('[data-cy="component-slots-schema"] circle.is-zone-active').first()).toBeAttached()
+        await expect(page.locator('.component-anatomy__legend-item--active')).toHaveCount(1)
+
+        await zone.blur()
+        await expect(page.locator('.component-anatomy__legend-item--active')).toHaveCount(0)
     })
 
     test('la prop-list CSS Variables est présente avec les vars --origam-btn', async ({ page }) => {
@@ -204,6 +221,12 @@ test.describe('/components/btn — page détail', () => {
         const rows = cssVarsList.locator('.prop-list__item')
         const count = await rows.count()
         expect(count).toBeGreaterThanOrEqual(5)
+
+        // §4.5 — nom de la variable visible sur chaque ligne, pas de colonne de type fantôme.
+        const names = await cssVarsList.locator('.prop-list__name-mono').allTextContents()
+        expect(names).toHaveLength(count)
+        for (const name of names) expect(name.trim()).toMatch(/^--origam-/)
+        await expect(cssVarsList.locator('.prop-list__type-chip')).toHaveCount(0)
     })
 
     test('la section Accessibility est présente avec rôles ARIA et navigation clavier', async ({ page }) => {
@@ -221,6 +244,10 @@ test.describe('/components/btn — page détail', () => {
 
         const tokensTable = page.locator('[data-cy="component-tokens-table"]')
         await expect(tokensTable).toBeVisible()
+
+        // §4.6 — plus de bloc « Source » ; chaque jeton a son chemin comme nom.
+        await expect(tokensSection.locator('.component-tokens__meta')).toHaveCount(0)
+        for (const name of await tokensTable.locator('.prop-list__name-mono').allTextContents()) expect(name.trim()).toMatch(/^--origam-/)
 
         /*
          * ⛔ `.prop-list__item`, PAS `tbody tr`.
