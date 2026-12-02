@@ -30,12 +30,14 @@
         :key="group.category"
         :title="group.category"
         :count="group.entries.length"
+        kind="component"
       >
         <catalog-card
           v-for="entry in group.entries"
           :key="entry.slug"
           :to="`/components/${entry.slug}`"
           :name="entry.name"
+          :icon="catalogIcon('component', entry.slug)"
           :description="t(entry.descriptionKey, entry.descriptionFallback)"
           :data-cy="`components-card-${entry.slug}`"
         >
@@ -57,7 +59,7 @@
               size="x-small"
               pill
             >
-              +{{ entry.family.length - 3 }}
+              {{ tn('catalog_index.more', entry.family.length - 3, CATALOG_MORE_FALLBACK) }}
             </origam-chip>
           </template>
         </catalog-card>
@@ -72,8 +74,10 @@ import { useT } from '~/composables/useT'
 import { useReferenceCatalog, useReferenceCategories } from '~/composables/useApiReference'
 import type { IComponentEntry } from '~/interfaces/components-catalog.interface'
 import { categoryAnchor } from '~/utils/components-catalog.util'
+import { catalogIcon } from '~/utils/catalog-icon.util'
+import { CATALOG_MORE_FALLBACK } from '~/consts/catalog-index.const'
 
-const { t } = useT()
+const { t, tn } = useT()
 
 useSeoMeta({
     title: () => t('components.meta.title', 'Components · origam design system'),

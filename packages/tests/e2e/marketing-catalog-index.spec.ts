@@ -75,6 +75,8 @@ for (const { route, grouped } of PAGES) {
                 const header = document.querySelector('[data-cy="enso-page-header"]')!
                 return [...document.querySelectorAll('main [data-cy^="page-"] *')]
                     .filter(el => !header.contains(el))
+                    // Les icônes aquarelle des cartes (§3.1, sprite `og-*`) sont du contenu, pas du décor.
+                    .filter(el => !el.classList.contains('og'))
                     .filter(el => /url\(/.test(getComputedStyle(el).backgroundImage))
                     .length
             })
@@ -91,6 +93,7 @@ for (const { route, grouped } of PAGES) {
             const cards = page.locator('.catalog-card')
             expect(await cards.count()).toBeGreaterThan(3)
             await expect(cards.first().locator('h3')).toBeVisible()
+            await expect(cards.first().locator('.catalog-card__visual .og')).toBeVisible()
             const href = await cards.first().evaluate(el => (el as HTMLAnchorElement).getAttribute('href'))
             expect(href).toMatch(new RegExp(`/${ route }/[a-z0-9]`))
 
@@ -98,6 +101,8 @@ for (const { route, grouped } of PAGES) {
                 const titles = page.locator('.catalog-group__title')
                 expect(await titles.count()).toBeGreaterThanOrEqual(2)
                 expect(await titles.first().evaluate(el => el.tagName)).toBe('H2')
+                // §0.1 : un compteur de groupe n'est jamais un nombre seul (« 12 composants »).
+                await expect(page.locator('.catalog-group__count').first()).toHaveText(/^\d+\s+\p{L}/u)
             } else {
                 await expect(page.locator('.catalog-group__title')).toHaveCount(0)
             }

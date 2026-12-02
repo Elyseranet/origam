@@ -30,12 +30,14 @@
         :key="group.category"
         :title="group.category"
         :count="group.entries.length"
+        kind="enum"
       >
         <catalog-card
           v-for="entry in group.entries"
           :key="entry.slug"
           :to="`/enums/${entry.slug}`"
           :name="entry.name"
+          :icon="catalogIcon('enum')"
           :description="t(entry.descriptionKey, entry.descriptionFallback)"
           :data-cy="`enums-card-${entry.slug}`"
         />
@@ -50,6 +52,7 @@ import { useT } from '~/composables/useT'
 import { catalogGroupId } from '~/utils/catalog-index.util'
 import { useReferenceCatalog, useReferenceCategories } from '~/composables/useApiReference'
 import type { IEnumEntry } from '~/interfaces/enums-catalog.interface'
+import { catalogIcon } from '~/utils/catalog-icon.util'
 
 const { t } = useT()
 

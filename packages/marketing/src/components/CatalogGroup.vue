@@ -18,10 +18,10 @@
       </origam-title>
 
       <span
-        v-if="count !== undefined"
+        v-if="countLabel"
         class="catalog-group__count"
       >
-        {{ count }}
+        {{ countLabel }}
       </span>
     </header>
 
@@ -38,19 +38,22 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useT } from '~/composables/useT'
+import { CATALOG_COUNT_FALLBACKS } from '~/consts/catalog-index.const'
 import type { ICatalogGroupProps, ICatalogGroupSlots } from '~/interfaces/catalog-index.interface'
 
 /*********************************************************
  * Props, emits & slots
  *
  * @description
- * Un groupe du catalogue : h2 + compteur, puis la grille de cartes
+ * Un groupe du catalogue : h2 + compteur étiqueté (« 12 composants »), puis la grille de cartes
  * (`auto-fill minmax(260px, 1fr)`). Sans `title`, seulement la grille.
  ********************************************************/
 const props = withDefaults(defineProps<ICatalogGroupProps>(), {
     title: undefined,
     id: undefined,
-    count: undefined
+    count: undefined,
+    kind: undefined
 })
 
 defineEmits([])
@@ -64,6 +67,18 @@ defineSlots<ICatalogGroupSlots>()
  * `aria-labelledby` ne pointe que si le titre existe.
  ********************************************************/
 const titleDomId = computed(() => (props.title && props.id ? `${props.id}-title` : undefined))
+
+/*********************************************************
+ * Compteur
+ *
+ * @description
+ * Toujours étiqueté (§0.1) : sans `kind`, pas de compteur plutôt qu'un nombre seul.
+ ********************************************************/
+const { tn } = useT()
+
+const countLabel = computed(() => (props.count !== undefined && props.kind
+    ? tn(`catalog_index.count.${ props.kind }`, props.count, CATALOG_COUNT_FALLBACKS[props.kind])
+    : undefined))
 
 /*********************************************************
  * Expose
@@ -80,8 +95,9 @@ defineExpose({})
 
     &__header {
         display: flex;
-        align-items: center;
-        gap: 12px;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 12px;
         margin-block-end: 18px;
     }
 
@@ -96,10 +112,7 @@ defineExpose({})
     }
 
     &__count {
-        padding: 2px 10px;
-        border: 1px solid var(--origam-color__border---default);
-        border-radius: var(--origam-radius---pill, 9999px);
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 600;
         line-height: 1.1;
         color: var(--origam-color__text---source);

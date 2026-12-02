@@ -30,6 +30,7 @@
           :key="entry.slug"
           :to="`/directives/${entry.slug}`"
           :name="entry.name"
+          :icon="catalogIcon('directive')"
           :description="t(entry.descriptionKey, entry.descriptionFallback)"
           :data-cy="`directive-card-${entry.slug}`"
         />
@@ -43,6 +44,7 @@ import { computed, ref } from 'vue'
 import { useT } from '~/composables/useT'
 import { useReferenceCatalog } from '~/composables/useApiReference'
 import type { IDirectiveEntry } from '~/interfaces/directives-catalog.interface'
+import { catalogIcon } from '~/utils/catalog-icon.util'
 
 const { t } = useT()
 

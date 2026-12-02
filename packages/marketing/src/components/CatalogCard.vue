@@ -13,6 +13,13 @@
       hover
       :data-cy="dataCy"
     >
+      <span
+        class="catalog-card__visual"
+        aria-hidden="true"
+      >
+        <i :class="['og', icon]" />
+      </span>
+
       <origam-title
         tag="h3"
         class="catalog-card__name"
@@ -42,7 +49,8 @@ import type { ICatalogCardProps, ICatalogCardSlots } from '~/interfaces/catalog-
  * Props, emits & slots
  *
  * @description
- * Carte d'une entrée du catalogue : nom (h3), description sur trois lignes,
+ * Carte d'une entrée du catalogue : icône aquarelle (décorative) dans un plateau,
+ * nom (h3), description sur trois lignes,
  * et un slot `meta` pour les puces propres à la page (famille, type, lien
  * associé). La carte EST le lien : une seule cible, un seul nom accessible.
  ********************************************************/
@@ -77,6 +85,26 @@ defineExpose({})
     block-size: 100%;
     padding: 18px 18px 20px;
 
+    &__visual {
+        display: grid;
+        place-items: center;
+        inline-size: 52px;
+        block-size: 52px;
+        margin-block-end: 8px;
+        border-radius: 14px;
+        background: var(--origam-color__surface---sunken, var(--origam-color__surface---raised));
+        transition: transform 0.2s ease;
+
+        .og {
+            --og-size: 40px;
+        }
+    }
+
+    &:hover &__visual,
+    &:focus-visible &__visual {
+        transform: translateY(-2px) rotate(-3deg);
+    }
+
     &__name {
         --origam-title---font-size: 16px;
         --origam-title---font-weight: 700;
@@ -106,7 +134,14 @@ defineExpose({})
         display: flex;
         flex-wrap: wrap;
         gap: 4px;
-        margin-block-start: 6px;
+        margin-block-start: auto;
+        padding-block-start: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .catalog-card__visual {
+        transition: none;
     }
 }
 </style>

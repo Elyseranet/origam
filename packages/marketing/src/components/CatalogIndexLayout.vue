@@ -103,12 +103,12 @@ defineExpose({})
         --origam-container---max-width: calc(var(--home-container-max) + 2 * var(--site-gutter));
 
         display: grid;
-        gap: 56px;
+        gap: 32px;
     }
 
     &__groups {
         display: grid;
-        gap: 56px;
+        gap: 48px;
     }
 }
 </style>

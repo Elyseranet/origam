@@ -128,7 +128,45 @@
     },
     "catalog_index": {
         "jump_label": "Catégories",
-        "jump_select_label": "Aller à…"
+        "jump_select_label": "Aller à…",
+        "count": {
+            "component": {
+                "one": "{count} composant",
+                "other": "{count} composants"
+            },
+            "directive": {
+                "one": "{count} directive",
+                "other": "{count} directives"
+            },
+            "composable": {
+                "one": "{count} composable",
+                "other": "{count} composables"
+            },
+            "type": {
+                "one": "{count} type",
+                "other": "{count} types"
+            },
+            "enum": {
+                "one": "{count} enum",
+                "other": "{count} enums"
+            },
+            "interface": {
+                "one": "{count} interface",
+                "other": "{count} interfaces"
+            },
+            "util": {
+                "one": "{count} utilitaire",
+                "other": "{count} utilitaires"
+            },
+            "const": {
+                "one": "{count} constante",
+                "other": "{count} constantes"
+            }
+        },
+        "more": {
+            "one": "+{count} autre",
+            "other": "+{count} autres"
+        }
     },
     "changelog": {
         "meta": {

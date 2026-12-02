@@ -30,12 +30,14 @@
         :key="group.domain"
         :title="group.domain"
         :count="group.entries.length"
+        kind="composable"
       >
         <catalog-card
           v-for="entry in group.entries"
           :key="entry.slug"
           :to="`/composables/${entry.slug}`"
           :name="entry.name"
+          :icon="catalogIcon('composable')"
           :description="entry.descriptionFallback"
           :data-cy="`composables-card-${entry.slug}`"
         >
@@ -57,7 +59,7 @@
               size="x-small"
               pill
             >
-              +{{ entry.related.length - 2 }}
+              {{ tn('catalog_index.more', entry.related.length - 2, CATALOG_MORE_FALLBACK) }}
             </origam-chip>
           </template>
         </catalog-card>
@@ -72,8 +74,10 @@ import { useT } from '~/composables/useT'
 import { catalogGroupId } from '~/utils/catalog-index.util'
 import { useReferenceCatalog } from '~/composables/useApiReference'
 import type { IComposableEntry } from '~/interfaces/composables-catalog.interface'
+import { catalogIcon } from '~/utils/catalog-icon.util'
+import { CATALOG_MORE_FALLBACK } from '~/consts/catalog-index.const'
 
-const { t } = useT()
+const { t, tn } = useT()
 
 useSeoMeta({
     title: () => t('composables.meta.title', 'Composables · origam design system'),

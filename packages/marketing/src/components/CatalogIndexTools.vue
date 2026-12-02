@@ -3,27 +3,29 @@
     class="catalog-tools"
     :data-cy="`${dataCy}-tools`"
   >
-    <origam-text-field
-      v-model="query"
-      class="catalog-tools__search"
-      prepend-inner-icon="mdi-magnify"
-      :placeholder="placeholder"
-      :aria-label="label"
-      clearable
-      rounded="lg"
-      variant="outlined"
-      density="comfortable"
-      hide-details
-      :data-cy="`${dataCy}-search`"
-    />
+    <div class="catalog-tools__bar">
+      <origam-text-field
+        v-model="query"
+        class="catalog-tools__search"
+        prepend-inner-icon="mdi-magnify"
+        :placeholder="placeholder"
+        :aria-label="label"
+        clearable
+        rounded="lg"
+        variant="outlined"
+        density="compact"
+        hide-details
+        :data-cy="`${dataCy}-search`"
+      />
 
-    <p
-      class="catalog-tools__count"
-      aria-live="polite"
-      aria-atomic="true"
-    >
-      {{ count }}
-    </p>
+      <p
+        class="catalog-tools__count"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {{ count }}
+      </p>
+    </div>
 
     <origam-select
       v-if="hasSelect"
@@ -33,7 +35,7 @@
       :label="selectLabel"
       rounded="lg"
       variant="outlined"
-      density="comfortable"
+      density="compact"
       hide-details
       :data-cy="`${dataCy}-jump-select`"
       @update:model-value="handleJump"
@@ -51,7 +53,7 @@
           <origam-chip
             class="catalog-tools__jump-link"
             :href="`#${anchor.id}`"
-            size="large"
+            size="small"
             color="var(--origam-color__text---primary)"
             pill
             border
@@ -80,7 +82,8 @@ import type {
  * Props, emits & slots
  *
  * @description
- * Recherche, ligne de compte et puces d'ancrage par catégorie (maquette
+ * Recherche compacte et ligne de compte sur une même ligne, puis les puces
+ * d'ancrage par catégorie (maquette
  * `catalogue.html`). Les puces ne s'affichent que si la page a des groupes, et
  * pas plus de `CATALOG_INDEX_MAX_ANCHORS` ; au-delà (jusqu'à 155 groupes sur
  * /interfaces) un menu « Aller à… » prend le relais (décision du propriétaire).
@@ -135,24 +138,35 @@ defineExpose({})
 <style scoped lang="scss">
 .catalog-tools {
     display: grid;
-    gap: 14px;
+    gap: 12px;
+
+    &__bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 20px;
+    }
 
     &__search,
     &__jump-select {
-        --origam-input---density-comfortable-density: 12px;
-        --origam-field---font-size: 15px;
-        --origam-field---border-radius: 12px;
+        --origam-field---font-size: 14px;
+        --origam-field---border-radius: 10px;
         --origam-field---border-color: var(--origam-color__border---default);
         --origam-field---border-opacity: 1;
         --origam-field---border-opacity-outlined: 1;
         --origam-field---background-color: var(--origam-color__surface---raised);
 
-        inline-size: min(100%, 520px);
+        flex: 0 1 360px;
+        inline-size: min(100%, 360px);
         font-family: inherit;
 
         :deep(input) {
             font: inherit;
         }
+    }
+
+    &__jump-select {
+        inline-size: min(100%, 280px);
     }
 
     &__count {
@@ -163,15 +177,14 @@ defineExpose({})
 
     &__jump-link {
         --origam-chip---background-color: transparent;
-        --origam-chip---font-size: 13.5px;
+        --origam-chip---font-size: 13px;
         --origam-chip---font-weight: 600;
-        --origam-chip---height-lg: 38px;
     }
 
     &__jump {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 6px;
         margin: 0;
         padding: 0;
         list-style: none;

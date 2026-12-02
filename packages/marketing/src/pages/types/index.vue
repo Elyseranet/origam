@@ -30,12 +30,14 @@
         :key="group.category"
         :title="group.category"
         :count="group.entries.length"
+        kind="type"
       >
         <catalog-card
           v-for="entry in group.entries"
           :key="entry.slug"
           :to="`/types/${entry.slug}`"
           :name="entry.name"
+          :icon="catalogIcon('type')"
           :description="t(entry.descriptionKey, entry.descriptionFallback)"
           :data-cy="`types-card-${entry.slug}`"
         >
@@ -61,6 +63,7 @@ import { useT } from '~/composables/useT'
 import { catalogGroupId } from '~/utils/catalog-index.util'
 import { useReferenceCatalog, useReferenceCategories } from '~/composables/useApiReference'
 import type { ITypeEntry } from '~/interfaces/types-catalog.interface'
+import { catalogIcon } from '~/utils/catalog-icon.util'
 
 const { t } = useT()
 

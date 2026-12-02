@@ -1,3 +1,5 @@
+import type { TReferenceKind } from '~/types/api-reference.type'
+
 /** Une puce d'ancrage vers un groupe du catalogue. */
 export interface ICatalogIndexAnchor {
     id: string
@@ -47,6 +49,8 @@ export interface ICatalogGroupProps {
     title?: string
     id?: string
     count?: number
+    /** Famille comptée : le compteur s'affiche « 12 composants », jamais un nombre seul. */
+    kind?: TReferenceKind
 }
 
 export interface ICatalogGroupSlots {
@@ -58,6 +62,8 @@ export interface ICatalogCardProps {
     name: string
     description: string
     dataCy: string
+    /** Classe d'icône aquarelle (`og-c-…` / `og-g-…`), cf. `catalogIcon()`. */
+    icon: string
 }
 
 export interface ICatalogCardSlots {
