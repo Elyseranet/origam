@@ -16,6 +16,14 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.48.6] - 2026-12-02
+
+### Fixed — `OrigamMenu` (et Select, Autocomplete, Combobox, ContextMenu) : ouvrir le menu à la souris ne fait plus défiler la page tout en haut (#1693)
+
+- Cause : `handleFocusIn` refocalisait la première option alors que le menu téléporté n'était pas encore positionné (l'option vivait en haut du document) ; sous `scroll-behavior: smooth`, `focus()` faisait défiler jusqu'à elle — mesuré `scrollY` 15742 → 0 sur une page longue.
+- Correctif : `focus({ preventScroll: true })`, comme `OrigamDialog`, `OrigamDrawer` et `OrigamCommandPalette`. Le focus est inchangé, seul le défilement disparaît ; la navigation clavier reste identique.
+- Vérifié : e2e `marketing-select-open-no-scroll.spec.ts`, rouge sans le correctif, vert après, exécuté en CI.
+
 ## [2.48.5] - 2026-12-02
 
 ### Fixed — `OrigamAlert` : la surface par statut suit les tokens `--origam-alert--{status}---bg/fg`, et un `bgColor` / `color` explicite l'emporte (#1654)
