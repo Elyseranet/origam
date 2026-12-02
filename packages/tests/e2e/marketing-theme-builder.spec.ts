@@ -54,7 +54,11 @@ async function waitForThemeBuilderReady (page: Page): Promise<void> {
     await page.locator('[data-cy="theming-nav-item-btn"]').waitFor({ state: 'visible', timeout: 15_000 })
 
     await page.waitForFunction(
-        () => Boolean((document.querySelector('#__nuxt') as unknown as { __vue_app__?: unknown } | null)?.__vue_app__),
+        // `isHydrating === false` : l'app est montée ET l'hydratation est finie (sinon un clic / un fill posé trop tôt est perdu, #889).
+        () => {
+            const app = (document.querySelector('#__nuxt') as unknown as { __vue_app__?: { config: { globalProperties: { $nuxt?: { isHydrating?: boolean } } } } } | null)?.__vue_app__
+            return app?.config.globalProperties.$nuxt?.isHydrating === false
+        },
         undefined,
         { timeout: 15_000 }
     )
@@ -510,10 +514,12 @@ test.describe('Theme Builder · modes Light/Dark + Split', () => {
         await page.goto('/theming', { waitUntil: 'load' })
         await waitForThemeBuilderReady(page)
 
-        await page.locator('[data-cy="theming-split-btn"]').click()
-        await page.waitForTimeout(300)
-
-        expect(await page.locator('[data-cy="theming-mode-toggle"]').count()).toBe(0)
+        // Un clic posé avant la fin de l'hydratation est perdu : on ne re-clique que tant que le toggle est là.
+        const toggle = page.locator('[data-cy="theming-mode-toggle"]')
+        await expect(async () => {
+            if (await toggle.count()) await page.locator('[data-cy="theming-split-btn"]').click()
+            await expect(toggle).toHaveCount(0, { timeout: 1_000 })
+        }).toPass({ timeout: 15_000 })
         await expect(page.locator('[data-cy="theming-preview-pane-light"]')).toBeVisible()
         await expect(page.locator('[data-cy="theming-preview-pane-dark"]')).toBeVisible()
     })
