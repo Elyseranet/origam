@@ -473,6 +473,10 @@
                 "eyebrow": "Ecosystem",
                 "title": "Family and neighbours",
                 "desc": "The components that ship alongside this one, and the elements it works with."
+            },
+            "cross_categories": {
+                "title": "In the other categories",
+                "desc": "Composables, types, interfaces and more that share this component's subject, grouped by category."
             }
         },
         "playground": {

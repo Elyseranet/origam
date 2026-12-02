@@ -37,7 +37,7 @@
           </origam-title>
           <origam-chip
             size="x-small"
-            :text="group.count"
+            :text="countLabel(group)"
             :data-cy="`catalog-related-count-${group.kind}`"
           />
         </origam-col>
@@ -98,8 +98,11 @@
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 
 import { CATALOG_RELATED_RULE_COLOR } from '~/consts/catalog-detail-nav.const'
+import { CATALOG_COUNT_FALLBACKS } from '~/consts/catalog-index.const'
+import { useT } from '~/composables/useT'
 
 import type { ICatalogDetailNavEmits, ICatalogDetailNavProps, ICatalogDetailNavSlots } from '~/interfaces/catalog-detail-nav.interface'
+import type { ICatalogRelatedGroupView } from '~/interfaces/catalog-neighbours.interface'
 import type { TReferenceKind } from '~/types/api-reference.type'
 
 const props = defineProps<ICatalogDetailNavProps>()
@@ -112,11 +115,16 @@ defineSlots<ICatalogDetailNavSlots>()
  * Données
  *
  * @description
- * Une ligne par catégorie liée (piste B validée, #1172) : libellé et compteur
+ * Une ligne par catégorie liée (piste B validée, #1172) : libellé et compteur étiqueté
  * à gauche, liens à droite. Au-delà de `CATALOG_RELATED_LIMIT` entrées la
  * ligne se replie ; les entrées repliées restent dans le DOM (`v-show`).
  ********************************************************/
 const { groups, hasRelated, toggle } = useCatalogRelatedCategories(props)
+
+/** Compteur étiqueté (§0.1) : « 6 composables », jamais « 6 ». */
+const { tn } = useT()
+
+const countLabel = (group: ICatalogRelatedGroupView) => tn(`catalog_index.count.${ group.kind }`, Number(group.count), CATALOG_COUNT_FALLBACKS[group.kind])
 
 /*********************************************************
  * Repli

@@ -58,7 +58,7 @@
 <style lang="scss" scoped>
     .pg-dock {
         grid-area: dock;
-        border-block-start: 1px solid var(--pg-dock---border-color, #e5e5e5);
+        border-block-start: 1px solid var(--pg-dock---border-color, var(--origam-color__border---default, #e5e5e5));
 
         &__handle {
             width: 100%;
@@ -71,7 +71,7 @@
             cursor: pointer;
 
             &:focus-visible {
-                outline: 2px solid var(--pg-dock__handle--focus---outline-color, #2563eb);
+                outline: 2px solid var(--pg-dock__handle--focus---outline-color, var(--origam-color__action--primary---bg, #2563eb));
                 outline-offset: -2px;
             }
         }
@@ -80,9 +80,7 @@
 
 <style>
     :root {
-        --pg-dock---border-color: #e5e5e5;
         --pg-dock__handle---padding: 8px 16px;
         --pg-dock__handle---min-height: 44px;
-        --pg-dock__handle--focus---outline-color: #2563eb;
     }
 </style>

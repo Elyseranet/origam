@@ -473,6 +473,10 @@
                 "eyebrow": "Écosystème",
                 "title": "Famille et voisins",
                 "desc": "Les composants livrés avec celui-ci, et les éléments avec lesquels il travaille."
+            },
+            "cross_categories": {
+                "title": "Dans les autres catégories",
+                "desc": "Composables, types, interfaces… qui partagent le sujet de ce composant, rangés par catégorie."
             }
         },
         "playground": {
@@ -1311,7 +1315,7 @@
     },
     "catalog_nav": {
         "category_menu_label": "Changer de catégorie — actuelle : {name}",
-        "related_show_all": "Tout afficher ({count})",
+        "related_show_all": "Voir les {count}",
         "related_show_fewer": "Afficher moins",
         "prev_next_label": "Précédent et suivant dans cette catégorie",
         "previous": "Précédent",

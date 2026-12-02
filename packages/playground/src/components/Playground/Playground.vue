@@ -373,8 +373,8 @@
         height: var(--pg---height, 100%);
         min-height: var(--pg---min-height, 480px);
         overflow: hidden;
-        background: var(--pg---background-color, #fff);
-        color: var(--pg---color, #111);
+        background: var(--pg---background-color, var(--origam-color__surface---default, #fff));
+        color: var(--pg---color, var(--origam-color__text---primary, #111));
     }
 
     .pg__layout {
@@ -436,7 +436,7 @@
             > div[data-cy='playground-inspector-slot'] {
                 min-height: var(--pg-inspector---stacked-min-height, 14rem);
                 max-height: var(--pg-inspector---stacked-max-height, 28rem);
-                border-block-start: 1px solid var(--pg-inspector---border-color, #e5e5e5);
+                border-block-start: 1px solid var(--pg-inspector---border-color, var(--origam-color__border---default, #e5e5e5));
             }
 
             :deep(.pg-inspector) {
@@ -455,18 +455,10 @@
     :root {
         --pg---height: 100%;
         --pg---min-height: 480px;
-        --pg---background-color: #fff;
-        --pg---color: #111;
         --pg-preview---stacked-min-height: 240px;
         --pg-inspector---stacked-min-height: 14rem;
         --pg-inspector---stacked-max-height: 28rem;
         --pg-drawer---stacked-max-height: 20rem;
-    }
-
-    .pg[data-theme='dark'],
-    .pg[data-mode='dark'] {
-        --pg---background-color: #15151a;
-        --pg---color: #eee;
     }
 
     [hidden] {

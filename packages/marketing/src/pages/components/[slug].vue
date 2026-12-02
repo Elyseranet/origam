@@ -841,7 +841,7 @@
                 class="component-family__item"
               >
                 <nuxt-link
-                  :to="`/components/${member.slug}`"
+                  :to="localeHref(`/components/${member.slug}`)"
                   class="component-family__link"
                   :data-cy="`component-family-card-${member.slug}`"
                 >
@@ -911,7 +911,7 @@
                 class="component-related__item"
               >
                 <nuxt-link
-                  :to="item.kind === 'directive' ? `/directives#${item.slug}` : `/components/${item.slug}`"
+                  :to="localeHref(item.kind === 'directive' ? `/directives/${item.slug}` : `/components/${item.slug}`)"
                   class="component-related__link"
                   :aria-label="`${item.name} — ${t(item.descriptionKey, item.descriptionFallback)}`"
                   :data-cy="`component-related-card-${item.slug}`"
@@ -952,10 +952,31 @@
             </origam-grid>
           </section>
 
-          <catalog-related-categories
-            kind="component"
-            :slug="slug"
-          />
+          <section
+            v-show="hasRelatedCategories"
+            id="section-cross-categories"
+            class="component-subsection component-cross-categories"
+            aria-labelledby="component-cross-categories-title"
+            data-cy="component-cross-categories"
+          >
+            <header class="component-subsection__header">
+              <origam-title
+                id="component-cross-categories-title"
+                tag="h3"
+                class="component-subsection__title"
+              >
+                {{ t('components.detail.cross_categories.title', 'In the other categories') }}
+              </origam-title>
+              <p class="component-subsection__desc">
+                {{ t('components.detail.cross_categories.desc', 'Composables, types, interfaces and more that share this component\'s subject, grouped by category.') }}
+              </p>
+            </header>
+
+            <catalog-related-categories
+              kind="component"
+              :slug="slug"
+            />
+          </section>
         </catalog-band>
 
         <origam-container

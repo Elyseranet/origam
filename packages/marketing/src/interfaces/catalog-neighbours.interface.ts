@@ -6,7 +6,7 @@ export interface ICatalogNeighbourLink {
     name: string
 }
 
-/** Les entrées d'UNE autre famille qui touchent la fiche lue. */
+/** Les entrées d'UNE autre catégorie qui touchent la fiche lue. */
 export interface ICatalogRelatedGroup {
     kind: TReferenceKind
     entries: ICatalogNeighbourLink[]
@@ -15,7 +15,7 @@ export interface ICatalogRelatedGroup {
 /**
  * Réponse de `GET /api/reference/neighbours/:kind/:slug`.
  *
- * `prev` / `next` suivent l'ordre de l'INDEX de la famille ; `related` ne
+ * `prev` / `next` suivent l'ordre de l'INDEX de la catégorie ; `related` ne
  * contient que des relations STOCKÉES (jamais déduites du nom).
  */
 export interface ICatalogNeighbours {
@@ -40,7 +40,7 @@ export interface ICatalogRelatedEntryView extends ICatalogNeighbourLink {
     isShown: boolean
 }
 
-/** Une ligne de l'encart « même sujet » : une famille, ses entrées, son repli (#1172). */
+/** Une ligne de l'encart « même sujet » : une catégorie, ses entrées, son repli (#1172). */
 export interface ICatalogRelatedGroupView {
     kind: TReferenceKind
     label: string

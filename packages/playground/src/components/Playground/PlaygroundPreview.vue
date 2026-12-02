@@ -219,7 +219,7 @@
             padding: 8px 16px;
             font-size: 0.8em;
             opacity: 0.6;
-            border-block-start: 1px solid var(--pg-preview__foot---border-color, #e5e5e5);
+            border-block-start: 1px solid var(--pg-preview__foot---border-color, var(--origam-color__border---default, #e5e5e5));
             margin: 0;
             min-height: 1.2em;
         }
@@ -230,7 +230,6 @@
     :root {
         --pg-preview__stage---padding: 24px;
         --pg-preview__stage---gap: 16px;
-        --pg-preview__foot---border-color: #e5e5e5;
         --pg-preview__instance---outline-color: var(--origam-color__action--primary---bg, currentColor);
         --pg-preview__instance---outline-offset: 2px;
         --pg-preview__instance--hover---outline-width: 2px;

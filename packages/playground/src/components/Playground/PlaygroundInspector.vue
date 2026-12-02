@@ -25,7 +25,11 @@
                     v-model="query"
                     data-cy="playground-prop-search"
                     type="search"
-                    :label="searchLabel"
+                    class="pg-inspector__search"
+                    density="compact"
+                    hide-details
+                    prepend-inner-icon="mdi-magnify"
+                    :aria-label="searchLabel"
                     :placeholder="searchPlaceholder"
             />
 
@@ -191,7 +195,7 @@
         max-width: var(--pg-inspector---width, 352px);
         overflow-y: auto;
         padding: var(--pg-inspector---padding, 16px);
-        border-inline-end: 1px solid var(--pg-inspector---border-color, #e5e5e5);
+        border-inline-end: 1px solid var(--pg-inspector---border-color, var(--origam-color__border---default, #e5e5e5));
         display: flex;
         flex-direction: column;
         gap: var(--pg-inspector---gap, 12px);
@@ -206,7 +210,11 @@
             font-size: 0.75em;
             padding: 2px 8px;
             border-radius: 999px;
-            background: var(--pg-inspector__chip---background-color, #f1f1f1);
+            background: var(--pg-inspector__chip---background-color, var(--origam-color__surface---sunken, #f1f1f1));
+        }
+
+        &__search {
+            flex: 0 0 auto;
         }
 
         &__empty {
@@ -219,8 +227,6 @@
     :root {
         --pg-inspector---width: 352px;
         --pg-inspector---padding: 16px;
-        --pg-inspector---border-color: #e5e5e5;
         --pg-inspector---gap: 12px;
-        --pg-inspector__chip---background-color: #f1f1f1;
     }
 </style>
