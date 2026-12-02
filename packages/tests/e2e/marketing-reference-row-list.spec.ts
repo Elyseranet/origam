@@ -53,6 +53,7 @@ async function expectCopied (page: Page, rowCy: string, expected: string): Promi
     const row = page.locator(`[data-cy="${rowCy}"]`)
 
     await expect(async () => {
+        // Le survol doit atteindre la ligne : le voile d'en-tête d'`OrigamExpansionPanel` la recouvrait (défaut DS, contourné dans la fiche).
         await row.hover()
         await row.locator('[data-cy="origam-clipboard-default-trigger"]').click()
         const clip = await page.evaluate(() => (window as unknown as { __clip: string[] }).__clip)
@@ -64,11 +65,33 @@ test.describe('/components/btn — props table (#1169)', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/components/btn')
         await expect(page.locator('[data-cy="component-props-table"]')).toBeVisible()
+        // Les props sont rangées par groupe repliable (§4.2) : ces tests lisent des lignes de plusieurs groupes.
+        // Un clic par groupe, l'un après l'autre : des clics synchrones se marchent dessus (le v-model reprend un tableau périmé).
+        // Avant l'hydratation un clic n'a pas de gestionnaire, d'où la reprise jusqu'à ce que le groupe soit ouvert.
+        const panels = page.locator('[data-cy^="prop-group-"]')
+
+        for (let index = 0; index < await panels.count(); index++) {
+            const header = panels.nth(index).getByRole('button').first()
+
+            await expect(async () => {
+                if (await header.getAttribute('aria-expanded') !== 'true') await header.click()
+                await expect(header).toHaveAttribute('aria-expanded', 'true', { timeout: 1_000 })
+            }).toPass({ timeout: 15_000 })
+        }
+
+        // Les groupes s'ouvrent par une transition : tant que la page change de hauteur, les lignes bougent et Playwright les juge instables.
+        await expect.poll(async () => {
+            const before = await page.evaluate(() => document.documentElement.scrollHeight)
+
+            await page.waitForTimeout(500)
+
+            return before === await page.evaluate(() => document.documentElement.scrollHeight)
+        }, { timeout: 15_000 }).toBe(true)
     })
 
     test('`icon` shows its type `boolean | TIcon`, linked to /types/icon', async ({ page }) => {
         const row = page.locator('[data-cy="prop-row-icon"]')
-        const link = row.locator('dt a.prop-list__type-link')
+        const link = row.locator('dd.prop-list__ty a.prop-list__type-link')
 
         await expect(link).toHaveAttribute('href', '/types/icon')
         await expect(link.locator('.prop-list__type-chip')).toHaveText('boolean | TIcon')
@@ -77,9 +100,9 @@ test.describe('/components/btn — props table (#1169)', () => {
     test('`block` shows its type `boolean` and its default `false` (preceded by the visible « Default » label)', async ({ page }) => {
         const row = page.locator('[data-cy="prop-row-block"]')
 
-        await expect(row.locator('dt .prop-list__type-chip')).toHaveText('boolean')
-        await expect(row.locator('dt .prop-list__default')).toHaveText(/^default\s+false$/i)
-        await expect(row.locator('dt .prop-list__default-label')).toHaveText(/^default$/i)
+        await expect(row.locator('.prop-list__ty .prop-list__type-chip')).toHaveText('boolean')
+        await expect(row.locator('.prop-list__df .prop-list__default')).toHaveText(/^default\s+false$/i)
+        await expect(row.locator('.prop-list__df .prop-list__default-label')).toHaveText(/^default$/i)
     })
 
     test('the copy button still copies the paste-ready attribute', async ({ page }) => {
@@ -93,7 +116,7 @@ test.describe('directive tables (#1169)', () => {
         await page.goto('/directives/click-outside')
         const row = page.locator('[data-cy="directive-arg-row-handler"]')
 
-        await expect(row.locator('dt .prop-list__type-chip')).toHaveText('(e: MouseEvent) => void')
+        await expect(row.locator('.prop-list__ty .prop-list__type-chip')).toHaveText('(e: MouseEvent) => void')
         await expect(row.locator('dt .prop-list__required-badge')).toBeVisible()
     })
 

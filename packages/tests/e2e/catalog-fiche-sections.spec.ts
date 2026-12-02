@@ -86,7 +86,7 @@ for (const mode of ['light', 'dark'] as const) {
             await open(page, RICH.route, RICH.slug, mode)
 
             const labels = (await page.locator('[data-cy="component-toc-link"]').allTextContents()).map(l => l.trim())
-            expect(labels).toEqual(['Preview', 'Structure', 'API', 'Style', 'Accessibility', 'Try it', 'Usage', 'Ecosystem'])
+            expect(labels).toEqual(['Preview', 'Structure', 'API', 'Customize', 'Accessibility', 'Try it', 'Usage', 'Ecosystem'])
         })
     })
 }

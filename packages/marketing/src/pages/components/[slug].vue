@@ -264,12 +264,7 @@
               </p>
             </header>
 
-            <row-list
-              :items="displayDoc?.props ?? []"
-              row-prefix="prop-row"
-              :copy-value="propCopyAttr"
-              data-cy="component-props-table"
-            />
+            <component-prop-groups :items="displayDoc?.props ?? []" />
           </section>
 
           <section
@@ -453,15 +448,7 @@
               </p>
             </header>
 
-            <row-list
-              :items="displayDoc?.exposed ?? []"
-              row-prefix="exposed-row"
-              data-cy="component-exposed-table"
-            >
-              <template #name="{ label, item }">
-                {{ label }}{{ isCallableType(item.type) ? '()' : '' }}
-              </template>
-            </row-list>
+            <component-exposed-list :items="displayDoc?.exposed ?? []" />
           </section>
 
           <section
@@ -518,67 +505,17 @@
         </catalog-band>
 
         <catalog-band
-          v-if="hasStyle"
-          id="section-style"
-          :eyebrow="bands['section-style'].eyebrow"
-          :title="bands['section-style'].title"
-          :lead="bands['section-style'].lead"
-          data-cy="component-style"
+          v-if="hasCustomize"
+          id="section-customize"
+          :eyebrow="bands['section-customize'].eyebrow"
+          :title="bands['section-customize'].title"
+          :lead="bands['section-customize'].lead"
+          data-cy="component-customize"
         >
-          <section
-            v-if="hasCssVars"
-            id="section-css-vars"
-            class="component-subsection component-css-vars"
-            aria-labelledby="component-css-vars-title"
-            data-cy="component-css-vars"
-          >
-            <header class="component-subsection__header">
-              <origam-title
-                id="component-css-vars-title"
-                tag="h3"
-                class="component-subsection__title"
-              >
-                {{ t('components.detail.css_vars.title', 'CSS variables') }}
-              </origam-title>
-              <p class="component-subsection__desc">
-                {{ t('components.detail.css_vars.desc', 'CSS custom properties exposed by this component. Override them to customise the component without losing theme compatibility.') }}
-              </p>
-            </header>
-
-            <row-list
-              :items="displayDoc?.cssVars ?? []"
-              row-prefix="css-var-row"
-              data-cy="component-css-vars-table"
-            />
-          </section>
-
-          <section
-            v-if="hasTokens"
-            id="section-tokens"
-            class="component-subsection component-tokens"
-            aria-labelledby="component-tokens-title"
-            data-cy="component-tokens"
-          >
-            <header class="component-subsection__header">
-              <origam-title
-                id="component-tokens-title"
-                tag="h3"
-                class="component-subsection__title"
-              >
-                {{ t('components.detail.tokens.title', 'Design tokens') }}
-              </origam-title>
-              <p class="component-subsection__desc">
-                {{ t('components.detail.tokens.desc', 'Excerpt from this component\'s token declarations — the --origam-[component]---[property] variables, declared in its hand-maintained token sheet with no build step.') }}
-              </p>
-            </header>
-
-            <row-list
-              :items="displayDoc?.tokens?.excerpt ?? []"
-              row-prefix="token-row"
-              data-cy="component-tokens-table"
-            />
-          </section>
-
+          <component-customize-list
+            :css-vars="displayDoc?.cssVars ?? []"
+            :tokens="displayDoc?.tokens?.excerpt ?? []"
+          />
         </catalog-band>
 
         <catalog-band
@@ -1089,7 +1026,7 @@
   } from '~/consts/playground-host.const'
   import type { IPlaygroundHostEntry } from '~/interfaces/playground-host.interface'
   import { withVariant } from '~/utils/playground-host.util'
-  import { isCallableType, propCopyAttr, referenceTypePath } from '~/utils/reference-row.util'
+  import { referenceTypePath } from '~/utils/reference-row.util'
   import { anatomyMarkerNums, anatomySlotZones } from '~/utils/anatomy-slot.util'
   import { useLocaleHref } from '~/composables/useLocaleHref'
   import { githubSourceUrl } from '~/utils/github-source.util'
@@ -1249,7 +1186,7 @@
 
   /* ── Bandes de la fiche ───────────────────────────────────────────── */
   const hasApi = computed(() => hasProps.value || hasSlots.value || hasEmits.value || hasExposed.value || hasComposable.value)
-  const hasStyle = computed(() => hasCssVars.value || hasTokens.value)
+  const hasCustomize = computed(() => hasCssVars.value || hasTokens.value)
   const hasEcosystem = computed(() => hasFamily.value || hasRelated.value || hasRelatedCategories.value)
 
   /* En-tête de chaque bande : l'eyebrow nomme la bande, il est aussi l'entrée du sommaire. */
@@ -1265,10 +1202,10 @@
       title: t('components.detail.api.title', 'Props, slots, events'),
       lead: t('components.detail.api.desc', 'What the component accepts, emits and exposes.')
     },
-    'section-style': {
-      eyebrow: t('components.detail.style.eyebrow', 'Style'),
-      title: t('components.detail.style.title', 'CSS variables and tokens'),
-      lead: t('components.detail.style.desc', 'What a theme can override when no prop is enough.')
+    'section-customize': {
+      eyebrow: t('components.detail.customize.eyebrow', 'Customize'),
+      title: t('components.detail.customize.title', 'What a theme can override'),
+      lead: t('components.detail.customize.desc', 'The design tokens behind this component, each with the CSS variable to override and its default value.')
     },
     'section-a11y': { eyebrow: t('components.detail.a11y.eyebrow', 'Accessibility') },
     'section-playground': { eyebrow: t('components.detail.playground.eyebrow', 'Try it') },
@@ -1285,7 +1222,7 @@
       ['section-preview', hasPreview.value],
       ['section-anatomy', hasAnatomy.value],
       ['section-api', hasApi.value],
-      ['section-style', hasStyle.value],
+      ['section-customize', hasCustomize.value],
       ['section-a11y', hasA11y.value],
       ['section-playground', hasPlayground.value],
       ['section-examples', hasExamples.value],
@@ -1582,8 +1519,7 @@
     }
   }
 
-  /* ── TABLES (anatomy + a11y keyboard + tokens — conservés) ── */
-  .component-tokens__table,
+  /* ── TABLES (a11y keyboard) ── */
   .component-a11y__keyboard-table {
     inline-size: 100%;
     overflow-x: auto;

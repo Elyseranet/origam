@@ -339,19 +339,17 @@
                 "col_class": "Class",
                 "col_description": "Description"
             },
-            "css_vars": {
-                "title": "CSS variables",
-                "desc": "CSS custom properties exposed by this component. Override them to customise the component without losing theme compatibility.",
-                "col_variable": "Variable",
-                "col_default": "Default",
-                "col_description": "Description"
-            },
             "exposed": {
                 "title": "Exposed members",
                 "desc": "Properties and methods accessible via template ref (defineExpose). Use them for programmatic control.",
                 "col_name": "Name",
                 "col_type": "Type",
-                "col_description": "Description"
+                "col_description": "Description",
+                "kind_method": "method",
+                "kind_reactive": "reactive",
+                "kind_value": "value",
+                "returns": "Returns",
+                "type": "Type"
             },
             "composable": {
                 "title": "Composable",
@@ -368,16 +366,6 @@
                 "col_key": "Key",
                 "col_action": "Action",
                 "notes_label": "Notes"
-            },
-            "tokens": {
-                "title": "Design tokens",
-                "desc": "Excerpt from this component's token declarations — the --origam-<component>---<property> variables, declared in its hand-maintained token sheet with no build step.",
-                "col_token": "Token path",
-                "col_value": "Value",
-                "col_type": "Type",
-                "col_description": "Description",
-                "source_label": "Source",
-                "pipeline_label": "Pipeline"
             },
             "playground": {
                 "title": "Playground",
@@ -426,7 +414,11 @@
                 "col_name": "Name",
                 "col_type": "Type",
                 "col_default": "Default",
-                "col_description": "Description"
+                "col_description": "Description",
+                "group_count": {
+                    "one": "{count} prop",
+                    "other": "{count} props"
+                }
             },
             "emits": {
                 "title": "Emits",
@@ -471,11 +463,6 @@
                 "title": "Props, slots, events",
                 "desc": "What the component accepts, emits and exposes."
             },
-            "style": {
-                "eyebrow": "Style",
-                "title": "CSS variables and tokens",
-                "desc": "What a theme can override when no prop is enough."
-            },
             "ecosystem": {
                 "eyebrow": "Ecosystem",
                 "title": "Family and neighbours",
@@ -492,6 +479,11 @@
                     "other": "{count} categories"
                 },
                 "summary": "{refs} across {categories}"
+            },
+            "customize": {
+                "eyebrow": "Customize",
+                "title": "What a theme can override",
+                "desc": "The design tokens behind this component, each with the CSS variable to override and its default value."
             }
         },
         "playground": {
@@ -1333,7 +1325,11 @@
             "required": "required",
             "copy_label": "Copy",
             "default_label": "Default",
-            "undocumented": "Not documented yet"
+            "undocumented": "Not documented yet",
+            "fold": {
+                "one": "{count} not documented yet",
+                "other": "{count} not documented yet"
+            }
         }
     },
     "catalog_nav": {

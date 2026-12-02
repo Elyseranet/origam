@@ -339,19 +339,17 @@
                 "col_class": "Classe",
                 "col_description": "Description"
             },
-            "css_vars": {
-                "title": "Variables CSS",
-                "desc": "Propriétés CSS personnalisées exposées par ce composant. Surchargez-les pour personnaliser sans perdre la compatibilité avec le thème.",
-                "col_variable": "Variable",
-                "col_default": "Défaut",
-                "col_description": "Description"
-            },
             "exposed": {
                 "title": "Membres exposés",
                 "desc": "Propriétés et méthodes accessibles via ref template (defineExpose). Utilisés pour le contrôle programmatique.",
                 "col_name": "Nom",
                 "col_type": "Type",
-                "col_description": "Description"
+                "col_description": "Description",
+                "kind_method": "méthode",
+                "kind_reactive": "réactif",
+                "kind_value": "valeur",
+                "returns": "Renvoie",
+                "type": "Type"
             },
             "composable": {
                 "title": "Composable",
@@ -368,16 +366,6 @@
                 "col_key": "Touche",
                 "col_action": "Action",
                 "notes_label": "Notes"
-            },
-            "tokens": {
-                "title": "Design tokens",
-                "desc": "Extrait des tokens de ce composant — les variables --origam-<composant>---<propriété>, déclarées dans sa feuille de tokens tenue à la main, sans étape de build.",
-                "col_token": "Chemin du token",
-                "col_value": "Valeur",
-                "col_type": "Type",
-                "col_description": "Description",
-                "source_label": "Source",
-                "pipeline_label": "Pipeline"
             },
             "playground": {
                 "title": "Playground",
@@ -426,7 +414,11 @@
                 "col_name": "Nom",
                 "col_type": "Type",
                 "col_default": "Défaut",
-                "col_description": "Description"
+                "col_description": "Description",
+                "group_count": {
+                    "one": "{count} prop",
+                    "other": "{count} props"
+                }
             },
             "emits": {
                 "title": "Emits",
@@ -471,11 +463,6 @@
                 "title": "Props, slots, événements",
                 "desc": "Ce que le composant accepte, émet et expose."
             },
-            "style": {
-                "eyebrow": "Style",
-                "title": "Variables CSS et tokens",
-                "desc": "Ce qu’un thème peut surcharger quand aucune prop ne suffit."
-            },
             "ecosystem": {
                 "eyebrow": "Écosystème",
                 "title": "Famille et voisins",
@@ -492,6 +479,11 @@
                     "other": "{count} catégories"
                 },
                 "summary": "{refs} sur {categories}"
+            },
+            "customize": {
+                "eyebrow": "Personnaliser",
+                "title": "Ce qu’un thème peut surcharger",
+                "desc": "Les jetons de design derrière ce composant, chacun avec la variable CSS à surcharger et sa valeur par défaut."
             }
         },
         "playground": {
@@ -1346,7 +1338,11 @@
             "required": "requis",
             "copy_label": "Copier",
             "default_label": "Défaut",
-            "undocumented": "Pas encore documenté"
+            "undocumented": "Pas encore documenté",
+            "fold": {
+                "one": "{count} pas encore documenté",
+                "other": "{count} pas encore documentés"
+            }
         }
     },
     "roadmap": {
