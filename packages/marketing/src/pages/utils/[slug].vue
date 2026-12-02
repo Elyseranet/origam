@@ -62,7 +62,7 @@
         </template>
 
         <template #title>
-          {{ utilName }}
+          <breakable-text :text="utilName" />
         </template>
 
         <template
@@ -190,7 +190,7 @@
               <dt class="prop-list__dt">
                 <origam-code
                   :code="typeof item.type === 'string' ? item.type : (item.type?.label ?? '')"
-                  lang="typescript"
+                  lang="ts"
                   compact
                   :copyable="false"
                   class="prop-list__return-type-code"

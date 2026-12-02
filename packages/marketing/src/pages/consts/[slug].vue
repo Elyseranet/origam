@@ -62,7 +62,7 @@
         </template>
 
         <template #title>
-          {{ constName }}
+          <breakable-text :text="constName" />
         </template>
 
         <template
@@ -152,7 +152,7 @@
             </p>
             <origam-code
               :code="displayDoc?.value ?? ''"
-              lang="typescript"
+              lang="ts"
               compact
               copyable
               class="const-definition__scalar-code"

@@ -63,7 +63,7 @@
         </template>
 
         <template #title>
-          {{ directiveName }}
+          <breakable-text :text="directiveName" />
         </template>
 
         <template

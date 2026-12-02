@@ -63,7 +63,7 @@
         </template>
 
         <template #title>
-          {{ componentName }}
+          <breakable-text :text="componentName" />
         </template>
 
         <template
@@ -303,7 +303,7 @@
                     <origam-code
                       v-if="item.value && item.value !== '—'"
                       :code="item.value"
-                      lang="typescript"
+                      lang="ts"
                       compact
                       copyable
                       class="prop-list__slot-props-code"
@@ -475,7 +475,7 @@
 
               <origam-code
                 :code="displayDoc?.composable?.signature"
-                lang="typescript"
+                lang="ts"
                 copyable
                 class="component-composable__code"
               />

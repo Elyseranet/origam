@@ -6,7 +6,7 @@
     <origam-code
       class="catalog-import__code"
       :code="statement"
-      lang="typescript"
+      lang="ts"
       :copyable="false"
       wrap
     />

@@ -203,7 +203,7 @@ defineExpose({})
         line-height: 1.1;
         letter-spacing: -0.03em;
         text-wrap: balance;
-        overflow-wrap: anywhere;
+        overflow-wrap: break-word;
         color: var(--origam-color__text---primary);
     }
 

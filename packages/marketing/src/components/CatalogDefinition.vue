@@ -35,7 +35,7 @@
 
       <origam-code
         :code="code"
-        lang="typescript"
+        lang="ts"
         copyable
         :line-numbers="true"
       />

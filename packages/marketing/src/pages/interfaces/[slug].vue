@@ -62,7 +62,7 @@
         </template>
 
         <template #title>
-          {{ interfaceName }}
+          <breakable-text :text="interfaceName" />
         </template>
 
         <template

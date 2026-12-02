@@ -62,7 +62,7 @@
         </template>
 
         <template #title>
-          {{ enumName }}
+          <breakable-text :text="enumName" />
         </template>
 
         <template
@@ -191,6 +191,8 @@
                 v-if="item.value"
                 size="x-small"
                 variant="tonal"
+                color="primary"
+                :border="0"
                 class="enum-values__value"
                 :data-cy="`enum-value-literal-${label}`"
               >
@@ -459,6 +461,11 @@ useSeoMeta({
 }
 
 .enum-values {
+    /* Les lignes reposent sur une carte (maquette §5.4) : la puce lavande s'y détache. */
+    :deep(.prop-list) {
+        background: var(--origam-color__surface---raised);
+    }
+
     &__list {
         display: flex;
         flex-direction: column;

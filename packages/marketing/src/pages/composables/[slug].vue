@@ -62,7 +62,7 @@
         </template>
 
         <template #title>
-          {{ composableName }}
+          <breakable-text :text="composableName" />
         </template>
 
         <template
@@ -142,7 +142,7 @@
             <summary>{{ t('catalog_fiche.signature_toggle', 'See the TypeScript signature') }}</summary>
             <origam-code
               :code="displayDoc.signature"
-              lang="typescript"
+              lang="ts"
               copyable
               class="composable-signature__code"
             />
@@ -235,7 +235,7 @@
 
                 <origam-code
                   :code="typeof item.type === 'string' ? item.type : (item.type?.label ?? '')"
-                  lang="typescript"
+                  lang="ts"
                   compact
                   :copyable="false"
                   class="prop-list__return-type-code"

@@ -62,7 +62,7 @@
         </template>
 
         <template #title>
-          {{ typeName }}
+          <breakable-text :text="typeName" />
         </template>
 
         <template
