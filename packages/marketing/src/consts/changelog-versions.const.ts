@@ -18,6 +18,17 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.48.8',
+        date: '2026-12-02',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v2488.summary',
+        summaryFallback: '1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2488.h1', textFallback: 'border sans valeur (<origam-alert border>) peint enfin une bordure (#1653)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.48.7',
         date: '2026-12-02',
         type: 'patch',

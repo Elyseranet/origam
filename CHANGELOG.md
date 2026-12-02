@@ -16,6 +16,14 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.48.8] - 2026-12-02
+
+### Fixed — `border` sans valeur (`<origam-alert border>`) peint enfin une bordure (#1653)
+
+- Cause : `useBorder` n'émettait que la classe `.origam--border-thin` pour la valeur booléenne `true` ; la règle scoped de l'Alert, plus spécifique, lisait un token à 0 et gagnait. Les valeurs `thin` / `thick` / nombre / côté passaient déjà, en inline.
+- Correctif : `true` émet la même largeur inline que `thin`. Cascade du DS inchangée, API inchangée.
+- Vérifié : e2e `alert-border.spec.ts`, rouge sur le parent, vert après ; Card, Chip, Avatar, Btn, List, Drawer inchangés (1 px avant et après).
+
 ## [2.48.7] - 2026-12-02
 
 ### Changed — dépendances Vue (#1666)
