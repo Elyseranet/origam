@@ -188,6 +188,13 @@ export function useStateEffect (
      * boolean without losing the "flat overrides elevation" behaviour.
      */
     flat: Ref<boolean> | ComputedRef<boolean> = noopRef,
+    /**
+     * #1654 — `false` stops `status` from forcing the colour axis. The component
+     * then owns its status surface through its own `--{name}--{status}---bg/fg`
+     * tokens, and an explicit `color` / `bgColor` wins. Default `true` keeps
+     * every other consumer unchanged.
+     */
+    statusForcesIntent: boolean = true,
 ) {
     // ── Status overrides color/bgColor (non-overridable by props) ────
     // A `status` ('success' | 'info' | 'warning' | 'error') carries its
@@ -202,7 +209,7 @@ export function useStateEffect (
         error: 'danger'
     }
     const statusIntent = computed<TColor | undefined>(() => {
-        const status = (props as TStateEffectProps & { status?: string }).status
+        const status = statusForcesIntent ? (props as TStateEffectProps & { status?: string }).status : undefined
         return status ? (statusToIntent[status] ?? (status as TColor)) : undefined
     })
 

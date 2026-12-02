@@ -217,7 +217,7 @@
     paddingStyles,
     marginClasses,
     marginStyles
-  } = useStateEffect(props, isHover, isPressed, hoverState, undefined)
+  } = useStateEffect(props, isHover, isPressed, hoverState, undefined, undefined, undefined, false)
 
   /*********************************************************
    * Adjacent (prepend / append)
