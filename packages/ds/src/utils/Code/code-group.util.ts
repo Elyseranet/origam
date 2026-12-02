@@ -1,6 +1,6 @@
 import { cloneVNode, Comment, Fragment, h, Text } from 'vue'
 
-import { CODE_GROUP_EMBED_PROPS } from '../../consts/CodeGroup/code-group.const'
+import { CODE_GROUP_EMBED_PROPS } from '../../consts/Code/code-group.const'
 
 import { trimBlankLines } from '../Code/trim-blank-lines.util'
 
@@ -11,7 +11,7 @@ import type {
     ICodeGroupRenderedItem,
     ICodeGroupResolvedItem,
     ICodeGroupResolveOptions
-} from '../../interfaces/CodeGroup/code-group.interface'
+} from '../../interfaces/Code/code-group.interface'
 
 /*********************************************************
  * flattenCodeGroupVNodes

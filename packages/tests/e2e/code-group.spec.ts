@@ -9,7 +9,7 @@ import type { FrameLocator, Page } from '@playwright/test'
  *   Direct navigation with `variantId` (never networkidle: Histoire keeps an
  *   HMR socket open).
  *
- *   const STORY_ID = 'components-stories-codegroup-origamcodegroup-story-vue'
+ *   const STORY_ID = 'components-stories-code-origamcodegroup-story-vue'
  *
  * ## Variants (0-based, as declared in OrigamCodeGroup.story.vue)
  *   0 → Design
@@ -28,7 +28,7 @@ import type { FrameLocator, Page } from '@playwright/test'
  *   in a real browser, so `var()`-driven values resolve.
  */
 
-const STORY_ID = 'components-stories-codegroup-origamcodegroup-story-vue'
+const STORY_ID = 'components-stories-code-origamcodegroup-story-vue'
 const STORY_PATH = '/stories/story/' + STORY_ID
 
 const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`

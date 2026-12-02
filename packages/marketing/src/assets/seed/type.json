@@ -16083,7 +16083,7 @@
         "signature": null,
         "tag": null,
         "value": null,
-        "source_file": "packages/ds/src/types/CodeGroup/code-group.type.ts",
+        "source_file": "packages/ds/src/types/Code/code-group.type.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
