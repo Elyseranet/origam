@@ -1361,8 +1361,8 @@
         "overview_lead": "Ce que les paramètres et la valeur de retour ne disent pas d’eux-mêmes.",
         "signature_toggle": "Voir la signature TypeScript",
         "used_by_partial": {
-            "one": "{shown} sur {count} référence",
-            "other": "{shown} sur {count} références"
+            "one": "{shown} des {count} références",
+            "other": "{shown} des {count} références"
         },
         "used_by_count": {
             "one": "{count} référence",
