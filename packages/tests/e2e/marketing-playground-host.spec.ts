@@ -334,6 +334,74 @@ test.describe('/components/{slug} — layout measured on the real page (#1173, a
     })
 })
 
+test.describe('/components/{slug} — inspector en lignes et feuille mobile (#1683, §4.7 A)', () => {
+    test('btn 1440: une prop = une ligne, nom à gauche et contrôle à droite, groupes comptés', async ({ page }) => {
+        await openFiche(page, 'btn')
+
+        const line = page.locator(`${ENGINE} [data-cy="playground-prop-color"] .pg-prop__line`)
+        await expect(line).toBeVisible()
+        const box = await line.boundingBox()
+        // Une ligne tient sous 40 px (l'ancien bloc : ~110 px) ; le champ compact Origam plafonne à 36 px.
+        expect(box!.height).toBeLessThanOrEqual(40)
+
+        const [name, control] = await Promise.all([
+            page.locator(`${ENGINE} [data-cy="playground-prop-name-color"]`).boundingBox(),
+            page.locator(`${ENGINE} [data-cy="playground-control-color"]`).boundingBox()
+        ])
+        expect(name!.x + name!.width).toBeLessThanOrEqual(control!.x + 1)
+
+        await expect(page.locator(`${ENGINE} [data-cy="playground-group-count-color"]`)).toHaveText(/^\d+ props?$/)
+        expect(await page.locator(`${ENGINE} [data-cy="playground-inspector"] details`).count()).toBeGreaterThan(3)
+    })
+
+    test('btn 1440: une prop modifiée porte un point et un bouton de remise à zéro', async ({ page }) => {
+        await openFiche(page, 'btn')
+        const reset = page.locator(`${ENGINE} [data-cy="playground-control-reset-variant"]`)
+        await expect(reset).toHaveCount(0)
+
+        await chooseOption(page, page.locator(`${ENGINE} [data-cy="playground-control-input-variant"]`), 'tonal')
+        await expect(reset).toBeVisible()
+        await expect(page.locator(`${ENGINE} [data-cy="playground-prop-variant"] .pg-prop__dot`)).toBeVisible()
+
+        await reset.click()
+        await expect(reset).toHaveCount(0)
+    })
+
+    test('btn 390: les réglages montent du bas dans une feuille, et une édition atteint l\'aperçu', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 })
+        await openFiche(page, 'btn')
+
+        const open = page.locator(`${ENGINE} [data-cy="playground-sheet-open"]`)
+        await open.scrollIntoViewIfNeeded()
+        await expect(page.locator(`${ENGINE} [data-cy="playground-inspector-toggle"]`)).toHaveCount(0)
+
+        const sheet = page.locator(`${ENGINE} [data-cy="playground-inspector-slot"]`)
+        const before = await sheet.evaluate(el => el.getBoundingClientRect().height)
+        expect(before).toBeLessThan(2)
+
+        await open.click()
+        await expect.poll(() => sheet.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThan(200)
+        const geometry = await page.evaluate(({ engine }) => {
+            const root = document.querySelector(engine) as HTMLElement
+            const sheetEl = root.querySelector('[data-cy="playground-inspector-slot"]') as HTMLElement
+            const rootBox = root.getBoundingClientRect()
+            const sheetBox = sheetEl.getBoundingClientRect()
+
+            return { bottomGap: Math.round(rootBox.bottom - sheetBox.bottom), widthGap: Math.round(rootBox.width - sheetBox.width) }
+        }, { engine: ENGINE })
+        // Collée au bas du playground, sur toute sa largeur (bordures comprises).
+        expect(geometry.bottomGap).toBeLessThanOrEqual(2)
+        expect(geometry.widthGap).toBeLessThanOrEqual(2)
+
+        const instance = page.locator(`${ENGINE} .pg-preview__stage ${INSTANCE}`).first()
+        await chooseOption(page, page.locator(`${ENGINE} [data-cy="playground-control-input-variant"]`), 'tonal')
+        await expect(instance).toHaveClass(/origam-btn--variant-tonal/)
+
+        await page.locator(`${ENGINE} [data-cy="playground-sheet-scrim"]`).click({ position: { x: 20, y: 20 } })
+        await expect.poll(() => sheet.evaluate(el => el.getBoundingClientRect().height)).toBeLessThan(2)
+    })
+})
+
 test.describe('/theming — previews on the engine (#1145, #1056)', () => {
     /*
      * Filter the nav, open every category still collapsed (the filter does not

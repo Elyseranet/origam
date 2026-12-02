@@ -7,7 +7,11 @@
             data-cy="playground-root"
             @keydown.esc="handleEscape"
     >
-        <div class="pg__layout">
+        <div
+                ref="layoutRef"
+                class="pg__layout"
+                :class="{ 'pg__layout--narrow': isNarrow }"
+        >
             <playground-topbar
                     :component-count="definitions.length"
                     :inspector-open="inspectorOpen"
@@ -15,6 +19,8 @@
                     :show-title="!embedded"
                     :show-catalog="!isSingleComponent"
                     :show-select-mode="hasSeveralInstances"
+                    :show-inspector-toggle="!isNarrow"
+                    :component-label="embedded ? selectedDefinition?.label : undefined"
                     @open-catalog="handleOpenCatalog"
                     @toggle-inspector="handleToggleInspector"
                     @toggle-select-mode="handleToggleSelectMode"
@@ -24,8 +30,10 @@
                 </template>
             </playground-topbar>
 
-            <div
-                    v-show="inspectorOpen"
+            <component
+                    :is="inspectorHost"
+                    v-show="isNarrow || inspectorOpen"
+                    v-bind="inspectorHostProps"
                     data-cy="playground-inspector-slot"
             >
                 <playground-scene-tree
@@ -41,6 +49,7 @@
                 <playground-inspector
                         :definition="selectedDefinition"
                         :values="selectedValues"
+                        :embedded="embedded"
                         @set-prop="handleSetProp"
                         @reset-prop="handleResetProp"
                 >
@@ -54,7 +63,30 @@
                         />
                     </template>
                 </playground-inspector>
+            </component>
+
+            <div
+                    v-if="isNarrow"
+                    class="pg__sheet-bar"
+            >
+                <origam-btn
+                        variant="outlined"
+                        prepend-icon="mdi-tune-variant"
+                        :aria-expanded="sheetOpen"
+                        data-cy="playground-sheet-open"
+                        @click="handleOpenSheet"
+                >
+                    <template #default>{{ sheetButtonLabel }}</template>
+                </origam-btn>
             </div>
+
+            <div
+                    v-if="isNarrow && sheetOpen"
+                    class="pg__scrim"
+                    aria-hidden="true"
+                    data-cy="playground-sheet-scrim"
+                    @click="handleCloseSheet"
+            />
 
             <playground-preview
                     :scene="scene"
@@ -111,9 +143,10 @@
     import PlaygroundSceneTree from './PlaygroundSceneTree.vue'
     import PlaygroundSnippets from './PlaygroundSnippets.vue'
     import PlaygroundTopbar from './PlaygroundTopbar.vue'
-    import { useVModel } from 'origam/composables'
+    import { useResizeObserver, useVModel } from 'origam/composables'
     import { useEventLog } from '../../composables/Commons/eventLog.composable'
     import { useSceneEditor } from '../../composables/Commons/sceneEditor.composable'
+    import { useT } from '../../composables/I18n/useT'
     import { SCENE_VERSION } from '../../consts/Commons/scene.const'
     import type { IPlaygroundEmits, IPlaygroundProps, IPlaygroundSlots } from '../../interfaces/Components/playground.interface'
     import { countInstances, createInstanceFor, findInstance, isSingleComponentScene } from '../../utils/Commons/scene-instance.util'
@@ -359,6 +392,39 @@
     })
 
     /*********************************************************
+     * Narrow : le panneau de réglages devient une feuille (#1683)
+     *
+     * @description
+     * Sous 520 px de large (mesurée sur le conteneur, pas sur la fenêtre : le
+     * playground vit dans une colonne de page), l'inspecteur quitte la
+     * colonne et monte du bas dans un `origam-sheet` glissable. C'est le même
+     * `playground-inspector` : seul son hôte change (`inspectorHost`).
+     ********************************************************/
+    const { t } = useT()
+    const NARROW_MAX_WIDTH = 520
+    const { resizeRef: layoutRef, contentRect } = useResizeObserver<HTMLElement>()
+    const isNarrow = computed(() => (contentRect.value?.width ?? Number.POSITIVE_INFINITY) <= NARROW_MAX_WIDTH)
+    const sheetOpen = ref(false)
+
+    const inspectorHost = computed(() => (isNarrow.value ? 'origam-sheet' : 'div'))
+    const inspectorHostProps = computed(() => (isNarrow.value
+        ? { side: 'bottom', swipeable: true, position: 'absolute', roundedTopLeft: 'lg', roundedTopRight: 'lg', open: sheetOpen.value, class: 'pg__sheet', 'onUpdate:open': (value: boolean) => { sheetOpen.value = value } }
+        : {}))
+
+    const modifiedCount = computed(() => Object.keys(selectedValues.value).length)
+    const sheetButtonLabel = computed(() => (modifiedCount.value > 0
+        ? t('playground.sheet.open_modified', 'Settings · {count} changed', { count: modifiedCount.value })
+        : t('playground.sheet.open', 'Settings')))
+
+    const handleOpenSheet = () => {
+        sheetOpen.value = true
+    }
+
+    const handleCloseSheet = () => {
+        sheetOpen.value = false
+    }
+
+    /*********************************************************
      * Expose
      ********************************************************/
     defineExpose({})
@@ -398,7 +464,7 @@
             grid-area: inspector;
             display: flex;
             flex-direction: column;
-            width: var(--pg-inspector---width, 352px);
+            width: var(--pg-inspector---width, 300px);
             min-width: 0;
             min-height: 0;
             overflow: hidden;
@@ -424,8 +490,53 @@
         }
     }
 
+    .pg__layout--narrow {
+        --pg-inspector---width: 100%;
+
+        grid-template-areas: 'topbar' 'preview' 'sheetbar' 'dock';
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(var(--pg-preview---stacked-min-height, 240px), 1fr) auto auto;
+        overflow-y: auto;
+
+        :deep(.pg-drawer) {
+            display: none;
+        }
+    }
+
+    .pg__sheet-bar {
+        grid-area: sheetbar;
+        display: flex;
+        justify-content: center;
+        padding: 10px;
+        border-block-start: 1px solid var(--pg-inspector---border-color, var(--origam-color__border---default, #e5e5e5));
+    }
+
+    .pg__scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: var(--pg-scrim---background-color, color-mix(in srgb, var(--origam-color__text---primary, #000) 45%, transparent));
+    }
+
+    .pg__sheet {
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        inset-inline: 0;
+        inline-size: 100%;
+
+        :deep(.pg-inspector) {
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+            border-inline-end: 0;
+        }
+    }
+
     @container (max-width: 760px) {
-        .pg__layout {
+        .pg__layout:not(.pg__layout--narrow) {
             --pg-inspector---width: 100%;
 
             grid-template-areas: 'topbar' 'drawer' 'preview' 'inspector' 'dock';

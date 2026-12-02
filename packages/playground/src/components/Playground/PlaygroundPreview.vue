@@ -180,6 +180,9 @@
             min-height: 0;
             overflow: auto;
             padding: var(--pg-preview__stage---padding, 24px);
+            background-color: var(--pg-preview__stage---background-color, var(--origam-color__surface---default));
+            background-image: radial-gradient(var(--pg-preview__stage---dot-color, color-mix(in srgb, currentColor 22%, transparent)) 1px, transparent 1px);
+            background-size: var(--pg-preview__stage---dot-gap, 14px) var(--pg-preview__stage---dot-gap, 14px);
         }
 
         &__root {
