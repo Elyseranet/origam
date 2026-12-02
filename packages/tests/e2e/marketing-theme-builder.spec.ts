@@ -579,10 +579,14 @@ test.describe('Theme Builder · catalogue complet (#25)', () => {
         await page.goto('/theming', { waitUntil: 'load' })
         await waitForThemeBuilderReady(page)
 
-        await page.locator('[data-cy="theming-nav-search"] input').fill('ProgressLinear')
-        await page.waitForTimeout(300)
-        await page.locator('[data-cy="theming-nav-item-progress-linear"]').click()
-        await page.waitForTimeout(300)
+        // `__vue_app__` existe avant la fin de l'hydratation : un `fill` posé trop tôt est
+        // écrasé par le rendu SSR. On le rejoue jusqu'à ce que le filtre tienne.
+        const item = page.locator('[data-cy="theming-nav-item-progress-linear"]')
+        await expect(async () => {
+            await page.locator('[data-cy="theming-nav-search"] input').fill('ProgressLinear')
+            await expect(item).toBeVisible({ timeout: 1_000 })
+        }).toPass({ timeout: 15_000 })
+        await item.click()
 
         await expect(page.locator('[data-cy="theming-live-progress-linear-light"]')).toBeVisible()
     })
