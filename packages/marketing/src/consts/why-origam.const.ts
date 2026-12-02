@@ -1,3 +1,5 @@
+import { BUILD_STATS } from '~/consts/build-stats.const'
+import { WHY_DEMO_THEMES } from '~/consts/why-origam-demo.const'
 import type { IStrength, IUseCase, IWeakness } from '~/interfaces/why-origam.interface'
 
 /**
@@ -12,16 +14,19 @@ export const WHY_STRENGTHS: IStrength[] = [
     {
         icon: 'mdi-palette-outline',
         titleKey: 'why_origam.strengths.theming.title',
-        descriptionKey: 'why_origam.strengths.theming.description'
+        descriptionKey: 'why_origam.strengths.theming.description',
+        descriptionParams: { count: WHY_DEMO_THEMES.length - 1 }
     },
     {
         icon: 'mdi-chart-line',
         titleKey: 'why_origam.strengths.charts.title',
+        titleParams: { families: BUILD_STATS.componentFamilies, charts: BUILD_STATS.chartTypes },
         descriptionKey: 'why_origam.strengths.charts.description'
     },
     {
         icon: 'mdi-human',
         titleKey: 'why_origam.strengths.a11y.title',
+        titleParams: { count: BUILD_STATS.a11ySweptStories },
         descriptionKey: 'why_origam.strengths.a11y.description'
     },
     {
@@ -47,7 +52,7 @@ export const WHY_STRENGTHS: IStrength[] = [
 ]
 
 /**
- * Weaknesses / honesty section (S4).
+ * Weaknesses section (S4): what is missing.
  */
 export const WHY_WEAKNESSES: IWeakness[] = [
     {
@@ -87,6 +92,7 @@ export const WHY_USE_CASES: IUseCase[] = [
         icon: 'mdi-check-circle-outline',
         titleKey: 'why_origam.use_cases.dataviz.title',
         descriptionKey: 'why_origam.use_cases.dataviz.description',
+        descriptionParams: { count: BUILD_STATS.chartTypes },
         fits: true
     },
     {

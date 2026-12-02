@@ -22,7 +22,7 @@
 
             <template #title>
                 {{ t('roadmap.hero.title_line1', 'Roadmap.') }}
-                {{ t('roadmap.hero.title_line2', 'Honest & public.') }}
+                {{ t('roadmap.hero.title_line2', 'Public.') }}
             </template>
 
             <template #intro>
@@ -86,7 +86,7 @@
                     </origam-title>
 
                     <p class="roadmap-section__subtitle">
-                        {{ t('roadmap.status.subtitle', 'An honest snapshot of what works, what is in progress, and what is still missing.') }}
+                        {{ t('roadmap.status.subtitle', 'A snapshot of what works, what is in progress, and what is still missing.') }}
                     </p>
                 </header>
 
@@ -195,12 +195,11 @@
                     >
                         <template #default>
                             {{ t('roadmap.delivered.title_line1', 'A full design system.') }}
-                            {{ t('roadmap.delivered.title_line2', 'Already in production.') }}
                         </template>
                     </origam-title>
 
                     <p class="roadmap-section__subtitle">
-                        {{ t('roadmap.delivered.subtitle', 'origam is not starting from zero — here is the scope already shipped on npm, with the latest waves below.') }}
+                        {{ t('roadmap.delivered.subtitle', 'Everything already shipped is written down release by release in the changelog.') }}
                     </p>
                 </header>
 
@@ -252,54 +251,16 @@
                     </origam-grid-item>
                 </origam-grid>
 
-                <origam-sheet
-                    tag="div"
-                    rounded="lg"
-                    :border="false"
-                    class="roadmap-delivered__panel"
-                    data-cy="roadmap-delivered-waves"
+                <origam-btn
+                    variant="text"
+                    prepend-icon="mdi-history"
+                    :href="localeHref('/changelog')"
+                    data-cy="roadmap-delivered-changelog"
                 >
                     <template #default>
-                        <origam-grid
-                            tag="div"
-                            columns="repeat(3, minmax(0, 1fr))"
-                            gap="lg"
-                            class="roadmap-delivered__waves"
-                        >
-                            <origam-grid-item
-                                v-for="wave in deliveredWaves"
-                                :key="wave.titleKey"
-                                tag="div"
-                                class="roadmap-delivered__wave"
-                            >
-                                <origam-title
-                                    tag="h3"
-                                    class="roadmap-delivered__wave-title"
-                                >
-                                    <template #default>
-                                        {{ t(wave.titleKey, wave.titleKey) }}
-                                    </template>
-                                </origam-title>
-
-                                <ul class="roadmap-delivered__wave-list">
-                                    <li
-                                        v-for="item in wave.items"
-                                        :key="item.nameKey"
-                                        class="roadmap-delivered__wave-item"
-                                    >
-                                        <origam-icon
-                                            icon="mdi-check"
-                                            color="success"
-                                            aria-hidden="true"
-                                            class="roadmap-delivered__wave-icon"
-                                        />
-                                        {{ t(item.nameKey, item.nameKey) }}
-                                    </li>
-                                </ul>
-                            </origam-grid-item>
-                        </origam-grid>
+                        {{ t('roadmap.delivered.cta_changelog', 'Read the changelog') }}
                     </template>
-                </origam-sheet>
+                </origam-btn>
             </origam-container>
         </enso-section>
 
@@ -322,12 +283,12 @@
                         class="roadmap-section__title"
                     >
                         <template #default>
-                            {{ t('roadmap.phases.title', 'A phased roadmap.') }}
+                            {{ t('roadmap.phases.title', 'Three horizons.') }}
                         </template>
                     </origam-title>
 
                     <p class="roadmap-section__subtitle">
-                        {{ t('roadmap.phases.subtitle', 'Each phase builds on the previous. The order reflects real technical dependencies, not arbitrary milestones. Open a phase to read every item in full.') }}
+                        {{ t('roadmap.phases.subtitle', 'Only what is committed, each item with its ticket. Open a horizon to read every item in full.') }}
                     </p>
                 </header>
 
@@ -566,7 +527,6 @@
     import {
         ROADMAP_STATUS_ITEMS,
         ROADMAP_OVERVIEW_STATS,
-        ROADMAP_DELIVERED_WAVES,
         ROADMAP_PHASES,
         ROADMAP_CATALOGUE_FALLBACK_CATEGORY
     } from '~/consts/roadmap.const'
@@ -695,12 +655,10 @@
      * Page data
      *
      * @description
-     * `ROADMAP_DELIVERED_WAVES` holds waves 1 to 3 only. Wave 4 no longer has
-     * a section of its own: its 15 members are in the shipped-catalogue
-     * section below, alongside every other component.
+     * Only the committed horizons are listed here: what is already shipped
+     * lives in the changelog, linked from the section above.
      ********************************************************/
     const overviewStats = computed(() => ROADMAP_OVERVIEW_STATS)
-    const deliveredWaves = computed(() => ROADMAP_DELIVERED_WAVES)
     const phases = computed(() => ROADMAP_PHASES)
 
     /*********************************************************

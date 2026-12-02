@@ -25,7 +25,7 @@
             </template>
 
             <template #intro>
-                {{ t('stability.hero.lead', 'A high version number and frequent releases do not mean origam breaks often: 143 versions published since July 2025. This page says what the number means and where changes are written down.') }}
+                {{ heroLead }}
             </template>
         </enso-page-header>
 
@@ -78,6 +78,7 @@
     import { computed } from 'vue'
     import { useLocaleHref } from '~/composables/useLocaleHref'
     import { useT } from '~/composables/useT'
+    import { CHANGELOG_VERSIONS } from '~/consts/changelog-versions.const'
     import { STABILITY_SECTIONS } from '~/consts/stability.const'
     import { editorialSectionViews } from '~/utils/editorial.util'
 
@@ -91,6 +92,14 @@
         { title: t('nav.sections.introduction', 'Introduction') },
         { title: t('nav.stability', 'Stability') }
     ])
+
+    const versionCount = CHANGELOG_VERSIONS.length
+
+    const heroLead = computed(() => t(
+        'stability.hero.lead',
+        `A high version number and frequent releases do not mean origam breaks often: ${ versionCount } versions are documented in the changelog. This page says what the number means and where changes are written down.`,
+        { count: versionCount }
+    ))
 
     const sections = computed(() => editorialSectionViews(STABILITY_SECTIONS))
 

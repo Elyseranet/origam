@@ -50,11 +50,19 @@ export const STABILITY_SECTIONS: IStabilitySection[] = [
         paragraphs: [
             {
                 textKey: 'stability.sections.breaking.p1',
-                textFallback: 'Until 3.0.0, a breaking change can ship in a minor release. It is then documented explicitly and honestly in the CHANGELOG.'
+                textFallback: 'Until 3.0.0, a breaking change can ship in a minor release. It is then documented explicitly in the CHANGELOG.'
             },
             {
                 textKey: 'stability.sections.breaking.p2',
                 textFallback: 'The CHANGELOG is where to look before upgrading across a minor version.'
+            },
+            {
+                textKey: 'stability.sections.breaking.p3',
+                textFallback: 'A patch never contains a breaking change. If a release breaks something, it is a minor, and the CHANGELOG says so.'
+            },
+            {
+                textKey: 'stability.sections.breaking.p4',
+                textFallback: 'To rule out any surprise, pin the exact version of origam in your package.json, with no ^ or ~ in front of it (npm install origam --save-exact), and read the CHANGELOG before moving to the next minor.'
             }
         ],
         link: {
@@ -116,6 +124,10 @@ export const STABILITY_SECTIONS: IStabilitySection[] = [
             {
                 textKey: 'stability.sections.limits.p1',
                 textFallback: 'This page describes how versions are numbered and announced. origam publishes no long-term-support line, no support window and no guaranteed response time.'
+            },
+            {
+                textKey: 'stability.sections.limits.p2',
+                textFallback: 'I am the only maintainer of origam.'
             }
         ]
     }

@@ -17,12 +17,12 @@
       </template>
 
       <template #eyebrow>
-        <span data-cy="why-hero-badge">{{ t('why_origam.hero.badge', 'Honest by design') }}</span>
+        <span data-cy="why-hero-badge">{{ t('why_origam.hero.badge', 'Theming by props') }}</span>
       </template>
 
       <template #title>
         {{ t('why_origam.hero.title_line1', 'Why origam?') }}
-        {{ t('why_origam.hero.title_line2', 'An honest answer.') }}
+        {{ t('why_origam.hero.title_line2', 'Props first, CSS second.') }}
       </template>
 
       <template #intro>
@@ -158,11 +158,11 @@
                 tag="h3"
                 class="why-strengths__cell-title"
               >
-                {{ t(strength.titleKey, strength.titleKey) }}
+                {{ t(strength.titleKey, strength.titleKey, strength.titleParams) }}
               </origam-title>
 
               <p class="why-strengths__cell-text">
-                {{ t(strength.descriptionKey, strength.descriptionKey) }}
+                {{ t(strength.descriptionKey, strength.descriptionKey, strength.descriptionParams) }}
               </p>
             </origam-grid-item>
           </origam-grid>
@@ -180,7 +180,7 @@
       <origam-container>
         <header class="why-weaknesses__header why-section">
           <p class="why-section__eyebrow">
-            {{ t('why_origam.weaknesses.eyebrow', "LET'S BE HONEST") }}
+            {{ t('why_origam.weaknesses.eyebrow', 'WHAT IS MISSING') }}
           </p>
 
           <origam-title
@@ -280,7 +280,7 @@
                 </origam-title>
 
                 <p class="why-usecases__item-text">
-                  {{ t(useCase.descriptionKey, useCase.descriptionKey) }}
+                  {{ t(useCase.descriptionKey, useCase.descriptionKey, useCase.descriptionParams) }}
                 </p>
               </li>
             </ul>
@@ -307,7 +307,7 @@
                 </origam-title>
 
                 <p class="why-usecases__item-text">
-                  {{ t(useCase.descriptionKey, useCase.descriptionKey) }}
+                  {{ t(useCase.descriptionKey, useCase.descriptionKey, useCase.descriptionParams) }}
                 </p>
               </li>
             </ul>
@@ -342,9 +342,9 @@ const breadcrumbItems = computed(() => [
 
 useSeoMeta({
     title: () => t('why_origam.meta.title', 'Why origam? · Vue 3 design system'),
-    description: () => t('why_origam.meta.description', 'An honest look at origam.'),
+    description: () => t('why_origam.meta.description', 'What origam is, what makes it different, and when to choose it, or not.'),
     ogTitle: () => t('why_origam.meta.title', 'Why origam? · Vue 3 design system'),
-    ogDescription: () => t('why_origam.meta.description', 'An honest look at origam.')
+    ogDescription: () => t('why_origam.meta.description', 'What origam is, what makes it different, and when to choose it, or not.')
 })
 
 const strengths = computed(() => WHY_STRENGTHS)

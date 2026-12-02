@@ -3,17 +3,6 @@ export interface IRoadmapStatusItem {
     done: boolean
 }
 
-export interface IRoadmapWaveItem {
-    nameKey: string
-    noteKey?: string
-    done: boolean
-}
-
-export interface IRoadmapWave {
-    titleKey: string
-    items: IRoadmapWaveItem[]
-}
-
 export interface IRoadmapPhaseItem {
     titleKey: string
     descriptionKey: string
