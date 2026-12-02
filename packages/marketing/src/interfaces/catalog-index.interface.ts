@@ -49,7 +49,7 @@ export interface ICatalogGroupProps {
     title?: string
     id?: string
     count?: number
-    /** Famille comptée : le compteur s'affiche « 12 composants », jamais un nombre seul. */
+    /** Catégorie comptée (composants, types…) : le compteur s'affiche « 12 composants », jamais un nombre seul. */
     kind?: TReferenceKind
 }
 

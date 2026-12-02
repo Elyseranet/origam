@@ -4,7 +4,7 @@ import type { TReferenceKind } from '~/types/api-reference.type'
  * Icônes aquarelle disponibles dans le sprite des composants (`og-c-*`).
  *
  * shortcut: copie de la liste générée par build_sprite.py dans origam-icons.css,
- * à régénérer quand le sprite change (un nom absent retombe sur l'icône de famille).
+ * à régénérer quand le sprite change (un nom absent retombe sur l'icône de sa catégorie).
  */
 export const CATALOG_COMPONENT_ICONS: ReadonlySet<string> = new Set([
     'avatar',
@@ -153,8 +153,8 @@ export const CATALOG_COMPONENT_ICON_ALIASES: Readonly<Record<string, string>> = 
     'item-group': 'item'
 }
 
-/** Icône de repli d'une famille du catalogue (sprite global `og-g-*`). */
-export const CATALOG_FAMILY_ICONS: Readonly<Record<TReferenceKind, string>> = {
+/** Icône de repli d'une catégorie du catalogue (composants, directives, types…), sprite global `og-g-*`. */
+export const CATALOG_CATEGORY_ICONS: Readonly<Record<TReferenceKind, string>> = {
     component: 'og-g-puzzle',
     directive: 'og-g-magic-wand',
     composable: 'og-g-plug',

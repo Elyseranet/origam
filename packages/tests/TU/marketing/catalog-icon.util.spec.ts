@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { CATALOG_COMPONENT_ICON_ALIASES, CATALOG_COMPONENT_ICONS, CATALOG_FAMILY_ICONS } from '../../../marketing/src/consts/catalog-icon.const'
+import { CATALOG_COMPONENT_ICON_ALIASES, CATALOG_COMPONENT_ICONS, CATALOG_CATEGORY_ICONS } from '../../../marketing/src/consts/catalog-icon.const'
 import { catalogIcon } from '../../../marketing/src/utils/catalog-icon.util'
 
 describe('catalogIcon', () => {
@@ -16,12 +16,12 @@ describe('catalogIcon', () => {
         expect(catalogIcon('component', 'btn')).toBe('og-c-button')
     })
 
-    it('retombe sur l’icône de famille pour un slug inconnu', () => {
-        expect(catalogIcon('component', 'does-not-exist')).toBe(CATALOG_FAMILY_ICONS.component)
+    it('retombe sur l’icône de catégorie pour un slug inconnu', () => {
+        expect(catalogIcon('component', 'does-not-exist')).toBe(CATALOG_CATEGORY_ICONS.component)
     })
 
-    it('donne l’icône de famille hors composants', () => {
-        expect(catalogIcon('enum', 'card')).toBe(CATALOG_FAMILY_ICONS.enum)
+    it('donne l’icône de catégorie hors composants', () => {
+        expect(catalogIcon('enum', 'card')).toBe(CATALOG_CATEGORY_ICONS.enum)
     })
 
     it('chaque alias pointe vers une icône réelle du sprite', () => {
