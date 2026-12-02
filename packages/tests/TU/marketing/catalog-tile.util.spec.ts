@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { apiTileSize, componentTileSize, countDistinctComponents } from '../../../marketing/src/utils/catalog-tile.util'
+import { apiTileSize, componentTileSize, countDistinctComponents, distinctComponents } from '../../../marketing/src/utils/catalog-tile.util'
 import { buildEntryExtras, componentCapabilities } from '../../../marketing/src/utils/catalog-entry-extras.util'
 
 describe('componentTileSize', () => {
@@ -95,7 +95,9 @@ describe('buildEntryExtras', () => {
             hasEmits: true,
             familyCount: 3,
             usedByComponentCount: 0,
-            valueCount: 0
+            valueCount: 0,
+            values: [],
+            usedBy: []
         })
 
         expect(extras).toMatchObject({ tileCols: 2, tileRows: 2, previewVariantCount: 1, capabilities: ['events', 'keyboard'] })
@@ -104,12 +106,37 @@ describe('buildEntryExtras', () => {
     })
 
     it('une entrée API : taille issue de used_by et des valeurs, pas de capacité', () => {
-        const extras = buildEntryExtras('type', 'Layout', { kindExtra: null, hasEmits: false, familyCount: 0, usedByComponentCount: 3, valueCount: 5 })
+        const extras = buildEntryExtras('type', 'Layout', { kindExtra: null, hasEmits: false, familyCount: 0, usedByComponentCount: 3, valueCount: 5, values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }] })
 
-        expect(extras).toMatchObject({ tileCols: 2, tileRows: 2, capabilities: [] })
+        expect(extras).toMatchObject({ tileCols: 2, tileRows: 2, capabilities: [], values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }], previewVariants: [] })
     })
 
     it('sans catégorie : pas de tag catégorie', () => {
-        expect(buildEntryExtras('util', '', { kindExtra: null, hasEmits: false, familyCount: 0, usedByComponentCount: 0, valueCount: 0 }).tags).toEqual([])
+        expect(buildEntryExtras('util', '', { kindExtra: null, hasEmits: false, familyCount: 0, usedByComponentCount: 0, valueCount: 0, values: [], usedBy: [] }).tags).toEqual([])
+    })
+})
+
+describe('distinctComponents', () => {
+    it('liste complète, dédoublonnée, triée par nom', () => {
+        expect(distinctComponents([
+            { to_kind: 'component', to_slug: 'btn', to_name: 'Btn' },
+            { to_kind: 'component', to_slug: 'alert', to_name: 'Alert' },
+            { to_kind: 'component', to_slug: 'btn', to_name: 'Btn' },
+            { to_kind: 'composable', to_slug: 'use-x', to_name: 'useX' }
+        ])).toEqual([{ slug: 'alert', name: 'Alert' }, { slug: 'btn', name: 'Btn' }])
+    })
+
+    it('constante : slug kebab sans préfixe Origam', () => {
+        expect(distinctComponents([{ to_kind: null, to_slug: null, to_name: 'OrigamDataTable' }])).toEqual([{ slug: 'data-table', name: 'DataTable' }])
+    })
+})
+
+describe('previewVariants / values', () => {
+    it('plafonne les aperçus à 4 et les expose sur un composant seulement', () => {
+        const pv = Array.from({ length: 7 }, (_, i) => ({ label: `v${i}`, props: {} }))
+        const m = { kindExtra: { previewVariants: pv }, hasEmits: false, familyCount: 0, usedByComponentCount: 0, valueCount: 0, values: [], usedBy: [] }
+
+        expect(buildEntryExtras('component', 'X', m).previewVariants).toHaveLength(4)
+        expect(buildEntryExtras('type', 'X', m).previewVariants).toEqual([])
     })
 })

@@ -20,6 +20,8 @@ export interface IApiTileInput {
     usedByComponentCount: number
     /** Valeurs documentées (`doc_value`). */
     valueCount: number
+    values: string[]
+    usedBy: ICatalogComponentRef[]
 }
 
 /** Un tag filtrable posé sur une tuile. */
@@ -48,6 +50,18 @@ export interface ICatalogEntryExtras extends ICatalogTileSize {
     previewVariantCount: number
     capabilities: TCatalogCapability[]
     tags: ICatalogTag[]
+    /** Composants (4 max, ordre de la base) : aperçus de `kind_extra.previewVariants` ; [] sinon. */
+    previewVariants: unknown[]
+    /** Premières valeurs documentées (12 max) ; `valueCount` reste le total. */
+    values: string[]
+    /** Composants distincts qui utilisent l'entrée, liste complète triée par nom. */
+    usedBy: ICatalogComponentRef[]
+}
+
+/** Un composant cité par `used_by`. */
+export interface ICatalogComponentRef {
+    slug: string
+    name: string
 }
 
 /** Une tuile de catégorie, issue de `doc_category` : `GET /api/reference/category-tiles/:kind`. */
@@ -87,4 +101,6 @@ export interface ICatalogMeasures {
     familyCount: number
     usedByComponentCount: number
     valueCount: number
+    values: string[]
+    usedBy: ICatalogComponentRef[]
 }

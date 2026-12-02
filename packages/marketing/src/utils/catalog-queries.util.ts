@@ -7,7 +7,7 @@
 
 import { DocEntry, DocRelation } from '../server/db/entities'
 import { CROSS_FAMILY_REL_TYPES, SOURCE_BASENAME_SQL } from '../consts/catalog-neighbours.const'
-import { CATALOG_MEASURED_KINDS } from '../consts/catalog-tile.const'
+import { CATALOG_MEASURED_KINDS, CATALOG_VALUES_LIMIT } from '../consts/catalog-tile.const'
 import { DOC_KINDS } from '../consts/db.const'
 import type {
     ICatalogNeighbourLink,
@@ -18,7 +18,7 @@ import type {
 import type { ICatalogMeasures, IUsedByRelation } from '../interfaces/catalog-tile.interface'
 import type { TReferenceKind } from '../types/api-reference.type'
 import { resolveEntryCategory } from './catalog-category.util'
-import { countDistinctComponents } from './catalog-tile.util'
+import { distinctComponents } from './catalog-tile.util'
 
 /**
  * Catégories d'une famille, dans l'ordre de Postgres — la requête EXACTE que
@@ -237,7 +237,7 @@ export async function fetchCatalogMeasures (
 ): Promise<Map<string, ICatalogMeasures>> {
     const ids = entries.map(e => e.id)
     const out = new Map<string, ICatalogMeasures>(entries.map(e => [e.id, {
-        kindExtra: e.kind_extra, hasEmits: false, familyCount: 0, usedByComponentCount: 0, valueCount: 0,
+        kindExtra: e.kind_extra, hasEmits: false, familyCount: 0, usedByComponentCount: 0, valueCount: 0, values: [], usedBy: [],
     }]))
 
     if (ids.length === 0) return out
@@ -282,20 +282,28 @@ export async function fetchCatalogMeasures (
         for (const [id, list] of byEntry) {
             const m = out.get(id)
 
-            if (m) m.usedByComponentCount = countDistinctComponents(list)
+            if (m) {
+                m.usedBy = distinctComponents(list)
+                m.usedByComponentCount = m.usedBy.length
+            }
         }
 
-        const values: Array<{ entry_id: string; n: number }> = await db.query(
-            `SELECT entry_id, count(*)::int AS n FROM public.doc_value
-             WHERE entry_id = ANY($1) AND orphaned_at IS NULL GROUP BY entry_id`,
+        const values: Array<{ entry_id: string; value: string }> = await db.query(
+            `SELECT entry_id, value FROM public.doc_value
+             WHERE entry_id = ANY($1) AND orphaned_at IS NULL ORDER BY entry_id, position`,
             [ids],
         )
+        const counts = new Map<string, number>()
 
         for (const r of values) {
             const m = out.get(r.entry_id)
 
-            if (m) m.valueCount = r.n
+            if (!m) continue
+            counts.set(r.entry_id, (counts.get(r.entry_id) ?? 0) + 1)
+            if (m.values.length < CATALOG_VALUES_LIMIT) m.values.push(r.value)
         }
+
+        for (const [id, n] of counts) out.get(id)!.valueCount = n
     }
 
     return out

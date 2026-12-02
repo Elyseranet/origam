@@ -21,3 +21,9 @@ export const CATALOG_MEASURED_KINDS: ReadonlySet<string> = new Set(['const', 'en
 
 /** Nom d'un composant du DS dans un `used_by` sans `to_kind` (constantes). */
 export const OWN_COMPONENT_NAME = /^Origam[A-Z]/
+
+/** Aperçus de variantes exposés par entrée de liste. */
+export const CATALOG_PREVIEW_LIMIT = 4
+
+/** Valeurs documentées exposées par entrée de liste. */
+export const CATALOG_VALUES_LIMIT = 12

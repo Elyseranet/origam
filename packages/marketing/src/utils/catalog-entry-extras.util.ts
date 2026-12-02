@@ -3,7 +3,7 @@
  * il assemble des mesures déjà lues en base (cf. `fetchCatalogMeasures`), il ne lit rien.
  */
 
-import { CATALOG_CAPABILITIES } from '../consts/catalog-tile.const'
+import { CATALOG_CAPABILITIES, CATALOG_PREVIEW_LIMIT } from '../consts/catalog-tile.const'
 import type { ICatalogEntryExtras, ICatalogMeasures, ICatalogTag } from '../interfaces/catalog-tile.interface'
 import type { TCatalogCapability } from '../types/catalog-tile.type'
 import { categoryLabelKey } from './catalog-category.util'
@@ -26,6 +26,13 @@ export function componentCapabilities (kindExtra: unknown, hasEmits: boolean): T
 /** Aperçus de variantes d'un composant (`kind_extra.previewVariants`). */
 export function previewVariantCount (kindExtra: unknown): number {
     return arrayLength((kindExtra as { previewVariants?: unknown } | null)?.previewVariants)
+}
+
+/** Les premiers aperçus de variantes d'un composant, tels que `kind_extra` les porte. */
+export function previewVariants (kindExtra: unknown): unknown[] {
+    const list = (kindExtra as { previewVariants?: unknown } | null)?.previewVariants
+
+    return Array.isArray(list) ? list.slice(0, CATALOG_PREVIEW_LIMIT) : []
 }
 
 /** Tags filtrables : la catégorie, puis les capacités. */
@@ -61,6 +68,9 @@ export function buildEntryExtras (kind: string, category: string, m: ICatalogMea
         familyCount: m.familyCount,
         previewVariantCount: previews,
         capabilities,
-        tags: buildTags(kind, category, capabilities)
+        tags: buildTags(kind, category, capabilities),
+        previewVariants: kind === 'component' ? previewVariants(m.kindExtra) : [],
+        values: m.values,
+        usedBy: m.usedBy
     }
 }
