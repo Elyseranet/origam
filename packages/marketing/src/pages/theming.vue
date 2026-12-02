@@ -350,6 +350,7 @@
   definePageMeta({ ctaSurface: 'overlay' })
   const route = useRoute()
   const { localeHref } = useLocaleHref()
+  const { resolvedMode } = useTheme()
 
   const breadcrumbItems = computed(() => [
     { title: t('nav.home', 'Home'), to: localeHref('/') },
@@ -393,6 +394,8 @@
   onMounted(() => {
     loadStorage()
     seedFromQuery(route.query.preset, route.query.mode)
+    // #1686 (décision propriétaire, 2026-12-02) : l'aperçu s'ouvre sur le mode du site ; `?mode=dark` reste prioritaire.
+    if (route.query.mode !== 'dark') state.activeMode = resolvedMode.value
     startAutoPersist()
   })
 

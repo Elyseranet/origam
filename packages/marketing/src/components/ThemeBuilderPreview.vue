@@ -353,7 +353,7 @@
       font-weight: var(--origam-font__weight---bold);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      /* La toile claire reste blanche dans les deux modes de la page : une couleur de texte themee ici devient blanche sur blanc en page sombre (#1535). */
+      /* La toile suit le mode du site (#1686, 2026-12-02, qui lève #1535). Libellé en neutre fixe, jamais themé : il reste lisible (AA) sur la toile claire comme sur la sombre. */
       color: var(--origam-color__neutral---600);
     }
 
