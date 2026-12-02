@@ -22,6 +22,20 @@ export const CATALOG_MEASURED_KINDS: ReadonlySet<string> = new Set(['const', 'en
 /** Nom d'un composant du DS dans un `used_by` sans `to_kind` (constantes). */
 export const OWN_COMPONENT_NAME = /^Origam[A-Z]/
 
+/**
+ * Un aperçu qui porte l'une de ces props charge un média (`src`) : le fichier n'existe pas dans le site (404),
+ * ce n'est pas un aperçu. Vaut pour Audio et Video.
+ */
+export const PREVIEW_MEDIA_PROPS: ReadonlyArray<string> = ['src']
+
+/**
+ * Composants dont les variantes ne se rendent pas dans une tuile avec les seules props de la base (mesuré au
+ * navigateur sur les 34 tuiles hautes) : `bracket` exige `rounds`, un tableau de manches que `previewVariants`
+ * (props scalaires) ne peut pas porter ; `bottom-nav` est en `position: fixed` (il sort de la tuile, collé au bas de
+ * la fenêtre) ; `expansion-panel` exige son parent `expansion-panels` et ne rend rien seul.
+ */
+export const PREVIEW_UNRENDERABLE_COMPONENTS: ReadonlySet<string> = new Set(['bracket', 'bottom-nav', 'expansion-panel'])
+
 /** Aperçus de variantes exposés par entrée de liste. */
 export const CATALOG_PREVIEW_LIMIT = 4
 

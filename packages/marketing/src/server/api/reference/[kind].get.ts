@@ -115,7 +115,7 @@ export default defineCachedEventHandler(
 
             return {
                 ...entry,
-                ...buildEntryExtras(kind, resolveEntryCategory(kind, row, componentCategories), measures.get(row.id)!),
+                ...buildEntryExtras(kind, resolveEntryCategory(kind, row, componentCategories), measures.get(row.id)!, row.slug),
             }
         })
 

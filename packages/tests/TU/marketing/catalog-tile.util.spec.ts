@@ -91,14 +91,14 @@ describe('componentCapabilities', () => {
 describe('buildEntryExtras', () => {
     it('un composant : taille, capacités et tags (catégorie d\'abord)', () => {
         const extras = buildEntryExtras('component', 'Form & Input', {
-            kindExtra: { previewVariants: [{}], a11y: { keyboard: [{}] } },
+            kindExtra: { previewVariants: [{ label: 'default', props: {} }], a11y: { keyboard: [{}] } },
             hasEmits: true,
             familyCount: 3,
             usedByComponentCount: 0,
             valueCount: 0,
             values: [],
             usedBy: []
-        })
+        }, 'btn')
 
         expect(extras).toMatchObject({ tileCols: 2, tileRows: 2, previewVariantCount: 1, capabilities: ['events', 'keyboard'] })
         expect(extras.tags.map(t => `${t.type}:${t.key}`)).toEqual(['category:Form & Input', 'capability:events', 'capability:keyboard'])
@@ -106,13 +106,13 @@ describe('buildEntryExtras', () => {
     })
 
     it('une entrée API : taille issue de used_by et des valeurs, pas de capacité', () => {
-        const extras = buildEntryExtras('type', 'Layout', { kindExtra: null, hasEmits: false, familyCount: 0, usedByComponentCount: 3, valueCount: 5, values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }] })
+        const extras = buildEntryExtras('type', 'Layout', { kindExtra: null, hasEmits: false, familyCount: 0, usedByComponentCount: 3, valueCount: 5, values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }] }, 'intent')
 
         expect(extras).toMatchObject({ tileCols: 2, tileRows: 2, capabilities: [], values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }], previewVariants: [] })
     })
 
     it('sans catégorie : pas de tag catégorie', () => {
-        expect(buildEntryExtras('util', '', { kindExtra: null, hasEmits: false, familyCount: 0, usedByComponentCount: 0, valueCount: 0, values: [], usedBy: [] }).tags).toEqual([])
+        expect(buildEntryExtras('util', '', { kindExtra: null, hasEmits: false, familyCount: 0, usedByComponentCount: 0, valueCount: 0, values: [], usedBy: [] }, 'x').tags).toEqual([])
     })
 })
 
@@ -136,7 +136,42 @@ describe('previewVariants / values', () => {
         const pv = Array.from({ length: 7 }, (_, i) => ({ label: `v${i}`, props: {} }))
         const m = { kindExtra: { previewVariants: pv }, hasEmits: false, familyCount: 0, usedByComponentCount: 0, valueCount: 0, values: [], usedBy: [] }
 
-        expect(buildEntryExtras('component', 'X', m).previewVariants).toHaveLength(4)
-        expect(buildEntryExtras('type', 'X', m).previewVariants).toEqual([])
+        expect(buildEntryExtras('component', 'X', m, 'x').previewVariants).toHaveLength(4)
+        expect(buildEntryExtras('type', 'X', m, 'x').previewVariants).toEqual([])
+    })
+})
+
+describe('aperçus qui se rendent', () => {
+    const measures = (previewVariants: unknown[]) => ({ kindExtra: { previewVariants }, hasEmits: false, familyCount: 0, usedByComponentCount: 0, valueCount: 0, values: [], usedBy: [] })
+
+    it('une tuile n\'est haute que si un aperçu se rend', () => {
+        const extras = buildEntryExtras('component', 'X', measures([{ label: 'a', props: { color: 'primary' } }]), 'btn')
+
+        expect(extras).toMatchObject({ tileRows: 2, previewVariantCount: 1 })
+    })
+
+    it('Bracket : ses variantes exigent des rounds que la base ne porte pas, donc tuile basse et aucun aperçu', () => {
+        const extras = buildEntryExtras('component', 'X', measures([{ label: 'single', props: { variant: 'single-elimination' } }]), 'bracket')
+
+        expect(extras).toMatchObject({ tileRows: 1, previewVariantCount: 0, previewVariants: [] })
+    })
+
+    it('bottom-nav (position fixed) et expansion-panel (sans parent) ne rendent rien dans une tuile', () => {
+        for (const slug of ['bottom-nav', 'expansion-panel']) {
+            expect(buildEntryExtras('component', 'X', measures([{ label: 'a', props: {} }]), slug)).toMatchObject({ tileRows: 1, previewVariantCount: 0 })
+        }
+    })
+
+    it('Audio et Video : une variante à `src` est un média en 404, pas un aperçu', () => {
+        const extras = buildEntryExtras('component', 'X', measures([{ label: 'a', props: { src: '/audio/sample.mp3' } }]), 'audio')
+
+        expect(extras).toMatchObject({ tileRows: 1, previewVariantCount: 0, previewVariants: [] })
+    })
+
+    it('mélange : seules les variantes qui se rendent comptent et sont exposées', () => {
+        const extras = buildEntryExtras('component', 'X', measures([{ label: 'a', props: { src: 'x' } }, { label: 'b', props: {} }]), 'video')
+
+        expect(extras.previewVariantCount).toBe(1)
+        expect(extras.previewVariants).toEqual([{ label: 'b', props: {} }])
     })
 })

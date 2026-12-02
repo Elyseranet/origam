@@ -3,7 +3,7 @@
  * il assemble des mesures déjà lues en base (cf. `fetchCatalogMeasures`), il ne lit rien.
  */
 
-import { CATALOG_CAPABILITIES, CATALOG_PREVIEW_LIMIT } from '../consts/catalog-tile.const'
+import { CATALOG_CAPABILITIES, CATALOG_PREVIEW_LIMIT, PREVIEW_MEDIA_PROPS, PREVIEW_UNRENDERABLE_COMPONENTS } from '../consts/catalog-tile.const'
 import type { ICatalogEntryExtras, ICatalogMeasures, ICatalogTag } from '../interfaces/catalog-tile.interface'
 import type { TCatalogCapability } from '../types/catalog-tile.type'
 import { categoryLabelKey } from './catalog-category.util'
@@ -23,16 +23,31 @@ export function componentCapabilities (kindExtra: unknown, hasEmits: boolean): T
     return CATALOG_CAPABILITIES.map(c => c.key).filter(k => found[k])
 }
 
-/** Aperçus de variantes d'un composant (`kind_extra.previewVariants`). */
-export function previewVariantCount (kindExtra: unknown): number {
-    return arrayLength((kindExtra as { previewVariants?: unknown } | null)?.previewVariants)
-}
-
-/** Les premiers aperçus de variantes d'un composant, tels que `kind_extra` les porte. */
-export function previewVariants (kindExtra: unknown): unknown[] {
+/**
+ * Aperçus de variantes d'un composant (`kind_extra.previewVariants`) qui SE RENDENT : une tuile n'est haute que
+ * si au moins un aperçu s'affiche vraiment. Sont écartés les composants dont les variantes exigent des
+ * données que la base ne porte pas (Bracket) et les variantes qui chargent un média (`src` : Audio, Video).
+ */
+export function renderablePreviews (slug: string, kindExtra: unknown): unknown[] {
     const list = (kindExtra as { previewVariants?: unknown } | null)?.previewVariants
 
-    return Array.isArray(list) ? list.slice(0, CATALOG_PREVIEW_LIMIT) : []
+    if (!Array.isArray(list) || PREVIEW_UNRENDERABLE_COMPONENTS.has(slug)) return []
+
+    return list.filter(variant => {
+        const props = (variant as { props?: Record<string, unknown> } | null)?.props ?? {}
+
+        return !PREVIEW_MEDIA_PROPS.some(prop => prop in props)
+    })
+}
+
+/** Nombre d'aperçus qui se rendent : c'est lui, et non le nombre brut, qui décide de la hauteur de la tuile. */
+export function previewVariantCount (slug: string, kindExtra: unknown): number {
+    return renderablePreviews(slug, kindExtra).length
+}
+
+/** Les premiers aperçus qui se rendent, tels que `kind_extra` les porte. */
+export function previewVariants (slug: string, kindExtra: unknown): unknown[] {
+    return renderablePreviews(slug, kindExtra).slice(0, CATALOG_PREVIEW_LIMIT)
 }
 
 /** Tags filtrables : la catégorie, puis les capacités. */
@@ -53,9 +68,9 @@ export function buildTags (kind: string, category: string, capabilities: Readonl
 }
 
 /** Champs ajoutés à une entrée de `GET /api/reference/:kind`. */
-export function buildEntryExtras (kind: string, category: string, m: ICatalogMeasures): ICatalogEntryExtras {
+export function buildEntryExtras (kind: string, category: string, m: ICatalogMeasures, slug: string): ICatalogEntryExtras {
     const capabilities = kind === 'component' ? componentCapabilities(m.kindExtra, m.hasEmits) : []
-    const previews = kind === 'component' ? previewVariantCount(m.kindExtra) : 0
+    const previews = kind === 'component' ? previewVariantCount(slug, m.kindExtra) : 0
     const size = kind === 'component'
         ? componentTileSize({ familyCount: m.familyCount, previewVariantCount: previews })
         : apiTileSize({ usedByComponentCount: m.usedByComponentCount, valueCount: m.valueCount })
@@ -69,7 +84,7 @@ export function buildEntryExtras (kind: string, category: string, m: ICatalogMea
         previewVariantCount: previews,
         capabilities,
         tags: buildTags(kind, category, capabilities),
-        previewVariants: kind === 'component' ? previewVariants(m.kindExtra) : [],
+        previewVariants: kind === 'component' ? previewVariants(slug, m.kindExtra) : [],
         values: m.values,
         usedBy: m.usedBy
     }
