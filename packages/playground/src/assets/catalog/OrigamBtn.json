@@ -760,7 +760,7 @@
     {
       "name": "to",
       "label": "to",
-      "tsType": "string | J | W | undefined",
+      "tsType": "string | $ | Y | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
