@@ -3,10 +3,11 @@
  */
 
 /**
- * Nom du slot indexé d'`OrigamBreadcrumb` qui remplace le maillon 0 (la
- * catégorie). Contient un point : il ne peut s'écrire qu'en slot dynamique.
+ * Nom du slot indexé d'`OrigamBreadcrumb` qui remplace le maillon 2 (la
+ * catégorie, après Accueil et Fonctionnalités). Contient un point : il ne peut
+ * s'écrire qu'en slot dynamique.
  */
-export const CATALOG_BREADCRUMB_CATEGORY_SLOT = 'item.0'
+export const CATALOG_BREADCRUMB_CATEGORY_SLOT = 'item.2'
 
 /**
  * Encart « Same subject in the other categories » (#1172) : au-delà de ce nombre

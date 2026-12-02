@@ -1327,9 +1327,12 @@
         "category_menu_label": "Change category — current: {name}",
         "related_show_all": "Show all {count}",
         "related_show_fewer": "Show fewer",
-        "prev_next_label": "Previous and next in this category",
+        "prev_next_label": "Previous and next in {name}",
         "previous": "Previous",
-        "next": "Next"
+        "next": "Next",
+        "other_category": "Other category",
+        "link_label": "{direction}: {name}, {category}",
+        "link_label_other": "{direction}: {name}, other category, {category}"
     },
     "catalog_fiche": {
         "toc_heading": "On this page",

@@ -8,12 +8,7 @@
       :title-id="titleId"
     >
       <template #breadcrumb>
-        <origam-breadcrumb
-          :items="breadcrumbItems"
-          divider="/"
-          :border="0"
-          :data-cy="`${dataCy}-breadcrumb`"
-        />
+        <catalog-breadcrumb :kind="kind" />
       </template>
 
       <template #eyebrow>
@@ -44,13 +39,17 @@
         </div>
       </origam-container>
     </enso-section>
+
+    <origam-container class="catalog-index__nav home-container">
+      <catalog-prev-next :kind="kind" />
+    </origam-container>
   </article>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
+import { CATALOG_CATEGORIES } from '~/consts/catalog-category.const'
 import type { ICatalogIndexLayoutProps, ICatalogIndexLayoutSlots } from '~/interfaces/catalog-index.interface'
 
 /*********************************************************
@@ -69,20 +68,17 @@ defineEmits([])
 defineSlots<ICatalogIndexLayoutSlots>()
 
 /*********************************************************
- * Fil d'Ariane
+ * Catégorie
  *
  * @description
- * Accueil / Fonctionnalités / page courante : les huit index vivent tous
- * dans la section « Fonctionnalités » de la navigation (`nav.const.ts`).
+ * Les huit index vivent dans la section « Fonctionnalités » de la navigation
+ * (`nav.const.ts`) ; leur `dataCy` est le segment de leur route. Le fil d'Ariane
+ * et la navigation vers la liste voisine (#1700) lisent la catégorie, comme sur
+ * les fiches.
  ********************************************************/
 const { t } = useT()
-const { localeHref } = useLocaleHref()
 
-const breadcrumbItems = computed(() => [
-    { title: t('nav.home', 'Home'), to: localeHref('/') },
-    { title: t('nav.sections.features', 'Features') },
-    { title: props.current }
-])
+const kind = computed(() => CATALOG_CATEGORIES.find(item => item.route === `/${props.dataCy}`)?.kind ?? 'component')
 
 /*********************************************************
  * Expose
@@ -104,6 +100,14 @@ defineExpose({})
 
         display: grid;
         gap: 32px;
+    }
+
+    &__nav {
+        --site-gutter: var(--home-gutter);
+        --origam-container---width: 100%;
+        --origam-container---max-width: calc(var(--home-container-max) + 2 * var(--site-gutter));
+
+        padding-block: 40px;
     }
 
     &__groups {

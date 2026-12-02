@@ -74,42 +74,15 @@
         </template>
 
         <template #default>
-          <div class="directive-hero__chips">
-            <origam-chip
-              color="secondary"
-              size="small"
-              variant="outlined"
-              class="directive-hero__category-chip"
-            >
-              {{ t('directives.detail.category', 'Directive') }}
-            </origam-chip>
-          </div>
-
-          <div class="directive-hero__bottom">
-            <nav
-              class="directive-hero__actions"
-              :aria-label="t('directives.detail.external_links_label', 'External resources')"
-            >
-
-              <origam-btn
-                :href="sourceUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="text"
-                size="small"
-                prepend-icon="mdi-github"
-                data-cy="directive-source-link"
-              >
-                {{ t('directives.detail.hero.source_label', 'Source') }}
-              </origam-btn>
-            </nav>
-
-            <catalog-import-button
-              v-if="displayDoc?.importStatement"
-              :statement="displayDoc.importStatement"
-              :data-cy="`directive-import-btn-${slug}`"
-            />
-
+          <catalog-fiche-meta
+            kind="directive"
+            :slug="slug"
+            :tags="heroTags"
+            :source-url="sourceUrl"
+            :source-label="t('directives.detail.hero.source_label', 'Source')"
+            :links-label="t('directives.detail.external_links_label', 'External resources')"
+            :import-statement="displayDoc?.importStatement"
+          >
             <origam-btn
               v-if="displayDoc?.signatureSummary"
               class="directive-hero__signature-btn"
@@ -126,7 +99,7 @@
                 aria-hidden="true"
               />
             </origam-btn>
-          </div>
+          </catalog-fiche-meta>
         </template>
       </enso-page-header>
 
@@ -366,6 +339,7 @@
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
+import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
 import { useCopy } from '~/composables/useCopy'
 import { useReferenceDoc } from '~/composables/useApiReference'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
@@ -392,6 +366,17 @@ const hasNote      = computed(() => !!displayDoc.value?.noteKey || !!displayDoc.
 
 const directiveName         = computed(() => displayDoc.value?.name ?? catalogEntry.value?.name ?? slug.value)
 const sourceUrl           = computed(() => githubSourceUrl(`packages/ds/src/directives/${directiveName.value}/origam-${slug.value}.directive.ts`))
+
+/*********************************************************
+ * En-tête
+ *
+ * @description
+ * Les tags (catégorie, genre, statut) et le lien Source que `CatalogFicheMeta`
+ * pose sous l'introduction (#1700). Un tag sans libellé n'est pas rendu.
+ ********************************************************/
+const heroTags = computed<ICatalogFicheTag[]>(() => [
+    { key: 'category', label: t('directives.detail.category', 'Directive') }
+].filter(tag => tag.label))
 const directiveDescKey      = computed(() => displayDoc.value?.descriptionKey ?? catalogEntry.value?.descriptionKey ?? '')
 const directiveDescFallback = computed(() => displayDoc.value?.descriptionFallback ?? catalogEntry.value?.descriptionFallback ?? '')
 
@@ -459,33 +444,6 @@ useSeoMeta({
 }
 
 .directive-hero {
-    &__chips {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-
-    &__category-chip {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: 0.625rem;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-    }
-
-    &__bottom {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---4, 1rem);
-        flex-wrap: wrap;
-    }
-
-    &__actions {
-        display: flex;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-
     &__signature-btn {
         font-family: var(--origam-font__family---mono, monospace);
         font-size: var(--origam-font__size---sm, 0.75rem);

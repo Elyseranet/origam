@@ -73,51 +73,15 @@
         </template>
 
         <template #default>
-          <div class="composable-hero__chips">
-            <origam-chip
-              color="primary"
-              size="small"
-              variant="outlined"
-              class="composable-hero__domain-chip"
-            >
-              {{ composableDomain }}
-            </origam-chip>
-
-            <origam-chip
-              size="small"
-              color="success"
-              variant="outlined"
-              prepend-icon="mdi-circle"
-              class="composable-hero__status-chip"
-            >
-              {{ t('composables.detail.hero.stable_label', 'stable') }}
-            </origam-chip>
-          </div>
-
-          <div class="composable-hero__bottom">
-            <nav
-              class="composable-hero__actions"
-              :aria-label="t('composables.detail.external_links_label', 'External resources')"
-            >
-              <origam-btn
-                :href="sourceUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="text"
-                size="small"
-                prepend-icon="mdi-github"
-                data-cy="composable-source-link"
-              >
-                {{ t('composables.detail.hero.source_label', 'Source') }}
-              </origam-btn>
-            </nav>
-
-            <catalog-import-button
-              v-if="displayDoc?.importStatement"
-              :statement="displayDoc.importStatement"
-              :data-cy="`composable-import-btn-${slug}`"
-            />
-          </div>
+          <catalog-fiche-meta
+            kind="composable"
+            :slug="slug"
+            :tags="heroTags"
+            :source-url="sourceUrl"
+            :source-label="t('composables.detail.hero.source_label', 'Source')"
+            :links-label="t('composables.detail.external_links_label', 'External resources')"
+            :import-statement="displayDoc?.importStatement"
+          />
         </template>
       </enso-page-header>
 
@@ -368,6 +332,7 @@
   import { computed, reactive } from 'vue'
   import { useRoute } from 'vue-router'
   import { useT } from '~/composables/useT'
+  import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
   import { useLocaleHref } from '~/composables/useLocaleHref'
   import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
   import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
@@ -400,6 +365,18 @@
 
   const composableName = computed(() => displayDoc.value?.name ?? catalogEntry.value?.name ?? slug.value)
   const composableDomain = computed(() => displayDoc.value?.domain ?? catalogEntry.value?.domain ?? '')
+
+/*********************************************************
+ * En-tête
+ *
+ * @description
+ * Les tags (catégorie, genre, statut) et le lien Source que `CatalogFicheMeta`
+ * pose sous l'introduction (#1700). Un tag sans libellé n'est pas rendu.
+ ********************************************************/
+const heroTags = computed<ICatalogFicheTag[]>(() => [
+    { key: 'category', label: composableDomain.value },
+    { key: 'status', label: t('composables.detail.hero.stable_label', 'stable'), isStatus: true }
+].filter(tag => tag.label))
   const sourceFileName = computed(() => composableName.value.replace(/^use/, '').replace(/([A-Z])/g, m => m.toLowerCase()))
   const sourceUrl = computed(() => githubSourceUrl(`packages/ds/src/composables/${composableDomain.value}/${sourceFileName.value}.composable.ts`))
   const composableDescFb = computed(() => displayDoc.value?.descriptionFallback ?? catalogEntry.value?.descriptionFallback ?? '')
@@ -478,39 +455,6 @@
 
     &__slug-code {
       display: inline-flex;
-    }
-  }
-
-  .composable-hero {
-      &__chips {
-          display: flex;
-          align-items: center;
-          gap: var(--origam-space---2, 0.5rem);
-          flex-wrap: wrap;
-      }
-
-    &__domain-chip {
-      font-family: var(--origam-font__family---mono, monospace);
-      font-size: 0.625rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    &__status-chip {
-      font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__bottom {
-      display: flex;
-      align-items: center;
-      gap: var(--origam-space---4, 1rem);
-      flex-wrap: wrap;
-    }
-
-    &__actions {
-      display: flex;
-      gap: var(--origam-space---2, 0.5rem);
-      flex-wrap: wrap;
     }
   }
 

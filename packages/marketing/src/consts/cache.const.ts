@@ -34,7 +34,8 @@ export const EXTERNAL_CACHE_TTL_SECONDS = 3600
  * corrigée, requête optimisée) : le TTL suffit.
  */
 // v2 : lignes exposed / cssVars / tokens normalisées en IReferenceRow, liens de type morts retirés.
-export const REFERENCE_CACHE_FORMAT_VERSION = 'v2'
+// v3 : les voisins prev / next portent leur groupe d'index et leur description (#1700).
+export const REFERENCE_CACHE_FORMAT_VERSION = 'v3'
 
 /**
  * Préfixe de stockage (unstorage) sous lequel Nitro écrit les entrées des

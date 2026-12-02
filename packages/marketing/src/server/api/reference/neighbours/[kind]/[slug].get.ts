@@ -23,6 +23,7 @@ import { DocEntry } from '../../../../db/entities'
 import { REFERENCE_CACHE_NAMES, REFERENCE_CACHE_TTL_SECONDS } from '../../../../../consts/cache.const'
 import { referenceNeighboursCacheKey } from '../../../../../utils/reference-cache.util'
 import {
+    groupOf,
     neighboursIn,
     orderCatalogSequence,
     orderSiblings,
@@ -65,10 +66,12 @@ export default defineCachedEventHandler(
             ? orderSiblings(rows, entry.parent_slug, await fetchFamilyOrder(db, entry.parent_slug))
             : orderCatalogSequence(categoryKind, rows, await fetchCategoryOrder(db, kind))
 
-        const { prev, next } = neighboursIn(sequence, slug)
+        const { prev, next } = neighboursIn(categoryKind, sequence, slug)
         const related = await fetchRelatedGroups(db, categoryKind, entry)
 
-        return { prev, next, related }
+        const category = groupOf(categoryKind, entry)
+
+        return { category, prev, next, related }
     },
     {
         maxAge: REFERENCE_CACHE_TTL_SECONDS,

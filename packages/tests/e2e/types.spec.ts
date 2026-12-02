@@ -135,7 +135,7 @@ test.describe('Types — detail /types/color', () => {
     })
 
     test('kind chip shows "type"', async ({ page }) => {
-        const kindChip = page.locator('.type-hero__kind-chip')
+        const kindChip = page.locator('[data-cy="type-tag-kind"]')
         await expect(kindChip).toBeVisible()
         await expect(kindChip).toContainText('type')
     })

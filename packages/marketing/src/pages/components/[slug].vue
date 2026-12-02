@@ -74,51 +74,15 @@
         </template>
 
         <template #default>
-          <div class="component-hero__chips">
-            <origam-chip
-              color="primary"
-              size="small"
-              class="component-hero__category-chip"
-            >
-              {{ componentCategory }}
-            </origam-chip>
-
-            <origam-chip
-              v-if="displayDoc?.packageNote !== 'beta' && displayDoc?.packageNote !== 'experimental'"
-              size="small"
-              color="success"
-              prepend-icon="mdi-circle"
-              class="component-hero__status-chip"
-            >
-              {{ t('components.detail.hero.stable_label', 'stable') }}
-            </origam-chip>
-          </div>
-
-          <div class="component-hero__bottom">
-            <nav
-              class="component-hero__actions"
-              :aria-label="t('components.detail.external_links_label', 'External resources')"
-            >
-
-              <origam-btn
-                :href="sourceUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="text"
-                size="small"
-                prepend-icon="mdi-github"
-                data-cy="component-source-link"
-              >
-                {{ t('components.detail.hero.source_label', 'Source') }}
-              </origam-btn>
-            </nav>
-
-            <catalog-import-button
-              v-if="displayDoc?.importStatement"
-              :statement="displayDoc.importStatement"
-              :data-cy="`component-import-btn-${slug}`"
-            />
-          </div>
+          <catalog-fiche-meta
+            kind="component"
+            :slug="slug"
+            :tags="heroTags"
+            :source-url="sourceUrl"
+            :source-label="t('components.detail.hero.source_label', 'Source')"
+            :links-label="t('components.detail.external_links_label', 'External resources')"
+            :import-statement="displayDoc?.importStatement"
+          />
         </template>
       </enso-page-header>
 
@@ -1030,6 +994,7 @@
   import type { TMode } from 'origam/types'
   import type { IPlaygroundScene } from '@origam/playground/interfaces'
   import { useT } from '~/composables/useT'
+  import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
   import { useReferenceDoc } from '~/composables/useApiReference'
   import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
   import { usePlaygroundHost } from '~/composables/usePlaygroundHost'
@@ -1148,6 +1113,18 @@
   const componentName = computed(() => displayDoc.value?.name ?? catalogEntry.value?.name ?? slug.value)
   const componentTag = computed(() => displayDoc.value?.tag ?? `origam-${ slug.value }`)
   const componentCategory = computed(() => displayDoc.value?.category ?? catalogEntry.value?.category ?? '')
+
+/*********************************************************
+ * En-tête
+ *
+ * @description
+ * Les tags (catégorie, genre, statut) et le lien Source que `CatalogFicheMeta`
+ * pose sous l'introduction (#1700). Un tag sans libellé n'est pas rendu.
+ ********************************************************/
+const heroTags = computed<ICatalogFicheTag[]>(() => [
+    { key: 'category', label: componentCategory.value },
+    ...(displayDoc.value?.packageNote !== 'beta' && displayDoc.value?.packageNote !== 'experimental' ? [{ key: 'status', label: t('components.detail.hero.stable_label', 'stable'), isStatus: true }] : [])
+].filter(tag => tag.label))
   const componentDescKey = computed(() => displayDoc.value?.descriptionKey ?? catalogEntry.value?.descriptionKey ?? '')
   const componentDescFallback = computed(() => displayDoc.value?.descriptionFallback ?? catalogEntry.value?.descriptionFallback ?? '')
 
@@ -1349,38 +1326,6 @@
 
   /* ── HERO ──────────────────────────────────────────────────── */
   .component-hero {
-      &__chips {
-          display: flex;
-          align-items: center;
-          gap: var(--origam-space---2, 0.5rem);
-          flex-wrap: wrap;
-      }
-
-    &__category-chip {
-      font-family: var(--origam-font__family---mono, monospace);
-      font-size: 0.625rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    &__status-chip {
-      font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__bottom {
-      display: flex;
-      align-items: center;
-      gap: var(--origam-space---4, 1rem);
-      flex-wrap: wrap;
-    }
-
-    &__actions {
-      display: flex;
-      gap: var(--origam-space---2, 0.5rem);
-      flex-wrap: wrap;
-    }
-
-
     &__preview {
       &-stage {
         display: flex;
