@@ -42,3 +42,6 @@ export const FOOTER_SOCIAL_YOUTUBE: Omit<IFooterSocial, 'href'> = {
 
 /** Largeur d'affichage (px) de la marque enso, qui choisit le fichier 1x / 2x. */
 export const FOOTER_MARK_WIDTH = 34
+
+/** Une colonne du plan du site qui dépasse ce nombre de liens passe en double largeur et range ses liens sur deux colonnes. */
+export const WIDE_COLUMN_MIN_ITEMS = 4

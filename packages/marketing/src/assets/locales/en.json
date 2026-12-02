@@ -954,6 +954,7 @@
         },
         "legal": {
             "title": "Legal information",
+            "heading": "Information",
             "privacy": "Privacy",
             "contact": "Contact",
             "support": "Support origam",

@@ -31,7 +31,7 @@ async function settledOverflow (page: Page): Promise<number> {
     // (la regle scopee `.site-footer { display: flex }`), et on exige aussi que
     // le nombre de balises <style> soit stable.
     await page.waitForFunction(() => {
-        const bar = document.querySelector('.site-footer__bar')
+        const bar = document.querySelector('.site-footer__cols')
         return bar !== null && getComputedStyle(bar).display === 'grid'
     }, undefined, { timeout: 30_000 })
 
