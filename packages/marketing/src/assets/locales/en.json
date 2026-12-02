@@ -439,7 +439,7 @@
                 "col_description": "Description",
                 "zone_label": "Zone {nums}",
                 "zones_label": "Zones {nums}",
-                "zone_aria": "Show where #{slot} renders in the anatomy diagram ({zones})",
+                "zone_aria": "{zones}: where #{slot} renders in the anatomy diagram",
                 "schema_hint": "Hover or focus a slot to see where its content goes."
             },
             "hero": {

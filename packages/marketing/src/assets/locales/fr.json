@@ -439,7 +439,7 @@
                 "col_description": "Description",
                 "zone_label": "Zone {nums}",
                 "zones_label": "Zones {nums}",
-                "zone_aria": "Montrer où #{slot} s’affiche dans le schéma d’anatomie ({zones})",
+                "zone_aria": "{zones} : où #{slot} s’affiche dans le schéma d’anatomie",
                 "schema_hint": "Survolez ou sélectionnez un slot pour voir où va son contenu."
             },
             "hero": {

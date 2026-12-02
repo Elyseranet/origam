@@ -1120,7 +1120,7 @@
   }
 
   const slotZoneAriaLabel = (slot: string) =>
-    t('components.detail.slots.zone_aria', 'Show where #{slot} renders in the anatomy diagram ({zones})', { slot, zones: slotZoneLabel(slot) })
+    t('components.detail.slots.zone_aria', '{zones}: where #{slot} renders in the anatomy diagram', { slot, zones: slotZoneLabel(slot) })
       .replace('{slot}', slot).replace('{zones}', slotZoneLabel(slot))
 
   const handleSlotHover = (event: MouseEvent) => {
@@ -1182,7 +1182,7 @@
   const copyImport = () => copyText(importStatement.value)
 
   const sanitizeAnatomyHtml = (html: string) =>
-    html.replace(/<(\/?)(textarea|script|style|title|select|option|xmp|noscript|noembed|iframe|plaintext)\b/gi, '&lt;$1$2')
+    html.replace(/<(?!\/?code>)/gi, '&lt;')
 
   /* ── Bandes de la fiche ───────────────────────────────────────────── */
   const hasApi = computed(() => hasProps.value || hasSlots.value || hasEmits.value || hasExposed.value || hasComposable.value)
