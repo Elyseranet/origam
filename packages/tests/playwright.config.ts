@@ -40,6 +40,9 @@ const GREEN_SPECS = [
     // #1179 — verifiee verte et stable avant inscription : 9/9 puis 45/45 sous
     // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
     'code-group.spec.ts',
+    // #1715 — verifiee verte et stable avant inscription : 12/12 puis 60/60 sous
+    // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
+    'figure.spec.ts',
     'controls-loading-no-skeleton.spec.ts',
     'chip.spec.ts',
     // #1090 — reflet wave borne a la barre ; RED sur le parent puis vert.

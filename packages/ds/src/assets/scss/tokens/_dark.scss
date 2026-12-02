@@ -2551,6 +2551,10 @@
   --origam-kbd--outlined---background-color: rgba(0, 0, 0, 0);
   --origam-kbd__tonal---background-color: var(--origam-color__surface---sunken);
   --origam-kbd__separator---color: var(--origam-color__text---secondary);
+  --origam-figure__caption---color: var(--origam-color__text---secondary);
+  --origam-figure__caption---credit-color: var(--origam-color__text---tertiary);
+  --origam-figure__caption---font-size: var(--origam-font__size---sm);
+  --origam-figure__caption---padding-block: var(--origam-space---2);
   --origam-stepper---background-color: var(--origam-color__surface---default);
   --origam-stepper---color: var(--origam-color__text---primary);
   --origam-stepper---gap: var(--origam-space---4);
@@ -5609,6 +5613,10 @@
     --origam-kbd--outlined---background-color: rgba(0, 0, 0, 0);
     --origam-kbd__tonal---background-color: var(--origam-color__surface---sunken);
     --origam-kbd__separator---color: var(--origam-color__text---secondary);
+    --origam-figure__caption---color: var(--origam-color__text---secondary);
+    --origam-figure__caption---credit-color: var(--origam-color__text---tertiary);
+    --origam-figure__caption---font-size: var(--origam-font__size---sm);
+    --origam-figure__caption---padding-block: var(--origam-space---2);
     --origam-stepper---background-color: var(--origam-color__surface---default);
     --origam-stepper---color: var(--origam-color__text---primary);
     --origam-stepper---gap: var(--origam-space---4);

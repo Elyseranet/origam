@@ -67,6 +67,7 @@ export * from './EmptyState'
 export * from './ExpansionPanel'
 
 export * from './Field'
+export * from './Figure'
 
 export * from './FileField'
 

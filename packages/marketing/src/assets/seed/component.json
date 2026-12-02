@@ -1,8 +1,8 @@
 {
   "kind": "component",
-  "exportedAt": "2026-11-25T09:44:37.627Z",
-  "sourceCommit": "275da4ff9",
-  "entryCount": 215,
+  "exportedAt": "2026-12-02T20:56:28.595Z",
+  "sourceCommit": "d24b89aaf",
+  "entryCount": 216,
   "entries": [
     {
       "entry": {
@@ -420,8 +420,8 @@
               "label": "success",
               "props": {
                 "text": "Operation completed.",
-                "status": "success",
                 "title": "Success",
+                "status": "success",
                 "prependIcon": "mdi-check-circle"
               }
             },
@@ -429,8 +429,8 @@
               "label": "danger",
               "props": {
                 "text": "Something went wrong.",
-                "status": "error",
                 "title": "Error",
+                "status": "error",
                 "prependIcon": "mdi-alert-circle"
               }
             },
@@ -438,8 +438,8 @@
               "label": "warning",
               "props": {
                 "text": "Review your settings.",
-                "status": "warning",
                 "title": "Warning",
+                "status": "warning",
                 "prependIcon": "mdi-alert"
               }
             },
@@ -447,8 +447,8 @@
               "label": "info",
               "props": {
                 "text": "Update available.",
-                "status": "info",
                 "title": "Info",
+                "status": "info",
                 "prependIcon": "mdi-information"
               }
             },
@@ -92114,7 +92114,7 @@
           "type_slug": "",
           "type_kind": "primitive",
           "optional": false,
-          "required": true,
+          "required": false,
           "position": 0,
           "default_value": "undefined",
           "description_key": "components.data_text.props.text.description",
@@ -93091,7 +93091,7 @@
           "type_slug": "",
           "type_kind": "primitive",
           "optional": false,
-          "required": true,
+          "required": false,
           "position": 0,
           "default_value": "undefined",
           "description_key": "components.data_title.props.text.description",
@@ -93532,7 +93532,7 @@
       "slots": [
         {
           "slot": "default",
-          "slot_props": "{ text: string | number }",
+          "slot_props": "{ text?: string | number }",
           "position": 0,
           "description_key": "components.data_title.slots.default.description",
           "description_fallback": "Term label content. Receives the text prop as slot prop. Falls back to displaying text directly."
@@ -116416,6 +116416,1118 @@
           "description_fallback": "File upload field with dropzone and chip display modes."
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "component",
+        "slug": "figure",
+        "name": "Figure",
+        "category": null,
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": null,
+        "tag": "origam-figure",
+        "value": null,
+        "source_file": "packages/ds/src/components/Figure/OrigamFigure.vue",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "story_url": null,
+        "doc_url": null,
+        "parent_slug": null,
+        "kind_extra": {
+          "playground": {
+            "controls": [
+              {
+                "kind": "select",
+                "prop": "color",
+                "options": [
+                  {
+                    "label": "(none)",
+                    "value": ""
+                  },
+                  {
+                    "label": "primary",
+                    "value": "primary"
+                  },
+                  {
+                    "label": "secondary",
+                    "value": "secondary"
+                  },
+                  {
+                    "label": "success",
+                    "value": "success"
+                  },
+                  {
+                    "label": "danger",
+                    "value": "danger"
+                  },
+                  {
+                    "label": "warning",
+                    "value": "warning"
+                  },
+                  {
+                    "label": "info",
+                    "value": "info"
+                  }
+                ],
+                "labelKey": "components.figure.playground.color",
+                "defaultValue": "",
+                "labelFallback": "Color / Intent"
+              },
+              {
+                "kind": "select",
+                "prop": "bgColor",
+                "options": [
+                  {
+                    "label": "(none)",
+                    "value": ""
+                  },
+                  {
+                    "label": "primary",
+                    "value": "primary"
+                  },
+                  {
+                    "label": "secondary",
+                    "value": "secondary"
+                  },
+                  {
+                    "label": "success",
+                    "value": "success"
+                  },
+                  {
+                    "label": "danger",
+                    "value": "danger"
+                  },
+                  {
+                    "label": "warning",
+                    "value": "warning"
+                  },
+                  {
+                    "label": "info",
+                    "value": "info"
+                  }
+                ],
+                "labelKey": "components.figure.playground.bg_color",
+                "defaultValue": "",
+                "labelFallback": "Background color"
+              },
+              {
+                "kind": "select",
+                "prop": "elevation",
+                "options": [
+                  {
+                    "label": "(default)",
+                    "value": ""
+                  },
+                  {
+                    "label": "string",
+                    "value": "string"
+                  },
+                  {
+                    "label": "number",
+                    "value": "number"
+                  }
+                ],
+                "labelKey": "components.figure.playground.elevation",
+                "defaultValue": "",
+                "labelFallback": "Elevation"
+              },
+              {
+                "kind": "select",
+                "prop": "captionPosition",
+                "options": [
+                  {
+                    "label": "(default)",
+                    "value": ""
+                  },
+                  {
+                    "label": "BLOCK.TOP",
+                    "value": "BLOCK.TOP"
+                  },
+                  {
+                    "label": "top",
+                    "value": "top"
+                  },
+                  {
+                    "label": "BLOCK.BOTTOM",
+                    "value": "BLOCK.BOTTOM"
+                  },
+                  {
+                    "label": "bottom",
+                    "value": "bottom"
+                  }
+                ],
+                "labelKey": "components.figure.playground.caption_position",
+                "defaultValue": "",
+                "labelFallback": "Caption Position"
+              },
+              {
+                "kind": "select",
+                "prop": "margin",
+                "options": [
+                  {
+                    "label": "(default)",
+                    "value": ""
+                  },
+                  {
+                    "label": "string",
+                    "value": "string"
+                  },
+                  {
+                    "label": "number",
+                    "value": "number"
+                  },
+                  {
+                    "label": "false",
+                    "value": "false"
+                  },
+                  {
+                    "label": "true",
+                    "value": "true"
+                  }
+                ],
+                "labelKey": "components.figure.playground.margin",
+                "defaultValue": "",
+                "labelFallback": "Margin"
+              },
+              {
+                "kind": "select",
+                "prop": "marginTop",
+                "options": [
+                  {
+                    "label": "(default)",
+                    "value": ""
+                  },
+                  {
+                    "label": "string",
+                    "value": "string"
+                  },
+                  {
+                    "label": "number",
+                    "value": "number"
+                  },
+                  {
+                    "label": "false",
+                    "value": "false"
+                  },
+                  {
+                    "label": "true",
+                    "value": "true"
+                  }
+                ],
+                "labelKey": "components.figure.playground.margin_top",
+                "defaultValue": "",
+                "labelFallback": "Margin Top"
+              },
+              {
+                "kind": "select",
+                "prop": "marginLeft",
+                "options": [
+                  {
+                    "label": "(default)",
+                    "value": ""
+                  },
+                  {
+                    "label": "string",
+                    "value": "string"
+                  },
+                  {
+                    "label": "number",
+                    "value": "number"
+                  },
+                  {
+                    "label": "false",
+                    "value": "false"
+                  },
+                  {
+                    "label": "true",
+                    "value": "true"
+                  }
+                ],
+                "labelKey": "components.figure.playground.margin_left",
+                "defaultValue": "",
+                "labelFallback": "Margin Left"
+              },
+              {
+                "kind": "select",
+                "prop": "marginBottom",
+                "options": [
+                  {
+                    "label": "(default)",
+                    "value": ""
+                  },
+                  {
+                    "label": "string",
+                    "value": "string"
+                  },
+                  {
+                    "label": "number",
+                    "value": "number"
+                  },
+                  {
+                    "label": "false",
+                    "value": "false"
+                  },
+                  {
+                    "label": "true",
+                    "value": "true"
+                  }
+                ],
+                "labelKey": "components.figure.playground.margin_bottom",
+                "defaultValue": "",
+                "labelFallback": "Margin Bottom"
+              }
+            ],
+            "defaultSlotContent": "Content"
+          }
+        },
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [
+        {
+          "name": "caption",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 0,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "credit",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 1,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "captionPosition",
+          "type_label": "TBlock",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 2,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "id",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 3,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "class",
+          "type_label": "string | Array<string> | object",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 4,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "style",
+          "type_label": "string | Array<string> | object | StyleValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 5,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "height",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 6,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "maxHeight",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 7,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "maxWidth",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 8,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "minHeight",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 9,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "minWidth",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 10,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "width",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 11,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "margin",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 12,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginTop",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 13,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginLeft",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 14,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginBottom",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 15,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginRight",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 16,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginBlock",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 17,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginInline",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 18,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginInlineStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 19,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginInlineEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 20,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginBlockStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 21,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginBlockEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 22,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "padding",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 23,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingTop",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 24,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingLeft",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 25,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingBottom",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 26,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingRight",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 27,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingBlock",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 28,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingInline",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 29,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingInlineStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 30,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingInlineEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 31,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingBlockStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 32,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingBlockEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 33,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "rounded",
+          "type_label": "TBoxValue | TRounded | null",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 34,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedTopRight",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 35,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedTopLeft",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 36,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedBottomLeft",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 37,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedBottomRight",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 38,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedStartStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 39,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedStartEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 40,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedEndStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 41,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedEndEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 42,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "border",
+          "type_label": "boolean | number | string | TDirectionBoth | Array<TDirectionBoth>",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 43,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderTop",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 44,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderLeft",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 45,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBottom",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 46,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderRight",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 47,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBlock",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 48,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInline",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 49,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInlineStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 50,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInlineEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 51,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBlockStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 52,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBlockEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 53,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderColor",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 54,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderStyle",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 55,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderTopColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 56,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderRightColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 57,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBottomColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 58,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderLeftColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 59,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInlineStartColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 60,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInlineEndColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 61,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBlockStartColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 62,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBlockEndColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 63,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "elevation",
+          "type_label": "TElevation",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 64,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "color",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 65,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "bgColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 66,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [
+        {
+          "slot": "default",
+          "slot_props": "—",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "slot": "caption",
+          "slot_props": "—",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "slot": "credit",
+          "slot_props": "—",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
@@ -152960,13 +154072,25 @@
           "description_fallback": "Axis of the parallax effect. Both enables 2D mouse tracking."
         },
         {
+          "name": "origin",
+          "type_label": "TParallaxOrigin",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 7,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "speed",
           "type_label": "number",
           "type_slug": "",
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 7,
+          "position": 8,
           "default_value": "0.5",
           "description_key": "components.parallax.props.speed.description",
           "description_fallback": "Global speed multiplier for single-layer mode (0 = fixed, 1 = scroll speed, >1 = faster)."
@@ -152978,7 +154102,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 8,
+          "position": 9,
           "default_value": "false",
           "description_key": "components.parallax.props.disabled.description",
           "description_fallback": "Forces the parallax translation to 0 regardless of scroll or events."
@@ -152990,7 +154114,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 9,
+          "position": 10,
           "default_value": "0",
           "description_key": "components.parallax.props.threshold.description",
           "description_fallback": "Proportion (0–1) of the host that must enter the viewport before the effect activates."
@@ -153002,7 +154126,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 10,
+          "position": 11,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153014,7 +154138,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 11,
+          "position": 12,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153026,7 +154150,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 12,
+          "position": 13,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153038,7 +154162,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 13,
+          "position": 14,
           "default_value": "'div'",
           "description_key": "components.parallax.props.tag.description",
           "description_fallback": "Root HTML element tag."
@@ -153050,7 +154174,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 14,
+          "position": 15,
           "default_value": "undefined",
           "description_key": "components.parallax.props.color.description",
           "description_fallback": "Text color applied to the parallax root."
@@ -153062,7 +154186,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 15,
+          "position": 16,
           "default_value": "undefined",
           "description_key": "components.parallax.props.bg_color.description",
           "description_fallback": "Background color applied to the parallax root."
@@ -153074,7 +154198,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 16,
+          "position": 17,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153086,7 +154210,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 17,
+          "position": 18,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153098,7 +154222,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 18,
+          "position": 19,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153110,7 +154234,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 19,
+          "position": 20,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153122,7 +154246,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 20,
+          "position": 21,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153134,7 +154258,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 21,
+          "position": 22,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153146,7 +154270,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 22,
+          "position": 23,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153158,7 +154282,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 23,
+          "position": 24,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153170,7 +154294,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 24,
+          "position": 25,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153182,7 +154306,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 25,
+          "position": 26,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153194,7 +154318,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 26,
+          "position": 27,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153206,7 +154330,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 27,
+          "position": 28,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153218,7 +154342,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 28,
+          "position": 29,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153230,7 +154354,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 29,
+          "position": 30,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153242,7 +154366,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 30,
+          "position": 31,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153254,7 +154378,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 31,
+          "position": 32,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153266,7 +154390,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 32,
+          "position": 33,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153278,7 +154402,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 33,
+          "position": 34,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153290,7 +154414,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 34,
+          "position": 35,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153302,7 +154426,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 35,
+          "position": 36,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153314,7 +154438,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 36,
+          "position": 37,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153326,7 +154450,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 37,
+          "position": 38,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153338,7 +154462,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 38,
+          "position": 39,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153350,7 +154474,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 39,
+          "position": 40,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153362,7 +154486,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 40,
+          "position": 41,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153374,7 +154498,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 41,
+          "position": 42,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153386,7 +154510,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 42,
+          "position": 43,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153398,7 +154522,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 43,
+          "position": 44,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153410,7 +154534,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 44,
+          "position": 45,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153422,7 +154546,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 45,
+          "position": 46,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153434,7 +154558,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 46,
+          "position": 47,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153446,7 +154570,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 47,
+          "position": 48,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153458,7 +154582,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 48,
+          "position": 49,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153470,7 +154594,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 49,
+          "position": 50,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153482,7 +154606,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 50,
+          "position": 51,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153494,7 +154618,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 51,
+          "position": 52,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153506,7 +154630,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 52,
+          "position": 53,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153518,7 +154642,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 53,
+          "position": 54,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153530,7 +154654,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 54,
+          "position": 55,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153542,7 +154666,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 55,
+          "position": 56,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153554,7 +154678,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 56,
+          "position": 57,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153566,7 +154690,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 57,
+          "position": 58,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153578,7 +154702,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 58,
+          "position": 59,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153590,7 +154714,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 59,
+          "position": 60,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153602,7 +154726,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 60,
+          "position": 61,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153614,7 +154738,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 61,
+          "position": 62,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153626,7 +154750,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 62,
+          "position": 63,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153638,7 +154762,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 63,
+          "position": 64,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153650,7 +154774,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 64,
+          "position": 65,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153662,7 +154786,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 65,
+          "position": 66,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153674,7 +154798,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 66,
+          "position": 67,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153686,7 +154810,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 67,
+          "position": 68,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153698,7 +154822,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 68,
+          "position": 69,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153710,7 +154834,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 69,
+          "position": 70,
           "default_value": "undefined",
           "description_key": "components.parallax.props.height.description",
           "description_fallback": "Height of the parallax container."
@@ -153722,7 +154846,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 70,
+          "position": 71,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153734,7 +154858,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 71,
+          "position": 72,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153746,7 +154870,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 72,
+          "position": 73,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153758,7 +154882,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 73,
+          "position": 74,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153770,7 +154894,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 74,
+          "position": 75,
           "default_value": "undefined",
           "description_key": "components.parallax.props.width.description",
           "description_fallback": "Width of the parallax container."
@@ -153782,7 +154906,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 75,
+          "position": 76,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -153794,7 +154918,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 76,
+          "position": 77,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -155232,13 +156356,37 @@
           "description_fallback": "Static vertical offset in px applied on top of the parallax translation."
         },
         {
+          "name": "mouseX",
+          "type_label": "number",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 3,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "mouseY",
+          "type_label": "number",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 4,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "zIndex",
           "type_label": "number",
           "type_slug": "",
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 3,
+          "position": 5,
           "default_value": "undefined",
           "description_key": "components.parallax_layer.props.z_index.description",
           "description_fallback": "Optional z-index override. By default layers stack in document order."
@@ -155250,7 +156398,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 4,
+          "position": 6,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -155262,7 +156410,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 5,
+          "position": 7,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -155274,7 +156422,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 6,
+          "position": 8,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -155286,7 +156434,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 7,
+          "position": 9,
           "default_value": "'div'",
           "description_key": "components.parallax_layer.props.tag.description",
           "description_fallback": "Root HTML element tag."
@@ -209017,13 +210165,25 @@
           "description_fallback": "Which nodes can be selected: leaf (only leaf nodes), branch (only parents) or all."
         },
         {
+          "name": "mandatory",
+          "type_label": "boolean",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 5,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "showLines",
           "type_label": "boolean",
           "type_slug": "",
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 5,
+          "position": 6,
           "default_value": "true",
           "description_key": "components.treeview.props.show_lines.description",
           "description_fallback": "Renders vertical guide lines connecting sibling nodes at each depth level."
@@ -209035,7 +210195,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 6,
+          "position": 7,
           "default_value": "false",
           "description_key": "components.treeview.props.expand_on_click.description",
           "description_fallback": "When true, clicking anywhere on the row expands/collapses it. When false, only the chevron icon triggers expand."
@@ -209047,7 +210207,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 7,
+          "position": 8,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -209059,7 +210219,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 8,
+          "position": 9,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -209071,7 +210231,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 9,
+          "position": 10,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -209083,7 +210243,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 10,
+          "position": 11,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -209095,7 +210255,7 @@
           "type_kind": "type",
           "optional": false,
           "required": false,
-          "position": 11,
+          "position": 12,
           "default_value": "undefined",
           "description_key": "components.treeview.props.color.description",
           "description_fallback": "Color applied to selected nodes (row background and text). Accepts semantic intents."
@@ -209107,7 +210267,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 12,
+          "position": 13,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -209119,7 +210279,7 @@
           "type_kind": "type",
           "optional": false,
           "required": false,
-          "position": 13,
+          "position": 14,
           "default_value": "'default'",
           "description_key": "components.treeview.props.size.description",
           "description_fallback": "Controls icon and chevron size via the size token scale."
@@ -209131,7 +210291,7 @@
           "type_kind": "type",
           "optional": false,
           "required": false,
-          "position": 14,
+          "position": 15,
           "default_value": "'default'",
           "description_key": "components.treeview.props.density.description",
           "description_fallback": "Row height density."

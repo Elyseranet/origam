@@ -299,6 +299,7 @@ const SWEPT_STORIES: readonly string[] = [
     'components/stories/Input/OrigamInput.story.vue',
     'components/stories/ItemGroup/OrigamItem.story.vue',
     'components/stories/ItemGroup/OrigamItemGroup.story.vue',
+    'components/stories/Figure/OrigamFigure.story.vue',
     'components/stories/Kbd/OrigamKbd.story.vue',
     'components/stories/Label/OrigamLabel.story.vue',
     'components/stories/Layout/OrigamLayout.story.vue',

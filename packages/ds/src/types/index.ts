@@ -152,6 +152,7 @@ export * from './ExpansionPanel/expansion-panel-header.type'
 export * from './ExpansionPanel/expansion-panels.type'
 
 export * from './Field/field.type'
+export * from './Figure/figure.type'
 
 export * from './FileField/file-field.type'
 export * from './FileField/file-field-drag-n-drop-item.type'
