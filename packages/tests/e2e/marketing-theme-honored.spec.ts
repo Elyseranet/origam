@@ -38,7 +38,7 @@ const STALE_BRAND_COOKIE = 'cartoon'
  * L'apparence du site, toujours. Source de vérité : `origam.defaultTheme` dans
  * `packages/marketing/nuxt.config.ts`.
  */
-const DEFAULT_BRAND = 'origam'
+const DEFAULT_BRAND = 'enso'
 
 /**
  * #1103 — `defaultMode: 'auto'` : sans préférence stockée, le serveur n'épingle

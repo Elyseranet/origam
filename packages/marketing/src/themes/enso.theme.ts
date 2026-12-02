@@ -1,0 +1,63 @@
+// Thème « enso » — rendu par défaut du site (#1649). `origam.theme.ts` reste la copie
+// neutre du DS (marque de référence du Theme Builder) et n'est pas touché.
+// PROPS D'ABORD : `global` reste VIDE (une prop de thème sort en inline et écrase les
+// imbriqués, #1523) ; les cssVars ne portent que ce qu'aucune prop n'exprime.
+import type { IOrigamTheme } from 'origam/interfaces'
+import { origamDarkTheme as baseDark, origamLightTheme as baseLight } from '../../../ds/src/themes/origam.theme'
+
+// Langage enso, d'après les cartes de la home et de /installation (mesurées) :
+// papier + encre + violet, surfaces en flux SANS ombre, filet 1px border.subtle,
+// rayon 12px (lg) partout dans le flux, ombre réservée aux surfaces flottantes.
+const HAIRLINE = 'var(--origam-color__border---subtle)'
+const RAISED = 'var(--origam-color__surface---raised)'
+const PAPER_SURFACE = { rounded: 'lg', border: true, borderColor: HAIRLINE, elevation: 'none' }
+
+// Alert, direction C : props seules, aucun contournement par `style`.
+const ALERT_C = { rounded: 'lg', elevation: 0, fontSize: 'lg', fontWeight: 'semibold' }
+
+const components = {
+    // global : volontairement VIDE (#1523)
+    'origam-card': { ...PAPER_SURFACE, bgColor: RAISED },
+    'origam-sheet': PAPER_SURFACE,
+    'origam-code': PAPER_SURFACE,
+    'origam-table': PAPER_SURFACE,
+    'origam-expansion-panel': { ...PAPER_SURFACE, bgColor: RAISED }, // le PANEL, pas le groupe : les props du groupe n'atteignent pas les panneaux
+    'origam-toolbar': { ...PAPER_SURFACE, bgColor: RAISED },
+    'origam-list': { bgColor: 'transparent' }, // sinon la liste peint le fond de page par-dessus la surface du menu / de la carte
+    'origam-menu': { ...PAPER_SURFACE, bgColor: RAISED, elevation: 'lg' },
+    'origam-tooltip': { bgColor: 'var(--origam-color__text---primary)', color: 'var(--origam-color__surface---default)' },
+    'origam-text-field': { variant: 'outlined', rounded: 'lg' },
+    'origam-select': { variant: 'outlined', rounded: 'lg' },
+    'origam-textarea-field': { variant: 'outlined', rounded: 'lg' },
+    'origam-number-field': { variant: 'outlined', rounded: 'lg' },
+    'origam-password-field': { variant: 'outlined', rounded: 'lg' },
+    'origam-progress-linear': { color: 'primary', rounded: true },
+    'origam-alert': ALERT_C
+}
+
+// Tier 3, faute de prop (en attendant #1656) : bandeau d'en-tête du Code et de la Table.
+const cssVars = {
+    '--origam-code__header---background-color': 'transparent',
+    '--origam-table__header-cell---background-color': 'transparent'
+}
+
+export const ensoLightTheme: IOrigamTheme = {
+    ...baseLight,
+    name: 'enso',
+    label: 'Enso',
+    // `--origam-radius---btn` : token du site (_shared.css le lit en :root:root) ; sans lui le bouton retombe à 10px
+    vars: { ...baseLight.vars, rounded: { ...baseLight.vars?.rounded, btn: '12px' } },
+    components: { ...baseLight.components, ...components },
+    cssVars: { ...cssVars, '--origam-btn---border-color': '#171717' } // #1488, repris d'origam.theme.ts
+}
+
+export const ensoDarkTheme: IOrigamTheme = {
+    ...baseDark,
+    name: 'enso',
+    label: 'Enso',
+    vars: { ...baseDark.vars, rounded: { ...baseDark.vars?.rounded, btn: '12px' } },
+    components: { ...baseDark.components, ...components },
+    cssVars: { ...cssVars, '--origam-btn---border-color': '#fafafa' }
+}
+
+export const ensoThemes = [ensoLightTheme, ensoDarkTheme]

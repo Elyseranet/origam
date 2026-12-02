@@ -15,6 +15,7 @@ import { ecomThemes } from './src/themes/ecom.theme'
 import { appleThemes } from './src/themes/apple.theme'
 import { BRAND_HEAD_LINKS } from './src/consts/brand.const'
 import { origamThemes } from './src/themes/origam.theme'
+import { ensoThemes } from './src/themes/enso.theme'
 // The DS's own UN-NAMED baseline (name-less → ROOT-scoped, always merged in by
 // `activeDefaultsFor` regardless of the active brand — see its doc comment).
 // Imported straight from SOURCE, matching `src/themes/origam.theme.ts`'s own
@@ -100,7 +101,9 @@ export default defineNuxtConfig({
 
     origam: {
         // ⛔ Le site n'a PLUS de sélecteur de thème de marque : il rend toujours
-        // `origam` (décision propriétaire, 2026-11-26, #1515). Seul le mode
+        // `enso` (#1649, décision propriétaire ; il rendait `origam` depuis #1515,
+        // 2026-11-26). `origam` reste la copie neutre du DS et la marque de
+        // référence du Theme Builder, enregistrée plus bas. Seul le mode
         // clair / sombre reste au choix du visiteur.
         //
         // Les 8 marques restent ENREGISTRÉES (`themes` ci-dessous) : le Theme
@@ -118,7 +121,7 @@ export default defineNuxtConfig({
         // unhead réécrit `<html>` après l'hydratation (cf. le bloc `head` plus bas).
         // Épinglé par `packages/tests/e2e/marketing-theme-honored.spec.ts`.
         cookieName: 'origam-site-theme',
-        defaultTheme: 'origam',
+        defaultTheme: 'enso',
         // #1103 — `auto` : sans cookie, le serveur n'épingle aucun mode et inline
         // les deux (le sombre sous `@media (prefers-color-scheme: dark)`), donc
         // un visiteur en système sombre ne voit plus de flash clair -> sombre.
@@ -145,7 +148,9 @@ export default defineNuxtConfig({
             ...appleThemes,
             // Thème neutre de base (identité DS par défaut) — enregistré pour que le
             // playground /theming puisse RESET son sous-arbre via theme="origam".
-            ...origamThemes
+            ...origamThemes,
+            // #1649 — marque du site, rendue par défaut sur <html>.
+            ...ensoThemes
         ]
     },
 

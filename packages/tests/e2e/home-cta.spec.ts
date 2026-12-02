@@ -82,7 +82,7 @@ test.describe('HomeCta — CTA « Crépuscule »', () => {
 
     for (const mode of ['light', 'dark'] as const) {
         test(`la section suit le mode du site (${ mode }) : aucun sous-arbre force`, async ({ page }) => {
-            await applyBrand(page, 'origam', mode)
+            await applyBrand(page, 'enso', mode)
             await expect(page.locator('section.home-cta')).toHaveCount(1)
             await expect(page.locator('[data-mode] > section.home-cta')).toHaveCount(0)
             const sky = await page.locator('section.home-cta').evaluate(el => getComputedStyle(el).backgroundImage)
