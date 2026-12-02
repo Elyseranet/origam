@@ -229,7 +229,7 @@ jobs:
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
@@ -563,7 +563,7 @@ jobs:
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
@@ -681,7 +681,7 @@ jobs:
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
@@ -803,7 +803,7 @@ jobs:
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
@@ -871,7 +871,7 @@ jobs:
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
