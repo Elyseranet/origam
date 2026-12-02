@@ -106,6 +106,7 @@
     "main-surface-tokens.spec.ts",
     "marketing-brand-presets.spec.ts",
     "marketing-nav-locale.spec.ts",
+    "marketing-select-open-no-scroll.spec.ts",
     "marketing-theme-builder.spec.ts",
     "marketing-theme-live-switch.spec.ts",
     "marketing-theming-controls.spec.ts",
