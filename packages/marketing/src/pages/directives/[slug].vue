@@ -139,8 +139,8 @@
           id="section-signature"
           class="directive-signature"
           :eyebrow="t('directives.detail.signature.eyebrow', 'API')"
-          :title="t('directives.detail.signature.title', 'Signature')"
-          :lead="t('directives.detail.signature.desc', 'All accepted forms of the directive binding.')"
+          :title="t('directives.detail.signature.title_forms', 'Accepted binding forms')"
+          :lead="t('directives.detail.signature.desc_forms', 'Every shape the directive value can take, from the shortest to the most detailed.')"
           data-cy="directive-signature-section"
         >
 
@@ -398,7 +398,7 @@ const directiveDescFallback = computed(() => displayDoc.value?.descriptionFallba
 /* ── ToC ──────────────────────────────────────────────────────────── */
 const tocSections = computed(() => {
     const sections: { id: string; label: string }[] = []
-    if (displayDoc.value?.signatureCode) sections.push({ id: 'section-signature', label: t('directives.detail.signature.title', 'Signature') })
+    if (displayDoc.value?.signatureCode) sections.push({ id: 'section-signature', label: t('directives.detail.signature.title_forms', 'Accepted binding forms') })
     if (hasArgs.value)      sections.push({ id: 'section-args',      label: t('directives.detail.args.title', 'Value / Arguments') })
     if (hasModifiers.value) sections.push({ id: 'section-modifiers', label: t('directives.detail.modifiers.title', 'Modifiers') })
     if (hasExamples.value)  sections.push({ id: 'section-examples',  label: t('directives.detail.examples.title', 'Examples') })

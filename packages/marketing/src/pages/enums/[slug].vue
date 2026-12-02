@@ -128,25 +128,18 @@
         <catalog-band
           id="section-definition"
           class="enum-definition"
-          :eyebrow="t('enums.detail.definition.eyebrow', 'TypeScript')"
+          :eyebrow="t('catalog_fiche.definition_eyebrow', 'What it is')"
           :title="t('enums.detail.definition.title', 'Definition')"
-          :lead="t('enums.detail.definition.desc', 'The TypeScript definition as found in the origam source. Click the copy icon to copy the snippet.')"
+          :lead="t('catalog_fiche.definition_lead', 'What this is and where it is used. The TypeScript declaration stays one click away.')"
           data-cy="enum-definition"
         >
 
-          <div
+          <catalog-definition
             v-if="displayDoc?.definition"
-            class="enum-definition__code-wrap"
+            :summary="definitionSummary"
+            :code="displayDoc.definition"
             data-cy="enum-definition-code"
-          >
-            <origam-code
-              :code="displayDoc.definition"
-              lang="typescript"
-              copyable
-              :line-numbers="true"
-              class="enum-definition__code"
-            />
-          </div>
+          />
 
           <div
             v-else
@@ -321,16 +314,20 @@ import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useReferenceDoc } from '~/composables/useApiReference'
+import { catalogDefinitionSummary } from '~/utils/catalog-definition.util'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IEnumDoc } from '~/interfaces/enums-catalog.interface'
 
-const { t } = useT()
+const { t, tn } = useT()
 const route = useRoute()
 
 const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IEnumDoc>('enum', slug)
+
+/** §5.2-A — ce que c'est, en clair, composé depuis les données de la fiche. */
+const definitionSummary = computed(() => (displayDoc.value ? catalogDefinitionSummary('enum', displayDoc.value, t, tn) : ''))
 const relatedProps = reactive({ kind: 'enum' as const, slug })
 const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))

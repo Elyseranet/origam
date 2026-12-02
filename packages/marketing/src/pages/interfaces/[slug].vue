@@ -128,25 +128,18 @@
         <catalog-band
           id="section-definition"
           class="interface-definition"
-          :eyebrow="t('interfaces.detail.definition.eyebrow', 'TypeScript')"
+          :eyebrow="t('catalog_fiche.definition_eyebrow', 'What it is')"
           :title="t('interfaces.detail.definition.title', 'Definition')"
-          :lead="t('interfaces.detail.definition.desc', 'The TypeScript interface definition as found in the origam source. Click the copy icon to copy the snippet.')"
+          :lead="t('catalog_fiche.definition_lead', 'What this is and where it is used. The TypeScript declaration stays one click away.')"
           data-cy="interface-definition"
         >
 
-          <div
+          <catalog-definition
             v-if="displayDoc?.definition"
-            class="interface-definition__code-wrap"
+            :summary="definitionSummary"
+            :code="displayDoc.definition"
             data-cy="interface-definition-code"
-          >
-            <origam-code
-              :code="displayDoc.definition"
-              lang="typescript"
-              copyable
-              :line-numbers="true"
-              class="interface-definition__code"
-            />
-          </div>
+          />
         </catalog-band>
 
         <catalog-band
@@ -333,16 +326,20 @@ import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useReferenceDoc } from '~/composables/useApiReference'
+import { catalogDefinitionSummary } from '~/utils/catalog-definition.util'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IInterfaceDoc } from '~/interfaces/interfaces-catalog.interface'
 
-const { t } = useT()
+const { t, tn } = useT()
 const route = useRoute()
 
 const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IInterfaceDoc>('interface', slug)
+
+/** §5.2-A — ce que c'est, en clair, composé depuis les données de la fiche. */
+const definitionSummary = computed(() => (displayDoc.value ? catalogDefinitionSummary('interface', displayDoc.value, t, tn) : ''))
 const relatedProps = reactive({ kind: 'interface' as const, slug })
 const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))

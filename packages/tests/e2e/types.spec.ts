@@ -128,8 +128,11 @@ test.describe('Types — detail /types/color', () => {
         const defSection = page.locator('[data-cy="type-definition"]')
         await expect(defSection).toBeVisible()
 
-        const codeBlock = defSection.locator('pre, code').first()
-        await expect(codeBlock).toBeVisible()
+        // §5.2-A — d'abord ce que c'est, en clair ; la déclaration est repliée.
+        await expect(defSection.locator('.catalog-definition__summary')).toContainText('TColor')
+        const declaration = page.locator('[data-cy="type-definition-code"]')
+        await declaration.locator('summary').click()
+        await expect(declaration.locator('pre, code').first()).toBeVisible()
     })
 
     test('source link points to GitHub', async ({ page }) => {

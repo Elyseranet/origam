@@ -896,7 +896,9 @@
             "signature": {
                 "eyebrow": "API",
                 "title": "Signature",
-                "desc": "All accepted forms of the directive binding."
+                "desc": "All accepted forms of the directive binding.",
+                "title_forms": "Accepted binding forms",
+                "desc_forms": "Every shape the directive value can take, from the shortest to the most detailed."
             },
             "args": {
                 "eyebrow": "API",
@@ -1333,7 +1335,38 @@
         "ecosystem_eyebrow": "Ecosystem",
         "ecosystem_title": "The same subject in the other categories",
         "import_label": "Copy import statement",
-        "import_copied": "Copied"
+        "import_copied": "Copied",
+        "definition_toggle": "See the TypeScript declaration",
+        "definition": {
+            "type_union": {
+                "one": "{name} is a union type: it accepts {count} value, listed below.",
+                "other": "{name} is a union type: it accepts one of {count} values, listed below."
+            },
+            "type_alias": "{name} is a type alias.",
+            "enum": {
+                "one": "{name} is an enum with {count} member.",
+                "other": "{name} is an enum with {count} members."
+            },
+            "interface": {
+                "one": "{name} is an interface with {count} property of its own.",
+                "other": "{name} is an interface with {count} properties of its own."
+            },
+            "extends": "It extends {list}.",
+            "const_values": {
+                "one": "{name} is a constant holding {count} entry.",
+                "other": "{name} is a constant holding {count} entries."
+            },
+            "const": "{name} is a constant.",
+            "used_by": {
+                "one": "{count} reference in the library uses it.",
+                "other": "{count} references in the library use it."
+            }
+        },
+        "definition_eyebrow": "What it is",
+        "definition_lead": "What this is and where it is used. The TypeScript declaration stays one click away.",
+        "overview_title": "Good to know",
+        "overview_lead": "What the parameters and the return value do not say on their own.",
+        "signature_toggle": "See the TypeScript signature"
     },
     "roadmap": {
         "meta": {

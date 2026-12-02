@@ -128,24 +128,14 @@
         category="util"
       >
         <catalog-band
-          id="section-signature"
+          v-if="hasNote"
+          id="section-overview"
           class="util-signature"
           :eyebrow="t('utils.detail.signature.eyebrow', 'API')"
-          :title="t('utils.detail.signature.title', 'Signature')"
-          :lead="t('utils.detail.signature.desc', 'Full TypeScript signature sourced from the util file.')"
-          data-cy="util-signature"
+          :title="t('catalog_fiche.overview_title', 'Good to know')"
+          :lead="t('catalog_fiche.overview_lead', 'What the parameters and the return value do not say on their own.')"
+          data-cy="util-overview"
         >
-
-          <origam-code
-            v-if="displayDoc?.signature"
-            :code="displayDoc.signature"
-            lang="typescript"
-            copyable
-            :line-numbers="true"
-            class="util-signature__code"
-            data-cy="util-signature-code"
-          />
-
           <div
             v-if="hasNote"
             class="util-note"
@@ -367,7 +357,7 @@ const relatedEntry = (relSlug: string) => allEntries.value.find(e => e.slug === 
 
 const tocSections = computed(() => {
     const sections: { id: string; label: string }[] = []
-    sections.push({ id: 'section-signature', label: t('utils.detail.signature.title', 'Signature') })
+    if (hasNote.value) sections.push({ id: 'section-overview', label: t('catalog_fiche.overview_title', 'Good to know') })
     if (hasParams.value)   sections.push({ id: 'section-params',   label: t('utils.detail.params.title',   'Parameters') })
     if (hasReturns.value)  sections.push({ id: 'section-returns',  label: t('utils.detail.returns.title',  'Return value') })
     if (hasExamples.value) sections.push({ id: 'section-examples', label: t('utils.detail.examples.title', 'Examples') })
