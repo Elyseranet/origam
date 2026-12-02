@@ -56,9 +56,10 @@
         data-cy="footer-sitemap"
         :aria-label="t('nav.a11y.sitemap', 'Site map')"
       >
-        <template
+        <div
           v-for="section in NAV_SECTIONS"
           :key="section.titleKey"
+          class="site-footer__sitemap-col"
         >
           <h3 class="site-footer__sitemap-title">{{ t(section.titleKey, section.titleFallback) }}</h3>
           <ul class="site-footer__sitemap-list">
@@ -82,7 +83,7 @@
               </nuxt-link>
             </li>
           </ul>
-        </template>
+        </div>
       </nav>
 
       <div class="site-footer__legal-bar">
@@ -271,7 +272,7 @@ defineExpose({})
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 4px 36px;
+        gap: 4px 28px;
         margin: 0;
         padding: 0;
         list-style: none;
@@ -347,26 +348,31 @@ defineExpose({})
     &__sitemap {
         position: relative;
         display: grid;
-        grid-template-columns: max-content 1fr;
-        align-items: baseline;
-        gap: 6px 24px;
-        padding: 18px max(20px, 3vw) 6px;
-        font-size: 13px;
-        color: var(--site-footer-muted);
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        gap: 28px 48px;
+        max-inline-size: 64rem;
+        padding: 32px max(20px, 3vw) 24px;
+        font-size: 14px;
+    }
+
+    &__sitemap-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
 
     &__sitemap-title {
         margin: 0;
-        font-size: 10.5px;
+        font-size: 12px;
         font-weight: var(--origam-font__weight---semibold, 600);
         letter-spacing: 0.16em;
         text-transform: uppercase;
+        color: var(--site-footer-fg);
     }
 
     &__sitemap-list {
         display: flex;
-        flex-wrap: wrap;
-        gap: 0 22px;
+        flex-direction: column;
         margin: 0;
         padding: 0;
         list-style: none;
@@ -375,8 +381,10 @@ defineExpose({})
             display: inline-flex;
             align-items: center;
             min-block-size: 32px;
+            color: var(--site-footer-muted);
 
             &:hover {
+                color: var(--site-footer-fg);
                 text-decoration: underline;
             }
         }
@@ -387,17 +395,22 @@ defineExpose({})
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
+        align-items: center;
         gap: 6px 24px;
-        padding: 10px max(20px, 3vw) 18px;
-        font-size: 13px;
+        margin-inline: max(20px, 3vw);
+        padding-block: 14px 20px;
+        border-block-start: 1px solid color-mix(in srgb, var(--site-footer-fg) 16%, transparent);
+        font-size: 14px;
         color: var(--site-footer-muted);
 
         .site-footer__link {
             display: inline-flex;
             align-items: center;
             min-block-size: 32px;
+            color: var(--site-footer-muted);
 
             &:hover {
+                color: var(--site-footer-fg);
                 text-decoration: underline;
             }
         }
@@ -424,12 +437,11 @@ defineExpose({})
 
         &__sitemap {
             grid-template-columns: 1fr;
-            justify-items: center;
             text-align: center;
         }
 
         &__sitemap-list {
-            justify-content: center;
+            align-items: center;
         }
 
         &__list--legal {
