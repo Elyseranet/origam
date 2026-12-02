@@ -48,11 +48,11 @@ function contrast (page: Page, fg: string, bg: string): Promise<number> {
 
 test.describe('SiteFooter — deux niveaux', () => {
 
-    test('un seul <footer> : plan du site (16 liens) dans le niveau 2, plus de panorama', async ({ page }) => {
+    test('un seul <footer> : plan du site (14 liens) dans le niveau 2, plus de panorama', async ({ page }) => {
         await openHome(page, 'light')
         await expect(page.locator('footer.site-footer')).toHaveCount(1)
         await expect(page.locator('[data-cy="footer-art"]')).toHaveCount(0)
-        await expect(page.locator('.site-footer__legal [data-cy="footer-sitemap"] a')).toHaveCount(16)
+        await expect(page.locator('.site-footer__legal [data-cy="footer-sitemap"] a')).toHaveCount(14)
     })
 
     test('niveau 1 : le logo mène à l\'accueil, aucune rangée de liens, deux réseaux au moins', async ({ page }) => {
@@ -84,11 +84,12 @@ test.describe('SiteFooter — deux niveaux', () => {
         await expect(page.locator('footer.site-footer')).not.toContainText(/LEGAL_|home\.cta\.|footer\./)
     })
 
-    test('FR : liens localisés, copyright traduit, site de documentation brut', async ({ page }) => {
+    test('FR : liens localisés, copyright traduit, plus de lien Docs', async ({ page }) => {
         await openHome(page, 'light', '/fr')
 
         const hrefs = await page.locator('footer.site-footer a').evaluateAll(els => els.map(el => el.getAttribute('href')))
-        expect(hrefs).toEqual(expect.arrayContaining(['/fr', '/fr/components', '/docs/', '/fr/legal', '/fr/privacy', '/fr/contact', '/fr/support']))
+        expect(hrefs).toEqual(expect.arrayContaining(['/fr', '/fr/components', '/fr/legal', '/fr/privacy', '/fr/contact', '/fr/support']))
+        expect(hrefs.filter(h => h === '/docs/' || h === '/stories/')).toEqual([])
         await expect(page.locator('[data-cy="footer-copyright"]')).toHaveText('© 2026 Elysera · Licence MIT · Fait avec origam')
     })
 
