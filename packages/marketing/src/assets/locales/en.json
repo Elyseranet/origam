@@ -1756,7 +1756,10 @@
             "reset_prop": "Reset {label}",
             "edited": "Edited",
             "no_props": "This component exposes no themable props.",
-            "no_tokens": "No editable CSS tokens registered for this component yet."
+            "no_tokens": "No editable CSS tokens registered for this component yet.",
+            "tab_component_tokens": "Component tokens",
+            "tab_theme": "Theme variables",
+            "theme_intro": "Global variables of the theme — surfaces, text, actions, radii… Every component reads them, so the preview updates as a whole."
         },
         "control": {
             "custom": "Other…",
@@ -1916,7 +1919,20 @@
             "error": "Preview failed to render with the current props."
         },
         "output": {
-            "title": "Generated theme"
+            "title": "Generated theme",
+            "download_ts": "Download {file}",
+            "download_json": "Download JSON",
+            "view_code": "View the code",
+            "empty": "Nothing changed yet — edit a prop or a theme variable to build your theme.",
+            "summary_props": {
+                "one": "{count} prop changed",
+                "other": "{count} props changed"
+            },
+            "summary_tokens": {
+                "one": "{count} variable changed",
+                "other": "{count} variables changed"
+            },
+            "summary_modes": "light + dark"
         },
         "export": {
             "filename": "Downloads {file}"

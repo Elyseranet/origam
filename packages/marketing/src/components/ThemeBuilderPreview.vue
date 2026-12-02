@@ -77,9 +77,18 @@
             :mode="pane.mode"
             class="tb-preview__provider"
           >
+            <!--
+              data-theme / data-mode RÉPÉTÉS sur le canvas : un jeton dérivé
+              (--origam-btn---background-color: var(--origam-color__…)) se résout
+              là où son sélecteur le déclare. Sans eux, il resterait figé sur la
+              valeur du provider et une variable du thème éditée ici (style inline)
+              ne repeindrait aucun composant (§6.2, CLAUDE.md #871).
+            -->
             <div
               class="tb-preview__canvas"
               :class="{ 'tb-preview__canvas--fill-width': fillsWidth }"
+              data-theme="origam"
+              :data-mode="pane.mode"
               :style="pane.style"
               :data-cy="`theming-canvas-${pane.mode}`"
             >

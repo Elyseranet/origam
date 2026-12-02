@@ -60,14 +60,14 @@ async function gotoTheming (page: Page): Promise<void> {
 
 test.describe('Theme Builder · viewport-height clipping', () => {
     for (const viewport of VIEWPORTS) {
-        test(`no clipped content at ${viewport.label} — nav, panel and generated code fully reachable`, async ({ page }) => {
+        test(`no clipped content at ${viewport.label} — nav, panel and generated-theme actions fully reachable`, async ({ page }) => {
             await page.setViewportSize({ width: viewport.width, height: viewport.height })
             await gotoTheming(page)
 
             const nav = page.locator('[data-cy="theming-nav"]')
             const panel = page.locator('[data-cy="theming-controls-panel"]')
             const output = page.locator('[data-cy="theming-output"]')
-            const generatedCode = page.locator('[data-cy="theming-generated-code"]')
+            const generatedCode = page.locator('[data-cy="theming-view-code"]')
 
             await expect(nav).toBeVisible()
             await expect(panel).toBeVisible()
@@ -90,7 +90,7 @@ test.describe('Theme Builder · viewport-height clipping', () => {
             await generatedCode.scrollIntoViewIfNeeded()
             await expect(generatedCode).toBeInViewport()
 
-            for (const selector of ['.tb-nav__scroll', '.tb-panel__scroll', '.theming__output-code', '.theming']) {
+            for (const selector of ['.tb-nav__scroll', '.tb-panel__scroll', '.theming']) {
                 const metrics = await boxMetrics(page, selector)
                 if (!metrics) continue
                 expect(

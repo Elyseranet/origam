@@ -60,9 +60,14 @@ async function waitForThemeBuilderReady (page: Page): Promise<void> {
 
 /** Lit le texte du bloc de code généré (OrigamCode rend un <pre><code>). */
 async function generatedCode (page: Page): Promise<string> {
+    // §6.1 — le module complet vit dans une modale, ouverte sur demande.
+    await page.locator('[data-cy="theming-view-code"]').click()
     const block = page.locator('[data-cy="theming-generated-code"]')
     await expect(block).toBeVisible()
-    return (await block.innerText()).trim()
+    const code = (await block.innerText()).trim()
+    await page.keyboard.press('Escape')
+    await expect(block).toBeHidden()
+    return code
 }
 
 /** Évalue le tableau `[...]` du module généré → IOrigamTheme[]. */
@@ -128,6 +133,23 @@ test.describe('Theme Builder · structure (UI validée)', () => {
 
         await expect(page.locator('[data-cy="theming-tab-props"]')).toBeVisible()
         await expect(page.locator('[data-cy="theming-tab-tokens"]')).toBeVisible()
+        await expect(page.locator('[data-cy="theming-tab-theme"]')).toBeVisible()
+    })
+
+    test('§6.2 — une variable du thème éditée repart dans `vars` à l’export', async ({ page }) => {
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForThemeBuilderReady(page)
+
+        await page.locator('[data-cy="theming-tab-theme"]').click()
+        await page.locator('[data-cy="theming-theme-group-rounded"] summary').click()
+        const field = page.locator('[data-cy="theming-theme-var-rounded.md"] input').first()
+        await field.fill('3px')
+        await field.press('Tab')
+
+        const arr = parseExportedArray(await generatedCode(page))
+        const light = arr.find(e => e.mode === 'light') as { vars?: { rounded?: Record<string, string> }, cssVars?: Record<string, string> }
+        expect(light.vars?.rounded?.md).toBe('3px')
+        expect(Object.keys(light.cssVars ?? {})).not.toContain('--origam-radius---md')
     })
 })
 

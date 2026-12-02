@@ -38,9 +38,14 @@ async function ensureOpen (trigger: ReturnType<Page['locator']>): Promise<void> 
 }
 
 async function generatedCode (page: Page): Promise<string> {
+    // §6.1 — le module complet vit dans une modale, ouverte sur demande.
+    await page.locator('[data-cy="theming-view-code"]').click()
     const block = page.locator('[data-cy="theming-generated-code"]')
     await expect(block).toBeVisible()
-    return (await block.innerText()).trim()
+    const code = (await block.innerText()).trim()
+    await page.keyboard.press('Escape')
+    await expect(block).toBeHidden()
+    return code
 }
 
 test.describe('Theme Builder · Color control (Btn)', () => {

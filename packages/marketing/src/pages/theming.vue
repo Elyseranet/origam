@@ -220,6 +220,7 @@
         :component-edit-count="componentEditCount"
         :group-edit-count="groupEditCount"
         :token-group-edit-count="tokenGroupEditCount"
+        :theme-var-sections="themeVarSections"
         class="theming__col theming__col--panel"
         @set-prop="onSetProp"
         @set-token="onSetToken"
@@ -242,19 +243,59 @@
         >
           {{ t('theming.output.title', 'Generated theme') }}
         </origam-title>
-        <p class="theming__output-hint">
-          {{ downloadHint }}
+        <p
+          class="theming__output-summary"
+          aria-live="polite"
+          data-cy="theming-output-summary"
+        >
+          {{ outputSummary }}
         </p>
       </header>
-      <output class="theming__output-code">
-        <origam-code
-          :code="generatedCode"
-          lang="ts"
-          :filename="fileName"
-          copyable
-          data-cy="theming-generated-code"
-        />
-      </output>
+
+      <div class="theming__output-actions">
+        <origam-btn
+          color="primary"
+          variant="flat"
+          prepend-icon="mdi-download"
+          data-cy="theming-output-download-ts"
+          @click="download"
+        >
+          {{ t('theming.output.download_ts', 'Download {file}', { file: fileName }).replace('{file}', fileName) }}
+        </origam-btn>
+        <origam-btn
+          variant="outlined"
+          prepend-icon="mdi-code-json"
+          data-cy="theming-output-download-json"
+          @click="downloadJson"
+        >
+          {{ t('theming.output.download_json', 'Download JSON') }}
+        </origam-btn>
+        <origam-btn
+          variant="text"
+          prepend-icon="mdi-code-tags"
+          data-cy="theming-view-code"
+          @click="codeOpen = true"
+        >
+          {{ t('theming.output.view_code', 'View the code') }}
+        </origam-btn>
+      </div>
+
+      <origam-dialog
+        v-model="codeOpen"
+        :title="t('theming.output.title', 'Generated theme')"
+        size="large"
+        data-cy="theming-code-dialog"
+      >
+        <template #content>
+          <origam-code
+            :code="generatedCode"
+            lang="ts"
+            :filename="fileName"
+            copyable
+            data-cy="theming-generated-code"
+          />
+        </template>
+      </origam-dialog>
     </enso-section>
   </article>
 </template>
@@ -271,7 +312,7 @@
   import ThemeBuilderPreview from '~/components/ThemeBuilderPreview.vue'
   import ThemeBuilderControls from '~/components/ThemeBuilderControls.vue'
 
-  const { t } = useT()
+  const { t, tn } = useT()
 
   definePageMeta({ ctaSurface: 'overlay' })
   const route = useRoute()
@@ -287,6 +328,7 @@
     entries,
     nav,
     state,
+    themeVarSections,
     editCount,
     generatedCode,
     fileName,
@@ -412,9 +454,27 @@
     activeEntry.value ? previewProps(activeEntry.value.slug) : {}
   )
 
-  const downloadHint = computed(() =>
-    t('theming.export.filename', 'Downloads {file}', { file: fileName.value })
-  )
+  /*********************************************************
+   * Thème généré (§6.1)
+   *
+   * @description
+   * Plus de mur de code en pleine page : un résumé de ce qui change, les deux
+   * téléchargements, et le module complet seulement sur demande (modale).
+   ********************************************************/
+  const codeOpen = ref(false)
+
+  const outputSummary = computed(() => {
+    const propCount = Object.values(state.defaults).reduce((n, props) => n + Object.keys(props).length, 0)
+    const tokenCount = Object.keys(state.cssVars.light).length + Object.keys(state.cssVars.dark).length
+
+    if (propCount + tokenCount === 0) return t('theming.output.empty', 'Nothing changed yet — edit a prop or a theme variable to build your theme.')
+
+    return [
+      tn('theming.output.summary_props', propCount, { one: '{count} prop changed', other: '{count} props changed' }),
+      tn('theming.output.summary_tokens', tokenCount, { one: '{count} variable changed', other: '{count} variables changed' }),
+      t('theming.output.summary_modes', 'light + dark')
+    ].join(' · ')
+  })
 </script>
 
 <style scoped lang="scss">
@@ -600,8 +660,9 @@
 
     &__output-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
-      gap: var(--origam-space---3);
+      gap: var(--origam-space---1) var(--origam-space---3);
       flex: 0 0 auto;
     }
 
@@ -610,22 +671,17 @@
       font-size: var(--origam-font__size---sm);
     }
 
-    &__output-hint {
+    &__output-summary {
       margin: 0;
-      font-size: var(--origam-font__size---xs);
+      font-size: var(--origam-font__size---sm);
       color: var(--origam-color__text---secondary);
     }
 
-    &__output-code {
+    &__output-actions {
       display: flex;
-      flex: 1 1 auto;
-      min-height: 12rem;
-      overflow: visible;
-
-      :deep(.origam-code) {
-        flex: 1 1 auto;
-        min-height: 0;
-      }
+      flex-wrap: wrap;
+      gap: var(--origam-space---2);
+      padding-block: var(--origam-space---2) var(--origam-space---4);
     }
   }
 </style>

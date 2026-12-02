@@ -379,6 +379,8 @@ export interface IThemeBuilderControlsProps {
   componentEditCount: (slug: string) => number
   groupEditCount: (slug: string, propNames: string[]) => number
   tokenGroupEditCount: (mode: TEditMode, cssVars: string[]) => number
+  /** Theme variables (global `vars`), edited in the panel's « Theme » tab (§6.2). */
+  themeVarSections?: IThemeBuilderThemeVarSection[]
 }
 
 export interface IThemeBuilderControlsEmits {
@@ -437,4 +439,26 @@ export interface IThemeBuilderRoundedFieldProps extends IThemeBuilderCommonsFiel
 
 export interface IThemeBuilderRoundedFieldEmits extends IThemeBuilderCommonsFieldEmits {
 
+}
+/**
+ * One editable THEME variable (§6.2) — a leaf of `IOrigamTheme.vars`
+ * (`color.surface.default`, `rounded.md`…), with its derived CSS variable and
+ * the origam default of each mode.
+ */
+export interface IThemeBuilderThemeVar {
+  /** Semantic path, the label shown to the user (`color.surface.default`). */
+  path: string
+  /** Leaf path segments, used to rebuild the nested `vars` tree at export. */
+  segments: string[]
+  /** Derived custom property (`--origam-color__surface---default`), shown as a detail. */
+  cssVar: string
+  light: string
+  dark: string
+  kind: 'color' | 'text'
+}
+
+/** A foldable section of the Theme tab: the first two path segments (`color.surface`). */
+export interface IThemeBuilderThemeVarSection {
+  id: string
+  vars: IThemeBuilderThemeVar[]
 }

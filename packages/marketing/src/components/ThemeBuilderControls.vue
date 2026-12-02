@@ -47,8 +47,20 @@
         data-cy="theming-tab-tokens"
         @click="tab = 'tokens'"
       >
-        {{ t('theming.controls.tab_tokens', 'CSS Tokens') }}
+        {{ t('theming.controls.tab_component_tokens', 'Component tokens') }}
         <span class="tb-panel__tab-badge">{{ tokensCount }}</span>
+      </button>
+      <button
+        v-if="themeVarSections?.length"
+        type="button"
+        class="tb-panel__tab"
+        :class="{ 'tb-panel__tab--active': tab === 'theme' }"
+        :aria-pressed="tab === 'theme'"
+        data-cy="theming-tab-theme"
+        @click="tab = 'theme'"
+      >
+        {{ t('theming.controls.tab_theme', 'Theme variables') }}
+        <span class="tb-panel__tab-badge">{{ themeVarsCount }}</span>
       </button>
     </nav>
 
@@ -332,6 +344,81 @@
           </div>
         </details>
       </div>
+
+      <div
+        v-show="tab === 'theme'"
+        class="tb-panel__form"
+        data-cy="theming-theme-form"
+      >
+        <p class="tb-panel__intro">
+          {{ t('theming.controls.theme_intro', 'Global variables of the theme — surfaces, text, actions, radii… Every component reads them, so the preview updates as a whole.') }}
+        </p>
+
+        <details
+          v-for="section in themeVarSections"
+          :key="section.id"
+          class="tb-group"
+          :open="!isCollapsed(`v-${section.id}`)"
+          :data-cy="`theming-theme-group-${section.id}`"
+        >
+          <summary
+            class="tb-group__summary"
+            @click.prevent="toggleGroup(`v-${section.id}`)"
+          >
+            <span class="tb-group__label">{{ section.id }}</span>
+            <span
+              v-if="tokenGroupEditCount(activeMode, section.vars.map(v => v.cssVar))"
+              class="tb-group__dot"
+              :aria-label="t('theming.controls.edited', 'Edited')"
+            />
+            <span class="tb-group__count">{{ section.vars.length }}</span>
+            <origam-icon
+              icon="mdi-chevron-down"
+              size="x-small"
+              class="tb-group__chevron"
+            />
+          </summary>
+
+          <div class="tb-group__body">
+            <div
+              v-for="tv in section.vars"
+              :key="tv.cssVar"
+              class="tb-row tb-row--token"
+              :class="{ 'tb-row--edited': isTokenEdited(activeMode, tv.cssVar) }"
+              :data-cy="`theming-theme-var-${tv.path}`"
+            >
+              <code
+                class="tb-row__var"
+                :title="tv.cssVar"
+              >{{ themeVarLabel(tv.path, section.id) }}</code>
+
+              <div class="tb-row__control">
+                <origam-color-picker-field
+                  v-if="tv.kind === 'color'"
+                  :model-value="tokenValue(activeMode, tv.cssVar)"
+                  :label="tv.path"
+                  variant="outlined"
+                  density="compact"
+                  hide-details
+                  class="tb-row__input"
+                  @update:model-value="onTokenField(tv.cssVar, $event)"
+                />
+
+                <origam-text-field
+                  v-else
+                  :model-value="tokenValue(activeMode, tv.cssVar)"
+                  :label="tv.path"
+                  variant="outlined"
+                  density="compact"
+                  hide-details
+                  class="tb-row__input"
+                  @update:model-value="onTokenField(tv.cssVar, $event)"
+                />
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
     </div>
   </aside>
 </template>
@@ -350,7 +437,9 @@
   } from '~/interfaces/theme-builder.interface'
   import type { TThemeBuilderTab } from '~/types/theme-builder-controls.type'
 
-  const props = withDefaults(defineProps<IThemeBuilderControlsProps>(), {})
+  const props = withDefaults(defineProps<IThemeBuilderControlsProps>(), {
+    themeVarSections: () => []
+  })
 
   const emit = defineEmits<IThemeBuilderControlsEmits>()
 
@@ -360,11 +449,16 @@
 
   const propsCount = computed(() => props.entry.controls.length)
   const tokensCount = computed(() => props.entry.tokens.length)
+  const themeVarsCount = computed(() => (props.themeVarSections ?? []).reduce((n, section) => n + section.vars.length, 0))
+
+  /** Libellé d'une variable du thème dans sa section : le chemin sans le préfixe de section (`default` dans `color.surface`). */
+  const themeVarLabel = (path: string, sectionId: string): string => path.startsWith(`${ sectionId }.`) ? path.slice(sectionId.length + 1) : path
 
   const buildCollapsedSet = (): Set<string> => {
     const ids = new Set<string>()
     for (const g of props.entry.propGroups) ids.add(`p-${ g.meta.id }`)
     for (const g of props.entry.tokenGroups) ids.add(`t-${ g.meta.id }`)
+    for (const section of props.themeVarSections ?? []) ids.add(`v-${ section.id }`)
     return ids
   }
 
@@ -531,6 +625,12 @@
 
 <style scoped lang="scss">
   .tb-panel {
+    &__intro {
+      margin: 0 0 var(--origam-space---3, 0.75rem);
+      font-size: var(--origam-font__size---sm, 0.75rem);
+      color: var(--origam-color__text---secondary);
+    }
+
     display: flex;
     flex-direction: column;
     min-height: 0;

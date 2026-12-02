@@ -1756,7 +1756,10 @@
             "reset_prop": "Réinitialiser {label}",
             "edited": "Modifié",
             "no_props": "Ce composant n'expose aucune prop thémable.",
-            "no_tokens": "Aucun token CSS éditable enregistré pour ce composant pour l'instant."
+            "no_tokens": "Aucun token CSS éditable enregistré pour ce composant pour l'instant.",
+            "tab_component_tokens": "Jetons du composant",
+            "tab_theme": "Variables du thème",
+            "theme_intro": "Variables globales du thème — surfaces, textes, actions, arrondis… Tous les composants les lisent : la preview change d’un bloc."
         },
         "control": {
             "custom": "Autre…",
@@ -1916,7 +1919,20 @@
             "error": "Le rendu de l'aperçu a échoué avec les props actuelles."
         },
         "output": {
-            "title": "Thème généré"
+            "title": "Thème généré",
+            "download_ts": "Télécharger {file}",
+            "download_json": "Télécharger le JSON",
+            "view_code": "Voir le code",
+            "empty": "Rien n’a changé pour l’instant — modifiez une prop ou une variable du thème pour construire le vôtre.",
+            "summary_props": {
+                "one": "{count} prop modifiée",
+                "other": "{count} props modifiées"
+            },
+            "summary_tokens": {
+                "one": "{count} variable modifiée",
+                "other": "{count} variables modifiées"
+            },
+            "summary_modes": "clair + sombre"
         },
         "export": {
             "filename": "Télécharge {file}"
