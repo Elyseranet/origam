@@ -58,6 +58,7 @@ import type { IComponentChildren, IComposableChildren, IConstChildren, IDirectiv
 import type { IReferenceRow } from '../interfaces/reference-row.interface'
 import type { TDescriptionsBySlug } from '../types/api-reference.type'
 import type { TLocaleCode } from '../types/i18n.type'
+import { enumMemberValues } from './enum-member-values.util'
 
 // ─── Shared child-row mappers ──────────────────────────────────────────────
 
@@ -210,9 +211,10 @@ function mapUtilReturn (row: any): IReferenceRow {
     }
 }
 
-function mapEnumValue (row: any): IReferenceRow {
+function mapEnumValue (row: any, memberValues: Record<string, string> = {}): IReferenceRow {
     return {
         label: row.value,
+        value: memberValues[String(row.value).split('.').pop() ?? ''],
         descriptionKey: row.description_key ?? '',
         descriptionFallback: row.description_fallback ?? '',
     }
@@ -536,7 +538,7 @@ export function mapEnumDoc (entry: any, ch: IEnumChildren, _locale?: TLocaleCode
         category: entry.category ?? '',
         descriptionKey: entry.description_key ?? '',
         descriptionFallback: entry.description_fallback ?? '',
-        values: ch.values.map(mapEnumValue),
+        values: ch.values.map((r: any) => mapEnumValue(r, enumMemberValues(entry.definition ?? ''))),
         usedBy: usedByRels.map((r: any): IEnumUsedByEntry => ({
             slug: r.to_slug ?? '',
             name: r.to_name ?? '',

@@ -1,19 +1,28 @@
 <template>
-  <origam-btn
+  <div
     class="catalog-import"
-    variant="text"
-    size="small"
-    :aria-label="`${statement} — ${copied ? t('catalog_fiche.import_copied', 'Copied') : t('catalog_fiche.import_label', 'Copy import statement')}`"
     :data-cy="dataCy"
-    @click="copy(statement)"
   >
-    <span class="catalog-import__text">{{ statement }}</span>
-    <origam-icon
-      :icon="copied ? 'mdi-check' : 'mdi-content-copy'"
-      size="14"
-      aria-hidden="true"
+    <origam-code
+      class="catalog-import__code"
+      :code="statement"
+      lang="typescript"
+      :copyable="false"
+      wrap
     />
-  </origam-btn>
+
+    <origam-btn
+      class="catalog-import__copy"
+      variant="text"
+      size="small"
+      :prepend-icon="copied ? 'mdi-check' : 'mdi-content-copy'"
+      :aria-label="`${t('catalog_fiche.import_label', 'Copy import statement')} : ${statement}`"
+      :data-cy="`${dataCy}-copy`"
+      @click="copy(statement)"
+    >
+      <span aria-live="polite">{{ copied ? t('catalog_fiche.import_copied', 'Copied') : t('catalog_fiche.import_copy', 'Copy') }}</span>
+    </origam-btn>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -48,25 +57,36 @@ defineExpose({})
 
 <style scoped lang="scss">
 .catalog-import {
-    --origam-btn---font-size: var(--origam-font__size---sm, 0.75rem);
-
+    display: flex;
+    align-items: stretch;
+    align-self: stretch;
+    max-inline-size: 44rem;
+    overflow: hidden;
     border: 1px solid var(--origam-color__border---default);
-    border-radius: var(--origam-radius---btn, 4px);
+    border-radius: var(--origam-radius---lg, 8px);
     background: var(--origam-color__surface---sunken);
-    font-family: var(--origam-font__family---mono, monospace);
-    font-size: var(--origam-font__size---sm, 0.75rem);
-    white-space: nowrap;
 
-    &__text {
-        max-inline-size: 48ch;
-        overflow: hidden;
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        text-overflow: ellipsis;
+    &__code {
+        flex: 1;
+        min-inline-size: 0;
+        margin: 0;
+        border: 0;
+        font-size: var(--origam-font__size---md, 0.875rem);
+        overflow-wrap: anywhere;
 
-        @media (max-width: 48rem) {
-            max-inline-size: 28ch;
+        /* La ligne d'import passe à la ligne au lieu d'imposer sa largeur à l'en-tête. */
+        :deep(.origam-code__pre),
+        :deep(.origam-code__code) {
+            white-space: pre-wrap;
         }
+    }
+
+    &__copy {
+        flex: none;
+        align-self: stretch;
+        border-inline-start: 1px solid var(--origam-color__border---default);
+        border-radius: 0;
+        white-space: nowrap;
     }
 }
 </style>

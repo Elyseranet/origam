@@ -86,6 +86,12 @@
           </div>
 
           <div class="directive-hero__bottom">
+            <catalog-import-button
+              v-if="displayDoc?.importStatement"
+              :statement="displayDoc.importStatement"
+              :data-cy="`directive-import-btn-${slug}`"
+            />
+
             <nav
               class="directive-hero__actions"
               :aria-label="t('directives.detail.external_links_label', 'External resources')"
@@ -104,11 +110,6 @@
               </origam-btn>
             </nav>
 
-            <catalog-import-button
-              v-if="displayDoc?.importStatement"
-              :statement="displayDoc.importStatement"
-              :data-cy="`directive-import-btn-${slug}`"
-            />
 
             <origam-btn
               v-if="displayDoc?.signatureSummary"
@@ -475,7 +476,8 @@ useSeoMeta({
 
     &__bottom {
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
         gap: var(--origam-space---4, 1rem);
         flex-wrap: wrap;
     }

@@ -96,6 +96,12 @@
           </div>
 
           <div class="util-hero__bottom">
+            <catalog-import-button
+              v-if="displayDoc?.importStatement"
+              :statement="displayDoc.importStatement"
+              :data-cy="`util-import-btn-${slug}`"
+            />
+
             <nav
               v-if="displayDoc?.sourceFile"
               class="util-hero__actions"
@@ -113,12 +119,6 @@
                 {{ t('utils.detail.hero.source_label', 'Source') }}
               </origam-btn>
             </nav>
-
-            <catalog-import-button
-              v-if="displayDoc?.importStatement"
-              :statement="displayDoc.importStatement"
-              :data-cy="`util-import-btn-${slug}`"
-            />
           </div>
         </template>
       </enso-page-header>
@@ -433,7 +433,8 @@ const tocSections = computed(() => {
 
     &__bottom {
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
         gap: var(--origam-space---4, 1rem);
         flex-wrap: wrap;
     }

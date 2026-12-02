@@ -111,7 +111,8 @@ test.describe('Composable detail — /composables/use-color', () => {
     test('import copy button is present and accessible', async ({ page }) => {
         const importBtn = page.locator(`[data-cy="composable-import-btn-${FIRST_SLUG}"]`)
         await expect(importBtn).toBeVisible()
-        await expect(importBtn).toHaveAttribute('aria-label')
+        // §5.1 — le bouton « Copy » porte le nom accessible, l'instruction reste visible en entier.
+        await expect(page.locator(`[data-cy="composable-import-btn-${FIRST_SLUG}-copy"]`)).toHaveAttribute('aria-label', /^Copy/)
         // §5.1 — la racine `origam` n'exporte aucun composable : sous-chemin canonique.
         await expect(importBtn).toContainText("from 'origam/composables'")
     })

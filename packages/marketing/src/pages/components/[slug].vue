@@ -95,6 +95,12 @@
           </div>
 
           <div class="component-hero__bottom">
+            <catalog-import-button
+              v-if="displayDoc?.importStatement"
+              :statement="displayDoc.importStatement"
+              :data-cy="`component-import-btn-${slug}`"
+            />
+
             <nav
               class="component-hero__actions"
               :aria-label="t('components.detail.external_links_label', 'External resources')"
@@ -112,12 +118,6 @@
                 {{ t('components.detail.hero.source_label', 'Source') }}
               </origam-btn>
             </nav>
-
-            <catalog-import-button
-              v-if="displayDoc?.importStatement"
-              :statement="displayDoc.importStatement"
-              :data-cy="`component-import-btn-${slug}`"
-            />
           </div>
         </template>
       </enso-page-header>
@@ -1369,7 +1369,8 @@
 
     &__bottom {
       display: flex;
-      align-items: center;
+        flex-direction: column;
+      align-items: flex-start;
       gap: var(--origam-space---4, 1rem);
       flex-wrap: wrap;
     }

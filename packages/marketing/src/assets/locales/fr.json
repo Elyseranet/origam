@@ -975,7 +975,7 @@
             "values": {
                 "eyebrow": "Membres",
                 "title": "Membres",
-                "desc": "Tous les membres de cet enum. Cliquez sur une valeur pour la copier dans le presse-papiers.",
+                "desc": "Chaque membre de cet enum, la valeur qu’il porte et à quoi il sert.",
                 "copy_label": "Copier la valeur"
             },
             "used_by": {
@@ -1328,32 +1328,37 @@
         "ecosystem_eyebrow": "Écosystème",
         "ecosystem_title": "Le même sujet dans les autres catégories",
         "import_label": "Copier la ligne d’import",
+        "import_copy": "Copier",
         "import_copied": "Copié",
         "definition_toggle": "Voir la déclaration TypeScript",
-        "definition": {
-            "type_union": {
-                "one": "{name} est un type union : il accepte {count} valeur, détaillée plus bas.",
-                "other": "{name} est un type union : il accepte l’une des {count} valeurs détaillées plus bas."
+        "facts": {
+            "nature": "Nature",
+            "nature_type": "Type",
+            "nature_enum": "Enum",
+            "nature_interface": "Interface",
+            "nature_const": "Constante",
+            "values": "Valeurs",
+            "values_count": {
+                "one": "{count} valeur",
+                "other": "{count} valeurs"
             },
-            "type_alias": "{name} est un alias de type.",
-            "enum": {
-                "one": "{name} est un enum à {count} membre.",
-                "other": "{name} est un enum à {count} membres."
+            "properties": "Propriétés",
+            "properties_count": {
+                "one": "{count} propriété propre",
+                "other": "{count} propriétés propres"
             },
-            "interface": {
-                "one": "{name} est une interface qui déclare {count} propriété propre.",
-                "other": "{name} est une interface qui déclare {count} propriétés propres."
+            "extends": "Étend",
+            "extends_count": {
+                "one": "{count} interface",
+                "other": "{count} interfaces"
             },
-            "extends": "Elle étend {list}.",
-            "const_values": {
-                "one": "{name} est une constante qui contient {count} entrée.",
-                "other": "{name} est une constante qui contient {count} entrées."
+            "used_by": "Utilisé par",
+            "used_by_prop": "prop",
+        "used_by_count": {
+                "one": "{count} référence",
+                "other": "{count} références"
             },
-            "const": "{name} est une constante.",
-            "used_by": {
-                "one": "{count} référence de la bibliothèque l’utilise.",
-                "other": "{count} références de la bibliothèque l’utilisent."
-            }
+            "import": "Import"
         },
         "definition_eyebrow": "Ce que c’est",
         "definition_lead": "Ce que c’est et où c’est utilisé. La déclaration TypeScript reste à un clic.",

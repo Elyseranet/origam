@@ -229,7 +229,7 @@
 
     &__copy-icon {
       margin-inline-start: var(--origam-space---2, 0.5rem);
-      opacity: 0;
+      opacity: 0.6;
       transition: opacity 100ms;
       color: var(--origam-color__text---tertiary);
     }

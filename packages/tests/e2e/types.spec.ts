@@ -144,8 +144,9 @@ test.describe('Types — detail /types/color', () => {
         const defSection = page.locator('[data-cy="type-definition"]')
         await expect(defSection).toBeVisible()
 
-        // §5.2-A — d'abord ce que c'est, en clair ; la déclaration est repliée.
-        await expect(defSection.locator('.catalog-definition__summary')).toContainText('TColor')
+        // §5.2-A — la phrase écrite, les faits étiquetés, la déclaration repliée.
+        await expect(defSection.locator('.catalog-definition__summary')).toContainText('Accepted value')
+        await expect(page.locator('[data-cy="type-definition-code-facts"]')).toContainText('origam/types')
         const declaration = page.locator('[data-cy="type-definition-code"]')
         await declaration.locator('summary').click()
         await expect(declaration.locator('pre, code').first()).toBeVisible()
@@ -249,5 +250,28 @@ test.describe('Types — not found slug', () => {
 
         const backBtn = page.locator('[data-cy="type-not-found-back"]')
         await expect(backBtn).toBeVisible()
+    })
+})
+
+test.describe('Enums — /enums/parallax-direction (§5.1, §5.3, §5.4)', () => {
+    test.beforeEach(async ({ page }) => {
+        await page.goto('/enums/parallax-direction')
+    })
+
+    test('§5.1 — import entier et bouton « Copy » libellé', async ({ page }) => {
+        const block = page.locator('[data-cy="enum-import-btn-parallax-direction"]')
+        await expect(block).toContainText("import { PARALLAX_DIRECTION } from 'origam/enums'")
+        await expect(page.locator('[data-cy="enum-import-btn-parallax-direction-copy"]')).toContainText('Copy')
+    })
+
+    test('§5.4 — chaque membre montre sa valeur', async ({ page }) => {
+        await expect(page.locator('[data-cy="enum-value-literal-PARALLAX_DIRECTION.VERTICAL"]')).toContainText("'vertical'")
+        await expect(page.locator('[data-cy="enum-value-literal-PARALLAX_DIRECTION.BOTH"]')).toContainText("'both'")
+    })
+
+    test('§5.3 — une ligne par référence, avec la prop', async ({ page }) => {
+        const row = page.locator('[data-cy="enum-used-by-card-parallax"]')
+        await expect(row).toContainText('Parallax')
+        await expect(row).toContainText('direction')
     })
 })
