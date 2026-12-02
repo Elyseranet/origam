@@ -72,7 +72,9 @@ export default defineConfig({
             'origam/utils': resolve(REPO_ROOT, 'packages/ds/src/utils/index.ts'),
             'origam/consts': resolve(REPO_ROOT, 'packages/ds/src/consts/index.ts'),
             'origam/types': resolve(REPO_ROOT, 'packages/ds/src/types/index.ts'),
-            'origam/interfaces': resolve(REPO_ROOT, 'packages/ds/src/interfaces/index.ts')
+            'origam/interfaces': resolve(REPO_ROOT, 'packages/ds/src/interfaces/index.ts'),
+            // #1686 — `useThemeBuilder.ts` imports `origam/themes` as a value.
+            'origam/themes': resolve(REPO_ROOT, 'packages/ds/src/themes/index.ts')
         }
     },
     test: {
