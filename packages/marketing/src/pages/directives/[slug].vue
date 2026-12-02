@@ -126,7 +126,7 @@
 
       <catalog-fiche
         :sections="tocSections"
-        family="directive"
+        category="directive"
       >
         <catalog-band
           v-if="displayDoc?.signatureCode"
@@ -333,13 +333,13 @@
         </section>
         </origam-container>
         <catalog-band
-          v-if="hasRelatedFamilies"
+          v-if="hasRelatedCategories"
           id="section-ecosystem"
           :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
-          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other categories')"
           data-cy="catalog-ecosystem"
         >
-          <catalog-related-families
+          <catalog-related-categories
             kind="directive"
             :slug="slug"
           />
@@ -362,7 +362,7 @@ import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useCopy } from '~/composables/useCopy'
 import { useReferenceDoc } from '~/composables/useApiReference'
-import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IDirectiveDoc } from '~/interfaces/directive-doc.interface'
 
@@ -374,7 +374,7 @@ const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IDirectiveDoc>('directive', slug)
 const relatedProps = reactive({ kind: 'directive' as const, slug })
-const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
+const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 
 const catalogEntry = computed(() => displayDoc.value)
 
@@ -397,7 +397,7 @@ const tocSections = computed(() => {
     if (hasModifiers.value) sections.push({ id: 'section-modifiers', label: t('directives.detail.modifiers.title', 'Modifiers') })
     if (hasExamples.value)  sections.push({ id: 'section-examples',  label: t('directives.detail.examples.title', 'Examples') })
     if (hasRelated.value)   sections.push({ id: 'section-related',   label: t('directives.detail.related.title', 'Related elements') })
-    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
+    if (hasRelatedCategories.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
 })
 

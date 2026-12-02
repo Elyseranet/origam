@@ -1,13 +1,13 @@
 /**
- * marketing-catalog-related-families.spec.ts — l'encart « Same subject in the
- * other families » (dans la bande Écosystème de la fiche depuis #1621) des fiches de référence, en index de lignes (#1172, piste B).
+ * marketing-catalog-related-categories.spec.ts — l'encart « Same subject in the
+ * other categories » (dans la bande Écosystème de la fiche depuis #1621) des fiches de référence, en index de lignes (#1172, piste B).
  *
  * ⛔ Vise le site Nuxt (`baseURL` de la config marketing), jamais Histoire :
  * il figure dans `MARKETING_SPEC_PATTERNS` ET dans la liste verte. Il lit la
  * base : `requireMarketingDb()`.
  *
  * ── Ce qui est épinglé ─────────────────────────────────────────────────
- *  1. Structure en LIGNES : une `<li>` par famille liée, dans une liste, chacune
+ *  1. Structure en LIGNES : une `<li>` par catégorie liée, dans une liste, chacune
  *     avec son titre `h3`, son compteur et SA liste de liens nommée par le titre.
  *  2. Repli au-delà de 12 : la ligne `interface` de Btn (plus de 12 entrées)
  *     montre 12 liens, garde les autres dans le DOM masqués, et propose
@@ -65,7 +65,7 @@ test.describe('Encart « même sujet » en lignes (#1172)', () => {
         expect(await page.evaluate(() => document.querySelector('[data-cy="enso-page-header"]')!.nextElementSibling?.getAttribute('data-cy'))).toBe('catalog-fiche')
     })
 
-    test('une ligne par famille liée, chacune avec titre, compteur et liste nommée', async ({ page }) => {
+    test('une ligne par catégorie liée, chacune avec titre, compteur et liste nommée', async ({ page }) => {
         const related = await relatedOfBtn(page)
         const rows = page.locator('[data-cy^="catalog-related-group-"]')
 

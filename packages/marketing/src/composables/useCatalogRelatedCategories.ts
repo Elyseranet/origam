@@ -1,5 +1,5 @@
 /**
- * useCatalogRelatedFamilies — l'encart « Same subject in the other families »
+ * useCatalogRelatedCategories — l'encart « Same subject in the other categories »
  * d'une fiche de référence (#1172) : ses lignes, et le repli de chacune.
  *
  * Relations STOCKÉES uniquement, lues dans les deux sens par le serveur
@@ -18,7 +18,7 @@ import { buildRelatedGroupViews } from '../utils/catalog-related.util'
 import type { ICatalogDetailNavProps } from '../interfaces/catalog-detail-nav.interface'
 import type { TReferenceKind } from '../types/api-reference.type'
 
-export function useCatalogRelatedFamilies (props: ICatalogDetailNavProps) {
+export function useCatalogRelatedCategories (props: ICatalogDetailNavProps) {
     const { t } = useT()
     const { localeHref } = useLocaleHref()
 
@@ -28,7 +28,7 @@ export function useCatalogRelatedFamilies (props: ICatalogDetailNavProps) {
 
     const { data: neighbours } = useCatalogNeighbours(props.kind, slug)
 
-    /** Les familles que le lecteur a dépliées. Remis à zéro quand la fiche change. */
+    /** Les catégories que le lecteur a dépliées. Remis à zéro quand la fiche change. */
     const openKinds = ref<ReadonlySet<TReferenceKind>>(new Set())
 
     watch(slug, () => {

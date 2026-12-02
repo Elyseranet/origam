@@ -95,7 +95,7 @@
 </template>
 
 <script setup lang="ts">
-import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 
 import { CATALOG_RELATED_RULE_COLOR } from '~/consts/catalog-detail-nav.const'
 
@@ -112,11 +112,11 @@ defineSlots<ICatalogDetailNavSlots>()
  * Données
  *
  * @description
- * Une ligne par famille liée (piste B validée, #1172) : libellé et compteur
+ * Une ligne par catégorie liée (piste B validée, #1172) : libellé et compteur
  * à gauche, liens à droite. Au-delà de `CATALOG_RELATED_LIMIT` entrées la
  * ligne se replie ; les entrées repliées restent dans le DOM (`v-show`).
  ********************************************************/
-const { groups, hasRelated, toggle } = useCatalogRelatedFamilies(props)
+const { groups, hasRelated, toggle } = useCatalogRelatedCategories(props)
 
 /*********************************************************
  * Repli

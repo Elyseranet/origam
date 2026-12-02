@@ -135,7 +135,7 @@
 
       <catalog-fiche
         :sections="tocSections"
-        family="util"
+        category="util"
       >
         <catalog-band
           id="section-signature"
@@ -316,13 +316,13 @@
           </origam-grid>
         </catalog-band>
         <catalog-band
-          v-if="hasRelatedFamilies"
+          v-if="hasRelatedCategories"
           id="section-ecosystem"
           :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
-          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other categories')"
           data-cy="catalog-ecosystem"
         >
-          <catalog-related-families
+          <catalog-related-categories
             kind="util"
             :slug="slug"
           />
@@ -345,7 +345,7 @@ import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useCopy } from '~/composables/useCopy'
 import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
-import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IUtilDoc, IUtilEntry } from '~/interfaces/utils-catalog.interface'
 
@@ -357,7 +357,7 @@ const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IUtilDoc>('util', slug)
 const relatedProps = reactive({ kind: 'util' as const, slug })
-const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
+const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))
 
 const { data: allEntriesData } = await useReferenceCatalog<IUtilEntry>('util')
@@ -386,7 +386,7 @@ const tocSections = computed(() => {
     if (hasReturns.value)  sections.push({ id: 'section-returns',  label: t('utils.detail.returns.title',  'Return value') })
     if (hasExamples.value) sections.push({ id: 'section-examples', label: t('utils.detail.examples.title', 'Examples') })
     if (hasRelated.value)  sections.push({ id: 'section-related',  label: t('utils.detail.related.title',  'Related utils') })
-    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
+    if (hasRelatedCategories.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
 })
 

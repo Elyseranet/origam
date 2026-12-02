@@ -49,7 +49,7 @@
         },
         "dashboard": {
             "title": "Dashboard",
-            "subtitle": "Overview of all reference families.",
+            "subtitle": "Overview of all reference categories.",
             "total_entries": "entries",
             "entries": "entries"
         },
@@ -282,9 +282,9 @@
         "search_placeholder": "Search…",
         "search_shortcut": "⌘K",
         "search_empty": "No results",
-        "search_filter_label": "Filter by family",
+        "search_filter_label": "Filter by category",
         "search_filter_all": "All",
-        "search_filter_hint": "switch family",
+        "search_filter_hint": "switch category",
         "search_loading": "Loading the catalogue…",
         "search_group_pages": "Pages",
         "search_page_installation": "Getting started — install origam in your project",
@@ -1312,17 +1312,17 @@
         }
     },
     "catalog_nav": {
-        "family_menu_label": "Change family — current: {name}",
+        "category_menu_label": "Change category — current: {name}",
         "related_show_all": "Show all {count}",
         "related_show_fewer": "Show fewer",
-        "prev_next_label": "Previous and next in this family",
+        "prev_next_label": "Previous and next in this category",
         "previous": "Previous",
         "next": "Next"
     },
     "catalog_fiche": {
         "toc_heading": "On this page",
         "ecosystem_eyebrow": "Ecosystem",
-        "ecosystem_title": "The same subject in the other families"
+        "ecosystem_title": "The same subject in the other categories"
     },
     "roadmap": {
         "meta": {

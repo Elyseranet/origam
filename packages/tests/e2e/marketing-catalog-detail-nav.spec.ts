@@ -1,7 +1,7 @@
 /**
  * marketing-catalog-detail-nav.spec.ts — la navigation des fiches de détail du
  * catalogue (#1032) : encart « même sujet », précédent / suivant, fil d'Ariane
- * à menu de famille.
+ * à menu de catégorie.
  *
  * ⛔ Ce fichier vise le site Nuxt (`baseURL` de la config marketing), jamais
  * Histoire — il figure donc dans `MARKETING_SPEC_PATTERNS` ET dans la liste
@@ -10,15 +10,15 @@
  *
  * ── Ce qui est épinglé, et pourquoi ─────────────────────────────────────
  *  1. prev / next == l'ordre de l'INDEX, pour les 2 654 entrées des 8
- *     familles. L'ordre est recalculé ICI depuis les mêmes routes publiques
+ *     catégories. L'ordre est recalculé ICI depuis les mêmes routes publiques
  *     que lit chaque page d'index (catalogue + catégories), de façon
  *     indépendante du code serveur testé.
  *  2. L'encart ne lit que des relations stockées, dans les deux sens, et
  *     ignore le bruit `extends`.
  *  3. Un nom de relation de constante (`OrigamBtn`) se résout vers `btn`
  *     par le NOM DE FICHIER SOURCE — et ne devine jamais.
- *  4. Le menu de famille se pilote au clavier.
- *  5. 390 px : sélecteur de famille et ← / → visibles en texte, aucun
+ *  4. Le menu de catégorie se pilote au clavier.
+ *  5. 390 px : sélecteur de catégorie et ← / → visibles en texte, aucun
  *     débordement horizontal, aucun élément flottant venant de ces blocs.
  */
 
@@ -56,7 +56,7 @@ function indexOrder (kind: string, catalog: ICatalogRow[], categories: string[])
 test.describe('Navigation des fiches de détail (#1032)', () => {
     test.describe('ordre prev / next == ordre de l’index', () => {
         for (const kind of KINDS) {
-            test(`famille ${kind}`, async ({ request }) => {
+            test(`catégorie ${kind}`, async ({ request }) => {
                 const catalog: ICatalogRow[] = await (await request.get(`/api/reference/${kind}`)).json()
                 const categories: string[] = await (await request.get(`/api/reference/categories/${kind}`)).json()
                 const order = indexOrder(kind, catalog, categories)
@@ -127,7 +127,7 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
             }
         })
 
-        test('util : aucune relation inter-familles, donc aucun encart', async ({ request }) => {
+        test('util : aucune relation inter-catégories, donc aucun encart', async ({ request }) => {
             const body: INeighbours = await (await request.get('/api/reference/neighbours/util/date')).json()
 
             expect(body.related).toEqual([])
@@ -199,8 +199,8 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
         await expect(page.locator('[data-cy="catalog-prev-next"]')).toBeVisible()
     })
 
-    test.describe('menu de famille du fil d’Ariane', () => {
-        test('se pilote au clavier et mène à une autre famille', async ({ page }) => {
+    test.describe('menu de catégorie du fil d’Ariane', () => {
+        test('se pilote au clavier et mène à une autre catégorie', async ({ page }) => {
             await page.goto('/components/btn', { waitUntil: 'networkidle' })
 
             const trigger = page.locator('[data-cy="component-breadcrumb-catalog"]')
@@ -208,11 +208,11 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
             await trigger.focus()
             await page.keyboard.press('Enter')
 
-            const items = page.locator('[data-cy^="breadcrumb-family-"]')
+            const items = page.locator('[data-cy^="breadcrumb-category-"]')
 
             await expect(items).toHaveCount(8)
-            await expect(page.locator('[data-cy="breadcrumb-family-type"]')).toHaveText(/Types/)
-            await expect(page.locator('[data-cy="breadcrumb-family-type"]')).toHaveAttribute('href', '/types')
+            await expect(page.locator('[data-cy="breadcrumb-category-type"]')).toHaveText(/Types/)
+            await expect(page.locator('[data-cy="breadcrumb-category-type"]')).toHaveAttribute('href', '/types')
 
             // Échap referme et rend le focus au déclencheur.
             await page.keyboard.press('Escape')
@@ -226,12 +226,12 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
             for (let i = 0; i < 12; i++) {
                 const focused = await page.evaluate(() => document.activeElement?.getAttribute('data-cy') ?? '')
 
-                if (focused === 'breadcrumb-family-type') break
+                if (focused === 'breadcrumb-category-type') break
 
                 await page.keyboard.press('ArrowDown')
             }
 
-            await expect(page.locator('[data-cy="breadcrumb-family-type"]')).toBeFocused()
+            await expect(page.locator('[data-cy="breadcrumb-category-type"]')).toBeFocused()
             await page.keyboard.press('Enter')
             await expect(page).toHaveURL(/\/types$/)
         })
@@ -241,7 +241,7 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
         test.use({ viewport: { width: 390, height: 844 } })
 
         for (const path of ['/components/btn', '/interfaces/i-btn-props']) {
-            test(`${path} : sélecteur de famille et ← / → en texte, sans défilement horizontal`, async ({ page }) => {
+            test(`${path} : sélecteur de catégorie et ← / → en texte, sans défilement horizontal`, async ({ page }) => {
                 await page.goto(path, { waitUntil: 'networkidle' })
 
                 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

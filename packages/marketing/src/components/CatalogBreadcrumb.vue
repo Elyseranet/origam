@@ -6,7 +6,7 @@
     :border="0"
     :data-cy="`${kind}-breadcrumb`"
   >
-    <template #[familySlotName]>
+    <template #[categorySlotName]>
       <origam-menu location="bottom">
         <template #activator="{ props: menuProps }">
           <origam-btn
@@ -14,24 +14,24 @@
             size="small"
             :elevation="0"
             :append-icon="MDI_ICONS.CHEVRON_DOWN"
-            :aria-label="familyMenuLabel"
+            :aria-label="categoryMenuLabel"
             :data-cy="`${kind}-breadcrumb-catalog`"
             v-bind="menuProps"
           >
-            {{ familyLabel }}
+            {{ categoryLabel }}
           </origam-btn>
         </template>
 
         <template #default>
           <origam-list nav>
             <origam-list-item
-              v-for="item in CATALOG_FAMILIES"
+              v-for="item in CATALOG_CATEGORIES"
               :key="item.kind"
               :title="t(item.labelKey, item.labelFallback)"
               link
               :to="localeHref(item.route)"
               :active="item.kind === kind"
-              :data-cy="`breadcrumb-family-${item.kind}`"
+              :data-cy="`breadcrumb-category-${item.kind}`"
             />
           </origam-list>
         </template>
@@ -47,8 +47,8 @@ import { MDI_ICONS } from 'origam/enums'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
 
-import { CATALOG_FAMILIES } from '~/consts/catalog-family.const'
-import { CATALOG_BREADCRUMB_FAMILY_SLOT } from '~/consts/catalog-detail-nav.const'
+import { CATALOG_CATEGORIES } from '~/consts/catalog-category.const'
+import { CATALOG_BREADCRUMB_CATEGORY_SLOT } from '~/consts/catalog-detail-nav.const'
 
 import type { ICatalogBreadcrumbProps, ICatalogDetailNavEmits, ICatalogDetailNavSlots } from '~/interfaces/catalog-detail-nav.interface'
 
@@ -61,22 +61,22 @@ defineEmits<ICatalogDetailNavEmits>()
 defineSlots<ICatalogDetailNavSlots>()
 
 /*********************************************************
- * Famille
+ * Catégorie
  *
  * @description
- * Le premier maillon est un menu : on change de famille sans repasser par
+ * Le premier maillon est un menu : on change de catégorie sans repasser par
  * l'index. Les libellés sont les noms COMPLETS (`nav.*`), ceux de l'app bar.
  ********************************************************/
 const { t } = useT()
 const { localeHref } = useLocaleHref()
 
-const familySlotName = CATALOG_BREADCRUMB_FAMILY_SLOT
+const categorySlotName = CATALOG_BREADCRUMB_CATEGORY_SLOT
 
-const family = computed(() => CATALOG_FAMILIES.find(f => f.kind === props.kind))
+const category = computed(() => CATALOG_CATEGORIES.find(f => f.kind === props.kind))
 
-const familyLabel = computed(() => (family.value ? t(family.value.labelKey, family.value.labelFallback) : props.kind))
+const categoryLabel = computed(() => (category.value ? t(category.value.labelKey, category.value.labelFallback) : props.kind))
 
-const familyMenuLabel = computed(() => t('catalog_nav.family_menu_label', 'Change family — current: {name}', { name: familyLabel.value }))
+const categoryMenuLabel = computed(() => t('catalog_nav.category_menu_label', 'Change category — current: {name}', { name: categoryLabel.value }))
 
 /*********************************************************
  * Maillons
@@ -86,12 +86,12 @@ const familyMenuLabel = computed(() => t('catalog_nav.family_menu_label', 'Chang
  * garder une entrée valide pour le composant si le slot venait à manquer.
  ********************************************************/
 const items = computed(() => {
-    const crumbs: Array<Record<string, string>> = [{ title: familyLabel.value, to: localeHref(family.value?.route ?? '/') }]
+    const crumbs: Array<Record<string, string>> = [{ title: categoryLabel.value, to: localeHref(category.value?.route ?? '/') }]
 
     if (props.parent) {
         crumbs.push({
             title: props.parent.name,
-            to: localeHref(`${family.value?.route ?? ''}/${props.parent.slug}`),
+            to: localeHref(`${category.value?.route ?? ''}/${props.parent.slug}`),
             'data-cy': `${props.kind}-breadcrumb-parent-${props.parent.slug}`
         })
     }

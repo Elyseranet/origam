@@ -305,11 +305,11 @@ test.describe('/components/btn — page détail', () => {
         expect(count).toBeGreaterThanOrEqual(1)
     })
 
-    test('le maillon "Components" du fil d\'Ariane est un menu de famille dont l\'entree courante renvoie vers /components', async ({ page }) => {
+    test('le maillon "Components" du fil d\'Ariane est un menu de catégorie dont l\'entree courante renvoie vers /components', async ({ page }) => {
         const trigger = page.locator('[data-cy="component-breadcrumb-catalog"]')
         await expect(trigger).toBeVisible()
         await trigger.click()
-        const current = page.locator('[data-cy="breadcrumb-family-component"]')
+        const current = page.locator('[data-cy="breadcrumb-category-component"]')
         await expect(current).toBeVisible()
         expect(await current.getAttribute('href')).toBe('/components')
     })

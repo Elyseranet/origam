@@ -1,11 +1,11 @@
 /**
  * useApiReference — composable SSR-friendly pour les pages API Reference.
  *
- * Remplace les import.meta.glob('~/consts/<famille>/*.const.ts', {eager:true})
+ * Remplace les import.meta.glob('~/consts/<catégorie>/*.const.ts', {eager:true})
  * et les imports de const catalogue par des appels à l'API Nitro.
  *
  * Trois fonctions exportées :
- *  - useReferenceCatalog  → liste légère d'une famille (index pages)
+ *  - useReferenceCatalog  → liste légère d'une catégorie (index pages)
  *  - useReferenceDoc      → objet doc complet d'une entrée (slug pages)
  *  - useReferenceCategories → groupes d'affichage (remplace *_CATEGORIES)
  *
@@ -36,7 +36,7 @@ export type { TReferenceKind } from '~/types/api-reference.type'
  * Réutilise le cache Nuxt (même clé → un seul aller-réseau par page SSR).
  * Retourne un Ref<T[]> peuplé côté serveur.
  *
- * @param kind     - L'une des 8 familles DOC_KINDS.
+ * @param kind     - L'une des 8 catégories DOC_KINDS.
  * @param category - Filtre optionnel category/domain (transmis en query param).
  */
 export function useReferenceCatalog<T>(
@@ -53,7 +53,7 @@ export function useReferenceCatalog<T>(
         // first-rendered locale's payload forever.
         // `lazy` : clé STATIQUE. Une clé réactive relance la requête dès que la locale
         // change (Nuxt 4), même avec `immediate: false` et `watch: false` — la palette
-        // ⌘K téléchargerait alors les 8 familles sans avoir jamais été ouverte.
+        // ⌘K téléchargerait alors les 8 catégories sans avoir jamais été ouverte.
         // C'est l'appelant qui rafraîchit (`execute()`) quand il a des données à tenir à jour.
         options.lazy
             ? `catalog:${kind}:${category ?? ''}:lazy`
@@ -82,7 +82,7 @@ export function useReferenceCatalog<T>(
  * le pipeline SSR de Nuxt — un throw à l'intérieur du handler useAsyncData
  * est absorbé par useAsyncData et ne remonte pas au serveur.
  *
- * @param kind - L'une des 8 familles DOC_KINDS.
+ * @param kind - L'une des 8 catégories DOC_KINDS.
  * @param slug - Slug réactif (Ref / ComputedRef) ou string statique.
  */
 export async function useReferenceDoc<T>(
@@ -157,7 +157,7 @@ export async function useReferenceDoc<T>(
  * (ex. "Layout"), jamais un couple *_key/*_fallback traduit — cf. le
  * commentaire de server/api/reference/categories/[kind].get.ts.
  *
- * @param kind - L'une des 8 familles DOC_KINDS.
+ * @param kind - L'une des 8 catégories DOC_KINDS.
  */
 export function useReferenceCategories(kind: TReferenceKind) {
     return useAsyncData<string[]>(
@@ -169,7 +169,7 @@ export function useReferenceCategories(kind: TReferenceKind) {
 
 /**
  * Fetches the navigation of a detail page (#1032): previous / next entry in
- * the family's INDEX order, and the entries of the other families related to
+ * the category's INDEX order, and the entries of the other categories related to
  * this one (stored relations only).
  *
  * Non bloquant : une erreur laisse `data` à `null` et les blocs de navigation

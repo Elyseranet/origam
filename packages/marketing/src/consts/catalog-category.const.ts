@@ -1,12 +1,12 @@
 /**
- * Les 8 familles du catalogue — source unique, partagée par la navigation des
+ * Les 8 catégories du catalogue — source unique, partagée par la navigation des
  * fiches de détail et par la palette ⌘K (#1032).
  */
 
-import type { ICatalogFamily } from '../interfaces/catalog-family.interface'
+import type { ICatalogCategory } from '../interfaces/catalog-category.interface'
 
-/** Les 8 familles du catalogue, dans l'ordre du catalogue (fil d'Ariane, navigation de fiche, palette ⌘K). */
-export const CATALOG_FAMILIES: ICatalogFamily[] = [
+/** Les 8 catégories du catalogue, dans l'ordre du catalogue (fil d'Ariane, navigation de fiche, palette ⌘K). */
+export const CATALOG_CATEGORIES: ICatalogCategory[] = [
     {
         kind: 'component',
         route: '/components',

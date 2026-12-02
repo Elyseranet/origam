@@ -11,8 +11,8 @@
   import { NAV_SECTIONS, NAV_THEMING_LINK } from '~/consts/nav.const'
   import { GITHUB_STARS_MIN_DISPLAY } from '~/consts/adoption.const'
   import { SEARCH_SHORTCUT } from '~/consts/chrome.const'
-  import { CATALOG_FAMILIES } from '~/consts/catalog-family.const'
-  import { GLOBAL_SEARCH_ALL_FAMILY } from '~/consts/global-search.const'
+  import { CATALOG_CATEGORIES } from '~/consts/catalog-category.const'
+  import { GLOBAL_SEARCH_ALL_CATEGORY } from '~/consts/global-search.const'
   import { ENSO_BRUSH, ENSO_NAV_BRUSH_WIDTH, ENSO_BAR_BRUSH_WIDTH } from '~/consts/enso.const'
   import { MARKETING_DEFAULTS } from '~/consts/marketing.const'
   import { useLocaleHref } from '~/composables/useLocaleHref'
@@ -31,7 +31,7 @@
   const showGithubStars = computed(() => stars.value !== null && stars.value >= GITHUB_STARS_MIN_DISPLAY)
 
   const paletteOpen = ref(false)
-  const { commands, family, isLoading, ensureLoaded, setQuery, resetQuery, setFamily, cycleFamily, getHref } = useGlobalSearch()
+  const { commands, category, isLoading, ensureLoaded, setQuery, resetQuery, setCategory, cycleCategory, getHref } = useGlobalSearch()
 
   watch(paletteOpen, (open) => {
     if (open) {
@@ -41,19 +41,19 @@
     }
   })
 
-  const searchFamilyChips = computed(() => [
-    { value: GLOBAL_SEARCH_ALL_FAMILY, label: t('chrome.search_filter_all', 'All') },
-    ...CATALOG_FAMILIES.map(f => ({ value: f.kind, label: t(f.labelKey, f.labelFallback) }))
+  const searchCategoryChips = computed(() => [
+    { value: GLOBAL_SEARCH_ALL_CATEGORY, label: t('chrome.search_filter_all', 'All') },
+    ...CATALOG_CATEGORIES.map(f => ({ value: f.kind, label: t(f.labelKey, f.labelFallback) }))
   ])
-  const searchFilterLabel = computed(() => t('chrome.search_filter_label', 'Filter by family'))
-  const searchFilterHint = computed(() => t('chrome.search_filter_hint', 'switch family'))
+  const searchFilterLabel = computed(() => t('chrome.search_filter_label', 'Filter by category'))
+  const searchFilterHint = computed(() => t('chrome.search_filter_hint', 'switch category'))
 
-  // The palette traps Tab (it keeps focus on its input), so the family chips
-  // cannot be reached by tabbing. Tab / Shift+Tab cycle the family instead; the
+  // The palette traps Tab (it keeps focus on its input), so the category chips
+  // cannot be reached by tabbing. Tab / Shift+Tab cycle the category instead; the
   // palette's own handler runs first and only prevents the default.
   function handlePaletteKeydown (event: KeyboardEvent) {
     if (event.key === 'Tab') {
-      cycleFamily(event.shiftKey ? -1 : 1)
+      cycleCategory(event.shiftKey ? -1 : 1)
     }
   }
 
@@ -393,23 +393,23 @@
       <template #footer>
         <div
           :aria-label="searchFilterLabel"
-          class="search-families"
+          class="search-categories"
           role="group"
-          data-cy="search-families"
+          data-cy="search-categories"
         >
           <origam-chip
-            v-for="chip in searchFamilyChips"
+            v-for="chip in searchCategoryChips"
             :key="chip.value"
-            :bg-color="chip.value === family ? 'primary' : undefined"
-            :aria-pressed="chip.value === family"
+            :bg-color="chip.value === category ? 'primary' : undefined"
+            :aria-pressed="chip.value === category"
             :text="chip.label"
-            :data-cy="`search-family-${chip.value}`"
+            :data-cy="`search-category-${chip.value}`"
             role="button"
             size="small"
-            @click="setFamily(chip.value)"
+            @click="setCategory(chip.value)"
           />
         </div>
-        <span class="search-families__hint">
+        <span class="search-categories__hint">
           <origam-kbd :combination="['tab']" variant="tonal"/>
           {{ searchFilterHint }}
         </span>
@@ -687,7 +687,7 @@
     }
   }
 
-  .search-families {
+  .search-categories {
     display: flex;
     flex: 1 1 auto;
     min-inline-size: 0;

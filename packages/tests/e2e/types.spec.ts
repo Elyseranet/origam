@@ -105,11 +105,11 @@ test.describe('Types — detail /types/color', () => {
         await expect(title).toContainText('TColor')
     })
 
-    test('breadcrumb family menu links back to /types', async ({ page }) => {
+    test('breadcrumb category menu links back to /types', async ({ page }) => {
         const trigger = page.locator('[data-cy="type-breadcrumb-catalog"]')
         await expect(trigger).toBeVisible()
         await trigger.click()
-        await expect(page.locator('[data-cy="breadcrumb-family-type"]')).toHaveAttribute('href', '/types')
+        await expect(page.locator('[data-cy="breadcrumb-category-type"]')).toHaveAttribute('href', '/types')
     })
 
     test('kind chip shows "type"', async ({ page }) => {
