@@ -106,13 +106,25 @@ export interface IEnsoPageHeaderProps {
     titleId?: string
 }
 
-/** `breadcrumb` : fil d'Ariane ; `eyebrow`, `title`, `intro` : le texte ; `default` : actions sous l'intro. */
+/** `breadcrumb` : fil d'Ariane ; `eyebrow`, `title`, `intro` : le texte ; `default` : actions sous l'intro ; `seal` : le sceau à droite. */
 export interface IEnsoPageHeaderSlots {
     breadcrumb?: () => unknown
     eyebrow?: () => unknown
     title?: () => unknown
     intro?: () => unknown
     default?: () => unknown
+    /** Sceau enso posé à droite du texte (un chiffre porté par le cercle). */
+    seal?: () => unknown
+}
+
+export interface IEnsoSealProps {
+    /** Ce que le cercle porte : un total, déjà mis en forme. */
+    value: string | number
+}
+
+export interface IEnsoSealSlots {
+    /** Légende sous le cercle. */
+    caption?: () => unknown
 }
 
 export interface IEnsoSectionProps {
