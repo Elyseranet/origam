@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { anatomySlotZones } from '~/utils/anatomy-slot.util'
+import { anatomyMarkerNums, anatomySlotZones } from '~/utils/anatomy-slot.util'
 
 const legend = [
     { num: 1, cls: '.origam-alert', descriptionKey: '', descriptionFallback: '' },
@@ -59,5 +59,22 @@ describe('anatomySlotZones', () => {
 
     it('sans légende, aucune zone', () => {
         expect(anatomySlotZones(code, [])).toEqual({})
+    })
+
+    it('un item de légende place lui-même ses slots, en plus du snippet', () => {
+        const declared = [
+            { num: 3, cls: '.origam-card__header', descriptionKey: '', descriptionFallback: '', slots: ['header', 'header.title'] },
+            { num: 5, cls: '.origam-card__content', descriptionKey: '', descriptionFallback: '', slots: ['default', 'header'] }
+        ]
+
+        expect(anatomySlotZones('', declared)).toEqual({ header: [3, 5], 'header.title': [3], default: [5] })
+        expect(anatomySlotZones(code, [...legend, ...declared]).prepend).toEqual([2])
+    })
+
+    it('n’expose que les zones dont le schéma dessine la pastille', () => {
+        const svg = '<circle cx="1" cy="1" r="9" fill="x"/>\n  <text x="1">2</text><circle cx="2"/><text>9</text><text>7</text>'
+
+        expect([...anatomyMarkerNums(svg)]).toEqual([2, 9])
+        expect(anatomySlotZones(code, legend, anatomyMarkerNums(svg))).toEqual({ prepend: [2] })
     })
 })

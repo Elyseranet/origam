@@ -1043,7 +1043,7 @@
   import type { IPlaygroundHostEntry } from '~/interfaces/playground-host.interface'
   import { withVariant } from '~/utils/playground-host.util'
   import { isCallableType, propCopyAttr, referenceTypePath } from '~/utils/reference-row.util'
-  import { anatomySlotZones } from '~/utils/anatomy-slot.util'
+  import { anatomyMarkerNums, anatomySlotZones } from '~/utils/anatomy-slot.util'
   import { useLocaleHref } from '~/composables/useLocaleHref'
   import { githubSourceUrl } from '~/utils/github-source.util'
   import type { IComponentDoc } from '~/interfaces/components-catalog.interface'
@@ -1082,7 +1082,7 @@
    * s'allume sur le schéma posé à côté de la liste (et dans la légende) ; au
    * doigt, le bouton « Zone n » fait la même chose.
    ********************************************************/
-  const slotZones = computed(() => anatomySlotZones(displayDoc.value?.anatomy?.code ?? '', displayDoc.value?.anatomy?.legend ?? []))
+  const slotZones = computed(() => anatomySlotZones(displayDoc.value?.anatomy?.code ?? '', displayDoc.value?.anatomy?.legend ?? [], anatomyMarkerNums(displayDoc.value?.anatomy?.svg ?? '')))
   const hasSlotZones = computed(() => !!displayDoc.value?.anatomy?.svg && Object.keys(slotZones.value).length > 0)
   const activeSlot = ref<string | null>(null)
   const activeZoneNums = computed(() => (activeSlot.value ? slotZones.value[activeSlot.value] ?? [] : []))
@@ -1761,9 +1761,12 @@
       border-radius: var(--origam-radius---lg, 8px);
       background: var(--origam-color__surface---raised);
 
+      // Sous 64rem le schéma passe au-dessus de la liste et reste collé sous la barre : un tap plus bas
+      // dans la liste doit allumer une zone que l'on voit.
       @media (max-width: 63.99rem) {
         order: -1;
-        position: static;
+        z-index: 1;
+        inset-block-start: calc(var(--origam-space---20, 5rem) + var(--origam-space---10, 2.5rem));
       }
 
       &--active :deep(:is(circle, text)) {
