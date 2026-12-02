@@ -70,5 +70,6 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-playground-host.spec.ts',
     '**/marketing-theming-preview-width.spec.ts',
     '**/marketing-theming-split-overlay-attach.spec.ts',
-    '**/marketing-catalog-index.spec.ts'
+    '**/marketing-catalog-index.spec.ts',
+    '**/marketing-select-open-no-scroll.spec.ts'
 ]

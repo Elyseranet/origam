@@ -311,7 +311,7 @@
 				!origamOverlayRef.value.contentEl.contains(after)
 		) {
 			const focusable = focusableChildren(origamOverlayRef.value.contentEl)
-			focusable[0]?.focus()
+			focusable[0]?.focus({preventScroll: true})
 		}
 	}
 
