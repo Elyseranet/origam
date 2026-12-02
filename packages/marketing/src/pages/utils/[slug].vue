@@ -262,7 +262,7 @@
               class="util-related__item"
             >
               <nuxt-link
-                :to="`/utils/${relSlug}`"
+                :to="localeHref(`/utils/${relSlug}`)"
                 class="util-related__link"
                 :data-cy="`util-related-card-${relSlug}`"
               >
@@ -323,12 +323,14 @@
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
+import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IUtilDoc, IUtilEntry } from '~/interfaces/utils-catalog.interface'
 
 const { t } = useT()
+const { localeHref } = useLocaleHref()
 const route = useRoute()
 
 const slug = computed(() => route.params.slug as string)

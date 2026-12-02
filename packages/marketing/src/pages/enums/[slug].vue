@@ -196,6 +196,14 @@
           data-cy="enum-used-by"
         >
 
+          <p
+            class="catalog-used-by__count"
+            aria-live="polite"
+            data-cy="enum-used-by-count"
+          >
+            {{ usedBy.countLabel.value }}
+          </p>
+
           <origam-grid
             tag="ul"
             columns="repeat(auto-fill, minmax(200px, 1fr))"
@@ -204,13 +212,13 @@
             data-cy="enum-used-by-grid"
           >
             <origam-grid-item
-              v-for="ref in displayDoc?.usedBy"
+              v-for="ref in usedBy.shown.value"
               :key="`${ref.slug}-${ref.propName}`"
               tag="li"
               class="enum-used-by__item"
             >
               <nuxt-link
-                :to="`/components/${ref.slug}`"
+                :to="localeHref(`/components/${ref.slug}`)"
                 class="enum-used-by__link"
                 :aria-label="`${ref.name} — prop: ${ref.propName}`"
                 :data-cy="`enum-used-by-card-${ref.slug}`"
@@ -249,6 +257,18 @@
               </nuxt-link>
             </origam-grid-item>
           </origam-grid>
+
+          <origam-btn
+            v-if="usedBy.isCollapsible.value"
+            variant="text"
+            size="small"
+            :append-icon="usedBy.isOpen.value ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+            :aria-expanded="usedBy.isOpen.value"
+            data-cy="enum-used-by-toggle"
+            @click="usedBy.toggle"
+          >
+            {{ usedBy.toggleLabel.value }}
+          </origam-btn>
         </catalog-band>
 
         <catalog-band
@@ -314,12 +334,15 @@ import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useReferenceDoc } from '~/composables/useApiReference'
+import { useUsedBy } from '~/composables/useUsedBy'
+import { useLocaleHref } from '~/composables/useLocaleHref'
 import { catalogDefinitionSummary } from '~/utils/catalog-definition.util'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IEnumDoc } from '~/interfaces/enums-catalog.interface'
 
 const { t, tn } = useT()
+const { localeHref } = useLocaleHref()
 const route = useRoute()
 
 const slug = computed(() => route.params.slug as string)
@@ -328,6 +351,9 @@ const { data: displayDoc } = await useReferenceDoc<IEnumDoc>('enum', slug)
 
 /** §5.2-A — ce que c'est, en clair, composé depuis les données de la fiche. */
 const definitionSummary = computed(() => (displayDoc.value ? catalogDefinitionSummary('enum', displayDoc.value, t, tn) : ''))
+
+/** §5.3 — tout jusqu'à 12 références, au-delà « 12 sur N » + « Voir les N ». */
+const usedBy = useUsedBy(computed(() => displayDoc.value?.usedBy))
 const relatedProps = reactive({ kind: 'enum' as const, slug })
 const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))
@@ -619,4 +645,11 @@ useSeoMeta({
         margin: 0 0 var(--origam-space---3, 0.75rem);
     }
 }
+
+  .catalog-used-by__count {
+    margin: 0 0 var(--origam-space---3, 0.75rem);
+    font-size: var(--origam-font__size---md, 0.875rem);
+    font-weight: 600;
+    color: var(--origam-color__text---secondary);
+  }
 </style>

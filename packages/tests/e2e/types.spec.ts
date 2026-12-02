@@ -118,6 +118,22 @@ test.describe('Types — detail /types/color', () => {
         await expect(importBtn).toContainText("import type { TColor } from 'origam/types'")
     })
 
+    test('§5.3 — « Utilisé par » : jamais un sous-ensemble muet', async ({ page }) => {
+        const count = page.locator('[data-cy="type-used-by-count"]')
+        await expect(count).toHaveText(/^\d+( sur| of)? ?\d* ?\p{L}/u)
+
+        const cards = page.locator('[data-cy="type-used-by-grid"] > li')
+        const toggle = page.locator('[data-cy="type-used-by-toggle"]')
+
+        if (await toggle.count() === 0) return
+
+        // Au-delà de 12 : « 12 of N references », puis tout après « Show all N ».
+        await expect(cards).toHaveCount(12)
+        await expect(count).toContainText(' of ')
+        await toggle.click()
+        expect(await cards.count()).toBeGreaterThan(12)
+    })
+
     test('kind chip shows "type"', async ({ page }) => {
         const kindChip = page.locator('.type-hero__kind-chip')
         await expect(kindChip).toBeVisible()

@@ -1359,7 +1359,19 @@
         "definition_lead": "Ce que c’est et où c’est utilisé. La déclaration TypeScript reste à un clic.",
         "overview_title": "À savoir",
         "overview_lead": "Ce que les paramètres et la valeur de retour ne disent pas d’eux-mêmes.",
-        "signature_toggle": "Voir la signature TypeScript"
+        "signature_toggle": "Voir la signature TypeScript",
+        "used_by_partial": {
+            "one": "{shown} sur {count} référence",
+            "other": "{shown} sur {count} références"
+        },
+        "used_by_count": {
+            "one": "{count} référence",
+            "other": "{count} références"
+        },
+        "used_by_show_all": {
+            "one": "Voir les {count}",
+            "other": "Voir les {count}"
+        }
     },
     "reference": {
         "row_list": {

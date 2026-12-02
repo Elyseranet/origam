@@ -186,6 +186,14 @@
           data-cy="const-used-by"
         >
 
+          <p
+            class="catalog-used-by__count"
+            aria-live="polite"
+            data-cy="const-used-by-count"
+          >
+            {{ usedBy.countLabel.value }}
+          </p>
+
           <origam-grid
             tag="ul"
             columns="repeat(auto-fill, minmax(200px, 1fr))"
@@ -194,7 +202,7 @@
             data-cy="const-used-by-grid"
           >
             <origam-grid-item
-              v-for="ref in usedByEntries"
+              v-for="ref in usedBy.shown.value"
               :key="ref.name"
               tag="li"
               class="const-used-by__item"
@@ -229,6 +237,18 @@
               </component>
             </origam-grid-item>
           </origam-grid>
+
+          <origam-btn
+            v-if="usedBy.isCollapsible.value"
+            variant="text"
+            size="small"
+            :append-icon="usedBy.isOpen.value ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+            :aria-expanded="usedBy.isOpen.value"
+            data-cy="const-used-by-toggle"
+            @click="usedBy.toggle"
+          >
+            {{ usedBy.toggleLabel.value }}
+          </origam-btn>
         </catalog-band>
 
         <catalog-band
@@ -294,12 +314,15 @@ import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useReferenceDoc } from '~/composables/useApiReference'
+import { useUsedBy } from '~/composables/useUsedBy'
+import { useLocaleHref } from '~/composables/useLocaleHref'
 import { catalogDefinitionSummary } from '~/utils/catalog-definition.util'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IConstDoc } from '~/interfaces/consts-catalog.interface'
 
 const { t, tn } = useT()
+const { localeHref } = useLocaleHref()
 const route = useRoute()
 
 const slug = computed(() => route.params.slug as string)
@@ -321,10 +344,13 @@ const usedByEntries = computed(() =>
     (displayDoc.value?.usedBy ?? []).map(ref => ({
         name: ref.name,
         tag: ref.slug ? 'nuxt-link' : 'div',
-        to: ref.slug ? `/components/${ref.slug}` : undefined,
+        to: ref.slug ? localeHref(`/components/${ref.slug}`) : undefined,
         linkable: !!ref.slug
     }))
 )
+
+/** §5.3 — tout jusqu'à 12 références, au-delà « 12 sur N » + « Voir les N ». */
+const usedBy = useUsedBy(computed(() => usedByEntries.value))
 
 const constName        = computed(() => displayDoc.value?.name ?? slug.value)
 const constCategory    = computed(() => displayDoc.value?.category ?? '')
@@ -584,4 +610,11 @@ useSeoMeta({
         margin: 0 0 var(--origam-space---3, 0.75rem);
     }
 }
+
+  .catalog-used-by__count {
+    margin: 0 0 var(--origam-space---3, 0.75rem);
+    font-size: var(--origam-font__size---md, 0.875rem);
+    font-weight: 600;
+    color: var(--origam-color__text---secondary);
+  }
 </style>

@@ -307,7 +307,7 @@
               class="composable-related__item"
             >
               <nuxt-link
-                :to="`/composables/${relSlug}`"
+                :to="localeHref(`/composables/${relSlug}`)"
                 class="composable-related__link"
                 :data-cy="`composable-related-card-${relSlug}`"
               >
@@ -368,12 +368,14 @@
   import { computed, reactive } from 'vue'
   import { useRoute } from 'vue-router'
   import { useT } from '~/composables/useT'
+  import { useLocaleHref } from '~/composables/useLocaleHref'
   import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
   import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
   import { githubSourceUrl } from '~/utils/github-source.util'
   import type { IComposableDoc, IComposableEntry } from '~/interfaces/composables-catalog.interface'
 
   const { t } = useT()
+  const { localeHref } = useLocaleHref()
   const route = useRoute()
 
   const slug = computed(() => route.params.slug as string)

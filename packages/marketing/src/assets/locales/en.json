@@ -1366,7 +1366,19 @@
         "definition_lead": "What this is and where it is used. The TypeScript declaration stays one click away.",
         "overview_title": "Good to know",
         "overview_lead": "What the parameters and the return value do not say on their own.",
-        "signature_toggle": "See the TypeScript signature"
+        "signature_toggle": "See the TypeScript signature",
+        "used_by_partial": {
+            "one": "{shown} of {count} reference",
+            "other": "{shown} of {count} references"
+        },
+        "used_by_count": {
+            "one": "{count} reference",
+            "other": "{count} references"
+        },
+        "used_by_show_all": {
+            "one": "Show all {count}",
+            "other": "Show all {count}"
+        }
     },
     "roadmap": {
         "meta": {
