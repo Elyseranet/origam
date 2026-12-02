@@ -1,0 +1,200 @@
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { CATALOG_INDEX_ROUTES, CATALOG_PREVIEW_SKIPPED_PROPS, CATALOG_TILE_MAX_LISTED, CATALOG_TILE_MAX_PREVIEWS } from '~/consts/catalog-mosaic.const'
+import { CATALOG_CATEGORY_ICONS } from '~/consts/catalog-icon.const'
+import { CATALOG_FILTER_FACET, CATALOG_QUERY_KEY } from '~/enums/catalog-mosaic.enum'
+import { useReferenceCatalog, useReferenceCategoryTiles } from '~/composables/useApiReference'
+import { useT } from '~/composables/useT'
+import type {
+    ICatalogCategory,
+    ICatalogEntry,
+    ICatalogFilters,
+    ICatalogFilterTag,
+    ICatalogTile
+} from '~/interfaces/catalog-index.interface'
+import type { ICatalogCategoryTile } from '~/interfaces/catalog-tile.interface'
+import type { TReferenceKind } from '~/types/api-reference.type'
+import { catalogIcon } from '~/utils/catalog-icon.util'
+import { filterTiles, normalizeSearch } from '~/utils/catalog-mosaic.util'
+
+/*********************************************************
+ * Valeurs de l'URL
+ *
+ * @description
+ * `?categorie=a,b` : une liste séparée par des virgules. Une valeur absente,
+ * vide ou répétée donne une liste vide.
+ ********************************************************/
+const readList = (value: unknown): string[] => {
+    const raw = Array.isArray(value) ? value.join(',') : typeof value === 'string' ? value : ''
+
+    return raw.split(',').map(item => item.trim()).filter(Boolean)
+}
+
+const readText = (value: unknown): string => (Array.isArray(value) ? String(value[0] ?? '') : typeof value === 'string' ? value : '')
+
+/**
+ * Les entrées d'une liste du catalogue, prêtes à s'afficher en mosaïque, et l'état de filtrage porté par l'URL
+ * (`?q=`, `?categorie=`, `?tag=`, ce dernier portant les capacités) : partageable, et lisible au rendu serveur.
+ */
+export async function useCatalogIndex (kind: TReferenceKind) {
+    const { t } = useT()
+    const route = useRoute()
+    const router = useRouter()
+
+    /*********************************************************
+     * Données
+     *
+     * @description
+     * Les deux appels partent AVANT le premier `await` : après lui, `useNuxtApp()` n'a plus de contexte.
+     * Les sous-composants n'ont pas de tuile : ils vivent dans la famille de leur parent.
+     ********************************************************/
+    const [{ data: catalogData }, { data: tilesData }] = await Promise.all([
+        useReferenceCatalog<ICatalogEntry>(kind),
+        useReferenceCategoryTiles(kind)
+    ])
+
+    const entries = computed(() => ((catalogData.value ?? []) as ICatalogEntry[]).filter(entry => !entry.parentSlug))
+
+    /*********************************************************
+     * Catégories
+     *
+     * @description
+     * L'ordre, l'icône et le libellé viennent de `doc_category` ; l'effectif est recompté sur les tuiles
+     * affichées (sous-composants exclus) pour ne jamais annoncer un nombre que la mosaïque ne montre pas.
+     ********************************************************/
+    const categories = computed<ICatalogCategory[]>(() => {
+        const counts = new Map<string, number>()
+
+        for (const entry of entries.value) {
+            if (entry.category) counts.set(entry.category, (counts.get(entry.category) ?? 0) + 1)
+        }
+
+        return ((tilesData.value ?? []) as ICatalogCategoryTile[])
+            .filter(tile => (counts.get(tile.key) ?? 0) > 0)
+            .map(tile => ({
+                key: tile.key,
+                label: t(tile.labelKey, tile.labelFallback),
+                icon: tile.icon || CATALOG_CATEGORY_ICONS[kind],
+                count: counts.get(tile.key) ?? 0
+            }))
+    })
+
+    const categoryLabel = (key: string | null): string => categories.value.find(category => category.key === key)?.label ?? key ?? ''
+
+    /*********************************************************
+     * Tuiles
+     *
+     * @description
+     * Les tags viennent de l'API (catégorie, capacités) ; sur les composants la catégorie n'est pas redite
+     * (la bande l'affiche), sur les listes API elle reste le tag principal. La description n'est jamais
+     * inventée : sans texte, la tuile le dit.
+     ********************************************************/
+    const toTag = (tag: NonNullable<ICatalogEntry['tags']>[number]): ICatalogFilterTag => ({
+        facet: tag.type === 'category' ? CATALOG_FILTER_FACET.CATEGORY : CATALOG_FILTER_FACET.CAPABILITY,
+        key: tag.key,
+        label: tag.type === 'category' ? categoryLabel(tag.key) : t(tag.labelKey, tag.labelFallback)
+    })
+
+    const toTile = (entry: ICatalogEntry): ICatalogTile => {
+        const category = entry.category ?? null
+        const description = entry.descriptionFallback ? t(entry.descriptionKey ?? '', entry.descriptionFallback) : null
+        const tags = (entry.tags ?? []).filter(tag => kind !== 'component' || tag.type !== 'category').map(toTag)
+        const family = (entry.family ?? []).map(member => member.name)
+        const values = entry.values ?? []
+        const nature = kind === 'type' ? t(entry.kind === 'enum' ? 'types.kind.enum' : 'types.kind.type', entry.kind === 'enum' ? 'enum' : 'type') : null
+
+        return {
+            slug: entry.slug,
+            name: entry.name,
+            to: `${ CATALOG_INDEX_ROUTES[kind] }/${ entry.slug }`,
+            icon: catalogIcon(kind, entry.slug),
+            category,
+            description,
+            cols: entry.tileCols ?? 1,
+            rows: entry.tileRows ?? 1,
+            tags,
+            family,
+            usedBy: (entry.usedBy ?? []).slice(0, CATALOG_TILE_MAX_LISTED).map(user => ({ slug: user.slug, name: user.name, icon: catalogIcon('component', user.slug) })),
+            usedByCount: entry.usedByComponentCount ?? entry.usedBy?.length ?? 0,
+            values: values.slice(0, CATALOG_TILE_MAX_LISTED * 2),
+            valuesCount: entry.valueCount ?? values.length,
+            previews: (entry.previewVariants ?? []).filter(variant => !CATALOG_PREVIEW_SKIPPED_PROPS.some(prop => prop in variant.props)).slice(0, CATALOG_TILE_MAX_PREVIEWS),
+            nature,
+            haystack: normalizeSearch([entry.name, description ?? '', categoryLabel(category), ...tags.map(tag => tag.label), ...family, ...values].join(' '))
+        }
+    }
+
+    const tiles = computed(() => entries.value.map(toTile))
+
+    /*********************************************************
+     * Filtres
+     *
+     * @description
+     * L'URL est la seule source de vérité : chaque changement remplace l'entrée d'historique,
+     * sans défilement, et un retour arrière rejoue l'état précédent.
+     ********************************************************/
+    const filters = computed<ICatalogFilters>(() => ({
+        query: readText(route.query[CATALOG_QUERY_KEY.QUERY]),
+        categories: readList(route.query[CATALOG_QUERY_KEY.CATEGORY]),
+        capabilities: readList(route.query[CATALOG_QUERY_KEY.CAPABILITY])
+    }))
+
+    const writeFilters = (next: ICatalogFilters) => {
+        const query = { ...route.query }
+        const assign = (key: CATALOG_QUERY_KEY, value: string) => {
+            if (value) query[key] = value
+            else delete query[key]
+        }
+
+        assign(CATALOG_QUERY_KEY.QUERY, next.query)
+        assign(CATALOG_QUERY_KEY.CATEGORY, next.categories.join(','))
+        assign(CATALOG_QUERY_KEY.CAPABILITY, next.capabilities.join(','))
+
+        return router.replace({ query })
+    }
+
+    const toggle = (list: string[], key: string) => (list.includes(key) ? list.filter(item => item !== key) : [...list, key])
+
+    const setQuery = (query: string) => writeFilters({ ...filters.value, query })
+    const setCategories = (categoriesKeys: string[]) => writeFilters({ ...filters.value, categories: categoriesKeys })
+    const toggleCategory = (key: string) => writeFilters({ ...filters.value, categories: toggle(filters.value.categories, key) })
+
+    const toggleTag = (tag: ICatalogFilterTag) => {
+        if (tag.facet === CATALOG_FILTER_FACET.CATEGORY) return toggleCategory(tag.key)
+
+        return writeFilters({ ...filters.value, capabilities: toggle(filters.value.capabilities, tag.key) })
+    }
+
+    const clear = () => writeFilters({ query: filters.value.query, categories: [], capabilities: [] })
+
+    /*********************************************************
+     * Résultat
+     ********************************************************/
+    const visibleTiles = computed(() => filterTiles(tiles.value, filters.value))
+
+    const allTags = computed(() => new Map<string, ICatalogFilterTag>(tiles.value.flatMap(tile => tile.tags.map(tag => [`${ tag.facet }:${ tag.key }`, tag] as [string, ICatalogFilterTag]))))
+
+    const activeFilters = computed<ICatalogFilterTag[]>(() => [
+        ...filters.value.categories.map(key => ({ facet: CATALOG_FILTER_FACET.CATEGORY, key, label: categoryLabel(key) })),
+        ...filters.value.capabilities.map(key => allTags.value.get(`${ CATALOG_FILTER_FACET.CAPABILITY }:${ key }`) ?? { facet: CATALOG_FILTER_FACET.CAPABILITY, key, label: key })
+    ])
+
+    const activeKeys = computed(() => [...filters.value.categories, ...filters.value.capabilities])
+    const hasFilters = computed(() => activeFilters.value.length > 0 || filters.value.query.trim().length > 0)
+
+    return {
+        tiles,
+        visibleTiles,
+        categories,
+        filters,
+        activeFilters,
+        activeKeys,
+        hasFilters,
+        total: computed(() => entries.value.length),
+        setQuery,
+        setCategories,
+        toggleCategory,
+        toggleTag,
+        clear
+    }
+}

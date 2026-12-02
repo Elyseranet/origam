@@ -25,6 +25,7 @@ import type { Ref, ComputedRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ICatalogNeighbours } from '~/interfaces/catalog-neighbours.interface'
+import type { ICatalogCategoryTile } from '~/interfaces/catalog-tile.interface'
 import { referenceService } from '~/services/reference.service'
 import type { TReferenceKind } from '~/types/api-reference.type'
 
@@ -163,6 +164,20 @@ export function useReferenceCategories(kind: TReferenceKind) {
     return useAsyncData<string[]>(
         `categories:${kind}`,
         () => referenceService.getCategories(kind),
+        { default: () => [] },
+    )
+}
+
+/**
+ * Fetches the category tiles of one entity family (#1680): label key, aquarelle icon, curated order
+ * and count, read in `doc_category`. `key` is the value to compare to `entry.category`.
+ *
+ * Ne transmet PAS `?locale=` : la réponse porte des clés i18n, que l'appelant traduit.
+ */
+export function useReferenceCategoryTiles(kind: TReferenceKind) {
+    return useAsyncData<ICatalogCategoryTile[]>(
+        `category-tiles:${kind}`,
+        () => referenceService.getCategoryTiles(kind),
         { default: () => [] },
     )
 }

@@ -84,6 +84,14 @@
 
         <slot name="default" />
       </div>
+
+      <div
+        v-if="hasSeal"
+        class="enso-page-header__seal"
+        data-cy="page-header-seal"
+      >
+        <slot name="seal" />
+      </div>
     </origam-container>
   </header>
 </template>
@@ -123,6 +131,7 @@ const headingId = computed(() => props.titleId ?? `page-header-title-${generated
 const hasBreadcrumb = computed(() => Boolean(slots.breadcrumb))
 const hasEyebrow = computed(() => Boolean(slots.eyebrow))
 const hasIntro = computed(() => Boolean(slots.intro))
+const hasSeal = computed(() => Boolean(slots.seal))
 
 /*********************************************************
  * Décor
@@ -169,6 +178,15 @@ defineExpose({})
         display: grid;
         gap: 14px;
         max-inline-size: min(600px, 52%);
+    }
+
+    &__seal {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: var(--site-gutter);
+        z-index: 2;
+        display: grid;
+        place-items: center;
     }
 
     &__crumbs {
@@ -286,6 +304,15 @@ defineExpose({})
 
         &__copy {
             max-inline-size: none;
+        }
+
+        &__seal {
+            inset-block: 40px auto;
+            inset-inline-end: 12px;
+        }
+
+        &__inner:has(&__seal) &__copy {
+            padding-inline-end: 84px;
         }
 
         &__art {

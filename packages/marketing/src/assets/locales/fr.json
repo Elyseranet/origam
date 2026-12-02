@@ -127,8 +127,6 @@
         "tagline": "Le design system Vue 3 qui marche, tout simplement."
     },
     "catalog_index": {
-        "jump_label": "Catégories",
-        "jump_select_label": "Aller à…",
         "count": {
             "component": {
                 "one": "{count} composant",
@@ -163,10 +161,30 @@
                 "other": "{count} constantes"
             }
         },
-        "more": {
-            "one": "+{count} autre",
-            "other": "+{count} autres"
-        }
+        "phrase_lead": "Je cherche",
+        "band_label": "Filtrer par catégorie",
+        "band_eyebrow": "Parcourir par catégorie",
+        "band_all": "Toutes les catégories",
+        "of_total": "sur {total}",
+        "active_label": "Filtres actifs",
+        "clear_all": "Tout effacer",
+        "remove_filter": "Retirer le filtre {label}",
+        "not_documented": "Pas encore documenté",
+        "previews_label": "variantes : {labels}",
+        "values_label": {
+            "one": "{count} valeur documentée",
+            "other": "{count} valeurs documentées"
+        },
+        "used_by_label": {
+            "one": "utilisé par {count} composant",
+            "other": "utilisé par {count} composants"
+        },
+        "family_label": {
+            "one": "{count} sous-composant",
+            "other": "{count} sous-composants"
+        },
+        "tags_label": "Filtrer par tag",
+        "empty_description": "Aucune entrée ne correspond à ces filtres. Retirez-en un, ou effacez-les tous."
     },
     "changelog": {
         "meta": {
@@ -309,11 +327,12 @@
             "count_families": "familles de composants réparties dans",
             "count_categories": "catégories",
             "count_filtered_of": "sur",
-            "count_filtered_match": "composants correspondent"
+            "count_filtered_match": "composants correspondent",
+            "phrase_placeholder": "un nom, un usage…",
+            "seal_caption": "familles de composants"
         },
         "catalog": {
-            "empty_title": "Aucun composant trouvé",
-            "empty_desc": "Aucun composant ne correspond à votre recherche. Essayez un autre terme."
+            "empty_title": "Aucun composant trouvé"
         },
         "detail": {
             "meta": {
@@ -697,11 +716,12 @@
             "count_filtered_of": "sur",
             "count_filtered_match": "composables correspondent",
             "count_total": "composables répartis dans",
-            "count_domains": "domaines"
+            "count_domains": "domaines",
+            "phrase_placeholder": "un nom, un usage…",
+            "seal_caption": "composables"
         },
         "catalog": {
-            "empty_title": "Aucun composable trouvé",
-            "empty_desc": "Aucun composable ne correspond à « {query} ». Essayez un autre terme."
+            "empty_title": "Aucun composable trouvé"
         },
         "detail": {
             "meta": {
@@ -764,11 +784,12 @@
             "count_filtered_of": "sur",
             "count_filtered_match": "constantes correspondent",
             "count_total": "constantes réparties dans",
-            "count_categories": "catégories"
+            "count_categories": "catégories",
+            "phrase_placeholder": "une constante, une valeur…",
+            "seal_caption": "constantes"
         },
         "catalog": {
-            "empty_title": "Aucune constante trouvée",
-            "empty_desc": "Aucune constante ne correspond à « {query} ». Essayez un autre terme."
+            "empty_title": "Aucune constante trouvée"
         },
         "detail": {
             "meta": {
@@ -862,11 +883,12 @@
             "search_label": "Filtrer les directives par nom",
             "count_filtered_of": "sur",
             "count_filtered_match": "directives correspondent",
-            "count_total": "directives — enregistrées globalement"
+            "count_total": "directives — enregistrées globalement",
+            "phrase_placeholder": "une directive, un usage…",
+            "seal_caption": "directives"
         },
         "catalog": {
             "empty_title": "Aucune directive trouvée",
-            "empty_desc": "Aucune directive ne correspond à « {query} ». Essayez un autre terme.",
             "card_tag": "directive"
         },
         "detail": {
@@ -934,11 +956,12 @@
             "count_filtered_of": "sur",
             "count_filtered_match": "enums correspondent",
             "count_total": "enums répartis dans",
-            "count_categories": "catégories"
+            "count_categories": "catégories",
+            "phrase_placeholder": "un enum, une valeur…",
+            "seal_caption": "enums"
         },
         "catalog": {
-            "empty_title": "Aucun enum trouvé",
-            "empty_desc": "Aucun enum ne correspond à « {query} ». Essayez un autre terme."
+            "empty_title": "Aucun enum trouvé"
         },
         "detail": {
             "meta": {
@@ -1172,11 +1195,12 @@
             "count_filtered_of": "sur",
             "count_filtered_match": "interfaces correspondent",
             "count_total": "interfaces réparties dans",
-            "count_categories": "catégories"
+            "count_categories": "catégories",
+            "phrase_placeholder": "une interface, une prop…",
+            "seal_caption": "interfaces"
         },
         "catalog": {
-            "empty_title": "Aucune interface trouvée",
-            "empty_desc": "Aucune interface ne correspond à « {query} ». Essayez un autre terme."
+            "empty_title": "Aucune interface trouvée"
         },
         "kind": {
             "interface": "interface",
@@ -2363,11 +2387,12 @@
             "count_filtered_of": "sur",
             "count_filtered_match": "types correspondent",
             "count_total": "types et enums répartis dans",
-            "count_categories": "catégories"
+            "count_categories": "catégories",
+            "phrase_placeholder": "un type, une valeur…",
+            "seal_caption": "types et enums"
         },
         "catalog": {
-            "empty_title": "Aucun type trouvé",
-            "empty_desc": "Aucun type ne correspond à « {query} ». Essayez un autre terme."
+            "empty_title": "Aucun type trouvé"
         },
         "kind": {
             "type": "type",
@@ -2430,11 +2455,12 @@
             "count_filtered_of": "sur",
             "count_filtered_match": "utils correspondent",
             "count_total": "utils répartis dans",
-            "count_categories": "catégories"
+            "count_categories": "catégories",
+            "phrase_placeholder": "un util, un usage…",
+            "seal_caption": "utils"
         },
         "catalog": {
-            "empty_title": "Aucun util trouvé",
-            "empty_desc": "Aucun util ne correspond à « {query} ». Essayez un autre terme."
+            "empty_title": "Aucun util trouvé"
         },
         "detail": {
             "meta": {

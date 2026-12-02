@@ -127,8 +127,6 @@
         "tagline": "The Vue 3 design system that just works."
     },
     "catalog_index": {
-        "jump_label": "Categories",
-        "jump_select_label": "Jump to…",
         "count": {
             "component": {
                 "one": "{count} component",
@@ -163,10 +161,30 @@
                 "other": "{count} constants"
             }
         },
-        "more": {
-            "one": "+{count} more",
-            "other": "+{count} more"
-        }
+        "phrase_lead": "I am looking for",
+        "band_label": "Filter by category",
+        "band_eyebrow": "Browse by category",
+        "band_all": "All categories",
+        "of_total": "of {total}",
+        "active_label": "Active filters",
+        "clear_all": "Clear all",
+        "remove_filter": "Remove the {label} filter",
+        "not_documented": "Not documented yet",
+        "previews_label": "variants: {labels}",
+        "values_label": {
+            "one": "{count} documented value",
+            "other": "{count} documented values"
+        },
+        "used_by_label": {
+            "one": "used by {count} component",
+            "other": "used by {count} components"
+        },
+        "family_label": {
+            "one": "{count} sub-component",
+            "other": "{count} sub-components"
+        },
+        "tags_label": "Filter by tag",
+        "empty_description": "Nothing matches these filters. Remove one, or clear them all."
     },
     "changelog": {
         "meta": {
@@ -309,11 +327,12 @@
             "count_families": "component families across",
             "count_categories": "categories",
             "count_filtered_of": "of",
-            "count_filtered_match": "components match"
+            "count_filtered_match": "components match",
+            "phrase_placeholder": "a name, a use…",
+            "seal_caption": "component families"
         },
         "catalog": {
-            "empty_title": "No components found",
-            "empty_desc": "No component matches your search. Try a different term."
+            "empty_title": "No components found"
         },
         "detail": {
             "meta": {
@@ -697,11 +716,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "composables match",
             "count_total": "composables across",
-            "count_domains": "domains"
+            "count_domains": "domains",
+            "phrase_placeholder": "a name, a use…",
+            "seal_caption": "composables"
         },
         "catalog": {
-            "empty_title": "No composables found",
-            "empty_desc": "No composable matches \"{query}\". Try a different term."
+            "empty_title": "No composables found"
         },
         "detail": {
             "meta": {
@@ -764,11 +784,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "constants match",
             "count_total": "constants across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "a constant, a value…",
+            "seal_caption": "constants"
         },
         "catalog": {
-            "empty_title": "No constants found",
-            "empty_desc": "No constant matches \"{query}\". Try a different term."
+            "empty_title": "No constants found"
         },
         "detail": {
             "meta": {
@@ -862,11 +883,12 @@
             "search_label": "Filter directives by name",
             "count_filtered_of": "of",
             "count_filtered_match": "directives match",
-            "count_total": "directives — globally registered"
+            "count_total": "directives — globally registered",
+            "phrase_placeholder": "a directive, a use…",
+            "seal_caption": "directives"
         },
         "catalog": {
             "empty_title": "No directives found",
-            "empty_desc": "No directive matches \"{query}\". Try a different term.",
             "card_tag": "directive"
         },
         "detail": {
@@ -934,11 +956,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "enums match",
             "count_total": "enums across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "an enum, a value…",
+            "seal_caption": "enums"
         },
         "catalog": {
-            "empty_title": "No enums found",
-            "empty_desc": "No enum matches \"{query}\". Try a different term."
+            "empty_title": "No enums found"
         },
         "detail": {
             "meta": {
@@ -1172,11 +1195,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "interfaces match",
             "count_total": "interfaces across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "an interface, a prop…",
+            "seal_caption": "interfaces"
         },
         "catalog": {
-            "empty_title": "No interfaces found",
-            "empty_desc": "No interface matches \"{query}\". Try a different term."
+            "empty_title": "No interfaces found"
         },
         "kind": {
             "interface": "interface",
@@ -2363,11 +2387,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "types match",
             "count_total": "types and enums across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "a type, a value…",
+            "seal_caption": "types and enums"
         },
         "catalog": {
-            "empty_title": "No types found",
-            "empty_desc": "No type matches \"{query}\". Try a different term."
+            "empty_title": "No types found"
         },
         "kind": {
             "type": "type",
@@ -2430,11 +2455,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "utils match",
             "count_total": "utils across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "a util, a use…",
+            "seal_caption": "utils"
         },
         "catalog": {
-            "empty_title": "No utils found",
-            "empty_desc": "No util matches \"{query}\". Try a different term."
+            "empty_title": "No utils found"
         },
         "detail": {
             "meta": {
