@@ -255,9 +255,9 @@ defineExpose({})
         display: flex;
         align-items: center;
         gap: 12px;
-        font-size: 10.5px;
+        font-size: 14px;
         font-weight: var(--origam-font__weight---semibold, 600);
-        letter-spacing: 0.38em;
+        letter-spacing: 0.24em;
 
         &::before {
             content: '';
@@ -363,9 +363,9 @@ defineExpose({})
 
     &__sitemap-title {
         margin: 0;
-        font-size: 12px;
-        font-weight: var(--origam-font__weight---semibold, 600);
-        letter-spacing: 0.16em;
+        font-size: 15px;
+        font-weight: var(--origam-font__weight---bold, 700);
+        letter-spacing: 0.12em;
         text-transform: uppercase;
         color: var(--site-footer-fg);
     }

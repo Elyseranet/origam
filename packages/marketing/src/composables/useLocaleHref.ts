@@ -14,10 +14,10 @@ import type { INavLink } from '../interfaces/nav.interface'
  * the fragment is not part of the route. The hash is therefore split off
  * before resolution and re-appended after.
  *
- * ⛔ Only for paths that are real Nuxt pages. `/stories/` and `/docs/` are
- * separate static sites (Histoire / VitePress) served next to the app, not
- * routes of it — localising them yields `/fr/stories/`, which 404s. They
- * are flagged `external: true` in NAV_SECTIONS and must keep a plain `<a>`.
+ * ⛔ Only for paths that are real Nuxt pages. A link that leaves the app
+ * (a separate static site, an absolute URL) must not be localised: it is
+ * flagged `external: true` and keeps a plain `<a>`. Since #1679 no entry of
+ * NAV_SECTIONS carries the flag; `navLinkHref()` still honours it.
  *
  * `navLinkHref()` below is that boundary expressed once, for the callers that
  * iterate a list mixing both kinds (the header menus of #809). It is the ONLY

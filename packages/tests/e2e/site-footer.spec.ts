@@ -191,6 +191,21 @@ test.describe('SiteFooter — deux niveaux', () => {
         expect(overflow).toBeLessThanOrEqual(0)
     })
 
+    test('texte >= 14 px partout, titres h3 plus forts que les liens (#1679)', async ({ page }) => {
+        await openHome(page, 'light')
+        const r = await page.locator('footer').first().evaluate(el => {
+            const size = (e: Element) => parseFloat(getComputedStyle(e).fontSize)
+            const texts = [...el.querySelectorAll('*')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent?.trim()))
+            return {
+                min: Math.min(...texts.map(size)),
+                h3: Math.min(...[...el.querySelectorAll('h3')].map(size)),
+                link: Math.max(...[...el.querySelectorAll('h3 + ul a, h3 ~ ul a')].map(size))
+            }
+        })
+        expect(r.min).toBeGreaterThanOrEqual(14)
+        expect(r.h3).toBeGreaterThan(r.link)
+    })
+
     test('HTML serveur : le pied de page est rendu sans JavaScript', async ({ request }) => {
         const html = await (await request.get('/')).text()
         expect(html).not.toContain('data-cy="footer-nav"')
