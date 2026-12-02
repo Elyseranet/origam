@@ -47,7 +47,7 @@
 
     <template v-else>
       <enso-page-header
-        family="catalog"
+        category="catalog"
         title-id="type-title"
       >
         <template #breadcrumb>

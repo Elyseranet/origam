@@ -4,7 +4,7 @@
     data-cy="page-installation"
   >
     <enso-page-header
-      family="editorial"
+      category="editorial"
       title-id="installation-title"
     >
       <template #breadcrumb>

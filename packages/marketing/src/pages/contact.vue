@@ -4,7 +4,7 @@
         data-cy="page-contact"
     >
         <enso-page-header
-            family="legal"
+            category="legal"
             title-id="contact-title"
         >
             <template #breadcrumb>

@@ -1,8 +1,8 @@
 <template>
   <header
     class="enso-page-header"
-    :class="`enso-page-header--${family}`"
-    :data-family="family"
+    :class="`enso-page-header--${category}`"
+    :data-category="category"
     data-cy="enso-page-header"
   >
     <origam-parallax
@@ -99,7 +99,7 @@ import type { IEnsoPageHeaderProps, IEnsoPageHeaderSlots } from '~/interfaces/en
  * @description
  * En-tête commun « Vallée » des pages secondaires (#1584) : fil d'Ariane
  * (slot), eyebrow à marque dorée, h1, intro, et un petit paysage du kit à
- * droite, choisi par `family` dans un jeu fermé. Le texte vit dans les slots
+ * droite, choisi par `category` dans un jeu fermé. Le texte vit dans les slots
  * (la page traduit, le composant ne porte aucune chaîne). Fond = celui de la
  * page : l'en-tête n'est pas un bloc coloré.
  ********************************************************/
@@ -128,15 +128,15 @@ const hasIntro = computed(() => Boolean(slots.intro))
  * Décor
  *
  * @description
- * Les plans de la famille, posés chacun dans une `OrigamParallaxLayer` :
+ * Les plans de la catégorie, posés chacun dans une `OrigamParallaxLayer` :
  * légère parallaxe au défilement, sans pointeur. `origin="page-top"` mesure
  * depuis le haut de page (décalage nul au repos, rendu serveur identique) ;
  * `easing="ease-out"` choisit le chemin JS du DS, qui ne pose aucune classe
  * côté client seulement (pas de mismatch d'hydratation). Figé sous
  * `prefers-reduced-motion` par le DS.
  ********************************************************/
-const planes = computed(() => ensoPageHeaderPlaneViews(props.family))
-const cloud = computed(() => ensoPageHeaderCloudView(props.family))
+const planes = computed(() => ensoPageHeaderPlaneViews(props.category))
+const cloud = computed(() => ensoPageHeaderCloudView(props.category))
 
 /*********************************************************
  * Expose

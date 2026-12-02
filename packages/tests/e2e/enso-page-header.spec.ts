@@ -107,7 +107,7 @@ test.describe('EnsoPageHeader — en-tête « Vallée » sur /why-origam', () =>
 
         await expect(page.locator('h1')).toHaveCount(1)
         await expect(page.locator('#why-title')).toHaveText(/Why origam|Pourquoi origam/)
-        await expect(page.locator('[data-cy="enso-page-header"]')).toHaveAttribute('data-family', 'editorial')
+        await expect(page.locator('[data-cy="enso-page-header"]')).toHaveAttribute('data-category', 'editorial')
     })
 
     test('la parallaxe suit le défilement : verticale, le plan lointain plus fort, modeste', async ({ page }) => {

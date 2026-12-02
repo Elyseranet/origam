@@ -4,7 +4,7 @@
     :data-cy="`page-${dataCy}`"
   >
     <enso-page-header
-      family="catalog"
+      category="catalog"
       :title-id="titleId"
     >
       <template #breadcrumb>
@@ -58,7 +58,7 @@ import type { ICatalogIndexLayoutProps, ICatalogIndexLayoutSlots } from '~/inter
  *
  * @description
  * Gabarit commun des 8 index du catalogue (#1585) : en-tête « Vallée » de la
- * famille `catalog`, puis le corps. Aucun décor au milieu des grilles : le
+ * catégorie `catalog`, puis le corps. Aucun décor au milieu des grilles : le
  * paysage vit dans l'en-tête et nulle part ailleurs. Le texte arrive déjà
  * traduit, la page garde ses clés `t('…', '…')` littérales.
  ********************************************************/

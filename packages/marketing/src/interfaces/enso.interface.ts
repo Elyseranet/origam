@@ -1,4 +1,4 @@
-import type { ENSO_PAGE_HEADER_FAMILY, ENSO_PAGE_HEADER_PLANE } from '~/enums/enso-page-header.enum'
+import type { ENSO_PAGE_HEADER_CATEGORY, ENSO_PAGE_HEADER_PLANE } from '~/enums/enso-page-header.enum'
 import type { ENSO_SECTION_SURFACE } from '~/enums/enso-section.enum'
 import type { IHeroVisual } from '~/interfaces/hero.interface'
 import type { TEnsoArtVars, TEnsoMode, TEnsoSectionAfter } from '~/types/enso.type'
@@ -100,8 +100,8 @@ export interface IEnsoPageHeaderPlaneView {
 }
 
 export interface IEnsoPageHeaderProps {
-    /** Famille de pages : choisit le décor dans un jeu fermé. */
-    family: `${ENSO_PAGE_HEADER_FAMILY}`
+    /** Catégorie de pages : choisit le décor dans un jeu fermé. */
+    category: `${ENSO_PAGE_HEADER_CATEGORY}`
     /** `id` du `h1` ; par défaut un identifiant généré (SSR-safe). */
     titleId?: string
 }
