@@ -484,7 +484,8 @@ test.describe('OrigamSnackbar', () => {
                 el.classList.add('origam-snackbar--top')
                 return getComputedStyle(el).alignItems
             })
-            expect(alignItems).toBe('flex-start')
+            // Chromium recent serialises the computed flex-start as flow-start (same value).
+            expect(alignItems).toMatch(/^(flex|flow)-start$/)
         })
 
         test('--bottom (default location): snackbar item carries the origam-snackbar--bottom class', async ({ page }) => {
