@@ -6,7 +6,7 @@
   >
     <header class="tb-preview__bar">
       <div class="tb-preview__info">
-        <span class="tb-preview__name">{{ entry.name }}</span>
+        <span class="tb-preview__name">{{ previewName }}</span>
         <span class="tb-preview__sep">·</span>
         <span class="tb-preview__cat">{{ categoryLabel }}</span>
       </div>
@@ -93,8 +93,12 @@
               :data-cy="`theming-canvas-${pane.mode}`"
             >
               <origam-defaults-provider :defaults="themeDefaults">
+                <theme-builder-scene
+                  v-if="isThemeScope"
+                  data-cy="theming-scene"
+                />
                 <theme-builder-contextual-menu-demo
-                  v-if="entry.slug === 'contextual-menu'"
+                  v-else-if="entry.slug === 'contextual-menu'"
                   :attach="themeBuilderCanvasSelector(pane.mode)"
                   v-bind="previewProps"
                   :data-cy="`theming-live-${entry.slug}-${pane.mode}`"
@@ -141,13 +145,15 @@
     TEditMode
   } from '~/interfaces/theme-builder.interface'
 
-  const props = withDefaults(defineProps<IThemeBuilderPreviewProps>(), {})
+  const props = withDefaults(defineProps<IThemeBuilderPreviewProps>(), { scope: 'component' })
 
   const emit = defineEmits<IThemeBuilderPreviewEmits>()
 
   const { t } = useT()
 
-  const categoryLabel = computed(() => props.entry.category)
+  const isThemeScope = computed(() => props.scope === 'theme')
+  const previewName = computed(() => isThemeScope.value ? t('theming.scope.theme', 'Theme') : props.entry.name)
+  const categoryLabel = computed(() => isThemeScope.value ? t('theming.scene.label', 'Theme preview scene') : props.entry.category)
 
   const setMode = (mode: TEditMode): void => {
     emit('update:activeMode', mode)

@@ -81,19 +81,20 @@
         @update:model-value="onSeedPreset"
       />
 
-      <div class="theming__spacer"/>
-
       <p
         class="theming__mods"
         aria-live="polite"
         data-cy="theming-mods"
       >
-                <span
-                  class="theming__mods-dot"
-                  aria-hidden="true"
-                />
-        <strong>{{ editCount }}</strong>
-        {{ t('theming.mods', 'modifications') }}
+        <span
+          class="theming__mods-dot"
+          aria-hidden="true"
+        />
+        <strong data-cy="theming-mods-title">{{ outputTitle }}</strong>
+        <span
+          class="theming__mods-detail"
+          data-cy="theming-output-summary"
+        >{{ outputDetail }}</span>
       </p>
 
       <span
@@ -121,23 +122,32 @@
           {{ t('theming.seed.import_action', 'Import') }}
         </origam-btn>
         <origam-btn
+          variant="text"
+          size="small"
+          prepend-icon="mdi-code-tags"
+          data-cy="theming-view-code"
+          @click="codeOpen = true"
+        >
+          {{ t('theming.output.view_code', 'View the code') }}
+        </origam-btn>
+        <origam-btn
           variant="outlined"
           size="small"
-          prepend-icon="mdi-code-json"
+          :aria-label="t('theming.output.download_json_label', 'Download {file}', { file: jsonFileName }).replace('{file}', jsonFileName)"
           data-cy="theming-export-json"
           @click="downloadJson"
         >
-          {{ t('theming.export_json', 'Export JSON') }}
+          {{ t('theming.output.download_json', 'JSON') }}
         </origam-btn>
         <origam-btn
-          color="primary"
-          variant="outlined"
+          bg-color="primary"
+          variant="flat"
           size="small"
           prepend-icon="mdi-download"
           data-cy="theming-export-ts"
           @click="download"
         >
-          {{ t('theming.export_ts', 'Export .ts') }}
+          {{ t('theming.output.download_ts', 'Download {file}', { file: fileName }).replace('{file}', fileName) }}
         </origam-btn>
       </div>
     </section>
@@ -184,13 +194,100 @@
       </template>
     </origam-dialog>
 
+    <origam-dialog
+      v-model="codeOpen"
+      :title="fileName"
+      size="large"
+      data-cy="theming-code-dialog"
+    >
+      <template #content>
+        <div class="theming__code">
+          <origam-btn-toggle
+            v-model="codeMode"
+            mandatory
+            divided
+            variant="outlined"
+            color="primary"
+            size="small"
+            :aria-label="t('theming.output.code_mode', 'Mode shown')"
+            data-cy="theming-code-mode"
+          >
+            <origam-btn
+              value="light"
+              data-cy="theming-code-mode-light"
+            >
+              {{ t('theming.mode.light', 'Light') }}
+            </origam-btn>
+            <origam-btn
+              value="dark"
+              data-cy="theming-code-mode-dark"
+            >
+              {{ t('theming.mode.dark', 'Dark') }}
+            </origam-btn>
+          </origam-btn-toggle>
+
+          <origam-code
+            :code="shownCode"
+            lang="ts"
+            :filename="fileName"
+            copyable
+            data-cy="theming-generated-code"
+          />
+        </div>
+      </template>
+      <template #footer>
+        <origam-btn
+          bg-color="primary"
+          variant="flat"
+          prepend-icon="mdi-download"
+          data-cy="theming-code-download"
+          @click="download"
+        >
+          {{ t('theming.output.download_ts', 'Download {file}', { file: fileName }).replace('{file}', fileName) }}
+        </origam-btn>
+      </template>
+    </origam-dialog>
+
     <div class="theming__body">
-      <theme-builder-nav
-        :categories="nav"
-        :active-slug="activeSlug"
-        class="theming__col theming__col--nav"
-        @select="onSelectComponent"
-      />
+      <div class="theming__col theming__col--nav">
+        <origam-btn-toggle
+          v-model="scope"
+          mandatory
+          divided
+          variant="outlined"
+          color="primary"
+          size="small"
+          class="theming__scope"
+          :aria-label="t('theming.scope.label', 'What to edit')"
+          data-cy="theming-scope"
+        >
+          <origam-btn
+            value="component"
+            data-cy="theming-scope-component"
+          >
+            {{ t('theming.scope.component', 'Component') }}
+          </origam-btn>
+          <origam-btn
+            value="theme"
+            data-cy="theming-scope-theme"
+          >
+            {{ t('theming.scope.theme', 'Theme') }}
+          </origam-btn>
+        </origam-btn-toggle>
+
+        <theme-builder-theme-nav
+          v-if="isThemeScope"
+          :sections="themeVarSections"
+          :active-group="activeGroup"
+          @select="activeThemeGroup = $event"
+        />
+        <theme-builder-nav
+          v-else
+          :categories="nav"
+          :active-slug="activeSlug"
+          @select="onSelectComponent"
+        />
+      </div>
 
       <div
         v-if="activeEntry"
@@ -200,6 +297,7 @@
           :entry="activeEntry"
           :active-mode="state.activeMode"
           :split="split"
+          :scope="scope"
           :preview-props="activePreviewProps"
           :theme-defaults="state.defaults"
           :light-style="lightStyle"
@@ -221,82 +319,15 @@
         :group-edit-count="groupEditCount"
         :token-group-edit-count="tokenGroupEditCount"
         :theme-var-sections="themeVarSections"
+        :scope="scope"
+        :active-theme-group="activeGroup"
         class="theming__col theming__col--panel"
+        @update:active-mode="state.activeMode = $event"
         @set-prop="onSetProp"
         @set-token="onSetToken"
         @reset-component="onResetComponent"
       />
     </div>
-
-    <enso-section
-      surface="overlay"
-      after="default"
-      class="theming__output"
-      aria-labelledby="theming-output-title"
-      data-cy="theming-output"
-    >
-      <header class="theming__output-head">
-        <origam-title
-          id="theming-output-title"
-          tag="h2"
-          class="theming__output-title"
-        >
-          {{ t('theming.output.title', 'Generated theme') }}
-        </origam-title>
-        <p
-          class="theming__output-summary"
-          aria-live="polite"
-          data-cy="theming-output-summary"
-        >
-          {{ outputSummary }}
-        </p>
-      </header>
-
-      <div class="theming__output-actions">
-        <origam-btn
-          color="primary"
-          variant="flat"
-          prepend-icon="mdi-download"
-          data-cy="theming-output-download-ts"
-          @click="download"
-        >
-          {{ t('theming.output.download_ts', 'Download {file}', { file: fileName }).replace('{file}', fileName) }}
-        </origam-btn>
-        <origam-btn
-          variant="outlined"
-          prepend-icon="mdi-code-json"
-          data-cy="theming-output-download-json"
-          @click="downloadJson"
-        >
-          {{ t('theming.output.download_json', 'Download JSON') }}
-        </origam-btn>
-        <origam-btn
-          variant="text"
-          prepend-icon="mdi-code-tags"
-          data-cy="theming-view-code"
-          @click="codeOpen = true"
-        >
-          {{ t('theming.output.view_code', 'View the code') }}
-        </origam-btn>
-      </div>
-
-      <origam-dialog
-        v-model="codeOpen"
-        :title="t('theming.output.title', 'Generated theme')"
-        size="large"
-        data-cy="theming-code-dialog"
-      >
-        <template #content>
-          <origam-code
-            :code="generatedCode"
-            lang="ts"
-            :filename="fileName"
-            copyable
-            data-cy="theming-generated-code"
-          />
-        </template>
-      </origam-dialog>
-    </enso-section>
   </article>
 </template>
 
@@ -307,8 +338,10 @@
   import { useT } from '~/composables/useT'
   import { useThemeBuilder } from '~/composables/useThemeBuilder'
   import type { TEditMode } from '~/interfaces/theme-builder.interface'
+  import type { TThemeBuilderScope } from '~/types/theme-builder-controls.type'
 
   import ThemeBuilderNav from '~/components/ThemeBuilderNav.vue'
+  import ThemeBuilderThemeNav from '~/components/ThemeBuilderThemeNav.vue'
   import ThemeBuilderPreview from '~/components/ThemeBuilderPreview.vue'
   import ThemeBuilderControls from '~/components/ThemeBuilderControls.vue'
 
@@ -329,9 +362,10 @@
     nav,
     state,
     themeVarSections,
-    editCount,
-    generatedCode,
+    codeFor,
+    editBreakdown,
     fileName,
+    jsonFileName,
     presets,
     propValue,
     setProp,
@@ -455,25 +489,48 @@
   )
 
   /*********************************************************
-   * Thème généré (§6.1)
+   * Portée Composant / Thème (§6.2)
    *
    * @description
-   * Plus de mur de code en pleine page : un résumé de ce qui change, les deux
-   * téléchargements, et le module complet seulement sur demande (modale).
+   * « Composant » règle un composant (liste + props + jetons) ; « Thème » règle
+   * un groupe de variables globales, et l'aperçu montre une scène de plusieurs
+   * composants pour que l'effet d'une variable globale se voie d'un coup.
+   ********************************************************/
+  const scope = ref<TThemeBuilderScope>('component')
+  const isThemeScope = computed(() => scope.value === 'theme')
+  const activeThemeGroup = ref<string>('')
+  const activeGroup = computed(() => activeThemeGroup.value || themeVarSections[0]?.id || '')
+
+  /*********************************************************
+   * Résumé et code du thème (§6.1)
+   *
+   * @description
+   * Le résumé étiqueté vit dans la barre, là où l'on règle ; le module complet
+   * s'ouvre à la demande, dans une modale, pour un mode à la fois.
    ********************************************************/
   const codeOpen = ref(false)
+  const codeMode = ref<TEditMode>('light')
+  const shownCode = computed(() => codeFor([codeMode.value]))
 
-  const outputSummary = computed(() => {
-    const propCount = Object.values(state.defaults).reduce((n, props) => n + Object.keys(props).length, 0)
-    const tokenCount = Object.keys(state.cssVars.light).length + Object.keys(state.cssVars.dark).length
+  const outputTitle = computed(() => {
+    const { total } = editBreakdown.value
 
-    if (propCount + tokenCount === 0) return t('theming.output.empty', 'Nothing changed yet — edit a prop or a theme variable to build your theme.')
+    return total === 0
+      ? t('theming.output.empty', 'No changes yet')
+      : tn('theming.output.modifications', total, { one: '{count} change', other: '{count} changes' })
+  })
+
+  const outputDetail = computed(() => {
+    const { props, vars, tokens, total } = editBreakdown.value
+
+    if (total === 0) return t('theming.output.empty_hint', 'Edit a prop or a theme variable to build your theme.')
 
     return [
-      tn('theming.output.summary_props', propCount, { one: '{count} prop changed', other: '{count} props changed' }),
-      tn('theming.output.summary_tokens', tokenCount, { one: '{count} variable changed', other: '{count} variables changed' }),
-      t('theming.output.summary_modes', 'light + dark')
-    ].join(' · ')
+      props ? tn('theming.output.detail_props', props, { one: '{count} prop', other: '{count} props' }) : '',
+      vars ? tn('theming.output.detail_vars', vars, { one: '{count} theme variable', other: '{count} theme variables' }) : '',
+      tokens ? tn('theming.output.detail_tokens', tokens, { one: '{count} component token', other: '{count} component tokens' }) : '',
+      t('theming.output.detail_modes', 'light and dark')
+    ].filter(Boolean).join(' · ')
   })
 </script>
 
@@ -553,19 +610,15 @@
       }
     }
 
-    &__spacer {
-      flex: 1 1 auto;
-    }
-
     &__mods {
       display: flex;
       align-items: center;
-      gap: var(--origam-space---1);
-      flex: 0 0 auto;
+      flex-wrap: wrap;
+      gap: var(--origam-space---1) var(--origam-space---2);
+      flex: 1 1 14rem;
       margin: 0;
       font-size: var(--origam-font__size---xs);
       color: var(--origam-color__text---secondary);
-      white-space: nowrap;
 
       strong {
         color: var(--origam-color__text---primary);
@@ -580,12 +633,33 @@
       background-color: var(--origam-color__action--primary---bg);
     }
 
+    &__mods-detail {
+      color: var(--origam-color__text---secondary);
+      white-space: normal;
+    }
+
+    &__scope {
+      display: flex;
+      margin: var(--origam-space---2);
+    }
+
+    &__code {
+      display: grid;
+      justify-items: start;
+      gap: var(--origam-space---3);
+      padding: var(--origam-space---4);
+
+      > :last-child {
+        justify-self: stretch;
+      }
+    }
+
     &__actions {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: var(--origam-space---1);
-      flex: 0 1 auto;
+      flex: 0 0 auto;
       max-inline-size: 100%;
     }
 
@@ -647,41 +721,6 @@
         max-height: none;
         overflow-y: visible;
       }
-    }
-
-    &__output {
-      flex: 0 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-space---2);
-      padding-inline: var(--origam-space---4);
-      overflow: visible;
-    }
-
-    &__output-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: var(--origam-space---1) var(--origam-space---3);
-      flex: 0 0 auto;
-    }
-
-    &__output-title {
-      margin: 0;
-      font-size: var(--origam-font__size---sm);
-    }
-
-    &__output-summary {
-      margin: 0;
-      font-size: var(--origam-font__size---sm);
-      color: var(--origam-color__text---secondary);
-    }
-
-    &__output-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--origam-space---2);
-      padding-block: var(--origam-space---2) var(--origam-space---4);
     }
   }
 </style>

@@ -23,3 +23,6 @@ export type TThemeBuilderColorMode = 'inherit' | 'intent' | 'custom'
 
 /** The tabs of the controls panel (`ThemeBuilderControls.vue`). */
 export type TThemeBuilderTab = 'props' | 'tokens' | 'theme'
+
+/** What the builder edits: one component's props and tokens, or the global theme variables (§6.2). */
+export type TThemeBuilderScope = 'component' | 'theme'

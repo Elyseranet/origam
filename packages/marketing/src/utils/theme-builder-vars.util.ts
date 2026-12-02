@@ -98,3 +98,20 @@ export function splitThemeOverrides (overrides: Readonly<Record<string, string>>
         ...(Object.keys(rest).length ? { cssVars: rest } : {})
     }
 }
+
+/** `typo.lineHeight` → `typo_line_height` : un segment de clé i18n, toujours en snake_case minuscule. */
+export function themeKeyPart (raw: string): string {
+    return raw.replaceAll('.', '_').replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase()
+}
+
+/** `bgHover` → `bg hover` : le repli lisible d'un segment que le dictionnaire n'a pas. */
+export function humanizeSegment (raw: string): string {
+    return raw.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase()
+}
+
+/** `--origam-btn--primary---background-color` → `btn.primary.background-color` : le chemin lisible d'un jeton de composant. */
+export function tokenPath (cssVar: string): string {
+    const [block = '', prop = ''] = cssVar.replace(/^--origam-/, '').split('---')
+
+    return [...block.split(/--|__/), prop].filter(Boolean).join('.')
+}

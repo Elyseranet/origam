@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 import { origamDarkTheme, origamLightTheme } from 'origam/themes'
 import { themeVarsToVars } from 'origam/utils'
 
-import { buildThemeVars, splitThemeOverrides, themeVarSections } from '~/utils/theme-builder-vars.util'
+import { buildThemeVars, humanizeSegment, splitThemeOverrides, themeKeyPart, themeVarSections, tokenPath } from '~/utils/theme-builder-vars.util'
 
 const vars = buildThemeVars(origamLightTheme.vars ?? {}, origamDarkTheme.vars ?? {})
 
@@ -50,5 +50,25 @@ describe('splitThemeOverrides', () => {
 
     it('rien à exporter → objet vide', () => {
         expect(splitThemeOverrides({}, vars)).toEqual({})
+    })
+})
+
+describe('libellés des jetons (§6)', () => {
+    it('une clé i18n de groupe ou de segment est du snake_case minuscule', () => {
+        expect(themeKeyPart('typo.lineHeight')).toBe('typo_line_height')
+        expect(themeKeyPart('bgHover')).toBe('bg_hover')
+        for (const section of themeVarSections(vars)) {
+            expect(themeKeyPart(section.id)).toMatch(/^[a-z0-9]+(_[a-z0-9]+)*$/)
+        }
+    })
+
+    it('humanizeSegment coupe le camelCase', () => {
+        expect(humanizeSegment('bgHover')).toBe('bg hover')
+    })
+
+    it('tokenPath rend le chemin lisible d\'un jeton de composant', () => {
+        expect(tokenPath('--origam-btn---background-color')).toBe('btn.background-color')
+        expect(tokenPath('--origam-btn--primary---background-color')).toBe('btn.primary.background-color')
+        expect(tokenPath('--origam-card__overlay---bg')).toBe('card.overlay.bg')
     })
 })

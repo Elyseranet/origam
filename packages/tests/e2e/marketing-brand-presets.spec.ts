@@ -12,6 +12,7 @@
  */
 
 import { expect, test, type Page } from '@playwright/test'
+import { readGeneratedTheme } from './_support/theming-code'
 
 const STORAGE_KEY = 'origam_theme_builder_state'
 
@@ -29,14 +30,7 @@ function allOverrides (entry: Record<string, unknown> | undefined): Record<strin
 
 /** §6.1 — ouvre la modale du thème généré, lit le module, la referme. */
 async function generatedCode (page: Page): Promise<string> {
-    // §6.1 — le module complet vit dans une modale, ouverte sur demande.
-    await page.locator('[data-cy="theming-view-code"]').click()
-    const block = page.locator('[data-cy="theming-generated-code"]')
-    await expect(block).toBeVisible()
-    const code = (await block.innerText()).trim()
-    await page.keyboard.press('Escape')
-    await expect(block).toBeHidden()
-    return code
+    return readGeneratedTheme(page)
 }
 
 function parseExportedArray (code: string): Record<string, unknown>[] {

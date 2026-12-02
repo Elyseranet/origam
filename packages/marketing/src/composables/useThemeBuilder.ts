@@ -273,6 +273,19 @@ export function useThemeBuilder () {
         return propCount + lightCount + darkCount
     })
 
+    /**
+     * Ce qui a changé, par nature (§6.1) : props, variables du thème, jetons de
+     * composant. Une variable éditée dans les deux modes ne compte qu'une fois.
+     */
+    const editBreakdown = computed(() => {
+        const props = Object.values(state.defaults).reduce((n, m) => n + Object.keys(m).length, 0)
+        const edited = new Set([...Object.keys(state.cssVars.light), ...Object.keys(state.cssVars.dark)])
+        const themeVarNames = new Set(themeVars.map(v => v.cssVar))
+        const vars = [...edited].filter(name => themeVarNames.has(name)).length
+
+        return { props, vars, tokens: edited.size - vars, total: props + edited.size }
+    })
+
     /** Number of overridden tokens for a specific mode only (for tab badges). */
     const editCountByMode = (mode: TEditMode): number => {
         return Object.keys(state.cssVars[mode]).length
@@ -316,15 +329,14 @@ export function useThemeBuilder () {
         buildThemeEntry('dark')
     ])
 
-    /** Serialise the diff-only state into a printable `[name].ts` module. */
-    const generatedCode = computed(() => {
+    /** Serialise the diff-only state into a printable `[name].ts` module, for the given modes. */
+    const codeFor = (modes: TEditMode[]): string => {
         const identifier = camelCaseName(state.name)
         const lines: string[] = []
         lines.push('import type { IOrigamTheme } from \'origam/interfaces\'')
         lines.push('')
         lines.push(`export const ${identifier}: IOrigamTheme[] = [`)
 
-        const modes: TEditMode[] = ['light', 'dark']
         modes.forEach((mode, mIdx) => {
             const entry = buildThemeEntry(mode)
             const trailingComma = mIdx < modes.length - 1 ? ',' : ''
@@ -373,7 +385,9 @@ export function useThemeBuilder () {
         lines.push(']')
         lines.push('')
         return lines.join('\n')
-    })
+    }
+
+    const generatedCode = computed(() => codeFor(['light', 'dark']))
 
     /** The same `IOrigamTheme[]` array serialised as pretty JSON. */
     const generatedJson = computed(() => `${JSON.stringify(themeObjects.value, null, 4)}\n`)
@@ -634,6 +648,8 @@ export function useThemeBuilder () {
         editCount,
         editCountByMode,
         generatedCode,
+        codeFor,
+        editBreakdown,
         generatedJson,
         themeObjects,
         fileName,

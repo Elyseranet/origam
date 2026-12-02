@@ -58,7 +58,7 @@ test.describe('/theming · identité enso (#1589)', () => {
 
             // Tout décor appartient à l'en-tête : le corps de l'outil n'en porte aucun.
             const decorInBody = await page.evaluate(() => {
-                const roots = [document.querySelector('.theming__body'), document.querySelector('[data-cy="theming-output"]'), document.querySelector('[data-cy="theming-topbar"]')]
+                const roots = [document.querySelector('.theming__body'), document.querySelector('[data-cy="theming-topbar"]')]
                 return roots.flatMap(r => Array.from(r?.querySelectorAll('[class*="enso"], [data-cy*="petal"], [data-cy^="enso"], [style*="enso"], img[src*="enso"]') ?? [])).length
             })
             expect(decorInBody).toBe(0)
