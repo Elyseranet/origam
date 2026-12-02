@@ -3,7 +3,7 @@
     tag="article"
     class="catalog-tile"
     :class="tileClasses"
-    rounded="lg"
+    rounded="var(--catalog-tile---radius)"
     elevation="none"
     border
     :border-color="borderColor"
@@ -84,9 +84,12 @@
           <origam-chip
             link
             pill
-            size="x-small"
+            size="small"
+            class="catalog-tile__tag"
+            :border="false"
+            :color="tagColor(tag)"
+            :bg-color="tagBackground(tag)"
             :aria-pressed="isActive(tag)"
-            :class="{ 'catalog-tile__tag--on': isActive(tag) }"
             :data-cy="`${dataCy}-tag-${tag.key}`"
             @click="handleTag(tag)"
           >
@@ -144,7 +147,7 @@ const tileClasses = computed(() => [
 ])
 
 const backgroundColor = 'var(--origam-color__surface---raised)'
-const borderColor = 'var(--origam-color__border---subtle)'
+const borderColor = 'var(--catalog-tile__border---color)'
 
 /*********************************************************
  * Contenu
@@ -185,6 +188,10 @@ const hasLine = computed(() => line.value.items !== '')
 const tagsLabel = computed(() => t('catalog_index.tags_label', 'Filter by tag'))
 
 const isActive = (tag: ICatalogFilterTag) => props.activeTags.includes(tag.key)
+
+// Le tag actif prend l'action primaire, les autres la teinte de la maquette ; les deux passent par des tokens.
+const tagColor = (tag: ICatalogFilterTag) => (isActive(tag) ? 'var(--origam-color__action--primary---fg)' : 'var(--catalog-tile__tag---color)')
+const tagBackground = (tag: ICatalogFilterTag) => (isActive(tag) ? 'var(--origam-color__action--primary---bg)' : 'var(--catalog-tile__tag---background-color)')
 
 const handleTag = (tag: ICatalogFilterTag) => {
     emits('tag', tag)
@@ -477,9 +484,8 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         list-style: none;
     }
 
-    &__tag--on {
-        --origam-chip---background-color: var(--origam-color__action--primary---bg);
-        --origam-chip---color: var(--origam-color__action--primary---fg);
+    &__tag {
+        --origam-chip---height-sm: 26px;
     }
 
     &--compact {

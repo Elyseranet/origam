@@ -75,7 +75,7 @@ $pastels: sakura, lavande;
 
     position: relative;
     overflow: hidden;
-    border-radius: var(--origam-radius---lg);
+    border-radius: var(--catalog-tile---radius);
     pointer-events: none;
     background: radial-gradient(
         120% 140% at 85% 20%,

@@ -93,18 +93,21 @@ async function airReport (page: Page, route: string) {
             if (x > 1 && y > 1) overlaps.push(`${ a.el.dataset.cy } x ${ b.el.dataset.cy }`)
         }))
 
-        // Cases : chaque colonne x rangée, hors dernière rangée, doit être couverte par une tuile.
-        const rows = Math.round((lastBottom - gridRect.top - window.scrollY * 0 - 0) / pitch)
-        let holes = 0
+        // Cases : une case vide est un trou si une case occupée la suit dans l'ordre de lecture (la fin de grille peut rester vide).
+        const rows = Math.ceil((lastBottom - gridRect.top - window.scrollY * 0) / pitch)
+        const covered: boolean[] = []
 
-        for (let r = 0; r < rows - 1; r++) {
+        for (let r = 0; r < rows; r++) {
             for (let c = 0; c < 4; c++) {
                 const x = gridRect.left + c * (unitWidth + gap) + unitWidth / 2
                 const y = gridRect.top + r * pitch + unitHeight / 2
 
-                if (!items.some(item => x >= item.rect.left && x <= item.rect.right && y >= item.rect.top && y <= item.rect.bottom)) holes++
+                covered.push(items.some(item => x >= item.rect.left && x <= item.rect.right && y >= item.rect.top && y <= item.rect.bottom))
             }
         }
+
+        const lastCovered = covered.lastIndexOf(true)
+        const holes = covered.slice(0, lastCovered).filter(cell => !cell).length
 
         return {
             gap,
@@ -397,6 +400,46 @@ test.describe('cartes v4 (composants)', () => {
         expect(report.highlights, 'la mise en avant des cartes est supprimée').toBe(0)
     })
 
+    for (const mode of MODES) {
+        test(`carte et tag aux mesures de la maquette v4 (${ mode }) : rayon 14 px, bordure de ligne, tag 12 px d'au moins 26 px sans contour, contraste AA`, async ({ page }) => {
+            await page.setViewportSize({ width: 1440, height: 900 })
+            await openIndex(page, 'components', mode)
+
+            const report = await page.evaluate(() => {
+                const channels = (css: string) => (css.match(/[\d.]+/g) ?? []).map(Number)
+                const linear = (v: number) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }
+                const luminance = (c: number[]) => 0.2126 * linear(c[0]!) + 0.7152 * linear(c[1]!) + 0.0722 * linear(c[2]!)
+                const card = document.querySelector<HTMLElement>('article[data-cy^="components-card-"]')!
+                const chip = card.querySelector<HTMLElement>('.catalog-tile__tags li > *')!
+                const cardStyle = getComputedStyle(card)
+                const chipStyle = getComputedStyle(chip)
+                const bg = channels(chipStyle.backgroundColor)
+                const surface = channels(cardStyle.backgroundColor)
+                const alpha = bg[3] ?? 1
+                const flat = [0, 1, 2].map(i => bg[i]! * alpha + surface[i]! * (1 - alpha))
+                const [a, b] = [luminance(channels(chipStyle.color)), luminance(flat)]
+
+                return {
+                    radius: cardStyle.borderTopLeftRadius,
+                    border: cardStyle.borderTopColor,
+                    fontSize: chipStyle.fontSize,
+                    height: chip.getBoundingClientRect().height,
+                    borderWidth: chipStyle.borderTopWidth,
+                    color: chipStyle.color,
+                    contrast: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+                }
+            })
+
+            expect(report.radius).toBe('14px')
+            expect(report.border).toBe(mode === 'light' ? 'rgba(27, 17, 39, 0.1)' : 'rgba(255, 255, 255, 0.12)')
+            expect(report.fontSize).toBe('12px')
+            expect(report.height).toBeGreaterThanOrEqual(26)
+            expect(report.borderWidth).toBe('0px')
+            expect(report.color).toBe(mode === 'light' ? 'rgb(84, 64, 210)' : 'rgb(168, 156, 250)')
+            expect(report.contrast, 'contraste du tag').toBeGreaterThanOrEqual(4.5)
+        })
+    }
+
     test('tuiles d\'air : toutes les 6 rangées à partir de la 3e, 2x1 en alternance gauche/droite, jamais la dernière, sans chevauchement ni trou', async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 900 })
         await openIndex(page, 'components')
@@ -414,7 +457,7 @@ test.describe('cartes v4 (composants)', () => {
             expect(air.bottom, 'jamais sur la dernière rangée').toBeLessThan(report.gridBottom - 1)
         }
         expect(report.overlaps, 'aucune tuile n\'en recouvre une autre').toEqual([])
-        expect(report.holes, 'aucune case vide hors de la dernière rangée').toBe(0)
+        expect(report.holes, 'aucune case vide avant la dernière case occupée').toBe(0)
         expect(report.overflow, 'aucun débordement horizontal').toBe(false)
     })
 

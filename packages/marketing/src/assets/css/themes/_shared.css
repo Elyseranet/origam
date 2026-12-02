@@ -158,6 +158,11 @@
     --origam-color__plate---b: #f4ece1;
     --origam-color__plate---c: #ebe0f2;
     --catalog-tile__sakura---opacity: 0.95;
+    /* Cartes du catalogue (#1680) : rayon, bordure et tags de la maquette v4 (`v4.css` : 14 px, `--line`, `.tagb`). */
+    --catalog-tile---radius: 14px;
+    --catalog-tile__border---color: rgba(27, 17, 39, 0.1);
+    --catalog-tile__tag---color: #5440d2;
+    --catalog-tile__tag---background-color: rgba(106, 86, 246, 0.09);
     /* Tuiles d'air du catalogue (#1680) : opacité de chaque couche des 6 textures. */
     --catalog-air__petal---opacity: 0.85;
     --catalog-air__petal-drift---opacity: 0.8;
@@ -183,6 +188,9 @@
     --origam-color__plate---c: #cdbfdc;
     --catalog-tile__sakura---opacity: 0.8;
     --catalog-air__washi---opacity: 0.25;
+    --catalog-tile__border---color: rgba(255, 255, 255, 0.12);
+    --catalog-tile__tag---color: #a89cfa;
+    --catalog-tile__tag---background-color: rgba(146, 132, 248, 0.14);
     --origam-color__brand-deep---ink: #0e0915;
     --origam-color__text---source: #c3b8d6;
 }
