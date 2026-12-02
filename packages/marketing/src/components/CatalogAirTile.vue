@@ -3,7 +3,7 @@
     class="catalog-air"
     :class="classes"
   >
-    <img
+    <origam-img
       v-for="image in images"
       :key="image.key"
       class="catalog-air__layer"
@@ -11,9 +11,7 @@
       :src="image.src"
       :sizes="image.sizes"
       alt=""
-      loading="lazy"
-      decoding="async"
-    >
+    />
   </div>
 </template>
 
@@ -28,9 +26,9 @@ import type { ICatalogAirTileProps } from '~/interfaces/catalog-air.interface'
  * @description
  * Une tuile d'air (#1680) : un décor 2×1 sans contenu, qui aère la mosaïque. Pastel, texture et côté se déduisent du rang
  * (cf. `catalog-air.util.ts`) ; la mosaïque lui pose `aria-hidden` et `inert`. Aucun lien, aucun bouton, `pointer-events: none`.
- * Les calques sont des `<img loading="lazy">` natifs (exception documentée au « tout Origam » : `OrigamImg` pose un rôle `img`
- * et un observateur par image, soit des dizaines sur une page, pour un décor qui n'a ni alt ni état) : seul le calque du mode
- * courant se charge, le calque de l'autre mode est en `display: none` et le navigateur ne le demande pas.
+ * Les calques sont des `origam-img` (`alt=""`, chargement paresseux) ; seul le calque du mode courant est affiché,
+ * l'autre est en `display: none`. 
+ * shortcut: `OrigamImg` pose un `IntersectionObserver` et un `aria-label=""` par calque et charge d'emblée 14 calques sur 31 malgré le pli (/components), voir #1725 ; à retirer quand le DS est corrigé.
  ********************************************************/
 const props = defineProps<ICatalogAirTileProps>()
 
@@ -99,8 +97,12 @@ $pastels: sakura, lavande;
         position: absolute;
         max-inline-size: none;
         user-select: none;
-        object-fit: contain;
         pointer-events: none;
+
+        :deep(img) {
+            object-fit: var(--catalog-air---fit, contain);
+            object-position: var(--catalog-air---position, center);
+        }
 
         // Un seul calque par mode : l'autre est retiré, donc jamais demandé.
         &--dark {
@@ -113,7 +115,7 @@ $pastels: sakura, lavande;
         inset: -8px -4px auto auto;
         inline-size: 48%;
         block-size: 115%;
-        object-position: right top;
+        --catalog-air---position: right top;
         opacity: var(--catalog-tile__sakura---opacity);
         mask-image: linear-gradient(to right, transparent 0, #000 28%);
     }
@@ -138,7 +140,7 @@ $pastels: sakura, lavande;
         inset: auto auto 16% 8%;
         inline-size: 46%;
         block-size: 18%;
-        object-fit: fill;
+        --catalog-air---fit: fill;
         opacity: var(--catalog-air__brush-soft---opacity);
     }
 
@@ -162,7 +164,7 @@ $pastels: sakura, lavande;
         inset: auto auto 16% 8%;
         inline-size: 46%;
         block-size: 18%;
-        object-fit: fill;
+        --catalog-air---fit: fill;
         opacity: var(--catalog-air__brush-faint---opacity);
     }
 
@@ -180,8 +182,8 @@ $pastels: sakura, lavande;
         inset: auto 0 -2px 0;
         inline-size: 100%;
         block-size: 62%;
-        object-fit: cover;
-        object-position: center bottom;
+        --catalog-air---fit: cover;
+        --catalog-air---position: center bottom;
         opacity: var(--catalog-air__ridge---opacity);
         mask-image: linear-gradient(to top, #000 40%, transparent);
     }
@@ -198,7 +200,7 @@ $pastels: sakura, lavande;
         inset: 26% auto auto 8%;
         inline-size: 84%;
         block-size: 48%;
-        object-fit: fill;
+        --catalog-air---fit: fill;
         rotate: -4deg;
         opacity: var(--catalog-air__brush---opacity);
     }
@@ -222,32 +224,32 @@ $pastels: sakura, lavande;
         inset: 0;
         inline-size: 100%;
         block-size: 100%;
-        object-fit: none;
-        object-position: center;
+        --catalog-air---fit: none;
         mix-blend-mode: multiply;
         opacity: var(--catalog-air__washi---opacity);
     }
 }
+</style>
 
-// Mode sombre : le calque sombre remplace le clair (même règle que `enso.css`, sans variable de plus).
-:global([data-mode='dark']) .catalog-air__layer--light {
+<style>
+[data-mode='dark'] .catalog-air .catalog-air__layer--light {
     display: none;
 }
 
-:global([data-mode='dark']) .catalog-air__layer--dark {
+[data-mode='dark'] .catalog-air .catalog-air__layer--dark {
     display: block;
 }
 
-:global([data-mode='dark']) .catalog-air--t6 .catalog-air__layer--0 {
+[data-mode='dark'] .catalog-air--t6 .catalog-air__layer--0 {
     mix-blend-mode: screen;
 }
 
 @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-mode])) .catalog-air__layer--light {
+    :root:not([data-mode]) .catalog-air .catalog-air__layer--light {
         display: none;
     }
 
-    :global(:root:not([data-mode])) .catalog-air__layer--dark {
+    :root:not([data-mode]) .catalog-air .catalog-air__layer--dark {
         display: block;
     }
 }
