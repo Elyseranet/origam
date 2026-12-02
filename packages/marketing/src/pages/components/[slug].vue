@@ -34,7 +34,7 @@
         </p>
 
         <origam-btn
-          href="/components"
+          :to="localeHref('/components')"
           prepend-icon="mdi-arrow-left"
           variant="tonal"
           color="primary"
@@ -980,7 +980,7 @@
         </catalog-band>
 
         <origam-container
-          v-if="!displayDoc && catalogEntry"
+          v-if="tocSections.length === 0"
           class="home-container"
         >
           <section
@@ -1136,12 +1136,16 @@
     (catalogEntry.value?.family?.length ?? 0) > 0
   )
   const hasRelated = computed(() => (displayDoc.value?.related?.length ?? 0) > 0)
-  const hasAnatomy = computed(() => !!displayDoc.value?.anatomy)
+  const hasAnatomy = computed(() => !!displayDoc.value?.anatomy?.svg || (displayDoc.value?.anatomy?.legend?.length ?? 0) > 0)
   const hasCssVars = computed(() => (displayDoc.value?.cssVars?.length ?? 0) > 0)
   const hasExposed = computed(() => (displayDoc.value?.exposed?.length ?? 0) > 0)
   const hasComposable = computed(() => !!displayDoc.value?.composable)
-  const hasA11y = computed(() => !!displayDoc.value?.a11y)
-  const hasTokens = computed(() => !!displayDoc.value?.tokens)
+  const hasA11y = computed(() => {
+    const a11y = displayDoc.value?.a11y
+
+    return !!a11y && ((a11y.roles?.length ?? 0) + (a11y.keyboard?.length ?? 0) + (a11y.notes?.length ?? 0)) > 0
+  })
+  const hasTokens = computed(() => (displayDoc.value?.tokens?.excerpt?.length ?? 0) > 0)
   /* Le moteur du playground monte n'importe quel composant du catalogue
      (219) : la section existe dès que le tag de la fiche y est connu. */
   const playgroundComponentName = computed(() => catalogNameOfTag(componentTag.value) ?? null)
