@@ -124,7 +124,7 @@ describe('normalizeSearch', () => {
 })
 
 describe('filterTiles', () => {
-    const tile = (name: string, category: string | null, tagKeys: string[], extra = ''): ICatalogTile => ({
+    const tile = (name: string, category: string | null, tagKeys: string[], extra = '', usedBySlugs: string[] = []): ICatalogTile => ({
         slug: name,
         name,
         to: `/x/${ name }`,
@@ -136,7 +136,8 @@ describe('filterTiles', () => {
         tags: tagKeys.map(key => ({ facet: 'capability', key, label: key })),
         family: [],
         usedBy: [],
-        usedByCount: 0,
+        usedBySlugs,
+        usedByCount: usedBySlugs.length,
         values: [],
         valuesCount: 0,
         previews: [],
@@ -151,26 +152,34 @@ describe('filterTiles', () => {
     ]
 
     it('returns everything with no filter', () => {
-        expect(filterTiles(tiles, { query: '', categories: [], capabilities: [] })).toHaveLength(3)
+        expect(filterTiles(tiles, { query: '', categories: [], capabilities: [], uses: '' })).toHaveLength(3)
     })
 
     it('searches the haystack without accents', () => {
-        expect(filterTiles(tiles, { query: 'evenement', categories: [], capabilities: [] }).map(t => t.name)).toEqual(['Alert'])
+        expect(filterTiles(tiles, { query: 'evenement', categories: [], capabilities: [], uses: '' }).map(t => t.name)).toEqual(['Alert'])
     })
 
     it('combines categories with OR', () => {
-        expect(filterTiles(tiles, { query: '', categories: ['Form', 'Display'], capabilities: [] }).map(t => t.name)).toEqual(['Btn', 'Card'])
+        expect(filterTiles(tiles, { query: '', categories: ['Form', 'Display'], capabilities: [], uses: '' }).map(t => t.name)).toEqual(['Btn', 'Card'])
     })
 
     it('combines capabilities with AND', () => {
-        expect(filterTiles(tiles, { query: '', categories: [], capabilities: ['events', 'keyboard'] }).map(t => t.name)).toEqual(['Btn'])
+        expect(filterTiles(tiles, { query: '', categories: [], capabilities: ['events', 'keyboard'], uses: '' }).map(t => t.name)).toEqual(['Btn'])
     })
 
     it('combines the three facets with AND between them', () => {
-        expect(filterTiles(tiles, { query: 'c', categories: ['Display'], capabilities: ['events'] }).map(t => t.name)).toEqual(['Card'])
+        expect(filterTiles(tiles, { query: 'c', categories: ['Display'], capabilities: ['events'], uses: '' }).map(t => t.name)).toEqual(['Card'])
+    })
+
+    it('keeps only the entries linked to the chosen component, whatever the list shows', () => {
+        const linked = [tile('TIntent', 'Color', [], '', ['btn', 'chip']), tile('TDensity', 'Layout', [], '', ['select']), tile('TPlain', 'Layout', [])]
+
+        expect(filterTiles(linked, { query: '', categories: [], capabilities: [], uses: 'chip' }).map(t => t.name)).toEqual(['TIntent'])
+        expect(filterTiles(linked, { query: '', categories: ['Layout'], capabilities: [], uses: 'chip' })).toHaveLength(0)
+        expect(filterTiles(linked, { query: '', categories: [], capabilities: [], uses: '' })).toHaveLength(3)
     })
 
     it('drops a tile with no category as soon as a category is selected', () => {
-        expect(filterTiles([tile('X', null, [])], { query: '', categories: ['Form'], capabilities: [] })).toHaveLength(0)
+        expect(filterTiles([tile('X', null, [])], { query: '', categories: ['Form'], capabilities: [], uses: '' })).toHaveLength(0)
     })
 })

@@ -302,6 +302,74 @@ test.describe('combinaison de filtres (composants)', () => {
     })
 })
 
+test.describe('tuiles hautes (composants)', () => {
+    test('une tuile n\'est haute que si au moins un aperçu se rend vraiment', async ({ page }) => {
+        test.slow()
+        await page.setViewportSize({ width: 1440, height: 900 })
+        await openIndex(page, 'components')
+
+        const tall = page.locator('article[data-tile$="x2"]')
+        const total = await tall.count()
+        expect(total).toBeGreaterThan(5)
+        // Les aperçus ne se rendent qu'à l'approche de l'écran : on amène chaque tuile haute à l'écran.
+        for (let i = 0; i < total; i++) {
+            await tall.nth(i).evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+            await page.waitForTimeout(150)
+        }
+
+        const empty = await page.evaluate(() => [...document.querySelectorAll('article[data-tile$="x2"]')]
+            .filter(tile => ![...tile.querySelectorAll('.catalog-preview__item')].some(item => item.getBoundingClientRect().height >= 4))
+            .map(tile => tile.getAttribute('data-cy')))
+        expect(empty, 'tuiles hautes sans aucun aperçu visible').toEqual([])
+    })
+})
+
+test.describe('« lié à [composant] »', () => {
+    for (const route of ['types', 'enums', 'interfaces', 'consts']) {
+        test(`/${ route } : le filtre se lit dans l'URL, s'affiche en tag actif, se retire, et ne garde que les entrées liées`, async ({ page }) => {
+            await openIndex(page, route)
+            const total = await tiles(page, route).count()
+            const uses = page.locator(`[data-cy="${ route }-uses"]`)
+            await expect(uses).toBeVisible()
+
+            // Un composant réellement lié à une entrée de la liste : le nom de la 1re aquarelle « utilisé par » d'une tuile large.
+            const slug = await page.evaluate(prefix => {
+                const link = document.querySelector(`article[data-cy^="${ prefix }-card-"] ul[aria-label] .catalog-tile__used-item`)
+                return link?.textContent?.trim() ?? null
+            }, route)
+            test.skip(slug === null, 'aucune tuile large avec ses composants dans cette liste')
+
+            await uses.click()
+            const option = page.locator('[role="option"]', { hasText: new RegExp(`^${ slug }$`) }).first()
+            await option.click()
+
+            await expect(page).toHaveURL(/[?&]lie=/)
+            const linked = await tiles(page, route).count()
+            expect(linked).toBeGreaterThan(0)
+            expect(linked).toBeLessThan(total)
+            const active = page.locator(`[data-cy="${ route }-active-${ new URL(page.url()).searchParams.get('lie') }"]`)
+            await expect(active).toHaveCount(1)
+            await expect(count(page, route)).toHaveText(new RegExp(`^${ linked }\\s+\\p{L}`, 'u'))
+
+            // Partageable : la même adresse, ouverte à froid, rend le même résultat.
+            await page.goto(page.url(), { waitUntil: 'load' })
+            await hydrated(page)
+            await expect(tiles(page, route)).toHaveCount(linked)
+
+            await page.locator(`[data-cy="${ route }-active-${ new URL(page.url()).searchParams.get('lie') }"]`).click()
+            await expect(tiles(page, route)).toHaveCount(total)
+            await expect(page).not.toHaveURL(/lie=/)
+        })
+    }
+
+    test('/components et /utils n\'ont pas cette fin de phrase : aucun `used_by`', async ({ page }) => {
+        for (const route of ['components', 'utils']) {
+            await openIndex(page, route)
+            await expect(page.locator(`[data-cy="${ route }-uses"]`)).toHaveCount(0)
+        }
+    })
+})
+
 test.describe('axe', () => {
     for (const { route } of PAGES) {
         for (const mode of MODES) {

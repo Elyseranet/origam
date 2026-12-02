@@ -184,7 +184,10 @@
             "other": "{count} sous-composants"
         },
         "tags_label": "Filtrer par tag",
-        "empty_description": "Aucune entrée ne correspond à ces filtres. Retirez-en un, ou effacez-les tous."
+        "empty_description": "Aucune entrée ne correspond à ces filtres. Retirez-en un, ou effacez-les tous.",
+        "phrase_uses_lead": "lié à",
+        "phrase_uses_placeholder": "n'importe quel composant",
+        "linked_to_tag": "Lié à {name}"
     },
     "changelog": {
         "meta": {

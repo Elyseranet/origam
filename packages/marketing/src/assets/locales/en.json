@@ -184,7 +184,10 @@
             "other": "{count} sub-components"
         },
         "tags_label": "Filter by tag",
-        "empty_description": "Nothing matches these filters. Remove one, or clear them all."
+        "empty_description": "Nothing matches these filters. Remove one, or clear them all.",
+        "phrase_uses_lead": "linked to",
+        "phrase_uses_placeholder": "any component",
+        "linked_to_tag": "Linked to {name}"
     },
     "changelog": {
         "meta": {

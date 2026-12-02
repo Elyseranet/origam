@@ -178,6 +178,7 @@ defineSlots<Record<string, never>>()
 const { t, tn } = useT()
 const { localeHref } = useLocaleHref()
 
+// Pas de ripple sur le lien du nom : à l'appui il pose `position: relative` en inline et son ::after n'étend plus le lien à toute la tuile.
 const href = computed(() => localeHref(props.tile.to))
 const isApi = computed(() => CATALOG_API_KINDS.includes(props.kind) || props.kind === 'directive')
 const isWide = computed(() => props.tile.cols === 2)

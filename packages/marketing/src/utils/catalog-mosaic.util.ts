@@ -89,13 +89,15 @@ export function normalizeSearch (text: string): string {
     return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 }
 
-/** Garde les tuiles qui passent tous les filtres : recherche ET catégories (OU entre elles) ET capacités (ET entre elles). */
+/** Garde les tuiles qui passent tous les filtres : recherche ET catégories (OU entre elles) ET capacités (ET entre elles) ET composant lié. */
 export function filterTiles (tiles: readonly ICatalogTile[], filters: ICatalogFilters): ICatalogTile[] {
     const query = normalizeSearch(filters.query)
 
     return tiles.filter(tile => {
         if (query && !tile.haystack.includes(query)) return false
         if (filters.categories.length > 0 && (tile.category === null || !filters.categories.includes(tile.category))) return false
+
+        if (filters.uses && !tile.usedBySlugs.includes(filters.uses)) return false
 
         return filters.capabilities.every(key => tile.tags.some(tag => tag.facet === 'capability' && tag.key === key))
     })

@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { CATALOG_INDEX_ROUTES, CATALOG_PREVIEW_SKIPPED_PROPS, CATALOG_TILE_MAX_LISTED, CATALOG_TILE_MAX_PREVIEWS } from '~/consts/catalog-mosaic.const'
+import { CATALOG_INDEX_ROUTES, CATALOG_TILE_MAX_LISTED, CATALOG_TILE_MAX_PREVIEWS } from '~/consts/catalog-mosaic.const'
 import { CATALOG_CATEGORY_ICONS } from '~/consts/catalog-icon.const'
 import { CATALOG_FILTER_FACET, CATALOG_QUERY_KEY } from '~/enums/catalog-mosaic.enum'
 import { useReferenceCatalog, useReferenceCategoryTiles } from '~/composables/useApiReference'
@@ -10,7 +10,8 @@ import type {
     ICatalogEntry,
     ICatalogFilters,
     ICatalogFilterTag,
-    ICatalogTile
+    ICatalogTile,
+    ICatalogUsesOption
 } from '~/interfaces/catalog-index.interface'
 import type { ICatalogCategoryTile } from '~/interfaces/catalog-tile.interface'
 import type { TReferenceKind } from '~/types/api-reference.type'
@@ -115,10 +116,11 @@ export async function useCatalogIndex (kind: TReferenceKind) {
             tags,
             family,
             usedBy: (entry.usedBy ?? []).slice(0, CATALOG_TILE_MAX_LISTED).map(user => ({ slug: user.slug, name: user.name, icon: catalogIcon('component', user.slug) })),
+            usedBySlugs: (entry.usedBy ?? []).map(user => user.slug),
             usedByCount: entry.usedByComponentCount ?? entry.usedBy?.length ?? 0,
             values: values.slice(0, CATALOG_TILE_MAX_LISTED * 2),
             valuesCount: entry.valueCount ?? values.length,
-            previews: (entry.previewVariants ?? []).filter(variant => !CATALOG_PREVIEW_SKIPPED_PROPS.some(prop => prop in variant.props)).slice(0, CATALOG_TILE_MAX_PREVIEWS),
+            previews: (entry.previewVariants ?? []).slice(0, CATALOG_TILE_MAX_PREVIEWS),
             nature,
             haystack: normalizeSearch([entry.name, description ?? '', categoryLabel(category), ...tags.map(tag => tag.label), ...family, ...values].join(' '))
         }
@@ -136,7 +138,8 @@ export async function useCatalogIndex (kind: TReferenceKind) {
     const filters = computed<ICatalogFilters>(() => ({
         query: readText(route.query[CATALOG_QUERY_KEY.QUERY]),
         categories: readList(route.query[CATALOG_QUERY_KEY.CATEGORY]),
-        capabilities: readList(route.query[CATALOG_QUERY_KEY.CAPABILITY])
+        capabilities: readList(route.query[CATALOG_QUERY_KEY.CAPABILITY]),
+        uses: readText(route.query[CATALOG_QUERY_KEY.USES])
     }))
 
     const writeFilters = (next: ICatalogFilters) => {
@@ -149,6 +152,7 @@ export async function useCatalogIndex (kind: TReferenceKind) {
         assign(CATALOG_QUERY_KEY.QUERY, next.query)
         assign(CATALOG_QUERY_KEY.CATEGORY, next.categories.join(','))
         assign(CATALOG_QUERY_KEY.CAPABILITY, next.capabilities.join(','))
+        assign(CATALOG_QUERY_KEY.USES, next.uses)
 
         return router.replace({ query })
     }
@@ -159,13 +163,16 @@ export async function useCatalogIndex (kind: TReferenceKind) {
     const setCategories = (categoriesKeys: string[]) => writeFilters({ ...filters.value, categories: categoriesKeys })
     const toggleCategory = (key: string) => writeFilters({ ...filters.value, categories: toggle(filters.value.categories, key) })
 
+    const setUses = (uses: string) => writeFilters({ ...filters.value, uses })
+
     const toggleTag = (tag: ICatalogFilterTag) => {
+        if (tag.facet === CATALOG_FILTER_FACET.COMPONENT) return setUses('')
         if (tag.facet === CATALOG_FILTER_FACET.CATEGORY) return toggleCategory(tag.key)
 
         return writeFilters({ ...filters.value, capabilities: toggle(filters.value.capabilities, tag.key) })
     }
 
-    const clear = () => writeFilters({ query: filters.value.query, categories: [], capabilities: [] })
+    const clear = () => writeFilters({ query: filters.value.query, categories: [], capabilities: [], uses: '' })
 
     /*********************************************************
      * Résultat
@@ -174,9 +181,27 @@ export async function useCatalogIndex (kind: TReferenceKind) {
 
     const allTags = computed(() => new Map<string, ICatalogFilterTag>(tiles.value.flatMap(tile => tile.tags.map(tag => [`${ tag.facet }:${ tag.key }`, tag] as [string, ICatalogFilterTag]))))
 
+    /*********************************************************
+     * « Lié à … »
+     *
+     * @description
+     * Les composants qui emploient au moins une entrée de la liste, dans l'ordre alphabétique : la fin de la
+     * phrase de recherche. Vide pour les listes sans `used_by` (composants, utils…), qui n'ont pas cette fin.
+     ********************************************************/
+    const usesOptions = computed<ICatalogUsesOption[]>(() => {
+        const names = new Map<string, string>()
+
+        for (const entry of entries.value) {
+            for (const user of entry.usedBy ?? []) names.set(user.slug, user.name)
+        }
+
+        return [...names].map(([value, title]) => ({ title, value })).sort((a, b) => a.title.localeCompare(b.title))
+    })
+
     const activeFilters = computed<ICatalogFilterTag[]>(() => [
         ...filters.value.categories.map(key => ({ facet: CATALOG_FILTER_FACET.CATEGORY, key, label: categoryLabel(key) })),
-        ...filters.value.capabilities.map(key => allTags.value.get(`${ CATALOG_FILTER_FACET.CAPABILITY }:${ key }`) ?? { facet: CATALOG_FILTER_FACET.CAPABILITY, key, label: key })
+        ...filters.value.capabilities.map(key => allTags.value.get(`${ CATALOG_FILTER_FACET.CAPABILITY }:${ key }`) ?? { facet: CATALOG_FILTER_FACET.CAPABILITY, key, label: key }),
+        ...(filters.value.uses ? [{ facet: CATALOG_FILTER_FACET.COMPONENT, key: filters.value.uses, label: t('catalog_index.linked_to_tag', 'Linked to {name}', { name: usesOptions.value.find(option => option.value === filters.value.uses)?.title ?? filters.value.uses }) }] : [])
     ])
 
     const activeKeys = computed(() => [...filters.value.categories, ...filters.value.capabilities])
@@ -193,6 +218,8 @@ export async function useCatalogIndex (kind: TReferenceKind) {
         total: computed(() => entries.value.length),
         setQuery,
         setCategories,
+        setUses,
+        usesOptions,
         toggleCategory,
         toggleTag,
         clear

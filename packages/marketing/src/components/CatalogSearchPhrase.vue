@@ -19,6 +19,24 @@
       hide-details
       :data-cy="`${dataCy}-search`"
     />
+
+    <template v-if="hasUses">
+      <span class="catalog-phrase__lead">{{ usesLead }}</span>
+
+      <origam-select
+        v-model="linked"
+        class="catalog-phrase__uses enso-art"
+        :style="brush"
+        :items="usesOptions"
+        :placeholder="usesPlaceholder"
+        persistent-placeholder
+        :aria-label="usesLead"
+        variant="underlined"
+        clearable
+        hide-details
+        :data-cy="`${dataCy}-uses`"
+      />
+    </template>
   </form>
 </template>
 
@@ -51,6 +69,14 @@ const { t } = useT()
 const brush = ensoArtVars(CATALOG_PHRASE_BRUSH, CATALOG_PHRASE_BRUSH_WIDTH)
 
 const lead = computed(() => t('catalog_index.phrase_lead', 'I am looking for'))
+const usesLead = computed(() => t('catalog_index.phrase_uses_lead', 'linked to'))
+const usesPlaceholder = computed(() => t('catalog_index.phrase_uses_placeholder', 'any component'))
+const hasUses = computed(() => props.usesOptions.length > 0)
+
+const linked = computed({
+    get: () => props.uses || null,
+    set: (value: string | null) => emits('update:uses', value ?? '')
+})
 
 const query = computed({
     get: () => props.modelValue,
@@ -76,6 +102,17 @@ defineExpose({})
     font-size: clamp(1.125rem, 2.2vw, 1.375rem);
     font-weight: 600;
     color: var(--origam-color__text---primary);
+
+    &__uses {
+        --origam-field---font-size: inherit;
+        --origam-field---font-weight: 500;
+
+        flex: 1 1 220px;
+        min-inline-size: min(220px, 100%);
+        max-inline-size: 320px;
+        padding-block-end: 6px;
+        background: var(--enso-art) left bottom / 100% 10px no-repeat;
+    }
 
     &__field {
         --origam-field---font-size: inherit;

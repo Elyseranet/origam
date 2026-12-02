@@ -40,9 +40,6 @@ export const CATALOG_TILE_MAX_LISTED = 6
 /** Aperçus de variantes rendus au plus dans une tuile. */
 export const CATALOG_TILE_MAX_PREVIEWS = 4
 
-/** Un aperçu qui porte l'une de ces props charge un média (audio, vidéo) : il n'est pas rendu dans une tuile. */
-export const CATALOG_PREVIEW_SKIPPED_PROPS: readonly string[] = ['src']
-
 /** Marge (px) avant l'entrée à l'écran à laquelle un aperçu commence à se rendre. */
 export const CATALOG_PREVIEW_ROOT_MARGIN = 200
 

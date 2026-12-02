@@ -33,7 +33,10 @@
           :model-value="filters.query"
           :placeholder="placeholder"
           :data-cy="dataCy"
+          :uses="filters.uses"
+          :uses-options="usesOptions"
           @update:model-value="setQuery"
+          @update:uses="setUses"
         />
       </template>
 
@@ -146,6 +149,8 @@ const {
     total,
     setQuery,
     setCategories,
+    setUses,
+    usesOptions,
     toggleCategory,
     toggleTag,
     clear

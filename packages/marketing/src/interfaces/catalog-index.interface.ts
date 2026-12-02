@@ -62,6 +62,8 @@ export interface ICatalogTile {
     tags: ICatalogFilterTag[]
     family: string[]
     usedBy: ICatalogUsedBy[]
+    /** Slug de TOUS les composants qui l'emploient (`usedBy` n'en montre que quelques-uns). */
+    usedBySlugs: string[]
     usedByCount: number
     values: string[]
     valuesCount: number
@@ -77,6 +79,8 @@ export interface ICatalogFilters {
     query: string
     categories: string[]
     capabilities: string[]
+    /** Slug du composant auquel l'entrée doit être liée (`used_by`) ; vide : n'importe lequel. */
+    uses: string
 }
 
 export interface ICatalogIndexLayoutProps {
@@ -101,14 +105,24 @@ export interface ICatalogIndexLayoutProps {
 
 export interface ICatalogIndexLayoutSlots {}
 
+export interface ICatalogUsesOption {
+    title: string
+    value: string
+}
+
 export interface ICatalogSearchPhraseProps {
     modelValue: string
     placeholder: string
     dataCy: string
+    /** Composant auquel l'entrée est liée (slug) ; vide : n'importe lequel. */
+    uses: string
+    /** Composants proposés ; vide, la fin de la phrase (« lié à … ») n'est pas rendue. */
+    usesOptions: ICatalogUsesOption[]
 }
 
 export interface ICatalogSearchPhraseEmits {
     (e: 'update:modelValue', value: string): void
+    (e: 'update:uses', value: string): void
 }
 
 export interface ICatalogCategoryBandProps {
