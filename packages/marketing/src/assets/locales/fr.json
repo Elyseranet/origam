@@ -463,8 +463,7 @@
                 "zone_label": "Zone {nums}",
                 "zones_label": "Zones {nums}",
                 "zone_aria": "{zones} : où #{slot} s’affiche dans le schéma d’anatomie",
-                "schema_hint": "Survolez, sélectionnez ou touchez un slot, ou choisissez une zone du schéma, pour relier les deux.",
-                "no_zone": "Pas de zone sur le schéma"
+                "schema_hint": "Survolez, sélectionnez ou touchez un slot, ou choisissez une zone du schéma, pour relier les deux."
             },
             "hero": {
                 "props_count": "{count} props",
