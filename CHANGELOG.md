@@ -16,6 +16,15 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.48.12] - 2026-12-03
+
+### Fixed — `OrigamThemeProvider` : `mode="auto"` sous une marque suit le mode hérité (#1696)
+
+- Cause : un bloc de marque (`[data-theme="X"]`) redéclare tout le jeu de jetons, en clair, sur l'élément du provider. En `mode="auto"`, le provider n'émettait pas de `data-mode`, si bien que la feuille sombre ne pouvait jamais s'appliquer : une page sombre redevenait claire dans tout sous-arbre de marque.
+- Correctif : sous une marque, `auto` se résout au mode de l'ancêtre `[data-mode]` le plus proche, tenu à jour par un `MutationObserver`, sinon à la préférence système. Sans marque, rien ne change : l'élément ne déclare aucun jeton et hérite. En SSR, le rendu est inchangé et la résolution se fait au montage.
+- `ensureSystemPreference` est désormais exporté par `theme.composable`.
+- Vérifié : TU `OrigamThemeProvider.spec.ts`, e2e `theme-provider.spec.ts` et `marketing-playground-host.spec.ts` (aperçu en Auto, sites clair et sombre).
+
 ## [2.48.11] - 2026-12-03
 
 ### Added — `BASE_COMPONENTS` et `TComponentModule` : les briques de base classées par module cible (#1716)

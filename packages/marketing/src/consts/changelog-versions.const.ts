@@ -18,6 +18,17 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.48.12',
+        date: '2026-12-03',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v24812.summary',
+        summaryFallback: '1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v24812.h1', textFallback: 'OrigamThemeProvider : mode="auto" sous une marque suit le mode hérité (#1696)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.48.11',
         date: '2026-12-03',
         type: 'patch',
