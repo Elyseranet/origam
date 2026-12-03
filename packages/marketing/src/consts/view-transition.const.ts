@@ -18,6 +18,13 @@ export const VIEW_TRANSITION_TYPE = {
  */
 export const VIEW_TRANSITION_MAX_NAMED_TILES = 500
 
+/**
+ * Au-delà de ce nombre d'entrées dans la liste (total, pas affichées) le filtrage n'appelle plus `startViewTransition` :
+ * le navigateur capture la page entière avant et après, et le retour à la liste complète (1 010 cartes sur /interfaces)
+ * est l'état le plus lourd, quel que soit le nombre de cartes affichées au départ.
+ */
+export const VIEW_TRANSITION_MAX_ANIMATED_TILES = 500
+
 /** Marque posée sur les éléments d'une carte qui portent un nom partagé, pour les retrouver et les retirer. */
 export const VIEW_TRANSITION_HERO_ATTR = 'data-vt-hero'
 

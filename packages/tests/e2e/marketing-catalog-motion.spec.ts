@@ -198,7 +198,9 @@ test.describe('catalogue — transitions (#1730)', () => {
         await expect.poll(async () => (await recorded(page)).length).toBeGreaterThan(afterFilter)
     })
 
-    test('une très longue liste (/interfaces, ~1 000 cartes) ne nomme aucune carte et filtre sans attendre', async ({ page }) => {
+    test('une très longue liste (/interfaces, ~1 000 cartes) ne nomme aucune carte, n\'appelle pas startViewTransition et filtre en moins de 2 s sous CPU ralenti 4×', async ({ page }) => {
+        await recordTransitions(page)
+
         const baseURL = test.info().project.use.baseURL!
         await page.context().addCookies([{ name: 'origam-theme', value: 'origam', url: baseURL }])
         await page.goto('/interfaces', { waitUntil: 'load' })
@@ -209,8 +211,17 @@ test.describe('catalogue — transitions (#1730)', () => {
 
         expect(named).toBe(0)
 
+        // Le runner de CI est plus lent que le poste : le filtre doit rester sous 2 s avec un CPU quatre fois plus lent.
+        const cdp = await page.context().newCDPSession(page)
+
+        await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
+
+        const started = Date.now()
+
         await page.locator('[data-cy="interfaces-search"] input').fill('IAccentColorProps')
-        await expect(page).toHaveURL(/[?&]q=/, { timeout: 1500 })
+        await expect(page).toHaveURL(/[?&]q=/, { timeout: 2000 })
+        expect(Date.now() - started).toBeLessThan(2000)
+        expect(await recorded(page)).toEqual([])
     })
 
     test('les durées de transition sont celles du DS', async ({ page }) => {

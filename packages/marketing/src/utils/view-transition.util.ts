@@ -9,10 +9,10 @@ const prefersReducedMotion = (): boolean => window.matchMedia('(prefers-reduced-
 /**
  * Exécute `update` (qui change l'état affiché) dans une View Transition : le navigateur photographie avant, attend
  * la mise à jour du DOM, photographie après, puis anime la différence en CSS (`::view-transition-*`).
- * Sans l'API, ou sous `prefers-reduced-motion: reduce`, la mise à jour est simplement immédiate.
+ * Sans l'API, sous `prefers-reduced-motion: reduce`, ou quand `enabled` est faux, la mise à jour est simplement immédiate.
  */
-export async function runViewTransition (update: () => Promise<unknown> | unknown): Promise<void> {
-    if (!supportsViewTransition() || prefersReducedMotion()) {
+export async function runViewTransition (update: () => Promise<unknown> | unknown, enabled = true): Promise<void> {
+    if (!enabled || !supportsViewTransition() || prefersReducedMotion()) {
         await update()
 
         return

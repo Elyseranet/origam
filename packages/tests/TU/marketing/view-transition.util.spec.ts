@@ -31,6 +31,18 @@ describe('runViewTransition', () => {
         expect(update).toHaveBeenCalledTimes(1)
     })
 
+    it('ne lance aucune transition quand `enabled` est faux', async () => {
+        stubReducedMotion(false)
+
+        const update = vi.fn()
+        const start = vi.fn()
+
+        Object.defineProperty(document, 'startViewTransition', { value: start, configurable: true })
+        await runViewTransition(update, false)
+        expect(start).not.toHaveBeenCalled()
+        expect(update).toHaveBeenCalledTimes(1)
+    })
+
     it('ne lance aucune transition sous prefers-reduced-motion', async () => {
         stubReducedMotion(true)
 
