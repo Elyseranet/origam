@@ -2804,8 +2804,10 @@
             "cta_secondary": "En savoir plus"
         },
         "card": {
-            "components_label": "Composants utilisés",
-            "chips_label": "Composants utilisés dans ce wireframe"
+            "components_line": {
+                "one": "{count} composant",
+                "other": "{count} composants"
+            }
         }
     },
     "legal_notice": {
