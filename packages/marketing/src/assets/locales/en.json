@@ -1850,7 +1850,7 @@
             },
             "used_by": "Used by",
             "used_by_prop": "prop",
-        "used_by_count": {
+            "used_by_count": {
                 "one": "{count} reference",
                 "other": "{count} references"
             },
@@ -2068,6 +2068,21 @@
                 "p1": "This page describes how versions are numbered and announced. origam publishes no long-term-support line, no support window and no guaranteed response time.",
                 "eyebrow": "Limits",
                 "p2": "I am the only maintainer of origam."
+            }
+        },
+        "anatomy": {
+            "major": "Major",
+            "minor": "Minor",
+            "patch": "Patch",
+            "label": "Version {version}"
+        },
+        "timeline": {
+            "title": "The last {count} minors",
+            "lead": "One entry per minor, with the breaking change flagged when there is one. The detail is in the changelog.",
+            "breaking": "Breaking",
+            "patches": {
+                "one": "{count} patch",
+                "other": "{count} patches"
             }
         }
     },
@@ -2651,7 +2666,7 @@
             "mode_dark": "Dark",
             "announcement": "Identity: {name}",
             "pane_render": "Rendered now",
-            "card_title": "Release 2.18",
+            "card_title": "Release {version}",
             "card_subtitle": "Shipping today",
             "card_text": "Not one line of this card is styled by this page. Every radius, border, shadow and tone comes from the identity you picked.",
             "card_cta": "Deploy",
@@ -2659,7 +2674,7 @@
             "card_chip": "Stable",
             "card_switch": "Auto-update",
             "card_field_label": "Release tag",
-            "card_field_placeholder": "v2.18.4",
+            "card_field_placeholder": "v{version}",
             "disclaimer": "Live components from the published origam package. Not a screenshot.",
             "pane_code": "The props that did it",
             "code_note": "What this identity declares — the rest is inherited from the baseline. Props, not a stylesheet.",
@@ -2673,35 +2688,44 @@
             "subtitle": "Every API, every composable, every prop — designed for Composition API and TypeScript from day one.",
             "vue3": {
                 "title": "Vue 3 native",
-                "description": "Built with Composition API and script setup. No legacy Options API shim, no Vue 2 baggage — just clean, idiomatic Vue 3."
+                "description": "Built with Composition API and script setup. No legacy Options API shim, no Vue 2 baggage — just clean, idiomatic Vue 3.",
+                "eyebrow": "Vue 3"
             },
             "theming": {
                 "title": "Theming, props-first",
-                "description": "A theme is an IOrigamTheme object: its components block sets component props first, semantic tokens second. A single resolver (ADR-005) applies it across the whole catalogue with no per-component opt-in. The package ships the base theme; the site's {count} other identities are examples written with the same API."
+                "description": "A theme is an IOrigamTheme object: its components block sets component props first, semantic tokens second. A single resolver (ADR-005) applies it across the whole catalogue with no per-component opt-in. The package ships the base theme; the site's {count} other identities are examples written with the same API.",
+                "eyebrow": "Theme",
+                "plate": "props"
             },
             "charts": {
                 "title": "{families} families, {charts} chart types",
-                "description": "From the atomic button to line, area, donut, heatmap and candlestick charts, in one coherent package."
+                "description": "From the atomic button to line, area, donut, heatmap and candlestick charts, in one coherent package.",
+                "eyebrow": "Catalogue"
             },
             "a11y": {
                 "title": "Tested with axe-core on {count} stories",
-                "description": "An axe-core sweep runs over every story in the catalogue, on its default variant, on every CI run; only serious and critical violations block. It is an automated check, not a WCAG conformance audit."
+                "description": "An axe-core sweep runs over every story in the catalogue, on its default variant, on every CI run; only serious and critical violations block. It is an automated check, not a WCAG conformance audit.",
+                "eyebrow": "Accessibility"
             },
             "css": {
                 "title": "CSS-first architecture",
-                "description": "We reach for :has() and color-mix() directly in the DS's own CSS. Container queries and view-transition-name are feature-detected via useCssSupport() and exposed to your components — we don't rely on them internally yet."
+                "description": "We reach for :has() and color-mix() directly in the DS's own CSS. Container queries and view-transition-name are feature-detected via useCssSupport() and exposed to your components — we don't rely on them internally yet.",
+                "eyebrow": "CSS"
             },
             "treeshake": {
                 "title": "Pay for what it does",
-                "description": "ESM build: you import only what you use."
+                "description": "ESM build: you import only what you use.",
+                "eyebrow": "Bundle"
             },
             "composables": {
                 "title": "Headless composables",
-                "description": "Cross-cutting logic — color, layout, accessibility — ships as reusable composables. Complex families like Chart, DataTable and Transition expose their own dedicated logic too — not every component does."
+                "description": "Cross-cutting logic — color, layout, accessibility — ships as reusable composables. Complex families like Chart, DataTable and Transition expose their own dedicated logic too — not every component does.",
+                "eyebrow": "Logic"
             },
             "mit": {
                 "title": "MIT licensed",
-                "description": "No license fees, no usage restrictions. origam is and will remain open source."
+                "description": "No license fees, no usage restrictions. origam is and will remain open source.",
+                "eyebrow": "License"
             }
         },
         "weaknesses": {

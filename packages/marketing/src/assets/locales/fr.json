@@ -1838,7 +1838,7 @@
             },
             "used_by": "Utilisé par",
             "used_by_prop": "prop",
-        "used_by_count": {
+            "used_by_count": {
                 "one": "{count} référence",
                 "other": "{count} références"
             },
@@ -2068,6 +2068,21 @@
                 "p1": "Cette page décrit comment les versions sont numérotées et annoncées. origam ne publie aucune ligne à support long terme, aucune fenêtre de support et aucun délai de réponse garanti.",
                 "eyebrow": "Limites",
                 "p2": "Je suis l'unique mainteneur d'origam."
+            }
+        },
+        "anatomy": {
+            "major": "Majeur",
+            "minor": "Mineur",
+            "patch": "Patch",
+            "label": "Version {version}"
+        },
+        "timeline": {
+            "title": "Les {count} dernières mineures",
+            "lead": "Une entrée par mineure, la rupture signalée quand elle existe. Le détail est dans le journal.",
+            "breaking": "Rupture",
+            "patches": {
+                "one": "{count} correctif",
+                "other": "{count} correctifs"
             }
         }
     },
@@ -2651,7 +2666,7 @@
             "mode_dark": "Sombre",
             "announcement": "Identité : {name}",
             "pane_render": "Rendu actuel",
-            "card_title": "Version 2.18",
+            "card_title": "Version {version}",
             "card_subtitle": "Publiée aujourd'hui",
             "card_text": "Pas une seule ligne de cette carte n'est stylée par cette page. Chaque rayon, bordure, ombre et teinte vient de l'identité choisie.",
             "card_cta": "Déployer",
@@ -2659,7 +2674,7 @@
             "card_chip": "Stable",
             "card_switch": "Mise à jour automatique",
             "card_field_label": "Tag de version",
-            "card_field_placeholder": "v2.18.4",
+            "card_field_placeholder": "v{version}",
             "disclaimer": "Composants réels du package origam publié. Pas une capture d'écran.",
             "pane_code": "Les props qui ont fait le travail",
             "code_note": "Ce que cette identité déclare — le reste est hérité de la base. Des props, pas une feuille de style.",
@@ -2673,35 +2688,44 @@
             "subtitle": "Chaque API, chaque composable, chaque prop — pensés pour la Composition API et TypeScript dès le premier jour.",
             "vue3": {
                 "title": "Vue 3 natif",
-                "description": "Construit avec la Composition API et script setup. Pas de shim Options API, pas d'héritage Vue 2 — juste du Vue 3 idiomatique et propre."
+                "description": "Construit avec la Composition API et script setup. Pas de shim Options API, pas d'héritage Vue 2 — juste du Vue 3 idiomatique et propre.",
+                "eyebrow": "Vue 3"
             },
             "theming": {
                 "title": "Theming, props d'abord",
-                "description": "Un thème est un objet IOrigamTheme : son bloc components règle d'abord les props des composants, les tokens sémantiques ensuite. Un seul résolveur (ADR-005) l'applique à tout le catalogue, sans inscription par composant. Le paquet livre le thème de base ; les {count} autres identités du site sont des exemples écrits avec la même API."
+                "description": "Un thème est un objet IOrigamTheme : son bloc components règle d'abord les props des composants, les tokens sémantiques ensuite. Un seul résolveur (ADR-005) l'applique à tout le catalogue, sans inscription par composant. Le paquet livre le thème de base ; les {count} autres identités du site sont des exemples écrits avec la même API.",
+                "eyebrow": "Thème",
+                "plate": "props"
             },
             "charts": {
                 "title": "{families} familles, {charts} types de graphiques",
-                "description": "Du bouton atomique aux graphiques en ligne, aire, donut, heatmap et chandelier, dans un seul paquet cohérent."
+                "description": "Du bouton atomique aux graphiques en ligne, aire, donut, heatmap et chandelier, dans un seul paquet cohérent.",
+                "eyebrow": "Catalogue"
             },
             "a11y": {
                 "title": "Testé avec axe-core sur {count} stories",
-                "description": "Un balayage axe-core parcourt chaque story du catalogue, sur sa variante par défaut, à chaque CI ; seules les violations serious et critical bloquent. C'est un contrôle automatisé, pas un audit de conformité WCAG."
+                "description": "Un balayage axe-core parcourt chaque story du catalogue, sur sa variante par défaut, à chaque CI ; seules les violations serious et critical bloquent. C'est un contrôle automatisé, pas un audit de conformité WCAG.",
+                "eyebrow": "Accessibilité"
             },
             "css": {
                 "title": "Architecture CSS-first",
-                "description": "Nous utilisons directement :has() et color-mix() dans le CSS du DS lui-même. Container queries et view-transition-name sont détectés via useCssSupport() et exposés à vos composants — nous ne nous en servons pas encore en interne."
+                "description": "Nous utilisons directement :has() et color-mix() dans le CSS du DS lui-même. Container queries et view-transition-name sont détectés via useCssSupport() et exposés à vos composants — nous ne nous en servons pas encore en interne.",
+                "eyebrow": "CSS"
             },
             "treeshake": {
                 "title": "Vous payez ce que le composant fait",
-                "description": "Build ESM : on n'importe que ce qu'on utilise."
+                "description": "Build ESM : on n'importe que ce qu'on utilise.",
+                "eyebrow": "Poids"
             },
             "composables": {
                 "title": "Composables headless",
-                "description": "Les logiques transversales — couleur, layout, accessibilité — sont exposées comme composables réutilisables. Les familles complexes comme Chart, DataTable et Transition exposent aussi leur propre logique dédiée — mais ce n'est pas le cas de chaque composant."
+                "description": "Les logiques transversales — couleur, layout, accessibilité — sont exposées comme composables réutilisables. Les familles complexes comme Chart, DataTable et Transition exposent aussi leur propre logique dédiée — mais ce n'est pas le cas de chaque composant.",
+                "eyebrow": "Logique"
             },
             "mit": {
                 "title": "Licence MIT",
-                "description": "Pas de frais de licence, pas de restrictions d'usage. origam est et restera open source."
+                "description": "Pas de frais de licence, pas de restrictions d'usage. origam est et restera open source.",
+                "eyebrow": "Licence"
             }
         },
         "weaknesses": {

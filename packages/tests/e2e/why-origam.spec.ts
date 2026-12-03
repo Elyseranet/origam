@@ -5,7 +5,7 @@
  * Vérifie que la page /why-origam utilise bien les composants origam :
  * - Zéro balise HTML brute (h1-h6, ul, ol, li, table, thead, tbody, tr, th, td)
  * - Les titres sont rendus par OrigamTitle (élément portant la classe origam-title)
- * - Les 8 cellules "strengths" sont dans un seul panneau (OrigamSheet) avec avatar OrigamAvatar
+ * - Les 8 forces sont des cartes v4 d'une mosaïque (bande lavande), la première mise en avant
  * - La liste "weaknesses" est une liste de lignes plates (pas de carte) avec icône OrigamIcon
  * - Aucun tableau comparatif ni concurrent nommé (#1543, A6 et A8)
  * - Les icônes ✓/✗ du tableau ont une couleur intent success/error visible
@@ -65,21 +65,45 @@ test.describe('why-origam — redesign', () => {
         await expect(page.locator('#why-usecases-title')).toBeAttached()
     })
 
-    test('la bande d\'identités du hero liste les 8 marques', async ({ page }) => {
-        const identities = page.locator('.why-hero__identity')
-        await expect(identities).toHaveCount(8)
+    test('le sceau enso de la bande démo compte les 8 identités, la page n\'a plus de bande de pastilles', async ({ page }) => {
+        const seal = page.locator('[data-cy="why-demo-seal"]')
+        await expect(seal).toBeVisible()
+        await expect(seal.locator('.enso-seal__value')).toHaveText('8')
+        await expect(page.locator('.why-hero__identity')).toHaveCount(0)
     })
 
-    test('les 8 cellules "strengths" sont dans un seul panneau, chacune avec un OrigamAvatar', async ({ page }) => {
-        const cells = page.locator('.why-strengths__cell')
-        await expect(cells).toHaveCount(8)
+    test('la mosaïque des forces : 8 cartes v4 dans une grille sans trou, le thème par props mis en avant', async ({ page }) => {
+        const tiles = page.locator('[data-cy="why-strengths-mosaic"] [data-cy^="why-strength-"]')
+        await expect(tiles).toHaveCount(8)
+        await expect(page.locator('.why-strengths__cell')).toHaveCount(8)
 
-        const avatars = page.locator('.why-strengths__avatar')
-        const count = await avatars.count()
-        expect(count).toBe(8)
-        for (let i = 0; i < count; i++) {
-            await expect(avatars.nth(i)).toHaveClass(/origam-avatar/)
-        }
+        const theming = page.locator('[data-cy="why-strength-theming"]')
+        await expect(theming).toHaveClass(/origam-card/)
+        await expect(theming).toHaveAttribute('data-shape', 'wide')
+        await expect(page.locator('[data-cy="why-strength-charts"]')).toHaveAttribute('data-shape', 'tall')
+
+        const fill = await page.evaluate(() => {
+            const box = document.querySelector('[data-cy="why-strengths-mosaic"]')!.getBoundingClientRect()
+            const area = [...document.querySelectorAll('.why-strengths__cell')].reduce((sum, cell) => {
+                const r = cell.getBoundingClientRect()
+                return sum + r.width * r.height
+            }, 0)
+            return area / (box.width * box.height)
+        })
+        expect(fill).toBeGreaterThan(0.93)
+    })
+
+    test('chaque carte porte son titre en h3 OrigamTitle, et le chiffre de la carte « catalogue » vient du build', async ({ page }) => {
+        const titles = page.locator('.why-tile__name')
+        await expect(titles).toHaveCount(8)
+        for (let i = 0; i < 8; i++) await expect(titles.nth(i)).toHaveClass(/origam-title/)
+        await expect(page.locator('[data-cy="why-strength-charts"] .enso-seal__value')).toHaveText(/^\d+$/)
+    })
+
+    test('la carte de démo porte la version courante du changelog, pas « 2.18 »', async ({ page }) => {
+        const card = page.locator('[data-cy="why-demo-stage"] .origam-card')
+        await expect(card).not.toContainText('2.18')
+        await expect(card).toContainText(/(Release|Version) \d+\.\d+\.\d+/)
     })
 
     test('aucun tableau comparatif ni concurrent nommé (#1543, A6 et A8)', async ({ page }) => {

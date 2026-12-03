@@ -7,45 +7,81 @@ import type { IStrength, IUseCase, IWeakness } from '~/interfaces/why-origam.int
  */
 export const WHY_STRENGTHS: IStrength[] = [
     {
-        icon: 'mdi-vuejs',
-        titleKey: 'why_origam.strengths.vue3.title',
-        descriptionKey: 'why_origam.strengths.vue3.description'
-    },
-    {
-        icon: 'mdi-palette-outline',
+        id: 'theming',
+        eyebrowKey: 'why_origam.strengths.theming.eyebrow',
+        eyebrowFallback: 'Theme',
+        shape: 'wide',
+        pastel: 'lavande',
+        highlight: true,
+        plateKey: 'why_origam.strengths.theming.plate',
+        plateFallback: 'props',
         titleKey: 'why_origam.strengths.theming.title',
         descriptionKey: 'why_origam.strengths.theming.description',
         descriptionParams: { count: WHY_DEMO_THEMES.length - 1 }
     },
     {
-        icon: 'mdi-chart-line',
+        id: 'charts',
+        eyebrowKey: 'why_origam.strengths.charts.eyebrow',
+        eyebrowFallback: 'Catalogue',
+        shape: 'tall',
+        pastel: 'ciel',
+        plateValue: BUILD_STATS.componentFamilies,
         titleKey: 'why_origam.strengths.charts.title',
         titleParams: { families: BUILD_STATS.componentFamilies, charts: BUILD_STATS.chartTypes },
         descriptionKey: 'why_origam.strengths.charts.description'
     },
     {
-        icon: 'mdi-human',
+        id: 'vue3',
+        eyebrowKey: 'why_origam.strengths.vue3.eyebrow',
+        eyebrowFallback: 'Vue 3',
+        shape: 'small',
+        pastel: 'matcha',
+        titleKey: 'why_origam.strengths.vue3.title',
+        descriptionKey: 'why_origam.strengths.vue3.description'
+    },
+    {
+        id: 'composables',
+        eyebrowKey: 'why_origam.strengths.composables.eyebrow',
+        eyebrowFallback: 'Logic',
+        shape: 'wide',
+        pastel: 'abricot',
+        titleKey: 'why_origam.strengths.composables.title',
+        descriptionKey: 'why_origam.strengths.composables.description'
+    },
+    {
+        id: 'css',
+        eyebrowKey: 'why_origam.strengths.css.eyebrow',
+        eyebrowFallback: 'CSS',
+        shape: 'small',
+        pastel: 'abricot',
+        titleKey: 'why_origam.strengths.css.title',
+        descriptionKey: 'why_origam.strengths.css.description'
+    },
+    {
+        id: 'a11y',
+        eyebrowKey: 'why_origam.strengths.a11y.eyebrow',
+        eyebrowFallback: 'Accessibility',
+        shape: 'wide',
+        pastel: 'sakura',
         titleKey: 'why_origam.strengths.a11y.title',
         titleParams: { count: BUILD_STATS.a11ySweptStories },
         descriptionKey: 'why_origam.strengths.a11y.description'
     },
     {
-        icon: 'mdi-language-css3',
-        titleKey: 'why_origam.strengths.css.title',
-        descriptionKey: 'why_origam.strengths.css.description'
-    },
-    {
-        icon: 'mdi-package-variant-closed',
+        id: 'treeshake',
+        eyebrowKey: 'why_origam.strengths.treeshake.eyebrow',
+        eyebrowFallback: 'Bundle',
+        shape: 'small',
+        pastel: 'matcha',
         titleKey: 'why_origam.strengths.treeshake.title',
         descriptionKey: 'why_origam.strengths.treeshake.description'
     },
     {
-        icon: 'mdi-puzzle-outline',
-        titleKey: 'why_origam.strengths.composables.title',
-        descriptionKey: 'why_origam.strengths.composables.description'
-    },
-    {
-        icon: 'mdi-scale-balance',
+        id: 'mit',
+        eyebrowKey: 'why_origam.strengths.mit.eyebrow',
+        eyebrowFallback: 'License',
+        shape: 'small',
+        pastel: 'lavande',
         titleKey: 'why_origam.strengths.mit.title',
         descriptionKey: 'why_origam.strengths.mit.description'
     }

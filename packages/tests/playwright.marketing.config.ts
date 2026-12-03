@@ -181,6 +181,9 @@ const MARKETING_GREEN_SPECS = [
     // 8/8 sous chromium, serveur de dev isolé sur un port à nous.
     'intro-content.spec.ts',
 
+    // #1648 — /stability : anatomie du numéro (version lue dans le changelog), épinglage, frise des 4 dernières mineures.
+    'stability.spec.ts',
+
     // #944 — la forme du menu déroulant sous les 8 identités. Le fichier
     // existait depuis longtemps SANS être gardé : il était inscrit dans
     // `e2e/_support/baseline/spec-coverage.json` comme non exécuté, donc la
