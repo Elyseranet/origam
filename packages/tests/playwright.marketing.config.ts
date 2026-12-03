@@ -259,6 +259,10 @@ const MARKETING_GREEN_SPECS = [
     // Mesure d'admission : voir la PR (A/B rouge sur le parent, repeat-each).
     'marketing-catalog-related-categories.spec.ts',
 
+    // Intégration de la refonte (#1684, #1681) : 110/110 sur `--repeat-each=5` contre le build servi.
+    'catalog-slot-zones.spec.ts',
+    'marketing-component-type-links.spec.ts',
+
     // #1517 lot 4B — les 6 cartes de la bibliotheque de la home ouvrent une VRAIE
     // categorie du catalogue (depend de la base, comme components.spec.ts).
     // Mesure d'admission : voir la PR #1534 (rouge sur la coquille de develop).
