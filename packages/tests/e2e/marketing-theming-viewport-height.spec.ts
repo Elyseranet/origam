@@ -23,6 +23,7 @@
 
 import { expect, test, type Page } from '@playwright/test'
 import { requireMarketingDb } from './_support/require-marketing-db'
+import { waitForHydration } from './_support/hydration'
 
 // #835 — voir marketing-theme-builder.spec.ts pour le contexte complet.
 requireMarketingDb()
@@ -55,7 +56,7 @@ async function boxMetrics (page: Page, selector: string): Promise<IBoxMetrics | 
 
 async function gotoTheming (page: Page): Promise<void> {
     await page.goto('/theming')
-    await page.waitForLoadState('networkidle')
+    await waitForHydration(page)
 }
 
 test.describe('Theme Builder · viewport-height clipping', () => {

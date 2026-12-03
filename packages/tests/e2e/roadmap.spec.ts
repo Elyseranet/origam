@@ -39,6 +39,7 @@ import AxeBuilder from '@axe-core/playwright'
 
 // @ts-expect-error script .mjs sans déclaration de types
 import { measure } from '../../marketing/scripts/generate-build-stats.mjs'
+import { waitForHydration } from './_support/hydration'
 
 /** Chiffres que le build mesure dans le dépôt (#1545) : la page doit afficher ceux-là. */
 const STATS = measure()
@@ -59,14 +60,14 @@ const CATALOGUE_SANITY_FLOOR = 50
 test.describe('roadmap — DS-first', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('la page se charge sans erreur JS console', async ({ page }) => {
         const errors: string[] = []
         page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         const criticalErrors = errors.filter(e =>
             !e.includes('favicon') && !e.includes('DevTools')
         )
@@ -111,8 +112,7 @@ test.describe('roadmap — DS-first', () => {
 
         for (const [cy, target] of jumps) {
             await page.goto(BASE)
-            await page.waitForLoadState('networkidle')
-
+            await waitForHydration(page)
             const link = page.locator(`[data-cy="${cy}"]`)
             await expect(link).toHaveClass(/origam-btn/)
             await link.click()

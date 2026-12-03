@@ -17,18 +17,19 @@
 
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { waitForHydration } from './_support/hydration'
 
 test.describe('/components — catalogue', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/components')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('la page se charge avec status 200 et sans erreur JS console', async ({ page }) => {
         const errors: string[] = []
         page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
         await page.goto('/components')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         const critical = errors.filter(e =>
             !e.includes('favicon') && !e.includes('DevTools') && !e.includes('404')
         )
@@ -94,7 +95,7 @@ test.describe('/components — catalogue', () => {
 test.describe('/components/btn — page détail', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/components/btn')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await page.waitForTimeout(500)
     })
 
@@ -102,7 +103,7 @@ test.describe('/components/btn — page détail', () => {
         const errors: string[] = []
         page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
         await page.goto('/components/btn')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await page.waitForTimeout(500)
         const critical = errors.filter(e =>
             !e.includes('favicon') && !e.includes('DevTools') && !e.includes('404')
@@ -372,7 +373,7 @@ test.describe('/components/btn — page détail', () => {
 test.describe('/components/btn-group — page sous-composant', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/components/btn-group')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await page.waitForTimeout(500)
     })
 
@@ -395,8 +396,7 @@ test.describe('/components/btn-group — page sous-composant', () => {
 test.describe('/components/unknown-slug — fallback 404', () => {
     test('la page affiche le fallback not-found sans crash', async ({ page }) => {
         await page.goto('/components/this-slug-does-not-exist-xyz')
-        await page.waitForLoadState('networkidle')
-
+        await waitForHydration(page)
         const notFound = page.locator('[data-cy="component-not-found"]')
         await expect(notFound).toBeVisible()
 

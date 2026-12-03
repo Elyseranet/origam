@@ -19,20 +19,21 @@
 
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { waitForHydration } from './_support/hydration'
 
 const BASE = '/changelog'
 
 test.describe('changelog — DS-first', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('la page se charge sans erreur JS console', async ({ page }) => {
         const errors: string[] = []
         page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         const criticalErrors = errors.filter(e =>
             !e.includes('favicon') && !e.includes('DevTools')
         )
@@ -126,9 +127,14 @@ test.describe('changelog — DS-first', () => {
     })
 
     test('les chips de type/highlights de la carte sont des OrigamChip (.origam-chip)', async ({ page }) => {
-        const chips = page.locator('[data-cy="changelog-release-card"] .origam-chip')
-        const count = await chips.count()
-        expect(count).toBeGreaterThan(4)
+        // Le contrat ne dépend pas de la release affichée (la plus récente peut n'avoir qu'un
+        // highlight, #1610) : un chip de type de release + UN chip par highlight, tous OrigamChip.
+        const card = page.locator('[data-cy="changelog-release-card"]')
+        const highlights = await card.locator('.changelog-release__highlight').count()
+        expect(highlights).toBeGreaterThan(0)
+        await expect(card.locator('.changelog-release__type.origam-chip')).toHaveCount(1)
+        await expect(card.locator('.changelog-release__highlight .origam-chip.changelog-release__highlight-badge')).toHaveCount(highlights)
+        await expect(card.locator('.origam-chip')).toHaveCount(1 + highlights)
     })
 
     test('le lien vers le changelog complet sur GitHub est un OrigamBtn (.origam-btn)', async ({ page }) => {

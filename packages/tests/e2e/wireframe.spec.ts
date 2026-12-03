@@ -21,6 +21,7 @@
 
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { waitForHydration } from './_support/hydration'
 
 const ROUTE = '/wireframe'
 const LAYOUT_IDS = ['dashboard', 'settings', 'auth', 'list-detail', 'pricing', 'landing']
@@ -38,7 +39,7 @@ test.describe('Wireframe page — /wireframe', () => {
         })
 
         await page.goto(ROUTE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('route /wireframe répond 200 (page chargée)', async ({ page }) => {
