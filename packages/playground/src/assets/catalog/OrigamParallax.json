@@ -40,15 +40,15 @@
     {
       "name": "event",
       "label": "event",
-      "tsType": "\"orientation\" | \"scroll\" | \"move\" | undefined",
+      "tsType": "\"move\" | \"scroll\" | \"orientation\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "move",
       "hasFactoryDefault": false,
       "options": [
-        "orientation",
+        "move",
         "scroll",
-        "move"
+        "orientation"
       ],
       "control": "select",
       "source": "types"
@@ -78,15 +78,15 @@
     {
       "name": "direction",
       "label": "direction",
-      "tsType": "\"both\" | \"horizontal\" | \"vertical\" | undefined",
+      "tsType": "\"vertical\" | \"horizontal\" | \"both\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "vertical",
       "hasFactoryDefault": false,
       "options": [
-        "both",
+        "vertical",
         "horizontal",
-        "vertical"
+        "both"
       ],
       "control": "select",
       "description": "Direction of the parallax effect.\n - `'vertical'` (default) → translateY based on vertical scroll progress.\n - `'horizontal'`         → translateX based on vertical scroll progress.\n - `'both'`               → translate on both axes; on `event=\"move\"`\n                           this maps to a 2D mouse ratio.",

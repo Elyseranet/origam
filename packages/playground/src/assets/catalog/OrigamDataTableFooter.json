@@ -349,14 +349,14 @@
     {
       "name": "align",
       "label": "align",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"baseline\" | \"stretch\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"baseline\" | \"stretch\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "baseline",
         "stretch"
       ],
@@ -366,14 +366,14 @@
     {
       "name": "alignSm",
       "label": "alignSm",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"baseline\" | \"stretch\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"baseline\" | \"stretch\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "baseline",
         "stretch"
       ],
@@ -383,14 +383,14 @@
     {
       "name": "alignMd",
       "label": "alignMd",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"baseline\" | \"stretch\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"baseline\" | \"stretch\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "baseline",
         "stretch"
       ],
@@ -400,14 +400,14 @@
     {
       "name": "alignLg",
       "label": "alignLg",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"baseline\" | \"stretch\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"baseline\" | \"stretch\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "baseline",
         "stretch"
       ],
@@ -417,14 +417,14 @@
     {
       "name": "alignXl",
       "label": "alignXl",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"baseline\" | \"stretch\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"baseline\" | \"stretch\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "baseline",
         "stretch"
       ],
@@ -434,14 +434,14 @@
     {
       "name": "alignXxl",
       "label": "alignXxl",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"baseline\" | \"stretch\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"baseline\" | \"stretch\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "baseline",
         "stretch"
       ],

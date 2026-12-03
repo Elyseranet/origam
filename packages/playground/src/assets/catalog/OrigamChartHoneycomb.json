@@ -23,14 +23,14 @@
     {
       "name": "colorMode",
       "label": "colorMode",
-      "tsType": "\"heatmap\" | \"categorical\" | undefined",
+      "tsType": "\"categorical\" | \"heatmap\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "categorical",
       "hasFactoryDefault": false,
       "options": [
-        "heatmap",
-        "categorical"
+        "categorical",
+        "heatmap"
       ],
       "control": "select",
       "description": "Colour-mapping strategy.\n`'categorical'` — each tile gets a colour from `colorScheme` or the intent cycle.\n`'heatmap'` — `value` drives a gradient between `heatmapColorRange` endpoints.",

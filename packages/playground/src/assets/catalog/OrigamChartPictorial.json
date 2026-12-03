@@ -70,14 +70,14 @@
     {
       "name": "mode",
       "label": "mode",
-      "tsType": "\"fill\" | \"stack\" | undefined",
+      "tsType": "\"stack\" | \"fill\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "stack",
       "hasFactoryDefault": false,
       "options": [
-        "fill",
-        "stack"
+        "stack",
+        "fill"
       ],
       "control": "select",
       "description": "Rendering mode.\n- `'stack'` — classic isotype: rows of small repeated icons (default).\n- `'fill'` — one large icon per category, clip-masked from the bottom\n  up to the fill ratio, like a thermometer / glass fill effect.\n  The unfilled portion shows the icon silhouette as a faint \"shadow\".",
