@@ -18,7 +18,7 @@
             variant="text"
             size="small"
             :aria-label="buttonLabel"
-            data-cy="copy-button"
+            data-cy="origam-clipboard-default-trigger"
             @click="copy"
           />
         </template>
