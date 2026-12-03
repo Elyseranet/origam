@@ -1,7 +1,7 @@
 {
   "kind": "composable",
-  "exportedAt": "2026-11-25T09:44:37.698Z",
-  "sourceCommit": "275da4ff9",
+  "exportedAt": "2026-12-03T06:44:06.938Z",
+  "sourceCommit": "8414f81a5",
   "entryCount": 149,
   "entries": [
     {
@@ -11969,6 +11969,15 @@
           "position": 6,
           "description_key": "",
           "description_fallback": "When true, elevationClasses and elevationStyles resolve to empty. Bridges the flat prop of Btn / Card without requiring a separate useElevation call."
+        },
+        {
+          "name": "statusForcesIntent",
+          "type": "boolean",
+          "required": false,
+          "default_value": "true",
+          "position": 7,
+          "description_key": null,
+          "description_fallback": null
         }
       ],
       "returns": [
