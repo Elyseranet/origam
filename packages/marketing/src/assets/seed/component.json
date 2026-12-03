@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-03T09:40:17.495Z",
-  "sourceCommit": "4af9985b8",
+  "exportedAt": "2026-12-03T17:15:30.810Z",
+  "sourceCommit": "6a4506db0",
   "entryCount": 215,
   "entries": [
     {
@@ -471,8 +471,8 @@
               "label": "closable",
               "props": {
                 "text": "Click × to close.",
-                "status": "info",
                 "title": "Dismissable",
+                "status": "info",
                 "closable": true
               }
             }
