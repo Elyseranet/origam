@@ -7,15 +7,15 @@
     {
       "name": "preset",
       "label": "preset",
-      "tsType": "\"error\" | \"no-data\" | \"no-results\" | \"offline\" | \"locked\" | undefined",
+      "tsType": "\"no-data\" | \"no-results\" | \"error\" | \"offline\" | \"locked\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "no-data",
       "hasFactoryDefault": false,
       "options": [
-        "error",
         "no-data",
         "no-results",
+        "error",
         "offline",
         "locked"
       ],
@@ -59,19 +59,19 @@
     {
       "name": "iconColor",
       "label": "iconColor",
-      "tsType": "\"success\" | \"info\" | \"warning\" | \"ghost\" | \"primary\" | \"neutral\" | \"secondary\" | \"danger\" | undefined",
+      "tsType": "\"neutral\" | \"primary\" | \"secondary\" | \"ghost\" | \"success\" | \"warning\" | \"danger\" | \"info\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "success",
-        "info",
-        "warning",
-        "ghost",
-        "primary",
         "neutral",
+        "primary",
         "secondary",
-        "danger"
+        "ghost",
+        "success",
+        "warning",
+        "danger",
+        "info"
       ],
       "control": "select",
       "description": "Override the preset's icon color (the semantic intent that maps\nto `--origam-color__action--{intent}---bg` /\n`--origam-color__feedback--{intent}---bg`).",

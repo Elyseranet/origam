@@ -62,14 +62,14 @@
     {
       "name": "size",
       "label": "size",
-      "tsType": "\"default\" | \"x-small\" | \"small\" | \"large\" | \"x-large\" | undefined",
+      "tsType": "\"x-small\" | \"small\" | \"default\" | \"large\" | \"x-large\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "default",
         "x-small",
         "small",
+        "default",
         "large",
         "x-large"
       ],
@@ -1731,15 +1731,15 @@
     {
       "name": "contentDisplay",
       "label": "contentDisplay",
-      "tsType": "\"block\" | \"grid\" | \"contents\" | \"flex\" | undefined",
+      "tsType": "\"block\" | \"contents\" | \"flex\" | \"grid\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
         "block",
-        "grid",
         "contents",
-        "flex"
+        "flex",
+        "grid"
       ],
       "control": "select",
       "description": "*******************************************************\ncontentDisplay",
