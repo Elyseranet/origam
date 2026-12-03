@@ -3103,7 +3103,7 @@ juste à côté de l'autre corrigée aurait été incohérent.
 
 Non touché volontairement : `changelog.versions.v210.h1` / `v200.h1`
 (légitimes, ces versions ont réellement livré ça), les ADR
-`packages/docs/internal/adr-00{1,2,3,4}-*.md` (historique de décision), et
+`adr/adr-00{1,2,3,4}-*.md` (historique de décision), et
 `packages/docs/integrations/theming-authoring.md`, qui mentionne l'export
 Tokens Studio comme **format d'entrée possible** du champ `tokens` — une
 capacité d'`IOrigamTheme`, pas notre pipeline de build.

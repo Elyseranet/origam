@@ -1085,8 +1085,7 @@ by its bare name, because `useDefaults()` returns a NEW object the compiled
 template never sees (verified repro: `OrigamSelectionControl`'s
 `:type="type"` binding rendered `<input>` with NO `type` attribute at all
 under a theme setting `type: 'checkbox'` — no checkbox semantics, no
-`update:modelValue`, ever). Full writeup: ADR-005 (`adr-005-theme-props-resolution.md`, removed with
-`packages/docs` in #1727 — see the history before that lot).
+`update:modelValue`, ever). Full writeup: `adr/adr-005-theme-props-resolution.md`.
 
 **What this means when you read or write a component:**
 
@@ -1145,8 +1144,7 @@ under a theme setting `type: 'checkbox'` — no checkbox semantics, no
 **Read the section above first.** This one adds one rung *below* the theme
 ranks it describes, inside the same getter, and contradicts none of it.
 
-ADR: `adr-005-variant-as-props-preset.md` (removed with `packages/docs` in
-#1727 — see the history before that lot). The campaign
+ADR: `adr/adr-005-variant-as-props-preset.md`. The campaign
 landed as: **lot 1** (PR #1001) the mechanism alone, no component touched;
 **lot 2** (PR #1008, commit `4630927ca`, published as v2.19.0) **the pilot
 `OrigamKbd`**; lot 3 (#1007) `IOpacityProps` + backdrop surfaces; lot 5
@@ -1331,7 +1329,7 @@ per-side logical props are added upstream, before any further conversion —
 measured the same day at **0 occurrence out of 20** across
 `packages/ds/src/interfaces/Commons`, while the physical-per-side and
 logical-per-axis grids are both complete. The rule behind it is
-`adr-007-directional-props.md`'s directive: *if a format exists, it exists
+`adr/adr-007-directional-props.md`'s directive: *if a format exists, it exists
 everywhere; we do not do half of one.* Not detailed here because it is not
 written yet — check that interface surface before concluding a variant's effect
 is inexpressible as a prop.
