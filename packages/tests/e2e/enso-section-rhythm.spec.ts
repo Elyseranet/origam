@@ -35,7 +35,8 @@ const PAGES: IPageContract[] = [
     { path: '/privacy', surfaces: ['overlay', 'overlay', 'overlay', 'overlay', 'overlay', 'overlay'] },
     { path: '/contact', surfaces: ['overlay'] },
     { path: '/wireframe', surfaces: ['overlay'] },
-    { path: '/why-origam', surfaces: ['sunken', 'default', 'default', 'sunken'] },
+    // #1648 : démo sur papier, forces sur lavande (mosaïque), « ce qui manque » sur papier, cas d'usage en sunken.
+    { path: '/why-origam', surfaces: ['default', 'overlay', 'default', 'sunken'] },
     { path: '/stability' },
     { path: '/roadmap', surfaces: ['default', 'overlay', 'default', 'overlay'] },
     { path: '/changelog', surfaces: ['default', 'overlay'] },
