@@ -107,6 +107,7 @@ dispatcher. Inherited from `IDimensionProps` / `IMarginProps` /
 | `minHeight` / `maxHeight` | `number \| string` | `undefined` | Min / max height bounds. |
 | `bgColor` | `TIntent \| string` | `undefined` | Background color painted behind the chart surface. |
 | `elevation` | `TElevation` | `undefined` | Shadow rung (`xs` → `xl`) applied to the chart surface. |
+| `border` / `borderTop` / `borderRight` / `borderBottom` / `borderLeft` / `borderBlock` / `borderInline` / `borderInlineStart` / `borderInlineEnd` / `borderBlockStart` / `borderBlockEnd` | `IBorderProps` | `undefined` | Border on the chart surface (`IBorderProps`, same grammar as every other component), so a theme can set a rule in props. |
 | `rounded` | `TRounded \| string \| boolean` | `undefined` | Corner radius shorthand. |
 | `roundedTopLeft` / `roundedTopRight` / `roundedBottomLeft` / `roundedBottomRight` | `string` | `undefined` | Per-corner radius override — takes precedence over `rounded` for the corner it targets. |
 | `padding` / `paddingTop` / `paddingRight` / `paddingBottom` / `paddingLeft` / `paddingBlock` / `paddingInline` | `string \| number` | `undefined` | Padding shorthand and per-side overrides. |

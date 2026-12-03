@@ -29,6 +29,7 @@ const page = ref(1)
 | `length` | `number \| string` | `undefined` | Total number of pages |
 | `totalVisible` | `number \| string` | `undefined` | Max visible page buttons (auto-fills with ellipsis) |
 | `start` | `number` | `1` | First page number. Also used as the fallback initial active page when `modelValue` is omitted in uncontrolled mode — since `start` itself defaults to `1`, a consumer passing neither prop still gets page 1 highlighted. |
+| `rounded` / `roundedTopLeft` / `roundedTopRight` / `roundedBottomLeft` / `roundedBottomRight` / `roundedStartStart` / `roundedStartEnd` / `roundedEndStart` / `roundedEndEnd` | `IRoundedProps` | `undefined` | Corner radius of the row, inherited by every page / first / prev / next / last button (`rounded="full"` gives pill buttons, `"none"` square ones). Unset keeps the `--origam-pagination---border-radius` token (8px). |
 
 ## First / last page shortcuts
 

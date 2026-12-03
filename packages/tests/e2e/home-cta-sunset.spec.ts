@@ -155,6 +155,23 @@ test.describe('Dosage D1 « Brume légère »', () => {
         })
     }
 
+    /* #1748 : le nuage est coupé net à gauche et à droite si le pigment touche la bordure de l'AVIF. */
+    for (const file of ['cloud-1-250.avif', 'cloud-1-500.avif']) {
+        test(`${ file } : aucune bordure de l'image ne porte de pigment opaque`, async ({ page }) => {
+            await page.goto(EDITORIAL, { waitUntil: 'load' })
+            const edge = await page.evaluate(async (url) => {
+                const bmp = await createImageBitmap(await (await fetch(url)).blob())
+                const ctx = new OffscreenCanvas(bmp.width, bmp.height).getContext('2d')!
+                ctx.drawImage(bmp, 0, 0)
+                const { data, width, height } = ctx.getImageData(0, 0, bmp.width, bmp.height)
+                const col = (x: number) => Math.max(...Array.from({ length: height }, (_, y) => data[(y * width + x) * 4 + 3]))
+                const row = (y: number) => Math.max(...Array.from({ length: width }, (_, x) => data[(y * width + x) * 4 + 3]))
+                return { left: col(0), right: col(width - 1), top: row(0), bottom: row(height - 1) }
+            }, `/brand/enso/shared/${ file }`)
+            for (const [side, alpha] of Object.entries(edge)) expect(alpha, `${ file } bord ${ side }`).toBeLessThan(16)
+        })
+    }
+
     test('le dosage D1 couvre toutes les pages éditoriales : support, roadmap, changelog, stability', async ({ page }) => {
         for (const path of ['/support', '/roadmap', '/changelog', '/stability']) {
             await openCta(page, path)
