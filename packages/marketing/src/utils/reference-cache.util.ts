@@ -63,28 +63,24 @@ export function referenceNeighboursCacheKey (kind: string, slug: string): string
 }
 
 /**
- * Supprime TOUTES les variantes en cache (`limit` × locale) de la fiche
- * `kind`/`slug`.
- *
- * La clé stockée est échappée par Nitro, donc `limit` et `locale` ne se
- * séparent plus du slug : on liste les clés du dossier `reference-doc` et on
- * retient celles qui commencent par l'échappement de `v1:doc:<kind>:<slug>:`
- * et se terminent par une locale connue. Une fiche voisine dont le slug
- * prolonge celui-ci (`btn` / `btngroup`) peut être purgée au passage : un
- * cache évincé en trop se recalcule, un cache oublié sert une édition périmée.
+ * Supprime du dossier de cache `name` toute entrée dont le nom de fichier
+ * (clé échappée par Nitro) commence par `prefix` et, si `suffixes` est fourni,
+ * se termine par l'un d'eux. Un cache évincé en trop se recalcule, un cache
+ * oublié sert une édition périmée : un préfixe trop large est donc le bon côté
+ * de l'erreur.
  *
  * Non bloquante : toute erreur de stockage est journalisée, jamais relancée —
  * l'édition est déjà en base, le TTL reste le filet. Renvoie le nombre
  * d'entrées supprimées.
  */
-export async function invalidateReferenceDoc (
+async function purgeCacheEntries (
     storage: IReferenceCacheStorage,
-    kind: string,
-    slug: string
+    name: string,
+    prefix: string,
+    what: string,
+    suffixes?: string[]
 ): Promise<number> {
-    const folder = `${NITRO_HANDLERS_CACHE_STORAGE_BASE}:${REFERENCE_CACHE_NAMES.doc}`
-    const prefix = escapeNitroCacheKey(`${REFERENCE_CACHE_FORMAT_VERSION}:doc:${kind}:${slug}:`)
-    const localeSuffixes = I18N_LOCALE_CODES.map(l => `${escapeNitroCacheKey(l)}.json`)
+    const folder = `${NITRO_HANDLERS_CACHE_STORAGE_BASE}:${name}`
     let removed = 0
 
     try {
@@ -92,15 +88,55 @@ export async function invalidateReferenceDoc (
         for (const key of keys) {
             const file = key.slice(folder.length + 1)
             if (!key.startsWith(`${folder}:`) || !file.startsWith(prefix)) continue
-            if (!localeSuffixes.some(s => file.endsWith(s))) continue
+            if (suffixes && !suffixes.some(s => file.endsWith(s))) continue
             await storage.removeItem(key)
             removed++
         }
     } catch (error) {
-        console.error(
-            `[reference-cache] invalidation de ${kind}/${slug} échouée — l'entrée expirera au TTL`,
-            error
-        )
+        console.error(`[reference-cache] invalidation de ${what} échouée — l'entrée expirera au TTL`, error)
     }
     return removed
+}
+
+/**
+ * Supprime TOUTES les variantes en cache (`limit` × locale) de la fiche
+ * `kind`/`slug`.
+ *
+ * La clé stockée est échappée par Nitro, donc `limit` et `locale` ne se
+ * séparent plus du slug : on retient les clés qui commencent par l'échappement
+ * de `v1:doc:<kind>:<slug>:` et se terminent par une locale connue. Une fiche
+ * voisine dont le slug prolonge celui-ci (`btn` / `btngroup`) peut être purgée
+ * au passage.
+ */
+export async function invalidateReferenceDoc (
+    storage: IReferenceCacheStorage,
+    kind: string,
+    slug: string
+): Promise<number> {
+    return purgeCacheEntries(
+        storage,
+        REFERENCE_CACHE_NAMES.doc,
+        escapeNitroCacheKey(`${REFERENCE_CACHE_FORMAT_VERSION}:doc:${kind}:${slug}:`),
+        `${kind}/${slug}`,
+        I18N_LOCALE_CODES.map(l => `${escapeNitroCacheKey(l)}.json`)
+    )
+}
+
+/**
+ * Supprime les vues de LISTE de la famille `kind` qu'une édition de fiche peut
+ * changer (#1078) : le catalogue (toutes ses variantes catégorie × limit ×
+ * locale), les catégories, les tuiles de catégorie et les voisins de TOUTES les
+ * fiches de la famille — une édition de `category` déplace la fiche dans
+ * l'ordre, donc change le précédent/suivant de ses nouvelles et anciennes
+ * voisines, pas seulement le sien. Mêmes garanties que `invalidateReferenceDoc`.
+ */
+export async function invalidateReferenceKind (storage: IReferenceCacheStorage, kind: string): Promise<number> {
+    const v = REFERENCE_CACHE_FORMAT_VERSION
+    const counts = await Promise.all([
+        [REFERENCE_CACHE_NAMES.catalog, `${v}:catalog:${kind}`],
+        [REFERENCE_CACHE_NAMES.categories, `${v}:categories:${kind}`],
+        [REFERENCE_CACHE_NAMES.categoryTiles, `${v}:category-tiles:${kind}`],
+        [REFERENCE_CACHE_NAMES.neighbours, `${v}:neighbours:${kind}:`]
+    ].map(([name, key]) => purgeCacheEntries(storage, name, escapeNitroCacheKey(key), `${name} de ${kind}`)))
+    return counts.reduce((a, b) => a + b, 0)
 }

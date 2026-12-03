@@ -31,6 +31,23 @@ export const repoRoot = path.resolve(__dirname, '..', '..', '..')
 export const dsSrc = path.join(repoRoot, 'packages', 'ds', 'src')
 
 /**
+ * Heritage names that WRAP another interface: `extends Omit<IBase, 'x'>` extends
+ * IBase, not "Omit". Recording the wrapper made 80+ `extends` relations point at
+ * `pick` / `omit`, which no catalogue entry has (#1353).
+ */
+const HERITAGE_WRAPPERS = new Set(['Pick', 'Omit', 'Partial', 'Required', 'Readonly'])
+
+export function heritageBaseName (node, sf) {
+    let name = node.expression.getText(sf)
+    let args = node.typeArguments
+    while (HERITAGE_WRAPPERS.has(name) && args?.[0] && ts.isTypeReferenceNode(args[0])) {
+        name = args[0].typeName.getText(sf)
+        args = args[0].typeArguments
+    }
+    return name
+}
+
+/**
  * kebab-case a symbol name, reproducing the EXISTING marketing convention so
  * the generator never creates a duplicate of an already-curated slug.
  *
@@ -248,7 +265,7 @@ export function extractFile (domainKey, file, program, checker) {
             if (node.heritageClauses) {
                 for (const hc of node.heritageClauses) {
                     if (hc.token === ts.SyntaxKind.ExtendsKeyword) {
-                        for (const t of hc.types) ext.push(t.expression.getText(sf))
+                        for (const t of hc.types) ext.push(heritageBaseName(t, sf))
                     }
                 }
             }

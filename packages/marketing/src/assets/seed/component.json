@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-03T09:40:17.495Z",
-  "sourceCommit": "4af9985b8",
+  "exportedAt": "2026-12-03T16:44:41.462Z",
+  "sourceCommit": "8ae0bec6e",
   "entryCount": 215,
   "entries": [
     {
@@ -71355,7 +71355,7 @@
         "note_fallback": null,
         "story_url": "/stories/?story=components-grids--design",
         "doc_url": "/docs/components/Grids/OrigamGrids.html",
-        "parent_slug": "grids",
+        "parent_slug": null,
         "kind_extra": {
           "a11y": {
             "notes": [
@@ -72483,16 +72483,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "family",
-          "to_kind": "component",
-          "to_slug": "grids",
-          "to_name": "Grids",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.grids.description",
-          "description_fallback": "Responsive 12-column grid system (Container, Row, Col, Spacer)."
-        },
         {
           "rel_type": "family",
           "to_kind": "component",
@@ -80811,7 +80801,7 @@
         "note_fallback": null,
         "story_url": "/stories/?story=components-grids--design",
         "doc_url": "/docs/components/Grids/OrigamGrids.html",
-        "parent_slug": "grids",
+        "parent_slug": null,
         "kind_extra": {
           "a11y": {
             "notes": [
@@ -81672,16 +81662,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "family",
-          "to_kind": "component",
-          "to_slug": "grids",
-          "to_name": "Grids",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.grids.description",
-          "description_fallback": "Responsive 12-column grid system (Container, Row, Col, Spacer)."
-        },
         {
           "rel_type": "family",
           "to_kind": "component",
@@ -108878,7 +108858,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-fade",
+          "to_slug": "fade",
           "to_name": "Fade",
           "prop_name": null,
           "position": 2,
@@ -108888,7 +108868,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-slide-x",
+          "to_slug": "slide-x",
           "to_name": "SlideX",
           "prop_name": null,
           "position": 3,
@@ -108898,7 +108878,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-slide-y",
+          "to_slug": "slide-y",
           "to_name": "SlideY",
           "prop_name": null,
           "position": 4,
@@ -108908,7 +108888,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-scale-rotate",
+          "to_slug": "scale-rotate",
           "to_name": "ScaleRotate",
           "prop_name": null,
           "position": 5,
@@ -109266,7 +109246,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-fade",
+          "to_slug": "fade",
           "to_name": "Fade",
           "prop_name": null,
           "position": 2,
@@ -109276,7 +109256,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-slide-x",
+          "to_slug": "slide-x",
           "to_name": "SlideX",
           "prop_name": null,
           "position": 3,
@@ -109286,7 +109266,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-slide-y",
+          "to_slug": "slide-y",
           "to_name": "SlideY",
           "prop_name": null,
           "position": 4,
@@ -109296,7 +109276,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-scale-rotate",
+          "to_slug": "scale-rotate",
           "to_name": "ScaleRotate",
           "prop_name": null,
           "position": 5,
@@ -122587,18 +122567,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "related",
-          "to_kind": "component",
-          "to_slug": "grids",
-          "to_name": "Grids (Container / Row / Col)",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.grids.description",
-          "description_fallback": "Bootstrap-style 12-column responsive grid system (Container, Row, Col, Spacer)."
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -123803,7 +123772,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "icon-class",
+          "to_slug": "class-icon",
           "to_name": "ClassIcon",
           "prop_name": null,
           "position": 0,
@@ -123813,7 +123782,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "icon-svg",
+          "to_slug": "svg-icon",
           "to_name": "SvgIcon",
           "prop_name": null,
           "position": 1,
@@ -123823,7 +123792,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "icon-component",
+          "to_slug": "component-icon",
           "to_name": "ComponentIcon",
           "prop_name": null,
           "position": 2,
@@ -123833,7 +123802,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "icon-ligature",
+          "to_slug": "ligature-icon",
           "to_name": "LigatureIcon",
           "prop_name": null,
           "position": 3,
@@ -128076,16 +128045,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "family",
-          "to_kind": "component",
-          "to_slug": "item",
-          "to_name": "Item",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.item.description",
-          "description_fallback": "A single registered item inside an ItemGroup. Provides its selection state to consumers via the default slot."
-        },
         {
           "rel_type": "related",
           "to_kind": "component",
@@ -141506,16 +141465,6 @@
         {
           "rel_type": "related",
           "to_kind": "component",
-          "to_slug": "grids",
-          "to_name": "Grids",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.grids.description",
-          "description_fallback": "Uniform grid layout — use Grids for equal-height cards, Masonry for variable-height items."
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "component",
           "to_slug": "virtual-scroll",
           "to_name": "VirtualScroll",
           "prop_name": null,
@@ -141545,7 +141494,7 @@
         "note_fallback": null,
         "story_url": "/stories/?story=components-audio--design",
         "doc_url": "/docs/components/Media/OrigamMediaController.html",
-        "parent_slug": "media",
+        "parent_slug": null,
         "kind_extra": {
           "a11y": {
             "notes": [
@@ -142208,16 +142157,6 @@
         {
           "rel_type": "related",
           "to_kind": "component",
-          "to_slug": "media",
-          "to_name": "Media",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.media.description",
-          "description_fallback": "Family root entry for the media controls (controller + scrubber + volume)."
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "component",
           "to_slug": "media-scrubber",
           "to_name": "MediaScrubber",
           "prop_name": null,
@@ -142267,7 +142206,7 @@
         "note_fallback": null,
         "story_url": "/stories/?story=components-audio--design",
         "doc_url": "/docs/components/Media/OrigamMediaController.html",
-        "parent_slug": "media",
+        "parent_slug": null,
         "kind_extra": {
           "a11y": {
             "notes": [
@@ -143077,16 +143016,6 @@
         {
           "rel_type": "related",
           "to_kind": "component",
-          "to_slug": "media",
-          "to_name": "Media",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.media.description",
-          "description_fallback": "Media family root (controller + scrubber + volume)."
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "component",
           "to_slug": "media-controller",
           "to_name": "MediaController",
           "prop_name": null,
@@ -143126,7 +143055,7 @@
         "note_fallback": null,
         "story_url": "/stories/?story=components-media-volume-control--design",
         "doc_url": "/docs/components/Media/OrigamMediaVolumeControl.html",
-        "parent_slug": "media",
+        "parent_slug": null,
         "kind_extra": {
           "a11y": {
             "notes": [
@@ -143575,16 +143504,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "family",
-          "to_kind": "component",
-          "to_slug": "media",
-          "to_name": "Media",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.media.description",
-          "description_fallback": "Full-featured media player with controls, scrubber and volume."
-        },
         {
           "rel_type": "family",
           "to_kind": "component",
@@ -173641,7 +173560,7 @@
         "note_fallback": null,
         "story_url": "/stories/?story=components-grids--design",
         "doc_url": "/docs/components/Grids/OrigamGrids.html",
-        "parent_slug": "grids",
+        "parent_slug": null,
         "kind_extra": {
           "a11y": {
             "notes": [
@@ -174875,16 +174794,6 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "grids",
-          "to_name": "Grids",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.grids.description",
-          "description_fallback": "Responsive 12-column grid system based on CSS Grid."
-        },
-        {
-          "rel_type": "family",
-          "to_kind": "component",
           "to_slug": "container",
           "to_name": "Container",
           "prop_name": null,
@@ -175216,7 +175125,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-fade",
+          "to_slug": "fade",
           "to_name": "Fade",
           "prop_name": null,
           "position": 1,
@@ -182060,7 +181969,7 @@
         "note_fallback": null,
         "story_url": null,
         "doc_url": null,
-        "parent_slug": "slide",
+        "parent_slug": null,
         "kind_extra": {
           "playground": {
             "controls": [
@@ -186062,7 +185971,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-fade",
+          "to_slug": "fade",
           "to_name": "Fade",
           "prop_name": null,
           "position": 1,
@@ -186424,7 +186333,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-fade",
+          "to_slug": "fade",
           "to_name": "Fade",
           "prop_name": null,
           "position": 1,
@@ -189572,7 +189481,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "grids",
+          "to_slug": "row",
           "to_name": "Row",
           "prop_name": null,
           "position": 2,
@@ -201042,18 +200951,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "family",
-          "to_kind": "component",
-          "to_slug": "rich-toolbar",
-          "to_name": "RichToolbar",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.rich_toolbar.description",
-          "description_fallback": "Formatting toolbar shown above a rich TextareaField."
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -208999,7 +208897,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-fade",
+          "to_slug": "fade",
           "to_name": "Fade",
           "prop_name": null,
           "position": 0,
@@ -209009,7 +208907,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-slide-x",
+          "to_slug": "slide-x",
           "to_name": "SlideX",
           "prop_name": null,
           "position": 1,
@@ -209019,7 +208917,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-slide-y",
+          "to_slug": "slide-y",
           "to_name": "SlideY",
           "prop_name": null,
           "position": 2,
@@ -209029,7 +208927,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-expand-x",
+          "to_slug": "expand-x",
           "to_name": "ExpandX",
           "prop_name": null,
           "position": 3,
@@ -209039,7 +208937,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-expand-y",
+          "to_slug": "expand-y",
           "to_name": "ExpandY",
           "prop_name": null,
           "position": 4,
@@ -209049,7 +208947,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-scale-rotate",
+          "to_slug": "scale-rotate",
           "to_name": "ScaleRotate",
           "prop_name": null,
           "position": 5,
@@ -212384,18 +212282,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "related",
-          "to_kind": "component",
-          "to_slug": "media",
-          "to_name": "Media",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.related.media.description",
-          "description_fallback": "OrigamMedia is the image/iframe companion. Video shares media-player composables with it."
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {

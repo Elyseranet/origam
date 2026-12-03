@@ -1,7 +1,7 @@
 {
   "kind": "interface",
-  "exportedAt": "2026-12-03T06:44:07.049Z",
-  "sourceCommit": "8414f81a5",
+  "exportedAt": "2026-12-03T16:44:41.709Z",
+  "sourceCommit": "8ae0bec6e",
   "entryCount": 1010,
   "entries": [
     {
@@ -1464,8 +1464,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 16,
           "description_key": null,
@@ -1867,8 +1867,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-toolbar-props",
+          "to_name": "IToolbarProps",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -1881,6 +1881,16 @@
           "to_name": "AppBar",
           "prop_name": null,
           "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "extends",
+          "to_kind": "interface",
+          "to_slug": "i-layout-item-props",
+          "to_name": "ILayoutItemProps",
+          "prop_name": null,
+          "position": 1,
           "description_key": null,
           "description_fallback": null
         },
@@ -3045,8 +3055,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 11,
           "description_key": null,
@@ -3819,28 +3829,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "autocomplete",
-          "to_name": "Autocomplete",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "combobox",
-          "to_name": "Combobox",
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -4557,8 +4546,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 13,
           "description_key": null,
@@ -5044,8 +5033,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 11,
           "description_key": null,
@@ -5685,18 +5674,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "origam",
-          "to_name": "Origam",
+          "to_slug": "i-origam-options",
+          "to_name": "IOrigamOptions",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -6598,16 +6577,6 @@
           "position": 0,
           "description_key": null,
           "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "use-intersect",
-          "to_name": "useIntersect",
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
         }
       ]
     },
@@ -7251,8 +7220,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 13,
           "description_key": null,
@@ -8078,20 +8047,10 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "t-bracket-border-props",
-          "to_name": "TBracketBorderProps",
-          "prop_name": null,
-          "position": 8,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
           "to_slug": "i-density-props",
           "to_name": "IDensityProps",
           "prop_name": null,
-          "position": 9,
+          "position": 8,
           "description_key": null,
           "description_fallback": null
         },
@@ -8101,7 +8060,7 @@
           "to_slug": "i-dimension-props",
           "to_name": "IDimensionProps",
           "prop_name": null,
-          "position": 10,
+          "position": 9,
           "description_key": null,
           "description_fallback": null
         },
@@ -8111,7 +8070,7 @@
           "to_slug": "i-padding-props",
           "to_name": "IPaddingProps",
           "prop_name": null,
-          "position": 11,
+          "position": 10,
           "description_key": null,
           "description_fallback": null
         },
@@ -8121,7 +8080,7 @@
           "to_slug": "i-margin-props",
           "to_name": "IMarginProps",
           "prop_name": null,
-          "position": 12,
+          "position": 11,
           "description_key": null,
           "description_fallback": null
         }
@@ -8377,20 +8336,10 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "t-bracket-rounded-props",
-          "to_name": "TBracketRoundedProps",
-          "prop_name": null,
-          "position": 3,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
           "to_slug": "i-color-props",
           "to_name": "IColorProps",
           "prop_name": null,
-          "position": 4,
+          "position": 3,
           "description_key": null,
           "description_fallback": null
         },
@@ -8400,17 +8349,7 @@
           "to_slug": "i-bg-color-props",
           "to_name": "IBgColorProps",
           "prop_name": null,
-          "position": 5,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "t-bracket-border-props",
-          "to_name": "TBracketBorderProps",
-          "prop_name": null,
-          "position": 6,
+          "position": 4,
           "description_key": null,
           "description_fallback": null
         },
@@ -8420,7 +8359,7 @@
           "to_slug": "i-dimension-props",
           "to_name": "IDimensionProps",
           "prop_name": null,
-          "position": 7,
+          "position": 5,
           "description_key": null,
           "description_fallback": null
         },
@@ -8430,7 +8369,7 @@
           "to_slug": "i-elevation-props",
           "to_name": "IElevationProps",
           "prop_name": null,
-          "position": 8,
+          "position": 6,
           "description_key": null,
           "description_fallback": null
         },
@@ -8440,7 +8379,7 @@
           "to_slug": "i-margin-props",
           "to_name": "IMarginProps",
           "prop_name": null,
-          "position": 9,
+          "position": 7,
           "description_key": null,
           "description_fallback": null
         },
@@ -8450,17 +8389,17 @@
           "to_slug": "i-padding-props",
           "to_name": "IPaddingProps",
           "prop_name": null,
-          "position": 10,
+          "position": 8,
           "description_key": null,
           "description_fallback": null
         },
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
-          "position": 11,
+          "position": 9,
           "description_key": null,
           "description_fallback": null
         }
@@ -8884,8 +8823,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 3,
           "description_key": null,
@@ -11229,8 +11168,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 22,
           "description_key": null,
@@ -13251,8 +13190,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 8,
           "description_key": null,
@@ -14091,8 +14030,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 7,
           "description_key": null,
@@ -15828,36 +15767,6 @@
         {
           "rel_type": "used_by",
           "to_kind": "component",
-          "to_slug": "chart-bar",
-          "to_name": "OrigamChartBar",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "chart-line",
-          "to_name": "OrigamChartLine",
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "chart-pie",
-          "to_name": "OrigamChartPie",
-          "prop_name": null,
-          "position": 2,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
           "to_slug": "chart-box-plot",
           "to_name": "OrigamChartBoxPlot",
           "prop_name": null,
@@ -16057,16 +15966,6 @@
           "description_fallback": null
         },
         {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "chart-bar",
-          "to_name": "OrigamChartBar",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "rel_type": "extends",
           "to_kind": "interface",
           "to_slug": "i-dimension-props",
@@ -16077,30 +15976,10 @@
           "description_fallback": null
         },
         {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "chart-line",
-          "to_name": "OrigamChartLine",
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "rel_type": "extends",
           "to_kind": "interface",
           "to_slug": "i-margin-props",
           "to_name": "IMarginProps",
-          "prop_name": null,
-          "position": 2,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "chart-pie",
-          "to_name": "OrigamChartPie",
           "prop_name": null,
           "position": 2,
           "description_key": null,
@@ -16169,8 +16048,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 7,
           "description_key": null,
@@ -16273,36 +16152,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "chart-bar",
-          "to_name": "OrigamChartBar",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "chart-line",
-          "to_name": "OrigamChartLine",
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "chart-pie",
-          "to_name": "OrigamChartPie",
-          "prop_name": null,
-          "position": 2,
-          "description_key": null,
-          "description_fallback": null
-        },
         {
           "rel_type": "used_by",
           "to_kind": "component",
@@ -18277,8 +18126,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-chart-base-props",
+          "to_name": "IChartBaseProps",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -19671,8 +19520,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-chart-base-slots",
+          "to_name": "IChartBaseSlots",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -20290,8 +20139,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-chart-base-slots",
+          "to_name": "IChartBaseSlots",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -22171,8 +22020,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-chart-base-slots",
+          "to_name": "IChartBaseSlots",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -26228,7 +26077,7 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "interface",
           "to_slug": "i-chart-range-selector",
           "to_name": "IChartRangeSelector",
           "prop_name": null,
@@ -28255,8 +28104,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-chart-base-props",
+          "to_name": "IChartBaseProps",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -29142,8 +28991,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-chart-base-props",
+          "to_name": "IChartBaseProps",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -30989,8 +30838,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-chart-base-props",
+          "to_name": "IChartBaseProps",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -31406,7 +31255,7 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "interface",
           "to_slug": "i-checkbox-props",
           "to_name": "ICheckboxProps",
           "prop_name": null,
@@ -31698,8 +31547,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "partial",
-          "to_name": "Partial",
+          "to_slug": "i-checkbox-props",
+          "to_name": "ICheckboxProps",
           "prop_name": null,
           "position": 1,
           "description_key": null,
@@ -31762,6 +31611,16 @@
           "to_name": "IInputProps",
           "prop_name": null,
           "position": 7,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "extends",
+          "to_kind": "interface",
+          "to_slug": "i-selection-control-group-props",
+          "to_name": "ISelectionControlGroupProps",
+          "prop_name": null,
+          "position": 8,
           "description_key": null,
           "description_fallback": null
         }
@@ -32925,8 +32784,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 17,
           "description_key": null,
@@ -33399,7 +33258,7 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "directive",
           "to_slug": "click-outside",
           "to_name": "v-click-outside",
           "prop_name": null,
@@ -33469,18 +33328,8 @@
       "directiveModifiers": [],
       "relations": [
         {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "directive-binding",
-          "to_name": "DirectiveBinding",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "directive",
           "to_slug": "click-outside",
           "to_name": "v-click-outside",
           "prop_name": null,
@@ -34017,8 +33866,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 8,
           "description_key": null,
@@ -34630,8 +34479,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-code-group-resolved-item",
+          "to_name": "ICodeGroupResolvedItem",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -34693,20 +34542,10 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "required",
-          "to_name": "Required",
+          "to_slug": "i-code-group-item",
+          "to_name": "ICodeGroupItem",
           "prop_name": null,
           "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
-          "prop_name": null,
-          "position": 1,
           "description_key": null,
           "description_fallback": null
         }
@@ -35273,8 +35112,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 10,
           "description_key": null,
@@ -36375,8 +36214,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-field-slots",
+          "to_name": "IFieldSlots",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -38322,8 +38161,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 1,
           "description_key": null,
@@ -39156,8 +38995,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "style-tag-options",
+          "to_kind": "interface",
+          "to_slug": "i-style-tag-options",
           "to_name": "IStyleTagOptions",
           "prop_name": null,
           "position": 0,
@@ -40260,18 +40099,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "use-contrast",
-          "to_name": "useContrast",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -40403,8 +40231,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-loader-props",
+          "to_name": "ILoaderProps",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -41310,8 +41138,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 10,
           "description_key": null,
@@ -45765,8 +45593,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-data-table-row-props",
+          "to_name": "IDataTableRowProps",
           "prop_name": null,
           "position": 1,
           "description_key": null,
@@ -46927,8 +46755,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-loader-props",
+          "to_name": "ILoaderProps",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -48207,16 +48035,6 @@
           "position": 0,
           "description_key": null,
           "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "use-data-table-sort",
-          "to_name": "useDataTableSort",
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
         }
       ]
     },
@@ -48865,16 +48683,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "t-internal-adapter",
-          "to_name": "TInternalAdapter",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
         {
           "rel_type": "used_by",
           "to_kind": "composable",
@@ -49634,8 +49442,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-field-slots",
+          "to_name": "IFieldSlots",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -50975,8 +50783,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-date-picker-controls-props",
+          "to_name": "IDatePickerControlsProps",
           "prop_name": null,
           "position": 8,
           "description_key": null,
@@ -51944,7 +51752,7 @@
         {
           "rel_type": "used_by",
           "to_kind": "component",
-          "to_slug": "default-provider",
+          "to_slug": "defaults-provider",
           "to_name": "OrigamDefaultsProvider",
           "prop_name": null,
           "position": 0,
@@ -52112,7 +51920,7 @@
         {
           "rel_type": "used_by",
           "to_kind": "component",
-          "to_slug": "default-provider",
+          "to_slug": "defaults-provider",
           "to_name": "OrigamDefaultsProvider",
           "prop_name": null,
           "position": 0,
@@ -52170,7 +51978,7 @@
         {
           "rel_type": "used_by",
           "to_kind": "component",
-          "to_slug": "default-provider",
+          "to_slug": "defaults-provider",
           "to_name": "OrigamDefaultsProvider",
           "prop_name": null,
           "position": 0,
@@ -52252,8 +52060,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "activator",
+          "to_kind": "interface",
+          "to_slug": "i-activator-props",
           "to_name": "IActivatorProps",
           "prop_name": null,
           "position": 0,
@@ -52642,8 +52450,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-dialog-slots",
+          "to_name": "IDialogSlots",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -55329,8 +55137,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 2,
           "description_key": null,
@@ -56447,8 +56255,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 13,
           "description_key": null,
@@ -58218,8 +58026,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 14,
           "description_key": null,
@@ -58709,8 +58517,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 2,
           "description_key": null,
@@ -59135,8 +58943,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 2,
           "description_key": null,
@@ -59804,8 +59612,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-input-slots",
+          "to_name": "IInputSlots",
           "prop_name": null,
           "position": 1,
           "description_key": null,
@@ -60090,28 +59898,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "autocomplete",
-          "to_name": "Autocomplete",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "combobox",
-          "to_name": "Combobox",
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -60673,8 +60460,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 2,
           "description_key": null,
@@ -61373,7 +61160,7 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "interface",
           "to_slug": "i-go-to-options",
           "to_name": "IGoToOptions",
           "prop_name": null,
@@ -61634,7 +61421,7 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "interface",
           "to_slug": "i-gradient",
           "to_name": "IGradient",
           "prop_name": null,
@@ -63354,18 +63141,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -63567,18 +63343,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "h-t-m-l-element",
-          "to_name": "HTMLElement",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -63913,28 +63678,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "h-t-m-l-element",
-          "to_name": "HTMLElement",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "use-expand-transition",
-          "to_name": "useExpandTransition",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -65279,8 +65023,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 6,
           "description_key": null,
@@ -66125,8 +65869,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 2,
           "description_key": null,
@@ -66599,8 +66343,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 14,
           "description_key": null,
@@ -67047,8 +66791,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-data-table-header",
+          "to_name": "IDataTableHeader",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -67239,16 +66983,6 @@
           "position": 1,
           "description_key": null,
           "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "autocomplete",
-          "to_name": "Autocomplete",
-          "prop_name": null,
-          "position": 2,
-          "description_key": null,
-          "description_fallback": null
         }
       ]
     },
@@ -67362,16 +67096,6 @@
           "to_name": "Select",
           "prop_name": null,
           "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "autocomplete",
-          "to_name": "Autocomplete",
-          "prop_name": null,
-          "position": 2,
           "description_key": null,
           "description_fallback": null
         }
@@ -67528,18 +67252,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -67599,18 +67312,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "h-t-m-l-element",
-          "to_name": "HTMLElement",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -67749,16 +67451,6 @@
           "to_name": "Lazy",
           "prop_name": null,
           "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "use-intersect",
-          "to_name": "useIntersect",
-          "prop_name": null,
-          "position": 1,
           "description_key": null,
           "description_fallback": null
         }
@@ -68433,26 +68125,6 @@
           "position": 1,
           "description_key": null,
           "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "autocomplete",
-          "to_name": "Autocomplete",
-          "prop_name": null,
-          "position": 2,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "combobox",
-          "to_name": "Combobox",
-          "prop_name": null,
-          "position": 3,
-          "description_key": null,
-          "description_fallback": null
         }
       ]
     },
@@ -68821,8 +68493,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 7,
           "description_key": null,
@@ -69106,16 +68778,6 @@
           "description_fallback": null
         },
         {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "textarea",
-          "to_name": "Textarea",
-          "prop_name": null,
-          "position": 3,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "rel_type": "extends",
           "to_kind": "interface",
           "to_slug": "i-rounded-props",
@@ -69158,8 +68820,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 8,
           "description_key": null,
@@ -69618,26 +69280,6 @@
           "to_name": "AppBar",
           "prop_name": null,
           "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "navigation-drawer",
-          "to_name": "NavigationDrawer",
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "bottom-navigation",
-          "to_name": "BottomNavigation",
-          "prop_name": null,
-          "position": 2,
           "description_key": null,
           "description_fallback": null
         },
@@ -70491,16 +70133,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
         {
           "rel_type": "used_by",
           "to_kind": "composable",
@@ -71438,8 +71070,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-active-props",
+          "to_name": "IActiveProps",
           "prop_name": null,
           "position": 9,
           "description_key": null,
@@ -72054,8 +71686,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 17,
           "description_key": null,
@@ -72349,16 +71981,6 @@
           "description_fallback": null
         },
         {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "navigation-drawer",
-          "to_name": "NavigationDrawer",
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "rel_type": "extends",
           "to_kind": "interface",
           "to_slug": "i-elevation-props",
@@ -72383,16 +72005,6 @@
           "to_kind": "interface",
           "to_slug": "i-border-props",
           "to_name": "IBorderProps",
-          "prop_name": null,
-          "position": 3,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "autocomplete",
-          "to_name": "Autocomplete",
           "prop_name": null,
           "position": 3,
           "description_key": null,
@@ -72810,8 +72422,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 8,
           "description_key": null,
@@ -73483,7 +73095,7 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "interface",
           "to_slug": "i-locale-instance",
           "to_name": "ILocaleInstance",
           "prop_name": null,
@@ -73493,7 +73105,7 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "interface",
           "to_slug": "i-locale-options",
           "to_name": "ILocaleOptions",
           "prop_name": null,
@@ -74064,16 +73676,6 @@
           "to_name": "Tooltip",
           "prop_name": null,
           "position": 2,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "autocomplete",
-          "to_name": "Autocomplete",
-          "prop_name": null,
-          "position": 3,
           "description_key": null,
           "description_fallback": null
         }
@@ -77193,20 +76795,10 @@
           "description_fallback": null
         },
         {
-          "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "use-menu",
-          "to_name": "useMenu",
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-list-item-props",
+          "to_name": "IListItemProps",
           "prop_name": null,
           "position": 2,
           "description_key": null,
@@ -77645,8 +77237,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 10,
           "description_key": null,
@@ -77845,7 +77437,7 @@
         {
           "rel_type": "used_by",
           "to_kind": "component",
-          "to_slug": "tree-view",
+          "to_slug": "treeview",
           "to_name": "TreeView",
           "prop_name": null,
           "position": 1,
@@ -78383,8 +77975,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-input-slots",
+          "to_name": "IInputSlots",
           "prop_name": null,
           "position": 1,
           "description_key": null,
@@ -79012,16 +78604,6 @@
           "to_name": "BtnToggle",
           "prop_name": null,
           "position": 3,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "autocomplete",
-          "to_name": "Autocomplete",
-          "prop_name": null,
-          "position": 4,
           "description_key": null,
           "description_fallback": null
         }
@@ -79661,18 +79243,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "create-origam",
-          "to_name": "createOrigam",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -79795,7 +79366,7 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "interface",
           "to_slug": "i-origam-plugin-options",
           "to_name": "IOrigamPluginOptions",
           "prop_name": null,
@@ -80249,10 +79820,20 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-field-props",
+          "to_name": "IFieldProps",
           "prop_name": null,
           "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "extends",
+          "to_kind": "interface",
+          "to_slug": "i-input-props",
+          "to_name": "IInputProps",
+          "prop_name": null,
+          "position": 1,
           "description_key": null,
           "description_fallback": null
         },
@@ -80269,8 +79850,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 3,
           "description_key": null,
@@ -80344,10 +79925,20 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-field-slots",
+          "to_name": "IFieldSlots",
           "prop_name": null,
           "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "extends",
+          "to_kind": "interface",
+          "to_slug": "i-input-slots",
+          "to_name": "IInputSlots",
+          "prop_name": null,
+          "position": 1,
           "description_key": null,
           "description_fallback": null
         }
@@ -81649,8 +81240,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 10,
           "description_key": null,
@@ -84023,8 +83614,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-input-slots",
+          "to_name": "IInputSlots",
           "prop_name": null,
           "position": 1,
           "description_key": null,
@@ -84393,16 +83984,6 @@
           "position": 2,
           "description_key": null,
           "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "time-picker",
-          "to_name": "TimePicker",
-          "prop_name": null,
-          "position": 2,
-          "description_key": null,
-          "description_fallback": null
         }
       ]
     },
@@ -84665,8 +84246,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 4,
           "description_key": null,
@@ -84840,16 +84421,6 @@
           "to_name": "AppBar",
           "prop_name": null,
           "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "fab",
-          "to_name": "Fab",
-          "prop_name": null,
-          "position": 1,
           "description_key": null,
           "description_fallback": null
         },
@@ -86854,8 +86425,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "partial",
-          "to_name": "Partial",
+          "to_slug": "i-radio-props",
+          "to_name": "IRadioProps",
           "prop_name": null,
           "position": 1,
           "description_key": null,
@@ -86918,6 +86489,16 @@
           "to_name": "IInputProps",
           "prop_name": null,
           "position": 7,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "extends",
+          "to_kind": "interface",
+          "to_slug": "i-selection-control-group-props",
+          "to_name": "ISelectionControlGroupProps",
+          "prop_name": null,
+          "position": 8,
           "description_key": null,
           "description_fallback": null
         }
@@ -89441,19 +89022,9 @@
       "directiveModifiers": [],
       "relations": [
         {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "v-ripple",
+          "to_kind": "directive",
+          "to_slug": "ripple",
           "to_name": "vRipple",
           "prop_name": null,
           "position": 0,
@@ -89522,19 +89093,9 @@
       "directiveModifiers": [],
       "relations": [
         {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "element",
-          "to_name": "Element",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "v-ripple",
+          "to_kind": "directive",
+          "to_slug": "ripple",
           "to_name": "vRipple",
           "prop_name": null,
           "position": 0,
@@ -89616,7 +89177,7 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "interface",
           "to_slug": "i-ripple-element",
           "to_name": "IRippleElement",
           "prop_name": null,
@@ -89626,8 +89187,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "v-ripple",
+          "to_kind": "directive",
+          "to_slug": "ripple",
           "to_name": "vRipple",
           "prop_name": null,
           "position": 1,
@@ -89696,19 +89257,9 @@
       "directiveModifiers": [],
       "relations": [
         {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "h-t-m-l-element",
-          "to_name": "HTMLElement",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "v-ripple",
+          "to_kind": "directive",
+          "to_slug": "ripple",
           "to_name": "vRipple",
           "prop_name": null,
           "position": 0,
@@ -89871,18 +89422,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "use-ripple",
-          "to_name": "useRipple",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -89966,18 +89506,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "use-ripple",
-          "to_name": "useRipple",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -90085,16 +89614,6 @@
           "to_name": "ExpansionPanelHeader",
           "prop_name": null,
           "position": 4,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "composable",
-          "to_slug": "use-ripple",
-          "to_name": "useRipple",
-          "prop_name": null,
-          "position": 5,
           "description_key": null,
           "description_fallback": null
         }
@@ -93250,8 +92769,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-field-slots",
+          "to_name": "IFieldSlots",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -96890,8 +96409,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 1,
           "description_key": null,
@@ -99537,32 +99056,12 @@
       "directiveModifiers": [],
       "relations": [
         {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "submit-event",
-          "to_name": "SubmitEvent",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "rel_type": "used_by",
           "to_kind": "component",
           "to_slug": "form",
           "to_name": "Form",
           "prop_name": null,
           "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "promise",
-          "to_name": "Promise",
-          "prop_name": null,
-          "position": 1,
           "description_key": null,
           "description_fallback": null
         }
@@ -100654,8 +100153,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 9,
           "description_key": null,
@@ -100993,8 +100492,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 10,
           "description_key": null,
@@ -101653,8 +101152,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-group-provide",
+          "to_name": "IGroupProvide",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -101862,8 +101361,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 4,
           "description_key": null,
@@ -102342,8 +101841,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-group-provide",
+          "to_name": "IGroupProvide",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -102998,8 +102497,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 11,
           "description_key": null,
@@ -103291,8 +102790,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-input-slots",
+          "to_name": "IInputSlots",
           "prop_name": null,
           "position": 1,
           "description_key": null,
@@ -104033,8 +103532,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-input-slots",
+          "to_name": "IInputSlots",
           "prop_name": null,
           "position": 1,
           "description_key": null,
@@ -106006,8 +105505,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 14,
           "description_key": null,
@@ -106377,8 +105876,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 11,
           "description_key": null,
@@ -106595,7 +106094,7 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "directive",
           "to_slug": "touch",
           "to_name": "v-touch",
           "prop_name": null,
@@ -106665,18 +106164,8 @@
       "directiveModifiers": [],
       "relations": [
         {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "directive",
           "to_slug": "touch",
           "to_name": "v-touch",
           "prop_name": null,
@@ -106819,7 +106308,7 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "directive",
           "to_slug": "touch",
           "to_name": "v-touch",
           "prop_name": null,
@@ -106829,7 +106318,7 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "interface",
           "to_slug": "i-touch-value",
           "to_name": "ITouchValue",
           "prop_name": null,
@@ -106988,7 +106477,7 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "directive",
           "to_slug": "touch",
           "to_name": "v-touch",
           "prop_name": null,
@@ -107081,7 +106570,7 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "directive",
           "to_slug": "touch",
           "to_name": "v-touch",
           "prop_name": null,
@@ -107091,7 +106580,7 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": "composable",
+          "to_kind": "interface",
           "to_slug": "i-touch-directive-binding",
           "to_name": "ITouchDirectiveBinding",
           "prop_name": null,
@@ -107335,8 +106824,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-transition-props",
+          "to_name": "ITransitionProps",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -107580,8 +107069,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-transition-props",
+          "to_name": "ITransitionProps",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -107638,8 +107127,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-transition-no-origin-props",
+          "to_name": "ITransitionNoOriginProps",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -110079,16 +109568,6 @@
       "directiveModifiers": [],
       "relations": [
         {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "rel_type": "used_by",
           "to_kind": "composable",
           "to_slug": "use-link",
@@ -111406,16 +110885,6 @@
           "position": 0,
           "description_key": null,
           "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "textarea-rich",
-          "to_name": "TextareaRich",
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
         }
       ]
     },
@@ -111481,8 +110950,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "omit",
-          "to_name": "Omit",
+          "to_slug": "i-use-media-player-options",
+          "to_name": "IUseMediaPlayerOptions",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -112944,8 +112413,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "pick",
-          "to_name": "Pick",
+          "to_slug": "i-typography-props",
+          "to_name": "ITypographyProps",
           "prop_name": null,
           "position": 9,
           "description_key": null,
@@ -113406,7 +112875,7 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": "component",
+          "to_kind": "interface",
           "to_slug": "i-video-props",
           "to_name": "IVideoProps",
           "prop_name": null,
@@ -113545,7 +113014,7 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": "component",
+          "to_kind": "interface",
           "to_slug": "i-video-props",
           "to_name": "IVideoProps",
           "prop_name": null,

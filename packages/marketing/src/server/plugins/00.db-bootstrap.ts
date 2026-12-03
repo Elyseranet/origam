@@ -108,14 +108,22 @@ export default defineNitroPlugin(async () => {
             const seed = toText(await useStorage('assets:sql').getItem('db-seed.sql'))
             if (seed) {
                 await runner.query(seed)
-                const after = await runner.query('SELECT count(*)::int AS count FROM doc_entry')
-                await ds.transaction(manager => syncDocCategories(manager))
-                await writeMeta(ds.manager, DOC_META_KEYS.SEED_FIXTURE_HASH, hash)
-                await writeMeta(ds.manager, DOC_META_KEYS.SEED_SAMPLE_PERCENT, String(sample))
-                console.info(`[db-bootstrap] base vide — bulk seed SQL appliqué (${after[0].count} entrées), hash enregistré.`)
-                return
+                // #1703 — the snapshot stamps the hash of the fixtures it was dumped from. If it is not the
+                // hash of the fixtures shipped with this build, the snapshot lags them: fall through to the
+                // JSON sync below instead of recording a hash that would hide the gap.
+                const stamped = await readMeta(ds.manager, DOC_META_KEYS.SEED_FIXTURE_HASH)
+                if (stamped === hash) {
+                    const after = await runner.query('SELECT count(*)::int AS count FROM doc_entry')
+                    await ds.transaction(manager => syncDocCategories(manager))
+                    await writeMeta(ds.manager, DOC_META_KEYS.SEED_FIXTURE_HASH, hash)
+                    await writeMeta(ds.manager, DOC_META_KEYS.SEED_SAMPLE_PERCENT, String(sample))
+                    console.info(`[db-bootstrap] base vide — bulk seed SQL appliqué (${after[0].count} entrées), hash enregistré.`)
+                    return
+                }
+                console.warn('[db-bootstrap] db-seed.sql en retard sur les fixtures JSON — sync des fixtures par-dessus le snapshot.')
+            } else {
+                console.warn('[db-bootstrap] db-seed.sql absent — bascule sur le sync des fixtures JSON (base vide).')
             }
-            console.warn('[db-bootstrap] db-seed.sql absent — bascule sur le sync des fixtures JSON (base vide).')
         }
 
         // ── Base PEUPLÉE (ou vide sans SQL) : sync idempotent des fixtures ───

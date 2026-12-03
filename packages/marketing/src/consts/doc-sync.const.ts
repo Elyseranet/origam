@@ -4,6 +4,9 @@
 
 export const ROLLBACK = '__ROLLBACK_CHECK__'
 
+/** A family whose `kind_extra` the re-sync neither derives nor has anything to check in (#1029). */
+const NO_KIND_EXTRA = { derived: [], checked: [] }
+
 /*
  * ─── What each family's re-sync is allowed to claim ──────────────────────────
  *
@@ -33,10 +36,10 @@ export const ROLLBACK = '__ROLLBACK_CHECK__'
  */
 export const RESYNC_POLICY = {
     // ── the four historical families: behaviour unchanged (defaults) ─────────
-    enums: {},
-    interfaces: {},
-    consts: {},
-    utils: {},
+    enums: { kindExtra: NO_KIND_EXTRA },
+    interfaces: { kindExtra: NO_KIND_EXTRA },
+    consts: { kindExtra: NO_KIND_EXTRA },
+    utils: { kindExtra: NO_KIND_EXTRA },
 
     // ── the four added here ──────────────────────────────────────────────────
     components: {
@@ -44,6 +47,16 @@ export const RESYNC_POLICY = {
         collections: ['props', 'emits', 'slots'],
         relations: false,
         orphanEntries: true,
+        /*
+         * ⛔ `kind_extra` is NOT claimed (#1029): it is a curated jsonb — anatomy, a11y, cssVars, playground,
+         * previewVariants — that no extractor produces, and re-deriving the column would wipe it. It is not
+         * left unwatched either: the keys below are DERIVED from the component's API, so a hand-edit or a DS
+         * change can make them lie, and `guard-seed-sync.mjs` checks them against that API.
+         *   exposed    ← the names `defineExpose({…})` declares in the `.vue`
+         *   playground ← every control's `prop` must be a prop the entry declares
+         * (`tokens` is re-derived by `docs:tokens`, outside `docs:sync`.)
+         */
+        kindExtra: { derived: [], checked: ['exposed', 'playground'] },
     },
     /*
      * ⛔ `returns` is deliberately NOT claimed here, on measurement.
@@ -72,18 +85,21 @@ export const RESYNC_POLICY = {
         collections: ['params'],
         relations: false,
         orphanEntries: false,
+        kindExtra: NO_KIND_EXTRA,
     },
     directives: {
         entryCols: ['name', 'source_file'],
         collections: [],
         relations: false,
         orphanEntries: true,
+        kindExtra: NO_KIND_EXTRA,
     },
     types: {
         entryCols: ['name', 'definition', 'source_file'],
         collections: ['values'],
         relations: false,
         orphanEntries: true,
+        kindExtra: NO_KIND_EXTRA,
     },
 }
 

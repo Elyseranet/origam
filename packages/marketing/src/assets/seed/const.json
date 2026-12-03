@@ -1,8 +1,8 @@
 {
   "kind": "const",
-  "exportedAt": "2026-12-03T06:44:06.963Z",
-  "sourceCommit": "8414f81a5",
-  "entryCount": 456,
+  "exportedAt": "2026-12-03T16:44:41.556Z",
+  "sourceCommit": "8ae0bec6e",
+  "entryCount": 457,
   "entries": [
     {
       "entry": {
@@ -95,8 +95,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "text-field",
           "to_name": "OrigamTextField",
           "prop_name": null,
           "position": 0,
@@ -716,8 +716,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "audio",
           "to_name": "OrigamAudio",
           "prop_name": null,
           "position": 0,
@@ -877,6 +877,94 @@
     {
       "entry": {
         "kind": "const",
+        "slug": "base-components",
+        "name": "BASE_COMPONENTS",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const BASE_COMPONENTS: Record<TComponentModule, readonly string[]> = {\n    core: [],\n    nav: [],\n    overlay: ['Overlay'],\n    feedback: [],\n    form: ['Input', 'Field', 'Picker', 'SelectionControl', 'Label', 'Messages', 'Counter'],\n    data: [],\n    media: [],\n    chart: []\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Commons/commons.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "story_url": null,
+        "doc_url": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "core: []",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "nav: []",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "overlay: ['Overlay']",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "feedback: []",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "form: ['Input', 'Field', 'Picker', 'SelectionControl', 'Label', 'Messages', 'Counter']",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "data: []",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "media: []",
+          "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "chart: []",
+          "position": 7,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
         "slug": "bco",
         "name": "BCO",
         "category": "Color & Contrast",
@@ -922,8 +1010,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 0,
@@ -990,8 +1078,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 0,
@@ -1058,8 +1146,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 0,
@@ -1149,8 +1237,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "menu",
           "to_name": "OrigamMenu",
           "prop_name": null,
           "position": 1,
@@ -1159,8 +1247,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "tooltip",
           "to_name": "OrigamTooltip",
           "prop_name": null,
           "position": 2,
@@ -1361,8 +1449,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "blockquote",
           "to_name": "OrigamBlockquote",
           "prop_name": null,
           "position": 0,
@@ -1444,8 +1532,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "blockquote",
           "to_name": "OrigamBlockquote",
           "prop_name": null,
           "position": 0,
@@ -1502,8 +1590,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "blockquote",
           "to_name": "OrigamBlockquote",
           "prop_name": null,
           "position": 0,
@@ -1630,8 +1718,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "blockquote",
           "to_name": "OrigamBlockquote",
           "prop_name": null,
           "position": 0,
@@ -1717,8 +1805,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "menu",
           "to_name": "OrigamMenu",
           "prop_name": null,
           "position": 1,
@@ -1727,8 +1815,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "tooltip",
           "to_name": "OrigamTooltip",
           "prop_name": null,
           "position": 2,
@@ -2189,8 +2277,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-rounded",
           "to_name": "useRounded",
           "prop_name": null,
           "position": 0,
@@ -2247,8 +2335,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-border",
           "to_name": "useBorder",
           "prop_name": null,
           "position": 0,
@@ -2305,8 +2393,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "bracket",
           "to_name": "OrigamBracket",
           "prop_name": null,
           "position": 0,
@@ -2363,8 +2451,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "bracket",
           "to_name": "OrigamBracket",
           "prop_name": null,
           "position": 0,
@@ -2421,8 +2509,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "bracket",
           "to_name": "OrigamBracket",
           "prop_name": null,
           "position": 0,
@@ -2800,8 +2888,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-display",
           "to_name": "useDisplay",
           "prop_name": null,
           "position": 0,
@@ -2810,8 +2898,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "default-display-options",
           "to_name": "DEFAULT_DISPLAY_OPTIONS",
           "prop_name": null,
           "position": 1,
@@ -3289,21 +3377,11 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-virtual",
           "to_name": "useVirtual",
           "prop_name": null,
           "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "virtual-list",
-          "to_name": "OrigamVirtualList",
-          "prop_name": null,
-          "position": 1,
           "description_key": null,
           "description_fallback": null
         },
@@ -3377,8 +3455,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-mask",
           "to_name": "useMask",
           "prop_name": null,
           "position": 1,
@@ -3524,8 +3602,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-mask",
           "to_name": "useMask",
           "prop_name": null,
           "position": 1,
@@ -6509,8 +6587,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 0,
@@ -6519,8 +6597,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color-effect",
           "to_name": "useColorEffect",
           "prop_name": null,
           "position": 1,
@@ -6577,8 +6655,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 0,
@@ -6587,8 +6665,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color-effect",
           "to_name": "useColorEffect",
           "prop_name": null,
           "position": 1,
@@ -6655,8 +6733,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-progress",
           "to_name": "useProgress",
           "prop_name": null,
           "position": 1,
@@ -6713,8 +6791,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-clipboard",
           "to_name": "useClipboard",
           "prop_name": null,
           "position": 0,
@@ -6781,8 +6859,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-code",
           "to_name": "useCode",
           "prop_name": null,
           "position": 0,
@@ -6849,8 +6927,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-code",
           "to_name": "useCode",
           "prop_name": null,
           "position": 0,
@@ -6927,8 +7005,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-code",
           "to_name": "useCode",
           "prop_name": null,
           "position": 1,
@@ -7107,8 +7185,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-code",
           "to_name": "useCode",
           "prop_name": null,
           "position": 0,
@@ -7175,8 +7253,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 0,
@@ -7185,8 +7263,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color-effect",
           "to_name": "useColorEffect",
           "prop_name": null,
           "position": 1,
@@ -7195,8 +7273,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-background-color",
           "to_name": "useBackgroundColor",
           "prop_name": null,
           "position": 2,
@@ -7253,8 +7331,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "cielab-forward-transform",
           "to_name": "CIELAB_FORWARD_TRANSFORM",
           "prop_name": null,
           "position": 0,
@@ -7263,8 +7341,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "cielab-reverse-transform",
           "to_name": "CIELAB_REVERSE_TRANSFORM",
           "prop_name": null,
           "position": 1,
@@ -7273,8 +7351,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 2,
@@ -7341,8 +7419,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "directive",
+          "to_slug": "contrast",
           "to_name": "v-contrast",
           "prop_name": null,
           "position": 1,
@@ -7399,8 +7477,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color-effect",
           "to_name": "useColorEffect",
           "prop_name": null,
           "position": 0,
@@ -7457,8 +7535,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 0,
@@ -7467,8 +7545,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color-effect",
           "to_name": "useColorEffect",
           "prop_name": null,
           "position": 1,
@@ -7477,8 +7555,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "util",
+          "to_slug": "is-intent",
           "to_name": "isIntent",
           "prop_name": null,
           "position": 2,
@@ -7572,8 +7650,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "util",
+          "to_slug": "parse-color",
           "to_name": "parseColor",
           "prop_name": null,
           "position": 0,
@@ -7582,8 +7660,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 1,
@@ -7781,8 +7859,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 0,
@@ -7791,8 +7869,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-background-color",
           "to_name": "useBackgroundColor",
           "prop_name": null,
           "position": 1,
@@ -7801,8 +7879,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-text-color",
           "to_name": "useTextColor",
           "prop_name": null,
           "position": 2,
@@ -7811,8 +7889,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color-effect",
           "to_name": "useColorEffect",
           "prop_name": null,
           "position": 3,
@@ -7892,8 +7970,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-command",
           "to_name": "useCommand",
           "prop_name": null,
           "position": 1,
@@ -7902,8 +7980,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-hotkey",
           "to_name": "useHotkey",
           "prop_name": null,
           "position": 2,
@@ -8076,8 +8154,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-command",
           "to_name": "useCommand",
           "prop_name": null,
           "position": 0,
@@ -8190,28 +8268,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "autocomplete",
-          "to_name": "OrigamAutocomplete",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "combobox",
-          "to_name": "OrigamCombobox",
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -8469,18 +8526,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "world-map",
-          "to_name": "OrigamWorldMap",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -8530,8 +8576,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 0,
@@ -8540,8 +8586,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "util",
+          "to_slug": "parse-color",
           "to_name": "parseColor",
           "prop_name": null,
           "position": 1,
@@ -8637,8 +8683,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "util",
+          "to_slug": "is-css-color",
           "to_name": "isCssColor",
           "prop_name": null,
           "position": 0,
@@ -8647,8 +8693,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 1,
@@ -8783,8 +8829,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-rounded",
           "to_name": "useRounded",
           "prop_name": null,
           "position": 0,
@@ -9433,8 +9479,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-display",
           "to_name": "useDisplay",
           "prop_name": null,
           "position": 0,
@@ -9443,8 +9489,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "breakpoints-array",
           "to_name": "BREAKPOINTS_ARRAY",
           "prop_name": null,
           "position": 1,
@@ -9501,8 +9547,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "in-browser",
           "to_name": "IN_BROWSER",
           "prop_name": null,
           "position": 0,
@@ -9521,8 +9567,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-event-listener",
           "to_name": "useEventListener",
           "prop_name": null,
           "position": 2,
@@ -9602,8 +9648,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "default-action-header",
           "to_name": "DEFAULT_ACTION_HEADER",
           "prop_name": null,
           "position": 1,
@@ -9815,8 +9861,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-icon",
           "to_name": "useIcon",
           "prop_name": null,
           "position": 1,
@@ -9825,8 +9871,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "origam-icons-key",
           "to_name": "ORIGAM_ICONS_KEY",
           "prop_name": null,
           "position": 2,
@@ -10028,18 +10074,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "textarea",
-          "to_name": "OrigamTextarea",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -10089,8 +10124,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "directive",
+          "to_slug": "ripple",
           "to_name": "v-ripple",
           "prop_name": null,
           "position": 0,
@@ -10194,8 +10229,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-dimension",
           "to_name": "useDimension",
           "prop_name": null,
           "position": 0,
@@ -10553,8 +10588,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-nested",
           "to_name": "useNested",
           "prop_name": null,
           "position": 0,
@@ -10583,8 +10618,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "origam-nested-key",
           "to_name": "ORIGAM_NESTED_KEY",
           "prop_name": null,
           "position": 3,
@@ -10763,8 +10798,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "empty-state-presets",
           "to_name": "EMPTY_STATE_PRESETS",
           "prop_name": null,
           "position": 1,
@@ -10831,8 +10866,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "empty-state-preset-config",
           "to_name": "EMPTY_STATE_PRESET_CONFIG",
           "prop_name": null,
           "position": 1,
@@ -11034,8 +11069,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-css-support",
           "to_name": "useCssSupport",
           "prop_name": null,
           "position": 0,
@@ -12135,8 +12170,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 0,
@@ -12145,8 +12180,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color-effect",
           "to_name": "useColorEffect",
           "prop_name": null,
           "position": 1,
@@ -12155,8 +12190,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "directive",
+          "to_slug": "contrast",
           "to_name": "v-contrast",
           "prop_name": null,
           "position": 2,
@@ -12213,8 +12248,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-stack",
           "to_name": "useStack",
           "prop_name": null,
           "position": 0,
@@ -12346,8 +12381,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "grid-defaults",
           "to_name": "GRID_DEFAULTS",
           "prop_name": null,
           "position": 1,
@@ -12463,8 +12498,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "grid-auto-flows",
           "to_name": "GRID_AUTO_FLOWS",
           "prop_name": null,
           "position": 1,
@@ -12562,8 +12597,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "grid-gap-size-var",
           "to_name": "GRID_GAP_SIZE_VAR",
           "prop_name": null,
           "position": 1,
@@ -12845,8 +12880,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "grid-place-self",
           "to_name": "GRID_PLACE_SELF",
           "prop_name": null,
           "position": 1,
@@ -12913,8 +12948,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "grid-place-items",
           "to_name": "GRID_PLACE_ITEMS",
           "prop_name": null,
           "position": 1,
@@ -13223,8 +13258,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "directive",
+          "to_slug": "hover",
           "to_name": "v-hover",
           "prop_name": null,
           "position": 0,
@@ -13281,8 +13316,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-display",
           "to_name": "useDisplay",
           "prop_name": null,
           "position": 0,
@@ -13291,8 +13326,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-intersection-observer",
           "to_name": "useIntersectionObserver",
           "prop_name": null,
           "position": 1,
@@ -13311,8 +13346,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "supports-touch",
           "to_name": "SUPPORTS_TOUCH",
           "prop_name": null,
           "position": 3,
@@ -13321,8 +13356,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "supports-intersection",
           "to_name": "SUPPORTS_INTERSECTION",
           "prop_name": null,
           "position": 4,
@@ -13402,8 +13437,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "inline-start-end-array",
           "to_name": "INLINE_START_END_ARRAY",
           "prop_name": null,
           "position": 1,
@@ -13489,8 +13524,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-location-strategies",
           "to_name": "useLocationStrategies",
           "prop_name": null,
           "position": 1,
@@ -13855,8 +13890,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-hotkey",
           "to_name": "useHotkey",
           "prop_name": null,
           "position": 0,
@@ -13944,8 +13979,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-hotkey",
           "to_name": "useHotkey",
           "prop_name": null,
           "position": 0,
@@ -14002,8 +14037,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "directive",
+          "to_slug": "ripple",
           "to_name": "v-ripple",
           "prop_name": null,
           "position": 0,
@@ -14498,8 +14533,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-nested",
           "to_name": "useNested",
           "prop_name": null,
           "position": 1,
@@ -14556,8 +14591,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-locale",
           "to_name": "useLocale",
           "prop_name": null,
           "position": 0,
@@ -14566,8 +14601,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-rtl",
           "to_name": "useRtl",
           "prop_name": null,
           "position": 1,
@@ -14637,8 +14672,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-location-strategies",
           "to_name": "useLocationStrategies",
           "prop_name": null,
           "position": 0,
@@ -14715,8 +14750,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 0,
@@ -14725,8 +14760,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "directive",
+          "to_slug": "contrast",
           "to_name": "v-contrast",
           "prop_name": null,
           "position": 1,
@@ -14783,8 +14818,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 0,
@@ -14793,8 +14828,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "directive",
+          "to_slug": "contrast",
           "to_name": "v-contrast",
           "prop_name": null,
           "position": 1,
@@ -14861,8 +14896,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 1,
@@ -14929,8 +14964,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 1,
@@ -15094,8 +15129,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 1,
@@ -15332,8 +15367,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-margin",
           "to_name": "useMargin",
           "prop_name": null,
           "position": 0,
@@ -15342,8 +15377,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-padding",
           "to_name": "usePadding",
           "prop_name": null,
           "position": 1,
@@ -15523,8 +15558,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-masonry",
           "to_name": "useMasonry",
           "prop_name": null,
           "position": 1,
@@ -15796,8 +15831,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-icon",
           "to_name": "useIcon",
           "prop_name": null,
           "position": 1,
@@ -15806,8 +15841,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "mdi-aliases",
           "to_name": "MDI_ALIASES",
           "prop_name": null,
           "position": 2,
@@ -15864,8 +15899,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "mdi",
           "to_name": "MDI",
           "prop_name": null,
           "position": 0,
@@ -15884,8 +15919,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-icon",
           "to_name": "useIcon",
           "prop_name": null,
           "position": 2,
@@ -16775,8 +16810,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-nested",
           "to_name": "useNested",
           "prop_name": null,
           "position": 2,
@@ -16997,8 +17032,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 1,
@@ -17065,8 +17100,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-color",
           "to_name": "useColor",
           "prop_name": null,
           "position": 1,
@@ -17211,8 +17246,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-number-format",
           "to_name": "useNumberFormat",
           "prop_name": null,
           "position": 1,
@@ -17279,8 +17314,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-number-format",
           "to_name": "useNumberFormat",
           "prop_name": null,
           "position": 1,
@@ -17337,8 +17372,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-number-format",
           "to_name": "useNumberFormat",
           "prop_name": null,
           "position": 0,
@@ -17727,8 +17762,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-location",
           "to_name": "useLocation",
           "prop_name": null,
           "position": 0,
@@ -17737,8 +17772,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "util",
+          "to_slug": "connected-location-strategy",
           "to_name": "connectedLocationStrategy",
           "prop_name": null,
           "position": 1,
@@ -17835,8 +17870,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-group",
           "to_name": "useGroup",
           "prop_name": null,
           "position": 2,
@@ -18506,8 +18541,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-date",
           "to_name": "useDate",
           "prop_name": null,
           "position": 0,
@@ -18531,16 +18566,6 @@
           "to_name": "OrigamDatePicker",
           "prop_name": null,
           "position": 2,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "date-field",
-          "to_name": "OrigamDateField",
-          "prop_name": null,
-          "position": 3,
           "description_key": null,
           "description_fallback": null
         }
@@ -18594,8 +18619,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-date",
           "to_name": "useDate",
           "prop_name": null,
           "position": 0,
@@ -18662,8 +18687,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-defaults",
           "to_name": "useDefaults",
           "prop_name": null,
           "position": 0,
@@ -18672,8 +18697,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "defaults-provider",
           "to_name": "OrigamDefaultsProvider",
           "prop_name": null,
           "position": 1,
@@ -18730,8 +18755,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-display",
           "to_name": "useDisplay",
           "prop_name": null,
           "position": 0,
@@ -18876,8 +18901,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-form",
           "to_name": "useForm",
           "prop_name": null,
           "position": 1,
@@ -18954,21 +18979,11 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-go-to",
           "to_name": "useGoTo",
           "prop_name": null,
           "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "scroll-observer",
-          "to_name": "OrigamScrollObserver",
-          "prop_name": null,
-          "position": 1,
           "description_key": null,
           "description_fallback": null
         }
@@ -19022,8 +19037,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "directive",
+          "to_slug": "hover",
           "to_name": "vHover",
           "prop_name": null,
           "position": 0,
@@ -19090,8 +19105,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-icon",
           "to_name": "useIcon",
           "prop_name": null,
           "position": 1,
@@ -19168,8 +19183,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-group-item",
           "to_name": "useGroupItem",
           "prop_name": null,
           "position": 2,
@@ -19246,18 +19261,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "navigation-drawer",
-          "to_name": "OrigamNavigationDrawer",
-          "prop_name": null,
-          "position": 2,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-layout-item",
           "to_name": "useLayoutItem",
           "prop_name": null,
           "position": 3,
@@ -19339,16 +19344,6 @@
           "to_name": "OrigamAppBar",
           "prop_name": null,
           "position": 2,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "navigation-drawer",
-          "to_name": "OrigamNavigationDrawer",
-          "prop_name": null,
-          "position": 3,
           "description_key": null,
           "description_fallback": null
         }
@@ -19470,8 +19465,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-locale",
           "to_name": "useLocale",
           "prop_name": null,
           "position": 0,
@@ -19548,8 +19543,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-activator",
           "to_name": "useActivator",
           "prop_name": null,
           "position": 1,
@@ -19606,8 +19601,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-theme",
           "to_name": "useTheme",
           "prop_name": null,
           "position": 0,
@@ -19674,8 +19669,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-theme",
           "to_name": "useTheme",
           "prop_name": null,
           "position": 0,
@@ -19684,8 +19679,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "origam-nuxt-default-mode",
           "to_name": "ORIGAM_NUXT_DEFAULT_MODE",
           "prop_name": null,
           "position": 1,
@@ -19742,8 +19737,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-theme",
           "to_name": "useTheme",
           "prop_name": null,
           "position": 0,
@@ -19752,8 +19747,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "origam-nuxt-default-modes",
           "to_name": "ORIGAM_NUXT_DEFAULT_MODES",
           "prop_name": null,
           "position": 1,
@@ -19810,8 +19805,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-theme",
           "to_name": "useTheme",
           "prop_name": null,
           "position": 0,
@@ -19820,8 +19815,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "origam-nuxt-default-modes",
           "to_name": "ORIGAM_NUXT_DEFAULT_MODES",
           "prop_name": null,
           "position": 1,
@@ -19878,8 +19873,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-theme",
           "to_name": "useTheme",
           "prop_name": null,
           "position": 0,
@@ -19888,8 +19883,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "const",
+          "to_slug": "origam-nuxt-default-mode-cookie-name",
           "to_name": "ORIGAM_NUXT_DEFAULT_MODE_COOKIE_NAME",
           "prop_name": null,
           "position": 1,
@@ -19946,8 +19941,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-nested",
           "to_name": "useNested",
           "prop_name": null,
           "position": 0,
@@ -20796,8 +20791,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-elevation",
           "to_name": "useElevation",
           "prop_name": null,
           "position": 0,
@@ -20893,8 +20888,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "slide",
+          "to_kind": "component",
+          "to_slug": "slide-group",
           "to_name": "OrigamSlideGroup",
           "prop_name": null,
           "position": 0,
@@ -20990,18 +20985,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "origam-stack",
-          "to_name": "OrigamStack",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-stack",
           "to_name": "useStack",
           "prop_name": null,
           "position": 1,
@@ -21063,16 +21048,6 @@
           "to_name": "OrigamStepper",
           "prop_name": null,
           "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "origam-step",
-          "to_name": "OrigamStep",
-          "prop_name": null,
-          "position": 1,
           "description_key": null,
           "description_fallback": null
         }
@@ -21447,8 +21422,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-theme",
           "to_name": "useTheme",
           "prop_name": null,
           "position": 0,
@@ -21457,8 +21432,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "theme-provider",
           "to_name": "OrigamThemeProvider",
           "prop_name": null,
           "position": 1,
@@ -21515,8 +21490,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-theme",
           "to_name": "useTheme",
           "prop_name": null,
           "position": 0,
@@ -21525,8 +21500,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "theme-provider",
           "to_name": "OrigamThemeProvider",
           "prop_name": null,
           "position": 1,
@@ -21583,8 +21558,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-theme",
           "to_name": "useTheme",
           "prop_name": null,
           "position": 0,
@@ -21593,8 +21568,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "theme-provider",
           "to_name": "OrigamThemeProvider",
           "prop_name": null,
           "position": 1,
@@ -21690,8 +21665,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-theme",
           "to_name": "useTheme",
           "prop_name": null,
           "position": 0,
@@ -21700,8 +21675,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "theme-provider",
           "to_name": "OrigamThemeProvider",
           "prop_name": null,
           "position": 1,
@@ -21768,8 +21743,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-installed-themes",
           "to_name": "useInstalledThemes",
           "prop_name": null,
           "position": 1,
@@ -21778,8 +21753,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-theme",
           "to_name": "useTheme",
           "prop_name": null,
           "position": 2,
@@ -21836,8 +21811,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-theme",
           "to_name": "useTheme",
           "prop_name": null,
           "position": 0,
@@ -21899,16 +21874,6 @@
           "to_name": "OrigamTreeview",
           "prop_name": null,
           "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "origam-treeview-item",
-          "to_name": "OrigamTreeviewItem",
-          "prop_name": null,
-          "position": 1,
           "description_key": null,
           "description_fallback": null
         }
@@ -22268,8 +22233,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-padding",
           "to_name": "usePadding",
           "prop_name": null,
           "position": 0,
@@ -23582,8 +23547,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-density",
           "to_name": "useDensity",
           "prop_name": null,
           "position": 0,
@@ -23689,8 +23654,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-rounded",
           "to_name": "useRounded",
           "prop_name": null,
           "position": 0,
@@ -23864,8 +23829,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-qr-code",
           "to_name": "useQrCode",
           "prop_name": null,
           "position": 0,
@@ -24010,8 +23975,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-qr-code",
           "to_name": "useQrCode",
           "prop_name": null,
           "position": 0,
@@ -24078,8 +24043,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-qr-code",
           "to_name": "useQrCode",
           "prop_name": null,
           "position": 0,
@@ -24146,8 +24111,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-qr-code",
           "to_name": "useQrCode",
           "prop_name": null,
           "position": 0,
@@ -24253,8 +24218,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-qr-code",
           "to_name": "useQrCode",
           "prop_name": null,
           "position": 0,
@@ -24311,8 +24276,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-qr-code",
           "to_name": "useQrCode",
           "prop_name": null,
           "position": 0,
@@ -25381,8 +25346,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "directive",
+          "to_slug": "ripple",
           "to_name": "v-ripple",
           "prop_name": null,
           "position": 1,
@@ -25449,8 +25414,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "directive",
+          "to_slug": "ripple",
           "to_name": "v-ripple",
           "prop_name": null,
           "position": 1,
@@ -25873,8 +25838,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-scroll",
           "to_name": "useScroll",
           "prop_name": null,
           "position": 0,
@@ -25883,8 +25848,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "overlay",
           "to_name": "OrigamOverlay",
           "prop_name": null,
           "position": 1,
@@ -25893,8 +25858,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "menu",
           "to_name": "OrigamMenu",
           "prop_name": null,
           "position": 2,
@@ -25903,8 +25868,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "tooltip",
           "to_name": "OrigamTooltip",
           "prop_name": null,
           "position": 3,
@@ -25913,8 +25878,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "snackbar",
           "to_name": "OrigamSnackbar",
           "prop_name": null,
           "position": 4,
@@ -25923,8 +25888,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "contextual-menu",
           "to_name": "OrigamContextualMenu",
           "prop_name": null,
           "position": 5,
@@ -26111,8 +26076,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-sheet-swipe",
           "to_name": "useSheetSwipe",
           "prop_name": null,
           "position": 0,
@@ -26182,8 +26147,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-nested",
           "to_name": "useNested",
           "prop_name": null,
           "position": 0,
@@ -26192,8 +26157,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "expansion-panel",
           "to_name": "OrigamExpansionPanel",
           "prop_name": null,
           "position": 1,
@@ -26281,8 +26246,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-size",
           "to_name": "useSize",
           "prop_name": null,
           "position": 0,
@@ -26291,8 +26256,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "svg-icon",
           "to_name": "OrigamSvgIcon",
           "prop_name": null,
           "position": 1,
@@ -26301,8 +26266,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "class-icon",
           "to_name": "OrigamClassIcon",
           "prop_name": null,
           "position": 2,
@@ -26311,8 +26276,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "ligature-icon",
           "to_name": "OrigamLigatureIcon",
           "prop_name": null,
           "position": 3,
@@ -26321,8 +26286,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "component-icon",
           "to_name": "OrigamComponentIcon",
           "prop_name": null,
           "position": 4,
@@ -26496,8 +26461,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-snackbar-group",
           "to_name": "useSnackbarGroup",
           "prop_name": null,
           "position": 0,
@@ -26506,8 +26471,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "snackbar-group",
           "to_name": "OrigamSnackbarGroup",
           "prop_name": null,
           "position": 1,
@@ -26564,8 +26529,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-snackbar-group",
           "to_name": "useSnackbarGroup",
           "prop_name": null,
           "position": 0,
@@ -26574,8 +26539,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "snackbar-group",
           "to_name": "OrigamSnackbarGroup",
           "prop_name": null,
           "position": 1,
@@ -26632,8 +26597,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-snackbar-group",
           "to_name": "useSnackbarGroup",
           "prop_name": null,
           "position": 0,
@@ -26642,8 +26607,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "snackbar-group",
           "to_name": "OrigamSnackbarGroup",
           "prop_name": null,
           "position": 1,
@@ -26700,8 +26665,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-snackbar-group",
           "to_name": "useSnackbarGroup",
           "prop_name": null,
           "position": 0,
@@ -26710,8 +26675,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "snackbar-group",
           "to_name": "OrigamSnackbarGroup",
           "prop_name": null,
           "position": 1,
@@ -26781,8 +26746,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-snackbar-group",
           "to_name": "useSnackbarGroup",
           "prop_name": null,
           "position": 0,
@@ -26791,8 +26756,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "snackbar-group",
           "to_name": "OrigamSnackbarGroup",
           "prop_name": null,
           "position": 1,
@@ -26898,8 +26863,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-snackbar-group",
           "to_name": "useSnackbarGroup",
           "prop_name": null,
           "position": 0,
@@ -26908,8 +26873,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "snackbar-group",
           "to_name": "OrigamSnackbarGroup",
           "prop_name": null,
           "position": 1,
@@ -27414,8 +27379,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-code",
           "to_name": "useCode",
           "prop_name": null,
           "position": 0,
@@ -27424,8 +27389,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "code",
           "to_name": "OrigamCode",
           "prop_name": null,
           "position": 1,
@@ -27434,8 +27399,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "interface",
+          "to_slug": "i-code-props",
           "to_name": "ICodeProps",
           "prop_name": null,
           "position": 2,
@@ -27492,8 +27457,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "color-picker-preview",
           "to_name": "OrigamColorPickerPreview",
           "prop_name": null,
           "position": 0,
@@ -27550,8 +27515,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-intersection-observer",
           "to_name": "useIntersectionObserver",
           "prop_name": null,
           "position": 0,
@@ -27560,8 +27525,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "lazy",
           "to_name": "OrigamLazy",
           "prop_name": null,
           "position": 1,
@@ -27570,8 +27535,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "infinite-scroll",
           "to_name": "OrigamInfiniteScroll",
           "prop_name": null,
           "position": 2,
@@ -27628,8 +27593,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-touch",
           "to_name": "useTouch",
           "prop_name": null,
           "position": 0,
@@ -28150,8 +28115,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-virtual",
           "to_name": "useVirtual",
           "prop_name": null,
           "position": 0,
@@ -28160,8 +28125,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "component",
+          "to_slug": "virtual-scroll",
           "to_name": "OrigamVirtualScroll",
           "prop_name": null,
           "position": 1,
@@ -28300,8 +28265,8 @@
       "relations": [
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-elevation",
           "to_name": "useElevation",
           "prop_name": null,
           "position": 0,
@@ -28673,8 +28638,8 @@
         },
         {
           "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": null,
+          "to_kind": "composable",
+          "to_slug": "use-watermark",
           "to_name": "useWatermark",
           "prop_name": null,
           "position": 1,
@@ -29830,16 +29795,6 @@
         {
           "rel_type": "used_by",
           "to_kind": null,
-          "to_slug": "world-map",
-          "to_name": "OrigamWorldMap",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
           "to_slug": "chart",
           "to_name": "OrigamChart",
           "prop_name": null,
@@ -30106,16 +30061,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": null,
-          "to_slug": "world-map",
-          "to_name": "OrigamWorldMap",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
         {
           "rel_type": "used_by",
           "to_kind": null,

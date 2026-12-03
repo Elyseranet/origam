@@ -283,6 +283,20 @@ Properties:
   `signature` is hand-written usage forms, a type's `definition` carries a
   hand-added enum expansion, a component's `parent_slug` is an editorial
   grouping — none of the three is overwritten.
+- **Links** — after all families are synced, `settleCatalogueLinks` writes the
+  target of a relation whose `to_name` names exactly one entry, soft-orphans a
+  relation whose `to_slug` no entry has, and clears a `parent_slug` with no head
+  (#1353). `guard:seed-sync` fails on any of them left in the fixtures.
+- **`db-seed.sql` is stamped** with the hash of the fixtures it was dumped from
+  (`docs:dump:sql`, #1703). The bootstrap loads it on an empty database only if
+  the stamp matches the shipped fixtures; otherwise it syncs the JSON on top.
+  `guard:seed-sync` fails when the two lag apart.
+- **One throwaway database per worktree.** A dev server boots a sync from ITS
+  fixtures, so two worktrees on the shared `origam` database overwrite each
+  other (Card lost its slot zones that way, #1703). Create `<projet>_<ticket>` in
+  `dockers-postgres`, point `NUXT_DB_NAME` at it, and `DROP DATABASE` when done.
+  `DOCS_DB_CONTAINER=dockers-postgres` lets `docs:dump:sql` use `docker exec`
+  when `pg_dump` is not installed locally.
 - **Dead entries** — families whose extractor enumerates the whole family
   (`components`, `types`, `directives`) also flag entries the design system no
   longer has, with `doc_entry.orphaned_at`. Soft-flag only; the row and its

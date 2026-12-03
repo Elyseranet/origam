@@ -17,7 +17,7 @@
  */
 
 import type { EntityManager } from 'typeorm'
-import { In } from 'typeorm'
+import { In, IsNull } from 'typeorm'
 
 import { DocEntry, DocRelation } from '../src/server/db/entities/index.ts'
 import { NULL_KEY, ENTRY_SRC, ENTRY_EDIT, CHILD_SPECS, SEED_COLLECTIONS, SRC_COLLECTIONS } from '../src/consts/doc-upsert.const.ts'
@@ -256,4 +256,59 @@ export async function deleteInternalComponentEntries (manager: EntityManager, sl
     await manager.delete(DocRelation, { to_kind: 'component', to_slug: In(slugs) })
     const res = await manager.delete(DocEntry, { kind: 'component', slug: In(slugs) })
     return res.affected ?? 0
+}
+
+/**
+ * Settles every link of the catalogue that points at nothing (#1353). Run once, AFTER all families
+ * are synced, because a relation can target any family.
+ *
+ *   • relation whose target is unresolved but whose `to_name` names exactly one live entry → the
+ *     target is written (`to_kind` + `to_slug`). Curated `used_by` rows carry a name and no slug.
+ *   • relation with a `to_slug` that no live entry has → soft-orphaned (the target was deleted or
+ *     renamed; the same rule every other reconciliation here applies).
+ *   • relation with no slug and no matching entry stays: a text-only mention (`color.util.ts`).
+ *   • `parent_slug` naming no live entry of the same kind → cleared (a family directory without a
+ *     homonymous head component, e.g. `Grids/`).
+ *
+ * Rows an editor locked (`edited_by_user`) are never touched.
+ */
+export async function settleCatalogueLinks (manager: EntityManager) {
+    const entries = await manager.find(DocEntry, { where: { orphaned_at: IsNull() } })
+    const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+    const bySlug = new Map<string, Set<string>>()
+    const byName = new Map<string, DocEntry[]>()
+    const byNorm = new Map<string, DocEntry[]>()
+    const push = (m: Map<string, DocEntry[]>, k: string, e: DocEntry) => m.set(k, [...(m.get(k) ?? []), e])
+    for (const e of entries) {
+        bySlug.set(e.slug, (bySlug.get(e.slug) ?? new Set()).add(e.kind))
+        push(byName, e.name, e)
+        push(byNorm, norm(e.name), e)
+    }
+
+    const out = { resolved: 0, orphaned: 0, textOnly: 0, parentsCleared: 0 }
+    const relations = await manager.find(DocRelation, { where: { orphaned_at: IsNull(), edited_by_user: false } })
+    for (const r of relations) {
+        const kinds = r.to_slug ? bySlug.get(r.to_slug) : undefined
+        if (kinds && (!r.to_kind || kinds.has(r.to_kind))) continue
+
+        // A component is catalogued without its `Origam` prefix (`Blockquote`), a mention carries it (`OrigamBlockquote`).
+        const bare = r.to_name?.startsWith('Origam') ? byNorm.get(norm(r.to_name.slice(6)))?.filter(e => e.kind === 'component') : undefined
+        const named = r.to_name ? (byName.get(r.to_name) ?? byNorm.get(norm(r.to_name)) ?? bare ?? []) : []
+        if (named.length === 1) {
+            await manager.update(DocRelation, { id: r.id }, { to_kind: named[0].kind, to_slug: named[0].slug })
+            out.resolved++
+        } else if (r.to_slug) {
+            await manager.update(DocRelation, { id: r.id }, { orphaned_at: new Date() })
+            out.orphaned++
+        } else {
+            out.textOnly++
+        }
+    }
+
+    for (const e of entries) {
+        if (!e.parent_slug || bySlug.get(e.parent_slug)?.has(e.kind)) continue
+        await manager.update(DocEntry, { id: e.id }, { parent_slug: null })
+        out.parentsCleared++
+    }
+    return out
 }

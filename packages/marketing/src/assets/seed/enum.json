@@ -1,7 +1,7 @@
 {
   "kind": "enum",
-  "exportedAt": "2026-12-03T06:44:07.011Z",
-  "sourceCommit": "8414f81a5",
+  "exportedAt": "2026-12-03T16:44:41.641Z",
+  "sourceCommit": "8ae0bec6e",
   "entryCount": 142,
   "entries": [
     {
@@ -50792,16 +50792,6 @@
         {
           "rel_type": "used_by",
           "to_kind": "component",
-          "to_slug": "rich-toolbar",
-          "to_name": "RichToolbar",
-          "prop_name": "icon",
-          "position": 5,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
           "to_slug": "textarea-field",
           "to_name": "TextareaField",
           "prop_name": "icon",
@@ -52148,16 +52138,6 @@
           "to_name": "AppBar",
           "prop_name": "position",
           "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "navigation-drawer",
-          "to_name": "NavigationDrawer",
-          "prop_name": "position",
-          "position": 1,
           "description_key": null,
           "description_fallback": null
         },

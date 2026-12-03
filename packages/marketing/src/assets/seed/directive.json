@@ -1,7 +1,7 @@
 {
   "kind": "directive",
-  "exportedAt": "2026-12-03T06:44:06.978Z",
-  "sourceCommit": "8414f81a5",
+  "exportedAt": "2026-12-03T16:44:41.583Z",
+  "sourceCommit": "8ae0bec6e",
   "entryCount": 6,
   "entries": [
     {
@@ -387,16 +387,6 @@
           "position": 0,
           "description_key": "directives.related.infinite_scroll",
           "description_fallback": "Uses v-intersect internally to detect when the sentinel element reaches the viewport and triggers the next-page load."
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "component",
-          "to_slug": "lazy-img",
-          "to_name": "Img (lazy)",
-          "prop_name": null,
-          "position": 1,
-          "description_key": "directives.related.img",
-          "description_fallback": "OrigamImg lazy-loading mode is powered by v-intersect."
         }
       ]
     },

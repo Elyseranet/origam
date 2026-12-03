@@ -41,6 +41,8 @@
     "guard:migrations:self": "node scripts/guard-migrations.mjs --self-test",
     "guard:seed-tokens": "node scripts/guard-seed-tokens.mjs",
     "guard:seed-tokens:self": "node scripts/guard-seed-tokens.mjs --self-test",
+    "guard:seed-sync": "tsx --tsconfig ./tsconfig.typeorm.json scripts/guard-seed-sync.mjs",
+    "guard:seed-sync:self": "tsx --tsconfig ./tsconfig.typeorm.json scripts/guard-seed-sync.mjs --self-test",
     "docs:tokens": "node scripts/sync-token-excerpts.mjs",
     "docs:tokens:check": "node scripts/sync-token-excerpts.mjs --check"
   },
