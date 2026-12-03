@@ -84,9 +84,11 @@ function readTile (page: Page, index: number) {
         const style = getComputedStyle(tile)
         const overlay = tile.querySelector('.catalog-tile__link .origam-btn__overlay')!
         const content = tile.querySelector('.catalog-tile__link .origam-btn__content')!
-        const arrow = tile.querySelector('.catalog-tile__arrow')!
+        const arrow = tile.querySelector('.catalog-tile__arrow')
         const icon = tile.querySelector('.catalog-tile__icon')
         const dot = tile.querySelector('.catalog-tile__dot')!
+        // Un élément absent se lit « absent » : l'assertion échoue sur sa valeur, elle ne plante pas la lecture.
+        const read = (el: Element | null, property: 'opacity' | 'transitionDuration' | 'transform') => (el ? getComputedStyle(el)[property] : 'absent')
 
         return {
             border: style.borderTopColor,
@@ -94,11 +96,11 @@ function readTile (page: Page, index: number) {
             transform: style.transform,
             overlayOpacity: getComputedStyle(overlay).opacity,
             underline: getComputedStyle(content).backgroundSize,
-            arrowOpacity: getComputedStyle(arrow).opacity,
-            iconTransform: icon ? getComputedStyle(icon).transform : 'none',
+            arrowOpacity: read(arrow, 'opacity'),
+            iconTransform: read(icon, 'transform'),
             outline: `${ style.outlineStyle } ${ style.outlineWidth }`,
             dot: getComputedStyle(dot).backgroundColor,
-            transitionDurations: [style.transitionDuration, getComputedStyle(arrow).transitionDuration, getComputedStyle(content).transitionDuration]
+            transitionDurations: [style.transitionDuration, read(arrow, 'transitionDuration'), getComputedStyle(content).transitionDuration]
         }
     }, index)
 }
@@ -194,6 +196,21 @@ test.describe('catalogue — transitions (#1730)', () => {
 
         await page.locator('[data-cy="components-search"] input').fill('btn')
         await expect.poll(async () => (await recorded(page)).length).toBeGreaterThan(afterFilter)
+    })
+
+    test('une très longue liste (/interfaces, ~1 000 cartes) ne nomme aucune carte et filtre sans attendre', async ({ page }) => {
+        const baseURL = test.info().project.use.baseURL!
+        await page.context().addCookies([{ name: 'origam-theme', value: 'origam', url: baseURL }])
+        await page.goto('/interfaces', { waitUntil: 'load' })
+        await page.locator('article[data-cy^="interfaces-card-"]').first().waitFor({ state: 'visible', timeout: 30_000 })
+        await hydrated(page)
+
+        const named = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.catalog-mosaic__item')].filter(el => getComputedStyle(el).viewTransitionName !== 'none').length)
+
+        expect(named).toBe(0)
+
+        await page.locator('[data-cy="interfaces-search"] input').fill('IAccentColorProps')
+        await expect(page).toHaveURL(/[?&]q=/, { timeout: 1500 })
     })
 
     test('les durées de transition sont celles du DS', async ({ page }) => {

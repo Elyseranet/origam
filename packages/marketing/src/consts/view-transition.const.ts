@@ -11,6 +11,13 @@ export const VIEW_TRANSITION_TYPE = {
     PREV: 'prev'
 } as const
 
+/**
+ * Au-delà de ce nombre de cartes la mosaïque n'en nomme plus aucune : le navigateur photographie chaque élément nommé et
+ * le filtre de /interfaces (1 010 cartes) mettait 3,4 s à répondre, contre 0,2 s pour /components (95) et 0,3 s pour /utils (410).
+ * Sans nom, le filtrage garde le fondu de la page et perd le déplacement carte par carte.
+ */
+export const VIEW_TRANSITION_MAX_NAMED_TILES = 500
+
 /** Marque posée sur les éléments d'une carte qui portent un nom partagé, pour les retrouver et les retirer. */
 export const VIEW_TRANSITION_HERO_ATTR = 'data-vt-hero'
 

@@ -36,7 +36,7 @@
         class="catalog-mosaic__item"
         :column="spanOf(entry.tile.cols)"
         :row="spanOf(entry.tile.rows)"
-        :style="{ viewTransitionName: tileTransitionName(entry.tile.slug) }"
+        :style="itemStyle(entry.tile.slug)"
       >
         <catalog-tile
           :tile="entry.tile"
@@ -60,6 +60,7 @@ import type { ICatalogMosaicEmits, ICatalogMosaicEntry, ICatalogMosaicProps, ICa
 import type { TCatalogTileSpan } from '~/types/catalog-tile.type'
 import { estimateRows, isAirShownCompact, planAirSlots, toAirTile } from '~/utils/catalog-air.util'
 import { layoutMosaic } from '~/utils/catalog-mosaic.util'
+import { VIEW_TRANSITION_MAX_NAMED_TILES } from '~/consts/view-transition.const'
 import { tileTransitionName } from '~/utils/view-transition.util'
 
 /*********************************************************
@@ -121,6 +122,10 @@ const entries = computed<ICatalogMosaicEntry[]>(() => {
 
     return result
 })
+
+// Chaque carte porte un nom de View Transition pour être animée d'une place à l'autre ; passé un seuil, aucune n'est nommée (coût de capture).
+const isNamed = computed(() => props.tiles.length <= VIEW_TRANSITION_MAX_NAMED_TILES)
+const itemStyle = (slug: string) => (isNamed.value ? { viewTransitionName: tileTransitionName(slug) } : undefined)
 
 const spanOf = (span: TCatalogTileSpan) => (columns.value === 1 || span === 1 ? undefined : 'span 2')
 
