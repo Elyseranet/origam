@@ -62,7 +62,7 @@
         </template>
 
         <template #title>
-          {{ interfaceName }}
+          <breakable-text :text="interfaceName" />
         </template>
 
         <template
@@ -94,6 +94,12 @@
           </div>
 
           <div class="interface-hero__bottom">
+            <catalog-import-button
+              v-if="displayDoc?.importStatement"
+              :statement="displayDoc.importStatement"
+              :data-cy="`interface-import-btn-${slug}`"
+            />
+
             <nav
               v-if="displayDoc?.sourceFile"
               class="interface-hero__actions"
@@ -122,25 +128,19 @@
         <catalog-band
           id="section-definition"
           class="interface-definition"
-          :eyebrow="t('interfaces.detail.definition.eyebrow', 'TypeScript')"
+          :eyebrow="t('catalog_fiche.definition_eyebrow', 'What it is')"
           :title="t('interfaces.detail.definition.title', 'Definition')"
-          :lead="t('interfaces.detail.definition.desc', 'The TypeScript interface definition as found in the origam source. Click the copy icon to copy the snippet.')"
+          :lead="t('catalog_fiche.definition_lead', 'What this is and where it is used. The TypeScript declaration stays one click away.')"
           data-cy="interface-definition"
         >
 
-          <div
+          <catalog-definition
             v-if="displayDoc?.definition"
-            class="interface-definition__code-wrap"
+            :summary="definitionSummary"
+            :facts="definitionFacts"
+            :code="displayDoc.definition"
             data-cy="interface-definition-code"
-          >
-            <origam-code
-              :code="displayDoc.definition"
-              lang="typescript"
-              copyable
-              :line-numbers="true"
-              class="interface-definition__code"
-            />
-          </div>
+          />
         </catalog-band>
 
         <catalog-band
@@ -163,7 +163,7 @@
               class="interface-extends__item"
             >
               <nuxt-link
-                :to="`/interfaces/${parent.slug}`"
+                :to="localeHref(`/interfaces/${parent.slug}`)"
                 class="interface-extends__link"
                 :data-cy="`interface-extends-${parent.slug}`"
               >
@@ -208,60 +208,10 @@
           data-cy="interface-used-by"
         >
 
-          <origam-grid
-            tag="ul"
-            columns="repeat(auto-fill, minmax(200px, 1fr))"
-            gap="1rem"
-            class="interface-used-by__grid"
-            data-cy="interface-used-by-grid"
-          >
-            <origam-grid-item
-              v-for="ref in displayDoc?.usedBy"
-              :key="`${ref.kind}-${ref.slug}`"
-              tag="li"
-              class="interface-used-by__item"
-            >
-              <nuxt-link
-                :to="ref.kind === 'composable' ? `/composables/${ref.slug}` : `/components/${ref.slug}`"
-                class="interface-used-by__link"
-                :aria-label="`${ref.name} — ${ref.kind}`"
-                :data-cy="`interface-used-by-card-${ref.slug}`"
-              >
-                <origam-card class="interface-used-by__card">
-                  <template #default>
-                    <div class="interface-used-by__card-inner">
-                      <div class="interface-used-by__card-head">
-                        <origam-title
-                          tag="h3"
-                          class="interface-used-by__card-name"
-                        >
-                          {{ ref.name }}
-                        </origam-title>
-
-                        <origam-icon
-                          icon="mdi-arrow-right"
-                          size="16"
-                          class="interface-used-by__card-arrow"
-                          aria-hidden="true"
-                        />
-                      </div>
-
-                      <p class="interface-used-by__card-kind">
-                        <origam-chip
-                          size="x-small"
-                          variant="tonal"
-                          :color="ref.kind === 'composable' ? 'secondary' : 'primary'"
-                          pill
-                        >
-                          {{ ref.kind === 'composable' ? t('interfaces.kind.composable', 'composable') : t('interfaces.kind.component', 'component') }}
-                        </origam-chip>
-                      </p>
-                    </div>
-                  </template>
-                </origam-card>
-              </nuxt-link>
-            </origam-grid-item>
-          </origam-grid>
+          <catalog-used-by
+            :entries="usedByEntries"
+            prefix="interface"
+          />
         </catalog-band>
 
         <catalog-band
@@ -327,16 +277,33 @@ import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useReferenceDoc } from '~/composables/useApiReference'
+import { useLocaleHref } from '~/composables/useLocaleHref'
+import { catalogDefinitionFacts } from '~/utils/catalog-definition.util'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IInterfaceDoc } from '~/interfaces/interfaces-catalog.interface'
 
-const { t } = useT()
+const { t, tn } = useT()
+const { localeHref } = useLocaleHref()
 const route = useRoute()
 
 const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IInterfaceDoc>('interface', slug)
+
+/** §5.2-A — la phrase écrite de la fiche (jamais assemblée depuis des compteurs) + ses faits étiquetés. */
+const definitionSummary = computed(() => (displayDoc.value?.descriptionFallback ? t(displayDoc.value.descriptionKey, displayDoc.value.descriptionFallback) : ''))
+const definitionFacts = computed(() => (displayDoc.value ? catalogDefinitionFacts('interface', displayDoc.value, t, tn) : []))
+
+/** §5.3 — une ligne par référence ; au-delà de 12, « 12 des N » + « Voir les N » (CatalogUsedBy). */
+const usedByEntries = computed(() =>
+    (displayDoc.value?.usedBy ?? []).map(ref => ({
+        key: ref.slug,
+        name: ref.name,
+        to: localeHref(ref.kind === 'composable' ? `/composables/${ref.slug}` : `/components/${ref.slug}`),
+        context: ref.kind === 'composable' ? t('interfaces.kind.composable', 'composable') : t('interfaces.kind.component', 'component'),
+    }))
+)
 const relatedProps = reactive({ kind: 'interface' as const, slug })
 const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))
@@ -446,7 +413,8 @@ useSeoMeta({
 
     &__bottom {
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
         gap: var(--origam-space---4, 1rem);
         flex-wrap: wrap;
     }
@@ -549,73 +517,6 @@ useSeoMeta({
     }
 }
 
-.interface-used-by {
-    &__grid {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    &__item {
-        list-style: none;
-    }
-
-    &__link {
-        display: flex;
-        flex-direction: column;
-        block-size: 100%;
-        text-decoration: none;
-        color: inherit;
-        border-radius: var(--origam-radius---lg, 12px);
-
-        &:hover .interface-used-by__card {
-            transform: translateY(-2px);
-            box-shadow: var(--origam-shadow---md);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--origam-color__action--primary---bg);
-            outline-offset: 2px;
-        }
-    }
-
-    &__card {
-        block-size: 100%;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    &__card-inner {
-        padding: var(--origam-space---4, 1rem);
-        display: flex;
-        flex-direction: column;
-        gap: var(--origam-space---2, 0.5rem);
-    }
-
-    &__card-head {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---2, 0.5rem);
-    }
-
-    &__card-name {
-        display: block;
-        flex: 1;
-        font-size: var(--origam-font__size---lg, 1rem);
-        font-weight: 600;
-        font-family: var(--origam-font__family---mono, monospace);
-        color: var(--origam-color__text---primary);
-        margin: 0;
-    }
-
-    &__card-arrow {
-        flex-shrink: 0;
-        color: var(--origam-color__text---tertiary);
-    }
-
-    &__card-kind {
-        margin: 0;
-    }
-}
 
 .interface-examples {
     &__list {

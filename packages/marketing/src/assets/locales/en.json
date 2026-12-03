@@ -931,7 +931,9 @@
             "signature": {
                 "eyebrow": "API",
                 "title": "Signature",
-                "desc": "All accepted forms of the directive binding."
+                "desc": "All accepted forms of the directive binding.",
+                "title_forms": "Accepted binding forms",
+                "desc_forms": "Every shape the directive value can take, from the shortest to the most detailed."
             },
             "args": {
                 "eyebrow": "API",
@@ -1009,7 +1011,7 @@
             "values": {
                 "eyebrow": "Members",
                 "title": "Members",
-                "desc": "All members of this enum. Click a value to copy it to clipboard.",
+                "desc": "Each member of this enum, the value it holds and what it does.",
                 "copy_label": "Copy value"
             },
             "used_by": {
@@ -1821,7 +1823,57 @@
     "catalog_fiche": {
         "toc_heading": "On this page",
         "ecosystem_eyebrow": "Ecosystem",
-        "ecosystem_title": "The same subject in the other categories"
+        "ecosystem_title": "The same subject in the other categories",
+        "import_label": "Copy import statement",
+        "import_copy": "Copy",
+        "import_copied": "Copied",
+        "definition_toggle": "See the TypeScript declaration",
+        "facts": {
+            "nature": "Kind",
+            "nature_type": "Type",
+            "nature_enum": "Enum",
+            "nature_interface": "Interface",
+            "nature_const": "Constant",
+            "values": "Values",
+            "values_count": {
+                "one": "{count} value",
+                "other": "{count} values"
+            },
+            "properties": "Properties",
+            "properties_count": {
+                "one": "{count} own property",
+                "other": "{count} own properties"
+            },
+            "extends": "Extends",
+            "extends_count": {
+                "one": "{count} interface",
+                "other": "{count} interfaces"
+            },
+            "used_by": "Used by",
+            "used_by_prop": "prop",
+        "used_by_count": {
+                "one": "{count} reference",
+                "other": "{count} references"
+            },
+            "import": "Import"
+        },
+        "definition_eyebrow": "What it is",
+        "definition_lead": "What this is and where it is used. The TypeScript declaration stays one click away.",
+        "overview_title": "Good to know",
+        "overview_lead": "What the parameters and the return value do not say on their own.",
+        "signature_toggle": "See the TypeScript signature",
+        "used_by_partial": {
+            "one": "{shown} of {count} reference",
+            "other": "{shown} of {count} references"
+        },
+        "used_by_count": {
+            "one": "{count} reference",
+            "other": "{count} references"
+        },
+        "used_by_show_all": {
+            "one": "Show all {count}",
+            "other": "Show all {count}"
+        }
     },
     "roadmap": {
         "meta": {

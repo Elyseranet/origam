@@ -931,7 +931,9 @@
             "signature": {
                 "eyebrow": "API",
                 "title": "Signature",
-                "desc": "Toutes les formes acceptées du binding de la directive."
+                "desc": "Toutes les formes acceptées du binding de la directive.",
+                "title_forms": "Formes de binding acceptées",
+                "desc_forms": "Toutes les formes que peut prendre la valeur de la directive, de la plus courte à la plus détaillée."
             },
             "args": {
                 "eyebrow": "API",
@@ -1009,7 +1011,7 @@
             "values": {
                 "eyebrow": "Membres",
                 "title": "Membres",
-                "desc": "Tous les membres de cet enum. Cliquez sur une valeur pour la copier dans le presse-papiers.",
+                "desc": "Chaque membre de cet enum, la valeur qu’il porte et à quoi il sert.",
                 "copy_label": "Copier la valeur"
             },
             "used_by": {
@@ -1809,7 +1811,57 @@
     "catalog_fiche": {
         "toc_heading": "Sur cette page",
         "ecosystem_eyebrow": "Écosystème",
-        "ecosystem_title": "Le même sujet dans les autres catégories"
+        "ecosystem_title": "Le même sujet dans les autres catégories",
+        "import_label": "Copier la ligne d’import",
+        "import_copy": "Copier",
+        "import_copied": "Copié",
+        "definition_toggle": "Voir la déclaration TypeScript",
+        "facts": {
+            "nature": "Nature",
+            "nature_type": "Type",
+            "nature_enum": "Enum",
+            "nature_interface": "Interface",
+            "nature_const": "Constante",
+            "values": "Valeurs",
+            "values_count": {
+                "one": "{count} valeur",
+                "other": "{count} valeurs"
+            },
+            "properties": "Propriétés",
+            "properties_count": {
+                "one": "{count} propriété propre",
+                "other": "{count} propriétés propres"
+            },
+            "extends": "Étend",
+            "extends_count": {
+                "one": "{count} interface",
+                "other": "{count} interfaces"
+            },
+            "used_by": "Utilisé par",
+            "used_by_prop": "prop",
+        "used_by_count": {
+                "one": "{count} référence",
+                "other": "{count} références"
+            },
+            "import": "Import"
+        },
+        "definition_eyebrow": "Ce que c’est",
+        "definition_lead": "Ce que c’est et où c’est utilisé. La déclaration TypeScript reste à un clic.",
+        "overview_title": "À savoir",
+        "overview_lead": "Ce que les paramètres et la valeur de retour ne disent pas d’eux-mêmes.",
+        "signature_toggle": "Voir la signature TypeScript",
+        "used_by_partial": {
+            "one": "{shown} des {count} références",
+            "other": "{shown} des {count} références"
+        },
+        "used_by_count": {
+            "one": "{count} référence",
+            "other": "{count} références"
+        },
+        "used_by_show_all": {
+            "one": "Voir les {count}",
+            "other": "Voir les {count}"
+        }
     },
     "reference": {
         "row_list": {

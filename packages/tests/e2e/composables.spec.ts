@@ -111,7 +111,10 @@ test.describe('Composable detail — /composables/use-color', () => {
     test('import copy button is present and accessible', async ({ page }) => {
         const importBtn = page.locator(`[data-cy="composable-import-btn-${FIRST_SLUG}"]`)
         await expect(importBtn).toBeVisible()
-        await expect(importBtn).toHaveAttribute('aria-label')
+        // §5.1 — le bouton « Copy » porte le nom accessible, l'instruction reste visible en entier.
+        await expect(page.locator(`[data-cy="composable-import-btn-${FIRST_SLUG}-copy"]`)).toHaveAttribute('aria-label', /^Copy/)
+        // §5.1 — la racine `origam` n'exporte aucun composable : sous-chemin canonique.
+        await expect(importBtn).toContainText("from 'origam/composables'")
     })
 
     test('table of contents is rendered', async ({ page }) => {
@@ -119,9 +122,9 @@ test.describe('Composable detail — /composables/use-color', () => {
         await expect(toc).toBeVisible()
     })
 
-    test('signature section is rendered with a code block', async ({ page }) => {
-        await expect(page.locator('[data-cy="composable-signature"]')).toBeVisible()
-        await expect(page.locator('[data-cy="composable-signature-code"]')).toBeVisible()
+    test('§5.2-B — plus de bande Signature : paramètres et valeur de retour suffisent', async ({ page }) => {
+        await expect(page.locator('[data-cy="composable-signature"]')).toHaveCount(0)
+        await expect(page.locator('#section-signature')).toHaveCount(0)
     })
 
     test('params section is rendered with at least one row', async ({ page }) => {

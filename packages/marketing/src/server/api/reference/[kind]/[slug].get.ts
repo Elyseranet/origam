@@ -40,7 +40,9 @@ import { referenceDocCacheKey } from '../../../../utils/reference-cache.util'
 import { resolveLocale } from '../../../../utils/reference-locale.util'
 import { dropDeadTypeRef, mapComponentDoc, mapComposableDoc, mapConstDoc, mapDirectiveDoc, mapEnumDoc, mapInterfaceDoc, mapTypeDoc, mapUtilDoc } from '../../../../utils/reference-mappers.util'
 import type { IComponentChildren, IComposableChildren, IConstChildren, IDirectiveChildren, IEnumChildren, IInterfaceChildren, ITypeChildren, IUtilChildren } from '../../../../interfaces/reference-mappers.interface'
-import type { TDescriptionsBySlug } from '../../../../types/api-reference.type'
+import type { TDescriptionsBySlug, TReferenceKind } from '../../../../types/api-reference.type'
+import { CATALOG_EXPORTS } from '../../../../consts/catalog-exports.const'
+import { catalogImportStatement } from '../../../../utils/catalog-import.util'
 import type { TLocaleCode } from '../../../../types/i18n.type'
 
 import { useDb } from '../../../../utils/db.util'
@@ -77,18 +79,10 @@ export default defineCachedEventHandler(
 
         // ─── 2. Fetch child tables in parallel based on kind ─────────────
 
-        switch (kind) {
-            case 'component': return buildComponentDoc(db, entry, entryId, locale)
-            case 'composable': return buildComposableDoc(db, entry, entryId, locale)
-            case 'const': return buildConstDoc(db, entry, entryId, valuesLimit, locale)
-            case 'directive': return buildDirectiveDoc(db, entry, entryId, locale)
-            case 'enum': return buildEnumDoc(db, entry, entryId, valuesLimit, locale)
-            case 'interface': return buildInterfaceDoc(db, entry, entryId, locale)
-            case 'type': return buildTypeDoc(db, entry, entryId, valuesLimit, locale)
-            case 'util': return buildUtilDoc(db, entry, entryId, locale)
-            default:
-                throw createError({ statusCode: 500, statusMessage: 'Unhandled kind' })
-        }
+        const doc = await buildDoc(db, kind, entry, entryId, valuesLimit, locale)
+
+        // §5.1 — ligne d'import vérifiée contre le baril du sous-chemin (null si non exporté).
+        return { ...doc, importStatement: catalogImportStatement(kind as TReferenceKind, entry.name, CATALOG_EXPORTS[kind as TReferenceKind] ?? []) }
     },
     {
         maxAge: REFERENCE_CACHE_TTL_SECONDS,
@@ -241,6 +235,21 @@ async function fetchLiveTypeRefs (db: any, refs: Array<[unknown, unknown]>): Pro
         .getMany()
 
     return new Set(rows.map(row => `${ row.kind }:${ row.slug }`))
+}
+
+function buildDoc (db: any, kind: string, entry: any, entryId: string, valuesLimit: number | undefined, locale: TLocaleCode) {
+    switch (kind) {
+        case 'component': return buildComponentDoc(db, entry, entryId, locale)
+        case 'composable': return buildComposableDoc(db, entry, entryId, locale)
+        case 'const': return buildConstDoc(db, entry, entryId, valuesLimit, locale)
+        case 'directive': return buildDirectiveDoc(db, entry, entryId, locale)
+        case 'enum': return buildEnumDoc(db, entry, entryId, valuesLimit, locale)
+        case 'interface': return buildInterfaceDoc(db, entry, entryId, locale)
+        case 'type': return buildTypeDoc(db, entry, entryId, valuesLimit, locale)
+        case 'util': return buildUtilDoc(db, entry, entryId, locale)
+        default:
+            throw createError({ statusCode: 500, statusMessage: 'Unhandled kind' })
+    }
 }
 
 // ─── Kind-specific doc builders ────────────────────────────────────────────

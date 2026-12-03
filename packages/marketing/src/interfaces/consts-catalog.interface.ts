@@ -1,4 +1,5 @@
 import type { IReferenceRow } from '~/interfaces/reference-row.interface'
+import type { ICatalogImportable } from './catalog-import.interface'
 
 /**
  * A constant entry in the /consts catalogue.
@@ -41,7 +42,7 @@ export interface IConstExample {
  * Full documentation for a SCREAMING_SNAKE_CASE constant, loaded from
  * consts/consts/{slug}.const.ts. Mirrors {@link IEnumDoc}.
  */
-export interface IConstDoc {
+export interface IConstDoc extends ICatalogImportable {
     /** Must match the catalog entry slug exactly */
     slug: string
     /** Display name, e.g. "BREAKPOINTS_ARRAY" */

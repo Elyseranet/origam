@@ -63,7 +63,7 @@
         </template>
 
         <template #title>
-          {{ directiveName }}
+          <breakable-text :text="directiveName" />
         </template>
 
         <template
@@ -86,6 +86,12 @@
           </div>
 
           <div class="directive-hero__bottom">
+            <catalog-import-button
+              v-if="displayDoc?.importStatement"
+              :statement="displayDoc.importStatement"
+              :data-cy="`directive-import-btn-${slug}`"
+            />
+
             <nav
               class="directive-hero__actions"
               :aria-label="t('directives.detail.external_links_label', 'External resources')"
@@ -103,6 +109,7 @@
                 {{ t('directives.detail.hero.source_label', 'Source') }}
               </origam-btn>
             </nav>
+
 
             <origam-btn
               v-if="displayDoc?.signatureSummary"
@@ -133,8 +140,8 @@
           id="section-signature"
           class="directive-signature"
           :eyebrow="t('directives.detail.signature.eyebrow', 'API')"
-          :title="t('directives.detail.signature.title', 'Signature')"
-          :lead="t('directives.detail.signature.desc', 'All accepted forms of the directive binding.')"
+          :title="t('directives.detail.signature.title_forms', 'Accepted binding forms')"
+          :lead="t('directives.detail.signature.desc_forms', 'Every shape the directive value can take, from the shortest to the most detailed.')"
           data-cy="directive-signature-section"
         >
 
@@ -392,7 +399,7 @@ const directiveDescFallback = computed(() => displayDoc.value?.descriptionFallba
 /* ── ToC ──────────────────────────────────────────────────────────── */
 const tocSections = computed(() => {
     const sections: { id: string; label: string }[] = []
-    if (displayDoc.value?.signatureCode) sections.push({ id: 'section-signature', label: t('directives.detail.signature.title', 'Signature') })
+    if (displayDoc.value?.signatureCode) sections.push({ id: 'section-signature', label: t('directives.detail.signature.title_forms', 'Accepted binding forms') })
     if (hasArgs.value)      sections.push({ id: 'section-args',      label: t('directives.detail.args.title', 'Value / Arguments') })
     if (hasModifiers.value) sections.push({ id: 'section-modifiers', label: t('directives.detail.modifiers.title', 'Modifiers') })
     if (hasExamples.value)  sections.push({ id: 'section-examples',  label: t('directives.detail.examples.title', 'Examples') })
@@ -469,7 +476,8 @@ useSeoMeta({
 
     &__bottom {
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
         gap: var(--origam-space---4, 1rem);
         flex-wrap: wrap;
     }

@@ -62,7 +62,7 @@
         </template>
 
         <template #title>
-          {{ composableName }}
+          <breakable-text :text="composableName" />
         </template>
 
         <template
@@ -95,6 +95,12 @@
           </div>
 
           <div class="composable-hero__bottom">
+            <catalog-import-button
+              v-if="displayDoc?.importStatement"
+              :statement="displayDoc.importStatement"
+              :data-cy="`composable-import-btn-${slug}`"
+            />
+
             <nav
               class="composable-hero__actions"
               :aria-label="t('composables.detail.external_links_label', 'External resources')"
@@ -111,22 +117,6 @@
                 {{ t('composables.detail.hero.source_label', 'Source') }}
               </origam-btn>
             </nav>
-
-            <origam-btn
-              class="composable-hero__import"
-              variant="text"
-              size="small"
-              :aria-label="`${importStatement} — ${t('composables.detail.hero.import_label', 'Copy import statement')}`"
-              :data-cy="`composable-import-btn-${slug}`"
-              @click="copyImport"
-            >
-              <span class="composable-hero__import-text">{{ importStatement }}</span>
-              <origam-icon
-                :icon="importCopied ? 'mdi-check' : 'mdi-content-copy'"
-                size="14"
-                aria-hidden="true"
-              />
-            </origam-btn>
           </div>
         </template>
       </enso-page-header>
@@ -136,48 +126,27 @@
         category="composable"
       >
         <catalog-band
-          id="section-signature"
+          v-if="hasOverview"
+          id="section-overview"
           class="composable-signature"
           :eyebrow="t('composables.detail.signature.eyebrow', 'API')"
-          :title="t('composables.detail.signature.title', 'Signature')"
-          :lead="t('composables.detail.signature.desc', 'Full TypeScript signature sourced from the composable file.')"
-          data-cy="composable-signature"
+          :title="t('catalog_fiche.overview_title', 'Good to know')"
+          :lead="t('catalog_fiche.overview_lead', 'What the parameters and the return value do not say on their own.')"
+          data-cy="composable-overview"
         >
-
-          <template v-if="displayDoc?.signature">
+          <details
+            v-if="!hasParams && !hasReturns && displayDoc?.signature"
+            class="composable-signature__fallback"
+            data-cy="composable-signature-code"
+          >
+            <summary>{{ t('catalog_fiche.signature_toggle', 'See the TypeScript signature') }}</summary>
             <origam-code
               :code="displayDoc.signature"
-              lang="typescript"
+              lang="ts"
               copyable
-              :line-numbers="true"
               class="composable-signature__code"
-              data-cy="composable-signature-code"
             />
-          </template>
-
-          <template v-else-if="!displayDoc && catalogEntry">
-            <div class="composable-no-doc__inner">
-              <origam-icon
-                icon="mdi-book-open-page-variant-outline"
-                color="primary"
-                class="composable-no-doc__icon"
-                aria-hidden="true"
-              />
-
-              <origam-title
-                tag="h3"
-                class="composable-no-doc__title"
-              >
-                {{ t('composables.detail.no_doc.title', 'Documentation coming soon') }}
-              </origam-title>
-
-              <p class="composable-no-doc__desc">
-                {{
-                  t('composables.detail.no_doc.desc', 'The detailed API reference for this composable is being written.')
-                }}
-              </p>
-            </div>
-          </template>
+          </details>
 
           <div
             v-if="hasNote"
@@ -266,7 +235,7 @@
 
                 <origam-code
                   :code="typeof item.type === 'string' ? item.type : (item.type?.label ?? '')"
-                  lang="typescript"
+                  lang="ts"
                   compact
                   :copyable="false"
                   class="prop-list__return-type-code"
@@ -338,7 +307,7 @@
               class="composable-related__item"
             >
               <nuxt-link
-                :to="`/composables/${relSlug}`"
+                :to="localeHref(`/composables/${relSlug}`)"
                 class="composable-related__link"
                 :data-cy="`composable-related-card-${relSlug}`"
               >
@@ -399,15 +368,15 @@
   import { computed, reactive } from 'vue'
   import { useRoute } from 'vue-router'
   import { useT } from '~/composables/useT'
-  import { useCopy } from '~/composables/useCopy'
+  import { useLocaleHref } from '~/composables/useLocaleHref'
   import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
   import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
   import { githubSourceUrl } from '~/utils/github-source.util'
   import type { IComposableDoc, IComposableEntry } from '~/interfaces/composables-catalog.interface'
 
   const { t } = useT()
+  const { localeHref } = useLocaleHref()
   const route = useRoute()
-  const { copy: copyText, copied: importCopied } = useCopy()
 
   const slug = computed(() => route.params.slug as string)
 
@@ -425,6 +394,8 @@
   const hasExamples = computed(() => (displayDoc.value?.examples?.length ?? 0) > 0)
   const hasRelated = computed(() => (displayDoc.value?.related?.length ?? 0) > 0)
   const hasConsumed = computed(() => (displayDoc.value?.consumedInterfaces?.length ?? 0) > 0)
+  /** §5.2-B — plus de bande Signature (doublon de Paramètres + Valeur de retour) : seule l'info en plus reste, et la signature repliée quand rien d'autre ne documente l'API. */
+  const hasOverview = computed(() => hasNote.value || hasConsumed.value || (!hasParams.value && !hasReturns.value && !!displayDoc.value?.signature))
   const hasNote = computed(() => !!displayDoc.value?.noteFallback)
 
   const composableName = computed(() => displayDoc.value?.name ?? catalogEntry.value?.name ?? slug.value)
@@ -433,14 +404,12 @@
   const sourceUrl = computed(() => githubSourceUrl(`packages/ds/src/composables/${composableDomain.value}/${sourceFileName.value}.composable.ts`))
   const composableDescFb = computed(() => displayDoc.value?.descriptionFallback ?? catalogEntry.value?.descriptionFallback ?? '')
 
-  const importStatement = computed(() => `import { ${ composableName.value } } from 'origam'`)
 
-  const copyImport = () => copyText(importStatement.value)
 
   /* ── ToC ──────────────────────────────────────────────────────────── */
   const tocSections = computed(() => {
     const sections: { id: string; label: string }[] = []
-    sections.push({ id: 'section-signature', label: t('composables.detail.signature.title', 'Signature') })
+    if (hasOverview.value) sections.push({ id: 'section-overview', label: t('catalog_fiche.overview_title', 'Good to know') })
     if (hasParams.value) sections.push({
       id: 'section-params',
       label: t('composables.detail.params.title', 'Parameters')
@@ -533,7 +502,8 @@
 
     &__bottom {
       display: flex;
-      align-items: center;
+        flex-direction: column;
+      align-items: flex-start;
       gap: var(--origam-space---4, 1rem);
       flex-wrap: wrap;
     }
@@ -543,24 +513,7 @@
       gap: var(--origam-space---2, 0.5rem);
       flex-wrap: wrap;
     }
-
-    &__import {
-      font-family: var(--origam-font__family---mono, monospace);
-      font-size: var(--origam-font__size---sm, 0.75rem);
-      border: 1px solid var(--origam-color__border---default);
-      background: var(--origam-color__surface---sunken);
-      border-radius: var(--origam-radius---btn, 4px);
-      white-space: nowrap;
-      --origam-btn---font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__import-text {
-      font-family: var(--origam-font__family---mono, monospace);
-      font-size: var(--origam-font__size---sm, 0.75rem);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-inline-size: 40ch;
-    }  }
+  }
 
   .composable-signature {
     &__code {

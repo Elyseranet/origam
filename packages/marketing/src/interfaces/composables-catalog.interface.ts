@@ -1,4 +1,5 @@
 import type { IReferenceRow } from '~/interfaces/reference-row.interface'
+import type { ICatalogImportable } from './catalog-import.interface'
 
 /**
  * Composable catalog entry — one row in the flat composable list displayed on /composables.
@@ -38,7 +39,7 @@ export interface IComposableExample {
  * Full documentation object for one composable.
  * Consumed by /composables/[slug].vue.
  */
-export interface IComposableDoc {
+export interface IComposableDoc extends ICatalogImportable {
     /** Must match the catalog entry slug exactly */
     slug: string
     /** Composable function name, e.g. "useColor" */

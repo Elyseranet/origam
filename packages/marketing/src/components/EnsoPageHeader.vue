@@ -176,6 +176,7 @@ defineExpose({})
 
     &__copy {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 14px;
         max-inline-size: min(600px, 52%);
     }
@@ -220,6 +221,7 @@ defineExpose({})
         line-height: 1.1;
         letter-spacing: -0.03em;
         text-wrap: balance;
+        overflow-wrap: break-word;
         color: var(--origam-color__text---primary);
     }
 

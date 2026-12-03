@@ -62,7 +62,7 @@
         </template>
 
         <template #title>
-          {{ utilName }}
+          <breakable-text :text="utilName" />
         </template>
 
         <template
@@ -96,6 +96,12 @@
           </div>
 
           <div class="util-hero__bottom">
+            <catalog-import-button
+              v-if="displayDoc?.importStatement"
+              :statement="displayDoc.importStatement"
+              :data-cy="`util-import-btn-${slug}`"
+            />
+
             <nav
               v-if="displayDoc?.sourceFile"
               class="util-hero__actions"
@@ -113,22 +119,6 @@
                 {{ t('utils.detail.hero.source_label', 'Source') }}
               </origam-btn>
             </nav>
-
-            <origam-btn
-              class="util-hero__import"
-              variant="text"
-              size="small"
-              :aria-label="`${importStatement} — ${t('utils.detail.hero.import_label', 'Copy import statement')}`"
-              :data-cy="`util-import-btn-${slug}`"
-              @click="copyImport"
-            >
-              <span class="util-hero__import-text">{{ importStatement }}</span>
-              <origam-icon
-                :icon="importCopied ? 'mdi-check' : 'mdi-content-copy'"
-                size="14"
-                aria-hidden="true"
-              />
-            </origam-btn>
           </div>
         </template>
       </enso-page-header>
@@ -138,24 +128,14 @@
         category="util"
       >
         <catalog-band
-          id="section-signature"
+          v-if="hasNote"
+          id="section-overview"
           class="util-signature"
           :eyebrow="t('utils.detail.signature.eyebrow', 'API')"
-          :title="t('utils.detail.signature.title', 'Signature')"
-          :lead="t('utils.detail.signature.desc', 'Full TypeScript signature sourced from the util file.')"
-          data-cy="util-signature"
+          :title="t('catalog_fiche.overview_title', 'Good to know')"
+          :lead="t('catalog_fiche.overview_lead', 'What the parameters and the return value do not say on their own.')"
+          data-cy="util-overview"
         >
-
-          <origam-code
-            v-if="displayDoc?.signature"
-            :code="displayDoc.signature"
-            lang="typescript"
-            copyable
-            :line-numbers="true"
-            class="util-signature__code"
-            data-cy="util-signature-code"
-          />
-
           <div
             v-if="hasNote"
             class="util-note"
@@ -210,7 +190,7 @@
               <dt class="prop-list__dt">
                 <origam-code
                   :code="typeof item.type === 'string' ? item.type : (item.type?.label ?? '')"
-                  lang="typescript"
+                  lang="ts"
                   compact
                   :copyable="false"
                   class="prop-list__return-type-code"
@@ -282,7 +262,7 @@
               class="util-related__item"
             >
               <nuxt-link
-                :to="`/utils/${relSlug}`"
+                :to="localeHref(`/utils/${relSlug}`)"
                 class="util-related__link"
                 :data-cy="`util-related-card-${relSlug}`"
               >
@@ -343,15 +323,15 @@
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
-import { useCopy } from '~/composables/useCopy'
+import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IUtilDoc, IUtilEntry } from '~/interfaces/utils-catalog.interface'
 
 const { t } = useT()
+const { localeHref } = useLocaleHref()
 const route = useRoute()
-const { copy: copyText, copied: importCopied } = useCopy()
 
 const slug = computed(() => route.params.slug as string)
 
@@ -375,13 +355,11 @@ const utilDescFb  = computed(() => displayDoc.value?.descriptionFallback ?? '')
 
 const relatedEntry = (relSlug: string) => allEntries.value.find(e => e.slug === relSlug)
 
-const importStatement = computed(() => `import { ${utilName.value} } from 'origam'`)
 
-const copyImport = () => copyText(importStatement.value)
 
 const tocSections = computed(() => {
     const sections: { id: string; label: string }[] = []
-    sections.push({ id: 'section-signature', label: t('utils.detail.signature.title', 'Signature') })
+    if (hasNote.value) sections.push({ id: 'section-overview', label: t('catalog_fiche.overview_title', 'Good to know') })
     if (hasParams.value)   sections.push({ id: 'section-params',   label: t('utils.detail.params.title',   'Parameters') })
     if (hasReturns.value)  sections.push({ id: 'section-returns',  label: t('utils.detail.returns.title',  'Return value') })
     if (hasExamples.value) sections.push({ id: 'section-examples', label: t('utils.detail.examples.title', 'Examples') })
@@ -455,7 +433,8 @@ const tocSections = computed(() => {
 
     &__bottom {
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
         gap: var(--origam-space---4, 1rem);
         flex-wrap: wrap;
     }
@@ -466,23 +445,6 @@ const tocSections = computed(() => {
         flex-wrap: wrap;
     }
 
-    &__import {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        border: 1px solid var(--origam-color__border---default);
-        background: var(--origam-color__surface---sunken);
-        border-radius: var(--origam-radius---btn, 4px);
-        white-space: nowrap;
-        --origam-btn---font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__import-text {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-inline-size: 40ch;
-    }
 }
 
 .util-signature {

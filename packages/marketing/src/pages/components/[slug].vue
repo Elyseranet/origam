@@ -63,7 +63,7 @@
         </template>
 
         <template #title>
-          {{ componentName }}
+          <breakable-text :text="componentName" />
         </template>
 
         <template
@@ -95,6 +95,12 @@
           </div>
 
           <div class="component-hero__bottom">
+            <catalog-import-button
+              v-if="displayDoc?.importStatement"
+              :statement="displayDoc.importStatement"
+              :data-cy="`component-import-btn-${slug}`"
+            />
+
             <nav
               class="component-hero__actions"
               :aria-label="t('components.detail.external_links_label', 'External resources')"
@@ -112,22 +118,6 @@
                 {{ t('components.detail.hero.source_label', 'Source') }}
               </origam-btn>
             </nav>
-
-            <origam-btn
-              class="component-hero__import"
-              variant="text"
-              size="small"
-              :aria-label="`${importStatement} — ${t('components.detail.hero.import_label', 'Copy import statement')}`"
-              :data-cy="`component-import-btn-${slug}`"
-              @click="copyImport"
-            >
-              <span class="component-hero__import-text">{{ importStatement }}</span>
-              <origam-icon
-                :icon="importCopied ? 'mdi-check' : 'mdi-content-copy'"
-                size="14"
-                aria-hidden="true"
-              />
-            </origam-btn>
           </div>
         </template>
       </enso-page-header>
@@ -330,7 +320,7 @@
                     <origam-code
                       v-if="item.value && item.value !== '—'"
                       :code="item.value"
-                      lang="typescript"
+                      lang="ts"
                       compact
                       copyable
                       class="prop-list__slot-props-code"
@@ -481,7 +471,7 @@
 
               <origam-code
                 :code="displayDoc?.composable?.signature"
-                lang="typescript"
+                lang="ts"
                 copyable
                 class="component-composable__code"
               />
@@ -1013,7 +1003,6 @@
   import type { TMode } from 'origam/types'
   import type { IPlaygroundScene } from '@origam/playground/interfaces'
   import { useT } from '~/composables/useT'
-  import { useCopy } from '~/composables/useCopy'
   import { useReferenceDoc } from '~/composables/useApiReference'
   import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
   import { usePlaygroundHost } from '~/composables/usePlaygroundHost'
@@ -1040,7 +1029,6 @@
     (item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback) ?? ''
   ).trim()
   const route = useRoute()
-  const { copy: copyText, copied: importCopied } = useCopy()
 
   /** Narrows a row's `type` to the structured chip+link shape, for the emits table. */
   function isTypeRefOf (type: IReferenceRow['type']): type is { label: string; slug: string; kind: 'primitive' | 'type' | 'enum' } {
@@ -1177,9 +1165,7 @@
 
   const sourceUrl = computed(() => githubSourceUrl(`packages/ds/src/components/${componentName.value}/Origam${componentName.value}.vue`))
 
-  const importStatement = computed(() => `import { Origam${ componentName.value } } from 'origam'`)
 
-  const copyImport = () => copyText(importStatement.value)
 
   const sanitizeAnatomyHtml = (html: string) =>
     html.replace(/<(?!\/?code>)/gi, '&lt;')
@@ -1398,7 +1384,8 @@
 
     &__bottom {
       display: flex;
-      align-items: center;
+        flex-direction: column;
+      align-items: flex-start;
       gap: var(--origam-space---4, 1rem);
       flex-wrap: wrap;
     }
@@ -1409,27 +1396,6 @@
       flex-wrap: wrap;
     }
 
-    &__import {
-      font-family: var(--origam-font__family---mono, monospace);
-      font-size: var(--origam-font__size---sm, 0.75rem);
-      border: 1px solid var(--origam-color__border---default);
-      background: var(--origam-color__surface---sunken);
-      border-radius: var(--origam-radius---btn, 4px);
-      white-space: nowrap;
-      --origam-btn---font-size: var(--origam-font__size---sm, 0.75rem);
-
-      &-text {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-inline-size: 40ch;
-
-        @media (max-width: 768px) {
-          display: none;
-        }
-      }
-    }
 
     &__preview {
       &-stage {

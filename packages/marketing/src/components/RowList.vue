@@ -298,7 +298,7 @@
     }
 
     &__copy-icon {
-      opacity: 0;
+      opacity: 0.6;
       transition: opacity 100ms;
       color: var(--origam-color__text---tertiary);
     }
