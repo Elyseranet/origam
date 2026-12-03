@@ -462,8 +462,7 @@
                 "zone_label": "Zone {nums}",
                 "zones_label": "Zones {nums}",
                 "zone_aria": "{zones}: where #{slot} renders in the anatomy diagram",
-                "schema_hint": "Hover, focus or tap a slot, or pick a zone on the diagram, to link the two.",
-                "no_zone": "No zone on the diagram"
+                "schema_hint": "Hover, focus or tap a slot, or pick a zone on the diagram, to link the two."
             },
             "hero": {
                 "props_count": "{count} props",

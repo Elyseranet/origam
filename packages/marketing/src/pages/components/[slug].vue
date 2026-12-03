@@ -244,6 +244,7 @@
             <div
               class="component-slots__layout"
               :class="{ 'component-slots__layout--with-schema': hasSlotZones }"
+              @keydown.esc="handleSlotUnpin"
             >
               <figure
                 v-if="hasSlotZones"
@@ -271,7 +272,7 @@
                 row-prefix="slot-row"
                 data-cy="component-slots-table"
                 @mouseover="handleSlotHover"
-                @mouseleave="activeSlot = null"
+                @mouseleave="handleSlotLeave"
               >
                 <template #item="{ item }">
                   <dt
@@ -297,17 +298,12 @@
                       :aria-pressed="activeSlot === item.label"
                       :aria-label="slotZoneAriaLabel(item.label)"
                       :data-cy="`slot-zone-${item.label}`"
-                      @focus="activeSlot = item.label"
-                      @blur="activeSlot = null"
-                      @click="activeSlot = item.label"
+                      @focus="handleSlotPreview(item.label)"
+                      @blur="handleSlotLeave"
+                      @click="handleSlotPin(item.label)"
                     >
                       {{ slotZoneLabel(item.label) }}
                     </origam-btn>
-                    <span
-                      v-else-if="hasSlotZones"
-                      class="component-slots__no-zone"
-                      :data-cy="`slot-no-zone-${item.label}`"
-                    >{{ t('components.detail.slots.no_zone', 'No zone on the diagram') }}</span>
                   </dt>
                   <dd class="prop-list__dd">
                     <template v-if="rowDescription(item)">{{ rowDescription(item) }}</template>
@@ -1023,10 +1019,16 @@
    * snippet annoté (`anatomySlotZones`). Survol ou focus d'une ligne : la zone
    * s'allume sur le schéma posé à côté de la liste (et dans la légende) ; au
    * doigt, le bouton « Zone n » fait la même chose.
+   *
+   * Deux états : l'aperçu (survol, focus) s'efface quand on quitte la ligne ; la
+   * zone choisie au clic ou au tap reste épinglée jusqu'à un autre choix, un
+   * second clic sur le même bouton ou Échap.
    ********************************************************/
   const slotZones = computed(() => anatomySlotZones(displayDoc.value?.anatomy?.code ?? '', displayDoc.value?.anatomy?.legend ?? [], anatomyMarkerNums(displayDoc.value?.anatomy?.svg ?? '')))
   const hasSlotZones = computed(() => !!displayDoc.value?.anatomy?.svg && Object.keys(slotZones.value).length > 0)
-  const activeSlot = ref<string | null>(null)
+  const previewSlot = ref<string | null>(null)
+  const pinnedSlot = ref<string | null>(null)
+  const activeSlot = computed(() => previewSlot.value ?? pinnedSlot.value)
   const activeZoneNums = computed(() => (activeSlot.value ? slotZones.value[activeSlot.value] ?? [] : []))
   const slotSchemaRef = ref<HTMLElement | null>(null)
 
@@ -1045,7 +1047,25 @@
     const row = (event.target as HTMLElement | null)?.closest('.prop-list__item')
     const slot = row?.querySelector<HTMLElement>('[data-slot]')?.dataset.slot
 
-    activeSlot.value = slot && slotZones.value[slot] ? slot : null
+    previewSlot.value = slot && slotZones.value[slot] ? slot : null
+  }
+
+  const handleSlotPreview = (slot: string) => {
+    previewSlot.value = slot
+  }
+
+  const handleSlotLeave = () => {
+    previewSlot.value = null
+  }
+
+  const handleSlotPin = (slot: string) => {
+    pinnedSlot.value = pinnedSlot.value === slot ? null : slot
+    if (!pinnedSlot.value) previewSlot.value = null
+  }
+
+  const handleSlotUnpin = () => {
+    pinnedSlot.value = null
+    previewSlot.value = null
   }
 
   /* Sens inverse : toucher une pastille du schéma sélectionne la première ligne de slot qui la porte. */
@@ -1055,7 +1075,7 @@
     const num = Number(marker?.textContent?.trim())
     const slot = Object.keys(slotZones.value).find(name => slotZones.value[name].includes(num))
 
-    if (slot) activeSlot.value = slot
+    if (slot) pinnedSlot.value = slot
   }
 
   // Le SVG arrive en v-html : ses pastilles (cercle + numéro) sont allumées à la main.
@@ -1738,12 +1758,6 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
 
     &__zone {
       margin-inline-start: auto;
-    }
-
-    &__no-zone {
-      margin-inline-start: auto;
-      font-size: var(--origam-font__size---sm, 0.75rem);
-      color: var(--origam-color__text---tertiary);
     }
 
     &__name--active {
