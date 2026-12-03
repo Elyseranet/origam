@@ -173,8 +173,3 @@
 		{ label: 'Push', value: 'push' }
 	]
 </script>
-
-<docs
-		lang="md"
-		src="@docs/components/Checkbox/OrigamCheckboxGroup.md"
-/>

@@ -323,5 +323,3 @@
 	const hintName = ref('')
 
 </script>
-
-<docs lang="md" src="@docs/components/Form/OrigamForm.md"/>

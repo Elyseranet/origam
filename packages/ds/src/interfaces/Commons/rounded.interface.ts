@@ -17,8 +17,7 @@ import type { TRounded } from '../../types/Commons/rounded.type'
  *
  * A corner prop only overrides the corner it targets — `rounded="lg"` plus
  * `roundedTopLeft="0px"` flattens one corner and leaves the other three at
- * `lg`. See `resolveRoundedCornerValue` for the accepted value forms and
- * `packages/docs/guide/spacing-and-corners.md` for the full reference.
+ * `lg`. See `resolveRoundedCornerValue` for the accepted value forms.
  *
  * ⚠️ Rungs 2 and 3 are EQUALLY specific — `roundedStartStart` and
  * `roundedTopLeft` are the same corner in LTR horizontal-tb, so the

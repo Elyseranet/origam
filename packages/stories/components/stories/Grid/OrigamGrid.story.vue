@@ -619,5 +619,3 @@
 		border-color: var(--origam-color__action--info---bg, #0288d1);
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Grid/OrigamGrid.md"/>

@@ -272,5 +272,3 @@
 	const accountIcon = MDI_ICONS.ACCOUNT
 	const moreIcon    = MDI_ICONS.DOTS_VERTICAL
 </script>
-
-<docs lang="md" src="@docs/components/Toolbar/OrigamToolbar.md"/>

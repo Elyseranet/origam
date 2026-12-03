@@ -527,8 +527,3 @@
 		return true
 	}
 </script>
-
-<docs
-		lang="md"
-		src="@docs/components/Btn/OrigamBtn.md"
-/>

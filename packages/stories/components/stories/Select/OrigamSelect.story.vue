@@ -650,5 +650,3 @@
 	const emitClearModel     = ref<string | null>(null)
 	const playgroundModel    = ref<any>(null)
 </script>
-
-<docs lang="md" src="@docs/components/Select/OrigamSelect.md"/>

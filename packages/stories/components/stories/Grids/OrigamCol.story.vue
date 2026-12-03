@@ -372,5 +372,3 @@
 		color: var(--origam-color__text---primary, #000);
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Grids/OrigamCol.md"/>

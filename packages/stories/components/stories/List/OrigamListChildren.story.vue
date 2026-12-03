@@ -219,5 +219,3 @@
 		{ label: 'Typed items (subheader + divider)', value: typedItems },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/List/OrigamListChildren.md"/>

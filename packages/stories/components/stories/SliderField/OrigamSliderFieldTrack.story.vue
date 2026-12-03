@@ -250,5 +250,3 @@
 		{ value: 100, position: 0 }
 	]
 </script>
-
-<docs lang="md" src="@docs/components/SliderField/OrigamSliderFieldTrack.md"/>

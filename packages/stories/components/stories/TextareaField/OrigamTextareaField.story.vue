@@ -586,5 +586,3 @@
 	const slotToolbarModel      = ref('')
 	const playgroundModel       = ref('')
 </script>
-
-<docs lang="md" src="@docs/components/TextareaField/OrigamTextareaField.md"/>

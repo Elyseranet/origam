@@ -54,7 +54,6 @@ export function toCamelEntry (e: DocEntry) {
         noteKey: e.note_key,
         noteFallback: e.note_fallback,
         storyUrl: e.story_url,
-        docUrl: e.doc_url,
         editedByUser: e.edited_by_user,
         editorialLockedAt: e.editorial_locked_at,
         updatedAt: e.updated_at,

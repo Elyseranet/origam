@@ -163,5 +163,3 @@
 		}
 	}
 </script>
-
-<docs lang="md" src="@docs/components/DataTable/OrigamDataTableGroupHeaderRow.md"/>

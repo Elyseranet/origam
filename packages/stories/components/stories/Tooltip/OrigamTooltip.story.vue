@@ -266,5 +266,3 @@
 		justify-content: center;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Tooltip/OrigamTooltip.md"/>

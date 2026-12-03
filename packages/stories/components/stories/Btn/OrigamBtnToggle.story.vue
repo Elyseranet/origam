@@ -246,5 +246,3 @@
     color: var(--origam-color__text---secondary, rgba(0, 0, 0, 0.66));
   }
 </style>
-
-<docs lang="md" src="@docs/components/Btn/OrigamBtnToggle.md"/>

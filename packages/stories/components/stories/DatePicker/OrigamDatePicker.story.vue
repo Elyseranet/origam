@@ -277,5 +277,3 @@
 		{ label: 'Dynamic', value: CALENDAR_STRATEGY.DYNAMIC }
 	]
 </script>
-
-<docs lang="md" src="@docs/components/DatePicker/OrigamDatePicker.md"/>

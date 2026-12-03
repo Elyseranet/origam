@@ -106,7 +106,7 @@ const API_TOOLS: IApiToolDef[] = [
         shape: {
             kind, slug,
             category: text, icon: text, descriptionKey: text, descriptionFallback: text,
-            noteKey: text, noteFallback: text, storyUrl: text, docUrl: text
+            noteKey: text, noteFallback: text, storyUrl: text
         },
         build: ({ kind: k, slug: s, ...body }) => ({ path: base(k, s), body })
     },

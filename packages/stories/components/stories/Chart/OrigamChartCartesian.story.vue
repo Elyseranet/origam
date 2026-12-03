@@ -604,8 +604,3 @@
 		color: #6b7280;
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartCartesian.md"
-/>

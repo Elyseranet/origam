@@ -303,5 +303,3 @@
 		color: var(--origam-color__text---secondary, #525252);
 	}
 </style>
-
-<docs lang="md" src="@docs/components/EmptyState/OrigamEmptyState.md"/>

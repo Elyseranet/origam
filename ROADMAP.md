@@ -295,9 +295,10 @@ condition bloquante, pas une bonne pratique. Fournir un codemod
 
 ### R4 — Doc insuffisante bloque l'adoption (proba certaine, impact élevé)
 
-**Partiellement levé.** VitePress et Histoire **sont déployés** et répondent en
-HTTP 200 (`origam.dev.elysera.net/docs` et `/stories`), et 210 fichiers de doc
-composant existent sous `packages/docs/components/`.
+**Partiellement levé.** VitePress et Histoire **étaient déployés** et répondaient en
+HTTP 200 (`origam.dev.elysera.net/docs` et `/stories`), avec 210 fichiers de doc
+composant sous `packages/docs/components/` — supprimés en #1727 (le propriétaire a
+décidé de ne plus maintenir de doc VitePress).
 
 Ce qui reste du risque : l'adresse est un hôte interne, `origam.dev` ne résout
 pas. Tant que la doc n'est pas publiée sous le nom du projet, l'effort

@@ -301,9 +301,7 @@
 	 * declared surface (it is inherited from `IInputProps`, and
 	 * removing it would be a public API break), but whatever a
 	 * consumer passes is IGNORED: the rules always receive
-	 * `otpStringValue`. This exception is documented in
-	 * `packages/docs/components/OtpInputField/OrigamOtpInputField.md`
-	 * and pinned by the `validationValue` tests in
+	 * `otpStringValue`. This exception is pinned by the `validationValue` tests in
 	 * `packages/tests/TU/components/OtpInputField/OrigamOtpInputField.spec.ts`.
 	 * See issue #697.
 	 *

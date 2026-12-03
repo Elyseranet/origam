@@ -59,7 +59,6 @@ function entryShape (e) {
         note_key: e.note_key,
         note_fallback: e.note_fallback,
         story_url: e.story_url,
-        doc_url: e.doc_url,
         parent_slug: e.parent_slug,
         kind_extra: e.kind_extra,
         svg_title_key: e.svg_title_key,

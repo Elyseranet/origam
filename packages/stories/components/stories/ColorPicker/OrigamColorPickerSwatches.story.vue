@@ -128,5 +128,3 @@
 		state.colorHsv = colorHsv
 	}
 </script>
-
-<docs lang="md" src="@docs/components/ColorPicker/OrigamColorPickerSwatches.md"/>

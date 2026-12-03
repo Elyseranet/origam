@@ -310,5 +310,3 @@
 	const prependIcon = MDI_ICONS.ACCOUNT
 	const appendIcon = MDI_ICONS.DOTS_VERTICAL
 </script>
-
-<docs lang="md" src="@docs/components/Card/OrigamCardHeader.md"/>

@@ -209,5 +209,3 @@
 		box-shadow: 0 1px 4px rgb(0 0 0 / 0.18);
 	}
 </style>
-
-<docs lang="md" src="@docs/components/QrCode/OrigamQrCode.md"/>

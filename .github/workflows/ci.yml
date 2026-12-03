@@ -374,7 +374,7 @@ jobs:
           if-no-files-found: error
 
   build-embeds:
-    name: Build embeds (stories + docs)
+    name: Build embeds (stories)
     runs-on: ubuntu-latest
     # The Histoire stories build (209 stories, large vendor chunk) needs more
     # heap than the workflow-level 4096 MB default.
@@ -393,15 +393,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build embeds (Histoire stories + VitePress docs)
+      - name: Build embeds (Histoire stories)
         run: pnpm run build:embeds
 
       - name: Assert embeds output exists
         run: |
           test -f packages/marketing/public/stories/index.html \
             || { echo "::error::stories embed missing — public/stories/index.html not built"; exit 1; }
-          test -f packages/marketing/public/docs/index.html \
-            || { echo "::error::docs embed missing — public/docs/index.html not built"; exit 1; }
 
       - name: Upload marketing embeds
         uses: actions/upload-artifact@v7
@@ -409,14 +407,13 @@ jobs:
           name: marketing-embeds
           path: |
             packages/marketing/public/stories
-            packages/marketing/public/docs
           retention-days: 7
           if-no-files-found: error
 
   build-marketing:
     name: Build marketing (Nuxt)
     runs-on: ubuntu-latest
-    # No GHA/docker.yml job builds the marketing image (it only ships docs +
+    # No GHA/docker.yml job builds the marketing image (it only ships
     # stories, and only on `main`/tags) — Coolify was the only thing building
     # it on every `develop` push, and its failures never surfaced on GitHub.
     # This job is the guard: it runs the same `nuxt build` Coolify's Docker
@@ -427,7 +424,7 @@ jobs:
     # nothing here ever ran `pnpm -F @origam/marketing build`.
     #
     # Deliberately narrow: builds the lib (marketing imports `origam`) then
-    # the Nuxt app directly, skipping `build:embeds` (Histoire + VitePress,
+    # the Nuxt app directly, skipping `build:embeds` (Histoire,
     # ~70s+ on its own, already covered by `build-embeds` above). The embeds
     # are static assets copied into `public/`; nothing in `nuxt.config.ts` or
     # the build pipeline reads them at build time, so omitting them doesn't

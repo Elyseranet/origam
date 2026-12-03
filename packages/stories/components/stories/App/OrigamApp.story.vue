@@ -157,5 +157,3 @@
 
 	const menuIcon = MDI_ICONS.MENU
 </script>
-
-<docs lang="md" src="@docs/components/App/OrigamApp.md"/>

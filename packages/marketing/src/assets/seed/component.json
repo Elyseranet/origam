@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-03T09:40:17.495Z",
-  "sourceCommit": "4af9985b8",
+  "exportedAt": "2026-12-03T17:13:16.872Z",
+  "sourceCommit": "aea2a83cc",
   "entryCount": 215,
   "entries": [
     {
@@ -23,7 +23,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-alert--design",
-        "doc_url": "/docs/components/Alert/OrigamAlert.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -1731,7 +1730,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-app--design",
-        "doc_url": "/docs/components/App/OrigamApp.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -2134,7 +2132,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-app-bar--design",
-        "doc_url": "/docs/components/App/OrigamAppBar.html",
         "parent_slug": "app",
         "kind_extra": {
           "a11y": {
@@ -3598,7 +3595,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-audio--design",
-        "doc_url": "/docs/components/Audio/OrigamAudio.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -5386,7 +5382,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "audio",
         "kind_extra": null,
         "svg_title_key": null,
@@ -5486,7 +5481,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-avatar--design",
-        "doc_url": "/docs/components/Avatar/OrigamAvatar.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -6871,7 +6865,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-avatar--design",
-        "doc_url": "/docs/components/Avatar/OrigamAvatarGroup.html",
         "parent_slug": "avatar",
         "kind_extra": {
           "a11y": {
@@ -8055,7 +8048,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-badge--design",
-        "doc_url": "/docs/components/Badge/OrigamBadge.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -9258,7 +9250,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-blockquote--design",
-        "doc_url": "/docs/components/Blockquote/OrigamBlockquote.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -10630,7 +10621,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-bottom-nav--design",
-        "doc_url": "/docs/components/BottomNav/OrigamBottomNav.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -12089,7 +12079,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-bracket--design",
-        "doc_url": "/docs/components/Bracket/OrigamBracket.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -13337,7 +13326,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-bracket--design",
-        "doc_url": "/docs/components/Bracket/OrigamBracketCompetitor.html",
         "parent_slug": "bracket",
         "kind_extra": {
           "a11y": {
@@ -14806,7 +14794,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-bracket--design",
-        "doc_url": "/docs/components/Bracket/OrigamBracketMatch.html",
         "parent_slug": "bracket",
         "kind_extra": {
           "a11y": {
@@ -16206,7 +16193,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-bracket--design",
-        "doc_url": "/docs/components/Bracket/OrigamBracketRound.html",
         "parent_slug": "bracket",
         "kind_extra": {
           "a11y": {
@@ -16776,7 +16762,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-breadcrumb--design",
-        "doc_url": "/docs/components/Breadcrumb/OrigamBreadcrumb.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -18057,7 +18042,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-breadcrumb--design",
-        "doc_url": "/docs/components/Breadcrumb/OrigamBreadcrumb.html",
         "parent_slug": "breadcrumb",
         "kind_extra": {
           "a11y": {
@@ -18754,7 +18738,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-breadcrumb--design",
-        "doc_url": "/docs/components/Breadcrumb/OrigamBreadcrumb.html",
         "parent_slug": "breadcrumb",
         "kind_extra": {
           "a11y": {
@@ -20126,7 +20109,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "https://example.com",
-        "doc_url": "/docs/components/Btn/OrigamBtn.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -22143,7 +22125,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-btn--design",
-        "doc_url": "/docs/components/Btn/OrigamBtn.html",
         "parent_slug": "btn",
         "kind_extra": {
           "a11y": {
@@ -23351,7 +23332,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-btn--design",
-        "doc_url": "/docs/components/Btn/OrigamBtn.html",
         "parent_slug": "btn",
         "kind_extra": {
           "a11y": {
@@ -24586,7 +24566,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-calendar--design",
-        "doc_url": "/docs/components/Calendar/OrigamCalendar.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -26094,7 +26073,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-card--design",
-        "doc_url": "/docs/components/Card/OrigamCard.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -27961,7 +27939,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-card--design",
-        "doc_url": "/docs/components/Card/OrigamCard.html",
         "parent_slug": "card",
         "kind_extra": {
           "a11y": {
@@ -29302,7 +29279,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-card--design",
-        "doc_url": "/docs/components/Card/OrigamCard.html",
         "parent_slug": "card",
         "kind_extra": {
           "a11y": {
@@ -30369,7 +30345,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-carousel--design",
-        "doc_url": "/docs/components/Carousel/OrigamCarousel.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -31889,7 +31864,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-carousel--design",
-        "doc_url": "/docs/components/Carousel/OrigamCarousel.html",
         "parent_slug": "carousel",
         "kind_extra": {
           "a11y": {
@@ -33148,7 +33122,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart--design",
-        "doc_url": "/docs/components/Chart/OrigamChart.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -34654,7 +34627,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -35007,7 +34979,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -36143,7 +36114,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart-bullet--design",
-        "doc_url": "/docs/components/Chart/OrigamChartBullet.html",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -37493,7 +37463,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart-candlestick--design",
-        "doc_url": "/docs/components/Chart/OrigamChartCandlestick.html",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -38753,7 +38722,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart-cartesian--design",
-        "doc_url": "/docs/components/Chart/OrigamChartCartesian.html",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -40076,7 +40044,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart-gauge--design",
-        "doc_url": "/docs/components/Chart/OrigamChartGauge.html",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -41168,7 +41135,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart-heatmap--design",
-        "doc_url": "/docs/components/Chart/OrigamChartHeatmap.html",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -42408,7 +42374,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart-honeycomb--design",
-        "doc_url": "/docs/components/Chart/OrigamChartHoneycomb.html",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -43648,7 +43613,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart-legend--design",
-        "doc_url": "/docs/components/Chart/OrigamChartLegend.html",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -43938,7 +43902,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart-map--design",
-        "doc_url": "/docs/components/Chart/OrigamChartMap.html",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -45214,7 +45177,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart-pareto--design",
-        "doc_url": "/docs/components/Chart/OrigamChartPareto.html",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -46570,7 +46532,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart-pictorial--design",
-        "doc_url": "/docs/components/Chart/OrigamChartPictorial.html",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -47818,7 +47779,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart-polar--design",
-        "doc_url": "/docs/components/Chart/OrigamChartPolar.html",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -49004,7 +48964,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chart-polar-bar--design",
-        "doc_url": "/docs/components/Chart/OrigamChartPolarBar.html",
         "parent_slug": "chart-polar",
         "kind_extra": {
           "a11y": {
@@ -50185,7 +50144,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -51176,7 +51134,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -52053,7 +52010,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": null,
         "svg_title_key": null,
@@ -52151,7 +52107,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -53114,7 +53069,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -54042,7 +53996,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -55016,7 +54969,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -56046,7 +55998,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": null,
         "svg_title_key": null,
@@ -56178,7 +56129,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -57119,7 +57069,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -58077,7 +58026,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -59133,7 +59081,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-checkbox--design",
-        "doc_url": "/docs/components/Checkbox/OrigamCheckbox.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -60891,7 +60838,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-checkboxbtn--design",
-        "doc_url": "/docs/components/Checkbox/OrigamCheckboxBtn.html",
         "parent_slug": "checkbox",
         "kind_extra": {
           "a11y": {
@@ -61997,7 +61943,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "checkbox",
         "kind_extra": {
           "playground": {
@@ -63607,7 +63552,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chip--design",
-        "doc_url": "/docs/components/Chip/OrigamChip.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -65338,7 +65282,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-chipgroup--design",
-        "doc_url": "/docs/components/Chip/OrigamChipGroup.html",
         "parent_slug": "chip",
         "kind_extra": {
           "a11y": {
@@ -66594,7 +66537,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-icon--design",
-        "doc_url": "/docs/components/Icon/OrigamIcon.html",
         "parent_slug": "icon",
         "kind_extra": {
           "a11y": {
@@ -67645,7 +67587,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-clientonly--design",
-        "doc_url": "/docs/components/ClientOnly/OrigamClientOnly.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -67793,7 +67734,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-clipboard--design",
-        "doc_url": "/docs/components/Clipboard/OrigamClipboard.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -68932,7 +68872,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-code--design",
-        "doc_url": "/docs/components/Code/OrigamCode.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -70397,7 +70336,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-codegroup--design",
-        "doc_url": "/docs/components/Code/OrigamCodeGroup.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -71354,7 +71292,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-grids--design",
-        "doc_url": "/docs/components/Grids/OrigamGrids.html",
         "parent_slug": "grids",
         "kind_extra": {
           "a11y": {
@@ -72524,7 +72461,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-colorpicker--design",
-        "doc_url": "/docs/components/ColorPicker/OrigamColorPicker.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -74204,7 +74140,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-colorpicker--design",
-        "doc_url": "/docs/components/ColorPicker/OrigamColorPicker.html",
         "parent_slug": "color-picker",
         "kind_extra": {
           "a11y": {
@@ -74589,7 +74524,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-colorpicker--design",
-        "doc_url": "/docs/components/ColorPicker/OrigamColorPickerEdit.html",
         "parent_slug": "color-picker",
         "kind_extra": {
           "a11y": {
@@ -75021,7 +74955,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-colorpickerfield--design",
-        "doc_url": "/docs/components/ColorPickerField/OrigamColorPickerField.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -77146,7 +77079,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-colorpicker--design",
-        "doc_url": "/docs/components/ColorPicker/OrigamColorPicker.html",
         "parent_slug": "color-picker",
         "kind_extra": {
           "a11y": {
@@ -77604,7 +77536,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-colorpicker--design",
-        "doc_url": "/docs/components/ColorPicker/OrigamColorPicker.html",
         "parent_slug": "color-picker",
         "kind_extra": {
           "a11y": {
@@ -77989,7 +77920,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-commandpalette--design",
-        "doc_url": "/docs/components/CommandPalette/OrigamCommandPalette.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -78716,7 +78646,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-icon--design",
-        "doc_url": "/docs/components/Icon/OrigamIcon.html",
         "parent_slug": "icon",
         "kind_extra": {
           "a11y": {
@@ -79765,7 +79694,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-confirmwrapper--design",
-        "doc_url": "/docs/components/ConfirmWrapper/OrigamConfirmWrapper.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -80810,7 +80738,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-grids--design",
-        "doc_url": "/docs/components/Grids/OrigamGrids.html",
         "parent_slug": "grids",
         "kind_extra": {
           "a11y": {
@@ -81713,7 +81640,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-contextualmenu--design",
-        "doc_url": "/docs/components/ContextualMenu/OrigamContextualMenu.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -83618,7 +83544,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-counter--design",
-        "doc_url": "/docs/components/Counter/OrigamCounter.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -84723,7 +84648,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datalist--design",
-        "doc_url": "/docs/components/DataList/OrigamDataList.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -86106,7 +86030,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datatable--design",
-        "doc_url": "/docs/components/DataTable/OrigamDataTable.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -88426,7 +88349,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "data-table",
         "kind_extra": {
           "playground": {
@@ -88813,7 +88735,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datatable--design",
-        "doc_url": "/docs/components/DataTable/OrigamDataTable.html",
         "parent_slug": "data-table",
         "kind_extra": {
           "a11y": {
@@ -89633,7 +89554,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datatable--design",
-        "doc_url": "/docs/components/DataTable/OrigamDataTable.html",
         "parent_slug": "data-table",
         "kind_extra": {
           "a11y": {
@@ -90301,7 +90221,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datatable--design",
-        "doc_url": "/docs/components/DataTable/OrigamDataTable.html",
         "parent_slug": "data-table",
         "kind_extra": {
           "a11y": {
@@ -90896,7 +90815,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "data-table",
         "kind_extra": {
           "playground": {
@@ -91197,7 +91115,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datatable--design",
-        "doc_url": "/docs/components/DataTable/OrigamDataTable.html",
         "parent_slug": "data-table",
         "kind_extra": {
           "a11y": {
@@ -91659,7 +91576,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datatable--design",
-        "doc_url": "/docs/components/DataTable/OrigamDataTable.html",
         "parent_slug": "data-table",
         "kind_extra": {
           "a11y": {
@@ -92116,7 +92032,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "data-list",
         "kind_extra": {
           "a11y": {
@@ -93095,7 +93010,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "data-list",
         "kind_extra": {
           "a11y": {
@@ -94081,7 +93995,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datepicker--design",
-        "doc_url": "/docs/components/DatePicker/OrigamDatePicker.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -96113,7 +96026,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "date-picker",
         "kind_extra": {
           "a11y": {
@@ -96739,7 +96651,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datepickerfield--design",
-        "doc_url": "/docs/components/DatePickerField/OrigamDatePickerField.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -98961,7 +98872,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "date-picker",
         "kind_extra": {
           "a11y": {
@@ -99575,7 +99485,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datepicker--design",
-        "doc_url": "/docs/components/DatePicker/OrigamDatePickerMonth.html",
         "parent_slug": "date-picker",
         "kind_extra": {
           "a11y": {
@@ -100251,7 +100160,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datepicker--design",
-        "doc_url": "/docs/components/DatePicker/OrigamDatePickerMonths.html",
         "parent_slug": "date-picker",
         "kind_extra": {
           "a11y": {
@@ -100710,7 +100618,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datepicker--design",
-        "doc_url": "/docs/components/DatePicker/OrigamDatePickerYears.html",
         "parent_slug": "date-picker",
         "kind_extra": {
           "a11y": {
@@ -101157,7 +101064,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-defaults-provider--design",
-        "doc_url": "/docs/components/DefaultsProvider/OrigamDefaultsProvider.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -101375,7 +101281,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-dialog--design",
-        "doc_url": "/docs/components/Dialog/OrigamDialog.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -103640,7 +103545,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-dialog--design",
-        "doc_url": "/docs/components/Dialog/OrigamDialogConfirmation.html",
         "parent_slug": "dialog",
         "kind_extra": {
           "a11y": {
@@ -105866,7 +105770,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-divider--design",
-        "doc_url": "/docs/components/Divider/OrigamDivider.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -106414,7 +106317,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-drawer--design",
-        "doc_url": "/docs/components/Drawer/OrigamDrawer.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -107907,7 +107809,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-emptystate--design",
-        "doc_url": "/docs/components/EmptyState/OrigamEmptyState.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -108555,7 +108456,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-transition--design",
-        "doc_url": "/docs/components/Transition/OrigamExpandX.html",
         "parent_slug": "transition",
         "kind_extra": {
           "a11y": {
@@ -108936,7 +108836,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-transition--design",
-        "doc_url": "/docs/components/Transition/OrigamExpandY.html",
         "parent_slug": "transition",
         "kind_extra": {
           "a11y": {
@@ -109324,7 +109223,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-expansionpanel--design",
-        "doc_url": "/docs/components/ExpansionPanel/OrigamExpansionPanel.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -110854,7 +110752,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-expansionpanel--design",
-        "doc_url": "/docs/components/ExpansionPanel/OrigamExpansionPanel.html",
         "parent_slug": "expansion-panel",
         "kind_extra": {
           "a11y": {
@@ -112022,7 +111919,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-expansionpanel--design",
-        "doc_url": "/docs/components/ExpansionPanel/OrigamExpansionPanel.html",
         "parent_slug": "expansion-panel",
         "kind_extra": {
           "a11y": {
@@ -113468,7 +113364,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-expansionpanel--design",
-        "doc_url": "/docs/components/ExpansionPanel/OrigamExpansionPanel.html",
         "parent_slug": "expansion-panel",
         "kind_extra": {
           "a11y": {
@@ -114855,7 +114750,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-transition--design",
-        "doc_url": "/docs/components/Transition/OrigamTransition.html",
         "parent_slug": "transition",
         "kind_extra": {
           "a11y": {
@@ -115173,7 +115067,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-field--design",
-        "doc_url": "/docs/components/Field/OrigamField.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -117076,7 +116969,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-filefield--design",
-        "doc_url": "/docs/components/FileField/OrigamFileField.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -119480,7 +119372,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-filefield--design",
-        "doc_url": "/docs/components/FileField/OrigamFileField.html",
         "parent_slug": "file-field",
         "kind_extra": {
           "a11y": {
@@ -120052,7 +119943,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-filefield--design",
-        "doc_url": "/docs/components/FileField/OrigamFileField.html",
         "parent_slug": "file-field",
         "kind_extra": {
           "a11y": {
@@ -120660,7 +120550,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-form--design",
-        "doc_url": "/docs/components/Form/OrigamForm.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -121314,7 +121203,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-grid--design",
-        "doc_url": "/docs/components/Grid/OrigamGrid.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -122619,7 +122507,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-grid--design",
-        "doc_url": "/docs/components/Grid/OrigamGrid.html",
         "parent_slug": "grid",
         "kind_extra": {
           "a11y": {
@@ -122945,7 +122832,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-icon--design",
-        "doc_url": "/docs/components/Icon/OrigamIcon.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -123861,7 +123747,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-img--design",
-        "doc_url": "/docs/components/Img/OrigamImg.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -125292,7 +125177,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-infinite-scroll--design",
-        "doc_url": "/docs/components/InfiniteScroll/OrigamInfiniteScroll.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -125694,7 +125578,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-infinite-scroll--design",
-        "doc_url": "/docs/components/InfiniteScroll/OrigamInfiniteScroll.html",
         "parent_slug": "infinite-scroll",
         "kind_extra": {
           "a11y": {
@@ -125952,7 +125835,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-inline-edit--design",
-        "doc_url": "/docs/components/InlineEdit/OrigamInlineEdit.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -126395,7 +126277,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-input--design",
-        "doc_url": "/docs/components/Input/OrigamInput.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -127738,7 +127619,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-itemgroup--design",
-        "doc_url": "/docs/components/ItemGroup/OrigamItemGroup.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -128127,7 +128007,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "item-group",
         "kind_extra": {
           "playground": {
@@ -128282,7 +128161,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-kbd--design",
-        "doc_url": "/docs/components/Kbd/OrigamKbd.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -129177,7 +129055,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-label--design",
-        "doc_url": "/docs/components/Label/OrigamLabel.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -130343,7 +130220,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-layout--design",
-        "doc_url": "/docs/components/Layout/OrigamLayout.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -131463,7 +131339,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-lazy--design",
-        "doc_url": "/docs/components/Lazy/OrigamLazy.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -131872,7 +131747,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-icon--design",
-        "doc_url": "/docs/components/Icon/OrigamIcon.html",
         "parent_slug": "icon",
         "kind_extra": {
           "a11y": {
@@ -133145,7 +133019,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-list--design",
-        "doc_url": "/docs/components/List/OrigamList.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -134875,7 +134748,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-list--design",
-        "doc_url": "/docs/components/List/OrigamList.html",
         "parent_slug": "list",
         "kind_extra": {
           "a11y": {
@@ -136060,7 +135932,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-list-item--design",
-        "doc_url": "/docs/components/List/OrigamListItem.html",
         "parent_slug": "list",
         "kind_extra": {
           "a11y": {
@@ -137723,7 +137594,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-list-subheader--design",
-        "doc_url": "/docs/components/List/OrigamListSubheader.html",
         "parent_slug": "list",
         "kind_extra": {
           "a11y": {
@@ -138794,7 +138664,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-loader--design",
-        "doc_url": "/docs/components/Loader/OrigamLoader.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -139242,7 +139111,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-main--design",
-        "doc_url": "/docs/components/Main/OrigamMain.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -140373,7 +140241,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-masonry--design",
-        "doc_url": "/docs/components/Masonry/OrigamMasonry.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -141544,7 +141411,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-audio--design",
-        "doc_url": "/docs/components/Media/OrigamMediaController.html",
         "parent_slug": "media",
         "kind_extra": {
           "a11y": {
@@ -142266,7 +142132,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-audio--design",
-        "doc_url": "/docs/components/Media/OrigamMediaController.html",
         "parent_slug": "media",
         "kind_extra": {
           "a11y": {
@@ -143125,7 +142990,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-media-volume-control--design",
-        "doc_url": "/docs/components/Media/OrigamMediaVolumeControl.html",
         "parent_slug": "media",
         "kind_extra": {
           "a11y": {
@@ -143626,7 +143490,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-menu--design",
-        "doc_url": "/docs/components/Menu/OrigamMenu.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -145692,7 +145555,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-messages--design",
-        "doc_url": "/docs/components/Messages/OrigamMessages.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -146838,7 +146700,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-numberfield--design",
-        "doc_url": "/docs/components/NumberField/OrigamNumberField.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -149093,7 +148954,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-numberformat--design",
-        "doc_url": "/docs/components/NumberFormat/OrigamNumberFormat.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -149575,7 +149435,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-otpinputfield--design",
-        "doc_url": "/docs/components/OtpInputField/OrigamOtpInputField.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -151322,7 +151181,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-overlay--design",
-        "doc_url": "/docs/components/Overlay/OrigamOverlay.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -151991,7 +151849,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-overlay-scrim--design",
-        "doc_url": "/docs/components/Overlay/OrigamOverlayScrim.html",
         "parent_slug": "overlay",
         "kind_extra": {
           "a11y": {
@@ -152386,7 +152243,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-pagination--design",
-        "doc_url": "/docs/components/Pagination/OrigamPagination.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -153579,7 +153435,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-parallax--design",
-        "doc_url": "/docs/components/Parallax/OrigamParallax.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -154704,7 +154559,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-parallax--design",
-        "doc_url": "/docs/components/Parallax/OrigamParallax.html",
         "parent_slug": "parallax",
         "kind_extra": {
           "a11y": {
@@ -155848,7 +155702,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-parallax--design",
-        "doc_url": "/docs/components/Parallax/OrigamParallax.html",
         "parent_slug": "parallax",
         "kind_extra": {
           "a11y": {
@@ -156194,7 +156047,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-passwordfield--design",
-        "doc_url": "/docs/components/PasswordField/OrigamPasswordField.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -158573,7 +158425,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datepicker--design",
-        "doc_url": "/docs/components/Picker/OrigamPicker.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -160133,7 +159984,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-datepicker--design",
-        "doc_url": "/docs/components/Picker/OrigamPicker.html",
         "parent_slug": "picker",
         "kind_extra": {
           "a11y": {
@@ -160591,7 +160441,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-progress--design",
-        "doc_url": "/docs/components/Progress/OrigamProgress.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -161662,7 +161511,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-progress-circular--design",
-        "doc_url": "/docs/components/Progress/OrigamProgressCircular.html",
         "parent_slug": "progress",
         "kind_extra": {
           "a11y": {
@@ -162543,7 +162391,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-progress-linear--design",
-        "doc_url": "/docs/components/Progress/OrigamProgressLinear.html",
         "parent_slug": "progress",
         "kind_extra": {
           "a11y": {
@@ -163564,7 +163411,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-qrcode--design",
-        "doc_url": "/docs/components/QrCode/OrigamQrCode.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -164724,7 +164570,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-radio--design",
-        "doc_url": "/docs/components/Radio/OrigamRadio.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -166525,7 +166370,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-radio-btn--design",
-        "doc_url": "/docs/components/Radio/OrigamRadioBtn.html",
         "parent_slug": "radio",
         "kind_extra": {
           "a11y": {
@@ -167618,7 +167462,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-radio--design",
-        "doc_url": "/docs/components/Radio/OrigamRadioGroup.html",
         "parent_slug": "radio",
         "kind_extra": {
           "a11y": {
@@ -169291,7 +169134,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-rating-field--design",
-        "doc_url": "/docs/components/RatingField/OrigamRatingField.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -171024,7 +170866,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-rating-field--design",
-        "doc_url": "/docs/components/RatingField/OrigamRatingFieldItem.html",
         "parent_slug": "rating-field",
         "kind_extra": {
           "a11y": {
@@ -172320,7 +172161,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-responsive--design",
-        "doc_url": "/docs/components/Responsive/OrigamResponsive.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -173437,7 +173277,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -173640,7 +173479,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-grids--design",
-        "doc_url": "/docs/components/Grids/OrigamGrids.html",
         "parent_slug": "grids",
         "kind_extra": {
           "a11y": {
@@ -174933,7 +174771,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-transition--design",
-        "doc_url": "/docs/components/Transition/OrigamTransition.html",
         "parent_slug": "transition",
         "kind_extra": {
           "a11y": {
@@ -175284,7 +175121,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-select--design",
-        "doc_url": "/docs/components/Select/OrigamSelect.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -177911,7 +177747,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-selection-control--design",
-        "doc_url": "/docs/components/SelectionControl/OrigamSelectionControl.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -179142,7 +178977,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-selection-control--design",
-        "doc_url": "/docs/components/SelectionControl/OrigamSelectionControl.html",
         "parent_slug": "selection-control",
         "kind_extra": {
           "a11y": {
@@ -179715,7 +179549,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-sheet--design",
-        "doc_url": "/docs/components/Sheet/OrigamSheet.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -181217,7 +181050,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-skeleton--design",
-        "doc_url": "/docs/components/Skeleton/OrigamSkeleton.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -181882,7 +181714,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-skeleton-origamskeletongroup",
-        "doc_url": "/docs/components/Skeleton/OrigamSkeletonGroup.html",
         "parent_slug": "skeleton",
         "kind_extra": {
           "playground": {
@@ -182059,7 +181890,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "slide",
         "kind_extra": {
           "playground": {
@@ -183113,7 +182943,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-sliderfield--design",
-        "doc_url": "/docs/components/SliderField/OrigamSliderField.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -184965,7 +184794,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-slider-field--design",
-        "doc_url": "/docs/components/SliderField/OrigamSliderField.html",
         "parent_slug": "slider-field",
         "kind_extra": {
           "a11y": {
@@ -185768,7 +185596,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-transition--design",
-        "doc_url": "/docs/components/Transition/OrigamTransition.html",
         "parent_slug": "transition",
         "kind_extra": {
           "a11y": {
@@ -186130,7 +185957,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-transition--design",
-        "doc_url": "/docs/components/Transition/OrigamTransition.html",
         "parent_slug": "transition",
         "kind_extra": {
           "a11y": {
@@ -186492,7 +186318,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -186695,7 +186520,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-snackbar--design",
-        "doc_url": "/docs/components/Snackbar/OrigamSnackbar.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -188214,7 +188038,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-snackbar--design",
-        "doc_url": "/docs/components/Snackbar/OrigamSnackbar.html",
         "parent_slug": "snackbar",
         "kind_extra": {
           "a11y": {
@@ -188684,7 +188507,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-snackbar--design",
-        "doc_url": "/docs/components/Snackbar/OrigamSnackbar.html",
         "parent_slug": "snackbar",
         "kind_extra": {
           "a11y": {
@@ -189376,7 +189198,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-spacer--design",
-        "doc_url": "/docs/components/Spacer/OrigamSpacer.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -189600,7 +189421,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-stepper--design",
-        "doc_url": "/docs/components/Stepper/OrigamStepper.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -190656,7 +190476,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-stepper--design",
-        "doc_url": "/docs/components/Stepper/OrigamStepper.html",
         "parent_slug": "stepper",
         "kind_extra": {
           "a11y": {
@@ -191194,7 +191013,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-icon--design",
-        "doc_url": "/docs/components/Icon/OrigamIcon.html",
         "parent_slug": "icon",
         "kind_extra": {
           "a11y": {
@@ -192464,7 +192282,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-switch--design",
-        "doc_url": "/docs/components/Switch/OrigamSwitch.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -194037,7 +193854,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-switch--design",
-        "doc_url": "/docs/components/Switch/OrigamSwitch.html",
         "parent_slug": "switch",
         "kind_extra": {
           "a11y": {
@@ -195010,7 +194826,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-system-bar--design",
-        "doc_url": "/docs/components/SystemBar/OrigamSystemBar.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -195710,7 +195525,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-tabs--design",
-        "doc_url": "/docs/components/Tabs/OrigamTabs.html",
         "parent_slug": "tabs",
         "kind_extra": {
           "a11y": {
@@ -196492,7 +196306,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-table--design",
-        "doc_url": "/docs/components/Table/OrigamTable.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -197532,7 +197345,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-tabs--design",
-        "doc_url": "/docs/components/Tabs/OrigamTabs.html",
         "parent_slug": "tabs",
         "kind_extra": {
           "a11y": {
@@ -197901,7 +197713,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-tabs--design",
-        "doc_url": "/docs/components/Tabs/OrigamTabs.html",
         "parent_slug": "tabs",
         "kind_extra": {
           "a11y": {
@@ -198381,7 +198192,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-tabs--design",
-        "doc_url": "/docs/components/Tabs/OrigamTabs.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -198902,7 +198712,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-textareafield--design",
-        "doc_url": "/docs/components/TextareaField/OrigamTextareaField.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -201074,7 +200883,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "textarea-field",
         "kind_extra": {
           "playground": {
@@ -201213,7 +201021,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-text-field--design",
-        "doc_url": "/docs/components/TextField/OrigamTextField.html",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -203189,7 +202996,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-textmask--design",
-        "doc_url": "/docs/components/TextMask/OrigamTextMask.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -203759,7 +203565,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-themeprovider--design",
-        "doc_url": "/docs/components/ThemeProvider/OrigamThemeProvider.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -203949,7 +203754,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-timeline--design",
-        "doc_url": "/docs/components/Timeline/OrigamTimeline.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -204503,7 +204307,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-timeline--design",
-        "doc_url": "/docs/components/Timeline/OrigamTimeline.html",
         "parent_slug": "timeline",
         "kind_extra": {
           "a11y": {
@@ -205194,7 +204997,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-title--design",
-        "doc_url": "/docs/components/Title/OrigamTitle.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -206275,7 +206077,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-toolbar--design",
-        "doc_url": "/docs/components/Toolbar/OrigamToolbar.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -207799,7 +207600,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-tooltip--design",
-        "doc_url": "/docs/components/Tooltip/OrigamTooltip.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -208742,7 +208542,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-transition--design",
-        "doc_url": "/docs/components/Transition/OrigamTransition.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -209077,7 +208876,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -209280,7 +209078,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -209483,7 +209280,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -209592,7 +209388,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-treeview--design",
-        "doc_url": "/docs/components/Treeview/OrigamTreeview.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -210252,7 +210047,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-treeview--design",
-        "doc_url": "/docs/components/Treeview/OrigamTreeview.html",
         "parent_slug": "treeview",
         "kind_extra": {
           "a11y": {
@@ -210766,7 +210560,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-video--design",
-        "doc_url": "/docs/components/Video/OrigamVideo.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -212416,7 +212209,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-virtual-scroll--design",
-        "doc_url": "/docs/components/VirtualScroll/OrigamVirtualScroll.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -212879,7 +212671,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-watermark--design",
-        "doc_url": "/docs/components/Watermark/OrigamWatermark.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -213312,7 +213103,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-window--design",
-        "doc_url": "/docs/components/Window/OrigamWindow.html",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -214651,7 +214441,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-window--design",
-        "doc_url": "/docs/components/Window/OrigamWindowItem.html",
         "parent_slug": "window",
         "kind_extra": {
           "a11y": {
@@ -214974,7 +214763,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -215127,7 +214915,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -215280,7 +215067,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -215433,7 +215219,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {

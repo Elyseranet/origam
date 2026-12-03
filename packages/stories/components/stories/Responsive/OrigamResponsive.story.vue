@@ -210,5 +210,3 @@
 		border-radius: 4px;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Responsive/OrigamResponsive.md"/>

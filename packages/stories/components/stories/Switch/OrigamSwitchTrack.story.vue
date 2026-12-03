@@ -224,5 +224,3 @@
 		{ label: 'Invalid (false)', value: false },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Switch/OrigamSwitchTrack.md"/>

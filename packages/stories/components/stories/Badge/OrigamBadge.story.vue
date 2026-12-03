@@ -482,5 +482,3 @@
 		padding: 16px;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Badge/OrigamBadge.md"/>

@@ -148,8 +148,3 @@
 		font-size: 0.8125rem;
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartRangeSelector.md"
-/>

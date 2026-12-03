@@ -280,5 +280,3 @@
 		cursor: pointer;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Checkbox/OrigamCheckboxBtn.md"/>

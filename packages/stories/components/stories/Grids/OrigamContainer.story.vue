@@ -160,5 +160,3 @@
 		text-align: center;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Grids/OrigamContainer.md"/>

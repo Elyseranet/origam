@@ -263,8 +263,3 @@
 		{ label: '90° (quart)', value: Math.PI / 2 }
 	]
 </script>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartGauge.md"
-/>

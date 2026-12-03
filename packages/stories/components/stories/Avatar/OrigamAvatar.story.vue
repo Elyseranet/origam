@@ -304,5 +304,3 @@
 		letterSpacing: s.letterSpacing
 	})
 </script>
-
-<docs lang="md" src="@docs/components/Avatar/OrigamAvatar.md"/>

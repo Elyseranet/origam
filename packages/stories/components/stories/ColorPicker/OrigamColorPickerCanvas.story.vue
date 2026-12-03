@@ -102,5 +102,3 @@
 
 	const defaultColor = { h: 210, s: 0.7, v: 0.8, a: 1 }
 </script>
-
-<docs lang="md" src="@docs/components/ColorPicker/OrigamColorPickerCanvas.md"/>

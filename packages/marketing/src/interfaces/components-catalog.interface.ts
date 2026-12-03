@@ -117,8 +117,6 @@ export interface IComponentDoc extends ICatalogImportable {
     parentSlug?: string
     /** Link to the Histoire story, if it exists */
     storyUrl?: string
-    /** Link to the VitePress doc, if it exists */
-    docUrl?: string
 
     /**
      * NEW SECTIONS (Phase 2 enrichment)

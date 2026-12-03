@@ -1,7 +1,7 @@
 {
   "kind": "composable",
-  "exportedAt": "2026-12-03T06:44:06.938Z",
-  "sourceCommit": "8414f81a5",
+  "exportedAt": "2026-12-03T17:13:16.930Z",
+  "sourceCommit": "aea2a83cc",
   "entryCount": 149,
   "entries": [
     {
@@ -23,7 +23,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -72,7 +71,6 @@
         "note_key": null,
         "note_fallback": "useActivator is a low-level primitive used by all overlay components. For most cases, prefer <OrigamMenu>, <OrigamTooltip>, or <OrigamDialog> which consume it internally.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -247,7 +245,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -384,7 +381,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -535,7 +531,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -584,7 +579,6 @@
         "note_key": null,
         "note_fallback": "On the server (SSR), IN_BROWSER is false and window is unavailable. aspectStyles returns [] so the layout collapses to its natural box height. The client rehydrates with the correct padding-block-end on the first reactive access.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -679,7 +673,6 @@
         "note_key": null,
         "note_fallback": "useAudio is the low-level Web Audio API bridge. <OrigamAudio> wraps it with a full playback UI and waveform visualiser. Use useAudio directly only when building custom audio UIs.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -811,7 +804,6 @@
         "note_key": null,
         "note_fallback": "useAudioPlayer is a thin typed adapter — all runtime logic lives in useMediaPlayer. Use this composable when building a custom audio UI that needs a properly typed `HTMLAudioElement` ref; use useMediaPlayer directly when the element type is dynamic.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -934,7 +926,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -992,7 +983,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -1041,7 +1031,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -1164,7 +1153,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -1270,7 +1258,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -1337,7 +1324,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -1509,7 +1495,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -1599,7 +1584,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -1755,7 +1739,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -1804,7 +1787,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -1892,7 +1874,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -1941,7 +1922,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -1990,7 +1970,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -2048,7 +2027,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -2232,7 +2210,6 @@
         "note_key": null,
         "note_fallback": "The timeout is cleared on Vue scope dispose (component unmount). No manual cleanup is required.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -2340,7 +2317,6 @@
         "note_key": null,
         "note_fallback": "The singleton highlighter is module-scoped — every useCode() consumer in the app shares the same instance. Theme switching is CSS-only: shiki emits --shiki-light / --shiki-dark CSS vars on each token, and the SCSS consumes the matching var based on [data-theme].",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -2438,7 +2414,6 @@
         "note_key": null,
         "note_fallback": "useColor is the low-level building block. Most components should prefer useColorEffect which adds state-aware (hover/active/disabled) resolution.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -2553,7 +2528,6 @@
         "note_key": null,
         "note_fallback": "The bgColor disabled path is intentionally a no-op token-swap: disabled appearance is always an opacity veil on the resting color. This keeps every btn in a row visually consistent — same color family, just dimmed.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -2702,7 +2676,6 @@
         "note_key": null,
         "note_fallback": "Entries are deduplicated by id at write time. Calling register() with the same id replaces the previous entry in place so the array length stays stable and watchers on length only see one mutation.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -2814,7 +2787,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -2863,7 +2835,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -2912,7 +2883,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -2961,7 +2931,6 @@
         "note_key": null,
         "note_fallback": "All feature flags are false during SSR. Wrap markup branches on these flags with <ClientOnly> or use useCssSupportClient() which starts at the given defaultValue and only flips inside onMounted — preventing Vue hydration mismatches.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -3060,7 +3029,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -3118,7 +3086,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -3167,7 +3134,6 @@
         "note_key": null,
         "note_fallback": "useDate() must be called inside a component tree where date options have been registered (via createOrigam({ date: { adapter: DateAdapter } }) or a parent OrigamDateProvider). It throws with a clear message if the injection key is missing.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -3245,7 +3211,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -3385,7 +3350,6 @@
         "note_key": null,
         "note_fallback": "The wasPropPassed check reads vm.vnode.props on every resolution (not once at setup) to handle dynamic v-bind patterns where the parent's forwarded props may be empty on the first render.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -3491,7 +3455,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -3611,7 +3574,6 @@
         "note_key": null,
         "note_fallback": "useDensity only emits a class — there is no densityStyles. All spacing adjustments live in the component SCSS via the `{name}--density-*` selector tree.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -3700,7 +3662,6 @@
         "note_key": null,
         "note_fallback": "Always extend IDimensionProps rather than declaring width/height manually. A hand-rolled height-only prop silently ignores maxHeight, minHeight, etc.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -3787,7 +3748,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -3951,7 +3911,6 @@
         "note_key": null,
         "note_fallback": "useDragResizer registers useEventListener internally and calls onUnmounted to clean up all window listeners. Pass the handle element after mount (e.g. inside onMounted) to guarantee the ref is resolved.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -4057,7 +4016,6 @@
         "note_key": null,
         "note_fallback": "The bgColor param warned since v2.5 and will be removed in v3.0.0. Remove it from your composable calls to eliminate the console warning.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -4171,7 +4129,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -4293,7 +4250,6 @@
         "note_key": null,
         "note_fallback": "useExpanded() throws if called outside a component tree where provideExpanded() has run. It is safe to call inside any custom cell/row slot of OrigamDataTable.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -4410,7 +4366,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -4542,7 +4497,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -4680,7 +4634,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -4846,7 +4799,6 @@
         "note_key": null,
         "note_fallback": "useGoTo reads RTL direction from the global locale and the injected IGoToInstance. Per-call options are deep-merged with the instance defaults, so you can customise the duration globally and override it for specific calls.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -4958,7 +4910,6 @@
         "note_key": null,
         "note_fallback": "useGroup provides state via Vue provide/inject. The injectKey symbol must be shared between the parent and all children — export it from a dedicated const file to avoid symbol identity mismatches across module boundaries.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -5130,7 +5081,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -5197,7 +5147,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -5264,7 +5213,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -5322,7 +5270,6 @@
         "note_key": null,
         "note_fallback": "useHeaders throws if called outside a component that has createHeaders in its ancestor chain. It relies on Vue provide/inject with ORIGAM_DATA_TABLE_HEADERS_KEY.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -5439,7 +5386,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -5488,7 +5434,6 @@
         "note_key": null,
         "note_fallback": "Timers are cleared automatically via onScopeDispose — no manual cleanup needed in setup(). holdStop is still required on mouseup/touchend to cancel an in-progress hold.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -5591,7 +5536,6 @@
         "note_key": null,
         "note_fallback": "useHotkey is a no-op in SSR (non-browser environments). On macOS, \"cmd\" and \"meta\" map to the Command key; \"ctrl+cmd\" is treated as Ctrl+Meta to cover cross-platform combinations.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -5713,7 +5657,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -5848,7 +5791,6 @@
         "note_key": null,
         "note_fallback": "useHydration delegates to useDisplay().ssr to detect the SSR context. Outside the browser it returns shallowRef(false) immediately, skipping the onMounted registration entirely.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -5941,7 +5883,6 @@
         "note_key": null,
         "note_fallback": "useIcon throws if the Origam icon registry has not been provided (i.e. createOrigam was not called with an icon set). Raw SVG path data is auto-detected via a leading path-command character (M, L, C, …) and routed to OrigamSvgIcon.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -6034,7 +5975,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -6073,7 +6013,6 @@
         "note_key": null,
         "note_fallback": "When both rules and validate are provided, rules are evaluated first sequentially; validate is only reached if all rules pass. Stale async validations are cancelled via an internal token counter — calling cancel() mid-flight safely discards the in-flight Promise.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -6242,7 +6181,6 @@
         "note_key": null,
         "note_fallback": "The returned list is a static snapshot taken at createOrigam() call time — it does not change at runtime. Pair with useTheme() to read and switch the currently active brand and mode.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -6317,7 +6255,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -6428,7 +6365,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -6540,7 +6476,6 @@
         "note_key": null,
         "note_fallback": "useLayout throws \"[Origam] Could not find injected layout\" when called outside an OrigamLayout. Components that may be used standalone (e.g. in stories) should use useLayoutItem instead, which silently returns inert styles when no layout provider is present.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -6646,7 +6581,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -6695,7 +6629,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -6813,7 +6746,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -6871,7 +6803,6 @@
         "note_key": null,
         "note_fallback": "useList returns null when called outside an OrigamList — always null-check the result before accessing its members. To create a list context use useCreateList() which both provides the new context and returns the parent one.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -6977,7 +6908,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -7107,7 +7037,6 @@
         "note_key": null,
         "note_fallback": "useLocale exposes the DS-internal translation keys only. For application-level i18n (your own strings), keep using @nuxtjs/i18n or vue-i18n directly. The DS adapter wires into your existing i18n instance when configured via createOrigam({ locale: { adapter } }).",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -7241,7 +7170,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -7357,7 +7285,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -7415,7 +7342,6 @@
         "note_key": null,
         "note_fallback": "String \"4\" opts into the design-system scale (var(--origam-space---4) = 16 px). The numeric 4 is treated as raw pixels (legacy). Axis-specific utilities (mx, mt, …) are not yet in the Phase 1 manifest.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -7511,7 +7437,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -7653,7 +7578,6 @@
         "note_key": null,
         "note_fallback": "useMasonry is the JS fallback path. OrigamMasonry first checks CSS.supports(\"grid-template-rows: masonry\") and only activates this composable when that query returns false. The bucketFill and pickColumnsForWidth utilities are exported separately for unit testing.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -7773,7 +7697,6 @@
         "note_key": null,
         "note_fallback": "useMediaPlayer is the single source of truth for HTMLMediaElement event wiring in origam. Specialised composables (useAudioPlayer, useVideoPlayer) layer type-narrowing and medium-specific features (fullscreen, PIP) on top of this base without duplicating the listener code.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -7889,7 +7812,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -8000,7 +7922,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -8139,7 +8060,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -8178,7 +8098,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -8236,7 +8155,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -8354,7 +8272,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -8403,7 +8320,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -8538,7 +8454,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -8634,7 +8549,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -8683,7 +8597,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -8838,7 +8751,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -8987,7 +8899,6 @@
         "note_key": null,
         "note_fallback": "useParallaxTransform is a pure computation helper — it has no side effects and does not touch the DOM. OrigamParallax owns the mousemove listener and passes the normalised coordinates down to each layer via this composable.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -9081,7 +8992,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -9139,7 +9049,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -9243,7 +9152,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -9310,7 +9218,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -9430,7 +9337,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -9586,7 +9492,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -9690,7 +9595,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -9808,7 +9712,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -9900,7 +9803,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -10023,7 +9925,6 @@
         "note_key": null,
         "note_fallback": "Inline roundedStyles is always emitted alongside the class because component scoped rules (specificity 0,2,0) routinely win over utility classes (0,1,0). The inline style lands at specificity 1,0,0 and wins everywhere.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -10119,7 +10020,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -10158,7 +10058,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -10289,7 +10188,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -10338,7 +10236,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -10423,7 +10320,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -10591,7 +10487,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -10649,7 +10544,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -10707,7 +10601,6 @@
         "note_key": null,
         "note_fallback": "useSelection throws when called outside a DataTable context (no inject match for ORIGAM_DATA_TABLE_SELECT_KEY). It must be used inside a component tree where provideSelection() was called by the parent table.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -10845,7 +10738,6 @@
         "note_key": null,
         "note_fallback": "useSelectLink is a side-effect-only composable — it returns nothing. Its entire contract is the watcher that calls select() on next tick when link.isActive flips to true. The next-tick deferral avoids a synchronous group mutation during the router navigation cycle.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -10936,7 +10828,6 @@
         "note_key": null,
         "note_fallback": "Only the handle element receives pointer events — the sheet body stays fully interactive (lists scroll, buttons click). The persistent prop prevents accidental dismissal; the gesture falls back to the next non-zero snap point instead of closing.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -11041,7 +10932,6 @@
         "note_key": null,
         "note_fallback": "sizeClasses is most useful for typographic components (Btn, Chip) where the named size implies a font-size rung. For purely box-sized components (Avatar, Icon), use the numeric form and rely on sizeStyles.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -11154,7 +11044,6 @@
         "note_key": null,
         "note_fallback": "useSteps is intentionally a pure-function layer with no side effects. It does not manage drag state — drag is handled natively by the <input type=\"range\"> element in OrigamSliderField. The older useSlider JS drag pipeline was removed during the native-input migration.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -11251,7 +11140,6 @@
         "note_key": null,
         "note_fallback": "useCountdown is an internal primitive used by OrigamSnackbar. For pushing notifications from application code, use useSnackbarGroup instead. The interval is cleared via onScopeDispose so it never leaks after the component unmounts.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -11350,7 +11238,6 @@
         "note_key": null,
         "note_fallback": "The store is a module-level Map keyed by id. It persists across component unmounts — dismissAll() or setting a low max are the recommended cleanup strategies. For testing, import resetSnackbarGroupForTesting() to wipe counters and timers between specs.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -11460,7 +11347,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -11509,7 +11395,6 @@
         "note_key": null,
         "note_fallback": "useSort throws when called outside a DataTable context (no inject match). It must be used inside a component tree that has provideSort() called by the parent table.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -11613,7 +11498,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -11689,7 +11573,6 @@
         "note_key": null,
         "note_fallback": "useSsrBoot uses requestAnimationFrame to defer the booted flag — it fires after the browser has painted the first frame, ensuring transitions are already in their final CSS state before they are re-enabled.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -11771,7 +11654,6 @@
         "note_key": null,
         "note_fallback": "useStack uses Vue provide/inject to propagate the local stack context to child overlays. globalTop is updated with a microtask delay to avoid synchronous read-during-write cycles during the activation phase.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -11883,7 +11765,6 @@
         "note_key": null,
         "note_fallback": "useStateEffect is the recommended replacement for the manual chain useColorEffect + useBorder + useRounded + useElevation + usePadding + useMargin. Priority rule: hover overrides active when both are engaged simultaneously.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -12153,7 +12034,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -12211,7 +12091,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -12346,7 +12225,6 @@
         "note_key": null,
         "note_fallback": "useSticky mounts a passive scroll listener on window when isSticky is true and removes it when false or on beforeUnmount. The scroll handler reads getBoundingClientRect() and a --v-body-scroll-y CSS custom property (set by the layout manager) to compute the final offset.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -12440,7 +12318,6 @@
         "note_key": null,
         "note_fallback": "useStyle targets the injected styles with a #id selector, so only the specific DOM element with that id is affected — it is component-scoped without the overhead of a Shadow DOM. The id must be applied to the element via :id=\"id\" in the template.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -12555,7 +12432,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -12613,7 +12489,6 @@
         "note_key": null,
         "note_fallback": "useTeleport is SSR-safe: it guards all document accesses behind IN_BROWSER. On the server, teleportTarget is always undefined and the caller's <Teleport :disabled=\"!teleportTarget\"> renders inline.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -12698,7 +12573,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -12783,7 +12657,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -12832,7 +12705,6 @@
         "note_key": null,
         "note_fallback": "useTextareaRich uses document.execCommand, which is marked deprecated by spec but remains the only first-party contenteditable API without a 100 KB library. Limitations: no IME-safe undo stack, no granular collaborative cursor. Every value emitted through onUpdate is sanitised by sanitizeHtml to strip <script> tags and javascript: hrefs.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -12937,7 +12809,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -13053,7 +12924,6 @@
         "note_key": null,
         "note_fallback": "useTheme() is a module-level singleton — all components share the same refs. The prefers-color-scheme listener is initialised once (not in onMounted), so resolvedMode is correct even when called from a Nuxt plugin before the first component renders.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -13166,7 +13036,6 @@
         "note_key": null,
         "note_fallback": "useThrottleFn is a leading-edge throttle: the function fires on the FIRST call, then blocks subsequent calls for wait ms. This keeps UI responses instantaneous for the first interaction while capping the overall call rate.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -13260,7 +13129,6 @@
         "note_key": null,
         "note_fallback": "useToggleScope is a low-level primitive used internally by useVModel, useValidation, and other composables that need conditional effect trees. Prefer those higher-level composables for typical use cases.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -13356,7 +13224,6 @@
         "note_key": null,
         "note_fallback": "useTouch is used internally by OrigamNavigationDrawer. It attaches passive listeners to window for touchstart and touchend, and a non-passive listener for touchmove (to call preventDefault during confirmed drags). Disable gesture support via touchless when the content itself needs to scroll horizontally.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -13484,7 +13351,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -13533,7 +13399,6 @@
         "note_key": null,
         "note_fallback": "useWindowTransition requires an ORIGAM_WINDOW_KEY injection — it is only usable inside OrigamWindow subtrees (e.g. OrigamStepper, OrigamTabs). For standalone transitions use useCssTransition or the OrigamTransition component.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -13641,7 +13506,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -13699,7 +13563,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -13775,7 +13638,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -13824,7 +13686,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -13873,7 +13734,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,
@@ -13931,7 +13791,6 @@
         "note_key": null,
         "note_fallback": "useValidation auto-registers the field with a parent OrigamForm on beforeMount and unregisters on beforeUnmount. The form can then call `form.validate()` to trigger all registered fields at once.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -14109,7 +13968,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -14215,7 +14073,6 @@
         "note_key": null,
         "note_fallback": "useVelocity is a low-level primitive consumed internally by useTouch. The HISTORY constant controls the circular buffer size (number of samples kept) and HORIZON controls the time window (ms) over which velocity is computed. Direct use is rarely needed — prefer useTouch for drawer gestures.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -14297,7 +14154,6 @@
         "note_key": null,
         "note_fallback": "useVideoPlayer adds video-only APIs on top of useMediaPlayer. The fullscreen implementation falls back to `webkitEnterFullscreen` on iOS Safari. PIP uses the standard `requestPictureInPicture` API and silently no-ops on browsers that do not support it (Firefox desktop).",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -14410,7 +14266,6 @@
         "note_key": null,
         "note_fallback": "useVirtual is used internally by OrigamList, OrigamSelect, OrigamDataTable, and OrigamAutocomplete. For variable-height rows, call handleItemResize from a ResizeObserver on each rendered item — the composable will update its offset cache and adjust the window accordingly.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -14566,7 +14421,6 @@
         "note_key": null,
         "note_fallback": "useVModel is the backbone of every form control in origam. It handles the subtle Vue 3 contract where a component is only \"controlled\" when BOTH the prop and the update listener are present on `vnode.props` — passing the prop alone without a handler keeps the component uncontrolled.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": []
@@ -14697,7 +14551,6 @@
         "note_key": null,
         "note_fallback": "useWatermark escapes all XML metacharacters before embedding text or image URLs in the SVG data URL, preventing attribute injection. Enable `antiTamper: true` to activate MutationObserver re-injection — note that this is a deterrent, not a security boundary, as a motivated user can still disable JS.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -14787,7 +14640,6 @@
         "note_key": null,
         "note_fallback": "useWaveform uses OfflineAudioContext to decode the full audio file off-line (without requiring playback). The fetch uses `cache: \"force-cache\"` so the waveform decode and the player stream typically reuse the same network cache entry. Feature-detects and falls back to webkitOfflineAudioContext for older Safari.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "consumedInterfaces": [
@@ -14924,7 +14776,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": null,
         "svg_title_key": null,

@@ -201,5 +201,3 @@
 		border: 1px solid var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12));
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Transition/OrigamTransition.md"/>

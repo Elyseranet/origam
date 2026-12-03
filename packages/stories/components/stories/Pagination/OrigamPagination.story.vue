@@ -356,5 +356,3 @@
 
 	const page = ref(1)
 </script>
-
-<docs lang="md" src="@docs/components/Pagination/OrigamPagination.md"/>

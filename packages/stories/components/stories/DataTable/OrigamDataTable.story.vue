@@ -722,5 +722,3 @@
 		age:       20 + (i % 30)
 	}))
 </script>
-
-<docs lang="md" src="@docs/components/DataTable/OrigamDataTable.md"/>

@@ -195,5 +195,3 @@
 	font-weight: 600;
 }
 </style>
-
-<docs lang="md" src="@docs/components/Grid/OrigamGridItem.md"/>

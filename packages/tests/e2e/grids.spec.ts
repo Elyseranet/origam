@@ -229,8 +229,8 @@ test.describe('OrigamContainer', () => {
     // ⛔ Lot tokens (2026-09-10) — `--origam-container---max-width-sm` LOOKS
     // like a dormant token (declared, never read), and a first pass here
     // wired it into a new `@media (min-width: 600px)` tier. WRONG: the doc
-    // (`packages/docs/components/Grids/OrigamContainer.md`, "Breaking
-    // change" note) explicitly records this as INTENTIONALLY unwired — the
+    // (OrigamContainer.md, "Breaking change" note, removed with
+    // `packages/docs` in #1727) explicitly records this as INTENTIONALLY unwired — the
     // documented behaviour below 960px has always been `100%`, and the
     // token exists only for Bootstrap-style naming-scale completeness.
     // Reverted before it shipped. This test pins the DOCUMENTED contract so

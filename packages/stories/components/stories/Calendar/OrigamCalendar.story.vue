@@ -419,7 +419,6 @@
 		{ value: 'agenda', label: 'agenda' }
 	]
 
-
 	const FIRST_DAY_OPTIONS = [
 		{ value: 0, label: 'Sunday (0)' },
 		{ value: 1, label: 'Monday (1)' },
@@ -617,8 +616,3 @@
 		cursor: pointer;
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Calendar/OrigamCalendar.md"
-/>

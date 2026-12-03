@@ -296,5 +296,3 @@
 	const actionSlotOpen = ref(false)
 	const playgroundOpen = ref(false)
 </script>
-
-<docs lang="md" src="@docs/components/Snackbar/OrigamSnackbar.md"/>

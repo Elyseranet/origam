@@ -575,5 +575,3 @@
 		return false
 	}
 </script>
-
-<docs lang="md" src="@docs/components/Card/OrigamCard.md"/>

@@ -320,5 +320,3 @@
 		},
 	]
 </script>
-
-<docs lang="md" src="@docs/components/DataList/OrigamDataList.md"/>

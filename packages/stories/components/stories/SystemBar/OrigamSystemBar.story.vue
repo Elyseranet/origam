@@ -150,7 +150,6 @@
 			</div>
 		</Variant>
 
-
 		<Variant
 				title="Default"
 				:init-state="() => useStoryInitState<ISystemBarProps>({
@@ -257,5 +256,3 @@
 		margin-inline-start: 8px;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/SystemBar/OrigamSystemBar.md"/>

@@ -542,5 +542,3 @@
 	const appendInnerIcon = MDI_ICONS.INFORMATION_OUTLINE
 	const clearIcon = MDI_ICONS.CLOSE_CIRCLE
 </script>
-
-<docs lang="md" src="@docs/components/Field/OrigamField.md"/>

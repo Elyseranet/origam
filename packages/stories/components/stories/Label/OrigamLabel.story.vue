@@ -150,5 +150,3 @@
 		{ label: 'div', value: 'div' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Label/OrigamLabel.md"/>

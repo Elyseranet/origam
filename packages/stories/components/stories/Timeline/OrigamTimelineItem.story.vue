@@ -212,5 +212,3 @@
 		{ label: 'horizontal', value: 'horizontal' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Timeline/OrigamTimelineItem.md"/>

@@ -76,7 +76,6 @@
             "field_description_key": "Description key (i18n)",
             "field_description_fallback": "Description (fallback)",
             "field_story_url": "Story URL",
-            "field_doc_url": "Doc URL",
             "field_note_key": "Note key (i18n)",
             "field_note_fallback": "Note (fallback)",
             "field_slug": "Slug",

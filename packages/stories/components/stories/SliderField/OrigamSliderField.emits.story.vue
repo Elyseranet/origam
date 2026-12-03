@@ -361,8 +361,3 @@
 		{ label: 'always',  value: 'always'   },
 	]
 </script>
-
-<docs
-		lang="md"
-		src="@docs/components/SliderField/OrigamSliderField.md"
-/>

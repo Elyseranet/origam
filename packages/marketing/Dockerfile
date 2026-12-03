@@ -9,8 +9,8 @@
 #   - Dockerfile Loc.  = packages/marketing/Dockerfile
 #   - Ports Exposes    = 3000
 #
-# The single image serves the marketing landing AND the embedded /docs
-# (VitePress) + /stories (Histoire) static bundles (copied into public/ by
+# The single image serves the marketing landing AND the embedded /stories
+# (Histoire) static bundle (copied into public/ by
 # `build:embeds`). One container = the whole origam.* site.
 # -----------------------------------------------------------------------------
 FROM node:22-alpine AS base
@@ -32,7 +32,6 @@ RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
 FROM base AS deps
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json .npmrc ./
 COPY packages/ds/package.json packages/ds/package.json
-COPY packages/docs/package.json packages/docs/package.json
 COPY packages/stories/package.json packages/stories/package.json
 COPY packages/tests/package.json packages/tests/package.json
 COPY packages/marketing/package.json packages/marketing/package.json
@@ -47,7 +46,6 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 FROM deps AS source
 COPY tsconfig*.json ./
 COPY packages/ds packages/ds
-COPY packages/docs packages/docs
 COPY packages/stories packages/stories
 COPY packages/marketing packages/marketing
 COPY packages/playground packages/playground
@@ -86,7 +84,7 @@ FROM source AS tools
 FROM source AS build
 # 1. Build the published lib (tokens + unbuild) — marketing imports `origam`.
 RUN pnpm -F origam build
-# 2. Build the embeds (Histoire stories + VitePress docs) into marketing/public.
+# 2. Build the embeds (Histoire stories) into marketing/public.
 RUN pnpm run build:embeds
 # 3. Generate `.nuxt/` (the `~` alias the SFC compiler resolves defineProps
 #    types through). Outside Docker the package's `postinstall` does it; here
@@ -108,7 +106,7 @@ FROM node:22-alpine AS runtime
 
 LABEL org.opencontainers.image.source="https://github.com/Elyseranet/origam"
 LABEL org.opencontainers.image.title="origam-marketing"
-LABEL org.opencontainers.image.description="Nuxt 4 marketing site for the origam design system (with embedded docs + stories)"
+LABEL org.opencontainers.image.description="Nuxt 4 marketing site for the origam design system (with embedded stories)"
 LABEL org.opencontainers.image.licenses="MIT"
 
 WORKDIR /app

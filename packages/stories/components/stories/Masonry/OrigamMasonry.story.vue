@@ -305,5 +305,3 @@
 		color: var(--origam-color__text---secondary, #555);
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Masonry/OrigamMasonry.md"/>

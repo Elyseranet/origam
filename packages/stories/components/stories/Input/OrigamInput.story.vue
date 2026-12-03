@@ -551,5 +551,3 @@
 	const emitNewUpdateModel = ref('')
 	const emitClickModel    = ref('')
 </script>
-
-<docs lang="md" src="@docs/components/Input/OrigamInput.md"/>

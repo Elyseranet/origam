@@ -814,5 +814,3 @@
 	const disabledFile = ref(null)
 	const showSizeFiles = ref([])
 </script>
-
-<docs lang="md" src="@docs/components/FileField/OrigamFileField.md"/>

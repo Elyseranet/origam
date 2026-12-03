@@ -401,5 +401,3 @@
 		{ label: 'span', value: 'span' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Img/OrigamImg.md"/>

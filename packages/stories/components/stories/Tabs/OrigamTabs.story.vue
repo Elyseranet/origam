@@ -238,5 +238,3 @@
 		color: var(--origam-color__action--primary---fg, white);
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Tabs/OrigamTabs.md"/>

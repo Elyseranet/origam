@@ -380,5 +380,3 @@
 		height: '80vh'
 	}
 </script>
-
-<docs lang="md" src="@docs/components/Parallax/OrigamParallax.md"/>

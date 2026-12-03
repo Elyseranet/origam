@@ -531,5 +531,3 @@
 	const playgroundValue = ref('')
 	const playgroundConfirm = ref('')
 </script>
-
-<docs lang="md" src="@docs/components/ConfirmWrapper/OrigamConfirmWrapper.md"/>

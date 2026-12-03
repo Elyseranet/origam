@@ -139,5 +139,3 @@
 	.story-target { padding: 12px 16px; border-radius: 6px; background: var(--origam-color__surface---default, rgba(0, 0, 0, 0.06)); border: 1px solid var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)); }
 	.story-window { position: relative; min-width: 300px; min-height: 80px; overflow: hidden; }
 </style>
-
-<docs lang="md" src="@docs/components/Transition/OrigamWindowXTranslate.md"/>

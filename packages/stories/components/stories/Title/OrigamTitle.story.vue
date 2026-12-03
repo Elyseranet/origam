@@ -145,5 +145,3 @@
 		{ label: 'h6', value: 'h6' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Title/OrigamTitle.md"/>

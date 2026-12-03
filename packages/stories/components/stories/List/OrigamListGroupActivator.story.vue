@@ -103,5 +103,3 @@
 	const mailIcon = MDI_ICONS.EMAIL_OUTLINE
 	const calendarIcon = MDI_ICONS.CALENDAR
 </script>
-
-<docs lang="md" src="@docs/components/List/OrigamListGroupActivator.md"/>

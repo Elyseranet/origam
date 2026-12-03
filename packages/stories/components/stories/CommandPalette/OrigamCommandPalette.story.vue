@@ -546,5 +546,3 @@
 		opacity: 0.7;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/CommandPalette/OrigamCommandPalette.md"/>

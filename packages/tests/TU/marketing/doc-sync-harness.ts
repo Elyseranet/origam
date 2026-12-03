@@ -107,7 +107,6 @@ export function docRecord (entry: Row = {}, collections: Record<string, Row[]> =
             note_key: null,
             note_fallback: null,
             story_url: null,
-            doc_url: null,
             kind_extra: null,
             ...entry,
         },
