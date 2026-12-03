@@ -697,6 +697,18 @@ test.describe('listes API : même rendu que /components (#1733)', () => {
     }
 })
 
+test('IBadgeProps, IBadgeSlots et la fiche Badge de /components partagent la même famille (#1733)', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openIndex(page, 'interfaces')
+    const family = async (slug: string) => (await page.locator(`[data-cy="interfaces-card-${ slug }"] .catalog-tile__tags li`).first().innerText()).trim()
+    const props = await family('i-badge-props')
+
+    expect(props).toBe(await family('i-badge-slots'))
+
+    await openIndex(page, 'components')
+    expect(props).toBe((await page.locator('[data-cy="components-card-badge"] .catalog-tile__eyebrow-text').textContent())?.trim())
+})
+
 test.describe('« lié à [composant] »', () => {
     for (const route of ['types', 'enums', 'interfaces', 'consts']) {
         test(`/${ route } : le filtre se lit dans l'URL, s'affiche en tag actif, se retire, et ne garde que les entrées liées`, async ({ page }) => {

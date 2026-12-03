@@ -13,6 +13,9 @@ import { buildCategoryRows, categoryIcon, categoryKeySegment, categoryLabelKey, 
 
 const COMPONENT_CATEGORIES = new Map([
     ['audio', 'Media'],
+    ['badge', 'Data Display'],
+    ['btn', 'Form & Input'],
+    ['btn-group', 'Layout & Structure'],
     ['data-table', 'Data Display'],
     ['text-field', 'Form & Input']
 ])
@@ -58,6 +61,24 @@ describe('resolveEntryCategory', () => {
         expect(resolveEntryCategory('interface', { name: 'IX', category: 'Events & Emits' }, COMPONENT_CATEGORIES)).toBe('Interaction & State')
         expect(resolveEntryCategory('const', { name: 'X', category: 'Injection Keys' }, COMPONENT_CATEGORIES)).toBe('Internals & Reactivity')
         expect(resolveEntryCategory('type', { name: 'TX', category: 'Layout & Sizing' }, COMPONENT_CATEGORIES)).toBe('Layout & Structure')
+    })
+
+    it('listes API : props, slots et emits d\'un composant prennent la famille de ce composant, avant la table transverse', () => {
+        const badge = (name: string, category: string) => resolveEntryCategory('interface', { name, category }, COMPONENT_CATEGORIES)
+
+        expect(badge('IBadgeProps', 'Component Props')).toBe('Data Display')
+        expect(badge('IBadgeSlots', 'Slots')).toBe(badge('IBadgeProps', 'Component Props'))
+        expect(badge('IBadgeEmits', 'Events & Emits')).toBe(COMPONENT_CATEGORIES.get('badge'))
+        expect(resolveEntryCategory('type', { name: 'TOrigamBadgeVariant', category: 'Shape & Appearance' }, COMPONENT_CATEGORIES)).toBe('Data Display')
+        // `BtnGroup` avant `Btn`
+        expect(badge('IBtnGroupProps', 'Component Props')).toBe('Layout & Structure')
+        // ni un composant ni une famille : « Internals & Reactivity » reste pour ce qui est vraiment interne
+        expect(badge('IBgColorProps', 'Component Props')).toBe('Internals & Reactivity')
+    })
+
+    it('listes API : un used_by qui ne cite qu\'un composant place l\'entrée dans sa famille', () => {
+        expect(resolveEntryCategory('const', { name: 'BADGE_TONES', category: 'Injection Keys', soleUser: 'badge' }, COMPONENT_CATEGORIES)).toBe('Data Display')
+        expect(resolveEntryCategory('const', { name: 'BADGE_TONES', category: 'Injection Keys' }, COMPONENT_CATEGORIES)).toBe('Internals & Reactivity')
     })
 
     it('listes API : Commons est classé par le nom de l\'entrée, sinon une aide partagée', () => {

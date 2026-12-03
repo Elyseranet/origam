@@ -49,7 +49,7 @@
 import { DocEntry, DocProp, DocRelation, DocValue } from '../../db/entities'
 import { REFERENCE_CACHE_NAMES, REFERENCE_CACHE_TTL_SECONDS } from '../../../consts/cache.const'
 import { referenceCatalogCacheKey } from '../../../utils/reference-cache.util'
-import { fetchCatalogMeasures, fetchComponentCategoryMap } from '../../../utils/catalog-queries.util'
+import { fetchCatalogMeasures, fetchComponentCategoryMap, fetchSoleComponentUsers } from '../../../utils/catalog-queries.util'
 import { CATALOG_DERIVED_CATEGORY_KINDS } from '../../../consts/catalog-api-category.const'
 import { resolveEntryCategory } from '../../../utils/catalog-category.util'
 import { buildEntryExtras } from '../../../utils/catalog-entry-extras.util'
@@ -110,13 +110,15 @@ export default defineCachedEventHandler(
         const measures = await fetchCatalogMeasures(db, kind, entries)
         const componentCategories = CATALOG_DERIVED_CATEGORY_KINDS.includes(kind) ? await fetchComponentCategoryMap(db) : new Map<string, string>()
 
+        const soleUsers = CATALOG_DERIVED_CATEGORY_KINDS.includes(kind) ? await fetchSoleComponentUsers(db) : new Map<string, string>()
+
         // Champs de la mosaïque (#1680) : catégorie effective, taille de tuile, capacités, tags.
         const enriched = mapped.map((entry: any, i: number) => {
             const row = entries[i]
 
             return {
                 ...entry,
-                ...buildEntryExtras(kind, resolveEntryCategory(kind, row, componentCategories), measures.get(row.id)!, row.slug),
+                ...buildEntryExtras(kind, resolveEntryCategory(kind, { ...row, soleUser: soleUsers.get(row.id) }, componentCategories), measures.get(row.id)!, row.slug),
             }
         })
 

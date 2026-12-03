@@ -32,10 +32,35 @@ function domainSlug (domain: string): string {
     return domain.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 }
 
-/** Famille curée d'une entrée d'une liste API : voir `catalog-api-category.const.ts` pour l'ordre des règles. */
-function apiFamily (row: { name: string; category: string | null }, componentCategoryBySlug: ReadonlyMap<string, string>): string {
-    const category = row.category ?? ''
+/** Composants identifiables par un nom `I<Composant>…` / `T<Composant>…`, du plus long au plus court (`BtnGroup` avant `Btn`). */
+const componentNamesCache = new WeakMap<ReadonlyMap<string, string>, Array<[string, string]>>()
 
+function componentNames (componentCategoryBySlug: ReadonlyMap<string, string>): Array<[string, string]> {
+    let names = componentNamesCache.get(componentCategoryBySlug)
+
+    if (!names) {
+        names = [...componentCategoryBySlug].map(([slug, family]): [string, string] => [slug.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase()), family])
+            .sort((a, b) => b[0].length - a[0].length)
+        componentNamesCache.set(componentCategoryBySlug, names)
+    }
+
+    return names
+}
+
+/** Famille du composant qu'une entrée sert : par son nom (`IBadgeProps`, `TCardVariant`) ou par son unique composant utilisateur (`soleUser`, slug). */
+function servedComponentFamily (row: { name: string; soleUser?: string | null }, componentCategoryBySlug: ReadonlyMap<string, string>): string | undefined {
+    const rest = /^[IT](?:Origam)?([A-Z][A-Za-z0-9]*)$/.exec(row.name)?.[1]
+    const named = rest ? componentNames(componentCategoryBySlug).find(([pascal]) => rest.startsWith(pascal) && (rest.length === pascal.length || /[A-Z0-9]/.test(rest[pascal.length]!)))?.[1] : undefined
+
+    return named ?? (row.soleUser ? componentCategoryBySlug.get(row.soleUser) : undefined)
+}
+
+/** Famille curée d'une entrée d'une liste API : voir `catalog-api-category.const.ts` pour l'ordre des règles. */
+function apiFamily (row: { name: string; category: string | null; soleUser?: string | null }, componentCategoryBySlug: ReadonlyMap<string, string>): string {
+    const category = row.category ?? ''
+    const served = servedComponentFamily(row, componentCategoryBySlug)
+
+    if (served) return served
     if (CATALOG_CATEGORY_ORDER.includes(category)) return category
 
     const component = /^[A-Za-z0-9]+$/.test(category) ? componentCategoryBySlug.get(domainSlug(category)) : undefined
@@ -52,7 +77,7 @@ function apiFamily (row: { name: string; category: string | null }, componentCat
  */
 export function resolveEntryCategory (
     kind: string,
-    row: { name: string; category: string | null; domain?: string | null },
+    row: { name: string; category: string | null; domain?: string | null; soleUser?: string | null },
     componentCategoryBySlug: ReadonlyMap<string, string>
 ): string {
     if (!CATALOG_DERIVED_CATEGORY_KINDS.includes(kind)) return row.category ?? ''
