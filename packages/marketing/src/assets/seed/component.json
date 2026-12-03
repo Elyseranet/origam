@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-03T09:28:50.697Z",
-  "sourceCommit": "693e1f4b3",
+  "exportedAt": "2026-12-03T09:40:17.495Z",
+  "sourceCommit": "4af9985b8",
   "entryCount": 215,
   "entries": [
     {
@@ -1640,7 +1640,7 @@
           "slot_props": "—",
           "position": 0,
           "description_key": "components.alert.slots.wrapper.description",
-          "description_fallback": "Replaces the entire inner layout (prepend + content + append + close)."
+          "description_fallback": "Replaces the entire inner layout (prepend + content + append). The close button is rendered outside this slot."
         },
         {
           "slot": "title",
