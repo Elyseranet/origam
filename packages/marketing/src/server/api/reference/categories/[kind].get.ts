@@ -2,7 +2,8 @@
  * GET /api/reference/categories/:kind
  *
  * Returns the list of category names for one entity family, DÉRIVÉES des
- * entrées réelles (`SELECT DISTINCT category FROM doc_entry`). Les pages index
+ * entrées réelles (`SELECT DISTINCT category FROM doc_entry`) ; pour les composables et les listes API,
+ * les catégories EFFECTIVES (familles curées, #1733) dans l'ordre de la bande. Les pages index
  * groupent par catégorie (`entry.category === category`) → cet endpoint doit
  * renvoyer des chaînes qui matchent `entry.category`.
  *

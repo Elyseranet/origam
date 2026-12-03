@@ -7,6 +7,7 @@
 
 import { DocEntry, DocRelation } from '../server/db/entities'
 import { CROSS_FAMILY_REL_TYPES, SOURCE_BASENAME_SQL } from '../consts/catalog-neighbours.const'
+import { CATALOG_DERIVED_CATEGORY_KINDS } from '../consts/catalog-api-category.const'
 import { CATALOG_MEASURED_KINDS, CATALOG_VALUES_LIMIT } from '../consts/catalog-tile.const'
 import { DOC_KINDS } from '../consts/db.const'
 import type {
@@ -17,7 +18,7 @@ import type {
 } from '../interfaces/catalog-neighbours.interface'
 import type { ICatalogMeasures, IUsedByRelation } from '../interfaces/catalog-tile.interface'
 import type { TReferenceKind } from '../types/api-reference.type'
-import { resolveEntryCategory } from './catalog-category.util'
+import { buildCategoryRows, resolveEntryCategory } from './catalog-category.util'
 import { distinctComponents } from './catalog-tile.util'
 
 /**
@@ -26,6 +27,11 @@ import { distinctComponents } from './catalog-tile.util'
  * navigation prev / next lisent le même ordre.
  */
 export async function fetchCategoryOrder (db: any, kind: string): Promise<string[]> {
+    // Composables et listes API : la catégorie affichée est dérivée (#1733), l'ordre est celui des tuiles de la bande.
+    if (CATALOG_DERIVED_CATEGORY_KINDS.includes(kind)) {
+        return buildCategoryRows(kind as TReferenceKind, (await fetchEffectiveCategories(db, kind)).get(kind) ?? []).map(r => r.key)
+    }
+
     const rows: Array<{ category: string }> = await db.query(
         `SELECT DISTINCT category
          FROM public.doc_entry
@@ -42,14 +48,22 @@ export async function fetchCategoryOrder (db: any, kind: string): Promise<string
 
 /** Lignes d'une catégorie, dans l'ordre du catalogue (`ORDER BY name`). */
 export async function fetchCatalogRows (db: any, kind: string): Promise<ICatalogSequenceRow[]> {
-    return db
+    const rows: ICatalogSequenceRow[] = await db
         .getRepository(DocEntry)
         .createQueryBuilder('e')
-        .select(['e.slug', 'e.name', 'e.category', 'e.domain', 'e.parent_slug', 'e.description_key', 'e.description_fallback'])
+        .select(['e.id', 'e.slug', 'e.name', 'e.category', 'e.domain', 'e.parent_slug', 'e.description_key', 'e.description_fallback'])
         .where('e.kind = :kind', { kind })
         .andWhere('e.orphaned_at IS NULL')
         .orderBy('e.name', 'ASC')
         .getMany()
+
+    if (!CATALOG_DERIVED_CATEGORY_KINDS.includes(kind)) return rows
+
+    // Même lecture que l'index : la catégorie effective, pas la catégorie source.
+    const componentCategories = await fetchComponentCategoryMap(db)
+    const soleUsers = await fetchSoleComponentUsers(db)
+
+    return rows.map(row => ({ ...row, category: resolveEntryCategory(kind, { ...row, soleUser: soleUsers.get(row.id ?? '') }, componentCategories) || null }))
 }
 
 /** Slugs des membres de famille d'un composant, dans l'ordre `position`. */

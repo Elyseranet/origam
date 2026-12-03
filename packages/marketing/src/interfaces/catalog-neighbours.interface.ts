@@ -38,6 +38,8 @@ export interface ICatalogNeighbours {
 
 /** Ligne de `doc_entry` telle que l'ordonnancement du catalogue la lit. */
 export interface ICatalogSequenceRow {
+    /** Lu pour retrouver le `used_by` de l'entrée (famille effective, #1733). */
+    id?: string
     slug: string
     name: string
     category: string | null
