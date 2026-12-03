@@ -74,10 +74,14 @@
                     </template>
                 </origam-title>
 
-                <ul class="stability-anatomy__captions">
-                    <li
+                <origam-grid
+                    tag="ul"
+                    class="stability-anatomy__captions"
+                >
+                    <origam-grid-item
                         v-for="part in anatomy"
                         :key="part.key"
+                        tag="li"
                         class="stability-anatomy__caption"
                         :class="`stability-anatomy__caption--${ part.pastel }`"
                         :data-cy="`stability-anatomy-${ part.key }`"
@@ -92,8 +96,8 @@
                         <p class="stability-anatomy__caption-text">
                             {{ part.text }}
                         </p>
-                    </li>
-                </ul>
+                    </origam-grid-item>
+                </origam-grid>
 
                 <div
                     class="stability-pin"
@@ -137,40 +141,50 @@
                     {{ t('stability.timeline.lead', 'One entry per minor, with the breaking change flagged when there is one. The detail is in the changelog.') }}
                 </p>
 
-                <ol
+                <origam-list
+                    tag="ol"
                     class="stability-timeline"
+                    density="compact"
+                    bg-color="transparent"
+                    rounded="0"
                     data-cy="stability-timeline"
                 >
-                    <li
+                    <origam-list-item
                         v-for="minor in timeline"
                         :key="minor.line"
+                        tag="li"
+                        :ripple="false"
                         class="stability-timeline__item"
                         :class="{ 'stability-timeline__item--breaking': minor.breaking }"
                         :data-cy="`stability-timeline-${ minor.line }`"
                     >
-                        <span class="stability-timeline__version">{{ minor.line }}</span>
+                        <template #wrapper>
+                            <div class="stability-timeline__entry">
+                            <span class="stability-timeline__version">{{ minor.line }}</span>
 
-                        <span class="stability-timeline__meta">{{ minor.date }} · {{ patchLabel(minor.patchCount) }}</span>
+                            <span class="stability-timeline__meta">{{ minor.date }} · {{ patchLabel(minor.patchCount) }}</span>
 
-                        <origam-chip
-                            v-if="minor.breaking"
-                            size="small"
-                            pill
-                            class="stability-timeline__chip"
-                            :border="false"
-                            color="var(--origam-color__text---primary)"
-                            bg-color="var(--origam-color__pastel--sakura---bg)"
-                            data-cy="stability-timeline-breaking"
-                        >
-                            {{ t('stability.timeline.breaking', 'Breaking') }}
-                        </origam-chip>
+                            <origam-chip
+                                v-if="minor.breaking"
+                                size="small"
+                                pill
+                                class="stability-timeline__chip"
+                                :border="false"
+                                color="var(--origam-color__text---primary)"
+                                bg-color="var(--origam-color__pastel--sakura---bg)"
+                                data-cy="stability-timeline-breaking"
+                            >
+                                {{ t('stability.timeline.breaking', 'Breaking') }}
+                            </origam-chip>
 
-                        <span
-                            v-if="minor.highlight"
-                            class="stability-timeline__text"
-                        >{{ t(minor.highlight.textKey, minor.highlight.textFallback) }}</span>
-                    </li>
-                </ol>
+                            <span
+                                v-if="minor.highlight"
+                                class="stability-timeline__text"
+                            >{{ t(minor.highlight.textKey, minor.highlight.textFallback) }}</span>
+                            </div>
+                        </template>
+                    </origam-list-item>
+                </origam-list>
 
                 <origam-btn
                     variant="text"
@@ -190,40 +204,49 @@
             data-cy="stability-band-rules"
         >
             <origam-container class="stability-band__inner home-container">
-                <ul class="stability-rules">
-                    <li
+                <origam-list
+                    tag="ul"
+                    class="stability-rules"
+                    bg-color="transparent"
+                    rounded="0"
+                >
+                    <origam-list-item
                         v-for="section in sections"
                         :key="section.id"
+                        tag="li"
+                        :ripple="false"
                         class="stability-rules__item"
                         :data-cy="`stability-section-${ section.id }`"
                     >
-                        <origam-title
-                            tag="h2"
-                            class="stability-rules__title"
-                        >
-                            {{ t(section.titleKey, section.titleFallback) }}
-                        </origam-title>
-
-                        <div class="stability-rules__body">
-                            <p
-                                v-for="paragraph in section.paragraphs"
-                                :key="paragraph.textKey"
+                        <template #wrapper>
+                            <origam-title
+                                tag="h2"
+                                class="stability-rules__title"
                             >
-                                {{ t(paragraph.textKey, paragraph.textFallback) }}
-                            </p>
+                                {{ t(section.titleKey, section.titleFallback) }}
+                            </origam-title>
 
-                            <origam-btn
-                                v-if="section.link"
-                                variant="text"
-                                :prepend-icon="section.link.icon"
-                                :href="localeHref(section.link.href)"
-                                :data-cy="section.link.dataCy"
-                            >
-                                {{ t(section.link.labelKey, section.link.labelFallback) }}
-                            </origam-btn>
-                        </div>
-                    </li>
-                </ul>
+                            <div class="stability-rules__body">
+                                <p
+                                    v-for="paragraph in section.paragraphs"
+                                    :key="paragraph.textKey"
+                                >
+                                    {{ t(paragraph.textKey, paragraph.textFallback) }}
+                                </p>
+
+                                <origam-btn
+                                    v-if="section.link"
+                                    variant="text"
+                                    :prepend-icon="section.link.icon"
+                                    :href="localeHref(section.link.href)"
+                                    :data-cy="section.link.dataCy"
+                                >
+                                    {{ t(section.link.labelKey, section.link.labelFallback) }}
+                                </origam-btn>
+                            </div>
+                        </template>
+                    </origam-list-item>
+                </origam-list>
             </origam-container>
         </enso-section>
     </article>
@@ -468,10 +491,8 @@
 
         &__item {
             position: relative;
-            display: grid;
-            align-content: start;
-            justify-items: start;
-            gap: 8px;
+            display: block;
+            min-block-size: 0;
             padding: 28px 18px 0 0;
 
             &::before {
@@ -490,6 +511,13 @@
                 border-color: var(--origam-color__pastel--sakura---dot);
                 background: var(--origam-color__pastel--sakura---dot);
             }
+        }
+
+        &__entry {
+            display: grid;
+            align-content: start;
+            justify-items: start;
+            gap: 8px;
         }
 
         &__version {
@@ -528,6 +556,7 @@
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
             gap: 8px 28px;
+            align-items: start;
             padding-block: 22px;
             border-block-end: 1px solid var(--origam-color__border---default);
         }

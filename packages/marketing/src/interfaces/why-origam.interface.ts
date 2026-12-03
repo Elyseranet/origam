@@ -34,6 +34,15 @@ export interface IWeakness {
     descriptionKey: string
 }
 
-export interface IWhyStrengthTileProps {
-    strength: IStrength
+/** Une force prête à s'afficher : textes déjà traduits, avec ce qui reste utile au rendu (sceau, mise en avant). */
+export interface IWhyStrengthView {
+    id: string
+    eyebrow: string
+    title: string
+    description: string
+    shape: TWhyTileShape
+    pastel: TWhyPastel
+    highlight: boolean
+    /** Contenu du sceau de la planche ; `null` : pas de sceau. */
+    plate: string | number | null
 }

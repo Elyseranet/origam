@@ -79,8 +79,8 @@ test.describe('why-origam — redesign', () => {
 
         const theming = page.locator('[data-cy="why-strength-theming"]')
         await expect(theming).toHaveClass(/origam-card/)
-        await expect(theming).toHaveAttribute('data-shape', 'wide')
-        await expect(page.locator('[data-cy="why-strength-charts"]')).toHaveAttribute('data-shape', 'tall')
+        await expect(theming).toHaveAttribute('data-shape', 'horizontal')
+        await expect(page.locator('[data-cy="why-strength-charts"]')).toHaveAttribute('data-shape', 'vertical')
 
         const fill = await page.evaluate(() => {
             const box = document.querySelector('[data-cy="why-strengths-mosaic"]')!.getBoundingClientRect()
@@ -94,7 +94,7 @@ test.describe('why-origam — redesign', () => {
     })
 
     test('chaque carte porte son titre en h3 OrigamTitle, et le chiffre de la carte « catalogue » vient du build', async ({ page }) => {
-        const titles = page.locator('.why-tile__name')
+        const titles = page.locator('.catalog-tile__name')
         await expect(titles).toHaveCount(8)
         for (let i = 0; i < 8; i++) await expect(titles.nth(i)).toHaveClass(/origam-title/)
         await expect(page.locator('[data-cy="why-strength-charts"] .enso-seal__value')).toHaveText(/^\d+$/)

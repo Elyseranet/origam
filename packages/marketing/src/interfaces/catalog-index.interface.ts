@@ -198,6 +198,15 @@ export interface ICatalogTileProps {
     /** Mosaïque à une colonne : la taille devient de la richesse du contenu. */
     compact: boolean
     activeTags: string[]
+    /** Carte hors catalogue : le nom n'est pas un lien, ni survol ni troncature du texte. */
+    plain?: boolean
+    /** Mise en avant : fond pastel et branche de cerisier. */
+    highlight?: boolean
+}
+
+/** `plate` : le contenu de la planche (carte horizontale ou verticale), à la place de l'aquarelle du composant. */
+export interface ICatalogTileSlots {
+    plate?: () => unknown
 }
 
 export interface ICatalogTileEmits {

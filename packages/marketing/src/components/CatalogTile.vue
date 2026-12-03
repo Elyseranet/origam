@@ -19,11 +19,13 @@
       :class="{ 'catalog-tile__plate--users': hasSeveralImages }"
       aria-hidden="true"
     >
-      <i
-        v-for="icon in plateIcons"
-        :key="icon"
-        :class="['og', icon, 'catalog-tile__icon']"
-      />
+      <slot name="plate">
+        <i
+          v-for="icon in plateIcons"
+          :key="icon"
+          :class="['og', icon, 'catalog-tile__icon']"
+        />
+      </slot>
     </span>
 
     <div class="catalog-tile__body">
@@ -48,7 +50,12 @@
         class="catalog-tile__name"
         :class="{ 'catalog-tile__name--code': isApi }"
       >
+        <template v-if="plain">
+          {{ tile.name }}
+        </template>
+
         <origam-btn
+          v-else
           :to="href"
           variant="text"
           :ripple="false"
@@ -108,7 +115,7 @@ import { CATALOG_TILE_FALLBACKS } from '~/consts/catalog-index.const'
 import { CATALOG_API_KINDS, CATALOG_TILE_MAX_TAGS } from '~/consts/catalog-mosaic.const'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
-import type { ICatalogFilterTag, ICatalogTileEmits, ICatalogTileProps } from '~/interfaces/catalog-index.interface'
+import type { ICatalogFilterTag, ICatalogTileEmits, ICatalogTileProps, ICatalogTileSlots } from '~/interfaces/catalog-index.interface'
 
 /*********************************************************
  * Props, emits & slots
@@ -118,12 +125,19 @@ import type { ICatalogFilterTag, ICatalogTileEmits, ICatalogTileProps } from '~/
  * (planche en haut). Une carte n'a qu'UNE cible de
  * navigation, son nom, étendue à toute la carte par un pseudo-élément ; les tags sont des boutons posés
  * au-dessus (un bouton ne peut pas vivre dans un lien). Aucun aperçu de composant ici : ils restent sur la fiche.
+ *
+ * `plain` : une carte hors catalogue (les forces de /why-origam, #1648) : son nom n'est pas un lien, rien ne
+ * se soulève ni ne s'étend au survol, le texte n'est pas tronqué. Le slot `plate` remplace l'aquarelle de la planche.
+ * `highlight` : mise en avant, fond pastel et branche de cerisier.
  ********************************************************/
-const props = defineProps<ICatalogTileProps>()
+const props = withDefaults(defineProps<ICatalogTileProps>(), {
+    plain: false,
+    highlight: false
+})
 
 const emits = defineEmits<ICatalogTileEmits>()
 
-defineSlots<Record<string, never>>()
+defineSlots<ICatalogTileSlots>()
 
 /*********************************************************
  * Format
@@ -147,10 +161,10 @@ const hasSeveralImages = computed(() => plateIcons.value.length > 1)
 const tileClasses = computed(() => [
     `catalog-tile--${ shape.value }`,
     `catalog-tile--pastel-${ props.tile.pastel }`,
-    { 'catalog-tile--api': isApi.value, 'catalog-tile--compact': props.compact }
+    { 'catalog-tile--api': isApi.value, 'catalog-tile--compact': props.compact, 'catalog-tile--plain': props.plain, 'catalog-tile--highlight': props.highlight }
 ])
 
-const backgroundColor = 'var(--origam-color__surface---raised)'
+const backgroundColor = computed(() => (props.highlight ? 'var(--catalog-tile---pastel-bg)' : 'var(--origam-color__surface---raised)'))
 // Sans `flat`, OrigamCard assombrit son fond de 20 % au survol (`color-mix(…, black 20%)`) : c'est le voile gris de la carte entière.
 // `flat` coupe cet état de survol (mesuré : le fond reste rgb(255,250,247)). La prop `hover` pouvait fixer le fond, mais un objet de survol par
 // carte coûtait ~1 s de rendu sur les 1 010 cartes de /interfaces. La bordure passe par une variable que le CSS rebascule au survol ET
@@ -236,6 +250,8 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
     @each $pastel in $pastels {
         &--pastel-#{$pastel} {
             --catalog-tile---dot: var(--origam-color__pastel--#{$pastel}---dot);
+            --catalog-tile---pastel-bg: var(--origam-color__pastel--#{$pastel}---bg);
+            --catalog-tile---pastel-border: var(--origam-color__pastel--#{$pastel}---border);
         }
     }
 
@@ -255,7 +271,7 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         outline-offset: 2px;
     }
 
-    &:is(:hover, :has(.catalog-tile__link:focus-visible)) {
+    &:where(:not(.catalog-tile--plain)):is(:hover, :has(.catalog-tile__link:focus-visible)) {
         --catalog-tile---border: var(--catalog-tile---dot);
 
         .catalog-tile__link :deep(.origam-btn__content) {
@@ -277,6 +293,33 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         .catalog-tile__icon {
             transform: scale(1.07) rotate(-2deg);
         }
+    }
+
+    &--highlight {
+        --catalog-tile---border: var(--catalog-tile---pastel-border);
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset-block-start: -12px;
+            inset-inline-start: -14px;
+            z-index: 3;
+            inline-size: 150px;
+            block-size: 110px;
+            background: image-set(url('/brand/enso/shared/sakura-corner-220.avif') 1x, url('/brand/enso/shared/sakura-corner-440.avif') 2x) left top / contain no-repeat;
+            transform: scaleX(-1);
+            pointer-events: none;
+        }
+
+        .catalog-tile__name {
+            --origam-title---font-size: 21px;
+        }
+    }
+
+    &--plain &__desc {
+        display: block;
+        -webkit-line-clamp: unset;
+        line-clamp: unset;
     }
 
     &--horizontal :deep(.origam-card__content) {

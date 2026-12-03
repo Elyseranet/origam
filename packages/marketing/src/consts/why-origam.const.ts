@@ -45,6 +45,7 @@ export const WHY_STRENGTHS: IStrength[] = [
         eyebrowFallback: 'Logic',
         shape: 'wide',
         pastel: 'abricot',
+        plateValue: BUILD_STATS.composables,
         titleKey: 'why_origam.strengths.composables.title',
         descriptionKey: 'why_origam.strengths.composables.description'
     },
@@ -63,6 +64,7 @@ export const WHY_STRENGTHS: IStrength[] = [
         eyebrowFallback: 'Accessibility',
         shape: 'wide',
         pastel: 'sakura',
+        plateValue: BUILD_STATS.a11ySweptStories,
         titleKey: 'why_origam.strengths.a11y.title',
         titleParams: { count: BUILD_STATS.a11ySweptStories },
         descriptionKey: 'why_origam.strengths.a11y.description'

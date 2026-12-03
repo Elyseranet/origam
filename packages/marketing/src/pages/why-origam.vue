@@ -94,19 +94,37 @@
           </p>
         </header>
 
-        <ul
+        <origam-grid
+          tag="ul"
           class="why-strengths__mosaic"
           data-cy="why-strengths-mosaic"
         >
-          <li
-            v-for="strength in strengths"
-            :key="strength.id"
+          <origam-grid-item
+            v-for="view in strengthViews"
+            :key="view.id"
+            tag="li"
             class="why-strengths__cell"
-            :data-shape="strength.shape"
+            :data-shape="view.shape"
           >
-            <why-strength-tile :strength="strength" />
-          </li>
-        </ul>
+            <catalog-tile
+              :tile="view.tile"
+              kind="component"
+              :data-cy="`why-strength-${ view.id }`"
+              :compact="false"
+              :active-tags="[]"
+              :highlight="view.highlight"
+              plain
+            >
+              <template #plate>
+                <enso-seal
+                  v-if="view.plate !== null"
+                  :value="view.plate"
+                  class="why-strengths__seal"
+                />
+              </template>
+            </catalog-tile>
+          </origam-grid-item>
+        </origam-grid>
       </origam-container>
     </enso-section>
 
@@ -262,6 +280,8 @@
 import { computed } from 'vue'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
+import type { IWhyStrengthView } from '~/interfaces/why-origam.interface'
+import { strengthToTile } from '~/utils/why-strength-tile.util'
 import {
     WHY_STRENGTHS,
     WHY_WEAKNESSES,
@@ -286,7 +306,20 @@ useSeoMeta({
     ogDescription: () => t('why_origam.meta.description', 'What origam is, what makes it different, and when to choose it, or not.')
 })
 
-const strengths = computed(() => WHY_STRENGTHS)
+const strengthViews = computed(() => WHY_STRENGTHS.map((strength) => {
+    const view: IWhyStrengthView = {
+        id: strength.id,
+        eyebrow: t(strength.eyebrowKey, strength.eyebrowFallback),
+        title: t(strength.titleKey, strength.titleKey, strength.titleParams),
+        description: t(strength.descriptionKey, strength.descriptionKey, strength.descriptionParams),
+        shape: strength.shape,
+        pastel: strength.pastel,
+        highlight: strength.highlight ?? false,
+        plate: strength.plateValue ?? (strength.plateKey ? t(strength.plateKey, strength.plateFallback) : null)
+    }
+
+    return { ...view, tile: strengthToTile(view) }
+}))
 const weaknesses = computed(() => WHY_WEAKNESSES)
 const useCases = computed(() => WHY_USE_CASES)
 
@@ -330,6 +363,14 @@ const noFits = computed(() => useCases.value.filter(u => !u.fits))
             margin: 0;
             padding: 0;
             list-style: none;
+        }
+
+        &__seal {
+            --enso-seal---size: 110px;
+
+            :deep(.enso-seal__value) {
+                font-size: 20cqi;
+            }
         }
 
         &__cell {
