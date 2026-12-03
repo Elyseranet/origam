@@ -56,6 +56,11 @@ const MARKETING_GREEN_SPECS = [
     // #1586 — fiches du catalogue [slug] (8 catégories) : en-tête Vallée, un seul bord gauche, pas de décor dans le corps, 390 px, axe.
     'catalog-detail-enso.spec.ts',
 
+    // #1649 lot B — le thème enso habille la famille Form & Input (Btn tonal sans ombre, coche / point / rail
+    // au violet, champs a 12 px, Switch garde sa piste lisible), clair et sombre, AA lu dans chaque mode.
+    // Mesure d'admission : voir la PR (A/B rouge sur le parent, repeat-each).
+    'marketing-enso-form.spec.ts',
+
     // #1621 — fiches en vraies sections titrées, sommaire « rail d'encre » (bande de puces à 390), lien Source (#1617).
     'catalog-fiche-sections.spec.ts',
 

@@ -63,13 +63,13 @@ test.describe('/components/{slug} — playground engine (#1145)', () => {
         await openFiche(page, 'btn')
 
         const instance = page.locator(`${ENGINE} .pg-preview__stage ${INSTANCE}`).first()
-        await expect(instance).not.toHaveClass(/origam-btn--variant-tonal/)
+        await expect(instance).not.toHaveClass(/origam-btn--variant-outlined/)
 
-        await chooseOption(page, page.locator(`${ENGINE} [data-cy="playground-control-input-variant"]`), 'tonal')
-        await expect(instance).toHaveClass(/origam-btn--variant-tonal/)
+        await chooseOption(page, page.locator(`${ENGINE} [data-cy="playground-control-input-variant"]`), 'outlined')
+        await expect(instance).toHaveClass(/origam-btn--variant-outlined/)
 
         await page.locator(`${ENGINE} [data-cy="playground-dock-handle"]`).click()
-        await expect(page.locator(`${ENGINE} [data-cy="playground-code"] code`)).toContainText('variant="tonal"')
+        await expect(page.locator(`${ENGINE} [data-cy="playground-code"] code`)).toContainText('variant="outlined"')
     })
 
     test('btn: the toolbar theme reaches the preview, light and dark', async ({ page }) => {
