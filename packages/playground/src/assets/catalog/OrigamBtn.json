@@ -1377,15 +1377,15 @@
     {
       "name": "variant",
       "label": "variant",
-      "tsType": "\"text\" | \"flat\" | \"elevated\" | \"tonal\" | \"outlined\" | \"plain\" | \"ghost\" | undefined",
+      "tsType": "\"text\" | \"tonal\" | \"flat\" | \"elevated\" | \"outlined\" | \"plain\" | \"ghost\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
         "text",
+        "tonal",
         "flat",
         "elevated",
-        "tonal",
         "outlined",
         "plain",
         "ghost"
