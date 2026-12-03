@@ -303,11 +303,6 @@
                     >
                       {{ slotZoneLabel(item.label) }}
                     </origam-btn>
-                    <span
-                      v-else-if="hasSlotZones"
-                      class="component-slots__no-zone"
-                      :data-cy="`slot-no-zone-${item.label}`"
-                    >{{ t('components.detail.slots.no_zone', 'No zone on the diagram') }}</span>
                   </dt>
                   <dd class="prop-list__dd">
                     <template v-if="rowDescription(item)">{{ rowDescription(item) }}</template>
@@ -1738,12 +1733,6 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
 
     &__zone {
       margin-inline-start: auto;
-    }
-
-    &__no-zone {
-      margin-inline-start: auto;
-      font-size: var(--origam-font__size---sm, 0.75rem);
-      color: var(--origam-color__text---tertiary);
     }
 
     &__name--active {

@@ -9,7 +9,7 @@
  *    et seulement celle-là ; la sortie l'éteint ;
  *  - 390 px : un tap sur le bouton fait la même chose ;
  *  - le bouton annonce la relation (nom accessible = slot + zone) et `aria-pressed` suit l'état ;
- *  - un slot sans mapping garde sa ligne, sans bouton.
+ *  - tout slot d'une fiche avec anatomie a sa zone (#1731) : aucune ligne sans bouton.
  */
 
 import { expect, test } from '@playwright/test'
@@ -95,20 +95,13 @@ for (const mode of ['light', 'dark'] as const) {
             await expect(page.locator(`[data-cy="slot-zone-${ active }"]`)).toHaveAttribute('aria-pressed', 'true')
         })
 
-        test('card : un slot sans zone le dit dans sa ligne', async ({ page }) => {
-            await open(page, 'card', mode)
-            const note = page.locator('[data-cy^="slot-no-zone-"]').first()
-            await expect(note).toBeVisible()
-            const slot = (await note.getAttribute('data-cy'))!.replace('slot-no-zone-', '')
-            await expect(page.locator(`[data-cy="slot-zone-${ slot }"]`)).toHaveCount(0)
-        })
-
-        test('alert : un slot sans zone garde sa ligne, sans bouton', async ({ page }) => {
+        test('alert : chaque slot a sa zone, #wrapper et #append comprises', async ({ page }) => {
             await open(page, 'alert', mode)
-            const rows = page.locator('[data-cy="component-slots-table"] [data-slot]')
-            const withButton = await page.locator('[data-cy^="slot-zone-"]').count()
-            expect(await rows.count()).toBeGreaterThanOrEqual(withButton)
-            await expect(rows.first()).toBeVisible()
+            const rows = await page.locator('[data-cy="component-slots-table"] [data-slot]').count()
+            expect(rows).toBeGreaterThan(0)
+            await expect(page.locator('[data-cy^="slot-zone-"]')).toHaveCount(rows)
+            await expect(page.locator('[data-cy="slot-zone-wrapper"]')).toContainText(',')
+            await expect(page.locator('[data-cy="slot-zone-append"]')).toBeVisible()
         })
     })
 }
