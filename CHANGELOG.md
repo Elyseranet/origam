@@ -16,6 +16,14 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.48.9] - 2026-12-03
+
+### Fixed — `OrigamExpansionPanel` : le voile de survol de l'en-tête ne recouvre plus tout le panneau (#1704)
+
+- Cause : l'en-tête n'était pas positionné, son `__overlay` (absolu, 100 % × 100 %) se calait sur la racine du panneau et couvrait aussi le contenu — survol, clics et sélection de texte bloqués dans le contenu ouvert.
+- Correctif : `position: relative` sur la racine de l'en-tête ; le comportement visuel du survol est inchangé, confiné à l'en-tête.
+- Vérifié : e2e `expansion-panel.spec.ts` (`elementFromPoint` sur le contenu, boîte du voile = boîte de l'en-tête), rouge sur le parent, vert après.
+
 ## [2.48.8] - 2026-12-02
 
 ### Fixed — `border` sans valeur (`<origam-alert border>`) peint enfin une bordure (#1653)
