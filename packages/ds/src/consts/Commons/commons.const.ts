@@ -1,5 +1,6 @@
 import { PropType } from 'vue'
 import type { TEventProp } from '../../types/Commons/commons.type'
+import type { TComponentModule } from '../../types/Commons/component-module.type'
 
 export const IN_BROWSER = typeof window !== 'undefined' && typeof document !== 'undefined'
 
@@ -85,3 +86,23 @@ export const INTERNAL_COMPONENTS = [
     'OrigamDataTableHeadersCellMobile',
     'OrigamListChildren'
 ] as const
+
+/*********************************************************
+ * BASE_COMPONENTS (#1716)
+ *
+ * @description
+ * Foundation bricks other families build on, keyed by the module each one is the BASE of (ADR-006
+ * taxonomy). Classification only: no file moves before the 3.0.0 split (#1708). Not a global
+ * "commons": each brick belongs to its target module. Re-derived by
+ * `TU/origam/base-components-1716.spec.ts`, which fails if this drifts.
+ ********************************************************/
+export const BASE_COMPONENTS: Record<TComponentModule, readonly string[]> = {
+    core: [],
+    nav: [],
+    overlay: ['Overlay'],
+    feedback: [],
+    form: ['Input', 'Field', 'Picker', 'SelectionControl', 'Label', 'Messages', 'Counter'],
+    data: [],
+    media: [],
+    chart: []
+}

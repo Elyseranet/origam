@@ -69,6 +69,7 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-reference-row-list.spec.ts',
     '**/marketing-component-type-links.spec.ts',
     '**/marketing-home-no-overflow.spec.ts',
+    '**/marketing-customize-default-align.spec.ts',
     '**/api-docs-generated.spec.ts',
     '**/marketing-playground-host.spec.ts',
     '**/marketing-theming-preview-width.spec.ts',

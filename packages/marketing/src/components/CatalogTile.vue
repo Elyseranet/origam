@@ -16,7 +16,7 @@
     <span
       v-if="hasPlate"
       class="catalog-tile__plate"
-      :class="{ 'catalog-tile__plate--users': hasUsers }"
+      :class="{ 'catalog-tile__plate--users': hasSeveralImages }"
       aria-hidden="true"
     >
       <i
@@ -138,8 +138,11 @@ const isHorizontal = computed(() => props.tile.cols === 2)
 const isVertical = computed(() => props.tile.rows === 2)
 const shape = computed(() => (isHorizontal.value ? 'horizontal' : isVertical.value ? 'vertical' : 'square'))
 const hasPlate = computed(() => isHorizontal.value || isVertical.value)
-const hasUsers = computed(() => isApi.value && isHorizontal.value && props.tile.usedByIcons.length > 0)
-const plateIcons = computed(() => (hasUsers.value ? props.tile.usedByIcons : [props.tile.icon]))
+
+// Liste API : la planche montre les aquarelles des composants qui emploient l'entrée (plusieurs : une planche, un seul : le sien) ;
+// sans composant lié, l'icône de sa catégorie (déjà dans `tile.icon`).
+const plateIcons = computed(() => (isApi.value && props.tile.usedByIcons.length > 0 ? props.tile.usedByIcons : [props.tile.icon]))
+const hasSeveralImages = computed(() => plateIcons.value.length > 1)
 
 const tileClasses = computed(() => [
     `catalog-tile--${ shape.value }`,
@@ -172,7 +175,7 @@ const showTags = computed(() => tags.value.length > 0)
  ********************************************************/
 const line = computed(() => {
     if (isApi.value) {
-        return isHorizontal.value
+        return isHorizontal.value && props.tile.usedBy.length > 0
             ? { label: tn('catalog_index.used_by_label', props.tile.usedByCount, CATALOG_TILE_FALLBACKS.usedBy), items: props.tile.usedBy.map(user => user.name).join(', ') }
             : { label: tn('catalog_index.values_label', props.tile.valuesCount, CATALOG_TILE_FALLBACKS.values), items: props.tile.values.join(' | ') }
     }

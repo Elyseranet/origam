@@ -16,6 +16,23 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.48.12] - 2026-12-03
+
+### Fixed — `OrigamThemeProvider` : `mode="auto"` sous une marque suit le mode hérité (#1696)
+
+- Cause : un bloc de marque (`[data-theme="X"]`) redéclare tout le jeu de jetons, en clair, sur l'élément du provider. En `mode="auto"`, le provider n'émettait pas de `data-mode`, si bien que la feuille sombre ne pouvait jamais s'appliquer : une page sombre redevenait claire dans tout sous-arbre de marque.
+- Correctif : sous une marque, `auto` se résout au mode de l'ancêtre `[data-mode]` le plus proche, tenu à jour par un `MutationObserver`, sinon à la préférence système. Sans marque, rien ne change : l'élément ne déclare aucun jeton et hérite. En SSR, le rendu est inchangé et la résolution se fait au montage.
+- `ensureSystemPreference` est désormais exporté par `theme.composable`.
+- Vérifié : TU `OrigamThemeProvider.spec.ts`, e2e `theme-provider.spec.ts` et `marketing-playground-host.spec.ts` (aperçu en Auto, sites clair et sombre).
+
+## [2.48.11] - 2026-12-03
+
+### Added — `BASE_COMPONENTS` et `TComponentModule` : les briques de base classées par module cible (#1716)
+
+- `BASE_COMPONENTS` (exporté depuis les consts) liste, pour chaque module de la taxonomie ADR-006 (`core`, `nav`, `overlay`, `feedback`, `form`, `data`, `media`, `chart`), les briques sur lesquelles ce module se construit : `overlay` → `Overlay` ; `form` → `Input`, `Field`, `Picker`, `SelectionControl`, `Label`, `Messages`, `Counter`.
+- C'est un classement seulement : aucun fichier n'est déplacé avant la séparation en modules de la 3.0.0 (#1708). Une brique appartient à son module cible, pas à un « commons » global.
+- Vérifié : le TU `base-components-1716.spec.ts` recalcule le classement et échoue s'il dérive.
+
 ## [2.48.10] - 2026-12-03
 
 ### Security — `isCssColor` refuse une couleur qui injecte des déclarations CSS (#1674)

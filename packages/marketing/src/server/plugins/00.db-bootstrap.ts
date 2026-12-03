@@ -94,9 +94,8 @@ export default defineNitroPlugin(async () => {
         const sameSample = (storedSample ?? String(DOC_SAMPLE.FULL_PERCENT)) === String(sample)
 
         if (stored === hash && sameSample) {
-            // Base déjà seedée avant `doc_category` (#1680) : une seule synchro, puis plus rien.
-            const [{ count }] = await runner.query('SELECT count(*)::int AS count FROM public.doc_category')
-            if (count === 0) await ds.transaction(manager => syncDocCategories(manager))
+            // Les icônes de catégorie vivent dans une constante (#1733) : une base seedée avant elle doit les relire, pas seulement être remplie.
+            await ds.transaction(manager => syncDocCategories(manager))
             console.info('[db-bootstrap] fixtures à jour (hash inchangé) — sync ignoré.')
             return
         }

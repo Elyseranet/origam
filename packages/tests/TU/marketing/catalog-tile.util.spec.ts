@@ -17,13 +17,8 @@ describe('componentTileSize : formats possibles', () => {
 })
 
 describe('apiTileSize : formats possibles', () => {
-    it.each([
-        [0, ['square']],
-        [2, ['square']],
-        [3, ['square', 'horizontal']],
-        [40, ['square', 'horizontal']]
-    ])('%i composants → %j, jamais de vertical ni de mise en avant', (usedByComponentCount, tileShapes) => {
-        expect(apiTileSize({ usedByComponentCount })).toEqual({ tileShapes })
+    it('les trois formats, quel que soit le nombre de composants qui l\'emploient : l\'image est celle de la catégorie (#1733)', () => {
+        expect(apiTileSize()).toEqual({ tileShapes: ['square', 'horizontal', 'vertical'] })
     })
 })
 
@@ -95,7 +90,7 @@ describe('buildEntryExtras', () => {
     it('une entrée API : taille issue de used_by seul, pas de capacité', () => {
         const extras = buildEntryExtras('type', 'Layout', { kindExtra: null, hasEmits: false, familyCount: 0, usedByComponentCount: 3, valueCount: 5, values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }] }, 'intent')
 
-        expect(extras).toMatchObject({ tileShapes: ['square', 'horizontal'], capabilities: [], values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }], previewVariants: [] })
+        expect(extras).toMatchObject({ tileShapes: ['square', 'horizontal', 'vertical'], capabilities: [], values: ['a'], usedBy: [{ slug: 'btn', name: 'Btn' }], previewVariants: [] })
     })
 
     it('sans catégorie : pas de tag catégorie', () => {

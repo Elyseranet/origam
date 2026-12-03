@@ -100,7 +100,7 @@ test.describe('/components/{slug} — playground engine (#1145)', () => {
         expect(cartoon.mode).toBe(origam.mode)
         expect(cartoon.look).not.toBe(origam.look)
 
-        /* #1173 / #1683 — Light / Dark / Auto group; Auto resolves to the SITE's mode. A branded
+        /* #1173 / #1683 / #1696 — Light / Dark / Auto group; Auto resolves to the SITE's mode. A branded
            provider re-declares the whole token set (light), so an unpinned `data-mode` would stay light. */
         const siteMode = () => page.evaluate(() => document.documentElement.dataset.mode)
         expect(cartoon.mode).toBe(await siteMode())
@@ -121,7 +121,7 @@ test.describe('/components/{slug} — playground engine (#1145)', () => {
     })
 
     for (const mode of ['light', 'dark'] as const) {
-        test(`btn: the preview in Auto follows the site mode — ${mode} (#1683)`, async ({ page, context, baseURL }) => {
+        test(`btn: the preview in Auto follows the site mode — ${mode} (#1683, #1696)`, async ({ page, context, baseURL }) => {
             await context.addCookies([{ name: 'origam-mode', value: mode, url: baseURL! }])
             await openFiche(page, 'btn')
 

@@ -54,7 +54,7 @@ async function hydrated (page: Page): Promise<void> {
 
 const tiles = (page: Page, route: string): Locator => page.locator(`article[data-cy^="${ route }-card-"]`)
 const count = (page: Page, route: string): Locator => page.locator(`[data-cy="${ route }-count"]`)
-const categoryButtons = (page: Page, route: string): Locator => page.locator(`[data-cy^="${ route }-category-"]:not([data-cy$="-category-all"])`)
+const categoryButtons = (page: Page, route: string): Locator => page.locator(`[data-cy^="${ route }-category-"]`)
 
 /** Coin haut-gauche de chaque tuile, dans l'ordre du DOM. */
 async function corners (page: Page, route: string): Promise<Array<{ slug: string, top: number, left: number, width: number, height: number, size: string }>> {
@@ -649,27 +649,64 @@ test.describe('formats tirés au hasard', () => {
     })
 })
 
-test.describe('cartes v4 (listes API)', () => {
-    for (const route of ['types', 'enums', 'interfaces']) {
-        test(`/${ route } : carré par défaut, horizontal dès 3 composants distincts, jamais vertical`, async ({ page }) => {
+test.describe('listes API : même rendu que /components (#1733)', () => {
+    const API_ROUTES = ['composables', 'types', 'interfaces', 'enums', 'consts', 'utils', 'directives']
+    // Les familles curées de /components : une tuile de la bande porte l'une d'elles, jamais un nom de composant.
+    const FAMILIES = ['Form & Input', 'Data Display', 'Data Visualization', 'Layout & Structure', 'Navigation', 'Overlay & Surface', 'Feedback & Status', 'Media', 'Typography',
+        'Utilities & Providers', 'Style & Theming', 'Selection & Data', 'Interaction & State', 'Scroll & Observers', 'Locale & Dates', 'Internals & Reactivity', 'Directive']
+
+    for (const route of API_ROUTES) {
+        test(`/${ route } : tuiles de famille illustrées (ni select, ni puces, ni nom de composant) et cartes illustrées`, async ({ page }) => {
             await page.setViewportSize({ width: 1440, height: 900 })
             await openIndex(page, route)
 
             const report = await page.evaluate(prefix => {
+                const band = document.querySelector(`[data-cy="${ prefix }-categories"]`)!
+                const bandIcons = [...band.querySelectorAll<HTMLElement>('.catalog-band__tile .catalog-band__icon')].map(el => [...el.classList].find(name => /^og-[gc]-/.test(name)) ?? '')
                 const cards = [...document.querySelectorAll<HTMLElement>(`article[data-cy^="${ prefix }-card-"]`)]
+                const plateIcons = (el: HTMLElement) => [...el.querySelectorAll('.catalog-tile__plate i')].map(icon => [...icon.classList].find(name => /^og-[gc]-/.test(name)) ?? '')
+                const illustrated = cards.filter(el => el.dataset.shape !== 'square')
 
                 return {
-                    shapes: [...new Set(cards.map(el => el.dataset.shape))].sort(),
-                    horizontalUsers: cards.filter(el => el.dataset.shape === 'horizontal').map(el => Number(/used by (\d+)/.exec(el.querySelector('.catalog-tile__line')?.textContent ?? '')?.[1] ?? 0)),
+                    labels: [...band.querySelectorAll('.catalog-band__label')].map(el => el.textContent ?? ''),
+                    tiles: band.querySelectorAll('.catalog-band__tile').length,
+                    buttons: band.querySelectorAll(`[data-cy^="${ prefix }-category-"]`).length,
+                    counts: [...band.querySelectorAll('.catalog-band__count')].every(el => /\d/.test(el.textContent ?? '')),
+                    select: document.querySelectorAll(`[data-cy="${ prefix }-category-all"], .catalog-band__folded, .catalog-band__featured`).length,
+                    illustrated: illustrated.length,
+                    plateless: illustrated.filter(el => plateIcons(el).length === 0 || plateIcons(el).includes('')).length,
+                    // Une planche à une seule image : l'icône de la famille (la même que sa tuile) ou l'aquarelle d'un seul composant (og-c-*).
+                    strayIcons: illustrated.filter(el => { const icons = plateIcons(el); return icons.length === 1 && icons[0]!.startsWith('og-g-') && !bandIcons.includes(icons[0]!) }).map(el => el.dataset.cy),
+                    multiImage: illustrated.filter(el => plateIcons(el).length > 1).length,
                     squaresWithPlate: cards.filter(el => el.dataset.shape === 'square' && el.querySelector('.catalog-tile__plate')).length
                 }
             }, route)
 
-            expect(report.shapes).not.toContain('vertical')
-            expect(report.squaresWithPlate).toBe(0)
-            for (const users of report.horizontalUsers) expect(users).toBeGreaterThanOrEqual(3)
+            expect(report.tiles, 'une tuile illustrée par famille').toBeGreaterThan(0)
+            expect(report.tiles, 'une quinzaine de familles au plus').toBeLessThanOrEqual(17)
+            expect(report.buttons, 'chaque famille est une tuile, aucune puce').toBe(report.tiles)
+            expect(report.labels.filter(label => !FAMILIES.includes(label)), 'aucune tuile au nom d\'un composant').toEqual([])
+            expect(report.counts, 'chaque tuile porte son compteur').toBe(true)
+            expect(report.select, 'ni select « toutes les catégories » ni puces repliées').toBe(0)
+            expect(report.illustrated, 'au moins une carte horizontale ou verticale, avec son image').toBeGreaterThan(0)
+            expect(report.plateless, 'une carte illustrée a une icône').toBe(0)
+            expect(report.strayIcons, 'sans composant lié, l\'image est celle de la famille, la même que sa tuile').toEqual([])
+            expect(report.squaresWithPlate, 'un carré est du texte seul').toBe(0)
+            if (['types', 'interfaces', 'consts'].includes(route)) expect(report.multiImage, 'une entrée employée par plusieurs composants : une planche multi-images').toBeGreaterThan(0)
         })
     }
+})
+
+test('IBadgeProps, IBadgeSlots et la fiche Badge de /components partagent la même famille (#1733)', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openIndex(page, 'interfaces')
+    const family = async (slug: string) => (await page.locator(`[data-cy="interfaces-card-${ slug }"] .catalog-tile__tags li`).first().innerText()).trim()
+    const props = await family('i-badge-props')
+
+    expect(props).toBe(await family('i-badge-slots'))
+
+    await openIndex(page, 'components')
+    expect(props).toBe((await page.locator('[data-cy="components-card-badge"] .catalog-tile__eyebrow-text').textContent())?.trim())
 })
 
 test.describe('« lié à [composant] »', () => {
@@ -680,16 +717,9 @@ test.describe('« lié à [composant] »', () => {
             const uses = page.locator(`[data-cy="${ route }-uses"]`)
             await expect(uses).toBeVisible()
 
-            // Un composant réellement lié à une entrée de la liste : le 1er nom de la ligne « utilisé par » d'une carte horizontale.
-            const slug = await page.evaluate(prefix => {
-                const line = document.querySelector(`article[data-cy^="${ prefix }-card-"][data-shape="horizontal"] .catalog-tile__line`)
-                return line?.textContent?.split(' · ')[1]?.split(', ')[0]?.trim() ?? null
-            }, route)
-            test.skip(slug === null, 'aucune tuile large avec ses composants dans cette liste')
-
+            // Chaque option de la liste est, par construction, un composant lié à au moins une entrée : la 1re, toujours rendue (la liste peut être longue).
             await uses.click()
-            const option = page.locator('[role="option"]', { hasText: new RegExp(`^${ slug }$`) }).first()
-            await option.click()
+            await page.locator('[role="option"]').first().click()
 
             await expect(page).toHaveURL(/[?&]lie=/)
             const linked = await tiles(page, route).count()

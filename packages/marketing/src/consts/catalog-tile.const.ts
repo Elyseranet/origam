@@ -1,8 +1,5 @@
 import type { TCatalogCapability, TCatalogPastel } from '../types/catalog-tile.type'
 
-/** Listes API : horizontal possible à partir de ce nombre de composants DISTINCTS qui utilisent l'entrée. */
-export const API_TILE_MIN_COMPONENTS = 3
-
 /** Capacités exposées en tags, dans l'ordre d'affichage, avec leur clé i18n. */
 export const CATALOG_CAPABILITIES: ReadonlyArray<{ key: TCatalogCapability; labelKey: string; labelFallback: string }> = [
     { key: 'events', labelKey: 'catalog_tags.capability_events', labelFallback: 'Events' },
