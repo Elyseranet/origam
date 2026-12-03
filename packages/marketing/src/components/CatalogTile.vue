@@ -12,7 +12,16 @@
     :data-cy="dataCy"
     :data-tile="`${tile.cols}x${tile.rows}`"
     :data-shape="shape"
+    :data-featured="tile.featured || undefined"
   >
+    <catalog-air-tile
+      v-if="tile.featured"
+      class="catalog-tile__featured"
+      :air="featuredAir"
+      :compact="false"
+      aria-hidden="true"
+    />
+
     <span
       v-if="hasPlate"
       class="catalog-tile__plate"
@@ -115,6 +124,7 @@
 import { computed } from 'vue'
 import { CATALOG_TILE_FALLBACKS } from '~/consts/catalog-index.const'
 import { CATALOG_API_KINDS, CATALOG_TILE_MAX_TAGS } from '~/consts/catalog-mosaic.const'
+import { CATALOG_FEATURED_AIR } from '~/consts/catalog-tile.const'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
 import type { ICatalogFilterTag, ICatalogTile, ICatalogTileEmits, ICatalogTileProps } from '~/interfaces/catalog-index.interface'
@@ -152,6 +162,7 @@ const hasPlate = computed(() => isHorizontal.value || isVertical.value)
 // Liste API : la planche montre les aquarelles des composants qui emploient l'entrée (plusieurs : une planche, un seul : le sien) ;
 // sans composant lié, l'icône de sa catégorie (déjà dans `tile.icon`).
 const plateIcons = computed(() => (isApi.value && props.tile.usedByIcons.length > 0 ? props.tile.usedByIcons : [props.tile.icon]))
+const featuredAir = CATALOG_FEATURED_AIR
 const hasPreview = computed(() => slots.preview !== undefined)
 const hasSeveralImages = computed(() => plateIcons.value.length > 1)
 
@@ -253,9 +264,23 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
     }
 
     :deep(.origam-card__content) {
+        position: relative;
+        z-index: 1;
         block-size: 100%;
         min-inline-size: 0;
         min-block-size: 0;
+    }
+
+    &[data-featured] {
+        --catalog-tile__sakura---opacity: 0.3;
+    }
+
+    & &__featured {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        block-size: 100%;
+        border-radius: 0;
     }
 
     &--api {

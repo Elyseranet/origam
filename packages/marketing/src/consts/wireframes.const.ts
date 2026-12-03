@@ -14,7 +14,8 @@ export const WIREFRAMES: IWireframeLayout[] = [
         descriptionFallback: 'App shell with sidebar navigation, top bar and a grid of stat cards.',
         components: ['OrigamApp', 'OrigamDrawer', 'OrigamToolbar', 'OrigamGrid', 'OrigamCard'],
         shapes: ['horizontal'],
-        pastel: 'lavande'
+        pastel: 'lavande',
+        featured: true
     },
     {
         id: 'settings',

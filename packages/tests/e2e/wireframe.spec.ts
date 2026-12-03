@@ -108,6 +108,40 @@ test.describe('Wireframe page — /wireframe', () => {
         }
     })
 
+    test('le Tableau de bord est mis en avant (pastel + cerisier de la tuile d\'air), les autres non', async ({ page }) => {
+        const dashboard = page.locator('[data-cy="wireframe-card-dashboard"]')
+        await expect(dashboard).toHaveAttribute('data-featured', 'true')
+        await expect(dashboard.locator('.catalog-air.catalog-air--lavande.catalog-air--t1')).toBeVisible()
+
+        for (const id of LAYOUT_IDS.filter(other => other !== 'dashboard')) {
+            await expect(page.locator(`[data-cy="wireframe-card-${id}"]`)).not.toHaveAttribute('data-featured', /.*/)
+        }
+    })
+
+    for (const [label, width, height, mode] of [['1440 clair', 1440, 900, 'light'], ['1440 sombre', 1440, 900, 'dark'], ['390 clair', 390, 844, 'light']] as const) {
+        test(`${label} : chaque aperçu tient entier dans sa planche, sans être rogné`, async ({ page }) => {
+            await page.setViewportSize({ width, height })
+            await page.goto(ROUTE)
+            await page.evaluate(m => document.documentElement.setAttribute('data-mode', m), mode)
+            await page.waitForLoadState('networkidle')
+
+            for (const id of LAYOUT_IDS) {
+                const preview = page.locator(`[data-cy="wireframe-preview-${id}"]`)
+                await expect(preview).toBeVisible({ timeout: 8000 })
+
+                const measure = () => preview.evaluate((el) => {
+                    const canvas = el.querySelector('.wireframe-preview__canvas') as HTMLElement
+                    const outer = el.getBoundingClientRect()
+                    const inner = canvas.getBoundingClientRect()
+
+                    return Math.min(inner.left - outer.left, inner.top - outer.top, outer.right - inner.right, outer.bottom - inner.bottom)
+                })
+
+                await expect.poll(measure, { message: `${id} ${label} : l'aperçu dépasse de sa planche`, timeout: 5000 }).toBeGreaterThanOrEqual(-1)
+            }
+        })
+    }
+
     test('les composants utilisés sont une ligne mono de la tuile, sans chips', async ({ page }) => {
         for (const id of LAYOUT_IDS) {
             const tile = page.locator(`[data-cy="wireframe-card-${id}"]`)

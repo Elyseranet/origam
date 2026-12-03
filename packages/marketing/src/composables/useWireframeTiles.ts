@@ -52,6 +52,7 @@ export function useWireframeTiles () {
             variants: [],
             nature: null,
             haystack: '',
+            featured: layout.featured,
             line: {
                 label: tn('wireframe.card.components_line', layout.components.length, WIREFRAME_COMPONENTS_FALLBACK),
                 items: layout.components.join(', ')

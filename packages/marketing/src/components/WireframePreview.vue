@@ -4,6 +4,11 @@
     inert
   >
     <client-only>
+      <div
+        ref="resizeRef"
+        class="wireframe-preview__canvas"
+        :style="canvasStyle"
+      >
       <origam-skeleton-group animation="none">
           <template v-if="id === 'dashboard'">
             <div class="wf wf--dashboard">
@@ -563,11 +568,14 @@
             </div>
           </template>
       </origam-skeleton-group>
+      </div>
     </client-only>
   </div>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useResizeObserver } from 'origam/composables'
 import { useT } from '~/composables/useT'
 import type { IWireframePreviewProps } from '~/interfaces/wireframes.interface'
 
@@ -586,15 +594,39 @@ defineSlots<Record<string, never>>()
 
 const { t } = useT()
 
+/*********************************************************
+ * Mise à l'échelle
+ *
+ * @description
+ * La toile a une largeur fixe et la hauteur de son contenu (qui varie selon la mise en page et les points de rupture du DS) : on la
+ * mesure, et le CSS la réduit à la planche (`scale` = min des deux rapports) sans jamais rien couper.
+ ********************************************************/
+const { resizeRef, contentRect } = useResizeObserver()
+
+const canvasStyle = computed(() => (contentRect.value ? { '--wireframe-preview---height': `${ contentRect.value.height }px` } : undefined))
+
 defineExpose({})
 </script>
 
 <style scoped lang="scss">
 .wireframe-preview {
+    --wireframe-preview---width: 440px;
+    --wireframe-preview---height: 300px;
+
+    position: relative;
     block-size: 100%;
     inline-size: 100%;
     min-inline-size: 0;
     overflow: hidden;
+    container-type: size;
+
+    &__canvas {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        inline-size: var(--wireframe-preview---width);
+        translate: -50% -50%;
+        scale: min(calc(100cqw / var(--wireframe-preview---width)), calc(100cqh / var(--wireframe-preview---height)));
+    }
 }
 
 .wf {

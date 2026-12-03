@@ -95,6 +95,8 @@ export interface ICatalogTile {
     haystack: string
     /** Ligne mono déjà résolue : prend la place de celle que la tuile déduit de son format (tuile qui n'est pas une entrée du catalogue). */
     line?: { label: string, items: string }
+    /** Mise en avant : le fond pastel et le cerisier de la tuile d'air (texture T1, pastel de la tuile) passent derrière le contenu. */
+    featured?: boolean
 }
 
 /** L'état de filtrage, tel que l'URL le porte : catégories (OU entre elles) et capacités (ET entre elles). */
