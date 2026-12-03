@@ -50,6 +50,7 @@ import { DocEntry, DocProp, DocRelation, DocValue } from '../../db/entities'
 import { REFERENCE_CACHE_NAMES, REFERENCE_CACHE_TTL_SECONDS } from '../../../consts/cache.const'
 import { referenceCatalogCacheKey } from '../../../utils/reference-cache.util'
 import { fetchCatalogMeasures, fetchComponentCategoryMap } from '../../../utils/catalog-queries.util'
+import { CATALOG_DERIVED_CATEGORY_KINDS } from '../../../consts/catalog-api-category.const'
 import { resolveEntryCategory } from '../../../utils/catalog-category.util'
 import { buildEntryExtras } from '../../../utils/catalog-entry-extras.util'
 import { resolveLocale } from '../../../utils/reference-locale.util'
@@ -87,8 +88,8 @@ export default defineCachedEventHandler(
         if (!includeOrphaned) {
             qb = qb.andWhere('e.orphaned_at IS NULL')
         }
-        // La catégorie d'un composable est dérivée (`resolveEntryCategory`) : on la filtre après coup.
-        if (categoryFilter && kind !== 'composable') {
+        // La catégorie des composables et des listes API est dérivée (`resolveEntryCategory`) : on la filtre après coup.
+        if (categoryFilter && !CATALOG_DERIVED_CATEGORY_KINDS.includes(kind)) {
             qb = qb.andWhere('e.category = :cat', { cat: categoryFilter })
         }
         if (limit) {
@@ -107,7 +108,7 @@ export default defineCachedEventHandler(
 
         const mapped = await buildCatalog(db, kind, entries, locale)
         const measures = await fetchCatalogMeasures(db, kind, entries)
-        const componentCategories = kind === 'composable' ? await fetchComponentCategoryMap(db) : new Map<string, string>()
+        const componentCategories = CATALOG_DERIVED_CATEGORY_KINDS.includes(kind) ? await fetchComponentCategoryMap(db) : new Map<string, string>()
 
         // Champs de la mosaïque (#1680) : catégorie effective, taille de tuile, capacités, tags.
         const enriched = mapped.map((entry: any, i: number) => {
@@ -119,7 +120,7 @@ export default defineCachedEventHandler(
             }
         })
 
-        return categoryFilter && kind === 'composable' ? enriched.filter(e => e.category === categoryFilter) : enriched
+        return categoryFilter && CATALOG_DERIVED_CATEGORY_KINDS.includes(kind) ? enriched.filter(e => e.category === categoryFilter) : enriched
     },
     {
         maxAge: REFERENCE_CACHE_TTL_SECONDS,

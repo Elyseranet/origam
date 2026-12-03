@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest'
 
 import { CATALOG_CATEGORY_ICON_OVERRIDES } from '../../../marketing/src/consts/catalog-category-meta.const'
 import { CATALOG_CATEGORY_ICONS } from '../../../marketing/src/consts/catalog-icon.const'
+import { CATALOG_COMMONS_FALLBACK } from '../../../marketing/src/consts/catalog-api-category.const'
 import { COMPOSABLE_FALLBACK_CATEGORY } from '../../../marketing/src/consts/composable-category.const'
 import { buildCategoryRows, categoryIcon, categoryKeySegment, categoryLabelKey, resolveEntryCategory } from '../../../marketing/src/utils/catalog-category.util'
 
@@ -37,9 +38,37 @@ describe('categoryKeySegment', () => {
 })
 
 describe('resolveEntryCategory', () => {
-    it('hors composables : la catégorie stockée, telle quelle', () => {
-        expect(resolveEntryCategory('type', { name: 'TX', category: 'Layout' }, COMPONENT_CATEGORIES)).toBe('Layout')
+    it('composants et directives : la catégorie stockée, telle quelle', () => {
+        expect(resolveEntryCategory('component', { name: 'X', category: 'Layout' }, COMPONENT_CATEGORIES)).toBe('Layout')
+        expect(resolveEntryCategory('directive', { name: 'v-x', category: 'Directive' }, COMPONENT_CATEGORIES)).toBe('Directive')
+        expect(resolveEntryCategory('component', { name: 'X', category: null }, COMPONENT_CATEGORIES)).toBe('')
+    })
+
+    it('listes API (#1733) : sans catégorie, aucune ; une famille curée reste elle-même', () => {
         expect(resolveEntryCategory('type', { name: 'TX', category: null }, COMPONENT_CATEGORIES)).toBe('')
+        expect(resolveEntryCategory('interface', { name: 'IX', category: 'Navigation' }, COMPONENT_CATEGORIES)).toBe('Navigation')
+    })
+
+    it('listes API : un nom de composant prend la famille de ce composant', () => {
+        expect(resolveEntryCategory('type', { name: 'TX', category: 'Audio' }, COMPONENT_CATEGORIES)).toBe('Media')
+        expect(resolveEntryCategory('const', { name: 'X', category: 'DataTable' }, COMPONENT_CATEGORIES)).toBe('Data Display')
+    })
+
+    it('listes API : un thème transverse passe par la table, d\'après ce que l\'entrée fait', () => {
+        expect(resolveEntryCategory('interface', { name: 'IX', category: 'Events & Emits' }, COMPONENT_CATEGORIES)).toBe('Interaction & State')
+        expect(resolveEntryCategory('const', { name: 'X', category: 'Injection Keys' }, COMPONENT_CATEGORIES)).toBe('Internals & Reactivity')
+        expect(resolveEntryCategory('type', { name: 'TX', category: 'Layout & Sizing' }, COMPONENT_CATEGORIES)).toBe('Layout & Structure')
+    })
+
+    it('listes API : Commons est classé par le nom de l\'entrée, sinon une aide partagée', () => {
+        const at = (kind: string, name: string) => resolveEntryCategory(kind, { name, category: 'Commons' }, COMPONENT_CATEGORIES)
+
+        expect(at('type', 'TElevation')).toBe('Style & Theming')
+        expect(at('enum', 'FONT_SIZE')).toBe('Style & Theming')
+        expect(at('util', 'endOfMonth')).toBe('Locale & Dates')
+        expect(at('const', 'LAYOUT_ZINDEX')).toBe('Layout & Structure')
+        expect(at('util', 'blockScrollStrategy')).toBe('Scroll & Observers')
+        expect(at('util', 'chunk')).toBe(CATALOG_COMMONS_FALLBACK)
     })
 
     it('un composable hors Commons prend la catégorie du composant homonyme', () => {
@@ -124,12 +153,6 @@ describe('categoryIcon', () => {
         for (const [category, icon] of Object.entries(CATALOG_CATEGORY_ICON_OVERRIDES)) {
             expect(css, `${ category } → ${ icon }`).toContain(`.${ icon }`)
         }
-    })
-
-    it('catégorie que le mot-clé ratait : l\'icône qui dit ce qu\'elle fait (#1733)', () => {
-        expect(categoryIcon('interface', 'Performance')).toBe('og-g-speedometer')
-        expect(categoryIcon('const', 'Browser & Runtime')).toBe('og-g-cpu')
-        expect(categoryIcon('util', 'Commons')).toBe('og-g-packages')
     })
 
     it('rien ne correspond : l\'icône de la famille', () => {

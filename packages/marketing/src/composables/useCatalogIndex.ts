@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { CATALOG_CARD_SEED_KEY, CATALOG_INDEX_ROUTES, CATALOG_SHAPE_WEIGHTS, CATALOG_TILE_MAX_LISTED } from '~/consts/catalog-mosaic.const'
+import { CATALOG_CARD_SEED_KEY, CATALOG_INDEX_ROUTES, CATALOG_SHAPE_WEIGHTS, CATALOG_TILE_MAX_LISTED, CATALOG_TILE_MAX_USER_ICONS } from '~/consts/catalog-mosaic.const'
 import { CATALOG_CATEGORY_ICONS } from '~/consts/catalog-icon.const'
 import { CATALOG_CATEGORY_PASTEL, CATALOG_PASTEL_FALLBACK } from '~/consts/catalog-tile.const'
 import { CATALOG_FILTER_FACET, CATALOG_QUERY_KEY } from '~/enums/catalog-mosaic.enum'
@@ -16,7 +16,7 @@ import type {
 } from '~/interfaces/catalog-index.interface'
 import type { ICatalogCategoryTile } from '~/interfaces/catalog-tile.interface'
 import type { TReferenceKind } from '~/types/api-reference.type'
-import { catalogIcon } from '~/utils/catalog-icon.util'
+import { catalogComponentIcon, catalogIcon } from '~/utils/catalog-icon.util'
 import { drawCardFormats } from '~/utils/catalog-card-draw.util'
 import { filterTiles, normalizeSearch } from '~/utils/catalog-mosaic.util'
 
@@ -148,6 +148,7 @@ export async function useCatalogIndex (kind: TReferenceKind) {
             tags,
             family,
             usedBy: (entry.usedBy ?? []).slice(0, CATALOG_TILE_MAX_LISTED).map(user => ({ slug: user.slug, name: user.name, icon: catalogIcon('component', user.slug) })),
+            usedByIcons: [...new Set((entry.usedBy ?? []).map(user => catalogComponentIcon(user.slug)).filter((icon): icon is string => icon !== null))].slice(0, CATALOG_TILE_MAX_USER_ICONS),
             usedBySlugs: (entry.usedBy ?? []).map(user => user.slug),
             usedByCount: entry.usedByComponentCount ?? entry.usedBy?.length ?? 0,
             values: values.slice(0, CATALOG_TILE_MAX_LISTED * 2),

@@ -651,9 +651,12 @@ test.describe('formats tirés au hasard', () => {
 
 test.describe('listes API : même rendu que /components (#1733)', () => {
     const API_ROUTES = ['composables', 'types', 'interfaces', 'enums', 'consts', 'utils', 'directives']
+    // Les familles curées de /components : une tuile de la bande porte l'une d'elles, jamais un nom de composant.
+    const FAMILIES = ['Form & Input', 'Data Display', 'Data Visualization', 'Layout & Structure', 'Navigation', 'Overlay & Surface', 'Feedback & Status', 'Media', 'Typography',
+        'Utilities & Providers', 'Style & Theming', 'Selection & Data', 'Interaction & State', 'Scroll & Observers', 'Locale & Dates', 'Internals & Reactivity', 'Directive']
 
     for (const route of API_ROUTES) {
-        test(`/${ route } : tuiles de catégorie illustrées (ni select, ni puces) et cartes illustrées par leur catégorie`, async ({ page }) => {
+        test(`/${ route } : tuiles de famille illustrées (ni select, ni puces, ni nom de composant) et cartes illustrées`, async ({ page }) => {
             await page.setViewportSize({ width: 1440, height: 900 })
             await openIndex(page, route)
 
@@ -661,29 +664,35 @@ test.describe('listes API : même rendu que /components (#1733)', () => {
                 const band = document.querySelector(`[data-cy="${ prefix }-categories"]`)!
                 const bandIcons = [...band.querySelectorAll<HTMLElement>('.catalog-band__tile .catalog-band__icon')].map(el => [...el.classList].find(name => /^og-[gc]-/.test(name)) ?? '')
                 const cards = [...document.querySelectorAll<HTMLElement>(`article[data-cy^="${ prefix }-card-"]`)]
-                const plateIcon = (el: HTMLElement) => [...(el.querySelector('.catalog-tile__plate i')?.classList ?? [])].find(name => /^og-[gc]-/.test(name)) ?? ''
+                const plateIcons = (el: HTMLElement) => [...el.querySelectorAll('.catalog-tile__plate i')].map(icon => [...icon.classList].find(name => /^og-[gc]-/.test(name)) ?? '')
                 const illustrated = cards.filter(el => el.dataset.shape !== 'square')
 
                 return {
+                    labels: [...band.querySelectorAll('.catalog-band__label')].map(el => el.textContent ?? ''),
                     tiles: band.querySelectorAll('.catalog-band__tile').length,
                     buttons: band.querySelectorAll(`[data-cy^="${ prefix }-category-"]`).length,
                     counts: [...band.querySelectorAll('.catalog-band__count')].every(el => /\d/.test(el.textContent ?? '')),
                     select: document.querySelectorAll(`[data-cy="${ prefix }-category-all"], .catalog-band__folded, .catalog-band__featured`).length,
                     illustrated: illustrated.length,
-                    plateless: illustrated.filter(el => plateIcon(el) === '').length,
-                    foreignIcons: illustrated.filter(el => !bandIcons.includes(plateIcon(el))).map(el => el.dataset.cy),
+                    plateless: illustrated.filter(el => plateIcons(el).length === 0 || plateIcons(el).includes('')).length,
+                    // Une planche à une seule image : l'icône de la famille (la même que sa tuile) ou l'aquarelle d'un seul composant (og-c-*).
+                    strayIcons: illustrated.filter(el => { const icons = plateIcons(el); return icons.length === 1 && icons[0]!.startsWith('og-g-') && !bandIcons.includes(icons[0]!) }).map(el => el.dataset.cy),
+                    multiImage: illustrated.filter(el => plateIcons(el).length > 1).length,
                     squaresWithPlate: cards.filter(el => el.dataset.shape === 'square' && el.querySelector('.catalog-tile__plate')).length
                 }
             }, route)
 
-            expect(report.tiles, 'une tuile illustrée par catégorie').toBeGreaterThan(0)
-            expect(report.buttons, 'chaque catégorie est une tuile, aucune puce').toBe(report.tiles)
+            expect(report.tiles, 'une tuile illustrée par famille').toBeGreaterThan(0)
+            expect(report.tiles, 'une quinzaine de familles au plus').toBeLessThanOrEqual(17)
+            expect(report.buttons, 'chaque famille est une tuile, aucune puce').toBe(report.tiles)
+            expect(report.labels.filter(label => !FAMILIES.includes(label)), 'aucune tuile au nom d\'un composant').toEqual([])
             expect(report.counts, 'chaque tuile porte son compteur').toBe(true)
             expect(report.select, 'ni select « toutes les catégories » ni puces repliées').toBe(0)
             expect(report.illustrated, 'au moins une carte horizontale ou verticale, avec son image').toBeGreaterThan(0)
             expect(report.plateless, 'une carte illustrée a une icône').toBe(0)
-            expect(report.foreignIcons, 'l\'image d\'une carte est celle de sa catégorie, la même que sa tuile').toEqual([])
+            expect(report.strayIcons, 'sans composant lié, l\'image est celle de la famille, la même que sa tuile').toEqual([])
             expect(report.squaresWithPlate, 'un carré est du texte seul').toBe(0)
+            if (['types', 'interfaces', 'consts'].includes(route)) expect(report.multiImage, 'une entrée employée par plusieurs composants : une planche multi-images').toBeGreaterThan(0)
         })
     }
 })

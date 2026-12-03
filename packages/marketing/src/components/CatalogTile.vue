@@ -15,9 +15,14 @@
     <span
       v-if="hasPlate"
       class="catalog-tile__plate"
+      :class="{ 'catalog-tile__plate--users': hasSeveralImages }"
       aria-hidden="true"
     >
-      <i :class="['og', tile.icon, 'catalog-tile__icon']" />
+      <i
+        v-for="icon in plateIcons"
+        :key="icon"
+        :class="['og', icon, 'catalog-tile__icon']"
+      />
     </span>
 
     <div class="catalog-tile__body">
@@ -133,6 +138,11 @@ const isVertical = computed(() => props.tile.rows === 2)
 const shape = computed(() => (isHorizontal.value ? 'horizontal' : isVertical.value ? 'vertical' : 'square'))
 const hasPlate = computed(() => isHorizontal.value || isVertical.value)
 
+// Liste API : la planche montre les aquarelles des composants qui emploient l'entrée (plusieurs : une planche, un seul : le sien) ;
+// sans composant lié, l'icône de sa catégorie (déjà dans `tile.icon`).
+const plateIcons = computed(() => (isApi.value && props.tile.usedByIcons.length > 0 ? props.tile.usedByIcons : [props.tile.icon]))
+const hasSeveralImages = computed(() => plateIcons.value.length > 1)
+
 const tileClasses = computed(() => [
     `catalog-tile--${ shape.value }`,
     `catalog-tile--pastel-${ props.tile.pastel }`,
@@ -205,6 +215,7 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
 .catalog-tile {
     --catalog-tile---dot: var(--origam-color__action--primary---bg);
     --catalog-tile---icon: 112px;
+    --catalog-tile---users-icon: 52px;
 
     --origam-card---display: block;
     --origam-card__content---display: grid;
@@ -271,6 +282,17 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
             background: image-set(url('/brand/enso/shared/brush-violet-480.avif') 1x, url('/brand/enso/shared/brush-violet-960.avif') 2x) center / 100% 100% no-repeat;
             opacity: 0.22;
         }
+
+        &--users {
+            grid-template-columns: repeat(2, auto);
+            gap: 4px 10px;
+            align-content: center;
+            justify-content: center;
+
+            &::after {
+                display: none;
+            }
+        }
     }
 
     &--horizontal &__plate {
@@ -286,6 +308,10 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
 
         position: relative;
         z-index: 1;
+    }
+
+    &__plate--users &__icon {
+        --og-size: var(--catalog-tile---users-icon);
     }
 
     &__body {
@@ -466,6 +492,8 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
     }
 
     &--compact {
+        --catalog-tile---users-icon: 44px;
+
         &.catalog-tile--horizontal {
             --catalog-tile---icon: 84px;
 

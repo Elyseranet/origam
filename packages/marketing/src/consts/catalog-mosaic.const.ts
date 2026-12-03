@@ -23,6 +23,9 @@ export const CATALOG_MOSAIC_ROW_HEIGHT = 212
 /** Espace entre les tuiles (px). */
 export const CATALOG_MOSAIC_GAP = 16
 
+/** Aquarelles de composants montrées au plus sur la planche d'une carte horizontale ou verticale d'une liste API. */
+export const CATALOG_TILE_MAX_USER_ICONS = 4
+
 /** Tags affichés au plus sur une tuile. */
 export const CATALOG_TILE_MAX_TAGS = 2
 

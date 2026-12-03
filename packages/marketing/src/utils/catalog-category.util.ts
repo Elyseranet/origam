@@ -2,6 +2,7 @@
  * catalog-category.util.ts — catégories de la mosaïque et lignes `doc_category` (#1680). Pur.
  */
 
+import { CATALOG_API_CATEGORY_FAMILIES, CATALOG_COMMONS_FALLBACK, CATALOG_COMMONS_RULES, CATALOG_DERIVED_CATEGORY_KINDS } from '../consts/catalog-api-category.const'
 import { CATALOG_CATEGORY_ICON_KEYWORDS, CATALOG_CATEGORY_ICON_OVERRIDES, CATALOG_CATEGORY_ORDER } from '../consts/catalog-category-meta.const'
 import { CATALOG_CATEGORY_ICONS } from '../consts/catalog-icon.const'
 import { COMPOSABLE_COMMONS_RULES, COMPOSABLE_DOMAIN_CATEGORIES, COMPOSABLE_FALLBACK_CATEGORY } from '../consts/composable-category.const'
@@ -31,16 +32,31 @@ function domainSlug (domain: string): string {
     return domain.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 }
 
+/** Famille curée d'une entrée d'une liste API : voir `catalog-api-category.const.ts` pour l'ordre des règles. */
+function apiFamily (row: { name: string; category: string | null }, componentCategoryBySlug: ReadonlyMap<string, string>): string {
+    const category = row.category ?? ''
+
+    if (CATALOG_CATEGORY_ORDER.includes(category)) return category
+
+    const component = /^[A-Za-z0-9]+$/.test(category) ? componentCategoryBySlug.get(domainSlug(category)) : undefined
+
+    return component
+        ?? CATALOG_API_CATEGORY_FAMILIES[category]
+        ?? CATALOG_COMMONS_RULES.find(r => r.pattern.test(row.name))?.category
+        ?? CATALOG_COMMONS_FALLBACK
+}
+
 /**
- * Catégorie effective d'une entrée. Seuls les composables sont dérivés ; les autres familles
- * gardent leur `category`. `componentCategoryBySlug` : catégorie de chaque composant, par slug.
+ * Catégorie effective d'une entrée. Les composables et les listes API (types, enums, interfaces, consts, utils)
+ * sont dérivées ; composants et directives gardent leur `category`. `componentCategoryBySlug` : catégorie de chaque composant, par slug.
  */
 export function resolveEntryCategory (
     kind: string,
     row: { name: string; category: string | null; domain?: string | null },
     componentCategoryBySlug: ReadonlyMap<string, string>
 ): string {
-    if (kind !== 'composable') return row.category ?? ''
+    if (!CATALOG_DERIVED_CATEGORY_KINDS.includes(kind)) return row.category ?? ''
+    if (kind !== 'composable') return row.category ? apiFamily(row, componentCategoryBySlug) : ''
 
     const domain = row.domain ?? ''
 
