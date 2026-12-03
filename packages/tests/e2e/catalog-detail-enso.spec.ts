@@ -56,7 +56,7 @@ for (const family of FAMILIES) {
                 await openDetail(page, family.kind, family.route, mode)
 
                 const header = page.locator('[data-cy="enso-page-header"]')
-                await expect(header).toHaveAttribute('data-family', 'catalog')
+                await expect(header).toHaveAttribute('data-category', 'catalog')
                 await expect(header.locator('[data-cy="page-header-breadcrumb"] .catalog-breadcrumb')).toBeVisible()
                 await expect(header.locator('[data-cy="page-header-eyebrow"]')).toHaveText(family.label)
                 // Une entrée sans description n'a pas d'intro (le <p> n'est pas rendu) ; sinon elle n'est jamais vide.
