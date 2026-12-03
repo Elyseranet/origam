@@ -16,16 +16,6 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
-## [Unreleased]
-
-### Added — props thémables manquantes : `OrigamPagination` `rounded`, `OrigamChart` `border` (#1745)
-
-- `OrigamPagination` étend désormais `IRoundedProps` : `rounded` (et les coins) arrondit la barre et alimente `--origam-pagination---border-radius`, que les boutons de page, premier, précédent, suivant et dernier lisent déjà. Sans `rounded`, rien ne change (8px par défaut).
-- `OrigamChart` et ses 21 familles étendent `IBorderProps` (via `IChartBaseProps` / `IChartProps`) : `border`, `borderTop`… posent un filet sur la surface du graphique ; `OrigamChart` les relaie à la famille active.
-- `OrigamPicker` : rien à ajouter. Il hérite de `ISheetProps` (`IBorderProps`, `IRoundedProps`, `IElevationProps`) et les relaie déjà à `<OrigamSheet>` ; mesuré dans un vrai navigateur, `rounded`, `border` et `elevation` agissent.
-- `OrigamBadge` `color="danger"` reste violet : ce n'est pas un défaut du DS. `color` est la couleur du texte (`IColorProps`), le fond se règle avec `bgColor`. Mesuré : `color="danger"` donne fond `rgb(106, 86, 246)`, texte rouge pâle ; `bg-color="danger"` donne fond `rgb(220, 38, 38)`. La fiche marketing doit passer `bg-color`.
-- Vérifié : e2e `theme-props-1745.spec.ts` (rouge sur le parent, vert ensuite), `pagination.spec.ts`.
-
 ## [2.48.12] - 2026-12-03
 
 ### Fixed — `OrigamThemeProvider` : `mode="auto"` sous une marque suit le mode hérité (#1696)
