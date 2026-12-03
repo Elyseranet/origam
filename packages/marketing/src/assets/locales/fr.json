@@ -2134,7 +2134,22 @@
             "reset_prop": "Réinitialiser {label}",
             "edited": "Modifié",
             "no_props": "Ce composant n'expose aucune prop thémable.",
-            "no_tokens": "Aucun token CSS éditable enregistré pour ce composant pour l'instant."
+            "no_tokens": "Aucun token CSS éditable enregistré pour ce composant pour l'instant.",
+            "tab_component_tokens": "Jetons",
+            "tab_theme": "Thème",
+            "theme_intro": "Variables globales du thème — surfaces, textes, actions, arrondis… Tous les composants les lisent : la preview change d’un bloc.",
+            "count_props": {
+                "one": "{count} prop",
+                "other": "{count} props"
+            },
+            "count_tokens": {
+                "one": "{count} jeton",
+                "other": "{count} jetons"
+            },
+            "count_vars": {
+                "one": "{count} variable",
+                "other": "{count} variables"
+            }
         },
         "control": {
             "custom": "Autre…",
@@ -2275,7 +2290,8 @@
             "label": "Composants",
             "search": "Rechercher un composant…",
             "no_result": "Aucun composant ne correspond à « {query} ».",
-            "total": "{count} composants"
+            "total": "{count} composants",
+            "cat_other": "Autres"
         },
         "props": {
             "legend": "Props par défaut",
@@ -2294,7 +2310,32 @@
             "error": "Le rendu de l'aperçu a échoué avec les props actuelles."
         },
         "output": {
-            "title": "Thème généré"
+            "title": "Thème généré",
+            "download_ts": "Télécharger {file}",
+            "download_json": "JSON",
+            "download_json_label": "Télécharger {file}",
+            "view_code": "Voir le code",
+            "empty": "Aucune modification",
+            "empty_hint": "Modifiez une prop ou une variable du thème pour construire votre thème.",
+            "modifications": {
+                "one": "{count} modification",
+                "other": "{count} modifications"
+            },
+            "detail_props": {
+                "one": "{count} prop",
+                "other": "{count} props"
+            },
+            "detail_vars": {
+                "one": "{count} variable du thème",
+                "other": "{count} variables du thème"
+            },
+            "detail_tokens": {
+                "one": "{count} jeton de composant",
+                "other": "{count} jetons de composant"
+            },
+            "detail_modes": "clair et sombre",
+            "code_mode": "Mode affiché",
+            "close": "Fermer"
         },
         "export": {
             "filename": "Télécharge {file}"
@@ -2333,6 +2374,117 @@
         "dev_banner": {
             "title": "Fonctionnalité en cours de développement",
             "text": "Le Theme Builder est en cours de développement — certaines fonctionnalités peuvent être incomplètes ou évoluer."
+        },
+        "theme_part": {
+            "bg": "fond",
+            "bg_hover": "fond au survol",
+            "bg_subtle": "fond discret",
+            "bg_disabled": "fond désactivé",
+            "fg": "texte",
+            "fg_subtle": "texte discret",
+            "fg_disabled": "texte désactivé",
+            "default": "par défaut",
+            "raised": "surélevée",
+            "overlay": "superposée",
+            "sunken": "en creux",
+            "disabled": "désactivée",
+            "primary": "primaire",
+            "secondary": "secondaire",
+            "tertiary": "tertiaire",
+            "inverse": "inversé",
+            "on_color": "sur couleur",
+            "subtle": "discret",
+            "strong": "marqué",
+            "focus": "focus",
+            "ghost": "fantôme",
+            "success": "succès",
+            "warning": "alerte",
+            "danger": "danger",
+            "info": "information",
+            "none": "aucun",
+            "xs": "très petit",
+            "sm": "petit",
+            "md": "moyen",
+            "lg": "grand",
+            "xl": "très grand",
+            "2xl": "2× très grand",
+            "3xl": "3× très grand",
+            "4xl": "4× très grand",
+            "5xl": "5× très grand",
+            "full": "complet",
+            "thin": "fin",
+            "solid": "plein",
+            "dashed": "tirets",
+            "dotted": "pointillé",
+            "sans": "sans empattement",
+            "serif": "avec empattement",
+            "mono": "chasse fixe",
+            "regular": "normal",
+            "medium": "moyen",
+            "semibold": "demi-gras",
+            "bold": "gras",
+            "tight": "serré",
+            "snug": "ajusté",
+            "normal": "normal",
+            "relaxed": "aéré",
+            "loose": "lâche",
+            "wide": "large",
+            "wider": "plus large",
+            "widest": "très large",
+            "instant": "instantané",
+            "fast": "rapide",
+            "slow": "lent",
+            "xslow": "très lent",
+            "standard": "standard",
+            "accelerate": "accélération",
+            "decelerate": "décélération",
+            "linear": "linéaire",
+            "sharp": "net",
+            "ink": "encre"
+        },
+        "theme_group": {
+            "color": "Couleurs de marque",
+            "color_surface": "Surfaces",
+            "color_text": "Texte",
+            "color_action": "Actions",
+            "color_border": "Bordures",
+            "color_feedback": "Retours d’état",
+            "rounded": "Rayons",
+            "border_width": "Épaisseurs de bordure",
+            "border_style": "Styles de bordure",
+            "typo_family": "Familles de police",
+            "typo_size": "Tailles de police",
+            "typo_weight": "Graisses",
+            "typo_line_height": "Hauteurs de ligne",
+            "typo_letter_spacing": "Espacement des lettres",
+            "shadow": "Ombres",
+            "spacing": "Espacements",
+            "motion_duration": "Durées",
+            "motion_easing": "Courbes d’animation"
+        },
+        "scope": {
+            "label": "Ce que l’on édite",
+            "component": "Composant",
+            "theme": "Thème",
+            "groups_label": "Groupes du thème",
+            "group_count": {
+                "one": "{count} groupe",
+                "other": "{count} groupes"
+            },
+            "group_vars": {
+                "one": "{count} variable · lue par tous les composants",
+                "other": "{count} variables · lues par tous les composants"
+            },
+            "mode_label": "Mode édité"
+        },
+        "scene": {
+            "label": "Scène d’aperçu du thème",
+            "card_title": "Réservation",
+            "card_text": "Choisissez un créneau puis confirmez.",
+            "field": "Nom complet",
+            "confirm": "Confirmer",
+            "cancel": "Annuler",
+            "alert": "Votre créneau est réservé pendant 10 minutes."
         }
     },
     "types": {

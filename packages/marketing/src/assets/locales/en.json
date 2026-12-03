@@ -2134,7 +2134,22 @@
             "reset_prop": "Reset {label}",
             "edited": "Edited",
             "no_props": "This component exposes no themable props.",
-            "no_tokens": "No editable CSS tokens registered for this component yet."
+            "no_tokens": "No editable CSS tokens registered for this component yet.",
+            "tab_component_tokens": "Tokens",
+            "tab_theme": "Theme",
+            "theme_intro": "Global variables of the theme — surfaces, text, actions, radii… Every component reads them, so the preview updates as a whole.",
+            "count_props": {
+                "one": "{count} prop",
+                "other": "{count} props"
+            },
+            "count_tokens": {
+                "one": "{count} token",
+                "other": "{count} tokens"
+            },
+            "count_vars": {
+                "one": "{count} variable",
+                "other": "{count} variables"
+            }
         },
         "control": {
             "custom": "Other…",
@@ -2275,7 +2290,8 @@
             "label": "Components",
             "search": "Search component…",
             "no_result": "No component matches “{query}”.",
-            "total": "{count} components"
+            "total": "{count} components",
+            "cat_other": "Other"
         },
         "props": {
             "legend": "Default props",
@@ -2294,7 +2310,32 @@
             "error": "Preview failed to render with the current props."
         },
         "output": {
-            "title": "Generated theme"
+            "title": "Generated theme",
+            "download_ts": "Download {file}",
+            "download_json": "JSON",
+            "download_json_label": "Download {file}",
+            "view_code": "View the code",
+            "empty": "No changes yet",
+            "empty_hint": "Edit a prop or a theme variable to build your theme.",
+            "modifications": {
+                "one": "{count} change",
+                "other": "{count} changes"
+            },
+            "detail_props": {
+                "one": "{count} prop",
+                "other": "{count} props"
+            },
+            "detail_vars": {
+                "one": "{count} theme variable",
+                "other": "{count} theme variables"
+            },
+            "detail_tokens": {
+                "one": "{count} component token",
+                "other": "{count} component tokens"
+            },
+            "detail_modes": "light and dark",
+            "code_mode": "Mode shown",
+            "close": "Close"
         },
         "export": {
             "filename": "Downloads {file}"
@@ -2333,6 +2374,117 @@
         "dev_banner": {
             "title": "Feature under development",
             "text": "The Theme Builder is under active development — some features may be incomplete or change."
+        },
+        "theme_part": {
+            "bg": "background",
+            "bg_hover": "hover background",
+            "bg_subtle": "subtle background",
+            "bg_disabled": "disabled background",
+            "fg": "text",
+            "fg_subtle": "subtle text",
+            "fg_disabled": "disabled text",
+            "default": "default",
+            "raised": "raised",
+            "overlay": "overlay",
+            "sunken": "sunken",
+            "disabled": "disabled",
+            "primary": "primary",
+            "secondary": "secondary",
+            "tertiary": "tertiary",
+            "inverse": "inverse",
+            "on_color": "on colour",
+            "subtle": "subtle",
+            "strong": "strong",
+            "focus": "focus",
+            "ghost": "ghost",
+            "success": "success",
+            "warning": "warning",
+            "danger": "danger",
+            "info": "info",
+            "none": "none",
+            "xs": "extra small",
+            "sm": "small",
+            "md": "medium",
+            "lg": "large",
+            "xl": "extra large",
+            "2xl": "2× extra large",
+            "3xl": "3× extra large",
+            "4xl": "4× extra large",
+            "5xl": "5× extra large",
+            "full": "full",
+            "thin": "thin",
+            "solid": "solid",
+            "dashed": "dashed",
+            "dotted": "dotted",
+            "sans": "sans-serif",
+            "serif": "serif",
+            "mono": "monospace",
+            "regular": "regular",
+            "medium": "medium",
+            "semibold": "semibold",
+            "bold": "bold",
+            "tight": "tight",
+            "snug": "snug",
+            "normal": "normal",
+            "relaxed": "relaxed",
+            "loose": "loose",
+            "wide": "wide",
+            "wider": "wider",
+            "widest": "widest",
+            "instant": "instant",
+            "fast": "fast",
+            "slow": "slow",
+            "xslow": "extra slow",
+            "standard": "standard",
+            "accelerate": "accelerate",
+            "decelerate": "decelerate",
+            "linear": "linear",
+            "sharp": "sharp",
+            "ink": "ink"
+        },
+        "theme_group": {
+            "color": "Brand colours",
+            "color_surface": "Surfaces",
+            "color_text": "Text",
+            "color_action": "Actions",
+            "color_border": "Borders",
+            "color_feedback": "Status feedback",
+            "rounded": "Radii",
+            "border_width": "Border widths",
+            "border_style": "Border styles",
+            "typo_family": "Font families",
+            "typo_size": "Font sizes",
+            "typo_weight": "Font weights",
+            "typo_line_height": "Line heights",
+            "typo_letter_spacing": "Letter spacing",
+            "shadow": "Shadows",
+            "spacing": "Spacing",
+            "motion_duration": "Durations",
+            "motion_easing": "Easings"
+        },
+        "scope": {
+            "label": "What to edit",
+            "component": "Component",
+            "theme": "Theme",
+            "groups_label": "Theme groups",
+            "group_count": {
+                "one": "{count} group",
+                "other": "{count} groups"
+            },
+            "group_vars": {
+                "one": "{count} variable · read by every component",
+                "other": "{count} variables · read by every component"
+            },
+            "mode_label": "Mode being edited"
+        },
+        "scene": {
+            "label": "Theme preview scene",
+            "card_title": "Booking",
+            "card_text": "Pick a slot, then confirm.",
+            "field": "Full name",
+            "confirm": "Confirm",
+            "cancel": "Cancel",
+            "alert": "Your slot is held for 10 minutes."
         }
     },
     "types": {

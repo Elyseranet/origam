@@ -4,7 +4,38 @@
     :aria-label="t('theming.controls.panel_label', 'Component controls')"
     data-cy="theming-controls-panel"
   >
-    <header class="tb-panel__head">
+    <header
+      v-if="isThemeScope"
+      class="tb-panel__head tb-panel__head--theme"
+    >
+      <span class="tb-panel__head-title">{{ activeGroupLabel }}</span>
+      <origam-btn-toggle
+        :model-value="activeMode"
+        mandatory
+        divided
+        variant="outlined"
+        color="primary"
+        size="x-small"
+        :aria-label="t('theming.scope.mode_label', 'Mode being edited')"
+        data-cy="theming-theme-mode-toggle"
+        @update:model-value="onMode($event)"
+      >
+        <origam-btn
+          value="light"
+          data-cy="theming-theme-mode-light"
+        >
+          {{ t('theming.mode.light', 'Light') }}
+        </origam-btn>
+        <origam-btn
+          value="dark"
+          data-cy="theming-theme-mode-dark"
+        >
+          {{ t('theming.mode.dark', 'Dark') }}
+        </origam-btn>
+      </origam-btn-toggle>
+    </header>
+
+    <header v-else class="tb-panel__head">
       <origam-icon
         :icon="entry.icon"
         size="small"
@@ -25,6 +56,7 @@
     </header>
 
     <nav
+      v-if="!isThemeScope"
       class="tb-panel__tabs"
       :aria-label="t('theming.controls.tabs_label', 'Controls view')"
     >
@@ -36,8 +68,8 @@
         data-cy="theming-tab-props"
         @click="tab = 'props'"
       >
-        {{ t('theming.controls.tab_props', 'Props') }}
-        <span class="tb-panel__tab-badge">{{ propsCount }}</span>
+        <span class="tb-panel__tab-label">{{ t('theming.controls.tab_props', 'Props') }}</span>
+        <small class="tb-panel__tab-count">{{ propsCountLabel }}</small>
       </button>
       <button
         type="button"
@@ -47,8 +79,8 @@
         data-cy="theming-tab-tokens"
         @click="tab = 'tokens'"
       >
-        {{ t('theming.controls.tab_tokens', 'CSS Tokens') }}
-        <span class="tb-panel__tab-badge">{{ tokensCount }}</span>
+        <span class="tb-panel__tab-label">{{ t('theming.controls.tab_component_tokens', 'Tokens') }}</span>
+        <small class="tb-panel__tab-count">{{ tokensCountLabel }}</small>
       </button>
     </nav>
 
@@ -57,6 +89,7 @@
       data-cy="theming-controls-scroll"
     >
       <form
+        v-if="!isThemeScope"
         v-show="tab === 'props'"
         class="tb-panel__form"
         data-cy="theming-props-form"
@@ -255,6 +288,7 @@
       </form>
 
       <div
+        v-if="!isThemeScope"
         v-show="tab === 'tokens'"
         class="tb-panel__form"
         data-cy="theming-tokens-form"
@@ -300,10 +334,13 @@
               :class="{ 'tb-row--edited': isTokenEdited(activeMode, tk.cssVar) }"
               :data-cy="`theming-token-${tk.cssVar}`"
             >
-              <code
+              <span
                 class="tb-row__var"
                 :title="tk.cssVar"
-              >{{ tk.label }}</code>
+              >
+                <b class="tb-row__path">{{ breakable(tokenPath(tk.cssVar)) }}</b>
+                <small class="tb-row__meaning">{{ humanizeSegment(tk.label.replaceAll('-', ' ')) }}</small>
+              </span>
 
               <div class="tb-row__control">
                 <origam-color-picker-field
@@ -332,6 +369,58 @@
           </div>
         </details>
       </div>
+
+      <div
+        v-else
+        class="tb-panel__form tb-panel__form--theme"
+        data-cy="theming-theme-form"
+      >
+        <p class="tb-panel__intro">
+          {{ tn('theming.scope.group_vars', activeGroupVars.length, { one: '{count} variable · read by every component', other: '{count} variables · read by every component' }) }}
+        </p>
+
+        <div class="tb-group__body">
+          <div
+            v-for="tv in activeGroupVars"
+            :key="tv.cssVar"
+            class="tb-row tb-row--token tb-row--theme"
+            :class="{ 'tb-row--edited': isTokenEdited(activeMode, tv.cssVar) }"
+            :data-cy="`theming-theme-var-${tv.path}`"
+          >
+            <span
+              class="tb-row__var"
+              :title="tv.cssVar"
+            >
+              <b class="tb-row__path">{{ breakable(tv.path) }}</b>
+              <small class="tb-row__meaning">{{ themeVarMeaning(tv.segments) }}</small>
+            </span>
+
+            <div class="tb-row__control">
+              <origam-color-picker-field
+                v-if="tv.kind === 'color'"
+                :model-value="tokenValue(activeMode, tv.cssVar)"
+                :label="tv.path"
+                variant="outlined"
+                density="compact"
+                hide-details
+                class="tb-row__input"
+                @update:model-value="onTokenField(tv.cssVar, $event)"
+              />
+
+              <origam-text-field
+                v-else
+                :model-value="tokenValue(activeMode, tv.cssVar)"
+                :label="tv.path"
+                variant="outlined"
+                density="compact"
+                hide-details
+                class="tb-row__input"
+                @update:model-value="onTokenField(tv.cssVar, $event)"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </aside>
 </template>
@@ -341,6 +430,7 @@
   import { MDI_ICONS } from 'origam/enums'
 
   import { useT } from '~/composables/useT'
+  import { humanizeSegment, themeKeyPart, tokenPath } from '~/utils/theme-builder-vars.util'
   import { THEME_BUILDER_UNSET_VALUE } from '~/consts/theme-builder-controls.const'
   import type {
     IThemeBuilderControlsEmits,
@@ -350,16 +440,50 @@
   } from '~/interfaces/theme-builder.interface'
   import type { TThemeBuilderTab } from '~/types/theme-builder-controls.type'
 
-  const props = withDefaults(defineProps<IThemeBuilderControlsProps>(), {})
+  const props = withDefaults(defineProps<IThemeBuilderControlsProps>(), {
+    scope: 'component',
+    themeVarSections: () => [],
+    activeThemeGroup: ''
+  })
 
   const emit = defineEmits<IThemeBuilderControlsEmits>()
 
-  const { t } = useT()
+  const { t, tn } = useT()
 
   const tab = ref<TThemeBuilderTab>('props')
 
-  const propsCount = computed(() => props.entry.controls.length)
-  const tokensCount = computed(() => props.entry.tokens.length)
+  /*********************************************************
+   * Portée Thème (§6.2)
+   *
+   * @description
+   * En portée « Thème » le panneau édite un groupe de variables globales (les
+   * feuilles de `vars`) au lieu d'un composant. Le libellé d'une variable
+   * garde son chemin sémantique en titre ; dessous, sa signification, composée
+   * des segments traduits ; la variable CSS reste en infobulle.
+   ********************************************************/
+  const isThemeScope = computed(() => props.scope === 'theme')
+
+  const activeGroup = computed(() => props.themeVarSections?.find(section => section.id === props.activeThemeGroup) ?? props.themeVarSections?.[0])
+  const activeGroupVars = computed(() => activeGroup.value?.vars ?? [])
+  const activeGroupLabel = computed(() => activeGroup.value ? t(`theming.theme_group.${ themeKeyPart(activeGroup.value.id) }`, humanizeSegment(activeGroup.value.id)) : '')
+
+  const themeVarMeaning = (segments: readonly string[]): string => {
+    const group = activeGroup.value
+    const skip = group ? group.id.split('.').length : 0
+    const own = segments.length > skip ? segments.slice(skip) : segments
+
+    return own.map(seg => t(`theming.theme_part.${ themeKeyPart(seg) }`, humanizeSegment(seg))).join(' · ')
+  }
+
+  /** Autorise un retour à la ligne après chaque point d'un chemin, sans couper un mot. */
+  const breakable = (path: string): string => path.replaceAll('.', '.\u200b')
+
+  const onMode = (mode: unknown): void => {
+    if (mode === 'light' || mode === 'dark') emit('update:activeMode', mode)
+  }
+
+  const propsCountLabel = computed(() => tn('theming.controls.count_props', props.entry.controls.length, { one: '{count} prop', other: '{count} props' }))
+  const tokensCountLabel = computed(() => tn('theming.controls.count_tokens', props.entry.tokens.length, { one: '{count} token', other: '{count} tokens' }))
 
   const buildCollapsedSet = (): Set<string> => {
     const ids = new Set<string>()
@@ -531,6 +655,13 @@
 
 <style scoped lang="scss">
   .tb-panel {
+    &__intro {
+      margin: 0;
+      padding: var(--origam-space---2) var(--origam-space---4) 0;
+      font-size: var(--origam-font__size---sm, 0.75rem);
+      color: var(--origam-color__text---secondary);
+    }
+
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -609,8 +740,9 @@
 
     &__tab {
       display: flex;
-      align-items: center;
-      gap: var(--origam-space---2);
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 var(--origam-space---2);
       padding: var(--origam-space---2) var(--origam-space---3);
       min-height: 2.25rem;
       margin-block-end: -1px;
@@ -634,26 +766,15 @@
       }
     }
 
-    &__tab-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-inline-size: 1.0625rem;
-      block-size: 1.0625rem;
-      padding-inline: 4px;
-      font-size: 0.5625rem;
-      font-weight: var(--origam-font__weight---bold);
-      border-radius: var(--origam-radius---full);
-      background-color: var(--origam-color__surface---raised);
-      border: 1px solid var(--origam-color__border---subtle);
+    &__tab-count {
+      font-size: 0.6875rem;
+      font-weight: var(--origam-font__weight---regular);
       color: var(--origam-color__text---secondary);
-      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    &__tab--active &__tab-badge {
-      background-color: color-mix(in srgb, var(--origam-color__action--primary---bg, #7c3aed) 12%, transparent);
-      border-color: color-mix(in srgb, var(--origam-color__action--primary---bg, #7c3aed) 20%, transparent);
-      color: var(--origam-color__text---primary);
+    &__head--theme {
+      justify-content: space-between;
     }
 
     &__scroll {
@@ -779,6 +900,31 @@
       white-space: nowrap;
       font-family: var(--origam-font__family---mono);
       font-size: 0.625rem;
+      color: var(--origam-color__text---secondary);
+    }
+
+    &__var {
+      display: grid;
+      gap: 1px;
+      white-space: normal;
+      font-family: inherit;
+      overflow-wrap: anywhere;
+    }
+
+    &--theme &__control {
+      flex-basis: 7.5rem;
+      inline-size: 7.5rem;
+    }
+
+    &__path {
+      font-family: var(--origam-font__family---mono);
+      font-size: 0.6875rem;
+      font-weight: var(--origam-font__weight---semibold);
+      color: var(--origam-color__text---primary);
+    }
+
+    &__meaning {
+      font-size: 0.6875rem;
       color: var(--origam-color__text---secondary);
     }
 

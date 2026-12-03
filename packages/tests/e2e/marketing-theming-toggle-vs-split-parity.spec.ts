@@ -169,7 +169,7 @@ test.describe('Theme Builder — mode toggle chrome matches Split button', () =>
                 // border-width) on all four sides.
                 const gap = await page.evaluate(() => {
                     const groupEl = document.querySelector('[data-cy="theming-mode-toggle"]') as HTMLElement
-                    const activeEl = document.querySelector('.origam-btn--active') as HTMLElement
+                    const activeEl = groupEl.querySelector('.origam-btn--active') as HTMLElement
                     const groupRect = groupEl.getBoundingClientRect()
                     const activeRect = activeEl.getBoundingClientRect()
                     const bw = parseFloat(getComputedStyle(groupEl).borderWidth) || 0
