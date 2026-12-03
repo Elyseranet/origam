@@ -7,6 +7,7 @@
 
 import { DocEntry, DocRelation } from '../server/db/entities'
 import { CROSS_FAMILY_REL_TYPES, SOURCE_BASENAME_SQL } from '../consts/catalog-neighbours.const'
+import { CATALOG_DERIVED_CATEGORY_KINDS } from '../consts/catalog-api-category.const'
 import { CATALOG_MEASURED_KINDS, CATALOG_VALUES_LIMIT } from '../consts/catalog-tile.const'
 import { DOC_KINDS } from '../consts/db.const'
 import type {
@@ -17,7 +18,7 @@ import type {
 } from '../interfaces/catalog-neighbours.interface'
 import type { ICatalogMeasures, IUsedByRelation } from '../interfaces/catalog-tile.interface'
 import type { TReferenceKind } from '../types/api-reference.type'
-import { resolveEntryCategory } from './catalog-category.util'
+import { buildCategoryRows, resolveEntryCategory } from './catalog-category.util'
 import { distinctComponents } from './catalog-tile.util'
 
 /**
@@ -26,6 +27,11 @@ import { distinctComponents } from './catalog-tile.util'
  * navigation prev / next lisent le même ordre.
  */
 export async function fetchCategoryOrder (db: any, kind: string): Promise<string[]> {
+    // Composables et listes API : la catégorie affichée est dérivée (#1733), l'ordre est celui des tuiles de la bande.
+    if (CATALOG_DERIVED_CATEGORY_KINDS.includes(kind)) {
+        return buildCategoryRows(kind as TReferenceKind, (await fetchEffectiveCategories(db, kind)).get(kind) ?? []).map(r => r.key)
+    }
+
     const rows: Array<{ category: string }> = await db.query(
         `SELECT DISTINCT category
          FROM public.doc_entry
@@ -42,14 +48,22 @@ export async function fetchCategoryOrder (db: any, kind: string): Promise<string
 
 /** Lignes d'une catégorie, dans l'ordre du catalogue (`ORDER BY name`). */
 export async function fetchCatalogRows (db: any, kind: string): Promise<ICatalogSequenceRow[]> {
-    return db
+    const rows: ICatalogSequenceRow[] = await db
         .getRepository(DocEntry)
         .createQueryBuilder('e')
-        .select(['e.slug', 'e.name', 'e.category', 'e.domain', 'e.parent_slug', 'e.description_key', 'e.description_fallback'])
+        .select(['e.id', 'e.slug', 'e.name', 'e.category', 'e.domain', 'e.parent_slug', 'e.description_key', 'e.description_fallback'])
         .where('e.kind = :kind', { kind })
         .andWhere('e.orphaned_at IS NULL')
         .orderBy('e.name', 'ASC')
         .getMany()
+
+    if (!CATALOG_DERIVED_CATEGORY_KINDS.includes(kind)) return rows
+
+    // Même lecture que l'index : la catégorie effective, pas la catégorie source.
+    const componentCategories = await fetchComponentCategoryMap(db)
+    const soleUsers = await fetchSoleComponentUsers(db)
+
+    return rows.map(row => ({ ...row, category: resolveEntryCategory(kind, { ...row, soleUser: soleUsers.get(row.id ?? '') }, componentCategories) || null }))
 }
 
 /** Slugs des membres de famille d'un composant, dans l'ordre `position`. */
@@ -226,6 +240,32 @@ export async function fetchComponentCategoryMap (db: any): Promise<Map<string, s
 }
 
 /**
+ * Le composant unique qui emploie une entrée (id d'entrée → slug du composant), pour les entrées dont `used_by`
+ * ne cite qu'UN composant : la famille d'une entrée API est celle du composant qu'elle sert (#1733).
+ * Même source que `fetchCatalogMeasures` : les relations `used_by`, doublons de composant écartés.
+ */
+export async function fetchSoleComponentUsers (db: any): Promise<Map<string, string>> {
+    const rels: Array<IUsedByRelation & { entry_id: string }> = await db.query(
+        `SELECT r.entry_id, r.to_kind, r.to_slug, r.to_name
+         FROM public.doc_relation r JOIN public.doc_entry e ON e.id = r.entry_id
+         WHERE r.rel_type = 'used_by' AND r.orphaned_at IS NULL AND e.orphaned_at IS NULL AND e.kind = ANY($1)`,
+        [[...CATALOG_MEASURED_KINDS]],
+    )
+    const byEntry = new Map<string, IUsedByRelation[]>()
+    const sole = new Map<string, string>()
+
+    for (const r of rels) byEntry.set(r.entry_id, [...(byEntry.get(r.entry_id) ?? []), r])
+
+    for (const [id, list] of byEntry) {
+        const users = distinctComponents(list)
+
+        if (users.length === 1) sole.set(id, users[0]!.slug)
+    }
+
+    return sole
+}
+
+/**
  * Mesures de la mosaïque pour un lot d'entrées (quatre requêtes au plus, jamais une par entrée) :
  * sous-composants, composants distincts de `used_by`, valeurs documentées, évènements.
  * Les lignes `orphaned_at` ne comptent pas.
@@ -315,16 +355,17 @@ export async function fetchCatalogMeasures (
  * `rootsOnly` écarte les sous-composants (`parent_slug`), absents de la mosaïque.
  */
 export async function fetchEffectiveCategories (db: any, kind?: string, rootsOnly = false): Promise<Map<string, string[]>> {
-    const rows: Array<{ kind: string; name: string; category: string | null; domain: string | null }> = await db.query(
-        `SELECT kind, name, category, domain FROM public.doc_entry
+    const rows: Array<{ id: string; kind: string; name: string; category: string | null; domain: string | null }> = await db.query(
+        `SELECT id, kind, name, category, domain FROM public.doc_entry
          WHERE orphaned_at IS NULL AND ($1::text IS NULL OR kind = $1) AND (NOT $2::boolean OR parent_slug IS NULL)`,
         [kind ?? null, rootsOnly],
     )
     const componentCategories = await fetchComponentCategoryMap(db)
+    const soleUsers = await fetchSoleComponentUsers(db)
     const out = new Map<string, string[]>()
 
     for (const r of rows) {
-        const category = resolveEntryCategory(r.kind, r, componentCategories)
+        const category = resolveEntryCategory(r.kind, { ...r, soleUser: soleUsers.get(r.id) }, componentCategories)
 
         if (category) out.set(r.kind, [...(out.get(r.kind) ?? []), category])
     }

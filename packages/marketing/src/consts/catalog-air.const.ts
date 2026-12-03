@@ -1,8 +1,8 @@
 import type { ICatalogAirLayer } from '~/interfaces/catalog-air.interface'
 import type { TCatalogAirPastel } from '~/types/catalog-air.type'
 
-/** Une tuile d'air toutes les 6 rangées des composants, toutes les 8 des listes API ; la première à la 3e rangée (1-indexée). */
-export const CATALOG_AIR_EVERY_ROWS = { COMPONENT: 6, API: 8 } as const
+/** Une tuile d'air toutes les 6 rangées, dans les 8 listes ; la première à la 3e rangée (1-indexée). */
+export const CATALOG_AIR_EVERY_ROWS = 6
 export const CATALOG_AIR_FIRST_ROW = 3
 
 /** Sous ce nombre de rangées, la liste filtrée n'a aucune tuile d'air. */

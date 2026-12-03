@@ -2,7 +2,6 @@
   <origam-grid
     tag="ul"
     class="catalog-mosaic"
-    :class="{ 'catalog-mosaic--api': isApi }"
     :columns="columns"
     rows="none"
     :gap="`${CATALOG_MOSAIC_GAP}px`"
@@ -53,7 +52,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { CATALOG_AIR_EVERY_ROWS } from '~/consts/catalog-air.const'
-import { CATALOG_API_KINDS, CATALOG_MOSAIC_COLUMNS, CATALOG_MOSAIC_GAP, CATALOG_MOSAIC_ROW_HEIGHT, CATALOG_MOSAIC_ROW_HEIGHT_API } from '~/consts/catalog-mosaic.const'
+import { CATALOG_MOSAIC_COLUMNS, CATALOG_MOSAIC_GAP, CATALOG_MOSAIC_ROW_HEIGHT } from '~/consts/catalog-mosaic.const'
 import { useCatalogColumns } from '~/composables/useCatalogColumns'
 import type { ICatalogMosaicEmits, ICatalogMosaicEntry, ICatalogMosaicProps, ICatalogFilterTag } from '~/interfaces/catalog-index.interface'
 import type { TCatalogTileSpan } from '~/types/catalog-tile.type'
@@ -84,15 +83,13 @@ defineSlots<Record<string, never>>()
  ********************************************************/
 const { columns } = useCatalogColumns()
 
-const isApi = computed(() => CATALOG_API_KINDS.includes(props.kind))
-const rowHeight = computed(() => (columns.value === 1 ? 'auto' : `${ isApi.value ? CATALOG_MOSAIC_ROW_HEIGHT_API : CATALOG_MOSAIC_ROW_HEIGHT }px`))
+const rowHeight = computed(() => (columns.value === 1 ? 'auto' : `${ CATALOG_MOSAIC_ROW_HEIGHT }px`))
 
 // À une colonne la grille n'a pas de rangées : le plan (cartes ET tuiles d'air) est celui du bureau.
 const planColumns = computed(() => (columns.value === 1 ? CATALOG_MOSAIC_COLUMNS.DESKTOP : columns.value))
 
 const entries = computed<ICatalogMosaicEntry[]>(() => {
-    const every = CATALOG_AIR_EVERY_ROWS[isApi.value ? 'API' : 'COMPONENT']
-    const airs = planAirSlots(estimateRows(props.tiles, planColumns.value), planColumns.value, every)
+    const airs = planAirSlots(estimateRows(props.tiles, planColumns.value), planColumns.value, CATALOG_AIR_EVERY_ROWS)
     const { placements } = layoutMosaic(props.tiles, planColumns.value, airs)
     const result: ICatalogMosaicEntry[] = []
     let next = 0

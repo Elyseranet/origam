@@ -1,14 +1,21 @@
 /**
  * catalog-category.util.spec.ts — catégories de la mosaïque, catégorisation des composables, lignes `doc_category` (#1680).
  */
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
+import { CATALOG_CATEGORY_ICON_OVERRIDES } from '../../../marketing/src/consts/catalog-category-meta.const'
 import { CATALOG_CATEGORY_ICONS } from '../../../marketing/src/consts/catalog-icon.const'
+import { CATALOG_COMMONS_FALLBACK } from '../../../marketing/src/consts/catalog-api-category.const'
 import { COMPOSABLE_FALLBACK_CATEGORY } from '../../../marketing/src/consts/composable-category.const'
 import { buildCategoryRows, categoryIcon, categoryKeySegment, categoryLabelKey, resolveEntryCategory } from '../../../marketing/src/utils/catalog-category.util'
 
 const COMPONENT_CATEGORIES = new Map([
     ['audio', 'Media'],
+    ['badge', 'Data Display'],
+    ['btn', 'Form & Input'],
+    ['btn-group', 'Layout & Structure'],
     ['data-table', 'Data Display'],
     ['text-field', 'Form & Input']
 ])
@@ -34,9 +41,55 @@ describe('categoryKeySegment', () => {
 })
 
 describe('resolveEntryCategory', () => {
-    it('hors composables : la catégorie stockée, telle quelle', () => {
-        expect(resolveEntryCategory('type', { name: 'TX', category: 'Layout' }, COMPONENT_CATEGORIES)).toBe('Layout')
+    it('composants et directives : la catégorie stockée, telle quelle', () => {
+        expect(resolveEntryCategory('component', { name: 'X', category: 'Layout' }, COMPONENT_CATEGORIES)).toBe('Layout')
+        expect(resolveEntryCategory('directive', { name: 'v-x', category: 'Directive' }, COMPONENT_CATEGORIES)).toBe('Directive')
+        expect(resolveEntryCategory('component', { name: 'X', category: null }, COMPONENT_CATEGORIES)).toBe('')
+    })
+
+    it('listes API (#1733) : sans catégorie, aucune ; une famille curée reste elle-même', () => {
         expect(resolveEntryCategory('type', { name: 'TX', category: null }, COMPONENT_CATEGORIES)).toBe('')
+        expect(resolveEntryCategory('interface', { name: 'IX', category: 'Navigation' }, COMPONENT_CATEGORIES)).toBe('Navigation')
+    })
+
+    it('listes API : un nom de composant prend la famille de ce composant', () => {
+        expect(resolveEntryCategory('type', { name: 'TX', category: 'Audio' }, COMPONENT_CATEGORIES)).toBe('Media')
+        expect(resolveEntryCategory('const', { name: 'X', category: 'DataTable' }, COMPONENT_CATEGORIES)).toBe('Data Display')
+    })
+
+    it('listes API : un thème transverse passe par la table, d\'après ce que l\'entrée fait', () => {
+        expect(resolveEntryCategory('interface', { name: 'IX', category: 'Events & Emits' }, COMPONENT_CATEGORIES)).toBe('Interaction & State')
+        expect(resolveEntryCategory('const', { name: 'X', category: 'Injection Keys' }, COMPONENT_CATEGORIES)).toBe('Internals & Reactivity')
+        expect(resolveEntryCategory('type', { name: 'TX', category: 'Layout & Sizing' }, COMPONENT_CATEGORIES)).toBe('Layout & Structure')
+    })
+
+    it('listes API : props, slots et emits d\'un composant prennent la famille de ce composant, avant la table transverse', () => {
+        const badge = (name: string, category: string) => resolveEntryCategory('interface', { name, category }, COMPONENT_CATEGORIES)
+
+        expect(badge('IBadgeProps', 'Component Props')).toBe('Data Display')
+        expect(badge('IBadgeSlots', 'Slots')).toBe(badge('IBadgeProps', 'Component Props'))
+        expect(badge('IBadgeEmits', 'Events & Emits')).toBe(COMPONENT_CATEGORIES.get('badge'))
+        expect(resolveEntryCategory('type', { name: 'TOrigamBadgeVariant', category: 'Shape & Appearance' }, COMPONENT_CATEGORIES)).toBe('Data Display')
+        // `BtnGroup` avant `Btn`
+        expect(badge('IBtnGroupProps', 'Component Props')).toBe('Layout & Structure')
+        // ni un composant ni une famille : « Internals & Reactivity » reste pour ce qui est vraiment interne
+        expect(badge('IBgColorProps', 'Component Props')).toBe('Internals & Reactivity')
+    })
+
+    it('listes API : un used_by qui ne cite qu\'un composant place l\'entrée dans sa famille', () => {
+        expect(resolveEntryCategory('const', { name: 'BADGE_TONES', category: 'Injection Keys', soleUser: 'badge' }, COMPONENT_CATEGORIES)).toBe('Data Display')
+        expect(resolveEntryCategory('const', { name: 'BADGE_TONES', category: 'Injection Keys' }, COMPONENT_CATEGORIES)).toBe('Internals & Reactivity')
+    })
+
+    it('listes API : Commons est classé par le nom de l\'entrée, sinon une aide partagée', () => {
+        const at = (kind: string, name: string) => resolveEntryCategory(kind, { name, category: 'Commons' }, COMPONENT_CATEGORIES)
+
+        expect(at('type', 'TElevation')).toBe('Style & Theming')
+        expect(at('enum', 'FONT_SIZE')).toBe('Style & Theming')
+        expect(at('util', 'endOfMonth')).toBe('Locale & Dates')
+        expect(at('const', 'LAYOUT_ZINDEX')).toBe('Layout & Structure')
+        expect(at('util', 'blockScrollStrategy')).toBe('Scroll & Observers')
+        expect(at('util', 'chunk')).toBe(CATALOG_COMMONS_FALLBACK)
     })
 
     it('un composable hors Commons prend la catégorie du composant homonyme', () => {
@@ -113,6 +166,14 @@ describe('categoryIcon', () => {
 
     it('mot-clé : une icône de nature', () => {
         expect(categoryIcon('const', 'Date & Time')).toBe('og-g-calendar')
+    })
+
+    it('chaque icône de la table existe dans le sprite : jamais une carte sans image (#1733)', () => {
+        const css = readFileSync(resolve(process.cwd(), '../marketing/src/assets/css/origam-icons.css'), 'utf8')
+
+        for (const [category, icon] of Object.entries(CATALOG_CATEGORY_ICON_OVERRIDES)) {
+            expect(css, `${ category } → ${ icon }`).toContain(`.${ icon }`)
+        }
     })
 
     it('rien ne correspond : l\'icône de la famille', () => {

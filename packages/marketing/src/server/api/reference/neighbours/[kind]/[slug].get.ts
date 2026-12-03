@@ -69,7 +69,8 @@ export default defineCachedEventHandler(
         const { prev, next } = neighboursIn(categoryKind, sequence, slug)
         const related = await fetchRelatedGroups(db, categoryKind, entry)
 
-        const category = groupOf(categoryKind, entry)
+        // La catégorie effective de la fiche (celle de l'index), pas la catégorie source.
+        const category = groupOf(categoryKind, rows.find(r => r.slug === slug) ?? entry)
 
         return { category, prev, next, related }
     },
