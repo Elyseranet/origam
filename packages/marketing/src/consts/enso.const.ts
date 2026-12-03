@@ -225,7 +225,7 @@ export const ENSO_SIL_MOUNTAINS: IEnsoSharedArt = {
 /** Nuage de l'en-tête éditorial (#1623) : le premier nuage du ciel du kit. */
 export const ENSO_CLOUD: IEnsoSharedArt = {
     width: 500,
-    height: 305,
+    height: 315,
     src: '/brand/enso/shared/cloud-1-500.avif',
     srcset: '/brand/enso/shared/cloud-1-250.avif 250w, /brand/enso/shared/cloud-1-500.avif 500w'
 }
