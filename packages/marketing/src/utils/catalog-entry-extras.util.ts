@@ -67,7 +67,7 @@ export function buildEntryExtras (kind: string, category: string, m: ICatalogMea
     const previews = kind === 'component' ? previewVariantCount(m.kindExtra) : 0
     const size = kind === 'component'
         ? componentTileSize({ hasWatercolor: catalogComponentIcon(slug) !== null })
-        : apiTileSize({ usedByComponentCount: m.usedByComponentCount })
+        : apiTileSize()
 
     return {
         ...size,

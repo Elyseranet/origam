@@ -15,12 +15,6 @@ export interface IComponentTileInput {
     hasWatercolor: boolean
 }
 
-/** Mesures dont dépend la taille d'une tuile d'une liste API. */
-export interface IApiTileInput {
-    /** Composants DISTINCTS qui utilisent l'entrée (relation `used_by`, doublons écartés). */
-    usedByComponentCount: number
-}
-
 /** Un tag filtrable posé sur une tuile. */
 export interface ICatalogTag {
     type: TCatalogTagType

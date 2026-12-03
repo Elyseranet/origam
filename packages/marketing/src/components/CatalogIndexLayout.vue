@@ -57,7 +57,6 @@
           :kind="kind"
           :data-cy="dataCy"
           @toggle="toggleCategory"
-          @update:selected="setCategories"
         />
 
         <catalog-active-filters
@@ -145,7 +144,6 @@ const {
     activeKeys,
     total,
     setQuery,
-    setCategories,
     setUses,
     usesOptions,
     toggleCategory,

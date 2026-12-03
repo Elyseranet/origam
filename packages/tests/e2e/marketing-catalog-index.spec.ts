@@ -54,7 +54,7 @@ async function hydrated (page: Page): Promise<void> {
 
 const tiles = (page: Page, route: string): Locator => page.locator(`article[data-cy^="${ route }-card-"]`)
 const count = (page: Page, route: string): Locator => page.locator(`[data-cy="${ route }-count"]`)
-const categoryButtons = (page: Page, route: string): Locator => page.locator(`[data-cy^="${ route }-category-"]:not([data-cy$="-category-all"])`)
+const categoryButtons = (page: Page, route: string): Locator => page.locator(`[data-cy^="${ route }-category-"]`)
 
 /** Coin haut-gauche de chaque tuile, dans l'ordre du DOM. */
 async function corners (page: Page, route: string): Promise<Array<{ slug: string, top: number, left: number, width: number, height: number, size: string }>> {
@@ -649,25 +649,41 @@ test.describe('formats tirés au hasard', () => {
     })
 })
 
-test.describe('cartes v4 (listes API)', () => {
-    for (const route of ['types', 'enums', 'interfaces']) {
-        test(`/${ route } : carré par défaut, horizontal dès 3 composants distincts, jamais vertical`, async ({ page }) => {
+test.describe('listes API : même rendu que /components (#1733)', () => {
+    const API_ROUTES = ['composables', 'types', 'interfaces', 'enums', 'consts', 'utils', 'directives']
+
+    for (const route of API_ROUTES) {
+        test(`/${ route } : tuiles de catégorie illustrées (ni select, ni puces) et cartes illustrées par leur catégorie`, async ({ page }) => {
             await page.setViewportSize({ width: 1440, height: 900 })
             await openIndex(page, route)
 
             const report = await page.evaluate(prefix => {
+                const band = document.querySelector(`[data-cy="${ prefix }-categories"]`)!
+                const bandIcons = [...band.querySelectorAll<HTMLElement>('.catalog-band__tile .catalog-band__icon')].map(el => [...el.classList].find(name => /^og-[gc]-/.test(name)) ?? '')
                 const cards = [...document.querySelectorAll<HTMLElement>(`article[data-cy^="${ prefix }-card-"]`)]
+                const plateIcon = (el: HTMLElement) => [...(el.querySelector('.catalog-tile__plate i')?.classList ?? [])].find(name => /^og-[gc]-/.test(name)) ?? ''
+                const illustrated = cards.filter(el => el.dataset.shape !== 'square')
 
                 return {
-                    shapes: [...new Set(cards.map(el => el.dataset.shape))].sort(),
-                    horizontalUsers: cards.filter(el => el.dataset.shape === 'horizontal').map(el => Number(/used by (\d+)/.exec(el.querySelector('.catalog-tile__line')?.textContent ?? '')?.[1] ?? 0)),
+                    tiles: band.querySelectorAll('.catalog-band__tile').length,
+                    buttons: band.querySelectorAll(`[data-cy^="${ prefix }-category-"]`).length,
+                    counts: [...band.querySelectorAll('.catalog-band__count')].every(el => /\d/.test(el.textContent ?? '')),
+                    select: document.querySelectorAll(`[data-cy="${ prefix }-category-all"], .catalog-band__folded, .catalog-band__featured`).length,
+                    illustrated: illustrated.length,
+                    plateless: illustrated.filter(el => plateIcon(el) === '').length,
+                    foreignIcons: illustrated.filter(el => !bandIcons.includes(plateIcon(el))).map(el => el.dataset.cy),
                     squaresWithPlate: cards.filter(el => el.dataset.shape === 'square' && el.querySelector('.catalog-tile__plate')).length
                 }
             }, route)
 
-            expect(report.shapes).not.toContain('vertical')
-            expect(report.squaresWithPlate).toBe(0)
-            for (const users of report.horizontalUsers) expect(users).toBeGreaterThanOrEqual(3)
+            expect(report.tiles, 'une tuile illustrée par catégorie').toBeGreaterThan(0)
+            expect(report.buttons, 'chaque catégorie est une tuile, aucune puce').toBe(report.tiles)
+            expect(report.counts, 'chaque tuile porte son compteur').toBe(true)
+            expect(report.select, 'ni select « toutes les catégories » ni puces repliées').toBe(0)
+            expect(report.illustrated, 'au moins une carte horizontale ou verticale, avec son image').toBeGreaterThan(0)
+            expect(report.plateless, 'une carte illustrée a une icône').toBe(0)
+            expect(report.foreignIcons, 'l\'image d\'une carte est celle de sa catégorie, la même que sa tuile').toEqual([])
+            expect(report.squaresWithPlate, 'un carré est du texte seul').toBe(0)
         })
     }
 })
@@ -680,16 +696,9 @@ test.describe('« lié à [composant] »', () => {
             const uses = page.locator(`[data-cy="${ route }-uses"]`)
             await expect(uses).toBeVisible()
 
-            // Un composant réellement lié à une entrée de la liste : le 1er nom de la ligne « utilisé par » d'une carte horizontale.
-            const slug = await page.evaluate(prefix => {
-                const line = document.querySelector(`article[data-cy^="${ prefix }-card-"][data-shape="horizontal"] .catalog-tile__line`)
-                return line?.textContent?.split(' · ')[1]?.split(', ')[0]?.trim() ?? null
-            }, route)
-            test.skip(slug === null, 'aucune tuile large avec ses composants dans cette liste')
-
+            // Chaque option de la liste est, par construction, un composant lié à au moins une entrée : la 1re, toujours rendue (la liste peut être longue).
             await uses.click()
-            const option = page.locator('[role="option"]', { hasText: new RegExp(`^${ slug }$`) }).first()
-            await option.click()
+            await page.locator('[role="option"]').first().click()
 
             await expect(page).toHaveURL(/[?&]lie=/)
             const linked = await tiles(page, route).count()

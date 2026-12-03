@@ -80,8 +80,6 @@ export interface ICatalogTile {
     family: string[]
     usedBy: ICatalogUsedBy[]
     /** Slug de TOUS les composants qui l'emploient (`usedBy` n'en montre que quelques-uns). */
-    /** Aquarelles distinctes des composants qui l'emploient (celles qui existent), pour la planche d'une carte horizontale. */
-    usedByIcons: string[]
     usedBySlugs: string[]
     usedByCount: number
     values: string[]
@@ -155,7 +153,6 @@ export interface ICatalogCategoryBandProps {
 
 export interface ICatalogCategoryBandEmits {
     (e: 'toggle', key: string): void
-    (e: 'update:selected', keys: string[]): void
 }
 
 export interface ICatalogActiveFiltersProps {

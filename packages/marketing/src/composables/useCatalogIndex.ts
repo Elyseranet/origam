@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { CATALOG_API_KINDS, CATALOG_CARD_SEED_KEY, CATALOG_INDEX_ROUTES, CATALOG_SHAPE_WEIGHTS, CATALOG_TILE_MAX_LISTED, CATALOG_TILE_MAX_USER_ICONS } from '~/consts/catalog-mosaic.const'
+import { CATALOG_CARD_SEED_KEY, CATALOG_INDEX_ROUTES, CATALOG_SHAPE_WEIGHTS, CATALOG_TILE_MAX_LISTED } from '~/consts/catalog-mosaic.const'
 import { CATALOG_CATEGORY_ICONS } from '~/consts/catalog-icon.const'
 import { CATALOG_CATEGORY_PASTEL, CATALOG_PASTEL_FALLBACK } from '~/consts/catalog-tile.const'
 import { CATALOG_FILTER_FACET, CATALOG_QUERY_KEY } from '~/enums/catalog-mosaic.enum'
@@ -16,7 +16,7 @@ import type {
 } from '~/interfaces/catalog-index.interface'
 import type { ICatalogCategoryTile } from '~/interfaces/catalog-tile.interface'
 import type { TReferenceKind } from '~/types/api-reference.type'
-import { catalogComponentIcon, catalogIcon } from '~/utils/catalog-icon.util'
+import { catalogIcon } from '~/utils/catalog-icon.util'
 import { drawCardFormats } from '~/utils/catalog-card-draw.util'
 import { filterTiles, normalizeSearch } from '~/utils/catalog-mosaic.util'
 
@@ -99,6 +99,9 @@ export async function useCatalogIndex (kind: TReferenceKind) {
             }))
     })
 
+    // L'image d'une entrée API est celle de sa catégorie (les entrées n'ont pas d'illustration propre) : la même que sa tuile de la bande.
+    const categoryIcons = computed(() => new Map(categories.value.map(category => [category.key, category.icon])))
+
     const categoryLabel = (key: string | null): string => categories.value.find(category => category.key === key)?.label ?? key ?? ''
 
     /*********************************************************
@@ -119,7 +122,7 @@ export async function useCatalogIndex (kind: TReferenceKind) {
     const draws = computed(() => drawCardFormats(
         entries.value.map(entry => ({ slug: entry.slug, shapes: entry.tileShapes ?? ['square'] })),
         seed.value,
-        CATALOG_SHAPE_WEIGHTS[CATALOG_API_KINDS.includes(kind) || kind === 'directive' ? 'api' : 'component']
+        CATALOG_SHAPE_WEIGHTS
     ))
 
     const toTile = (entry: ICatalogEntry): ICatalogTile => {
@@ -135,7 +138,7 @@ export async function useCatalogIndex (kind: TReferenceKind) {
             slug: entry.slug,
             name: entry.name,
             to: `${ CATALOG_INDEX_ROUTES[kind] }/${ entry.slug }`,
-            icon: catalogIcon(kind, entry.slug),
+            icon: kind === 'component' ? catalogIcon(kind, entry.slug) : categoryIcons.value.get(category ?? '') ?? CATALOG_CATEGORY_ICONS[kind],
             category,
             categoryLabel: category ? categoryLabel(category) : '',
             pastel: CATALOG_CATEGORY_PASTEL[category ?? ''] ?? CATALOG_PASTEL_FALLBACK,
@@ -145,7 +148,6 @@ export async function useCatalogIndex (kind: TReferenceKind) {
             tags,
             family,
             usedBy: (entry.usedBy ?? []).slice(0, CATALOG_TILE_MAX_LISTED).map(user => ({ slug: user.slug, name: user.name, icon: catalogIcon('component', user.slug) })),
-            usedByIcons: [...new Set((entry.usedBy ?? []).map(user => catalogComponentIcon(user.slug)).filter((icon): icon is string => icon !== null))].slice(0, CATALOG_TILE_MAX_USER_ICONS),
             usedBySlugs: (entry.usedBy ?? []).map(user => user.slug),
             usedByCount: entry.usedByComponentCount ?? entry.usedBy?.length ?? 0,
             values: values.slice(0, CATALOG_TILE_MAX_LISTED * 2),
@@ -191,7 +193,6 @@ export async function useCatalogIndex (kind: TReferenceKind) {
     const toggle = (list: string[], key: string) => (list.includes(key) ? list.filter(item => item !== key) : [...list, key])
 
     const setQuery = (query: string) => writeFilters({ ...filters.value, query })
-    const setCategories = (categoriesKeys: string[]) => writeFilters({ ...filters.value, categories: categoriesKeys })
     const toggleCategory = (key: string) => writeFilters({ ...filters.value, categories: toggle(filters.value.categories, key) })
 
     const setUses = (uses: string) => writeFilters({ ...filters.value, uses })
@@ -248,7 +249,6 @@ export async function useCatalogIndex (kind: TReferenceKind) {
         hasFilters,
         total: computed(() => entries.value.length),
         setQuery,
-        setCategories,
         setUses,
         usesOptions,
         toggleCategory,

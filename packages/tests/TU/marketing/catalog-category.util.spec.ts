@@ -1,8 +1,11 @@
 /**
  * catalog-category.util.spec.ts — catégories de la mosaïque, catégorisation des composables, lignes `doc_category` (#1680).
  */
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
+import { CATALOG_CATEGORY_ICON_OVERRIDES } from '../../../marketing/src/consts/catalog-category-meta.const'
 import { CATALOG_CATEGORY_ICONS } from '../../../marketing/src/consts/catalog-icon.const'
 import { COMPOSABLE_FALLBACK_CATEGORY } from '../../../marketing/src/consts/composable-category.const'
 import { buildCategoryRows, categoryIcon, categoryKeySegment, categoryLabelKey, resolveEntryCategory } from '../../../marketing/src/utils/catalog-category.util'
@@ -113,6 +116,20 @@ describe('categoryIcon', () => {
 
     it('mot-clé : une icône de nature', () => {
         expect(categoryIcon('const', 'Date & Time')).toBe('og-g-calendar')
+    })
+
+    it('chaque icône de la table existe dans le sprite : jamais une carte sans image (#1733)', () => {
+        const css = readFileSync(resolve(process.cwd(), '../marketing/src/assets/css/origam-icons.css'), 'utf8')
+
+        for (const [category, icon] of Object.entries(CATALOG_CATEGORY_ICON_OVERRIDES)) {
+            expect(css, `${ category } → ${ icon }`).toContain(`.${ icon }`)
+        }
+    })
+
+    it('catégorie que le mot-clé ratait : l\'icône qui dit ce qu\'elle fait (#1733)', () => {
+        expect(categoryIcon('interface', 'Performance')).toBe('og-g-speedometer')
+        expect(categoryIcon('const', 'Browser & Runtime')).toBe('og-g-cpu')
+        expect(categoryIcon('util', 'Commons')).toBe('og-g-packages')
     })
 
     it('rien ne correspond : l\'icône de la famille', () => {
