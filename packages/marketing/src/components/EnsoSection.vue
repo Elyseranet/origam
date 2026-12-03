@@ -72,6 +72,8 @@ defineExpose({})
 </script>
 
 <style scoped lang="scss">
+@use '../assets/scss/enso-wash' as wash;
+
 .enso-section {
     --enso-section---bg: var(--origam-color__surface---default);
     --enso-section---padding-start: 56px;
@@ -123,11 +125,7 @@ defineExpose({})
         inset-inline: 0;
         inset-block-start: -200px;
         block-size: 201px;
-        background:
-            radial-gradient(ellipse 34% 75% at 14% 100%, var(--enso-section---bg) 35%, transparent 72%),
-            radial-gradient(ellipse 44% 95% at 62% 100%, var(--enso-section---bg) 30%, transparent 75%),
-            radial-gradient(ellipse 26% 60% at 93% 100%, var(--enso-section---bg) 35%, transparent 72%),
-            linear-gradient(to bottom, transparent 20%, var(--enso-section---bg));
+        background: wash.enso-wash(var(--enso-section---bg));
     }
 
     // Sous l'en-tête : même lavis, plus court. L'en-tête a `z-index: 2` : le lavis (1) passe SOUS son texte et son décor, il ne les recouvre jamais.
@@ -136,11 +134,7 @@ defineExpose({})
         inset-inline: 0;
         inset-block-start: -100px;
         block-size: 101px;
-        background:
-            radial-gradient(ellipse 34% 75% at 14% 100%, var(--enso-section---bg) 35%, transparent 72%),
-            radial-gradient(ellipse 44% 95% at 62% 100%, var(--enso-section---bg) 30%, transparent 75%),
-            radial-gradient(ellipse 26% 60% at 93% 100%, var(--enso-section---bg) 35%, transparent 72%),
-            linear-gradient(to bottom, transparent 20%, var(--enso-section---bg));
+        background: wash.enso-wash(var(--enso-section---bg));
     }
 
     // T2 : retour vers default, bord de pinceau sec qui mord vers le haut (bas plein à 50 %).

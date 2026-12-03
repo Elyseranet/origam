@@ -22,7 +22,9 @@ const row = (slug: string, category: string | null, domain: string | null = null
     name: slug.toUpperCase(),
     category,
     domain,
-    parent_slug: parent
+    parent_slug: parent,
+    description_key: `${slug}.desc`,
+    description_fallback: `${slug} description`
 })
 
 const slugs = (rows: ICatalogSequenceRow[]) => rows.map(r => r.slug)
@@ -38,8 +40,8 @@ describe('orderCatalogSequence — groupé par catégorie, pas trié par nom', (
     it('contrairement à un tri par nom, a et b ne sont PAS voisins', () => {
         const seq = orderCatalogSequence('interface', rows, ['Alpha', 'Zeta'])
 
-        expect(neighboursIn(seq, 'a').prev?.slug).toBe('d')
-        expect(neighboursIn(seq, 'a').next?.slug).toBe('c')
+        expect(neighboursIn('interface', seq, 'a').prev?.slug).toBe('d')
+        expect(neighboursIn('interface', seq, 'a').next?.slug).toBe('c')
     })
 
     it('exclut les membres de famille de l’index', () => {
@@ -106,17 +108,25 @@ describe('orderSiblings — frères d’un composant membre de famille', () => {
 
 describe('neighboursIn', () => {
     const seq = [row('a', 'x'), row('b', 'x'), row('c', 'x')]
+    const card = (slug: string) => ({ slug, name: slug.toUpperCase(), category: 'x', descriptionKey: `${slug}.desc`, descriptionFallback: `${slug} description` })
 
     it('bords : pas de précédent au début, pas de suivant à la fin', () => {
-        expect(neighboursIn(seq, 'a')).toEqual({ prev: null, next: { slug: 'b', name: 'B' } })
-        expect(neighboursIn(seq, 'c')).toEqual({ prev: { slug: 'b', name: 'B' }, next: null })
+        expect(neighboursIn('interface', seq, 'a')).toEqual({ prev: null, next: card('b') })
+        expect(neighboursIn('interface', seq, 'c')).toEqual({ prev: card('b'), next: null })
+    })
+
+    it('un composable porte son domaine comme groupe, jamais sa catégorie (#1700)', () => {
+        const composables = [row('use-a', 'ignored', 'dom-a'), row('use-b', 'ignored', 'dom-b')]
+
+        expect(neighboursIn('composable', composables, 'use-a').next?.category).toBe('dom-b')
+        expect(neighboursIn('interface', composables, 'use-a').next?.category).toBe('ignored')
     })
 
     it('slug absent de la séquence : aucun voisin, pas d’exception', () => {
-        expect(neighboursIn(seq, 'zzz')).toEqual({ prev: null, next: null })
+        expect(neighboursIn('interface', seq, 'zzz')).toEqual({ prev: null, next: null })
     })
 
     it('séquence à un seul élément : ni précédent ni suivant', () => {
-        expect(neighboursIn([row('solo', 'x')], 'solo')).toEqual({ prev: null, next: null })
+        expect(neighboursIn('interface', [row('solo', 'x')], 'solo')).toEqual({ prev: null, next: null })
     })
 })

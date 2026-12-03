@@ -1,0 +1,145 @@
+/**
+ * catalog-category.util.spec.ts — catégories de la mosaïque, catégorisation des composables, lignes `doc_category` (#1680).
+ */
+import { describe, expect, it } from 'vitest'
+
+import { CATALOG_CATEGORY_ICONS } from '../../../marketing/src/consts/catalog-icon.const'
+import { COMPOSABLE_FALLBACK_CATEGORY } from '../../../marketing/src/consts/composable-category.const'
+import { buildCategoryRows, categoryIcon, categoryKeySegment, categoryLabelKey, resolveEntryCategory } from '../../../marketing/src/utils/catalog-category.util'
+
+const COMPONENT_CATEGORIES = new Map([
+    ['audio', 'Media'],
+    ['data-table', 'Data Display'],
+    ['text-field', 'Form & Input']
+])
+
+const composable = (name: string, domain: string, category: string | null = null) => ({ name, domain, category })
+
+describe('categoryKeySegment', () => {
+    it.each([
+        ['Form & Input', 'form_input'],
+        ['Nuxt / SSR', 'nuxt_ssr'],
+        ['Color & A11y', 'color_a11y'],
+        ['DataTable', 'datatable'],
+        ['Data Table', 'data_table'],
+        ['QR Code', 'qr_code'],
+        ['QrCode', 'qrcode']
+    ])('%s → %s', (input, expected) => {
+        expect(categoryKeySegment(input)).toBe(expected)
+    })
+
+    it('est du snake_case minuscule', () => {
+        expect(categoryLabelKey('component', 'Overlay & Surface')).toMatch(/^catalog_categories\.component\.[a-z0-9_]+$/)
+    })
+})
+
+describe('resolveEntryCategory', () => {
+    it('hors composables : la catégorie stockée, telle quelle', () => {
+        expect(resolveEntryCategory('type', { name: 'TX', category: 'Layout' }, COMPONENT_CATEGORIES)).toBe('Layout')
+        expect(resolveEntryCategory('type', { name: 'TX', category: null }, COMPONENT_CATEGORIES)).toBe('')
+    })
+
+    it('un composable hors Commons prend la catégorie du composant homonyme', () => {
+        expect(resolveEntryCategory('composable', composable('useAudio', 'Audio'), COMPONENT_CATEGORIES)).toBe('Media')
+        expect(resolveEntryCategory('composable', composable('useDataTable', 'DataTable', 'DataTable'), COMPONENT_CATEGORIES)).toBe('Data Display')
+    })
+
+    it('un domaine sans composant homonyme passe par la table', () => {
+        expect(resolveEntryCategory('composable', composable('useTextarea', 'Textarea'), COMPONENT_CATEGORIES)).toBe('Form & Input')
+    })
+
+    it('un domaine inconnu retombe sur la catégorie de repli', () => {
+        expect(resolveEntryCategory('composable', composable('useX', 'Nope'), COMPONENT_CATEGORIES)).toBe(COMPOSABLE_FALLBACK_CATEGORY)
+    })
+
+    it('Commons : classé par nom', () => {
+        const at = (name: string) => resolveEntryCategory('composable', composable(name, 'Commons'), COMPONENT_CATEGORIES)
+
+        expect(at('useBorder')).toBe('Style & Theming')
+        expect(at('useBothColor')).toBe('Style & Theming')
+        expect(at('useScroll')).toBe('Scroll & Observers')
+        expect(at('useGroupItem')).toBe('Selection & Data')
+        expect(at('useRouter')).toBe('Navigation')
+        expect(at('useHover')).toBe('Interaction & State')
+        expect(at('useValidation')).toBe('Form & Input')
+    })
+
+    it('la catégorie stockée d\'un composable n\'est pas lue (« Commons » ne veut rien dire)', () => {
+        expect(resolveEntryCategory('composable', composable('useColor', 'Commons', 'Commons'), COMPONENT_CATEGORIES)).toBe('Style & Theming')
+    })
+})
+
+describe('les 89 composables du dossier Commons (mesurés sur la base le 2026-12-02)', () => {
+    const COMMONS = ('useAccessibleCommand useActivator useActive useAdjacent useAdjacentInner useAudio useBackButton useBackdrop '
+        + 'useBackgroundColor useBorder useBothColor useColor useColorEffect useContent useCreateLayout useCssSupportClient useDate '
+        + 'useDatePickerCalendar useDefaults useDelay useDensity useDimension useDisplay useDragResizer useElevation useEventListener '
+        + 'useFilter useFocus useGoTo useGroup useGroupItem useGroupSiblingLink useHotkey useHover useHydration useIntersectionObserver '
+        + 'useItems useLayoutItem useLayoutMain useLazy useLink useLoader useLocale useLocation useLocationStrategies useMargin useMessage '
+        + 'useNested useNestedGroupActivator useNestedItem useOpacity usePadding usePassedProps usePopupDialogAria usePosition useProps '
+        + 'useRefs useResizeObserver useRounded useRoute useRouter useRtl useScopeId useScroll useScrolling useScrollStrategies useSelectLink '
+        + 'useSize useSsrBoot useStack useStateEffect useStateFlag useStatus useSticky useStyle useStyleTag useTeleport useTeleportTypography '
+        + 'useTextColor useThrottleFn useToggleScope useTouch useTypography useUnsupportedProp useValidation useVariant useVelocity useVirtual useVModel').split(' ')
+
+    const categories = new Map(COMMONS.map(n => [n, resolveEntryCategory('composable', composable(n, 'Commons'), COMPONENT_CATEGORIES)]))
+
+    it('liste bien 89 noms', () => {
+        expect(COMMONS).toHaveLength(89)
+    })
+
+    it('chaque composable est reconnu par une règle de nom, sauf ceux de la liste « Internals & Reactivity »', () => {
+        const fallback = [...categories].filter(([, c]) => c === COMPOSABLE_FALLBACK_CATEGORY).map(([n]) => n)
+
+        expect(fallback.sort()).toEqual([
+            'useContent', 'useCssSupportClient', 'useDefaults', 'usePassedProps', 'useProps',
+            'useRefs', 'useScopeId', 'useSsrBoot', 'useHydration', 'useStack', 'useTeleport', 'useToggleScope',
+            'useUnsupportedProp', 'useVModel'
+        ].sort())
+    })
+
+    it('« Commons » n\'est plus une catégorie', () => {
+        expect([...categories.values()]).not.toContain('Commons')
+    })
+})
+
+describe('categoryIcon', () => {
+    it('catégorie curatée : son icône', () => {
+        expect(categoryIcon('component', 'Form & Input')).toBe('og-g-text-box')
+    })
+
+    it('nom de composant : son aquarelle', () => {
+        expect(categoryIcon('type', 'DataTable')).toBe('og-c-data-table')
+        expect(categoryIcon('type', 'Btn')).toBe('og-c-button')
+    })
+
+    it('mot-clé : une icône de nature', () => {
+        expect(categoryIcon('const', 'Date & Time')).toBe('og-g-calendar')
+    })
+
+    it('rien ne correspond : l\'icône de la famille', () => {
+        expect(categoryIcon('enum', 'Zzz Qqq')).toBe(CATALOG_CATEGORY_ICONS.enum)
+    })
+})
+
+describe('buildCategoryRows', () => {
+    it('ordre curaté d\'abord, puis alphabétique, positions consécutives', () => {
+        const rows = buildCategoryRows('component', ['Zeta', 'Media', 'Form & Input', 'Alpha', 'Media'])
+
+        expect(rows.map(r => r.key)).toEqual(['Form & Input', 'Media', 'Alpha', 'Zeta'])
+        expect(rows.map(r => r.position)).toEqual([0, 1, 2, 3])
+    })
+
+    it('porte kind, clé i18n, libellé de repli et icône', () => {
+        expect(buildCategoryRows('component', ['Media'])[0]).toEqual({
+            kind: 'component',
+            key: 'Media',
+            label_key: 'catalog_categories.component.media',
+            label_fallback: 'Media',
+            icon: 'og-g-gallery',
+            position: 0
+        })
+    })
+
+    it('ignore la catégorie vide', () => {
+        expect(buildCategoryRows('util', ['', 'Color'])).toHaveLength(1)
+    })
+})

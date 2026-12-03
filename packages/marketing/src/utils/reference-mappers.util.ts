@@ -58,6 +58,7 @@ import type { IComponentChildren, IComposableChildren, IConstChildren, IDirectiv
 import type { IReferenceRow } from '../interfaces/reference-row.interface'
 import type { TDescriptionsBySlug } from '../types/api-reference.type'
 import type { TLocaleCode } from '../types/i18n.type'
+import { enumMemberValues } from './enum-member-values.util'
 
 // ─── Shared child-row mappers ──────────────────────────────────────────────
 
@@ -109,6 +110,58 @@ function mapSlotRow (row: any): IReferenceRow {
     }
 }
 
+/**
+ * Les blocs `kind_extra` (exposed / cssVars / tokens) sont stockés sous leur
+ * forme d'origine — `name`, `defaultValue`, `tokenPath` — et non en
+ * `IReferenceRow`. Passés tels quels, `RowList` lisait `label` / `value`
+ * vides : une ligne « exposed » ne montrait que son type, une variable CSS
+ * que sa description (§4.4 / §4.5 / §4.6). `label` déjà posé est respecté.
+ */
+export function mapExposedRow (row: any): IReferenceRow {
+    return {
+        label: row.label ?? row.name ?? '',
+        type: row.type ?? undefined,
+        descriptionKey: row.descriptionKey ?? '',
+        descriptionFallback: row.descriptionFallback ?? '',
+    }
+}
+
+export function mapCssVarRow (row: any): IReferenceRow {
+    return {
+        label: row.label ?? row.name ?? '',
+        value: row.value ?? row.defaultValue ?? '',
+        descriptionKey: row.descriptionKey ?? '',
+        descriptionFallback: row.descriptionFallback ?? '',
+    }
+}
+
+/** Une ligne de jeton : chemin, valeur par défaut, utilité. Le type CSS (`color`, `dimension`) n'est pas repris : il n'aide pas à choisir quoi surcharger. */
+export function mapTokenRow (row: any): IReferenceRow {
+    return {
+        label: row.label ?? row.tokenPath ?? '',
+        value: row.value ?? '',
+        descriptionKey: row.descriptionKey ?? '',
+        descriptionFallback: row.descriptionFallback ?? '',
+    }
+}
+
+/**
+ * Jamais de lien de type mort (§4.2) : une référence `type` / `enum` dont aucune
+ * page n'existe (`known` = ensemble `kind:slug` des entrées vivantes) redevient
+ * un type affiché sans lien. Mesuré sur le seed : `TColor` slugué `t-color`
+ * (la page est `color`), `RouteLocationRaw` (type de vue-router, sans page).
+ */
+export function dropDeadTypeRef<T extends Record<string, any>> (row: T, kindKey: keyof T, slugKey: keyof T, known: ReadonlySet<string>): T {
+    const kind = row[kindKey]
+    const slug = row[slugKey]
+
+    if ((kind === 'type' || kind === 'enum') && slug && !known.has(`${ kind }:${ slug }`)) {
+        return { ...row, [kindKey]: 'primitive', [slugKey]: '' }
+    }
+
+    return row
+}
+
 function mapComponentExample (row: any): IComponentExample {
     return {
         titleKey: row.title_key ?? '',
@@ -158,9 +211,10 @@ function mapUtilReturn (row: any): IReferenceRow {
     }
 }
 
-function mapEnumValue (row: any): IReferenceRow {
+function mapEnumValue (row: any, memberValues: Record<string, string> = {}): IReferenceRow {
     return {
         label: row.value,
+        value: memberValues[String(row.value).split('.').pop() ?? ''],
         descriptionKey: row.description_key ?? '',
         descriptionFallback: row.description_fallback ?? '',
     }
@@ -365,13 +419,13 @@ export function mapComponentDoc (entry: any, ch: IComponentChildren, _locale?: T
         parentSlug: entry.parent_slug ?? undefined,
         storyUrl: entry.story_url ?? undefined,
         docUrl: entry.doc_url ?? undefined,
-        // Rich blocks stored in kind_extra already match the interfaces — pass through.
+        // Rich blocks stored in kind_extra: anatomy / a11y / playground pass through; rows are normalised above.
         anatomy: kindExtra.anatomy as IComponentDoc['anatomy'],
-        cssVars: kindExtra.cssVars as IComponentDoc['cssVars'],
-        exposed: kindExtra.exposed as IComponentDoc['exposed'],
+        cssVars: Array.isArray(kindExtra.cssVars) ? kindExtra.cssVars.map(mapCssVarRow) : undefined,
+        exposed: Array.isArray(kindExtra.exposed) ? kindExtra.exposed.map(mapExposedRow) : undefined,
         composable: kindExtra.composable as IComponentDoc['composable'],
         a11y: kindExtra.a11y as IComponentDoc['a11y'],
-        tokens: kindExtra.tokens as IComponentDoc['tokens'],
+        tokens: kindExtra.tokens?.excerpt ? { ...kindExtra.tokens, excerpt: kindExtra.tokens.excerpt.map(mapTokenRow) } : kindExtra.tokens as IComponentDoc['tokens'],
         playground: kindExtra.playground as IComponentDoc['playground'],
         previewVariants: kindExtra.previewVariants as IComponentDoc['previewVariants'],
     }
@@ -456,8 +510,8 @@ export function mapDirectiveDoc (entry: any, ch: IDirectiveChildren, _locale?: T
         category: entry.category ?? 'Directive',
         descriptionKey: entry.description_key ?? '',
         descriptionFallback: entry.description_fallback ?? '',
-        signatureSummary: entry.signature ?? '',
-        signatureCode: entry.definition ?? '',
+        signatureSummary: (kindExtra.signatureSummary as string | undefined) ?? '',
+        signatureCode: entry.signature ?? '',
         signatureLang: (kindExtra.signatureLang as string | undefined) ?? 'ts',
         args: ch.args.length > 0 ? ch.args.map(mapDirectiveArg) : undefined,
         modifiers: ch.modifiers.length > 0 ? ch.modifiers.map(mapDirectiveModifier) : undefined,
@@ -484,7 +538,7 @@ export function mapEnumDoc (entry: any, ch: IEnumChildren, _locale?: TLocaleCode
         category: entry.category ?? '',
         descriptionKey: entry.description_key ?? '',
         descriptionFallback: entry.description_fallback ?? '',
-        values: ch.values.map(mapEnumValue),
+        values: ch.values.map((r: any) => mapEnumValue(r, enumMemberValues(entry.definition ?? ''))),
         usedBy: usedByRels.map((r: any): IEnumUsedByEntry => ({
             slug: r.to_slug ?? '',
             name: r.to_name ?? '',

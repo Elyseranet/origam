@@ -1,4 +1,5 @@
 import type { IReferenceRow } from '~/interfaces/reference-row.interface'
+import type { ICatalogImportable } from './catalog-import.interface'
 
 /**
  * Catalog entry — one row in the flat component list displayed on /components.
@@ -75,7 +76,7 @@ export interface IComponentRelated {
  * Per-component documentation data — drives the /components/[slug].vue template.
  * One file per component under src/consts/components/{slug}.const.ts.
  */
-export interface IComponentDoc {
+export interface IComponentDoc extends ICatalogImportable {
     /** Must match the catalog entry slug exactly */
     slug: string
     /** Display name (PascalCase) */
@@ -241,6 +242,12 @@ export interface IComponentAnatomyLegendItem {
     /** Description with optional inline code snippets */
     descriptionKey: string
     descriptionFallback: string
+    /**
+     * Slots whose content lands in this zone (§4.3). Written when the annotated
+     * snippet cannot say so (no `anatomy.code`, or a composite whose template has
+     * no BEM class) ; otherwise the zone is deduced from the snippet.
+     */
+    slots?: string[]
 }
 
 /**

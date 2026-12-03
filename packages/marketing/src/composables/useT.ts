@@ -1,4 +1,5 @@
 import { useI18n } from 'vue-i18n'
+import type { IPluralFallback } from '~/interfaces/i18n.interface'
 
 /**
  * Thin i18n helper enforcing the `t('key', 'fallback')` contract used across
@@ -17,5 +18,14 @@ export function useT () {
         return fallback ?? key
     }
 
-    return { t, locale, locales }
+    /** Libellé chiffré au pluriel : `<key>.one` / `<key>.other` selon `Intl.PluralRules` de la locale (FR : 0 et 1 → `one`). */
+    const tn = (key: string, count: number, fallback: IPluralFallback, named: Record<string, string | number> = {}): string => {
+        const form = new Intl.PluralRules(locale.value).select(count) === 'one' ? 'one' : 'other'
+        const values = { ...named, count }
+
+        // Le repli n'est pas interpolé par vue-i18n : ses `{x}` sont posés ici.
+        return Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${ name }}`, String(value)), t(`${ key }.${ form }`, fallback[form], values))
+    }
+
+    return { t, tn, locale, locales }
 }

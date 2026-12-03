@@ -1,4 +1,5 @@
 import type { IReferenceRow } from '~/interfaces/reference-row.interface'
+import type { ICatalogImportable } from './catalog-import.interface'
 
 /**
  * An enum-API entry in the /enums catalogue.
@@ -26,7 +27,7 @@ export interface IEnumEntry {
  * consts/enums/{slug}.const.ts. Mirrors {@link ITypeDoc} without the
  * `kind` field (always an enum).
  */
-export interface IEnumDoc {
+export interface IEnumDoc extends ICatalogImportable {
     /** Must match the catalog entry slug exactly */
     slug: string
     /** Display name, e.g. "DENSITY", "VARIANT" */

@@ -1,6 +1,6 @@
 /**
  * HomeLibrary e2e spec (#1517, lot 4B) — the 7 category cards open the REAL
- * catalogue category they stand for (`/components#components-category-…`).
+ * catalogue category they stand for (`/components?categorie=…`, the list opens already filtered).
  *
  * Requires `<home-library>` to be mounted on the home page.
  *
@@ -41,15 +41,15 @@ test.describe('HomeLibrary section', () => {
     })
 
     for (const [key, category] of CARDS) {
-        test(`card "${key}" opens the "${category}" catalogue group`, async ({ page }) => {
+        test(`card "${key}" opens the catalogue filtered on "${category}"`, async ({ page }) => {
             await page.goto(BASE, { waitUntil: 'domcontentloaded' })
             await page.locator(`[data-cy="library-card-${key}"]`).click()
-            await page.waitForURL(/\/components#components-category-/)
+            await page.waitForURL(/\/components\?categorie=/)
 
-            const anchor = page.url().split('#')[1]
-            const group = page.locator(`#${anchor}`)
-            await expect(group).toBeVisible()
-            await expect(group.locator('h2').first()).toHaveText(category)
+            const pressed = page.locator(`[data-cy="components-category-${category}"]`)
+            await expect(pressed).toHaveAttribute('aria-pressed', 'true')
+            await expect(pressed).toContainText(category)
+            await expect(page.locator('[data-cy^="components-card-"]').first()).toBeVisible()
         })
     }
 })

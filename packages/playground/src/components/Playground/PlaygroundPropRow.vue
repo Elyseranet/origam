@@ -4,22 +4,40 @@
             :class="rowClasses"
             :data-cy="`playground-prop-${row.definition.name}`"
     >
-        <span class="pg-prop__head">
-            <span class="pg-prop__name">{{ row.definition.name }}</span>
-            <span
-                    v-if="row.definition.required"
-                    class="pg-prop__badge"
-            >{{ requiredLabel }}</span>
-            <code class="pg-prop__type">{{ typeLabel }}</code>
-        </span>
+        <div class="pg-prop__line">
+            <origam-tooltip
+                    :text="typeLabel"
+                    location="start"
+            >
+                <template #activator="{ props: activatorProps }">
+                    <span
+                            v-bind="activatorProps"
+                            class="pg-prop__name"
+                            tabindex="0"
+                            :data-cy="`playground-prop-name-${row.definition.name}`"
+                    >
+                        <span
+                                v-if="isSet"
+                                class="pg-prop__dot"
+                                aria-hidden="true"
+                        />
+                        <span class="pg-prop__label">{{ row.definition.name }}</span>
+                        <span
+                                v-if="row.definition.required"
+                                class="pg-prop__badge"
+                        >{{ requiredLabel }}</span>
+                    </span>
+                </template>
+            </origam-tooltip>
 
-        <playground-prop-control
-                :definition="row.definition"
-                :value="values[row.definition.name]"
-                :is-set="isSet"
-                @set="handleSet(row.definition.name, $event)"
-                @reset="handleReset(row.definition.name)"
-        />
+            <playground-prop-control
+                    :definition="row.definition"
+                    :value="values[row.definition.name]"
+                    :is-set="isSet"
+                    @set="handleSet(row.definition.name, $event)"
+                    @reset="handleReset(row.definition.name)"
+            />
+        </div>
 
         <details
                 v-if="row.fold"
@@ -37,13 +55,23 @@
                         v-for="definition in foldDefinitionsFor(axis.names)"
                         :key="definition.name"
                 >
-                    <playground-prop-control
-                            :definition="definition"
-                            :value="values[definition.name]"
-                            :is-set="isNameSet(definition.name)"
-                            @set="handleSet(definition.name, $event)"
-                            @reset="handleReset(definition.name)"
-                    />
+                    <div class="pg-prop__line">
+                        <span class="pg-prop__name">
+                            <span
+                                    v-if="isNameSet(definition.name)"
+                                    class="pg-prop__dot"
+                                    aria-hidden="true"
+                            />
+                            <span class="pg-prop__label">{{ definition.name }}</span>
+                        </span>
+                        <playground-prop-control
+                                :definition="definition"
+                                :value="values[definition.name]"
+                                :is-set="isNameSet(definition.name)"
+                                @set="handleSet(definition.name, $event)"
+                                @reset="handleReset(definition.name)"
+                        />
+                    </div>
                 </template>
             </div>
         </details>
@@ -126,26 +154,39 @@
 
 <style lang="scss" scoped>
     .pg-prop {
-        display: grid;
-        gap: var(--pg-prop---gap, 4px);
-        padding-block: var(--pg-prop---padding-block, 6px);
-        padding-inline: var(--pg-prop---padding-inline, 6px);
         border-block-end: 1px solid var(--pg-prop---border-color, var(--origam-color__border---subtle));
-        border-inline-start: 3px solid transparent;
 
-        &--set {
-            background: var(--pg-prop--set---background-color, var(--origam-color__surface---sunken));
-            border-inline-start-color: var(--pg-prop--set---accent-color, var(--origam-color__action--primary---bg));
-        }
-
-        &__head {
-            display: flex;
-            align-items: baseline;
-            gap: var(--pg-prop__head---gap, 8px);
+        &__line {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            align-items: center;
+            gap: var(--pg-prop---gap, 8px);
+            min-block-size: var(--pg-prop---row-height, 34px);
+            padding-inline: var(--pg-prop---padding-inline, 4px);
         }
 
         &__name {
-            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--pg-prop__head---gap, 5px);
+            min-inline-size: 0;
+            font-size: var(--pg-prop__name---font-size, 0.8rem);
+            font-weight: 500;
+            cursor: help;
+        }
+
+        &__label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        &__dot {
+            flex: none;
+            inline-size: 6px;
+            block-size: 6px;
+            border-radius: 50%;
+            background: var(--pg-prop--set---accent-color, var(--origam-color__sun---500, var(--origam-color__action--primary---bg)));
         }
 
         &__badge {
@@ -155,22 +196,20 @@
             background: var(--pg-prop__badge---background-color, var(--origam-color__feedback--warning---bg));
         }
 
-        &__type {
-            margin-inline-start: auto;
-            opacity: 0.6;
-            font-size: 0.8em;
-            overflow-wrap: anywhere;
-            text-align: end;
+        &__fold > summary {
+            padding: 4px;
+            font-size: 0.75rem;
+            color: var(--origam-color__text---secondary);
+            cursor: pointer;
         }
 
         &__axis {
             display: grid;
-            gap: var(--pg-prop---gap, 4px);
         }
 
         &__axis-label {
-            margin: 4px 0 2px;
-            font-size: 0.75em;
+            margin: 4px 4px 2px;
+            font-size: 0.7rem;
             opacity: 0.6;
         }
     }
@@ -178,10 +217,10 @@
 
 <style>
     :root {
-        --pg-prop---gap: 4px;
-        --pg-prop---padding-block: 6px;
-        --pg-prop---padding-inline: 6px;
-        --pg-prop__head---gap: 8px;
+        --pg-prop---gap: 8px;
+        --pg-prop---row-height: 34px;
+        --pg-prop---padding-inline: 4px;
+        --pg-prop__head---gap: 5px;
         --pg-prop__badge---border-radius: 4px;
     }
 </style>

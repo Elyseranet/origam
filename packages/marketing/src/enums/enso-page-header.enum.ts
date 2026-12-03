@@ -1,5 +1,5 @@
-/** Familles de pages de l'en-tête commun « Vallée » (#1584) : chacune choisit son décor, jeu fermé. */
-export enum ENSO_PAGE_HEADER_FAMILY {
+/** Catégories de pages de l'en-tête commun « Vallée » (#1584) : chacune choisit son décor, jeu fermé. */
+export enum ENSO_PAGE_HEADER_CATEGORY {
     CATALOG = 'catalog',
     EDITORIAL = 'editorial',
     LEGAL = 'legal',

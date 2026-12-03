@@ -4,7 +4,7 @@
         data-cy="page-support"
     >
         <enso-page-header
-            family="editorial"
+            category="editorial"
             title-id="support-title"
         >
             <template #breadcrumb>

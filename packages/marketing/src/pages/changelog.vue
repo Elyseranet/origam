@@ -4,7 +4,7 @@
     data-cy="page-changelog"
   >
     <enso-page-header
-      family="editorial"
+      category="editorial"
       title-id="changelog-title"
     >
       <template #breadcrumb>

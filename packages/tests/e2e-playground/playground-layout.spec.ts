@@ -99,7 +99,8 @@ test.describe('playground — layout (#1173)', () => {
 })
 
 test.describe('playground — inspector and toggle (#1173)', () => {
-    test('the inspector shows no counter, the search and the groups stay', async ({ page }) => {
+    // Décision propriétaire (#1683, commentaire du 2026-12-02) : la maquette §4.7 A lève #1173 pour le compteur de groupe.
+    test('the inspector has no tally or chip, groups count their props in words, search stays', async ({ page }) => {
         await openComponent(page, 'OrigamBtn')
 
         const inspector = page.locator('[data-cy="playground-inspector"]')
@@ -109,7 +110,8 @@ test.describe('playground — inspector and toggle (#1173)', () => {
         await expect(page.locator('[data-cy="playground-prop-tally"]')).toHaveCount(0)
         await expect(inspector).not.toContainText(/\d+ props · \d+ groups|\d+ at rest/)
         await expect(inspector.locator('.pg-inspector__chip', { hasText: /^\s*\d+ (props|emits)\s*$/ })).toHaveCount(0)
-        await expect(inspector.locator('.pg-inspector__group > summary').first()).toHaveText(/^\s*\D+\s*$/)
+        // #1683 — un groupe annonce ses props en toutes lettres (« 4 props »), jamais un nombre nu.
+        await expect(inspector.locator('.pg-inspector__group-count').first()).toHaveText(/^\d+ props?$/)
     })
 
     test('"Select in preview" only with more than one instance', async ({ page }) => {

@@ -6,10 +6,9 @@
  * groupent par catégorie (`entry.category === category`) → cet endpoint doit
  * renvoyer des chaînes qui matchent `entry.category`.
  *
- * NB : la table `doc_category` (ordre/labels curatés) n'est pas peuplée par le
- * pipeline ; on dérive donc directement des entrées pour que la grille ne soit
- * jamais vide. Ordre alphabétique (l'ordre curaté pourra venir de doc_category
- * plus tard, en fallback sur ce dérivé).
+ * NB : cette route reste la liste BRUTE (valeurs de `doc_entry.category`, ordre
+ * alphabétique). Les libellés, icônes et l'ordre curaté vivent dans `doc_category` et sont
+ * servis par `/api/reference/category-tiles/:kind` (#1680).
  *
  * Validation : :kind ∈ 8 DOC_KINDS (400 sinon).
  * Réponse : string[] (noms de catégories, triés).

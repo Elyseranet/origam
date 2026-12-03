@@ -9,8 +9,9 @@
                 v-if="isSelect"
                 v-model="selectModel"
                 :items="selectItems"
-                :label="definition.name"
+                :aria-label="definition.name"
                 :placeholder="defaultLabel"
+                persistent-placeholder
                 variant="outlined"
                 density="compact"
                 hide-details
@@ -20,7 +21,7 @@
         <origam-switch
                 v-else-if="isSwitch"
                 v-model="switchModel"
-                :label="definition.name"
+                :aria-label="definition.name"
                 density="compact"
                 hide-details
                 :data-cy="`playground-control-input-${definition.name}`"
@@ -29,7 +30,7 @@
         <origam-number-field
                 v-else-if="isNumber"
                 v-model="numberModel"
-                :label="definition.name"
+                :aria-label="definition.name"
                 :placeholder="defaultLabel"
                 variant="outlined"
                 density="compact"
@@ -40,7 +41,7 @@
         <origam-textarea-field
                 v-else-if="isJson"
                 v-model="textModel"
-                :label="definition.name"
+                :aria-label="definition.name"
                 :placeholder="defaultLabel"
                 :error="invalid"
                 :error-messages="errorMessages"
@@ -57,7 +58,7 @@
         >
             <origam-text-field
                     v-model="textModel"
-                    :label="definition.name"
+                    :aria-label="definition.name"
                     :placeholder="defaultLabel"
                     :error="invalid"
                     :error-messages="errorMessages"
@@ -67,10 +68,10 @@
                     :data-cy="`playground-control-input-${definition.name}`"
             />
             <origam-select
-                    v-if="hasCoercionChoice"
+                    v-if="hasCoercionChoice && isSet"
                     v-model="coercionModel"
                     :items="coercionItems"
-                    :label="coercionLabel"
+                    :aria-label="coercionLabel"
                     variant="outlined"
                     density="compact"
                     hide-details
@@ -87,22 +88,21 @@
             {{ readonlyLabel }}
         </p>
 
-        <p class="pg-control__status">
-            <span
-                    class="pg-control__state"
-                    :data-cy="`playground-control-state-${definition.name}`"
-            >{{ stateLabel }}</span>
-            <origam-btn
-                    v-if="isSet"
-                    variant="text"
-                    size="small"
-                    :aria-label="resetAriaLabel"
-                    :data-cy="`playground-control-reset-${definition.name}`"
-                    @click="handleReset"
-            >
-                <template #default>{{ resetLabel }}</template>
-            </origam-btn>
-        </p>
+        <origam-btn
+                v-if="isSet"
+                variant="text"
+                size="x-small"
+                icon="mdi-restore"
+                class="pg-control__reset"
+                :aria-label="resetAriaLabel"
+                :data-cy="`playground-control-reset-${definition.name}`"
+                @click="handleReset"
+        />
+
+        <span
+                class="pg-control__state"
+                :data-cy="`playground-control-state-${definition.name}`"
+        >{{ stateLabel }}</span>
     </div>
 </template>
 
@@ -161,7 +161,6 @@
     const stateLabel = computed(() => (props.isSet
         ? t('playground.prop_control.state_set', 'set')
         : t('playground.prop_control.state_default', 'default: {value}', { value: defaultLabel.value })))
-    const resetLabel = computed(() => t('playground.prop_control.reset', 'Reset'))
     const resetAriaLabel = computed(() => t('playground.prop_control.reset_aria', 'Reset {name} to its default', { name: props.definition.name }))
     const coercionLabel = computed(() => t('playground.prop_control.coercion_label', 'Write as'))
     const readonlyLabel = computed(() => t('playground.prop_control.not_editable', 'Not editable here — this prop takes a function.'))
@@ -187,41 +186,41 @@
 
 <style lang="scss" scoped>
     .pg-control {
-        display: grid;
+        display: flex;
+        align-items: center;
         gap: var(--pg-control---gap, 4px);
+        min-inline-size: 0;
+        position: relative;
+
+        > :deep(:is(.origam-select, .origam-text-field, .origam-number-field, .origam-textarea-field, .origam-field)),
+        &__text {
+            flex: 1 1 auto;
+            min-inline-size: 0;
+        }
 
         &__text {
             display: grid;
-            grid-template-columns: 1fr var(--pg-control__coercion---width, 120px);
             gap: var(--pg-control---gap, 4px);
-            align-items: start;
+        }
+
+        &__reset {
+            flex: none;
+            color: var(--origam-color__text---secondary);
         }
 
         &__readonly {
             margin: 0;
-            font-size: var(--pg-control__readonly---font-size, 0.8em);
+            font-size: var(--pg-control__readonly---font-size, 0.75rem);
             color: var(--pg-control__readonly---color, var(--origam-color__text---tertiary));
         }
 
-        &__status {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--pg-control---gap, 4px);
-            margin: 0;
-            min-height: var(--pg-control__status---min-height, 28px);
-        }
-
         &__state {
-            font-size: var(--pg-control__state---font-size, 0.75em);
-            font-style: italic;
-            color: var(--pg-control__state---color, var(--origam-color__text---tertiary));
-        }
-
-        &--set &__state {
-            font-style: normal;
-            font-weight: 600;
-            color: var(--pg-control--set__state---color, var(--origam-color__text---primary));
+            position: absolute;
+            inline-size: 1px;
+            block-size: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
         }
     }
 </style>
@@ -229,9 +228,6 @@
 <style>
     :root {
         --pg-control---gap: 4px;
-        --pg-control__coercion---width: 120px;
-        --pg-control__readonly---font-size: 0.8em;
-        --pg-control__status---min-height: 28px;
-        --pg-control__state---font-size: 0.75em;
+        --pg-control__readonly---font-size: 0.75rem;
     }
 </style>

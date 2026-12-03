@@ -1,34 +1,57 @@
 <template>
     <section
             class="pg-dock"
-            :aria-label="handleLabel"
+            :aria-label="dockLabel"
             data-cy="playground-dock"
     >
-        <button
-                type="button"
-                class="pg-dock__handle"
-                :aria-expanded="open"
-                aria-controls="pg-dock-body"
-                data-cy="playground-dock-handle"
-                @click="handleToggle"
-        >
-            {{ handleLabel }}
-        </button>
+        <div class="pg-dock__bar">
+            <origam-tabs
+                    v-model="tab"
+                    :aria-label="dockLabel"
+            >
+                <origam-tab
+                        v-for="item in tabs"
+                        :key="item.id"
+                        :value="item.id"
+                        :text="item.label"
+                        :aria-expanded="open && tab === item.id"
+                        aria-controls="pg-dock-body"
+                        :data-cy="item.dataCy"
+                        @click="handleTab(item.id)"
+                        @keydown.enter.space="handleTab(item.id)"
+                />
+            </origam-tabs>
+        </div>
 
         <div
                 v-show="open"
                 id="pg-dock-body"
                 data-cy="playground-dock-body"
         >
-            <slot name="code"/>
-            <slot name="snippets"/>
-            <slot name="events"/>
+            <div
+                    v-show="tab === 'code'"
+                    role="tabpanel"
+            >
+                <slot name="code"/>
+            </div>
+            <div
+                    v-show="tab === 'snippets'"
+                    role="tabpanel"
+            >
+                <slot name="snippets"/>
+            </div>
+            <div
+                    v-show="tab === 'events'"
+                    role="tabpanel"
+            >
+                <slot name="events"/>
+            </div>
         </div>
     </section>
 </template>
 
 <script setup lang="ts">
-    import { computed, ref } from 'vue'
+    import { computed, ref, watch } from 'vue'
     import { useT } from '../../composables/I18n/useT'
     import type { IPlaygroundDockSlots } from '../../interfaces/Components/playground-dock.interface'
 
@@ -46,11 +69,32 @@
      ********************************************************/
     const open = ref(false)
 
-    const handleLabel = computed(() => t('playground.dock.handle', 'Code · Snippets · Events'))
+    const dockLabel = computed(() => t('playground.dock.handle', 'Code · Snippets · Events'))
+    const tab = ref<'code' | 'snippets' | 'events'>('code')
 
-    const handleToggle = () => {
-        open.value = !open.value
+    const tabs = computed(() => [
+        { id: 'code' as const, label: t('playground.dock.code', 'Code'), dataCy: 'playground-dock-handle' },
+        { id: 'snippets' as const, label: t('playground.dock.snippets', 'Snippets'), dataCy: 'playground-dock-tab-snippets' },
+        { id: 'events' as const, label: t('playground.dock.events', 'Events'), dataCy: 'playground-dock-tab-events' }
+    ])
+
+    /*
+     * Cliquer l'onglet dont le panneau est ouvert le replie ; cliquer un autre l'ouvre. `v-model` a déjà
+     * posé `tab` quand le clic arrive : on compare donc à `openedTab`, le dernier panneau réellement ouvert.
+     */
+    const openedTab = ref<'code' | 'snippets' | 'events' | null>(null)
+
+    const handleTab = (id: 'code' | 'snippets' | 'events') => {
+        const isClosing = open.value && openedTab.value === id
+
+        open.value = !isClosing
+        openedTab.value = isClosing ? null : id
+        tab.value = id
     }
+
+    watch(tab, (next) => {
+        if (open.value) openedTab.value = next
+    })
 
     defineExpose({})
 </script>
@@ -58,31 +102,17 @@
 <style lang="scss" scoped>
     .pg-dock {
         grid-area: dock;
-        border-block-start: 1px solid var(--pg-dock---border-color, #e5e5e5);
+        border-block-start: 1px solid var(--pg-dock---border-color, var(--origam-color__border---default, #e5e5e5));
 
-        &__handle {
-            width: 100%;
-            text-align: start;
-            padding: var(--pg-dock__handle---padding, 8px 16px);
-            min-height: var(--pg-dock__handle---min-height, 44px);
-            background: none;
-            border: 0;
-            font: inherit;
-            cursor: pointer;
-
-            &:focus-visible {
-                outline: 2px solid var(--pg-dock__handle--focus---outline-color, #2563eb);
-                outline-offset: -2px;
-            }
+        &__bar {
+            padding-inline: var(--pg-dock__bar---padding-inline, 10px);
         }
     }
 </style>
 
+
 <style>
     :root {
-        --pg-dock---border-color: #e5e5e5;
-        --pg-dock__handle---padding: 8px 16px;
-        --pg-dock__handle---min-height: 44px;
-        --pg-dock__handle--focus---outline-color: #2563eb;
+        --pg-dock__bar---padding-inline: 10px;
     }
 </style>

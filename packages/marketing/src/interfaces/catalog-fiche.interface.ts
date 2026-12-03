@@ -10,8 +10,8 @@ export interface ICatalogFicheSection {
 export interface ICatalogFicheProps {
     /** Les bandes de la fiche, dans l'ordre de la page. Moins de trois : ni sommaire ni rail. */
     sections: ICatalogFicheSection[]
-    /** Famille de la fiche : suffixe des `data-cy` du sommaire. */
-    family: string
+    /** Catégorie de la fiche (composant, type…) : suffixe des `data-cy` du sommaire. */
+    category: string
 }
 
 export interface ICatalogFicheSlots {
@@ -26,7 +26,7 @@ export interface ICatalogFicheContext {
 
 export interface ICatalogTocProps {
     sections: ICatalogFicheSection[]
-    family: string
+    category: string
 }
 
 export interface ICatalogBandProps {

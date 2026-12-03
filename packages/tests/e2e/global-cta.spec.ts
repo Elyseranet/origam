@@ -29,7 +29,7 @@ const SAMPLE = [
     { type: 'contact', path: '/contact', sky: 'overlay' },
     { type: 'pourquoi origam', path: '/why-origam', sky: 'sunken' },
     { type: 'wireframe', path: '/wireframe', sky: 'overlay' },
-    { type: 'theming', path: '/theming', sky: 'overlay' }
+    { type: 'theming', path: '/theming', sky: 'default' }
 ] as const
 
 const __dirname = dirname(fileURLToPath(import.meta.url))

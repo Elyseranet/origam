@@ -84,8 +84,12 @@ test.describe('playground — editable controls (#1142)', () => {
 
         const control = page.locator('[data-cy="playground-control-padding"]')
 
+        // #1683 — les groupes sont repliés sauf le premier ; la coercition n'apparaît qu'une fois la prop écrite.
+        await page.locator('[data-cy="playground-prop-padding"]').evaluate(el => { (el.closest('details') as HTMLDetailsElement).open = true })
         await expect(control.locator('input[type="checkbox"]')).toHaveCount(0)
         await expect(control.locator('[data-cy="playground-control-input-padding"] input')).toBeVisible()
+        await expect(page.locator('[data-cy="playground-control-coercion-padding"]')).toHaveCount(0)
+        await control.locator('[data-cy="playground-control-input-padding"] input').fill('12')
         await expect(page.locator('[data-cy="playground-control-coercion-padding"]')).toBeVisible()
     })
 
@@ -94,6 +98,8 @@ test.describe('playground — editable controls (#1142)', () => {
 
         const instance = page.locator('[data-cy="playground-preview-instance"]')
         const before = await instance.evaluate(el => getComputedStyle(el).paddingLeft)
+
+        await page.locator('[data-cy="playground-prop-padding"]').evaluate(el => { (el.closest('details') as HTMLDetailsElement).open = true })
 
         await page.locator('[data-cy="playground-control-input-padding"] input').fill('40')
         await chooseOption(page, page.locator('[data-cy="playground-control-coercion-padding"]'), 'number')
@@ -109,7 +115,7 @@ test.describe('playground — editable controls (#1142)', () => {
     test('OrigamSwitch: an emit of the rendered instance lands in the events panel', async ({ page }) => {
         await openComponent(page, 'OrigamSwitch')
 
-        await page.locator('[data-cy="playground-dock-handle"]').click()
+        await page.locator('[data-cy="playground-dock-tab-events"]').click()
         await expect(page.locator('[data-cy="playground-event-log-empty"]')).toBeVisible()
 
         await page.locator('[data-cy="playground-preview-instance"] input').first().click({ force: true })

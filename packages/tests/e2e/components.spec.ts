@@ -3,7 +3,7 @@
  *
  * Vérifie que /components et /components/{slug} fonctionnent correctement :
  * - /components charge sans erreur JS console
- * - /components affiche des OrigamCard cliquables vers /components/*
+ * - /components affiche des tuiles OrigamCard dont le nom est un lien vers /components/*
  * - /components/btn charge avec Props OrigamTable non vide
  * - /components/btn affiche la section composants liés (BtnGroup/BtnToggle)
  * - Zéro HTML brut interdit (pas de h1..h6, ul/li natifs au niveau page)
@@ -47,40 +47,27 @@ test.describe('/components — catalogue', () => {
         await expect(page.locator('[data-cy="components-hero-badge"]')).toBeVisible()
     })
 
-    test('les cards de composants sont des OrigamCard et ont un lien vers /components/*', async ({ page }) => {
-        const cardLinks = page.locator('[data-cy^="components-card-"]')
-        const count = await cardLinks.count()
+    test('les tuiles de composants sont des OrigamCard (article) dont le nom est un lien vers /components/*', async ({ page }) => {
+        const tiles = page.locator('article[data-cy^="components-card-"]')
+        const count = await tiles.count()
         expect(count).toBeGreaterThan(10)
 
-        const firstCardLink = cardLinks.first()
-        await expect(firstCardLink).toHaveClass(/origam-card/)
+        const firstTile = tiles.first()
+        await expect(firstTile).toHaveClass(/origam-card/)
 
-        const href = await firstCardLink.evaluate((el) => (el as HTMLAnchorElement).href)
+        const href = await firstTile.locator('h3 a').evaluate((el) => (el as HTMLAnchorElement).href)
         expect(href).toMatch(/\/components\/[a-z]/)
     })
 
-    test('le catalogue est groupé par catégorie avec des OrigamTitle h2', async ({ page }) => {
-        const categoryTitles = page.locator('.catalog-group__title')
-        const count = await categoryTitles.count()
-        expect(count).toBeGreaterThanOrEqual(5)
-        for (let i = 0; i < count; i++) {
-            await expect(categoryTitles.nth(i)).toHaveClass(/origam-title/)
-        }
+    test('le catalogue n\'est pas regroupé : aucun titre de groupe, une seule mosaïque', async ({ page }) => {
+        await expect(page.locator('main h2')).toHaveCount(0)
+        await expect(page.locator('[data-cy="components-grid"]')).toHaveCount(1)
     })
 
-    test('la grid de composants est présente dans chaque catégorie', async ({ page }) => {
-        const grids = page.locator('.catalog-group__grid')
-        const count = await grids.count()
-        expect(count).toBeGreaterThanOrEqual(5)
-    })
-
-    test('les chips famille sont des OrigamChip sur les composants avec famille', async ({ page }) => {
-        const familyChips = page.locator('[data-cy^="components-card-"] .origam-chip')
-        const count = await familyChips.count()
-        expect(count).toBeGreaterThan(0)
-        for (let i = 0; i < Math.min(count, 5); i++) {
-            await expect(familyChips.nth(i)).toHaveClass(/origam-chip/)
-        }
+    test('la famille, quand elle existe, tient sur une ligne mono des cartes horizontales', async ({ page }) => {
+        const families = page.locator('article[data-cy^="components-card-"][data-shape="horizontal"] .catalog-tile__line', { hasText: /sub-component/ })
+        expect(await families.count()).toBeGreaterThan(0)
+        await expect(families.first()).toContainText(/sub-component/)
     })
 
     test('audit a11y axe-core /components — 0 violation critical/serious', async ({ page }) => {
@@ -150,6 +137,23 @@ test.describe('/components/btn — page détail', () => {
         expect(count).toBeGreaterThan(5)
     })
 
+    test('§4.2 — les props sont rangées par groupe, les non documentées repliées en une ligne', async ({ page }) => {
+        const groups = page.locator('[data-cy^="prop-group-"]')
+        expect(await groups.count()).toBeGreaterThanOrEqual(5)
+
+        // Le premier groupe est ouvert, les autres repliés : la page ne s'ouvre pas sur 107 lignes.
+        await expect(page.locator('[data-cy="prop-group-color"] .prop-list__item').first()).toBeVisible()
+        await expect(page.locator('[data-cy="prop-group-border"] .prop-list__item').first()).toBeHidden()
+
+        // `rounded*` : une prop documentée, les autres nommées dans un seul repli au lieu de « Not documented yet » répété.
+        const shape = page.locator('[data-cy="prop-group-shape"]')
+        await shape.getByRole('button').first().click()
+        await expect(shape.locator('[data-cy="prop-row-rounded"]')).toBeVisible()
+        await expect(shape.locator('.prop-list__undocumented')).toHaveCount(0)
+        await expect(shape.locator('[data-cy="prop-row-undocumented"]')).toBeVisible()
+        await expect(shape.locator('[data-cy="prop-row-roundedTopLeft"]')).toBeAttached()
+    })
+
     test('la prop-list Emits est présente et non vide', async ({ page }) => {
         const emitsList = page.locator('[data-cy="component-emits-table"]')
         await expect(emitsList).toBeVisible()
@@ -189,21 +193,64 @@ test.describe('/components/btn — page détail', () => {
         const exposedList = page.locator('[data-cy="component-exposed-table"]')
         await expect(exposedList).toBeVisible()
 
-        const rows = exposedList.locator('.prop-list__item')
+        const rows = exposedList.locator('.exposed-list__item')
         const count = await rows.count()
         expect(count).toBeGreaterThanOrEqual(1)
+
+        // §4.4 — une seule liste : chaque membre montre son NOM et un badge de nature.
+        const names = await exposedList.locator('.exposed-list__name').allTextContents()
+        expect(names).toHaveLength(count)
+        for (const name of names) expect(name.trim()).not.toBe('')
+        await expect(exposedList.locator('.exposed-list__kind')).toHaveCount(count)
+
+        // Une méthode s'écrit avec ses paramètres ; la signature longue passe à la ligne, elle ne déborde pas.
+        await expect(exposedList.locator('[data-cy="exposed-row-filterProps"] .exposed-list__name')).toHaveText('filterProps(props, exclude?)')
+        await expect(exposedList.locator('[data-cy="exposed-row-filterProps"] .exposed-list__kind')).toHaveAttribute('data-kind', 'method')
+        expect(await exposedList.evaluate(list => list.scrollWidth <= list.clientWidth)).toBe(true)
     })
 
-    test('la prop-list CSS Variables est présente avec les vars --origam-btn', async ({ page }) => {
-        const cssVarsSection = page.locator('[data-cy="component-css-vars"]')
-        await expect(cssVarsSection).toBeVisible()
+    test('§4.3 — focus d’une zone de slot : la zone s’allume sur le schéma et dans la légende', async ({ page }) => {
+        const zone = page.locator('[data-cy="slot-zone-prepend"]')
+        await expect(zone).toBeVisible()
 
-        const cssVarsList = page.locator('[data-cy="component-css-vars-table"]')
-        await expect(cssVarsList).toBeVisible()
+        await zone.focus()
+        await expect(page.locator('[data-cy="component-slots-schema"] circle.is-zone-active').first()).toBeAttached()
+        await expect(page.locator('.component-anatomy__legend-item--active')).toHaveCount(1)
 
-        const rows = cssVarsList.locator('.prop-list__item')
-        const count = await rows.count()
-        expect(count).toBeGreaterThanOrEqual(5)
+        await zone.blur()
+        await expect(page.locator('.component-anatomy__legend-item--active')).toHaveCount(0)
+    })
+
+    test('§4.5 + §4.6 — une seule bande « Personnaliser » : jeton en titre, variable CSS en détail', async ({ page }) => {
+        // Les deux anciennes bandes n'existent plus.
+        await expect(page.locator('[data-cy="component-css-vars"], [data-cy="component-tokens"], [data-cy="component-style"]')).toHaveCount(0)
+
+        const band = page.locator('[data-cy="component-customize"]')
+        await expect(band).toBeVisible()
+
+        const list = page.locator('[data-cy="component-customize-list"]')
+        const rows = list.locator('.customize-list__item')
+        expect(await rows.count()).toBeGreaterThanOrEqual(5)
+
+        // Chaque ligne : un titre (chemin de jeton ou nom pointé) et la variable CSS dessous, jamais la variable en titre.
+        const titles = await list.locator('.customize-list__title').allTextContents()
+        for (const title of titles) expect(title.trim()).not.toMatch(/^--origam-/)
+        for (const cssVar of await list.locator('.customize-list__css-var code').allTextContents()) expect(cssVar.trim()).toMatch(/^--origam-btn/)
+
+        // Une variable dont le défaut est un jeton est titrée par son chemin ; l'aperçu applique la variable elle-même.
+        const background = list.locator('[data-cy="customize-row-btn---background-color"]')
+        await expect(background.locator('.customize-list__title')).toHaveText('color.action.secondary.bg')
+        const preview = background.locator('.customize-list__preview--color')
+        await expect(preview).toBeVisible()
+        expect(await preview.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)')
+
+        // Une seule syntaxe de défaut : le littéral n'apparaît que pour un défaut littéral.
+        await expect(list.locator('[data-cy="customize-row-btn---height"] .customize-list__default code')).toHaveText('36px')
+        await expect(background.locator('.customize-list__default code')).toHaveCount(0)
+
+        // Doublons : une variable n'apparaît qu'une fois, qu'elle vienne des variables ou des jetons.
+        const names = await list.locator('.customize-list__css-var code').allTextContents()
+        expect(new Set(names).size).toBe(names.length)
     })
 
     test('la section Accessibility est présente avec rôles ARIA et navigation clavier', async ({ page }) => {
@@ -213,35 +260,6 @@ test.describe('/components/btn — page détail', () => {
         const roleChips = a11ySection.locator('.component-a11y__role-chip')
         const chipCount = await roleChips.count()
         expect(chipCount).toBeGreaterThanOrEqual(1)
-    })
-
-    test('la section Design Tokens est présente avec le tableau DTCG', async ({ page }) => {
-        const tokensSection = page.locator('[data-cy="component-tokens"]')
-        await expect(tokensSection).toBeVisible()
-
-        const tokensTable = page.locator('[data-cy="component-tokens-table"]')
-        await expect(tokensTable).toBeVisible()
-
-        /*
-         * ⛔ `.prop-list__item`, PAS `tbody tr`.
-         *
-         * Ce test comptait des `tbody tr` et rendait donc TOUJOURS 0, quelle
-         * que soit la donnee : la section n'a jamais contenu de `<table>`.
-         * C'est un `<dl class="prop-list">` dont chaque ligne est un
-         * `<div class="prop-list__item">` — verifie, zero occurrence de
-         * `<table>`, `<tbody>` ou `<tr>` dans tout le bloc.
-         *
-         * Le defaut etait donc dans l'assertion, pas dans le produit ni dans
-         * les fixtures : mesure en base sur un seed frais, `btn` porte bien
-         * 8 lignes de `kind_extra.tokens.excerpt`, et 127 des 218 composants
-         * en ont au moins une.
-         *
-         * Un test qui cherche une forme inexistante echoue sur du code
-         * correct — et il a masque une fonctionnalite qui marchait.
-         */
-        const rows = tokensTable.locator('.prop-list__item')
-        const count = await rows.count()
-        expect(count, `la section tokens rend ${ count } ligne(s) pour btn — la base en contient 8`).toBeGreaterThanOrEqual(3)
     })
 
     /*
@@ -305,11 +323,11 @@ test.describe('/components/btn — page détail', () => {
         expect(count).toBeGreaterThanOrEqual(1)
     })
 
-    test('le maillon "Components" du fil d\'Ariane est un menu de famille dont l\'entree courante renvoie vers /components', async ({ page }) => {
+    test('le maillon "Components" du fil d\'Ariane est un menu de catégorie dont l\'entree courante renvoie vers /components', async ({ page }) => {
         const trigger = page.locator('[data-cy="component-breadcrumb-catalog"]')
         await expect(trigger).toBeVisible()
         await trigger.click()
-        const current = page.locator('[data-cy="breadcrumb-family-component"]')
+        const current = page.locator('[data-cy="breadcrumb-category-component"]')
         await expect(current).toBeVisible()
         expect(await current.getAttribute('href')).toBe('/components')
     })
@@ -324,7 +342,7 @@ test.describe('/components/btn — page détail', () => {
 
         const labels = await tocLinks.allTextContents()
         const normalized = labels.map(l => l.trim().toLowerCase())
-        for (const band of ['structure', 'api', 'style', 'accessibility', 'try it', 'usage']) {
+        for (const band of ['structure', 'api', 'customize', 'accessibility', 'try it', 'usage']) {
             expect(normalized, band).toContain(band)
         }
     })
