@@ -457,7 +457,9 @@ const GREEN_SPECS = [
     // #1149 — labels du champ sans l'id de l'input ; verte (E2E_STATIC=1, chromium, port isole) ; rouge sur le parent.
     'field-label-id.spec.ts',
     // #1424 — ids uniques dans le sandbox Histoire (harnais : idPrefix par app) ; verte (E2E_STATIC=1, chromium, port isole) ; rouge sans histoire.setup.ts corrige.
-    'story-sandbox-ids.spec.ts'
+    'story-sandbox-ids.spec.ts',
+    // #1745 — rouge sur le parent (Pagination rounded, Chart border), verte avec le correctif : 47/47 avec pagination.spec et chart.spec (E2E_STATIC=1, chromium, port isole).
+    'theme-props-1745.spec.ts',
 ]
 
 /**
