@@ -6,7 +6,7 @@
  *    la bordure prend la couleur du pastel de la catégorie, le nom se souligne, la flèche apparaît, le pictogramme grossit ;
  *  - `:focus-visible` du lien : même rendu, plus l'anneau primaire ;
  *  - filtrage et recherche passent par `document.startViewTransition`, chaque carte porte un `view-transition-name` unique ;
- *  - liste → fiche : la carte cliquée (et elle seule) porte les noms partagés, l'en-tête de la fiche les reprend ;
+ *  - liste → fiche : le nom de la carte cliquée (et d'elle seule) est partagé avec le titre de la fiche ; la planche ne l'est pas ;
  *  - fiche → fiche : le sens (précédent / suivant) est posé sur la transition ;
  *  - `prefers-reduced-motion: reduce` : aucune animation (durées calculées à 0, pseudo-éléments de transition sans animation).
  *
@@ -256,7 +256,7 @@ test.describe('catalogue — transitions (#1730)', () => {
         expect(animation).toEqual(['none', 'none', 'none'])
     })
 
-    test('liste → fiche : seule la carte cliquée porte les noms partagés, l\'en-tête de la fiche les reprend', async ({ page }) => {
+    test('liste → fiche : seul le nom de la carte cliquée est partagé avec le titre de la fiche, la planche ne l\'est pas', async ({ page }) => {
         await recordTransitions(page)
         await openComponents(page)
 
@@ -273,14 +273,14 @@ test.describe('catalogue — transitions (#1730)', () => {
 
         expect(navigation).toBeTruthy()
         expect(navigation.heroTitle).toBe(1)
-        expect(navigation.heroPlate).toBe(1)
+        expect(navigation.heroPlate).toBe(0)
 
         const header = await page.evaluate(() => ({
             plate: getComputedStyle(document.querySelector('article:not(.catalog-index) > .enso-page-header')!).viewTransitionName,
             title: getComputedStyle(document.querySelector('article:not(.catalog-index) .enso-page-header__title')!).viewTransitionName
         }))
 
-        expect(header).toEqual({ plate: 'hero-plate', title: 'hero-title' })
+        expect(header).toEqual({ plate: 'none', title: 'hero-title' })
     })
 
     test('fiche → fiche : le sens de la navigation est posé sur la transition', async ({ page }) => {

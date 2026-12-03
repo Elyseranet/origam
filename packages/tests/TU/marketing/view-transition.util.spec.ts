@@ -66,7 +66,7 @@ describe('tileTransitionName', () => {
 describe('markHeroTransition', () => {
     const tileHtml = (name: string) => `<article id="${ name }"><span class="catalog-tile__plate"></span><h3 class="catalog-tile__name"></h3></article>`
 
-    it('nomme la planche et le nom de la carte cliquée, et d\'elle seule', () => {
+    it('nomme le nom de la carte cliquée (pas la planche), et d\'elle seule', () => {
         document.body.innerHTML = tileHtml('a') + tileHtml('b')
 
         markHeroTransition(document.getElementById('a'))
@@ -74,7 +74,7 @@ describe('markHeroTransition', () => {
 
         const named = [...document.querySelectorAll<HTMLElement>('[data-vt-hero]')]
 
-        expect(named.map(el => el.style.getPropertyValue('view-transition-name'))).toEqual(['hero-plate', 'hero-title'])
+        expect(named.map(el => el.style.getPropertyValue('view-transition-name'))).toEqual(['hero-title'])
         expect(named.every(el => document.getElementById('b')!.contains(el))).toBe(true)
     })
 

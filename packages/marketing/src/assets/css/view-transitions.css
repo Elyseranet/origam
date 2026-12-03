@@ -3,11 +3,7 @@
  * Tout est en CSS ; les durées et courbes sont les primitives de mouvement du DS.
  */
 
-/* L'en-tête d'une fiche reprend la planche et le nom de la carte cliquée (noms posés sur la carte au clic). */
-article:not(.catalog-index) > .enso-page-header[data-category="catalog"] {
-    view-transition-name: hero-plate;
-}
-
+/* Le titre d'une fiche reprend le nom de la carte cliquée (nom posé sur la carte au clic) ; le reste de la page apparaît en fondu. */
 article:not(.catalog-index) > .enso-page-header[data-category="catalog"] .enso-page-header__title {
     view-transition-name: hero-title;
 }
