@@ -2,7 +2,7 @@
  * GET /api/reference/neighbours/:kind/:slug
  *
  * Navigation d'une fiche de détail (#1032) : ses voisins dans l'ordre de
- * l'INDEX de la famille, et les entrées des autres familles qui lui sont
+ * l'INDEX de la catégorie, et les entrées des autres catégories qui lui sont
  * reliées.
  *
  * ⛔ Une seule route, un seul endroit où l'ordre est décidé
@@ -23,6 +23,7 @@ import { DocEntry } from '../../../../db/entities'
 import { REFERENCE_CACHE_NAMES, REFERENCE_CACHE_TTL_SECONDS } from '../../../../../consts/cache.const'
 import { referenceNeighboursCacheKey } from '../../../../../utils/reference-cache.util'
 import {
+    groupOf,
     neighboursIn,
     orderCatalogSequence,
     orderSiblings,
@@ -58,17 +59,19 @@ export default defineCachedEventHandler(
             throw createError({ statusCode: 404, statusMessage: `${kind} '${slug}' not found` })
         }
 
-        const familyKind = kind as TReferenceKind
+        const categoryKind = kind as TReferenceKind
         const rows = await fetchCatalogRows(db, kind)
 
         const sequence = entry.parent_slug
             ? orderSiblings(rows, entry.parent_slug, await fetchFamilyOrder(db, entry.parent_slug))
-            : orderCatalogSequence(familyKind, rows, await fetchCategoryOrder(db, kind))
+            : orderCatalogSequence(categoryKind, rows, await fetchCategoryOrder(db, kind))
 
-        const { prev, next } = neighboursIn(sequence, slug)
-        const related = await fetchRelatedGroups(db, familyKind, entry)
+        const { prev, next } = neighboursIn(categoryKind, sequence, slug)
+        const related = await fetchRelatedGroups(db, categoryKind, entry)
 
-        return { prev, next, related }
+        const category = groupOf(categoryKind, entry)
+
+        return { category, prev, next, related }
     },
     {
         maxAge: REFERENCE_CACHE_TTL_SECONDS,

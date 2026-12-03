@@ -16,6 +16,30 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.48.10] - 2026-12-03
+
+### Security — `isCssColor` refuse une couleur qui injecte des déclarations CSS (#1674)
+
+- Cause : seul le début de la valeur était ancré, donc `#fff; position: fixed` passait pour une couleur et se retrouvait interpolé dans le style inline et dans les règles `useStyle`.
+- Correctif : une valeur contenant `;`, `{`, `}`, `\`, `<`, `>`, `@`, `/*` ou un appel `url(` / `image(` / `image-set(` / `src(` / `expression(` n'est plus reconnue comme couleur. Elle est ignorée, comme toute valeur qui n'est pas une couleur.
+- Vérifié : TU `color.util.spec.ts` et e2e `color-injection.spec.ts`, rouges sur le parent, verts après.
+
+## [2.48.9] - 2026-12-03
+
+### Fixed — `OrigamExpansionPanel` : le voile de survol de l'en-tête ne recouvre plus tout le panneau (#1704)
+
+- Cause : l'en-tête n'était pas positionné, son `__overlay` (absolu, 100 % × 100 %) se calait sur la racine du panneau et couvrait aussi le contenu — survol, clics et sélection de texte bloqués dans le contenu ouvert.
+- Correctif : `position: relative` sur la racine de l'en-tête ; le comportement visuel du survol est inchangé, confiné à l'en-tête.
+- Vérifié : e2e `expansion-panel.spec.ts` (`elementFromPoint` sur le contenu, boîte du voile = boîte de l'en-tête), rouge sur le parent, vert après.
+
+## [2.48.8] - 2026-12-02
+
+### Fixed — `border` sans valeur (`<origam-alert border>`) peint enfin une bordure (#1653)
+
+- Cause : `useBorder` n'émettait que la classe `.origam--border-thin` pour la valeur booléenne `true` ; la règle scoped de l'Alert, plus spécifique, lisait un token à 0 et gagnait. Les valeurs `thin` / `thick` / nombre / côté passaient déjà, en inline.
+- Correctif : `true` émet la même largeur inline que `thin`. Cascade du DS inchangée, API inchangée.
+- Vérifié : e2e `alert-border.spec.ts`, rouge sur le parent, vert après ; Card, Chip, Avatar, Btn, List, Drawer inchangés (1 px avant et après).
+
 ## [2.48.7] - 2026-12-02
 
 ### Changed — dépendances Vue (#1666)

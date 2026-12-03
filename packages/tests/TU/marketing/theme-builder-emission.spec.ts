@@ -124,3 +124,30 @@ describe('#1055 — components emitted BEFORE cssVars (PROPS-FIRST)', () => {
         expect(json.indexOf('"components"')).toBeLessThan(json.indexOf('"cssVars"'))
     })
 })
+
+describe('§6.1 — résumé par nature et code d\'un seul mode', () => {
+    it('editBreakdown sépare props, variables du thème et jetons de composant', () => {
+        const tb = useThemeBuilder()
+        expect(tb.editBreakdown.value.total).toBe(0)
+
+        tb.setProp('btn', 'variant', 'outlined')
+        tb.setToken('light', '--origam-color__action--primary---bg', '#ff0000')
+        tb.setToken('dark', '--origam-color__action--primary---bg', '#00ff00')
+        tb.setToken('light', '--origam-btn---border-radius', '0px')
+
+        // la variable éditée dans les deux modes ne compte qu'une fois
+        expect(tb.editBreakdown.value).toEqual({ props: 1, vars: 1, tokens: 1, total: 3 })
+    })
+
+    it('codeFor([mode]) n\'émet que ce mode ; generatedCode émet les deux', () => {
+        const tb = useThemeBuilder()
+        tb.setToken('light', '--origam-color__action--primary---bg', '#ff0000')
+
+        expect(tb.codeFor(['light'])).toContain('mode: "light"')
+        expect(tb.codeFor(['light'])).not.toContain('mode: "dark"')
+        expect(tb.codeFor(['dark'])).not.toContain('mode: "light"')
+        expect(tb.generatedCode.value).toContain('mode: "light"')
+        expect(tb.generatedCode.value).toContain('mode: "dark"')
+        expect(tb.codeFor(['light'])).toContain('#ff0000')
+    })
+})

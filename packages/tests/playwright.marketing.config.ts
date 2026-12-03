@@ -38,7 +38,7 @@ const MARKETING_GREEN_SPECS = [
     // #1585 — les 8 index du catalogue (en-tete commun, aucun decor au milieu, axe, clair/sombre).
     'marketing-catalog-index.spec.ts',
 
-    // #1584 — en-tête commun « Vallée » (décor par famille, parallaxe, aucun pixel sous le texte).
+    // #1584 — en-tête commun « Vallée » (décor par catégorie, parallaxe, aucun pixel sous le texte).
     'enso-page-header.spec.ts',
 
     // #1588 — pages legal, privacy, contact, wireframe : en-tête commun, aucun reste de l'ancien hero, axe, alignement du corps.
@@ -47,7 +47,7 @@ const MARKETING_GREEN_SPECS = [
     // #1589 — 5/5 puis 25/25 sous `--repeat-each=5`, build de production servi, chromium, port isole.
     'marketing-theming-enso-header.spec.ts',
 
-    // #1586 — fiches du catalogue [slug] (8 familles) : en-tête Vallée, un seul bord gauche, pas de décor dans le corps, 390 px, axe.
+    // #1586 — fiches du catalogue [slug] (8 catégories) : en-tête Vallée, un seul bord gauche, pas de décor dans le corps, 390 px, axe.
     'catalog-detail-enso.spec.ts',
 
     // #1621 — fiches en vraies sections titrées, sommaire « rail d'encre » (bande de puces à 390), lien Source (#1617).
@@ -85,14 +85,14 @@ const MARKETING_GREEN_SPECS = [
     // Ce spec existait depuis longtemps et n'etait execute par AUCUN job :
     // `/components` — 218 composants, la vitrine du DS — pouvait donc rendre
     // une page VIDE sans une seule ligne rouge, parce que
-    // `useReferenceCatalog` declare `default: () => []` et que « 0 famille
+    // `useReferenceCatalog` declare `default: () => []` et que « 0 catégorie
     // sur 0 categorie » passe pour un succes.
     //
     // Il entre dans la barriere maintenant, et pas avant, parce que les
     // QUATRE defauts qui l'empechaient sont traites :
     //   - la CI n'avait pas de base           -> service postgres + seed (#953)
     //   - contraste 4,24:1, WCAG AA           -> corrige, 0 echec sur 16
-    //   - le fallback 404 ne s'affichait pas  -> #855, les 8 familles a 200
+    //   - le fallback 404 ne s'affichait pas  -> #855, les 8 catégories a 200
     //   - la table de tokens rendait 0 ligne  -> l'assertion cherchait des
     //     `tbody tr` dans un `<dl>` : defaut du TEST, pas du produit
     //
@@ -203,10 +203,10 @@ const MARKETING_GREEN_SPECS = [
     // parent : non mesure.
     'marketing-enso-chrome.spec.ts',
 
-    // #1032 — la palette ⌘K couvre les 8 familles et se filtre par famille ;
+    // #1032 — la palette ⌘K couvre les 8 catégories et se filtre par catégorie ;
     // le rail de navigation n'existe plus.
     //
-    // Ce qu'elle retient : aucune famille demandee avant la premiere ouverture
+    // Ce qu'elle retient : aucune catégorie demandee avant la premiere ouverture
     // (interception reseau), les 8 demandees a l'ouverture, une interface / une
     // util / une const / un enum trouves, le filtre restreint reellement les
     // resultats (puce ET Tab / Maj+Tab, la palette pieges Tab), le plafond de
@@ -224,7 +224,7 @@ const MARKETING_GREEN_SPECS = [
     // de production ET contre le serveur de dev (ports isoles).
     'marketing-ssr-first-paint.spec.ts',
 
-    // #1032 — navigation des fiches de detail (encart, prev/next, menu de famille).
+    // #1032 — navigation des fiches de detail (encart, prev/next, menu de catégorie).
     // Mesure d'admission : voir la PR.
     'marketing-catalog-detail-nav.spec.ts',
 
@@ -257,7 +257,11 @@ const MARKETING_GREEN_SPECS = [
 
     // #1172 — encart « même sujet » en index de lignes, repli au-delà de 12.
     // Mesure d'admission : voir la PR (A/B rouge sur le parent, repeat-each).
-    'marketing-catalog-related-families.spec.ts',
+    'marketing-catalog-related-categories.spec.ts',
+
+    // Intégration de la refonte (#1684, #1681) : 110/110 sur `--repeat-each=5` contre le build servi.
+    'catalog-slot-zones.spec.ts',
+    'marketing-component-type-links.spec.ts',
 
     // #1517 lot 4B — les 6 cartes de la bibliotheque de la home ouvrent une VRAIE
     // categorie du catalogue (depend de la base, comme components.spec.ts).

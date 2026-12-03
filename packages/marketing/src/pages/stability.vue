@@ -4,7 +4,7 @@
         data-cy="page-stability"
     >
         <enso-page-header
-            family="editorial"
+            category="editorial"
             title-id="stability-title"
         >
             <template #breadcrumb>

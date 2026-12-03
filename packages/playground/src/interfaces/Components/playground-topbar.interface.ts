@@ -18,6 +18,10 @@ export interface IPlaygroundTopbarProps {
     showCatalog?: boolean
     /** Show the "Select in preview" toggle — only meaningful with more than one instance (#1173). */
     showSelectMode?: boolean
+    /** Show the "Props" toggle. Off when the settings live in a bottom sheet instead (#1683). */
+    showInspectorToggle?: boolean
+    /** Name of the edited component, shown in the bar when the title is off (embedded). */
+    componentLabel?: string
 }
 
 export interface IPlaygroundTopbarEmits {

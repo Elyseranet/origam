@@ -1,4 +1,4 @@
-import type { ENSO_PAGE_HEADER_FAMILY, ENSO_PAGE_HEADER_PLANE } from '~/enums/enso-page-header.enum'
+import type { ENSO_PAGE_HEADER_CATEGORY, ENSO_PAGE_HEADER_PLANE } from '~/enums/enso-page-header.enum'
 import type { ENSO_SECTION_SURFACE } from '~/enums/enso-section.enum'
 import type { IHeroVisual } from '~/interfaces/hero.interface'
 import type { TEnsoArtVars, TEnsoMode, TEnsoSectionAfter } from '~/types/enso.type'
@@ -100,19 +100,31 @@ export interface IEnsoPageHeaderPlaneView {
 }
 
 export interface IEnsoPageHeaderProps {
-    /** Famille de pages : choisit le décor dans un jeu fermé. */
-    family: `${ENSO_PAGE_HEADER_FAMILY}`
+    /** Catégorie de pages : choisit le décor dans un jeu fermé. */
+    category: `${ENSO_PAGE_HEADER_CATEGORY}`
     /** `id` du `h1` ; par défaut un identifiant généré (SSR-safe). */
     titleId?: string
 }
 
-/** `breadcrumb` : fil d'Ariane ; `eyebrow`, `title`, `intro` : le texte ; `default` : actions sous l'intro. */
+/** `breadcrumb` : fil d'Ariane ; `eyebrow`, `title`, `intro` : le texte ; `default` : actions sous l'intro ; `seal` : le sceau à droite. */
 export interface IEnsoPageHeaderSlots {
     breadcrumb?: () => unknown
     eyebrow?: () => unknown
     title?: () => unknown
     intro?: () => unknown
     default?: () => unknown
+    /** Sceau enso posé à droite du texte (un chiffre porté par le cercle). */
+    seal?: () => unknown
+}
+
+export interface IEnsoSealProps {
+    /** Ce que le cercle porte : un total, déjà mis en forme. */
+    value: string | number
+}
+
+export interface IEnsoSealSlots {
+    /** Légende sous le cercle. */
+    caption?: () => unknown
 }
 
 export interface IEnsoSectionProps {
@@ -125,4 +137,18 @@ export interface IEnsoSectionProps {
 /** `default` : le contenu de la bande. */
 export interface IEnsoSectionSlots {
     default?: () => unknown
+}
+
+export interface IEnsoCodeBlockProps {
+    code: string
+    lang: string
+    /** `data-cy` du bloc ; le bouton Copier porte `${dataCy}-copy`. */
+    dataCy: string
+    /** Une ligne : le bouton Copier passe à droite du code au lieu de dessous (ligne d'import). */
+    inline?: boolean
+}
+
+/** `lead` : ce qui précède le bouton Copier dans l'en-tête du bloc (onglets, nom de fichier). */
+export interface IEnsoCodeBlockSlots {
+    lead?: () => unknown
 }

@@ -229,7 +229,7 @@ jobs:
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
@@ -563,7 +563,7 @@ jobs:
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
@@ -681,7 +681,7 @@ jobs:
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
@@ -803,7 +803,7 @@ jobs:
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
@@ -855,6 +855,32 @@ jobs:
     # `test-a11y-components` ci-dessus (#765). Les deux restent distinctes :
     # l'une mesure des PAGES completes, l'autre des composants montes dans
     # une iframe de story.
+    #
+    # Base ephemere, meme recette que `test-e2e-marketing` (#953) : sans elle,
+    # une fiche `/components/<slug>` repond 500 (« Failed to load component »)
+    # et la spec des fiches (#1684) ne peut pas trouver la navigation.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: origam
+          POSTGRES_PASSWORD: origam
+          POSTGRES_DB: origam_docs
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U origam -d origam_docs"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      NUXT_DB_HOST: localhost
+      NUXT_DB_PORT: '5432'
+      NUXT_DB_NAME: origam_docs
+      NUXT_DB_USER: origam
+      NUXT_DB_PASSWORD: origam
+      DATABASE_URL: postgres://origam:origam@localhost:5432/origam_docs
     steps:
       - uses: actions/checkout@v7
 
@@ -868,10 +894,16 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Apply migrations
+        run: pnpm -F @origam/marketing db:migrate
+
+      - name: Seed DB from committed fixtures
+        run: pnpm -F @origam/marketing docs:seed
+
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
@@ -921,7 +953,7 @@ jobs:
     # bump there without bumping this tag re-introduces the exact drift
     # this job exists to eliminate.
     container:
-      image: mcr.microsoft.com/playwright:v1.59.1-jammy
+      image: mcr.microsoft.com/playwright:v1.65.2-jammy
     env:
       E2E_STATIC: '1'
     steps:

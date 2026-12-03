@@ -49,7 +49,7 @@
         },
         "dashboard": {
             "title": "Dashboard",
-            "subtitle": "Overview of all reference families.",
+            "subtitle": "Overview of all reference categories.",
             "total_entries": "entries",
             "entries": "entries"
         },
@@ -127,8 +127,70 @@
         "tagline": "The Vue 3 design system that just works."
     },
     "catalog_index": {
-        "jump_label": "Categories",
-        "jump_select_label": "Jump to…"
+        "count": {
+            "component": {
+                "one": "{count} component",
+                "other": "{count} components"
+            },
+            "directive": {
+                "one": "{count} directive",
+                "other": "{count} directives"
+            },
+            "composable": {
+                "one": "{count} composable",
+                "other": "{count} composables"
+            },
+            "type": {
+                "one": "{count} type",
+                "other": "{count} types"
+            },
+            "enum": {
+                "one": "{count} enum",
+                "other": "{count} enums"
+            },
+            "interface": {
+                "one": "{count} interface",
+                "other": "{count} interfaces"
+            },
+            "util": {
+                "one": "{count} util",
+                "other": "{count} utils"
+            },
+            "const": {
+                "one": "{count} constant",
+                "other": "{count} constants"
+            }
+        },
+        "phrase_lead": "I am looking for",
+        "band_label": "Filter by category",
+        "band_eyebrow": "Browse by category",
+        "band_all": "All categories",
+        "of_total": "of {total}",
+        "active_label": "Active filters",
+        "clear_all": "Clear all",
+        "remove_filter": "Remove the {label} filter",
+        "not_documented": "Not documented yet",
+        "variants_label": {
+            "one": "{count} variant",
+            "other": "{count} variants"
+        },
+        "values_label": {
+            "one": "{count} documented value",
+            "other": "{count} documented values"
+        },
+        "used_by_label": {
+            "one": "used by {count} component",
+            "other": "used by {count} components"
+        },
+        "family_label": {
+            "one": "{count} sub-component",
+            "other": "{count} sub-components"
+        },
+        "tags_label": "Filter by tag",
+        "empty_description": "Nothing matches these filters. Remove one, or clear them all.",
+        "phrase_uses_lead": "linked to",
+        "phrase_uses_placeholder": "any component",
+        "linked_to_tag": "Linked to {name}"
     },
     "changelog": {
         "meta": {
@@ -244,9 +306,9 @@
         "search_placeholder": "Search…",
         "search_shortcut": "⌘K",
         "search_empty": "No results",
-        "search_filter_label": "Filter by family",
+        "search_filter_label": "Filter by category",
         "search_filter_all": "All",
-        "search_filter_hint": "switch family",
+        "search_filter_hint": "switch category",
         "search_loading": "Loading the catalogue…",
         "search_group_pages": "Pages",
         "search_page_installation": "Getting started — install origam in your project",
@@ -271,11 +333,12 @@
             "count_families": "component families across",
             "count_categories": "categories",
             "count_filtered_of": "of",
-            "count_filtered_match": "components match"
+            "count_filtered_match": "components match",
+            "phrase_placeholder": "a name, a use…",
+            "seal_caption": "component families"
         },
         "catalog": {
-            "empty_title": "No components found",
-            "empty_desc": "No component matches your search. Try a different term."
+            "empty_title": "No components found"
         },
         "detail": {
             "meta": {
@@ -301,19 +364,17 @@
                 "col_class": "Class",
                 "col_description": "Description"
             },
-            "css_vars": {
-                "title": "CSS variables",
-                "desc": "CSS custom properties exposed by this component. Override them to customise the component without losing theme compatibility.",
-                "col_variable": "Variable",
-                "col_default": "Default",
-                "col_description": "Description"
-            },
             "exposed": {
                 "title": "Exposed members",
                 "desc": "Properties and methods accessible via template ref (defineExpose). Use them for programmatic control.",
                 "col_name": "Name",
                 "col_type": "Type",
-                "col_description": "Description"
+                "col_description": "Description",
+                "kind_method": "method",
+                "kind_reactive": "reactive",
+                "kind_value": "value",
+                "returns": "Returns",
+                "type": "Type"
             },
             "composable": {
                 "title": "Composable",
@@ -330,16 +391,6 @@
                 "col_key": "Key",
                 "col_action": "Action",
                 "notes_label": "Notes"
-            },
-            "tokens": {
-                "title": "Design tokens",
-                "desc": "Excerpt from this component's token declarations — the --origam-<component>---<property> variables, declared in its hand-maintained token sheet with no build step.",
-                "col_token": "Token path",
-                "col_value": "Value",
-                "col_type": "Type",
-                "col_description": "Description",
-                "source_label": "Source",
-                "pipeline_label": "Pipeline"
             },
             "playground": {
                 "title": "Playground",
@@ -367,13 +418,19 @@
             },
             "family": {
                 "title": "Family",
-                "desc": "Components from the same folder that share conventions and often compose together."
+                "count": {
+                    "one": "{count} component shipped with this one",
+                    "other": "{count} components shipped with this one"
+                }
             },
             "related": {
                 "title": "Related elements",
-                "desc": "Components and directives from different folders that collaborate with this one.",
                 "kind_component": "component",
-                "kind_directive": "directive"
+                "kind_directive": "directive",
+                "count": {
+                    "one": "{count} element from another family that works alongside it",
+                    "other": "{count} elements from other families that work alongside it"
+                }
             },
             "props": {
                 "title": "Props",
@@ -382,7 +439,11 @@
                 "col_name": "Name",
                 "col_type": "Type",
                 "col_default": "Default",
-                "col_description": "Description"
+                "col_description": "Description",
+                "group_count": {
+                    "one": "{count} prop",
+                    "other": "{count} props"
+                }
             },
             "emits": {
                 "title": "Emits",
@@ -398,7 +459,12 @@
                 "table_caption": "Slots",
                 "col_slot": "Slot",
                 "col_slot_props": "Slot props",
-                "col_description": "Description"
+                "col_description": "Description",
+                "zone_label": "Zone {nums}",
+                "zones_label": "Zones {nums}",
+                "zone_aria": "{zones}: where #{slot} renders in the anatomy diagram",
+                "schema_hint": "Hover, focus or tap a slot, or pick a zone on the diagram, to link the two.",
+                "no_zone": "No zone on the diagram"
             },
             "hero": {
                 "props_count": "{count} props",
@@ -422,15 +488,27 @@
                 "title": "Props, slots, events",
                 "desc": "What the component accepts, emits and exposes."
             },
-            "style": {
-                "eyebrow": "Style",
-                "title": "CSS variables and tokens",
-                "desc": "What a theme can override when no prop is enough."
-            },
             "ecosystem": {
                 "eyebrow": "Ecosystem",
                 "title": "Family and neighbours",
                 "desc": "The components that ship alongside this one, and the elements it works with."
+            },
+            "cross_categories": {
+                "title": "In the other categories",
+                "references": {
+                    "one": "{count} reference",
+                    "other": "{count} references"
+                },
+                "categories": {
+                    "one": "{count} category",
+                    "other": "{count} categories"
+                },
+                "summary": "{refs} across {categories}"
+            },
+            "customize": {
+                "eyebrow": "Customize",
+                "title": "What a theme can override",
+                "desc": "The design tokens behind this component, each with the CSS variable to override and its default value."
             }
         },
         "playground": {
@@ -659,11 +737,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "composables match",
             "count_total": "composables across",
-            "count_domains": "domains"
+            "count_domains": "domains",
+            "phrase_placeholder": "a name, a use…",
+            "seal_caption": "composables"
         },
         "catalog": {
-            "empty_title": "No composables found",
-            "empty_desc": "No composable matches \"{query}\". Try a different term."
+            "empty_title": "No composables found"
         },
         "detail": {
             "meta": {
@@ -726,11 +805,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "constants match",
             "count_total": "constants across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "a constant, a value…",
+            "seal_caption": "constants"
         },
         "catalog": {
-            "empty_title": "No constants found",
-            "empty_desc": "No constant matches \"{query}\". Try a different term."
+            "empty_title": "No constants found"
         },
         "detail": {
             "meta": {
@@ -824,11 +904,12 @@
             "search_label": "Filter directives by name",
             "count_filtered_of": "of",
             "count_filtered_match": "directives match",
-            "count_total": "directives — globally registered"
+            "count_total": "directives — globally registered",
+            "phrase_placeholder": "a directive, a use…",
+            "seal_caption": "directives"
         },
         "catalog": {
             "empty_title": "No directives found",
-            "empty_desc": "No directive matches \"{query}\". Try a different term.",
             "card_tag": "directive"
         },
         "detail": {
@@ -850,7 +931,9 @@
             "signature": {
                 "eyebrow": "API",
                 "title": "Signature",
-                "desc": "All accepted forms of the directive binding."
+                "desc": "All accepted forms of the directive binding.",
+                "title_forms": "Accepted binding forms",
+                "desc_forms": "Every shape the directive value can take, from the shortest to the most detailed."
             },
             "args": {
                 "eyebrow": "API",
@@ -896,11 +979,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "enums match",
             "count_total": "enums across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "an enum, a value…",
+            "seal_caption": "enums"
         },
         "catalog": {
-            "empty_title": "No enums found",
-            "empty_desc": "No enum matches \"{query}\". Try a different term."
+            "empty_title": "No enums found"
         },
         "detail": {
             "meta": {
@@ -927,7 +1011,7 @@
             "values": {
                 "eyebrow": "Members",
                 "title": "Members",
-                "desc": "All members of this enum. Click a value to copy it to clipboard.",
+                "desc": "Each member of this enum, the value it holds and what it does.",
                 "copy_label": "Copy value"
             },
             "used_by": {
@@ -1135,11 +1219,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "interfaces match",
             "count_total": "interfaces across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "an interface, a prop…",
+            "seal_caption": "interfaces"
         },
         "catalog": {
-            "empty_title": "No interfaces found",
-            "empty_desc": "No interface matches \"{query}\". Try a different term."
+            "empty_title": "No interfaces found"
         },
         "kind": {
             "interface": "interface",
@@ -1269,21 +1354,527 @@
     "reference": {
         "row_list": {
             "required": "required",
-            "copy_label": "Copy"
+            "copy_label": "Copy",
+            "default_label": "Default",
+            "undocumented": "Not documented yet",
+            "fold": {
+                "one": "{count} not documented yet",
+                "other": "{count} not documented yet"
+            }
         }
     },
     "catalog_nav": {
-        "family_menu_label": "Change family — current: {name}",
+        "category_menu_label": "Change category — current: {name}",
         "related_show_all": "Show all {count}",
         "related_show_fewer": "Show fewer",
-        "prev_next_label": "Previous and next in this family",
+        "prev_next_label": "Previous and next in {name}",
         "previous": "Previous",
-        "next": "Next"
+        "next": "Next",
+        "other_category": "Other category"
+    },
+    "catalog_categories": {
+        "component": {
+            "form_input": "Form & Input",
+            "data_display": "Data Display",
+            "data_visualization": "Data Visualization",
+            "layout_structure": "Layout & Structure",
+            "navigation": "Navigation",
+            "overlay_surface": "Overlay & Surface",
+            "feedback_status": "Feedback & Status",
+            "media": "Media",
+            "typography": "Typography",
+            "utilities_providers": "Utilities & Providers"
+        },
+        "composable": {
+            "form_input": "Form & Input",
+            "data_display": "Data Display",
+            "data_visualization": "Data Visualization",
+            "layout_structure": "Layout & Structure",
+            "navigation": "Navigation",
+            "overlay_surface": "Overlay & Surface",
+            "feedback_status": "Feedback & Status",
+            "media": "Media",
+            "utilities_providers": "Utilities & Providers",
+            "style_theming": "Style & Theming",
+            "selection_data": "Selection & Data",
+            "interaction_state": "Interaction & State",
+            "scroll_observers": "Scroll & Observers",
+            "locale_dates": "Locale & Dates",
+            "internals_reactivity": "Internals & Reactivity"
+        },
+        "const": {
+            "form_input": "Form & Input",
+            "data_display": "Data Display",
+            "navigation": "Navigation",
+            "feedback_status": "Feedback & Status",
+            "media": "Media",
+            "typography": "Typography",
+            "animation": "Animation",
+            "audio": "Audio",
+            "blockquote": "Blockquote",
+            "browser_runtime": "Browser & Runtime",
+            "calendar": "Calendar",
+            "chart": "Chart",
+            "chart_map": "Chart & Map",
+            "charts_data_viz": "Charts & Data Viz",
+            "code": "Code",
+            "code_syntax": "Code & Syntax",
+            "codegroup": "CodeGroup",
+            "color": "Color",
+            "color_a11y": "Color & A11y",
+            "color_contrast": "Color & Contrast",
+            "color_theming": "Color & Theming",
+            "commons": "Commons",
+            "component_internals": "Component Internals",
+            "components": "Components",
+            "composables_internals": "Composables & Internals",
+            "css_support": "CSS Support",
+            "datatable": "DataTable",
+            "date_time": "Date & Time",
+            "directives": "Directives",
+            "elevation_shadows": "Elevation & Shadows",
+            "environment_detection": "Environment Detection",
+            "events_interaction": "Events & Interaction",
+            "feature_detection": "Feature Detection",
+            "feedback_notifications": "Feedback & Notifications",
+            "form_validation": "Form & Validation",
+            "grids": "Grids",
+            "icon": "Icon",
+            "icons": "Icons",
+            "injection_keys": "Injection Keys",
+            "input": "Input",
+            "interaction_animation": "Interaction & Animation",
+            "interaction_gestures": "Interaction & Gestures",
+            "interactivity": "Interactivity",
+            "internals": "Internals",
+            "internationalisation": "Internationalisation",
+            "kbd": "Kbd",
+            "layout_sizing": "Layout & Sizing",
+            "menu": "Menu",
+            "navigation_disclosure": "Navigation & Disclosure",
+            "numberfield": "NumberField",
+            "nuxt_ssr": "Nuxt / SSR",
+            "overlay_positioning": "Overlay & Positioning",
+            "overlay_z_index": "Overlay & Z-index",
+            "parallax": "Parallax",
+            "passwordfield": "PasswordField",
+            "provide_inject": "Provide / Inject",
+            "qr_code": "QR Code",
+            "qrcode": "QrCode",
+            "ratingfield": "RatingField",
+            "skeleton": "Skeleton",
+            "snackbar": "Snackbar",
+            "tabs": "Tabs",
+            "textareafield": "TextareaField",
+            "theme": "Theme",
+            "theme_mode": "Theme & Mode",
+            "utilities": "Utilities",
+            "virtual_scroll": "Virtual Scroll",
+            "watermark": "Watermark"
+        },
+        "directive": {
+            "directive": "Directive"
+        },
+        "enum": {
+            "form_input": "Form & Input",
+            "data_display": "Data Display",
+            "navigation": "Navigation",
+            "feedback_status": "Feedback & Status",
+            "media": "Media",
+            "typography": "Typography",
+            "animation_motion": "Animation & Motion",
+            "animation_transitions": "Animation & Transitions",
+            "audio": "Audio",
+            "behavior": "Behavior",
+            "bracket": "Bracket",
+            "calendar": "Calendar",
+            "card": "Card",
+            "chart": "Chart",
+            "code": "Code",
+            "colorpicker": "ColorPicker",
+            "commons": "Commons",
+            "datalist": "DataList",
+            "datatable": "DataTable",
+            "datepicker": "DatePicker",
+            "filefield": "FileField",
+            "grid": "Grid",
+            "icon": "Icon",
+            "interaction": "Interaction",
+            "interaction_events": "Interaction & Events",
+            "kbd": "Kbd",
+            "layout_positioning": "Layout & Positioning",
+            "layout_sizing": "Layout & Sizing",
+            "masonry": "Masonry",
+            "numberformat": "NumberFormat",
+            "passwordfield": "PasswordField",
+            "qrcode": "QrCode",
+            "shape_appearance": "Shape & Appearance",
+            "sheet": "Sheet",
+            "skeleton": "Skeleton",
+            "snackbar": "Snackbar",
+            "stepper": "Stepper",
+            "textfield": "TextField",
+            "textmask": "TextMask",
+            "timeline": "Timeline",
+            "transition": "Transition",
+            "treeview": "Treeview",
+            "video": "Video"
+        },
+        "interface": {
+            "form_input": "Form & Input",
+            "data_display": "Data Display",
+            "layout_structure": "Layout & Structure",
+            "navigation": "Navigation",
+            "feedback_status": "Feedback & Status",
+            "media": "Media",
+            "interaction_state": "Interaction & State",
+            "accessibility": "Accessibility",
+            "action_command": "Action & Command",
+            "alert": "Alert",
+            "animation_transition": "Animation & Transition",
+            "app": "App",
+            "audio": "Audio",
+            "avatar": "Avatar",
+            "badge": "Badge",
+            "behavior": "Behavior",
+            "behaviour": "Behaviour",
+            "blockquote": "Blockquote",
+            "border_shape": "Border & Shape",
+            "bottomnav": "BottomNav",
+            "bracket": "Bracket",
+            "breadcrumb": "Breadcrumb",
+            "btn": "Btn",
+            "calendar": "Calendar",
+            "card": "Card",
+            "carousel": "Carousel",
+            "chart": "Chart",
+            "checkbox": "Checkbox",
+            "chip": "Chip",
+            "clientonly": "ClientOnly",
+            "code": "Code",
+            "codegroup": "CodeGroup",
+            "color": "Color",
+            "color_intent": "Color & Intent",
+            "colorpicker": "ColorPicker",
+            "colorpickerfield": "ColorPickerField",
+            "commandpalette": "CommandPalette",
+            "commons": "Commons",
+            "component_context": "Component Context",
+            "component_emits": "Component Emits",
+            "component_props": "Component Props",
+            "component_provide": "Component Provide",
+            "component_slots": "Component Slots",
+            "components": "Components",
+            "composable_options": "Composable Options",
+            "composable_return": "Composable Return",
+            "composable_returns": "Composable Returns",
+            "contextualmenu": "ContextualMenu",
+            "counter": "Counter",
+            "csssupport": "CssSupport",
+            "data_filtering": "Data & Filtering",
+            "data_items": "Data & Items",
+            "data_models": "Data & Models",
+            "data_state": "Data & State",
+            "data_shapes": "Data Shapes",
+            "data_table": "Data Table",
+            "data_visualisation": "Data Visualisation",
+            "datalist": "DataList",
+            "datatable": "DataTable",
+            "date_time": "Date & Time",
+            "date_picker": "Date Picker",
+            "datepicker": "DatePicker",
+            "datepickerfield": "DatePickerField",
+            "defaultsprovider": "DefaultsProvider",
+            "design_variants": "Design & Variants",
+            "dialog": "Dialog",
+            "directives": "Directives",
+            "directives_utilities": "Directives & Utilities",
+            "disclosure": "Disclosure",
+            "display_responsive": "Display & Responsive",
+            "divider": "Divider",
+            "drawer": "Drawer",
+            "emptystate": "EmptyState",
+            "events_emits": "Events & Emits",
+            "expansionpanel": "ExpansionPanel",
+            "expensionpanel": "ExpensionPanel",
+            "form_validation": "Form & Validation",
+            "forms_inputs": "Forms & Inputs",
+            "grid": "Grid",
+            "grids": "Grids",
+            "group_selection": "Group & Selection",
+            "icon": "Icon",
+            "icons": "Icons",
+            "img": "Img",
+            "infinitescroll": "InfiniteScroll",
+            "internal": "Internal",
+            "internationalisation": "Internationalisation",
+            "itemgroup": "ItemGroup",
+            "kbd": "Kbd",
+            "layout": "Layout",
+            "layout_sizing": "Layout & Sizing",
+            "list": "List",
+            "loader": "Loader",
+            "locale_i18n": "Locale & i18n",
+            "locale_rtl": "Locale & RTL",
+            "main": "Main",
+            "mask": "Mask",
+            "masonry": "Masonry",
+            "menu": "Menu",
+            "messages": "Messages",
+            "motion_parallax": "Motion & Parallax",
+            "navigation_scroll": "Navigation & Scroll",
+            "numberfield": "NumberField",
+            "numberformat": "NumberFormat",
+            "nuxt": "Nuxt",
+            "observers_events": "Observers & Events",
+            "otpinputfield": "OtpInputField",
+            "overlay": "Overlay",
+            "overlay_feedback": "Overlay & Feedback",
+            "pagination": "Pagination",
+            "parallax": "Parallax",
+            "performance": "Performance",
+            "picker": "Picker",
+            "plugin_configuration": "Plugin & Configuration",
+            "progress": "Progress",
+            "provide_inject": "Provide / Inject",
+            "qrcode": "QrCode",
+            "radio": "Radio",
+            "ratingfield": "RatingField",
+            "rendering": "Rendering",
+            "responsive": "Responsive",
+            "scroll": "Scroll",
+            "select": "Select",
+            "shape": "Shape",
+            "sheet": "Sheet",
+            "skeleton": "Skeleton",
+            "slide": "Slide",
+            "sliderfield": "SliderField",
+            "slots": "Slots",
+            "snackbar": "Snackbar",
+            "state_interaction": "State & Interaction",
+            "stepper": "Stepper",
+            "switch": "Switch",
+            "systembar": "SystemBar",
+            "table": "Table",
+            "tabs": "Tabs",
+            "textareafield": "TextareaField",
+            "textmask": "TextMask",
+            "theme": "Theme",
+            "theme_defaults": "Theme & Defaults",
+            "themeprovider": "ThemeProvider",
+            "timeline": "Timeline",
+            "title": "Title",
+            "toolbar": "Toolbar",
+            "tooltip": "Tooltip",
+            "touch_gesture": "Touch & Gesture",
+            "transition": "Transition",
+            "treeview": "Treeview",
+            "utilities": "Utilities",
+            "utilities_internals": "Utilities & Internals",
+            "virtualscroll": "VirtualScroll",
+            "visual_style": "Visual Style",
+            "watermark": "Watermark",
+            "window": "Window"
+        },
+        "type": {
+            "form_input": "Form & Input",
+            "data_display": "Data Display",
+            "navigation": "Navigation",
+            "feedback_status": "Feedback & Status",
+            "media": "Media",
+            "interaction_state": "Interaction & State",
+            "alert": "Alert",
+            "animation_transition": "Animation & Transition",
+            "app": "App",
+            "audio": "Audio",
+            "avatar": "Avatar",
+            "badge": "Badge",
+            "blockquote": "Blockquote",
+            "bottomnav": "BottomNav",
+            "bracket": "Bracket",
+            "breadcrumb": "Breadcrumb",
+            "btn": "Btn",
+            "calendar": "Calendar",
+            "card": "Card",
+            "carousel": "Carousel",
+            "chart": "Chart",
+            "checkbox": "Checkbox",
+            "chip": "Chip",
+            "clientonly": "ClientOnly",
+            "clipboard": "Clipboard",
+            "code": "Code",
+            "codegroup": "CodeGroup",
+            "color_intent": "Color & Intent",
+            "colorpicker": "ColorPicker",
+            "colorpickerfield": "ColorPickerField",
+            "commandpalette": "CommandPalette",
+            "commons": "Commons",
+            "confirmwrapper": "ConfirmWrapper",
+            "contextualmenu": "ContextualMenu",
+            "counter": "Counter",
+            "data_selection": "Data & Selection",
+            "datalist": "DataList",
+            "datatable": "DataTable",
+            "datepicker": "DatePicker",
+            "datepickerfield": "DatePickerField",
+            "defaultsprovider": "DefaultsProvider",
+            "dialog": "Dialog",
+            "divider": "Divider",
+            "drawer": "Drawer",
+            "emptystate": "EmptyState",
+            "expansionpanel": "ExpansionPanel",
+            "field": "Field",
+            "filefield": "FileField",
+            "form": "Form",
+            "grid": "Grid",
+            "grids": "Grids",
+            "icon": "Icon",
+            "img": "Img",
+            "infinitescroll": "InfiniteScroll",
+            "inlineedit": "InlineEdit",
+            "input": "Input",
+            "itemgroup": "ItemGroup",
+            "kbd": "Kbd",
+            "label": "Label",
+            "layout": "Layout",
+            "layout_sizing": "Layout & Sizing",
+            "lazy": "Lazy",
+            "list": "List",
+            "loader": "Loader",
+            "main": "Main",
+            "masonry": "Masonry",
+            "menu": "Menu",
+            "messages": "Messages",
+            "misc": "Misc",
+            "numberfield": "NumberField",
+            "numberformat": "NumberFormat",
+            "otpinputfield": "OtpInputField",
+            "overlay": "Overlay",
+            "pagination": "Pagination",
+            "parallax": "Parallax",
+            "passwordfield": "PasswordField",
+            "picker": "Picker",
+            "progress": "Progress",
+            "qrcode": "QrCode",
+            "radio": "Radio",
+            "ratingfield": "RatingField",
+            "responsive": "Responsive",
+            "select": "Select",
+            "selectioncontrol": "SelectionControl",
+            "shape_appearance": "Shape & Appearance",
+            "sheet": "Sheet",
+            "skeleton": "Skeleton",
+            "slide": "Slide",
+            "sliderfield": "SliderField",
+            "snackbar": "Snackbar",
+            "stepper": "Stepper",
+            "switch": "Switch",
+            "systembar": "SystemBar",
+            "table": "Table",
+            "tabs": "Tabs",
+            "textareafield": "TextareaField",
+            "textfield": "TextField",
+            "textmask": "TextMask",
+            "theme_tokens": "Theme & Tokens",
+            "themeprovider": "ThemeProvider",
+            "time_calendar": "Time & Calendar",
+            "timeline": "Timeline",
+            "title": "Title",
+            "toolbar": "Toolbar",
+            "tooltip": "Tooltip",
+            "transition": "Transition",
+            "treeview": "Treeview",
+            "video": "Video",
+            "virtualscroll": "VirtualScroll",
+            "watermark": "Watermark",
+            "window": "Window"
+        },
+        "util": {
+            "media": "Media",
+            "bracket": "Bracket",
+            "calendar": "Calendar",
+            "chart": "Chart",
+            "code": "Code",
+            "codegroup": "CodeGroup",
+            "color": "Color",
+            "colorpicker": "ColorPicker",
+            "commandpalette": "CommandPalette",
+            "commons": "Commons",
+            "datalist": "DataList",
+            "datatable": "DataTable",
+            "date": "Date",
+            "dom": "DOM",
+            "input": "Input",
+            "list": "List",
+            "mask": "Mask",
+            "parallax": "Parallax",
+            "qrcode": "QrCode",
+            "skeleton": "Skeleton",
+            "slide": "Slide",
+            "snackbar": "Snackbar",
+            "textarea": "Textarea",
+            "theme": "Theme"
+        }
+    },
+    "catalog_tags": {
+        "capability_events": "Events",
+        "capability_keyboard": "Keyboard",
+        "capability_tokens": "Tokens"
     },
     "catalog_fiche": {
         "toc_heading": "On this page",
         "ecosystem_eyebrow": "Ecosystem",
-        "ecosystem_title": "The same subject in the other families"
+        "ecosystem_title": "The same subject in the other categories",
+        "import_label": "Copy import statement",
+        "import_copy": "Copy",
+        "import_copied": "Copied",
+        "definition_toggle": "See the TypeScript declaration",
+        "facts": {
+            "nature": "Kind",
+            "nature_type": "Type",
+            "nature_enum": "Enum",
+            "nature_interface": "Interface",
+            "nature_const": "Constant",
+            "values": "Values",
+            "values_count": {
+                "one": "{count} value",
+                "other": "{count} values"
+            },
+            "properties": "Properties",
+            "properties_count": {
+                "one": "{count} own property",
+                "other": "{count} own properties"
+            },
+            "extends": "Extends",
+            "extends_count": {
+                "one": "{count} interface",
+                "other": "{count} interfaces"
+            },
+            "used_by": "Used by",
+            "used_by_prop": "prop",
+        "used_by_count": {
+                "one": "{count} reference",
+                "other": "{count} references"
+            },
+            "import": "Import"
+        },
+        "definition_eyebrow": "What it is",
+        "definition_lead": "What this is and where it is used. The TypeScript declaration stays one click away.",
+        "overview_title": "Good to know",
+        "overview_lead": "What the parameters and the return value do not say on their own.",
+        "signature_toggle": "See the TypeScript signature",
+        "used_by_partial": {
+            "one": "{shown} of {count} reference",
+            "other": "{shown} of {count} references"
+        },
+        "used_by_count": {
+            "one": "{count} reference",
+            "other": "{count} references"
+        },
+        "used_by_show_all": {
+            "one": "Show all {count}",
+            "other": "Show all {count}"
+        }
     },
     "roadmap": {
         "meta": {
@@ -1544,7 +2135,22 @@
             "reset_prop": "Reset {label}",
             "edited": "Edited",
             "no_props": "This component exposes no themable props.",
-            "no_tokens": "No editable CSS tokens registered for this component yet."
+            "no_tokens": "No editable CSS tokens registered for this component yet.",
+            "tab_component_tokens": "Tokens",
+            "tab_theme": "Theme",
+            "theme_intro": "Global variables of the theme — surfaces, text, actions, radii… Every component reads them, so the preview updates as a whole.",
+            "count_props": {
+                "one": "{count} prop",
+                "other": "{count} props"
+            },
+            "count_tokens": {
+                "one": "{count} token",
+                "other": "{count} tokens"
+            },
+            "count_vars": {
+                "one": "{count} variable",
+                "other": "{count} variables"
+            }
         },
         "control": {
             "custom": "Other…",
@@ -1685,7 +2291,8 @@
             "label": "Components",
             "search": "Search component…",
             "no_result": "No component matches “{query}”.",
-            "total": "{count} components"
+            "total": "{count} components",
+            "cat_other": "Other"
         },
         "props": {
             "legend": "Default props",
@@ -1704,7 +2311,32 @@
             "error": "Preview failed to render with the current props."
         },
         "output": {
-            "title": "Generated theme"
+            "title": "Generated theme",
+            "download_ts": "Download {file}",
+            "download_json": "JSON",
+            "download_json_label": "Download {file}",
+            "view_code": "View the code",
+            "empty": "No changes yet",
+            "empty_hint": "Edit a prop or a theme variable to build your theme.",
+            "modifications": {
+                "one": "{count} change",
+                "other": "{count} changes"
+            },
+            "detail_props": {
+                "one": "{count} prop",
+                "other": "{count} props"
+            },
+            "detail_vars": {
+                "one": "{count} theme variable",
+                "other": "{count} theme variables"
+            },
+            "detail_tokens": {
+                "one": "{count} component token",
+                "other": "{count} component tokens"
+            },
+            "detail_modes": "light and dark",
+            "code_mode": "Mode shown",
+            "close": "Close"
         },
         "export": {
             "filename": "Downloads {file}"
@@ -1743,6 +2375,117 @@
         "dev_banner": {
             "title": "Feature under development",
             "text": "The Theme Builder is under active development — some features may be incomplete or change."
+        },
+        "theme_part": {
+            "bg": "background",
+            "bg_hover": "hover background",
+            "bg_subtle": "subtle background",
+            "bg_disabled": "disabled background",
+            "fg": "text",
+            "fg_subtle": "subtle text",
+            "fg_disabled": "disabled text",
+            "default": "default",
+            "raised": "raised",
+            "overlay": "overlay",
+            "sunken": "sunken",
+            "disabled": "disabled",
+            "primary": "primary",
+            "secondary": "secondary",
+            "tertiary": "tertiary",
+            "inverse": "inverse",
+            "on_color": "on colour",
+            "subtle": "subtle",
+            "strong": "strong",
+            "focus": "focus",
+            "ghost": "ghost",
+            "success": "success",
+            "warning": "warning",
+            "danger": "danger",
+            "info": "info",
+            "none": "none",
+            "xs": "extra small",
+            "sm": "small",
+            "md": "medium",
+            "lg": "large",
+            "xl": "extra large",
+            "2xl": "2× extra large",
+            "3xl": "3× extra large",
+            "4xl": "4× extra large",
+            "5xl": "5× extra large",
+            "full": "full",
+            "thin": "thin",
+            "solid": "solid",
+            "dashed": "dashed",
+            "dotted": "dotted",
+            "sans": "sans-serif",
+            "serif": "serif",
+            "mono": "monospace",
+            "regular": "regular",
+            "medium": "medium",
+            "semibold": "semibold",
+            "bold": "bold",
+            "tight": "tight",
+            "snug": "snug",
+            "normal": "normal",
+            "relaxed": "relaxed",
+            "loose": "loose",
+            "wide": "wide",
+            "wider": "wider",
+            "widest": "widest",
+            "instant": "instant",
+            "fast": "fast",
+            "slow": "slow",
+            "xslow": "extra slow",
+            "standard": "standard",
+            "accelerate": "accelerate",
+            "decelerate": "decelerate",
+            "linear": "linear",
+            "sharp": "sharp",
+            "ink": "ink"
+        },
+        "theme_group": {
+            "color": "Brand colours",
+            "color_surface": "Surfaces",
+            "color_text": "Text",
+            "color_action": "Actions",
+            "color_border": "Borders",
+            "color_feedback": "Status feedback",
+            "rounded": "Radii",
+            "border_width": "Border widths",
+            "border_style": "Border styles",
+            "typo_family": "Font families",
+            "typo_size": "Font sizes",
+            "typo_weight": "Font weights",
+            "typo_line_height": "Line heights",
+            "typo_letter_spacing": "Letter spacing",
+            "shadow": "Shadows",
+            "spacing": "Spacing",
+            "motion_duration": "Durations",
+            "motion_easing": "Easings"
+        },
+        "scope": {
+            "label": "What to edit",
+            "component": "Component",
+            "theme": "Theme",
+            "groups_label": "Theme groups",
+            "group_count": {
+                "one": "{count} group",
+                "other": "{count} groups"
+            },
+            "group_vars": {
+                "one": "{count} variable · read by every component",
+                "other": "{count} variables · read by every component"
+            },
+            "mode_label": "Mode being edited"
+        },
+        "scene": {
+            "label": "Theme preview scene",
+            "card_title": "Booking",
+            "card_text": "Pick a slot, then confirm.",
+            "field": "Full name",
+            "confirm": "Confirm",
+            "cancel": "Cancel",
+            "alert": "Your slot is held for 10 minutes."
         }
     },
     "types": {
@@ -1759,11 +2502,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "types match",
             "count_total": "types and enums across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "a type, a value…",
+            "seal_caption": "types and enums"
         },
         "catalog": {
-            "empty_title": "No types found",
-            "empty_desc": "No type matches \"{query}\". Try a different term."
+            "empty_title": "No types found"
         },
         "kind": {
             "type": "type",
@@ -1826,11 +2570,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "utils match",
             "count_total": "utils across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "a util, a use…",
+            "seal_caption": "utils"
         },
         "catalog": {
-            "empty_title": "No utils found",
-            "empty_desc": "No util matches \"{query}\". Try a different term."
+            "empty_title": "No utils found"
         },
         "detail": {
             "meta": {

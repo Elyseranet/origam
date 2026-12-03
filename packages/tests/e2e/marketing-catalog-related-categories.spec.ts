@@ -1,15 +1,16 @@
 /**
- * marketing-catalog-related-families.spec.ts — l'encart « Same subject in the
- * other families » (dans la bande Écosystème de la fiche depuis #1621) des fiches de référence, en index de lignes (#1172, piste B).
+ * marketing-catalog-related-categories.spec.ts — l'encart « Same subject in the
+ * other categories » (dans la bande Écosystème de la fiche depuis #1621) des fiches de référence, en index de lignes (#1172, piste B).
  *
  * ⛔ Vise le site Nuxt (`baseURL` de la config marketing), jamais Histoire :
  * il figure dans `MARKETING_SPEC_PATTERNS` ET dans la liste verte. Il lit la
  * base : `requireMarketingDb()`.
  *
  * ── Ce qui est épinglé ─────────────────────────────────────────────────
- *  1. Structure en LIGNES : une `<li>` par famille liée, dans une liste, chacune
+ *  1. Structure en LIGNES : une `<li>` par catégorie liée, dans une liste, chacune
  *     avec son titre `h3`, son compteur et SA liste de liens nommée par le titre.
  *  2. Repli au-delà de 12 : la ligne `interface` de Btn (plus de 12 entrées)
+ *     (le bouton vit dans la liste, sur sa propre `li.catalog-related__more`, #1682 : on ne la compte pas)
  *     montre 12 liens, garde les autres dans le DOM masqués, et propose
  *     « Show all N » avec `aria-expanded` / `aria-controls`.
  *  3. Dépli au clic ET au clavier (Entrée, Espace), le focus reste sur le bouton.
@@ -65,7 +66,7 @@ test.describe('Encart « même sujet » en lignes (#1172)', () => {
         expect(await page.evaluate(() => document.querySelector('[data-cy="enso-page-header"]')!.nextElementSibling?.getAttribute('data-cy'))).toBe('catalog-fiche')
     })
 
-    test('une ligne par famille liée, chacune avec titre, compteur et liste nommée', async ({ page }) => {
+    test('une ligne par catégorie liée, chacune avec titre, compteur et liste nommée', async ({ page }) => {
         const related = await relatedOfBtn(page)
         const rows = page.locator('[data-cy^="catalog-related-group-"]')
 
@@ -80,10 +81,11 @@ test.describe('Encart « même sujet » en lignes (#1172)', () => {
             const list = row.locator(`[data-cy="catalog-related-list-${group.kind}"]`)
 
             await expect(heading).toHaveCount(1)
-            await expect(row.locator(`[data-cy="catalog-related-count-${group.kind}"]`)).toHaveText(String(group.entries.length))
+            // §0.1 — le compteur est étiqueté : « 6 composables », pas « 6 ».
+            await expect(row.locator(`[data-cy="catalog-related-count-${group.kind}"]`)).toHaveText(new RegExp(`^${ group.entries.length }\\s+\\p{L}`, 'u'))
             expect(await list.evaluate(el => el.tagName)).toBe('UL')
             await expect(list).toHaveAttribute('aria-labelledby', await heading.getAttribute('id') ?? '__missing')
-            await expect(list.locator(':scope > li')).toHaveCount(group.entries.length)
+            await expect(list.locator(':scope > li:not(.catalog-related__more)')).toHaveCount(group.entries.length)
         }
     })
 
@@ -114,7 +116,7 @@ test.describe('Encart « même sujet » en lignes (#1172)', () => {
         await expect(toggle).toHaveText(`Show all ${total}`)
         await expect(toggle).toHaveAttribute('aria-expanded', 'false')
         await expect(toggle).toHaveAttribute('aria-controls', await list.getAttribute('id') ?? '__missing')
-        await expect(list.locator(':scope > li:visible')).toHaveCount(LIMIT)
+        await expect(list.locator(':scope > li:not(.catalog-related__more):visible')).toHaveCount(LIMIT)
         await expect(list.locator('[data-cy^="catalog-related-link-"]')).toHaveCount(total)
 
         const hidden = list.locator(`[data-cy="catalog-related-link-interface-${interfaces!.entries[LIMIT].slug}"]`)
@@ -123,23 +125,23 @@ test.describe('Encart « même sujet » en lignes (#1172)', () => {
         await expect(hidden).toBeHidden()
 
         await expandOnce(toggle)
-        await expect(list.locator(':scope > li:visible')).toHaveCount(total)
+        await expect(list.locator(':scope > li:not(.catalog-related__more):visible')).toHaveCount(total)
         await expect(hidden).toBeVisible()
         await expect(toggle).toHaveText('Show fewer')
 
         await toggle.click()
         await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-        await expect(list.locator(':scope > li:visible')).toHaveCount(LIMIT)
+        await expect(list.locator(':scope > li:not(.catalog-related__more):visible')).toHaveCount(LIMIT)
 
         for (const group of related.filter(g => g.entries.length <= LIMIT)) {
             await expect(page.locator(`[data-cy="catalog-related-toggle-${group.kind}"]`)).toHaveCount(0)
-            await expect(page.locator(`[data-cy="catalog-related-list-${group.kind}"] > li:visible`)).toHaveCount(group.entries.length)
+            await expect(page.locator(`[data-cy="catalog-related-list-${group.kind}"] > li:not(.catalog-related__more):visible`)).toHaveCount(group.entries.length)
         }
     })
 
     test('clavier : Tab atteint le bouton après le dernier lien montré, Entrée et Espace le basculent', async ({ page }) => {
         const toggle = page.locator('[data-cy="catalog-related-toggle-interface"]')
-        const lastShown = page.locator('[data-cy="catalog-related-list-interface"] > li:visible').last().locator('a')
+        const lastShown = page.locator('[data-cy="catalog-related-list-interface"] > li:not(.catalog-related__more):visible').last().locator('a')
 
         await expandOnce(toggle)
         await toggle.click()

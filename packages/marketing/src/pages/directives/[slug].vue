@@ -48,7 +48,7 @@
 
     <template v-else>
       <enso-page-header
-        family="catalog"
+        category="catalog"
         title-id="directive-title"
       >
         <template #breadcrumb>
@@ -63,7 +63,7 @@
         </template>
 
         <template #title>
-          {{ directiveName }}
+          <breakable-text :text="directiveName" />
         </template>
 
         <template
@@ -74,36 +74,15 @@
         </template>
 
         <template #default>
-          <div class="directive-hero__chips">
-            <origam-chip
-              color="secondary"
-              size="small"
-              variant="outlined"
-              class="directive-hero__category-chip"
-            >
-              {{ t('directives.detail.category', 'Directive') }}
-            </origam-chip>
-          </div>
-
-          <div class="directive-hero__bottom">
-            <nav
-              class="directive-hero__actions"
-              :aria-label="t('directives.detail.external_links_label', 'External resources')"
-            >
-
-              <origam-btn
-                :href="sourceUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="text"
-                size="small"
-                prepend-icon="mdi-github"
-                data-cy="directive-source-link"
-              >
-                {{ t('directives.detail.hero.source_label', 'Source') }}
-              </origam-btn>
-            </nav>
-
+          <catalog-fiche-meta
+            kind="directive"
+            :slug="slug"
+            :tags="heroTags"
+            :source-url="sourceUrl"
+            :source-label="t('directives.detail.hero.source_label', 'Source')"
+            :links-label="t('directives.detail.external_links_label', 'External resources')"
+            :import-statement="displayDoc?.importStatement"
+          >
             <origam-btn
               v-if="displayDoc?.signatureSummary"
               class="directive-hero__signature-btn"
@@ -120,21 +99,21 @@
                 aria-hidden="true"
               />
             </origam-btn>
-          </div>
+          </catalog-fiche-meta>
         </template>
       </enso-page-header>
 
       <catalog-fiche
         :sections="tocSections"
-        family="directive"
+        category="directive"
       >
         <catalog-band
           v-if="displayDoc?.signatureCode"
           id="section-signature"
           class="directive-signature"
           :eyebrow="t('directives.detail.signature.eyebrow', 'API')"
-          :title="t('directives.detail.signature.title', 'Signature')"
-          :lead="t('directives.detail.signature.desc', 'All accepted forms of the directive binding.')"
+          :title="t('directives.detail.signature.title_forms', 'Accepted binding forms')"
+          :lead="t('directives.detail.signature.desc_forms', 'Every shape the directive value can take, from the shortest to the most detailed.')"
           data-cy="directive-signature-section"
         >
 
@@ -333,13 +312,13 @@
         </section>
         </origam-container>
         <catalog-band
-          v-if="hasRelatedFamilies"
+          v-if="hasRelatedCategories"
           id="section-ecosystem"
           :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
-          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other categories')"
           data-cy="catalog-ecosystem"
         >
-          <catalog-related-families
+          <catalog-related-categories
             kind="directive"
             :slug="slug"
           />
@@ -360,9 +339,10 @@
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
+import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
 import { useCopy } from '~/composables/useCopy'
 import { useReferenceDoc } from '~/composables/useApiReference'
-import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IDirectiveDoc } from '~/interfaces/directive-doc.interface'
 
@@ -374,7 +354,7 @@ const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IDirectiveDoc>('directive', slug)
 const relatedProps = reactive({ kind: 'directive' as const, slug })
-const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
+const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 
 const catalogEntry = computed(() => displayDoc.value)
 
@@ -386,18 +366,29 @@ const hasNote      = computed(() => !!displayDoc.value?.noteKey || !!displayDoc.
 
 const directiveName         = computed(() => displayDoc.value?.name ?? catalogEntry.value?.name ?? slug.value)
 const sourceUrl           = computed(() => githubSourceUrl(`packages/ds/src/directives/${directiveName.value}/origam-${slug.value}.directive.ts`))
+
+/*********************************************************
+ * En-tête
+ *
+ * @description
+ * Les tags (catégorie, genre, statut) et le lien Source que `CatalogFicheMeta`
+ * pose sous l'introduction (#1700). Un tag sans libellé n'est pas rendu.
+ ********************************************************/
+const heroTags = computed<ICatalogFicheTag[]>(() => [
+    { key: 'category', label: t('directives.detail.category', 'Directive') }
+].filter(tag => tag.label))
 const directiveDescKey      = computed(() => displayDoc.value?.descriptionKey ?? catalogEntry.value?.descriptionKey ?? '')
 const directiveDescFallback = computed(() => displayDoc.value?.descriptionFallback ?? catalogEntry.value?.descriptionFallback ?? '')
 
 /* ── ToC ──────────────────────────────────────────────────────────── */
 const tocSections = computed(() => {
     const sections: { id: string; label: string }[] = []
-    if (displayDoc.value?.signatureCode) sections.push({ id: 'section-signature', label: t('directives.detail.signature.title', 'Signature') })
+    if (displayDoc.value?.signatureCode) sections.push({ id: 'section-signature', label: t('directives.detail.signature.title_forms', 'Accepted binding forms') })
     if (hasArgs.value)      sections.push({ id: 'section-args',      label: t('directives.detail.args.title', 'Value / Arguments') })
     if (hasModifiers.value) sections.push({ id: 'section-modifiers', label: t('directives.detail.modifiers.title', 'Modifiers') })
     if (hasExamples.value)  sections.push({ id: 'section-examples',  label: t('directives.detail.examples.title', 'Examples') })
     if (hasRelated.value)   sections.push({ id: 'section-related',   label: t('directives.detail.related.title', 'Related elements') })
-    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
+    if (hasRelatedCategories.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
 })
 
@@ -453,33 +444,6 @@ useSeoMeta({
 }
 
 .directive-hero {
-    &__chips {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-
-    &__category-chip {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: 0.625rem;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-    }
-
-    &__bottom {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---4, 1rem);
-        flex-wrap: wrap;
-    }
-
-    &__actions {
-        display: flex;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-
     &__signature-btn {
         font-family: var(--origam-font__family---mono, monospace);
         font-size: var(--origam-font__size---sm, 0.75rem);

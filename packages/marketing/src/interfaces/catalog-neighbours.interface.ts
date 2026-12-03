@@ -6,7 +6,16 @@ export interface ICatalogNeighbourLink {
     name: string
 }
 
-/** Les entrées d'UNE autre famille qui touchent la fiche lue. */
+/** Un voisin prev / next : de quoi composer sa cellule (#1700) — son groupe d'index et sa description courte. */
+export interface ICatalogNeighbourCard extends ICatalogNeighbourLink {
+    /** Groupe d'index du voisin (`domain` pour un composable) ; `null` hors groupe. */
+    category: string | null
+    /** Clé et repli de sa description : la page les traduit, le serveur ne connaît pas la locale. */
+    descriptionKey: string | null
+    descriptionFallback: string | null
+}
+
+/** Les entrées d'UNE autre catégorie qui touchent la fiche lue. */
 export interface ICatalogRelatedGroup {
     kind: TReferenceKind
     entries: ICatalogNeighbourLink[]
@@ -15,12 +24,15 @@ export interface ICatalogRelatedGroup {
 /**
  * Réponse de `GET /api/reference/neighbours/:kind/:slug`.
  *
- * `prev` / `next` suivent l'ordre de l'INDEX de la famille ; `related` ne
- * contient que des relations STOCKÉES (jamais déduites du nom).
+ * `prev` / `next` suivent l'ordre de l'INDEX de la catégorie ; `related` ne
+ * contient que des relations STOCKÉES (jamais déduites du nom). `category` est
+ * le groupe d'index de la fiche lue : il sert à reconnaître un voisin d'un
+ * autre groupe.
  */
 export interface ICatalogNeighbours {
-    prev: ICatalogNeighbourLink | null
-    next: ICatalogNeighbourLink | null
+    category: string | null
+    prev: ICatalogNeighbourCard | null
+    next: ICatalogNeighbourCard | null
     related: ICatalogRelatedGroup[]
 }
 
@@ -31,6 +43,8 @@ export interface ICatalogSequenceRow {
     category: string | null
     domain: string | null
     parent_slug: string | null
+    description_key: string | null
+    description_fallback: string | null
 }
 
 /** Une entrée de l'encart « même sujet », prête à rendre (#1172). */
@@ -40,7 +54,7 @@ export interface ICatalogRelatedEntryView extends ICatalogNeighbourLink {
     isShown: boolean
 }
 
-/** Une ligne de l'encart « même sujet » : une famille, ses entrées, son repli (#1172). */
+/** Une ligne de l'encart « même sujet » : une catégorie, ses entrées, son repli (#1172). */
 export interface ICatalogRelatedGroupView {
     kind: TReferenceKind
     label: string

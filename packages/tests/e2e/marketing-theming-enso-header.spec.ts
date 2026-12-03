@@ -5,8 +5,9 @@
  *  - l'en-tête commun est celui de la famille `tool`, avec le seul h1 de la page ;
  *  - /theming est un outil : aucun décor enso (pétales, fonds illustrés, séparateurs) dans le corps,
  *    ni dans l'aperçu ni dans les contrôles ;
- *  - le libellé de la toile claire de l'aperçu reste lisible (>= 4,5:1) dans les DEUX modes de la page
- *    (#1535 : blanc sur blanc en page sombre) ;
+ *  - l'aperçu s'ouvre sur le mode du site (décision propriétaire #1686, 2026-12-02, qui lève #1535 :
+ *    la toile n'est plus un blanc pur en page sombre) et le libellé de la toile reste lisible
+ *    (>= 4,5:1, AA) dans les DEUX modes ;
  *  - aucun débordement horizontal à 390 px (la barre d'outils passe à la ligne).
  */
 
@@ -51,29 +52,37 @@ test.describe('/theming · identité enso (#1589)', () => {
             await openPage(page, mode)
 
             const header = page.locator('[data-cy="enso-page-header"]')
-            await expect(header).toHaveAttribute('data-family', 'tool')
+            await expect(header).toHaveAttribute('data-category', 'tool')
             await expect(page.locator('h1')).toHaveCount(1)
             await expect(page.locator('h1')).toHaveAttribute('id', 'theming-title')
             await expect(page.locator('[data-cy="page-header-title"]')).toHaveText('Theme Builder')
 
             // Tout décor appartient à l'en-tête : le corps de l'outil n'en porte aucun.
             const decorInBody = await page.evaluate(() => {
-                const roots = [document.querySelector('.theming__body'), document.querySelector('[data-cy="theming-output"]'), document.querySelector('[data-cy="theming-topbar"]')]
+                const roots = [document.querySelector('.theming__body'), document.querySelector('[data-cy="theming-topbar"]')]
                 return roots.flatMap(r => Array.from(r?.querySelectorAll('[class*="enso"], [data-cy*="petal"], [data-cy^="enso"], [style*="enso"], img[src*="enso"]') ?? [])).length
             })
             expect(decorInBody).toBe(0)
         })
 
-        test(`${ mode } — le libellé de la toile claire de l'aperçu est lisible (#1535)`, async ({ page }) => {
+        test(`${ mode } — la toile suit le mode du site et son libellé est lisible (AA) (#1686)`, async ({ page }) => {
             await openPage(page, mode)
 
-            const label = page.locator('.tb-preview__pane:not(.tb-preview__pane--dark) .tb-preview__pane-label').first()
-            await expect(label).toBeVisible()
+            const pane = page.locator(`.tb-preview__pane--${ mode }`).first()
+            await expect(pane).toBeVisible()
+            await expect(page.locator('.tb-preview__pane')).toHaveCount(1)
+
+            const label = pane.locator('.tb-preview__pane-label')
             const { fg, bg } = await label.evaluate((el) => ({
                 fg: getComputedStyle(el).color,
                 bg: getComputedStyle(el.parentElement!).backgroundColor
             }))
             expect(await contrastOf(page, fg, bg)).toBeGreaterThanOrEqual(4.5)
+
+            // la toile est blanche en clair, sombre en sombre — jamais un blanc pur en page sombre
+            const luminance = await contrastOf(page, bg, '#000000')
+            if (mode === 'dark') expect(luminance).toBeLessThan(3)
+            else expect(luminance).toBeGreaterThan(15)
         })
     }
 

@@ -1,6 +1,6 @@
 import type { IGlobalSearchStaticPage } from '../interfaces/global-search.interface'
 import type { TReferenceKind } from '../types/api-reference.type'
-import type { TGlobalSearchFamily } from '../types/global-search.type'
+import type { TGlobalSearchCategory } from '../types/global-search.type'
 
 /**
  * Static command-palette entries — pages with no backing API catalogue.
@@ -84,8 +84,8 @@ export const GLOBAL_SEARCH_STATIC_PAGE_HREFS: Record<string, string> = {
     'page-why-origam': '/why-origam'
 }
 
-/** Valeur du filtre « toutes les familles ». */
-export const GLOBAL_SEARCH_ALL_FAMILY: TGlobalSearchFamily = 'all'
+/** Valeur du filtre « toutes les catégories ». */
+export const GLOBAL_SEARCH_ALL_CATEGORY: TGlobalSearchCategory = 'all'
 
 /**
  * Plafond de lignes transmises à la palette. Sans lui, `OrigamCommandPalette`
@@ -94,11 +94,11 @@ export const GLOBAL_SEARCH_ALL_FAMILY: TGlobalSearchFamily = 'all'
 export const GLOBAL_SEARCH_RESULT_CAP = 50
 
 /**
- * Icône MDI par défaut de chaque famille quand l'entrée n'en porte pas. Les
- * familles elles-mêmes (kind, route, libellé `nav.*`) viennent de
- * `CATALOG_FAMILIES` : une seule liste pour tout le site.
+ * Icône MDI par défaut de chaque catégorie quand l'entrée n'en porte pas. Les
+ * catégories elles-mêmes (kind, route, libellé `nav.*`) viennent de
+ * `CATALOG_CATEGORIES` : une seule liste pour tout le site.
  */
-export const GLOBAL_SEARCH_FAMILY_ICONS: Record<TReferenceKind, string> = {
+export const GLOBAL_SEARCH_CATEGORY_ICONS: Record<TReferenceKind, string> = {
     component: 'mdi-puzzle-outline',
     composable: 'mdi-function-variant',
     directive: 'mdi-code-tags',
@@ -109,5 +109,5 @@ export const GLOBAL_SEARCH_FAMILY_ICONS: Record<TReferenceKind, string> = {
     const: 'mdi-alpha-c-box-outline'
 }
 
-/** Lignes par famille quand la requête est vide et que toutes les familles sont visibles. */
-export const TEASER_PER_FAMILY = 5
+/** Lignes par catégorie quand la requête est vide et que toutes les catégories sont visibles. */
+export const TEASER_PER_CATEGORY = 5

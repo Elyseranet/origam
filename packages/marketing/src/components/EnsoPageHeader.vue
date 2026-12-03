@@ -1,8 +1,8 @@
 <template>
   <header
     class="enso-page-header"
-    :class="`enso-page-header--${family}`"
-    :data-family="family"
+    :class="`enso-page-header--${category}`"
+    :data-category="category"
     data-cy="enso-page-header"
   >
     <origam-parallax
@@ -84,6 +84,14 @@
 
         <slot name="default" />
       </div>
+
+      <div
+        v-if="hasSeal"
+        class="enso-page-header__seal"
+        data-cy="page-header-seal"
+      >
+        <slot name="seal" />
+      </div>
     </origam-container>
   </header>
 </template>
@@ -99,7 +107,7 @@ import type { IEnsoPageHeaderProps, IEnsoPageHeaderSlots } from '~/interfaces/en
  * @description
  * En-tête commun « Vallée » des pages secondaires (#1584) : fil d'Ariane
  * (slot), eyebrow à marque dorée, h1, intro, et un petit paysage du kit à
- * droite, choisi par `family` dans un jeu fermé. Le texte vit dans les slots
+ * droite, choisi par `category` dans un jeu fermé. Le texte vit dans les slots
  * (la page traduit, le composant ne porte aucune chaîne). Fond = celui de la
  * page : l'en-tête n'est pas un bloc coloré.
  ********************************************************/
@@ -123,20 +131,21 @@ const headingId = computed(() => props.titleId ?? `page-header-title-${generated
 const hasBreadcrumb = computed(() => Boolean(slots.breadcrumb))
 const hasEyebrow = computed(() => Boolean(slots.eyebrow))
 const hasIntro = computed(() => Boolean(slots.intro))
+const hasSeal = computed(() => Boolean(slots.seal))
 
 /*********************************************************
  * Décor
  *
  * @description
- * Les plans de la famille, posés chacun dans une `OrigamParallaxLayer` :
+ * Les plans de la catégorie, posés chacun dans une `OrigamParallaxLayer` :
  * légère parallaxe au défilement, sans pointeur. `origin="page-top"` mesure
  * depuis le haut de page (décalage nul au repos, rendu serveur identique) ;
  * `easing="ease-out"` choisit le chemin JS du DS, qui ne pose aucune classe
  * côté client seulement (pas de mismatch d'hydratation). Figé sous
  * `prefers-reduced-motion` par le DS.
  ********************************************************/
-const planes = computed(() => ensoPageHeaderPlaneViews(props.family))
-const cloud = computed(() => ensoPageHeaderCloudView(props.family))
+const planes = computed(() => ensoPageHeaderPlaneViews(props.category))
+const cloud = computed(() => ensoPageHeaderCloudView(props.category))
 
 /*********************************************************
  * Expose
@@ -165,10 +174,25 @@ defineExpose({})
         padding-block: 30px 60px;
     }
 
+    // Catalogue (liste et fiche, #1700) : mêmes 40 / 36 px, la bande ou la fiche enchaîne juste dessous.
+    &--catalog &__inner {
+        padding-block: 40px 36px;
+    }
+
     &__copy {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 14px;
         max-inline-size: min(600px, 52%);
+    }
+
+    &__seal {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: var(--site-gutter);
+        z-index: 2;
+        display: grid;
+        place-items: center;
     }
 
     &__crumbs {
@@ -202,6 +226,7 @@ defineExpose({})
         line-height: 1.1;
         letter-spacing: -0.03em;
         text-wrap: balance;
+        overflow-wrap: break-word;
         color: var(--origam-color__text---primary);
     }
 
@@ -280,12 +305,22 @@ defineExpose({})
 
 @media (max-width: 860px) {
     .enso-page-header {
-        &__inner {
+        &__inner,
+        &--catalog &__inner {
             padding-block-end: 130px;
         }
 
         &__copy {
             max-inline-size: none;
+        }
+
+        &__seal {
+            inset-block: 40px auto;
+            inset-inline-end: 12px;
+        }
+
+        &__inner:has(&__seal) &__copy {
+            padding-inline-end: 84px;
         }
 
         &__art {

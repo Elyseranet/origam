@@ -47,7 +47,7 @@
 
     <template v-else>
       <enso-page-header
-        family="catalog"
+        category="catalog"
         title-id="const-title"
       >
         <template #breadcrumb>
@@ -62,7 +62,7 @@
         </template>
 
         <template #title>
-          {{ constName }}
+          <breakable-text :text="constName" />
         </template>
 
         <template
@@ -73,74 +73,38 @@
         </template>
 
         <template #default>
-          <div class="const-hero__chips">
-            <origam-chip
-              color="secondary"
-              size="small"
-              variant="outlined"
-              class="const-hero__kind-chip"
-            >
-              {{ t('consts.kind.const', 'const') }}
-            </origam-chip>
-
-            <origam-chip
-              v-if="constCategory"
-              size="small"
-              variant="tonal"
-              class="const-hero__category-chip"
-            >
-              {{ constCategory }}
-            </origam-chip>
-          </div>
-
-          <div class="const-hero__bottom">
-            <nav
-              v-if="displayDoc?.sourceFile"
-              class="const-hero__actions"
-              :aria-label="t('consts.detail.external_links_label', 'External resources')"
-            >
-              <origam-btn
-                :href="sourceUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="text"
-                size="small"
-                prepend-icon="mdi-github"
-                data-cy="const-source-link"
-              >
-                {{ t('consts.detail.hero.source_label', 'Source') }}
-              </origam-btn>
-            </nav>
-          </div>
+          <catalog-fiche-meta
+            kind="const"
+            :slug="slug"
+            :tags="heroTags"
+            :source-url="heroSourceUrl"
+            :source-label="t('consts.detail.hero.source_label', 'Source')"
+            :links-label="t('consts.detail.external_links_label', 'External resources')"
+            :import-statement="displayDoc?.importStatement"
+          />
         </template>
       </enso-page-header>
 
       <catalog-fiche
         :sections="tocSections"
-        family="const"
+        category="const"
       >
         <catalog-band
           id="section-definition"
           class="const-definition"
-          :eyebrow="t('consts.detail.definition.eyebrow', 'TypeScript')"
+          :eyebrow="t('catalog_fiche.definition_eyebrow', 'What it is')"
           :title="t('consts.detail.definition.title', 'Definition')"
-          :lead="t('consts.detail.definition.desc', 'The TypeScript definition as found in the origam source. Click the copy icon to copy the snippet.')"
+          :lead="t('catalog_fiche.definition_lead', 'What this is and where it is used. The TypeScript declaration stays one click away.')"
           data-cy="const-definition"
         >
 
-          <div
+          <catalog-definition
             v-if="displayDoc?.definition"
-            class="const-definition__code-wrap"
+            :summary="definitionSummary"
+            :facts="definitionFacts"
+            :code="displayDoc.definition"
             data-cy="const-definition-code"
-          >
-            <origam-code
-              :code="displayDoc.definition"
-              lang="typescript"
-              copyable
-              :line-numbers="true"
-              class="const-definition__code"
-            />
-          </div>
+          />
 
           <div
             v-if="hasValue"
@@ -152,7 +116,7 @@
             </p>
             <origam-code
               :code="displayDoc?.value ?? ''"
-              lang="typescript"
+              lang="ts"
               compact
               copyable
               class="const-definition__scalar-code"
@@ -187,49 +151,10 @@
           data-cy="const-used-by"
         >
 
-          <origam-grid
-            tag="ul"
-            columns="repeat(auto-fill, minmax(200px, 1fr))"
-            gap="1rem"
-            class="const-used-by__grid"
-            data-cy="const-used-by-grid"
-          >
-            <origam-grid-item
-              v-for="ref in usedByEntries"
-              :key="ref.name"
-              tag="li"
-              class="const-used-by__item"
-            >
-              <component
-                :is="ref.tag"
-                :to="ref.to"
-                class="const-used-by__link"
-                :aria-label="ref.name"
-                :data-cy="`const-used-by-card-${ref.name}`"
-              >
-                <origam-card class="const-used-by__card">
-                  <template #default>
-                    <div class="const-used-by__card-inner">
-                      <origam-title
-                        tag="h3"
-                        class="const-used-by__card-name"
-                      >
-                        {{ ref.name }}
-                      </origam-title>
-
-                      <origam-icon
-                        v-if="ref.linkable"
-                        icon="mdi-arrow-right"
-                        size="16"
-                        class="const-used-by__card-arrow"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </template>
-                </origam-card>
-              </component>
-            </origam-grid-item>
-          </origam-grid>
+          <catalog-used-by
+            :entries="usedByEntries"
+            prefix="const"
+          />
         </catalog-band>
 
         <catalog-band
@@ -267,13 +192,13 @@
           </div>
         </catalog-band>
         <catalog-band
-          v-if="hasRelatedFamilies"
+          v-if="hasRelatedCategories"
           id="section-ecosystem"
           :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
-          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other categories')"
           data-cy="catalog-ecosystem"
         >
-          <catalog-related-families
+          <catalog-related-categories
             kind="const"
             :slug="slug"
           />
@@ -294,19 +219,27 @@
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
+import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
 import { useReferenceDoc } from '~/composables/useApiReference'
-import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+import { useLocaleHref } from '~/composables/useLocaleHref'
+import { catalogDefinitionFacts } from '~/utils/catalog-definition.util'
+import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IConstDoc } from '~/interfaces/consts-catalog.interface'
 
-const { t } = useT()
+const { t, tn } = useT()
+const { localeHref } = useLocaleHref()
 const route = useRoute()
 
 const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IConstDoc>('const', slug)
+
+/** §5.2-A — la phrase écrite de la fiche (jamais assemblée depuis des compteurs) + ses faits étiquetés. */
+const definitionSummary = computed(() => (displayDoc.value?.descriptionFallback ? t(displayDoc.value.descriptionKey, displayDoc.value.descriptionFallback) : ''))
+const definitionFacts = computed(() => (displayDoc.value ? catalogDefinitionFacts('const', displayDoc.value, t, tn) : []))
 const relatedProps = reactive({ kind: 'const' as const, slug })
-const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
+const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))
 
 const hasValues   = computed(() => (displayDoc.value?.values?.length ?? 0) > 0)
@@ -314,17 +247,31 @@ const hasValue    = computed(() => !hasValues.value && !!displayDoc.value?.value
 const hasExamples = computed(() => (displayDoc.value?.examples?.length ?? 0) > 0)
 const hasUsedBy   = computed(() => (displayDoc.value?.usedBy?.length ?? 0) > 0)
 
+/** §5.3 — une ligne par référence ; au-delà de 12, « 12 des N » + « Voir les N » (CatalogUsedBy). */
 const usedByEntries = computed(() =>
     (displayDoc.value?.usedBy ?? []).map(ref => ({
+        key: ref.name,
         name: ref.name,
-        tag: ref.slug ? 'nuxt-link' : 'div',
-        to: ref.slug ? `/components/${ref.slug}` : undefined,
-        linkable: !!ref.slug
+        to: ref.slug ? localeHref(`/components/${ref.slug}`) : undefined,
     }))
 )
 
 const constName        = computed(() => displayDoc.value?.name ?? slug.value)
 const constCategory    = computed(() => displayDoc.value?.category ?? '')
+
+/*********************************************************
+ * En-tête
+ *
+ * @description
+ * Les tags (catégorie, genre, statut) et le lien Source que `CatalogFicheMeta`
+ * pose sous l'introduction (#1700). Un tag sans libellé n'est pas rendu.
+ ********************************************************/
+const heroTags = computed<ICatalogFicheTag[]>(() => [
+    { key: 'kind', label: t('consts.kind.const', 'const') },
+    { key: 'category', label: constCategory.value }
+].filter(tag => tag.label))
+
+const heroSourceUrl = computed(() => displayDoc.value?.sourceFile ? sourceUrl.value : undefined)
 const constDescKey     = computed(() => displayDoc.value?.descriptionKey ?? '')
 const constDescFallback = computed(() => displayDoc.value?.descriptionFallback ?? '')
 
@@ -335,7 +282,7 @@ const tocSections = computed(() => {
     if (hasValues.value)   sections.push({ id: 'section-values',   label: t('consts.detail.values.title', 'Values') })
     if (hasUsedBy.value)   sections.push({ id: 'section-used-by',  label: t('consts.detail.used_by.title', 'Used by') })
     if (hasExamples.value) sections.push({ id: 'section-examples', label: t('consts.detail.examples.title', 'Examples') })
-    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
+    if (hasRelatedCategories.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
 })
 
@@ -386,39 +333,6 @@ useSeoMeta({
 
     &__slug-code {
         display: inline-flex;
-    }
-}
-
-.const-hero {
-    &__chips {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-
-    &__kind-chip {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: 0.625rem;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-    }
-
-    &__category-chip {
-        font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__bottom {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---4, 1rem);
-        flex-wrap: wrap;
-    }
-
-    &__actions {
-        display: flex;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
     }
 }
 
@@ -508,63 +422,6 @@ useSeoMeta({
     }
 }
 
-.const-used-by {
-    &__grid {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    &__item {
-        list-style: none;
-    }
-
-    &__link {
-        display: flex;
-        flex-direction: column;
-        block-size: 100%;
-        text-decoration: none;
-        color: inherit;
-        border-radius: var(--origam-radius---lg, 12px);
-
-        &:hover .const-used-by__card {
-            transform: translateY(-2px);
-            box-shadow: var(--origam-shadow---md);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--origam-color__action--primary---bg);
-            outline-offset: 2px;
-        }
-    }
-
-    &__card {
-        block-size: 100%;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    &__card-inner {
-        padding: var(--origam-space---4, 1rem);
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---2, 0.5rem);
-    }
-
-    &__card-name {
-        display: block;
-        flex: 1;
-        font-size: var(--origam-font__size---lg, 1rem);
-        font-weight: 600;
-        font-family: var(--origam-font__family---mono, monospace);
-        color: var(--origam-color__text---primary);
-        margin: 0;
-    }
-
-    &__card-arrow {
-        flex-shrink: 0;
-        color: var(--origam-color__text---tertiary);
-    }
-}
 
 .const-examples {
     &__list {

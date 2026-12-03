@@ -52,6 +52,11 @@ export function referenceCategoriesCacheKey (kind: string): string {
     return `${REFERENCE_CACHE_FORMAT_VERSION}:categories:${kind}`
 }
 
+/** Clé de `reference-category-tiles`. */
+export function referenceCategoryTilesCacheKey (kind: string): string {
+    return `${REFERENCE_CACHE_FORMAT_VERSION}:category-tiles:${kind}`
+}
+
 /** Clé de `reference-neighbours`. */
 export function referenceNeighboursCacheKey (kind: string, slug: string): string {
     return `${REFERENCE_CACHE_FORMAT_VERSION}:neighbours:${kind}:${slug}`

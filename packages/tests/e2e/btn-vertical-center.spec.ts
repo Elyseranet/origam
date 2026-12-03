@@ -19,7 +19,7 @@ import type { Page } from '@playwright/test'
  * L'UA centre verticalement le contenu d'un `<button>` tout seul : sur le
  * commit parent, chaque `<button>` de la matrice mesure un écart de 0 px. Seul
  * un `<a>` (`href` / `to`, ce que rend `useLink`) expose le défaut — c'est la
- * forme de `CatalogRelatedFamilies.vue` sur le marketing. La matrice rend donc
+ * forme de `CatalogRelatedCategories.vue` sur le marketing. La matrice rend donc
  * chaque cas sous les deux tags ; les `<button>` sont les témoins verts des
  * deux côtés.
  *

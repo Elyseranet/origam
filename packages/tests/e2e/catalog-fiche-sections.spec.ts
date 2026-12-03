@@ -86,7 +86,7 @@ for (const mode of ['light', 'dark'] as const) {
             await open(page, RICH.route, RICH.slug, mode)
 
             const labels = (await page.locator('[data-cy="component-toc-link"]').allTextContents()).map(l => l.trim())
-            expect(labels).toEqual(['Preview', 'Structure', 'API', 'Style', 'Accessibility', 'Try it', 'Usage', 'Ecosystem'])
+            expect(labels).toEqual(['Preview', 'Structure', 'API', 'Customize', 'Accessibility', 'Try it', 'Usage', 'Ecosystem'])
         })
     })
 }
@@ -224,7 +224,7 @@ test.describe('lien Source (#1617)', () => {
             let slug = rows[0].slug
             for (const row of rows.slice(0, 40)) {
                 const doc = await (await page.request.get(`/api/reference/${ family.kind }/${ row.slug }`)).json()
-                // Composants, composables et directives bâtissent l'URL depuis leur nom ; les autres familles lisent `sourceFile`.
+                // Composants, composables et directives bâtissent l'URL depuis leur nom ; les autres catégories lisent `sourceFile`.
                 const hasLink = ['component', 'composable', 'directive'].includes(family.kind) || doc.sourceFile
                 if (hasLink) {
                     slug = row.slug

@@ -51,7 +51,8 @@ test.describe('OrigamBtn — alignement du contenu (#1304)', () => {
         })
         await page.goto(url, { waitUntil: 'domcontentloaded' })
         const m = await measure(page)
-        expect(m.justify).toBe('flex-start')
+        // Chromium recent serialises the computed flex-start as flow-start (same value).
+        expect(m.justify).toMatch(/^(flex|flow)-start$/)
         expect(m.textAlign).toBe('start')
         // Au moins deux lignes, toutes au meme bord de debut (a l'ecart de bearing pres du glyphe).
         expect(m.lefts.length).toBeGreaterThanOrEqual(2)

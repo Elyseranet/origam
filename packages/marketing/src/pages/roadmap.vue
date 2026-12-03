@@ -4,7 +4,7 @@
         data-cy="page-roadmap"
     >
         <enso-page-header
-            family="editorial"
+            category="editorial"
             title-id="roadmap-title"
         >
             <template #breadcrumb>

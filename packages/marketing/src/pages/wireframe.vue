@@ -4,7 +4,7 @@
     data-cy="page-wireframe"
   >
     <enso-page-header
-      family="catalog"
+      category="catalog"
       title-id="wireframe-title"
     >
       <template #breadcrumb>

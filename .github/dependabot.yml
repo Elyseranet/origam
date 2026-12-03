@@ -17,12 +17,14 @@ updates:
     commit-message:
       prefix: chore
       include: scope
-    # TypeScript 7 (native) breaks vue-tsc, typescript-eslint and unbuild's
-    # rollup-plugin-dts — see #1377; re-enable once they support it.
     ignore:
+      # TS 7 major stays ignored: we stay on ^6 (#1377, #1137); PR #1646 broke the whole toolchain.
       - dependency-name: typescript
         update-types:
           - version-update:semver-major
+      # histoire beta.2 breaks `histoire build` (HistoireSdkError: Unsupported wire value, PR #1667); stay on beta.1.
+      - dependency-name: histoire
+      - dependency-name: "@histoire/*"
     groups:
       vue:
         patterns:
