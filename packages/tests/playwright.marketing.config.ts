@@ -50,6 +50,9 @@ const MARKETING_GREEN_SPECS = [
     // #1649 lot F — famille Media du thème enso : lecteurs vidéo et audio, surfaces à plat, clair et sombre.
     'marketing-enso-media.spec.ts',
 
+    // #1649 — palette pastel des graphiques : 8 jetons de série, camembert, heatmap, clair et sombre.
+    'marketing-enso-chart-palette.spec.ts',
+
     // #1588 — pages legal, privacy, contact, wireframe : en-tête commun, aucun reste de l'ancien hero, axe, alignement du corps.
     'enso-legal-pages.spec.ts',
 

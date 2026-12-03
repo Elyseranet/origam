@@ -15,6 +15,19 @@ const PAPER_SURFACE = { rounded: 'lg', border: true, borderColor: HAIRLINE, elev
 // Alert, direction C : props seules, aucun contournement par `style`.
 const ALERT_C = { rounded: 'lg', elevation: 0, fontSize: 'lg', fontWeight: 'semibold' }
 
+// Graphiques (#1649) : huit séries tirées des pastels du site (jetons déclarés dans `_shared.css`).
+// `colorScheme` est la prop de palette de IChartBaseProps ; la heatmap a sa rampe `colorRange`.
+// Jetons nommés plutôt que `color-mix()` en ligne : `resolveColor` refuse le mélange direct (#1766).
+const CHART_SERIES = Array.from({ length: 8 }, (_, i) => `var(--origam-color__chart---${ i + 1 })`)
+const CHART_HEAT = ['var(--origam-color__chart---heat-start)', 'var(--origam-color__chart---heat-end)']
+const CHART = { colorScheme: CHART_SERIES }
+// Les familles qui LISENT `colorScheme`. Bullet, Candlestick et Map le déclarent sans l'utiliser (#426 : le DS
+// avertit en dev) — leurs couleurs sont sémantiques ou propres (#1766) : elles ne sont volontairement pas listées.
+const CHART_KEYS = ['origam-chart', ...[
+    'box-plot', 'cartesian', 'gauge', 'honeycomb', 'polar', 'pareto', 'pictorial',
+    'pyramid', 'radar', 'sunburst', 'polar-bar', 'streamgraph', 'word-cloud', 'treemap', 'variwide', 'sankey'
+].map(k => `origam-chart-${ k }`)]
+
 const components = {
     // global : volontairement VIDE (#1523)
     'origam-card': { ...PAPER_SURFACE, bgColor: RAISED },
@@ -35,7 +48,9 @@ const components = {
     'origam-alert': ALERT_C,
     // Media (#1649 lot F) : le lecteur vidéo reste noir (média), le lecteur audio est une surface du flux.
     'origam-video': PAPER_SURFACE,
-    'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED }
+    'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED },
+    ...Object.fromEntries(CHART_KEYS.map(k => [k, CHART])),
+    'origam-chart-heatmap': { ...CHART, colorRange: CHART_HEAT }
 }
 
 // Tier 3, faute de prop (en attendant #1656) : bandeau d'en-tête du Code et de la Table.

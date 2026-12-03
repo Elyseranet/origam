@@ -194,3 +194,34 @@
     --origam-color__brand-deep---ink: #0e0915;
     --origam-color__text---source: #c3b8d6;
 }
+
+/*
+ * Séries des graphiques (#1649). Huit jetons tirés des pastilles pastel ci-dessus, mêlées à l'encre du mode
+ * (`text.primary`) : même teinte par rang en clair et en sombre, seul le dosage d'encre change.
+ * `heat-start` / `heat-end` bornent la rampe séquentielle de la heatmap (lavande seule).
+ * `color-mix()` est refusé par `resolveColor` quand il est posé directement dans la prop (#1766) : d'où les jetons nommés.
+ */
+:root:root {
+    --origam-color__chart---1: var(--origam-color__pastel--lavande---dot);
+    --origam-color__chart---2: color-mix(in srgb, var(--origam-color__pastel--sakura---dot), var(--origam-color__text---primary) 25%);
+    --origam-color__chart---3: color-mix(in srgb, var(--origam-color__pastel--abricot---dot), var(--origam-color__text---primary) 20%);
+    --origam-color__chart---4: color-mix(in srgb, var(--origam-color__pastel--ciel---dot), var(--origam-color__text---primary) 50%);
+    --origam-color__chart---5: color-mix(in srgb, var(--origam-color__pastel--matcha---dot), var(--origam-color__text---primary) 50%);
+    --origam-color__chart---6: color-mix(in srgb, var(--origam-color__pastel--lavande---dot), var(--origam-color__text---primary) 20%);
+    --origam-color__chart---7: color-mix(in srgb, var(--origam-color__pastel--abricot---dot), var(--origam-color__text---primary) 35%);
+    --origam-color__chart---8: color-mix(in srgb, var(--origam-color__pastel--sakura---dot), var(--origam-color__text---primary) 5%);
+    --origam-color__chart---heat-start: var(--origam-color__pastel--lavande---bg);
+    --origam-color__chart---heat-end: color-mix(in srgb, var(--origam-color__pastel--lavande---dot), var(--origam-color__text---primary) 50%);
+}
+
+:root:root[data-mode='dark'] {
+    --origam-color__chart---1: color-mix(in srgb, var(--origam-color__pastel--lavande---dot), var(--origam-color__text---primary) 25%);
+    --origam-color__chart---2: color-mix(in srgb, var(--origam-color__pastel--sakura---dot), var(--origam-color__text---primary) 60%);
+    --origam-color__chart---3: var(--origam-color__pastel--abricot---dot);
+    --origam-color__chart---4: color-mix(in srgb, var(--origam-color__pastel--ciel---dot), var(--origam-color__text---primary) 40%);
+    --origam-color__chart---5: color-mix(in srgb, var(--origam-color__pastel--matcha---dot), var(--origam-color__text---primary) 60%);
+    --origam-color__chart---6: var(--origam-color__pastel--lavande---dot);
+    --origam-color__chart---7: color-mix(in srgb, var(--origam-color__pastel--abricot---dot), var(--origam-color__text---primary) 35%);
+    --origam-color__chart---8: var(--origam-color__pastel--sakura---dot);
+    --origam-color__chart---heat-end: color-mix(in srgb, var(--origam-color__pastel--lavande---dot), var(--origam-color__text---primary) 60%);
+}
