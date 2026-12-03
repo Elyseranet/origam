@@ -106,14 +106,13 @@ export interface IEnsoPageHeaderProps {
     titleId?: string
 }
 
-/** `breadcrumb` : fil d'Ariane ; `eyebrow`, `title`, `intro` : le texte ; `default` : actions sous l'intro ; `band` : bande lavande qui enchaîne sous l'en-tête. */
+/** `breadcrumb` : fil d'Ariane ; `eyebrow`, `title`, `intro` : le texte ; `default` : actions sous l'intro. */
 export interface IEnsoPageHeaderSlots {
     breadcrumb?: () => unknown
     eyebrow?: () => unknown
     title?: () => unknown
     intro?: () => unknown
     default?: () => unknown
-    band?: () => unknown
 }
 
 export interface IEnsoSectionProps {

@@ -15,7 +15,6 @@
         :rel="entry.cell.direction"
         class="catalog-prev-next__cell"
         :class="`catalog-prev-next__cell--${entry.cell.direction}`"
-        :aria-label="entry.cell.ariaLabel"
         :data-cy="`catalog-${entry.cell.direction}`"
       >
         <span class="catalog-prev-next__hint home-eyebrow">

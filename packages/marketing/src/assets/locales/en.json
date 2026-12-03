@@ -1330,9 +1330,7 @@
         "prev_next_label": "Previous and next in {name}",
         "previous": "Previous",
         "next": "Next",
-        "other_category": "Other category",
-        "link_label": "{direction}: {name}, {category}",
-        "link_label_other": "{direction}: {name}, other category, {category}"
+        "other_category": "Other category"
     },
     "catalog_fiche": {
         "toc_heading": "On this page",

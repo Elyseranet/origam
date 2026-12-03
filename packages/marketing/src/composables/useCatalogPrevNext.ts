@@ -44,14 +44,9 @@ export function useCatalogPrevNext (props: ICatalogPrevNextProps): {
         part: { href: string; name: string; category: string | null; isOtherCategory: boolean; description: string }
     ): ICatalogPrevNextCellView => {
         const hint = hintOf(direction)
-        const where = part.category ?? ''
-        const ariaLabel = part.isOtherCategory
-            ? t('catalog_nav.link_label_other', '{direction}: {name}, other category, {category}', { direction: hint, name: part.name, category: where })
-            : t('catalog_nav.link_label', '{direction}: {name}, {category}', { direction: hint, name: part.name, category: where })
-
         const icon = direction === CATALOG_NEIGHBOUR_DIRECTION.PREV ? MDI_ICONS.ARROW_LEFT : MDI_ICONS.ARROW_RIGHT
 
-        return { direction, hint, icon, ariaLabel, ...part }
+        return { direction, hint, icon, ...part }
     }
 
     const fromCard = (direction: `${CATALOG_NEIGHBOUR_DIRECTION}`, card: ICatalogNeighbourCard | null | undefined): ICatalogPrevNextCellView | null => {

@@ -1,7 +1,7 @@
 <template>
   <header
     class="enso-page-header"
-    :class="[`enso-page-header--${category}`, { 'enso-page-header--with-band': hasBand }]"
+    :class="`enso-page-header--${category}`"
     :data-category="category"
     data-cy="enso-page-header"
   >
@@ -86,16 +86,6 @@
       </div>
     </origam-container>
   </header>
-
-  <div
-    v-if="hasBand"
-    class="enso-page-header__band"
-    data-cy="page-header-band"
-  >
-    <origam-container class="enso-page-header__band-inner home-container">
-      <slot name="band" />
-    </origam-container>
-  </div>
 </template>
 
 <script setup lang="ts">
@@ -112,10 +102,6 @@ import type { IEnsoPageHeaderProps, IEnsoPageHeaderSlots } from '~/interfaces/en
  * droite, choisi par `category` dans un jeu fermé. Le texte vit dans les slots
  * (la page traduit, le composant ne porte aucune chaîne). Fond = celui de la
  * page : l'en-tête n'est pas un bloc coloré.
- *
- * Slot `band` (#1700) : la bande lavande d'une liste (recherche, compteur, tags,
- * cartes) qui s'enchaîne sans couture à l'introduction. Le composant fournit la
- * surface, le lavis d'entrée et le conteneur ; la page ne pose que le contenu.
  ********************************************************/
 const props = withDefaults(defineProps<IEnsoPageHeaderProps>(), {
     titleId: undefined
@@ -137,7 +123,6 @@ const headingId = computed(() => props.titleId ?? `page-header-title-${generated
 const hasBreadcrumb = computed(() => Boolean(slots.breadcrumb))
 const hasEyebrow = computed(() => Boolean(slots.eyebrow))
 const hasIntro = computed(() => Boolean(slots.intro))
-const hasBand = computed(() => Boolean(slots.band))
 
 /*********************************************************
  * Décor
@@ -183,34 +168,6 @@ defineExpose({})
     // Catalogue (liste et fiche, #1700) : mêmes 40 / 36 px, la bande ou la fiche enchaîne juste dessous.
     &--catalog &__inner {
         padding-block: 40px 36px;
-    }
-
-    // La bande est un frère de l'en-tête : son lavis (`::before`) remonte sous le texte de l'en-tête (z-index 2), jamais dessus.
-    &__band {
-        --enso-page-header-band---bg: var(--origam-color__surface---overlay);
-
-        position: relative;
-        padding-block: 44px 32px;
-        background-color: var(--enso-page-header-band---bg);
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset-inline: 0;
-            inset-block-end: 100%;
-            block-size: 34px;
-            background: linear-gradient(transparent, var(--enso-page-header-band---bg));
-            pointer-events: none;
-        }
-    }
-
-    &__band-inner {
-        --site-gutter: var(--home-gutter);
-        --origam-container---max-width: calc(var(--home-container-max) + 2 * var(--site-gutter));
-
-        position: relative;
-        display: grid;
-        gap: 14px;
     }
 
     &__copy {

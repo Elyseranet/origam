@@ -1322,9 +1322,7 @@
         "prev_next_label": "Précédent et suivant dans les {name}",
         "previous": "Précédent",
         "next": "Suivant",
-        "other_category": "Autre catégorie",
-        "link_label": "{direction} : {name}, {category}",
-        "link_label_other": "{direction} : {name}, autre catégorie, {category}"
+        "other_category": "Autre catégorie"
     },
     "catalog_fiche": {
         "toc_heading": "Sur cette page",

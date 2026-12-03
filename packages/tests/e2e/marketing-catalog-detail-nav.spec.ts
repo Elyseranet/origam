@@ -325,7 +325,9 @@ test.describe('En-tête et navigation des pages de feature (#1700)', () => {
             const cell = page.locator(`[data-cy="${cy}"]`)
 
             await expect(cell.locator('a')).toHaveCount(0)
-            await expect(cell).toHaveAttribute('aria-label', /Snackbar|Checkbox/)
+            // Le nom accessible est le texte visible (label-content-name-mismatch) : pas d'aria-label.
+            await expect(cell).not.toHaveAttribute('aria-label', /.*/)
+            await expect(cell).toContainText(/Snackbar|Checkbox/)
             await expect(cell.locator('.catalog-prev-next__category')).not.toBeEmpty()
             await expect(cell.locator('.catalog-prev-next__description')).not.toBeEmpty()
         }

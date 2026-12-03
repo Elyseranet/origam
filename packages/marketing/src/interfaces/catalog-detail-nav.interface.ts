@@ -40,8 +40,6 @@ export interface ICatalogPrevNextCellView {
     description: string
     hint: string
     icon: string
-    /** Nom accessible complet de l'unique lien de la cellule. */
-    ariaLabel: string
 }
 
 /** Les blocs de navigation n'émettent rien et n'exposent aucun slot. */
