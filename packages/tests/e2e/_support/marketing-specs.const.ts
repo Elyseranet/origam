@@ -37,6 +37,7 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-enso-chrome.spec.ts',
     '**/site-footer.spec.ts',
     '**/enso-page-header.spec.ts',
+    '**/marketing-enso-media.spec.ts',
     '**/enso-legal-pages.spec.ts',
     '**/marketing-theming-enso-header.spec.ts',
     '**/catalog-detail-enso.spec.ts',
@@ -76,5 +77,6 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-theming-preview-width.spec.ts',
     '**/marketing-theming-split-overlay-attach.spec.ts',
     '**/marketing-catalog-index.spec.ts',
+    '**/marketing-catalog-motion.spec.ts',
     '**/marketing-select-open-no-scroll.spec.ts'
 ]

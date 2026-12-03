@@ -41,7 +41,10 @@ const components = {
     // Pagination : pas d'IRoundedProps (#1745) ni de canal « page active » (#1658) — filet seul, coins laissés au DS
     'origam-pagination': { elevation: 'none', border: true, borderColor: HAIRLINE },
     'origam-stepper': { ...PAPER_SURFACE, bgColor: RAISED },
-    'origam-bottom-nav': { ...PAPER_SURFACE, bgColor: RAISED }
+    'origam-bottom-nav': { ...PAPER_SURFACE, bgColor: RAISED },
+    // Media (#1649 lot F) : le lecteur vidéo reste noir (média), le lecteur audio est une surface du flux.
+    'origam-video': PAPER_SURFACE,
+    'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED }
 }
 
 // Tier 3, faute de prop (en attendant #1656) : bandeau d'en-tête du Code et de la Table.
