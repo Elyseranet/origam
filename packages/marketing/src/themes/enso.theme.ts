@@ -32,7 +32,10 @@ const components = {
     'origam-number-field': { variant: 'outlined', rounded: 'lg' },
     'origam-password-field': { variant: 'outlined', rounded: 'lg' },
     'origam-progress-linear': { color: 'primary', rounded: true },
-    'origam-alert': ALERT_C
+    'origam-alert': ALERT_C,
+    // Media (#1649 lot F) : le lecteur vidéo reste noir (média), le lecteur audio est une surface du flux.
+    'origam-video': PAPER_SURFACE,
+    'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED }
 }
 
 // Tier 3, faute de prop (en attendant #1656) : bandeau d'en-tête du Code et de la Table.
