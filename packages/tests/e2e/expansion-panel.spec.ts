@@ -815,7 +815,7 @@ test.describe('OrigamExpansionPanel — overlay confined to the header (#1704)',
         expect(hit.isParagraph).toBe(true)
     })
 
-    test('the overlay box stays inside the header box', async ({ page }) => {
+    test('the overlay box equals the header padding box', async ({ page }) => {
         await page.goto(panelVariantUrl(5), { waitUntil: 'domcontentloaded' })
         const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
         const header = sandbox.locator('.origam-expansion-panel-header').first()
@@ -824,8 +824,8 @@ test.describe('OrigamExpansionPanel — overlay confined to the header (#1704)',
         await page.waitForTimeout(800)
         const boxes = await header.evaluate((h) => {
             const o = h.querySelector('.origam-expansion-panel-header__overlay')!.getBoundingClientRect()
-            const r = h.getBoundingClientRect()
-            return { oh: o.height, hh: r.height, ow: o.width, hw: r.width }
+            // Padding box: an absolute `inset: 0` overlay stops at the border (#1719 paints one).
+            return { oh: o.height, hh: h.clientHeight, ow: o.width, hw: h.clientWidth }
         })
         expect(Math.abs(boxes.oh - boxes.hh)).toBeLessThan(1)
         expect(Math.abs(boxes.ow - boxes.hw)).toBeLessThan(1)
