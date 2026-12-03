@@ -337,7 +337,568 @@
             "seal_caption": "familles de composants"
         },
         "catalog": {
-            "empty_title": "Aucun composant trouvé"
+            "empty_title": "Aucun composant trouvé",
+            "alert": {
+                "description": "Message de retour contextuel avec couleurs d'intention, titre optionnel, bouton de fermeture et slots d'icône."
+            },
+            "app_bar": {
+                "description": "En-tête de page collant, intégré au moteur de mise en page. Gère les comportements liés au défilement (masquer, réduire, élever, actif) et transmet toutes les props de surface de Toolbar."
+            },
+            "app": {
+                "description": "Racine de l'application. Fine surcouche d'OrigamLayout qui définit le fond de la page et la couleur de texte par défaut ; tous les composants descendants héritent de la cascade de couleurs."
+            },
+            "audio": {
+                "description": "Lecteur audio complet avec visualisation de la forme d'onde, gestion de playlist, commandes de lecture et API à slots avec portée."
+            },
+            "avatar": {
+                "description": "Conteneur circulaire ou arrondi pour les images d'utilisateur, les icônes ou les initiales."
+            },
+            "avatar_group": {
+                "description": "Groupe empilé de composants Avatar avec compteur de débordement, déploiement au survol et au clic."
+            },
+            "badge": {
+                "description": "Pastille de superposition pour les compteurs de notifications, les indicateurs d'état et les libellés, ancrée à l'élément qu'elle enveloppe."
+            },
+            "blockquote": {
+                "description": "Composant typographique de citation avec cinq variantes visuelles, attribution de l'auteur ou de la source et guillemets décoratifs adaptés à la langue."
+            },
+            "bottom_nav": {
+                "description": "Barre de navigation inférieure pensée pour le mobile, avec sélection d'élément, mode d'expansion et intégration au système de mise en page."
+            },
+            "bracket_competitor": {
+                "description": "Ligne d'un concurrent dans une carte de match de tableau, affichant la tête de série, l'avatar, le nom, le badge d'avantage, l'indicateur de forfait et le score."
+            },
+            "bracket": {
+                "description": "Rendu de tableau de tournoi pour les formats à élimination simple, double élimination et toutes rondes, avec connecteurs en chemins SVG."
+            },
+            "bracket_match": {
+                "description": "Carte d'un match dans un tableau de tournoi, avec deux lignes de concurrents, un en-tête optionnel (statut, horaire, lien de visionnage) et des colonnes de score."
+            },
+            "bracket_round": {
+                "description": "Rend une colonne (mode horizontal) ou une ligne (mode vertical) d'un tour du tableau, contenant ses cartes OrigamBracketMatch."
+            },
+            "breadcrumb": {
+                "description": "Fil d'Ariane rendu comme un repère <nav> avec une liste ordonnée d'éléments et des séparateurs configurables."
+            },
+            "breadcrumb_divider": {
+                "description": "Séparateur rendu entre les éléments du fil d'Ariane. Vaut « / » par défaut, mais accepte n'importe quel texte ou identifiant d'icône MDI."
+            },
+            "breadcrumb_item": {
+                "description": "Lien ou span individuel d'un fil d'Ariane OrigamBreadcrumb. Gère les liens de routeur, les icônes avant et après, et les états de survol et actif."
+            },
+            "btn": {
+                "description": "Élément d'action polymorphe : il rend un bouton, un lien ou n'importe quelle autre balise, avec l'ensemble des props d'intention, de variante, de taille et de densité."
+            },
+            "btn_group": {
+                "description": "Regroupe des éléments Btn en un contrôle segmenté connecté. Propage la densité, la couleur et l'état de survol ou d'activation aux boutons enfants via OrigamDefaultsProvider."
+            },
+            "btn_toggle": {
+                "description": "Groupe de bascule à sélection simple ou multiple d'éléments Btn. Enveloppe OrigamBtnGroup et ajoute l'état de sélection via useGroup (prend en charge v-model)."
+            },
+            "calendar": {
+                "description": "Calendrier complet avec vues mois, semaine, jour et agenda, sélection par glissement, couleur des événements par catégorie et liaisons v-model."
+            },
+            "card": {
+                "description": "Conteneur de surface polyvalent avec titre, sous-titre, image, corps de texte, slots de pied, liens, états de chargement et effet d'ondulation."
+            },
+            "card_header": {
+                "description": "Section d'en-tête de carte affichant titre, sous-titre et icône ou avatar optionnels avant et après, dans une grille à 3 colonnes."
+            },
+            "card_text": {
+                "description": "Section de texte du corps d'une carte. Conteneur extensible avec marges adaptées à la densité et typographie de corps par défaut."
+            },
+            "carousel": {
+                "description": "Fenêtre glissante pour faire défiler un ensemble d'éléments, avec points de pagination, barre de progression optionnelle, lecture automatique et navigation au clavier."
+            },
+            "carousel_item": {
+                "description": "Diapositive unique d'un OrigamCarousel : enveloppe OrigamWindowItem et OrigamImg, et leur transmet toutes les props d'image et d'élément de fenêtre."
+            },
+            "chart_axis": {
+                "description": "Sous-composant de rendu des axes et graduations. Extrait l'habillage cartésien (axes X et Y, lignes de grille, étiquettes) de la famille des graphiques, pour que les familles polaires, radar et jauge n'héritent pas d'éléments cartésiens."
+            },
+            "chart_box_plot": {
+                "description": "Moteur de boîte à moustaches. Rend une boîte par catégorie avec le résumé statistique à cinq valeurs (min / Q1 / médiane / Q3 / max) et des points aberrants optionnels. Accepte des données pré-agrégées ou des échantillons bruts."
+            },
+            "chart_bullet": {
+                "description": "Graphique bullet (conception de Stephen Few) : affichage compact d'indicateur combinant bandes qualitatives, barre de valeur réelle et repère de cible. Orientations horizontale et verticale."
+            },
+            "chart_candlestick": {
+                "description": "Moteur de chandeliers OHLC. Rend un chandelier par donnée : un corps rectangulaire entre ouverture et clôture, et une mèche fine du plus bas au plus haut. Les bougies haussières (clôture ≥ ouverture) et baissières utilisent des couleurs d'intention distinctes."
+            },
+            "chart_cartesian": {
+                "description": "Moteur de graphique cartésien avec zone de tracé X et Y. Prend en charge les topologies ligne, aire, barres, colonnes, nuage de points, spline et escalier. Inclut l'empilement, le drilldown, le zoom et le panoramique, un axe Y secondaire, des bandes, des lignes de repère et des annotations."
+            },
+            "chart": {
+                "description": "Composant de graphique universel avec 29 primitives de visualisation (ligne, aire, barres, colonnes, secteurs, anneau, nuage de points, radar, jauge, pyramide, entonnoir, nid d'abeilles, treemap, sankey, nuage de mots, carte de chaleur, sunburst, boîte à moustaches, pictogramme, chandeliers, streamgraph, variwide, barres polaires, bullet, Pareto, carte, sparkline, spline, escalier). La prop type route vers le membre de famille adapté."
+            },
+            "chart_gauge": {
+                "description": "Jauge pleine (indicateur de progression radial). Piste de 270 degrés avec un arc rempli indiquant la valeur courante, une étiquette centrale optionnelle et des étiquettes min et max optionnelles. Lit la première donnée de la première série."
+            },
+            "chart_heatmap": {
+                "description": "Graphique de carte de chaleur rectangulaire. Rend une grille de cellules SVG <rect> colorées selon la valeur par interpolation CSS color-mix. Usages courants : grilles d'activité, matrices de corrélation, motifs jour × heure."
+            },
+            "chart_honeycomb": {
+                "description": "Graphique de tuiles hexagonales. Rend une grille d'hexagones SVG <polygon> positionnés par indices (x = colonne, y = ligne). Prend en charge les orientations pointe en haut et à plat, et les modes de couleur catégoriel et carte de chaleur."
+            },
+            "chart_legend": {
+                "description": "Liste de légende de séries autonome, partagée par toutes les familles de graphiques. Rend une pastille de couleur et le nom de la série pour chaque entrée, et gère le basculement de visibilité au clic."
+            },
+            "chart_map": {
+                "description": "Graphique de carte du monde avec deux modes de rendu : choroplèthe (pays colorés selon un dégradé de valeurs) et routes aériennes (arcs de Bézier entre paires de centroïdes de pays). Construit sur une projection de Mercator SVG de 1000 × 500."
+            },
+            "chart_pareto": {
+                "description": "Graphique de Pareto combinant des barres verticales triées par valeur décroissante et une courbe de pourcentage cumulé sur un axe Y secondaire à droite. Idéal pour la règle des 80/20 et l'analyse des causes racines."
+            },
+            "chart_pictorial": {
+                "description": "Graphique pictural (isotype) où chaque valeur est représentée par une colonne d'icônes SVG répétées. Prend en charge le mode empilé (rangées de petites icônes) et le mode rempli (une grande icône masquée selon le taux de remplissage)."
+            },
+            "chart_polar_bar": {
+                "description": "Graphique en rose de Nightingale (barres polaires). N points de données sont rendus comme des secteurs radiaux occupant chacun une part angulaire égale ; le rayon extérieur est proportionnel à la valeur. Idéal pour les données cycliques comme les heures par jour ou l'activité mensuelle."
+            },
+            "chart_polar": {
+                "description": "Graphique polaire (secteurs / anneau) avec parts animées, légende interactive, infobulle et navigation drilldown optionnelle."
+            },
+            "checkbox_btn": {
+                "description": "Contrôle case à cocher de bas niveau, sans le cadre Input. Enveloppe OrigamSelectionControl pour n'exposer que l'icône interactive et un libellé optionnel, sans indication ni message de validation."
+            },
+            "checkbox": {
+                "description": "Case à cocher de formulaire avec libellé, indication, messages de validation, état indéterminé et prise en charge complète du clavier et de l'accessibilité. Enveloppe OrigamInput et OrigamCheckboxBtn."
+            },
+            "chip": {
+                "description": "Élément interactif compact pour les étiquettes, filtres et sélections, avec icône, fermeture et prise en charge des groupes."
+            },
+            "chip_group": {
+                "description": "Groupe défilant d'éléments Chip avec sélection simple ou multiple, prise en charge des filtres et option de disposition en colonne. Propage les jetons color et bgColor aux puces descendantes via OrigamDefaultsProvider."
+            },
+            "class_icon": {
+                "description": "Rend une icône basée sur une classe CSS (par exemple la police MDI) en appliquant la chaîne d'icône comme classe de l'élément racine."
+            },
+            "client_only": {
+                "description": "Enveloppe qui ne rend son slot par défaut qu'après l'hydratation côté client. Côté serveur, un élément de remplacement configurable (ou le slot #fallback) est rendu à la place, ce qui évite les écarts d'hydratation pour le contenu réservé au client."
+            },
+            "clipboard": {
+                "description": "Enveloppe de copie dans le presse-papiers sans habillage. Gère le flux navigator.clipboard.writeText et un indicateur « copié » qui se réinitialise seul. Le déclencheur par défaut est un simple bouton d'icône ; remplacez-le entièrement via le slot par défaut à portée."
+            },
+            "code": {
+                "description": "Bloc de code coloré par Shiki avec numéros de ligne, surlignage de lignes, bouton de copie, en-tête de nom de fichier, mode pastille compact et prise en compte du thème. Prend en charge 14 langages et respecte le thème Origam actif."
+            },
+            "code_group": {
+                "description": "Blocs de code à onglets (npm / pnpm / yarn) dessinés comme une seule surface : une bordure, un bouton de copie partagé qui copie l'onglet actif, et un nom accessible distinct pour chaque panneau défilant. Alimenté par un tableau d'éléments ou par des enfants origam-code."
+            },
+            "col": {
+                "description": "Colonne flex responsive couvrant de 1 à 12 pistes de grille. Prend en charge, par point de rupture, l'étendue, le décalage, l'ordre et l'alignement via les props."
+            },
+            "color_picker_canvas": {
+                "description": "Canevas en dégradé où l'utilisateur déplace ou pilote au clavier un curseur pour choisir la saturation et la luminosité dans l'espace colorimétrique TSV."
+            },
+            "color_picker": {
+                "description": "Sélecteur de couleur TSVA complet. Inclut un canevas en dégradé, des curseurs de teinte et d'opacité, des champs hex, RVB, TSL et TSV, et des nuanciers optionnels. Compose OrigamColorPickerCanvas, OrigamColorPickerPreview, OrigamColorPickerEdit et OrigamColorPickerSwatches."
+            },
+            "color_picker_edit": {
+                "description": "Panneau d'édition de couleur d'OrigamColorPicker. Rend une rangée de champs de texte pour le mode de couleur actif (RVB, RVBA, TSL, TSLA, HEX, HEXA) et un bouton de bascule entre les modes activés."
+            },
+            "color_picker_field": {
+                "description": "Champ de texte qui ouvre un ColorPicker dans un menu déroulant. La couleur choisie s'affiche sous forme de pastille dans le préfixe du champ."
+            },
+            "color_picker_preview": {
+                "description": "Curseurs de teinte et d'opacité avec une pastille d'aperçu de la couleur et un bouton pipette optionnel."
+            },
+            "color_picker_swatches": {
+                "description": "Grille défilante de pastilles de couleur prédéfinies. Un clic sur une pastille émet la couleur TSVA sélectionnée."
+            },
+            "command_palette": {
+                "description": "Palette de commandes de type ⌘K en surimpression, avec recherche approximative, enregistrement de raccourcis clavier et registre de plugins via useCommand()."
+            },
+            "component_icon": {
+                "description": "Rend un composant Vue comme une icône, en utilisant <component :is=\"icon\"> dans l'enveloppe racine."
+            },
+            "confirm_wrapper": {
+                "description": "Assistant de formulaire « à saisir deux fois » : associe un champ principal à un champ de confirmation et vérifie que les deux valeurs correspondent."
+            },
+            "container": {
+                "description": "Enveloppe structurelle de page avec largeurs maximales responsives par point de rupture. Prend en charge les modes fluide et plein écran."
+            },
+            "contextual_menu": {
+                "description": "Menu contextuel de clic droit qui s'ouvre à la position du curseur. Enveloppe OrigamMenu avec openOnContextMenu, target=\"cursor\" et activator=\"cursor\" préconfigurés."
+            },
+            "counter": {
+                "description": "Badge de décompte de caractères animé affichant les valeurs courante et maximale. Utilisé en interne par TextField, Textarea et les champs similaires."
+            },
+            "data_list": {
+                "description": "Liste de description sémantique (<dl>) avec deux modes de disposition : avatar (icône + titre et texte empilés) et kv (lignes clé/valeur alignées côte à côte)."
+            },
+            "data_table": {
+                "description": "Tableau de données riche : tri, tri multiple, regroupement, sélection de lignes, colonnes épinglées, pagination virtuelle et personnalisation complète par slots."
+            },
+            "data_table_footer": {
+                "description": "Barre de pied de page de pagination et de nombre d'éléments par page, rendue sous le corps du DataTable."
+            },
+            "data_table_header_cell": {
+                "description": "Cellule <th> individuelle d'une ligne d'en-tête de DataTable. Gère le basculement du tri, le badge de tri multiple, le positionnement des colonnes fixes et la case « tout sélectionner »."
+            },
+            "data_table_headers": {
+                "description": "Conteneur de la ligne d'en-tête qui rend toutes les cellules d'en-tête de colonne, un indicateur de chargement optionnel, et passe en disposition mobile au point de rupture."
+            },
+            "data_table_row": {
+                "description": "Ligne de données unique (<tr>) d'un DataTable. Rend chaque cellule de colonne, gère la sélection de ligne et le déploiement, et passe en disposition mobile empilée sous le point de rupture."
+            },
+            "data_table_rows": {
+                "description": "Conteneur qui parcourt les éléments de données et rend DataTableRow, les lignes d'en-tête de groupe, les lignes de chargement (squelette) et une ligne d'état vide."
+            },
+            "data_text": {
+                "description": "Cellule de valeur d'un terme rendue comme un élément <dd>. Affiche du texte avec un avatar ou une icône optionnels avant et après. Utilisée dans OrigamDataList, en paire avec OrigamDataTitle."
+            },
+            "data_title": {
+                "description": "Cellule d'intitulé d'un terme rendue comme un élément <dt>. Affiche une étiquette avec un avatar ou une icône optionnels avant et après. Utilisée dans OrigamDataList, en paire avec OrigamDataText."
+            },
+            "date_picker_controls": {
+                "description": "Barre de navigation du DatePicker. Rend un bouton d'étiquette mois/année, un bouton d'icône de changement de mode et des boutons précédent/suivant. Émet un événement de clic distinct pour chaque contrôle."
+            },
+            "date_picker": {
+                "description": "Calendrier en fenêtre pour choisir une date, plusieurs dates ou une plage. Navigation par mois et par année avec transitions de vue animées."
+            },
+            "date_picker_field": {
+                "description": "Champ de texte avec calendrier déroulant intégré. Combine OrigamTextField et OrigamDatePicker en un seul contrôle de formulaire, avec affichage en puces pour les sélections multiples ou en plage."
+            },
+            "date_picker_header": {
+                "description": "Bandeau d'en-tête du DatePicker affichant la date actuellement sélectionnée avec des transitions animées. Prend en charge les slots avant et après, et émet un événement de clic pour les en-têtes interactifs."
+            },
+            "date_picker_month": {
+                "description": "Vue en grille de jours pour choisir une date dans le mois courant. Rend les libellés des jours de la semaine et les boutons de jours, avec sélection simple, multiple et en plage."
+            },
+            "date_picker_months": {
+                "description": "Vue en grille de mois pour choisir un mois d'une année donnée. Rend 12 boutons de mois sur 2 colonnes, avec prise en charge des contraintes min et max."
+            },
+            "date_picker_years": {
+                "description": "Liste défilante d'années pour choisir une année. Rend les années sur 3 colonnes entre min et max (par défaut ±100 ans autour d'aujourd'hui). Défile automatiquement jusqu'à l'année sélectionnée au montage."
+            },
+            "defaults_provider": {
+                "description": "Fournisseur de contexte structurellement transparent qui injecte une table de valeurs par défaut de props dans tous les composants Origam descendants via useDefaults()."
+            },
+            "dialog_confirmation": {
+                "description": "Boîte de dialogue prête à l'emploi avec boutons Valider / Annuler en pied et garde de lecture : le bouton Valider n'est actif qu'une fois le contenu lu jusqu'en bas (motif isRead)."
+            },
+            "dialog": {
+                "description": "Boîte de dialogue modale construite sur OrigamOverlay et OrigamCard. Prend en charge le slot d'activateur, le piège à focus, le mode défilant, le plein écran, les variantes de taille et les icônes d'état."
+            },
+            "divider": {
+                "description": "Séparateur horizontal ou vertical rendu comme un <hr> sémantique, avec couleur, épaisseur et retrait."
+            },
+            "drawer": {
+                "description": "Tiroir de navigation latéral intégré à la grille de mise en page Origam. Prend en charge le mode rail/mini, l'expansion au survol, les variantes temporaire et persistante, le glissement tactile et quatre bords d'ancrage (gauche, droite, haut, bas)."
+            },
+            "empty_state": {
+                "description": "Espace réservé affiché quand une liste, un tableau ou une collection n'a rien à montrer. Cinq préréglages visuels (no-data, no-results, error, offline, locked) regroupent icône et intention ; tous deux sont modifiables par props ou par slots."
+            },
+            "expansion_panel_content": {
+                "description": "Zone de contenu animée révélée quand l'ExpansionPanel parent est déployé. Porte role=\"region\" et aria-labelledby pointant vers l'en-tête."
+            },
+            "expansion_panel": {
+                "description": "Panneau repliable avec en-tête et révélation du contenu animés. Prend en charge les modes accordéon, popout et inset ; indicateur de chargement, ondulation et densité optionnels."
+            },
+            "expansion_panel_header": {
+                "description": "Bouton d'en-tête cliquable avec icône de déploiement/repli, slots avant et après et prise en charge de l'ondulation. Porte aria-expanded et aria-controls."
+            },
+            "expansion_panels": {
+                "description": "Conteneur qui gère un groupe d'éléments ExpansionPanel. Prend en charge les modes d'affichage accordéon, plat, popout et inset. Les props sont transmises à tous les panneaux enfants via DefaultsProvider."
+            },
+            "fade": {
+                "description": "Transition CSS d'entrée et de sortie sur l'opacité seule. Fine enveloppe de la Transition générique qui définit name=\"origam-transition--fade\"."
+            },
+            "field": {
+                "description": "Coque de champ de formulaire partagée par tous les composants de saisie (TextField, NumberField, PasswordField…). Fournit le libellé, le préfixe/suffixe, les zones avant et après intérieures, l'indicateur de chargement, le rendu contour/soulignement et l'état d'erreur. Non destiné à un usage direct : à utiliser via un composant de saisie spécifique."
+            },
+            "file_field": {
+                "description": "Champ de téléversement de fichiers avec trois modes d'affichage (liste, puces, compteur), zone de dépôt par glisser-déposer optionnelle, validation de la taille, suivi de progression et actions de téléchargement et de suppression par fichier."
+            },
+            "file_field_drag_n_drop_item": {
+                "description": "Carte de fichier rendue dans une zone de dépôt par glisser-déposer. Affiche l'icône du fichier, son nom, sa taille lisible, une barre de progression optionnelle et un bouton de suppression."
+            },
+            "file_field_list_item": {
+                "description": "Carte de fichier rendue en mode liste pour chaque fichier sélectionné. Affiche le nom, la taille lisible, une barre de progression optionnelle et un bouton de suppression. Rendue comme un élément <li> sémantique."
+            },
+            "form": {
+                "description": "Conteneur de formulaire avec validation centralisée, message d'erreur global, cycle de soumission et de réinitialisation accessible, et défilement optionnel vers la première erreur. Enveloppe un nombre quelconque de champs Origam et coordonne leur état de validation."
+            },
+            "grid": {
+                "description": "Conteneur CSS Grid déclaratif. Expose chaque propriété de grille CSS sous forme de props typées, sans mesure JS des pistes ni repli sur flexbox. Les props columns, rows, gap, areas, autoFlow et d'alignement correspondent directement aux propriétés CSS Grid."
+            },
+            "grid_item": {
+                "description": "Enveloppe de placement en grille qui sérialise les props de colonne, de ligne et de zone dans la notation abrégée de CSS Grid."
+            },
+            "icon": {
+                "description": "Moteur d'icônes universel qui s'adapte aux icônes de classe MDI, aux chemins SVG, aux icônes à base de composant et aux ligatures Unicode."
+            },
+            "img": {
+                "description": "Composant d'image responsive avec chargement différé, rapport d'aspect imposé, espace réservé et slot d'erreur, superposition en dégradé optionnelle, prise en charge de srcset / sizes et fondu à l'apparition au chargement."
+            },
+            "infinite_scroll": {
+                "description": "Défilement infini à sentinelle qui déclenche un événement de chargement quand l'utilisateur atteint le début ou la fin d'une zone défilante."
+            },
+            "infinite_scroll_intersect": {
+                "description": "Élément sentinelle de bas niveau utilisé par InfiniteScroll pour détecter, via IntersectionObserver, quand la limite de défilement entre dans la fenêtre."
+            },
+            "inline_edit": {
+                "description": "Composant d'édition sur place avec validation synchrone ou asynchrone, raccourcis clavier et boutons d'action optionnels."
+            },
+            "input": {
+                "description": "Enveloppe de saisie de base qui fournit validation, libellés, indications, slots adjacents et gestion du focus. Consommée en interne par tous les composants de saisie typés."
+            },
+            "item_group": {
+                "description": "Conteneur de sélection sans rendu qui suit quels éléments OrigamItem enfants sont sélectionnés. Modes de sélection simple, multiple et obligatoire."
+            },
+            "kbd": {
+                "description": "Rendu de raccourcis clavier avec des éléments <kbd> sémantiques et des variantes pleine, contour et tonale."
+            },
+            "label": {
+                "description": "Libellé de champ de formulaire avec indicateur de champ obligatoire et prise en charge de l'état flottant."
+            },
+            "layout": {
+                "description": "Conteneur de mise en page racine qui coordonne la réservation d'espace pour les éléments de mise en page enregistrés (Drawer, AppBar, BottomNav, SystemBar). Repousse automatiquement le contenu via des propriétés CSS personnalisées."
+            },
+            "lazy": {
+                "description": "Retarde le montage de ses enfants jusqu'à ce que l'espace réservé entre dans la fenêtre. Utilise IntersectionObserver (directive v-intersect) avec un fondu d'apparition optionnel."
+            },
+            "ligature_icon": {
+                "description": "Rend une icône à ligature Material Design en plaçant le nom de l'icône comme texte dans un élément stylé avec la police Material Icons."
+            },
+            "list": {
+                "description": "Composant de liste accessible avec navigation, sélection, groupes, sous-titres de section, icônes, avatars, éléments sur une ou plusieurs lignes et parcours au clavier."
+            },
+            "list_group": {
+                "description": "Groupe repliable dans une List. Rend un activateur d'en-tête et un conteneur d'éléments imbriqués qui se déploie et se replie avec une transition animée."
+            },
+            "list_item": {
+                "description": "Ligne unique d'une List. Prend en charge les icônes ou avatars avant et après, titre, sous-titre, état actif et rendu de lien polymorphe."
+            },
+            "list_subheader": {
+                "description": "Titre de section rendu dans une List. Prend en charge le retrait et le positionnement collant."
+            },
+            "loader": {
+                "description": "Conteneur de bascule entre un indicateur de chargement (OrigamProgress circulaire) et le contenu du slot par défaut. Porte aria-busy et aria-label pendant le chargement."
+            },
+            "main": {
+                "description": "Zone de contenu d'une page OrigamLayout. Lit les variables CSS de décalage des éléments de mise en page (position-top/right/bottom/left) pour se remplir automatiquement autour des Drawers, AppBars et BottomNavs. Prend en charge un mode intérieur défilant."
+            },
+            "masonry": {
+                "description": "Grille en maçonnerie façon Pinterest. Utilise grid-template-rows: masonry natif quand il est pris en charge ; sinon repli sur un algorithme de remplissage par colonnes basé sur ResizeObserver. Responsive par container queries via columnBreakpoints."
+            },
+            "media_controller": {
+                "description": "Coque de commandes média universelle partagée par OrigamAudio et OrigamVideo. Purement présentationnelle : reçoit l'état et les méthodes de useMediaPlayer() et émet des intentions de lecture (play, pause, seek, volume, loop, shuffle, quality, download) sans posséder l'élément HTMLMediaElement."
+            },
+            "media_scrubber": {
+                "description": "Curseur de piste et de poignée sans habillage, indépendant du média. Gère toute la chaîne de glissement aux événements de pointeur, la matrice clavier (motif ARIA slider), une barre de tampon optionnelle, une infobulle au survol et les orientations horizontale et verticale. Utilisé en interne par OrigamMediaController pour la timeline et le volume."
+            },
+            "media_volume_control": {
+                "description": "Bouton de coupure / rétablissement du son avec un curseur de volume vertical affiché dans une infobulle au survol."
+            },
+            "menu": {
+                "description": "Menu contextuel flottant ancré à un élément activateur. Prend en charge les sous-menus imbriqués, la navigation au clavier, la notation abrégée par tableau d'éléments et la personnalisation complète par slots."
+            },
+            "messages": {
+                "description": "Zone live accessible qui affiche une liste de messages de validation ou d'indication sous les champs de formulaire. Prend en charge les transitions, un contenu de slot personnalisé et la personnalisation complète par jetons de design."
+            },
+            "number_field": {
+                "description": "Champ de saisie numérique avec contrôles d'incrémentation et de décrémentation intégrés, bornage min/max/pas, formatage de la précision, répétition par appui prolongé, disposition scindée et validation de formulaire complète."
+            },
+            "number_format": {
+                "description": "Formateur de nombres, de devises et de pourcentages adapté à la langue."
+            },
+            "otp_input_field": {
+                "description": "Saisie de mot de passe à usage unique avec passage automatique d'une cellule à l'autre."
+            },
+            "overlay": {
+                "description": "Surimpression de bas niveau avec portail, voile et gestion de la position."
+            },
+            "overlay_scrim": {
+                "description": "Fond plein écran qui estompe le contenu derrière une boîte de dialogue, un tiroir ou un menu. Prend en charge la fermeture au clic et une couleur de fond personnalisée."
+            },
+            "pagination": {
+                "description": "Contrôle de navigation par pages avec boutons première, précédente, suivante et dernière."
+            },
+            "parallax": {
+                "description": "Effet de parallaxe lié au défilement pour les images et les calques."
+            },
+            "parallax_element": {
+                "description": "Élément mobile individuel dans un conteneur Parallax. Piloté par la position de la souris, le défilement ou des données audio. Utilise des transformations de translation, de rotation, d'échelle ou d'opacité."
+            },
+            "parallax_layer": {
+                "description": "Calque de profondeur dans un conteneur Parallax. Chaque calque enregistre un multiplicateur de vitesse auprès du parent et est piloté image par image par une boucle rAF (voie JS) ou par des animations CSS liées au défilement (voie CSS)."
+            },
+            "password_field": {
+                "description": "Champ de mot de passe sécurisé avec bascule d'affichage, barre de robustesse en 4 segments et liste d'exigences (disposition en liste ou en tuiles). Injecte automatiquement les règles de validation des exigences activées."
+            },
+            "picker": {
+                "description": "Cadre de sélecteur de base partagé par DatePicker et ColorPicker. Fournit un panneau en carte avec titre, en-tête optionnel, slot de corps et pied d'actions. Prend en charge l'orientation paysage et la personnalisation complète par jetons."
+            },
+            "picker_title": {
+                "description": "Bandeau de titre rendu en haut d'un panneau Picker. Affiche du texte en majuscules avec couleur et couleur de fond configurables par thème."
+            },
+            "progress_circular": {
+                "description": "Indicateur de progression circulaire en SVG. Prend en charge les modes déterminé, indéterminé et de taille personnalisée."
+            },
+            "progress": {
+                "description": "Famille d'indicateurs de progression : barre linéaire (déterminée, indéterminée, avec tampon, en flux, rayée, cliquable) et spinner circulaire (déterminé, indéterminé, avec rotation). Répartie via la prop type."
+            },
+            "progress_linear": {
+                "description": "Barre de progression horizontale avec modes déterminé, indéterminé, tampon, flux et cliquable."
+            },
+            "qr_code": {
+                "description": "Rendu de QR code SVG compatible avec le rendu côté serveur, avec niveau de correction d'erreur configurable, zone de silence, rayon d'angle des modules, titre optionnel et icône ou image centrée en surimpression. Accepte n'importe quel texte ou URL via la prop value."
+            },
+            "radio_btn": {
+                "description": "Contrôle de bouton radio individuel qui enveloppe OrigamSelectionControl avec type=\"radio\" et une icône à point animée."
+            },
+            "radio": {
+                "description": "Contrôle radio à sélection unique avec libellé et prise en charge des états d'erreur et de focus. Enveloppe OrigamRadioBtn dans OrigamInput."
+            },
+            "radio_group": {
+                "description": "Regroupe plusieurs entrées Radio sous un seul v-model, avec libellé optionnel, messages de validation et disposition SelectionControlGroup."
+            },
+            "rating_field": {
+                "description": "Champ de notation par étoiles avec longueur configurable, demi-incrément, aperçu au survol et option d'effacement."
+            },
+            "rating_field_item": {
+                "description": "Étoile individuelle d'un RatingField. Rend un Btn d'icône seule en variante texte qui gère les états plein, survolé et demi-incrément, et une entrée radio masquée visuellement."
+            },
+            "responsive": {
+                "description": "Conteneur à rapport d'aspect qui impose un ratio fixe à son contenu grâce à une astuce de dimensionnement. Prend en charge les surcharges de dimensions et les props d'espacement standard."
+            },
+            "row": {
+                "description": "Ligne flex horizontale qui enveloppe des enfants Col avec gouttières, alignement, justification et direction configurables. Sous-composant de la famille Grids."
+            },
+            "select": {
+                "description": "Contrôle de sélection déroulant en mode simple ou multiple, avec affichage en puces, recherche et saisie semi-automatique, et tout l'habillage de TextField (libellé, préfixe, suffixe, effaçable)."
+            },
+            "selection_control": {
+                "description": "Primitive de contrôle de sélection de base utilisée par Checkbox, Radio, Switch et composants similaires. Rend une zone d'ondulation, une entrée native et un libellé avec prise en charge ARIA complète."
+            },
+            "selection_control_group": {
+                "description": "Regroupe plusieurs SelectionControl sous un v-model partagé, avec disposition en ligne et API de slot d'élément typée."
+            },
+            "sheet": {
+                "description": "Conteneur de surface généraliste avec geste optionnel de feuille inférieure à tirer pour agrandir. Sert de couche de base à Dialog, Picker, ColorPickerField et d'autres composants de surimpression."
+            },
+            "skeleton": {
+                "description": "Espace réservé de chargement avec pulsation d'opacité. Prend en charge les variantes texte, rectangulaire, circulaire et pilule : des primitives à composer dans un OrigamSkeletonGroup. Rend le vrai contenu via le slot par défaut quand loading=false."
+            },
+            "slider_field": {
+                "description": "Curseur de plage avec poignée, piste et graduations. Prend en charge la plage (double poignée), l'orientation verticale et les variantes de curseur média."
+            },
+            "slider_field_track": {
+                "description": "Sous-composant de piste interne de SliderField. Rend le rail de fond, la barre de remplissage et les graduations optionnelles. Non destiné à un usage autonome."
+            },
+            "snackbar": {
+                "description": "Surimpression temporaire qui délivre un bref retour non bloquant à un emplacement configurable de la fenêtre, avec minuterie de fermeture automatique optionnelle."
+            },
+            "snackbar_group": {
+                "description": "Gère une file de notifications toast empilées à une ancre de la fenêtre, pilotée par le composable useSnackbarGroup."
+            },
+            "snackbar_item": {
+                "description": "Couche purement visuelle d'une notification toast unique. Gère le thème d'intention, l'icône, le titre, le message, les boutons d'action et le contrôle de fermeture."
+            },
+            "spacer": {
+                "description": "Espaceur flex qui s'étend pour remplir l'espace disponible dans une ligne ou une colonne flex, en repoussant les éléments voisins."
+            },
+            "stepper": {
+                "description": "Indicateur de progression visuel qui guide l'utilisateur à travers une suite numérotée d'étapes, avec orientations horizontale et verticale."
+            },
+            "stepper_item": {
+                "description": "Étape individuelle d'un Stepper. Rend un cercle indicateur avec son statut (en attente / active / terminée / en erreur), un titre et un sous-titre optionnel."
+            },
+            "svg_icon": {
+                "description": "Rend une icône inline à chemin SVG. Accepte une chaîne de chemin unique ou un tableau d'entrées multi-chemins avec des valeurs de fill-opacity optionnelles."
+            },
+            "switch": {
+                "description": "Interrupteur qui enveloppe une case à cocher masquée pour un état binaire activé/désactivé, avec style inset optionnel, états de chargement et personnalisation du slot de piste."
+            },
+            "switch_track": {
+                "description": "Rail arrondi derrière la poignée du Switch. Gère sa propre surface visuelle (fond, variante inset, état d'erreur) et expose des slots pour le contenu affiché de chaque côté du rail."
+            },
+            "system_bar": {
+                "description": "Barre fine ancrée en haut d'une mise en page d'application, généralement utilisée pour afficher des icônes d'état, l'heure ou des informations réseau dans une bande étroite."
+            },
+            "tab": {
+                "description": "Onglet unique enregistré dans la liste d'onglets d'un OrigamTabs : rend le texte du libellé et des icônes optionnelles en début et en fin."
+            },
+            "table": {
+                "description": "Enveloppe de tableau HTML sémantique avec en-tête et pied fixes optionnels, élévation, coins arrondis et survol des lignes."
+            },
+            "tab_panel": {
+                "description": "Panneau de contenu d'un onglet : monté à la demande par défaut jusqu'à sa première activation, puis conservé via v-show."
+            },
+            "tab_panels": {
+                "description": "Conteneur de contenu qui reflète la sélection de la liste d'onglets : orchestre les enfants OrigamTabPanel avec transition en fondu et balayage tactile optionnels."
+            },
+            "tabs": {
+                "description": "Conteneur de liste d'onglets conforme à WAI-ARIA qui orchestre un groupe d'éléments OrigamTab, avec des OrigamTabPanels correspondants optionnels pour changer de contenu."
+            },
+            "textarea_field": {
+                "description": "Zone de texte multiligne avec croissance automatique, redimensionnement manuel, compteur et mode texte riche optionnel (contenteditable) avec barre d'outils de mise en forme."
+            },
+            "text_field": {
+                "description": "Champ de saisie de texte complet avec libellé, texte indicatif, compteur, masque, validation, icônes avant et après et plusieurs variantes visuelles."
+            },
+            "text_mask": {
+                "description": "Rend du texte rempli par un dégradé ou une image, rendu transparent grâce à background-clip: text. Prend en charge les dégradés animés (déplacement, rotation, pulsation, zoom)."
+            },
+            "theme_provider": {
+                "description": "Remplace le thème actif et/ou le mode de couleur pour un sous-arbre en définissant les attributs data-theme et data-mode sur une enveloppe display:contents."
+            },
+            "timeline": {
+                "description": "Chronologie d'événements verticale ou horizontale avec slots de point, de connecteur et de contenu d'élément. Prend en charge la disposition alternée, des intentions personnalisées par élément et l'accroche au défilement en mode horizontal."
+            },
+            "timeline_item": {
+                "description": "Événement individuel d'un OrigamTimeline : rend un point, un connecteur et une zone de contenu avec titre, sous-titre, corps, icône et intention optionnels."
+            },
+            "title": {
+                "description": "Titre polymorphe avec balise configurable (h1 à h6 ou tout élément de bloc) et jetons typographiques pilotés par la densité."
+            },
+            "toolbar": {
+                "description": "Barre horizontale hébergeant un titre, des zones d'actions avant et après et du contenu. Prend en charge les modes réduit, plat et flottant avec contrôle de la densité et de l'élévation."
+            },
+            "tooltip": {
+                "description": "Étiquette flottante contextuelle ancrée à un élément activateur. Apparaît au survol et au focus, positionnée automatiquement par la stratégie de localisation."
+            },
+            "transition": {
+                "description": "Enveloppes de transitions Vue pilotées par CSS. La famille comprend Fade, SlideX, SlideY, ExpandX, ExpandY, ScaleRotate et un composant Transition générique. Toutes respectent prefers-reduced-motion."
+            },
+            "transition_expand_x": {
+                "description": "Transition horizontale de déploiement/repli de la largeur, pilotée par JS. Anime la largeur de l'élément de 0 à sa offsetWidth naturelle (entrée) puis retour à 0 (sortie). Durée de 0,5 s avec cubic-bezier(0.4, 0, 0.2, 1)."
+            },
+            "transition_expand_y": {
+                "description": "Transition verticale de déploiement/repli de la hauteur, pilotée par JS. Anime la hauteur de l'élément de 0 à sa offsetHeight naturelle (entrée) puis retour à 0 (sortie). Durée de 0,5 s avec cubic-bezier(0.4, 0, 0.2, 1). Souvent utilisée pour les accordéons et les contenus repliables."
+            },
+            "transition_scale_rotate": {
+                "description": "Transition Vue pilotée par CSS qui combine scale(0), rotate(−45deg) et opacité à l'entrée, avec une sortie symétrique. Sous-composant de la famille Transition."
+            },
+            "transition_slide_x": {
+                "description": "Transition Vue pilotée par CSS qui fait glisser un élément enfant horizontalement (translateX −15px vers l'identité) avec un fondu d'opacité. Sous-composant de la famille Transition."
+            },
+            "transition_slide_y": {
+                "description": "Transition Vue pilotée par CSS qui fait glisser un élément enfant verticalement (translateY −15px vers l'identité) avec un fondu d'opacité. Sous-composant de la famille Transition."
+            },
+            "treeview": {
+                "description": "Structure arborescente hiérarchique avec déploiement/repli, sélection simple ou multiple et lignes de guidage optionnelles. Les éléments sont définis par une liste typée ITreeviewNode."
+            },
+            "treeview_node": {
+                "description": "Nœud unique d'un Treeview : rend chevron, icône, libellé et badge de taille ; rend récursivement ses enfants quand il est déployé. Gère ses propres interactions clavier de déploiement et de sélection."
+            },
+            "video": {
+                "description": "Lecteur vidéo HTML5 complet avec commandes personnalisées, image dans l'image, plein écran, sous-titres, vitesse de lecture, diffusion/AirPlay et double-tap pour avancer. Tous les événements natifs du navigateur sont exposés comme émissions Vue."
+            },
+            "virtual_scroll": {
+                "description": "Rendu de liste virtuelle par fenêtrage qui ne monte que les lignes visibles, pour garder un DOM léger sur des jeux de données arbitrairement grands. Prend en charge les modes avec enveloppe et sans rendu."
+            },
+            "watermark": {
+                "description": "Calque diagonal répété, positionné de façon absolue, qui enveloppe un slot de contenu. Rend une data-URL SVG en mosaïque avec texte ou glyphe d'image. Prend en charge un MutationObserver anti-altération, la transmission des événements de pointeur et une personnalisation visuelle complète."
+            },
+            "window": {
+                "description": "Sélecteur de contenu par diapositives avec navigation précédent/suivant, balayage tactile, prise en charge du clavier et transitions configurables. Base de Carousel, Stepper et des panneaux d'onglets."
+            },
+            "window_item": {
+                "description": "Volet unique d'une OrigamWindow. Contient le contenu d'une valeur de fenêtre et s'anime en entrée et en sortie avec la transition de la fenêtre (surcharge par élément possible)."
+            }
         },
         "detail": {
             "meta": {
@@ -709,6 +1270,18 @@
                 "parallax": {
                     "layer": "Calque parallaxe",
                     "element": "Élément parallaxe"
+                },
+                "timeline": {
+                    "created": "Projet créé",
+                    "created_when": "Lundi",
+                    "review": "Relecture demandée",
+                    "review_when": "Mardi",
+                    "shipped": "Livré",
+                    "shipped_when": "Vendredi"
+                },
+                "empty_state": {
+                    "title": "Aucun projet pour le moment",
+                    "description": "Créez votre premier projet pour commencer."
                 }
             },
             "fallback_slot_text": "Contenu",
@@ -1838,7 +2411,7 @@
             },
             "used_by": "Utilisé par",
             "used_by_prop": "prop",
-        "used_by_count": {
+            "used_by_count": {
                 "one": "{count} référence",
                 "other": "{count} références"
             },
