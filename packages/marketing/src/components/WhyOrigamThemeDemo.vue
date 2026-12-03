@@ -442,7 +442,7 @@
         &__axis {
             margin: 0;
             padding-block-start: 0.7rem;
-            font-size: var(--origam-font-size---xs, 0.75rem);
+            font-size: var(--origam-font__size---sm, 0.75rem);
             font-weight: var(--origam-font__weight---semibold, 600);
             letter-spacing: var(--origam-letter-spacing---wide, 0.08em);
             text-transform: uppercase;
@@ -530,7 +530,7 @@
 
         &__pane-label {
             margin: 0;
-            font-size: var(--origam-font-size---xs, 0.75rem);
+            font-size: var(--origam-font__size---sm, 0.75rem);
             font-weight: var(--origam-font__weight---semibold, 600);
             letter-spacing: var(--origam-letter-spacing---wide, 0.08em);
             text-transform: uppercase;
@@ -558,19 +558,16 @@
          * So the stage paints the page: an opaque base plus the identity's own
          * `--origam-page---background-image`. There is no DS-wide token for the
          * opaque half — only `glass.css` declares one, under its own brand
-         * name — hence the three-step fallback. Reported: a generic
-         * `--origam-page---background-color`, declared by every theme, would
-         * let the middle step (and base.css's own body hack) be deleted.
+         * name — hence the two-step fallback. (A generic
+         * `--origam-page---background-color` was read here until #965: no
+         * sheet nor theme declares it, so that step never painted.)
          */
         &__stage {
             border: 1px solid var(--origam-color__border---subtle);
             border-radius: var(--origam-radius---card, 10px);
             overflow: hidden;
             flex: 1;
-            background-color: var(
-                --origam-page---background-color,
-                var(--origam-glass---page-bg-color, var(--origam-color__surface---default))
-            );
+            background-color: var(--origam-glass---page-bg-color, var(--origam-color__surface---default));
             background-image: var(--origam-page---background-image, none);
             /*
              * `fixed` on purpose, and it is what the site's own `body` does
@@ -616,7 +613,7 @@
 
         &__disclaimer {
             margin: 0;
-            font-size: var(--origam-font-size---xs, 0.75rem);
+            font-size: var(--origam-font__size---sm, 0.75rem);
             color: var(--origam-color__text---tertiary);
         }
 

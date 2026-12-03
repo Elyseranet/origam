@@ -405,7 +405,7 @@ function identityKey (themeKey: string): string {
             margin: 0;
             padding: 0;
             list-style: none;
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
             color: var(--origam-color__text---tertiary);
         }
 
@@ -481,7 +481,7 @@ function identityKey (themeKey: string): string {
 
         &__cell-text {
             margin: 0;
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
             line-height: 1.6;
             color: var(--origam-color__text---secondary);
         }
@@ -524,7 +524,7 @@ function identityKey (themeKey: string): string {
         &__icon {
             flex: none;
             margin-block-start: 0.15em;
-            font-size: var(--origam-font-size---lg, 1.125rem);
+            font-size: var(--origam-font__size---xl, 1.125rem);
             /* `fgSubtle` et pas `fg` — meme raison qu'au-dessus (#951). */
             color: var(--origam-color__feedback--warning---fgSubtle);
         }
@@ -538,7 +538,7 @@ function identityKey (themeKey: string): string {
 
         &__row-text {
             margin: 0;
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
             line-height: 1.6;
             color: var(--origam-color__text---secondary);
         }
@@ -588,14 +588,14 @@ function identityKey (themeKey: string): string {
 
         &__item-title {
             margin: 0 0 var(--origam-space---1, 0.25rem);
-            --origam-title---font-size: var(--origam-font-size---sm, 0.875rem);
+            --origam-title---font-size: var(--origam-font__size---md, 0.875rem);
             font-weight: var(--origam-font__weight---semibold, 600);
             color: var(--origam-color__text---primary);
         }
 
         &__item-text {
             margin: 0;
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
             line-height: 1.6;
             color: var(--origam-color__text---secondary);
         }

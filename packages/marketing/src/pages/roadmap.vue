@@ -892,7 +892,7 @@
         }
 
         &__item {
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
             line-height: 1.6;
             color: var(--origam-color__text---secondary, #525252);
         }
@@ -914,7 +914,7 @@
 
         &__wave-title {
             margin: 0 0 var(--origam-space---4, 1rem);
-            --origam-title---font-size: var(--origam-font-size---sm, 0.875rem);
+            --origam-title---font-size: var(--origam-font__size---md, 0.875rem);
             font-weight: var(--origam-font__weight---semibold, 600);
             text-transform: uppercase;
             letter-spacing: var(--origam-letter-spacing---wide, 0.08em);
@@ -935,7 +935,7 @@
             grid-template-columns: auto minmax(0, 1fr);
             align-items: start;
             gap: var(--origam-space---2, 0.5rem);
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
             line-height: 1.55;
             color: var(--origam-color__text---secondary, #525252);
         }
@@ -974,7 +974,7 @@
 
         &__icon {
             margin-block-end: var(--origam-space---1, 0.25rem);
-            font-size: var(--origam-font-size---xl, 1.5rem);
+            font-size: var(--origam-font__size---3xl, 1.5rem);
         }
 
         &__value {
@@ -985,7 +985,7 @@
         }
 
         &__label {
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
             line-height: 1.4;
             color: var(--origam-color__text---secondary, #525252);
         }
@@ -1031,7 +1031,7 @@
 
         &__summary-icon {
             flex-shrink: 0;
-            font-size: var(--origam-font-size---xl, 1.25rem);
+            font-size: var(--origam-font__size---2xl, 1.25rem);
             color: var(--origam-color__text---secondary);
         }
 
@@ -1039,7 +1039,7 @@
             margin: 0;
             flex: 1 1 auto;
             min-inline-size: 0;
-            --origam-title---font-size: var(--origam-font-size---lg, 1.125rem);
+            --origam-title---font-size: var(--origam-font__size---xl, 1.125rem);
             font-weight: var(--origam-font__weight---bold, 700);
             color: var(--origam-color__text---primary, #0a0a0a);
         }
@@ -1050,14 +1050,14 @@
 
         &__summary-count {
             flex-shrink: 0;
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
             font-family: var(--origam-font__family---mono, monospace);
             color: var(--origam-color__text---secondary, #525252);
         }
 
         &__chevron {
             flex-shrink: 0;
-            font-size: var(--origam-font-size---xl, 1.25rem);
+            font-size: var(--origam-font__size---2xl, 1.25rem);
             color: var(--origam-color__text---secondary, #525252);
         }
 
@@ -1088,7 +1088,7 @@
 
         &__item-title {
             display: block;
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
             font-weight: var(--origam-font__weight---semibold, 600);
             color: var(--origam-color__text---primary, #0a0a0a);
             margin-block-end: var(--origam-space---1, 0.25rem);
@@ -1096,7 +1096,7 @@
 
         &__item-desc {
             margin: 0;
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
             line-height: 1.55;
             color: var(--origam-color__text---secondary, #525252);
         }

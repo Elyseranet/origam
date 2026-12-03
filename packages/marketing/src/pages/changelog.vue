@@ -341,7 +341,7 @@ const currentVersionLabel = computed(() =>
 
     &__version {
         margin: 0;
-        font-size: var(--origam-font-size---3xl, 2rem);
+        font-size: var(--origam-font__size---4xl, 1.875rem);
         font-weight: var(--origam-font__weight---bold, 700);
         font-family: var(--origam-font__family---mono, monospace);
         letter-spacing: var(--origam-letter-spacing---tight, -0.02em);
@@ -354,7 +354,7 @@ const currentVersionLabel = computed(() =>
 
     &__date {
         margin: 0;
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
         color: var(--origam-color__text---secondary, #525252);
         font-family: var(--origam-font__family---mono, monospace);
 
@@ -365,7 +365,7 @@ const currentVersionLabel = computed(() =>
 
     &__summary {
         margin: 0;
-        font-size: var(--origam-font-size---lg, 1.125rem);
+        font-size: var(--origam-font__size---xl, 1.125rem);
         line-height: 1.6;
         color: var(--origam-color__text---secondary, #525252);
     }
@@ -404,7 +404,7 @@ const currentVersionLabel = computed(() =>
     }
 
     &__full-link {
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
     }
 }
 

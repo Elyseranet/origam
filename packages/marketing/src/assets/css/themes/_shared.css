@@ -67,7 +67,7 @@
     /* ── Button display tokens (theme-overridable) ───────────────────────── */
     --origam-gradient---btn-primary: none;
     --origam-shadow---btn-primary: rgba(255, 255, 255, 0.20) 0px 1px 0px 0px inset, rgba(124, 58, 237, 0.50) 0px 8px 24px -8px;
-    --origam-color---btn-primary-text: var(--origam-color__text---ink, #0a0a0a);
+    --origam-color---btn-primary-text: var(--origam-color__text---primary, #0a0a0a);
     --origam-gradient---btn-secondary: none;
     --origam-color---btn-secondary-bg: transparent;
     --origam-color---btn-secondary-border: transparent;
@@ -84,8 +84,8 @@
     --origam-gradient---hero-glow: none;
     --origam-gradient---hero-grid: none;
     --origam-gradient---cta-glow-top: none;
-    --origam-gradient---hero-title: linear-gradient(var(--origam-color__text---ink, #0a0a0a), var(--origam-color__text---ink, #0a0a0a));
-    --origam-gradient---kpi-value: linear-gradient(var(--origam-color__text---ink, #0a0a0a), var(--origam-color__text---ink, #0a0a0a));
+    --origam-gradient---hero-title: linear-gradient(var(--origam-color__text---primary, #0a0a0a), var(--origam-color__text---primary, #0a0a0a));
+    --origam-gradient---kpi-value: linear-gradient(var(--origam-color__text---primary, #0a0a0a), var(--origam-color__text---primary, #0a0a0a));
 
     /*
      * OrigamBtn / OrigamBtnGroup border-radius live-link.

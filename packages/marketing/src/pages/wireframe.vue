@@ -733,7 +733,7 @@ useSeoMeta({
     &__subtitle {
         margin: var(--origam-space---4, 1rem) 0 0;
         max-inline-size: 42rem;
-        font-size: var(--origam-font-size---lg, 1.125rem);
+        font-size: var(--origam-font__size---xl, 1.125rem);
         line-height: 1.65;
         color: var(--origam-color__text---secondary, #525252);
     }
@@ -799,7 +799,7 @@ useSeoMeta({
 
     &__description {
         margin: 0;
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
         line-height: 1.5;
         color: var(--origam-color__text---secondary, #525252);
     }
@@ -820,7 +820,7 @@ useSeoMeta({
 
     &__components-label {
         margin: 0 0 var(--origam-space---2, 0.5rem);
-        font-size: var(--origam-font-size---xs, 0.75rem);
+        font-size: var(--origam-font__size---sm, 0.75rem);
         font-weight: var(--origam-font__weight---semibold, 600);
         color: var(--origam-color__text---tertiary, #737373);
         text-transform: uppercase;

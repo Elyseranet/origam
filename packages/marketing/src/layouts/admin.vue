@@ -128,7 +128,7 @@ async function handleLogout () {
     border-block-end: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
 
     &__btn {
-        --origam-btn---font-size: var(--origam-font-size---sm, 0.875rem);
+        --origam-btn---font-size: var(--origam-font__size---md, 0.875rem);
     }
 }
 

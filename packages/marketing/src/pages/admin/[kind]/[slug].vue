@@ -407,7 +407,7 @@ async function handleSave () {
     }
 
     &__title {
-        --origam-title---font-size: var(--origam-font-size---xl, 1.5rem);
+        --origam-title---font-size: var(--origam-font__size---3xl, 1.5rem);
         --origam-title---font-weight: 700;
         margin: 0;
     }
@@ -415,12 +415,12 @@ async function handleSave () {
     &__kind-chip {
         --origam-chip---background-color: transparent;
         font-family: var(--origam-font__family---mono, monospace);
-        font-size: var(--origam-font-size---xs, 0.75rem);
+        font-size: var(--origam-font__size---sm, 0.75rem);
     }
 
     &__subtitle {
         margin: 0;
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
         color: var(--origam-color__text---secondary, #525252);
         font-family: var(--origam-font__family---mono, monospace);
     }
@@ -434,7 +434,7 @@ async function handleSave () {
         align-items: center;
         gap: var(--origam-space---2, 0.5rem);
         padding: var(--origam-space---4, 1rem);
-        color: var(--origam-color__status--danger---fg, #dc2626);
+        color: var(--origam-color__feedback--danger---fgSubtle, #dc2626);
 
         &-icon {
             flex-shrink: 0;
@@ -469,7 +469,7 @@ async function handleSave () {
 
         &-hint {
             margin: 0;
-            font-size: var(--origam-font-size---xs, 0.75rem);
+            font-size: var(--origam-font__size---sm, 0.75rem);
             color: var(--origam-color__text---tertiary, #737373);
         }
 
@@ -480,7 +480,7 @@ async function handleSave () {
 
     &__auto-badge {
         --origam-chip---background-color: var(--origam-color__surface---sunken, #f5f5f5);
-        font-size: var(--origam-font-size---xs, 0.75rem);
+        font-size: var(--origam-font__size---sm, 0.75rem);
     }
 
     &__form {
@@ -508,18 +508,18 @@ async function handleSave () {
         display: flex;
         align-items: center;
         gap: var(--origam-space---2, 0.5rem);
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
         padding: var(--origam-space---2, 0.5rem) var(--origam-space---3, 0.75rem);
         border-radius: var(--origam-radius---md, 8px);
 
         &--ok {
-            background-color: var(--origam-color__status--success---bgSubtle, #f0fdf4);
-            color: var(--origam-color__status--success---fg, #15803d);
+            background-color: var(--origam-color__feedback--success---bgSubtle, #f0fdf4);
+            color: var(--origam-color__feedback--success---fgSubtle, #15803d);
         }
 
         &--error {
-            background-color: var(--origam-color__status--danger---bgSubtle, #fef2f2);
-            color: var(--origam-color__status--danger---fg, #dc2626);
+            background-color: var(--origam-color__feedback--danger---bgSubtle, #fef2f2);
+            color: var(--origam-color__feedback--danger---fgSubtle, #dc2626);
         }
     }
 
@@ -542,7 +542,7 @@ async function handleSave () {
     }
 
     &__readonly-label {
-        font-size: var(--origam-font-size---xs, 0.75rem);
+        font-size: var(--origam-font__size---sm, 0.75rem);
         font-weight: 600;
         color: var(--origam-color__text---tertiary, #737373);
         text-transform: uppercase;
@@ -551,7 +551,7 @@ async function handleSave () {
     }
 
     &__readonly-value {
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
         color: var(--origam-color__text---secondary, #525252);
         margin: 0;
 
@@ -569,7 +569,7 @@ async function handleSave () {
         padding: var(--origam-space---2, 0.5rem) var(--origam-space---3, 0.75rem);
         background-color: var(--origam-color__surface---sunken, #f5f5f5);
         border-radius: var(--origam-radius---sm, 4px);
-        font-size: var(--origam-font-size---xs, 0.75rem);
+        font-size: var(--origam-font__size---sm, 0.75rem);
         font-family: var(--origam-font__family---mono, monospace);
         white-space: pre-wrap;
         word-break: break-all;

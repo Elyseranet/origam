@@ -1407,7 +1407,7 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
       margin: 0;
       font-size: 1.1875rem;
       font-weight: 700;
-      color: var(--origam-color__text---ink);
+      color: var(--origam-color__text---primary);
     }
 
     &__desc {
@@ -1954,7 +1954,7 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
       display: block;
       font-size: var(--origam-font__size---md, 0.875rem);
       font-weight: 700;
-      color: var(--origam-color__text---ink);
+      color: var(--origam-color__text---primary);
       margin: 0 0 var(--origam-space---3, 0.75rem);
       display: flex;
       align-items: center;
@@ -2001,7 +2001,6 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
       &:hover {
         .component-family__card {
           transform: translateY(-2px);
-          box-shadow: var(--origam-shadow---card-elevated);
         }
       }
 
@@ -2081,7 +2080,6 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
       &:hover {
         .component-related__card {
           transform: translateY(-2px);
-          box-shadow: var(--origam-shadow---card-elevated);
         }
       }
 

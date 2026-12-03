@@ -288,14 +288,14 @@ const tableHeaders = computed(() => [
     }
 
     &__title {
-        --origam-title---font-size: var(--origam-font-size---xl, 1.5rem);
+        --origam-title---font-size: var(--origam-font__size---3xl, 1.5rem);
         --origam-title---font-weight: 700;
         margin: 0;
     }
 
     &__subtitle {
         margin: 0;
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
         color: var(--origam-color__text---secondary, #525252);
     }
 
@@ -334,7 +334,7 @@ const tableHeaders = computed(() => [
 
     &__trigger-desc {
         margin: 0;
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
         color: var(--origam-color__text---secondary, #525252);
     }
 
@@ -352,8 +352,8 @@ const tableHeaders = computed(() => [
         gap: var(--origam-space---2, 0.5rem);
         padding: var(--origam-space---3, 0.75rem) var(--origam-space---5, 1.25rem);
         border-block-start: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-        font-size: var(--origam-font-size---sm, 0.875rem);
-        color: var(--origam-color__status--danger---fg, #dc2626);
+        font-size: var(--origam-font__size---md, 0.875rem);
+        color: var(--origam-color__feedback--danger---fgSubtle, #dc2626);
     }
 
     &__history {
@@ -370,21 +370,21 @@ const tableHeaders = computed(() => [
     }
 
     &__history-title {
-        --origam-title---font-size: var(--origam-font-size---lg, 1.125rem);
+        --origam-title---font-size: var(--origam-font__size---xl, 1.125rem);
         --origam-title---font-weight: 600;
         margin: 0;
     }
 
     &__no-runs {
         margin: 0;
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
         color: var(--origam-color__text---secondary, #525252);
         padding-block: var(--origam-space---6, 1.5rem);
     }
 
     &__cell-mono {
         font-family: var(--origam-font__family---mono, monospace);
-        font-size: var(--origam-font-size---xs, 0.75rem);
+        font-size: var(--origam-font__size---sm, 0.75rem);
     }
 
     &__cell-commit {
