@@ -1,0 +1,81 @@
+/*
+ * View Transitions du catalogue (#1730) : filtrage de la mosaïque et changement de page.
+ * Tout est en CSS ; les durées et courbes sont les primitives de mouvement du DS.
+ */
+
+/* L'en-tête d'une fiche reprend la planche et le nom de la carte cliquée (noms posés sur la carte au clic). */
+article:not(.catalog-index) > .enso-page-header[data-category="catalog"] {
+    view-transition-name: hero-plate;
+}
+
+article:not(.catalog-index) > .enso-page-header[data-category="catalog"] .enso-page-header__title {
+    view-transition-name: hero-title;
+}
+
+::view-transition-group(*) {
+    animation-duration: var(--origam-motion__duration---xslow);
+    animation-timing-function: var(--origam-motion__easing---standard);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: var(--origam-motion__duration---medium);
+}
+
+/* Une carte qui entre ou sort (sans pendant dans l'autre état) fond et change d'échelle. */
+::view-transition-new(*):only-child {
+    animation: catalog-vt-in var(--origam-motion__duration---slow) var(--origam-motion__easing---decelerate) both;
+}
+
+::view-transition-old(*):only-child {
+    animation: catalog-vt-out var(--origam-motion__duration---medium) var(--origam-motion__easing---accelerate) both;
+}
+
+/* D'une fiche à sa voisine, le contenu glisse dans le sens de la navigation. */
+:root:active-view-transition-type(next)::view-transition-old(root) {
+    animation: catalog-vt-out-start var(--origam-motion__duration---slow) var(--origam-motion__easing---accelerate) both;
+}
+
+:root:active-view-transition-type(next)::view-transition-new(root) {
+    animation: catalog-vt-in-end var(--origam-motion__duration---xslow) var(--origam-motion__easing---decelerate) both;
+}
+
+:root:active-view-transition-type(prev)::view-transition-old(root) {
+    animation: catalog-vt-out-end var(--origam-motion__duration---slow) var(--origam-motion__easing---accelerate) both;
+}
+
+:root:active-view-transition-type(prev)::view-transition-new(root) {
+    animation: catalog-vt-in-start var(--origam-motion__duration---xslow) var(--origam-motion__easing---decelerate) both;
+}
+
+@keyframes catalog-vt-in {
+    from { opacity: 0; transform: scale(0.92) translateY(8px); }
+}
+
+@keyframes catalog-vt-out {
+    to { opacity: 0; transform: scale(0.92); }
+}
+
+@keyframes catalog-vt-out-start {
+    to { opacity: 0; transform: translateX(-40px); }
+}
+
+@keyframes catalog-vt-in-end {
+    from { opacity: 0; transform: translateX(40px); }
+}
+
+@keyframes catalog-vt-out-end {
+    to { opacity: 0; transform: translateX(40px); }
+}
+
+@keyframes catalog-vt-in-start {
+    from { opacity: 0; transform: translateX(-40px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

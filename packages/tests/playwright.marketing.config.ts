@@ -38,6 +38,9 @@ const MARKETING_GREEN_SPECS = [
     // #1585 — les 8 index du catalogue (en-tete commun, aucun decor au milieu, axe, clair/sombre).
     'marketing-catalog-index.spec.ts',
 
+    // #1730 — survol des cartes (sans voile), View Transitions du filtrage et des changements de page, coupées sous reduced-motion.
+    'marketing-catalog-motion.spec.ts',
+
     // #1584 — en-tête commun « Vallée » (décor par catégorie, parallaxe, aucun pixel sous le texte).
     'enso-page-header.spec.ts',
 

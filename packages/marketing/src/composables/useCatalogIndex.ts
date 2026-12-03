@@ -19,6 +19,7 @@ import type { TReferenceKind } from '~/types/api-reference.type'
 import { catalogComponentIcon, catalogIcon } from '~/utils/catalog-icon.util'
 import { drawCardFormats } from '~/utils/catalog-card-draw.util'
 import { filterTiles, normalizeSearch } from '~/utils/catalog-mosaic.util'
+import { runViewTransition } from '~/utils/view-transition.util'
 
 /*********************************************************
  * Valeurs de l'URL
@@ -185,7 +186,8 @@ export async function useCatalogIndex (kind: TReferenceKind) {
         assign(CATALOG_QUERY_KEY.CAPABILITY, next.capabilities.join(','))
         assign(CATALOG_QUERY_KEY.USES, next.uses)
 
-        return router.replace({ query })
+        // Le changement d'état (filtres, recherche) est animé par une View Transition : sortie, entrée, déplacement et changement de taille des cartes.
+        return runViewTransition(() => router.replace({ query }))
     }
 
     const toggle = (list: string[], key: string) => (list.includes(key) ? list.filter(item => item !== key) : [...list, key])

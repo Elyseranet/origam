@@ -8,6 +8,7 @@
     border
     :border-color="borderColor"
     :bg-color="backgroundColor"
+    :hover="hoverEffect"
     :data-cy="dataCy"
     :data-tile="`${tile.cols}x${tile.rows}`"
     :data-shape="shape"
@@ -56,6 +57,12 @@
         >
           {{ tile.name }}
         </origam-btn>
+        <origam-icon
+          :icon="MDI_ICONS.ARROW_RIGHT"
+          size="18"
+          class="catalog-tile__arrow"
+          aria-hidden="true"
+        />
       </origam-title>
 
       <p
@@ -103,6 +110,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { MDI_ICONS } from 'origam/enums'
 import { CATALOG_TILE_FALLBACKS } from '~/consts/catalog-index.const'
 import { CATALOG_API_KINDS, CATALOG_TILE_MAX_TAGS } from '~/consts/catalog-mosaic.const'
 import { useLocaleHref } from '~/composables/useLocaleHref'
@@ -147,7 +155,11 @@ const tileClasses = computed(() => [
 ])
 
 const backgroundColor = 'var(--origam-color__surface---raised)'
-const borderColor = 'var(--catalog-tile__border---color)'
+// Sans valeur de survol explicite OrigamCard assombrit son fond de 20 % (`color-mix(…, black 20%)`) : c'est le voile gris de la carte entière.
+// La prop `hover` le fixe au fond de repos. Elle porte aussi `borderColor`, mais son état est celui de la souris : il ne couvre pas le focus
+// clavier d'un enfant. La bordure passe donc par une variable que le CSS rebascule au survol ET au focus, pour un rendu identique.
+const hoverEffect = { bgColor: backgroundColor }
+const borderColor = 'var(--catalog-tile---border)'
 
 /*********************************************************
  * Contenu
@@ -211,6 +223,7 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
 
 .catalog-tile {
     --catalog-tile---dot: var(--origam-color__action--primary---bg);
+    --catalog-tile---border: var(--catalog-tile__border---color);
     --catalog-tile---icon: 112px;
     --catalog-tile---users-icon: 52px;
 
@@ -222,7 +235,7 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
     min-block-size: 0;
     padding: 0;
     overflow: hidden;
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition: border-color var(--origam-motion__duration---medium) var(--origam-motion__easing---standard);
 
     @each $pastel in $pastels {
         &--pastel-#{$pastel} {
@@ -240,17 +253,27 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         --catalog-tile---dot: var(--origam-color__pastel--lavande---dot);
     }
 
-    &:hover,
-    &:has(:focus-visible) {
-        --origam-card---border-color: var(--origam-color__action--primary---bg);
-
-        border-color: var(--origam-color__action--primary---bg);
-        transform: translateY(-2px);
-    }
-
+    // Survol et focus clavier : même rendu, sans voile ni déplacement ; le fond ne change pas. Le focus ajoute l'anneau primaire.
     &:has(.catalog-tile__link:focus-visible) {
         outline: 2px solid var(--origam-color__action--primary---bg);
         outline-offset: 2px;
+    }
+
+    &:is(:hover, :has(.catalog-tile__link:focus-visible)) {
+        --catalog-tile---border: var(--catalog-tile---dot);
+
+        .catalog-tile__link :deep(.origam-btn__content) {
+            background-size: 100% 2px;
+        }
+
+        .catalog-tile__arrow {
+            opacity: 1;
+            translate: 0 0;
+        }
+
+        .catalog-tile__icon {
+            transform: scale(1.07) rotate(-2deg);
+        }
     }
 
     &--horizontal :deep(.origam-card__content) {
@@ -305,6 +328,7 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
 
         position: relative;
         z-index: 1;
+        transition: transform var(--origam-motion__duration---xslow) var(--origam-motion__easing---decelerate);
     }
 
     &__plate--users &__icon {
@@ -378,6 +402,9 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         --origam-title---letter-spacing: normal;
         --origam-title---line-height: 1.25;
 
+        display: flex;
+        align-items: center;
+        gap: 6px;
         margin: 0;
         color: var(--origam-color__text---primary);
 
@@ -401,6 +428,9 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         --origam-btn---height-sm: 0px;
         --origam-btn---min-width: 0;
 
+        // shortcut: le voile du bouton-lien étiré couvrirait toute la carte, on le coupe par la variable (pas de prop), remplacer par la prop de #1736 / le mode « carte entièrement cliquable » de #1735
+        --origam-btn---overlay-opacity-hover: 0;
+
         position: static;
         font-size: inherit;
         font-weight: inherit;
@@ -422,9 +452,15 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
             display: block;
         }
 
+        // Le trait d'encre se déroule sous le nom, dans la couleur du pastel.
         :deep(.origam-btn__content) {
+            inline-size: fit-content;
+            max-inline-size: 100%;
             overflow: hidden;
             text-overflow: ellipsis;
+            padding-block-end: 1px;
+            background: linear-gradient(var(--catalog-tile---dot), var(--catalog-tile---dot)) 0 100% / 0 2px no-repeat;
+            transition: background-size var(--origam-motion__duration---slow) var(--origam-motion__easing---decelerate);
         }
 
         &::after {
@@ -434,6 +470,15 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
             z-index: 1;
             border-radius: 14px;
         }
+    }
+
+    &__arrow {
+        flex: none;
+        color: var(--catalog-tile---dot);
+        opacity: 0;
+        translate: -6px 0;
+        pointer-events: none;
+        transition: opacity var(--origam-motion__duration---medium) var(--origam-motion__easing---standard), translate var(--origam-motion__duration---slow) var(--origam-motion__easing---decelerate);
     }
 
     &__desc {
@@ -517,13 +562,11 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .catalog-tile {
+    .catalog-tile,
+    .catalog-tile__icon,
+    .catalog-tile__arrow,
+    .catalog-tile__link :deep(.origam-btn__content) {
         transition: none;
-
-        &:hover,
-        &:has(:focus-visible) {
-            transform: none;
-        }
     }
 }
 </style>

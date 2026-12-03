@@ -36,6 +36,7 @@
         class="catalog-mosaic__item"
         :column="spanOf(entry.tile.cols)"
         :row="spanOf(entry.tile.rows)"
+        :style="{ viewTransitionName: tileTransitionName(entry.tile.slug) }"
       >
         <catalog-tile
           :tile="entry.tile"
@@ -59,6 +60,7 @@ import type { ICatalogMosaicEmits, ICatalogMosaicEntry, ICatalogMosaicProps, ICa
 import type { TCatalogTileSpan } from '~/types/catalog-tile.type'
 import { estimateRows, isAirShownCompact, planAirSlots, toAirTile } from '~/utils/catalog-air.util'
 import { layoutMosaic } from '~/utils/catalog-mosaic.util'
+import { tileTransitionName } from '~/utils/view-transition.util'
 
 /*********************************************************
  * Props, emits & slots
