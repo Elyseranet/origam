@@ -149,16 +149,15 @@
                   :aria-labelledby="`anat-title-${slug} anat-desc-${slug}`"
                   class="component-anatomy__svg"
                 >
-                  <title :id="`anat-title-${slug}`">{{ displayDoc?.anatomy?.svgTitle ?? `Anatomy of
-                    Origam${componentName}` }}</title>
-                  <desc :id="`anat-desc-${slug}`">{{ displayDoc?.anatomy?.svgDesc ?? '' }}</desc>
+                  <title :id="`anat-title-${slug}`">{{ t(anatomyKey('svg_title'), displayDoc?.anatomy?.svgTitle ?? `Anatomy of Origam${componentName}`) }}</title>
+                  <desc :id="`anat-desc-${slug}`">{{ t(anatomyKey('svg_desc'), displayDoc?.anatomy?.svgDesc ?? '') }}</desc>
                   <g v-html="displayDoc?.anatomy?.svg"/>
                 </svg>
               </div>
               <figcaption
                 v-if="displayDoc?.anatomy?.figcaption"
                 class="component-anatomy__figcaption"
-                v-html="sanitizeAnatomyHtml(displayDoc?.anatomy?.figcaption ?? '')"
+                v-html="sanitizeAnatomyHtml(t(anatomyKey('figcaption'), displayDoc?.anatomy?.figcaption ?? ''))"
               />
             </figure>
 
@@ -1164,6 +1163,9 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
   const sourceUrl = computed(() => githubSourceUrl(`packages/ds/src/components/${componentName.value}/Origam${componentName.value}.vue`))
 
 
+
+  // Same key family as the legend (`components.<slug>.anatomy.<part>`, slug in snake_case): a locale file may translate it, the DB text stays the fallback.
+  const anatomyKey = (part: string) => `components.${slug.value.replaceAll('-', '_')}.anatomy.${part}`
 
   const sanitizeAnatomyHtml = (html: string) =>
     html.replace(/<(?!\/?code>)/gi, '&lt;')
