@@ -52,3 +52,46 @@ describe('OrigamThemeProvider — inheritAttrs:false without v-bind="$attrs" (#4
         wrapper.unmount()
     })
 })
+
+/********************************************************
+ *  #1696 — `mode="auto"` under a brand resolves a concrete data-mode
+ *
+ *  Attributes only (no var() resolution is involved, so jsdom is reliable);
+ *  the computed colour is asserted in e2e/theme-provider.spec.ts.
+ ********************************************************/
+describe('OrigamThemeProvider — mode="auto" under a brand (#1696)', () => {
+    const mountIn = (ancestorMode: string | null, props: Record<string, unknown>) => {
+        const host = document.createElement('div')
+        if (ancestorMode) host.setAttribute('data-mode', ancestorMode)
+        document.body.appendChild(host)
+        return mount(OrigamThemeProvider, { props, attachTo: host })
+    }
+
+    it('follows the closest ancestor [data-mode]', async () => {
+        const wrapper = mountIn('dark', { theme: 'brand-x', mode: 'auto' })
+        await wrapper.vm.$nextTick()
+        expect(wrapper.attributes('data-mode')).toBe('dark')
+        wrapper.unmount()
+    })
+
+    it('an explicit mode still wins over the ancestor', async () => {
+        const wrapper = mountIn('dark', { theme: 'brand-x', mode: 'light' })
+        await wrapper.vm.$nextTick()
+        expect(wrapper.attributes('data-mode')).toBe('light')
+        wrapper.unmount()
+    })
+
+    it('without a brand, auto still emits nothing (the sub-tree inherits)', async () => {
+        const wrapper = mountIn('dark', { mode: 'auto' })
+        await wrapper.vm.$nextTick()
+        expect(wrapper.attributes('data-mode')).toBeUndefined()
+        wrapper.unmount()
+    })
+
+    it('with no ancestor mode, falls back to the system preference (light in jsdom)', async () => {
+        const wrapper = mountIn(null, { theme: 'brand-x', mode: 'auto' })
+        await wrapper.vm.$nextTick()
+        expect(wrapper.attributes('data-mode')).toBe('light')
+        wrapper.unmount()
+    })
+})

@@ -5,7 +5,7 @@
 > rien n'est redige ici. Corriger une description se fait dans la banniere du symbole,
 > puis en regenerant. Issue #545.
 
-114 symbole(s) exporte(s).
+115 symbole(s) exporte(s).
 
 ## `_resetCssSupportCache`
 
@@ -173,6 +173,20 @@ direct siblings on the same RTL contract.
 
 **Consommateurs** : aucun dans `packages/ds/src` — symbole exporte pour les consommateurs externes.
 
+## `ensureSystemPreference`
+
+```ts
+export function ensureSystemPreference (): Ref<boolean>
+```
+
+One-time, lifecycle-independent init of the `prefers-color-scheme` watcher.
+Safe to call from any context (plugin, component setup); the actual DOM
+access is guarded and only runs once in the browser.
+
+**Source** : `packages/ds/src/composables/Commons/theme.composable.ts`
+
+**Consommateurs** (1) : `components/ThemeProvider/OrigamThemeProvider.vue`
+
 ## `filterPropsOf`
 
 ```ts
@@ -187,7 +201,7 @@ from the SSR HTML and arrived one tick after mount, with no hydration warning.
 
 **Source** : `packages/ds/src/composables/Commons/props.composable.ts`
 
-**Consommateurs** (8) : `components/ColorPickerField/OrigamColorPickerField.vue`, `components/DatePickerField/OrigamDatePickerField.vue`, `components/FileField/OrigamFileField.vue`, `components/NumberField/OrigamNumberField.vue`, `components/PasswordField/OrigamPasswordField.vue`, `components/Select/OrigamSelect.vue`, `components/TextField/OrigamTextField.vue`, `components/TextareaField/OrigamTextareaField.vue`
+**Consommateurs** (9) : `components/ColorPickerField/OrigamColorPickerField.vue`, `components/DatePickerField/OrigamDatePickerField.vue`, `components/ExpansionPanel/OrigamExpansionPanel.vue`, `components/FileField/OrigamFileField.vue`, `components/NumberField/OrigamNumberField.vue`, `components/PasswordField/OrigamPasswordField.vue`, `components/Select/OrigamSelect.vue`, `components/TextField/OrigamTextField.vue`, …
 
 ## `installThemePropsResolver`
 
@@ -2150,15 +2164,8 @@ about the physical corners beating the shorthand's logical output.
 block-start inline-end — top-RIGHT in LTR. They are NOT the physical
 clockwise order, and the two halves are not interchangeable.
 
-⚠️ This example used to read `roundedTopLeft="0"`, and that form does
-NOT work — measured: `{rounded:'lg', roundedTopLeft:'0'}` emits the
-shorthand declaration ALONE. The bare string `"0"` is neither a utility
-rung, nor a named variant, nor a match for `CUSTOM_BORDER_RADIUS_REGEX`
-(which requires a unit), so `resolveRoundedCornerValue` returns `null`
-and the corner is silently skipped. `0` (the NUMBER) and `"0px"` both
-resolve to `0px`. In a template `roundedTopLeft="0"` is a string, which
-is exactly the failing form — bind `:rounded-top-left="0"` or write
-`"0px"`.
+Per-corner values that are not a rung pass verbatim (#1022), so
+`roundedTopLeft="0"` and `"10px 4px"` work like on `padding*`.
 
 ⚠️ The per-corner props are only reachable through the PROPS-OBJECT
 overload. The `Ref` overload carries a single scalar — the `rounded`
@@ -2178,7 +2185,7 @@ Behaviour matrix for the shorthand:
 | `'4px 0 4px 0'`           | inline 4-corner radii                        |
 
 Free-form strings are parsed by `BORDER_RADIUS_REGEX`. Anything that
-doesn't match (and isn't a `var()`/`calc()`) is silently dropped.
+doesn't match (and isn't a `var()`/`calc()`) is silently dropped (shorthand only).
 Accepted per-corner value forms are documented on
 `resolveRoundedCornerValue`.
 
@@ -2406,12 +2413,12 @@ must not snapshot `disableGlobalStack` either.
 
 **Source** : `packages/ds/src/composables/Commons/stack.composable.ts`
 
-**Consommateurs** (1) : `components/Overlay/OrigamOverlay.vue`
+**Consommateurs** (2) : `components/Drawer/OrigamDrawer.vue`, `components/Overlay/OrigamOverlay.vue`
 
 ## `useStateEffect`
 
 ```ts
-export function useStateEffect ( props: TStateEffectProps, isHover: Ref<boolean> | ComputedRef<boolean> = noopRef, isActive: Ref<boolean> | ComputedRef<boolean> = noopRef, hoverState: ComputedRef<IHoverState | undefined> = computed(() => undefined), activeState: ComputedRef<IActiveState | undefined> = computed(() => undefined), isDisabled: Ref<boolean> | ComputedRef<boolean> = noopRef, flat: Ref<boolean> | ComputedRef<boolean> = noopRef )
+export function useStateEffect ( props: TStateEffectProps, isHover: Ref<boolean> | ComputedRef<boolean> = noopRef, isActive: Ref<boolean> | ComputedRef<boolean> = noopRef, hoverState: ComputedRef<IHoverState | undefined> = computed(() => undefined), activeState: ComputedRef<IActiveState | undefined> = computed(() => undefined), isDisabled: Ref<boolean> | ComputedRef<boolean> = noopRef, flat: Ref<boolean> | ComputedRef<boolean> = noopRef, statusForcesIntent: boolean = true )
 ```
 
 Composable unique remplacant la chaine `useColorEffect` +
@@ -2540,7 +2547,7 @@ flattening (`toDeclarations`).
 
 **Source** : `packages/ds/src/composables/Commons/style.composable.ts`
 
-**Consommateurs** (148) : `components/Alert/OrigamAlert.vue`, `components/App/OrigamApp.vue`, `components/App/OrigamAppBar.vue`, `components/Avatar/OrigamAvatar.vue`, `components/Avatar/OrigamAvatarGroup.vue`, `components/Badge/OrigamBadge.vue`, `components/BottomNav/OrigamBottomNav.vue`, `components/Breadcrumb/OrigamBreadcrumb.vue`, …
+**Consommateurs** (149) : `components/Alert/OrigamAlert.vue`, `components/App/OrigamApp.vue`, `components/App/OrigamAppBar.vue`, `components/Avatar/OrigamAvatar.vue`, `components/Avatar/OrigamAvatarGroup.vue`, `components/Badge/OrigamBadge.vue`, `components/BottomNav/OrigamBottomNav.vue`, `components/Breadcrumb/OrigamBreadcrumb.vue`, …
 
 ## `useStyleTag`
 
@@ -2833,6 +2840,10 @@ sans arret. Un avertissement permanent est ignore en deux jours.
 Effet de bord utile : lire la prop dans le predicat la rend CONSOMMEE au
 sens du garde `unconsumed-props`. La surface cesse donc d'etre comptee
 morte, ce qui est exact — elle est desormais surveillee, pas ignoree.
+
+#1483 — l'evaluation attend `onBeforeMount` : setup() s'execute AVANT le
+`beforeCreate` ou le resolveur de theme (ADR-005) ecrit `instance.props`,
+donc une valeur posee par `theme.components` n'y serait jamais vue.
 
 **Source** : `packages/ds/src/composables/Commons/unsupportedProp.composable.ts`
 

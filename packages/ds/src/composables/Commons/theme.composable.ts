@@ -84,7 +84,7 @@ function themeSingleton (): IOrigamThemeSingletonState {
  * Safe to call from any context (plugin, component setup); the actual DOM
  * access is guarded and only runs once in the browser.
  */
-function ensureSystemPreference (): Ref<boolean> {
+export function ensureSystemPreference (): Ref<boolean> {
     const state = themeSingleton()
     if (state.systemPrefersDark === null) {
         state.systemPrefersDark = ref(false)

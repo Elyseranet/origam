@@ -32,7 +32,7 @@
 
 | Value | Effect |
 |---|---|
-| `'auto'` | No `data-mode` attribute rendered — inherits from closest ancestor |
+| `'auto'` | Without a brand `theme`, no `data-mode` is rendered and the sub-tree inherits. With a brand `theme`, the mode of the closest ancestor `[data-mode]` (else the system preference) is resolved on mount and emitted as `data-mode`, because a brand block redeclares the tokens on the provider itself and would otherwise reset a dark page to light |
 | `'light'` | Forces light mode for this sub-tree |
 | `'dark'` | Forces dark mode for this sub-tree |
 
