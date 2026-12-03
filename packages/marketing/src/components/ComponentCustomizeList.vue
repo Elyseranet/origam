@@ -76,7 +76,7 @@
 
     &__item {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: var(--origam-space---1, 0.25rem) var(--origam-space---4, 1rem);
       align-items: center;
       padding: var(--origam-space---3, 0.75rem) var(--origam-space---4, 1rem);
@@ -135,7 +135,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: var(--origam-space---2, 0.5rem);
-      justify-self: start;
+      justify-self: end;
     }
 
     &__label {

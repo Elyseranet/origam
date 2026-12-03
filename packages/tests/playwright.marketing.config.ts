@@ -17,6 +17,9 @@ const MARKETING_BASE_URL = process.env.MARKETING_BASE_URL ?? 'http://localhost:3
  * local run with no env var still executes the whole marketing suite.
  */
 const MARKETING_GREEN_SPECS = [
+    // #1732 — le defaut de la bande « Personnaliser » est colle au bord droit de la ligne (1440 et 390 px).
+    'marketing-customize-default-align.spec.ts',
+
     'nav-link-availability.spec.ts',
 
     // #1693 — ouvrir un OrigamSelect a la souris ne fait pas defiler la page (fiche /components/btn).
