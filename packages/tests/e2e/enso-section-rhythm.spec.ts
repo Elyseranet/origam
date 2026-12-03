@@ -37,8 +37,10 @@ const PAGES: IPageContract[] = [
     { path: '/wireframe', surfaces: ['overlay'] },
     { path: '/why-origam', surfaces: ['sunken', 'default', 'default', 'sunken'] },
     { path: '/stability' },
-    { path: '/roadmap', surfaces: ['default', 'overlay', 'default', 'overlay'] },
-    { path: '/changelog', surfaces: ['default', 'overlay'] },
+    // #1648 (direction A validée) : /roadmap = chiffres, frise des horizons, index du catalogue ; /changelog = une seule bande (la frise).
+    // Les deux finissent en overlay : le ciel du CTA global part de la dernière bande (#1619).
+    { path: '/roadmap', surfaces: ['overlay', 'default', 'overlay'] },
+    { path: '/changelog', surfaces: ['overlay'] },
     { path: '/support', surfaces: ['default', 'overlay'] },
     { path: '/installation', surfaces: ['default', 'overlay', 'default', 'sunken', 'default', 'overlay'] },
     ...['components', 'composables', 'consts', 'directives', 'enums', 'interfaces', 'types', 'utils'].map(slug => ({ path: `/${ slug }`, surfaces: ['overlay', 'default'] as Surface[] }))
