@@ -228,8 +228,8 @@
         flex-direction: column;
         gap: var(--pg-scene-tree---gap, 8px);
         padding: var(--pg-scene-tree---padding, 16px);
-        border-block-end: 1px solid var(--pg-scene-tree---border-color, #e5e5e5);
-        border-inline-end: 1px solid var(--pg-scene-tree---border-color, #e5e5e5);
+        border-block-end: 1px solid var(--pg-scene-tree---border-color, var(--origam-color__border---default, #e5e5e5));
+        border-inline-end: 1px solid var(--pg-scene-tree---border-color, var(--origam-color__border---default, #e5e5e5));
         max-height: var(--pg-scene-tree---max-height, 45%);
         overflow-y: auto;
 
@@ -253,7 +253,6 @@
     :root {
         --pg-scene-tree---gap: 8px;
         --pg-scene-tree---padding: 16px;
-        --pg-scene-tree---border-color: #e5e5e5;
         --pg-scene-tree---max-height: 45%;
     }
 </style>

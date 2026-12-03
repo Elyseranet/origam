@@ -35,11 +35,12 @@
               {{ group.label }}
             </template>
           </origam-title>
-          <origam-chip
-            size="x-small"
-            :text="group.count"
+          <p
+            class="catalog-related__count"
             :data-cy="`catalog-related-count-${group.kind}`"
-          />
+          >
+            {{ countLabel(group) }}
+          </p>
         </origam-col>
 
         <origam-col
@@ -70,24 +71,29 @@
                 :data-cy="`catalog-related-link-${group.kind}-${entry.slug}`"
               />
             </origam-grid-item>
+            <origam-grid-item
+              v-if="group.isCollapsible"
+              tag="li"
+              class="catalog-related__more"
+            >
+              <origam-btn
+                v-if="group.isCollapsible"
+                variant="text"
+                size="small"
+                :border="false"
+                :elevation="0"
+                :append-icon="group.toggleIcon"
+                :aria-expanded="group.isOpen"
+                :aria-controls="group.listId"
+                :data-cy="`catalog-related-toggle-${group.kind}`"
+                @click="handleToggle(group.kind)"
+              >
+                <template #default>
+                  {{ group.toggleLabel }}
+                </template>
+              </origam-btn>
+            </origam-grid-item>
           </origam-grid>
-
-          <origam-btn
-            v-if="group.isCollapsible"
-            variant="text"
-            size="small"
-            :border="false"
-            :elevation="0"
-            :append-icon="group.toggleIcon"
-            :aria-expanded="group.isOpen"
-            :aria-controls="group.listId"
-            :data-cy="`catalog-related-toggle-${group.kind}`"
-            @click="handleToggle(group.kind)"
-          >
-            <template #default>
-              {{ group.toggleLabel }}
-            </template>
-          </origam-btn>
         </origam-col>
       </origam-row>
     </origam-grid>
@@ -98,8 +104,11 @@
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 
 import { CATALOG_RELATED_RULE_COLOR } from '~/consts/catalog-detail-nav.const'
+import { CATALOG_COUNT_FALLBACKS } from '~/consts/catalog-index.const'
+import { useT } from '~/composables/useT'
 
 import type { ICatalogDetailNavEmits, ICatalogDetailNavProps, ICatalogDetailNavSlots } from '~/interfaces/catalog-detail-nav.interface'
+import type { ICatalogRelatedGroupView } from '~/interfaces/catalog-neighbours.interface'
 import type { TReferenceKind } from '~/types/api-reference.type'
 
 const props = defineProps<ICatalogDetailNavProps>()
@@ -112,11 +121,16 @@ defineSlots<ICatalogDetailNavSlots>()
  * Données
  *
  * @description
- * Une ligne par catégorie liée (piste B validée, #1172) : libellé et compteur
+ * Une ligne par catégorie liée (piste B validée, #1172) : libellé et compteur étiqueté
  * à gauche, liens à droite. Au-delà de `CATALOG_RELATED_LIMIT` entrées la
  * ligne se replie ; les entrées repliées restent dans le DOM (`v-show`).
  ********************************************************/
 const { groups, hasRelated, toggle } = useCatalogRelatedCategories(props)
+
+/** Compteur étiqueté (§0.1) : « 6 composables », jamais « 6 ». */
+const { tn } = useT()
+
+const countLabel = (group: ICatalogRelatedGroupView) => tn(`catalog_index.count.${ group.kind }`, Number(group.count), CATALOG_COUNT_FALLBACKS[group.kind])
 
 /*********************************************************
  * Repli
@@ -136,3 +150,24 @@ const handleToggle = (kind: TReferenceKind) => {
  ********************************************************/
 defineExpose({})
 </script>
+
+<style lang="scss" scoped>
+    .catalog-related {
+        &__count {
+            margin: var(--catalog-related__count---margin, 2px 0 0);
+            font-size: var(--catalog-related__count---font-size, 0.8125rem);
+            color: var(--origam-color__text---secondary);
+        }
+
+        &__more {
+            align-self: center;
+        }
+    }
+</style>
+
+<style>
+    :root {
+        --catalog-related__count---margin: 2px 0 0;
+        --catalog-related__count---font-size: 0.8125rem;
+    }
+</style>

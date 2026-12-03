@@ -364,19 +364,17 @@
                 "col_class": "Class",
                 "col_description": "Description"
             },
-            "css_vars": {
-                "title": "CSS variables",
-                "desc": "CSS custom properties exposed by this component. Override them to customise the component without losing theme compatibility.",
-                "col_variable": "Variable",
-                "col_default": "Default",
-                "col_description": "Description"
-            },
             "exposed": {
                 "title": "Exposed members",
                 "desc": "Properties and methods accessible via template ref (defineExpose). Use them for programmatic control.",
                 "col_name": "Name",
                 "col_type": "Type",
-                "col_description": "Description"
+                "col_description": "Description",
+                "kind_method": "method",
+                "kind_reactive": "reactive",
+                "kind_value": "value",
+                "returns": "Returns",
+                "type": "Type"
             },
             "composable": {
                 "title": "Composable",
@@ -393,16 +391,6 @@
                 "col_key": "Key",
                 "col_action": "Action",
                 "notes_label": "Notes"
-            },
-            "tokens": {
-                "title": "Design tokens",
-                "desc": "Excerpt from this component's token declarations — the --origam-<component>---<property> variables, declared in its hand-maintained token sheet with no build step.",
-                "col_token": "Token path",
-                "col_value": "Value",
-                "col_type": "Type",
-                "col_description": "Description",
-                "source_label": "Source",
-                "pipeline_label": "Pipeline"
             },
             "playground": {
                 "title": "Playground",
@@ -430,13 +418,19 @@
             },
             "family": {
                 "title": "Family",
-                "desc": "Components from the same folder that share conventions and often compose together."
+                "count": {
+                    "one": "{count} component shipped with this one",
+                    "other": "{count} components shipped with this one"
+                }
             },
             "related": {
                 "title": "Related elements",
-                "desc": "Components and directives from different folders that collaborate with this one.",
                 "kind_component": "component",
-                "kind_directive": "directive"
+                "kind_directive": "directive",
+                "count": {
+                    "one": "{count} element from another family that works alongside it",
+                    "other": "{count} elements from other families that work alongside it"
+                }
             },
             "props": {
                 "title": "Props",
@@ -445,7 +439,11 @@
                 "col_name": "Name",
                 "col_type": "Type",
                 "col_default": "Default",
-                "col_description": "Description"
+                "col_description": "Description",
+                "group_count": {
+                    "one": "{count} prop",
+                    "other": "{count} props"
+                }
             },
             "emits": {
                 "title": "Emits",
@@ -461,7 +459,12 @@
                 "table_caption": "Slots",
                 "col_slot": "Slot",
                 "col_slot_props": "Slot props",
-                "col_description": "Description"
+                "col_description": "Description",
+                "zone_label": "Zone {nums}",
+                "zones_label": "Zones {nums}",
+                "zone_aria": "{zones}: where #{slot} renders in the anatomy diagram",
+                "schema_hint": "Hover, focus or tap a slot, or pick a zone on the diagram, to link the two.",
+                "no_zone": "No zone on the diagram"
             },
             "hero": {
                 "props_count": "{count} props",
@@ -485,15 +488,27 @@
                 "title": "Props, slots, events",
                 "desc": "What the component accepts, emits and exposes."
             },
-            "style": {
-                "eyebrow": "Style",
-                "title": "CSS variables and tokens",
-                "desc": "What a theme can override when no prop is enough."
-            },
             "ecosystem": {
                 "eyebrow": "Ecosystem",
                 "title": "Family and neighbours",
                 "desc": "The components that ship alongside this one, and the elements it works with."
+            },
+            "cross_categories": {
+                "title": "In the other categories",
+                "references": {
+                    "one": "{count} reference",
+                    "other": "{count} references"
+                },
+                "categories": {
+                    "one": "{count} category",
+                    "other": "{count} categories"
+                },
+                "summary": "{refs} across {categories}"
+            },
+            "customize": {
+                "eyebrow": "Customize",
+                "title": "What a theme can override",
+                "desc": "The design tokens behind this component, each with the CSS variable to override and its default value."
             }
         },
         "playground": {
@@ -1337,7 +1352,13 @@
     "reference": {
         "row_list": {
             "required": "required",
-            "copy_label": "Copy"
+            "copy_label": "Copy",
+            "default_label": "Default",
+            "undocumented": "Not documented yet",
+            "fold": {
+                "one": "{count} not documented yet",
+                "other": "{count} not documented yet"
+            }
         }
     },
     "catalog_nav": {

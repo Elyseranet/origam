@@ -34,7 +34,7 @@
         </p>
 
         <origam-btn
-          href="/components"
+          :to="localeHref('/components')"
           prepend-icon="mdi-arrow-left"
           variant="tonal"
           color="primary"
@@ -218,6 +218,7 @@
                 v-for="item in displayDoc?.anatomy?.legend"
                 :key="item.num"
                 class="component-anatomy__legend-item"
+                :class="{ 'component-anatomy__legend-item--active': activeZoneNums.includes(item.num) }"
               >
                 <dt class="component-anatomy__legend-dt">
                   <i
@@ -263,12 +264,7 @@
               </p>
             </header>
 
-            <row-list
-              :items="displayDoc?.props ?? []"
-              row-prefix="prop-row"
-              :copy-value="propCopyAttr"
-              data-cy="component-props-table"
-            />
+            <component-prop-groups :items="displayDoc?.props ?? []" />
           </section>
 
           <section
@@ -291,34 +287,84 @@
               </p>
             </header>
 
-            <row-list
-              :items="displayDoc?.slots ?? []"
-              row-prefix="slot-row"
-              data-cy="component-slots-table"
+            <div
+              class="component-slots__layout"
+              :class="{ 'component-slots__layout--with-schema': hasSlotZones }"
             >
-              <template #item="{ item }">
-                <dt class="prop-list__dt">
-                  <span class="prop-list__name-mono">#{{ item.label }}</span>
+              <figure
+                v-if="hasSlotZones"
+                ref="slotSchemaRef"
+                class="component-slots__schema"
+                :class="{ 'component-slots__schema--active': activeZoneNums.length > 0 }"
+                aria-hidden="true"
+                data-cy="component-slots-schema"
+                @click="handleSchemaClick"
+              >
+                <svg
+                  :viewBox="displayDoc?.anatomy?.svgViewBox ?? '0 0 700 260'"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="component-slots__svg"
+                >
+                  <g v-html="displayDoc?.anatomy?.svg" />
+                </svg>
+                <figcaption class="component-slots__schema-caption">
+                  {{ t('components.detail.slots.schema_hint', 'Hover or focus a slot to see where its content goes.') }}
+                </figcaption>
+              </figure>
 
-                  <origam-code
-                    v-if="item.value && item.value !== '—'"
-                    :code="item.value"
-                    lang="typescript"
-                    compact
-                    copyable
-                    class="prop-list__slot-props-code"
-                  />
-                  <span
-                    v-else
-                    class="prop-list__default"
-                    aria-hidden="true"
-                  >—</span>
-                </dt>
-                <dd class="prop-list__dd">
-                  {{ item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback }}
-                </dd>
-              </template>
-            </row-list>
+              <row-list
+                :items="displayDoc?.slots ?? []"
+                row-prefix="slot-row"
+                data-cy="component-slots-table"
+                @mouseover="handleSlotHover"
+                @mouseleave="activeSlot = null"
+              >
+                <template #item="{ item }">
+                  <dt
+                    class="prop-list__dt"
+                    :class="{ 'component-slots__name--active': activeSlot === item.label }"
+                    :data-slot="item.label"
+                  >
+                    <span class="prop-list__name-mono">#{{ item.label }}</span>
+
+                    <origam-code
+                      v-if="item.value && item.value !== '—'"
+                      :code="item.value"
+                      lang="typescript"
+                      compact
+                      copyable
+                      class="prop-list__slot-props-code"
+                    />
+                    <origam-btn
+                      v-if="slotZones[item.label]"
+                      size="x-small"
+                      variant="tonal"
+                      class="component-slots__zone"
+                      :aria-pressed="activeSlot === item.label"
+                      :aria-label="slotZoneAriaLabel(item.label)"
+                      :data-cy="`slot-zone-${item.label}`"
+                      @focus="activeSlot = item.label"
+                      @blur="activeSlot = null"
+                      @click="activeSlot = item.label"
+                    >
+                      {{ slotZoneLabel(item.label) }}
+                    </origam-btn>
+                    <span
+                      v-else-if="hasSlotZones"
+                      class="component-slots__no-zone"
+                      :data-cy="`slot-no-zone-${item.label}`"
+                    >{{ t('components.detail.slots.no_zone', 'No zone on the diagram') }}</span>
+                  </dt>
+                  <dd class="prop-list__dd">
+                    <template v-if="rowDescription(item)">{{ rowDescription(item) }}</template>
+                    <span
+                      v-else
+                      class="prop-list__undocumented"
+                    >{{ t('reference.row_list.undocumented', 'Not documented yet') }}</span>
+                  </dd>
+                </template>
+              </row-list>
+            </div>
           </section>
 
           <section
@@ -351,8 +397,8 @@
                   <span class="prop-list__name-mono">@{{ item.label }}</span>
 
                   <nuxt-link
-                    v-if="isTypeRefOf(item.type) && item.type.kind !== 'primitive' && item.type.slug"
-                    :to="`/types/${isTypeRefOf(item.type) ? item.type.slug : ''}`"
+                    v-if="isTypeRefOf(item.type) && referenceTypePath(item.type.kind, item.type.slug)"
+                    :to="localeHref(referenceTypePath(item.type.kind, item.type.slug))"
                     class="prop-list__type-link"
                   >
                     <origam-chip
@@ -372,7 +418,11 @@
                   </origam-chip>
                 </dt>
                 <dd class="prop-list__dd">
-                  {{ item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback }}
+                  <template v-if="rowDescription(item)">{{ rowDescription(item) }}</template>
+                    <span
+                      v-else
+                      class="prop-list__undocumented"
+                    >{{ t('reference.row_list.undocumented', 'Not documented yet') }}</span>
                 </dd>
               </template>
             </row-list>
@@ -398,11 +448,7 @@
               </p>
             </header>
 
-            <row-list
-              :items="displayDoc?.exposed ?? []"
-              row-prefix="exposed-row"
-              data-cy="component-exposed-table"
-            />
+            <component-exposed-list :items="displayDoc?.exposed ?? []" />
           </section>
 
           <section
@@ -459,81 +505,17 @@
         </catalog-band>
 
         <catalog-band
-          v-if="hasStyle"
-          id="section-style"
-          :eyebrow="bands['section-style'].eyebrow"
-          :title="bands['section-style'].title"
-          :lead="bands['section-style'].lead"
-          data-cy="component-style"
+          v-if="hasCustomize"
+          id="section-customize"
+          :eyebrow="bands['section-customize'].eyebrow"
+          :title="bands['section-customize'].title"
+          :lead="bands['section-customize'].lead"
+          data-cy="component-customize"
         >
-          <section
-            v-if="hasCssVars"
-            id="section-css-vars"
-            class="component-subsection component-css-vars"
-            aria-labelledby="component-css-vars-title"
-            data-cy="component-css-vars"
-          >
-            <header class="component-subsection__header">
-              <origam-title
-                id="component-css-vars-title"
-                tag="h3"
-                class="component-subsection__title"
-              >
-                {{ t('components.detail.css_vars.title', 'CSS variables') }}
-              </origam-title>
-              <p class="component-subsection__desc">
-                {{ t('components.detail.css_vars.desc', 'CSS custom properties exposed by this component. Override them to customise the component without losing theme compatibility.') }}
-              </p>
-            </header>
-
-            <row-list
-              :items="displayDoc?.cssVars ?? []"
-              row-prefix="css-var-row"
-              data-cy="component-css-vars-table"
-            />
-          </section>
-
-          <section
-            v-if="hasTokens"
-            id="section-tokens"
-            class="component-subsection component-tokens"
-            aria-labelledby="component-tokens-title"
-            data-cy="component-tokens"
-          >
-            <header class="component-subsection__header">
-              <origam-title
-                id="component-tokens-title"
-                tag="h3"
-                class="component-subsection__title"
-              >
-                {{ t('components.detail.tokens.title', 'Design tokens') }}
-              </origam-title>
-              <p class="component-subsection__desc">
-                {{ t('components.detail.tokens.desc', 'Excerpt from this component\'s token declarations — the --origam-[component]---[property] variables, declared in its hand-maintained token sheet with no build step.') }}
-              </p>
-            </header>
-
-            <div class="component-tokens__meta">
-              <div class="component-tokens__meta-row">
-                <span class="component-tokens__meta-label">
-                  {{ t('components.detail.tokens.source_label', 'Source') }}
-                </span>
-                <origam-code
-                  :code="displayDoc?.tokens?.sourceFile"
-                  lang="plaintext"
-                  compact
-                  class="component-tokens__source-code"
-                />
-              </div>
-            </div>
-
-            <row-list
-              :items="displayDoc?.tokens?.excerpt ?? []"
-              row-prefix="token-row"
-              data-cy="component-tokens-table"
-            />
-          </section>
-
+          <component-customize-list
+            :css-vars="displayDoc?.cssVars ?? []"
+            :tokens="displayDoc?.tokens?.excerpt ?? []"
+          />
         </catalog-band>
 
         <catalog-band
@@ -677,7 +659,7 @@
               v-model:scene="playgroundScene"
               :registry="hostEntry.registry"
               :theme="playgroundTheme"
-              :mode="playgroundMode"
+              :mode="playgroundResolvedMode"
               embedded
               class="component-playground__engine"
               data-cy="component-playground-engine"
@@ -779,6 +761,12 @@
             data-cy="component-family"
           >
             <header class="component-subsection__header">
+              <origam-icon
+                icon="mdi-view-grid-outline"
+                size="16"
+                class="component-ecosystem__icon"
+                aria-hidden="true"
+              />
               <origam-title
                 id="component-family-title"
                 tag="h3"
@@ -786,8 +774,11 @@
               >
                 {{ t('components.detail.family.title', 'Family') }}
               </origam-title>
-              <p class="component-subsection__desc">
-                {{ t('components.detail.family.desc', 'These components belong to the same folder and work together.') }}
+              <p
+                class="component-ecosystem__count"
+                data-cy="component-family-count"
+              >
+                {{ familyCountLabel }}
               </p>
             </header>
 
@@ -805,7 +796,7 @@
                 class="component-family__item"
               >
                 <nuxt-link
-                  :to="`/components/${member.slug}`"
+                  :to="localeHref(`/components/${member.slug}`)"
                   class="component-family__link"
                   :data-cy="`component-family-card-${member.slug}`"
                 >
@@ -849,6 +840,12 @@
             data-cy="component-related"
           >
             <header class="component-subsection__header">
+              <origam-icon
+                icon="mdi-link-variant"
+                size="16"
+                class="component-ecosystem__icon"
+                aria-hidden="true"
+              />
               <origam-title
                 id="component-related-title"
                 tag="h3"
@@ -856,8 +853,11 @@
               >
                 {{ t('components.detail.related.title', 'Related elements') }}
               </origam-title>
-              <p class="component-subsection__desc">
-                {{ t('components.detail.related.desc', 'Components and directives from different folders that collaborate with this one.') }}
+              <p
+                class="component-ecosystem__count"
+                data-cy="component-related-count"
+              >
+                {{ relatedCountLabel }}
               </p>
             </header>
 
@@ -875,7 +875,7 @@
                 class="component-related__item"
               >
                 <nuxt-link
-                  :to="item.kind === 'directive' ? `/directives#${item.slug}` : `/components/${item.slug}`"
+                  :to="localeHref(item.kind === 'directive' ? `/directives/${item.slug}` : `/components/${item.slug}`)"
                   class="component-related__link"
                   :aria-label="`${item.name} — ${t(item.descriptionKey, item.descriptionFallback)}`"
                   :data-cy="`component-related-card-${item.slug}`"
@@ -916,14 +916,44 @@
             </origam-grid>
           </section>
 
-          <catalog-related-categories
-            kind="component"
-            :slug="slug"
-          />
+          <section
+            v-show="hasRelatedCategories"
+            id="section-cross-categories"
+            class="component-subsection component-cross-categories"
+            aria-labelledby="component-cross-categories-title"
+            data-cy="component-cross-categories"
+          >
+            <header class="component-subsection__header">
+              <origam-icon
+                icon="mdi-layers-outline"
+                size="16"
+                class="component-ecosystem__icon"
+                aria-hidden="true"
+              />
+              <origam-title
+                id="component-cross-categories-title"
+                tag="h3"
+                class="component-subsection__title"
+              >
+                {{ t('components.detail.cross_categories.title', 'In the other categories') }}
+              </origam-title>
+              <p
+                class="component-ecosystem__count"
+                data-cy="component-cross-categories-count"
+              >
+                {{ crossCountLabel }}
+              </p>
+            </header>
+
+            <catalog-related-categories
+              kind="component"
+              :slug="slug"
+            />
+          </section>
         </catalog-band>
 
         <origam-container
-          v-if="!displayDoc && catalogEntry"
+          v-if="tocSections.length === 0"
           class="home-container"
         >
           <section
@@ -996,12 +1026,19 @@
   } from '~/consts/playground-host.const'
   import type { IPlaygroundHostEntry } from '~/interfaces/playground-host.interface'
   import { withVariant } from '~/utils/playground-host.util'
-  import { propCopyAttr } from '~/utils/reference-row.util'
+  import { referenceTypePath } from '~/utils/reference-row.util'
+  import { anatomyMarkerNums, anatomySlotZones } from '~/utils/anatomy-slot.util'
+  import { useLocaleHref } from '~/composables/useLocaleHref'
   import { githubSourceUrl } from '~/utils/github-source.util'
   import type { IComponentDoc } from '~/interfaces/components-catalog.interface'
   import type { IReferenceRow } from '~/interfaces/reference-row.interface'
 
-  const { t } = useT()
+  const { t, tn } = useT()
+  const { localeHref } = useLocaleHref()
+
+  const rowDescription = (item: IReferenceRow): string => (
+    (item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback) ?? ''
+  ).trim()
   const route = useRoute()
   const { copy: copyText, copied: importCopied } = useCopy()
 
@@ -1014,7 +1051,7 @@
 
   const { data: displayDoc } = await useReferenceDoc<IComponentDoc>('component', slug)
   const relatedProps = reactive({ kind: 'component' as const, slug })
-  const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
+  const { hasRelated: hasRelatedCategories, groups: relatedCategoryGroups } = useCatalogRelatedCategories(relatedProps)
 
   const catalogEntry = computed(() => displayDoc.value)
 
@@ -1024,18 +1061,78 @@
   const hasProps = computed(() => (displayDoc.value?.props?.length ?? 0) > 0)
   const hasEmits = computed(() => (displayDoc.value?.emits?.length ?? 0) > 0)
   const hasSlots = computed(() => (displayDoc.value?.slots?.length ?? 0) > 0)
+
+  /*********************************************************
+   * Slots → schéma (§4.3)
+   *
+   * @description
+   * Chaque slot pointe la zone de l'anatomie où son contenu ira, déduite du
+   * snippet annoté (`anatomySlotZones`). Survol ou focus d'une ligne : la zone
+   * s'allume sur le schéma posé à côté de la liste (et dans la légende) ; au
+   * doigt, le bouton « Zone n » fait la même chose.
+   ********************************************************/
+  const slotZones = computed(() => anatomySlotZones(displayDoc.value?.anatomy?.code ?? '', displayDoc.value?.anatomy?.legend ?? [], anatomyMarkerNums(displayDoc.value?.anatomy?.svg ?? '')))
+  const hasSlotZones = computed(() => !!displayDoc.value?.anatomy?.svg && Object.keys(slotZones.value).length > 0)
+  const activeSlot = ref<string | null>(null)
+  const activeZoneNums = computed(() => (activeSlot.value ? slotZones.value[activeSlot.value] ?? [] : []))
+  const slotSchemaRef = ref<HTMLElement | null>(null)
+
+  const slotZoneLabel = (slot: string) => {
+    const nums = slotZones.value[slot] ?? []
+
+    return t(nums.length > 1 ? 'components.detail.slots.zones_label' : 'components.detail.slots.zone_label', nums.length > 1 ? 'Zones {nums}' : 'Zone {nums}', { nums: nums.join(', ') })
+      .replace('{nums}', nums.join(', '))
+  }
+
+  const slotZoneAriaLabel = (slot: string) =>
+    t('components.detail.slots.zone_aria', '{zones}: where #{slot} renders in the anatomy diagram', { slot, zones: slotZoneLabel(slot) })
+      .replace('{slot}', slot).replace('{zones}', slotZoneLabel(slot))
+
+  const handleSlotHover = (event: MouseEvent) => {
+    const row = (event.target as HTMLElement | null)?.closest('.prop-list__item')
+    const slot = row?.querySelector<HTMLElement>('[data-slot]')?.dataset.slot
+
+    activeSlot.value = slot && slotZones.value[slot] ? slot : null
+  }
+
+  /* Sens inverse : toucher une pastille du schéma sélectionne la première ligne de slot qui la porte. */
+  const handleSchemaClick = (event: MouseEvent) => {
+    const label = (event.target as Element | null)?.closest('circle, text')
+    const marker = label?.tagName.toLowerCase() === 'circle' ? label.nextElementSibling : label
+    const num = Number(marker?.textContent?.trim())
+    const slot = Object.keys(slotZones.value).find(name => slotZones.value[name].includes(num))
+
+    if (slot) activeSlot.value = slot
+  }
+
+  // Le SVG arrive en v-html : ses pastilles (cercle + numéro) sont allumées à la main.
+  watch([activeZoneNums, slotSchemaRef], ([nums, root]) => {
+    if (!root) return
+
+    root.querySelectorAll('text').forEach((label) => {
+      const isActive = nums.includes(Number(label.textContent?.trim()))
+      const marker = label.previousElementSibling?.tagName.toLowerCase() === 'circle' ? label.previousElementSibling : null
+
+      label.classList.toggle('is-zone-active', isActive)
+      marker?.classList.toggle('is-zone-active', isActive)
+    })
+  }, { flush: 'post' })
   const hasExamples = computed(() => (displayDoc.value?.examples?.length ?? 0) > 0)
   const hasFamily = computed(() =>
     (displayDoc.value?.family?.length ?? 0) > 0 ||
     (catalogEntry.value?.family?.length ?? 0) > 0
   )
   const hasRelated = computed(() => (displayDoc.value?.related?.length ?? 0) > 0)
-  const hasAnatomy = computed(() => !!displayDoc.value?.anatomy)
+  const hasAnatomy = computed(() => !!displayDoc.value?.anatomy?.svg || (displayDoc.value?.anatomy?.legend?.length ?? 0) > 0)
   const hasCssVars = computed(() => (displayDoc.value?.cssVars?.length ?? 0) > 0)
   const hasExposed = computed(() => (displayDoc.value?.exposed?.length ?? 0) > 0)
   const hasComposable = computed(() => !!displayDoc.value?.composable)
-  const hasA11y = computed(() => !!displayDoc.value?.a11y)
-  const hasTokens = computed(() => !!displayDoc.value?.tokens)
+  const hasA11y = computed(() => {
+    const a11y = displayDoc.value?.a11y
+
+    return !!a11y && ((a11y.roles?.length ?? 0) + (a11y.keyboard?.length ?? 0) + (a11y.notes?.length ?? 0)) > 0
+  })
+  const hasTokens = computed(() => (displayDoc.value?.tokens?.excerpt?.length ?? 0) > 0)
   /* Le moteur du playground monte n'importe quel composant du catalogue
      (219) : la section existe dès que le tag de la fiche y est connu. */
   const playgroundComponentName = computed(() => catalogNameOfTag(componentTag.value) ?? null)
@@ -1046,6 +1143,31 @@
     displayDoc.value?.family ?? catalogEntry.value?.family ?? []
   )
   const relatedItems = computed(() => displayDoc.value?.related ?? [])
+
+  /*********************************************************
+   * Écosystème — compteurs en toutes lettres (§4.8)
+   *
+   * @description
+   * Chaque bloc dit combien il porte, dans une phrase et non dans une puce :
+   * « 2 composants livrés avec Card », « 24 références sur 4 catégories ».
+   ********************************************************/
+  const familyCountLabel = computed(() => tn('components.detail.family.count', familyMembers.value.length, {
+    one: '{count} component shipped with this one',
+    other: '{count} components shipped with this one'
+  }))
+  const relatedCountLabel = computed(() => tn('components.detail.related.count', relatedItems.value.length, {
+    one: '{count} element from another family that works alongside it',
+    other: '{count} elements from other families that work alongside it'
+  }))
+  const crossCountLabel = computed(() => {
+    const groups = relatedCategoryGroups.value
+    const references = groups.reduce((sum, group) => sum + Number(group.count), 0)
+    const refs = tn('components.detail.cross_categories.references', references, { one: '{count} reference', other: '{count} references' })
+    const categories = tn('components.detail.cross_categories.categories', groups.length, { one: '{count} category', other: '{count} categories' })
+
+    return t('components.detail.cross_categories.summary', '{refs} across {categories}', { refs, categories })
+      .replace('{refs}', refs).replace('{categories}', categories)
+  })
 
   const componentName = computed(() => displayDoc.value?.name ?? catalogEntry.value?.name ?? slug.value)
   const componentTag = computed(() => displayDoc.value?.tag ?? `origam-${ slug.value }`)
@@ -1060,11 +1182,11 @@
   const copyImport = () => copyText(importStatement.value)
 
   const sanitizeAnatomyHtml = (html: string) =>
-    html.replace(/<(\/?)(textarea|script|style|title|select|option|xmp|noscript|noembed|iframe|plaintext)\b/gi, '&lt;$1$2')
+    html.replace(/<(?!\/?code>)/gi, '&lt;')
 
   /* ── Bandes de la fiche ───────────────────────────────────────────── */
   const hasApi = computed(() => hasProps.value || hasSlots.value || hasEmits.value || hasExposed.value || hasComposable.value)
-  const hasStyle = computed(() => hasCssVars.value || hasTokens.value)
+  const hasCustomize = computed(() => hasCssVars.value || hasTokens.value)
   const hasEcosystem = computed(() => hasFamily.value || hasRelated.value || hasRelatedCategories.value)
 
   /* En-tête de chaque bande : l'eyebrow nomme la bande, il est aussi l'entrée du sommaire. */
@@ -1080,10 +1202,10 @@
       title: t('components.detail.api.title', 'Props, slots, events'),
       lead: t('components.detail.api.desc', 'What the component accepts, emits and exposes.')
     },
-    'section-style': {
-      eyebrow: t('components.detail.style.eyebrow', 'Style'),
-      title: t('components.detail.style.title', 'CSS variables and tokens'),
-      lead: t('components.detail.style.desc', 'What a theme can override when no prop is enough.')
+    'section-customize': {
+      eyebrow: t('components.detail.customize.eyebrow', 'Customize'),
+      title: t('components.detail.customize.title', 'What a theme can override'),
+      lead: t('components.detail.customize.desc', 'The design tokens behind this component, each with the CSS variable to override and its default value.')
     },
     'section-a11y': { eyebrow: t('components.detail.a11y.eyebrow', 'Accessibility') },
     'section-playground': { eyebrow: t('components.detail.playground.eyebrow', 'Try it') },
@@ -1100,7 +1222,7 @@
       ['section-preview', hasPreview.value],
       ['section-anatomy', hasAnatomy.value],
       ['section-api', hasApi.value],
-      ['section-style', hasStyle.value],
+      ['section-customize', hasCustomize.value],
       ['section-a11y', hasA11y.value],
       ['section-playground', hasPlayground.value],
       ['section-examples', hasExamples.value],
@@ -1160,9 +1282,12 @@
    * (follow the site) until the Light / Dark / Auto group says otherwise
    * (#1173). Neither ever changes the site itself.
    */
-  const { theme: siteTheme } = useTheme()
+  const { theme: siteTheme, resolvedMode: siteMode } = useTheme()
   const playgroundTheme = ref<string>(siteTheme.value)
   const playgroundMode = ref<TMode>(COLOR_MODE.AUTO)
+  const playgroundResolvedMode = computed<TMode>(() =>
+    playgroundMode.value === COLOR_MODE.AUTO ? siteMode.value : playgroundMode.value
+  )
 
   const playgroundThemeItems = computed(() =>
     PLAYGROUND_HOST_THEMES.map(theme => ({ title: t(theme.labelKey, theme.labelFallback), value: theme.key }))
@@ -1368,8 +1493,33 @@
     }
   }
 
-  /* ── TABLES (anatomy + a11y keyboard + tokens — conservés) ── */
-  .component-tokens__table,
+  /* ── ÉCOSYSTÈME : titre + compteur en toutes lettres (§4.8) ── */
+  .component-subsection__header:has(.component-ecosystem__icon) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--origam-space---1, 0.25rem) var(--origam-space---2, 0.625rem);
+  }
+
+  .component-ecosystem {
+    &__icon {
+      inline-size: 22px;
+      block-size: 22px;
+      padding: 3px;
+      border-radius: var(--origam-radius---md, 7px);
+      background: var(--origam-color__action--primary---bgSubtle);
+      color: var(--origam-color__action--primary---fgSubtle);
+      flex: none;
+    }
+
+    &__count {
+      margin: 0;
+      font-size: var(--origam-font__size---sm, 0.8125rem);
+      color: var(--origam-color__text---secondary);
+    }
+  }
+
+  /* ── TABLES (a11y keyboard) ── */
   .component-a11y__keyboard-table {
     inline-size: 100%;
     overflow-x: auto;
@@ -1460,6 +1610,11 @@
           opacity: 1;
         }
       }
+    }
+
+    &__undocumented {
+      font-style: italic;
+      color: var(--origam-color__text---secondary);
     }
 
     &__dt {
@@ -1657,6 +1812,96 @@
     }
   }
 
+  /* ── SLOTS → SCHÉMA (§4.3) ───────────────────────────────── */
+  .component-slots {
+    &__layout {
+      display: grid;
+      gap: var(--origam-space---4, 1rem);
+
+      &--with-schema {
+        @media (min-width: 64rem) {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+          align-items: start;
+        }
+      }
+    }
+
+    &__zone {
+      margin-inline-start: auto;
+    }
+
+    &__no-zone {
+      margin-inline-start: auto;
+      font-size: var(--origam-font__size---sm, 0.75rem);
+      color: var(--origam-color__text---tertiary);
+    }
+
+    &__name--active {
+      box-shadow: inset 3px 0 0 var(--origam-color__action--primary---bg);
+    }
+
+    &__layout :deep(.prop-list__item:has(.component-slots__name--active)) {
+      background: var(--origam-color__action--primary---bgSubtle);
+    }
+
+    &__schema {
+      position: sticky;
+      inset-block-start: var(--origam-space---20, 5rem);
+      display: grid;
+      gap: var(--origam-space---2, 0.5rem);
+      margin: 0;
+      padding: var(--origam-space---3, 0.75rem);
+      border: 1px solid var(--origam-color__border---default);
+      border-radius: var(--origam-radius---lg, 8px);
+      background: var(--origam-color__surface---raised);
+
+      // Sous 64rem le schéma passe au-dessus de la liste (il la précède dans le DOM) et reste collé sous la
+      // barre : un tap plus bas dans la liste doit allumer une zone que l'on voit.
+      @media (max-width: 63.99rem) {
+        z-index: 1;
+        inset-block-start: calc(var(--origam-space---20, 5rem) + var(--origam-space---10, 2.5rem));
+      }
+
+      &--active :deep(:is(circle, text)) {
+        transition: opacity 120ms;
+      }
+
+      &--active :deep(:is(circle, text):not(.is-zone-active)) {
+        opacity: 0.25;
+      }
+
+      :deep(:is(circle, text)) {
+        cursor: pointer;
+      }
+
+      :deep(circle.is-zone-active) {
+        stroke: var(--origam-color__sun---500, currentColor);
+        stroke-width: 4px;
+      }
+    }
+
+    &__svg {
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    &__schema-caption {
+      font-size: var(--origam-font__size---sm, 0.75rem);
+      color: var(--origam-color__text---secondary);
+    }
+  }
+
+  .component-anatomy__legend-item--active {
+    background: var(--origam-color__action--primary---bgSubtle);
+    box-shadow: inset 3px 0 0 var(--origam-color__action--primary---bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .component-slots__schema--active :deep(:is(circle, text)) {
+      transition: none;
+    }
+  }
+
   /* ── A11Y ─────────────────────────────────────────────────── */
   .component-a11y {
     &__body {
@@ -1729,73 +1974,14 @@
     }
   }
 
-  /* ── TOKENS ───────────────────────────────────────────────── */
-  .component-tokens {
-    &__meta {
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-space---2, 0.5rem);
-      margin-block-end: var(--origam-space---4, 1rem);
-      padding: var(--origam-space---3, 0.75rem) var(--origam-space---4, 1rem);
-      border: 1px solid var(--origam-color__border---subtle);
-      border-radius: var(--origam-radius---md, 8px);
-      background: var(--origam-color__surface---sunken);
-
-      &-row {
-        display: flex;
-        align-items: flex-start;
-        gap: var(--origam-space---3, 0.75rem);
-        flex-wrap: wrap;
-      }
-
-      /*
-        ⛔ `secondary`, PAS `tertiary` — echec WCAG AA mesure.
-
-        Ce libelle rend en 12px GRAS, donc « texte normal » au sens de
-        WCAG 1.4.3 : le seuil est 4,5:1, pas 3:1.
-
-        Mesure des deux encres contre le fond reel de ce panneau
-        (`surface---sunken` COMPOSITE sur `surface---default` — sans la
-        composition, `glass` sort des chiffres absurdes, son sunken etant
-        a 3 % d'alpha), 8 identites x 2 modes :
-
-          tertiary  : 6 echecs / 16   (apple sombre 2,75 · apple clair 3,33
-                                       · origam sombre 3,78 · geek sombre
-                                       3,95 · geek clair 4,24 · origam
-                                       clair 4,35)
-          secondary : 0 echec / 16    (minimum 5,42, apple sombre)
-
-        C'est axe qui l'a leve sur /components/btn : #7e5fb0 sur #efe8fc,
-        4,24:1. Le token n'etait pas mort — `geek.theme.ts:60` declare bien
-        `tertiary: '#7e5fb0'` — c'est sa VALEUR qui ne passe pas.
-
-        ⚠️ `--origam-color__text---tertiary` reste lu a ~72 endroits du
-        marketing, et echoue sur 6 configurations partout ou il sert de
-        texte lisible. Hors perimetre ici.
-      */
-      &-label {
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        font-weight: 700;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        color: var(--origam-color__text---secondary);
-        white-space: nowrap;
-        padding-block-start: 0.15rem;
-      }
-    }
-
-    &__source-code {
-      display: inline-flex;
-    }
-  }
-
   /* ── PLAYGROUND ───────────────────────────────────────────── */
   .component-playground {
     &__engine {
       --pg---height: var(--component-playground__engine---height, 44rem);
 
       border: 1px solid var(--origam-color__border---default);
-      border-radius: var(--origam-radius---card, 4px);
+      border-radius: var(--origam-radius---lg, 12px);
+      overflow: hidden;
 
       /*
        * `contain: layout` makes the preview stage the CONTAINING BLOCK for any

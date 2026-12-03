@@ -80,7 +80,8 @@ test.describe('Encart « même sujet » en lignes (#1172)', () => {
             const list = row.locator(`[data-cy="catalog-related-list-${group.kind}"]`)
 
             await expect(heading).toHaveCount(1)
-            await expect(row.locator(`[data-cy="catalog-related-count-${group.kind}"]`)).toHaveText(String(group.entries.length))
+            // §0.1 — le compteur est étiqueté : « 6 composables », pas « 6 ».
+            await expect(row.locator(`[data-cy="catalog-related-count-${group.kind}"]`)).toHaveText(new RegExp(`^${ group.entries.length }\\s+\\p{L}`, 'u'))
             expect(await list.evaluate(el => el.tagName)).toBe('UL')
             await expect(list).toHaveAttribute('aria-labelledby', await heading.getAttribute('id') ?? '__missing')
             await expect(list.locator(':scope > li')).toHaveCount(group.entries.length)

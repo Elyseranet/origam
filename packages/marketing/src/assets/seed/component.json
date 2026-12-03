@@ -26064,7 +26064,10 @@
                 "cls": ".origam-card",
                 "num": 1,
                 "descriptionKey": "components.card.anatomy.root",
-                "descriptionFallback": "Root element. Defaults to <div>; becomes <a> when href/to is set. Carries color, shadow, rounded and density classes."
+                "descriptionFallback": "Root element. Defaults to <div>; becomes <a> when href/to is set. Carries color, shadow, rounded and density classes.",
+                "slots": [
+                  "wrapper"
+                ]
               },
               {
                 "cls": ".origam-card__overlay",
@@ -26076,37 +26079,60 @@
                 "cls": ".origam-card__header",
                 "num": 3,
                 "descriptionKey": "components.card.anatomy.header",
-                "descriptionFallback": "OrigamCardHeader. Rendered only when title, subtitle or prepend/append slots are populated."
+                "descriptionFallback": "OrigamCardHeader. Rendered only when title, subtitle or prepend/append slots are populated.",
+                "slots": [
+                  "header",
+                  "header.append",
+                  "header.prepend",
+                  "header.title",
+                  "header.subtitle",
+                  "header.content"
+                ]
               },
               {
                 "cls": ".origam-card__asset",
                 "num": 4,
                 "descriptionKey": "components.card.anatomy.asset",
-                "descriptionFallback": "Image container rendered when the image prop or #asset slot is present. Contains <origam-img cover> by default."
+                "descriptionFallback": "Image container rendered when the image prop or #asset slot is present. Contains <origam-img cover> by default.",
+                "slots": [
+                  "asset"
+                ]
               },
               {
                 "cls": ".origam-card__content",
                 "num": 5,
                 "descriptionKey": "components.card.anatomy.content",
-                "descriptionFallback": "Main content wrapper. Contains OrigamCardText (if text prop is set) and the #default slot."
+                "descriptionFallback": "Main content wrapper. Contains OrigamCardText (if text prop is set) and the #default slot.",
+                "slots": [
+                  "default"
+                ]
               },
               {
                 "cls": ".origam-card__text",
                 "num": 6,
                 "descriptionKey": "components.card.anatomy.text",
-                "descriptionFallback": "OrigamCardText — density-aware padding wrapper around the text prop value."
+                "descriptionFallback": "OrigamCardText — density-aware padding wrapper around the text prop value.",
+                "slots": [
+                  "text"
+                ]
               },
               {
                 "cls": ".origam-card__footer",
                 "num": 7,
                 "descriptionKey": "components.card.anatomy.footer",
-                "descriptionFallback": "<div> rendered only when the #footer slot is populated. Typically contains action buttons."
+                "descriptionFallback": "<div> rendered only when the #footer slot is populated. Typically contains action buttons.",
+                "slots": [
+                  "footer"
+                ]
               },
               {
                 "cls": ".origam-card__loader",
                 "num": 8,
                 "descriptionKey": "components.card.anatomy.loader",
-                "descriptionFallback": "Loading overlay rendered when loading prop is set. Contains skeleton, progress-linear or progress-circular."
+                "descriptionFallback": "Loading overlay rendered when loading prop is set. Contains skeleton, progress-linear or progress-circular.",
+                "slots": [
+                  "loader"
+                ]
               }
             ],
             "svgDesc": "Schematic of the Card component with 8 numbered internal parts.",
@@ -100977,25 +101003,43 @@
                 "cls": ".origam-overlay (scrim)",
                 "num": 1,
                 "descriptionKey": "components.dialog.anatomy.overlay",
-                "descriptionFallback": "Full-viewport overlay managed by OrigamOverlay. Blocks interaction with the page and handles click-outside / Escape key."
+                "descriptionFallback": "Full-viewport overlay managed by OrigamOverlay. Blocks interaction with the page and handles click-outside / Escape key.",
+                "slots": [
+                  "default"
+                ]
               },
               {
                 "cls": ".origam-card (header)",
                 "num": 2,
                 "descriptionKey": "components.dialog.anatomy.header",
-                "descriptionFallback": "Card header zone with prepend (status icon), title (aria-labelledby target), subtitle, and append (close button)."
+                "descriptionFallback": "Card header zone with prepend (status icon), title (aria-labelledby target), subtitle, and append (close button).",
+                "slots": [
+                  "header",
+                  "header-append",
+                  "header-prepend",
+                  "header-title",
+                  "header-subtitle",
+                  "header-content"
+                ]
               },
               {
                 "cls": ".origam-card__content",
                 "num": 3,
                 "descriptionKey": "components.dialog.anatomy.content",
-                "descriptionFallback": "Scrollable content body. Contains the #content slot plus an invisible IntersectionObserver sentinel that fires isRead when scrolled into view."
+                "descriptionFallback": "Scrollable content body. Contains the #content slot plus an invisible IntersectionObserver sentinel that fires isRead when scrolled into view.",
+                "slots": [
+                  "text",
+                  "content"
+                ]
               },
               {
                 "cls": ".origam-card__footer",
                 "num": 4,
                 "descriptionKey": "components.dialog.anatomy.footer",
-                "descriptionFallback": "Footer area for action buttons. Typically Cancel and Confirm. Fixed at the bottom in scrollable mode."
+                "descriptionFallback": "Footer area for action buttons. Typically Cancel and Confirm. Fixed at the bottom in scrollable mode.",
+                "slots": [
+                  "footer"
+                ]
               }
             ],
             "classes": [
@@ -132577,13 +132621,19 @@
                 "cls": ".origam-list",
                 "num": 1,
                 "descriptionKey": "components.list.anatomy.root",
-                "descriptionFallback": "Root element. <code>role=\"listbox\"</code>. Manages keyboard navigation (arrow keys, Home, End) and focus tracking."
+                "descriptionFallback": "Root element. <code>role=\"listbox\"</code>. Manages keyboard navigation (arrow keys, Home, End) and focus tracking.",
+                "slots": [
+                  "default"
+                ]
               },
               {
                 "cls": ".origam-list-item",
                 "num": 2,
                 "descriptionKey": "components.list.anatomy.item",
-                "descriptionFallback": "Individual row. 3-column grid: prepend | content (title + subtitle) | append. Clickable when link or value is set."
+                "descriptionFallback": "Individual row. 3-column grid: prepend | content (title + subtitle) | append. Clickable when link or value is set.",
+                "slots": [
+                  "item"
+                ]
               },
               {
                 "cls": ".origam-list-item--active",
@@ -132595,13 +132645,20 @@
                 "cls": ".origam-list-group",
                 "num": 4,
                 "descriptionKey": "components.list.anatomy.group",
-                "descriptionFallback": "Collapsible group wrapper. The activator header toggles the open state; nested children indent via CSS var."
+                "descriptionFallback": "Collapsible group wrapper. The activator header toggles the open state; nested children indent via CSS var.",
+                "slots": [
+                  "group",
+                  "groupActivator"
+                ]
               },
               {
                 "cls": ".origam-list-item (nested)",
                 "num": 5,
                 "descriptionKey": "components.list.anatomy.nested_item",
-                "descriptionFallback": "Child item inside a ListGroup. Inherits indent via <code>--origam-list---indent-padding</code> CSS variable."
+                "descriptionFallback": "Child item inside a ListGroup. Inherits indent via <code>--origam-list---indent-padding</code> CSS variable.",
+                "slots": [
+                  "childrenItem"
+                ]
               }
             ],
             "classes": [

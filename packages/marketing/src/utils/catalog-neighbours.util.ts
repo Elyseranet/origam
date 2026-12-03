@@ -1,5 +1,5 @@
 /**
- * catalog-neighbours.ts — l'ordre de l'INDEX d'une famille, calculé en UN seul
+ * catalog-neighbours.ts — l'ordre de l'INDEX d'une catégorie, calculé en UN seul
  * endroit, et le voisinage prev / next qui en découle (#1032).
  *
  * ⛔ Pourquoi ce n'est pas un simple `ORDER BY name`. L'index que le visiteur
@@ -22,7 +22,7 @@ import type { ICatalogNeighbourLink, ICatalogSequenceRow } from '../interfaces/c
 import type { TReferenceKind } from '../types/api-reference.type'
 
 /**
- * Ordre de lecture de l'index d'une famille.
+ * Ordre de lecture de l'index d'une catégorie.
  *
  * @param rows          lignes déjà triées par nom (ordre du catalogue)
  * @param categoryOrder résultat de `fetchCategoryOrder` (ordre Postgres)

@@ -5,7 +5,7 @@
 import type { TReferenceKind } from '../types/api-reference.type'
 import type { ICatalogNeighbourLink } from './catalog-neighbours.interface'
 
-/** Fil d'Ariane d'une fiche : famille (menu) › [parent] › entrée courante. */
+/** Fil d'Ariane d'une fiche : catégorie (menu) › [parent] › entrée courante. */
 export interface ICatalogBreadcrumbProps {
     kind: TReferenceKind
     /** Nom de l'entrée lue. */
@@ -14,7 +14,7 @@ export interface ICatalogBreadcrumbProps {
     parent?: ICatalogNeighbourLink | null
 }
 
-/** Blocs qui lisent `useCatalogNeighbours` : la famille et le slug suffisent. */
+/** Blocs qui lisent `useCatalogNeighbours` : la catégorie et le slug suffisent. */
 export interface ICatalogDetailNavProps {
     kind: TReferenceKind
     slug: string

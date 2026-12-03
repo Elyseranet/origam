@@ -21,7 +21,7 @@ import { resolveEntryCategory } from './catalog-category.util'
 import { distinctComponents } from './catalog-tile.util'
 
 /**
- * Catégories d'une famille, dans l'ordre de Postgres — la requête EXACTE que
+ * Groupes d'une catégorie, dans l'ordre de Postgres — la requête EXACTE que
  * sert `/api/reference/categories/:kind`, extraite ici pour que l'index et la
  * navigation prev / next lisent le même ordre.
  */
@@ -40,7 +40,7 @@ export async function fetchCategoryOrder (db: any, kind: string): Promise<string
     return rows.map(r => r.category)
 }
 
-/** Lignes d'une famille, dans l'ordre du catalogue (`ORDER BY name`). */
+/** Lignes d'une catégorie, dans l'ordre du catalogue (`ORDER BY name`). */
 export async function fetchCatalogRows (db: any, kind: string): Promise<ICatalogSequenceRow[]> {
     return db
         .getRepository(DocEntry)
@@ -112,7 +112,7 @@ async function resolveNames (db: any, names: string[]): Promise<Map<string, IRes
 }
 
 /**
- * Entrées des AUTRES familles reliées à la fiche, depuis les relations
+ * Entrées des AUTRES catégories reliées à la fiche, depuis les relations
  * STOCKÉES seulement — dans les deux sens :
  *   - direct  : les relations de la fiche (interface → composants qu'elle sert);
  *   - inverse : les relations des autres fiches qui la visent (composant ←
@@ -199,7 +199,7 @@ export async function fetchRelatedGroups (
         add({ kind: row.s_kind, slug: row.s_slug, name: row.s_name })
     }
 
-    // ── Regroupement par famille, dans l'ordre canonique des familles ─────
+    // ── Regroupement par catégorie, dans l'ordre canonique des catégories ─────
     const groups: ICatalogRelatedGroup[] = []
 
     for (const family of DOC_KINDS as ReadonlyArray<TReferenceKind>) {

@@ -311,7 +311,7 @@ export const ENSO_CTA_FOREGROUND: IEnsoArt = {
     }
 }
 
-/** En-tête de page « Vallée » (#1584), famille éditoriale : `foreground-2` du kit. */
+/** En-tête de page « Vallée » (#1584), catégorie éditoriale : `foreground-2` du kit. */
 export const ENSO_PAGE_FOREGROUND: IEnsoArt = {
     width: 1983,
     height: 793,
@@ -325,7 +325,7 @@ export const ENSO_PAGE_FOREGROUND: IEnsoArt = {
     }
 }
 
-/** En-tête de page « Vallée » (#1584), famille outil : `temple-rocks` du kit. */
+/** En-tête de page « Vallée » (#1584), catégorie outil : `temple-rocks` du kit. */
 export const ENSO_PAGE_TEMPLE: IEnsoArt = {
     width: 600,
     height: 684,

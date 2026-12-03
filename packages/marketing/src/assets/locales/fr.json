@@ -364,19 +364,17 @@
                 "col_class": "Classe",
                 "col_description": "Description"
             },
-            "css_vars": {
-                "title": "Variables CSS",
-                "desc": "Propriétés CSS personnalisées exposées par ce composant. Surchargez-les pour personnaliser sans perdre la compatibilité avec le thème.",
-                "col_variable": "Variable",
-                "col_default": "Défaut",
-                "col_description": "Description"
-            },
             "exposed": {
                 "title": "Membres exposés",
                 "desc": "Propriétés et méthodes accessibles via ref template (defineExpose). Utilisés pour le contrôle programmatique.",
                 "col_name": "Nom",
                 "col_type": "Type",
-                "col_description": "Description"
+                "col_description": "Description",
+                "kind_method": "méthode",
+                "kind_reactive": "réactif",
+                "kind_value": "valeur",
+                "returns": "Renvoie",
+                "type": "Type"
             },
             "composable": {
                 "title": "Composable",
@@ -393,16 +391,6 @@
                 "col_key": "Touche",
                 "col_action": "Action",
                 "notes_label": "Notes"
-            },
-            "tokens": {
-                "title": "Design tokens",
-                "desc": "Extrait des tokens de ce composant — les variables --origam-<composant>---<propriété>, déclarées dans sa feuille de tokens tenue à la main, sans étape de build.",
-                "col_token": "Chemin du token",
-                "col_value": "Valeur",
-                "col_type": "Type",
-                "col_description": "Description",
-                "source_label": "Source",
-                "pipeline_label": "Pipeline"
             },
             "playground": {
                 "title": "Playground",
@@ -430,13 +418,19 @@
             },
             "family": {
                 "title": "Famille",
-                "desc": "Composants du même dossier qui partagent les conventions et se composent souvent ensemble."
+                "count": {
+                    "one": "{count} composant livré avec celui-ci",
+                    "other": "{count} composants livrés avec celui-ci"
+                }
             },
             "related": {
                 "title": "Éléments liés",
-                "desc": "Composants et directives d'autres dossiers qui collaborent avec celui-ci.",
                 "kind_component": "composant",
-                "kind_directive": "directive"
+                "kind_directive": "directive",
+                "count": {
+                    "one": "{count} élément d’une autre famille qui travaille avec lui",
+                    "other": "{count} éléments d’autres familles qui travaillent avec lui"
+                }
             },
             "props": {
                 "title": "Props",
@@ -445,7 +439,11 @@
                 "col_name": "Nom",
                 "col_type": "Type",
                 "col_default": "Défaut",
-                "col_description": "Description"
+                "col_description": "Description",
+                "group_count": {
+                    "one": "{count} prop",
+                    "other": "{count} props"
+                }
             },
             "emits": {
                 "title": "Emits",
@@ -461,7 +459,12 @@
                 "table_caption": "Slots",
                 "col_slot": "Slot",
                 "col_slot_props": "Props du slot",
-                "col_description": "Description"
+                "col_description": "Description",
+                "zone_label": "Zone {nums}",
+                "zones_label": "Zones {nums}",
+                "zone_aria": "{zones} : où #{slot} s’affiche dans le schéma d’anatomie",
+                "schema_hint": "Survolez, sélectionnez ou touchez un slot, ou choisissez une zone du schéma, pour relier les deux.",
+                "no_zone": "Pas de zone sur le schéma"
             },
             "hero": {
                 "props_count": "{count} props",
@@ -485,15 +488,27 @@
                 "title": "Props, slots, événements",
                 "desc": "Ce que le composant accepte, émet et expose."
             },
-            "style": {
-                "eyebrow": "Style",
-                "title": "Variables CSS et tokens",
-                "desc": "Ce qu’un thème peut surcharger quand aucune prop ne suffit."
-            },
             "ecosystem": {
                 "eyebrow": "Écosystème",
                 "title": "Famille et voisins",
                 "desc": "Les composants livrés avec celui-ci, et les éléments avec lesquels il travaille."
+            },
+            "cross_categories": {
+                "title": "Dans les autres catégories",
+                "references": {
+                    "one": "{count} référence",
+                    "other": "{count} références"
+                },
+                "categories": {
+                    "one": "{count} catégorie",
+                    "other": "{count} catégories"
+                },
+                "summary": "{refs} sur {categories}"
+            },
+            "customize": {
+                "eyebrow": "Personnaliser",
+                "title": "Ce qu’un thème peut surcharger",
+                "desc": "Les jetons de design derrière ce composant, chacun avec la variable CSS à surcharger et sa valeur par défaut."
             }
         },
         "playground": {
@@ -1336,7 +1351,7 @@
     },
     "catalog_nav": {
         "category_menu_label": "Changer de catégorie — actuelle : {name}",
-        "related_show_all": "Tout afficher ({count})",
+        "related_show_all": "Voir les {count}",
         "related_show_fewer": "Afficher moins",
         "prev_next_label": "Précédent et suivant dans cette catégorie",
         "previous": "Précédent",
@@ -1799,7 +1814,13 @@
     "reference": {
         "row_list": {
             "required": "requis",
-            "copy_label": "Copier"
+            "copy_label": "Copier",
+            "default_label": "Défaut",
+            "undocumented": "Pas encore documenté",
+            "fold": {
+                "one": "{count} pas encore documenté",
+                "other": "{count} pas encore documentés"
+            }
         }
     },
     "roadmap": {

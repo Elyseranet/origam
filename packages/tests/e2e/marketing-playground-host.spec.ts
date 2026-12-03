@@ -100,8 +100,10 @@ test.describe('/components/{slug} — playground engine (#1145)', () => {
         expect(cartoon.mode).toBe(origam.mode)
         expect(cartoon.look).not.toBe(origam.look)
 
-        /* #1173 — Light / Dark / Auto group; Auto pins no `data-mode` (follows the site). */
-        expect(cartoon.mode).toBeNull()
+        /* #1173 / #1683 — Light / Dark / Auto group; Auto resolves to the SITE's mode. A branded
+           provider re-declares the whole token set (light), so an unpinned `data-mode` would stay light. */
+        const siteMode = () => page.evaluate(() => document.documentElement.dataset.mode)
+        expect(cartoon.mode).toBe(await siteMode())
 
         await page.locator('[data-cy="component-playground-mode-dark"]').click()
         await expect.poll(async () => (await read()).mode).toBe('dark')
@@ -115,8 +117,26 @@ test.describe('/components/{slug} — playground engine (#1145)', () => {
         expect(light.look).not.toBe(dark.look)
 
         await page.locator('[data-cy="component-playground-mode-auto"]').click()
-        await expect.poll(async () => (await read()).mode).toBeNull()
+        await expect.poll(async () => (await read()).mode).toBe(await siteMode())
     })
+
+    for (const mode of ['light', 'dark'] as const) {
+        test(`btn: the preview in Auto follows the site mode — ${mode} (#1683)`, async ({ page, context, baseURL }) => {
+            await context.addCookies([{ name: 'origam-mode', value: mode, url: baseURL! }])
+            await openFiche(page, 'btn')
+
+            const paint = async () => page.evaluate(() => {
+                const root = document.querySelector('[data-cy="component-playground-engine"]') as HTMLElement
+                const body = getComputedStyle(document.body).color
+                return { siteMode: document.documentElement.dataset.mode, providerMode: root.dataset.mode, text: getComputedStyle(root).color, body }
+            })
+
+            await expect.poll(async () => (await paint()).providerMode).toBe(mode)
+            const { siteMode, text, body } = await paint()
+            expect(siteMode).toBe(mode)
+            expect(text).toBe(body)
+        })
+    }
 
     test('window-item renders inside the Window snippet', async ({ page }) => {
         await openFiche(page, 'window-item')
@@ -311,6 +331,74 @@ test.describe('/components/{slug} — layout measured on the real page (#1173, a
         /* Centring must not shrink-wrap: no intrinsic width means fill, not 0 px. */
         const scroller = await measure('virtual-scroll')
         expect(scroller.width).toBeGreaterThan(300)
+    })
+})
+
+test.describe('/components/{slug} — inspector en lignes et feuille mobile (#1683, §4.7 A)', () => {
+    test('btn 1440: une prop = une ligne, nom à gauche et contrôle à droite, groupes comptés', async ({ page }) => {
+        await openFiche(page, 'btn')
+
+        const line = page.locator(`${ENGINE} [data-cy="playground-prop-color"] .pg-prop__line`)
+        await expect(line).toBeVisible()
+        const box = await line.boundingBox()
+        // Une ligne tient sous 40 px (l'ancien bloc : ~110 px) ; le champ compact Origam plafonne à 36 px.
+        expect(box!.height).toBeLessThanOrEqual(40)
+
+        const [name, control] = await Promise.all([
+            page.locator(`${ENGINE} [data-cy="playground-prop-name-color"]`).boundingBox(),
+            page.locator(`${ENGINE} [data-cy="playground-control-color"]`).boundingBox()
+        ])
+        expect(name!.x + name!.width).toBeLessThanOrEqual(control!.x + 1)
+
+        await expect(page.locator(`${ENGINE} [data-cy="playground-group-count-color"]`)).toHaveText(/^\d+ props?$/)
+        expect(await page.locator(`${ENGINE} [data-cy="playground-inspector"] details`).count()).toBeGreaterThan(3)
+    })
+
+    test('btn 1440: une prop modifiée porte un point et un bouton de remise à zéro', async ({ page }) => {
+        await openFiche(page, 'btn')
+        const reset = page.locator(`${ENGINE} [data-cy="playground-control-reset-variant"]`)
+        await expect(reset).toHaveCount(0)
+
+        await chooseOption(page, page.locator(`${ENGINE} [data-cy="playground-control-input-variant"]`), 'tonal')
+        await expect(reset).toBeVisible()
+        await expect(page.locator(`${ENGINE} [data-cy="playground-prop-variant"] .pg-prop__dot`)).toBeVisible()
+
+        await reset.click()
+        await expect(reset).toHaveCount(0)
+    })
+
+    test('btn 390: les réglages montent du bas dans une feuille, et une édition atteint l\'aperçu', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 })
+        await openFiche(page, 'btn')
+
+        const open = page.locator(`${ENGINE} [data-cy="playground-sheet-open"]`)
+        await open.scrollIntoViewIfNeeded()
+        await expect(page.locator(`${ENGINE} [data-cy="playground-inspector-toggle"]`)).toHaveCount(0)
+
+        const sheet = page.locator(`${ENGINE} [data-cy="playground-inspector-slot"]`)
+        const before = await sheet.evaluate(el => el.getBoundingClientRect().height)
+        expect(before).toBeLessThanOrEqual(2)
+
+        await open.click()
+        await expect.poll(() => sheet.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThan(200)
+        const geometry = await page.evaluate(({ engine }) => {
+            const root = document.querySelector(engine) as HTMLElement
+            const sheetEl = root.querySelector('[data-cy="playground-inspector-slot"]') as HTMLElement
+            const rootBox = root.getBoundingClientRect()
+            const sheetBox = sheetEl.getBoundingClientRect()
+
+            return { bottomGap: Math.round(rootBox.bottom - sheetBox.bottom), widthGap: Math.round(rootBox.width - sheetBox.width) }
+        }, { engine: ENGINE })
+        // Collée au bas du playground, sur toute sa largeur (bordures comprises).
+        expect(geometry.bottomGap).toBeLessThanOrEqual(2)
+        expect(geometry.widthGap).toBeLessThanOrEqual(2)
+
+        const instance = page.locator(`${ENGINE} .pg-preview__stage ${INSTANCE}`).first()
+        await chooseOption(page, page.locator(`${ENGINE} [data-cy="playground-control-input-variant"]`), 'tonal')
+        await expect(instance).toHaveClass(/origam-btn--variant-tonal/)
+
+        await page.locator(`${ENGINE} [data-cy="playground-sheet-scrim"]`).click({ position: { x: 20, y: 20 } })
+        await expect.poll(() => sheet.evaluate(el => el.getBoundingClientRect().height)).toBeLessThanOrEqual(2)
     })
 })
 

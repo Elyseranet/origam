@@ -21,6 +21,15 @@
             </template>
         </origam-title>
 
+        <origam-title
+                v-if="componentLabel"
+                tag="h3"
+                class="pg-topbar__label"
+                data-cy="playground-component-label"
+        >
+            <template #default>{{ componentLabel }}</template>
+        </origam-title>
+
         <span class="pg-topbar__spacer"/>
 
         <slot name="toolbar"/>
@@ -36,6 +45,7 @@
         </origam-btn>
 
         <origam-btn
+                v-if="showInspectorToggle"
                 data-cy="playground-inspector-toggle"
                 variant="outlined"
                 :aria-expanded="inspectorOpen"
@@ -60,7 +70,8 @@
         selectMode: false,
         showTitle: true,
         showCatalog: true,
-        showSelectMode: true
+        showSelectMode: true,
+        showInspectorToggle: true
     })
 
     const emits = defineEmits<IPlaygroundTopbarEmits>()
@@ -126,10 +137,10 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: var(--pg-topbar---gap, 12px);
-        padding: var(--pg-topbar---padding, 8px 16px);
-        border-bottom: 1px solid var(--pg-topbar---border-color, #e5e5e5);
-        min-height: var(--pg-topbar---min-height, 56px);
+        gap: var(--pg-topbar---gap, 8px);
+        padding: var(--pg-topbar---padding, 10px 12px);
+        border-bottom: 1px solid var(--pg-topbar---border-color, var(--origam-color__border---default, #e5e5e5));
+        min-height: var(--pg-topbar---min-height, 52px);
 
         &__brand {
             font-size: var(--pg-topbar__brand---font-size, 1rem);
@@ -142,6 +153,11 @@
             }
         }
 
+        &__label {
+            margin: 0;
+            font-size: var(--pg-topbar__label---font-size, 0.95rem);
+        }
+
         &__spacer {
             flex: 1 1 auto;
         }
@@ -150,10 +166,9 @@
 
 <style>
     :root {
-        --pg-topbar---gap: 12px;
-        --pg-topbar---padding: 8px 16px;
-        --pg-topbar---border-color: #e5e5e5;
-        --pg-topbar---min-height: 56px;
+        --pg-topbar---gap: 8px;
+        --pg-topbar---padding: 10px 12px;
+        --pg-topbar---min-height: 52px;
         --pg-topbar__brand---font-size: 1rem;
     }
 </style>
