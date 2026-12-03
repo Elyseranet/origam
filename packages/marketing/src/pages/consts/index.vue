@@ -19,9 +19,9 @@ import { useT } from '~/composables/useT'
 const { t } = useT()
 
 useSeoMeta({
-    title: () => t('consts.meta.title', 'Constants · origam design system'),
+    title: () => t('consts.meta.title', 'Constants'),
     description: () => t('consts.meta.description', 'Browse the SCREAMING_SNAKE_CASE constants exported by origam. Click any constant to see its definition, values and the parts of the DS that use it.'),
-    ogTitle: () => t('consts.meta.title', 'Constants · origam design system'),
+    ogTitle: () => t('consts.meta.title', 'Constants'),
     ogDescription: () => t('consts.meta.description', 'Constants exported across the origam design system.')
 })
 

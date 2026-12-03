@@ -319,8 +319,8 @@ export default defineNuxtConfig({
             cookieKey: I18N_COOKIE_KEY,
             redirectOn: 'root',
             alwaysRedirect: false
-        },
-        baseUrl: process.env.NUXT_PUBLIC_SITE_URL ?? MARKETING_DEFAULTS.siteUrl
+        }
+        // Pas de `baseUrl` : @nuxtjs/i18n lit l'URL du site dans le site config (`site.url`), ce qui évite le désaccord signalé par [Nuxt Site Config] (#1581).
     },
 
     vite: {

@@ -146,9 +146,9 @@
     const qrAriaLabel = computed(() => t('a11y.donate_qr', 'QR code linking to the donation page'))
 
     useSeoMeta({
-        title: () => t('support.meta.title', 'Support origam · Vue 3 design system'),
+        title: () => t('support.meta.title', 'Support origam'),
         description: () => t('support.meta.description', 'origam is free and MIT-licensed, maintained by one developer. Donations fund the maintenance work.'),
-        ogTitle: () => t('support.meta.title', 'Support origam · Vue 3 design system'),
+        ogTitle: () => t('support.meta.title', 'Support origam'),
         ogDescription: () => t('support.meta.description', 'origam is free and MIT-licensed, maintained by one developer. Donations fund the maintenance work.')
     })
 </script>

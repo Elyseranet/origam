@@ -37,9 +37,9 @@ const { t } = useT()
 definePageMeta({ ctaSurface: 'sunken' })
 
 useSeoMeta({
-    title: () => t('home.meta.title', 'origam · the Vue 3 design system that folds to your brand'),
+    title: () => t('home.meta.title', 'The Vue 3 design system that folds to your brand'),
     description: () => t('home.meta.description', '97 Vue 3 component families, from forms to charts. A theme is one object: you set props first, then tokens. MIT licensed.'),
-    ogTitle: () => t('home.meta.title', 'origam · the Vue 3 design system that folds to your brand'),
+    ogTitle: () => t('home.meta.title', 'The Vue 3 design system that folds to your brand'),
     ogDescription: () => t('home.meta.description', '97 Vue 3 component families, from forms to charts. A theme is one object: you set props first, then tokens. MIT licensed.')
 })
 </script>

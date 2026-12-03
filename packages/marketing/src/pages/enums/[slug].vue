@@ -317,9 +317,9 @@ const tocSections = computed(() => {
 })
 
 useSeoMeta({
-    title: () => t('enums.detail.meta.title', `${enumName.value} · origam API enums`, { name: enumName.value }),
+    title: () => t('enums.detail.meta.title', `${enumName.value} · API enums`, { name: enumName.value }),
     description: () => t(enumDescKey.value, enumDescFallback.value),
-    ogTitle: () => t('enums.detail.meta.title', `${enumName.value} · origam API enums`, { name: enumName.value }),
+    ogTitle: () => t('enums.detail.meta.title', `${enumName.value} · API enums`, { name: enumName.value }),
     ogDescription: () => t(enumDescKey.value, enumDescFallback.value),
 })
 </script>

@@ -19,9 +19,9 @@ import { useT } from '~/composables/useT'
 const { t } = useT()
 
 useSeoMeta({
-    title: () => t('interfaces.meta.title', 'API Interfaces · origam design system'),
+    title: () => t('interfaces.meta.title', 'API Interfaces'),
     description: () => t('interfaces.meta.description', 'Browse TypeScript prop interfaces used across origam components. Click any interface to see its definition, properties and the components that use it.'),
-    ogTitle: () => t('interfaces.meta.title', 'API Interfaces · origam design system'),
+    ogTitle: () => t('interfaces.meta.title', 'API Interfaces'),
     ogDescription: () => t('interfaces.meta.description', 'TypeScript prop interfaces used across origam components.')
 })
 

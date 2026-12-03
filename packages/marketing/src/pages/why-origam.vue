@@ -341,9 +341,9 @@ const breadcrumbItems = computed(() => [
 ])
 
 useSeoMeta({
-    title: () => t('why_origam.meta.title', 'Why origam? · Vue 3 design system'),
+    title: () => t('why_origam.meta.title', 'Why origam?'),
     description: () => t('why_origam.meta.description', 'What origam is, what makes it different, and when to choose it, or not.'),
-    ogTitle: () => t('why_origam.meta.title', 'Why origam? · Vue 3 design system'),
+    ogTitle: () => t('why_origam.meta.title', 'Why origam?'),
     ogDescription: () => t('why_origam.meta.description', 'What origam is, what makes it different, and when to choose it, or not.')
 })
 

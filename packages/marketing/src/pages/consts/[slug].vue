@@ -287,9 +287,9 @@ const tocSections = computed(() => {
 })
 
 useSeoMeta({
-    title: () => t('consts.detail.meta.title', `${constName.value} · origam constants`, { name: constName.value }),
+    title: () => t('consts.detail.meta.title', `${constName.value} · constants`, { name: constName.value }),
     description: () => t(constDescKey.value, constDescFallback.value),
-    ogTitle: () => t('consts.detail.meta.title', `${constName.value} · origam constants`, { name: constName.value }),
+    ogTitle: () => t('consts.detail.meta.title', `${constName.value} · constants`, { name: constName.value }),
     ogDescription: () => t(constDescKey.value, constDescFallback.value),
 })
 </script>

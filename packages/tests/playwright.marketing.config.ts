@@ -279,7 +279,11 @@ const MARKETING_GREEN_SPECS = [
     // #1517 lot 4B — les 6 cartes de la bibliotheque de la home ouvrent une VRAIE
     // categorie du catalogue (depend de la base, comme components.spec.ts).
     // Mesure d'admission : voir la PR #1534 (rouge sur la coquille de develop).
-    'home-library.spec.ts'
+    'home-library.spec.ts',
+
+    // #1651 #1652 #1581 — <head> SEO (titre sans doublon, hreflang, og:image). Rouge 6/6 sur le parent
+    // (build de origin/develop), verte 6/6 apres ; build servi, chromium, port isole.
+    'marketing-seo-head.spec.ts'
 ]
 
 /*

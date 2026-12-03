@@ -1309,9 +1309,9 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
 
   /* ── SEO ──────────────────────────────────────────────────────────── */
   useSeoMeta({
-    title: () => t('components.detail.meta.title', `${ componentName.value } · origam components`, { name: componentName.value }),
+    title: () => t('components.detail.meta.title', `${ componentName.value } · components`, { name: componentName.value }),
     description: () => t(componentDescKey.value, componentDescFallback.value),
-    ogTitle: () => t('components.detail.meta.title', `${ componentName.value } · origam components`, { name: componentName.value }),
+    ogTitle: () => t('components.detail.meta.title', `${ componentName.value } · components`, { name: componentName.value }),
     ogDescription: () => t(componentDescKey.value, componentDescFallback.value)
   })
 </script>
