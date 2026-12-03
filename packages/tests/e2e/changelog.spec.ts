@@ -83,17 +83,51 @@ test.describe('changelog — DS-first', () => {
         expect(breakingBg).not.toBe(plainBg)
     })
 
-    test('les correctifs sont comptés sous leur mineure et repliés', async ({ page }) => {
-        const withPatches = page.locator('[data-cy="changelog-list"] > li').filter({ has: page.locator('details') }).first()
-        const details = withPatches.locator('details')
-        await expect(details).toHaveJSProperty('open', false)
-        await expect(withPatches.locator('summary .origam-chip').first()).toHaveText(/\d+ patch/)
+    test('tout en Origam : des OrigamExpansionPanel, jamais de <details> natif', async ({ page }) => {
+        await expect(page.locator('[data-cy="page-changelog"] details')).toHaveCount(0)
+        await expect(page.locator('[data-cy^="changelog-more-"] .origam-expansion-panel').first()).toBeVisible()
+    })
 
-        await withPatches.locator('summary').click()
-        await expect(details).toHaveJSProperty('open', true)
+    test('les correctifs sont comptés sous leur mineure et repliés', async ({ page }) => {
+        const withPatches = page.locator('[data-cy="changelog-list"] > li').filter({ has: page.locator('[data-cy^="changelog-more-"]') }).first()
+        const header = withPatches.locator('.origam-expansion-panel-header').first()
+        await expect(header).toHaveAttribute('aria-expanded', 'false')
+        await expect(header.locator('.origam-chip').first()).toHaveText(/\d+ patch/)
+        await expect(withPatches.locator('.changelog-minor__patch-version')).toHaveCount(0)
+
+        await header.click()
+        await expect(header).toHaveAttribute('aria-expanded', 'true')
+        await expect(withPatches.locator('.changelog-minor__patch-version').first()).toBeVisible()
         const patchVersions = await withPatches.locator('.changelog-minor__patch-version').allTextContents()
         expect(patchVersions.length).toBeGreaterThan(0)
         for (const version of patchVersions) expect(version).toMatch(/^\d+\.\d+\.[1-9]\d*$/)
+    })
+
+    test('ouvrir un panneau ne repeint pas la carte (OrigamCard assombrit son fond à chaque clic reçu)', async ({ page }) => {
+        const card = page.locator('[data-cy="changelog-list"] > li[data-breaking="true"]').first().locator('.changelog-minor__card')
+        const before = await card.evaluate(el => getComputedStyle(el).backgroundColor)
+        await page.locator('[data-cy^="changelog-more-"] .origam-expansion-panel-header').first().click()
+        await page.mouse.move(2, 2)
+        await expect(card).toHaveCSS('background-color', before)
+    })
+
+    test('le panneau s\'ouvre et se ferme au clavier (Entrée)', async ({ page }) => {
+        const header = page.locator('[data-cy^="changelog-more-"] .origam-expansion-panel-header').first()
+        await header.focus()
+        await page.keyboard.press('Enter')
+        await expect(header).toHaveAttribute('aria-expanded', 'true')
+        await page.keyboard.press('Enter')
+        await expect(header).toHaveAttribute('aria-expanded', 'false')
+    })
+
+    test('le cerisier de la maquette orne la première mineure cassante, et elle seule', async ({ page }) => {
+        const sakura = page.locator('[data-cy="changelog-sakura"]')
+        await expect(sakura).toHaveCount(1)
+        await expect(sakura).toHaveClass(/enso-art/)
+        await expect(page.locator('[data-cy="changelog-list"] > li[data-breaking="true"]').first().locator('[data-cy="changelog-sakura"]')).toHaveCount(1)
+        const painted = await sakura.evaluate(el => ({ image: getComputedStyle(el).backgroundImage, width: el.getBoundingClientRect().width }))
+        expect(painted.image).toContain('sakura-corner')
+        expect(Math.round(painted.width)).toBe(120)
     })
 
     test('un patch ne porte jamais l\'étiquette « Breaking »', async ({ page }) => {

@@ -168,6 +168,14 @@
                                 class="roadmap-horizon__item"
                                 :class="{ 'roadmap-horizon__item--highlight': item.highlight }"
                             >
+                                <span
+                                    v-if="item.highlight"
+                                    class="roadmap-horizon__sakura enso-art"
+                                    :style="sakuraVars"
+                                    aria-hidden="true"
+                                    data-cy="roadmap-sakura"
+                                />
+
                                 <strong class="roadmap-horizon__item-title">
                                     {{ t(item.titleKey, item.titleKey) }}
                                 </strong>
@@ -298,6 +306,8 @@
         ROADMAP_CATALOGUE_FALLBACK_CATEGORY
     } from '~/consts/roadmap.const'
     import { CATALOG_CATEGORY_PASTEL, CATALOG_PASTEL_FALLBACK } from '~/consts/catalog-tile.const'
+    import { ENSO_SAKURA_CORNER } from '~/consts/enso.const'
+    import { ensoArtVars } from '~/utils/enso.util'
     import { useLocaleHref } from '~/composables/useLocaleHref'
     import { groupComponentsByCategory } from '~/utils/components-catalog.util'
     import type { IComponentEntry } from '~/interfaces/components-catalog.interface'
@@ -354,6 +364,8 @@
             ])
         )
     )
+
+    const sakuraVars = ensoArtVars(ENSO_SAKURA_CORNER, 110)
 
     const componentsHref = computed(() => localePath('/components'))
 
@@ -540,7 +552,14 @@
             gap: 8px;
         }
 
+        &__sakura {
+            @include editorial.editorial-sakura-corner(110px);
+
+            inset: -58px -8px auto auto;
+        }
+
         &__item {
+            position: relative;
             display: grid;
             gap: 4px;
             padding: 12px 14px;
@@ -552,6 +571,11 @@
                 background: var(--origam-color__pastel--lavande---bg);
                 border-color: var(--origam-color__pastel--lavande---border);
             }
+        }
+
+        &__item-title,
+        &__item-desc {
+            position: relative;
         }
 
         &__item-title {

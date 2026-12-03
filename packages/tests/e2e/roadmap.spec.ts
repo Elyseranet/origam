@@ -160,6 +160,14 @@ test.describe('roadmap — DS-first', () => {
         await expect(highlighted).toContainText('no announced date')
     })
 
+    test('le cerisier de la maquette orne le chantier 3.0.0, et lui seul', async ({ page }) => {
+        const sakura = page.locator('[data-cy="roadmap-sakura"]')
+        await expect(sakura).toHaveCount(1)
+        await expect(page.locator('.roadmap-horizon__item--highlight [data-cy="roadmap-sakura"]')).toHaveCount(1)
+        const image = await sakura.evaluate(el => getComputedStyle(el).backgroundImage)
+        expect(image).toContain('sakura-corner')
+    })
+
     test('chaque chantier garde son titre et sa description', async ({ page }) => {
         const items = page.locator('.roadmap-horizon__item')
         const count = await items.count()

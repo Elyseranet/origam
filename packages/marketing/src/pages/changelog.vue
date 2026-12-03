@@ -167,27 +167,47 @@
               rounded="lg"
               bg-color="var(--changelog-surface)"
               border-color="var(--changelog-border)"
+              :hover="restingCard"
+              :active="restingCard"
               class="changelog-minor__card"
             >
               <template #default>
+                <span
+                  v-if="minor.key === firstBreakingKey"
+                  class="changelog-minor__sakura enso-art"
+                  :style="sakuraVars"
+                  aria-hidden="true"
+                  data-cy="changelog-sakura"
+                />
+
                 <p class="changelog-minor__note">
                   {{ t(minor.note.key, minor.note.fallback) }}
                 </p>
 
-                <details
+                <origam-expansion-panels
                   v-if="hasMore(minor)"
+                  flat
+                  rounded="lg"
+                  :border="0"
+                  bg-color="transparent"
                   class="changelog-minor__more"
+                  :data-cy="`changelog-more-${ minor.key }`"
                 >
-                  <summary class="changelog-minor__summary">
-                    <origam-chip
-                      v-if="minor.patches.length > 0"
-                      size="small"
-                      pill
-                    >
-                      {{ patchesLabel(minor) }}
-                    </origam-chip>
-                    <span class="changelog-minor__toggle">{{ t('changelog.more.show', 'Show details') }}</span>
-                  </summary>
+                  <origam-expansion-panel class="changelog-minor__panel">
+                    <template #title>
+                      <span class="changelog-minor__summary">
+                        <origam-chip
+                          v-if="minor.patches.length > 0"
+                          size="small"
+                          pill
+                        >
+                          {{ patchesLabel(minor) }}
+                        </origam-chip>
+                        <span class="changelog-minor__toggle">{{ t('changelog.more.show', 'Show details') }}</span>
+                      </span>
+                    </template>
+
+                    <template #default>
 
                   <section
                     v-if="minor.details.length > 0"
@@ -239,7 +259,9 @@
                       </li>
                     </ul>
                   </section>
-                </details>
+                    </template>
+                  </origam-expansion-panel>
+                </origam-expansion-panels>
 
                 <p
                   v-else
@@ -280,6 +302,8 @@ import { computed, ref } from 'vue'
 import { useT } from '~/composables/useT'
 import { CHANGELOG_VERSIONS, EDITORIAL_CHANGELOG_HREF } from '~/consts/changelog.const'
 import { CHANGELOG_FILTER } from '~/enums/changelog.enum'
+import { ENSO_SAKURA_CORNER } from '~/consts/enso.const'
+import { ensoArtVars } from '~/utils/enso.util'
 import type { IChangelogMinor, IChangelogVersion } from '~/interfaces/changelog.interface'
 import { filterChangelogMinors, groupChangelogByMinor } from '~/utils/changelog-timeline.util'
 import { useLocaleHref } from '~/composables/useLocaleHref'
@@ -314,6 +338,16 @@ const fullChangelogHref = EDITORIAL_CHANGELOG_HREF
  * peuvent pas diverger de ce qui est rendu (#1648, décision 7).
  ********************************************************/
 const minors = groupChangelogByMinor(CHANGELOG_VERSIONS)
+
+const firstBreakingKey = minors.find(minor => minor.breaking)?.key
+
+const sakuraVars = ensoArtVars(ENSO_SAKURA_CORNER, 120)
+
+/*
+ * OrigamCard bascule son état « actif » à chaque clic reçu et assombrit son fond : la carte
+ * contient un panneau cliquable, donc ses états hover/actif repeignent le fond de repos.
+ */
+const restingCard = { bgColor: 'var(--changelog-surface)' }
 
 const listTitleLine1 = computed(() =>
     t('changelog.list.title_line1', `${ minors.length } minor versions,`, { minors: minors.length })
@@ -500,13 +534,23 @@ defineExpose({})
         --origam-chip---border-color: var(--origam-color__pastel--sakura---border);
     }
 
+    &__sakura {
+        @include editorial.editorial-sakura-corner(120px);
+
+        inset: -30px -12px auto auto;
+    }
+
     &__card {
+        --origam-card---overflow: visible;
+
+        position: relative;
         display: grid;
         gap: var(--origam-space---3, 0.75rem);
         padding: 16px 18px;
     }
 
     &__note {
+        position: relative;
         margin: 0;
         font-size: 0.9375rem;
         line-height: 1.6;
@@ -517,6 +561,13 @@ defineExpose({})
         margin: 0;
         font-size: var(--home-fs-small);
         color: var(--origam-color__text---secondary);
+    }
+
+    &__more {
+        --origam-expansion-panel---background: transparent;
+        --origam-expansion-panel---active-margin-top: 0;
+        --origam-expansion-panel__shadow---box-shadow: none;
+        --origam-expansion-panel__header---min-height-active: 48px;
     }
 
     &__summary {
