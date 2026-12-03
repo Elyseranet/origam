@@ -111,10 +111,32 @@ test.describe('zones de slot — 390 px', () => {
 
     test('alert : un tap sur le bouton allume la zone', async ({ page }) => {
         await open(page, 'alert')
-        const button = page.locator('[data-cy^="slot-zone-"]').first()
-        await button.scrollIntoViewIfNeeded()
+        // Le slot est épinglé par son nom avant le tap : `.first()` re-résolu après coup peut désigner un autre bouton.
+        // `tap()` fait lui-même défiler, vérifie la cible et laisse la mise en page se stabiliser : pas de défilement manuel avant.
+        const slot = (await page.locator('[data-cy^="slot-zone-"]').first().getAttribute('data-cy'))!.replace('slot-zone-', '')
+        const button = page.locator(`[data-cy="slot-zone-${ slot }"]`)
+
+        // Journal des événements qui pilotent l'état (focus, blur, survol, clic) : joint au rapport si l'assertion échoue.
+        await page.evaluate(() => {
+            const w = window as unknown as { __zoneLog: string[] }
+            w.__zoneLog = []
+            for (const name of ['mouseover', 'mouseleave', 'focusin', 'focusout', 'click']) {
+                document.addEventListener(name, (e) => {
+                    const el = e.target as HTMLElement
+                    w.__zoneLog.push(`${ name } ${ el.closest?.('[data-cy]')?.getAttribute('data-cy') ?? el.nodeName }`)
+                }, true)
+            }
+        })
+
         await button.tap()
-        await expect(lit(page).first()).toBeVisible()
-        await expect(button).toHaveAttribute('aria-pressed', 'true')
+
+        try {
+            await expect(button).toHaveAttribute('aria-pressed', 'true')
+            await expect(lit(page).first()).toBeVisible()
+        } catch (error) {
+            const log = await page.evaluate(() => (window as unknown as { __zoneLog: string[] }).__zoneLog.join('\n'))
+            await test.info().attach('zone-events', { body: log, contentType: 'text/plain' })
+            throw error
+        }
     })
 })
