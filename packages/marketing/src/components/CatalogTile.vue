@@ -15,14 +15,19 @@
     <span
       v-if="hasPlate"
       class="catalog-tile__plate"
-      :class="{ 'catalog-tile__plate--users': hasSeveralImages }"
+      :class="{ 'catalog-tile__plate--users': hasSeveralImages, 'catalog-tile__plate--live': hasPreview }"
       aria-hidden="true"
     >
-      <i
-        v-for="icon in plateIcons"
-        :key="icon"
-        :class="['og', icon, 'catalog-tile__icon']"
-      />
+      <slot
+        name="preview"
+        :tile="tile"
+      >
+        <i
+          v-for="icon in plateIcons"
+          :key="icon"
+          :class="['og', icon, 'catalog-tile__icon']"
+        />
+      </slot>
     </span>
 
     <div class="catalog-tile__body">
@@ -48,6 +53,7 @@
         :class="{ 'catalog-tile__name--code': isApi }"
       >
         <origam-btn
+          v-if="tile.to"
           :to="href"
           variant="text"
           :ripple="false"
@@ -56,6 +62,9 @@
         >
           {{ tile.name }}
         </origam-btn>
+        <template v-else>
+          {{ tile.name }}
+        </template>
       </origam-title>
 
       <p
@@ -107,7 +116,7 @@ import { CATALOG_TILE_FALLBACKS } from '~/consts/catalog-index.const'
 import { CATALOG_API_KINDS, CATALOG_TILE_MAX_TAGS } from '~/consts/catalog-mosaic.const'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
-import type { ICatalogFilterTag, ICatalogTileEmits, ICatalogTileProps } from '~/interfaces/catalog-index.interface'
+import type { ICatalogFilterTag, ICatalogTile, ICatalogTileEmits, ICatalogTileProps } from '~/interfaces/catalog-index.interface'
 
 /*********************************************************
  * Props, emits & slots
@@ -122,7 +131,8 @@ const props = defineProps<ICatalogTileProps>()
 
 const emits = defineEmits<ICatalogTileEmits>()
 
-defineSlots<Record<string, never>>()
+// `preview` remplace l'aquarelle de la planche par un aperçu vivant (#1648) ; `tile.to` vide : tuile sans destination, son nom n'est pas un lien.
+const slots = defineSlots<{ preview?: (props: { tile: ICatalogTile }) => unknown }>()
 
 /*********************************************************
  * Format
@@ -141,6 +151,7 @@ const hasPlate = computed(() => isHorizontal.value || isVertical.value)
 // Liste API : la planche montre les aquarelles des composants qui emploient l'entrée (plusieurs : une planche, un seul : le sien) ;
 // sans composant lié, l'icône de sa catégorie (déjà dans `tile.icon`).
 const plateIcons = computed(() => (isApi.value && props.tile.usedByIcons.length > 0 ? props.tile.usedByIcons : [props.tile.icon]))
+const hasPreview = computed(() => slots.preview !== undefined)
 const hasSeveralImages = computed(() => plateIcons.value.length > 1)
 
 const tileClasses = computed(() => [
@@ -169,6 +180,8 @@ const showTags = computed(() => tags.value.length > 0)
  * les valeurs documentées (carré d'une liste API) ou les composants qui l'emploient (horizontal d'une liste API).
  ********************************************************/
 const line = computed(() => {
+    if (props.tile.line) return props.tile.line
+
     if (isApi.value) {
         return isHorizontal.value && props.tile.usedBy.length > 0
             ? { label: tn('catalog_index.used_by_label', props.tile.usedByCount, CATALOG_TILE_FALLBACKS.usedBy), items: props.tile.usedBy.map(user => user.name).join(', ') }
@@ -281,6 +294,21 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
             block-size: 22%;
             background: image-set(url('/brand/enso/shared/brush-violet-480.avif') 1x, url('/brand/enso/shared/brush-violet-960.avif') 2x) center / 100% 100% no-repeat;
             opacity: 0.22;
+        }
+
+        &--live {
+            padding: 8px;
+            background: var(--origam-color__surface---sunken);
+            box-shadow: inset 0 0 0 1px var(--origam-color__border---default);
+
+            &::after {
+                display: none;
+            }
+
+            > :deep(*) {
+                position: relative;
+                z-index: 1;
+            }
         }
 
         &--users {

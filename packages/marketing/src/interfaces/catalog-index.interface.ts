@@ -93,6 +93,8 @@ export interface ICatalogTile {
     nature: string | null
     /** Texte minuscule et sans accent sur lequel la recherche porte. */
     haystack: string
+    /** Ligne mono déjà résolue : prend la place de celle que la tuile déduit de son format (tuile qui n'est pas une entrée du catalogue). */
+    line?: { label: string, items: string }
 }
 
 /** L'état de filtrage, tel que l'URL le porte : catégories (OU entre elles) et capacités (ET entre elles). */
