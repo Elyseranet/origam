@@ -84,11 +84,11 @@ function readTile (page: Page, index: number) {
         const style = getComputedStyle(tile)
         const overlay = tile.querySelector('.catalog-tile__link .origam-btn__overlay')!
         const content = tile.querySelector('.catalog-tile__link .origam-btn__content')!
-        const arrow = tile.querySelector('.catalog-tile__arrow')
+        const name = tile.querySelector('.catalog-tile__name')
         const icon = tile.querySelector('.catalog-tile__icon')
         const dot = tile.querySelector('.catalog-tile__dot')!
         // Un élément absent se lit « absent » : l'assertion échoue sur sa valeur, elle ne plante pas la lecture.
-        const read = (el: Element | null, property: 'opacity' | 'transitionDuration' | 'transform') => (el ? getComputedStyle(el)[property] : 'absent')
+        const read = (el: Element | null, property: 'opacity' | 'transitionDuration' | 'transform', pseudo?: string) => (el ? getComputedStyle(el, pseudo)[property] : 'absent')
 
         return {
             border: style.borderTopColor,
@@ -96,11 +96,13 @@ function readTile (page: Page, index: number) {
             transform: style.transform,
             overlayOpacity: getComputedStyle(overlay).opacity,
             underline: getComputedStyle(content).backgroundSize,
-            arrowOpacity: read(arrow, 'opacity'),
+            arrowOpacity: read(name, 'opacity', '::after'),
+            arrowContent: name ? getComputedStyle(name, '::after').content : 'absent',
+            arrowAnimation: name ? getComputedStyle(name, '::after').animationName : 'absent',
             iconTransform: read(icon, 'transform'),
             outline: `${ style.outlineStyle } ${ style.outlineWidth }`,
             dot: getComputedStyle(dot).backgroundColor,
-            transitionDurations: [style.transitionDuration, read(arrow, 'transitionDuration'), getComputedStyle(content).transitionDuration]
+            transitionDurations: [style.transitionDuration, getComputedStyle(content).transitionDuration]
         }
     }, index)
 }
@@ -119,7 +121,7 @@ test.describe('catalogue — survol des cartes (#1730)', () => {
         const rest = await readTile(page, index)
 
         expect(rest.underline).toBe('0px 2px')
-        expect(rest.arrowOpacity).toBe('0')
+        expect(rest.arrowContent).toBe('none')
 
         await tile.hover({ position: { x: 40, y: 40 } })
         await settle(page)
@@ -132,6 +134,7 @@ test.describe('catalogue — survol des cartes (#1730)', () => {
         expect(hover.border).toBe(hover.dot)
         expect(hover.border).not.toBe(rest.border)
         expect(hover.underline).not.toBe('0px 2px')
+        expect(hover.arrowContent).toBe('"→"')
         expect(hover.arrowOpacity).toBe('1')
         expect(hover.iconTransform).not.toBe('none')
         await page.screenshot({ path: test.info().outputPath('survol.png'), clip: (await tile.boundingBox())! })
@@ -157,6 +160,7 @@ test.describe('catalogue — survol des cartes (#1730)', () => {
         expect(focus.transform).toBe('none')
         expect(focus.border).toBe(focus.dot)
         expect(focus.underline).not.toBe('0px 2px')
+        expect(focus.arrowContent).toBe('"→"')
         expect(focus.arrowOpacity).toBe('1')
         expect(focus.outline).toBe('solid 2px')
         expect(rest.outline.startsWith('none')).toBe(true)
@@ -171,6 +175,7 @@ test.describe('catalogue — survol des cartes (#1730)', () => {
 
         // Le socle du site ramène les durées à 0,01 ms sous reduced-motion : aucune animation perceptible.
         expect(hover.transitionDurations.map(parseFloat).every(seconds => seconds <= 0.001)).toBe(true)
+        expect(hover.arrowAnimation).toBe('none')
     })
 })
 

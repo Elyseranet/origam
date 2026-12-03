@@ -8,7 +8,7 @@
     border
     :border-color="borderColor"
     :bg-color="backgroundColor"
-    :hover="hoverEffect"
+    flat
     :data-cy="dataCy"
     :data-tile="`${tile.cols}x${tile.rows}`"
     :data-shape="shape"
@@ -57,12 +57,6 @@
         >
           {{ tile.name }}
         </origam-btn>
-        <origam-icon
-          :icon="MDI_ICONS.ARROW_RIGHT"
-          size="18"
-          class="catalog-tile__arrow"
-          aria-hidden="true"
-        />
       </origam-title>
 
       <p
@@ -110,7 +104,6 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { MDI_ICONS } from 'origam/enums'
 import { CATALOG_TILE_FALLBACKS } from '~/consts/catalog-index.const'
 import { CATALOG_API_KINDS, CATALOG_TILE_MAX_TAGS } from '~/consts/catalog-mosaic.const'
 import { useLocaleHref } from '~/composables/useLocaleHref'
@@ -155,10 +148,10 @@ const tileClasses = computed(() => [
 ])
 
 const backgroundColor = 'var(--origam-color__surface---raised)'
-// Sans valeur de survol explicite OrigamCard assombrit son fond de 20 % (`color-mix(…, black 20%)`) : c'est le voile gris de la carte entière.
-// La prop `hover` le fixe au fond de repos. Elle porte aussi `borderColor`, mais son état est celui de la souris : il ne couvre pas le focus
-// clavier d'un enfant. La bordure passe donc par une variable que le CSS rebascule au survol ET au focus, pour un rendu identique.
-const hoverEffect = { bgColor: backgroundColor }
+// Sans `flat`, OrigamCard assombrit son fond de 20 % au survol (`color-mix(…, black 20%)`) : c'est le voile gris de la carte entière.
+// `flat` coupe cet état de survol (mesuré : le fond reste rgb(255,250,247)). La prop `hover` pouvait fixer le fond, mais un objet de survol par
+// carte coûtait ~1 s de rendu sur les 1 010 cartes de /interfaces. La bordure passe par une variable que le CSS rebascule au survol ET
+// au focus clavier d'un enfant (que l'état de souris de `hover` ne couvre pas) : même rendu pour les deux.
 const borderColor = 'var(--catalog-tile---border)'
 
 /*********************************************************
@@ -266,9 +259,16 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
             background-size: 100% 2px;
         }
 
-        .catalog-tile__arrow {
-            opacity: 1;
-            translate: 0 0;
+        // La flèche n'existe qu'au survol et au focus : un pseudo-élément posé au repos sur chacune des 1 010 cartes de /interfaces
+        // coûtait 3,5 s au retour à la liste complète (CPU 4× plus lent). Elle entre par un fondu, coupé sous reduced-motion.
+        .catalog-tile__name::after {
+            content: '\2192';
+            flex: none;
+            font-size: 15px;
+            line-height: 1;
+            color: var(--catalog-tile---dot);
+            pointer-events: none;
+            animation: catalog-tile-arrow-in var(--origam-motion__duration---slow) var(--origam-motion__easing---decelerate) both;
         }
 
         .catalog-tile__icon {
@@ -472,15 +472,6 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         }
     }
 
-    &__arrow {
-        flex: none;
-        color: var(--catalog-tile---dot);
-        opacity: 0;
-        translate: -6px 0;
-        pointer-events: none;
-        transition: opacity var(--origam-motion__duration---medium) var(--origam-motion__easing---standard), translate var(--origam-motion__duration---slow) var(--origam-motion__easing---decelerate);
-    }
-
     &__desc {
         display: -webkit-box;
         margin: 0;
@@ -564,9 +555,19 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
 @media (prefers-reduced-motion: reduce) {
     .catalog-tile,
     .catalog-tile__icon,
-    .catalog-tile__arrow,
     .catalog-tile__link :deep(.origam-btn__content) {
         transition: none;
+    }
+
+    .catalog-tile:is(:hover, :has(.catalog-tile__link:focus-visible)) .catalog-tile__name::after {
+        animation: none;
+    }
+}
+
+@keyframes catalog-tile-arrow-in {
+    from {
+        opacity: 0;
+        translate: -6px 0;
     }
 }
 </style>
