@@ -20,6 +20,9 @@ const MARKETING_GREEN_SPECS = [
     // #1732 — le defaut de la bande « Personnaliser » est colle au bord droit de la ligne (1440 et 390 px).
     'marketing-customize-default-align.spec.ts',
 
+    // #1582 #1606 #1071 — en-tete : aucun role=menu ne contient une liste, nom accessible de la langue = texte visible, reglages atteignables sous 600 px.
+    'marketing-header-a11y.spec.ts',
+
     'nav-link-availability.spec.ts',
 
     // #1693 — ouvrir un OrigamSelect a la souris ne fait pas defiler la page (fiche /components/btn).
