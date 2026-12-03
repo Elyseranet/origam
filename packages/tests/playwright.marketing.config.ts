@@ -47,6 +47,9 @@ const MARKETING_GREEN_SPECS = [
     // #1584 — en-tête commun « Vallée » (décor par catégorie, parallaxe, aucun pixel sous le texte).
     'enso-page-header.spec.ts',
 
+    // #1749 — page d'erreur « Le cercle ouvert » : 404 HTTP + page enso, 500, clair/sombre, 390 px, EN/FR, axe, noindex.
+    'marketing-error-page.spec.ts',
+
     // #1588 — pages legal, privacy, contact, wireframe : en-tête commun, aucun reste de l'ancien hero, axe, alignement du corps.
     'enso-legal-pages.spec.ts',
 

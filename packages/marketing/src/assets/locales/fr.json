@@ -2847,5 +2847,18 @@
             "title": "Fondations enso · origam",
             "description": "Page de contrôle interne des assets de la refonte enso."
         }
+    },
+    "error_page": {
+        "eyebrow_404": "Erreur 404",
+        "eyebrow_500": "Erreur 500",
+        "title_404": "Cette page n'est pas ici.",
+        "title_500": "Un souci de notre côté.",
+        "intro_404": "Cette adresse ne mène nulle part. La page a peut-être changé de place, ou n'a jamais existé.",
+        "intro_500": "La page n'a pas pu se charger, et vous n'y êtes pour rien. Réessayez dans un instant.",
+        "home": "Retour à l'accueil",
+        "components": "Parcourir les composants",
+        "search": "Chercher sur le site",
+        "retry": "Réessayer",
+        "actions_label": "Où aller"
     }
 }
