@@ -2,7 +2,7 @@
   <nav
     v-if="hasNeighbours"
     class="catalog-prev-next"
-    :aria-label="t('catalog_nav.prev_next_label', 'Previous and next in this family')"
+    :aria-label="t('catalog_nav.prev_next_label', 'Previous and next in this category')"
     data-cy="catalog-prev-next"
   >
     <div class="catalog-prev-next__cell catalog-prev-next__cell--prev">
@@ -51,7 +51,7 @@ import { useCatalogNeighbours } from '~/composables/useApiReference'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
 
-import { CATALOG_FAMILIES } from '~/consts/catalog-family.const'
+import { CATALOG_CATEGORIES } from '~/consts/catalog-category.const'
 
 import type { ICatalogDetailNavEmits, ICatalogDetailNavProps, ICatalogDetailNavSlots } from '~/interfaces/catalog-detail-nav.interface'
 import type { ICatalogNeighbourLink } from '~/interfaces/catalog-neighbours.interface'
@@ -76,7 +76,7 @@ const slug = computed(() => props.slug)
 
 const { data: neighbours } = useCatalogNeighbours(props.kind, slug)
 
-const route = computed(() => CATALOG_FAMILIES.find(f => f.kind === props.kind)?.route ?? '')
+const route = computed(() => CATALOG_CATEGORIES.find(f => f.kind === props.kind)?.route ?? '')
 
 const withHref = (link: ICatalogNeighbourLink | null | undefined) => (
     link ? { name: link.name, href: localeHref(`${route.value}/${link.slug}`) } : null

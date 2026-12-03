@@ -5,7 +5,7 @@ import { ENSO_BRUSH, ENSO_DEMO_MODES, ENSO_GALLERY, ENSO_MASK_DRY_02, ENSO_PETAL
 import { CTA_PLANES } from '~/consts/cta.const'
 import { ctaPlaneViews, ensoArtVars, ensoDemoColumns, ensoImageSet, ensoMaskUrl, ensoPageHeaderPlaneViews, ensoPetalViews } from '~/utils/enso.util'
 import { ENSO_PAGE_HEADER_PLANES } from '~/consts/enso-page-header.const'
-import { ENSO_PAGE_HEADER_FAMILY } from '~/enums/enso-page-header.enum'
+import { ENSO_PAGE_HEADER_CATEGORY } from '~/enums/enso-page-header.enum'
 
 const SOURCE = { src: '/a-1600.avif', srcset: '/a-400.avif 400w, /a-1600.avif 1600w, /a-800.avif 800w' }
 
@@ -101,18 +101,18 @@ describe('ctaPlaneViews (#1596)', () => {
 })
 
 describe('ensoPageHeaderPlaneViews (#1584)', () => {
-    const families = Object.values(ENSO_PAGE_HEADER_FAMILY)
+    const categories = Object.values(ENSO_PAGE_HEADER_CATEGORY)
 
-    it('couvre exactement les quatre familles, avec un ou deux plans', () => {
-        expect(families).toEqual(['catalog', 'editorial', 'legal', 'tool'])
-        expect(Object.keys(ENSO_PAGE_HEADER_PLANES).sort()).toEqual([...families].sort())
-        for (const family of families) expect([1, 2]).toContain(ensoPageHeaderPlaneViews(family).length)
+    it('couvre exactement les quatre catégories, avec un ou deux plans', () => {
+        expect(categories).toEqual(['catalog', 'editorial', 'legal', 'tool'])
+        expect(Object.keys(ENSO_PAGE_HEADER_PLANES).sort()).toEqual([...categories].sort())
+        for (const category of categories) expect([1, 2]).toContain(ensoPageHeaderPlaneViews(category).length)
     })
 
     it('n\'utilise jamais le Fuji (réservé au hero et au CTA)', () => {
         const fuji = /hero-mountains|hero-sky|hero-sun|cta-mountains/
-        for (const family of families) {
-            for (const view of ensoPageHeaderPlaneViews(family)) {
+        for (const category of categories) {
+            for (const view of ensoPageHeaderPlaneViews(category)) {
                 expect(String(view.style['--enso-art-light'])).not.toMatch(fuji)
                 expect(String(view.style['--enso-art-dark'])).not.toMatch(fuji)
             }
@@ -120,8 +120,8 @@ describe('ensoPageHeaderPlaneViews (#1584)', () => {
     })
 
     it('porte les deux modes sur chaque plan, le plan lointain avant et plus fort que le proche', () => {
-        for (const family of families) {
-            const views = ensoPageHeaderPlaneViews(family)
+        for (const category of categories) {
+            const views = ensoPageHeaderPlaneViews(category)
 
             expect(views[0].key).toBe('back')
             for (const view of views) {

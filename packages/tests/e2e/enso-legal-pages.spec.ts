@@ -14,10 +14,10 @@ import type { Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 const PAGES = [
-    { route: '/legal', name: 'legal', family: 'legal', section: '.legal-notice__section' },
-    { route: '/privacy', name: 'privacy', family: 'legal', section: '.privacy-block' },
-    { route: '/contact', name: 'contact', family: 'legal', section: '.contact-block' },
-    { route: '/wireframe', name: 'wireframe', family: 'catalog', section: '.wireframe-gallery' }
+    { route: '/legal', name: 'legal', category: 'legal', section: '.legal-notice__section' },
+    { route: '/privacy', name: 'privacy', category: 'legal', section: '.privacy-block' },
+    { route: '/contact', name: 'contact', category: 'legal', section: '.contact-block' },
+    { route: '/wireframe', name: 'wireframe', category: 'catalog', section: '.wireframe-gallery' }
 ] as const
 
 const MODES = ['light', 'dark'] as const
@@ -34,7 +34,7 @@ async function open (page: Page, route: string, mode: 'light' | 'dark'): Promise
     await page.evaluate(() => document.fonts.ready)
 }
 
-for (const { route, name, family, section } of PAGES) {
+for (const { route, name, category, section } of PAGES) {
     for (const mode of MODES) {
         for (const viewport of VIEWPORTS) {
             test.describe(`${ route } — ${ mode } ${ viewport.width }px`, () => {
@@ -42,7 +42,7 @@ for (const { route, name, family, section } of PAGES) {
 
                 test('en-tête commun, un seul h1, aucun reste de l\'ancien hero', async ({ page }) => {
                     await open(page, route, mode)
-                    await expect(page.locator('[data-cy="enso-page-header"]')).toHaveAttribute('data-family', family)
+                    await expect(page.locator('[data-cy="enso-page-header"]')).toHaveAttribute('data-category', category)
                     await expect(page.locator('h1')).toHaveCount(1)
                     await expect(page.locator('[data-cy="page-header-title"]')).toHaveAttribute('id', `${ name }-title`)
                     await expect(page.locator(`[data-cy="${ name }-breadcrumb"]`)).toBeVisible()

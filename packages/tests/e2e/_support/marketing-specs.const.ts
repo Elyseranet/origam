@@ -63,7 +63,7 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-ssr-both-modes.spec.ts',
     '**/marketing-nav-locale.spec.ts',
     '**/marketing-catalog-detail-nav.spec.ts',
-    '**/marketing-catalog-related-families.spec.ts',
+    '**/marketing-catalog-related-categories.spec.ts',
     '**/marketing-command-palette.spec.ts',
     '**/marketing-reference-row-list.spec.ts',
     '**/marketing-home-no-overflow.spec.ts',

@@ -7,6 +7,7 @@
 
 import { DocEntry, DocRelation } from '../server/db/entities'
 import { CROSS_FAMILY_REL_TYPES, SOURCE_BASENAME_SQL } from '../consts/catalog-neighbours.const'
+import { CATALOG_MEASURED_KINDS, CATALOG_VALUES_LIMIT } from '../consts/catalog-tile.const'
 import { DOC_KINDS } from '../consts/db.const'
 import type {
     ICatalogNeighbourLink,
@@ -14,7 +15,10 @@ import type {
     ICatalogSequenceRow,
     IResolvedTarget,
 } from '../interfaces/catalog-neighbours.interface'
+import type { ICatalogMeasures, IUsedByRelation } from '../interfaces/catalog-tile.interface'
 import type { TReferenceKind } from '../types/api-reference.type'
+import { resolveEntryCategory } from './catalog-category.util'
+import { distinctComponents } from './catalog-tile.util'
 
 /**
  * Catégories d'une famille, dans l'ordre de Postgres — la requête EXACTE que
@@ -208,4 +212,122 @@ export async function fetchRelatedGroups (
     }
 
     return groups
+}
+
+/** Catégorie de chaque composant (slug → catégorie), pour dériver celle des composables. */
+export async function fetchComponentCategoryMap (db: any): Promise<Map<string, string>> {
+    const rows: Array<{ slug: string; category: string }> = await db.query(
+        `SELECT slug, category
+         FROM public.doc_entry
+         WHERE kind = 'component' AND orphaned_at IS NULL AND category IS NOT NULL AND category <> ''`,
+    )
+
+    return new Map(rows.map(r => [r.slug, r.category]))
+}
+
+/**
+ * Mesures de la mosaïque pour un lot d'entrées (quatre requêtes au plus, jamais une par entrée) :
+ * sous-composants, composants distincts de `used_by`, valeurs documentées, évènements.
+ * Les lignes `orphaned_at` ne comptent pas.
+ */
+export async function fetchCatalogMeasures (
+    db: any,
+    kind: string,
+    entries: ReadonlyArray<{ id: string; slug: string; kind_extra: unknown }>,
+): Promise<Map<string, ICatalogMeasures>> {
+    const ids = entries.map(e => e.id)
+    const out = new Map<string, ICatalogMeasures>(entries.map(e => [e.id, {
+        kindExtra: e.kind_extra, hasEmits: false, familyCount: 0, usedByComponentCount: 0, valueCount: 0, values: [], usedBy: [],
+    }]))
+
+    if (ids.length === 0) return out
+
+    if (kind === 'component') {
+        const slugs = entries.map(e => e.slug)
+        const bySlug = new Map(entries.map(e => [e.slug, e.id]))
+        const family: Array<{ parent_slug: string; n: number }> = await db.query(
+            `SELECT parent_slug, count(*)::int AS n FROM public.doc_entry
+             WHERE kind = 'component' AND orphaned_at IS NULL AND parent_slug = ANY($1) GROUP BY parent_slug`,
+            [slugs],
+        )
+
+        for (const r of family) {
+            const m = out.get(bySlug.get(r.parent_slug) ?? '')
+
+            if (m) m.familyCount = r.n
+        }
+
+        const emits: Array<{ entry_id: string }> = await db.query(
+            `SELECT DISTINCT entry_id FROM public.doc_emit WHERE entry_id = ANY($1) AND orphaned_at IS NULL`,
+            [ids],
+        )
+
+        for (const r of emits) {
+            const m = out.get(r.entry_id)
+
+            if (m) m.hasEmits = true
+        }
+    }
+
+    if (CATALOG_MEASURED_KINDS.has(kind)) {
+        const rels: Array<IUsedByRelation & { entry_id: string }> = await db.query(
+            `SELECT entry_id, to_kind, to_slug, to_name FROM public.doc_relation
+             WHERE rel_type = 'used_by' AND orphaned_at IS NULL AND entry_id = ANY($1)`,
+            [ids],
+        )
+        const byEntry = new Map<string, IUsedByRelation[]>()
+
+        for (const r of rels) byEntry.set(r.entry_id, [...(byEntry.get(r.entry_id) ?? []), r])
+
+        for (const [id, list] of byEntry) {
+            const m = out.get(id)
+
+            if (m) {
+                m.usedBy = distinctComponents(list)
+                m.usedByComponentCount = m.usedBy.length
+            }
+        }
+
+        const values: Array<{ entry_id: string; value: string }> = await db.query(
+            `SELECT entry_id, value FROM public.doc_value
+             WHERE entry_id = ANY($1) AND orphaned_at IS NULL ORDER BY entry_id, position`,
+            [ids],
+        )
+        const counts = new Map<string, number>()
+
+        for (const r of values) {
+            const m = out.get(r.entry_id)
+
+            if (!m) continue
+            counts.set(r.entry_id, (counts.get(r.entry_id) ?? 0) + 1)
+            if (m.values.length < CATALOG_VALUES_LIMIT) m.values.push(r.value)
+        }
+
+        for (const [id, n] of counts) out.get(id)!.valueCount = n
+    }
+
+    return out
+}
+
+/**
+ * Catégorie effective de chaque entrée non orpheline, groupée par famille (une valeur PAR entrée,
+ * doublons conservés : leur nombre est l'effectif de la catégorie). `kind` restreint à une famille ;
+ * `rootsOnly` écarte les sous-composants (`parent_slug`), absents de la mosaïque.
+ */
+export async function fetchEffectiveCategories (db: any, kind?: string, rootsOnly = false): Promise<Map<string, string[]>> {
+    const rows: Array<{ kind: string; name: string; category: string | null; domain: string | null }> = await db.query(
+        `SELECT kind, name, category, domain FROM public.doc_entry
+         WHERE orphaned_at IS NULL AND ($1::text IS NULL OR kind = $1) AND (NOT $2::boolean OR parent_slug IS NULL)`,
+        [kind ?? null, rootsOnly],
+    )
+    const componentCategories = await fetchComponentCategoryMap(db)
+    const out = new Map<string, string[]>()
+
+    for (const r of rows) {
+        const category = resolveEntryCategory(r.kind, r, componentCategories)
+
+        if (category) out.set(r.kind, [...(out.get(r.kind) ?? []), category])
+    }
+
+    return out
 }

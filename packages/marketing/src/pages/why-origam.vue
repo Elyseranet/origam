@@ -4,7 +4,7 @@
     data-cy="page-why-origam"
   >
     <enso-page-header
-      family="editorial"
+      category="editorial"
       title-id="why-title"
     >
       <template #breadcrumb>

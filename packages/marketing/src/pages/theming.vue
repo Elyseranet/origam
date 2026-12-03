@@ -4,7 +4,7 @@
     data-cy="page-theming"
   >
     <enso-page-header
-      family="tool"
+      category="tool"
       title-id="theming-title"
     >
       <template #breadcrumb>

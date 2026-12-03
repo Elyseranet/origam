@@ -47,7 +47,7 @@
 
     <template v-else>
       <enso-page-header
-        family="catalog"
+        category="catalog"
         title-id="component-title"
       >
         <template #breadcrumb>
@@ -134,7 +134,7 @@
 
       <catalog-fiche
         :sections="tocSections"
-        family="component"
+        category="component"
       >
         <catalog-band
           v-if="hasPreview"
@@ -916,7 +916,7 @@
             </origam-grid>
           </section>
 
-          <catalog-related-families
+          <catalog-related-categories
             kind="component"
             :slug="slug"
           />
@@ -985,7 +985,7 @@
   import { useT } from '~/composables/useT'
   import { useCopy } from '~/composables/useCopy'
   import { useReferenceDoc } from '~/composables/useApiReference'
-  import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+  import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
   import { usePlaygroundHost } from '~/composables/usePlaygroundHost'
   import {
     COMPONENT_PLAYGROUND_OVERLAY_ATTACH,
@@ -1014,7 +1014,7 @@
 
   const { data: displayDoc } = await useReferenceDoc<IComponentDoc>('component', slug)
   const relatedProps = reactive({ kind: 'component' as const, slug })
-  const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
+  const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 
   const catalogEntry = computed(() => displayDoc.value)
 
@@ -1065,7 +1065,7 @@
   /* ── Bandes de la fiche ───────────────────────────────────────────── */
   const hasApi = computed(() => hasProps.value || hasSlots.value || hasEmits.value || hasExposed.value || hasComposable.value)
   const hasStyle = computed(() => hasCssVars.value || hasTokens.value)
-  const hasEcosystem = computed(() => hasFamily.value || hasRelated.value || hasRelatedFamilies.value)
+  const hasEcosystem = computed(() => hasFamily.value || hasRelated.value || hasRelatedCategories.value)
 
   /* En-tête de chaque bande : l'eyebrow nomme la bande, il est aussi l'entrée du sommaire. */
   const bands = computed(() => ({

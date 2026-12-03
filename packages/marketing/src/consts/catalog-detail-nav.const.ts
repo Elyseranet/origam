@@ -4,13 +4,13 @@
 
 /**
  * Nom du slot indexé d'`OrigamBreadcrumb` qui remplace le maillon 0 (la
- * famille). Contient un point : il ne peut s'écrire qu'en slot dynamique.
+ * catégorie). Contient un point : il ne peut s'écrire qu'en slot dynamique.
  */
-export const CATALOG_BREADCRUMB_FAMILY_SLOT = 'item.0'
+export const CATALOG_BREADCRUMB_CATEGORY_SLOT = 'item.0'
 
 /**
- * Encart « Same subject in the other families » (#1172) : au-delà de ce nombre
- * d'entrées, une famille se replie et propose « Show all N ». 12 = trois lignes
+ * Encart « Same subject in the other categories » (#1172) : au-delà de ce nombre
+ * d'entrées, une catégorie se replie et propose « Show all N ». 12 = trois lignes
  * de quatre colonnes sur bureau. Les entrées repliées restent dans le DOM.
  */
 export const CATALOG_RELATED_LIMIT = 12

@@ -47,7 +47,7 @@
 
     <template v-else>
       <enso-page-header
-        family="catalog"
+        category="catalog"
         title-id="composable-title"
       >
         <template #breadcrumb>
@@ -133,7 +133,7 @@
 
       <catalog-fiche
         :sections="tocSections"
-        family="composable"
+        category="composable"
       >
         <catalog-band
           id="section-signature"
@@ -372,13 +372,13 @@
           </origam-grid>
         </catalog-band>
         <catalog-band
-          v-if="hasRelatedFamilies"
+          v-if="hasRelatedCategories"
           id="section-ecosystem"
           :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
-          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other categories')"
           data-cy="catalog-ecosystem"
         >
-          <catalog-related-families
+          <catalog-related-categories
             kind="composable"
             :slug="slug"
           />
@@ -401,7 +401,7 @@
   import { useT } from '~/composables/useT'
   import { useCopy } from '~/composables/useCopy'
   import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
-  import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+  import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
   import { githubSourceUrl } from '~/utils/github-source.util'
   import type { IComposableDoc, IComposableEntry } from '~/interfaces/composables-catalog.interface'
 
@@ -413,7 +413,7 @@
 
   const { data: displayDoc } = await useReferenceDoc<IComposableDoc>('composable', slug)
   const relatedProps = reactive({ kind: 'composable' as const, slug })
-  const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
+  const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 
   const catalogEntry = computed(() => displayDoc.value)
 
@@ -457,7 +457,7 @@
       id: 'section-related',
       label: t('composables.detail.related.title', 'Related composables')
     })
-    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
+    if (hasRelatedCategories.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
   })
 

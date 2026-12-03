@@ -32,7 +32,7 @@
 
 import { BOOTSTRAP_LOCK_KEY, DB_ENV, DOC_KINDS, DOC_META_KEYS, DOC_SAMPLE } from '../../consts/db.const'
 import { DocSyncRun } from '../db/entities'
-import { fixtureHash, readMeta, syncFixtures, writeMeta } from '../../utils/doc-fixture-sync.util'
+import { fixtureHash, readMeta, syncDocCategories, syncFixtures, writeMeta } from '../../utils/doc-fixture-sync.util'
 import { resolveSamplePercent, sampleFixtureRecords } from '../../utils/doc-fixture-sample.util'
 
 import { isDbConfigured, useDb } from '../../utils/db.util'
@@ -94,6 +94,9 @@ export default defineNitroPlugin(async () => {
         const sameSample = (storedSample ?? String(DOC_SAMPLE.FULL_PERCENT)) === String(sample)
 
         if (stored === hash && sameSample) {
+            // Base déjà seedée avant `doc_category` (#1680) : une seule synchro, puis plus rien.
+            const [{ count }] = await runner.query('SELECT count(*)::int AS count FROM public.doc_category')
+            if (count === 0) await ds.transaction(manager => syncDocCategories(manager))
             console.info('[db-bootstrap] fixtures à jour (hash inchangé) — sync ignoré.')
             return
         }
@@ -107,6 +110,7 @@ export default defineNitroPlugin(async () => {
             if (seed) {
                 await runner.query(seed)
                 const after = await runner.query('SELECT count(*)::int AS count FROM doc_entry')
+                await ds.transaction(manager => syncDocCategories(manager))
                 await writeMeta(ds.manager, DOC_META_KEYS.SEED_FIXTURE_HASH, hash)
                 await writeMeta(ds.manager, DOC_META_KEYS.SEED_SAMPLE_PERCENT, String(sample))
                 console.info(`[db-bootstrap] base vide — bulk seed SQL appliqué (${after[0].count} entrées), hash enregistré.`)
@@ -124,7 +128,11 @@ export default defineNitroPlugin(async () => {
             for (const rec of sampleFixtureRecords(fixture.entries ?? [], sample)) records.push(rec)
         }
 
-        const counts = await ds.transaction(manager => syncFixtures(manager, records))
+        const counts = await ds.transaction(async (manager) => {
+            const synced = await syncFixtures(manager, records)
+            await syncDocCategories(manager)
+            return synced
+        })
 
         await ds.getRepository(DocSyncRun).insert({
             finished_at: new Date(),

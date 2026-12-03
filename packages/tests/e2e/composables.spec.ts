@@ -49,14 +49,14 @@ test.describe('Composables catalogue — /composables', () => {
         await expect(input).toHaveValue('color')
     })
 
-    test('catalog grid is present with at least one domain group', async ({ page }) => {
+    test('the mosaic is present and the category band filters it', async ({ page }) => {
         await expect(page.locator('[data-cy="composables-grid"]')).toBeVisible()
-        const groups = page.locator('[data-cy^="composables-domain-"]')
-        await expect(groups.first()).toBeVisible()
-    })
-
-    test('commons domain group is present', async ({ page }) => {
-        await expect(page.locator('[data-cy="composables-domain-commons"]')).toBeVisible()
+        const band = page.locator('[data-cy^="composables-category-"]:not([data-cy$="-category-all"])').first()
+        await expect(band).toBeVisible()
+        const total = await page.locator('article[data-cy^="composables-card-"]').count()
+        await band.click()
+        await expect(band).toHaveAttribute('aria-pressed', 'true')
+        expect(await page.locator('article[data-cy^="composables-card-"]').count()).toBeLessThan(total)
     })
 
     test('first composable card is clickable (use-color)', async ({ page }) => {
@@ -101,11 +101,11 @@ test.describe('Composable detail — /composables/use-color', () => {
         await expect(title).toContainText('useColor')
     })
 
-    test('breadcrumb family menu points back to /composables', async ({ page }) => {
+    test('breadcrumb category menu points back to /composables', async ({ page }) => {
         const trigger = page.locator('[data-cy="composable-breadcrumb-catalog"]')
         await expect(trigger).toBeVisible()
         await trigger.click()
-        await expect(page.locator('[data-cy="breadcrumb-family-composable"]')).toHaveAttribute('href', '/composables')
+        await expect(page.locator('[data-cy="breadcrumb-category-composable"]')).toHaveAttribute('href', '/composables')
     })
 
     test('import copy button is present and accessible', async ({ page }) => {

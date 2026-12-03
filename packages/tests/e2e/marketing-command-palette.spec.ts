@@ -1,11 +1,11 @@
 /**
- * Palette ⌘K du marketing — 8 familles + filtre de famille (#1032), et
+ * Palette ⌘K du marketing — 8 catégories + filtre de catégorie (#1032), et
  * disparition du rail de navigation.
  *
  * Ce que ce fichier épingle :
  *  - la palette trouve une interface, une util, une const et un enum (avant :
  *    seulement components / composables / directives / types) ;
- *  - le filtre de famille RESTREINT réellement les résultats, à la souris
+ *  - le filtre de catégorie RESTREINT réellement les résultats, à la souris
  *    (puce) comme au clavier (Tab / Maj+Tab : la palette piège Tab, la
  *    navigation entre puces par tabulation est donc impossible) ;
  *  - le catalogue n'est PAS demandé avant la première ouverture (vérifié par
@@ -25,7 +25,7 @@ import { requireMarketingDb } from './_support/require-marketing-db'
 
 requireMarketingDb()
 
-// Les 8 familles se telechargent a la premiere ouverture (~1 Mo) : sur un runner
+// Les 8 catégories se telechargent a la premiere ouverture (~1 Mo) : sur un runner
 // de CI lent, les 5 s par defaut d'un `expect` ne suffisent pas (1 flaky mesure).
 const expect = baseExpect.configure({ timeout: 15_000 })
 
@@ -49,7 +49,7 @@ async function search (page: Page, text: string): Promise<void> {
     await page.locator(INPUT).fill(text)
 }
 
-test.describe('palette ⌘K — 8 familles', () => {
+test.describe('palette ⌘K — 8 catégories', () => {
     test('trouve une interface, une util, une const et un enum', async ({ page }) => {
         await page.goto('/installation')
         await openPalette(page)
@@ -67,7 +67,7 @@ test.describe('palette ⌘K — 8 familles', () => {
         }
     })
 
-    test('ouvre la fiche de la famille choisie', async ({ page }) => {
+    test('ouvre la fiche de la catégorie choisie', async ({ page }) => {
         await page.goto('/installation')
         await openPalette(page)
         await search(page, 'IAccentColorProps')
@@ -75,7 +75,7 @@ test.describe('palette ⌘K — 8 familles', () => {
         await expect(page).toHaveURL(/\/interfaces\/i-accent-color-props$/)
     })
 
-    test('ne demande aucune famille avant la première ouverture, puis les 8', async ({ page }) => {
+    test('ne demande aucune catégorie avant la première ouverture, puis les 8', async ({ page }) => {
         const requested = new Set<string>()
 
         page.on('request', (req) => {
@@ -94,12 +94,12 @@ test.describe('palette ⌘K — 8 familles', () => {
     })
 })
 
-test.describe('palette ⌘K — filtre de famille', () => {
-    test('les 9 puces portent les noms COMPLETS des familles', async ({ page }) => {
+test.describe('palette ⌘K — filtre de catégorie', () => {
+    test('les 9 puces portent les noms COMPLETS des catégories', async ({ page }) => {
         await page.goto('/installation')
         await openPalette(page)
 
-        const chips = page.locator('[data-cy^="search-family-"]')
+        const chips = page.locator('[data-cy^="search-category-"]')
 
         await expect(chips).toHaveCount(9)
         await expect(chips).toHaveText([
@@ -107,7 +107,7 @@ test.describe('palette ⌘K — filtre de famille', () => {
         ])
     })
 
-    test('une puce restreint les résultats à sa famille', async ({ page }) => {
+    test('une puce restreint les résultats à sa catégorie', async ({ page }) => {
         await page.goto('/installation')
         await openPalette(page)
         await search(page, 'color')
@@ -118,8 +118,8 @@ test.describe('palette ⌘K — filtre de famille', () => {
 
         expect(all).toBeGreaterThan(0)
 
-        await page.locator('[data-cy="search-family-interface"]').click()
-        await expect(page.locator('[data-cy="search-family-interface"]')).toHaveAttribute('aria-pressed', 'true')
+        await page.locator('[data-cy="search-category-interface"]').click()
+        await expect(page.locator('[data-cy="search-category-interface"]')).toHaveAttribute('aria-pressed', 'true')
         await expect(page.locator(OPTIONS).first()).toBeVisible()
 
         const names = await page.locator(`${OPTIONS} .origam-command-palette__item-label`).allTextContents()
@@ -128,29 +128,29 @@ test.describe('palette ⌘K — filtre de famille', () => {
         expect(names.every(n => /^I[A-Z]/.test(n)), `non-interfaces: ${names.filter(n => !/^I[A-Z]/.test(n)).join(',')}`).toBe(true)
     })
 
-    test('Tab / Maj+Tab changent de famille au clavier, le focus reste sur le champ', async ({ page }) => {
+    test('Tab / Maj+Tab changent de catégorie au clavier, le focus reste sur le champ', async ({ page }) => {
         await page.goto('/installation')
         await openPalette(page)
 
         await page.keyboard.press('Tab')
-        await expect(page.locator('[data-cy="search-family-component"]')).toHaveAttribute('aria-pressed', 'true')
+        await expect(page.locator('[data-cy="search-category-component"]')).toHaveAttribute('aria-pressed', 'true')
         await expect(page.locator(INPUT)).toBeFocused()
 
         await page.keyboard.press('Tab')
-        await expect(page.locator('[data-cy="search-family-composable"]')).toHaveAttribute('aria-pressed', 'true')
+        await expect(page.locator('[data-cy="search-category-composable"]')).toHaveAttribute('aria-pressed', 'true')
 
         await page.keyboard.press('Shift+Tab')
         await page.keyboard.press('Shift+Tab')
-        await expect(page.locator('[data-cy="search-family-all"]')).toHaveAttribute('aria-pressed', 'true')
+        await expect(page.locator('[data-cy="search-category-all"]')).toHaveAttribute('aria-pressed', 'true')
 
         await page.keyboard.press('Shift+Tab')
-        await expect(page.locator('[data-cy="search-family-util"]')).toHaveAttribute('aria-pressed', 'true')
+        await expect(page.locator('[data-cy="search-category-util"]')).toHaveAttribute('aria-pressed', 'true')
     })
 
-    test('flèches + Entrée naviguent dans la famille filtrée', async ({ page }) => {
+    test('flèches + Entrée naviguent dans la catégorie filtrée', async ({ page }) => {
         await page.goto('/installation')
         await openPalette(page)
-        await page.locator('[data-cy="search-family-util"]').click()
+        await page.locator('[data-cy="search-category-util"]').click()
         await search(page, 'APCAcontrast')
         await expect(page.locator(OPTIONS).filter({ hasText: 'APCAcontrast' }).first()).toBeVisible()
         await page.keyboard.press('Enter')
@@ -160,7 +160,7 @@ test.describe('palette ⌘K — filtre de famille', () => {
     test('le plafond borne le nombre de lignes rendues', async ({ page }) => {
         await page.goto('/installation')
         await openPalette(page)
-        await page.locator('[data-cy="search-family-interface"]').click()
+        await page.locator('[data-cy="search-category-interface"]').click()
         await search(page, 'i')
         await expect(page.locator(OPTIONS).first()).toBeVisible()
         expect(await page.locator(OPTIONS).count()).toBeLessThanOrEqual(50)
@@ -169,7 +169,7 @@ test.describe('palette ⌘K — filtre de famille', () => {
     test('axe : aucune violation palette ouverte', async ({ page }) => {
         await page.goto('/installation')
         await openPalette(page)
-        await expect(page.locator('[data-cy="search-family-all"]')).toBeVisible()
+        await expect(page.locator('[data-cy="search-category-all"]')).toBeVisible()
 
         const results = await new AxeBuilder({ page }).include(PALETTE).analyze()
 
@@ -189,7 +189,7 @@ test.describe('palette ⌘K — changement de locale', () => {
         await expect(page.locator('html')).toHaveAttribute('lang', /^fr/)
     }
 
-    test('ouverte avant le changement : les 8 familles sont rechargées en fr et les libellés sont traduits', async ({ page }) => {
+    test('ouverte avant le changement : les 8 catégories sont rechargées en fr et les libellés sont traduits', async ({ page }) => {
         const frRequests = new Set<string>()
 
         page.on('request', (req) => {
@@ -209,13 +209,13 @@ test.describe('palette ⌘K — changement de locale', () => {
         await expect.poll(() => frRequests.size, { timeout: 15_000 }).toBe(8)
 
         await openPalette(page)
-        await expect(page.locator('[data-cy="search-family-composable"]')).toHaveText('Composables')
-        await expect(page.locator('[data-cy="search-family-all"]')).toHaveText('Tout')
+        await expect(page.locator('[data-cy="search-category-composable"]')).toHaveText('Composables')
+        await expect(page.locator('[data-cy="search-category-all"]')).toHaveText('Tout')
         await search(page, 'install')
         await expect(page.locator(OPTIONS).filter({ hasText: 'Démarrage' }).first()).toBeVisible()
     })
 
-    test('jamais ouverte : le changement de locale ne télécharge aucune famille', async ({ page }) => {
+    test('jamais ouverte : le changement de locale ne télécharge aucune catégorie', async ({ page }) => {
         const requested: string[] = []
 
         page.on('request', (req) => {
@@ -312,7 +312,7 @@ test.describe('palette ⌘K — bouton loupe sous 600 px (390 px)', () => {
         expect(bar.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(' | ')}`)).toEqual([])
 
         await openFromButton(page)
-        await expect(page.locator('[data-cy="search-family-all"]')).toBeVisible()
+        await expect(page.locator('[data-cy="search-category-all"]')).toBeVisible()
 
         const dialog = await new AxeBuilder({ page }).include(PALETTE).analyze()
 

@@ -47,7 +47,7 @@
 
     <template v-else>
       <enso-page-header
-        family="catalog"
+        category="catalog"
         title-id="type-title"
       >
         <template #breadcrumb>
@@ -117,7 +117,7 @@
 
       <catalog-fiche
         :sections="tocSections"
-        family="type"
+        category="type"
       >
         <catalog-band
           id="section-definition"
@@ -287,13 +287,13 @@
           </div>
         </catalog-band>
         <catalog-band
-          v-if="hasRelatedFamilies"
+          v-if="hasRelatedCategories"
           id="section-ecosystem"
           :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
-          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other categories')"
           data-cy="catalog-ecosystem"
         >
-          <catalog-related-families
+          <catalog-related-categories
             kind="type"
             :slug="slug"
           />
@@ -315,7 +315,7 @@ import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
 import { useReferenceDoc } from '~/composables/useApiReference'
-import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { ITypeDoc } from '~/interfaces/types-catalog.interface'
 
@@ -326,7 +326,7 @@ const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<ITypeDoc>('type', slug)
 const relatedProps = reactive({ kind: 'type' as const, slug })
-const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
+const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))
 
 const catalogEntry = computed(() => displayDoc.value)
@@ -347,7 +347,7 @@ const tocSections = computed(() => {
     if (hasValues.value)   sections.push({ id: 'section-values',   label: typeKind.value === 'enum' ? t('types.detail.values.title_enum', 'Members') : t('types.detail.values.title', 'Values') })
     if (hasUsedBy.value)   sections.push({ id: 'section-used-by',  label: t('types.detail.used_by.title', 'Used by') })
     if (hasExamples.value) sections.push({ id: 'section-examples', label: t('types.detail.examples.title', 'Examples') })
-    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
+    if (hasRelatedCategories.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
 })
 

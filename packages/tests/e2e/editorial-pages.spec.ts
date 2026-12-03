@@ -53,7 +53,7 @@ for (const entry of PAGES) {
         test('en-tête « Vallée » éditorial, un seul h1 relié à son id', async ({ page }) => {
             await open(page, entry.path, 'light')
             await expect(page.locator('[data-cy="enso-page-header"]')).toHaveCount(1)
-            await expect(page.locator('[data-cy="enso-page-header"]')).toHaveAttribute('data-family', 'editorial')
+            await expect(page.locator('[data-cy="enso-page-header"]')).toHaveAttribute('data-category', 'editorial')
             await expect(page.locator('h1')).toHaveCount(1)
             await expect(page.locator(`h1#${ entry.title }`)).toBeVisible()
         })
