@@ -174,6 +174,11 @@ defineExpose({})
         padding-block: 30px 60px;
     }
 
+    // Catalogue (liste et fiche, #1700) : mêmes 40 / 36 px, la bande ou la fiche enchaîne juste dessous.
+    &--catalog &__inner {
+        padding-block: 40px 36px;
+    }
+
     &__copy {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -300,7 +305,8 @@ defineExpose({})
 
 @media (max-width: 860px) {
     .enso-page-header {
-        &__inner {
+        &__inner,
+        &--catalog &__inner {
             padding-block-end: 130px;
         }
 

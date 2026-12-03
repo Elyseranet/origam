@@ -45,7 +45,7 @@ export async function fetchCatalogRows (db: any, kind: string): Promise<ICatalog
     return db
         .getRepository(DocEntry)
         .createQueryBuilder('e')
-        .select(['e.slug', 'e.name', 'e.category', 'e.domain', 'e.parent_slug'])
+        .select(['e.slug', 'e.name', 'e.category', 'e.domain', 'e.parent_slug', 'e.description_key', 'e.description_fallback'])
         .where('e.kind = :kind', { kind })
         .andWhere('e.orphaned_at IS NULL')
         .orderBy('e.name', 'ASC')

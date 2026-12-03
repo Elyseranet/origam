@@ -138,3 +138,17 @@ export interface IEnsoSectionProps {
 export interface IEnsoSectionSlots {
     default?: () => unknown
 }
+
+export interface IEnsoCodeBlockProps {
+    code: string
+    lang: string
+    /** `data-cy` du bloc ; le bouton Copier porte `${dataCy}-copy`. */
+    dataCy: string
+    /** Une ligne : le bouton Copier passe à droite du code au lieu de dessous (ligne d'import). */
+    inline?: boolean
+}
+
+/** `lead` : ce qui précède le bouton Copier dans l'en-tête du bloc (onglets, nom de fichier). */
+export interface IEnsoCodeBlockSlots {
+    lead?: () => unknown
+}

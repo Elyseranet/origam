@@ -9,4 +9,7 @@ export interface ICatalogCategory {
     /** Nom complet de la catégorie. */
     labelKey: string
     labelFallback: string
+    /** Introduction de la page d'index : la même clé que la page affiche sous son titre. */
+    introKey: string
+    introFallback: string
 }

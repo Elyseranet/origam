@@ -73,53 +73,15 @@
         </template>
 
         <template #default>
-          <div class="util-hero__chips">
-            <origam-chip
-              v-if="utilCategory"
-              color="primary"
-              size="small"
-              variant="outlined"
-              class="util-hero__category-chip"
-            >
-              {{ utilCategory }}
-            </origam-chip>
-
-            <origam-chip
-              size="small"
-              color="success"
-              variant="outlined"
-              prepend-icon="mdi-circle"
-              class="util-hero__status-chip"
-            >
-              {{ t('utils.detail.hero.stable_label', 'stable') }}
-            </origam-chip>
-          </div>
-
-          <div class="util-hero__bottom">
-            <catalog-import-button
-              v-if="displayDoc?.importStatement"
-              :statement="displayDoc.importStatement"
-              :data-cy="`util-import-btn-${slug}`"
-            />
-
-            <nav
-              v-if="displayDoc?.sourceFile"
-              class="util-hero__actions"
-              :aria-label="t('utils.detail.external_links_label', 'External resources')"
-            >
-              <origam-btn
-                :href="sourceUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="text"
-                size="small"
-                prepend-icon="mdi-github"
-                data-cy="util-source-link"
-              >
-                {{ t('utils.detail.hero.source_label', 'Source') }}
-              </origam-btn>
-            </nav>
-          </div>
+          <catalog-fiche-meta
+            kind="util"
+            :slug="slug"
+            :tags="heroTags"
+            :source-url="heroSourceUrl"
+            :source-label="t('utils.detail.hero.source_label', 'Source')"
+            :links-label="t('utils.detail.external_links_label', 'External resources')"
+            :import-statement="displayDoc?.importStatement"
+          />
         </template>
       </enso-page-header>
 
@@ -323,6 +285,7 @@
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
+import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
@@ -351,6 +314,20 @@ const hasNote     = computed(() => !!displayDoc.value?.noteFallback)
 
 const utilName    = computed(() => displayDoc.value?.name ?? slug.value)
 const utilCategory = computed(() => displayDoc.value?.category ?? '')
+
+/*********************************************************
+ * En-tête
+ *
+ * @description
+ * Les tags (catégorie, genre, statut) et le lien Source que `CatalogFicheMeta`
+ * pose sous l'introduction (#1700). Un tag sans libellé n'est pas rendu.
+ ********************************************************/
+const heroTags = computed<ICatalogFicheTag[]>(() => [
+    { key: 'category', label: utilCategory.value },
+    { key: 'status', label: t('utils.detail.hero.stable_label', 'stable'), isStatus: true }
+].filter(tag => tag.label))
+
+const heroSourceUrl = computed(() => displayDoc.value?.sourceFile ? sourceUrl.value : undefined)
 const utilDescFb  = computed(() => displayDoc.value?.descriptionFallback ?? '')
 
 const relatedEntry = (relSlug: string) => allEntries.value.find(e => e.slug === relSlug)
@@ -410,41 +387,6 @@ const tocSections = computed(() => {
     &__slug-code {
         display: inline-flex;
     }
-}
-
-.util-hero {
-    &__chips {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-
-    &__category-chip {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: 0.625rem;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-    }
-
-    &__status-chip {
-        font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__bottom {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--origam-space---4, 1rem);
-        flex-wrap: wrap;
-    }
-
-    &__actions {
-        display: flex;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-
 }
 
 .util-signature {

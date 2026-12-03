@@ -1355,9 +1355,10 @@
         "category_menu_label": "Changer de catégorie — actuelle : {name}",
         "related_show_all": "Voir les {count}",
         "related_show_fewer": "Afficher moins",
-        "prev_next_label": "Précédent et suivant dans cette catégorie",
+        "prev_next_label": "Précédent et suivant dans les {name}",
         "previous": "Précédent",
-        "next": "Suivant"
+        "next": "Suivant",
+        "other_category": "Autre catégorie"
     },
     "catalog_categories": {
         "component": {

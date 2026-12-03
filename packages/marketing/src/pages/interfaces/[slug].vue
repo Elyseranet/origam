@@ -73,51 +73,15 @@
         </template>
 
         <template #default>
-          <div class="interface-hero__chips">
-            <origam-chip
-              color="primary"
-              size="small"
-              variant="outlined"
-              class="interface-hero__kind-chip"
-            >
-              {{ t('interfaces.kind.interface', 'interface') }}
-            </origam-chip>
-
-            <origam-chip
-              v-if="interfaceCategory"
-              size="small"
-              variant="tonal"
-              class="interface-hero__category-chip"
-            >
-              {{ interfaceCategory }}
-            </origam-chip>
-          </div>
-
-          <div class="interface-hero__bottom">
-            <catalog-import-button
-              v-if="displayDoc?.importStatement"
-              :statement="displayDoc.importStatement"
-              :data-cy="`interface-import-btn-${slug}`"
-            />
-
-            <nav
-              v-if="displayDoc?.sourceFile"
-              class="interface-hero__actions"
-              :aria-label="t('interfaces.detail.external_links_label', 'External resources')"
-            >
-              <origam-btn
-                :href="sourceUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="text"
-                size="small"
-                prepend-icon="mdi-github"
-                data-cy="interface-source-link"
-              >
-                {{ t('interfaces.detail.hero.source_label', 'Source') }}
-              </origam-btn>
-            </nav>
-          </div>
+          <catalog-fiche-meta
+            kind="interface"
+            :slug="slug"
+            :tags="heroTags"
+            :source-url="heroSourceUrl"
+            :source-label="t('interfaces.detail.hero.source_label', 'Source')"
+            :links-label="t('interfaces.detail.external_links_label', 'External resources')"
+            :import-statement="displayDoc?.importStatement"
+          />
         </template>
       </enso-page-header>
 
@@ -276,6 +240,7 @@
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
+import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
 import { useReferenceDoc } from '~/composables/useApiReference'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { catalogDefinitionFacts } from '~/utils/catalog-definition.util'
@@ -315,6 +280,20 @@ const hasUsedBy   = computed(() => (displayDoc.value?.usedBy?.length ?? 0) > 0)
 
 const interfaceName     = computed(() => displayDoc.value?.name ?? slug.value)
 const interfaceCategory = computed(() => displayDoc.value?.category ?? '')
+
+/*********************************************************
+ * En-tête
+ *
+ * @description
+ * Les tags (catégorie, genre, statut) et le lien Source que `CatalogFicheMeta`
+ * pose sous l'introduction (#1700). Un tag sans libellé n'est pas rendu.
+ ********************************************************/
+const heroTags = computed<ICatalogFicheTag[]>(() => [
+    { key: 'kind', label: t('interfaces.kind.interface', 'interface') },
+    { key: 'category', label: interfaceCategory.value }
+].filter(tag => tag.label))
+
+const heroSourceUrl = computed(() => displayDoc.value?.sourceFile ? sourceUrl.value : undefined)
 const interfaceDescKey  = computed(() => displayDoc.value?.descriptionKey ?? '')
 const interfaceDescFb   = computed(() => displayDoc.value?.descriptionFallback ?? '')
 
@@ -389,40 +368,6 @@ useSeoMeta({
 
     &__slug-code {
         display: inline-flex;
-    }
-}
-
-.interface-hero {
-    &__chips {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-
-    &__kind-chip {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: 0.625rem;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-    }
-
-    &__category-chip {
-        font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__bottom {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--origam-space---4, 1rem);
-        flex-wrap: wrap;
-    }
-
-    &__actions {
-        display: flex;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
     }
 }
 

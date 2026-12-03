@@ -8,12 +8,7 @@
       :title-id="titleId"
     >
       <template #breadcrumb>
-        <origam-breadcrumb
-          :items="breadcrumbItems"
-          divider="/"
-          :border="0"
-          :data-cy="`${dataCy}-breadcrumb`"
-        />
+        <catalog-breadcrumb :kind="kind" />
       </template>
 
       <template #eyebrow>
@@ -100,13 +95,15 @@
         />
       </origam-container>
     </enso-section>
+
+    <origam-container class="catalog-index__nav home-container">
+      <catalog-prev-next :kind="kind" />
+    </origam-container>
   </article>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useCatalogIndex } from '~/composables/useCatalogIndex'
-import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
 import type { ICatalogIndexLayoutProps, ICatalogIndexLayoutSlots } from '~/interfaces/catalog-index.interface'
 
@@ -157,20 +154,13 @@ const {
 } = await useCatalogIndex(props.kind)
 
 /*********************************************************
- * Fil d'Ariane
+ * Traduction
  *
  * @description
- * Accueil / Fonctionnalités / page courante : les huit listes vivent toutes
- * dans la section « Fonctionnalités » de la navigation (`nav.const.ts`).
+ * Le fil d'Ariane et la navigation vers la liste voisine (#1700) lisent `kind`,
+ * comme sur les fiches : `CatalogBreadcrumb` et `CatalogPrevNext`.
  ********************************************************/
 const { t } = useT()
-const { localeHref } = useLocaleHref()
-
-const breadcrumbItems = computed(() => [
-    { title: t('nav.home', 'Home'), to: localeHref('/') },
-    { title: t('nav.sections.features', 'Features') },
-    { title: props.current }
-])
 </script>
 
 <style scoped lang="scss">
@@ -196,6 +186,14 @@ const breadcrumbItems = computed(() => [
 
         display: grid;
         gap: 16px;
+    }
+
+    &__nav {
+        --site-gutter: var(--home-gutter);
+        --origam-container---width: 100%;
+        --origam-container---max-width: calc(var(--home-container-max) + 2 * var(--site-gutter));
+
+        padding-block: 40px;
     }
 }
 </style>

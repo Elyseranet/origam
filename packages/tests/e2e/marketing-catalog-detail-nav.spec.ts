@@ -28,9 +28,11 @@ import { expect, test } from '@playwright/test'
 const KINDS = ['component', 'composable', 'directive', 'enum', 'interface', 'type', 'util', 'const'] as const
 
 interface ICatalogRow { slug: string; parentSlug?: string | null; category?: string; domain?: string }
+interface INeighbourCard { slug: string; name: string; category: string | null; descriptionKey: string | null; descriptionFallback: string | null }
 interface INeighbours {
-    prev: { slug: string; name: string } | null
-    next: { slug: string; name: string } | null
+    category: string | null
+    prev: INeighbourCard | null
+    next: INeighbourCard | null
     related: Array<{ kind: string; entries: Array<{ slug: string; name: string }> }>
 }
 
@@ -294,3 +296,136 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
         }
     })
 })
+
+test.describe('En-tête et navigation des pages de feature (#1700)', () => {
+    test('l’API des voisins renvoie le groupe d’index et la description de chaque voisin', async ({ request }) => {
+        const body: INeighbours = await (await request.get('/api/reference/neighbours/component/btn')).json()
+
+        expect(body.category).toBe('Form & Input')
+        expect(body.prev).toMatchObject({ slug: 'snackbar', category: 'Feedback & Status' })
+        expect(body.next).toMatchObject({ slug: 'checkbox', category: 'Form & Input' })
+        expect(body.next?.descriptionFallback?.length).toBeGreaterThan(10)
+
+        // Un composable est groupé par DOMAINE, pas par catégorie.
+        const composable: INeighbours = await (await request.get('/api/reference/neighbours/composable/use-color')).json()
+
+        expect(composable.category).toBe('Commons')
+    })
+
+    test('fiche : le nav dit « dans les composants », jamais « famille », et chaque cellule est UN lien', async ({ page }) => {
+        await page.goto('/components/btn', { waitUntil: 'networkidle' })
+
+        const nav = page.locator('[data-cy="catalog-prev-next"]')
+        const label = await nav.getAttribute('aria-label')
+
+        expect(label).toMatch(/components/i)
+        expect(label).not.toMatch(/famil/i)
+
+        for (const cy of ['catalog-prev', 'catalog-next']) {
+            const cell = page.locator(`[data-cy="${cy}"]`)
+
+            await expect(cell.locator('a')).toHaveCount(0)
+            // Le nom accessible est le texte visible (label-content-name-mismatch) : pas d'aria-label.
+            await expect(cell).not.toHaveAttribute('aria-label', /.*/)
+            await expect(cell).toContainText(/Snackbar|Checkbox/)
+            await expect(cell.locator('.catalog-prev-next__category')).not.toBeEmpty()
+            await expect(cell.locator('.catalog-prev-next__description')).not.toBeEmpty()
+        }
+
+        // Snackbar est d’un autre groupe que Btn, Checkbox du même.
+        await expect(page.locator('[data-cy="catalog-prev"] [data-cy="catalog-other-category"]')).toBeVisible()
+        await expect(page.locator('[data-cy="catalog-next"] [data-cy="catalog-other-category"]')).toHaveCount(0)
+    })
+
+    test('fiche : <link rel="prev|next"> dans le head, les mêmes que les liens de la page', async ({ page }) => {
+        await page.goto('/components/btn', { waitUntil: 'networkidle' })
+
+        const heads = await page.evaluate(() => ['prev', 'next'].map(rel => document.head.querySelector(`link[rel="${rel}"]`)?.getAttribute('href') ?? null))
+
+        expect(heads).toEqual(['/components/snackbar', '/components/checkbox'])
+        await expect(page.locator('[data-cy="catalog-prev"]')).toHaveAttribute('href', heads[0]!)
+        await expect(page.locator('[data-cy="catalog-next"]')).toHaveAttribute('href', heads[1]!)
+    })
+
+    test('liste : voisin = catégorie suivante dans l’ordre du catalogue, pas de précédent pour la première', async ({ page }) => {
+        await page.goto('/components', { waitUntil: 'networkidle' })
+
+        await expect(page.locator('[data-cy="catalog-prev-next"]')).toHaveAttribute('aria-label', /features/i)
+        await expect(page.locator('[data-cy="catalog-prev"]')).toHaveCount(0)
+        await expect(page.locator('[data-cy="catalog-next"]')).toHaveAttribute('href', '/composables')
+        await expect(page.locator('[data-cy="catalog-next"]')).toHaveAttribute('rel', 'next')
+
+        await page.goto('/utils', { waitUntil: 'networkidle' })
+        await expect(page.locator('[data-cy="catalog-next"]')).toHaveCount(0)
+        await expect(page.locator('[data-cy="catalog-prev"]')).toHaveAttribute('href', '/consts')
+    })
+
+    test('le même fil d’Ariane sur la liste et sur la fiche', async ({ page }) => {
+        const crumbs = async (path: string, kind: string) => {
+            await page.goto(path, { waitUntil: 'networkidle' })
+
+            const text = await page.locator(`[data-cy="${kind}-breadcrumb"]`).innerText()
+
+            return text.split(/\s*\/\s*|\n+/).map(part => part.trim()).filter(Boolean)
+        }
+
+        expect(await crumbs('/components', 'component')).toEqual(['Home', 'Features', 'Components'])
+        expect(await crumbs('/components/btn', 'component')).toEqual(['Home', 'Features', 'Components', 'Btn'])
+    })
+
+    test('focus clavier visible de 2 px et transition de survol coupée sous prefers-reduced-motion', async ({ page }) => {
+        await page.goto('/components/btn', { waitUntil: 'networkidle' })
+
+        const next = page.locator('[data-cy="catalog-next"]')
+
+        await next.focus()
+        await page.keyboard.press('Shift+Tab')
+        await page.keyboard.press('Tab')
+        await expect(next).toBeFocused()
+        expect(await next.evaluate(el => getComputedStyle(el).outlineWidth)).toBe('2px')
+        expect(await next.evaluate(el => getComputedStyle(el).transitionDuration)).not.toBe('0s')
+
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        // Le DS ramène les durées à 0,01 ms sous reduced-motion (`1e-05s`), jamais exactement 0.
+        expect(await next.evaluate(el => parseFloat(getComputedStyle(el).transitionDuration))).toBeLessThan(0.001)
+    })
+
+    test('fiche : tags du site, bouton Source et import dans le bloc de code sombre à bouton Copier doré', async ({ page }) => {
+        await page.goto('/components/btn', { waitUntil: 'networkidle' })
+
+        await expect(page.locator('[data-cy="component-tag-category"]')).toContainText('Form & Input')
+        await expect(page.locator('[data-cy="component-tag-status"]')).toContainText(/stable/i)
+
+        const block = page.locator('[data-cy="component-import-btn-btn"]')
+
+        await expect(block).toContainText("import { OrigamBtn } from 'origam/components'")
+        await expect(block.locator('[data-cy="component-import-btn-btn-copy"]')).toBeVisible()
+
+        const [panel, copy] = await Promise.all([
+            block.evaluate(el => getComputedStyle(el).backgroundColor),
+            block.locator('[data-cy="component-import-btn-btn-copy"]').evaluate(el => getComputedStyle(el).backgroundColor)
+        ])
+
+        // Panneau sombre, bouton doré (amber-400), comme sur /installation.
+        expect(panel).toBe('rgb(20, 13, 29)')
+        expect(copy).not.toBe('rgba(0, 0, 0, 0)')
+    })
+
+    test('390 px : liste et fiche sans défilement horizontal, cellules empilées', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 })
+
+        for (const path of ['/components', '/components/btn']) {
+            await page.goto(path, { waitUntil: 'networkidle' })
+            expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
+
+            const nav = page.locator('[data-cy="catalog-prev-next"]')
+
+            await nav.scrollIntoViewIfNeeded()
+
+            const cols = await nav.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)
+
+            expect(cols).toBe(1)
+        }
+    })
+})
+

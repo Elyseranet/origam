@@ -73,51 +73,15 @@
         </template>
 
         <template #default>
-          <div class="type-hero__chips">
-            <origam-chip
-              :color="typeKind === 'enum' ? 'secondary' : 'primary'"
-              size="small"
-              variant="outlined"
-              class="type-hero__kind-chip"
-            >
-              {{ typeKind === 'enum' ? t('types.kind.enum', 'enum') : t('types.kind.type', 'type') }}
-            </origam-chip>
-
-            <origam-chip
-              v-if="typeCategory"
-              size="small"
-              variant="tonal"
-              class="type-hero__category-chip"
-            >
-              {{ typeCategory }}
-            </origam-chip>
-          </div>
-
-          <div class="type-hero__bottom">
-            <catalog-import-button
-              v-if="displayDoc?.importStatement"
-              :statement="displayDoc.importStatement"
-              :data-cy="`type-import-btn-${slug}`"
-            />
-
-            <nav
-              v-if="displayDoc?.sourceFile"
-              class="type-hero__actions"
-              :aria-label="t('types.detail.external_links_label', 'External resources')"
-            >
-              <origam-btn
-                :href="sourceUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="text"
-                size="small"
-                prepend-icon="mdi-github"
-                data-cy="type-source-link"
-              >
-                {{ t('types.detail.hero.source_label', 'Source') }}
-              </origam-btn>
-            </nav>
-          </div>
+          <catalog-fiche-meta
+            kind="type"
+            :slug="slug"
+            :tags="heroTags"
+            :source-url="heroSourceUrl"
+            :source-label="t('types.detail.hero.source_label', 'Source')"
+            :links-label="t('types.detail.external_links_label', 'External resources')"
+            :import-statement="displayDoc?.importStatement"
+          />
         </template>
       </enso-page-header>
 
@@ -265,6 +229,7 @@
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
+import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
 import { useReferenceDoc } from '~/composables/useApiReference'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { catalogDefinitionFacts } from '~/utils/catalog-definition.util'
@@ -307,6 +272,20 @@ const hasUsedBy   = computed(() => (displayDoc.value?.usedBy?.length ?? 0) > 0)
 const typeName         = computed(() => displayDoc.value?.name ?? catalogEntry.value?.name ?? slug.value)
 const typeKind         = computed(() => displayDoc.value?.kind ?? catalogEntry.value?.kind ?? 'type')
 const typeCategory     = computed(() => displayDoc.value?.category ?? catalogEntry.value?.category ?? '')
+
+/*********************************************************
+ * En-tête
+ *
+ * @description
+ * Les tags (catégorie, genre, statut) et le lien Source que `CatalogFicheMeta`
+ * pose sous l'introduction (#1700). Un tag sans libellé n'est pas rendu.
+ ********************************************************/
+const heroTags = computed<ICatalogFicheTag[]>(() => [
+    { key: 'kind', label: typeKind.value === 'enum' ? t('types.kind.enum', 'enum') : t('types.kind.type', 'type') },
+    { key: 'category', label: typeCategory.value }
+].filter(tag => tag.label))
+
+const heroSourceUrl = computed(() => displayDoc.value?.sourceFile ? sourceUrl.value : undefined)
 const typeDescKey      = computed(() => displayDoc.value?.descriptionKey ?? catalogEntry.value?.descriptionKey ?? '')
 const typeDescFallback = computed(() => displayDoc.value?.descriptionFallback ?? catalogEntry.value?.descriptionFallback ?? '')
 
@@ -367,40 +346,6 @@ useSeoMeta({
 
     &__slug-code {
         display: inline-flex;
-    }
-}
-
-.type-hero {
-    &__chips {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-
-    &__kind-chip {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: 0.625rem;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-    }
-
-    &__category-chip {
-        font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__bottom {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--origam-space---4, 1rem);
-        flex-wrap: wrap;
-    }
-
-    &__actions {
-        display: flex;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
     }
 }
 

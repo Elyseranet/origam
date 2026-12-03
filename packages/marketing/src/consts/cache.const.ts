@@ -46,7 +46,8 @@ export const EXTERNAL_CACHE_TTL_SECONDS = 3600
  * au rendu) ; une entrée v5 porte encore ce champ.
  *
  * v7 (intégration #1680–#1686, #1700) : les lignes exposed / cssVars / tokens des fiches sont normalisées
- * en IReferenceRow et les fiches de catégorie changent de forme ; une entrée v6 (listes seules) n'a pas ces formes.
+ * en IReferenceRow, les fiches de catégorie changent de forme et les voisins prev / next portent leur groupe
+ * d'index et leur description ; une entrée v6 (listes seules) n'a pas ces formes.
  *
  * Inutile en revanche pour un changement qui ne modifie pas la forme (valeur
  * corrigée, requête optimisée) : le TTL suffit.

@@ -88,55 +88,38 @@
             {{ snippetSub(activeSnippet(step)) }}
           </p>
 
-          <origam-theme-provider
-            mode="dark"
+          <enso-code-block
+            :code="activeSnippet(step).code"
+            :lang="activeSnippet(step).lang"
+            :data-cy="activeSnippet(step).dataCy"
             class="installation-band__ink"
           >
-            <origam-code
-              :code="activeSnippet(step).code"
-              :lang="activeSnippet(step).lang"
-              copyable
-              class="installation-band__code"
-              :data-cy="activeSnippet(step).dataCy"
-            >
-              <template #header="{ copy, copied }">
-                <origam-tabs
-                  v-if="step.hasTabs"
-                  v-model="activeValues[step.id]"
-                  variant="underline"
-                  color="primary"
-                  class="installation-band__tabs"
-                  :aria-label="t(step.tabsLabelKey ?? '', step.tabsLabelFallback)"
+            <template #lead>
+              <origam-tabs
+                v-if="step.hasTabs"
+                v-model="activeValues[step.id]"
+                variant="underline"
+                color="primary"
+                class="installation-band__tabs"
+                :aria-label="t(step.tabsLabelKey ?? '', step.tabsLabelFallback)"
+              >
+                <origam-tab
+                  v-for="snippet in step.snippets"
+                  :key="snippet.value"
+                  :value="snippet.value"
+                  :data-cy="`installation-tab-${ snippet.value }`"
                 >
-                  <origam-tab
-                    v-for="snippet in step.snippets"
-                    :key="snippet.value"
-                    :value="snippet.value"
-                    :data-cy="`installation-tab-${ snippet.value }`"
-                  >
-                    {{ tabLabel(snippet) }}
-                  </origam-tab>
-                </origam-tabs>
+                  {{ tabLabel(snippet) }}
+                </origam-tab>
+              </origam-tabs>
 
-                <span
-                  v-else
-                  class="installation-band__filename"
-                  data-cy="origam-code-filename"
-                >{{ activeSnippet(step).filename }}</span>
-
-                <origam-btn
-                  variant="flat"
-                  size="small"
-                  prepend-icon="mdi-content-copy"
-                  class="installation-band__copy"
-                  :data-cy="`${ activeSnippet(step).dataCy }-copy`"
-                  @click="copy"
-                >
-                  {{ copyLabel(copied) }}
-                </origam-btn>
-              </template>
-            </origam-code>
-          </origam-theme-provider>
+              <span
+                v-else
+                class="installation-band__filename"
+                data-cy="origam-code-filename"
+              >{{ activeSnippet(step).filename }}</span>
+            </template>
+          </enso-code-block>
 
           <p
             v-if="step.noteKey"
@@ -299,8 +282,6 @@ const activeSnippet = (step: IInstallationStepView): IInstallationSnippet =>
 
 const tabLabel = (snippet: IInstallationSnippet): string => snippet.label ?? t(snippet.labelKey ?? '', snippet.labelFallback)
 const snippetSub = (snippet: IInstallationSnippet): string => t(snippet.subKey ?? '', snippet.subFallback)
-const copyLabel = (copied: boolean): string => (copied ? t('installation.steps.install.copied', 'Copied') : t('installation.steps.install.copy', 'Copy'))
-
 /*********************************************************
  * Expose
  *
@@ -437,36 +418,6 @@ defineExpose({})
         min-inline-size: 0;
     }
 
-    &__code {
-        --origam-code---background-color: var(--origam-color__surface---sunken);
-        --origam-code---border-color: var(--origam-color__border---subtle);
-        --origam-code---border-radius: 16px;
-        --origam-code---padding-block: 18px;
-        --origam-code---padding-inline: 20px;
-        --origam-code---font-size: 13.5px;
-        --origam-code---line-height: 1.75;
-        --origam-code__header---background-color: transparent;
-        --origam-code__header---padding-block: 8px;
-        --origam-code__header---padding-inline: 14px;
-
-        box-shadow: 0 24px 60px -34px color-mix(in srgb, var(--origam-color__neutral---900) 80%, transparent);
-
-        :deep(.origam-code__code span) {
-            color: var(--shiki-dark);
-        }
-
-        :deep(.shiki) {
-            background-color: transparent;
-        }
-
-        :deep(.origam-code__header) {
-            align-items: stretch;
-            gap: var(--origam-space---4, 1rem);
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-    }
-
     &__filename {
         align-self: center;
         font-size: 12.5px;
@@ -477,14 +428,6 @@ defineExpose({})
     &__tabs {
         align-self: stretch;
         --origam-tabs---border-width: 0;
-    }
-
-    &__copy {
-        flex-shrink: 0;
-        align-self: center;
-        margin-inline-start: auto;
-        --origam-btn---background-color: var(--origam-color__amber---400);
-        --origam-btn---color: var(--origam-color__neutral---900);
     }
 }
 
