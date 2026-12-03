@@ -141,8 +141,10 @@ test.describe('404 — comportement', () => {
 
     test('« Retour à l\'accueil » efface l\'erreur et ouvre l\'accueil', async ({ page }) => {
         await open(page, UNKNOWN_EN, 'light')
+        // Le premier clic peut tomber avant l'hydratation ; on re-clique, mais avec un délai court : une fois
+        // l'erreur effacée, le bouton n'existe plus et un clic sans délai attendrait jusqu'à la fin du poll.
         await expect.poll(async () => {
-            await page.locator('[data-cy="error-page-home"]').click()
+            await page.locator('[data-cy="error-page-home"]').click({ timeout: 1_000 }).catch(() => {})
             return page.locator('[data-cy="error-page"]').count()
         }, { timeout: 20_000 }).toBe(0)
         await expect(page).toHaveURL(/\/$/)
