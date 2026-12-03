@@ -25,6 +25,12 @@ const MARKETING_GREEN_SPECS = [
     // #1693 — ouvrir un OrigamSelect a la souris ne fait pas defiler la page (fiche /components/btn).
     'marketing-select-open-no-scroll.spec.ts',
 
+    // #1659 — le rayon du bouton vient du DS, pas d'un re-pointage de `_shared.css` (clair et sombre).
+    'marketing-btn-radius.spec.ts',
+
+    // #1655 — la fiche Alert et l'erreur d'import de /theming passent par `status` (clair et sombre).
+    'marketing-alert-status.spec.ts',
+
     // #1428 — contraste AA des CTA primaires, 8 marques x 2 modes.
     'home-cta-contrast.spec.ts',
 

@@ -471,7 +471,7 @@
               "label": "closable",
               "props": {
                 "text": "Click × to close.",
-                "color": "primary",
+                "status": "info",
                 "title": "Dismissable",
                 "closable": true
               }

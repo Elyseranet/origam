@@ -57,7 +57,7 @@ export const ensoLightTheme: IOrigamTheme = {
     ...baseLight,
     name: 'enso',
     label: 'Enso',
-    // `--origam-radius---btn` : token du site (_shared.css le lit en :root:root) ; sans lui le bouton retombe à 10px
+    // `--origam-radius---btn` : token du site, lu par le déclencheur de recherche de l'en-tête et la page des directives (le bouton, lui, suit `--origam-btn---border-radius` du DS : 12px)
     vars: { ...baseLight.vars, rounded: { ...baseLight.vars?.rounded, btn: '12px' } },
     components: { ...baseLight.components, ...components },
     cssVars: { ...cssVars, '--origam-btn---border-color': '#171717' } // #1488, repris d'origam.theme.ts

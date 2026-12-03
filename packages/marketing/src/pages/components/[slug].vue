@@ -609,7 +609,7 @@
               v-model:scene="playgroundScene"
               :registry="hostEntry.registry"
               :theme="playgroundTheme"
-              :mode="playgroundResolvedMode"
+              :mode="playgroundMode"
               embedded
               class="component-playground__engine"
               data-cy="component-playground-engine"
@@ -1265,12 +1265,9 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
    * (follow the site) until the Light / Dark / Auto group says otherwise
    * (#1173). Neither ever changes the site itself.
    */
-  const { theme: siteTheme, resolvedMode: siteMode } = useTheme()
+  const { theme: siteTheme } = useTheme()
   const playgroundTheme = ref<string>(siteTheme.value)
   const playgroundMode = ref<TMode>(COLOR_MODE.AUTO)
-  const playgroundResolvedMode = computed<TMode>(() =>
-    playgroundMode.value === COLOR_MODE.AUTO ? siteMode.value : playgroundMode.value
-  )
 
   const playgroundThemeItems = computed(() =>
     PLAYGROUND_HOST_THEMES.map(theme => ({ title: t(theme.labelKey, theme.labelFallback), value: theme.key }))
