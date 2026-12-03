@@ -18,6 +18,17 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.48.13',
+        date: '2026-12-03',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v24813.summary',
+        summaryFallback: '1 addition. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v24813.h1', textFallback: 'props thémables manquantes : OrigamPagination rounded, OrigamChart border (#1745)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.48.12',
         date: '2026-12-03',
         type: 'patch',

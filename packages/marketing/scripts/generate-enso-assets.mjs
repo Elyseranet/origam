@@ -114,8 +114,18 @@ if (want('cloud-1')) {
     const { data, info } = await sharp(SKY).extract({ left: 0, top: 50, width: 1180, height: 420 }).removeAlpha().raw().toBuffer({ resolveWithObject: true })
     const sheet = await sharp(unpaper(data, 1, 90, 0.2), { raw: { width: info.width, height: info.height, channels: 4 } }).resize(900).png().toBuffer()
     const meta = await sharp(sheet).metadata()
-    const half = await sharp(sheet).extract({ left: 0, top: 0, width: 460, height: meta.height }).png().toBuffer()
-    const cloud = await sharp(half).trim({ threshold: 5 }).png().toBuffer()
+    const half = await sharp(sheet).extract({ left: 0, top: 0, width: 460, height: meta.height }).raw().toBuffer({ resolveWithObject: true })
+    /* #1748 : le kit coupe le nuage à sa propre bordure gauche et le recadrage de droite le tranche en plein pigment ;
+       l'alpha retombe donc à 0 sur RAMP px de chaque côté, puis une marge transparente borde le tout. */
+    const { width: W, height: H } = half.info
+    const RAMP = 70, out = Buffer.from(half.data)
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const k = Math.min(1, x / RAMP, (W - 1 - x) / RAMP)
+        out[(y * W + x) * 4 + 3] = Math.round(out[(y * W + x) * 4 + 3] * k)
+    }
+    const MARGIN = 6
+    const cloud = await sharp(await sharp(out, { raw: { width: W, height: H, channels: 4 } }).trim({ threshold: 5 }).png().toBuffer())
+        .extend({ top: MARGIN, bottom: MARGIN, left: MARGIN, right: MARGIN, background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer()
     for (const width of [250, 500]) await write(sharp(cloud), 'shared', 'cloud-1', width, 60)
 }
 

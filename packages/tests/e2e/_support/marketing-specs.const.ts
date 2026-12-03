@@ -46,6 +46,7 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/catalog-slot-zones.spec.ts',
     '**/editorial-pages.spec.ts',
     '**/enso-section-rhythm.spec.ts',
+    '**/enso-lot-d-layout-navigation.spec.ts',
     '**/global-cta.spec.ts',
     '**/theming-feedback-tokens.spec.ts',
     '**/home-*.spec.ts',
