@@ -37,7 +37,10 @@ const components = {
     // Dialog : surface FLOTTANTE (ombre lg) ; les props passent par la carte qu'il enveloppe.
     'origam-dialog': { ...PAPER_SURFACE, bgColor: RAISED, elevation: 'lg' },
     'origam-picker': { bgColor: RAISED }, // le reste attend #1745
-    'origam-blockquote': { rounded: 'lg' }
+    'origam-blockquote': { rounded: 'lg' },
+    // Media (#1649 lot F) : le lecteur vidéo reste noir (média), le lecteur audio est une surface du flux.
+    'origam-video': PAPER_SURFACE,
+    'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED }
 }
 
 // Watermark : le motif est un SVG en data-URI, où `var()` ne se résout pas : encre en valeur, par mode.
