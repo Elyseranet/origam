@@ -8,6 +8,7 @@
     border
     :border-color="borderColor"
     :bg-color="backgroundColor"
+    flat
     :data-cy="dataCy"
     :data-tile="`${tile.cols}x${tile.rows}`"
     :data-shape="shape"
@@ -150,7 +151,11 @@ const tileClasses = computed(() => [
 ])
 
 const backgroundColor = 'var(--origam-color__surface---raised)'
-const borderColor = 'var(--catalog-tile__border---color)'
+// Sans `flat`, OrigamCard assombrit son fond de 20 % au survol (`color-mix(…, black 20%)`) : c'est le voile gris de la carte entière.
+// `flat` coupe cet état de survol (mesuré : le fond reste rgb(255,250,247)). La prop `hover` pouvait fixer le fond, mais un objet de survol par
+// carte coûtait ~1 s de rendu sur les 1 010 cartes de /interfaces. La bordure passe par une variable que le CSS rebascule au survol ET
+// au focus clavier d'un enfant (que l'état de souris de `hover` ne couvre pas) : même rendu pour les deux.
+const borderColor = 'var(--catalog-tile---border)'
 
 /*********************************************************
  * Contenu
@@ -214,6 +219,7 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
 
 .catalog-tile {
     --catalog-tile---dot: var(--origam-color__action--primary---bg);
+    --catalog-tile---border: var(--catalog-tile__border---color);
     --catalog-tile---icon: 112px;
     --catalog-tile---users-icon: 52px;
 
@@ -225,7 +231,7 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
     min-block-size: 0;
     padding: 0;
     overflow: hidden;
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition: border-color var(--origam-motion__duration---medium) var(--origam-motion__easing---standard);
 
     @each $pastel in $pastels {
         &--pastel-#{$pastel} {
@@ -243,17 +249,34 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         --catalog-tile---dot: var(--origam-color__pastel--lavande---dot);
     }
 
-    &:hover,
-    &:has(:focus-visible) {
-        --origam-card---border-color: var(--origam-color__action--primary---bg);
-
-        border-color: var(--origam-color__action--primary---bg);
-        transform: translateY(-2px);
-    }
-
+    // Survol et focus clavier : même rendu, sans voile ni déplacement ; le fond ne change pas. Le focus ajoute l'anneau primaire.
     &:has(.catalog-tile__link:focus-visible) {
         outline: 2px solid var(--origam-color__action--primary---bg);
         outline-offset: 2px;
+    }
+
+    &:is(:hover, :has(.catalog-tile__link:focus-visible)) {
+        --catalog-tile---border: var(--catalog-tile---dot);
+
+        .catalog-tile__link :deep(.origam-btn__content) {
+            background-size: 100% 2px;
+        }
+
+        // La flèche n'existe qu'au survol et au focus : un pseudo-élément posé au repos sur chacune des 1 010 cartes de /interfaces
+        // coûtait 3,5 s au retour à la liste complète (CPU 4× plus lent). Elle entre par un fondu, coupé sous reduced-motion.
+        .catalog-tile__name::after {
+            content: '\2192';
+            flex: none;
+            font-size: 15px;
+            line-height: 1;
+            color: var(--catalog-tile---dot);
+            pointer-events: none;
+            animation: catalog-tile-arrow-in var(--origam-motion__duration---slow) var(--origam-motion__easing---decelerate) both;
+        }
+
+        .catalog-tile__icon {
+            transform: scale(1.07) rotate(-2deg);
+        }
     }
 
     &--horizontal :deep(.origam-card__content) {
@@ -308,6 +331,7 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
 
         position: relative;
         z-index: 1;
+        transition: transform var(--origam-motion__duration---xslow) var(--origam-motion__easing---decelerate);
     }
 
     &__plate--users &__icon {
@@ -381,6 +405,9 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         --origam-title---letter-spacing: normal;
         --origam-title---line-height: 1.25;
 
+        display: flex;
+        align-items: center;
+        gap: 6px;
         margin: 0;
         color: var(--origam-color__text---primary);
 
@@ -404,6 +431,9 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         --origam-btn---height-sm: 0px;
         --origam-btn---min-width: 0;
 
+        // shortcut: le voile du bouton-lien étiré couvrirait toute la carte, on le coupe par la variable (pas de prop), remplacer par la prop de #1736 / le mode « carte entièrement cliquable » de #1735
+        --origam-btn---overlay-opacity-hover: 0;
+
         position: static;
         font-size: inherit;
         font-weight: inherit;
@@ -425,9 +455,15 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
             display: block;
         }
 
+        // Le trait d'encre se déroule sous le nom, dans la couleur du pastel.
         :deep(.origam-btn__content) {
+            inline-size: fit-content;
+            max-inline-size: 100%;
             overflow: hidden;
             text-overflow: ellipsis;
+            padding-block-end: 1px;
+            background: linear-gradient(var(--catalog-tile---dot), var(--catalog-tile---dot)) 0 100% / 0 2px no-repeat;
+            transition: background-size var(--origam-motion__duration---slow) var(--origam-motion__easing---decelerate);
         }
 
         &::after {
@@ -520,13 +556,21 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .catalog-tile {
+    .catalog-tile,
+    .catalog-tile__icon,
+    .catalog-tile__link :deep(.origam-btn__content) {
         transition: none;
+    }
 
-        &:hover,
-        &:has(:focus-visible) {
-            transform: none;
-        }
+    .catalog-tile:is(:hover, :has(.catalog-tile__link:focus-visible)) .catalog-tile__name::after {
+        animation: none;
+    }
+}
+
+@keyframes catalog-tile-arrow-in {
+    from {
+        opacity: 0;
+        translate: -6px 0;
     }
 }
 </style>
