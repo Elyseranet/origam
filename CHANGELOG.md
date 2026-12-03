@@ -16,6 +16,14 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.48.10] - 2026-12-03
+
+### Security — `isCssColor` refuse une couleur qui injecte des déclarations CSS (#1674)
+
+- Cause : seul le début de la valeur était ancré, donc `#fff; position: fixed` passait pour une couleur et se retrouvait interpolé dans le style inline et dans les règles `useStyle`.
+- Correctif : une valeur contenant `;`, `{`, `}`, `\`, `<`, `>`, `@`, `/*` ou un appel `url(` / `image(` / `image-set(` / `src(` / `expression(` n'est plus reconnue comme couleur. Elle est ignorée, comme toute valeur qui n'est pas une couleur.
+- Vérifié : TU `color.util.spec.ts` et e2e `color-injection.spec.ts`, rouges sur le parent, verts après.
+
 ## [2.48.9] - 2026-12-03
 
 ### Fixed — `OrigamExpansionPanel` : le voile de survol de l'en-tête ne recouvre plus tout le panneau (#1704)
