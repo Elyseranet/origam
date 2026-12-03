@@ -129,6 +129,8 @@ test.describe('zones de slot — 390 px', () => {
         })
 
         await button.tap()
+        // #1740 : en CI le pointeur sort de la liste juste après le clic (cascade de `mouseleave`) ; la zone choisie reste allumée.
+        await page.mouse.move(0, 0)
 
         try {
             await expect(button).toHaveAttribute('aria-pressed', 'true')
@@ -138,5 +140,16 @@ test.describe('zones de slot — 390 px', () => {
             await test.info().attach('zone-events', { body: log, contentType: 'text/plain' })
             throw error
         }
+
+        // Échap lève la sélection ; un second tap sur le même bouton aussi.
+        await page.keyboard.press('Escape')
+        await expect(lit(page)).toHaveCount(0)
+        await expect(button).toHaveAttribute('aria-pressed', 'false')
+        await button.tap()
+        await page.mouse.move(0, 0)
+        await expect(lit(page).first()).toBeVisible()
+        await button.tap()
+        await page.mouse.move(0, 0)
+        await expect(lit(page)).toHaveCount(0)
     })
 })
