@@ -32,7 +32,16 @@ const components = {
     'origam-number-field': { variant: 'outlined', rounded: 'lg' },
     'origam-password-field': { variant: 'outlined', rounded: 'lg' },
     'origam-progress-linear': { color: 'primary', rounded: true },
-    'origam-alert': ALERT_C
+    'origam-alert': ALERT_C,
+    // Lot D (#1649) : Layout & Structure + Navigation
+    'origam-divider': { color: 'var(--origam-color__border---default)' },
+    'origam-drawer': { ...PAPER_SURFACE, bgColor: RAISED },
+    'origam-system-bar': { ...PAPER_SURFACE, bgColor: RAISED },
+    'origam-tabs': { variant: 'underline', color: 'primary' },
+    // Pagination : pas d'IRoundedProps (#1745) ni de canal « page active » (#1658) — filet seul, coins laissés au DS
+    'origam-pagination': { elevation: 'none', border: true, borderColor: HAIRLINE },
+    'origam-stepper': { ...PAPER_SURFACE, bgColor: RAISED },
+    'origam-bottom-nav': { ...PAPER_SURFACE, bgColor: RAISED }
 }
 
 // Tier 3, faute de prop (en attendant #1656) : bandeau d'en-tête du Code et de la Table.

@@ -59,6 +59,10 @@ const MARKETING_GREEN_SPECS = [
     // #1587 — pages éditoriales enso : en-tête Vallée, scène Crépuscule globale (#1619), rythme de fonds.
     'editorial-pages.spec.ts',
 
+    // #1649 (lot D) — familles Layout & Structure + Navigation au thème enso : surface à plat (Drawer, SystemBar,
+    // Stepper, BottomNav), filet de la Pagination, Tabs soulignés, Divider border.default, contraste AA, clair et sombre.
+    'enso-lot-d-layout-navigation.spec.ts',
+
     // #1620 — rythme de fonds et jonctions (EnsoSection) sur les pages hors fiches et installation.
     'enso-section-rhythm.spec.ts',
 
