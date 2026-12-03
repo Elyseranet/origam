@@ -610,6 +610,7 @@
               :registry="hostEntry.registry"
               :theme="playgroundTheme"
               :mode="playgroundResolvedMode"
+              :locale="locale"
               embedded
               class="component-playground__engine"
               data-cy="component-playground-engine"
@@ -983,7 +984,7 @@
   import type { IComponentDoc } from '~/interfaces/components-catalog.interface'
   import type { IReferenceRow } from '~/interfaces/reference-row.interface'
 
-  const { t, tn } = useT()
+  const { t, tn, locale } = useT()
   const { localeHref } = useLocaleHref()
 
   const rowDescription = (item: IReferenceRow): string => (

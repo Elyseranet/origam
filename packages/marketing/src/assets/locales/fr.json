@@ -719,6 +719,1446 @@
             "mode_dark": "Sombre",
             "mode_auto": "Auto",
             "mode_label": "Mode de l'aperçu"
+        },
+        "alert": {
+            "anatomy": {
+                "append": "Zone de fin (grid-area: append), entre le contenu et le bouton de fermeture. Affiche <code>appendIcon</code> ou <code>appendAvatar</code>, ou le slot <code>#append</code>.",
+                "body": "Zone de corps. Contient le slot <code>#text</code> ou la prop <code>text</code>, ainsi que le slot <code>#default</code>.",
+                "close": "Zone du bouton de fermeture (grid-area: close). Affichée uniquement si <code>closable=true</code> ou si le slot <code>#close</code> est utilisé.",
+                "content": "Conteneur du contenu (grid-area: content). Regroupe l'en-tête (<code>__header</code>) et le corps (<code>__body</code>).",
+                "header": "Zone d'en-tête dans le contenu. Contient l'icône et/ou le titre. Affichée uniquement lorsque <code>hasHeader</code> vaut true.",
+                "prepend": "Zone de début (grid-area: prepend). Affiche <code>prependIcon</code> ou <code>prependAvatar</code>, ou le slot <code>#prepend</code>.",
+                "root": "Élément racine. Grille CSS à 4 colonnes : prepend / content / append / close. <code>role=\"alert\"</code> (assertif) pour warning/error, <code>role=\"status\"</code> (poli) pour info/success.",
+                "underlay": "Calque décoratif en position absolue. <code>grid-area: none; position: absolute</code>. Sert à adapter le rayon de bordure coloré avec le modificateur de bordure inset."
+            }
+        },
+        "app-bar": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "app": {
+            "anatomy": {
+                "layout": "OrigamLayout interne qui reçoit color, bgColor, fullHeight et overlaps. Héberge le slot par défaut.",
+                "root": "Élément racine. Applique les classes utilitaires RTL et transmet toutes les props à l'OrigamLayout interne."
+            }
+        },
+        "app_bar": {
+            "anatomy": {
+                "append": "Zone de fin. Icônes d'action, avatar du compte, déclencheur de recherche.",
+                "content": "Slot de contenu optionnel pleine largeur, affiché sous la barre (par exemple un indicateur de progression).",
+                "default": "Zone de contenu principale transmise à OrigamToolbar. Contient généralement le titre et des espaceurs.",
+                "prepend": "Zone de début. Héberge l'icône de navigation, le logo ou une image de fond optionnelle via le slot #img."
+            }
+        },
+        "audio": {
+            "anatomy": {
+                "controller": "Coque <OrigamMediaController> qui abrite la rangée de transport (lecture/pause, curseur de progression, volume, menu de vitesse de lecture).",
+                "cover": "Pochette de l'album, affichée dans un <figure>. 96 px en mode étendu, 48 px en mode compact.",
+                "header": "Bandeau de métadonnées : titre, artiste et album. Masqué lorsque les trois sont absents.",
+                "playlist": "Liste ordonnée des pistes, affichée sous le transport lorsque la prop playlist est définie.",
+                "root": "Élément racine : il englobe toutes les autres parties du composant.",
+                "waveform": "Visualiseur de forme d'onde : les pics décodés sont dessinés en barres SVG. Visible uniquement si la prop waveform est vraie."
+            }
+        },
+        "avatar": {
+            "anatomy": {
+                "icon_text": "Zones de contenu de repli. <code>__icon</code> enveloppe <code>OrigamIcon</code> ; <code>__text</code> enveloppe un <code>&lt;span&gt;</code> contenant les initiales. Mutuellement exclusives avec la zone d'image.",
+                "image": "Conteneur de l'image. Présent uniquement si <code>hasImage</code>. Enveloppe <code>OrigamImg</code> avec <code>overflow: hidden; border-radius: inherit</code>. Crée un contexte d'empilement pour le z-index négatif de l'image interne.",
+                "root": "Élément racine. Cercle par défaut via <code>border-radius: {'{'}radius.full{'}'}</code>. Les tokens de taille définissent <code>height</code> et <code>width</code>.",
+                "wrapper": "Conteneur flex interne (<code>inline-flex; align-items: center; justify-content: center</code>). Occupe 100 % de la racine."
+            }
+        },
+        "avatar_group": {
+            "anatomy": {
+                "item": "Chaque avatar visible. Reçoit une marge négative margin-inline-start (horizontal) ou margin-block-start (vertical) pour créer l'effet de chevauchement.",
+                "rest": "Avatar de débordement affichant le compteur +N. Visible uniquement si items.length > max. Même marge de chevauchement que __item.",
+                "root": "Élément racine. Conteneur inline-flex avec <code>role=\"group\"</code>. La classe de direction pilote flex-direction."
+            }
+        },
+        "badge": {
+            "anatomy": {
+                "badge": "La pastille visible du badge (<code>position: absolute</code>). Emplacement calculé par <code>useLocation</code>. Contenu plafonné à <code>max</code>. Enveloppée dans <code>OrigamTransition</code> pour l'animation d'apparition/disparition. Porte <code>role=\"status\"</code>, <code>aria-live=\"polite\"</code>, <code>aria-atomic=\"true\"</code>.",
+                "root": "Élément racine (<code>display: inline-flex</code>). Reçoit la prop <code>tag</code> (par défaut <code>&lt;div&gt;</code>). Modificateurs : <code>--dot</code>, <code>--floating</code>, <code>--inline</code>.",
+                "wrapper": "Conteneur en position relative qui ancre la pastille. Contient le slot <code>#default</code> (l'élément hôte)."
+            }
+        },
+        "blockquote": {
+            "anatomy": {
+                "attribution": "Pied de citation <footer> contenant l'auteur, le séparateur et la source <cite>. Affiché uniquement si un auteur ou une source est présent.",
+                "body": "Enveloppe du corps de la citation. Remontée à z-index 1 par un sélecteur de frère dès que le glyphe décoratif est présent, afin que le texte reste au-dessus.",
+                "mark": "Guillemet ouvrant décoratif. Absolu, z-index 0, opacité ~0.08. Affiché lorsque la prop quoteMark est active : le préréglage de la variante quoted l'active, et elle reste utilisable sur n'importe quelle variante.",
+                "root": "Élément racine. <blockquote> par défaut ; modifiable via tag. Porte les classes de variante, d'alignement, de couleur et d'accent.",
+                "source": "Élément <cite> qui enveloppe le libellé de la source. Reçoit le token source---color pour un style italique secondaire."
+            }
+        },
+        "bottom_nav": {
+            "anatomy": {
+                "btn": "Chaque élément OrigamBtn. Reçoit le modificateur --selected lorsqu'il est actif dans le groupe.",
+                "content": "Rangée flex qui contient tous les boutons de navigation. justify-content: center par défaut.",
+                "root": "Élément racine <nav>. Porte les classes de mode, de position, de densité et d'état actif."
+            }
+        },
+        "bracket": {
+            "anatomy": {
+                "competitor": "Ligne de concurrent affichée par OrigamBracketCompetitor. Porte les classes d'état gagnant/perdant/en attente.",
+                "connectors": "Calque SVG qui trace les connecteurs entre les cartes de match. aria-hidden, positionné en absolu.",
+                "match": "Carte d'un match affichée par OrigamBracketMatch. État de survol et anneau de focus lorsque interactive=true.",
+                "root": "Élément racine. role=\"region\" avec aria-label. overflow:auto pour faire défiler les tableaux larges.",
+                "rounds": "Rangée flex (horizontale) ou colonne (verticale) qui contient toutes les colonnes de tours."
+            }
+        },
+        "bracket_competitor": {
+            "anatomy": {
+                "advantage": "Badge d'avantage (+N tours d'avance). Visible uniquement si advantageRounds > 0.",
+                "avatar": "Image d'avatar du concurrent. Visible uniquement si competitor.avatar est défini.",
+                "name": "Nom du concurrent. flex: 1 auto avec points de suspension en cas de débordement. Affiche « TBD » lorsque competitor est null.",
+                "root": "Élément racine. Rangée flex avec espacement. role=\"button\" et tabindex lorsque interactive=true.",
+                "score": "Cellule de score, alignée à droite. Visible uniquement si showScore=true. Affiche « — » lorsque score est undefined.",
+                "seed": "Préfixe du numéro de tête de série. Visible uniquement si showSeed=true et competitor.seed != null."
+            }
+        },
+        "bracket_match": {
+            "anatomy": {
+                "divider": "Séparateur OrigamDivider entre les deux lignes de concurrents.",
+                "meta": "Barre d'en-tête de métadonnées. Visible uniquement si match.scheduledAt ou un statut résolu est présent. Contient le badge de statut, le lien de visionnage et l'horaire.",
+                "root": "Carte racine. Colonne flex avec bordure, coins arrondis et box-shadow optionnelle. role=\"group\".",
+                "row_a": "Ligne du concurrent A : un OrigamBracketCompetitor dont isWinner/isLoser sont déduits de match.winnerId.",
+                "row_b": "Ligne du concurrent B : identique à A, pour le second participant."
+            }
+        },
+        "bracket_round": {
+            "anatomy": {
+                "matches": "Conteneur en colonne flex des cartes de match. justify-content: space-around répartit les matchs de façon égale. Espacement piloté par --origam-bracket-round---match-gap.",
+                "root": "Conteneur racine en colonne flex. role=\"group\" avec aria-labelledby pointant vers le titre. Le modificateur de direction bascule en rangée en mode vertical.",
+                "title": "Titre du tour <h3>. Visible uniquement si showRoundTitle=true. Reçoit un id calculé pour aria-labelledby."
+            }
+        },
+        "breadcrumb": {
+            "anatomy": {
+                "divider": "Séparateur OrigamBreadcrumbDivider. aria-hidden. Non affiché après le dernier élément.",
+                "item": "Enveloppe <li> d'un élément et de son séparateur de fin. display: flex; align-items: center.",
+                "items": "<ol> en rangée flex qui contient toutes les paires élément + séparateur. list-style: none; margin-block: 0.",
+                "root": "Élément racine <nav> avec aria-label=\"Breadcrumb\" (fourni par useLocale). Porte les classes de couleur, de bordure, d'arrondi et de densité."
+            }
+        },
+        "breadcrumb_divider": {
+            "anatomy": {
+                "content": "Contenu : texte brut lorsque <code>divider</code> est une simple chaîne ; <code>&lt;origam-icon&gt;</code> lorsque c'est un identifiant d'icône MDI (résolu via la vérification de l'enum <code>MDI_ICONS</code>).",
+                "root": "Élément racine (par défaut : <code>&lt;span&gt;</code>). Porte les classes de marge intérieure, de couleur et de densité. Généralement affiché dans un <code>&lt;li aria-hidden&gt;</code> d'OrigamBreadcrumb."
+            }
+        },
+        "breadcrumb_item": {
+            "anatomy": {
+                "append": "Hôte du slot append. Conteneur inline-flex qui affiche <code>appendAvatar</code>, <code>appendIcon</code> ou le slot <code>#append</code>. Affiché uniquement si <code>hasAppend</code> vaut true.",
+                "content": "Zone de contenu. Affiche par défaut <code>&lt;span&gt;{'{'}{'{'} title {'}'}{'}'}&lt;/span&gt;</code>. À remplacer avec le slot <code>#default</code>.",
+                "prepend": "Hôte du slot prepend. Conteneur inline-flex qui affiche <code>prependAvatar</code>, <code>prependIcon</code> ou le slot <code>#prepend</code>. Affiché uniquement si <code>hasPrepend</code> vaut true.",
+                "root": "Élément racine. Rendu en <code>&lt;span&gt;</code> ou <code>&lt;a&gt;</code> via useLink. Porte les classes de couleur, de bordure, d'arrondi et de densité. Modificateur <code>--link</code> si href est défini ; <code>--disabled</code> si désactivé."
+            }
+        },
+        "btn": {
+            "anatomy": {
+                "append": "Slot de fin. Affiche <code>appendIcon</code> ou <code>appendAvatar</code>, ou le slot <code>#append</code>. <code>v-if=\"hasAppend\"</code>.",
+                "content": "Zone du libellé. Contient le slot <code>#default</code>. Masquée par <code>opacity: 0</code> en mode <code>loader-circular</code>.",
+                "loader": "<code>inline-grid</code> à 3 colonnes : max-content / auto / max-content. En mode <code>--stacked</code>, passe à 3 lignes.",
+                "overlay": "Voile en position absolue. <code>opacity: 0</code> → 0.12 au survol → 0.2 à l'activation. Piloté par <code>--origam-btn__overlay---opacity</code>.",
+                "prepend": "Slot de début. Affiche <code>prependIcon</code> ou <code>prependAvatar</code>, ou le slot <code>#prepend</code>. <code>v-if=\"hasPrepend\"</code>.",
+                "progress": "Affiché uniquement lorsque <code>loading</code> est actif. Modes : bande linéaire (<code>loader-line</code>) ou indicateur circulaire (<code>loader-circular</code>).",
+                "root": "Élément racine. Rendu en <code>&lt;button&gt;</code> par défaut, en <code>&lt;a&gt;</code> lorsque <code>href</code> est défini.",
+                "underlay": "Calque décoratif en position absolue. <code>inset: 0 / pointer-events: none</code>. Réservé à la composition tonal/ghost."
+            }
+        },
+        "btn_group": {
+            "anatomy": {
+                "children": "Éléments enfants <code>&lt;origam-btn&gt;</code>. Reçoivent du groupe, via OrigamDefaultsProvider, les valeurs par défaut de density, color, bgColor, hover et active. Chaque enfant peut les remplacer.",
+                "divided_modifier": "Modificateur appliqué lorsque <code>divided=true</code>. Ajoute une <code>border-inline-end</code> entre les boutons qui ne sont pas les derniers.",
+                "root": "Élément racine (par défaut : <code>&lt;div&gt;</code>, role=\"group\"). inline-flex, overflow: hidden, vertical-align: middle. Porte les classes de bordure, d'élévation et d'arrondi. Les boutons enfants reçoivent border-radius: 0 et box-shadow: none via :deep."
+            }
+        },
+        "btn_toggle": {
+            "anatomy": {
+                "children": "Éléments enfants <code>&lt;origam-btn&gt;</code> dotés d'une prop <code>value</code>. L'état isSelected de useGroup pilote le style actif du bouton correspondant.",
+                "group": "Le <code>&lt;origam-btn-group&gt;</code> proxifié, auquel toutes les props de groupe sont transmises via filterProps. Fournit le conteneur visuel (bordure, élévation, arrondi, overflow: hidden).",
+                "root": "Classe de modificateur racine ajoutée à <code>.origam-btn-group</code>. OrigamBtnToggle est une fine enveloppe qui ajoute l'état de sélection (useGroup) et expose l'API de navigation du groupe (next/prev/select)."
+            }
+        },
+        "calendar": {
+            "anatomy": {
+                "event": "Pastille d'événement (<button>) avec role=\"button\" et aria-label. Porte un background-color en ligne issu de categoryColors / event.color.",
+                "month_grid": "Grille du mois avec role=\"grid\". Contient __month-row (role=\"row\") > __day-cell (role=\"gridcell\").",
+                "root": "Élément racine : il englobe toutes les autres parties du composant.",
+                "toolbar": "Barre d'outils de navigation et de changement de vue. role=\"toolbar\" avec aria-label. Contient le BtnGroup précédent/aujourd'hui/suivant et le BtnGroup des vues.",
+                "weekdays": "Rangée d'en-tête des jours de la semaine. role=\"row\" avec des enfants columnheader. Affichée uniquement en vue mensuelle."
+            }
+        },
+        "card": {
+            "anatomy": {
+                "asset": "Conteneur de l'image, affiché lorsque la prop image ou le slot #asset est présent. Contient <origam-img cover> par défaut.",
+                "content": "Enveloppe du contenu principal. Contient OrigamCardText (si la prop text est définie) et le slot #default.",
+                "footer": "<div> affiché uniquement lorsque le slot #footer est renseigné. Contient généralement des boutons d'action.",
+                "header": "OrigamCardHeader. Affiché uniquement si title, subtitle ou les slots prepend/append sont renseignés.",
+                "loader": "Calque de chargement affiché lorsque la prop loading est définie. Contient un skeleton, un progress-linear ou un progress-circular.",
+                "overlay": "Voile en position absolue. opacity: 0 → overlay-opacity-hover au survol lorsque la carte est cliquable. Piloté par --origam-card__overlay---opacity.",
+                "root": "Élément racine. <div> par défaut ; devient <a> lorsque href/to est défini. Porte les classes de couleur, d'ombre, d'arrondi et de densité.",
+                "text": "OrigamCardText : enveloppe à marge intérieure adaptée à la densité, autour de la valeur de la prop text."
+            }
+        },
+        "card_header": {
+            "anatomy": {
+                "content": "Hôte de la colonne de contenu (grid-area: content). overflow: hidden. Contient le titre, le sous-titre et le slot #default.",
+                "prepend": "Hôte de la colonne de début (grid-area: prepend). Display: flex, align-items: center. Affiche prependAvatar, prependIcon ou le slot #prepend.",
+                "root": "Élément racine (rendu en OrigamToolbar). Grille à 3 colonnes : <code>max-content 1fr auto</code>. Rend la box-shadow et l'arrière-plan de la barre transparents pour s'accorder à la surface de la carte.",
+                "subtitle": "Bloc du sous-titre. opacity: 0.6, font-size: 0.875rem. Limité en lignes via -webkit-box-orient: vertical.",
+                "title": "Bloc du titre. font-size: 1rem, font-weight: 400, white-space: nowrap, overflow: hidden, text-overflow: ellipsis.",
+                "underlay": "Span de calque inférieur en position absolue. Réservé aux surcouches d'interaction (position: absolute, inset: 0)."
+            }
+        },
+        "card_text": {
+            "anatomy": {
+                "content": "Contenu interne : affiche <code>&lt;span&gt;{'{'}{'{'} text {'}'}{'}'}&lt;/span&gt;</code> lorsque la prop text est fournie, ou le slot #default pour un contenu plus riche.",
+                "root": "Élément racine (par défaut : <code>&lt;div&gt;</code>). flex: 1 1 auto pour occuper la hauteur disponible de la carte. font-size: 0.875rem, font-weight: 400. La marge intérieure s'adapte à la densité."
+            }
+        },
+        "carousel": {
+            "anatomy": {
+                "controls": "Bande en position absolue, en bas. Contient les boutons de pagination (points). Masquée lorsque hideDelimiters=true.",
+                "controls_item": "Un point de pagination : un OrigamBtn affiché par diapositive. Reçoit le modificateur --active lorsque sa diapositive est sélectionnée.",
+                "controls_item_active": "Modificateur BEM appliqué au point actif. L'opacité de l'icône passe de 0.5 à 1.",
+                "progress": "Bande en position absolue, en haut. Enveloppe OrigamProgressLinear. Visible uniquement si progress=true.",
+                "root": "Élément racine. Délègue l'affichage des diapositives à un OrigamWindow interne."
+            }
+        },
+        "carousel_item": {
+            "anatomy": {
+                "content_slot": "Projeté dans le slot par défaut d'OrigamImg. À utiliser pour des légendes, des badges ou des boutons d'action superposés à l'image.",
+                "img": "Instance d'OrigamImg qui remplit la diapositive. Les props (src, cover, alt, srcset, eager…) sont transmises automatiquement. Ignorée lorsque le slot par défaut est utilisé.",
+                "root": "Élément racine. Délègue à OrigamWindowItem et hérite de la hauteur du Carousel parent."
+            }
+        },
+        "chart-candlestick": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "chart-cartesian": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "chart": {
+            "anatomy": {
+                "axis": "Axes X et Y avec leurs graduations. Affichés par OrigamChartAxis. Masqués lorsque showAxis=false.",
+                "legend": "Bloc de légende. Affiché par OrigamChartLegend. Position pilotée par la prop legendPosition.",
+                "plot": "Zone de tracé SVG où sont dessinés les courbes, les barres ou les secteurs des séries.",
+                "root": "Élément racine. Délègue à la bonne famille de composant (cartésien/polaire/radar/jauge/pyramide…).",
+                "title": "Bloc de titre et de sous-titre affiché au-dessus de la zone de tracé."
+            }
+        },
+        "chart_axis": {
+            "anatomy": {
+                "grid": "Lignes de grille horizontales alignées sur les graduations de l'axe Y. Masquées lorsque showGrid=false.",
+                "tick_label": "Libellés de graduation des axes X et Y, formatés par xAxisFormat / yAxisFormat.",
+                "x_axis": "Ligne de l'axe horizontal du bas. Masquée lorsque showAxis=false.",
+                "y_axis": "Ligne de l'axe vertical de gauche. Masquée lorsque showAxis=false."
+            }
+        },
+        "chart_box_plot": {
+            "anatomy": {
+                "box": "Rectangle interquartile, de Q1 à Q3.",
+                "median": "Ligne horizontale à la médiane (Q2).",
+                "outlier": "Points des valeurs aberrantes, affichés lorsque showOutliers=true.",
+                "root": "Élément SVG racine qui contient toutes les boîtes à moustaches.",
+                "whisker": "Lignes verticales des moustaches, de Q1/Q3 jusqu'aux bornes min/max, plus les segments de capuchon."
+            }
+        },
+        "chart_bullet": {
+            "anatomy": {
+                "axis": "Ligne de base de l'axe SVG et libellés de graduation. Visible lorsque showAxis=true.",
+                "bar": "<rect> SVG de la barre de la valeur réelle. tabindex=\"0\" et role=\"button\" : activable au clavier.",
+                "header": "Bloc titre + sous-titre. Zone de grille : header. Affiché uniquement si title ou subtitle est fourni.",
+                "range": "<rect> SVG de chaque bande qualitative. Remplissage issu de la palette rangeColors ou de la couleur propre à chaque plage.",
+                "root": "Élément racine. Grille CSS avec les zones header / body / legend. role=\"figure\" + aria-label issu du titre.",
+                "target": "<line> SVG qui représente le repère de cible/objectif. stroke-linecap: round."
+            }
+        },
+        "chart_candlestick": {
+            "anatomy": {
+                "axis": "<g> qui contient tous les libellés <text> de graduation des axes. Masqué lorsque showAxis=false.",
+                "body": "Conteneur flex du corps. Enveloppe le SVG, l'infobulle et le calque d'état vide.",
+                "candle": "<g> par donnée. Contient la mèche <line> et le corps <rect>. Focalisable au clavier (tabindex=0, role=button).",
+                "grid": "Élément <g> qui contient les lignes de grille horizontales des graduations Y. Masqué lorsque showGrid=false.",
+                "header": "Bloc d'en-tête. Contient les div de titre et de sous-titre. Masqué lorsque les deux sont absents.",
+                "legend": "Liste de légende affichée par le sous-composant extrait OrigamChartLegend. grid-area: legend."
+            }
+        },
+        "chart_cartesian": {
+            "anatomy": {
+                "axis": "Élément <g> qui contient tous les libellés de graduation et les lignes de grille des axes.",
+                "body": "Conteneur du corps. Enveloppe le SVG, le fil d'Ariane de drilldown et les commandes de zoom.",
+                "header": "Bloc d'en-tête. Contient les div de titre et de sous-titre.",
+                "legend": "Liste de légende affichée par OrigamChartLegend. grid-area: legend.",
+                "series": "Conteneur <g> du tracé de la série, du remplissage de l'aire ou des rectangles de barres/colonnes."
+            }
+        },
+        "chart_gauge": {
+            "anatomy": {
+                "body": "Conteneur du corps. Enveloppe le SVG et le calque d'état vide.",
+                "endpoints": "Libellés min et max aux extrémités de l'arc. Masqués lorsque gaugeShowEndpoints=false.",
+                "fill": "Tracé de l'arc de premier plan : sa longueur est proportionnelle au rapport de la valeur.",
+                "header": "Bloc d'en-tête. Contient les div de titre et de sous-titre.",
+                "track": "Tracé de l'arc d'arrière-plan : toujours 270 degrés complets.",
+                "value": "Libellé de la valeur au centre. Masqué lorsque gaugeShowValue=false."
+            }
+        },
+        "chart_heatmap": {
+            "anatomy": {
+                "cell": "<rect> SVG de chaque cellule de données. Le remplissage est interpolé par color-mix CSS entre les extrémités de colorRange. tabindex=\"0\" + role=\"button\".",
+                "gradient_legend": "Barre de dégradé SVG en ligne avec les libellés de valeur min/max. Visible lorsque showGradientLegend=true et que legendPosition vaut top ou bottom.",
+                "header": "Bloc de titre et de sous-titre. Affiché uniquement si title ou subtitle est fourni.",
+                "root": "Élément racine. Grille CSS avec les zones header / body. role=\"figure\" + aria-label issu du titre.",
+                "x_label": "Libellés des colonnes de l'axe X (en bas). Masqués lorsque showAxis=false.",
+                "y_label": "Libellés des lignes de l'axe Y (à gauche). Masqués lorsque showAxis=false."
+            }
+        },
+        "chart_honeycomb": {
+            "anatomy": {
+                "header": "Bloc de titre et de sous-titre. Affiché uniquement si title ou subtitle est fourni.",
+                "label": "Texte centré en (cx, cy) de la tuile. Affiche le nom ou la valeur formatée. Masqué lorsque showLabel=false.",
+                "root": "Élément racine. Grille CSS avec les zones header / body / legend. role=\"figure\" + aria-label issu du titre.",
+                "tile": "<polygon> SVG de chaque tuile. Les points sont calculés à partir de tileSize, de l'indice de colonne/ligne et de l'orientation. tabindex=\"0\" + role=\"button\".",
+                "tile_active": "Modificateur BEM appliqué au survol/focus : ajoute un filtre de luminosité."
+            }
+        },
+        "chart_legend": {
+            "anatomy": {
+                "item_hidden": "Modificateur BEM lorsque la série est masquée. opacity: 0.4 + text-decoration: line-through.",
+                "label": "<span> contenant le nom de la série.",
+                "root": "Élément racine <ul>. role=\"list\". Disposition flex : en rangée si position=top{'|'}bottom, en colonne si left{'|'}right.",
+                "swatch": "<span> dont le background-color provient de la couleur résolue de la série. aria-hidden=\"true\"."
+            }
+        },
+        "chart_map": {
+            "anatomy": {
+                "backdrop": "<g> qui affiche tous les éléments <path> des pays. Construit à partir de WORLD_GEOGRAPHIC_DATA, projeté en 1000 × 500 par Mercator.",
+                "country_has_data": "Modificateur BEM des pays qui ont des données. cursor: pointer + filtre de luminosité au survol. tabindex=\"0\" + role=\"button\".",
+                "country_no_data": "Pays absents du jeu de données. Remplissage = defaultCountryFill. cursor: default, non focalisables.",
+                "gradient_legend": "Barre de dégradé SVG en ligne avec libellés min/max. Coin inférieur gauche du SVG. Visible lorsque showLegend=true et mode=choropleth.",
+                "node": "Cercles d'extrémité de chaque route, dédoublonnés. pointer-events: none.",
+                "root": "Élément racine. Grille CSS avec les zones header / body. role=\"figure\" + aria-label issu du titre.",
+                "route": "Arc de Bézier quadratique en mode routes aériennes (M x1,y1 Q cx,cy x2,y2). Épaisseur du trait pilotée par log(value + 1) × 1.5."
+            }
+        },
+        "chart_pareto": {
+            "anatomy": {
+                "axis_x": "Ligne de l'axe X + graduations et libellés des catégories.",
+                "axis_y": "Axe Y de gauche (valeurs) et axe Y de droite (% cumulé). Affichés uniquement si showLine=true.",
+                "bar": "Un <rect> par donnée, trié par ordre décroissant. Focalisable au clavier (role=\"button\", tabindex=\"0\").",
+                "body": "Zone de tracé (grid-area: body). Contient le SVG et le slot d'état vide.",
+                "header": "Bloc titre + sous-titre optionnel (grid-area: header). Masqué si ni title ni subtitle n'est défini.",
+                "line": "<path> SVG qui trace le pourcentage cumulé. Affiché uniquement si showLine=true.",
+                "line_dot": "Marqueurs circulaires sur la courbe cumulée, un par centre de barre.",
+                "root": "Enveloppe racine. Grille CSS avec les rangées header / body / legend."
+            }
+        },
+        "chart_pictorial": {
+            "anatomy": {
+                "body": "Zone de tracé qui accueille le SVG et le slot vide.",
+                "column": "Une colonne par point de donnée. Focalisable au clavier (role=\"button\", tabindex=\"0\").",
+                "header": "Bloc titre + sous-titre optionnel.",
+                "icon_empty": "Emplacements d'icônes d'arrière-plan (non remplis), colorés avec emptyIconColor.",
+                "icon_filled": "Emplacements d'icônes remplis. En mode fill, ils utilisent un <clipPath> pour l'effet thermomètre.",
+                "root": "Enveloppe racine. Grille CSS avec les rangées header / body / legend.",
+                "value_label": "Texte de la valeur formatée, affiché à côté de la colonne lorsque showLabel=true."
+            }
+        },
+        "chart_polar": {
+            "anatomy": {
+                "breadcrumb": "<nav> affiché entre l'en-tête et le corps lorsque le drilldown est actif et que la profondeur est > 0. Contient un bouton retour et un fil d'Ariane <ol>.",
+                "empty": "Calque d'état vide en position absolue. Affiché lorsque la série est vide ou que toutes les séries sont masquées.",
+                "header": "Bloc titre + sous-titre. Affiché uniquement si title ou subtitle est défini. Héberge le slot #title.",
+                "root": "Élément racine. Grille CSS avec des zones nommées : header / breadcrumb / body / legend.",
+                "svg": "Canevas SVG. role=\"img\" avec <title> et <desc> pour l'accessibilité aux lecteurs d'écran. Les secteurs sont des éléments <path> focalisables au clavier avec role=\"button\"."
+            }
+        },
+        "chart_polar_bar": {
+            "anatomy": {
+                "body": "Zone de tracé qui contient le SVG et le slot d'état vide.",
+                "category_label": "Texte de catégorie ancré à l'extérieur du rayon externe. text-anchor déterminé par le quadrant du milieu du secteur.",
+                "header": "Bloc titre + sous-titre optionnel.",
+                "root": "Enveloppe racine. Grille CSS avec les rangées header / body / legend.",
+                "value_label": "Libellé numérique optionnel à l'intérieur du secteur. Masqué lorsque l'espace angulaire est insuffisant (indicateur showValueLabel).",
+                "wedge": "Arc <path> SVG d'un point de donnée. Focalisable au clavier (role=\"button\", tabindex=\"0\"). Reçoit le modificateur --active au survol."
+            }
+        },
+        "checkbox": {
+            "anatomy": {
+                "btn": "Contrôle visuel de la case à cocher (OrigamCheckboxBtn). Contient la boîte et l'icône.",
+                "details": "Zone des messages et de l'aide. Masquée lorsque hideDetails=true.",
+                "input": "<input type=\"checkbox\"> natif masqué, qui porte la valeur envoyée avec le formulaire.",
+                "label": "Libellé texte. Associé via htmlFor à l'<input> natif masqué.",
+                "root": "Élément racine qui étend OrigamInput. Contient le libellé, l'aide et le cadre des messages."
+            }
+        },
+        "checkbox_btn": {
+            "anatomy": {
+                "icon": "Icône de la case : falseIcon (décochée) → trueIcon (cochée) → indeterminateIcon (mixte). Remplaçable via le slot #input.",
+                "label": "Zone du texte du libellé. Remplace la prop label lorsque le slot #label est utilisé.",
+                "root": "Élément racine. Héberge origam-selection-control et lui transmet les classes et styles calculés.",
+                "selection_control": "Le primitif de sélection sous-jacent. Gère la liaison du modèle, le focus, le clavier, l'ARIA et l'affichage de l'icône."
+            }
+        },
+        "chip": {
+            "anatomy": {
+                "close": "Bouton de fermeture (<code>OrigamBtn variant=\"text\"</code>). Présent lorsque <code>closable=true</code> ou que le slot <code>#close</code> est utilisé.",
+                "content": "Zone du libellé. Contient le texte du slot <code>#default</code> ou la prop <code>text</code>. Porte l'attribut <code>data-no-activator</code>.",
+                "filter": "Zone de l'icône de coche du filtre. Visible uniquement si <code>filter=true</code> et que la puce est sélectionnée dans un ChipGroup. Utilise la transition <code>OrigamExpandX</code>.",
+                "overlay": "Calque d'interaction. <code>opacity: 0</code> au repos → 0.24 au survol → 0.12 au focus. Présent uniquement si la puce est cliquable.",
+                "prepend": "Zone de début. Affiche <code>prependIcon</code> ou <code>prependAvatar</code>, ou le slot <code>#prepend</code>. Présente uniquement si <code>hasPrepend</code>.",
+                "root": "Élément racine. Rendu en <code>&lt;span&gt;</code> par défaut ; devient <code>&lt;a&gt;</code> lorsqu'une prop de lien est définie. Forme de pilule par défaut (<code>border-radius: 9999px</code>).",
+                "underlay": "Calque inférieur absolu réservé. <code>position: absolute</code>. Actuellement non peint (sans arrière-plan)."
+            }
+        },
+        "chip_group": {
+            "anatomy": {
+                "chip": "Puces enfants fournies via le slot par défaut. Reçoivent l'état de sélection du contexte du groupe (ORIGAM_CHIP_GROUP_KEY).",
+                "defaults_provider": "Injecte les valeurs par défaut de color, bgColor et des autres props visuelles dans tous les origam-chip descendants.",
+                "root": "Élément racine. Le modificateur BEM --column passe à une disposition en grille qui retourne à la ligne.",
+                "slide_group": "Conteneur à défilement horizontal avec boutons précédent/suivant. Reçoit les props SlideGroup filtrées."
+            }
+        },
+        "class_icon": {
+            "anatomy": {
+                "root": "Élément racine (<code>&lt;i&gt;</code> par défaut). La valeur de la prop <code>icon</code> est injectée comme classe CSS, par exemple <code>mdi-star</code>."
+            }
+        },
+        "client-only": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "client_only": {
+            "anatomy": {
+                "default": "Affiché uniquement après le déclenchement d'onMounted côté client (la ref isMounted passe à true). Totalement absent de la sortie SSR.",
+                "fallback": "Affiché sur le serveur et pendant le premier rendu client. Soit le contenu du slot #fallback, soit un élément <placeholderTag> généré (aria-hidden=\"true\")."
+            }
+        },
+        "clipboard": {
+            "anatomy": {
+                "icon": "OrigamIcon dans le déclencheur par défaut. Bascule entre mdi-content-copy et mdi-check lors de la copie.",
+                "label": "Libellé de retour (aria-live=\"polite\"). Visible uniquement si copied=true.",
+                "root": "Élément racine (balise par défaut : span). Porte les modificateurs BEM --copied et --disabled.",
+                "trigger": "Bouton déclencheur intégré (all: unset). Affiché uniquement lorsqu'aucun slot #default n'est fourni."
+            }
+        },
+        "code": {
+            "anatomy": {
+                "copy": "Bouton de copie OrigamBtn. Positionné dans l'en-tête (--header), flottant en haut à droite (--floating) ou en ligne en mode compact (--compact).",
+                "footer": "Enveloppe <footer> du slot #footer. Affichée uniquement si le slot footer est fourni.",
+                "header": "Barre d'en-tête affichée lorsque filename est défini. Contient le badge du nom de fichier ou du langage et le bouton de copie.",
+                "pre": "Paire sémantique <pre><code>. L'élément <code> porte data-lang et reçoit l'innerHTML coloré par shiki.",
+                "root": "Élément racine (balise par défaut : <figure>). Porte les tokens d'affichage, d'arrière-plan, de bordure, de police et de débordement.",
+                "scroller": "Zone défilante qui enveloppe la paire <pre><code>. flex: 1 1 auto hors mode compact pour occuper une hauteur contrainte."
+            }
+        },
+        "col": {
+            "anatomy": {
+                "root": "Élément racine (<code>&lt;div&gt;</code> par défaut). Les modificateurs responsives comme <code>origam-col--6</code>, <code>origam-col--md-4</code> et <code>origam-col--offset-2</code> sont générés à partir des props."
+            }
+        },
+        "color_picker": {
+            "anatomy": {
+                "canvas": "Canevas de dégradé (OrigamColorPickerCanvas). Glisser pour changer la saturation et la valeur. Masqué lorsque hideCanvas=true.",
+                "controls": "Rangée qui regroupe la bande d'aperçu et les champs de saisie.",
+                "edit": "Champs de saisie + sélecteur de mode (OrigamColorPickerEdit). Masqués lorsque hideInputs=true.",
+                "preview": "Curseurs de teinte et d'alpha + pastille d'aperçu (OrigamColorPickerPreview). Masqués lorsque hideSliders=true.",
+                "root": "Élément racine qui enveloppe OrigamPicker. Hérite de l'habillage du sélecteur (slots title, header, actions).",
+                "swatches": "Grille de pastilles prédéfinies (OrigamColorPickerSwatches). Visible uniquement si showSwatches=true."
+            }
+        },
+        "color_picker_canvas": {
+            "anatomy": {
+                "canvas": "Élément <code>&lt;canvas&gt;</code> natif avec <code>aria-hidden=\"true\"</code>. Le dégradé saturation/valeur est peint avec l'API Canvas 2D.",
+                "dot": "Cercle absolu qui suit la position courante de saturation/valeur. Porte le modificateur <code>--disabled</code> lorsque le composant est désactivé.",
+                "root": "<code>&lt;div&gt;</code> racine avec <code>role=\"application\"</code>, <code>tabindex=\"0\"</code> et des écouteurs clavier et pointeur. Observé par <code>useResizeObserver</code> pour garder les dimensions du canevas synchronisées."
+            }
+        },
+        "color_picker_edit": {
+            "anatomy": {
+                "field": "Enveloppe d'un canal. Colonne flex + text-align: center. Pleine largeur, avec margin-inline-end entre voisins.",
+                "input": "Élément <input> natif de la valeur du canal. onChange déclenche update:colorHsv après conversion du mode.",
+                "label": "Libellé du canal sous le champ (par exemple « R », « G », « B », « A », « # »). Font-size 0.75rem.",
+                "root": "Élément racine. Rangée flex : les canaux sont alignés. Le bouton de cycle s'ajoute à la fin."
+            }
+        },
+        "color_picker_field": {
+            "anatomy": {
+                "chevron": "Icône de fin indiquant que la liste peut s'ouvrir.",
+                "input": "Champ de saisie modifiable qui affiche la valeur de la couleur (chaîne hex). L'effacement déclenche openOnClear s'il est activé.",
+                "root": "Élément racine : étend OrigamTextField avec une pastille de couleur en préfixe.",
+                "swatch": "Petit carré coloré dans le préfixe du champ. Affiche la couleur sélectionnée. Un clic ouvre le sélecteur."
+            }
+        },
+        "color_picker_preview": {
+            "anatomy": {
+                "alpha": "<code>OrigamSliderField</code> de 0 à 1 pour l'alpha (pas de 1/256). Le fond de la piste est un dégradé de la transparence vers la couleur courante. Affiché via <code>v-if=\"!hideAlpha\"</code>.",
+                "dot": "Pastille circulaire montrant la couleur courante. Fond en damier pour la transparence. 30x30px, <code>border-radius: 50%</code>.",
+                "hue": "<code>OrigamSliderField</code> de 0 à 360 pour la teinte. Le fond de la piste est le dégradé complet des teintes. La piste de remplissage est masquée.",
+                "root": "<code>&lt;div&gt;</code> racine avec <code>display: flex; align-items: center</code>. Porte le modificateur BEM <code>--hide-alpha</code> lorsque <code>hideAlpha=true</code>."
+            }
+        },
+        "color_picker_swatches": {
+            "anatomy": {
+                "color": "Tuile de pastille (45x18px). Dessous en damier pour la transparence. Affiche une coche (<code>OrigamIcon</code>) lorsque la tuile correspond à la couleur courante.",
+                "root": "<code>&lt;div&gt;</code> racine avec <code>overflow-y: auto</code>. <code>maxHeight</code> est injecté en style en ligne pour plafonner la zone défilante.",
+                "swatch": "Enveloppe en colonne affichée pour chaque élément du tableau externe <code>swatches</code>. <code>display: flex; flex-direction: column</code>."
+            }
+        },
+        "command-palette": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "command_palette": {
+            "anatomy": {
+                "dialog": "Panneau de dialogue (<code>role=\"dialog\" aria-modal=\"true\"</code>). Largeur pilotée par <code>--origam-command-palette---width</code>.",
+                "empty": "Conteneur de l'état vide. Affiché lorsqu'aucune commande ne correspond. Remplacé par le slot <code>#empty</code>.",
+                "footer": "Barre de pied avec les raccourcis clavier (<code>↑↓</code> naviguer, <code>↵</code> choisir, <code>Esc</code> fermer). Remplacée par le slot <code>#footer</code>.",
+                "group_title": "Sous-titre de groupe. Affiché pour chaque valeur distincte de <code>group</code> sur les commandes.",
+                "item": "Ligne de commande (<code>role=\"option\"</code>). La ligne active reçoit le token d'arrière-plan actif. Héberge l'icône, le libellé, la description et l'indication de raccourci.",
+                "search": "Rangée de la barre de recherche. Contient une icône de loupe et un <code>&lt;input role=\"combobox\"&gt;</code>."
+            }
+        },
+        "component_icon": {
+            "anatomy": {
+                "component": "Classe de modificateur qui identifie une icône de stratégie « composant ». Le composant Vue de la prop <code>icon</code> est affiché à l'intérieur.",
+                "root": "Élément enveloppe racine (<code>&lt;div&gt;</code> par défaut). Porte les classes de taille et les surcharges de style."
+            }
+        },
+        "confirm_wrapper": {
+            "anatomy": {
+                "confirm": "Conteneur du champ de confirmation. Le slot <code>#confirm</code> s'affiche ici.",
+                "details": "Rangée de détails. Affiche l'aide, les messages et le texte d'erreur de correspondance. Hauteur pilotée par <code>--origam-confirm-wrapper---details-min-height</code>.",
+                "field": "Conteneur du champ principal. Le slot <code>#default</code> s'affiche ici.",
+                "header": "Rangée d'en-tête optionnelle. Contient les sous-éléments prepend, title et append. Masquée si aucun contenu d'en-tête n'est fourni.",
+                "root": "Élément racine. Gère l'état de validation partagé entre les deux champs internes."
+            }
+        },
+        "container": {
+            "anatomy": {
+                "root": "Élément racine (<code>&lt;div&gt;</code> par défaut). Applique des marges horizontales automatiques et des paliers de max-width responsives. Modificateurs : <code>--fluid</code> (max-width: 100 %), <code>--fullscreen</code> (100vh, contenu centré en flex)."
+            }
+        },
+        "contextual_menu": {
+            "anatomy": {
+                "activator": "Élément ou zone qui capte l'événement <code>contextmenu</code>. Défini via le slot <code>#activator</code>, ou par l'élément parent lorsqu'aucun activateur n'est fourni.",
+                "content": "Contenu du menu : généralement un <code>&lt;origam-list&gt;</code> avec des éléments <code>&lt;origam-list-item&gt;</code>. La largeur maximale est bornée par <code>--origam-contextual-menu__content---max-width</code>.",
+                "menu_panel": "Panneau de menu flottant positionné au curseur via <code>target=\"cursor\"</code>. L'arrière-plan et la box-shadow viennent des tokens contextual-menu. La position est <code>fixed</code> par rapport à la fenêtre."
+            }
+        },
+        "counter": {
+            "anatomy": {
+                "root": "Élément racine. La balise est pilotée par la prop <code>tag</code> (par défaut : <code>div</code>). Enveloppé dans <code>&lt;origam-transition&gt;</code> pour l'animation d'apparition/disparition. Modificateur <code>--error</code> appliqué lorsque <code>value &gt; max</code>.",
+                "slot": "Contenu du compteur. Le rendu par défaut produit « <code>value / max</code> » lorsque max est défini, sinon simplement « <code>value</code> ». Props du slot : <code>{'{'} counter, max, value {'}'}</code>."
+            }
+        },
+        "data-table-footer": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "data-table-rows": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "data_list": {
+            "anatomy": {
+                "kv_key": "Élément <code>&lt;dt&gt;</code> de la clé en mode kv. Largeur fixée par <code>--origam-data-list__kv---key-width</code>. Couleur atténuée.",
+                "kv_value": "Élément <code>&lt;dd&gt;</code> de la valeur en mode kv. Aligné à droite. Accepte des composants en ligne (Chip, Avatar…).",
+                "root": "Élément racine. Rendu en <code>&lt;dl&gt;</code> en mode avatar, en <code>&lt;div&gt;</code> en mode kv. Arrière-plan, marge intérieure et border-radius issus des tokens.",
+                "text": "Éléments <code>&lt;dd&gt;</code>. Chaque ligne de texte est affichée par <code>OrigamDataText</code>. Empilées sous le titre en mode avatar.",
+                "text_nth": "Lignes de texte supplémentaires. Plusieurs lignes sont empilées verticalement dans l'élément.",
+                "title": "Élément <code>&lt;dt&gt;</code>. Héberge <code>OrigamDataTitle</code> avec son avatar/icône de début et son texte. Uniquement en mode avatar."
+            }
+        },
+        "data_table": {
+            "anatomy": {
+                "footer": "Barre de pied (OrigamDataTableFooter). Héberge la sélection du nombre d'éléments par page, l'info « x-y sur z » et la pagination. Fixe ou en ligne selon la prop fixedFooter.",
+                "header_cell": "Cellule d'en-tête de colonne (OrigamDataTableHeaderCell). Arrière-plan sombre issu du token header.background-color. Les en-têtes triables affichent une icône de tri (révélée par l'opacité au survol/à l'activation).",
+                "root": "Enveloppe racine. Fournit l'arrière-plan, border-collapse et width=100 %. Contient OrigamTable comme <table> sémantique.",
+                "row": "Ligne du corps (OrigamDataTableRow). Arrière-plan alterné pour la variante striped. Arrière-plan au survol issu du token row.hover-background-color. Les lignes sélectionnées utilisent row.selected-background-color."
+            }
+        },
+        "data_table_footer": {
+            "anatomy": {
+                "info": "Libellé localisé de la plage de pages : « début–fin sur total ». Piloté par usePagination().",
+                "items_per_page": "Libellé du nombre d'éléments par page + liste OrigamSelect. Appelle setItemsPerPage() au changement.",
+                "pagination": "OrigamPagination avec density=\"compact\", showFirstLastPage et rounded. Synchronise currentPage avec le contexte de pagination partagé."
+            }
+        },
+        "data_table_header_cell": {
+            "anatomy": {
+                "content": "Rangée flex qui contient le titre de la colonne, l'icône de tri et le badge de tri multiple optionnel.",
+                "root": "Élément <code>&lt;th&gt;</code> racine rendu via <code>OrigamDataTableColumnCell tag=\"th\"</code>. Porte les modificateurs BEM <code>--sortable</code> et <code>--sorted</code>, et <code>--fixed</code> lorsque la colonne est épinglée.",
+                "sort_badge": "Badge en pilule qui indique l'ordre de priorité du tri lorsque <code>multiSort=true</code> et que la colonne est triée.",
+                "sort_icon": "<code>OrigamIcon</code> affichée lorsque <code>column.sortable && !disableSort</code>. Opacité 0 au repos, 0.5 au survol, 1 lorsque la colonne est triée. Porte le modificateur <code>--active</code>."
+            }
+        },
+        "data_table_headers": {
+            "anatomy": {
+                "cells": "Sur ordinateur, affiche des lignes <code>&lt;tr&gt;</code> multiples avec un <code>DataTableHeaderCell</code> par colonne. Sur mobile, une seule ligne fusionnée avec l'interface de tri/filtre.",
+                "progress": "Ligne <code>&lt;tr&gt;</code> supplémentaire affichée lorsque <code>loading</code> est actif et que le type de chargeur n'est pas « skeleton ». Contient un <code>&lt;th&gt;</code> pleine largeur avec <code>OrigamProgress</code>.",
+                "root": "Élément racine rendu par <code>OrigamDataTableHeadersCell</code> (ordinateur) ou <code>OrigamDataTableHeadersCellMobile</code> (mobile). Porte le modificateur BEM <code>--sticky</code>."
+            }
+        },
+        "data_table_row": {
+            "anatomy": {
+                "column": "Classe générique de cellule de colonne appliquée à chaque <code>OrigamDataTableColumnCell</code>. En mode mobile, place le titre et la valeur dans une grille à 2 colonnes.",
+                "expand_column": "Modificateur de cellule pour la colonne d'expansion du data-table. Affiche un <code>OrigamBtn</code> de dépliage/repliage avec aria-expanded. En disposition mobile, utilise <code>grid-template-columns: 0; justify-content: center</code>.",
+                "root": "Élément <code>&lt;tr&gt;</code> racine. Porte le modificateur BEM <code>--clickable</code> lorsque des écouteurs onClick/onContextmenu/onDblclick sont attachés, et <code>--mobile</code> en disposition mobile.",
+                "select_column": "Modificateur de cellule pour la colonne de sélection du data-table. Affiche un <code>OrigamCheckboxBtn</code>. En disposition mobile, utilise <code>grid-template-columns: 0; justify-content: end</code>."
+            }
+        },
+        "data_table_rows": {
+            "anatomy": {
+                "data_row": "<code>OrigamDataTableRow</code> standard affichée pour chaque élément de données à plat. Reçoit <code>itemSlotProps.props</code> calculées, dont key, onClick, mobileBreakpoint et aria-rowindex.",
+                "group_row": "<code>OrigamDataTableGroupHeaderRow</code> affichée pour les éléments de groupe (type === \"group\"). Reçoit toggleGroup, isGroupOpen et le contexte de sélection/expansion.",
+                "no_data": "Ligne unique pleine largeur affichée lorsque items est vide et que hideNoData=false. Texte centré via --origam-data-table-empty---text-align.",
+                "skeleton": "Lignes de l'état de chargement. Mode skeleton : 5 lignes <code>&lt;tr aria-busy=\"true\"&gt;</code> avec un <code>OrigamSkeleton</code> par cellule. Mode texte : une seule ligne avec le texte de chargement localisé."
+            }
+        },
+        "data_text": {
+            "anatomy": {
+                "append": "Span de fin qui héberge un avatar ou une icône.",
+                "content": "Span de contenu avec l'attribut data-no-activator.",
+                "prepend": "Span de début qui héberge un avatar ou une icône.",
+                "root": "Élément racine <dd>."
+            }
+        },
+        "data_title": {
+            "anatomy": {
+                "append": "Span de fin qui héberge un avatar ou une icône.",
+                "content": "Span de contenu avec l'attribut data-no-activator.",
+                "prepend": "Span de début qui héberge un avatar ou une icône.",
+                "root": "Élément racine <dt>."
+            }
+        },
+        "date-picker-field": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "date_picker": {
+            "anatomy": {
+                "actions": "Rangée optionnelle de boutons d'action. À utiliser pour le schéma Annuler / OK. Affichée uniquement si le slot #actions est fourni.",
+                "controls": "Barre de navigation avec les boutons fléchés précédent/suivant et un bouton texte qui alterne entre les vues mois, mois et année.",
+                "header": "Bandeau d'en-tête coloré (arrière-plan issu du token header.background-color = color.action.primary.bg). Affiche la date sélectionnée. Masqué via la prop hideHeader. Remplacé par le slot #header.",
+                "month": "Vue en grille des jours. Rangée de libellés des jours de la semaine + 6 rangées de boutons de jour. Les cellules utilisent day.size (40px) et day.border-radius (full). Animée par OrigamFade lors du changement de vue.",
+                "root": "Élément racine. Largeur fixe de 328px (368px avec showWeek). Construit sur OrigamPicker avec overflow:hidden. Modificateur --year / --months appliqué pendant le changement de vue."
+            }
+        },
+        "date_picker_controls": {
+            "anatomy": {
+                "left_group": "Groupe de boutons de gauche : bouton du libellé du mois et bouton icône de changement de mode.",
+                "right_group": "Conteneur flex de droite qui contient le groupe de boutons de navigation précédent/suivant.",
+                "root": "Conteneur flex racine."
+            }
+        },
+        "date_picker_field": {
+            "anatomy": {
+                "field": "Habillage du TextField : libellé, bordure, densité, variante. La ou les dates sélectionnées apparaissent sous forme de texte formaté ou de puces dans la zone de contrôle. Étend toutes les ITextFieldProps.",
+                "menu": "Menu flottant (OrigamMenu) qui contient l'OrigamDatePicker complet. Positionné sous le champ avec un décalage issu de --origam-date-picker-field---menu-offset. Classe du contenu : origam-date-picker-field__content.",
+                "toggle_icon": "Icône de calendrier affichée par défaut dans le slot appendInner (mdi-calendar). Un clic ouvre ou ferme le menu. L'aria-label provient des props openText/closeText."
+            }
+        },
+        "date_picker_header": {
+            "anatomy": {
+                "append": "Zone de grille append.",
+                "content": "Zone de contenu animée (enveloppée dans OrigamTransition).",
+                "prepend": "Zone de grille prepend.",
+                "root": "Div racine avec grid-template-areas: \"prepend content append\"."
+            }
+        },
+        "date_picker_month": {
+            "anatomy": {
+                "day": "Cellule de jour. 40×40px. Contient le bouton du jour. Modificateurs : --selected, --today, --adjacent, --hide-adjacent, --week-start, --week-end.",
+                "root": "Conteneur flex racine. Display: flex, padding: 0 12px 8px. Place côte à côte la colonne des semaines et la grille des jours.",
+                "weekday": "Cellule de libellé de jour de la semaine (lun., mar.…). Font-size 0.85rem. Masquée lorsque hideWeekdays=true.",
+                "weeks": "Colonne optionnelle des numéros de semaine. Visible lorsque showWeek=true. Utilise grid-template-rows: repeat(7, 1fr)."
+            }
+        },
+        "date_picker_months": {
+            "anatomy": {
+                "active_btn": "Bouton du mois actuellement sélectionné. Reçoit active=true et color=props.color. Tous les boutons ont rounded=true.",
+                "content": "Grille CSS à 2 colonnes avec justify-content: space-around. padding-inline: 36px. grid-gap: 0 24px. Les OrigamBtn internes ont text-transform: none.",
+                "root": "Conteneur racine. Hauteur fixe (288px par défaut). Overflow hidden."
+            }
+        },
+        "date_picker_years": {
+            "anatomy": {
+                "active_btn": "Bouton de l'année sélectionnée. Reçoit active=true et color=props.color. Tous les boutons ont rounded=true. Le bouton actif reçoit aussi une ref de template pour que scrollIntoView puisse le cibler au montage.",
+                "content": "Grille CSS à 3 colonnes avec justify-content: space-around. gap: 8px 24px. padding-inline: 32px. Les OrigamBtn internes ont padding-inline: 8px.",
+                "root": "Conteneur racine. Hauteur 288px (par défaut), overflow-y: scroll. Permet le défilement natif du navigateur jusqu'à l'année sélectionnée."
+            }
+        },
+        "defaults-provider": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "defaults_provider": {
+            "anatomy": {
+                "provider": "Le fournisseur lui-même. Appelle <code>provideDefaults()</code> une seule fois au setup, puis n'affiche que <code>&lt;slot name=\"default\"/&gt;</code>. Aucun élément enveloppe n'est injecté dans le DOM.",
+                "slot": "Tout composant Origam du sous-arbre qui appelle <code>useDefaults()</code> récupère automatiquement la table injectée. Les composants enfants ne savent pas qu'ils sont enveloppés."
+            }
+        },
+        "dialog-confirmation": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "dialog": {
+            "anatomy": {
+                "content": "Corps de contenu défilant. Contient le slot #content et une sentinelle IntersectionObserver invisible qui déclenche isRead lorsqu'elle entre dans la vue.",
+                "footer": "Zone de pied pour les boutons d'action. Généralement Annuler et Confirmer. Fixée en bas en mode défilant.",
+                "header": "Zone d'en-tête de la carte avec prepend (icône de statut), title (cible d'aria-labelledby), subtitle et append (bouton de fermeture).",
+                "overlay": "Calque plein écran géré par OrigamOverlay. Bloque l'interaction avec la page et gère le clic extérieur et la touche Échap.",
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "dialog_confirmation": {
+            "anatomy": {
+                "content": "Corps de contenu défilant. Une sentinelle IntersectionObserver en bas déclenche l'événement {'@'}isRead lorsqu'elle entre dans la vue, ce qui active le bouton Valider.",
+                "footer": "Pied par défaut avec Annuler (à gauche) et Valider (à droite) en rangée space-between. Le bouton Valider reste désactivé tant que isRead=false. À remplacer avec le slot #footer.",
+                "header": "En-tête de carte avec l'icône de statut dans le slot prepend, le titre et le bouton de fermeture dans le slot append. Tous les slots header-* sont transmis tels quels.",
+                "overlay": "Calque plein écran hérité d'OrigamDialog. Gère le clic extérieur et Échap (sauf si persistent=true)."
+            }
+        },
+        "divider": {
+            "anatomy": {
+                "inset": "Modificateur inset. Ajoute <code>margin-inline-start</code> pour que la ligne s'aligne sur le contenu des éléments de liste.",
+                "root_horizontal": "Élément <code>&lt;hr&gt;</code> racine. En mode horizontal : <code>display: block; flex: 1 1 100%</code>. <code>aria-orientation=\"horizontal\"</code>.",
+                "vertical": "Modificateur de la variante verticale. Passe à <code>display: inline-flex</code>, <code>height: auto</code>, <code>align-self: stretch</code>. <code>aria-orientation=\"vertical\"</code>."
+            }
+        },
+        "drawer": {
+            "anatomy": {
+                "append": "Zone fixe sous le contenu défilant. Affichée uniquement si le slot #append est renseigné. <code>flex: none</code>.",
+                "content": "Zone de contenu défilante qui héberge le slot #default. <code>overflow-y: auto</code> ; occupe la hauteur restante entre prepend et append.",
+                "prepend": "Zone fixe au-dessus du contenu défilant. Affichée uniquement si le slot #prepend est renseigné. <code>flex: none</code> : elle ne participe pas au défilement du contenu.",
+                "root": "Élément nav racine. Téléporté dans <code>#layout-id .origam-layout__wrapper</code> pour participer à la grille du layout. Affiché en ligne lorsqu'aucun ancêtre OrigamLayout n'existe."
+            }
+        },
+        "empty_state": {
+            "anatomy": {
+                "actions": "Rangée d'actions. Inline-flex avec retour à la ligne. Affichée uniquement si le slot #actions est fourni.",
+                "description": "Élément de description. Largeur bornée par --origam-empty-state---max-width (480px par défaut). Affiché lorsque la prop description ou le slot #description est présent.",
+                "icon": "Conteneur de l'icône. aria-hidden=\"true\". Contient OrigamIcon ou le slot #icon.",
+                "root": "Élément racine. Porte role=\"status\" aria-live=\"polite\". Colonne flex. Largeur 100 %.",
+                "title": "Élément de titre. Affiché lorsque la prop title ou le slot #title est présent."
+            }
+        },
+        "expand-x": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "expand-y": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "expand_x": {
+            "anatomy": {
+                "enter_active": "Phase d'entrée. La classe CSS pilote transition-duration (0.5s), la fonction de temps (cubic-bezier(0.4,0,0.2,1)) et transition-property (width). Le hook JS beforeEnter mémorise la largeur initiale ; enter fixe width à 0 puis requestAnimationFrame restaure offsetWidth.",
+                "leave_active": "Phase de sortie. La classe CSS pilote transition-duration (0.5s), la fonction de temps et transition-property. Le hook JS leave mémorise la largeur courante et l'anime vers 0. afterLeave restaure le style initial."
+            }
+        },
+        "expand_y": {
+            "anatomy": {
+                "enter_active": "Phase d'entrée. La classe CSS pilote transition-duration (0.5s), la fonction de temps (cubic-bezier(0.4,0,0.2,1)) et transition-property (height). Le hook JS beforeEnter mémorise la hauteur initiale ; enter fixe height à 0 puis requestAnimationFrame restaure offsetHeight.",
+                "leave_active": "Phase de sortie. La classe CSS pilote transition-duration (0.5s) et la propriété (height). Le hook JS leave mémorise la hauteur courante et l'anime vers 0. afterLeave restaure le style initial."
+            }
+        },
+        "expansion_panel": {
+            "anatomy": {
+                "content": "Région de contenu avec role=\"region\" et aria-labelledby. Animée par la transition OrigamExpandY. Héberge le slot par défaut.",
+                "header": "Affiché comme un <button> avec aria-expanded et aria-controls. Porte le calque, l'enveloppe, prepend, title, append et l'icône de dépliage.",
+                "root": "Élément racine. Conteneur flex pour l'ombre, l'en-tête et le contenu.",
+                "shadow": "Calque d'ombre en position absolue. Utilise le token box-shadow. z-index: -1 évite de rogner le contenu."
+            }
+        },
+        "expansion_panel_content": {
+            "anatomy": {
+                "root": "Élément racine. role=\"region\" avec aria-labelledby qui référence l'ID de l'en-tête. Affiché via la transition animée OrigamExpandY.",
+                "wrapper": "Enveloppe interne de marge intérieure. Héberge le slot par défaut, le slot loader et l'indicateur de progression."
+            }
+        },
+        "expansion_panel_header": {
+            "anatomy": {
+                "append": "Zone de fin qui héberge appendAvatar, appendIcon et l'icône de dépliage/repliage. Émet click:append au clic.",
+                "overlay": "Calque en position absolue qui peint les états survol/focus. L'opacité est 0 au repos, et augmente au survol et au focus-visible.",
+                "prepend": "Zone de début qui héberge prependAvatar ou prependIcon. Émet click:prepend au clic.",
+                "root": "Élément bouton racine. Porte aria-expanded, aria-controls, tabindex et la directive ripple.",
+                "title": "Span du texte du titre. Héberge le slot par défaut ou la valeur de la prop title."
+            }
+        },
+        "expansion_panels": {
+            "anatomy": {
+                "panel_child": "Chaque enfant OrigamExpansionPanel. Le border-radius est géré par les sélecteurs CSS du parent (:first-child, :last-child) pour les formes propres à chaque mode.",
+                "root": "Conteneur flex racine. Enveloppe tous les panneaux. Les classes de mode (--accordion, --flat, --popout, --inset) pilotent la disposition et le border-radius des enfants."
+            }
+        },
+        "fade": {
+            "anatomy": {
+                "enter": "Appliquée à l'élément qui entre. Définit transition-property: opacity, duration: 0.3s, easing: cubic-bezier(0.4, 0, 0.2, 1).",
+                "leave": "Appliquée à l'élément qui sort. Même durée et même easing. L'opacité passe de 1 à 0 via .origam-transition--fade-leave-to.",
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "field": {
+            "anatomy": {
+                "append_inner": "Zone d'icône/avatar de fin à l'intérieur de la bordure du champ.",
+                "clearable": "Bouton d'icône d'effacement. Affiché lorsque clearable=true et que le champ est rempli ou focalisé.",
+                "field": "Zone de saisie qui contient le libellé, le préfixe, le slot #default et le suffixe.",
+                "loader": "Barre de progression au bas du champ. Affichée lorsque loading est actif et que kind !== skeleton.",
+                "overlay": "Voile d'interaction (ondulation au survol/focus). pointer-events: none.",
+                "prepend_inner": "Zone d'icône/avatar de début à l'intérieur de la bordure du champ.",
+                "root": "Conteneur racine en grille. display: grid; grid-template-areas: \"prepend-inner field clear append-inner\"."
+            }
+        },
+        "file_field": {
+            "anatomy": {
+                "dragndrop": "Enveloppe de glisser-déposer affichée lorsque dropzone/dragndrop=true. Contient la zone de dépôt <label> et la liste des fichiers en dessous.",
+                "dropzone": "Élément <label> qui sert de cible de dépôt. Accepte les événements de glisser, déclenche l'input fichier masqué au clic. Porte le modificateur --dragging pendant le dragover.",
+                "dropzone_content": "Zones de contenu internes de la zone de dépôt : icône d'envoi, texte de titre principal et texte de sous-titre secondaire.",
+                "list": "Liste verticale de cartes OrigamFileFieldListItem affichée sous le champ en mode d'affichage liste.",
+                "root": "Élément racine. Étend OrigamInput, qui affiche lui-même un OrigamField avec libellé, zones prepend/append et effacement."
+            }
+        },
+        "file_field_drag_n_drop_item": {
+            "anatomy": {
+                "actions": "Rangée flex de boutons d'action. flex-shrink: 0. Contient le OrigamBtn de suppression (flat, size=\"small\").",
+                "content": "Colonne flex : empile __name, __meta et __progress optionnel. flex-grow: 1 ; min-width: 0 (permet la troncature).",
+                "icon": "OrigamIcon affichée à partir de la prop fileIcon. flex-shrink: 0 ; couleur issue de --origam-file-field-dragndrop-item__icon---color.",
+                "progress": "Barre OrigamProgress. Affichée uniquement lorsque la prop progress est un nombre. height: 4px ; arrondie.",
+                "root": "Élément racine. display: flex; align-items: center ; l'espacement est piloté par --origam-file-field-dragndrop-item---gap (12px par défaut)."
+            }
+        },
+        "file_field_list_item": {
+            "anatomy": {
+                "actions": "Rangée flex de boutons d'action. flex-shrink: 0. Contient le OrigamBtn de suppression (flat, size=\"small\").",
+                "content": "Colonne flex : empile __name, __meta et __progress optionnel. flex-grow: 1 ; min-width: 0 pour permettre la troncature.",
+                "icon": "OrigamIcon affichée à partir de la prop fileIcon. flex-shrink: 0 ; couleur issue de --origam-file-field-list-item__icon---color.",
+                "progress": "Barre OrigamProgress. Affichée uniquement lorsque la prop progress est un nombre. height: 4px ; arrondie ; margin-top issu d'un token.",
+                "root": "Élément <li> racine. display: flex; align-items: center. Arrière-plan, bordure (1px solid), border-radius et marge intérieure issus des tokens de design."
+            }
+        },
+        "form": {
+            "anatomy": {
+                "actions": "Rangée d'actions. Affichée uniquement si le slot #actions est fourni. Conteneur flex avec espacement et marge supérieure.",
+                "content": "Div enveloppe qui héberge le slot #default. Contient tous les champs qui s'enregistrent auprès du formulaire.",
+                "details": "Zone des messages au niveau du formulaire. Affiche OrigamMessages lorsqu'il y a des erreurs ou des aides au niveau du formulaire. Masquée si aucun message n'est actif.",
+                "root": "Élément <form> racine avec novalidate (désactive la validation native du navigateur). Gère {'@'}submit et {'@'}reset nativement."
+            }
+        },
+        "grid": {
+            "anatomy": {
+                "items": "Éléments de la grille : tout élément placé dans le slot par défaut. Aucune enveloppe BEM. Utiliser grid-area ou span en CSS sur chaque élément pour un placement avancé.",
+                "root": "Élément racine. display: grid (ou inline-grid lorsque inline=true). Toutes les propriétés de grille sont appliquées comme propriétés CSS personnalisées en ligne, calculées à partir des props."
+            }
+        },
+        "grid_item": {
+            "anatomy": {
+                "root": "Élément racine. Définit <code>grid-column</code>, <code>grid-row</code> ou <code>grid-area</code> par des styles en ligne. Applique aussi <code>min-width: 0; min-height: 0</code> pour éviter les débordements.",
+                "slot": "Slot par défaut qui héberge le contenu de la cellule. Aucune contrainte : le contenu définit sa propre taille."
+            }
+        },
+        "img": {
+            "anatomy": {
+                "error": "Affiché lorsque l'image ne se charge pas et que le slot #error est fourni.",
+                "gradient": "<div> en position absolue affiché lorsque la prop gradient est définie. Applique background-image: linear-gradient(...).",
+                "picture": "Élément <img> natif. Position absolue, 100 % en largeur et hauteur. Porte le modificateur --cover (object-fit: cover) ou --contain (object-fit: contain). Porte --preload avec un filtre de flou pendant l'affichage de lazySrc.",
+                "placeholder": "Affiché pendant le chargement (ou la phase lazySrc) lorsque le slot #placeholder est fourni. Calque en position absolue derrière l'image principale.",
+                "root": "Élément racine qui enveloppe OrigamResponsive. Porte role=\"img\" lorsque alt est présent. Porte le modificateur --booting jusqu'à ce que aspectRatio soit résolu."
+            }
+        },
+        "infinite_scroll_intersect": {
+            "anatomy": {
+                "root": "Élément racine. Un <code>&lt;div&gt;</code> minimal contenant une espace insécable (<code>&amp;nbsp;</code>) pour que le navigateur le peigne. Observé par <code>useIntersectionObserver</code>, il émet <code>intersect</code> à chaque changement de visibilité."
+            }
+        },
+        "item_group": {
+            "anatomy": {
+                "item_selected": "Élément enfant actuellement sélectionné. Reçoit <code>selectedClass</code> et expose <code>isSelected=true</code>.",
+                "item_unselected": "Élément enfant non sélectionné. Expose <code>isSelected=false</code> à son slot par défaut.",
+                "root": "Élément racine. Sans rendu : aucun habillage visuel. Fournit le contexte du groupe via <code>ORIGAM_ITEM_GROUP_KEY</code>."
+            }
+        },
+        "kbd": {
+            "anatomy": {
+                "key": "Touche individuelle en mode combinaison. Chaque élément du tableau <code>combination</code> est affiché comme un <code>&lt;kbd class=\"origam-kbd__key\"&gt;</code> imbriqué.",
+                "root": "Élément <code>&lt;kbd&gt;</code> racine. En mode touche unique, affiche directement la touche. La directive <code>v-contrast</code> ajuste automatiquement la couleur du texte pour l'accessibilité.",
+                "separator": "Caractère affiché entre les touches en mode combinaison. <code>aria-hidden=\"true\"</code> : les lecteurs d'écran l'ignorent. Par défaut : « + »."
+            }
+        },
+        "label": {
+            "anatomy": {
+                "required": "Indicateur de champ obligatoire <code>&lt;sup&gt;*&lt;/sup&gt;</code>. Affiché uniquement si <code>required=true</code>. Couleur pilotée par <code>--origam-label---required-indicator-color</code>.",
+                "root": "Élément racine. Rendu en <code>&lt;label&gt;</code> par défaut. Accepte une surcharge via <code>tag</code>."
+            }
+        },
+        "layout": {
+            "anatomy": {
+                "root": "<code>&lt;div&gt;</code> racine. Émet les variables CSS <code>--origam-layout---position-{'{'}top,right,bottom,left{'}'}</code> qui reflètent l'espace réservé par chaque élément enregistré.",
+                "wrapper": "Enveloppe interne : <code>width: 100%; height: 100%</code>. En mode <code>full-height</code>, passe à <code>100vw / 100vh</code>."
+            }
+        },
+        "lazy": {
+            "anatomy": {
+                "placeholder": "Tant que <code>isActive=false</code>, l'élément racine est un bloc vide aux dimensions configurées. La directive <code>v-intersect</code> l'observe.",
+                "revealed": "Dès que <code>isActive=true</code>, le slot par défaut est affiché dans un <code>&lt;origam-transition&gt;</code> (OrigamFade par défaut). L'élément n'est plus jamais masqué ensuite.",
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "ligature_icon": {
+            "anatomy": {
+                "root": "Élément racine. Porte à la fois <code>.origam-icon</code> et <code>.origam-icon--ligature</code>. La règle SCSS définit <code>font-family: \"Material Icons\", \"Material Symbols Outlined\"</code> et active <code>font-feature-settings: \"liga\"</code>.",
+                "size_modifier": "Classe de modificateur de taille optionnelle (par exemple <code>.origam-icon--size-large</code>). Appliquée uniquement pour les valeurs nommées de TSize ; les tailles numériques utilisent un style <code>font-size</code> en ligne."
+            }
+        },
+        "list": {
+            "anatomy": {
+                "group": "Enveloppe de groupe repliable. L'en-tête activateur bascule l'état ouvert ; les enfants imbriqués sont indentés via une variable CSS.",
+                "item": "Ligne individuelle. Grille à 3 colonnes : prepend {'|'} contenu (titre + sous-titre) {'|'} append. Cliquable lorsque link ou value est défini.",
+                "item_active": "Modificateur d'état actif. Appliqué lorsque la valeur de l'élément correspond à la sélection de la liste ou que active=true.",
+                "nested_item": "Élément enfant dans un ListGroup. Hérite de l'indentation via la variable CSS <code>--origam-list---indent-padding</code>.",
+                "root": "Élément racine. <code>role=\"listbox\"</code>. Gère la navigation au clavier (flèches, Début, Fin) et le suivi du focus."
+            }
+        },
+        "list_group": {
+            "anatomy": {
+                "activator": "Enveloppe OrigamListGroupActivator autour du slot d'en-tête. Enregistre le contexte d'activateur pour la détection des groupes imbriqués (<code>useNestedGroupActivator</code>).",
+                "items": "Conteneur repliable. Affiché uniquement lorsque <code>isOpen</code> est true (<code>v-if</code>). Enveloppé dans <code>OrigamExpandY</code> pour l'animation d'entrée/sortie. Définit <code>role=\"group\"</code> et <code>aria-labelledby</code> qui pointe vers l'id de l'activateur.",
+                "root": "Élément racine. Porte les classes de modificateur : <code>--prepend</code>, <code>--append</code>, <code>--fluid</code>, <code>--open</code>. Utilise la directive <code>v-contrast</code> pour la correction automatique du contraste."
+            }
+        },
+        "list_item": {
+            "anatomy": {
+                "append": "Zone d'icône/avatar de fin. <code>grid-area: append</code>. Affiche <code>appendIcon</code>, <code>appendAvatar</code> ou le slot <code>#append</code>. <code>v-if=\"hasAppend\"</code>.",
+                "content": "<code>grid-area: content</code>. Contient le titre, le sous-titre et le slot <code>#default</code>.",
+                "overlay": "Voile d'interaction en position absolue. <code>opacity: 0</code> au repos → 0.08 au survol/focus → 0.12 à l'activation. Affiché uniquement si l'élément est cliquable ou actif.",
+                "prepend": "Zone d'icône/avatar de début. <code>grid-area: prepend</code>. Affiche <code>prependIcon</code>, <code>prependAvatar</code> ou le slot <code>#prepend</code>. <code>v-if=\"hasPrepend\"</code>.",
+                "root": "Élément racine. Rendu en <code>&lt;div&gt;</code> par défaut, en <code>&lt;a&gt;</code> lorsque href/to est défini. Conteneur en grille à 3 colonnes (prepend / content / append).",
+                "subtitle": "Texte secondaire. Limité en lignes avec <code>-webkit-box</code> via la prop <code>lines</code>. <code>v-if=\"hasSubtitle\"</code>.",
+                "title": "Texte principal. Tronqué avec des points de suspension (white-space: nowrap). <code>v-if=\"hasTitle\"</code>."
+            }
+        },
+        "list_subheader": {
+            "anatomy": {
+                "root": "Élément racine. Conteneur flex (align-items: center). Rendu en <code>&lt;div&gt;</code> par défaut ; utiliser <code>tag=\"h2\"</code> à <code>\"h6\"</code> pour un découpage sémantique.",
+                "text": "Enveloppe du texte du libellé. <code>overflow: hidden; text-overflow: ellipsis; white-space: nowrap</code>. Affichée uniquement si la prop title ou le slot par défaut est fourni."
+            }
+        },
+        "loader": {
+            "anatomy": {
+                "loaded_state": "Élément racine lorsque <code>loading</code> est faux. <code>aria-busy</code> et <code>aria-label</code> sont absents. Affiche le slot <code>#default</code>.",
+                "loading_state": "Élément racine lorsque <code>loading</code> est vrai. Porte <code>aria-busy=\"true\"</code> et <code>aria-label=\"Loading\"</code>. Affiche le slot <code>#loader</code>.",
+                "progress": "Indicateur circulaire OrigamProgress injecté dans le slot <code>#loader</code> par défaut. <code>margin: auto</code> le centre. Peut être remplacé par un slot personnalisé.",
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "main": {
+            "anatomy": {
+                "root": "<code>&lt;main&gt;</code> racine. Applique <code>padding-inline-start/end/block-start/end</code> à partir des variables CSS de décalage du layout (<code>--origam-layout---position-*</code>). flex: 1 0 auto par défaut.",
+                "wrapper": "Enveloppe interne. En mode <code>scrollable</code>, la classe devient <code>__scroller</code> et ajoute <code>overflow-y: auto; flex: 1 1 auto</code>. Les décalages du layout sont remis à 0 dans le scroller pour que les éléments de layout imbriqués ne soient pas comptés deux fois."
+            }
+        },
+        "masonry": {
+            "anatomy": {
+                "css_child": "Dans la voie CSS, les enfants sont placés directement comme éléments de grille. Le composant n'injecte aucune enveloppe.",
+                "css_path": "Voie CSS : <code>display: grid; grid-template-rows: masonry; align-tracks: start</code>. <code>grid-template-columns</code> est défini via la variable CSS <code>--origam-masonry---template-columns</code>. Pas d'enveloppes d'éléments : les enfants sont des éléments de grille directs.",
+                "js_item": "Dans la voie de repli JS, chaque VNode enfant est enveloppé dans un <code>div.origam-masonry__item</code> avec <code>position: absolute; left/top/width</code> calculés par useMasonry.",
+                "js_path": "Voie de repli JS : <code>position: relative; display: block</code>. Hauteur du conteneur pilotée par <code>--origam-masonry---container-height</code>. Éléments positionnés en absolu.",
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "media_controller": {
+            "anatomy": {
+                "buttons_left": "Groupe de transport de gauche : précédent, lecture/pause, suivant, contrôle du volume, affichage du temps. Rangée flex ; gap: 2px. Les boutons utilisent variant=\"text\" density=\"compact\".",
+                "buttons_right": "Groupe de transport de droite : lecture aléatoire, boucle, diffusion, menu de configuration (roue crantée). Mêmes dimensions que le groupe de gauche.",
+                "footer": "Zone de pied optionnelle sous la rangée de transport. OrigamAudio y injecte la playlist.",
+                "header": "Zone d'en-tête optionnelle au-dessus du curseur de progression. OrigamAudio y injecte la pochette et le bandeau de métadonnées.",
+                "progress_row": "Rangée du curseur de progression — padding: 0 12px. Contient OrigamMediaScrubber par défaut ; remplaçable via le slot #waveform.",
+                "root": "Div racine. display: flex; flex-direction: column; gap: 0. Avec inset=true, applique .origam-media-controller--inset (position: absolute, dégradé sombre en surimpression, opacity: 0 par défaut). .origam-media-controller--visible bascule opacity: 1 et pointer-events: auto."
+            }
+        },
+        "media_scrubber": {
+            "anatomy": {
+                "buffer": "Barre de la portion mise en mémoire tampon. S'étend de min à buffered %. Arrière-plan --origam-media-scrubber---buffer-bg. Visible uniquement si la prop buffered est un nombre fini. aria-hidden=\"true\".",
+                "progress": "Barre de progression de la lecture. Largeur/hauteur = valuePct %. Arrière-plan --origam-media-scrubber---primary. aria-hidden=\"true\".",
+                "root": "Div racine. role=\"slider\" (ou undefined si désactivé), tabindex=\"0\" (ou -1 si désactivé), aria-orientation, aria-valuemin/max/now/text, aria-label. Gère tous les événements pointeur et clavier. position: relative; cursor: pointer; touch-action: none; user-select: none.",
+                "thumb": "Poignée de glissement circulaire. Position pilotée par valuePct % (left en horizontal, bottom en vertical). Masquée au repos lorsque showThumbOnHoverOnly=true ; révélée au :hover, au :focus-visible et avec .origam-media-scrubber--scrubbing. aria-hidden=\"true\".",
+                "tooltip": "Infobulle au survol. position: absolute; bottom: calc(100% + 8px); left = hoverPct %. Contient le slot #tooltip ou la chaîne de la valeur formatée. Orientation horizontale uniquement. aria-hidden=\"true\".",
+                "track": "Barre de piste. Couleur de fond issue du token --origam-media-scrubber---track-bg. L'épaisseur passe de --track-thickness à --track-thickness-active au survol / focus / glissement. aria-hidden=\"true\"."
+            }
+        },
+        "media_volume_control": {
+            "anatomy": {
+                "btn": "<code>&lt;button&gt;</code> réduit à une icône, qui active/désactive le son. Stylé avec <code>all: unset</code> et arrondi avec <code>border-radius: 50%</code>.",
+                "icon": "Icône de volume qui bascule entre VOLUME_OFF / VOLUME_LOW / VOLUME_MEDIUM / VOLUME_HIGH selon <code>volume</code> et <code>muted</code>.",
+                "scrubber": "<code>&lt;origam-media-scrubber&gt;</code> en orientation verticale. <code>max=1</code>, <code>step=0.05</code>. Retombe à 0 en sourdine.",
+                "wrapper": "Conteneur dans l'infobulle — 14 × 80 px — qui héberge le curseur vertical."
+            }
+        },
+        "menu": {
+            "anatomy": {
+                "activator": "Élément qui ouvre/ferme le menu. Reçoit de l'overlay un objet de props de liaison d'événements.",
+                "item": "Chaque OrigamListItem affiché à partir du tableau items. Lorsqu'un élément a des enfants, un OrigamMenu imbriqué est affiché à la place.",
+                "items": "Conteneur OrigamListGroup qui parcourt le tableau items.",
+                "list": "Conteneur OrigamList affiché dans le panneau de l'overlay (repli du slot par défaut).",
+                "title": "OrigamListSubheader optionnel, injecté lorsque la prop title est définie."
+            }
+        },
+        "messages": {
+            "anatomy": {
+                "message_1": "Première ligne de message. Entre et sort avec la transition slide-y.",
+                "message_n": "Lignes de message suivantes — une par entrée du tableau messages.",
+                "root": "Conteneur racine. Porte aria-live=\"polite\" et role=\"status\" pour les annonces aux lecteurs d'écran."
+            }
+        },
+        "number_field": {
+            "anatomy": {
+                "compact_input": "Champ interne du mode compact, affiché entre les contrôles empilés.",
+                "control": "Enveloppe des boutons d'incrément/décrément empilés ou séparés.",
+                "decrement": "Bouton de décrément (−). aria-label=\"Decrement\". Désactivé lorsque value <= min.",
+                "increment": "Bouton d'incrément (+). aria-label=\"Increment\". Désactivé lorsque value >= max.",
+                "messages": "Zone de détails sous le champ : affiche l'aide, les messages d'erreur et le compteur.",
+                "root": "Conteneur OrigamField racine. Contient le libellé, la zone de saisie et la zone de détails."
+            }
+        },
+        "overlay_scrim": {
+            "anatomy": {
+                "root": "Élément racine. <code>position: fixed; inset: 0; opacity: 0.32</code>. Affiché conditionnellement via <code>v-if=\"active\"</code>, enveloppé dans <code>&lt;origam-transition&gt;</code>. Porte <code>aria-hidden=\"true\"</code>."
+            }
+        },
+        "parallax-layer": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "parallax_element": {
+            "anatomy": {
+                "host": "OrigamParallax parent, requis comme contexte d'injection. Fournit les données de mouvement via provide(ORIGAM_PARALLAX_KEY).",
+                "root": "Élément racine. Reçoit le transform CSS calculé (translate/rotate/scale/opacity) et les paramètres de transition à chaque image d'animation.",
+                "slot": "Contenu de l'utilisateur affiché dans la racine animée. Tout balisage est valide."
+            }
+        },
+        "parallax_layer": {
+            "anatomy": {
+                "host": "OrigamParallax parent qui fournit le contexte d'injection. Possède les écouteurs de défilement/souris et la boucle rAF. Les calques s'enregistrent au montage et se désinscrivent au démontage.",
+                "layer_bg": "Calque d'arrière-plan (speed < 1). Position absolue ; inset: 0. Se déplace plus lentement que le défilement — crée l'illusion de profondeur.",
+                "layer_fg": "Calque de premier plan (speed > 1). Se déplace plus vite que le défilement. Avec prefers-reduced-motion: reduce, il porte .origam-parallax__layer--reduced-motion et son transform est verrouillé à translate3d(offsetX, offsetY, 0).",
+                "layer_neutral": "Calque neutre (speed = 1). Suit le défilement. Lorsque la voie CSS pilotée par le défilement est active, il porte .origam-parallax__layer--css-driven."
+            }
+        },
+        "password_field": {
+            "anatomy": {
+                "inline_footer": "Conteneur affiché dans le slot details, qui héberge la barre de robustesse et la liste des exigences.",
+                "item": "Ligne ou tuile d'une exigence. Reçoit le modificateur --valid lorsque le prédicat est satisfait.",
+                "requirement_icon": "Icône de coche ou de croix de chaque exigence. Opacity : 0.2 (non satisfaite) → 1 (satisfaite).",
+                "requirements": "Conteneur de la liste des exigences. Le modificateur --list ou --tiles pilote la disposition.",
+                "root": "Enveloppe OrigamTextField racine avec le câblage type=\"password\".",
+                "strength": "Barre de robustesse à 4 segments. Visible lorsque strengthBar=true. Les segments se remplissent selon le niveau calculé.",
+                "toggle_icon": "Bouton afficher/masquer dans le slot appendInner. L'icône alterne entre onIcon et offIcon."
+            }
+        },
+        "picker": {
+            "anatomy": {
+                "actions": "Zone de pied pour les boutons d'action (Annuler / OK). Affichée uniquement si le slot #actions a du contenu.",
+                "body": "Zone de corps principale. Héberge le contenu du slot #default (grille de calendrier, roue de couleurs, etc.).",
+                "header": "Zone d'en-tête optionnelle entre le titre et le corps. Affichée uniquement si le slot #header a du contenu.",
+                "root": "Panneau OrigamSheet racine. Applique bordure, arrondi, élévation, min-width et width à partir des props et des tokens.",
+                "title": "Bandeau OrigamPickerTitle en haut. Héberge le slot #title ou le texte de la prop title. Thématisé via color et bgColor."
+            }
+        },
+        "picker_title": {
+            "anatomy": {
+                "content": "Texte du titre. Affiche la prop title lorsque le slot par défaut est vide. Stylé avec text-transform: uppercase et letter-spacing: 0.1666em.",
+                "root": "Élément racine. Rendu avec la valeur de la prop tag (par défaut : div). Applique uppercase, font-size, padding-inline, padding-block, letter-spacing et font-weight à partir de propriétés CSS personnalisées."
+            }
+        },
+        "progress": {
+            "anatomy": {
+                "background": "Linéaire : piste d'arrière-plan (opacité 50 % de la couleur de remplissage) et points de flux optionnels. Le tampon affiche une seconde piste transparente à bufferValue.",
+                "bar": "Linéaire : barre de remplissage de premier plan. Largeur = valeur normalisée en %. En mode indéterminé, deux barres (--long et --short) s'animent en boucle.",
+                "circular_overlay": "Circulaire : arc de premier plan. stroke-dashoffset piloté par la valeur normalisée. Animé en CSS en mode indéterminé.",
+                "circular_underlay": "Circulaire : anneau d'arrière-plan (stroke = {'{'}color.surface.disabled{'}'}, opacité 50 %). Toujours visible.",
+                "content": "Zone de contenu partagée. Circulaire : centrée en absolu dans l'anneau. Linéaire : superposée à la barre. Visible uniquement si le slot #default a du contenu."
+            }
+        },
+        "progress_circular": {
+            "anatomy": {
+                "content": "Zone de contenu central. Affichée uniquement si le slot #default est renseigné. <code>display: flex; align-items: center; justify-content: center</code>.",
+                "overlay": "Arc SVG de premier plan. stroke-dashoffset piloté par la valeur normalisée. En mode indéterminé : animé par des keyframes CSS. z-index: 2.",
+                "root": "Élément racine. <code>display: inline-flex; position: relative</code>. Taille pilotée par la prop size via useSize → modificateur <code>origam-progress--size-{'{'}size{'}'}</code>.",
+                "underlay": "Cercle SVG d'arrière-plan (<code>&lt;circle&gt;</code>). Couleur issue de la prop bgColor. Opacité 0.5 par défaut. z-index: 1."
+            }
+        },
+        "progress_linear": {
+            "anatomy": {
+                "background": "Piste d'arrière-plan — absolue, pleine largeur jusqu'à ce que le tampon la réduise. Couleur issue de la prop bgColor via useTextColor, opacité 0.5.",
+                "content": "Calque absolu pour le slot #default. Affiché uniquement lorsque hasContent est true.",
+                "loader": "Conteneur de chargement de premier plan + barre(s). En mode indéterminé, deux barres (--long et --short) s'animent simultanément. Largeur pilotée par la valeur normalisée en mode déterminé.",
+                "root": "Élément racine. <code>overflow: hidden; position: relative; width: 100%</code>. Hauteur définie en ligne à partir de la prop thickness.",
+                "stream": "Flux de points animé, affiché uniquement lorsque stream=true. Positionné après la zone du tampon. Opacity: 0.3."
+            }
+        },
+        "qr_code": {
+            "anatomy": {
+                "center": "Zone de calque centrée en absolu. Affiche l'icône (origam-qr-code__center-icon), l'image (origam-qr-code__center-avatar) ou le slot #center. aria-hidden=\"true\".",
+                "root": "Élément enveloppe racine. Porte role=\"img\" et aria-label. Applique au niveau de l'enveloppe color, bgColor, rounded, border, elevation, size, padding, margin.",
+                "svg": "La matrice du QR code, affichée en SVG en ligne par qrcode-generator. La couleur des modules et le rayon des coins sont appliqués ici à partir de qrCodeProps.",
+                "svg_host": "Div conteneur qui héberge l'élément SVG en ligne et le calque central. Gère le contexte de positionnement relatif.",
+                "title": "Titre optionnel affiché au-dessus du SVG. Présent uniquement si la prop title est définie."
+            }
+        },
+        "radio": {
+            "anatomy": {
+                "dot": "Point de l'état coché, affiché par trueIcon (mdi-radiobox-marked). S'adapte à la taille.",
+                "input": "Zone de saisie circulaire avec la directive ripple. Contient l'<input type=\"radio\"> natif.",
+                "label": "Conteneur du libellé. Affiche OrigamLabel avec color et le câblage for.",
+                "root": "Élément racine. Enveloppe OrigamInput, qui orchestre les messages, l'erreur et le libellé.",
+                "selection_control": "SelectionControl interne qui héberge la zone d'ondulation, l'input natif et le libellé."
+            }
+        },
+        "radio_btn": {
+            "anatomy": {
+                "dot": "Point intérieur (10 × 10 px). S'anime de scale(0) → scale(1) à la sélection. Background-color : action.primary.bg.",
+                "label": "Zone du texte du libellé. Couleur : text.primary. Affiche la prop label ou le slot #default.",
+                "ring": "Anneau circulaire. La couleur de bordure passe de border.default à action.primary.bg à la sélection. 20 × 20 px, border-radius: full.",
+                "root": "Classe racine appliquée à l'enveloppe OrigamSelectionControl. Délègue tout le rendu au selection-control via filterProps."
+            }
+        },
+        "radio_group": {
+            "anatomy": {
+                "label": "Libellé du groupe affiché via OrigamLabel avec la prop label. Masqué lorsque label est absent.",
+                "messages": "Zone des messages de validation et des aides. Affichée par OrigamInput sous les contrôles.",
+                "radio_item": "Chaque OrigamRadio affiché à partir du tableau items ou du slot #item.",
+                "root": "Élément racine. Délègue à OrigamInput la gestion du libellé, de l'erreur et des messages.",
+                "scg": "SelectionControlGroup interne enveloppé dans un DefaultsProvider qui propage color, density et size à tous les Radio enfants."
+            }
+        },
+        "rating_field": {
+            "anatomy": {
+                "clear": "Bouton d'effacement (OrigamBtn icône). Visible lorsque clearable=true et que modelValue > 0.",
+                "content": "Rangée interne qui héberge un ou deux OrigamRatingFieldItem par position (deux lorsque halfIncrements=true).",
+                "label": "Zone du libellé affichée via OrigamLabel. Visible lorsque la prop label est définie.",
+                "root": "Élément racine. Conteneur inline-flex. Enveloppe OrigamInput pour le libellé et les messages.",
+                "wrapper": "Enveloppe de chaque position d'étoile. Héberge un itemLabel optionnel au-dessus ou en dessous de l'étoile."
+            }
+        },
+        "rating_field_item": {
+            "anatomy": {
+                "btn": "OrigamBtn interne affiché en variant=\"text\" mode icône. Affiche fullIcon ou emptyIcon selon l'état rempli/survolé. Le slot #item le remplace.",
+                "hidden_input": "<input type=\"radio\"> natif masqué visuellement (tabindex=\"-1\"). Suit l'état coché pour la participation au formulaire et l'état pour les lecteurs d'écran. Non focalisable : la navigation au clavier passe par le Btn.",
+                "hidden_label": "<span> masqué visuellement dans un élément <label>. Fournit le texte accessible (« Noter 3 sur 5 ») aux lecteurs d'écran. width/height: 0, opacity: 0.",
+                "root": "Élément racine (div par défaut). Applique les classes --half / --full lorsque halfIncrements est actif."
+            }
+        },
+        "responsive": {
+            "anatomy": {
+                "content": "Zone de contenu en position absolue qui remplit l'espace à ratio verrouillé. Reçoit contentClass.",
+                "root": "Élément racine. Conteneur flex, overflow hidden. Reçoit les classes de dimension, de marge intérieure, de marge, de bordure et d'arrondi.",
+                "sizer": "Div d'aide de hauteur nulle. Son padding-block-end (défini via useAspectRatio) force le conteneur à la bonne hauteur de ratio."
+            }
+        },
+        "row": {
+            "anatomy": {
+                "cols": "Les enfants Col directs reçoivent la gouttière par une marge négative sur la ligne et une marge intérieure sur chaque Col.",
+                "density": "Classe de modificateur de densité. Ajuste le décalage --origam-row---density sur les marges de bloc et en ligne.",
+                "root": "Élément racine. Conteneur flex (display: flex, flex-wrap: wrap). La balise se configure via la prop tag."
+            }
+        },
+        "scale-rotate": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "scale_rotate": {
+            "anatomy": {
+                "enter": "Phase d'entrée. L'enfant s'anime de scale(0) rotate(−45deg) opacity:0 vers l'identité. Durée : 0.3 s, easing : cubic-bezier(0.4,0,0.2,1).",
+                "leave": "Phase de sortie. L'enfant fait disparaître l'opacité et le transform en 0.3 s."
+            }
+        },
+        "select": {
+            "anatomy": {
+                "content": "Conteneur déroulant affiché par OrigamMenu. Contient l'OrigamList des éléments.",
+                "label": "Libellé flottant géré par le slot field du TextField interne.",
+                "menu_icon": "Icône chevron qui ouvre/ferme la liste. Pivote de 180° lorsque le menu est ouvert.",
+                "root": "Élément racine qui étend OrigamTextField. Porte les modificateurs BEM pour les états simple/multiple, chips, autocomplete et ouvert.",
+                "selection_text": "Texte de la valeur sélectionnée affiché dans le champ hors mode puces.",
+                "text": "Libellé de chaque élément. Inclut .origam-select__mask et .origam-select__unmask pour l'animation de surlignage de la recherche."
+            }
+        },
+        "selection_control": {
+            "anatomy": {
+                "input": "Zone d'ondulation circulaire (v-ripple). Contient l'OrigamIcon (true/falseIcon) et l'input natif.",
+                "label": "Conteneur du libellé. Affiche OrigamLabel avec le câblage for/id.",
+                "native_input": "Input natif masqué visuellement. Gère l'état coché du navigateur, l'envoi du formulaire et le focus des lecteurs d'écran.",
+                "root": "Élément racine. Rangée flex qui aligne l'enveloppe et le libellé. Porte les modificateurs d'état (dirty, disabled, error, focused, inline).",
+                "wrapper": "Enveloppe carrée (40px + densité). Héberge la zone d'ondulation et la couche de couleur d'arrière-plan."
+            }
+        },
+        "selection_control_group": {
+            "anatomy": {
+                "inline": "Modificateur appliqué lorsque inline=true. Fait passer flex-direction de colonne à rangée.",
+                "root": "Div racine avec role=\"group\". Reçoit l'id du groupe comme attribut id ARIA. Applique le modificateur --inline lorsque inline=true.",
+                "slot_item": "Slot d'éléments affiché pour chaque entrée du tableau items. Enveloppé dans OrigamDefaultsProvider pour que les props du groupe (color, type, density, disabled…) soient héritées par les enfants."
+            }
+        },
+        "sheet": {
+            "anatomy": {
+                "content": "Zone de contenu principale. Affichée sous la poignée lorsque swipeable.",
+                "handle": "Poignée de glissement affichée uniquement si swipeable=true et side=\"bottom\". Porte role=\"button\" et tabindex=\"0\" pour l'accessibilité au clavier.",
+                "root": "Élément racine. Polymorphe (prop tag). Porte tous les modificateurs BEM et les surcharges de variables CSS issues des tokens."
+            }
+        },
+        "skeleton": {
+            "anatomy": {
+                "standalone": "L'élément en un seul bloc affiché pour chaque variante (text, rectangular, circular, pill). Dans un OrigamSkeletonGroup, il est aria-hidden et le groupe fait l'unique annonce."
+            }
+        },
+        "slide-x": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "slide-y": {
+            "anatomy": {
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "slide_x": {
+            "anatomy": {
+                "enter": "Phase d'entrée. L'enfant s'anime de translateX(−15px) + opacity:0 vers l'identité. Durée : 0.3 s, easing : cubic-bezier(0.4,0,0.2,1).",
+                "leave": "Phase de sortie. L'enfant glisse de nouveau vers translateX(−15px) + opacity:0 en 0.3 s."
+            }
+        },
+        "slide_y": {
+            "anatomy": {
+                "enter": "Phase d'entrée. L'enfant s'anime de translateY(−15px) + opacity:0 vers l'identité. Durée : 0.3 s, easing : cubic-bezier(0.4,0,0.2,1).",
+                "leave": "Phase de sortie. L'enfant glisse de nouveau vers translateY(−15px) + opacity:0 en 0.3 s."
+            }
+        },
+        "slider_field": {
+            "anatomy": {
+                "fill": "Barre de remplissage active. Largeur/hauteur proportionnelle à modelValue entre min et max.",
+                "label": "Zone du slot de libellé. Affichée uniquement dans la variante field.",
+                "root": "Conteneur racine. Enveloppé dans l'habillage OrigamInput lorsque variant=\"field\".",
+                "thumb": "Poignée déplaçable. S'agrandit au survol/à l'activation. Masquée au repos lorsque showThumbOnHoverOnly=true.",
+                "tick": "Points de repère affichés lorsque showTicks est défini. Un point par incrément de pas."
+            }
+        },
+        "slider_field_track": {
+            "anatomy": {
+                "background": "Barre de fond du rail. S'étend sur 100 % dans l'axe de la piste. Opacité 0.38 lorsqu'une couleur de remplissage est active (modificateur --opacity). Animée via slider-field__track---transition.",
+                "fill": "Barre de remplissage. Positionnée de start% à stop% le long de l'axe de la piste avec des propriétés CSS logiques.",
+                "root": "Élément racine. Position: relative, border-radius: 9999px, pointer-events: none. Taille définie via --origam-slider-field-track---size.",
+                "ticks": "Conteneur des graduations. Affiché uniquement si showTicks est vrai et que parsedTicks n'est pas vide. Ses enfants sont des éléments .origam-slider-field-track__tick."
+            }
+        },
+        "snackbar_group": {
+            "anatomy": {
+                "items": "Enveloppe <code>&lt;transition-group&gt;</code>. Affiche chaque <code>OrigamSnackbarItem</code> avec des transitions d'entrée/sortie slide-up ou slide-down.",
+                "root": "Élément racine. Téléporté vers <code>&lt;body&gt;</code>. Positionné en <code>fixed</code> selon la classe de modificateur de la prop <code>location</code> (par exemple <code>--bottom-right</code>)."
+            }
+        },
+        "snackbar_item": {
+            "anatomy": {
+                "actions": "Rangée de boutons d'action. Affichée uniquement si <code>actions</code> n'est pas vide ou si le slot <code>#actions</code> est utilisé.",
+                "content": "Rangée flex qui héberge l'icône de début et le bloc de texte.",
+                "dismiss": "Bouton de fermeture (OrigamBtn icône x-small). Masqué lorsque <code>dismissible=false</code>.",
+                "message": "Texte du corps. Affiché lorsque la prop <code>message</code> ou le slot <code>#message</code> est fourni.",
+                "prepend": "Zone d'icône de début. Par défaut, l'icône MDI propre à chaque intention ; remplacée par le slot <code>#prepend</code> ou masquée lorsque <code>icon=false</code>.",
+                "root": "Élément racine. Porte la classe de modificateur d'intention (par exemple <code>--intent-success</code>) et les attributs role / aria-live / aria-atomic.",
+                "title": "Libellé en gras de la première ligne. Affiché uniquement si la prop <code>title</code> est définie."
+            }
+        },
+        "spacer": {
+            "anatomy": {
+                "root": "Élément racine. <code>flex-grow: 1</code> (piloté par <code>--origam-spacer---flex-grow</code>). Aucune surface visuelle par défaut : c'est un simple utilitaire de mise en page."
+            }
+        },
+        "stepper_item": {
+            "anatomy": {
+                "indicator": "Pastille circulaire. Affiche le numéro de l'étape (en attente), une coche (terminée), un point d'exclamation (erreur) ou l'icône personnalisée de la prop icon. Les couleurs d'arrière-plan et de bordure sont pilotées par tokens selon le statut.",
+                "root": "Élément racine. Rendu en <code>&lt;button type=\"button\"&gt;</code> lorsqu'il est cliquable, en <code>&lt;div&gt;</code> sinon. Porte les classes de modificateur de statut et d'orientation.",
+                "subtitle": "Libellé secondaire affiché sous le titre. Taille réduite et couleur atténuée via les tokens <code>--origam-stepper---subtitle-*</code>.",
+                "title": "Libellé principal. Graisse et couleur pilotées par les tokens <code>--origam-stepper---title-*</code>."
+            }
+        },
+        "svg_icon": {
+            "anatomy": {
+                "path": "Un ou plusieurs éléments <code>&lt;path&gt;</code>. Pour les tableaux multi-tracés, la seconde valeur du tuple définit <code>fill-opacity</code>.",
+                "root": "Élément enveloppe racine (<code>&lt;div&gt;</code> par défaut). Porte <code>origam-icon--svg</code>, une classe de taille optionnelle (<code>origam-icon--size-{'{'}size{'}'}</code>) et un style de taille en ligne pour les tailles numériques.",
+                "svg": "Élément <code>&lt;svg&gt;</code>. Toujours <code>aria-hidden=\"true\"</code> et <code>focusable=\"false\"</code>. viewBox fixé à 24x24. <code>fill: currentColor</code> : hérite de la couleur du parent."
+            }
+        },
+        "switch_track": {
+            "anatomy": {
+                "false": "Moitié droite — héberge le slot <code>#track.false</code>. Visible lorsque <code>modelValue</code> est false, masquée lorsqu'il est true. Utilise <code>margin-inline-start: auto</code> pour se placer à droite.",
+                "overlay": "Hôte du slot <code>#overlay</code>, affiché après les demi-libellés. Positionné librement dans la piste (le positionnement absolu relève de l'utilisateur).",
+                "root": "Élément racine. Rail en forme de pilule avec <code>border-radius: 9999px</code>. Porte les modificateurs d'état : <code>--dirty</code> (activé), <code>--disabled</code>, <code>--readonly</code>, <code>--error</code>, <code>--inset</code>.",
+                "true": "Moitié gauche — héberge le slot <code>#track.true</code>. Visible (opacity: 1) lorsque <code>modelValue</code> est true, masquée (opacity: 0) lorsqu'il est false. Utilise <code>margin-inline-end: auto</code> pour se placer à gauche."
+            }
+        },
+        "tab": {
+            "anatomy": {
+                "append": "Zone d'icône de fin. Affichée avec <code>v-if=\"appendIcon\"</code>.",
+                "indicator": "Indicateur de soulignement en position absolue. Visible uniquement si <code>variant=\"underline\"</code>. Passe de 0 à 1 sur <code>--active</code> par transformation CSS.",
+                "label": "Zone du libellé. Contient le slot par défaut (repli sur la prop <code>text</code>).",
+                "prepend": "Zone d'icône de début. Affichée avec <code>v-if=\"icon\"</code>. Enveloppe un <code>&lt;OrigamIcon&gt;</code>.",
+                "root": "Élément racine. Rendu en <code>&lt;button&gt;</code> par défaut. Porte <code>role=\"tab\"</code>, <code>aria-selected</code>, <code>aria-controls</code> et un <code>tabindex</code> géré."
+            }
+        },
+        "tab_panel": {
+            "anatomy": {
+                "root": "Élément racine. Porte <code>role=\"tabpanel\"</code>, <code>tabindex=\"0\"</code> et <code>aria-labelledby</code> qui pointe vers l'id de l'onglet correspondant. Masqué par <code>v-show</code> lorsqu'il est inactif.",
+                "slot": "Zone de contenu du slot. Montée paresseusement à la première activation via <code>useLazy</code> : affichée seulement après la première sélection du panneau."
+            }
+        },
+        "tab_panels": {
+            "anatomy": {
+                "active_panel": "Le panneau actuellement visible. Les panneaux inactifs restent dans le DOM via <code>v-show</code> après leur premier montage.",
+                "defaults_provider": "<code>&lt;OrigamDefaultsProvider&gt;</code> interne qui injecte la prop <code>transition</code> dans les <code>&lt;OrigamTabPanel&gt;</code> enfants, sans transmission explicite des props.",
+                "root": "Élément racine. Gère le groupe de panneaux via <code>useGroup</code> et fournit le contexte de transition via <code>ORIGAM_TAB_PANELS_CTX_KEY</code>."
+            }
+        },
+        "text_mask": {
+            "anatomy": {
+                "root": "Élément racine (span par défaut). Définit background-image, background-clip:text et -webkit-text-fill-color:transparent. Les classes d'animation sont ajoutées lorsque animated=true."
+            }
+        },
+        "textarea_field": {
+            "anatomy": {
+                "counter": "Compteur de caractères affiché lorsque la prop counter est définie.",
+                "grip": "Poignée de redimensionnement manuel affichée lorsque noResize=false et autoGrow=false.",
+                "label": "OrigamLabel affiché au-dessus de la surface de saisie.",
+                "root": "Élément racine. Enveloppe l'habillage OrigamField (libellé, messages, prepend/append).",
+                "surface": "La surface d'édition. En mode simple : un <textarea> natif. En mode riche : un div contenteditable.",
+                "toolbar": "Barre d'outils de mise en forme (mode riche uniquement). Position haut/bas pilotée par la prop toolbarPosition."
+            }
+        },
+        "theme_provider": {
+            "anatomy": {
+                "root": "Élément enveloppe racine (div par défaut). display:contents garantit qu'il n'a aucun impact sur la mise en page. data-theme et data-mode sont définis à partir des props theme et mode, ce qui permet la résolution de la portée des variables CSS pour tous les composants descendants."
+            }
+        },
+        "timeline": {
+            "anatomy": {
+                "connector": "Ligne verticale (ou horizontale) qui relie les points consécutifs. Masquée sur le dernier élément lorsque truncateLine=true.",
+                "content": "Zone de contenu à côté du point. Contient l'en-tête (titre + sous-titre) et un corps optionnel. Héberge les slots #default et #body.",
+                "dot": "Point circulaire. La couleur d'arrière-plan est pilotée par l'intention de l'élément via --origam-timeline-item---dot-bg. Héberge le slot #dot (icône par défaut lorsque la prop icon est définie).",
+                "root": "Élément racine avec role=\"list\". Contient un div track-wrapper en mode horizontal."
+            }
+        },
+        "timeline_item": {
+            "anatomy": {
+                "body": "Zone du texte du corps. Affichée lorsque la prop description ou le slot body est fourni.",
+                "connector": "Ligne de liaison entre les points. Masquée lorsque <code>isLast=true</code> et <code>truncateLine=true</code>.",
+                "content": "Zone de contenu, flex: 1. Héberge les sous-éléments d'en-tête et de corps, ou l'ensemble du slot par défaut.",
+                "dot": "Cercle du point coloré. Les couleurs d'arrière-plan et de premier plan sont pilotées par l'intention résolue via des propriétés CSS personnalisées.",
+                "header": "Rangée d'en-tête qui contient les spans du titre et du sous-titre. Visible uniquement lorsque le slot par défaut n'est pas utilisé.",
+                "root": "Élément racine. <code>role=\"listitem\"</code>, rangée flex. La classe de modificateur d'orientation passe en colonne flex en mode horizontal.",
+                "track": "Colonne de piste : contient le point et la liaison, colonne flex, largeur fixe. En mode horizontal, passe en rangée flex."
+            }
+        },
+        "title": {
+            "anatomy": {
+                "root": "Élément racine. Rendu en <h1> par défaut (modifiable via la prop tag). Utilise la directive vContrast pour le contraste automatique de la couleur du texte. Trois classes de densité contrôlent la taille de police : --density-compact, --density-default, --density-comfortable."
+            }
+        },
+        "toolbar": {
+            "anatomy": {
+                "append": "Zone de fin. Affichée uniquement si le slot #append a du contenu. Margin-start: auto la pousse tout à droite.",
+                "content": "Zone centrale flexible. flex-grow: 1 : elle absorbe tout l'espace restant.",
+                "prepend": "Zone de début. Affichée uniquement si le slot #prepend a du contenu. Margin-end: auto pousse le titre vers la droite.",
+                "root": "Élément racine. Rendu en <code>&lt;header&gt;</code> par défaut. Porte la box-shadow et le z-index.",
+                "title": "Zone du titre. Contient un <code>OrigamTitle</code> par défaut, ou le slot #title."
+            }
+        },
+        "tooltip": {
+            "anatomy": {
+                "activator": "Élément activateur externe projeté via le slot #activator. Reçoit aria-describedby qui pointe vers l'id de l'infobulle.",
+                "content": "Surface de contenu visible. Arrière-plan : neutral.800 (inverse sombre). Contient le texte ou le slot #default.",
+                "root": "Élément overlay racine — transparent, de taille nulle. Enveloppe OrigamOverlay ; se positionne via la stratégie de placement. role=\"tooltip\" défini explicitement."
+            }
+        },
+        "transition": {
+            "anatomy": {
+                "enter": "L'élément qui entre reçoit la classe CSS de transition (par exemple origam-transition--fade-enter-active).",
+                "leave": "L'élément qui sort reçoit la classe leave-active et disparaît. En mode out-in, cela se termine avant le début de l'entrée.",
+                "root": "Élément racine : il englobe toutes les autres parties du composant."
+            }
+        },
+        "treeview": {
+            "anatomy": {
+                "chevron": "Indicateur de dépliage/repliage. Pivoté de 90° lorsque le nœud est déplié.",
+                "children": "Conteneur des nœuds enfants. Indenté de indent-size par niveau de profondeur.",
+                "node": "Chaque ligne de nœud. role=\"treeitem\". aria-selected, aria-expanded, aria-disabled sont définis dynamiquement.",
+                "root": "Élément racine. role=\"tree\", aria-multiselectable lorsque selectMode=\"multiple\"."
+            }
+        },
+        "treeview_node": {
+            "anatomy": {
+                "chevron": "Indicateur de dépliage/repliage. Pivote de 90° lorsqu'il est déplié. Invisible (<code>visibility: hidden</code>) sur les nœuds feuilles.",
+                "children": "Conteneur des enfants, <code>role=\"group\"</code>, <code>aria-label=\"{'{'}node.label{'}'} contents\"</code>. Affiché uniquement lorsque le nœud est déplié. Affiche récursivement un <code>&lt;OrigamTreeviewNode&gt;</code> pour chaque enfant.",
+                "guide": "Ligne guide verticale répétée une fois par niveau de profondeur (depth > 0 et showLines=true). <code>aria-hidden=\"true\"</code>.",
+                "icon": "Icône du nœud : <code>node.icon</code> personnalisée, ou un emoji de dossier (déplié/replié), ou un emoji de document pour les feuilles. <code>aria-hidden=\"true\"</code>.",
+                "label": "Texte du libellé du nœud. <code>flex: 1</code>, tronqué avec des points de suspension. Utilise la valeur de <code>node.label</code>.",
+                "root": "Enveloppe racine, <code>role=\"none\"</code>. Colonne flex, sans rôle ARIA : l'ARIA est porté par la ligne interne.",
+                "row": "Ligne interactive. <code>role=\"treeitem\"</code>, <code>aria-expanded</code>, <code>aria-selected</code>, <code>aria-disabled</code>, <code>tabindex</code>. Gère les événements clic et clavier.",
+                "size": "Badge de taille optionnel. Affiché uniquement si <code>node.size</code> est fourni."
+            }
+        },
+        "video": {
+            "anatomy": {
+                "actions": "Boutons d'action de fin : volume, PIP, plein écran, sous-titres, diffusion, réglages.",
+                "controls": "Barre de contrôle. En surimpression (inset=true, par défaut) ou toujours visible (inset=false). Le slot #controls remplace toute la barre.",
+                "poster": "Affiche d'aperçu affichée avant le début de la lecture. Disparaît à la lecture. Le slot #poster la remplace.",
+                "root": "Enveloppe racine. position: relative, aspect-ratio imposé, border-radius issu de la prop rounded.",
+                "scrubber": "Curseur de la chronologie : input range stylé en CSS. Affiche la zone mise en mémoire tampon et la position de lecture."
+            }
+        },
+        "virtual_scroll": {
+            "anatomy": {
+                "root": "Conteneur de défilement. overflow-y: auto, hauteur fixe ou max-height bornée.",
+                "spacer": "Div d'espacement du haut. padding-top est défini dynamiquement pour combler la hauteur de tous les éléments au-dessus de la fenêtre visible.",
+                "spacer_bottom": "Div d'espacement du bas. padding-bottom comble la hauteur de tous les éléments sous la fenêtre visible."
+            }
+        },
+        "watermark": {
+            "anatomy": {
+                "layer": "Calque en position absolue (inset: 0). background-image défini sur une URL de données data:image/svg+xml. pointer-events: none par défaut.",
+                "root": "Enveloppe racine. position: relative; display: block. Reçoit la prop tag.",
+                "slot": "Contenu enveloppé affiché à z-index 0, sous le calque de superposition."
+            }
+        },
+        "window": {
+            "anatomy": {
+                "container": "Colonne flex interne. display: flex; flex-direction: column; height: inherit. Héberge le slot #default (enfants WindowItem).",
+                "item": "Chaque diapositive — affichée dans un OrigamWindowItem. Seul l'élément actif est visible ; les transitions sont gérées par l'OrigamTransition qui enveloppe chaque élément.",
+                "next": "Bouton fléché suivant. Positionné en absolu sur le bord droit/bas.",
+                "prev": "Bouton fléché précédent. Positionné en absolu sur le bord gauche/haut. Masqué lorsque showArrows=false ou canMoveBack=false.",
+                "root": "Élément racine. position: relative; overflow: hidden. Reçoit tag, rounded, elevation et bgColor."
+            }
+        },
+        "window_item": {
+            "anatomy": {
+                "item": "Le volet lui-même (flex: 1 1 auto). Affiché uniquement tant qu'il est actif ; transitions via les tokens de transition x/y.",
+                "window": "OrigamWindow parent. Fournit le contexte du groupe et la valeur active."
+            }
         }
     },
     "composables": {
@@ -1838,7 +3278,7 @@
             },
             "used_by": "Utilisé par",
             "used_by_prop": "prop",
-        "used_by_count": {
+            "used_by_count": {
                 "one": "{count} référence",
                 "other": "{count} références"
             },
