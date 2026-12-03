@@ -22,7 +22,8 @@ import { expect, test } from '@playwright/test'
  *  12  → Prop — rounded
  *  13  → Prop — elevation
  *  14  → Prop — border
- *  15  → Default (playground)
+ *  15  → Prop — tonal (matrix)   (#1744)
+ *  16  → Default (playground)
  *
  * ⚠️  `variantId` vaut `<storyId>-<index>` et l'index est la POSITION du
  * <Variant> dans le fichier : insérer un Variant décale tous les suivants
@@ -252,7 +253,7 @@ test.describe('OrigamAvatar', () => {
     })
 
     // ------------------------------------------------------------------ //
-    // DEFAULT / PLAYGROUND (index 15)                                     //
+    // DEFAULT / PLAYGROUND (index 16)                                     //
     // init: { text: 'AP', bgColor: 'primary' }                           //
     //                                                                     //
     // Historique de cet index, à garder en tête avant de le toucher :     //
@@ -266,7 +267,7 @@ test.describe('OrigamAvatar', () => {
     // ------------------------------------------------------------------ //
 
     test('Default (playground) — text "AP", bgColor primary, hover wired', async ({ page }) => {
-        await page.goto(variantUrl(15), { waitUntil: 'domcontentloaded' })
+        await page.goto(variantUrl(16), { waitUntil: 'domcontentloaded' })
         const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
         const avatar = sandbox.locator('.origam-avatar').first()
         await expect(avatar).toBeVisible({ timeout: 20000 })
