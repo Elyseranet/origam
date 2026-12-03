@@ -60,7 +60,10 @@ const components = {
     'origam-chart-pareto': CHART_SURFACE,
     'origam-chart-pictorial': CHART_SURFACE,
     'origam-chart-polar': CHART_SURFACE,
-    'origam-chart-polar-bar': CHART_SURFACE
+    'origam-chart-polar-bar': CHART_SURFACE,
+    // Media (#1649 lot F) : le lecteur vidéo reste noir (média), le lecteur audio est une surface du flux.
+    'origam-video': PAPER_SURFACE,
+    'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED }
 }
 
 // Tier 3, faute de prop (en attendant #1656) : bandeau d'en-tête du Code et de la Table.
