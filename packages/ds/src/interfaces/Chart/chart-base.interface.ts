@@ -6,6 +6,7 @@ import type { IDimensionProps } from '../Commons/dimension.interface'
 import type { IElevationProps } from '../Commons/elevation.interface'
 import type { IMarginProps } from '../Commons/margin.interface'
 import type { IPaddingProps } from '../Commons/padding.interface'
+import type { IBorderProps } from '../Commons/border.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ITypographyProps } from '../Commons/typography.interface'
 
@@ -28,6 +29,7 @@ export interface IChartBaseProps
         IDimensionProps,
         IMarginProps,
         IPaddingProps,
+        IBorderProps,
         IRoundedProps,
         IElevationProps,
         IBgColorProps,

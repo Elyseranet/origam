@@ -11,6 +11,7 @@ import type { IDimensionProps } from '../Commons/dimension.interface'
 import type { IElevationProps } from '../Commons/elevation.interface'
 import type { IMarginProps } from '../Commons/margin.interface'
 import type { IPaddingProps } from '../Commons/padding.interface'
+import type { IBorderProps } from '../Commons/border.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 
 import type { TChartLegendPosition } from '../../types/Chart/chart-legend.type'
@@ -34,6 +35,7 @@ export interface IChartProps
         IDimensionProps,
         IMarginProps,
         IPaddingProps,
+        IBorderProps,
         IRoundedProps,
         IElevationProps,
         IBgColorProps {
