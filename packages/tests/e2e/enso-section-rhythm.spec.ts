@@ -29,19 +29,19 @@ interface IPageContract {
     surfaces?: Surface[]
 }
 
+// /theming n'a plus de bande : le code généré vit dans une modale (#1686). Les listes : bande des catégories, puis mosaïque (#1680).
 const PAGES: IPageContract[] = [
     { path: '/legal', surfaces: ['overlay', 'overlay', 'overlay'] },
     { path: '/privacy', surfaces: ['overlay', 'overlay', 'overlay', 'overlay', 'overlay', 'overlay'] },
     { path: '/contact', surfaces: ['overlay'] },
     { path: '/wireframe', surfaces: ['overlay'] },
     { path: '/why-origam', surfaces: ['sunken', 'default', 'default', 'sunken'] },
-    { path: '/theming', surfaces: ['overlay'] },
     { path: '/stability' },
     { path: '/roadmap', surfaces: ['default', 'overlay', 'default', 'overlay'] },
     { path: '/changelog', surfaces: ['default', 'overlay'] },
     { path: '/support', surfaces: ['default', 'overlay'] },
     { path: '/installation', surfaces: ['default', 'overlay', 'default', 'sunken', 'default', 'overlay'] },
-    ...['components', 'composables', 'consts', 'directives', 'enums', 'interfaces', 'types', 'utils'].map(slug => ({ path: `/${ slug }`, surfaces: ['overlay'] as Surface[] }))
+    ...['components', 'composables', 'consts', 'directives', 'enums', 'interfaces', 'types', 'utils'].map(slug => ({ path: `/${ slug }`, surfaces: ['overlay', 'default'] as Surface[] }))
 ]
 
 const MODES = ['light', 'dark'] as const

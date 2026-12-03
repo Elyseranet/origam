@@ -345,7 +345,7 @@
 
   const { t, tn } = useT()
 
-  definePageMeta({ ctaSurface: 'overlay' })
+  // Pas de `ctaSurface` : depuis que le code généré vit dans une modale (#1686), la page finit sur le fond du site.
   const route = useRoute()
   const { localeHref } = useLocaleHref()
   const { resolvedMode } = useTheme()

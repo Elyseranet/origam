@@ -45,6 +45,17 @@ async function openPalette (page: Page): Promise<void> {
     }).toPass({ timeout: 20_000 })
 }
 
+/**
+ * axe mesure le contraste à l'instant T, page COMPRISE : si la palette s'ouvre pendant l'entrée de l'en-tête de page
+ * (`enso-page-header-in`, 0,9 s), il lit des couleurs en cours de fondu. On attend la fin des animations COURTES (≤ 2 s) ;
+ * le décor ambiant (pétales, lueur du CTA) tourne en continu et la parallaxe suit le défilement : ni l'un ni l'autre n'est attendu.
+ */
+async function waitShortAnimations (page: Page): Promise<void> {
+    await page.waitForFunction(() => document.getAnimations().every(a =>
+        a.playState !== 'running' || a.timeline !== document.timeline || Number(a.effect?.getComputedTiming().endTime) > 2000
+    ))
+}
+
 async function search (page: Page, text: string): Promise<void> {
     await page.locator(INPUT).fill(text)
 }
@@ -170,6 +181,7 @@ test.describe('palette ⌘K — filtre de catégorie', () => {
         await page.goto('/installation')
         await openPalette(page)
         await expect(page.locator('[data-cy="search-category-all"]')).toBeVisible()
+        await waitShortAnimations(page)
 
         const results = await new AxeBuilder({ page }).include(PALETTE).analyze()
 
@@ -313,6 +325,7 @@ test.describe('palette ⌘K — bouton loupe sous 600 px (390 px)', () => {
 
         await openFromButton(page)
         await expect(page.locator('[data-cy="search-category-all"]')).toBeVisible()
+        await waitShortAnimations(page)
 
         const dialog = await new AxeBuilder({ page }).include(PALETTE).analyze()
 
