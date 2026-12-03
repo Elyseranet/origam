@@ -256,6 +256,9 @@ const MARKETING_GREEN_SPECS = [
     // `--repeat-each=5 --retries=0`, serveur de dev isolé sur un port à nous.
     'marketing-playground-host.spec.ts',
 
+    // #1635 — la fin de l'hydratation ne remet pas la page en haut (CPU ralenti, scripts retardes), retour en haut au changement de page et restauration au retour arriere conserves.
+    'marketing-scroll-hydration.spec.ts',
+
     // #1217 — la home ne defile jamais en horizontal (375/768/1024/1280, EN+FR).
     // Mesure d'admission : voir la PR (A/B contre le parent).
     'marketing-home-no-overflow.spec.ts',
