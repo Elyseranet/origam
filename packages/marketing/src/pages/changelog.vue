@@ -50,9 +50,9 @@
     </enso-page-header>
 
     <enso-section
-      surface="default"
+      surface="overlay"
       after="header"
-      class="changelog-intro"
+      class="changelog-timeline"
       aria-labelledby="changelog-versions-title"
       data-cy="changelog-versions"
     >
@@ -67,128 +67,208 @@
             tag="h2"
             class="changelog-section__title"
           >
-            {{ t('changelog.list.title_line1', 'All versions.') }}
-            {{ t('changelog.list.title_line2', 'Curated.') }}
+            {{ listTitleLine1 }}
+            <span class="changelog-section__title-soft">{{ listTitleLine2 }}</span>
           </origam-title>
 
           <p class="changelog-section__subtitle">
-            {{ t('changelog.list.subtitle', 'Pick a release to see exactly what shipped — the summary plus its key highlights.') }}
+            {{ t('changelog.list.subtitle', 'Minor versions carry the new features and, before 3.0.0, the documented breaking changes. Patches are counted under each minor.') }}
           </p>
         </header>
 
-        <div class="changelog-intro__control">
-            <origam-select
-              v-model="selectedVersion"
-              :items="versionSelectItems"
-              item-title="title"
-              item-value="value"
-              :label="t('changelog.select.label', 'Select a version')"
-              rounded="lg"
-              prepend-inner-icon="mdi-tag-outline"
-              class="changelog-release__select"
-              data-cy="changelog-version-select"
-            />
-          </div>
-      </origam-container>
-    </enso-section>
-
-    <enso-section
-      surface="overlay"
-      after="default"
-      class="changelog-list"
-      aria-labelledby="changelog-versions-title"
-    >
-      <origam-container class="home-container">
-        <div class="changelog-release">
-
-          <article
-            :key="currentVersion.version"
-            class="changelog-release__card"
-            data-cy="changelog-release-card"
+        <div
+          class="changelog-filters"
+          role="group"
+          :aria-label="t('changelog.filter.label', 'Filter the changelog')"
+          data-cy="changelog-filters"
+        >
+          <origam-btn
+            v-for="option in filterOptions"
+            :key="option.value"
+            class="changelog-filters__toggle"
+            :variant="option.variant"
+            :color="option.color"
+            :aria-pressed="option.pressed"
+            :data-cy="`changelog-filter-${ option.value }`"
+            @click="handleFilter(option.value)"
           >
-            <header class="changelog-release__head">
-              <div class="changelog-release__head-main">
-                <origam-title
-                  tag="h3"
-                  class="changelog-release__version"
-                >
-                  {{ currentVersionLabel }}
-                </origam-title>
+            {{ option.label }}
+          </origam-btn>
 
-                <origam-chip
-                  :color="typeColor(currentVersion.type)"
-                  size="small"
-                  pill
-                  class="changelog-release__type"
-                >
-                  {{ typeLabel(currentVersion.type) }}
-                </origam-chip>
-              </div>
+          <origam-text-field
+            v-model="query"
+            class="changelog-filters__search"
+            type="search"
+            clearable
+            prepend-inner-icon="mdi-magnify"
+            :label="t('changelog.search.label', 'Search a version')"
+            data-cy="changelog-search"
+          />
+        </div>
 
-              <p
-                v-if="currentVersion.date"
-                class="changelog-release__date"
+        <p
+          class="changelog-status"
+          role="status"
+          aria-live="polite"
+          data-cy="changelog-status"
+        >
+          {{ statusLabel }}
+        </p>
+
+        <ol
+          v-if="hasResults"
+          class="changelog-list"
+          data-cy="changelog-list"
+        >
+          <li
+            v-for="minor in visibleMinors"
+            :key="minor.key"
+            class="changelog-minor"
+            :class="{ 'changelog-minor--breaking': minor.breaking }"
+            :data-cy="`changelog-minor-${ minor.key }`"
+            :data-breaking="minor.breaking"
+          >
+            <div class="changelog-minor__head">
+              <origam-title
+                tag="h3"
+                class="changelog-minor__version"
               >
-                <time :datetime="currentVersion.date">{{ currentVersion.date }}</time>
-              </p>
-              <p
-                v-else
-                class="changelog-release__date changelog-release__date--unreleased"
-              >
-                {{ t('changelog.unreleased.label', 'Not yet released') }}
-              </p>
-            </header>
+                {{ minor.key }}
+              </origam-title>
 
-            <p class="changelog-release__summary">
-              {{ t(currentVersion.summaryKey, currentVersion.summaryFallback) }}
-            </p>
+              <time
+                v-if="minor.head.date"
+                class="changelog-minor__date"
+                :datetime="minor.head.date"
+              >{{ minor.head.date }}</time>
 
-            <origam-grid
-              tag="ul"
-              columns="1"
-              gap="0.75rem"
-              class="changelog-release__highlights"
-              :aria-label="t('changelog.aria.highlights', 'Release highlights')"
-            >
-              <origam-grid-item
-                v-for="highlight in currentVersion.highlights"
-                :key="highlight.textKey"
-                tag="li"
-                class="changelog-release__highlight"
-              >
-                <origam-chip
-                  :color="highlightColor(highlight.type)"
-                  size="x-small"
-                  pill
-                  class="changelog-release__highlight-badge"
-                  :prepend-icon="highlightIcon(highlight.type)"
-                >
-                  {{ highlightTypeLabel(highlight.type) }}
-                </origam-chip>
-
-                <span class="changelog-release__highlight-text">
-                                    {{ t(highlight.textKey, highlight.textFallback) }}
-                                </span>
-              </origam-grid-item>
-            </origam-grid>
-
-            <nav
-              class="changelog-release__footer"
-              :aria-label="t('changelog.aria.version_links', 'Version links')"
-            >
-              <origam-btn
-                variant="text"
+              <origam-chip
                 size="small"
-                prepend-icon="mdi-open-in-new"
-                :href="fullChangelogHref"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="changelog-release__full-link"
+                pill
+                class="changelog-minor__type"
               >
-                {{ t('changelog.panel.full_link', 'Full changelog on GitHub') }}
-              </origam-btn>
-            </nav>
-          </article>
+                {{ typeLabel(minor.head.type) }}
+              </origam-chip>
+
+              <origam-chip
+                v-if="minor.breaking"
+                size="small"
+                pill
+                class="changelog-minor__breaking"
+                data-cy="changelog-breaking-badge"
+              >
+                {{ t('changelog.badge.breaking', 'Breaking') }}
+              </origam-chip>
+            </div>
+
+            <origam-card
+              flat
+              border
+              rounded="lg"
+              bg-color="var(--changelog-surface)"
+              border-color="var(--changelog-border)"
+              class="changelog-minor__card"
+            >
+              <template #default>
+                <p class="changelog-minor__note">
+                  {{ t(minor.note.key, minor.note.fallback) }}
+                </p>
+
+                <details
+                  v-if="hasMore(minor)"
+                  class="changelog-minor__more"
+                >
+                  <summary class="changelog-minor__summary">
+                    <origam-chip
+                      v-if="minor.patches.length > 0"
+                      size="small"
+                      pill
+                    >
+                      {{ patchesLabel(minor) }}
+                    </origam-chip>
+                    <span class="changelog-minor__toggle">{{ t('changelog.more.show', 'Show details') }}</span>
+                  </summary>
+
+                  <section
+                    v-if="minor.details.length > 0"
+                    class="changelog-minor__block"
+                  >
+                    <origam-title
+                      tag="h4"
+                      class="changelog-minor__block-title"
+                    >
+                      {{ t('changelog.more.highlights_title', 'In this release') }}
+                    </origam-title>
+
+                    <ul class="changelog-minor__items">
+                      <li
+                        v-for="highlight in minor.details"
+                        :key="highlight.textKey"
+                        class="changelog-minor__item"
+                      >
+                        <origam-chip
+                          size="x-small"
+                          pill
+                        >
+                          {{ highlightTypeLabel(highlight.type) }}
+                        </origam-chip>
+                        <span>{{ t(highlight.textKey, highlight.textFallback) }}</span>
+                      </li>
+                    </ul>
+                  </section>
+
+                  <section
+                    v-if="minor.patches.length > 0"
+                    class="changelog-minor__block"
+                  >
+                    <origam-title
+                      tag="h4"
+                      class="changelog-minor__block-title"
+                    >
+                      {{ t('changelog.more.patches_title', 'Patches') }}
+                    </origam-title>
+
+                    <ul class="changelog-minor__items">
+                      <li
+                        v-for="patch in minor.patches"
+                        :key="patch.version"
+                        class="changelog-minor__item changelog-minor__item--patch"
+                      >
+                        <span class="changelog-minor__patch-version">{{ patch.version }}</span>
+                        <span>{{ patchText(patch) }}</span>
+                      </li>
+                    </ul>
+                  </section>
+                </details>
+
+                <p
+                  v-else
+                  class="changelog-minor__no-patch"
+                >
+                  {{ patchesLabel(minor) }}
+                </p>
+              </template>
+            </origam-card>
+          </li>
+        </ol>
+
+        <div
+          v-else
+          class="changelog-empty"
+          data-cy="changelog-empty"
+        >
+          <p class="changelog-empty__title">
+            {{ t('changelog.empty.title', 'No version matches this search.') }}
+          </p>
+
+          <origam-btn
+            variant="text"
+            prepend-icon="mdi-restore"
+            data-cy="changelog-reset"
+            @click="handleReset"
+          >
+            {{ t('changelog.empty.reset', 'Show all versions') }}
+          </origam-btn>
         </div>
       </origam-container>
     </enso-section>
@@ -198,19 +278,18 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useT } from '~/composables/useT'
-import {
-    CHANGELOG_VERSIONS,
-    CHANGELOG_TYPE_COLOR,
-    CHANGELOG_HIGHLIGHT_COLOR,
-    CHANGELOG_HIGHLIGHT_ICON,
-    EDITORIAL_CHANGELOG_HREF
-} from '~/consts/changelog.const'
+import { CHANGELOG_VERSIONS, EDITORIAL_CHANGELOG_HREF } from '~/consts/changelog.const'
+import { CHANGELOG_FILTER } from '~/enums/changelog.enum'
+import type { IChangelogMinor, IChangelogVersion } from '~/interfaces/changelog.interface'
+import { filterChangelogMinors, groupChangelogByMinor } from '~/utils/changelog-timeline.util'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 
+/*********************************************************
+ * Global
+ ********************************************************/
 const { t } = useT()
 const { localeHref } = useLocaleHref()
 definePageMeta({ ctaSurface: 'overlay', ctaPetals: true })
-
 
 const breadcrumbItems = computed(() => [
     { title: t('nav.home', 'Home'), to: localeHref('/') },
@@ -225,62 +304,85 @@ useSeoMeta({
     ogDescription: () => t('changelog.meta.description', 'Every release of the origam design system, curated and accessible in one place.')
 })
 
-const versions = computed(() => CHANGELOG_VERSIONS)
 const fullChangelogHref = EDITORIAL_CHANGELOG_HREF
 
-function typeColor (type: string): string {
-    return CHANGELOG_TYPE_COLOR[type as keyof typeof CHANGELOG_TYPE_COLOR] ?? 'neutral'
-}
+/*********************************************************
+ * Timeline
+ *
+ * @description
+ * Les chiffres du titre sortent de la même liste que la frise : ils ne
+ * peuvent pas diverger de ce qui est rendu (#1648, décision 7).
+ ********************************************************/
+const minors = groupChangelogByMinor(CHANGELOG_VERSIONS)
 
-function highlightColor (type: string): string {
-    return CHANGELOG_HIGHLIGHT_COLOR[type as keyof typeof CHANGELOG_HIGHLIGHT_COLOR] ?? 'neutral'
-}
-
-function highlightIcon (type: string): string {
-    return CHANGELOG_HIGHLIGHT_ICON[type as keyof typeof CHANGELOG_HIGHLIGHT_ICON] ?? 'mdi-information-outline'
-}
-
-function typeLabel (type: string): string {
-    const key = `changelog.type.${type}`
-    const fallbacks: Record<string, string> = {
-        unreleased: 'Next',
-        major: 'Major',
-        minor: 'Minor',
-        patch: 'Patch'
-    }
-    return t(key, fallbacks[type] ?? type)
-}
-
-function highlightTypeLabel (type: string): string {
-    const key = `changelog.highlight.${type}`
-    const fallbacks: Record<string, string> = {
-        added: 'Added',
-        changed: 'Changed',
-        fixed: 'Fixed',
-        deprecated: 'Deprecated'
-    }
-    return t(key, fallbacks[type] ?? type)
-}
-
-const defaultVersion = CHANGELOG_VERSIONS.find(v => v.type !== 'unreleased')?.version ?? CHANGELOG_VERSIONS[0].version
-const selectedVersion = ref<string>(defaultVersion)
-
-const currentVersion = computed(() =>
-    versions.value.find(v => v.version === selectedVersion.value) ?? versions.value[0]
+const listTitleLine1 = computed(() =>
+    t('changelog.list.title_line1', `${ minors.length } minor versions,`, { minors: minors.length })
 )
 
-const versionSelectItems = computed(() => versions.value.map(v => ({
-    value: v.version,
-    title: v.type === 'unreleased'
-        ? `${t('changelog.type.unreleased', 'Next')} · ${t('changelog.unreleased.label', 'Not yet released')}`
-        : `${v.version} · ${typeLabel(v.type)} · ${v.date}`
+const listTitleLine2 = computed(() =>
+    t('changelog.list.title_line2', `${ CHANGELOG_VERSIONS.length } versions.`, { versions: CHANGELOG_VERSIONS.length })
+)
+
+/*********************************************************
+ * Filters
+ *
+ * @description
+ * Deux boutons à bascule (`aria-pressed`) et un champ de recherche : tout est
+ * natif au clavier. Le décompte affiché dans la région `role="status"`
+ * annonce le résultat à chaque changement.
+ ********************************************************/
+const filter = ref<CHANGELOG_FILTER>(CHANGELOG_FILTER.ALL)
+const query = ref<string>('')
+
+const filterOptions = computed(() => [
+    { value: CHANGELOG_FILTER.ALL, label: t('changelog.filter.all', 'All minor versions') },
+    { value: CHANGELOG_FILTER.BREAKING, label: t('changelog.filter.breaking', 'Breaking changes') }
+].map(option => ({
+    ...option,
+    pressed: filter.value === option.value,
+    variant: filter.value === option.value ? 'flat' : 'outlined',
+    color: filter.value === option.value ? 'primary' : undefined
 })))
 
-const currentVersionLabel = computed(() =>
-    currentVersion.value.type === 'unreleased'
-        ? t('changelog.type.unreleased', 'Next')
-        : currentVersion.value.version
+const visibleMinors = computed(() => filterChangelogMinors(minors, filter.value, query.value ?? ''))
+const hasResults = computed(() => visibleMinors.value.length > 0)
+
+const statusLabel = computed(() =>
+    t('changelog.status.count', `Minor versions shown: ${ visibleMinors.value.length }`, { count: visibleMinors.value.length })
 )
+
+const handleFilter = (value: CHANGELOG_FILTER): void => {
+    filter.value = value
+}
+
+const handleReset = (): void => {
+    filter.value = CHANGELOG_FILTER.ALL
+    query.value = ''
+}
+
+/*********************************************************
+ * Labels
+ ********************************************************/
+const typeLabel = (type: string): string => t(`changelog.type.${ type }`, type)
+
+const highlightTypeLabel = (type: string): string => t(`changelog.highlight.${ type }`, type)
+
+const patchesLabel = (minor: IChangelogMinor): string => {
+    const count = minor.patches.length
+    if (count === 0) return t('changelog.patches.none', 'No patch')
+    if (count === 1) return t('changelog.patches.one', '1 patch')
+    return t('changelog.patches.many', `${ count } patches`, { count })
+}
+
+const hasMore = (minor: IChangelogMinor): boolean => minor.patches.length > 0 || minor.details.length > 0
+
+const patchText = (patch: IChangelogVersion): string =>
+    patch.highlights.map(h => t(h.textKey, h.textFallback)).join(' · ')
+
+/*********************************************************
+ * Expose
+ ********************************************************/
+defineExpose({})
 </script>
 
 <style scoped lang="scss">
@@ -292,6 +394,11 @@ const currentVersionLabel = computed(() =>
 
 .changelog-section {
     @include editorial.editorial-header;
+
+    &__title-soft {
+        display: block;
+        color: var(--origam-color__text---secondary);
+    }
 }
 
 .changelog-hero {
@@ -303,128 +410,175 @@ const currentVersionLabel = computed(() =>
     }
 }
 
-.changelog-intro {
-    &__control {
-        max-inline-size: 26rem;
+.changelog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--origam-space---2, 0.5rem);
+
+    &__search {
+        flex: 1 1 15rem;
+        max-inline-size: 22rem;
     }
 }
 
+.changelog-status {
+    margin-block: var(--origam-space---4, 1rem) var(--origam-space---6, 1.5rem);
+    font-size: var(--home-fs-small);
+    color: var(--origam-color__text---secondary);
+}
 
-.changelog-release {
-    max-inline-size: 56rem;
-    display: flex;
-    flex-direction: column;
-    gap: var(--origam-space---8, 2rem);
+.changelog-list {
+    --changelog-dot: var(--origam-color__pastel--lavande---dot);
 
-    &__card {
-        display: flex;
-        flex-direction: column;
-        gap: var(--origam-space---6, 1.5rem);
-        animation: changelog-release-in 0.28s ease;
+    list-style: none;
+    margin: 0;
+    margin-inline-start: 8px;
+    padding: 0;
+    border-inline-start: 2px solid var(--origam-color__border---default);
+}
+
+.changelog-minor {
+    --changelog-surface: var(--origam-color__surface---default);
+    --changelog-border: var(--origam-color__border---default);
+
+    position: relative;
+    display: grid;
+    gap: var(--origam-space---3, 0.75rem);
+    padding: 0 0 28px 28px;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: -9px;
+        inset-block-start: 10px;
+        inline-size: 16px;
+        block-size: 16px;
+        border-radius: 50%;
+        background: var(--origam-color__surface---default);
+        border: 3px solid var(--changelog-dot);
+    }
+
+    &--breaking {
+        --changelog-dot: var(--origam-color__pastel--sakura---dot);
+        --changelog-surface: var(--origam-color__pastel--sakura---bg);
+        --changelog-border: var(--origam-color__pastel--sakura---border);
+
+        &::before {
+            background: var(--changelog-dot);
+        }
     }
 
     &__head {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
         flex-wrap: wrap;
-        gap: var(--origam-space---4, 1rem);
-        padding-block-end: var(--origam-space---5, 1.25rem);
-        border-block-end: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-    }
-
-    &__head-main {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---3, 0.75rem);
+        align-items: baseline;
+        gap: 8px 14px;
     }
 
     &__version {
         margin: 0;
-        font-size: var(--origam-font-size---3xl, 2rem);
-        font-weight: var(--origam-font__weight---bold, 700);
-        font-family: var(--origam-font__family---mono, monospace);
-        letter-spacing: var(--origam-letter-spacing---tight, -0.02em);
-        color: var(--origam-color__text---primary, #0a0a0a);
-    }
-
-    &__type {
-        flex-shrink: 0;
+        font-size: clamp(1.9rem, 4vw, 2.6rem);
+        font-weight: var(--home-fw-title);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--origam-color__text---primary);
     }
 
     &__date {
-        margin: 0;
-        font-size: var(--origam-font-size---sm, 0.875rem);
-        color: var(--origam-color__text---secondary, #525252);
         font-family: var(--origam-font__family---mono, monospace);
+        font-size: var(--home-fs-small);
+        color: var(--origam-color__text---secondary);
+    }
 
-        &--unreleased {
-            font-style: italic;
-        }
+    &__type {
+        --origam-chip---background-color: var(--origam-color__pastel--lavande---bg);
+    }
+
+    &__breaking {
+        --origam-chip---background-color: var(--origam-color__pastel--sakura---bg);
+        --origam-chip---border-color: var(--origam-color__pastel--sakura---border);
+    }
+
+    &__card {
+        display: grid;
+        gap: var(--origam-space---3, 0.75rem);
+        padding: 16px 18px;
+    }
+
+    &__note {
+        margin: 0;
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: var(--origam-color__text---primary);
+    }
+
+    &__no-patch {
+        margin: 0;
+        font-size: var(--home-fs-small);
+        color: var(--origam-color__text---secondary);
     }
 
     &__summary {
-        margin: 0;
-        font-size: var(--origam-font-size---lg, 1.125rem);
-        line-height: 1.6;
-        color: var(--origam-color__text---secondary, #525252);
-    }
-
-    &__highlights {
-        list-style: none;
-        padding: 0;
-        margin: 0;
         display: flex;
-        flex-direction: column;
+        align-items: center;
         gap: var(--origam-space---3, 0.75rem);
+        min-block-size: 44px;
+        cursor: pointer;
+        font-size: var(--home-fs-small);
+        color: var(--origam-color__text---secondary);
     }
 
-    &__highlight {
+    &__toggle {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    &__block {
+        display: grid;
+        gap: var(--origam-space---2, 0.5rem);
+        margin-block-start: var(--origam-space---3, 0.75rem);
+    }
+
+    &__block-title {
+        margin: 0;
+        font-size: var(--home-fs-small);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--origam-color__text---secondary);
+    }
+
+    &__items {
         list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: var(--origam-space---2, 0.5rem);
+    }
+
+    &__item {
         display: flex;
         align-items: flex-start;
         gap: var(--origam-space---3, 0.75rem);
-    }
-
-    &__highlight-badge {
-        flex-shrink: 0;
-        margin-block-start: 2px;
-    }
-
-    &__highlight-text {
-        font-size: var(--origam-font__size---lg, 1rem);
+        font-size: var(--home-fs-small);
         line-height: 1.6;
-        color: var(--origam-color__text---primary, #0a0a0a);
     }
 
-    &__footer {
-        display: flex;
-        padding-block-start: var(--origam-space---4, 1rem);
-        border-block-start: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-    }
-
-    &__full-link {
-        font-size: var(--origam-font-size---sm, 0.875rem);
+    &__patch-version {
+        flex: none;
+        font-family: var(--origam-font__family---mono, monospace);
+        color: var(--origam-color__text---secondary);
     }
 }
 
-@keyframes changelog-release-in {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
+.changelog-empty {
+    display: grid;
+    justify-items: start;
+    gap: var(--origam-space---3, 0.75rem);
 
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .changelog-release {
-        &__card {
-            animation: none;
-        }
+    &__title {
+        margin: 0;
+        font-size: var(--home-fs-lead);
     }
 }
 </style>
