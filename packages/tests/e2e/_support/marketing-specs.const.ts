@@ -38,6 +38,7 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/site-footer.spec.ts',
     '**/enso-page-header.spec.ts',
     '**/marketing-error-page.spec.ts',
+    '**/marketing-enso-media.spec.ts',
     '**/enso-legal-pages.spec.ts',
     '**/marketing-theming-enso-header.spec.ts',
     '**/catalog-detail-enso.spec.ts',
