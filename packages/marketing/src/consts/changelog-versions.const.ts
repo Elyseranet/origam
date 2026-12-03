@@ -18,6 +18,17 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.48.11',
+        date: '2026-12-03',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v24811.summary',
+        summaryFallback: '1 addition. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v24811.h1', textFallback: 'BASE_COMPONENTS et TComponentModule : les briques de base classées par module cible (#1716)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.48.10',
         date: '2026-12-03',
         type: 'patch',

@@ -16,6 +16,14 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.48.11] - 2026-12-03
+
+### Added — `BASE_COMPONENTS` et `TComponentModule` : les briques de base classées par module cible (#1716)
+
+- `BASE_COMPONENTS` (exporté depuis les consts) liste, pour chaque module de la taxonomie ADR-006 (`core`, `nav`, `overlay`, `feedback`, `form`, `data`, `media`, `chart`), les briques sur lesquelles ce module se construit : `overlay` → `Overlay` ; `form` → `Input`, `Field`, `Picker`, `SelectionControl`, `Label`, `Messages`, `Counter`.
+- C'est un classement seulement : aucun fichier n'est déplacé avant la séparation en modules de la 3.0.0 (#1708). Une brique appartient à son module cible, pas à un « commons » global.
+- Vérifié : le TU `base-components-1716.spec.ts` recalcule le classement et échoue s'il dérive.
+
 ## [2.48.10] - 2026-12-03
 
 ### Security — `isCssColor` refuse une couleur qui injecte des déclarations CSS (#1674)
