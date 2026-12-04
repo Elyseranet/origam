@@ -133,7 +133,7 @@
 </template>
 
 <script setup lang="ts">
-    import { computed, ref, watch } from 'vue'
+    import { computed, provide, ref, watch } from 'vue'
     import PlaygroundCodePanel from './PlaygroundCodePanel.vue'
     import PlaygroundDock from './PlaygroundDock.vue'
     import PlaygroundDrawer from './PlaygroundDrawer.vue'
@@ -147,6 +147,7 @@
     import { useEventLog } from '../../composables/Commons/eventLog.composable'
     import { useSceneEditor } from '../../composables/Commons/sceneEditor.composable'
     import { useT } from '../../composables/I18n/useT'
+    import { PLAYGROUND_LOCALE_KEY } from '../../consts/Commons/locale.const'
     import { SCENE_VERSION } from '../../consts/Commons/scene.const'
     import type { IPlaygroundEmits, IPlaygroundProps, IPlaygroundSlots } from '../../interfaces/Components/playground.interface'
     import { countInstances, createInstanceFor, findInstance, isSingleComponentScene } from '../../utils/Commons/scene-instance.util'
@@ -178,6 +179,9 @@
     })
 
     const emits = defineEmits<IPlaygroundEmits>()
+
+    // Every descendant's `useT()` reads this: the host's language reaches all the chrome at once.
+    provide(PLAYGROUND_LOCALE_KEY, () => props.locale)
 
     defineSlots<IPlaygroundSlots>()
 
@@ -400,7 +404,7 @@
      * colonne et monte du bas dans un `origam-sheet` glissable. C'est le même
      * `playground-inspector` : seul son hôte change (`inspectorHost`).
      ********************************************************/
-    const { t } = useT()
+    const { t } = useT(() => props.locale)
     const NARROW_MAX_WIDTH = 520
     const { resizeRef: layoutRef, contentRect } = useResizeObserver<HTMLElement>()
     const isNarrow = computed(() => (contentRect.value?.width ?? Number.POSITIVE_INFINITY) <= NARROW_MAX_WIDTH)
