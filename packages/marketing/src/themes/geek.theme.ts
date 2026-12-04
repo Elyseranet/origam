@@ -209,15 +209,10 @@ export const geekLightTheme: IOrigamTheme = {
         // explique que geek SOMBRE rendait lui aussi ses boutons sur `sm`
         // (4px) et jamais sur son propre échelon `btn` (8px).
         //
-        // Sans cette prop, le bouton retombe sur `--origam-btn---border-radius`.
-        // ⚠️ Cette variable n'a PAS la même valeur partout :
-        //   • feuille du DS (`packages/ds/.../tokens/light.css:147`) :
-        //       --origam-btn---border-radius: var(--origam-radius---sm)   → 4px
-        //   • CSS marketing (`src/assets/css/themes/_shared.css:79`) :
-        //       --origam-btn---border-radius: var(--origam-radius---btn)  → 8px
-        // Sur CE site c'est donc 8px — vérifié en navigateur, pas déduit.
-        // Un consommateur du DS qui n'embarque pas `_shared.css` obtiendrait
-        // 4px ; c'est le comportement du DS, pas celui du thème.
+        // Sans cette prop, le bouton retombe sur `--origam-btn---border-radius`, que la
+        // feuille du DS déclare à `--origam-radius---lg` (12px, #1555). Mesuré en navigateur
+        // (#1659) : geek rend 12px, clair et sombre. Le `btn: 8px` de `vars.rounded` n'atteint
+        // plus le bouton depuis le retrait du re-pointage de `_shared.css`, qui était sans effet.
         //
         // `variant` / `border` / `elevation` restent : seul `rounded` part.
         'origam-btn': { variant: 'outlined', border: true, elevation: 2 },

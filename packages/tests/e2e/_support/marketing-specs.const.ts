@@ -87,6 +87,8 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-select-open-no-scroll.spec.ts',
     '**/marketing-enso-chart-palette.spec.ts',
     '**/marketing-seo-head.spec.ts',
+    '**/marketing-btn-radius.spec.ts',
+    '**/marketing-alert-status.spec.ts',
     '**/marketing-scroll-hydration.spec.ts',
     '**/catalog-fiche-a11y.spec.ts',
     '**/marketing-dialog-playground-focus.spec.ts',
