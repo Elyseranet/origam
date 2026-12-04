@@ -38,7 +38,8 @@ const MEASURE = `
     el.remove()
     return v
   }
-  const nums = (s) => (s.match(/[\\d.]+/g) || []).map(Number)
+  // color-mix() se résout en color(srgb r g b) à composantes 0..1 : on les ramène sur 0..255 comme rgb().
+  const nums = (s) => { const v = (s.match(/[\\d.]+/g) || []).map(Number); return s.startsWith('color(srgb') ? v.map((x, i) => i < 3 ? x * 255 : x) : v }
   const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) }
   const ratio = (a, b) => { const la = lum(a), lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05) }
   const effectiveBg = (el) => {

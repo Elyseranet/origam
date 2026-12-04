@@ -20,6 +20,9 @@ const MARKETING_GREEN_SPECS = [
     // #1732 — le defaut de la bande « Personnaliser » est colle au bord droit de la ligne (1440 et 390 px).
     'marketing-customize-default-align.spec.ts',
 
+    // #1582 #1606 #1071 — en-tete : aucun role=menu ne contient une liste, nom accessible de la langue = texte visible, reglages atteignables sous 600 px.
+    'marketing-header-a11y.spec.ts',
+
     'nav-link-availability.spec.ts',
 
     // #1693 — ouvrir un OrigamSelect a la souris ne fait pas defiler la page (fiche /components/btn).
@@ -70,6 +73,9 @@ const MARKETING_GREEN_SPECS = [
 
     // #1589 — 5/5 puis 25/25 sous `--repeat-each=5`, build de production servi, chromium, port isole.
     'marketing-theming-enso-header.spec.ts',
+
+    // #1649 lot E — rendu enso de Dialog (#1523), Picker, Blockquote, Watermark, clair et sombre, AA.
+    'marketing-enso-lot-e.spec.ts',
 
     // #1586 — fiches du catalogue [slug] (8 catégories) : en-tête Vallée, un seul bord gauche, pas de décor dans le corps, 390 px, axe.
     'catalog-detail-enso.spec.ts',
@@ -196,6 +202,9 @@ const MARKETING_GREEN_SPECS = [
     // 8/8 sous chromium, serveur de dev isolé sur un port à nous.
     'intro-content.spec.ts',
 
+    // #1648 — /stability : anatomie du numéro (version lue dans le changelog), épinglage, frise des 4 dernières mineures.
+    'stability.spec.ts',
+
     // #944 — la forme du menu déroulant sous les 8 identités. Le fichier
     // existait depuis longtemps SANS être gardé : il était inscrit dans
     // `e2e/_support/baseline/spec-coverage.json` comme non exécuté, donc la
@@ -270,6 +279,9 @@ const MARKETING_GREEN_SPECS = [
     // parent `7c3f0b1fb` (ancien `ComponentLivePreview`), 50/50 en
     // `--repeat-each=5 --retries=0`, serveur de dev isolé sur un port à nous.
     'marketing-playground-host.spec.ts',
+
+    // #1635 — la fin de l'hydratation ne remet pas la page en haut (CPU ralenti, scripts retardes), retour en haut au changement de page et restauration au retour arriere conserves.
+    'marketing-scroll-hydration.spec.ts',
 
     // #1217 — la home ne defile jamais en horizontal (375/768/1024/1280, EN+FR).
     // Mesure d'admission : voir la PR (A/B contre le parent).
