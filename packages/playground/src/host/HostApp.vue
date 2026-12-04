@@ -175,8 +175,18 @@
 
     const benchEventsLabel = computed(() => t('playground.host.bench_events_label', 'Emitted events'))
 
-    const handleBenchEmit = (instanceId: string, name: string) => {
+    // `update:{key}` writes `{key}` back — but ONLY when the scene set `{key}`: that is
+    // what a Histoire `v-model` did, and without it a set `modelValue` freezes the
+    // instance (controlled, never updated). A key the scene did not set stays uncontrolled.
+    const handleBenchEmit = (instanceId: string, name: string, args: unknown[] = []) => {
         benchEvents.value.unshift({ instanceId, name })
+
+        if (!name.startsWith('update:')) return
+
+        const key = name.slice('update:'.length)
+        const instance = findInstance(scene.value.roots, instanceId)
+
+        if (instance && key in instance.props) instance.props = { ...instance.props, [key]: args[0] } as typeof instance.props
     }
 
     const benchHook: IBenchHook = {

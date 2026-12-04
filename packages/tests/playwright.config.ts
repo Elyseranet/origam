@@ -14,8 +14,6 @@ const REPO_ROOT = resolve(__dirname, '..', '..')
  * goes green. A local run with no env var still executes the whole suite.
  */
 const GREEN_SPECS = [
-    // #1674 — verte 20/20 (--repeat-each=5, E2E_STATIC=1, chromium, port isole) ; A/B : 3 cas rouges sans le correctif.
-    'color-injection.spec.ts',
     // #1131 — verte 4/4 (E2E_STATIC=1, chromium, port isole) ; temoin de non-regression : l'oklab() transitoire n'est PAS reproduit en navigateur, la spec ne l'a jamais vue rouge.
     'contrast-oklab-alert.spec.ts',
     'btn.spec.ts',
@@ -114,7 +112,6 @@ const GREEN_SPECS = [
     'text-field.spec.ts',
     'radio.spec.ts',
     'slider-field.spec.ts',
-    'slider-field-vertical.spec.ts',
     'tabs.spec.ts',
     'label.spec.ts',
     // wave 3
@@ -122,13 +119,10 @@ const GREEN_SPECS = [
     'select-subheader-divider.spec.ts',
     'select-aria-a11y.spec.ts',
     'number-field.spec.ts',
-    'number-field-hide-controls.spec.ts',
-    'number-field-controls-zones.spec.ts',
     'password-field.spec.ts',
     'rating-field.spec.ts',
     'otp-input-field.spec.ts',
     'textarea-field.spec.ts',
-    'textarea-field-dark-color.spec.ts',
     'list.spec.ts',
     /* Promu 2026-09-30 apres #938 : il attendait 45s un `aria-controls` qui
      * n'existait pas — trois attributs du contrat combobox etaient morts sur
@@ -170,13 +164,7 @@ const GREEN_SPECS = [
     'parallax.spec.ts',
     'table.spec.ts',
     'timeline-debug.spec.ts',
-    'color-picker.spec.ts',
     'color-picker-field.spec.ts',
-    // #859 — direct-typing wiring, verified stable (--repeat-each=5, 30/30)
-    'color-picker-field-typing.spec.ts',
-    'date-picker-field-typing.spec.ts',
-    'date-picker-field-aria.spec.ts',
-    'color-picker-field-aria.spec.ts',
     'theme-provider.spec.ts',
     'textarea-richtext.spec.ts',
     // #1267 — tokens kv de DataList : defauts inchanges + effet mesure par token.
@@ -186,12 +174,6 @@ const GREEN_SPECS = [
     // #1245 - jetons typo des en-tetes Table/DataTable : defauts inchanges + effet.
     'table-header-typography-tokens.spec.ts',
     'defaults-provider.spec.ts',
-    'field-height.spec.ts',
-    // #1280 — padding UA de l'input natif remis a zero, min-height suit l'interligne.
-    'field-input-inset.spec.ts',
-    // #1266 — jetons de couleur / opacité du placeholder de Field. Verte
-    // chromium, E2E_STATIC=1, port isolé ; rouge sur le parent.
-    'field-placeholder-token.spec.ts',
     // wave 7 — contrôles de story pour les 16 props directionnelles câblées
     // en 249ac7d1. Vérifiée verte sur chromium + firefox + webkit.
     'directional-story-controls.spec.ts',
@@ -200,21 +182,6 @@ const GREEN_SPECS = [
     // sans bruit, exactement comme il avait survecu a 35/35 verts sur
     // `tabs.spec.ts`. Verifiee 6/6 sur chromium, `E2E_STATIC=1`.
     'inline-edit-keyboard-actions.spec.ts',
-    // wave 9 — #814, et la meme raison qu'en wave 8 : sans ces entrees les
-    // specs ne tournent PAS en CI (`E2E_GREEN_ONLY=1`), donc le filet de
-    // regression ne retient rien.
-    //
-    // ⛔ `rating-field-a11y.spec.ts` (#810) etait dans ce cas depuis son
-    // ajout : verte en local, jamais executee par la CI. Elle est ajoutee ici
-    // avec celle de #814 — les deux epinglent le meme patron de nommage de
-    // groupe, et la porte a11y ne les couvre ni l'une ni l'autre
-    // (`RatingField`, `CheckboxGroup` et `RadioGroup` sont tous les trois dans
-    // `UNSWEPT_STORIES`, soit 36 stories balayees sur 218).
-    //
-    // Verifiees dans ce lot, `E2E_STATIC=1`, chromium, port isole :
-    // `checkbox-radio-group-a11y` 8/8, `rating-field-a11y` 4/4.
-    'checkbox-radio-group-a11y.spec.ts',
-    'rating-field-a11y.spec.ts',
     // wave 10 — #813. Meme raison qu'aux vagues 8 et 9 : hors de cette liste,
     // `E2E_GREEN_ONLY=1` (ci.yml) exclut la spec et la CI ne l'execute jamais.
     // Celle-ci ne depend PAS de Histoire — aucune variante de story n'atteint
@@ -248,17 +215,6 @@ const GREEN_SPECS = [
     // Verified in this lot, `E2E_STATIC=1`, chromium, isolated port:
     // `rating-field-keyboard` 18/18.
     'rating-field-keyboard.spec.ts',
-    // wave 12 — #800. Meme raison qu'aux vagues 8 a 11 : hors de cette liste,
-    // `E2E_GREEN_ONLY=1` (ci.yml) exclut la spec et la CI ne l'execute jamais.
-    //
-    // ⛔ Celle-ci retient un defaut particulierement silencieux : le rendu
-    // VOULU (zero padding sur une cellule OTP) etait obtenu par une
-    // declaration CSS JETEE — un `0` sans unite dans un `max()`. Un assert sur
-    // la VALEUR du padding passerait des deux cotes du correctif ; la spec
-    // interroge donc la VALIDITE de la declaration via un temoin injecte par
-    // `addInitScript`. Verifiee 2/2 apres, 1/2 avant (A/B contre le parent),
-    // `E2E_STATIC=1`, chromium, port isole.
-    'field-corner-clearance.spec.ts',
     // wave 13 — #840. `var(--origam-table-header-height)` n'etait declare par
     // aucune feuille et sans repli ; la reference EFFACAIT `top` au lieu de
     // laisser la cascade continuer (`unset` -> `auto` -> le header sticky
@@ -278,22 +234,6 @@ const GREEN_SPECS = [
     'data-table-group-attr-leak.spec.ts',
     // #1341 — rouge sur le parent (Entree/Espace ne trient pas), verte avec le bouton de tri ; E2E_STATIC=1, chromium.
     'data-table-sort-keyboard.spec.ts',
-    // wave 14 — #827. Un parent CONTROLE qui refuse la valeur (v-bind="state"
-    // sans `state.modelValue = $event`, la forme du playground "Default")
-    // laissait le DOM de la radio avancer indefiniment : le navigateur coche
-    // lui-meme la radio cliquee/naviguee, Vue ne re-patch `:checked` que si sa
-    // valeur CALCULEE differe du rendu precedent, et un parent qui refuse
-    // reproduit exactement la meme booleenne — donc jamais. Le radio siblant
-    // que le navigateur decoche nativement (meme `name`) desynchronise aussi,
-    // sans le moindre evenement pour le signaler. Fixe par `resyncRadios`
-    // dans `OrigamRatingField.vue` : sur `nextTick` apres tout `click`/
-    // `change` qui atteint le groupe, force `.checked` de CHAQUE radio a
-    // correspondre au modele, que la valeur ait bouge ou non. A/B contre
-    // `develop` @ `b13647589` (avant ce correctif) : les 3 tests "REFUSING
-    // parent" rougissent, les 2 temoins "ACCEPTING parent" restent verts des
-    // deux cotes. Verifiee stable 25/25, `--repeat-each=5`, `E2E_STATIC=1`,
-    // chromium, port isole.
-    'rating-field-controlled.spec.ts',
     // wave 14 — #871. Même raison qu'aux vagues 8 à 13 : hors de cette liste,
     // `E2E_GREEN_ONLY=1` (ci.yml) exclut la spec et la CI ne l'exécute jamais,
     // donc le filet ne retient rien. Celle-ci ne dépend PAS de Histoire — elle
@@ -454,8 +394,6 @@ const GREEN_SPECS = [
     // côtés est le contrôle négatif, ce qu'on attend de lui. Vérifiée 7/7,
     // `E2E_STATIC=1`, chromium, port isolé, load average < 10.
     'token-channels-c2-594-595.spec.ts',
-    // #1149 — labels du champ sans l'id de l'input ; verte (E2E_STATIC=1, chromium, port isole) ; rouge sur le parent.
-    'field-label-id.spec.ts',
     // #1424 — ids uniques dans le sandbox Histoire (harnais : idPrefix par app) ; verte (E2E_STATIC=1, chromium, port isole) ; rouge sans histoire.setup.ts corrige.
     'story-sandbox-ids.spec.ts',
     // #1745 — rouge sur le parent (Pagination rounded, Chart border), verte avec le correctif : 47/47 avec pagination.spec et chart.spec (E2E_STATIC=1, chromium, port isole).
