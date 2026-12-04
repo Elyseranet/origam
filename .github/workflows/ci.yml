@@ -258,6 +258,18 @@ jobs:
       - name: Playwright (e2e-playground, chromium)
         run: pnpm -F @origam/tests run test:e2e:playground
 
+      # #1727 — component test bench: specs migrated from Histoire
+      # (`e2e-bench/`), served by the BUILT host exactly as `E2E_STATIC=1`
+      # serves the built Histoire in `test-e2e`. Runs beside the Histoire
+      # suite, which nothing removes until the migration is done.
+      - name: Build playground host (static)
+        run: pnpm -F @origam/playground run build
+
+      - name: Playwright (e2e-bench, static playground)
+        run: pnpm -F @origam/tests run test:e2e:bench
+        env:
+          E2E_STATIC: '1'
+
       - name: Upload Playwright report (playground)
         if: always()
         uses: actions/upload-artifact@v7

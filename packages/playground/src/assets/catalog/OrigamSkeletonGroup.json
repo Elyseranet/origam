@@ -7,15 +7,15 @@
     {
       "name": "animation",
       "label": "animation",
-      "tsType": "\"none\" | \"pulse\" | \"wave\" | undefined",
+      "tsType": "\"pulse\" | \"wave\" | \"none\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "pulse",
       "hasFactoryDefault": false,
       "options": [
-        "none",
         "pulse",
-        "wave"
+        "wave",
+        "none"
       ],
       "control": "select",
       "description": "*******************************************************\nanimation",

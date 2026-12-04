@@ -48,15 +48,15 @@
     {
       "name": "status",
       "label": "status",
-      "tsType": "\"error\" | \"done\" | \"active\" | \"pending\" | undefined",
+      "tsType": "\"pending\" | \"active\" | \"done\" | \"error\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "error",
-        "done",
+        "pending",
         "active",
-        "pending"
+        "done",
+        "error"
       ],
       "control": "select",
       "source": "types"

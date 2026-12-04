@@ -12,4 +12,18 @@ import type { IComponentDefinition } from '../Catalog/component-definition.inter
 export interface IHostAppProps {
     external: TExternalSceneResult
     extraDefinitions: IComponentDefinition[]
+    /** `?bench=1` (#1727): render the scene alone, no playground chrome. */
+    bench?: boolean
+}
+
+/** A bench event-log entry: the emitting instance and the emit name. */
+export interface IBenchEvent {
+    instanceId: string
+    name: string
+}
+
+/** `window.__origamBench` — props changed after mount reach the SAME component instance (no remount). */
+export interface IBenchHook {
+    /** Merges `patch` into the instance's props; a key set to `undefined` is removed. */
+    setProps: (instanceId: string, patch: Record<string, unknown>) => void
 }

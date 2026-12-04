@@ -11,7 +11,6 @@
             :is="resolved"
             v-else-if="resolved"
             v-bind="previewProps"
-            data-cy="playground-preview-instance"
             :data-instance-id="instance.id"
             :data-playground-instance="instance.id"
             :data-pg-selected="selectedMarker"
@@ -39,7 +38,7 @@
     import { computed, onErrorCaptured, shallowRef, watch } from 'vue'
     import { useT } from '../../composables/I18n/useT'
     import { INNER_ZONE_LABELS } from '../../consts/Commons/inner-zone-label.const'
-    import { DEFAULT_SLOT_NAME } from '../../consts/Commons/scene-code.const'
+    import { filledSlotNames, slotTextOf } from '../../utils/Commons/scene-instance.util'
     import type { IPlaygroundSceneNodeEmits, IPlaygroundSceneNodeProps, IPlaygroundSceneNodeSlot, IPlaygroundSceneNodeSlots } from '../../interfaces/Components/playground-scene-node.interface'
     import type { TComponentResolution } from '../../types/Commons/prop-value.type'
 
@@ -148,14 +147,8 @@
      * scene is serialisable and may arrive from a URL, so `v-html` here
      * would be an injection point.
      ********************************************************/
-    const filledSlots = computed<IPlaygroundSceneNodeSlot[]>(() => {
-        const { children = {}, slotContent = '' } = props.instance
-        const names = [...new Set([...(slotContent ? [DEFAULT_SLOT_NAME] : []), ...Object.keys(children)])]
-
-        return names
-            .map(name => ({ name, text: name === DEFAULT_SLOT_NAME ? slotContent : '', children: children[name] ?? [] }))
-            .filter(slot => slot.text || slot.children.length > 0)
-    })
+    const filledSlots = computed<IPlaygroundSceneNodeSlot[]>(() => filledSlotNames(props.instance)
+        .map(name => ({ name, text: slotTextOf(props.instance, name), children: props.instance.children?.[name] ?? [] })))
 
     /*********************************************************
      * Selection marker (lot E1, #1164)

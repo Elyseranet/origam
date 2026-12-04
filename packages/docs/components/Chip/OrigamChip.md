@@ -92,6 +92,21 @@ Pass any `TIntent` value via `color` or `bgColor`.
 </template>
 ```
 
+## Tonal
+
+`tonal` paints the tonal form of an intent: pale `bgSubtle` surface, matching `fgSubtle` text and matching border colour.
+It works for `primary`, `success`, `warning`, `danger` and `info`; `secondary`, `neutral` and `ghost` have no `bgSubtle` rung and keep their surface.
+An explicit `borderColor` wins over the tonal border, and a custom (non-intent) `color` still paints the text.
+
+```vue
+<template>
+    <OrigamChip bg-color="success" tonal border="thin" text="Success" />
+    <OrigamChip color="danger" tonal border="thin" text="Danger" />
+</template>
+```
+
+The default theme no longer pins the chip border to the primary colour (#1744): with `border`, it follows `color` (`currentColor`).
+
 ## Size
 
 ```vue
@@ -153,6 +168,7 @@ The tables below cover the whole surface.
 |---|---|---|---|
 | `color` | `TColor` | — | Foreground colour — intent token or raw CSS. |
 | `bgColor` | `TColor` | — | Background colour. |
+| `tonal` | `boolean` | `false` | Tonal form of the intent: pale `bgSubtle` surface, matching `fgSubtle` text and matching border colour. The intent is the first found among `status`, `bgColor` and `color` (an explicit `bgColor` / `color` comes first where `status` does not force the intent); `primary`, `success`, `warning`, `danger` and `info` only — `secondary`, `neutral` and `ghost` have no `bgSubtle` rung and keep their surface. A custom (non-intent) `color` still paints the text; an explicit `borderColor` wins over the tonal border. |
 
 ### Sizing
 

@@ -14,6 +14,7 @@
 						:padding="state.padding"
 						:margin="state.margin"
 						:bg-color="state.bgColor"
+						:tonal="state.tonal"
 						:size="state.size"
 						:density="state.density"
 						:font-family="state.fontFamily"
@@ -37,6 +38,7 @@
 				<StoryGroup title="Color">
 					<HstSelect v-model="state.color"   title="Color"    :options="COLOR_OPTIONS"/>
 					<HstSelect v-model="state.bgColor" title="Bg Color" :options="COLOR_OPTIONS"/>
+					<HstCheckbox v-model="state.tonal" title="Tonal"/>
 				</StoryGroup>
 				<StoryGroup title="Sizing">
 					<HstSelect v-model="state.size"    title="Size"    :options="SIZE_OPTIONS"/>
@@ -89,6 +91,7 @@
 			<template #controls="{ state }">
 				<StoryGroup title="Surface">
 					<HstSelect v-model="state.bgColor" title="Bg Color" :options="COLOR_OPTIONS"/>
+					<HstCheckbox v-model="state.tonal" title="Tonal"/>
 				</StoryGroup>
 				<StoryGroup title="Interaction">
 					<HstSelect v-model="state.hover"  title="Hover"  :options="HOVER_OPTIONS"/>
@@ -255,6 +258,17 @@
 					</origam-chip>
 					<origam-chip :value="2" filter link text="Option B"/>
 				</origam-chip-group>
+			</div>
+		</Variant>
+
+		<Variant title="Prop — tonal (matrix)">
+			<div style="display: flex; gap: 12px; align-items: center; padding: 16px;" data-cy="chip-tonal-matrix">
+				<origam-chip bg-color="success" tonal border="thin" text="success" data-cy="chip-tonal-success"/>
+				<origam-chip bg-color="warning" tonal border="thin" text="warning" data-cy="chip-tonal-warning"/>
+				<origam-chip bg-color="danger" tonal border="thin" text="danger" data-cy="chip-tonal-danger"/>
+				<origam-chip bg-color="info" tonal border="thin" text="info" data-cy="chip-tonal-info"/>
+				<origam-chip color="primary" tonal border="thin" text="primary (color)" data-cy="chip-tonal-primary"/>
+				<origam-chip color="success" border="thin" text="color only" data-cy="chip-plain-success"/>
 			</div>
 		</Variant>
 

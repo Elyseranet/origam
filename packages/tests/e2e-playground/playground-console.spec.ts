@@ -45,7 +45,7 @@ const openComponent = async (page: Page, name: string) => {
     await page.locator(`[data-cy="playground-drawer-item-${name}"]`).click()
     // `toBeAttached`, not `toBeVisible`: an `OrigamCard` with no content has
     // a zero-size box, which Playwright reports as hidden.
-    await expect(page.locator('[data-cy="playground-preview-instance"]')).toBeAttached()
+    await expect(page.locator('[data-playground-instance]')).toBeAttached()
 }
 
 test.describe('playground — console stays free of the #1152 warnings', () => {
@@ -55,7 +55,7 @@ test.describe('playground — console stays free of the #1152 warnings', () => {
 
             await openComponent(page, name)
 
-            const instance = page.locator('[data-cy="playground-preview-instance"]')
+            const instance = page.locator('[data-playground-instance]')
             // Dispatched, not `hover()`: same zero-size case. The listeners
             // are Vue's `@mouseenter` / `@mouseleave`, which a dispatched
             // event reaches exactly like a pointer one.
