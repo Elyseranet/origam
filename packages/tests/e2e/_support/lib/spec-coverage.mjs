@@ -150,7 +150,7 @@ export function isConfigWiredInCi ({ ciYaml, scripts, scriptName, configFile }) 
  *
  * @returns Un message d'erreur, ou null si le balayage est exploitable.
  */
-export function blindnessCheck ({ allSpecs, histoireGated, marketingGated, playgroundOnDisk = [], playgroundListed = null }) {
+export function blindnessCheck ({ allSpecs, histoireGated, marketingGated, playgroundOnDisk = [], playgroundListed = null, benchOnDisk = [], benchListed = null }) {
     if (!allSpecs.length) {
         return 'ZERO fichier de spec lu sur le disque. Un balayage vide n\'est pas un succes : le garde n\'a rien mesure.'
     }
@@ -166,6 +166,11 @@ export function blindnessCheck ({ allSpecs, histoireGated, marketingGated, playg
     if (playgroundListed && playgroundOnDisk.length && !playgroundListed.size) {
         return `${playgroundOnDisk.length} spec(s) sur le disque sous e2e-playground/, mais Playwright --list `
             + '(playwright.playground.config.ts) n\'en a rendu AUCUNE. Soit le `testDir` de la config ne pointe plus '
+            + 'sur ce repertoire, soit l\'extraction est cassee. Dans les deux cas le verdict ne vaut rien.'
+    }
+    if (benchListed && benchOnDisk.length && !benchListed.size) {
+        return `${benchOnDisk.length} spec(s) sur le disque sous e2e-bench/, mais Playwright --list `
+            + '(playwright.playground.config.ts, --project=bench) n\'en a rendu AUCUNE. Soit le `testDir` du projet bench ne pointe plus '
             + 'sur ce repertoire, soit l\'extraction est cassee. Dans les deux cas le verdict ne vaut rien.'
     }
     return null

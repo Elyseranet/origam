@@ -8,8 +8,30 @@
     >{{ errorLabel }}</span>
 
     <component
+            :is="nativeTag"
+            v-else-if="nativeTag"
+            v-bind="previewProps"
+            :data-instance-id="instance.id"
+            :data-playground-instance="instance.id"
+            :data-pg-selected="selectedMarker"
+    >
+        <template v-if="!isVoid">
+            <template v-if="defaultSlot.text">{{ defaultSlot.text }}</template>
+            <playground-scene-node
+                    v-for="child in defaultSlot.children"
+                    :key="child.id"
+                    :instance="child"
+                    :registry="registry"
+                    :selected-id="selectedId"
+                    @instance-emit="handleChildEmit"
+            />
+        </template>
+    </component>
+
+    <component
             :is="resolved"
             v-else-if="resolved"
+            ref="subject"
             v-bind="previewProps"
             :data-instance-id="instance.id"
             :data-playground-instance="instance.id"
@@ -32,12 +54,21 @@
             />
         </template>
     </component>
+
+    <span
+            v-if="markerNeeded"
+            hidden
+            :data-playground-instance="instance.id"
+            :[PLAYGROUND_MARKER_ATTRIBUTE]="''"
+    />
 </template>
 
 <script setup lang="ts">
-    import { computed, onErrorCaptured, shallowRef, watch } from 'vue'
+    import { computed, inject, onErrorCaptured, onMounted, onUpdated, ref, shallowRef, watch } from 'vue'
     import { useT } from '../../composables/I18n/useT'
+    import { BENCH_CONTEXT_KEY, PLAYGROUND_MARKER_ATTRIBUTE } from '../../consts/Commons/bench.const'
     import { INNER_ZONE_LABELS } from '../../consts/Commons/inner-zone-label.const'
+    import { isVoidElement, nativeAttrs, nativeTagOf, testComponentOf } from '../../utils/Commons/bench-scene.util'
     import { filledSlotNames, slotTextOf } from '../../utils/Commons/scene-instance.util'
     import type { IPlaygroundSceneNodeEmits, IPlaygroundSceneNodeProps, IPlaygroundSceneNodeSlot, IPlaygroundSceneNodeSlots } from '../../interfaces/Components/playground-scene-node.interface'
     import type { TComponentResolution } from '../../types/Commons/prop-value.type'
@@ -65,12 +96,24 @@
     const resolved = shallowRef<TComponentResolution>(null)
     const error = shallowRef<string | null>(null)
 
+    /*
+     * #1727 — bench-only names. `bench` is `null` in the public playground, so
+     * `html:` / `test:` stay "component not registered" there.
+     */
+    const bench = inject(BENCH_CONTEXT_KEY, null)
+    const nativeTag = computed(() => (bench ? nativeTagOf(props.instance.componentName) : undefined))
+    const isVoid = computed(() => !!nativeTag.value && isVoidElement(nativeTag.value))
+
     watch(() => props.instance.componentName, async name => {
         resolved.value = null
         error.value = null
 
+        if (nativeTag.value) return
+
         try {
-            resolved.value = await props.registry.getComponent(name)
+            const fixture = bench ? testComponentOf(name) : undefined
+
+            resolved.value = fixture !== undefined ? (bench?.fixtures[fixture] ?? null) : await props.registry.getComponent(name)
             if (!resolved.value) error.value = t('playground.preview.component_not_found', 'component not registered')
         } catch (cause) {
             error.value = cause instanceof Error ? cause.message : String(cause)
@@ -130,8 +173,30 @@
             if (event in emitListeners.value && !(prop in own)) extra[prop] = t(key, fallback)
         }
 
-        return { ...own, ...extra }
+        return nativeTag.value ? nativeAttrs(own) : { ...own, ...extra }
     })
+
+    /*********************************************************
+     * Readiness marker (#1727, G2)
+     *
+     * @description
+     * A component whose root is a teleport, a fragment or a transition (29 of
+     * the catalogue: overlays, `Fade`/`Slide*`…) has no element to receive the
+     * fallthrough `data-playground-instance`, so the scene would never be
+     * "ready". On the bench only, such an instance gets a hidden sibling
+     * carrying the attribute — the DS is untouched. It is re-evaluated after
+     * every update of this node, so a root that appears later (a `v-if` that
+     * flips) removes the marker instead of duplicating the attribute.
+     ********************************************************/
+    const subject = ref<{ $el?: unknown } | null>(null)
+    const markerNeeded = ref(false)
+
+    const refreshMarker = () => {
+        markerNeeded.value = !!bench && !nativeTag.value && !!resolved.value && !(subject.value?.$el instanceof Element)
+    }
+
+    onMounted(refreshMarker)
+    onUpdated(refreshMarker)
 
     const handleChildEmit =(instanceId: string, name: string, args: unknown[]) => {
         emits('instance-emit', instanceId, name, args)
@@ -147,6 +212,8 @@
      * scene is serialisable and may arrive from a URL, so `v-html` here
      * would be an injection point.
      ********************************************************/
+    const defaultSlot = computed<IPlaygroundSceneNodeSlot>(() => ({ name: 'default', text: slotTextOf(props.instance, 'default'), children: props.instance.children?.default ?? [] }))
+
     const filledSlots = computed<IPlaygroundSceneNodeSlot[]>(() => filledSlotNames(props.instance)
         .map(name => ({ name, text: slotTextOf(props.instance, name), children: props.instance.children?.[name] ?? [] })))
 

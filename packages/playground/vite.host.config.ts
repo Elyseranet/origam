@@ -17,7 +17,7 @@ import path from 'node:path'
  */
 const DS_SRC = path.resolve(__dirname, '../ds/src')
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
     root: __dirname,
     plugins: [vue()],
     server: {
@@ -53,6 +53,7 @@ export default defineConfig({
          * its own specific entry is ever reached. Every `origam/<subpath>`
          * entry must therefore come BEFORE the bare `origam` entry.
          */
+        dedupe: ['vue'],
         alias: {
             'origam/composables': path.join(DS_SRC, 'composables/index.ts'),
             'origam/components': path.join(DS_SRC, 'components/index.ts'),
@@ -63,7 +64,11 @@ export default defineConfig({
             'origam/utils': path.join(DS_SRC, 'utils/index.ts'),
             'origam/styles': path.join(DS_SRC, 'assets/css/main.css'),
             'origam/themes': path.join(DS_SRC, 'themes/index.ts'),
-            origam: path.join(DS_SRC, 'origam.ts')
+            origam: path.join(DS_SRC, 'origam.ts'),
+            // #1727 — test components exist in the bench build only (`--mode bench`).
+            '@bench-fixtures': mode === 'bench'
+                ? path.resolve(__dirname, '../tests/e2e-bench/_fixtures/index.ts')
+                : path.resolve(__dirname, 'src/host/bench-fixtures.stub.ts')
         }
     }
-})
+}))

@@ -60,12 +60,13 @@
 </template>
 
 <script setup lang="ts">
-    import { computed, nextTick, onMounted, ref } from 'vue'
+    import { computed, nextTick, onMounted, provide, ref } from 'vue'
     import { Playground, PlaygroundSceneNode } from '../components'
     import { useComponentRegistry } from '../composables/Registry/registry.composable'
     import { useT } from '../composables/I18n/useT'
     import { createEmptyScene } from '../consts/Commons/scene.const'
     import { createDefaultSnippets, SNIPPET_PARENT_OF } from '../consts/Commons/snippets.const'
+    import { BENCH_CONTEXT_KEY } from '../consts/Commons/bench.const'
     import { BENCH_HOOK, ERROR_DATASET_KEY, READY_DATASET_KEY } from '../consts/Commons/scene-param.const'
     import { attachSnippets, countInstances, findInstance } from '../utils/Commons/scene-instance.util'
     import { waitForSceneReady } from '../utils/Commons/scene-ready.util'
@@ -168,6 +169,8 @@
      * ⛔ The log is a native `<ol>`, not `<origam-list>`: an `origam-*` node in it
      * would make "did the scene render anything" probes count the bench itself.
      ********************************************************/
+    if (props.bench) provide(BENCH_CONTEXT_KEY, { fixtures: props.fixtures ?? {} })
+
     const benchEvents = ref<IBenchEvent[]>([])
 
     const benchEventsLabel = computed(() => t('playground.host.bench_events_label', 'Emitted events'))

@@ -178,24 +178,7 @@ test.describe('OrigamMediaScrubber — buffered prop', () => {
     })
 })
 
-test.describe('OrigamMediaScrubber — Tooltip', () => {
-    test('renders the formatter output on hover', async ({ page }) => {
-        await openVariant(page, 'Design')
-        const sandbox = sandboxOf(page)
-        const host = sandbox.locator('[data-cy="media-scrubber-design-horizontal"]').first()
-        await expect(host).toBeVisible({ timeout: 8000 })
-
-        const box = await host.boundingBox()
-        if (!box) throw new Error('Scrubber not measurable')
-        await page.mouse.move(box.x + box.width * 0.5, box.y + box.height / 2)
-        await page.waitForTimeout(180)
-
-        const tooltip = sandbox.locator('[data-cy="media-scrubber-design-horizontal"] .origam-media-scrubber__hover-tooltip').first()
-        await expect(tooltip).toBeVisible()
-        const text = (await tooltip.innerText()).trim()
-        expect(/^\d{1,2}%$/.test(text) || /^\d{1,3}\s*%$/.test(text)).toBe(true)
-    })
-})
+// Tooltip (function prop `formatHoverTooltip`) migrated to the bench: e2e-bench/media-scrubber-format.spec.ts (#1727)
 
 test.describe('OrigamMediaScrubber — disabled flag', () => {
     test('drops tabindex to -1 when disabled', async ({ page }) => {
