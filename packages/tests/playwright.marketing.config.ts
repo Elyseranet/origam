@@ -279,7 +279,11 @@ const MARKETING_GREEN_SPECS = [
     // #1517 lot 4B — les 6 cartes de la bibliotheque de la home ouvrent une VRAIE
     // categorie du catalogue (depend de la base, comme components.spec.ts).
     // Mesure d'admission : voir la PR #1534 (rouge sur la coquille de develop).
-    'home-library.spec.ts'
+    'home-library.spec.ts',
+
+    // #1649 lot C — rendu thémé enso des familles Data Display et Data Visualization,
+    // clair et sombre. Mesure d'admission : voir la PR (rouge sur le thème de develop, vert après).
+    'marketing-enso-data-display-viz.spec.ts'
 ]
 
 /*
