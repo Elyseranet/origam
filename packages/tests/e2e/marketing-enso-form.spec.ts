@@ -25,7 +25,7 @@ const MODES = ['light', 'dark'] as const
 type TMode = typeof MODES[number]
 
 const STAGE = '[data-cy="playground-preview-stage"]'
-const INSTANCE = '[data-cy="playground-preview-instance"]'
+const INSTANCE = '[data-playground-instance]'
 const FLAT_SHADOWS = ['none', 'rgba(0, 0, 0, 0) 0px 0px 0px 0px']
 
 async function openFiche (page: Page, slug: string, mode: TMode): Promise<void> {
