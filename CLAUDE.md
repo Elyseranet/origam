@@ -62,7 +62,7 @@ surfaces. Treat them as building blocks, not as references.
 
 **Every new story MUST ship with a matching Playwright spec that asserts
 every prop / Variant produces a distinct runtime behaviour.** Don't write
-the doc + story and call it done — write the doc, the story, AND
+the story and call it done — write the story AND
 `packages/tests/e2e/{component}.spec.ts` together. The spec must:
 
 1. Navigate to each `<Variant>` (via the dedicated Variant titles, not
@@ -208,13 +208,16 @@ import the component directly.
 This rule applies to **every** component using `withDefaults`. Audit
 your delivery once before commit.
 
-## ⛔ Story + doc sync on every component change (mandatory)
+## ⛔ Story sync on every component change (mandatory)
 
 **Every PR that adds, renames, or removes a prop / slot / emit on a
-component MUST update the matching `.story.vue` and `.md` in the
+component MUST update the matching `.story.vue` in the
 same commit.** A Variant that doesn't reflect the live API is a
-documentation lie; a doc table missing the latest prop wastes the
-user's debugging cycle.
+documentation lie that wastes the user's debugging cycle.
+
+(`packages/docs` — the VitePress `.md` reference — was deleted in #1727;
+there is no `.md` to keep in sync any more. `packages/stories` follows once
+the playground replaces it, #1727 lots 2 to 4.)
 
 ### Story file structure (canonical)
 
@@ -256,31 +259,19 @@ Rules that hold for every story:
   (`@origam/enums`) — never invent values.
 - Use the real component API only (read the interface); never fabricate
   props/emits/slots. Omit a section the component doesn't have.
-- `group="components"` on `<Story>`, and keep `<docs lang="md" src="@docs/…">`.
-
-### Doc file structure (canonical)
-
-`packages/docs/components/{Name}/Origam{Name}.md` exposes:
-- Description + quick-start snippet
-- **Props** table — sub-tabled by group if the surface is large
-  (mirror the story groups)
-- **Emits** table
-- **Slots** table or list
-- Behaviour notes (animations, focus, a11y, SSR, browser support)
-- Composable reference (`use{Name}`) if the component ships one
-- 2-3 runnable usage examples
+- `group="components"` on `<Story>`.
 
 ### Pre-commit sanity
 
 Before committing, eyeball:
 - every prop in the `.vue` has a control somewhere (Design / State /
-  Functional / Default) AND a row in the doc's Props table
+  Functional / Default)
 - every emit in the `.vue` has an `Events - {name}` Variant
 - every slot in the `.vue` has a `Slots - {Name}` Variant
 
 If you're spawning an agent on a component, **the agent prompt
 MUST include this rule explicitly** so the deliverable lands
-story + doc + implementation together — not as a follow-up.
+story + implementation together — not as a follow-up.
 
 ## ⛔ NEVER `git stash` — commit instead (mandatory)
 
@@ -406,7 +397,7 @@ Two habits that catch it:
 ## Tech stack (snapshot)
 
 - **Vue 3** (Composition API + `<script setup lang="ts">`), strict TS.
-- **Vite + Histoire + VitePress** for dev, stories, and docs.
+- **Vite + Histoire** for dev and stories.
 - **unbuild** for the published library (consumed by external apps).
 - **Playwright** (e2e + a11y), **Vitest** (unit tests, jsdom).
 - **No design-token build step.** The token stylesheets are plain
@@ -425,7 +416,7 @@ run on Node 18 because `@vitejs/plugin-vue` calls `crypto.hash()` (Node 21+).
 
 The repo is a **pnpm workspace** with 5 packages. The only package
 published to npm is `packages/ds/` (as `origam`). Everything else stays
-private and supports the lib (docs, stories, tests, marketing).
+private and supports the lib (stories, tests, marketing).
 
 ```
 packages/
@@ -450,8 +441,6 @@ packages/
   stories/           — Histoire stories (~208 specs)
     components/, foundations/
     histoire.config.js
-  docs/              — VitePress documentation (component refs, integrations)
-    components/, integrations/, .vitepress/
   tests/             — Centralised test runner
     TU/              — Vitest unit specs
     e2e/             — Playwright e2e + a11y specs
@@ -463,7 +452,7 @@ The root holds only:
 - `pnpm-workspace.yaml` (lists `packages/*`)
 - `pnpm-lock.yaml`
 - Top-level docs (`README.md`, `CLAUDE.md`, `ROADMAP.md`, `CHANGELOG.md`)
-- `docker/` (Dockerfile.docs, Dockerfile.stories, nginx.conf)
+- `docker/` (Dockerfile.stories, nginx.conf)
 - `.github/workflows/`, `.husky/`, `.nvmrc`, `eslint.config.js`
 
 ---
@@ -502,7 +491,6 @@ Root scripts already delegate, so the most common entries are:
 | Build the lib | `pnpm -F origam build` *(or root `pnpm run build:lib`)* |
 | Build everything | `pnpm -r build` *(or root `pnpm run build:all`)* |
 | Run stories locally | `pnpm -F @origam/stories dev` *(`http://localhost:6006`)* |
-| Run docs locally | `pnpm -F @origam/docs dev` |
 | Run marketing locally | `pnpm -F @origam/marketing dev` *(`http://localhost:3000`)* |
 | Unit tests (watch) | `pnpm -F @origam/tests test:unit` |
 | Unit tests (CI) | `pnpm -F @origam/tests test:unit:run` |
@@ -767,7 +755,7 @@ E2E_STATIC=1 E2E_HISTOIRE_PORT=6031 pnpm -F @origam/tests test:e2e <spec> --proj
 
 - `packages/ds/` follows the historical `origam` semver
   (`2.5.x → 2.6.x → 3.0.0`). It is the single npm publish.
-- `@origam/marketing`, `@origam/stories`, `@origam/docs`,
+- `@origam/marketing`, `@origam/stories`,
   and `@origam/tests` are all `private: true`,
   versioned independently (`0.x.y`). They never publish to npm; tags
   reference the lib version only.
@@ -1097,8 +1085,7 @@ by its bare name, because `useDefaults()` returns a NEW object the compiled
 template never sees (verified repro: `OrigamSelectionControl`'s
 `:type="type"` binding rendered `<input>` with NO `type` attribute at all
 under a theme setting `type: 'checkbox'` — no checkbox semantics, no
-`update:modelValue`, ever). Full writeup:
-`packages/docs/internal/adr-005-theme-props-resolution.md`.
+`update:modelValue`, ever). Full writeup: `adr/adr-005-theme-props-resolution.md`.
 
 **What this means when you read or write a component:**
 
@@ -1157,7 +1144,7 @@ under a theme setting `type: 'checkbox'` — no checkbox semantics, no
 **Read the section above first.** This one adds one rung *below* the theme
 ranks it describes, inside the same getter, and contradicts none of it.
 
-ADR: `packages/docs/internal/adr-005-variant-as-props-preset.md`. The campaign
+ADR: `adr/adr-005-variant-as-props-preset.md`. The campaign
 landed as: **lot 1** (PR #1001) the mechanism alone, no component touched;
 **lot 2** (PR #1008, commit `4630927ca`, published as v2.19.0) **the pilot
 `OrigamKbd`**; lot 3 (#1007) `IOpacityProps` + backdrop surfaces; lot 5
@@ -1342,7 +1329,7 @@ per-side logical props are added upstream, before any further conversion —
 measured the same day at **0 occurrence out of 20** across
 `packages/ds/src/interfaces/Commons`, while the physical-per-side and
 logical-per-axis grids are both complete. The rule behind it is
-`adr-007-directional-props.md`'s directive: *if a format exists, it exists
+`adr/adr-007-directional-props.md`'s directive: *if a format exists, it exists
 everywhere; we do not do half of one.* Not detailed here because it is not
 written yet — check that interface surface before concluding a variant's effect
 is inexpressible as a prop.
@@ -1356,7 +1343,7 @@ D7 lists four requirements. Here is the file that discharges each, in commit
 |---|---|
 | `.vue` + `.story.vue` + `.md` in the **same commit** | `4630927ca` — 26 files, +1271 / −107 |
 | the story exposes the **resolved preset** AND an **override** of it | `packages/stories/components/stories/Kbd/OrigamKbd.story.vue:91` — `<Variant title="Prop — variant (preset matrix)">`, rendering the 3 variants in SIMPLE and COMBINATION form plus two `variant` + competing-`bg-color` cases, each on a stable `data-cy` |
-| the doc gains a **"preset by variant"** column, or renders the table verbatim | `packages/docs/components/Kbd/OrigamKbd.md:44-70` — § *"A variant is a props preset, not CSS"*: the precedence chain, then the whole table verbatim (`bgColor` / `border` / `borderColor` / `elevation` per variant), with a dash meaning *the preset sets nothing* |
+| the doc gains a **"preset by variant"** column, or renders the table verbatim | *(historical — `packages/docs` was deleted in #1727, so this requirement no longer applies)* `packages/docs/components/Kbd/OrigamKbd.md:44-70` — § *"A variant is a props preset, not CSS"*: the precedence chain, then the whole table verbatim (`bgColor` / `border` / `borderColor` / `elevation` per variant), with a dash meaning *the preset sets nothing* |
 | e2e asserts (a) the preset applies, (b) an explicit prop beats it, (c) the emitted class carries no DS style | `packages/tests/e2e/kbd.spec.ts` — `describe('Preset de variant')` at `:313` holds (a) ×2 (simple form `:316`, combination `:336`) and (b) ×2 (`:357`, `:372`); **(c)** is `:258` — *« echanger la classe de variant ne change RIEN — le DS n'y attache aucune regle »* |
 
 Two things the pilot added beyond D7, and both are worth copying:
@@ -1622,8 +1609,7 @@ a drive-by edit.
 - Files: `Origam{PascalCase}.vue` per component dir under
   `packages/ds/src/components/{Name}/`. The matching story lives in
   `packages/stories/components/stories/{Name}/Origam{Name}.story.vue`;
-  the doc in `packages/docs/components/{Name}/Origam{Name}.md`; the
-  e2e spec in `packages/tests/e2e/{component}.spec.ts`.
+  the e2e spec in `packages/tests/e2e/{component}.spec.ts`.
 - Composables: `packages/ds/src/composables/{Domain}/{kebabCase}.composable.ts`.
 - Types: `T` prefix, files under `packages/ds/src/types/{Domain}/{kebab-case}.type.ts`.
 - Interfaces: `I` prefix, files under `packages/ds/src/interfaces/{Domain}/{kebab-case}.interface.ts`.
@@ -1853,9 +1839,10 @@ The global pre-delivery policy (TU + e2e + security) applies. Specific to
 origam:
 - Run tests on **Node 24** (`.nvmrc`); Node 18 produces unrelated
   `crypto.hash` failures.
-- `pnpm -F origam guards` must stay at **33/33** (measured 2026-11-11, worktree
-  `fix/1342-main-css-drift` off `origin/develop` @ `db579b785`, real exit code hors pipe; guard
-  `main-css-fresh` added by #1342; it read `32/32` on 2026-10-22, `31/31` on 2026-09-29, `30/30` on 2026-09-25, `29/29` on
+- `pnpm -F origam guards` must stay at **31/31** (measured 2026-12-04, worktree
+  `chore/1727-delete-docs` after the merge of `origin/develop` (`e3523e094`), real exit code hors pipe;
+  #1727 removed two guards, `composables-doc-sync` and `md-table-cells`, with `packages/docs`; it read
+  `33/33` on 2026-11-11 (guard `main-css-fresh` added by #1342), `32/32` on 2026-10-22, `31/31` on 2026-09-29, `30/30` on 2026-09-25, `29/29` on
   2026-09-24, `28/28` on 2026-09-17, `27/27` an hour before that, `25/25` and
   `17/17` earlier still — **recount, never quote**. This line has been stale SIX
   times; an agent caught it again on 2026-09-29 while the paragraph still said

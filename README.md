@@ -244,8 +244,6 @@ export default defineNuxtConfig({
 })
 ```
 
-Full reference: [`packages/docs/integrations/nuxt.md`](./packages/docs/integrations/nuxt.md).
-
 ---
 
 ## Browser support
@@ -271,7 +269,6 @@ The repo is a pnpm monorepo with six packages.
 | [`packages/ds`](./packages/ds) | Vue 3 design system — components, composables, tokens. | ✅ npm: `origam` |
 | [`packages/marketing`](./packages/marketing) | Nuxt 4 marketing site (landing, showcase, playground). | private |
 | [`packages/stories`](./packages/stories) | Histoire stories (~208 specs, used as the visual sandbox). | private |
-| [`packages/docs`](./packages/docs) | VitePress documentation site. | private |
 | [`packages/tests`](./packages/tests) | Vitest (unit) + Playwright (e2e + a11y) suites. | private |
 
 Cross-package dependencies use pnpm's `workspace:*` protocol.
@@ -319,7 +316,6 @@ pnpm install
 
 pnpm -F origam build           # build the library
 pnpm -F @origam/stories dev    # http://localhost:6006 — Histoire sandbox
-pnpm -F @origam/docs dev       # VitePress documentation
 pnpm -F @origam/marketing dev  # http://localhost:3000 — marketing site
 ```
 

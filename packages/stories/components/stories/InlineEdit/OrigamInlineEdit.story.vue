@@ -469,5 +469,3 @@
 		color: var(--origam-color__feedback--danger---fgSubtle, #b00);
 	}
 </style>
-
-<docs lang="md" src="@docs/components/InlineEdit/OrigamInlineEdit.md"/>

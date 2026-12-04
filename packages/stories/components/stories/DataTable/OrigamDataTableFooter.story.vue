@@ -206,5 +206,3 @@
 		{ value: -1, title: 'All' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/DataTable/OrigamDataTableFooter.md"/>

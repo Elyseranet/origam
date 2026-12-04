@@ -121,5 +121,3 @@
 		{ label: 'Vertical', value: DIRECTION.VERTICAL },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Divider/OrigamDivider.md"/>

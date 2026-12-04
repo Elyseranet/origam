@@ -209,5 +209,3 @@
 	const emailIcon = MDI_ICONS.EMAIL
 	const arrowIcon = MDI_ICONS.ARROW_RIGHT
 </script>
-
-<docs lang="md" src="@docs/components/DataList/OrigamDataTitle.md"/>

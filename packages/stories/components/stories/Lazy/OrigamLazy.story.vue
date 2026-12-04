@@ -181,5 +181,3 @@
 	const lazyControlledVisible = ref(false)
 	const lazySlotVisible = ref(false)
 </script>
-
-<docs lang="md" src="@docs/components/Lazy/OrigamLazy.md"/>

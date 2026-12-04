@@ -423,5 +423,3 @@
 		background: linear-gradient(135deg, var(--origam-color__action--primary---bg, #1976d2) 0%, var(--origam-color__action--secondary---bg, #9c27b0) 100%);
 	}
 </style>
-
-<docs lang="md" src="@docs/components/App/OrigamAppBar.md"/>

@@ -388,5 +388,3 @@
 		{ title: 'Item C', content: 'Content for item C' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/ExpansionPanel/OrigamExpansionPanels.md"/>

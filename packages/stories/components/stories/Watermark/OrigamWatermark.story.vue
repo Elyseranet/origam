@@ -285,5 +285,3 @@
 		margin: 0 0 12px;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Watermark/OrigamWatermark.md"/>

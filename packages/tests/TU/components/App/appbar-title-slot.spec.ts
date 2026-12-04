@@ -8,7 +8,7 @@ import { createOrigam } from '@origam/origam'
  * OrigamAppBar — le slot `title` (critere C7)
  *
  * @description
- * La doc (`packages/docs/components/App/OrigamAppBar.md`) et la story
+ * La doc (supprimee avec `packages/docs`, #1727) et la story
  * (Variant « Slots - Title ») annoncaient toutes deux un slot `title`
  * « herite d'OrigamToolbar ». `IAppBarSlots` ne le declarait pas et le
  * template ne transmettait aucun `<template #title>` a `<origam-toolbar>`

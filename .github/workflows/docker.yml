@@ -1,6 +1,6 @@
 name: Docker
 
-# Build & push the docs + stories images to GHCR on every push to main
+# Build & push the stories image to GHCR on every push to main
 # and on every release tag. Multi-arch (linux/amd64 + linux/arm64) so
 # Apple Silicon and standard cloud hosts get a native variant.
 on:
@@ -25,9 +25,6 @@ jobs:
       fail-fast: false
       matrix:
         image:
-          - name: docs
-            dockerfile: docker/Dockerfile.docs
-            ghcr: ghcr.io/elyseranet/origam-docs
           - name: stories
             dockerfile: docker/Dockerfile.stories
             ghcr: ghcr.io/elyseranet/origam-stories

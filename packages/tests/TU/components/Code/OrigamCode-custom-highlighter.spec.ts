@@ -1,8 +1,7 @@
 // Unit tests for `createOrigam({ code: { highlighter } })` — the option that
 // lets an app supply its own shiki-compatible module instead of the DS's
 // default `import('shiki')`. See `packages/ds/src/composables/Code/code.composable.ts`
-// (`loadHighlighter()`) and `packages/docs/components/Code/OrigamCode.md`
-// ("Supplying your own highlighter").
+// (`loadHighlighter()`).
 //
 // Why no `vi.mock('shiki', …)` here, unlike `OrigamCode.spec.ts`: measured
 // in this worktree — a fake mounted directly and awaited via the exposed

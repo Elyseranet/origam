@@ -350,8 +350,3 @@
 		font-variant-numeric: tabular-nums;
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/MediaScrubber/OrigamMediaScrubber.md"
-/>

@@ -394,8 +394,3 @@
 		color: var(--origam-color-text-secondary, #6b7280);
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartPolar.md"
-/>

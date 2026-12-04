@@ -402,5 +402,3 @@
 		{ label: 'three', value: 'three' }
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Menu/OrigamMenu.md"/>

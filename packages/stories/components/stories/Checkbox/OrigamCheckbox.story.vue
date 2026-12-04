@@ -266,5 +266,3 @@
 	const slotInputModel      = ref(false)
 	const playgroundModel     = ref(false)
 </script>
-
-<docs lang="md" src="@docs/components/Checkbox/OrigamCheckbox.md"/>

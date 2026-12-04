@@ -314,5 +314,3 @@
 	const slotValue = ref(3)
 	const slotName = 'rating-slot-demo'
 </script>
-
-<docs lang="md" src="@docs/components/RatingField/OrigamRatingFieldItem.md"/>

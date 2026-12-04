@@ -408,5 +408,3 @@
 		{ name: 'Carol', team: 'Design',   commits: 31  }
 	]
 </script>
-
-<docs lang="md" src="@docs/components/DataTable/OrigamDataTableHeadersCellMobile.md"/>

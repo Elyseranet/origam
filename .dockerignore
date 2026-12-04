@@ -7,11 +7,7 @@ dist
 dist-ssr
 **/.nuxt
 **/.output
-**/.vitepress/dist
-**/.vitepress/cache
 **/.histoire
-docs/.vitepress/dist
-docs/.vitepress/cache
 coverage
 
 # VCS / IDE / agent metadata
@@ -46,7 +42,7 @@ cypress/videos
 Thumbs.db
 
 # Docker / CI scaffolding (avoid recursive copies). EXCEPTION: nginx.conf must
-# stay in the context — Dockerfile.docs / Dockerfile.stories `COPY docker/nginx.conf
+# stay in the context — Dockerfile.stories `COPY docker/nginx.conf
 # /etc/nginx/nginx.conf`. Excluding the whole `docker` dir removed it from the
 # build context, so buildx failed with `"/docker/nginx.conf": not found` — the
 # Docker workflow has been red since the monorepo move because of this.

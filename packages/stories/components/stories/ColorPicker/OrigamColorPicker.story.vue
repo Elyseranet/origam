@@ -249,5 +249,3 @@
 		{ label: 'HEXA', value: COLOR_MODES_NAMES.HEXA },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/ColorPicker/OrigamColorPicker.md"/>

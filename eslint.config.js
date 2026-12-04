@@ -31,13 +31,6 @@ export default typescriptEslint.config(
 			'**/.nuxt/**',
 			'.output/**',
 			'**/.output/**',
-			// VitePress generates JS cache files under docs/.vitepress/cache/deps
-			// that re-emit deprecated rule names (`es5/no-es6-methods`,
-			// `@typescript-eslint/no-explicit-any` as ESLint v8 rule strings).
-			// They are pre-built deps — never linted source. Ignore the whole
-			// cache tree.
-			'docs/.vitepress/cache/**',
-			'docs/.vitepress/dist/**',
 		],
 	},
 	{
@@ -156,11 +149,11 @@ export default typescriptEslint.config(
 				patterns: [
 					{
 						group: ["@origam", "@origam/*"],
-						message: "Do NOT use the @origam alias inside src/. mkdist keeps imports verbatim — once published, '@origam/*' cannot be resolved by consumers and the lib breaks at runtime. Use a relative path ('../../components', '../utils', ...) instead. The alias is allowed in stories/ and docs/ only."
+						message: "Do NOT use the @origam alias inside src/. mkdist keeps imports verbatim — once published, '@origam/*' cannot be resolved by consumers and the lib breaks at runtime. Use a relative path ('../../components', '../utils', ...) instead. The alias is allowed in stories/ only."
 					},
 					{
-						group: ["@stories", "@stories/*", "@docs", "@docs/*", "@cypress", "@cypress/*"],
-						message: "Aliases pointing to non-src directories must never be reached from src/. They only exist for dev tooling (Histoire, VitePress, Cypress) and would leak external paths into the published bundle."
+						group: ["@stories", "@stories/*", "@cypress", "@cypress/*"],
+						message: "Aliases pointing to non-src directories must never be reached from src/. They only exist for dev tooling (Histoire, Cypress) and would leak external paths into the published bundle."
 					}
 				]
 			}]

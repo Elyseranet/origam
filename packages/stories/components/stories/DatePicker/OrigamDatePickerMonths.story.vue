@@ -150,5 +150,3 @@
 
 	const emitMonth = ref(4)
 </script>
-
-<docs lang="md" src="@docs/components/DatePicker/OrigamDatePickerMonths.md"/>

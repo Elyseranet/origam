@@ -44,6 +44,7 @@ import { InitDocReference1719600000001 } from './migrations/1719600000001-InitDo
 import { AddDocMeta1782000000001 } from './migrations/1782000000001-AddDocMeta'
 import { AddDocEntrySvgKeys1785400000001 } from './migrations/1785400000001-AddDocEntrySvgKeys'
 import { FixDocReferenceDataQuality1786000000001 } from './migrations/1786000000001-FixDocReferenceDataQuality'
+import { DropDocEntryDocUrl1796300000001 } from './migrations/1796300000001-DropDocEntryDocUrl'
 
 /** Build the DataSource options from the environment (throws if unconfigured). */
 export function buildDataSourceOptions (env: NodeJS.ProcessEnv = process.env): DataSourceOptions {
@@ -51,7 +52,7 @@ export function buildDataSourceOptions (env: NodeJS.ProcessEnv = process.env): D
         type: 'postgres',
         ...resolveConnection(env),
         entities: ENTITIES,
-        migrations: [InitDocReference1719600000001, AddDocMeta1782000000001, AddDocEntrySvgKeys1785400000001, FixDocReferenceDataQuality1786000000001],
+        migrations: [InitDocReference1719600000001, AddDocMeta1782000000001, AddDocEntrySvgKeys1785400000001, FixDocReferenceDataQuality1786000000001, DropDocEntryDocUrl1796300000001],
         migrationsTableName: MIGRATIONS_TABLE,
         namingStrategy: new SnakeNamingStrategy(),
         synchronize: false,

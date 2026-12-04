@@ -13,7 +13,6 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 // After the monorepo migration:
 //   - this config lives at packages/stories/histoire.config.js
 //   - the design-system source lives at packages/ds/src
-//   - the VitePress docs live at packages/docs
 //   - all `.story.vue` files live IN this package (under components/, etc.)
 export default defineConfig({
     // your Histoire configuration
@@ -27,9 +26,8 @@ export default defineConfig({
         HstVue()
     ],
     // Histoire spawns its own Vite instance and does NOT read `vite.config.ts`.
-    // The aliases consumed by stories (`@origam`, `@stories`, `@docs`) must be
-    // re-declared here, otherwise `<docs lang="md" src="@docs/...">` resolves
-    // to nothing and Histoire renders "No documentation available".
+    // The aliases consumed by stories (`@origam`, `@stories`) must be
+    // re-declared here.
     vite: {
         // Serve the built stories SPA under /stories on the marketing origin.
         // All hashed asset URLs are prefixed with this base so they resolve
@@ -45,7 +43,6 @@ export default defineConfig({
             alias: {
                 '@origam': resolve(__dirname, '../ds/src'),
                 '@stories': resolve(__dirname, '.'),
-                '@docs': resolve(__dirname, '../docs'),
             }
         },
         server: {

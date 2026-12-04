@@ -307,5 +307,3 @@
 	const slotMessagesModel   = ref<string | null>(null)
 	const playgroundModel     = ref<string | null>(null)
 </script>
-
-<docs lang="md" src="@docs/components/Radio/OrigamRadio.md"/>

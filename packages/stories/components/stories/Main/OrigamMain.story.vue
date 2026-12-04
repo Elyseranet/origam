@@ -199,5 +199,3 @@
 		background: var(--origam-color__surface---default, #fff);
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Main/OrigamMain.md"/>

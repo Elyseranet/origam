@@ -338,5 +338,3 @@
 		padding: 12px;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/InfiniteScroll/OrigamInfiniteScroll.md"/>

@@ -178,5 +178,3 @@
 	.story-shell { display: flex; flex-direction: column; gap: 12px; }
 	.story-status { font: 0.875rem/1.4 system-ui, sans-serif; color: var(--origam-color__text---secondary, rgba(0, 0, 0, 0.66)); }
 </style>
-
-<docs lang="md" src="@docs/components/Window/OrigamWindowItem.md"/>

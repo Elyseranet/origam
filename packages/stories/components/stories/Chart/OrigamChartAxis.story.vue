@@ -411,8 +411,3 @@
 		background-color: var(--origam-color-surface-default, #ffffff);
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartAxis.md"
-/>

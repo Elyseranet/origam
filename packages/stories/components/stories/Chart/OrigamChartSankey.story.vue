@@ -320,8 +320,3 @@
 		}
 	]
 </script>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartSankey.md"
-/>

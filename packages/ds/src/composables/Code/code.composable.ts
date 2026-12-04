@@ -116,8 +116,7 @@ async function loadHighlighter (loader?: TShikiHighlighterLoader, langs?: Readon
      * host's `import()` (Node ESM / browser native), which is exactly what
      * we want anyway since shiki is heavy and only needed once a code-block
      * actually renders. Still true on THIS branch — an app that never sets
-     * `code.highlighter` is still VitePress's `packages/docs`, and still
-     * needs this.
+     * `code.highlighter` still needs this.
      *
      * @description
      * The `as unknown as TShikiModule` cast on the default branch mirrors

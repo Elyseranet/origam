@@ -336,5 +336,3 @@
 	const slotTrackModel         = ref(false)
 	const playgroundModel        = ref(false)
 </script>
-
-<docs lang="md" src="@docs/components/Switch/OrigamSwitch.md"/>

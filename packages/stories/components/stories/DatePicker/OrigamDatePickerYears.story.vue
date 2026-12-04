@@ -115,5 +115,3 @@
 	import { useStoryInitState } from '@stories/composables'
 	import { COLOR_OPTIONS } from '@stories/const'
 </script>
-
-<docs lang="md" src="@docs/components/DatePicker/OrigamDatePickerYears.md"/>

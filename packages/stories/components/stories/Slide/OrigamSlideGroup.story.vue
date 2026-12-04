@@ -307,5 +307,3 @@
 		color: var(--origam-color__text---subtle, rgba(0, 0, 0, 0.6));
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Slide/OrigamSlideGroup.md"/>

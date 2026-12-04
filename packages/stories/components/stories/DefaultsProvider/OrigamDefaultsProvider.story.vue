@@ -141,5 +141,3 @@
 		DENSITY_OPTIONS
 	} from '@stories/const'
 </script>
-
-<docs lang="md" src="@docs/components/DefaultsProvider/OrigamDefaultsProvider.md"/>

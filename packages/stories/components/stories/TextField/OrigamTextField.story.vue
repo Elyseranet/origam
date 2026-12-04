@@ -663,5 +663,3 @@
 
 	const playgroundModel = ref('')
 </script>
-
-<docs lang="md" src="@docs/components/TextField/OrigamTextField.md"/>

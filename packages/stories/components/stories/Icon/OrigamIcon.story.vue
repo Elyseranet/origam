@@ -130,7 +130,6 @@
 			<origam-icon :icon="ICON_SVG_PATH_STAR"/>
 		</Variant>
 
-
 		<Variant
 				title="Default"
 				:init-state="() => useStoryInitState<IIconComponentProps>({ icon: MDI_ICONS.HOME })"
@@ -181,5 +180,3 @@
 
 	const ICON_SVG_PATH_STAR = 'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'
 </script>
-
-<docs lang="md" src="@docs/components/Icon/OrigamIcon.md"/>

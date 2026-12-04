@@ -432,8 +432,3 @@
 		max-width: 280px;
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartTreemap.md"
-/>

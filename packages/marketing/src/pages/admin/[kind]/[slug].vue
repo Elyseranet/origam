@@ -148,15 +148,6 @@
               />
 
               <origam-text-field
-                v-model="form.docUrl"
-                :label="t('admin.editor.field_doc_url', 'Doc URL')"
-                variant="outlined"
-                density="compact"
-                clearable
-                data-cy="admin-editor-doc-url"
-              />
-
-              <origam-text-field
                 v-model="form.noteKey"
                 :label="t('admin.editor.field_note_key', 'Note key (i18n)')"
                 variant="outlined"
@@ -335,7 +326,6 @@ const form = ref<IAdminPatch>({
     descriptionKey: null,
     descriptionFallback: null,
     storyUrl: null,
-    docUrl: null,
     noteKey: null,
     noteFallback: null,
 })
@@ -350,7 +340,6 @@ watch(
             descriptionKey: val.descriptionKey ?? null,
             descriptionFallback: val.descriptionFallback ?? null,
             storyUrl: val.storyUrl ?? null,
-            docUrl: val.docUrl ?? null,
             noteKey: val.noteKey ?? null,
             noteFallback: val.noteFallback ?? null,
         }

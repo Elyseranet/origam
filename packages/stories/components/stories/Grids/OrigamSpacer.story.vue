@@ -88,5 +88,3 @@
 		opacity: 0.5;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Grids/OrigamSpacer.md"/>

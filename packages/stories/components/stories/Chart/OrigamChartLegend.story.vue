@@ -257,8 +257,3 @@
 		font-weight: 600;
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartLegend.md"
-/>

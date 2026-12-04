@@ -31,7 +31,6 @@ export interface IAdminPatch {
     descriptionKey?: string | null
     descriptionFallback?: string | null
     storyUrl?: string | null
-    docUrl?: string | null
     noteKey?: string | null
     noteFallback?: string | null
 }

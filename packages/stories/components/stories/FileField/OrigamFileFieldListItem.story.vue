@@ -186,5 +186,3 @@
 		return file
 	}
 </script>
-
-<docs lang="md" src="@docs/components/FileField/OrigamFileFieldListItem.md"/>

@@ -43,15 +43,14 @@
  * trapped in a closed `<origam-menu>`). This spec locks that in as a
  * regression guard.
  *
- * `/stories/` and `/docs/` — SETTLED (2026-08-31): one container serves the
- * whole `origam.*` site, `/docs/` and `/stories/` are sub-paths (VitePress
- * `base: '/docs/'` / Histoire's own `base`, both built into
+ * `/stories/` — SETTLED (2026-08-31): one container serves the
+ * whole `origam.*` site, `/stories/` is a sub-path (Histoire's own `base`, built into
  * `packages/marketing/public/`, confirmed by `packages/marketing/Dockerfile`:
  * "One container = the whole origam.* site"). Their hrefs are stable and
  * asserted nommément, same as the other 14. This spec does NOT request
- * `/docs/` or `/stories/` themselves — those directories only exist after
+ * `/stories/` itself — that directory only exists after
  * `build:embeds` runs (gitignored, absent on a fresh checkout) and CI
- * already guards their presence (`test -f …/public/docs/index.html`).
+ * already guards its presence (`test -f …/public/stories/index.html`).
  * Asserting a fetch here would redden this spec for a reason that has
  * nothing to do with what it tests: internal maillage, not embed builds.
  */
@@ -73,7 +72,7 @@ const PAGES_WITH_BASELINE: IPageBaseline[] = [
 // All 14 NAV_SECTIONS hrefs, in NAV_SECTIONS order (3 sections: introduction,
 // getting_started, features) — sourced from
 // packages/marketing/src/consts/nav.const.ts. Stories / Docs were removed
-// with packages/stories and packages/docs.
+// with packages/stories and packages/docs (the latter deleted in #1727).
 const STABLE_SITEMAP_HREFS = [
     '/why-origam',
     '/stability',

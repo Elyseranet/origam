@@ -295,5 +295,3 @@
 		color: var(--origam-color__action--primary---bg, #1976d2);
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Bracket/OrigamBracketMatch.md"/>

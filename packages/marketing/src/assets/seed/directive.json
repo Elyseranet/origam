@@ -1,7 +1,7 @@
 {
   "kind": "directive",
-  "exportedAt": "2026-12-03T16:29:04.893Z",
-  "sourceCommit": "8ae0bec6e",
+  "exportedAt": "2026-12-04T16:02:29.000Z",
+  "sourceCommit": "64c24ed97",
   "entryCount": 6,
   "entries": [
     {
@@ -23,7 +23,6 @@
         "note_key": "directives.click_outside.note",
         "note_fallback": "The directive attaches listeners in capture phase on the document (or the nearest Shadow Root) so it intercepts clicks before any element handler can stop propagation.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "signatureLang": "ts",
@@ -126,7 +125,6 @@
         "note_key": "directives.contrast.note",
         "note_fallback": "The threshold and algorithm are set globally in createOrigam({ contrast: { threshold: 4.5 } }). Individual elements can override with v-contrast=\"false\" but cannot raise the threshold above the global value.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "signatureLang": "ts",
@@ -213,7 +211,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "signatureLang": "ts",
@@ -307,7 +304,6 @@
         "note_key": "directives.intersect.note",
         "note_fallback": "IntersectionObserver is not available in IE 11 without a polyfill. Origam does not bundle a polyfill — add one via the project if IE 11 support is required.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "signatureLang": "ts",
@@ -419,7 +415,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "signatureLang": "ts",
@@ -531,7 +526,6 @@
         "note_key": "directives.touch.note",
         "note_fallback": "The swipe threshold (minimum displacement and velocity) is not currently configurable per-instance. Adjust at the DS level if needed.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "signatureLang": "ts",

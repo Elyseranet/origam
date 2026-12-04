@@ -166,5 +166,3 @@
 		{ label: 'Years', value: DATE_MODE.YEARS }
 	]
 </script>
-
-<docs lang="md" src="@docs/components/DatePicker/OrigamDatePickerControls.md"/>
