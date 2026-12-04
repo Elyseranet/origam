@@ -116,7 +116,12 @@ const watermark = (theme: IOrigamTheme) => ({ 'origam-watermark': { color: theme
 // Tier 3, faute de prop (en attendant #1656) : bandeau d'en-tête du Code et de la Table.
 const cssVars = {
     '--origam-code__header---background-color': 'transparent',
-    '--origam-table__header-cell---background-color': 'transparent'
+    '--origam-table__header-cell---background-color': 'transparent',
+    // `elevation: 'none'` (Btn ci-dessus) émet `var(--origam-shadow---none)` = `0 0 0 0 transparent`, quand la
+    // feuille du variant pose `none` : la valeur calculée change au montage et lance une transition box-shadow
+    // par bouton. Sur un index de 458 tuiles, chaque appel `getAnimations()` de v-contrast les parcourt toutes
+    // et la page gèle. Le mot-clé, au rendu identique, supprime la transition (le DS n'a pas de prop pour l'émettre).
+    '--origam-shadow---none': 'none'
 }
 
 export const ensoLightTheme: IOrigamTheme = {
