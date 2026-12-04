@@ -181,3 +181,19 @@ test.describe('Marketing a11y — navigation usable with zero JavaScript', () =>
     })
 
 })
+
+test.describe('Marketing a11y — fiches composant (#1684)', () => {
+    for (const slug of ['btn', 'title']) {
+        test(`/components/${slug} : un seul h1, noms accessibles qui contiennent le texte visible`, async ({ page }) => {
+            await page.goto(`/components/${slug}`)
+            await settle(page)
+
+            await expect(page.locator('h1')).toHaveCount(1)
+
+            const results = await scanPage(page).include('main').analyze()
+            const violations = results.violations.filter(v => v.id === 'label-content-name-mismatch')
+
+            expect(violations.map(v => v.nodes.map(n => n.html.slice(0, 120)))).toEqual([])
+        })
+    }
+})

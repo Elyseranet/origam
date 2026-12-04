@@ -841,3 +841,36 @@ describe('warnUnsupportedProp', () => {
         expect(console.warn).toHaveBeenCalledTimes(2)
     })
 })
+
+// ─── #1674 — injection de déclarations ───────────────────────────────────────
+
+describe('isCssColor — #1674', () => {
+    it.each([
+        '#fff; position: fixed',
+        '#fff;position:fixed;inset:0',
+        '#fff; background-image: url(https://evil.example/x)',
+        'var(--x); color: red',
+        'red; top: 0',
+        'rgb(0,0,0) } body { x: y',
+        '#fff\\7d',
+        '#fff /* x */',
+        'var(--x, url(https://evil.example/x))',
+        '#fff</style><script>',
+        '#fff @import'
+    ])('rejects %s', (v) => {
+        expect(isCssColor(v)).toBe(false)
+    })
+
+    it.each([
+        '#fff',
+        'red',
+        'var(--x, #fff)',
+        'var(--origam-color__primary---500, rgb(0 0 0 / 50%))',
+        'color(srgb 1 0 0 / 0.5)',
+        'color-mix(in srgb, currentColor 8%, transparent)',
+        'rgb(from var(--x) r g b / .5)',
+        'oklch(0.5 0.1 200 / 40%)'
+    ])('accepts %s', (v) => {
+        expect(isCssColor(v)).toBe(true)
+    })
+})

@@ -4,7 +4,7 @@
         data-cy="page-privacy"
     >
         <enso-page-header
-            family="legal"
+            category="legal"
             title-id="privacy-title"
         >
             <template #breadcrumb>

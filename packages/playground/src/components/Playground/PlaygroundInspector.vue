@@ -1,12 +1,15 @@
 <template>
     <aside
             class="pg-inspector"
-            :aria-labelledby="definition ? 'pg-inspector-title' : undefined"
-            :aria-label="definition ? undefined : noSelectionAriaLabel"
+            :aria-labelledby="hasIdentity ? 'pg-inspector-title' : undefined"
+            :aria-label="hasIdentity ? undefined : inspectorAriaLabel"
             data-cy="playground-inspector"
     >
         <template v-if="definition">
-            <div class="pg-inspector__identity">
+            <div
+                    v-if="hasIdentity"
+                    class="pg-inspector__identity"
+            >
                 <origam-title
                         id="pg-inspector-title"
                         tag="h2"
@@ -25,7 +28,11 @@
                     v-model="query"
                     data-cy="playground-prop-search"
                     type="search"
-                    :label="searchLabel"
+                    class="pg-inspector__search"
+                    density="compact"
+                    hide-details
+                    prepend-inner-icon="mdi-magnify"
+                    :aria-label="searchLabel"
                     :placeholder="searchPlaceholder"
             />
 
@@ -38,14 +45,20 @@
             </p>
 
             <details
-                    v-for="group in filteredGroups"
+                    v-for="(group, index) in filteredGroups"
                     v-else
                     :key="group.id"
                     class="pg-inspector__group"
-                    open
+                    :open="isGroupOpen(index)"
                     :data-cy="`playground-group-${group.id}`"
             >
-                <summary>{{ groupLabel(group.id) }}</summary>
+                <summary>
+                    <span class="pg-inspector__group-name">{{ groupLabel(group.id) }}</span>
+                    <span
+                            class="pg-inspector__group-count"
+                            :data-cy="`playground-group-count-${group.id}`"
+                    >{{ groupCount(group) }}</span>
+                </summary>
 
                 <template
                         v-for="row in group.rows"
@@ -146,6 +159,17 @@
             .filter(group => group.rows.length > 0)
     })
 
+    /* Un groupe n'est ouvert d'office que s'il est le premier, ou si une recherche est en cours. */
+    const isGroupOpen = (index: number) => index === 0 || query.value.trim() !== ''
+
+    const groupCount = (group: IInspectorGroup) => {
+        const count = group.rows.length
+
+        return count === 1
+            ? t('playground.inspector.group_count_one', '{count} prop', { count })
+            : t('playground.inspector.group_count_other', '{count} props', { count })
+    }
+
     const GROUP_LABEL_KEYS: Record<TPropGroupId, string> = {
         color: 'playground.group.color',
         size: 'playground.group.size',
@@ -172,6 +196,10 @@
      * the "N props · N groups · N at rest · N folded" line and the per-group
      * count are gone. The search and the foldable groups stay.
      ********************************************************/
+    const hasIdentity = computed(() => !!props.definition && !props.embedded)
+    const inspectorAriaLabel = computed(() => (props.definition
+        ? t('playground.inspector.aria_label', 'Props of {name}', { name: props.definition.label })
+        : noSelectionAriaLabel.value))
     const searchLabel = computed(() => t('playground.inspector.search_label', 'Search a prop by name'))
     const searchPlaceholder = computed(() => t('playground.inspector.search_placeholder', 'Search among {count} props…', { count: props.definition?.props.length ?? 0 }))
     const emptyLabel = computed(() => t('playground.inspector.empty', 'No prop matches {query}.', { query: query.value }))
@@ -186,15 +214,15 @@
 
 <style lang="scss" scoped>
     .pg-inspector {
-        width: var(--pg-inspector---width, 352px);
-        min-width: var(--pg-inspector---width, 352px);
-        max-width: var(--pg-inspector---width, 352px);
+        width: var(--pg-inspector---width, 300px);
+        min-width: var(--pg-inspector---width, 300px);
+        max-width: var(--pg-inspector---width, 300px);
         overflow-y: auto;
-        padding: var(--pg-inspector---padding, 16px);
-        border-inline-end: 1px solid var(--pg-inspector---border-color, #e5e5e5);
+        padding: var(--pg-inspector---padding, 10px);
+        border-inline-end: 1px solid var(--pg-inspector---border-color, var(--origam-color__border---default, #e5e5e5));
         display: flex;
         flex-direction: column;
-        gap: var(--pg-inspector---gap, 12px);
+        gap: var(--pg-inspector---gap, 6px);
 
         &__meta {
             display: flex;
@@ -206,7 +234,34 @@
             font-size: 0.75em;
             padding: 2px 8px;
             border-radius: 999px;
-            background: var(--pg-inspector__chip---background-color, #f1f1f1);
+            background: var(--pg-inspector__chip---background-color, var(--origam-color__surface---sunken, #f1f1f1));
+        }
+
+        &__search {
+            flex: 0 0 auto;
+            position: sticky;
+            inset-block-start: calc(var(--pg-inspector---padding, 10px) * -1);
+            z-index: 1;
+            padding-block: 2px;
+            background: var(--pg-inspector---background-color, var(--origam-color__surface---raised, var(--origam-color__surface---default)));
+        }
+
+        &__group > summary {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            min-block-size: 32px;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        &__group-count {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: var(--origam-color__text---secondary);
         }
 
         &__empty {
@@ -217,10 +272,8 @@
 
 <style>
     :root {
-        --pg-inspector---width: 352px;
-        --pg-inspector---padding: 16px;
-        --pg-inspector---border-color: #e5e5e5;
-        --pg-inspector---gap: 12px;
-        --pg-inspector__chip---background-color: #f1f1f1;
+        --pg-inspector---width: 300px;
+        --pg-inspector---padding: 10px;
+        --pg-inspector---gap: 6px;
     }
 </style>

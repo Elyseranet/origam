@@ -6,7 +6,7 @@
     <catalog-toc
       v-if="hasToc"
       :sections="sections"
-      :family="family"
+      :category="category"
     />
 
     <slot name="default" />

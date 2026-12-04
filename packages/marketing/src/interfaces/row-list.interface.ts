@@ -24,6 +24,12 @@ export interface IRowListProps extends ICommonsComponentProps {
    * default value and the `required` badge, which a re-declaration drops (#1169).
    */
   copyValue?: TReferenceRowCopyValue
+  /**
+   * Replie les lignes sans description en une seule ligne qui les nomme toutes
+   * (à partir de `ROW_LIST_FOLD_MIN`). Réservé aux listes de props : les valeurs
+   * d'un enum ou d'une constante n'ont que leur libellé, les cacher viderait la page.
+   */
+  foldUndocumented?: boolean
 }
 
 export interface IRowListEmits extends ICommonsComponentEmits {
@@ -32,6 +38,7 @@ export interface IRowListEmits extends ICommonsComponentEmits {
 
 export interface IRowListSlots extends ICommonsComponentSlots {
   item: (props: { item: IReferenceRow }) => any
+  /** La cellule du nom : nom, bouton de copie et badge `required`. Le type, le défaut et la description ont chacun leur cellule. */
   title: (props: { label: string, item: IReferenceRow }) => any
   /** The visible label only, inside the monospace name (e.g. the `.` prefix of a directive modifier). The copy button, type, default and `required` stay in place. */
   name: (props: { label: string, item: IReferenceRow }) => any

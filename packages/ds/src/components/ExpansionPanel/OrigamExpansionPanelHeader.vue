@@ -304,6 +304,9 @@
 	.origam-expansion-panel-header {
 		$this: &;
 
+		// Containing block of the absolute `__overlay`: without it the veil
+		// resolves against the panel and covers the content (#1704).
+		position: relative;
 		outline: var(--origam-expansion-panel__header---outline, none);
 		border-radius: var(--origam-expansion-panel__header---border-radius, inherit);
 		font-size: var(--origam-expansion-panel__header---font-size, 0.9375rem);

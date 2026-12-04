@@ -159,7 +159,7 @@ const onSelect = (entry: IThemeBuilderComponentEntry): void => {
 }
 
 const catLabel = (cat: IThemeBuilderNavCategory): string =>
-    cat.meta.labelKey ? t(cat.meta.labelKey, cat.meta.labelFallback) : cat.meta.labelFallback
+    cat.meta.labelKey ? t(cat.meta.labelKey, cat.meta.labelFallback) : (cat.meta.labelFallback || t('theming.nav.cat_other', 'Other'))
 
 const searchLabel = computed(() => t('theming.nav.search', 'Search component…'))
 const navLabel = computed(() => t('theming.nav.label', 'Components'))

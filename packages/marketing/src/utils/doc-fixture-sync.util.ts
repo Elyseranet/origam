@@ -26,9 +26,12 @@ import { createHash } from 'node:crypto'
 import type { EntityManager } from 'typeorm'
 
 import { ingestFull } from '../../scripts/db-upsert'
-import { DocEntry, DocMeta } from '../server/db/entities'
+import { DocCategory, DocEntry, DocMeta } from '../server/db/entities'
 import { DOC_KINDS } from '../consts/db.const'
 import type { IFixtureRecord, IFixtureSyncCounts } from '../interfaces/doc-fixture-sync.interface'
+import type { TReferenceKind } from '../types/api-reference.type'
+import { buildCategoryRows } from './catalog-category.util'
+import { fetchEffectiveCategories } from './catalog-queries.util'
 
 const blank = (): IFixtureSyncCounts => ({ created: 0, updated: 0, unchanged: 0, orphaned: 0 })
 
@@ -93,4 +96,45 @@ export async function writeMeta (manager: EntityManager, key: string, value: str
     } else {
         await manager.insert(DocMeta, { key, value })
     }
+}
+
+/**
+ * Remplit `doc_category` depuis les entrées : une ligne par (famille, catégorie réellement utilisée),
+ * avec libellé i18n, icône aquarelle et ordre (#1680). Idempotent ; une ligne verrouillée
+ * (`edited_by_user`) n'est jamais réécrite ; une ligne que plus aucune entrée n'utilise est supprimée.
+ * Renvoie le nombre de lignes créées, mises à jour et supprimées.
+ */
+export async function syncDocCategories (manager: EntityManager): Promise<{ created: number; updated: number; deleted: number }> {
+    const used = await fetchEffectiveCategories(manager)
+    const existing = await manager.find(DocCategory)
+    const byKey = new Map(existing.map(r => [`${r.kind}\0${r.key}`, r]))
+    const wanted = new Set<string>()
+    const counts = { created: 0, updated: 0, deleted: 0 }
+
+    for (const [kind, categories] of used) {
+        for (const row of buildCategoryRows(kind as TReferenceKind, categories)) {
+            wanted.add(`${row.kind}\0${row.key}`)
+            const current = byKey.get(`${row.kind}\0${row.key}`)
+
+            if (!current) {
+                await manager.insert(DocCategory, row)
+                counts.created++
+            } else if (!current.edited_by_user && (
+                current.label_key !== row.label_key || current.label_fallback !== row.label_fallback
+                || current.icon !== row.icon || current.position !== row.position
+            )) {
+                await manager.update(DocCategory, { id: current.id }, row)
+                counts.updated++
+            }
+        }
+    }
+
+    for (const row of existing) {
+        if (!wanted.has(`${row.kind}\0${row.key}`) && !row.edited_by_user) {
+            await manager.delete(DocCategory, { id: row.id })
+            counts.deleted++
+        }
+    }
+
+    return counts
 }

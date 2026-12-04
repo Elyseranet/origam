@@ -1,4 +1,4 @@
-// #1172 — lignes de l'encart « Same subject in the other families » : ordre des familles, repli au-delà de 12.
+// #1172 — lignes de l'encart « Same subject in the other categories » : ordre des catégories, repli au-delà de 12.
 import { describe, expect, it } from 'vitest'
 
 import { CATALOG_RELATED_LIMIT } from '~/consts/catalog-detail-nav.const'
@@ -37,7 +37,7 @@ describe('catalog-related.util', () => {
         expect(isRelatedEntryShown(21, true)).toBe(true)
     })
 
-    it('suit l’ordre du catalogue et écarte la famille de la fiche lue', () => {
+    it('suit l’ordre du catalogue et écarte la catégorie de la fiche lue', () => {
         expect(build().map(g => g.kind)).toEqual(['directive', 'interface', 'const'])
     })
 

@@ -1,4 +1,5 @@
 import type { IReferenceRow } from '~/interfaces/reference-row.interface'
+import type { ICatalogImportable } from './catalog-import.interface'
 
 /**
  * Util catalog entry — one row in the flat helper list displayed on /utils.
@@ -40,7 +41,7 @@ export interface IUtilExample {
  * Full documentation object for one util.
  * Consumed by /utils/[slug].vue.
  */
-export interface IUtilDoc {
+export interface IUtilDoc extends ICatalogImportable {
     /** Must match the catalog entry slug exactly */
     slug: string
     /** Util function name, e.g. "convertToUnit" */

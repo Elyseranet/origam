@@ -88,7 +88,8 @@ const HANDLERS = {
     catalog: () => import('../../../marketing/src/server/api/reference/[kind].get'),
     doc: () => import('../../../marketing/src/server/api/reference/[kind]/[slug].get'),
     categories: () => import('../../../marketing/src/server/api/reference/categories/[kind].get'),
-    neighbours: () => import('../../../marketing/src/server/api/reference/neighbours/[kind]/[slug].get')
+    neighbours: () => import('../../../marketing/src/server/api/reference/neighbours/[kind]/[slug].get'),
+    categoryTiles: () => import('../../../marketing/src/server/api/reference/category-tiles/[kind].get')
 } as const
 const PATCH = () => import('../../../marketing/src/server/api/admin/reference/[kind]/[slug].patch')
 
@@ -96,7 +97,8 @@ const EVENTS = {
     catalog: ev({ kind: 'component' }, { locale: 'fr' }),
     doc: ev({ kind: 'component', slug: 'alert' }, { locale: 'fr' }),
     categories: ev({ kind: 'component' }),
-    neighbours: ev({ kind: 'component', slug: 'alert' })
+    neighbours: ev({ kind: 'component', slug: 'alert' }),
+    categoryTiles: ev({ kind: 'component' })
 } as const
 
 afterEach(() => {
@@ -113,7 +115,7 @@ describe('clé de cache — version de format (#1063)', () => {
         })
     }
 
-    it('incrémenter la version change la clé des 4 handlers (ancienne entrée plus lue)', async () => {
+    it('incrémenter la version change la clé des 5 handlers (ancienne entrée plus lue)', async () => {
         const before: Record<string, string> = {}
         for (const name of Object.keys(HANDLERS) as (keyof typeof HANDLERS)[]) {
             before[name] = (await loadGetKey(HANDLERS[name])).opts.getKey(EVENTS[name])
@@ -132,7 +134,7 @@ describe('clé de cache — version de format (#1063)', () => {
         vi.doUnmock('../../../marketing/src/consts/cache.const')
     })
 
-    it('les 4 handlers lisent le même TTL, issu de la constante partagée', async () => {
+    it('les 5 handlers lisent le même TTL, issu de la constante partagée', async () => {
         const { REFERENCE_CACHE_TTL_SECONDS } = await import('../../../marketing/src/consts/cache.const')
         for (const name of Object.keys(HANDLERS) as (keyof typeof HANDLERS)[]) {
             expect((await loadGetKey(HANDLERS[name])).opts.maxAge, name).toBe(REFERENCE_CACHE_TTL_SECONDS)

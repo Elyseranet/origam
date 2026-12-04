@@ -184,8 +184,8 @@
         flex-direction: column;
         gap: var(--pg-drawer---gap, 12px);
         padding: var(--pg-drawer---padding, 16px);
-        background: var(--pg-drawer---background-color, #fff);
-        border-inline-end: 1px solid var(--pg-drawer---border-color, #e5e5e5);
+        background: var(--pg-drawer---background-color, var(--origam-color__surface---raised, #fff));
+        border-inline-end: 1px solid var(--pg-drawer---border-color, var(--origam-color__border---default, #e5e5e5));
         overflow-y: auto;
 
         &__head {
@@ -211,7 +211,5 @@
         --pg-drawer---width: min(320px, 100%);
         --pg-drawer---gap: 12px;
         --pg-drawer---padding: 16px;
-        --pg-drawer---background-color: #fff;
-        --pg-drawer---border-color: #e5e5e5;
     }
 </style>

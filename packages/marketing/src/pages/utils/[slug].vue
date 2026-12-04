@@ -47,7 +47,7 @@
 
     <template v-else>
       <enso-page-header
-        family="catalog"
+        category="catalog"
         title-id="util-title"
       >
         <template #breadcrumb>
@@ -62,7 +62,7 @@
         </template>
 
         <template #title>
-          {{ utilName }}
+          <breakable-text :text="utilName" />
         </template>
 
         <template
@@ -73,89 +73,31 @@
         </template>
 
         <template #default>
-          <div class="util-hero__chips">
-            <origam-chip
-              v-if="utilCategory"
-              color="primary"
-              size="small"
-              variant="outlined"
-              class="util-hero__category-chip"
-            >
-              {{ utilCategory }}
-            </origam-chip>
-
-            <origam-chip
-              size="small"
-              color="success"
-              variant="outlined"
-              prepend-icon="mdi-circle"
-              class="util-hero__status-chip"
-            >
-              {{ t('utils.detail.hero.stable_label', 'stable') }}
-            </origam-chip>
-          </div>
-
-          <div class="util-hero__bottom">
-            <nav
-              v-if="displayDoc?.sourceFile"
-              class="util-hero__actions"
-              :aria-label="t('utils.detail.external_links_label', 'External resources')"
-            >
-              <origam-btn
-                :href="sourceUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="text"
-                size="small"
-                prepend-icon="mdi-github"
-                data-cy="util-source-link"
-              >
-                {{ t('utils.detail.hero.source_label', 'Source') }}
-              </origam-btn>
-            </nav>
-
-            <origam-btn
-              class="util-hero__import"
-              variant="text"
-              size="small"
-              :aria-label="`${importStatement} — ${t('utils.detail.hero.import_label', 'Copy import statement')}`"
-              :data-cy="`util-import-btn-${slug}`"
-              @click="copyImport"
-            >
-              <span class="util-hero__import-text">{{ importStatement }}</span>
-              <origam-icon
-                :icon="importCopied ? 'mdi-check' : 'mdi-content-copy'"
-                size="14"
-                aria-hidden="true"
-              />
-            </origam-btn>
-          </div>
+          <catalog-fiche-meta
+            kind="util"
+            :slug="slug"
+            :tags="heroTags"
+            :source-url="heroSourceUrl"
+            :source-label="t('utils.detail.hero.source_label', 'Source')"
+            :links-label="t('utils.detail.external_links_label', 'External resources')"
+            :import-statement="displayDoc?.importStatement"
+          />
         </template>
       </enso-page-header>
 
       <catalog-fiche
         :sections="tocSections"
-        family="util"
+        category="util"
       >
         <catalog-band
-          id="section-signature"
+          v-if="hasNote"
+          id="section-overview"
           class="util-signature"
           :eyebrow="t('utils.detail.signature.eyebrow', 'API')"
-          :title="t('utils.detail.signature.title', 'Signature')"
-          :lead="t('utils.detail.signature.desc', 'Full TypeScript signature sourced from the util file.')"
-          data-cy="util-signature"
+          :title="t('catalog_fiche.overview_title', 'Good to know')"
+          :lead="t('catalog_fiche.overview_lead', 'What the parameters and the return value do not say on their own.')"
+          data-cy="util-overview"
         >
-
-          <origam-code
-            v-if="displayDoc?.signature"
-            :code="displayDoc.signature"
-            lang="typescript"
-            copyable
-            :line-numbers="true"
-            class="util-signature__code"
-            data-cy="util-signature-code"
-          />
-
           <div
             v-if="hasNote"
             class="util-note"
@@ -210,7 +152,7 @@
               <dt class="prop-list__dt">
                 <origam-code
                   :code="typeof item.type === 'string' ? item.type : (item.type?.label ?? '')"
-                  lang="typescript"
+                  lang="ts"
                   compact
                   :copyable="false"
                   class="prop-list__return-type-code"
@@ -282,7 +224,7 @@
               class="util-related__item"
             >
               <nuxt-link
-                :to="`/utils/${relSlug}`"
+                :to="localeHref(`/utils/${relSlug}`)"
                 class="util-related__link"
                 :data-cy="`util-related-card-${relSlug}`"
               >
@@ -316,13 +258,13 @@
           </origam-grid>
         </catalog-band>
         <catalog-band
-          v-if="hasRelatedFamilies"
+          v-if="hasRelatedCategories"
           id="section-ecosystem"
           :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
-          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other categories')"
           data-cy="catalog-ecosystem"
         >
-          <catalog-related-families
+          <catalog-related-categories
             kind="util"
             :slug="slug"
           />
@@ -343,21 +285,22 @@
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
-import { useCopy } from '~/composables/useCopy'
+import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
+import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
-import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IUtilDoc, IUtilEntry } from '~/interfaces/utils-catalog.interface'
 
 const { t } = useT()
+const { localeHref } = useLocaleHref()
 const route = useRoute()
-const { copy: copyText, copied: importCopied } = useCopy()
 
 const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IUtilDoc>('util', slug)
 const relatedProps = reactive({ kind: 'util' as const, slug })
-const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
+const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))
 
 const { data: allEntriesData } = await useReferenceCatalog<IUtilEntry>('util')
@@ -371,22 +314,34 @@ const hasNote     = computed(() => !!displayDoc.value?.noteFallback)
 
 const utilName    = computed(() => displayDoc.value?.name ?? slug.value)
 const utilCategory = computed(() => displayDoc.value?.category ?? '')
+
+/*********************************************************
+ * En-tête
+ *
+ * @description
+ * Les tags (catégorie, genre, statut) et le lien Source que `CatalogFicheMeta`
+ * pose sous l'introduction (#1700). Un tag sans libellé n'est pas rendu.
+ ********************************************************/
+const heroTags = computed<ICatalogFicheTag[]>(() => [
+    { key: 'category', label: utilCategory.value },
+    { key: 'status', label: t('utils.detail.hero.stable_label', 'stable'), isStatus: true }
+].filter(tag => tag.label))
+
+const heroSourceUrl = computed(() => displayDoc.value?.sourceFile ? sourceUrl.value : undefined)
 const utilDescFb  = computed(() => displayDoc.value?.descriptionFallback ?? '')
 
 const relatedEntry = (relSlug: string) => allEntries.value.find(e => e.slug === relSlug)
 
-const importStatement = computed(() => `import { ${utilName.value} } from 'origam'`)
 
-const copyImport = () => copyText(importStatement.value)
 
 const tocSections = computed(() => {
     const sections: { id: string; label: string }[] = []
-    sections.push({ id: 'section-signature', label: t('utils.detail.signature.title', 'Signature') })
+    if (hasNote.value) sections.push({ id: 'section-overview', label: t('catalog_fiche.overview_title', 'Good to know') })
     if (hasParams.value)   sections.push({ id: 'section-params',   label: t('utils.detail.params.title',   'Parameters') })
     if (hasReturns.value)  sections.push({ id: 'section-returns',  label: t('utils.detail.returns.title',  'Return value') })
     if (hasExamples.value) sections.push({ id: 'section-examples', label: t('utils.detail.examples.title', 'Examples') })
     if (hasRelated.value)  sections.push({ id: 'section-related',  label: t('utils.detail.related.title',  'Related utils') })
-    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
+    if (hasRelatedCategories.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
 })
 
@@ -431,57 +386,6 @@ const tocSections = computed(() => {
 
     &__slug-code {
         display: inline-flex;
-    }
-}
-
-.util-hero {
-    &__chips {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-
-    &__category-chip {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: 0.625rem;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-    }
-
-    &__status-chip {
-        font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__bottom {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---4, 1rem);
-        flex-wrap: wrap;
-    }
-
-    &__actions {
-        display: flex;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-
-    &__import {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        border: 1px solid var(--origam-color__border---default);
-        background: var(--origam-color__surface---sunken);
-        border-radius: var(--origam-radius---btn, 4px);
-        white-space: nowrap;
-        --origam-btn---font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__import-text {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: var(--origam-font__size---sm, 0.75rem);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-inline-size: 40ch;
     }
 }
 

@@ -787,3 +787,47 @@ test.describe('OrigamExpansionPanel', () => {
         })
     })
 })
+
+// ─────────────────────────────────────────────────────────────────────────────
+// #1704 — the header's `__overlay` must cover the header only
+// ─────────────────────────────────────────────────────────────────────────────
+
+test.describe('OrigamExpansionPanel — overlay confined to the header (#1704)', () => {
+    test.setTimeout(45000)
+
+    test('elementFromPoint on the panel content hits the content, not the header overlay', async ({ page }) => {
+        await page.goto(panelVariantUrl(5), { waitUntil: 'domcontentloaded' })
+        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const header = sandbox.locator('.origam-expansion-panel-header').first()
+        await expect(header).toBeVisible({ timeout: 12000 })
+        await header.click()
+        const paragraph = sandbox.locator('.origam-expansion-panel-content p').first()
+        await expect(paragraph).toBeVisible({ timeout: 12000 })
+        // Let the expand transition settle so the paragraph's box is final.
+        await page.waitForTimeout(800)
+
+        const hit = await paragraph.evaluate((p) => {
+            const r = p.getBoundingClientRect()
+            const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+            return { isParagraph: el === p, cls: String(el?.className ?? '') }
+        })
+        expect(hit.cls, 'elementFromPoint must not land on the overlay').not.toMatch(/__overlay/)
+        expect(hit.isParagraph).toBe(true)
+    })
+
+    test('the overlay box equals the header padding box', async ({ page }) => {
+        await page.goto(panelVariantUrl(5), { waitUntil: 'domcontentloaded' })
+        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const header = sandbox.locator('.origam-expansion-panel-header').first()
+        await expect(header).toBeVisible({ timeout: 12000 })
+        await header.click()
+        await page.waitForTimeout(800)
+        const boxes = await header.evaluate((h) => {
+            const o = h.querySelector('.origam-expansion-panel-header__overlay')!.getBoundingClientRect()
+            // Padding box: an absolute `inset: 0` overlay stops at the border (#1719 paints one).
+            return { oh: o.height, hh: h.clientHeight, ow: o.width, hw: h.clientWidth }
+        })
+        expect(Math.abs(boxes.oh - boxes.hh)).toBeLessThan(1)
+        expect(Math.abs(boxes.ow - boxes.hw)).toBeLessThan(1)
+    })
+})

@@ -183,6 +183,20 @@ export function createMarketingSnippets (t: TTranslate, overlayAttach: string): 
             ]
         })),
         OrigamPagination: snippet(node('OrigamPagination', { length: 5, modelValue: 2 })),
+        /* Trois familles à slot par défaut OPTIONNEL : sans snippet, l'aperçu posait le texte de repli « Content » dans un slot qu'elles remplissent elles-mêmes (#1746). */
+        OrigamTimeline: snippet(node('OrigamTimeline', {
+            items: [
+                { title: t('components.playground.snippet.timeline.created', 'Project created'), subtitle: t('components.playground.snippet.timeline.created_when', 'Monday'), icon: 'mdi-flag', intent: 'primary' },
+                { title: t('components.playground.snippet.timeline.review', 'Review requested'), subtitle: t('components.playground.snippet.timeline.review_when', 'Tuesday'), icon: 'mdi-eye', intent: 'warning' },
+                { title: t('components.playground.snippet.timeline.shipped', 'Shipped'), subtitle: t('components.playground.snippet.timeline.shipped_when', 'Friday'), icon: 'mdi-check', intent: 'success' }
+            ]
+        })),
+        OrigamEmptyState: snippet(node('OrigamEmptyState', {
+            preset: 'no-data',
+            title: t('components.playground.snippet.empty_state.title', 'No projects yet'),
+            description: t('components.playground.snippet.empty_state.description', 'Create your first project to get started.')
+        })),
+        OrigamProgress: snippet(node('OrigamProgress', { type: 'linear', modelValue: 64 })),
 
         /* ── Conteneurs : rendaient 0 × 0 faute d'enfants (#728) ────────── */
         OrigamAvatarGroup: snippet(node('OrigamAvatarGroup', { items: [{ icon: 'mdi-account' }, { icon: 'mdi-account-tie' }, { icon: 'mdi-account-hard-hat' }] })),
@@ -407,10 +421,12 @@ export function createMarketingSnippets (t: TTranslate, overlayAttach: string): 
         })),
 
         /* ── Overlays : rendues EN PLACE via `attach` (#945) ─────────────── */
-        OrigamDialog: snippet(node('OrigamDialog', { modelValue: true, attach: overlayAttach, title: t('components.playground.snippet.dialog.title', 'Example dialog') })),
+        /* `retainFocus: false` (#1698) : un dialogue ouvert EN DEMONSTRATION ne doit pas piéger le focus —
+           son piège (écouteur `focusin` du document) reprend tout focus posé hors de lui, donc le reste de la fiche. */
+        OrigamDialog: snippet(node('OrigamDialog', { modelValue: true, retainFocus: false, attach: overlayAttach, title: t('components.playground.snippet.dialog.title', 'Example dialog') })),
         /* Le corps d'un dialogue de confirmation est un SLOT NOMMÉ ; un
            `slotContent` remplacerait tout le chrome de la carte. */
-        OrigamDialogConfirmation: snippet(node('OrigamDialogConfirmation', { modelValue: true, attach: overlayAttach, title: t('components.playground.snippet.dialog_confirmation.title', 'Delete item?') })),
+        OrigamDialogConfirmation: snippet(node('OrigamDialogConfirmation', { modelValue: true, retainFocus: false, attach: overlayAttach, title: t('components.playground.snippet.dialog_confirmation.title', 'Delete item?') })),
         OrigamMenu: snippet(node('OrigamMenu', { modelValue: true, attach: overlayAttach, items: [one, two, three] })),
         OrigamTooltip: snippet(node('OrigamTooltip', { modelValue: true, attach: overlayAttach, text: t('components.playground.snippet.tooltip.text', 'Tooltip content') })),
         OrigamOverlay: snippet(node('OrigamOverlay', { modelValue: true, attach: overlayAttach }, t('components.playground.snippet.overlay.text', 'Overlay content'))),

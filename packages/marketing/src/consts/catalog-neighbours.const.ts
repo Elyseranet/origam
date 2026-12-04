@@ -7,7 +7,7 @@ export const DOMAIN_GROUPED_KINDS: ReadonlyArray<TReferenceKind> = ['composable'
 export const FLAT_KINDS: ReadonlyArray<TReferenceKind> = ['directive']
 
 /**
- * Types de relation qui relient DEUX familles. `extends` (bruit : « extends
+ * Types de relation qui relient DEUX catégories. `extends` (bruit : « extends
  * Pick ») et `family` (même famille) sont exclus par construction.
  */
 export const CROSS_FAMILY_REL_TYPES = ['used_by', 'related']

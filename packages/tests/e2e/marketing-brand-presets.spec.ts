@@ -11,11 +11,28 @@
  *         --config=playwright.marketing.config.ts marketing-brand-presets
  */
 
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { readGeneratedTheme } from './_support/theming-code'
 
 const STORAGE_KEY = 'origam_theme_builder_state'
 
 /** Parse l'array IOrigamTheme[] du bloc de code généré. */
+/** Toutes les surcharges d'une entrée : `cssVars` + feuilles de `vars` (§6.1-b, les variables du thème y repartent). */
+function allOverrides (entry: Record<string, unknown> | undefined): Record<string, string> {
+    const out: Record<string, string> = { ...((entry?.cssVars ?? {}) as Record<string, string>) }
+    const walk = (node: unknown, path: string[]) => {
+        if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) walk(v, [...path, k])
+        else if (path.length) out[`vars.${ path.join('.') }`] = String(node)
+    }
+    walk(entry?.vars, [])
+    return out
+}
+
+/** §6.1 — ouvre la modale du thème généré, lit le module, la referme. */
+async function generatedCode (page: Page): Promise<string> {
+    return readGeneratedTheme(page)
+}
+
 function parseExportedArray (code: string): Record<string, unknown>[] {
     const start = code.indexOf('[')
     const end = code.lastIndexOf(']')
@@ -88,9 +105,7 @@ test.describe('Brand presets — seed de tokens (light + dark)', () => {
         await cartoonOption.click()
         await page.waitForTimeout(400)
 
-        const codeBlock = page.locator('[data-cy="theming-generated-code"]')
-        await expect(codeBlock).toBeVisible()
-        const code = await codeBlock.innerText()
+        const code = await generatedCode(page)
 
         expect(code).toContain('--origam-')
 
@@ -101,8 +116,8 @@ test.describe('Brand presets — seed de tokens (light + dark)', () => {
         expect(lightEntry, 'entrée light absente').toBeTruthy()
         expect(darkEntry, 'entrée dark absente').toBeTruthy()
 
-        const lightVars = (lightEntry!.cssVars ?? {}) as Record<string, string>
-        const darkVars = (darkEntry!.cssVars ?? {}) as Record<string, string>
+        const lightVars = allOverrides(lightEntry)
+        const darkVars = allOverrides(darkEntry)
 
         expect(Object.keys(lightVars).length, 'aucun token seeded en light').toBeGreaterThan(0)
         expect(Object.keys(darkVars).length, 'aucun token seeded en dark').toBeGreaterThan(0)
@@ -128,19 +143,18 @@ test.describe('Brand presets — seed de tokens (light + dark)', () => {
         await editorialOption.click()
         await page.waitForTimeout(400)
 
-        const codeBlock = page.locator('[data-cy="theming-generated-code"]')
-        const code = await codeBlock.innerText()
+        const code = await generatedCode(page)
         const arr = parseExportedArray(code)
 
         const lightEntry = arr.find(e => e.mode === 'light')
         const darkEntry = arr.find(e => e.mode === 'dark')
-        const lightVars = (lightEntry?.cssVars ?? {}) as Record<string, string>
-        const darkVars = (darkEntry?.cssVars ?? {}) as Record<string, string>
+        const lightVars = allOverrides(lightEntry)
+        const darkVars = allOverrides(darkEntry)
 
         expect(Object.keys(lightVars).length, 'editorial light: au moins 5 tokens attendus').toBeGreaterThanOrEqual(5)
         expect(Object.keys(darkVars).length, 'editorial dark: au moins 5 tokens attendus').toBeGreaterThanOrEqual(5)
 
-        const hasZeroRadiusLight = Object.entries(lightVars).some(([k, v]) => k.includes('border-radius') && v === '0px')
+        const hasZeroRadiusLight = Object.entries(lightVars).some(([k, v]) => (k.includes('border-radius') || k.startsWith('vars.rounded.')) && v === '0px')
         expect(hasZeroRadiusLight, 'editorial light doit avoir border-radius: 0px').toBe(true)
     })
 
@@ -158,14 +172,13 @@ test.describe('Brand presets — seed de tokens (light + dark)', () => {
         await ecomOption.click()
         await page.waitForTimeout(400)
 
-        const codeBlock = page.locator('[data-cy="theming-generated-code"]')
-        const code = await codeBlock.innerText()
+        const code = await generatedCode(page)
         const arr = parseExportedArray(code)
 
         const lightEntry = arr.find(e => e.mode === 'light')
         const darkEntry = arr.find(e => e.mode === 'dark')
-        const lightVars = (lightEntry?.cssVars ?? {}) as Record<string, string>
-        const darkVars = (darkEntry?.cssVars ?? {}) as Record<string, string>
+        const lightVars = allOverrides(lightEntry)
+        const darkVars = allOverrides(darkEntry)
 
         expect(Object.keys(lightVars).length).toBeGreaterThan(0)
         expect(Object.keys(darkVars).length).toBeGreaterThan(0)

@@ -23,7 +23,7 @@
  */
 
 import path from 'node:path'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { createChecker } from 'vue-component-meta'
 
@@ -80,6 +80,54 @@ function parseLiteralUnion (printed) {
     return members.length >= 2 ? members : null
 }
 
+/*
+ * ⛔ MEMBER ORDER IS THE ENUM'S, NOT TYPESCRIPT'S.
+ *
+ * TypeScript orders the members of a union by TYPE ID, and a literal type's id
+ * is allocated the first time the checker meets that literal anywhere in the
+ * program. The printed order therefore depends on which file happened to be
+ * checked first: adding an unrelated `tonal` somewhere moved `"tonal"` ahead of
+ * `"flat"` in `OrigamBtn.variant` (#1744). Not a bug in any one file, so no
+ * source change can pin it.
+ *
+ * When every member of a union belongs to one DS enum (the DS spells its
+ * unions as `${ENUM}`), the order is rewritten to that enum's declaration
+ * order, which is stable and is the canonical one. A union that fits no enum
+ * keeps TypeScript's order.
+ */
+function loadEnumOrders () {
+    const dir = path.join(REPO_ROOT, 'packages/ds/src/enums')
+    const orders = []
+
+    for (const file of readdirSync(dir, { recursive: true })) {
+        if (!String(file).endsWith('.enum.ts')) continue
+
+        const text = readFileSync(path.join(dir, String(file)), 'utf8')
+
+        for (const block of text.matchAll(/enum\s+\w+\s*\{([^}]*)\}/g)) {
+            const values = [...block[1].matchAll(/=\s*(["'])(.*?)\1/g)].map(m => m[2])
+
+            if (values.length) orders.push(values)
+        }
+    }
+
+    return orders
+}
+
+const ENUM_ORDERS = loadEnumOrders()
+
+function canonicalOrder (members) {
+    if (!members || !members.every(m => typeof m === 'string')) return members
+
+    const fits = ENUM_ORDERS.filter(values => members.every(m => values.includes(m)))
+
+    if (!fits.length) return members
+
+    const order = fits.reduce((a, b) => (b.length < a.length ? b : a))
+
+    return [...members].sort((a, b) => order.indexOf(a) - order.indexOf(b))
+}
+
 function parseOnly (argv) {
     const i = argv.indexOf('--only')
 
@@ -108,12 +156,17 @@ export function extractLiteralUnions ({ only = null } = {}) {
             for (const prop of meta.props) {
                 if (prop.global || NOISE_PROPS.has(prop.name)) continue
 
-                const members = parseLiteralUnion(prop.type)
+                const printedMembers = parseLiteralUnion(prop.type)
+                const members = canonicalOrder(printedMembers)
+                const reordered = members && members.some((m, i) => m !== printedMembers[i])
+                const tsType = reordered
+                    ? members.map(m => JSON.stringify(m)).join(' | ') + (/\bundefined\b/.test(prop.type) ? ' | undefined' : '')
+                    : prop.type
 
                 if (members) unionCount += 1
 
                 props[prop.name] = {
-                    tsType: prop.type,
+                    tsType,
                     required: prop.required === true,
                     default: prop.default ?? null,
                     description: prop.description || null,

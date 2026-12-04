@@ -190,6 +190,7 @@
 	import { usePadding } from '../../composables/Commons/padding.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useRefs } from '../../composables/Commons/refs.composable'
+	import { useRounded } from '../../composables/Commons/rounded.composable'
 	import { useResizeObserver } from '../../composables/Commons/resizeObserver.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -203,6 +204,7 @@
 
 
 	import { createRange, int } from '../../utils/Commons/commons.util'
+	import { resolveRoundedCornerValue } from '../../utils/Commons/spacing.util'
 
 	/*********************************************************
 	 * Global
@@ -703,6 +705,21 @@
 	const { marginClasses, marginStyles } = useMargin(props)
 	const { borderClasses, borderStyles } = useBorder(props)
 	const { elevationClasses, elevationStyles } = useElevation(props)
+	const { roundedClasses, roundedStyles } = useRounded(props)
+
+	/*********************************************************
+	 * Rounded
+	 *
+	 * @description
+	 * `rounded` paints the row AND feeds the token the page buttons already
+	 * read (`--origam-pagination---border-radius`), so one prop reshapes the
+	 * whole bar.
+	 ********************************************************/
+	const buttonRadiusStyle = computed(() => {
+		const radius = resolveRoundedCornerValue(props.rounded)
+
+		return radius ? `--origam-pagination---border-radius: ${radius}` : ''
+	})
 
 	const paginationClasses = computed(() => {
 		return [
@@ -716,6 +733,7 @@
 			densityClasses.value,
 			borderClasses.value,
 			elevationClasses.value,
+			roundedClasses.value,
 			paddingClasses.value,
 			marginClasses.value,
 			props.class
@@ -725,6 +743,8 @@
 		return [
 			borderStyles.value,
 			elevationStyles.value,
+			roundedStyles.value,
+			buttonRadiusStyle.value,
 			marginStyles.value,
 			paddingStyles.value,
 			props.style

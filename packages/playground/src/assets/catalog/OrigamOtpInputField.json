@@ -86,14 +86,14 @@
     {
       "name": "type",
       "label": "type",
-      "tsType": "\"number\" | \"text\" | \"password\" | undefined",
+      "tsType": "\"text\" | \"number\" | \"password\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "number",
       "hasFactoryDefault": false,
       "options": [
-        "number",
         "text",
+        "number",
         "password"
       ],
       "control": "select",
@@ -1251,16 +1251,16 @@
     {
       "name": "variant",
       "label": "variant",
-      "tsType": "\"outlined\" | \"plain\" | \"underlined\" | \"filled\" | \"solo\" | undefined",
+      "tsType": "\"underlined\" | \"filled\" | \"solo\" | \"outlined\" | \"plain\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "outlined",
-        "plain",
         "underlined",
         "filled",
-        "solo"
+        "solo",
+        "outlined",
+        "plain"
       ],
       "control": "select",
       "source": "types"

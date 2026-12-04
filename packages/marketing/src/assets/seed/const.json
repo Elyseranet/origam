@@ -1,8 +1,8 @@
 {
   "kind": "const",
-  "exportedAt": "2026-12-02T22:15:53.744Z",
-  "sourceCommit": "2a20fc65a",
-  "entryCount": 456,
+  "exportedAt": "2026-12-04T15:49:31.984Z",
+  "sourceCommit": "aefddfb6d",
+  "entryCount": 458,
   "entries": [
     {
       "entry": {
@@ -865,6 +865,94 @@
       },
       "props": [],
       "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "base-components",
+        "name": "BASE_COMPONENTS",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const BASE_COMPONENTS: Record<TComponentModule, readonly string[]> = {\n    core: [],\n    nav: [],\n    overlay: ['Overlay'],\n    feedback: [],\n    form: ['Input', 'Field', 'Picker', 'SelectionControl', 'Label', 'Messages', 'Counter'],\n    data: [],\n    media: [],\n    chart: []\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Commons/commons.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "story_url": null,
+        "doc_url": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "core: []",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "nav: []",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "overlay: ['Overlay']",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "feedback: []",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "form: ['Input', 'Field', 'Picker', 'SelectionControl', 'Label', 'Messages', 'Counter']",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "data: []",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "media: []",
+          "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "chart: []",
+          "position": 7,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
       "params": [],
       "returns": [],
       "emits": [],
@@ -27803,6 +27891,76 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "tonal-tokens",
+        "name": "TONAL_TOKENS",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const TONAL_TOKENS: Readonly<Record<string, ITonalTokens>> = {\n    primary: {\n        bg: 'var(--origam-color__action--primary---bgSubtle)',\n        fg: 'var(--origam-color__action--primary---fgSubtle)',\n        border: 'var(--origam-color__action--primary---fgSubtle)'\n    },\n    success: {\n        bg: 'var(--origam-color__feedback--success---bgSubtle)',\n        fg: 'var(--origam-color__feedback--success---fgSubtle)',\n        border: 'var(--origam-color__feedback--success---border)'\n    },\n    warning: {\n        bg: 'var(--origam-color__feedback--warning---bgSubtle)',\n        fg: 'var(--origam-color__feedback--warning---fgSubtle)',\n        border: 'var(--origam-color__feedback--warning---border)'\n    },\n    danger: {\n        bg: 'var(--origam-color__feedback--danger---bgSubtle)',\n        fg: 'var(--origam-color__feedback--danger---fgSubtle)',\n        border: 'var(--origam-color__feedback--danger---border)'\n    },\n    info: {\n        bg: 'var(--origam-color__feedback--info---bgSubtle)',\n        fg: 'var(--origam-color__feedback--info---fgSubtle)',\n        border: 'var(--origam-color__feedback--info---border)'\n    }\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Commons/color.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "story_url": null,
+        "doc_url": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "primary: { bg: 'var(--origam-color__action--primary---bgSubtle)', fg: 'var(--origam-color__action--primary---fgSubtle)', border: 'var(--origam-color__action--primary---fgSubtle)' }",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "success: { bg: 'var(--origam-color__feedback--success---bgSubtle)', fg: 'var(--origam-color__feedback--success---fgSubtle)', border: 'var(--origam-color__feedback--success---border)' }",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "warning: { bg: 'var(--origam-color__feedback--warning---bgSubtle)', fg: 'var(--origam-color__feedback--warning---fgSubtle)', border: 'var(--origam-color__feedback--warning---border)' }",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "danger: { bg: 'var(--origam-color__feedback--danger---bgSubtle)', fg: 'var(--origam-color__feedback--danger---fgSubtle)', border: 'var(--origam-color__feedback--danger---border)' }",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "info: { bg: 'var(--origam-color__feedback--info---bgSubtle)', fg: 'var(--origam-color__feedback--info---fgSubtle)', border: 'var(--origam-color__feedback--info---border)' }",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {

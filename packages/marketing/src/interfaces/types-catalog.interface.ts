@@ -1,4 +1,5 @@
 import type { IReferenceRow } from '~/interfaces/reference-row.interface'
+import type { ICatalogImportable } from './catalog-import.interface'
 
 /**
  * A type-API entry in the /types catalogue.
@@ -24,7 +25,7 @@ export interface ITypeEntry {
 /**
  * Full documentation for a type/enum, loaded from consts/types/{slug}.const.ts.
  */
-export interface ITypeDoc {
+export interface ITypeDoc extends ICatalogImportable {
     /** Must match the catalog entry slug exactly */
     slug: string
     /** Display name, e.g. "TColor", "VARIANT" */

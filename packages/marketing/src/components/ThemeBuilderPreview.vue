@@ -6,7 +6,7 @@
   >
     <header class="tb-preview__bar">
       <div class="tb-preview__info">
-        <span class="tb-preview__name">{{ entry.name }}</span>
+        <span class="tb-preview__name">{{ previewName }}</span>
         <span class="tb-preview__sep">·</span>
         <span class="tb-preview__cat">{{ categoryLabel }}</span>
       </div>
@@ -77,15 +77,28 @@
             :mode="pane.mode"
             class="tb-preview__provider"
           >
+            <!--
+              data-theme / data-mode RÉPÉTÉS sur le canvas : un jeton dérivé
+              (--origam-btn---background-color: var(--origam-color__…)) se résout
+              là où son sélecteur le déclare. Sans eux, il resterait figé sur la
+              valeur du provider et une variable du thème éditée ici (style inline)
+              ne repeindrait aucun composant (§6.2, CLAUDE.md #871).
+            -->
             <div
               class="tb-preview__canvas"
               :class="{ 'tb-preview__canvas--fill-width': fillsWidth }"
+              data-theme="origam"
+              :data-mode="pane.mode"
               :style="pane.style"
               :data-cy="`theming-canvas-${pane.mode}`"
             >
               <origam-defaults-provider :defaults="themeDefaults">
+                <theme-builder-scene
+                  v-if="isThemeScope"
+                  data-cy="theming-scene"
+                />
                 <theme-builder-contextual-menu-demo
-                  v-if="entry.slug === 'contextual-menu'"
+                  v-else-if="entry.slug === 'contextual-menu'"
                   :attach="themeBuilderCanvasSelector(pane.mode)"
                   v-bind="previewProps"
                   :data-cy="`theming-live-${entry.slug}-${pane.mode}`"
@@ -132,13 +145,15 @@
     TEditMode
   } from '~/interfaces/theme-builder.interface'
 
-  const props = withDefaults(defineProps<IThemeBuilderPreviewProps>(), {})
+  const props = withDefaults(defineProps<IThemeBuilderPreviewProps>(), { scope: 'component' })
 
   const emit = defineEmits<IThemeBuilderPreviewEmits>()
 
   const { t } = useT()
 
-  const categoryLabel = computed(() => props.entry.category)
+  const isThemeScope = computed(() => props.scope === 'theme')
+  const previewName = computed(() => isThemeScope.value ? t('theming.scope.theme', 'Theme') : props.entry.name)
+  const categoryLabel = computed(() => isThemeScope.value ? t('theming.scene.label', 'Theme preview scene') : props.entry.category)
 
   const setMode = (mode: TEditMode): void => {
     emit('update:activeMode', mode)
@@ -338,7 +353,7 @@
       font-weight: var(--origam-font__weight---bold);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      /* La toile claire reste blanche dans les deux modes de la page : une couleur de texte themee ici devient blanche sur blanc en page sombre (#1535). */
+      /* La toile suit le mode du site (#1686, 2026-12-02, qui lève #1535). Libellé en neutre fixe, jamais themé : il reste lisible (AA) sur la toile claire comme sur la sombre. */
       color: var(--origam-color__neutral---600);
     }
 

@@ -64,14 +64,14 @@
 import { useT } from '~/composables/useT'
 import { HOME_LIBRARY_CATEGORIES } from '~/consts/home-library.const'
 import type { IHomeLibraryCategory } from '~/interfaces/home-library.interface'
-import { categoryAnchor } from '~/utils/components-catalog.util'
+import { CATALOG_QUERY_KEY } from '~/enums/catalog-mosaic.enum'
 
 const { t } = useT()
 
 const categories = HOME_LIBRARY_CATEGORIES
 
-/** Each card opens the catalogue scrolled to the REAL category group it stands for. */
-const categoryLink = (category: IHomeLibraryCategory) => ({ path: '/components', hash: `#${categoryAnchor(category.catalogCategory)}` })
+/** Each card opens the catalogue already filtered on the REAL category it stands for. */
+const categoryLink = (category: IHomeLibraryCategory) => ({ path: '/components', query: { [CATALOG_QUERY_KEY.CATEGORY]: category.catalogCategory } })
 
 defineEmits([])
 

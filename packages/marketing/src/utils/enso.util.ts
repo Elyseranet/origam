@@ -8,8 +8,8 @@ import { HERO_PLANES } from '~/consts/hero.const'
 import type { ICtaPlaneView } from '~/interfaces/cta.interface'
 import type { IHeroPlaneView, IHeroVisual } from '~/interfaces/hero.interface'
 import type { TEnsoArtVars } from '~/types/enso.type'
-import { ENSO_PAGE_HEADER_CLOUD, ENSO_PAGE_HEADER_CLOUD_FAMILIES, ENSO_PAGE_HEADER_PLANES } from '~/consts/enso-page-header.const'
-import type { ENSO_PAGE_HEADER_FAMILY } from '~/enums/enso-page-header.enum'
+import { ENSO_PAGE_HEADER_CLOUD, ENSO_PAGE_HEADER_CLOUD_CATEGORIES, ENSO_PAGE_HEADER_PLANES } from '~/consts/enso-page-header.const'
+import type { ENSO_PAGE_HEADER_CATEGORY } from '~/enums/enso-page-header.enum'
 import type { IEnsoPageHeaderPlaneView } from '~/interfaces/enso.interface'
 
 /** Le plus petit fichier qui couvre `target`, sinon le plus grand, sinon `src` (srcset vide). */
@@ -113,9 +113,9 @@ export function ctaSunsetVars (): { sun: TEnsoArtVars, sil: TEnsoArtVars } {
     }
 }
 
-/** Plans du décor de l'en-tête de page d'une famille, prêts à poser sur une `OrigamParallaxLayer`. */
-export function ensoPageHeaderPlaneViews (family: `${ENSO_PAGE_HEADER_FAMILY}`): IEnsoPageHeaderPlaneView[] {
-    return ENSO_PAGE_HEADER_PLANES[family as ENSO_PAGE_HEADER_FAMILY].map(plane => ({
+/** Plans du décor de l'en-tête de page d'une catégorie de pages, prêts à poser sur une `OrigamParallaxLayer`. */
+export function ensoPageHeaderPlaneViews (category: `${ENSO_PAGE_HEADER_CATEGORY}`): IEnsoPageHeaderPlaneView[] {
+    return ENSO_PAGE_HEADER_PLANES[category as ENSO_PAGE_HEADER_CATEGORY].map(plane => ({
         key: plane.key,
         speed: plane.speed,
         classes: ['enso-art', `enso-page-header__plane--${plane.key}`],
@@ -123,9 +123,9 @@ export function ensoPageHeaderPlaneViews (family: `${ENSO_PAGE_HEADER_FAMILY}`):
     }))
 }
 
-/** Nuage de l'en-tête d'une famille (dosage D1, #1623), `null` pour les familles sans nuage. */
-export function ensoPageHeaderCloudView (family: `${ENSO_PAGE_HEADER_FAMILY}`): IEnsoPageHeaderPlaneView | null {
-    if (!ENSO_PAGE_HEADER_CLOUD_FAMILIES.includes(family as ENSO_PAGE_HEADER_FAMILY)) {
+/** Nuage de l'en-tête d'une catégorie de pages (dosage D1, #1623), `null` pour les catégories sans nuage. */
+export function ensoPageHeaderCloudView (category: `${ENSO_PAGE_HEADER_CATEGORY}`): IEnsoPageHeaderPlaneView | null {
+    if (!ENSO_PAGE_HEADER_CLOUD_CATEGORIES.includes(category as ENSO_PAGE_HEADER_CATEGORY)) {
         return null
     }
 

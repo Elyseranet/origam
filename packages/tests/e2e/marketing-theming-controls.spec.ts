@@ -16,6 +16,7 @@
 
 import { expect, test, type Page } from '@playwright/test'
 import { requireMarketingDb } from './_support/require-marketing-db'
+import { readGeneratedTheme } from './_support/theming-code'
 
 // #835 — voir marketing-theme-builder.spec.ts pour le contexte complet.
 requireMarketingDb()
@@ -38,9 +39,7 @@ async function ensureOpen (trigger: ReturnType<Page['locator']>): Promise<void> 
 }
 
 async function generatedCode (page: Page): Promise<string> {
-    const block = page.locator('[data-cy="theming-generated-code"]')
-    await expect(block).toBeVisible()
-    return (await block.innerText()).trim()
+    return readGeneratedTheme(page)
 }
 
 test.describe('Theme Builder · Color control (Btn)', () => {

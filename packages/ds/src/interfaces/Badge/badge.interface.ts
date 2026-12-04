@@ -3,6 +3,7 @@ import type {
     IAdjacentProps,
     IAdjacentSlots
 } from '../Commons/adjacent.interface'
+import type { ITonalProps } from '../Commons/tonal.interface'
 import type { IBorderProps } from '../Commons/border.interface'
 import type {
     IBgColorProps,
@@ -32,7 +33,7 @@ import type { ITypographyProps } from '../Commons/typography.interface'
  * effect at all despite the SCSS already anticipating an avatar image
  * (`:deep(img)` sizing rule). Only the `prepend` / `append` slots worked.
  */
-export interface IBadgeProps extends ICommonsComponentProps, ITagProps, IBorderProps, IColorProps, IBgColorProps, ILocationProps, IRoundedProps, ITransitionComponentProps, IStatusProps, IHoverProps, IElevationProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'>, IAdjacentProps {
+export interface IBadgeProps extends ICommonsComponentProps, ITagProps, IBorderProps, IColorProps, IBgColorProps, ILocationProps, IRoundedProps, ITransitionComponentProps, IStatusProps, IHoverProps, IElevationProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'>, IAdjacentProps, ITonalProps {
     content?: number | string
     dot?: boolean
     floating?: boolean

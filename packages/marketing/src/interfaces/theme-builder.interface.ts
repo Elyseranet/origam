@@ -15,7 +15,8 @@ import type { IComponentPlaygroundControl } from '~/interfaces/components-catalo
 import type {
   TThemeBuilderBorderSide,
   TThemeBuilderBoxModelMode,
-  TThemeBuilderColorMode
+  TThemeBuilderColorMode,
+  TThemeBuilderScope
 } from '~/types/theme-builder-controls.type'
 
 /** The two concrete edit modes (never 'auto'). */
@@ -379,9 +380,17 @@ export interface IThemeBuilderControlsProps {
   componentEditCount: (slug: string) => number
   groupEditCount: (slug: string, propNames: string[]) => number
   tokenGroupEditCount: (mode: TEditMode, cssVars: string[]) => number
+  /** Theme variables (global `vars`), edited when `scope` is `theme` (§6.2). */
+  themeVarSections?: IThemeBuilderThemeVarSection[]
+  /** `component` (default) edits the active component; `theme` edits a group of global variables. */
+  scope?: TThemeBuilderScope
+  /** Section id of `themeVarSections` being edited in the `theme` scope. */
+  activeThemeGroup?: string
 }
 
 export interface IThemeBuilderControlsEmits {
+  (e: 'update:activeMode', mode: TEditMode): void
+
   (e: 'set-prop', slug: string, prop: string, value: unknown): void
 
   (e: 'set-token', mode: TEditMode, cssVar: string, value: string): void
@@ -417,6 +426,8 @@ export interface IThemeBuilderPreviewProps {
   entry: IThemeBuilderComponentEntry
   activeMode: TEditMode
   split: boolean
+  /** `theme` swaps the component for a multi-component scene (§6.2). */
+  scope?: TThemeBuilderScope
   /** Preview-only call-site props (never exported) — the `outlined` showcase default. */
   previewProps: Record<string, TPropValue>
   /** The theme being built's `components` block, keyed `origam-{slug}` / `global`. */
@@ -437,4 +448,35 @@ export interface IThemeBuilderRoundedFieldProps extends IThemeBuilderCommonsFiel
 
 export interface IThemeBuilderRoundedFieldEmits extends IThemeBuilderCommonsFieldEmits {
 
+}
+/**
+ * One editable THEME variable (§6.2) — a leaf of `IOrigamTheme.vars`
+ * (`color.surface.default`, `rounded.md`…), with its derived CSS variable and
+ * the origam default of each mode.
+ */
+export interface IThemeBuilderThemeVar {
+  /** Semantic path, the label shown to the user (`color.surface.default`). */
+  path: string
+  /** Leaf path segments, used to rebuild the nested `vars` tree at export. */
+  segments: string[]
+  /** Derived custom property (`--origam-color__surface---default`), shown as a detail. */
+  cssVar: string
+  light: string
+  dark: string
+  kind: 'color' | 'text'
+}
+
+/** A foldable section of the Theme tab: the first two path segments (`color.surface`). */
+export interface IThemeBuilderThemeVarSection {
+  id: string
+  vars: IThemeBuilderThemeVar[]
+}
+
+export interface IThemeBuilderThemeNavProps {
+  sections: IThemeBuilderThemeVarSection[]
+  activeGroup: string
+}
+
+export interface IThemeBuilderThemeNavEmits {
+  (e: 'select', id: string): void
 }

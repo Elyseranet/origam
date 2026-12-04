@@ -71,7 +71,7 @@ import { getDb, closeDb, sourceCommit } from './db.ts'
 import { backfillKeys, backfillSvgKeys } from './key-backfill.ts'
 import { DB_ENV, DOC_KIND_DIRS, DOC_KINDS, DOC_META_KEYS, DOC_SAMPLE } from '../src/consts/db.const.ts'
 import { DocEntry, DocSyncRun } from '../src/server/db/entities/index.ts'
-import { fixtureHash, syncFixtures, writeMeta } from '../src/utils/doc-fixture-sync.util.ts'
+import { fixtureHash, syncDocCategories, syncFixtures, writeMeta } from '../src/utils/doc-fixture-sync.util.ts'
 import { parseSamplePercent, sampleFixtureRecords } from '../src/utils/doc-fixture-sample.util.ts'
 import { ROLLBACK, RESYNC_POLICY, FILE_DOMAINS } from '../src/consts/doc-sync.const.ts'
 
@@ -291,6 +291,8 @@ async function runDb () {
     try {
         await db.transaction(async (manager) => {
             counts = seedFlag ? await runSeed(manager) : await runResync(manager)
+            const cats = await syncDocCategories(manager)
+            console.log(`[doc_category] created=${cats.created} updated=${cats.updated} deleted=${cats.deleted}`)
             if (checkFlag) throw new Error(ROLLBACK)
         })
     } catch (e) {

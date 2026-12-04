@@ -4,8 +4,9 @@
  * Contrat, sur installation, stabilité, roadmap, changelog et support :
  *  - l'en-tête commun « Vallée » de la famille `editorial` : un seul h1, relié à son id ;
  *  - la scène « Crépuscule » (`section.home-cta`) est globale (#1619) : elle suit le `<main>`, hors de
- *    l'`<article>`, et son ciel part du fond de la dernière section (`ctaSurface: 'overlay'`) :
- *    ce fond est bien `surface---overlay`, sans quoi le ciel aurait une couture ;
+ *    l'`<article>`, et son ciel part du fond de la dernière section (`ctaSurface`, `overlay` sauf `closing`
+ *    contraire : /stability finit sur sa liste de règles, `default`) : ce fond est bien celui annoncé, sans quoi
+ *    le ciel aurait une couture ;
  *  - son titre est le texte unique du site ;
  *  - les fonds alternent (une section `overlay` avant la scène, et une `default` s'il y en a plusieurs) ;
  *  - aucun débordement horizontal à 1440 et à 390 px, clair comme sombre ;
@@ -18,11 +19,11 @@ import type { Page } from '@playwright/test'
 
 const PAGES = [
     { path: '/installation', root: 'page-installation', title: 'installation-title' },
-    { path: '/stability', root: 'page-stability', title: 'stability-title' },
+    { path: '/stability', root: 'page-stability', title: 'stability-title', closing: 'default' },
     { path: '/roadmap', root: 'page-roadmap', title: 'roadmap-title' },
     { path: '/changelog', root: 'page-changelog', title: 'changelog-title' },
     { path: '/support', root: 'page-support', title: 'support-title' }
-] as const
+] as const satisfies readonly { path: string, root: string, title: string, closing?: 'default' | 'overlay' }[]
 
 const VIEWPORTS = [{ width: 1440, height: 900 }, { width: 390, height: 844 }] as const
 
@@ -53,7 +54,7 @@ for (const entry of PAGES) {
         test('en-tête « Vallée » éditorial, un seul h1 relié à son id', async ({ page }) => {
             await open(page, entry.path, 'light')
             await expect(page.locator('[data-cy="enso-page-header"]')).toHaveCount(1)
-            await expect(page.locator('[data-cy="enso-page-header"]')).toHaveAttribute('data-family', 'editorial')
+            await expect(page.locator('[data-cy="enso-page-header"]')).toHaveAttribute('data-category', 'editorial')
             await expect(page.locator('h1')).toHaveCount(1)
             await expect(page.locator(`h1#${ entry.title }`)).toBeVisible()
         })
@@ -76,8 +77,9 @@ for (const entry of PAGES) {
             expect(closing.sceneInsideArticle).toBe(false)
             expect(closing.sceneFollowsMain).toBe(true)
             expect(closing.labelledBy).toBe('cta-title')
-            expect(closing.skyFrom).toContain('--origam-color__surface---overlay')
-            expect(closing.lastBg).toBe((await surfaceColors(page)).overlay)
+            const surface: 'default' | 'overlay' = 'closing' in entry ? entry.closing : 'overlay'
+            expect(closing.skyFrom).toContain(`--origam-color__surface---${ surface }`)
+            expect(closing.lastBg).toBe((await surfaceColors(page))[surface])
         })
 
         test('la scène porte le texte unique du site, pas un titre propre à la page', async ({ page }) => {

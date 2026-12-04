@@ -34,3 +34,21 @@ export const DOC_SQL_ORPHAN_COLUMN = 'orphaned_at timestamptz'
 export const DOC_SQL_POSITION_COLUMN = 'position integer NOT NULL DEFAULT 0'
 
 export const DOC_SQL_ENTRY_FK_COLUMN = `entry_id uuid NOT NULL REFERENCES ${DB_TABLES.DOC_ENTRY}(id) ON DELETE CASCADE`
+
+/**
+ * FixDocReferenceDataQuality (#1699 #1694 #1762 #1746) — the values the data migration writes.
+ * Frozen like the rest of this file: an applied migration must keep doing the same thing.
+ */
+export const DATA_QUALITY_PLACEHOLDER_BTN_DESCRIPTION = 'test camel'
+export const DATA_QUALITY_PLACEHOLDER_STORY_URL = 'https://example.com'
+export const DATA_QUALITY_BTN_DESCRIPTION = 'Polymorphic action element: renders a button, a link or any other tag, with the full intent, variant, size and density props.'
+export const DATA_QUALITY_BTN_STORY_URL = '/stories/?story=components-btn--design'
+export const DATA_QUALITY_RETIRED_CATEGORY = 'Surface'
+export const DATA_QUALITY_MERGED_CATEGORY = 'Overlay & Surface'
+export const DATA_QUALITY_CHART_SLUG_PATTERN = 'chart-%'
+export const DATA_QUALITY_CHART_CATEGORY = 'Data Visualization'
+/** `use-use-…` rows: the extractor kept the file's own `use-` prefix (#1694). */
+export const DATA_QUALITY_DOUBLE_PREFIX_PATTERN = 'use-use-%'
+/** `color` paints a Badge's text, `bgColor` its fill: the Badge examples set the wrong one (#1746). */
+export const DATA_QUALITY_BADGE_COLOR_REGEX = '(<origam-badge[^>]*) color="'
+export const DATA_QUALITY_BADGE_BG_COLOR_REPLACEMENT = '\\1 bg-color="'

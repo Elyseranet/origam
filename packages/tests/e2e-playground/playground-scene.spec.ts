@@ -79,6 +79,8 @@ test.describe('playground — multi-component scene and snippets (#1144)', () =>
         await openComponent(page, 'OrigamDataTable')
         await treeItem(page, 'Btn — Edit (#item.actions)').click()
 
+        await page.locator('[data-cy="playground-prop-text"]').evaluate(el => { (el.closest('details') as HTMLDetailsElement).open = true })
+
         const input = page.locator('[data-cy="playground-control-input-text"] input')
 
         await input.fill('Open')
@@ -128,7 +130,9 @@ test.describe('playground — multi-component scene and snippets (#1144)', () =>
 
         await expect(code(page)).toContainText('<template #item.actions>')
 
+        await page.locator('[data-cy="playground-dock-tab-snippets"]').click()
         await page.locator('[data-cy="playground-snippet-data-table-minimal"]').click()
+        await page.locator('[data-cy="playground-dock-handle"]').click()
 
         await expect(preview(page).locator('tbody tr')).toHaveCount(3)
         await expect(preview(page).locator('thead th')).toHaveText(['Name', 'Role', 'Seats'])
@@ -196,7 +200,7 @@ test.describe('playground — multi-component scene and snippets (#1144)', () =>
         test(`axe-core: zero violation on the ${name} default snippet`, async ({ page }) => {
             test.slow()
             await openComponent(page, name)
-            await expect(preview(page).locator('[data-cy="playground-preview-instance"]').first()).toBeVisible()
+            await expect(preview(page).locator('[data-playground-instance]').first()).toBeVisible()
 
             await expectNoViolation(page)
         })

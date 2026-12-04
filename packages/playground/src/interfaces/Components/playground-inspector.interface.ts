@@ -10,6 +10,8 @@ export interface IPlaygroundInspectorProps {
     definition: IComponentDefinition | undefined
     /** The selected instance's explicit prop values. */
     values: Record<string, TPropValue>
+    /** Embedded in a host page that already names the component: the identity block is dropped. */
+    embedded?: boolean
 }
 
 /*********************************************************

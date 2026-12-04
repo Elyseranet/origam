@@ -1,0 +1,10 @@
+// Le lavis montant de l'enso (#1569) : trois efflorescences inégales qui finissent pleines.
+// Partagé par EnsoSection (`--wash`, `--header`) et les tuiles d'air du catalogue (#1680) : un seul dessin, une seule source.
+@function enso-wash($color) {
+    @return (
+        radial-gradient(ellipse 34% 75% at 14% 100%, $color 35%, transparent 72%),
+        radial-gradient(ellipse 44% 95% at 62% 100%, $color 30%, transparent 75%),
+        radial-gradient(ellipse 26% 60% at 93% 100%, $color 35%, transparent 72%),
+        linear-gradient(to bottom, transparent 20%, $color)
+    );
+}

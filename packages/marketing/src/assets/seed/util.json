@@ -1,8 +1,8 @@
 {
   "kind": "util",
-  "exportedAt": "2026-12-02T22:15:53.892Z",
-  "sourceCommit": "2a20fc65a",
-  "entryCount": 410,
+  "exportedAt": "2026-12-04T15:49:32.444Z",
+  "sourceCommit": "aefddfb6d",
+  "entryCount": 411,
   "entries": [
     {
       "entry": {
@@ -32585,6 +32585,63 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "tonal-tokens-for-intent",
+        "name": "tonalTokensForIntent",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function tonalTokensForIntent(intent: TIntent): ITonalTokens | null",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/color.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "story_url": null,
+        "doc_url": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "intent",
+          "type": "TIntent",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "ITonalTokens | null",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {

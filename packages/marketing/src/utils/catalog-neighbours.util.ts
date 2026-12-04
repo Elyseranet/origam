@@ -1,5 +1,5 @@
 /**
- * catalog-neighbours.ts — l'ordre de l'INDEX d'une famille, calculé en UN seul
+ * catalog-neighbours.ts — l'ordre de l'INDEX d'une catégorie, calculé en UN seul
  * endroit, et le voisinage prev / next qui en découle (#1032).
  *
  * ⛔ Pourquoi ce n'est pas un simple `ORDER BY name`. L'index que le visiteur
@@ -18,11 +18,11 @@
  */
 
 import { DOMAIN_GROUPED_KINDS, FLAT_KINDS } from '../consts/catalog-neighbours.const'
-import type { ICatalogNeighbourLink, ICatalogSequenceRow } from '../interfaces/catalog-neighbours.interface'
+import type { ICatalogNeighbourCard, ICatalogSequenceRow } from '../interfaces/catalog-neighbours.interface'
 import type { TReferenceKind } from '../types/api-reference.type'
 
 /**
- * Ordre de lecture de l'index d'une famille.
+ * Ordre de lecture de l'index d'une catégorie.
  *
  * @param rows          lignes déjà triées par nom (ordre du catalogue)
  * @param categoryOrder résultat de `fetchCategoryOrder` (ordre Postgres)
@@ -40,7 +40,7 @@ export function orderCatalogSequence (
     if (FLAT_KINDS.includes(kind)) return top
 
     const isDomain = DOMAIN_GROUPED_KINDS.includes(kind)
-    const keyOf = (r: ICatalogSequenceRow) => (isDomain ? r.domain : r.category) ?? ''
+    const keyOf = (r: ICatalogSequenceRow) => groupOf(kind, r) ?? ''
 
     const groups: string[] = isDomain
         ? [...new Set(top.map(keyOf))].sort()
@@ -88,13 +88,25 @@ export function orderSiblings (
     return [...siblings].sort((a, b) => rank(a.slug) - rank(b.slug))
 }
 
-const toLink = (row: ICatalogSequenceRow): ICatalogNeighbourLink => ({ slug: row.slug, name: row.name })
+/** Groupe d'index d'une ligne : `domain` pour les catégories groupées par domaine, `category` sinon. */
+export function groupOf (kind: TReferenceKind, row: ICatalogSequenceRow): string | null {
+    return (DOMAIN_GROUPED_KINDS.includes(kind) ? row.domain : row.category) ?? null
+}
+
+const toCard = (kind: TReferenceKind, row: ICatalogSequenceRow): ICatalogNeighbourCard => ({
+    slug: row.slug,
+    name: row.name,
+    category: groupOf(kind, row),
+    descriptionKey: row.description_key,
+    descriptionFallback: row.description_fallback,
+})
 
 /** Voisins immédiats de `slug` dans une séquence ordonnée. */
 export function neighboursIn (
+    kind: TReferenceKind,
     sequence: ICatalogSequenceRow[],
     slug: string,
-): { prev: ICatalogNeighbourLink | null; next: ICatalogNeighbourLink | null } {
+): { prev: ICatalogNeighbourCard | null; next: ICatalogNeighbourCard | null } {
     const at = sequence.findIndex(r => r.slug === slug)
 
     if (at < 0) return { prev: null, next: null }
@@ -103,7 +115,7 @@ export function neighboursIn (
     const after = sequence[at + 1]
 
     return {
-        prev: before ? toLink(before) : null,
-        next: after ? toLink(after) : null,
+        prev: before ? toCard(kind, before) : null,
+        next: after ? toCard(kind, after) : null,
     }
 }

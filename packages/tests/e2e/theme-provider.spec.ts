@@ -113,4 +113,30 @@ test.describe('OrigamThemeProvider', () => {
         await expect(sandbox.locator('[data-theme="light"]').first()).toBeAttached({ timeout: 5000 })
         await expect(sandbox.getByRole('button', { name: /Themed button/i })).toBeVisible({ timeout: 5000 })
     })
+
+    /**
+     * #1696 -- under a BRAND, `mode="auto"` must follow the ancestor's mode.
+     * A brand block redeclares the token set on the provider element; without
+     * `data-mode` on that same element its dark variant cannot match. The brand
+     * block is declared by the Variant itself, so it is in the document at parse.
+     */
+    test('#1696 -- mode="auto" under a brand follows the dark ancestor', async ({ page }) => {
+        await page.goto(STORY_PATH)
+        await page.waitForLoadState('networkidle')
+        await page.getByText('Prop — mode (auto under a brand)', { exact: true }).first().click()
+        await page.waitForTimeout(800)
+
+        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const auto = sandbox.locator('[data-cy="auto-mode-brand"]')
+        const light = sandbox.locator('[data-cy="light-mode-brand"]')
+        await expect(auto).toBeAttached({ timeout: 5000 })
+
+        const ink = (l: typeof auto) => l.evaluate(el => getComputedStyle(el).getPropertyValue('--origam-color__text---primary').trim())
+
+        await expect(auto).toHaveAttribute('data-mode', 'dark')
+        expect(await ink(auto), 'auto follows the dark ancestor').toBe('rgb(240, 240, 240)')
+        // negative control: an explicit mode still wins over the ancestor
+        await expect(light).toHaveAttribute('data-mode', 'light')
+        expect(await ink(light)).toBe('rgb(27, 17, 39)')
+    })
 })

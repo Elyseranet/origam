@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, ref, watch } from 'vue'
+  import { computed, watch } from 'vue'
   import { useI18n } from 'vue-i18n'
   import type { LocaleObject } from '@nuxtjs/i18n'
   import { useHydration, useTheme } from 'origam/composables'
@@ -7,12 +7,12 @@
   import type { ICommand } from 'origam/interfaces'
   import type { INavLink, INavSection } from '~/interfaces/nav.interface'
 
-  import { SKIP_LINK_HREF, SKIP_LINK_TARGET_ID } from '~/consts/a11y.const'
+  import { DISCLOSURE_ACTIVATOR_PROPS, DISCLOSURE_PANEL_ROLE, SKIP_LINK_HREF, SKIP_LINK_TARGET_ID } from '~/consts/a11y.const'
   import { NAV_SECTIONS, NAV_THEMING_LINK } from '~/consts/nav.const'
   import { GITHUB_STARS_MIN_DISPLAY } from '~/consts/adoption.const'
   import { SEARCH_SHORTCUT } from '~/consts/chrome.const'
-  import { CATALOG_FAMILIES } from '~/consts/catalog-family.const'
-  import { GLOBAL_SEARCH_ALL_FAMILY } from '~/consts/global-search.const'
+  import { CATALOG_CATEGORIES } from '~/consts/catalog-category.const'
+  import { GLOBAL_SEARCH_ALL_CATEGORY } from '~/consts/global-search.const'
   import { ENSO_BRUSH, ENSO_NAV_BRUSH_WIDTH, ENSO_BAR_BRUSH_WIDTH } from '~/consts/enso.const'
   import { MARKETING_DEFAULTS } from '~/consts/marketing.const'
   import { useLocaleHref } from '~/composables/useLocaleHref'
@@ -30,8 +30,8 @@
   const { stars } = useGithubStars()
   const showGithubStars = computed(() => stars.value !== null && stars.value >= GITHUB_STARS_MIN_DISPLAY)
 
-  const paletteOpen = ref(false)
-  const { commands, family, isLoading, ensureLoaded, setQuery, resetQuery, setFamily, cycleFamily, getHref } = useGlobalSearch()
+  const paletteOpen = useSearchPalette()
+  const { commands, category, isLoading, ensureLoaded, setQuery, resetQuery, setCategory, cycleCategory, getHref } = useGlobalSearch()
 
   watch(paletteOpen, (open) => {
     if (open) {
@@ -41,19 +41,19 @@
     }
   })
 
-  const searchFamilyChips = computed(() => [
-    { value: GLOBAL_SEARCH_ALL_FAMILY, label: t('chrome.search_filter_all', 'All') },
-    ...CATALOG_FAMILIES.map(f => ({ value: f.kind, label: t(f.labelKey, f.labelFallback) }))
+  const searchCategoryChips = computed(() => [
+    { value: GLOBAL_SEARCH_ALL_CATEGORY, label: t('chrome.search_filter_all', 'All') },
+    ...CATALOG_CATEGORIES.map(f => ({ value: f.kind, label: t(f.labelKey, f.labelFallback) }))
   ])
-  const searchFilterLabel = computed(() => t('chrome.search_filter_label', 'Filter by family'))
-  const searchFilterHint = computed(() => t('chrome.search_filter_hint', 'switch family'))
+  const searchFilterLabel = computed(() => t('chrome.search_filter_label', 'Filter by category'))
+  const searchFilterHint = computed(() => t('chrome.search_filter_hint', 'switch category'))
 
-  // The palette traps Tab (it keeps focus on its input), so the family chips
-  // cannot be reached by tabbing. Tab / Shift+Tab cycle the family instead; the
+  // The palette traps Tab (it keeps focus on its input), so the category chips
+  // cannot be reached by tabbing. Tab / Shift+Tab cycle the category instead; the
   // palette's own handler runs first and only prevents the default.
   function handlePaletteKeydown (event: KeyboardEvent) {
     if (event.key === 'Tab') {
-      cycleFamily(event.shiftKey ? -1 : 1)
+      cycleCategory(event.shiftKey ? -1 : 1)
     }
   }
 
@@ -76,6 +76,8 @@
   const currentLocale = computed(() => availableLocales.value.find(l => l.code === locale.value))
   const currentLocaleLabel = computed(() => currentLocale.value?.code.toUpperCase() ?? locale.value.toUpperCase())
   const languageAriaLabel = computed(() => t('a11y.language', 'Change language'))
+  // #1606 — le nom accessible COMMENCE par le texte visible (« FR »).
+  const languageButtonAriaLabel = computed(() => t('a11y.language_current', '{lang}, change language', { lang: currentLocaleLabel.value }))
   const changeLocale = (code: string) => setLocale(code as typeof locale.value)
 
   // #1103 — sans mode épinglé (`$origam.mode === 'auto'`), le serveur ne connaît
@@ -104,6 +106,10 @@
 
 
   const route = useRoute()
+
+  // La page d'erreur porte son propre paysage en pied de page : pas de second CTA « Crépuscule » dessous.
+  const error = useError()
+  const hasError = computed(() => Boolean(error.value))
 
   // Surface de la dernière section, déclarée par la page (`definePageMeta({ ctaSurface })`) : le ciel du CTA en part.
   // Dosage D1 (#1623) : les pages éditoriales déclarent `ctaPetals`, le CTA y ajoute ses pétales.
@@ -173,6 +179,9 @@
             :key="section.titleKey"
             class="appbar-menu appbar-menu--nav"
             location="bottom"
+            :role="DISCLOSURE_PANEL_ROLE"
+            :aria-label="t(section.titleKey, section.titleFallback)"
+            :activator-props="DISCLOSURE_ACTIVATOR_PROPS"
           >
             <template #activator="{ props: menuProps }">
               <origam-btn
@@ -293,12 +302,15 @@
           <origam-menu
             class="appbar-menu appbar-menu--lang"
             location="bottom"
+            :role="DISCLOSURE_PANEL_ROLE"
+            :aria-label="languageAriaLabel"
+            :activator-props="DISCLOSURE_ACTIVATOR_PROPS"
           >
             <template #activator="{ props }">
               <origam-btn
                 class="appbar-actions__btn appbar-actions__btn--lang"
                 variant="outlined"
-                :aria-label="languageAriaLabel"
+                :aria-label="languageButtonAriaLabel"
                 :prepend-icon="MDI_ICONS.TRANSLATE"
                 :text="currentLocaleLabel"
                 :append-icon="MDI_ICONS.CHEVRON_DOWN"
@@ -323,6 +335,9 @@
           <origam-menu
             class="appbar-menu appbar-menu--mobile"
             location="bottom"
+            :role="DISCLOSURE_PANEL_ROLE"
+            :aria-label="mobileMenuAriaLabel"
+            :activator-props="DISCLOSURE_ACTIVATOR_PROPS"
           >
             <template #activator="{ props: menuProps }">
               <origam-btn
@@ -336,23 +351,31 @@
             </template>
 
             <template #default>
-              <origam-list
-                nav
-                :aria-label="mobileListAriaLabel"
+              <template
+                v-for="section in NAV_SECTIONS"
+                :key="section.titleKey"
               >
-                <template
-                  v-for="section in NAV_SECTIONS"
-                  :key="section.titleKey"
+                <origam-list-subheader
+                  :title="t(section.titleKey, section.titleFallback)"
+                  aria-hidden="true"
+                />
+                <origam-list
+                  nav
+                  :aria-label="t(section.titleKey, section.titleFallback)"
                 >
-                  <origam-list-subheader :title="t(section.titleKey, section.titleFallback)"/>
                   <origam-list-item
                     v-for="item in section.items"
                     :key="item.href"
                     :title="t(item.i18nKey, item.i18nFallback)"
                     :href="navLinkHref(item)"
                   />
-                </template>
-                <origam-divider/>
+                </origam-list>
+              </template>
+              <origam-divider/>
+              <origam-list
+                nav
+                :aria-label="mobileListAriaLabel"
+              >
                 <origam-list-item
                   :title="themingLabel"
                   :href="navLinkHref(NAV_THEMING_LINK)"
@@ -363,13 +386,22 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 />
-                <origam-divider/>
-                <origam-list-subheader :title="languageAriaLabel"/>
+              </origam-list>
+              <origam-divider/>
+              <origam-list-subheader
+                :title="languageAriaLabel"
+                aria-hidden="true"
+              />
+              <origam-list
+                nav
+                :aria-label="languageAriaLabel"
+              >
                 <origam-list-item
                   v-for="loc in availableLocales"
                   :key="loc.code"
                   :title="loc.name"
                   :active="loc.code === locale"
+                  data-cy="locale-option-mobile"
                   @click="changeLocale(loc.code)"
                 />
               </origam-list>
@@ -393,23 +425,23 @@
       <template #footer>
         <div
           :aria-label="searchFilterLabel"
-          class="search-families"
+          class="search-categories"
           role="group"
-          data-cy="search-families"
+          data-cy="search-categories"
         >
           <origam-chip
-            v-for="chip in searchFamilyChips"
+            v-for="chip in searchCategoryChips"
             :key="chip.value"
-            :bg-color="chip.value === family ? 'primary' : undefined"
-            :aria-pressed="chip.value === family"
+            :bg-color="chip.value === category ? 'primary' : undefined"
+            :aria-pressed="chip.value === category"
             :text="chip.label"
-            :data-cy="`search-family-${chip.value}`"
+            :data-cy="`search-category-${chip.value}`"
             role="button"
             size="small"
-            @click="setFamily(chip.value)"
+            @click="setCategory(chip.value)"
           />
         </div>
-        <span class="search-families__hint">
+        <span class="search-categories__hint">
           <origam-kbd :combination="['tab']" variant="tonal"/>
           {{ searchFilterHint }}
         </span>
@@ -424,6 +456,7 @@
     </origam-main>
 
     <home-cta
+      v-if="!hasError"
       :surface="ctaSurface"
       :petals="ctaPetals"
     />
@@ -687,7 +720,7 @@
     }
   }
 
-  .search-families {
+  .search-categories {
     display: flex;
     flex: 1 1 auto;
     min-inline-size: 0;

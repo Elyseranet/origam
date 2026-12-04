@@ -19,20 +19,20 @@
     {
       "name": "location",
       "label": "location",
-      "tsType": "\"top\" | \"bottom\" | \"bottom-right\" | \"top-left\" | \"top-right\" | \"top-center\" | \"bottom-left\" | \"bottom-center\" | undefined",
+      "tsType": "\"top-left\" | \"top-right\" | \"top-center\" | \"bottom-left\" | \"bottom-right\" | \"bottom-center\" | \"top\" | \"bottom\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "bottom-right",
       "hasFactoryDefault": false,
       "options": [
-        "top",
-        "bottom",
-        "bottom-right",
         "top-left",
         "top-right",
         "top-center",
         "bottom-left",
-        "bottom-center"
+        "bottom-right",
+        "bottom-center",
+        "top",
+        "bottom"
       ],
       "control": "select",
       "description": "Anchor location on the viewport. Drives both the absolute\npositioning (top/bottom + left/right/center pinning) and the\n`direction` default.",

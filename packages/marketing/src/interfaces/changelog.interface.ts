@@ -35,3 +35,17 @@ export interface IChangelogVersion {
     summaryFallback: string
     highlights: IChangelogHighlight[]
 }
+
+/**
+ * A minor release and the patches that follow it (#1648): the unit of the
+ * /changelog timeline. `note` is the written line of the minor, `details` the
+ * highlights the note does not already say.
+ */
+export interface IChangelogMinor {
+    key: string
+    head: IChangelogVersion
+    patches: IChangelogVersion[]
+    breaking: boolean
+    note: { key: string, fallback: string }
+    details: IChangelogHighlight[]
+}

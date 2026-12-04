@@ -1,6 +1,7 @@
 <template>
 	<component
 			:is="tag"
+			ref="root"
 			:class="themeProviderClasses"
 			:data-theme="dataTheme"
 			:data-mode="dataMode"
@@ -14,7 +15,8 @@
 		lang="ts"
 		setup
 >
-	import { computed, inject, ref, useAttrs } from 'vue'
+	import { computed, inject, onBeforeUnmount, onMounted, ref, useAttrs } from 'vue'
+	import { ensureSystemPreference } from '../../composables/Commons/theme.composable'
 	import { provideDefaults } from '../../composables/Commons/defaults.composable'
 	import { ORIGAM_DEFAULTS_KEY } from '../../consts/Commons/defaults.const'
 	import { ORIGAM_THEME_DEFAULTS_KEY } from '../../consts/Commons/theme.const'
@@ -46,7 +48,44 @@
 	const attrs = useAttrs()
 
 	const dataTheme = computed(() => (props.theme === 'auto' ? undefined : props.theme))
-	const dataMode = computed(() => (props.mode === 'auto' ? undefined : props.mode))
+	/*********************************************************
+	 * effectiveMode (#1696)
+	 *
+	 * @description
+	 * A BRAND block (`[data-theme="X"]`) redeclares the whole token set on the
+	 * provider element, in light. With `mode="auto"` and no `data-mode` on that
+	 * same element, the dark sheet can never match it, so a dark page was lost
+	 * under every brand sub-tree. A CSS selector cannot copy an ancestor's
+	 * attribute onto this element, so `auto` is resolved here instead: the mode
+	 * of the closest ancestor `[data-mode]` (kept live by a MutationObserver),
+	 * else the system preference. Without a brand nothing needs resolving: the
+	 * element declares no tokens and inherits. Before mount (SSR) nothing is
+	 * known, so the element renders as before and resolves on mount.
+	 ********************************************************/
+	const root = ref<HTMLElement | null>(null)
+	const inheritedMode = ref<TModeResolved>()
+	const systemPrefersDark = ensureSystemPreference()
+	const isBrand = computed(() => !['auto', 'light', 'dark'].includes(props.theme))
+	let observer: MutationObserver | undefined
+
+	function readInheritedMode () {
+		const attr = root.value?.parentElement?.closest('[data-mode]')?.getAttribute('data-mode')
+		inheritedMode.value = attr === 'light' || attr === 'dark' ? attr : undefined
+	}
+
+	onMounted(() => {
+		readInheritedMode()
+		observer = new MutationObserver(readInheritedMode)
+		observer.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-mode'] })
+	})
+	onBeforeUnmount(() => observer?.disconnect())
+
+	const effectiveMode = computed<TModeResolved | undefined>(() => {
+		if (props.mode !== 'auto') return props.mode
+		if (!isBrand.value || !root.value) return undefined
+		return inheritedMode.value ?? (systemPrefersDark.value ? 'dark' : 'light')
+	})
+	const dataMode = effectiveMode
 	const themeProviderClasses = computed(() => {
 		return ['origam-theme-provider', attrs.class]
 	})
@@ -76,8 +115,7 @@
 	const parentDefaults = inject(ORIGAM_DEFAULTS_KEY, ref<IDefault>({}))
 	const scopedDefaults = computed<IDefault>(() => {
 		if (props.theme === 'auto' || !resolveThemeDefaults) return parentDefaults.value
-		const mode = props.mode === 'auto' ? undefined : (props.mode as TModeResolved)
-		return resolveThemeDefaults(props.theme, mode)
+		return resolveThemeDefaults(props.theme, effectiveMode.value)
 	})
 	provideDefaults(scopedDefaults, { scoped: true })
 </script>

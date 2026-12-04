@@ -12,7 +12,7 @@
       </origam-title>
 
       <p class="admin-dashboard__subtitle">
-        {{ t('admin.dashboard.subtitle', 'Overview of all reference families.') }}
+        {{ t('admin.dashboard.subtitle', 'Overview of all reference categories.') }}
         <origam-chip
           size="small"
           pill

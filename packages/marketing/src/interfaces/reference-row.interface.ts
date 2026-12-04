@@ -1,3 +1,5 @@
+import type { CUSTOMIZE_PREVIEW, EXPOSED_KIND } from '~/enums/reference-row.enum'
+import type { TPropGroupId } from '@origam/playground/types'
 import type { IComponentTypeRef } from '~/interfaces/components-catalog.interface'
 
 /**
@@ -68,4 +70,32 @@ export interface IReferenceRow {
     descriptionKey?: string
     /** English fallback description — always present. */
     descriptionFallback: string
+}
+
+/** Un membre exposé, lu dans le type que la base porte : sa nature, ses paramètres et ce qu'il renvoie (§4.4). */
+export interface IExposedView {
+    kind: EXPOSED_KIND
+    /** Noms des paramètres d'une méthode, sans leurs types : `props, exclude?`. */
+    params: string
+    /** Type de la valeur, ou type de retour d'une méthode. */
+    returns: string
+}
+
+/** Une ligne « Personnaliser » : une variable CSS vue par son jeton (§4.5 + §4.6). */
+export interface ICustomizeRow {
+    /** Chemin du jeton (`color.action.secondary.bg`), ou nom de la variable en pointillés quand le défaut est un littéral. */
+    title: string
+    /** La variable CSS à surcharger : `--origam-btn---background-color`. */
+    cssVar: string
+    /** Défaut littéral (`36px`) ; vide quand le défaut est un jeton, le titre le dit déjà. */
+    literal: string
+    preview: CUSTOMIZE_PREVIEW
+    descriptionKey: string
+    descriptionFallback: string
+}
+
+/** Les props d'un groupe de l'inspecteur du playground (§4.2). */
+export interface IPropGroup {
+    id: TPropGroupId
+    rows: IReferenceRow[]
 }

@@ -1,8 +1,8 @@
 {
   "kind": "type",
-  "exportedAt": "2026-12-02T22:15:53.869Z",
-  "sourceCommit": "2a20fc65a",
-  "entryCount": 521,
+  "exportedAt": "2026-12-04T15:49:32.374Z",
+  "sourceCommit": "aefddfb6d",
+  "entryCount": 522,
   "entries": [
     {
       "entry": {
@@ -5606,6 +5606,96 @@
       },
       "props": [],
       "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "type",
+        "slug": "component-module",
+        "name": "TComponentModule",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export type TComponentModule = 'core' | 'nav' | 'overlay' | 'feedback' | 'form' | 'data' | 'media' | 'chart'",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/types/Commons/component-module.type.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "story_url": null,
+        "doc_url": null,
+        "parent_slug": null,
+        "kind_extra": {
+          "typeKind": "type"
+        },
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "data",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "form",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "nav",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "overlay",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "core",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "feedback",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "media",
+          "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "chart",
+          "position": 7,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
       "params": [],
       "returns": [],
       "emits": [],
@@ -26333,7 +26423,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export type TStateEffectProps =\n    & IColorProps\n    & IBgColorProps\n    & IBorderProps\n    & IRoundedProps\n    & IElevationProps\n    & IPaddingProps\n    & IMarginProps\n    & IOpacityProps\n    & { gap?: boolean | number | string }",
+        "definition": "export type TStateEffectProps =\n    & IColorProps\n    & IBgColorProps\n    & IBorderProps\n    & IRoundedProps\n    & IElevationProps\n    & IPaddingProps\n    & IMarginProps\n    & IOpacityProps\n    & ITonalProps\n    & { gap?: boolean | number | string }",
         "signature": null,
         "tag": null,
         "value": null,
@@ -27156,16 +27246,16 @@
           "description_fallback": "Opens the link editor for the current selection — inserts or edits an anchor tag."
         },
         {
-          "value": "italic",
-          "position": 1,
-          "description_key": "types.detail.textarea_toolbar_command.italic",
-          "description_fallback": "Toggles italic on the current selection. Keyboard shortcut: Ctrl/Cmd+I."
-        },
-        {
           "value": "bold",
-          "position": 2,
+          "position": 1,
           "description_key": "types.detail.textarea_toolbar_command.bold",
           "description_fallback": "Toggles bold on the current selection. Keyboard shortcut: Ctrl/Cmd+B."
+        },
+        {
+          "value": "italic",
+          "position": 2,
+          "description_key": "types.detail.textarea_toolbar_command.italic",
+          "description_fallback": "Toggles italic on the current selection. Keyboard shortcut: Ctrl/Cmd+I."
         },
         {
           "value": "underline",

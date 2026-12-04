@@ -1,4 +1,5 @@
 import type { IReferenceRow } from '~/interfaces/reference-row.interface'
+import type { ICatalogImportable } from './catalog-import.interface'
 
 /**
  * An interface-API entry in the /interfaces catalogue.
@@ -26,7 +27,7 @@ export interface IInterfaceEntry {
  * consts/interfaces/{slug}.const.ts. Mirrors {@link ITypeDoc} but exposes a
  * `props` table and an `extends` chain instead of enum `values`.
  */
-export interface IInterfaceDoc {
+export interface IInterfaceDoc extends ICatalogImportable {
     /** Must match the catalog entry slug exactly */
     slug: string
     /** Display name with the I prefix, e.g. "IColorProps" */

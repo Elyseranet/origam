@@ -16,8 +16,10 @@
  *         --config=playwright.marketing.config.ts marketing-theme-builder
  */
 
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { requireMarketingDb } from './_support/require-marketing-db'
+import { readGeneratedTheme } from './_support/theming-code'
 
 // #835 — cette suite dépend de la base API-Reference (composants/tokens réels
 // via /theming). Échoue vite et clairement si elle manque, plutôt que chaque
@@ -52,7 +54,11 @@ async function waitForThemeBuilderReady (page: Page): Promise<void> {
     await page.locator('[data-cy="theming-nav-item-btn"]').waitFor({ state: 'visible', timeout: 15_000 })
 
     await page.waitForFunction(
-        () => Boolean((document.querySelector('#__nuxt') as unknown as { __vue_app__?: unknown } | null)?.__vue_app__),
+        // `isHydrating === false` : l'app est montée ET l'hydratation est finie (sinon un clic / un fill posé trop tôt est perdu, #889).
+        () => {
+            const app = (document.querySelector('#__nuxt') as unknown as { __vue_app__?: { config: { globalProperties: { $nuxt?: { isHydrating?: boolean } } } } } | null)?.__vue_app__
+            return app?.config.globalProperties.$nuxt?.isHydrating === false
+        },
         undefined,
         { timeout: 15_000 }
     )
@@ -60,9 +66,7 @@ async function waitForThemeBuilderReady (page: Page): Promise<void> {
 
 /** Lit le texte du bloc de code généré (OrigamCode rend un <pre><code>). */
 async function generatedCode (page: Page): Promise<string> {
-    const block = page.locator('[data-cy="theming-generated-code"]')
-    await expect(block).toBeVisible()
-    return (await block.innerText()).trim()
+    return readGeneratedTheme(page)
 }
 
 /** Évalue le tableau `[...]` du module généré → IOrigamTheme[]. */
@@ -122,12 +126,106 @@ test.describe('Theme Builder · structure (UI validée)', () => {
         expect(await page.locator('[data-cy="theming-nav-item-btn"]').count()).toBe(0)
     })
 
-    test('le panneau de contrôles a les onglets Props et CSS Tokens', async ({ page }) => {
+    test('le panneau de contrôles a les onglets Props et Jetons, sans chiffre nu (§6.1)', async ({ page }) => {
         await page.goto('/theming', { waitUntil: 'load' })
         await waitForThemeBuilderReady(page)
 
-        await expect(page.locator('[data-cy="theming-tab-props"]')).toBeVisible()
-        await expect(page.locator('[data-cy="theming-tab-tokens"]')).toBeVisible()
+        const props = page.locator('[data-cy="theming-tab-props"]')
+        const tokens = page.locator('[data-cy="theming-tab-tokens"]')
+        await expect(props).toBeVisible()
+        await expect(tokens).toBeVisible()
+        await expect(props).toHaveText(/Props\s*\d+ props/)
+        await expect(tokens).toHaveText(/Tokens\s*\d+ tokens?/)
+    })
+
+    test('§6.1 — le résumé est dans la barre, avec « Télécharger .ts » en action principale, sans doublon', async ({ page }) => {
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForThemeBuilderReady(page)
+
+        const topbar = page.locator('[data-cy="theming-topbar"]')
+        await expect(topbar.locator('[data-cy="theming-mods"]')).toContainText('No changes yet')
+        await expect(topbar.locator('[data-cy="theming-export-ts"]')).toContainText('my-theme.ts')
+        await expect(topbar.locator('[data-cy="theming-view-code"]')).toBeVisible()
+        // Les actions du bas ont disparu : il n'y en a plus qu'un jeu.
+        await expect(page.locator('[data-cy="theming-export-ts"]')).toHaveCount(1)
+        await expect(page.locator('[data-cy="theming-output"]')).toHaveCount(0)
+    })
+
+    test('§6.2 — le panneau Thème a des groupes aux libellés humains, pas des clés de code', async ({ page }) => {
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForThemeBuilderReady(page)
+
+        await page.locator('[data-cy="theming-scope-theme"]').click()
+        const nav = page.locator('[data-cy="theming-theme-nav"]')
+        await expect(nav).toContainText('Surfaces')
+        await expect(nav).toContainText('Status feedback')
+        expect(await nav.innerText()).not.toMatch(/COLOR\.|TYPO\.|MOTION\./i)
+    })
+
+    test('§6.2 — une variable globale éditée repeint la scène d’aperçu ET part dans `vars` (.ts et JSON)', async ({ page }) => {
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForThemeBuilderReady(page)
+
+        await page.locator('[data-cy="theming-scope-theme"]').click()
+        await page.locator('[data-cy="theming-theme-nav-color.action"]').click()
+
+        const sceneBtn = page.locator('[data-cy="theming-scene"] .origam-btn--variant-flat').first()
+        await expect(sceneBtn).toBeVisible()
+        const before = await sceneBtn.evaluate(el => getComputedStyle(el).backgroundColor)
+
+        const field = page.locator('[data-cy="theming-theme-var-color.action.primary.bg"] input').first()
+        await field.fill('#ff0000')
+        await field.press('Tab')
+
+        await expect.poll(() => sceneBtn.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 0, 0)')
+        expect(before).not.toBe('rgb(255, 0, 0)')
+
+        const light = parseExportedArray(await generatedCode(page)).find(e => e.mode === 'light') as { vars?: { color?: { action?: { primary?: { bg?: string } } } } }
+        expect(light.vars?.color?.action?.primary?.bg).toBe('#ff0000')
+
+        const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-cy="theming-export-json"]').click()])
+        const json = JSON.parse(readFileSync(await download.path(), 'utf8')) as Array<{ mode: string, vars?: { color?: { action?: { primary?: { bg?: string } } } } }>
+        expect(json.find(e => e.mode === 'light')?.vars?.color?.action?.primary?.bg).toBe('#ff0000')
+    })
+
+    test('§6.2 — chaque jeton : chemin en titre, signification dessous, variable CSS en infobulle', async ({ page }) => {
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForThemeBuilderReady(page)
+
+        await page.locator('[data-cy="theming-scope-theme"]').click()
+        const row = page.locator('[data-cy="theming-theme-var-color.surface.default"] .tb-row__var')
+        await expect(row.locator('.tb-row__path')).toContainText('color.surface.')
+        await expect(row.locator('.tb-row__meaning')).toHaveText('default')
+        await expect(row).toHaveAttribute('title', '--origam-color__surface---default')
+    })
+
+    test('§6.1 — la modale du code montre un mode à la fois (Clair / Sombre)', async ({ page }) => {
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForThemeBuilderReady(page)
+
+        await page.locator('[data-cy="theming-view-code"]').click()
+        const block = page.locator('[data-cy="theming-generated-code"]')
+        await expect(block).toContainText('"light"')
+        await expect(block).not.toContainText('"dark"')
+        await page.locator('[data-cy="theming-code-mode-dark"]').click()
+        await expect(block).toContainText('"dark"')
+        await expect(block).not.toContainText('"light"')
+    })
+
+    test('§6.2 — une variable du thème éditée repart dans `vars` à l’export', async ({ page }) => {
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForThemeBuilderReady(page)
+
+        await page.locator('[data-cy="theming-scope-theme"]').click()
+        await page.locator('[data-cy="theming-theme-nav-rounded"]').click()
+        const field = page.locator('[data-cy="theming-theme-var-rounded.md"] input').first()
+        await field.fill('3px')
+        await field.press('Tab')
+
+        const arr = parseExportedArray(await generatedCode(page))
+        const light = arr.find(e => e.mode === 'light') as { vars?: { rounded?: Record<string, string> }, cssVars?: Record<string, string> }
+        expect(light.vars?.rounded?.md).toBe('3px')
+        expect(Object.keys(light.cssVars ?? {})).not.toContain('--origam-radius---md')
     })
 })
 
@@ -416,10 +514,12 @@ test.describe('Theme Builder · modes Light/Dark + Split', () => {
         await page.goto('/theming', { waitUntil: 'load' })
         await waitForThemeBuilderReady(page)
 
-        await page.locator('[data-cy="theming-split-btn"]').click()
-        await page.waitForTimeout(300)
-
-        expect(await page.locator('[data-cy="theming-mode-toggle"]').count()).toBe(0)
+        // Un clic posé avant la fin de l'hydratation est perdu : on ne re-clique que tant que le toggle est là.
+        const toggle = page.locator('[data-cy="theming-mode-toggle"]')
+        await expect(async () => {
+            if (await toggle.count()) await page.locator('[data-cy="theming-split-btn"]').click()
+            await expect(toggle).toHaveCount(0, { timeout: 1_000 })
+        }).toPass({ timeout: 15_000 })
         await expect(page.locator('[data-cy="theming-preview-pane-light"]')).toBeVisible()
         await expect(page.locator('[data-cy="theming-preview-pane-dark"]')).toBeVisible()
     })
@@ -485,10 +585,14 @@ test.describe('Theme Builder · catalogue complet (#25)', () => {
         await page.goto('/theming', { waitUntil: 'load' })
         await waitForThemeBuilderReady(page)
 
-        await page.locator('[data-cy="theming-nav-search"] input').fill('ProgressLinear')
-        await page.waitForTimeout(300)
-        await page.locator('[data-cy="theming-nav-item-progress-linear"]').click()
-        await page.waitForTimeout(300)
+        // `__vue_app__` existe avant la fin de l'hydratation : un `fill` posé trop tôt est
+        // écrasé par le rendu SSR. On le rejoue jusqu'à ce que le filtre tienne.
+        const item = page.locator('[data-cy="theming-nav-item-progress-linear"]')
+        await expect(async () => {
+            await page.locator('[data-cy="theming-nav-search"] input').fill('ProgressLinear')
+            await expect(item).toBeVisible({ timeout: 1_000 })
+        }).toPass({ timeout: 15_000 })
+        await item.click()
 
         await expect(page.locator('[data-cy="theming-live-progress-linear-light"]')).toBeVisible()
     })

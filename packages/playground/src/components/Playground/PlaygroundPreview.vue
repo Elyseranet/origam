@@ -180,6 +180,9 @@
             min-height: 0;
             overflow: auto;
             padding: var(--pg-preview__stage---padding, 24px);
+            background-color: var(--pg-preview__stage---background-color, var(--origam-color__surface---default));
+            background-image: radial-gradient(var(--pg-preview__stage---dot-color, color-mix(in srgb, currentColor 22%, transparent)) 1px, transparent 1px);
+            background-size: var(--pg-preview__stage---dot-gap, 14px) var(--pg-preview__stage---dot-gap, 14px);
         }
 
         &__root {
@@ -219,7 +222,7 @@
             padding: 8px 16px;
             font-size: 0.8em;
             opacity: 0.6;
-            border-block-start: 1px solid var(--pg-preview__foot---border-color, #e5e5e5);
+            border-block-start: 1px solid var(--pg-preview__foot---border-color, var(--origam-color__border---default, #e5e5e5));
             margin: 0;
             min-height: 1.2em;
         }
@@ -230,7 +233,6 @@
     :root {
         --pg-preview__stage---padding: 24px;
         --pg-preview__stage---gap: 16px;
-        --pg-preview__foot---border-color: #e5e5e5;
         --pg-preview__instance---outline-color: var(--origam-color__action--primary---bg, currentColor);
         --pg-preview__instance---outline-offset: 2px;
         --pg-preview__instance--hover---outline-width: 2px;

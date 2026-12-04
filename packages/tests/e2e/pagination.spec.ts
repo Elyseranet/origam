@@ -38,14 +38,14 @@ test.describe('OrigamPagination', () => {
     test.setTimeout(45000)
 
     test('Basic variant — pagination nav is rendered', async ({ page }) => {
-        await page.goto(variantUrl(21), { waitUntil: 'domcontentloaded' })
+        await page.goto(variantUrl(22), { waitUntil: 'domcontentloaded' })
 
         const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
         await expect(sandbox.getByRole('navigation').first()).toBeVisible({ timeout: 12000 })
     })
 
     test('Basic variant — page buttons are rendered', async ({ page }) => {
-        await page.goto(variantUrl(21), { waitUntil: 'domcontentloaded' })
+        await page.goto(variantUrl(22), { waitUntil: 'domcontentloaded' })
 
         const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
         const nav = sandbox.getByRole('navigation').first()
@@ -98,7 +98,7 @@ test.describe('OrigamPagination', () => {
     })
 
     test('Playground — pagination renders with all controls', async ({ page }) => {
-        await page.goto(variantUrl(21), { waitUntil: 'domcontentloaded' })
+        await page.goto(variantUrl(22), { waitUntil: 'domcontentloaded' })
 
         const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
         await expect(sandbox.getByRole('navigation').first()).toBeVisible({ timeout: 12000 })

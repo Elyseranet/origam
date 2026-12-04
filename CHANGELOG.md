@@ -16,6 +16,73 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.49.0] - 2026-12-03
+
+### Added — `tonal` : forme tonale d'une intention sur Alert, Snackbar, Badge, Avatar et Chip (#1744)
+
+- Nouvelle prop `tonal` (`ITonalProps`, interface Commons) : fond pâle `bgSubtle` de l'intention, texte `fgSubtle`, bordure assortie (`border` pour success, warning, danger et info ; `fgSubtle` pour primary, qui n'a pas de jeton `border`). L'intention est la première trouvée parmi `status`, `bgColor` et `color`. Valeurs : `primary`, `success`, `warning`, `danger`, `info`. `secondary`, `neutral` et `ghost` n'ont pas de jeton `bgSubtle` et gardent leur surface.
+- Une couleur `color` personnalisée (hex, `var()`) peint toujours le texte ; un `borderColor` explicite l'emporte sur la bordure tonale.
+- Ce n'est pas un preset de `variant` (ADR-005 D7) : une table de preset est un sac de props statique, alors que la surface tonale dépend d'une intention dynamique. La prop est consommée une seule fois, dans `useStateEffect`.
+- Contraste mesuré en navigateur (WCAG, texte sur le fond de page composé, `bgSubtle` étant translucide) : clair 4,65 à 6,04 ; sombre 5,21 à 10,43, soit au moins 4,5:1 pour chaque intention et chaque composant.
+
+### Fixed — Alert, Snackbar, Badge, Chip : les jetons de statut et la bordure d'intention peignent enfin (#1744)
+
+- **Alert** : la classe de statut relaie `--origam-alert--{statut}---border` sur `--origam-alert---border-color` (elle ne posait que le fond et le texte).
+- **Snackbar** et **Badge** : le statut ne force plus l'intention en inline (`statusForcesIntent` à `false`, comme Alert depuis #1654). Les jetons `--origam-snackbar--{statut}---bg/fg/border` et `--origam-badge--{statut}---background-color/---color` redéclarés par un thème peignent désormais, et un `bgColor` / `color` explicite l'emporte sur le statut. Le wrapper de Snackbar porte la classe de statut et peint la surface ; l'item intérieur est transparent et hérite la couleur du texte.
+- **Chip** : le thème par défaut n'épingle plus la bordure du chip sur `--origam-color__action--primary---bg` ; avec `border`, la bordure suit `color` (`currentColor`).
+- Rupture assumée, comme les précédentes tant qu'aucune application cliente ne dépend du paquet : un `bgColor` posé en même temps qu'un `status` sur Snackbar ou Badge peint désormais le `bgColor`, plus le statut.
+
+## [2.48.13] - 2026-12-03
+
+### Added — props thémables manquantes : `OrigamPagination` `rounded`, `OrigamChart` `border` (#1745)
+
+- `OrigamPagination` étend désormais `IRoundedProps` : `rounded` (et les coins) arrondit la barre et alimente `--origam-pagination---border-radius`, que les boutons de page, premier, précédent, suivant et dernier lisent déjà. Sans `rounded`, rien ne change (8px par défaut).
+- `OrigamChart` et ses 21 familles étendent `IBorderProps` (via `IChartBaseProps` / `IChartProps`) : `border`, `borderTop`… posent un filet sur la surface du graphique ; `OrigamChart` les relaie à la famille active.
+- `OrigamPicker` : rien à ajouter. Il hérite de `ISheetProps` (`IBorderProps`, `IRoundedProps`, `IElevationProps`) et les relaie déjà à `<OrigamSheet>` ; mesuré dans un vrai navigateur, `rounded`, `border` et `elevation` agissent.
+- `OrigamBadge` `color="danger"` reste violet : ce n'est pas un défaut du DS. `color` est la couleur du texte (`IColorProps`), le fond se règle avec `bgColor`. Mesuré : `color="danger"` donne fond `rgb(106, 86, 246)`, texte rouge pâle ; `bg-color="danger"` donne fond `rgb(220, 38, 38)`. La fiche marketing doit passer `bg-color`.
+- Vérifié : e2e `theme-props-1745.spec.ts` (rouge sur le parent, vert ensuite), `pagination.spec.ts`.
+
+## [2.48.12] - 2026-12-03
+
+### Fixed — `OrigamThemeProvider` : `mode="auto"` sous une marque suit le mode hérité (#1696)
+
+- Cause : un bloc de marque (`[data-theme="X"]`) redéclare tout le jeu de jetons, en clair, sur l'élément du provider. En `mode="auto"`, le provider n'émettait pas de `data-mode`, si bien que la feuille sombre ne pouvait jamais s'appliquer : une page sombre redevenait claire dans tout sous-arbre de marque.
+- Correctif : sous une marque, `auto` se résout au mode de l'ancêtre `[data-mode]` le plus proche, tenu à jour par un `MutationObserver`, sinon à la préférence système. Sans marque, rien ne change : l'élément ne déclare aucun jeton et hérite. En SSR, le rendu est inchangé et la résolution se fait au montage.
+- `ensureSystemPreference` est désormais exporté par `theme.composable`.
+- Vérifié : TU `OrigamThemeProvider.spec.ts`, e2e `theme-provider.spec.ts` et `marketing-playground-host.spec.ts` (aperçu en Auto, sites clair et sombre).
+
+## [2.48.11] - 2026-12-03
+
+### Added — `BASE_COMPONENTS` et `TComponentModule` : les briques de base classées par module cible (#1716)
+
+- `BASE_COMPONENTS` (exporté depuis les consts) liste, pour chaque module de la taxonomie ADR-006 (`core`, `nav`, `overlay`, `feedback`, `form`, `data`, `media`, `chart`), les briques sur lesquelles ce module se construit : `overlay` → `Overlay` ; `form` → `Input`, `Field`, `Picker`, `SelectionControl`, `Label`, `Messages`, `Counter`.
+- C'est un classement seulement : aucun fichier n'est déplacé avant la séparation en modules de la 3.0.0 (#1708). Une brique appartient à son module cible, pas à un « commons » global.
+- Vérifié : le TU `base-components-1716.spec.ts` recalcule le classement et échoue s'il dérive.
+
+## [2.48.10] - 2026-12-03
+
+### Security — `isCssColor` refuse une couleur qui injecte des déclarations CSS (#1674)
+
+- Cause : seul le début de la valeur était ancré, donc `#fff; position: fixed` passait pour une couleur et se retrouvait interpolé dans le style inline et dans les règles `useStyle`.
+- Correctif : une valeur contenant `;`, `{`, `}`, `\`, `<`, `>`, `@`, `/*` ou un appel `url(` / `image(` / `image-set(` / `src(` / `expression(` n'est plus reconnue comme couleur. Elle est ignorée, comme toute valeur qui n'est pas une couleur.
+- Vérifié : TU `color.util.spec.ts` et e2e `color-injection.spec.ts`, rouges sur le parent, verts après.
+
+## [2.48.9] - 2026-12-03
+
+### Fixed — `OrigamExpansionPanel` : le voile de survol de l'en-tête ne recouvre plus tout le panneau (#1704)
+
+- Cause : l'en-tête n'était pas positionné, son `__overlay` (absolu, 100 % × 100 %) se calait sur la racine du panneau et couvrait aussi le contenu — survol, clics et sélection de texte bloqués dans le contenu ouvert.
+- Correctif : `position: relative` sur la racine de l'en-tête ; le comportement visuel du survol est inchangé, confiné à l'en-tête.
+- Vérifié : e2e `expansion-panel.spec.ts` (`elementFromPoint` sur le contenu, boîte du voile = boîte de l'en-tête), rouge sur le parent, vert après.
+
+## [2.48.8] - 2026-12-02
+
+### Fixed — `border` sans valeur (`<origam-alert border>`) peint enfin une bordure (#1653)
+
+- Cause : `useBorder` n'émettait que la classe `.origam--border-thin` pour la valeur booléenne `true` ; la règle scoped de l'Alert, plus spécifique, lisait un token à 0 et gagnait. Les valeurs `thin` / `thick` / nombre / côté passaient déjà, en inline.
+- Correctif : `true` émet la même largeur inline que `thin`. Cascade du DS inchangée, API inchangée.
+- Vérifié : e2e `alert-border.spec.ts`, rouge sur le parent, vert après ; Card, Chip, Avatar, Btn, List, Drawer inchangés (1 px avant et après).
+
 ## [2.48.7] - 2026-12-02
 
 ### Changed — dépendances Vue (#1666)

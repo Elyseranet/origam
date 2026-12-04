@@ -18,6 +18,84 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.49.0',
+        date: '2026-12-03',
+        type: 'minor',
+        summaryKey: 'changelog.versions.v2490.summary',
+        summaryFallback: '1 addition and 1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v2490.h1', textFallback: 'tonal : forme tonale d\'une intention sur Alert, Snackbar, Badge, Avatar et Chip (#1744)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2490.h2', textFallback: 'Alert, Snackbar, Badge, Chip : les jetons de statut et la bordure d\'intention peignent enfin (#1744)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.48.13',
+        date: '2026-12-03',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v24813.summary',
+        summaryFallback: '1 addition. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v24813.h1', textFallback: 'props thémables manquantes : OrigamPagination rounded, OrigamChart border (#1745)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.48.12',
+        date: '2026-12-03',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v24812.summary',
+        summaryFallback: '1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v24812.h1', textFallback: 'OrigamThemeProvider : mode="auto" sous une marque suit le mode hérité (#1696)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.48.11',
+        date: '2026-12-03',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v24811.summary',
+        summaryFallback: '1 addition. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v24811.h1', textFallback: 'BASE_COMPONENTS et TComponentModule : les briques de base classées par module cible (#1716)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.48.10',
+        date: '2026-12-03',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v24810.summary',
+        summaryFallback: '1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v24810.h1', textFallback: 'isCssColor refuse une couleur qui injecte des déclarations CSS (#1674)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.48.9',
+        date: '2026-12-03',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v2489.summary',
+        summaryFallback: '1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2489.h1', textFallback: 'OrigamExpansionPanel : le voile de survol de l\'en-tête ne recouvre plus tout le panneau (#1704)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.48.8',
+        date: '2026-12-02',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v2488.summary',
+        summaryFallback: '1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2488.h1', textFallback: 'border sans valeur (<origam-alert border>) peint enfin une bordure (#1653)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.48.7',
         date: '2026-12-02',
         type: 'patch',

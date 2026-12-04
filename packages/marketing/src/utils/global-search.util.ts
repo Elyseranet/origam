@@ -8,14 +8,14 @@
  * le composant rend UN `<button>` par commande retenue et sa recherche floue
  * (sous-séquence) retient presque tout dès 2 caractères. Avec ~2 800 entrées
  * c'est des milliers de nœuds. On lui transmet donc une liste déjà restreinte
- * à la famille choisie, à la requête, et plafonnée — il n'a plus qu'à
+ * à la catégorie choisie, à la requête, et plafonnée — il n'a plus qu'à
  * ré-ordonner quelques dizaines de lignes.
  */
 import type { ICommand } from 'origam/interfaces'
 
-import { CATALOG_FAMILIES } from '../consts/catalog-family.const'
-import { GLOBAL_SEARCH_FAMILY_ICONS } from '../consts/global-search.const'
-import type { ICatalogFamily } from '../interfaces/catalog-family.interface'
+import { CATALOG_CATEGORIES } from '../consts/catalog-category.const'
+import { GLOBAL_SEARCH_CATEGORY_ICONS } from '../consts/global-search.const'
+import type { ICatalogCategory } from '../interfaces/catalog-category.interface'
 import type { IGlobalSearchEntry, IGlobalSearchStaticPage } from '../interfaces/global-search.interface'
 import type { TTranslate } from '../types/global-search.type'
 
@@ -24,34 +24,34 @@ export function globalSearchCommandId (kind: string, slug: string): string {
     return `${kind}-${slug}`
 }
 
-/** Chemin applicatif brut (sans préfixe de locale) d'une commande de famille, ou `null`. */
-export function globalSearchFamilyHref (commandId: string): string | null {
-    const family = CATALOG_FAMILIES.find(f => commandId.startsWith(`${f.kind}-`))
+/** Chemin applicatif brut (sans préfixe de locale) d'une commande de catégorie, ou `null`. */
+export function globalSearchCategoryHref (commandId: string): string | null {
+    const category = CATALOG_CATEGORIES.find(f => commandId.startsWith(`${f.kind}-`))
 
-    if (!family) return null
+    if (!category) return null
 
-    return `${family.route}/${commandId.slice(family.kind.length + 1)}`
+    return `${category.route}/${commandId.slice(category.kind.length + 1)}`
 }
 
-/** Commandes d'une famille. Les membres de famille de composant (sans page) sont écartés. */
-export function buildFamilyCommands (
-    family: ICatalogFamily,
+/** Commandes d'une catégorie. Les membres de famille de composant (sans page) sont écartés. */
+export function buildCategoryCommands (
+    category: ICatalogCategory,
     entries: ReadonlyArray<IGlobalSearchEntry>,
     t: TTranslate
 ): ICommand[] {
-    const group = t(family.labelKey, family.labelFallback)
+    const group = t(category.labelKey, category.labelFallback)
     const commands: ICommand[] = []
 
     for (const entry of entries) {
         if (entry.parentSlug) continue
 
         commands.push({
-            id: globalSearchCommandId(family.kind, entry.slug),
+            id: globalSearchCommandId(category.kind, entry.slug),
             label: entry.name,
             description: entry.descriptionFallback,
-            icon: entry.icon || GLOBAL_SEARCH_FAMILY_ICONS[family.kind],
+            icon: entry.icon || GLOBAL_SEARCH_CATEGORY_ICONS[category.kind],
             group,
-            keywords: [entry.slug, (entry.category ?? entry.domain ?? '').toLowerCase(), family.kind],
+            keywords: [entry.slug, (entry.category ?? entry.domain ?? '').toLowerCase(), category.kind],
             perform: () => undefined
         })
     }

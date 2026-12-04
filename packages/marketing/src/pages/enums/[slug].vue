@@ -47,7 +47,7 @@
 
     <template v-else>
       <enso-page-header
-        family="catalog"
+        category="catalog"
         title-id="enum-title"
       >
         <template #breadcrumb>
@@ -62,7 +62,7 @@
         </template>
 
         <template #title>
-          {{ enumName }}
+          <breakable-text :text="enumName" />
         </template>
 
         <template
@@ -73,74 +73,38 @@
         </template>
 
         <template #default>
-          <div class="enum-hero__chips">
-            <origam-chip
-              color="secondary"
-              size="small"
-              variant="outlined"
-              class="enum-hero__kind-chip"
-            >
-              {{ t('enums.kind.enum', 'enum') }}
-            </origam-chip>
-
-            <origam-chip
-              v-if="enumCategory"
-              size="small"
-              variant="tonal"
-              class="enum-hero__category-chip"
-            >
-              {{ enumCategory }}
-            </origam-chip>
-          </div>
-
-          <div class="enum-hero__bottom">
-            <nav
-              v-if="displayDoc?.sourceFile"
-              class="enum-hero__actions"
-              :aria-label="t('enums.detail.external_links_label', 'External resources')"
-            >
-              <origam-btn
-                :href="sourceUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="text"
-                size="small"
-                prepend-icon="mdi-github"
-                data-cy="enum-source-link"
-              >
-                {{ t('enums.detail.hero.source_label', 'Source') }}
-              </origam-btn>
-            </nav>
-          </div>
+          <catalog-fiche-meta
+            kind="enum"
+            :slug="slug"
+            :tags="heroTags"
+            :source-url="heroSourceUrl"
+            :source-label="t('enums.detail.hero.source_label', 'Source')"
+            :links-label="t('enums.detail.external_links_label', 'External resources')"
+            :import-statement="displayDoc?.importStatement"
+          />
         </template>
       </enso-page-header>
 
       <catalog-fiche
         :sections="tocSections"
-        family="enum"
+        category="enum"
       >
         <catalog-band
           id="section-definition"
           class="enum-definition"
-          :eyebrow="t('enums.detail.definition.eyebrow', 'TypeScript')"
+          :eyebrow="t('catalog_fiche.definition_eyebrow', 'What it is')"
           :title="t('enums.detail.definition.title', 'Definition')"
-          :lead="t('enums.detail.definition.desc', 'The TypeScript definition as found in the origam source. Click the copy icon to copy the snippet.')"
+          :lead="t('catalog_fiche.definition_lead', 'What this is and where it is used. The TypeScript declaration stays one click away.')"
           data-cy="enum-definition"
         >
 
-          <div
+          <catalog-definition
             v-if="displayDoc?.definition"
-            class="enum-definition__code-wrap"
+            :summary="definitionSummary"
+            :facts="definitionFacts"
+            :code="displayDoc.definition"
             data-cy="enum-definition-code"
-          >
-            <origam-code
-              :code="displayDoc.definition"
-              lang="typescript"
-              copyable
-              :line-numbers="true"
-              class="enum-definition__code"
-            />
-          </div>
+          />
 
           <div
             v-else
@@ -184,7 +148,27 @@
             :items="displayDoc?.values ?? []"
             row-prefix="enum-value"
             data-cy="enum-values-list"
-          />
+          >
+            <template #name="{ label, item }">
+              {{ label }}
+              <origam-chip
+                v-if="item.value"
+                size="x-small"
+                variant="tonal"
+                color="primary"
+                :border="0"
+                class="enum-values__value"
+                :data-cy="`enum-value-literal-${label}`"
+              >
+                = {{ item.value }}
+              </origam-chip>
+            </template>
+
+            <!-- La valeur est déjà dans la puce du nom : pas de seconde ligne « Défaut ». -->
+            <template #value>
+              <span />
+            </template>
+          </row-list>
         </catalog-band>
 
         <catalog-band
@@ -197,59 +181,10 @@
           data-cy="enum-used-by"
         >
 
-          <origam-grid
-            tag="ul"
-            columns="repeat(auto-fill, minmax(200px, 1fr))"
-            gap="1rem"
-            class="enum-used-by__grid"
-            data-cy="enum-used-by-grid"
-          >
-            <origam-grid-item
-              v-for="ref in displayDoc?.usedBy"
-              :key="`${ref.slug}-${ref.propName}`"
-              tag="li"
-              class="enum-used-by__item"
-            >
-              <nuxt-link
-                :to="`/components/${ref.slug}`"
-                class="enum-used-by__link"
-                :aria-label="`${ref.name} — prop: ${ref.propName}`"
-                :data-cy="`enum-used-by-card-${ref.slug}`"
-              >
-                <origam-card class="enum-used-by__card">
-                  <template #default>
-                    <div class="enum-used-by__card-inner">
-                      <div class="enum-used-by__card-head">
-                        <origam-title
-                          tag="h3"
-                          class="enum-used-by__card-name"
-                        >
-                          {{ ref.name }}
-                        </origam-title>
-
-                        <origam-icon
-                          icon="mdi-arrow-right"
-                          size="16"
-                          class="enum-used-by__card-arrow"
-                          aria-hidden="true"
-                        />
-                      </div>
-
-                      <p class="enum-used-by__card-prop">
-                        <origam-code
-                          :code="`prop: ${ref.propName}`"
-                          lang="plaintext"
-                          compact
-                          :copyable="false"
-                          class="enum-used-by__card-prop-code"
-                        />
-                      </p>
-                    </div>
-                  </template>
-                </origam-card>
-              </nuxt-link>
-            </origam-grid-item>
-          </origam-grid>
+          <catalog-used-by
+            :entries="usedByEntries"
+            prefix="enum"
+          />
         </catalog-band>
 
         <catalog-band
@@ -287,13 +222,13 @@
           </div>
         </catalog-band>
         <catalog-band
-          v-if="hasRelatedFamilies"
+          v-if="hasRelatedCategories"
           id="section-ecosystem"
           :eyebrow="t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem')"
-          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other families')"
+          :title="t('catalog_fiche.ecosystem_title', 'The same subject in the other categories')"
           data-cy="catalog-ecosystem"
         >
-          <catalog-related-families
+          <catalog-related-categories
             kind="enum"
             :slug="slug"
           />
@@ -314,19 +249,38 @@
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'
+import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
 import { useReferenceDoc } from '~/composables/useApiReference'
-import { useCatalogRelatedFamilies } from '~/composables/useCatalogRelatedFamilies'
+import { useLocaleHref } from '~/composables/useLocaleHref'
+import { catalogDefinitionFacts } from '~/utils/catalog-definition.util'
+import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IEnumDoc } from '~/interfaces/enums-catalog.interface'
 
-const { t } = useT()
+const { t, tn } = useT()
+const { localeHref } = useLocaleHref()
 const route = useRoute()
 
 const slug = computed(() => route.params.slug as string)
 
 const { data: displayDoc } = await useReferenceDoc<IEnumDoc>('enum', slug)
+
+/** §5.2-A — la phrase écrite de la fiche (jamais assemblée depuis des compteurs) + ses faits étiquetés. */
+const definitionSummary = computed(() => (displayDoc.value?.descriptionFallback ? t(displayDoc.value.descriptionKey, displayDoc.value.descriptionFallback) : ''))
+const definitionFacts = computed(() => (displayDoc.value ? catalogDefinitionFacts('enum', displayDoc.value, t, tn) : []))
+
+/** §5.3 — une ligne par référence ; au-delà de 12, « 12 des N » + « Voir les N » (CatalogUsedBy). */
+const usedByEntries = computed(() =>
+    (displayDoc.value?.usedBy ?? []).map(ref => ({
+        key: ref.slug,
+        name: ref.name,
+        to: localeHref(`/components/${ref.slug}`),
+        context: t('catalog_fiche.used_by_prop', 'prop'),
+        contextCode: ref.propName,
+    }))
+)
 const relatedProps = reactive({ kind: 'enum' as const, slug })
-const { hasRelated: hasRelatedFamilies } = useCatalogRelatedFamilies(relatedProps)
+const { hasRelated: hasRelatedCategories } = useCatalogRelatedCategories(relatedProps)
 const sourceUrl = computed(() => githubSourceUrl(displayDoc.value?.sourceFile ?? ''))
 
 const hasValues   = computed(() => (displayDoc.value?.values?.length ?? 0) > 0)
@@ -335,6 +289,20 @@ const hasUsedBy   = computed(() => (displayDoc.value?.usedBy?.length ?? 0) > 0)
 
 const enumName         = computed(() => displayDoc.value?.name ?? slug.value)
 const enumCategory     = computed(() => displayDoc.value?.category ?? '')
+
+/*********************************************************
+ * En-tête
+ *
+ * @description
+ * Les tags (catégorie, genre, statut) et le lien Source que `CatalogFicheMeta`
+ * pose sous l'introduction (#1700). Un tag sans libellé n'est pas rendu.
+ ********************************************************/
+const heroTags = computed<ICatalogFicheTag[]>(() => [
+    { key: 'kind', label: t('enums.kind.enum', 'enum') },
+    { key: 'category', label: enumCategory.value }
+].filter(tag => tag.label))
+
+const heroSourceUrl = computed(() => displayDoc.value?.sourceFile ? sourceUrl.value : undefined)
 const enumDescKey      = computed(() => displayDoc.value?.descriptionKey ?? '')
 const enumDescFallback = computed(() => displayDoc.value?.descriptionFallback ?? '')
 
@@ -344,7 +312,7 @@ const tocSections = computed(() => {
     if (hasValues.value)   sections.push({ id: 'section-values',   label: t('enums.detail.values.title', 'Members') })
     if (hasUsedBy.value)   sections.push({ id: 'section-used-by',  label: t('enums.detail.used_by.title', 'Used by') })
     if (hasExamples.value) sections.push({ id: 'section-examples', label: t('enums.detail.examples.title', 'Examples') })
-    if (hasRelatedFamilies.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
+    if (hasRelatedCategories.value) sections.push({ id: 'section-ecosystem', label: t('catalog_fiche.ecosystem_eyebrow', 'Ecosystem') })
     return sections
 })
 
@@ -398,39 +366,6 @@ useSeoMeta({
     }
 }
 
-.enum-hero {
-    &__chips {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-
-    &__kind-chip {
-        font-family: var(--origam-font__family---mono, monospace);
-        font-size: 0.625rem;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-    }
-
-    &__category-chip {
-        font-size: var(--origam-font__size---sm, 0.75rem);
-    }
-
-    &__bottom {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---4, 1rem);
-        flex-wrap: wrap;
-    }
-
-    &__actions {
-        display: flex;
-        gap: var(--origam-space---2, 0.5rem);
-        flex-wrap: wrap;
-    }
-}
-
 .enum-definition {
     &__code-wrap {
         overflow-x: auto;
@@ -471,6 +406,11 @@ useSeoMeta({
 }
 
 .enum-values {
+    /* Les lignes reposent sur une carte (maquette §5.4) : la puce lavande s'y détache. */
+    :deep(.prop-list) {
+        background: var(--origam-color__surface---raised);
+    }
+
     &__list {
         display: flex;
         flex-direction: column;
@@ -529,77 +469,6 @@ useSeoMeta({
     }
 }
 
-.enum-used-by {
-    &__grid {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    &__item {
-        list-style: none;
-    }
-
-    &__link {
-        display: flex;
-        flex-direction: column;
-        block-size: 100%;
-        text-decoration: none;
-        color: inherit;
-        border-radius: var(--origam-radius---lg, 12px);
-
-        &:hover .enum-used-by__card {
-            transform: translateY(-2px);
-            box-shadow: var(--origam-shadow---md);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--origam-color__action--primary---bg);
-            outline-offset: 2px;
-        }
-    }
-
-    &__card {
-        block-size: 100%;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    &__card-inner {
-        padding: var(--origam-space---4, 1rem);
-        display: flex;
-        flex-direction: column;
-        gap: var(--origam-space---2, 0.5rem);
-    }
-
-    &__card-head {
-        display: flex;
-        align-items: center;
-        gap: var(--origam-space---2, 0.5rem);
-    }
-
-    &__card-name {
-        display: block;
-        flex: 1;
-        font-size: var(--origam-font__size---lg, 1rem);
-        font-weight: 600;
-        font-family: var(--origam-font__family---mono, monospace);
-        color: var(--origam-color__text---primary);
-        margin: 0;
-    }
-
-    &__card-arrow {
-        flex-shrink: 0;
-        color: var(--origam-color__text---tertiary);
-    }
-
-    &__card-prop {
-        margin: 0;
-    }
-
-    &__card-prop-code {
-        display: inline-flex;
-    }
-}
 
 .enum-examples {
     &__list {

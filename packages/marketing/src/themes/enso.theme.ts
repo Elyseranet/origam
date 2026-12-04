@@ -15,6 +15,10 @@ const PAPER_SURFACE = { rounded: 'lg', border: true, borderColor: HAIRLINE, elev
 // Alert, direction C : props seules, aucun contournement par `style`.
 const ALERT_C = { rounded: 'lg', elevation: 0, fontSize: 'lg', fontWeight: 'semibold' }
 
+// Data Visualization : surface à plat sur papier relevé (#1649, lot C). Le filet attend IBorderProps sur Chart (#1745).
+// Posé sur chaque famille rendue seule par sa fiche : <origam-chart> ne couvre que ce qu'il dispatche.
+const CHART_SURFACE = { rounded: 'lg', elevation: 'none', bgColor: RAISED }
+
 const components = {
     // global : volontairement VIDE (#1523)
     'origam-card': { ...PAPER_SURFACE, bgColor: RAISED },
@@ -32,8 +36,52 @@ const components = {
     'origam-number-field': { variant: 'outlined', rounded: 'lg' },
     'origam-password-field': { variant: 'outlined', rounded: 'lg' },
     'origam-progress-linear': { color: 'primary', rounded: true },
-    'origam-alert': ALERT_C
+    'origam-alert': ALERT_C,
+    // --- lot E (#1649) : Overlay & Surface, Typography, Utilities ---
+    // Dialog : surface FLOTTANTE (ombre lg) ; les props passent par la carte qu'il enveloppe.
+    'origam-dialog': { ...PAPER_SURFACE, bgColor: RAISED, elevation: 'lg' },
+    'origam-picker': { bgColor: RAISED }, // le reste attend #1745
+    'origam-blockquote': { rounded: 'lg' },
+    // Data Display (#1649, lot C)
+    'origam-avatar': { bgColor: 'var(--origam-color__surface---overlay)', color: 'var(--origam-color__action--primary---fgSubtle)' },
+    'origam-chip': { borderColor: 'var(--origam-color__border---default)' }, // la bordure par intention relève de #1744
+    'origam-code-group': PAPER_SURFACE,
+    'origam-calendar': PAPER_SURFACE, // pas de bgColor : sur Calendar il ne peint que la bande d'en-tête, pas la surface (manque DS)
+    'origam-data-list': { ...PAPER_SURFACE, bgColor: 'transparent' }, // mesuré : filet à l'encre (border: true sans borderColor) -> border.subtle
+    'origam-data-table': PAPER_SURFACE,
+    'origam-carousel': { rounded: 'lg', elevation: 'none' },
+    'origam-timeline': { color: 'primary' }, // explicite : inobservable sur la fiche (aperçu sans items, #1746), et déjà le défaut du composant
+    'origam-treeview': { color: 'primary', bgColor: 'transparent' },
+    // Data Visualization (#1649, lot C)
+    'origam-chart': CHART_SURFACE,
+    'origam-chart-bullet': CHART_SURFACE,
+    'origam-chart-box-plot': CHART_SURFACE,
+    'origam-chart-candlestick': CHART_SURFACE,
+    'origam-chart-cartesian': CHART_SURFACE,
+    'origam-chart-gauge': CHART_SURFACE,
+    'origam-chart-heatmap': CHART_SURFACE,
+    'origam-chart-honeycomb': CHART_SURFACE,
+    'origam-chart-map': CHART_SURFACE,
+    'origam-chart-pareto': CHART_SURFACE,
+    'origam-chart-pictorial': CHART_SURFACE,
+    'origam-chart-polar': CHART_SURFACE,
+    'origam-chart-polar-bar': CHART_SURFACE,
+    // Lot D (#1649) : Layout & Structure + Navigation
+    'origam-divider': { color: 'var(--origam-color__border---default)' },
+    'origam-drawer': { ...PAPER_SURFACE, bgColor: RAISED },
+    'origam-system-bar': { ...PAPER_SURFACE, bgColor: RAISED },
+    'origam-tabs': { variant: 'underline', color: 'primary' },
+    // Pagination : pas d'IRoundedProps (#1745) ni de canal « page active » (#1658) — filet seul, coins laissés au DS
+    'origam-pagination': { elevation: 'none', border: true, borderColor: HAIRLINE },
+    'origam-stepper': { ...PAPER_SURFACE, bgColor: RAISED },
+    'origam-bottom-nav': { ...PAPER_SURFACE, bgColor: RAISED },
+    // Media (#1649 lot F) : le lecteur vidéo reste noir (média), le lecteur audio est une surface du flux.
+    'origam-video': PAPER_SURFACE,
+    'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED }
 }
+
+// Watermark : le motif est un SVG en data-URI, où `var()` ne se résout pas : encre en valeur, par mode.
+const watermark = (theme: IOrigamTheme) => ({ 'origam-watermark': { color: theme.vars?.color?.text?.primary, opacity: 0.06 } })
 
 // Tier 3, faute de prop (en attendant #1656) : bandeau d'en-tête du Code et de la Table.
 const cssVars = {
@@ -47,7 +95,7 @@ export const ensoLightTheme: IOrigamTheme = {
     label: 'Enso',
     // `--origam-radius---btn` : token du site (_shared.css le lit en :root:root) ; sans lui le bouton retombe à 10px
     vars: { ...baseLight.vars, rounded: { ...baseLight.vars?.rounded, btn: '12px' } },
-    components: { ...baseLight.components, ...components },
+    components: { ...baseLight.components, ...components, ...watermark(baseLight) },
     cssVars: { ...cssVars, '--origam-btn---border-color': '#171717' } // #1488, repris d'origam.theme.ts
 }
 
@@ -56,7 +104,7 @@ export const ensoDarkTheme: IOrigamTheme = {
     name: 'enso',
     label: 'Enso',
     vars: { ...baseDark.vars, rounded: { ...baseDark.vars?.rounded, btn: '12px' } },
-    components: { ...baseDark.components, ...components },
+    components: { ...baseDark.components, ...components, ...watermark(baseDark) },
     cssVars: { ...cssVars, '--origam-btn---border-color': '#fafafa' }
 }
 

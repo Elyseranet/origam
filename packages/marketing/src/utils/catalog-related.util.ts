@@ -1,15 +1,15 @@
 /**
- * Encart « Same subject in the other families » des fiches de référence (#1172).
+ * Encart « Same subject in the other categories » des fiches de référence (#1172).
  *
- * Fonctions pures, sans Vue : le composable `useCatalogRelatedFamilies` les
+ * Fonctions pures, sans Vue : le composable `useCatalogRelatedCategories` les
  * branche sur l'état réactif, les tests les appellent directement.
  *
  * ⛔ Aucun tri ici. L'ordre alphabétique des entrées est posé par l'API
  * (`fetchRelatedGroups`, `server/utils/catalog-queries.ts`), qui les trie déjà
  * par nom ; le refaire ici créerait une seconde source de vérité. L'ordre des
- * LIGNES est celui du catalogue (`CATALOG_FAMILIES`).
+ * LIGNES est celui du catalogue (`CATALOG_CATEGORIES`).
  */
-import { CATALOG_FAMILIES } from '../consts/catalog-family.const'
+import { CATALOG_CATEGORIES } from '../consts/catalog-category.const'
 import {
     CATALOG_RELATED_ICON_COLLAPSED,
     CATALOG_RELATED_ICON_EXPANDED,
@@ -19,7 +19,7 @@ import type { ICatalogRelatedGroup, ICatalogRelatedGroupView } from '../interfac
 import type { TReferenceKind } from '../types/api-reference.type'
 import type { TTranslate } from '../types/global-search.type'
 
-/** Vrai quand une famille compte plus d'entrées que la limite : elle se replie. */
+/** Vrai quand une catégorie compte plus d'entrées que la limite : elle se replie. */
 export function isRelatedGroupCollapsible (count: number, limit = CATALOG_RELATED_LIMIT): boolean {
     return count > limit
 }
@@ -30,8 +30,8 @@ export function isRelatedEntryShown (index: number, isOpen: boolean, limit = CAT
 }
 
 /**
- * Les lignes de l'encart, dans l'ordre du catalogue, sans la famille de la
- * fiche lue. `openKinds` = les familles dépliées par le lecteur.
+ * Les lignes de l'encart, dans l'ordre du catalogue, sans la catégorie de la
+ * fiche lue. `openKinds` = les catégories dépliées par le lecteur.
  */
 export function buildRelatedGroupViews (
     related: ICatalogRelatedGroup[],
@@ -41,25 +41,25 @@ export function buildRelatedGroupViews (
     localeHref: (path: string) => string,
     idPrefix: string
 ): ICatalogRelatedGroupView[] {
-    return CATALOG_FAMILIES.flatMap((family) => {
-        const group = related.find(g => g.kind === family.kind)
+    return CATALOG_CATEGORIES.flatMap((category) => {
+        const group = related.find(g => g.kind === category.kind)
 
         if (!group || group.kind === ownKind) return []
 
         const count = group.entries.length
         const isCollapsible = isRelatedGroupCollapsible(count)
-        const isOpen = isCollapsible && openKinds.has(family.kind)
+        const isOpen = isCollapsible && openKinds.has(category.kind)
 
         return [{
-            kind: family.kind,
-            label: t(family.labelKey, family.labelFallback),
-            labelId: `${idPrefix}-${family.kind}-label`,
-            listId: `${idPrefix}-${family.kind}-list`,
+            kind: category.kind,
+            label: t(category.labelKey, category.labelFallback),
+            labelId: `${idPrefix}-${category.kind}-label`,
+            listId: `${idPrefix}-${category.kind}-list`,
             count: String(count),
             entries: group.entries.map((entry, index) => ({
                 slug: entry.slug,
                 name: entry.name,
-                href: localeHref(`${family.route}/${entry.slug}`),
+                href: localeHref(`${category.route}/${entry.slug}`),
                 isShown: !isCollapsible || isRelatedEntryShown(index, isOpen)
             })),
             isCollapsible,

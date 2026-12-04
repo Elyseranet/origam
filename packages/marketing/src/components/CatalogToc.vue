@@ -3,7 +3,7 @@
     <nav
       class="catalog-toc"
       :aria-labelledby="headingId"
-      :data-cy="`${family}-toc`"
+      :data-cy="`${category}-toc`"
     >
       <p
         :id="headingId"
@@ -25,7 +25,7 @@
             class="catalog-toc__link"
             :href="`#${section.id}`"
             :aria-current="section.id === activeId ? 'location' : undefined"
-            :data-cy="`${family}-toc-link`"
+            :data-cy="`${category}-toc-link`"
             @click.prevent="handleClick(section.id)"
           >
             {{ section.label }}
@@ -38,7 +38,7 @@
   <nav
     class="catalog-toc-strip"
     :aria-label="t('catalog_fiche.toc_heading', 'On this page')"
-    :data-cy="`${family}-toc-strip`"
+    :data-cy="`${category}-toc-strip`"
     :style="stripStyle"
   >
     <ol class="catalog-toc-strip__list">
@@ -51,7 +51,7 @@
           class="catalog-toc-strip__link"
           :href="`#${section.id}`"
           :aria-current="section.id === activeId ? 'location' : undefined"
-          :data-cy="`${family}-toc-strip-link`"
+          :data-cy="`${category}-toc-strip-link`"
           @click.prevent="handleClick(section.id)"
         >
           {{ section.label }}

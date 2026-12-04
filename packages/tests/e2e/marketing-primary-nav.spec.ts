@@ -293,11 +293,13 @@ for (const { name, mode } of SELECT_MENU_SHAPE) {
   test.describe(`select dropdown shape — ${name}/${mode} (#946)`, () => {
     test('le dropdown d’un origam-select porte le même rayon que le menu de nav', async ({ page }) => {
       await setTheme(page, name, mode)
-      await page.goto(`${BASE_URL}/changelog`, { waitUntil: 'load' })
+      // #1648 : /changelog n'a plus de select (frise filtrable) ; le sélecteur de preset du
+      // Theme Builder en est un, sur une page sans base de données.
+      await page.goto(`${BASE_URL}/theming`, { waitUntil: 'load' })
 
       // Même boucle de re-clic que le bloc précédent : avant hydratation, le
       // clic réussit pour Playwright et n'ouvre rien.
-      const select = page.locator('.changelog-release__select').first()
+      const select = page.locator('[data-cy="theming-preset"]').first()
       await select.waitFor({ state: 'visible', timeout: 15000 })
       const menuContent = page.locator('.origam-menu__content').first()
 
