@@ -191,6 +191,25 @@ export function readEmittedFromSheets (tokensDir) {
 }
 
 /*********************************************************
+ * readRuntimeLayoutVars — noms posés au runtime par le layout du DS
+ *
+ * @description
+ * `useCreateLayout` émet `--origam-layout---position-{left,right,top,bottom}`
+ * en style inline sur le layout (#965) : aucune feuille ne les déclare, mais
+ * ce sont des canaux vivants. Leurs noms vivent dans `LAYOUT_POSITION_VARS`.
+ * Seuls ces noms sont repris — pas toute chaîne `--origam-…` du fichier.
+ *
+ * @param layoutConstFile  `packages/ds/src/consts/Commons/layout.const.ts`
+ * @returns Set<string>
+ ********************************************************/
+export function readRuntimeLayoutVars (layoutConstFile) {
+    const raw = readFileSync(layoutConstFile, 'utf8')
+    const block = raw.match(/LAYOUT_POSITION_VARS\s*=\s*\{([^}]*)\}/)
+    const names = block ? [ ...block[1].matchAll(/['"`](--origam-[A-Za-z0-9_-]+)['"`]/g) ].map((m) => m[1]) : []
+    return new Set(names)
+}
+
+/*********************************************************
  * readSourceTree — lit un arbre en `Map<relPath, raw>`
  *
  * @param root     racine absolue à scanner

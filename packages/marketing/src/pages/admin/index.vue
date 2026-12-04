@@ -147,14 +147,14 @@ async function handleSubmit () {
     }
 
     &__title {
-        --origam-title---font-size: var(--origam-font-size---xl, 1.5rem);
+        --origam-title---font-size: var(--origam-font__size---3xl, 1.5rem);
         --origam-title---font-weight: 700;
         margin: 0;
     }
 
     &__subtitle {
         margin: 0;
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
         color: var(--origam-color__text---secondary, #525252);
         line-height: 1.5;
     }

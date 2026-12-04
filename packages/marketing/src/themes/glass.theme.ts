@@ -341,7 +341,6 @@ export const glassLightTheme: IOrigamTheme = {
         '--origam-btn---box-shadow-elevated': 'inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 1px 0 1px rgba(255, 255, 255, 0.50), inset 0 -1px 1px rgba(124, 58, 237, 0.12), 0 10px 30px -12px rgba(60, 30, 120, 0.40)',
         '--origam-btn---box-shadow-ghost': 'none',
         '--origam-btn---backdrop-filter-ghost': 'blur(12px) saturate(1.8) brightness(1.05)',
-        '--origam-card---box-shadow': 'var(--origam-shadow---card-elevated)',
         '--origam-code---border-radius': '16px',
         // Niveau FORT (mission de suivi #29) : blur(3px) était quasi
         // imperceptible — hooks vérifiés (OrigamCard.vue/OrigamSheet.vue,
@@ -700,7 +699,6 @@ export const glassDarkTheme: IOrigamTheme = {
         '--origam-btn---box-shadow-elevated': 'inset 0 1px 1px rgba(255, 255, 255, 0.60), inset 1.5px 0 1px rgba(255, 255, 255, 0.28), inset 0 -1px 1px rgba(0, 0, 0, 0.20), 0 8px 24px -6px rgba(167, 139, 250, 0.60)',
         '--origam-btn---box-shadow-ghost': 'none',
         '--origam-btn---backdrop-filter-ghost': 'blur(12px) saturate(1.6) brightness(1.02)',
-        '--origam-card---box-shadow': 'var(--origam-shadow---card-elevated)',
         '--origam-code---border-radius': '16px',
         '--origam-card---backdrop-filter': 'blur(28px) saturate(2.2)',
         '--origam-sheet---backdrop-filter': 'blur(28px) saturate(2.2)',

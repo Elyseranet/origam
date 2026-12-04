@@ -600,7 +600,7 @@ useSeoMeta({
         gap: var(--origam-space---2, 0.5rem);
         font-size: var(--origam-font__size---md, 0.875rem);
         font-weight: 700;
-        color: var(--origam-color__text---ink);
+        color: var(--origam-color__text---primary);
         margin: 0 0 var(--origam-space---3, 0.75rem);
 
         &::before {
@@ -642,7 +642,6 @@ useSeoMeta({
 
         &:hover .directive-related__card {
             transform: translateY(-2px);
-            box-shadow: var(--origam-shadow---card-elevated);
         }
 
         &:focus-visible {

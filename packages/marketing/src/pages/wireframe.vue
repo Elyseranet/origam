@@ -107,7 +107,7 @@ useSeoMeta({
     &__subtitle {
         margin: var(--origam-space---4, 1rem) 0 0;
         max-inline-size: 42rem;
-        font-size: var(--origam-font-size---lg, 1.125rem);
+        font-size: var(--origam-font__size---xl, 1.125rem);
         line-height: 1.65;
         color: var(--origam-color__text---secondary, #525252);
     }

@@ -192,7 +192,7 @@ const headers = computed(() => [
     }
 
     &__title {
-        --origam-title---font-size: var(--origam-font-size---xl, 1.5rem);
+        --origam-title---font-size: var(--origam-font__size---3xl, 1.5rem);
         --origam-title---font-weight: 700;
         margin: 0;
     }
@@ -217,13 +217,13 @@ const headers = computed(() => [
     &__empty-text {
         margin: 0;
         color: var(--origam-color__text---secondary, #525252);
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
     }
 
     &__cell-name {
         font-weight: 600;
         font-family: var(--origam-font__family---mono, monospace);
-        font-size: var(--origam-font-size---sm, 0.875rem);
+        font-size: var(--origam-font__size---md, 0.875rem);
     }
 
     &__cell-empty {

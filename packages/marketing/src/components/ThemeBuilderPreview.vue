@@ -330,13 +330,13 @@
       place-items: center;
       min-height: 14rem;
       padding: var(--origam-space---8);
-      background-color: var(--origam-color-neutral-0, #ffffff);
-      background-image: radial-gradient(circle at 1px 1px, var(--origam-color-neutral-300, #d4d4d4) 1px, transparent 0);
+      background-color: var(--origam-color__neutral---0, #ffffff);
+      background-image: radial-gradient(circle at 1px 1px, var(--origam-color__neutral---300, #d4d4d4) 1px, transparent 0);
       background-size: 20px 20px;
 
       &--dark {
-        background-color: var(--origam-color-neutral-950, #0a0a0a);
-        background-image: radial-gradient(circle at 1px 1px, var(--origam-color-neutral-800, #262626) 1px, transparent 0);
+        background-color: var(--origam-color__neutral---950, #0a0a0a);
+        background-image: radial-gradient(circle at 1px 1px, var(--origam-color__neutral---800, #262626) 1px, transparent 0);
         background-size: 20px 20px;
       }
 
