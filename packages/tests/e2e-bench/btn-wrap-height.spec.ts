@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
-import type { FrameLocator, Locator } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { BTN_DESIGN, BTN_WRAP } from './_support/btn-scenes'
 
 /**
  * SPEC — OrigamBtn : `wrap` et hauteur minimale (#1093, #1094, #929)
@@ -29,18 +31,16 @@ import type { FrameLocator, Locator } from '@playwright/test'
  * Les autres sont des temoins de NON-regression, verts des deux cotes par
  * construction.
  *
+ * ## Migre vers le banc du playground (#1727, lot L2)
+ *
+ * Scenes : « Prop — wrap » (index 15) et « Design » (index 0). Le token pose sur `<html>` l'est
+ * maintenant sur le document de premier niveau (plus de `body` d'iframe a viser).
+ *
  * ## Variants de la story OrigamBtn (index 0-based)
  *   0  → Design
  *   15 → Prop — wrap  ← controle `wrap`, `block`, `slim`, `size`, largeur du conteneur
  *        init: { wrap: true, block: true, size: 'large', containerWidth: 320 }
  */
-
-const STORY_ID = 'components-stories-btn-origambtn-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
-
-const DESIGN_VARIANT = 0
-const WRAP_VARIANT = 15
 
 interface IBoxes {
     btnHeight: number
@@ -74,33 +74,34 @@ const measure = (btn: Locator): Promise<IBoxes> => btn.evaluate((el) => {
     }
 })
 
-const open = async (page: import('@playwright/test').Page, idx: number): Promise<{ sandbox: FrameLocator, btn: Locator }> => {
-    await page.goto(variantUrl(idx), { waitUntil: 'domcontentloaded' })
-    const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+const open = async (page: Page, scene: typeof BTN_WRAP | typeof BTN_DESIGN): Promise<{ sandbox: Page, btn: Locator }> => {
+    const sandbox = await openBench(page, scene)
     const btn = sandbox.locator('.origam-btn').first()
     await expect(btn).toBeVisible({ timeout: 15000 })
     return { sandbox, btn }
 }
 
+const nextFrames = (page: Page) => page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))))
+
 test.describe('OrigamBtn — wrap et hauteur minimale', () => {
     test.setTimeout(60000)
 
     test('[rouge avant] wrap=true pose la classe origam-btn--wrap et white-space: normal', async ({ page }) => {
-        const { btn } = await open(page, WRAP_VARIANT)
+        const { btn } = await open(page, BTN_WRAP)
         const m = await measure(btn)
         expect(m.classes).toContain('origam-btn--wrap')
         expect(m.whiteSpace).toBe('normal')
     })
 
     test('[rouge avant] avec wrap, le libelle reste DANS le bouton', async ({ page }) => {
-        const { btn } = await open(page, WRAP_VARIANT)
+        const { btn } = await open(page, BTN_WRAP)
         const m = await measure(btn)
         // Une tolerance d'un demi-pixel : l'arrondi de la boite, pas un debordement.
         expect(m.contentRight).toBeLessThanOrEqual(m.btnRight + 0.5)
     })
 
     test('[rouge avant] avec wrap, le bouton GRANDIT pour tenir le libelle sur plusieurs lignes', async ({ page }) => {
-        const { btn } = await open(page, WRAP_VARIANT)
+        const { btn } = await open(page, BTN_WRAP)
         const m = await measure(btn)
         // Plusieurs lignes : le contenu fait au moins deux fois une ligne.
         expect(m.contentHeight).toBeGreaterThanOrEqual(m.lineHeight * 2 - 1)
@@ -110,26 +111,26 @@ test.describe('OrigamBtn — wrap et hauteur minimale', () => {
     })
 
     test('temoin : sans wrap, le libelle deborde toujours (nowrap) — le defaut #1093 est la valeur par defaut', async ({ page }) => {
-        const { sandbox, btn } = await open(page, WRAP_VARIANT)
+        const { btn } = await open(page, BTN_WRAP)
         // Le contenu est decoche via le DOM : on lit le defaut du composant, pas une prop.
         await btn.evaluate((el) => el.classList.remove('origam-btn--wrap'))
-        await sandbox.locator('body').evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))))
+        await nextFrames(page)
         const m = await measure(btn)
         expect(m.whiteSpace).toBe('nowrap')
         expect(m.contentRight).toBeGreaterThan(m.btnRight + 0.5)
     })
 
     test('[rouge avant] --origam-btn---padding-block est LU : le bouton grandit de 2 x la valeur', async ({ page }) => {
-        const { sandbox, btn } = await open(page, WRAP_VARIANT)
+        const { btn } = await open(page, BTN_WRAP)
         const before = await measure(btn)
         expect(before.paddingTop).toBe(0)
 
         // Le token est pose sur <html> du bac a sable, pas sur le bouton : un element deja
         // rendu par Vue ne recalcule pas toujours apres une mutation inline (CLAUDE.md).
-        await sandbox.locator('body').evaluate(() => {
+        await page.evaluate(() => {
             document.documentElement.style.setProperty('--origam-btn---padding-block', '8px')
         })
-        await sandbox.locator('body').evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))))
+        await nextFrames(page)
         // Deuxieme etape : laisser la recalculation du descendant se faire.
         await page.waitForTimeout(500)
 
@@ -140,7 +141,7 @@ test.describe('OrigamBtn — wrap et hauteur minimale', () => {
     })
 
     test('temoin de non-regression : au repos, un libelle d\'une ligne a exactement la hauteur du token', async ({ page }) => {
-        const { btn } = await open(page, DESIGN_VARIANT)
+        const { btn } = await open(page, BTN_DESIGN)
         const m = await measure(btn)
         // `height: auto` + `min-height: token` : la boite mesure le minimum, ni plus ni moins.
         expect(m.btnHeight).toBeCloseTo(parseFloat(m.minHeight), 1)

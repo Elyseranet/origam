@@ -1,19 +1,19 @@
 import { expect, test } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { BTN_DESIGN } from './_support/btn-scenes'
 
 /**
  * #1261 — an `outlined` Btn must not be wider than a `flat` Btn of the same
  * size and text: its filet is a real `border`, which adds to the box.
  * Real browser only (var() is invisible to jsdom). The probe is a CLONE of a
  * rendered Btn (keeps the scoped data-v attribute), measured in one evaluate.
+ * Migre vers le banc du playground (#1727, lot L2) : scene = Variant « Design » (index 0).
  */
-const STORY_ID = 'components-stories-btn-origambtn-story-vue'
-const URL = `/stories/story/${STORY_ID}?variantId=${STORY_ID}-0`
 const SIZES = ['x-small', 'small', 'default', 'large', 'x-large']
 
 test.describe('OrigamBtn — outlined box (#1261)', () => {
     test('outlined and ghost have the same outer width as flat, default and 2px filet', async ({ page }) => {
-        await page.goto(URL, { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, BTN_DESIGN)
         const btn = sandbox.locator('.origam-btn').first()
         await expect(btn).toBeVisible()
 

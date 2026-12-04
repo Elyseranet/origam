@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test'
+import { openBench, setProps } from './_support/bench'
+import { BTN_COLORS } from './_support/btn-scenes'
 
 /**
  * Pattern canonique — navigation directe par variantId (cf. btn.spec.ts).
@@ -14,11 +16,6 @@ import { test, expect } from '@playwright/test'
  *   …
  *  14  → Default (playground)
  */
-
-const STORY_ID   = 'components-stories-btn-origambtn-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
 
 test.setTimeout(180_000)
 
@@ -46,9 +43,8 @@ test('DEBUG btn — hover and active produce DIFFERENT bg colors for primary int
     // subject to the text-variant contract, so it actually exercises the
     // hover/active color-mix derivation (ff894221: hover = 20 % darker,
     // active = 30 % darker) this test was created to guard.
-    await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-
-    const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+    // Migre vers le banc du playground (#1727, lot L2).
+    const sandbox = await openBench(page, BTN_COLORS)
 
     const btn = sandbox.locator('[data-cy="btn-flat-color-primary"]')
     await expect(btn).toBeVisible({ timeout: 12000 })
@@ -62,23 +58,24 @@ test('DEBUG btn — hover and active produce DIFFERENT bg colors for primary int
     // Read resting background-color (inline style from colorStyles when resting).
     const rest = await btn.evaluate((el: HTMLElement) => getComputedStyle(el).backgroundColor)
 
-    // Hover: trigger mouseenter on the btn element inside the iframe.
+    // Hover: trigger mouseenter on the btn.
     await btn.hover({ force: true })
-    await page.waitForTimeout(200)
+    await page.waitForTimeout(450)
     const hovered = await btn.evaluate((el: HTMLElement) => getComputedStyle(el).backgroundColor)
 
-    // Active: simulate mousedown via dispatchEvent inside the iframe so that
-    // coordinates stay relative to the sandbox frame (page.mouse.down() would
-    // target coordinates in the outer page frame and miss the element).
-    await btn.dispatchEvent('mousedown', { bubbles: true, cancelable: true })
-    await page.waitForTimeout(200)
+    // Active: leave the btn, then switch the `active` state on (the prop the Btn reads for its active surface).
+    // The Histoire version dispatched a synthetic `mousedown` while still hovering: the Btn listens to no
+    // such event (its pressed look is the CSS `:active` overlay, and `isActive` is driven by the `active`
+    // state), and hover outranks active by design, so it measured the HOVER surface again and only saw a
+    // different colour for as long as the 200 ms transition was mid-flight (measured `rgb(97, 78, 222)`
+    // then `rgb(97, 78, 221)`; equal in a full run — the spec flaked with the machine's load).
+    await page.mouse.move(0, 0)
+    await setProps(page, 'c-flat', { active: true })
+    await page.waitForTimeout(450)
     const active = await btn.evaluate((el: HTMLElement) => getComputedStyle(el).backgroundColor)
-    await btn.dispatchEvent('mouseup', { bubbles: true, cancelable: true })
 
     console.log('=== btn bg progression ===')
     console.log(JSON.stringify({ rest, hovered, active }, null, 2))
-
-    await btn.screenshot({ path: '/tmp/btn-progression.png' })
 
     // Assertions: at minimum, rest / hover / active must differ from each other.
     // The regression being guarded here was hover === active because the JS collapsed

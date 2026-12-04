@@ -21,8 +21,6 @@ const GREEN_SPECS = [
     'btn.spec.ts',
     // #1328 — verte 21/21 apres bascule du temoin inverse ; A/B : rouge (12px) sans `:where(&)`, E2E_STATIC=1, chromium, port isole.
     'chart-pareto.spec.ts',
-    // #1304 — inscrite apres verification A/B (rouge sur le parent, vert avec le correctif), E2E_STATIC=1, chromium.
-    'btn-content-align.spec.ts',
     // #1317 — verifiee verte avant inscription (E2E_STATIC=1, chromium, port isole).
     'chart-cartesian-responsive-width.spec.ts',
     // #1325 — rouge sur le parent (4 paires d'etiquettes X qui se touchent a 320px), verte avec la decimation ; A/B, E2E_STATIC=1, chromium, port isole.
@@ -30,15 +28,6 @@ const GREEN_SPECS = [
     // #1324 — verifiee verte avant inscription : 34/34 (E2E_STATIC=1, chromium, port isole) ;
     // A/B : 34/34 rouges sur `origin/develop` (viewBox fige), stories reconstruites des deux cotes.
     'chart-responsive-size.spec.ts',
-    // #1222 — verifiee verte et stable avant inscription : 10/10 (--repeat-each=5, E2E_STATIC=1, chromium, port isole).
-    'btn-text-active.spec.ts',
-    // #1086 — verifiee verte et stable avant inscription : 15/15 (--repeat-each=5, E2E_STATIC=1, chromium, port isole).
-    'btn-loading-circular-label.spec.ts',
-    // #1097 — verifiee verte et stable avant inscription : 13/13 puis 65/65 sous `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
-    // Avant le correctif (mesure sur le parent) : cursor `pointer`, remplissage violet de marque, `plain` a 0.7.
-    'btn-disabled.spec.ts',
-    // #1555 — 4/4 puis 20/20 sous `--repeat-each=5`, E2E_STATIC=1, chromium, port isole ; rouge sur le parent (9999px sur Btn, BtnGroup, BtnToggle).
-    'btn-radius-1555.spec.ts',
     // #1179 — verifiee verte et stable avant inscription : 9/9 puis 45/45 sous
     // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
     'code-group.spec.ts',

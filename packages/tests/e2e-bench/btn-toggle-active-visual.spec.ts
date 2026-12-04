@@ -1,4 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { TOGGLE_STATE } from './_support/btn-scenes'
 
 /**
  * Regression spec — the active button inside an `OrigamBtnToggle` must
@@ -11,25 +13,16 @@ import { expect, test, type Page } from '@playwright/test'
  * (default 0.2) so selected gets a stronger overlay than hover. We
  * assert the runtime opacity differs between an active sibling and a
  * non-active sibling.
+ *
+ * Migre vers le banc du playground (#1727, lot L2) : scene = Variant « State » de la
+ * story OrigamBtnToggle (`bgColor: 'primary', modelValue: 1`).
  */
-
-const sandboxOf = (page: Page) => page.frameLocator('iframe[src*="__sandbox"]')
-
-const openVariant = async (page: Page, storyPath: string, variant: string) => {
-    await page.goto(storyPath)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(variant, { exact: true }).first().click()
-    await page.waitForTimeout(800)
-}
-
-const STORY = '/stories/story/components-stories-btn-origambtntoggle-story-vue'
 
 test('active button overlay opacity > non-active sibling opacity', async ({ page }) => {
     // Dedicated fixture folded into "State" — its default init-state
     // already sets modelValue: 1 (value=1 button, "One", selected) — see
     // OrigamBtnToggle.story.vue — so no control interaction is needed.
-    await openVariant(page, STORY, 'State')
-    const sandbox = sandboxOf(page)
+    const sandbox = await openBench(page, TOGGLE_STATE)
     await expect(sandbox.locator('.origam-btn-toggle').first()).toBeVisible({ timeout: 8000 })
 
     // Story default: `center` is selected (defaultValue = ref('center')).
@@ -58,8 +51,7 @@ test('active button overlay > hover overlay (selected reads as "more present")',
     // Dedicated fixture folded into "State" — its default init-state
     // already sets modelValue: 1 (value=1 button, "One", selected) — see
     // OrigamBtnToggle.story.vue — so no control interaction is needed.
-    await openVariant(page, STORY, 'State')
-    const sandbox = sandboxOf(page)
+    const sandbox = await openBench(page, TOGGLE_STATE)
     await expect(sandbox.locator('.origam-btn-toggle').first()).toBeVisible({ timeout: 8000 })
 
     const activeOverlayOpacity = await sandbox

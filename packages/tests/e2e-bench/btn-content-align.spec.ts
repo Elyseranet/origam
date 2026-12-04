@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { BTN_WRAP } from './_support/btn-scenes'
 
 /**
  * SPEC — OrigamBtn : alignement du contenu par jetons (#1304)
@@ -12,13 +14,13 @@ import type { Page } from '@playwright/test'
  * mutation apres rendu (CLAUDE.md : un element deja rendu peut rester perime dans le
  * bac a sable Histoire). Temoin A/B : le test « [rouge avant] » echoue sur le parent.
  *
+ * Migre vers le banc du playground (#1727, lot L2) : le jeton est pose par addInitScript sur
+ * le document de premier niveau (plus d'iframe `__sandbox`, donc plus de garde `location.href`).
+ *
  * Variant 15 de la story = « Prop — wrap » (bouton `block` de 320 px, libelle sur 2+ lignes).
  */
-const STORY_ID = 'components-stories-btn-origambtn-story-vue'
-const url = `/stories/story/${STORY_ID}?variantId=${STORY_ID}-15`
-
 const measure = async (page: Page) => {
-    const btn = page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-btn').first()
+    const btn = page.locator('.origam-btn').first()
     await expect(btn).toBeVisible({ timeout: 15000 })
     return btn.evaluate((el) => {
         const content = el.querySelector('.origam-btn__content') as HTMLElement
@@ -34,7 +36,7 @@ test.describe('OrigamBtn — alignement du contenu (#1304)', () => {
     test.setTimeout(60000)
 
     test('temoin : sans jeton, le contenu reste centre', async ({ page }) => {
-        await page.goto(url, { waitUntil: 'domcontentloaded' })
+        await openBench(page, BTN_WRAP)
         const m = await measure(page)
         expect(m.justify).toBe('center')
         expect(m.textAlign).toBe('center')
@@ -44,12 +46,11 @@ test.describe('OrigamBtn — alignement du contenu (#1304)', () => {
 
     test('[rouge avant] jetons flex-start / start : les lignes du libelle wrap sont alignees au debut', async ({ page }) => {
         await page.addInitScript(() => {
-            if (!location.href.includes('__sandbox')) return
             const sheet = new CSSStyleSheet()
             sheet.replaceSync(':root{--origam-btn__content---justify-content:flex-start;--origam-btn__content---text-align:start}')
             document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]
         })
-        await page.goto(url, { waitUntil: 'domcontentloaded' })
+        await openBench(page, BTN_WRAP)
         const m = await measure(page)
         // Chromium recent serialises the computed flex-start as flow-start (same value).
         expect(m.justify).toMatch(/^(flex|flow)-start$/)

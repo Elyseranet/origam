@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { BORDER_MATRIX } from './_support/btn-border-matrix'
+import { BTN_LOADING } from './_support/btn-scenes'
 
 /**
  * #391 — the `border` prop on an ISOLATED `OrigamBtn`.
@@ -8,23 +11,18 @@ import { expect, test } from '@playwright/test'
  * on `border-*-width` here would be structurally blind (see CLAUDE.md,
  * "`getComputedStyle` under jsdom NEVER resolves `var()`").
  *
+ * Migre vers le banc du playground (#1727, lot L2).
  * Variant index 14 = "Prop — border (VRT matrix)" — a STATIC matrix, so
  * every case goes through the component's own prop path (`useBorder` →
  * classes + inline styles → scoped SCSS), not through a DOM mutation the
  * `alert.spec.ts` pattern would let Vue re-patch under the assertion.
  */
 
-const STORY_ID = 'components-stories-btn-origambtn-story-vue'
-const STORY_PATH = `/stories/story/${STORY_ID}`
-const BORDER_MATRIX_URL = `${STORY_PATH}?variantId=${STORY_ID}-14`
-
 type TBorderWidths = { top: string, right: string, bottom: string, left: string, style: string }
 
 test.describe('OrigamBtn — border prop (#391)', () => {
     test('every border form paints a real, distinct border', async ({ page }) => {
-        await page.goto(BORDER_MATRIX_URL, { waitUntil: 'domcontentloaded' })
-
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, BORDER_MATRIX)
         await expect(sandbox.locator('[data-cy="btn-border-matrix"]')).toBeVisible()
 
         const read = async (cy: string): Promise<TBorderWidths> =>
@@ -94,9 +92,7 @@ test.describe('OrigamBtn — border prop (#391)', () => {
     })
 
     test('keyword and direction values emit no junk inline declarations', async ({ page }) => {
-        await page.goto(BORDER_MATRIX_URL, { waitUntil: 'domcontentloaded' })
-
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, BORDER_MATRIX)
         await expect(sandbox.locator('[data-cy="btn-border-matrix"]')).toBeVisible()
 
         // BORDER_REGEX's <color> alternative ends in a bare `[A-Za-z]+`, so
@@ -115,12 +111,9 @@ test.describe('OrigamBtn — aria-busy while loading', () => {
     // The doc claimed `aria-busy` since the component shipped; the attribute
     // was emitted nowhere in the template. Variant 4 = "Prop — loading
     // (interactive)".
-    const LOADING_URL = `${STORY_PATH}?variantId=${STORY_ID}-4`
-
     test('exposes aria-busy only while a loader is active', async ({ page }) => {
-        await page.goto(LOADING_URL, { waitUntil: 'domcontentloaded' })
-
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        // Variant « Loading » (index 4) — its first `.origam-btn` is the line loader.
+        const sandbox = await openBench(page, BTN_LOADING)
         const btn = sandbox.locator('.origam-btn').first()
         await expect(btn).toBeVisible()
 
