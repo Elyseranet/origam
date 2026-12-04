@@ -26,7 +26,6 @@
     "btn-propagation.spec.ts",
     "btn-toggle-active-visual.spec.ts",
     "btn-toggle.spec.ts",
-    "calendar.spec.ts",
     "changelog.spec.ts",
     "chart-box-plot.spec.ts",
     "chart-bullet.spec.ts",

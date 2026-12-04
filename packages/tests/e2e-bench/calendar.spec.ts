@@ -1,6 +1,8 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
-import { eventLogItems, openEventsTab, selectHstOption } from './_support/histoire-controls'
+import { benchEvents, instance, openBench, setProps } from './_support/bench'
+import { CATEGORY_COLORS, EMPTY_REFERENCE_DATE, FIXTURE_EVENTS, REFERENCE_DATE } from './_support/calendar-events'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * OrigamCalendar — runtime probes for the four-view layout, the
@@ -32,22 +34,33 @@ import { eventLogItems, openEventsTab, selectHstOption } from './_support/histoi
  * `openEventsTab` / `eventLogItems` helpers (`_support/histoire-controls.ts`).
  */
 
-const STORY = '/stories/story/components-stories-calendar-origamcalendar-story-vue'
+// #1727 L5b — migrated from `e2e/calendar.spec.ts` (its `#day` test moved at L0, see `calendar-day-slot.spec.ts`).
+// Each Histoire Variant the spec opens (by title) is a scene. The story's `Date` objects travel as local ISO
+// strings (`_support/calendar-events.ts`: `ICalendarEvent.start` / `end` and `currentDate` accept `string | Date`),
+// so no fixture is needed for the data; the `#event` scoped slot is `test:CalendarEventSlot`, `#empty` receives no
+// data and rides in the scene. The `View` control of `Design` is a `setProps` on the instance `cal`; the Events
+// Variants' `logEvent` is the bench's emit log (`benchEvents`, newest first). The story's `.story-shell` padding
+// is inline style.
+const SHELL = 'display: flex; flex-direction: column; gap: 16px; padding: 16px; max-width: 1200px;'
+const shell = (children: ReturnType<typeof n>[], cy?: string) => h('div', { style: SHELL, ...(cy ? { 'data-cy': cy } : {}) }, children)
+const COMMON = { firstDayOfWeek: 1, timeFormat: '24h', locale: 'en-US', weekendHighlight: true, showWeekNumbers: false, dayStartHour: 0, dayEndHour: 24, slotDuration: 30 }
+const cal = (props: Record<string, unknown>, content?: Parameters<typeof n>[2], id = 'cal') => n('OrigamCalendar', props, content, { id })
 
-const sandboxOf = (page: Page) =>
-    page.frameLocator('iframe[src*="__sandbox"]')
-
-const openVariant = async (page: Page, title: string) => {
-    await page.goto(STORY)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(title, { exact: true }).first().click()
-    await page.waitForTimeout(400)
+const SCENES: Record<string, ReturnType<typeof n>> = {
+    Design: shell([cal({ view: 'month', currentDate: REFERENCE_DATE, ...COMMON, events: FIXTURE_EVENTS, categoryColors: CATEGORY_COLORS })]),
+    Functional: shell([cal({ view: 'month', currentDate: REFERENCE_DATE, selectable: true, eventColorKey: 'category', weekendHighlight: true, showWeekNumbers: false, disabledDates: [], events: FIXTURE_EVENTS, categoryColors: CATEGORY_COLORS })]),
+    Default: shell([cal({ view: 'month', currentDate: REFERENCE_DATE, ...COMMON, selectable: true, eventColorKey: 'category', events: FIXTURE_EVENTS, categoryColors: CATEGORY_COLORS })]),
+    'Events - event-click': shell([cal({ view: 'month', currentDate: REFERENCE_DATE, events: FIXTURE_EVENTS, categoryColors: CATEGORY_COLORS, 'data-cy': 'cal-emit-event-click-cal' })], 'cal-emit-event-click'),
+    'Events - date-click': shell([cal({ view: 'month', currentDate: REFERENCE_DATE, events: FIXTURE_EVENTS, 'data-cy': 'cal-emit-date-click-cal' })], 'cal-emit-date-click'),
+    'Slots - Event': instance('test:CalendarEventSlot'),
+    'Slots - Empty': shell([cal({ view: 'agenda', currentDate: EMPTY_REFERENCE_DATE, events: [], 'data-cy': 'cal-slot-empty-cal' }, {
+        empty: [h('button', { type: 'button', class: 'custom-empty-cta', 'data-cy': 'custom-empty-cta' }, '+ Create your first event')]
+    })], 'cal-slot-empty')
 }
-
 test.describe('OrigamCalendar — Default', () => {
     test('renders the root with role=application and a Calendar aria-label', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Default'])
+        const sandbox = page
 
         // No story-level data-cy survives on Design/Functional/Default —
         // OrigamCalendar.vue's own static data-cy="origam-calendar" root
@@ -59,8 +72,8 @@ test.describe('OrigamCalendar — Default', () => {
     })
 
     test('toolbar exposes role=toolbar and the prev/today/next buttons', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Default'])
+        const sandbox = page
 
         await expect(sandbox.locator('[data-cy="origam-calendar-toolbar"]').first())
             .toHaveAttribute('role', 'toolbar')
@@ -96,8 +109,8 @@ test.describe('OrigamCalendar — init-state fixture date', () => {
      * `Date` in any of this story's `useStoryInitState` calls.
      */
     test('"Design" Variant renders the May 2026 fixture month, not today\'s', async ({ page }) => {
-        await openVariant(page, 'Design')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Design'])
+        const sandbox = page
 
         const title = sandbox.locator('[data-cy="origam-calendar-title"]').first()
         await expect(title).toBeVisible({ timeout: 8000 })
@@ -106,8 +119,8 @@ test.describe('OrigamCalendar — init-state fixture date', () => {
     })
 
     test('"Functional" Variant renders the May 2026 fixture month, not today\'s', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Functional'])
+        const sandbox = page
 
         const title = sandbox.locator('[data-cy="origam-calendar-title"]').first()
         await expect(title).toBeVisible({ timeout: 8000 })
@@ -116,8 +129,8 @@ test.describe('OrigamCalendar — init-state fixture date', () => {
     })
 
     test('"Default" Variant renders the May 2026 fixture month, not today\'s', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Default'])
+        const sandbox = page
 
         const title = sandbox.locator('[data-cy="origam-calendar-title"]').first()
         await expect(title).toBeVisible({ timeout: 8000 })
@@ -132,8 +145,8 @@ test.describe('OrigamCalendar — view (month / week / day / agenda)', () => {
     // 'month' — see OrigamCalendar.story.vue). No per-view root data-cy
     // survives; `[data-cy="origam-calendar"]` anchors the one instance.
     test('month view renders 42 day cells (6 rows × 7 cols)', async ({ page }) => {
-        await openVariant(page, 'Design')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Design'])
+        const sandbox = page
 
         const cells = sandbox.locator('[data-cy="origam-calendar"] [role="gridcell"]')
         // 42 day cells in the grid (header cells use role="columnheader" so they're excluded)
@@ -141,30 +154,27 @@ test.describe('OrigamCalendar — view (month / week / day / agenda)', () => {
     })
 
     test('week view renders 7 timeline columns', async ({ page }) => {
-        await openVariant(page, 'Design')
-        await selectHstOption(page, 'View', 'week')
-        await page.waitForTimeout(400)
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Design'])
+        await setProps(page, 'cal', { view: 'week' })
+        const sandbox = page
 
         const columns = sandbox.locator('[data-cy="origam-calendar"] [data-cy^="origam-calendar-timeline-day-"]')
         await expect(columns).toHaveCount(7)
     })
 
     test('day view renders 1 timeline column', async ({ page }) => {
-        await openVariant(page, 'Design')
-        await selectHstOption(page, 'View', 'day')
-        await page.waitForTimeout(400)
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Design'])
+        await setProps(page, 'cal', { view: 'day' })
+        const sandbox = page
 
         const columns = sandbox.locator('[data-cy="origam-calendar"] [data-cy^="origam-calendar-timeline-day-"]')
         await expect(columns).toHaveCount(1)
     })
 
     test('agenda view groups events under day headers', async ({ page }) => {
-        await openVariant(page, 'Design')
-        await selectHstOption(page, 'View', 'agenda')
-        await page.waitForTimeout(400)
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Design'])
+        await setProps(page, 'cal', { view: 'agenda' })
+        const sandbox = page
 
         const body = sandbox.locator('[data-cy="origam-calendar"] [data-cy="origam-calendar-body-agenda"]')
         await expect(body).toBeVisible()
@@ -173,8 +183,8 @@ test.describe('OrigamCalendar — view (month / week / day / agenda)', () => {
 
 test.describe('OrigamCalendar — navigation', () => {
     test('clicking "next" moves the title forward by one month', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Default'])
+        const sandbox = page
 
         const title = sandbox.locator('[data-cy="origam-calendar-title"]').first()
         const before = await title.textContent()
@@ -184,8 +194,8 @@ test.describe('OrigamCalendar — navigation', () => {
     })
 
     test('clicking "today" resets the view to the current month', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Default'])
+        const sandbox = page
 
         await sandbox.locator('[data-cy="origam-calendar-next"]').first().click()
         await sandbox.locator('[data-cy="origam-calendar-today"]').first().click()
@@ -213,8 +223,8 @@ test.describe('OrigamCalendar — events', () => {
         // template (not through reactive init-state) — confirmed
         // empirically: title reads "May 2026" and 15
         // `origam-calendar-event-*` chips are present.
-        await openVariant(page, 'Events - event-click')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Events - event-click'])
+        const sandbox = page
 
         const event = sandbox.locator('[data-cy="cal-emit-event-click-cal"] [data-cy^="origam-calendar-event-"]').first()
         await expect(event).toBeVisible({ timeout: 8000 })
@@ -250,8 +260,8 @@ test.describe('OrigamCalendar — events', () => {
 
 test.describe('OrigamCalendar — ARIA / Keyboard', () => {
     test('day cells expose role=gridcell with aria-label', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Default'])
+        const sandbox = page
 
         const firstCell = sandbox.locator('[data-cy="origam-calendar"] [role="gridcell"]').first()
         await expect(firstCell).toHaveAttribute('aria-label', /.+/)
@@ -313,8 +323,8 @@ test.describe('OrigamCalendar — ARIA / Keyboard', () => {
      * suite but only a subset of the e2e specs.
      */
     test('view switcher is a toggle-button group (role=group + aria-pressed)', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Default'])
+        const sandbox = page
 
         const monthBtn = sandbox.locator('[data-cy="origam-calendar-view-month"]').first()
         const weekBtn = sandbox.locator('[data-cy="origam-calendar-view-week"]').first()
@@ -340,8 +350,8 @@ test.describe('OrigamCalendar — ARIA / Keyboard', () => {
     })
 
     test('arrow-right keyboard nav advances current-date by 1 day', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Default'])
+        const sandbox = page
 
         const host = sandbox.locator('[data-cy="origam-calendar"]').first()
         await host.focus()
@@ -365,29 +375,25 @@ test.describe('OrigamCalendar — emits', () => {
     // back from Histoire's own "Events" tab (see `openEventsTab` /
     // `eventLogItems` in `_support/histoire-controls.ts`).
     test('clicking a day cell emits date-click', async ({ page }) => {
-        await openVariant(page, 'Events - date-click')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Events - date-click'])
+        const sandbox = page
 
         await sandbox
             .locator('[data-cy="cal-emit-date-click-cal"] [role="gridcell"]')
             .first()
             .click()
-        await page.waitForTimeout(300)
 
-        await openEventsTab(page)
-        await expect(eventLogItems(page).first()).toContainText('date-click', { timeout: 4000 })
+        await expect(benchEvents(page).first()).toContainText('date-click', { timeout: 4000 })
     })
 
     test('clicking an event chip emits event-click', async ({ page }) => {
-        await openVariant(page, 'Events - event-click')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Events - event-click'])
+        const sandbox = page
 
         const firstEvent = sandbox.locator('[data-cy="cal-emit-event-click-cal"] [data-cy^="origam-calendar-event-"]').first()
         await firstEvent.click({ force: true })
-        await page.waitForTimeout(300)
 
-        await openEventsTab(page)
-        await expect(eventLogItems(page).first()).toContainText('event-click', { timeout: 4000 })
+        await expect(benchEvents(page).first()).toContainText('event-click', { timeout: 4000 })
     })
 })
 
@@ -395,8 +401,8 @@ test.describe('OrigamCalendar — slots', () => {
     test('#event slot renders the custom event card markup', async ({ page }) => {
         // Canonical Variant is "Slots - Event"; its fixture data-cy is
         // `cal-slot-event-cal` (renamed from `calendar-slot-event-cal`).
-        await openVariant(page, 'Slots - Event')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Slots - Event'])
+        const sandbox = page
 
         const customEvent = sandbox.locator('[data-cy="cal-slot-event-cal"] .custom-event').first()
         await expect(customEvent).toBeVisible()
@@ -406,8 +412,8 @@ test.describe('OrigamCalendar — slots', () => {
 
     test('#empty slot renders when no events fall in the range', async ({ page }) => {
         // Canonical Variant is "Slots - Empty".
-        await openVariant(page, 'Slots - Empty')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Slots - Empty'])
+        const sandbox = page
 
         const customCta = sandbox.locator('[data-cy="custom-empty-cta"]').first()
         await expect(customCta).toBeVisible()
@@ -421,8 +427,8 @@ test.describe('OrigamCalendar — slots', () => {
 // `:hover` match) against a non-disabled, non-today cell.
 test.describe('OrigamCalendar — day-cell hover', () => {
     test('hovering a non-disabled day cell changes its background-color', async ({ page }) => {
-        await openVariant(page, 'Design')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Design'])
+        const sandbox = page
 
         // A "plain" cell only — today / outside / weekend all carry their own
         // background-color modifier and must not be picked, or the probe
@@ -447,8 +453,8 @@ test.describe('OrigamCalendar — day-cell hover', () => {
     })
 
     test('hovering a disabled day cell keeps the base background-color', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES['Functional'])
+        const sandbox = page
 
         const disabledCell = sandbox.locator('.origam-calendar__day-cell--disabled').first()
         const count = await disabledCell.count()
