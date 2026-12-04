@@ -283,6 +283,14 @@
 			</div>
 		</Variant>
 
+		<Variant title="Prop — rounded">
+			<div style="display: flex; flex-direction: column; gap: 16px;">
+				<origam-pagination v-model="page" :length="10" data-cy="pagination-rounded-default"/>
+				<origam-pagination v-model="page" :length="10" rounded="none" data-cy="pagination-rounded-none"/>
+				<origam-pagination v-model="page" :length="10" rounded="full" data-cy="pagination-rounded-full"/>
+			</div>
+		</Variant>
+
 		<Variant
 				title="Default"
 				:init-state="() => useStoryInitState<IPaginationProps>({

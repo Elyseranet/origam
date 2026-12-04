@@ -157,6 +157,13 @@
 			</origam-picker>
 		</Variant>
 
+		<Variant title="Prop — rounded / border / elevation">
+			<div style="display: flex; flex-direction: column; gap: 16px;">
+				<origam-picker title="Picker" data-cy="picker-surface-default"><div style="padding: 12px 16px;">Body</div></origam-picker>
+				<origam-picker title="Picker" rounded="none" border="3px solid red" elevation="xl" data-cy="picker-surface-set"><div style="padding: 12px 16px;">Body</div></origam-picker>
+			</div>
+		</Variant>
+
 		<Variant
 				title="Default"
 				:init-state="() => useStoryInitState<IPickerProps>({ title: 'Picker', bgColor: 'primary' })"
