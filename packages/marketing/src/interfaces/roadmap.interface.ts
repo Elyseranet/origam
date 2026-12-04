@@ -1,55 +1,34 @@
-export interface IRoadmapStatusItem {
-    labelKey: string
-    done: boolean
-}
+import type { TCatalogPastel } from '~/types/catalog-tile.type'
 
 export interface IRoadmapPhaseItem {
     titleKey: string
     descriptionKey: string
-    icon: string
-    effortKey?: string
+    /** The one item of the page the owner wants to stand out (3.0.0, #1648): lavender pastel. */
+    highlight?: boolean
 }
 
 export interface IRoadmapPhase {
     id: string
     eyebrowKey: string
     titleKey: string
-    intent: 'primary' | 'secondary' | 'warning' | 'info' | 'success'
-    icon: string
-    defaultOpen?: boolean
     items: IRoadmapPhaseItem[]
 }
 
 /**
- * One clickable component of the shipped-catalogue section.
+ * One category pavé of the catalogue index.
  *
- * The route is resolved ONCE here, in the page's `computed`, rather than in
- * the template: `localePath()` is what keeps `/fr/roadmap` → `/fr/components/…`
- * instead of dropping the visitor on the English page (the i18n strategy is
- * `prefix_except_default`, so a bare `/components/btn` resolves to EN).
- */
-export interface IRoadmapCatalogueLink {
-    slug: string
-    name: string
-    to: string
-}
-
-/**
- * One category block of the shipped-catalogue section.
- *
- * `count` and `dataCy` are resolved in the page's `computed` for the same
- * reason the route is: the template must stay free of expressions.
+ * `count` and `dataCy` are resolved in the page's `computed`: the template
+ * must stay free of expressions.
  */
 export interface IRoadmapCatalogueGroup {
     key: string
     label: string
     count: number
     dataCy: string
-    links: IRoadmapCatalogueLink[]
+    pastel: TCatalogPastel
 }
 
 export interface IRoadmapStat {
     value: string
     labelKey: string
-    icon: string
 }

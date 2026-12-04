@@ -1,4 +1,28 @@
-import type { IStabilitySection } from '../interfaces/stability.interface'
+import type { IStabilityAnatomyPart, IStabilitySection } from '../interfaces/stability.interface'
+
+/** Nombre de mineures de la frise de /stability. */
+export const STABILITY_TIMELINE_COUNT = 4
+
+/** Une note du changelog annonce une rupture : le mot BREAKING, ou « rupture » (les notes sont rédigées en français). */
+export const STABILITY_BREAKING_PATTERN = /BREAKING|rupture/i
+
+/** Les trois parties du numéro, chacune avec le paragraphe de la page qui l'explique (clés existantes de `stability.sections`). */
+export const STABILITY_ANATOMY: IStabilityAnatomyPart[] = [
+    { key: 'major', titleKey: 'stability.anatomy.major', titleFallback: 'Major', textKey: 'stability.sections.number.p1', pastel: 'lavande' },
+    { key: 'minor', titleKey: 'stability.anatomy.minor', titleFallback: 'Minor', textKey: 'stability.sections.breaking.p1', pastel: 'sakura' },
+    { key: 'patch', titleKey: 'stability.anatomy.patch', titleFallback: 'Patch', textKey: 'stability.sections.breaking.p3', pastel: 'matcha' }
+]
+
+/** Le conseil d'épingler la version exacte (paragraphe existant) : il accompagne la ligne de `package.json`. */
+export const STABILITY_PIN_TEXT_KEY = 'stability.sections.breaking.p4'
+
+/** Paragraphes de `STABILITY_SECTIONS` déjà montrés par l'anatomie et l'encart d'épinglage : la liste ne les répète pas. */
+export const STABILITY_SHOWN_TEXT_KEYS: readonly string[] = [
+    'stability.sections.number.p1',
+    'stability.sections.breaking.p1',
+    'stability.sections.breaking.p3',
+    'stability.sections.breaking.p4'
+]
 
 /**
  * Sections of the /stability page. Every sentence restates a rule written in

@@ -41,6 +41,7 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-enso-media.spec.ts',
     '**/enso-legal-pages.spec.ts',
     '**/marketing-theming-enso-header.spec.ts',
+    '**/marketing-enso-lot-e.spec.ts',
     '**/catalog-detail-enso.spec.ts',
     '**/marketing-enso-form.spec.ts',
     '**/catalog-fiche-sections.spec.ts',
@@ -54,6 +55,7 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/why-origam.spec.ts',
     '**/roadmap.spec.ts',
     '**/intro-content.spec.ts',
+    '**/stability.spec.ts',
     '**/changelog.spec.ts',
     '**/installation.spec.ts',
     '**/directives.spec.ts',
@@ -74,6 +76,7 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-component-type-links.spec.ts',
     '**/marketing-home-no-overflow.spec.ts',
     '**/marketing-customize-default-align.spec.ts',
+    '**/marketing-header-a11y.spec.ts',
     '**/api-docs-generated.spec.ts',
     '**/marketing-playground-host.spec.ts',
     '**/marketing-theming-preview-width.spec.ts',
@@ -81,7 +84,8 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-catalog-index.spec.ts',
     '**/marketing-catalog-motion.spec.ts',
     '**/marketing-select-open-no-scroll.spec.ts',
+    '**/marketing-scroll-hydration.spec.ts',
     '**/catalog-fiche-a11y.spec.ts',
     '**/marketing-dialog-playground-focus.spec.ts',
-    '**/marketing-types-hydration.spec.ts'
+    '**/marketing-types-hydration.spec.ts',
 ]

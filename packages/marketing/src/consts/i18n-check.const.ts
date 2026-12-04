@@ -47,3 +47,10 @@ export const DB_BACKED_KEY_FIELDS_NOTE =
     'descriptionKey/descriptionFallback on components|directives|types|enums|interfaces|consts|composables|utils ' +
     'catalog pages are populated from server/db (reference-mappers.ts) at runtime, not from static literals in src/. ' +
     'Out of scope for static extraction by design.'
+
+// Keys that live in ONE locale file on purpose. The English text of a
+// component's anatomy legend is the editable `descriptionFallback` stored in
+// the database; an `en.json` value would win over it (`t(key, fallback)` finds
+// the key first) and hide every edit. Only `fr.json` carries these, so the
+// EN/FR parity check (check 2) must not report them as "only in fr" (#1739).
+export const LOCALE_ONLY_KEY_PATTERNS: RegExp[] = [/^components\.(?!detail\.)[^.]+\.anatomy\.[^.]+$/]

@@ -6,6 +6,7 @@
     <enso-page-header
       category="editorial"
       title-id="why-title"
+      install
     >
       <template #breadcrumb>
         <origam-breadcrumb
@@ -57,37 +58,10 @@
       </template>
     </enso-page-header>
 
-    <origam-container class="why-hero__strip home-container">
-      <ul
-        class="why-hero__identities"
-        :aria-label="t('why_origam.hero.identities_label', 'Brand identities shipped with the site')"
-      >
-        <li
-          v-for="entry in WHY_DEMO_THEMES"
-          :key="entry.key"
-          class="why-hero__identity"
-        >
-          <origam-theme-provider
-            tag="span"
-            :theme="entry.key"
-            mode="light"
-            class="why-hero__swatch-wrap"
-          >
-            <span
-              class="why-hero__swatch"
-              aria-hidden="true"
-            />
-          </origam-theme-provider>
-
-          {{ t(identityKey(entry.key), entry.themes[0]?.label ?? entry.key) }}
-        </li>
-      </ul>
-    </origam-container>
-
     <!-- ─────────────────────────────── DEMO ─────────────────────────── -->
     <enso-section
-      surface="sunken"
-      after="default"
+      surface="default"
+      after="header"
       data-cy="why-band-demo"
     >
       <why-origam-theme-demo />
@@ -95,8 +69,8 @@
 
     <!-- ────────────────────────────── STRENGTHS ─────────────────────── -->
     <enso-section
-      surface="default"
-      after="sunken"
+      surface="overlay"
+      after="default"
       class="why-strengths"
       aria-labelledby="why-strengths-title"
     >
@@ -120,60 +94,42 @@
           </p>
         </header>
 
-        <!--
-          One framed block subdivided by hairlines, instead of eight
-          free-floating cards. Eight identical bordered rectangles on a
-          plain background read as noise and leave a ragged last row;
-          a single frame gives the section one silhouette and lets the
-          first cell carry the page's actual argument.
-        -->
-        <origam-sheet
-          tag="div"
-          rounded="lg"
-          border
-          class="why-strengths__board"
+        <origam-grid
+          tag="ul"
+          class="why-strengths__mosaic"
+          data-cy="why-strengths-mosaic"
         >
-          <origam-grid
-            tag="ul"
-            columns="repeat(auto-fit, minmax(17rem, 1fr))"
-            gap="none"
-            class="why-strengths__grid"
+          <origam-grid-item
+            v-for="view in strengthViews"
+            :key="view.id"
+            tag="li"
+            class="why-strengths__cell"
+            :data-shape="view.shape"
           >
-            <origam-grid-item
-              v-for="(strength, index) in strengths"
-              :key="strength.titleKey"
-              tag="li"
-              class="why-strengths__cell"
-              :data-lead="index === 0"
+            <catalog-tile
+              :tile="view.tile"
+              kind="component"
+              :data-cy="`why-strength-${ view.id }`"
+              :compact="false"
+              :active-tags="[]"
             >
-              <origam-avatar
-                :icon="strength.icon"
-                color="primary"
-                size="40"
-                class="why-strengths__avatar"
-                aria-hidden="true"
-              />
-
-              <origam-title
-                tag="h3"
-                class="why-strengths__cell-title"
-              >
-                {{ t(strength.titleKey, strength.titleKey, strength.titleParams) }}
-              </origam-title>
-
-              <p class="why-strengths__cell-text">
-                {{ t(strength.descriptionKey, strength.descriptionKey, strength.descriptionParams) }}
-              </p>
-            </origam-grid-item>
-          </origam-grid>
-        </origam-sheet>
+              <template #preview>
+                <enso-seal
+                  v-if="view.plate !== null"
+                  :value="view.plate"
+                  class="why-strengths__seal"
+                />
+              </template>
+            </catalog-tile>
+          </origam-grid-item>
+        </origam-grid>
       </origam-container>
     </enso-section>
 
     <!-- ───────────────────────────── WEAKNESSES ─────────────────────── -->
     <enso-section
       surface="default"
-      after="default"
+      after="overlay"
       class="why-weaknesses-wrap"
       aria-labelledby="why-weaknesses-title"
     >
@@ -322,12 +278,13 @@
 import { computed } from 'vue'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
+import type { IWhyStrengthView } from '~/interfaces/why-origam.interface'
+import { strengthToTile } from '~/utils/why-strength-tile.util'
 import {
     WHY_STRENGTHS,
     WHY_WEAKNESSES,
     WHY_USE_CASES
 } from '~/consts/why-origam.const'
-import { WHY_DEMO_THEMES } from '~/consts/why-origam-demo.const'
 
 const { t } = useT()
 const { localeHref } = useLocaleHref()
@@ -347,22 +304,25 @@ useSeoMeta({
     ogDescription: () => t('why_origam.meta.description', 'What origam is, what makes it different, and when to choose it, or not.')
 })
 
-const strengths = computed(() => WHY_STRENGTHS)
+const strengthViews = computed(() => WHY_STRENGTHS.map((strength) => {
+    const view: IWhyStrengthView = {
+        id: strength.id,
+        eyebrow: t(strength.eyebrowKey, strength.eyebrowFallback),
+        title: t(strength.titleKey, strength.titleKey, strength.titleParams),
+        description: t(strength.descriptionKey, strength.descriptionKey, strength.descriptionParams),
+        shape: strength.shape,
+        pastel: strength.pastel,
+        highlight: strength.highlight ?? false,
+        plate: strength.plateValue ?? (strength.plateKey ? t(strength.plateKey, strength.plateFallback) : null)
+    }
+
+    return { ...view, tile: strengthToTile(view) }
+}))
 const weaknesses = computed(() => WHY_WEAKNESSES)
 const useCases = computed(() => WHY_USE_CASES)
 
 const fits = computed(() => useCases.value.filter(u => u.fits))
 const noFits = computed(() => useCases.value.filter(u => !u.fits))
-
-/**
- * Built as a variable, never inlined as a template-literal directly inside
- * `t(...)` — see the identical comment in `WhyOrigamThemeDemo.vue`
- * (`identityKey`) for why: it keeps `i18n-check.mjs`'s Channel A extractor
- * from capturing a bogus `${themeKey}` placeholder as a missing key.
- */
-function identityKey (themeKey: string): string {
-    return `why_origam.demo.identity_${themeKey}`
-}
 </script>
 
 <style scoped lang="scss">
@@ -379,123 +339,70 @@ function identityKey (themeKey: string): string {
 
     /* ───────────────────────────────── HERO ─────────────────────────────── */
     .why-hero {
-        &__strip {
-            --origam-container---max-width: calc(var(--home-container-max) + 2 * var(--site-gutter));
-            --site-gutter: var(--home-gutter);
-
-            padding-block-end: var(--origam-space---6, 1.5rem);
-            // Au-dessus du lavis de la bande qui suit (EnsoSection, z-index 1) : il monte sous cette ligne, jamais dessus.
-            position: relative;
-            z-index: 2;
-        }
-
         &__actions {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: var(--origam-space---3, 0.75rem);
         }
-
-        &__identities {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: var(--origam-space---2, 0.5rem) var(--origam-space---5, 1.25rem);
-            inline-size: 100%;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            font-size: var(--origam-font-size---sm, 0.875rem);
-            color: var(--origam-color__text---tertiary);
-        }
-
-        &__identity {
-            display: inline-flex;
-            align-items: center;
-        }
-
-        &__swatch-wrap {
-            display: inline-flex;
-            margin-inline-end: var(--origam-space---2, 0.5rem);
-        }
-
-        &__swatch {
-            inline-size: 0.6rem;
-            block-size: 0.6rem;
-            border-radius: var(--origam-radius---pill, 9999px);
-            background: var(--origam-color__action--primary---bg);
-            box-shadow: 0 0 0 1px var(--origam-color__border---default);
-        }
     }
 
-    /* ────────────────────────────── STRENGTHS ───────────────────────────── */
     .why-strengths {
         &__header {
             margin-block-end: var(--origam-space---10, 2.5rem);
         }
 
-        &__board {
-            overflow: hidden;
-        }
-
-        /*
-          Hairline separators without a per-cell border: the grid paints itself
-          in the border tone and the 1px gaps are what shows through. No DS
-          primitive covers "grid of cells divided by rules" today — reported.
-
-          The track count is EXPLICIT, not `auto-fit`. There are 8 cells, and
-          `auto-fit` settled on 3 columns at 1440px, leaving a 9th slot that the
-          grid painted in the border tone — a visible hole in the bottom-right
-          of the panel. 4 / 2 / 1 all divide 8, so every breakpoint fills.
-        */
-        &__grid {
-            list-style: none;
+        &__mosaic {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-auto-flow: dense;
+            grid-auto-rows: minmax(212px, auto);
+            gap: 16px;
             margin: 0;
             padding: 0;
-            gap: 1px;
-            background: var(--origam-color__border---subtle);
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            list-style: none;
         }
 
-        &__cell {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: var(--origam-space---3, 0.75rem);
-            padding: var(--origam-space---6, 1.5rem);
-            background: var(--origam-color__surface---default);
+        &__seal {
+            --enso-seal---size: 110px;
 
-            &[data-lead='true'] {
-                background: var(--origam-color__surface---raised);
+            :deep(.enso-seal__value) {
+                font-size: 20cqi;
             }
         }
 
-        &__cell-title {
-            margin: 0;
-            --origam-title---font-size: var(--origam-font__size---lg, 1rem);
-            font-weight: var(--origam-font__weight---semibold, 600);
-            line-height: var(--origam-line-height---tight, 1.25);
-            color: var(--origam-color__text---primary);
-        }
+        &__cell {
+            display: grid;
+            min-inline-size: 0;
 
-        &__cell-text {
-            margin: 0;
-            font-size: var(--origam-font-size---sm, 0.875rem);
-            line-height: 1.6;
-            color: var(--origam-color__text---secondary);
+            &[data-shape='wide'] {
+                grid-column: span 2;
+            }
+
+            &[data-shape='tall'] {
+                grid-row: span 2;
+            }
         }
     }
 
     @media (max-width: 68rem) {
-        .why-strengths__grid {
+        .why-strengths__mosaic {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
     @media (max-width: 34rem) {
-        .why-strengths__grid {
+        .why-strengths__mosaic {
             grid-template-columns: minmax(0, 1fr);
+            grid-auto-rows: auto;
+        }
+
+        .why-strengths__cell {
+            &[data-shape='wide'],
+            &[data-shape='tall'] {
+                grid-column: auto;
+                grid-row: auto;
+            }
         }
     }
 
