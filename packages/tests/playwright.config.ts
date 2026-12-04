@@ -19,17 +19,8 @@ const GREEN_SPECS = [
     // #1131 — verte 4/4 (E2E_STATIC=1, chromium, port isole) ; temoin de non-regression : l'oklab() transitoire n'est PAS reproduit en navigateur, la spec ne l'a jamais vue rouge.
     'contrast-oklab-alert.spec.ts',
     'btn.spec.ts',
-    // #1328 — verte 21/21 apres bascule du temoin inverse ; A/B : rouge (12px) sans `:where(&)`, E2E_STATIC=1, chromium, port isole.
-    'chart-pareto.spec.ts',
     // #1304 — inscrite apres verification A/B (rouge sur le parent, vert avec le correctif), E2E_STATIC=1, chromium.
     'btn-content-align.spec.ts',
-    // #1317 — verifiee verte avant inscription (E2E_STATIC=1, chromium, port isole).
-    'chart-cartesian-responsive-width.spec.ts',
-    // #1325 — rouge sur le parent (4 paires d'etiquettes X qui se touchent a 320px), verte avec la decimation ; A/B, E2E_STATIC=1, chromium, port isole.
-    'chart-cartesian-axis-label-decimation.spec.ts',
-    // #1324 — verifiee verte avant inscription : 34/34 (E2E_STATIC=1, chromium, port isole) ;
-    // A/B : 34/34 rouges sur `origin/develop` (viewBox fige), stories reconstruites des deux cotes.
-    'chart-responsive-size.spec.ts',
     // #1222 — verifiee verte et stable avant inscription : 10/10 (--repeat-each=5, E2E_STATIC=1, chromium, port isole).
     'btn-text-active.spec.ts',
     // #1086 — verifiee verte et stable avant inscription : 15/15 (--repeat-each=5, E2E_STATIC=1, chromium, port isole).
@@ -325,31 +316,6 @@ const GREEN_SPECS = [
     // prod logge encore) ; le 3e (sans transition) est le temoin vert des deux
     // cotes. Stable `--repeat-each=5`, chromium, sans serveur (page file://).
     'contrast-directive-settle.spec.ts',
-    // #411 — `OrigamChartMap.borderColor` etait applique au `stroke` du
-    // pays sans passer par `resolveColor()` : un theme nommant l'intent
-    // (`components['origam-chart-map'].borderColor`) atteignait deja la
-    // prop (ADR-005), mais la valeur atterrissait telle quelle dans
-    // `stroke:`, ce qui est un mot-cle CSS invalide pour cette propriete —
-    // le navigateur JETAIT la declaration et le contour disparaissait
-    // (pas seulement « toujours gris »). A/B contre `develop` avant ce
-    // correctif : le test « repaints under a themed intent » rougit
-    // (le stroke reste fige sur l'ancien litteral), le test des valeurs
-    // CSS explicites reste vert des deux cotes, comme attendu. Verifiee
-    // stable 10/10, `--repeat-each=5`, `E2E_STATIC=1`, chromium, port isole.
-    'chart-map-border-color-theme.spec.ts',
-    // #411 (suite) — meme defaut, une ligne au-dessus dans le meme fichier :
-    // `defaultCountryFill` allait dans `fill` sans `resolveColor()` non plus.
-    // Repere par le project-manager APRES la PR initiale (le harnais et le
-    // fichier etaient deja ouverts) plutot qu'ouvert en ticket separe. A/B
-    // contre le commit d'avant ce second correctif : le test « repaints
-    // under a themed intent » rougit (fill fige sur le litteral, le pays
-    // sans donnee disparaitrait sous un theme nommant un intent), le test
-    // CSS explicite reste vert des deux cotes. Le defaut PAR DEFAUT reste le
-    // litteral `rgba(0,0,0,0.08)` — deliberement NON retype vers un intent,
-    // aucun ne reproduit le scrim semi-transparent compositee sur le
-    // `bgColor` du graphique (cf. JSDoc de l'interface). Verifiee stable
-    // 10/10, `--repeat-each=5`, `E2E_STATIC=1`, chromium, port isole.
-    'chart-map-default-country-fill-theme.spec.ts',
     // wave 15 — #933. Même raison qu'aux vagues 8 à 14, et la garde
     // `spec-coverage` l'a attrapé AVANT le merge cette fois : hors de cette
     // liste, `E2E_GREEN_ONLY=1` (ci.yml) exclut la spec et aucun job ne
@@ -410,34 +376,6 @@ const GREEN_SPECS = [
     // Vérifiée stable 10/10, `--repeat-each=5`, `E2E_STATIC=1`, chromium,
     // port isolé.
     'list-nav-padding.spec.ts',
-    // wave 16 — #591. Même raison qu'aux vagues 8 à 15 : hors de cette liste,
-    // la CI ne l'exécute pas et ce qu'elle épingle n'est gardé par rien.
-    //
-    // Ce que la spec tient : 92 tokens de la famille Chart que le SCSS LISAIT
-    // sans qu'aucune feuille ne les DÉCLARE viennent d'être déclarés, à la
-    // valeur exacte du repli déjà rendu. L'exigence est « le rendu ne bouge
-    // pas », donc 31 mesures de valeurs ABSOLUES (jamais un écart entre deux
-    // valeurs) sur 7 variantes — dont `OrigamChartPolar`, qui n'a aucune
-    // autre spec dédiée et dont tout le rendu ne passait que par le relais
-    // d'`OrigamChart`.
-    //
-    // ⛔ La garde `token-var-channels` ne prouve PAS l'absence de régression
-    // visuelle : elle compare des NOMS, jamais des valeurs calculées. Sans
-    // cette spec, rien ne retient un renommage qui déplacerait un pixel.
-    //
-    // A/B fait : l'assertion « la feuille déclare ces tokens » est ROUGE
-    // contre le bundle du commit parent (`""` au lieu de `200px`, mesuré) et
-    // verte après. Vérifiée stable 80/80 — deux passes `--repeat-each=5`,
-    // `E2E_STATIC=1`, chromium, `--workers=1`, retries 0, port isolé 6042,
-    // load average 2,8 → 4,5.
-    'chart-token-channels-591.spec.ts',
-    // #1318 / #1153 — le `<svg>` d'un chart à points focusables est
-    // `role="group"`, jamais `img` (axe nested-interactive, WCAG 4.1.2).
-    'chart-nested-interactive.spec.ts',
-    // #1333 — un seul arret de Tab par chart (roving tabindex) sur les 20 charts a points
-    // focusables. Verte 21/21 ; ROUGE 21/21 sur le parent (A/B, rebuild), E2E_STATIC=1,
-    // chromium, port isole.
-    'chart-roving-tabindex.spec.ts',
     // #594 / #595 — C2 : les 51 canaux de thème ouverts sur Audio, Chip,
     // Switch, SliderField et Field résolvent bien à `:root`, chaque valeur
     // déclarée rend EXACTEMENT ce que rendait le repli littéral qu'elle

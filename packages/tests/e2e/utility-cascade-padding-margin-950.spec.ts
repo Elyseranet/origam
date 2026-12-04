@@ -43,7 +43,7 @@ import { expect, test, type Page } from '@playwright/test'
  * bloc « NON-RÉGRESSION » en fin de fichier épingle ce contrat.
  *
  * Motif déjà éprouvé en production sur la famille Chart (lot C2), épinglé par
- * `chart-family-padding-margin-cascade.spec.ts` — ce fichier en est le jumeau
+ * `e2e-bench/chart-family-padding-margin-cascade.spec.ts` — ce fichier en est le jumeau
  * pour les 21 composants du lot #950.
  *
  * jsdom ne résout JAMAIS `var()` (#398) et n'injecte même pas le
