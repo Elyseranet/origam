@@ -82,6 +82,18 @@ const PLAYGROUND_DIR = path.join(TESTS_PKG, PLAYGROUND_DIR_NAME)
 const PLAYGROUND_CONFIG = 'playwright.playground.config.ts'
 const PLAYGROUND_SCRIPT = 'test:e2e:playground'
 
+/*
+ * Le banc de test (#1727) : un second projet de la MEME config, avec son
+ * propre testDir et son propre script. Meme absence de liste blanche, meme
+ * regle : une spec n'est gardee que si ci.yml lance le script ET que le
+ * script vise cette config. `--list` la rapporte sous `../e2e-bench/…`
+ * (relatif au testDir de premier niveau, `./e2e-playground`).
+ */
+const BENCH_DIR_NAME = 'e2e-bench'
+const BENCH_DIR = path.join(TESTS_PKG, BENCH_DIR_NAME)
+const BENCH_PROJECT = 'bench'
+const BENCH_SCRIPT = 'test:e2e:bench'
+
 const argv = process.argv.slice(2)
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -136,8 +148,8 @@ try {
  * de la comparaison. Les deux sont faux et aucun n'est distinguable d'une
  * mesure reelle.
  */
-function listSpecFiles ({ label, configArgs, env }) {
-    const r = spawnSync(process.execPath, [PW_CLI, 'test', ...configArgs, '--project=chromium', '--list', '--reporter=json'], {
+function listSpecFiles ({ label, configArgs, env, project = 'chromium' }) {
+    const r = spawnSync(process.execPath, [PW_CLI, 'test', ...configArgs, `--project=${project}`, '--list', '--reporter=json'], {
         cwd: TESTS_PKG,
         env: { ...process.env, ...env },
         encoding: 'utf8',
@@ -248,11 +260,30 @@ const playgroundWired = isConfigWiredInCi({
 })
 const playgroundGated = playgroundWired ? playgroundListed : new Set()
 
-const allSpecs = [...specsOnDisk(E2E_DIR), ...playgroundOnDisk].sort()
+const benchOnDisk = existsSync(BENCH_DIR)
+    ? specsOnDisk(BENCH_DIR).map((f) => `${BENCH_DIR_NAME}/${f}`)
+    : []
+const benchListed = benchOnDisk.length
+    ? new Set([...listSpecFiles({
+        label: 'test-e2e-bench (projet bench du playground, sans liste blanche)',
+        configArgs: [`--config=${PLAYGROUND_CONFIG}`],
+        env: { E2E_PLAYGROUND_PORT: '5199' },
+        project: BENCH_PROJECT
+    })].map((f) => `${BENCH_DIR_NAME}/${f.replace(/^(\.\.\/)+e2e-bench\//, '')}`))
+    : new Set()
+const benchWired = isConfigWiredInCi({
+    ciYaml: existsSync(CI_YAML_PATH) ? readFileSync(CI_YAML_PATH, 'utf8') : '',
+    scripts: JSON.parse(readFileSync(path.join(TESTS_PKG, 'package.json'), 'utf8')).scripts,
+    scriptName: BENCH_SCRIPT,
+    configFile: PLAYGROUND_CONFIG
+})
+const benchGated = benchWired ? benchListed : new Set()
+
+const allSpecs = [...specsOnDisk(E2E_DIR), ...playgroundOnDisk, ...benchOnDisk].sort()
 
 /* ⛔ Un balayage vide est BLOQUANT — un garde livre dans ce depot a deja
  * annonce `PASS` apres avoir lu zero fichier. */
-const blind = blindnessCheck({ allSpecs, histoireGated, marketingGated, playgroundOnDisk, playgroundListed })
+const blind = blindnessCheck({ allSpecs, histoireGated, marketingGated, playgroundOnDisk, playgroundListed, benchOnDisk, benchListed })
 if (blind) {
     console.log('─'.repeat(70))
     console.log('Guard: spec-coverage — BALAYAGE NON EXPLOITABLE')
@@ -262,7 +293,7 @@ if (blind) {
     process.exit(1)
 }
 
-const gated = new Set([...histoireGated, ...marketingGated, ...playgroundGated])
+const gated = new Set([...histoireGated, ...marketingGated, ...playgroundGated, ...benchGated])
 const { ungated, newUngated } = classifySpecs(allSpecs, gated, new Set())
 
 if (argv.includes('--update-baseline')) {
@@ -272,7 +303,11 @@ if (argv.includes('--update-baseline')) {
 }
 
 const details = new Map(
-    newUngated.map((f) => [f, f.startsWith(`${PLAYGROUND_DIR_NAME}/`)
+    newUngated.map((f) => [f, f.startsWith(`${BENCH_DIR_NAME}/`)
+        ? `packages/tests/${f} — AUCUN job de CI ne l'execute (${benchWired
+            ? 'le projet bench ne la liste pas'
+            : `ci.yml n'appelle pas \`${BENCH_SCRIPT}\`, ou ce script ne vise pas ${PLAYGROUND_CONFIG}`}).`
+        : f.startsWith(`${PLAYGROUND_DIR_NAME}/`)
         ? `packages/tests/${f} — AUCUN job de CI ne l'execute (${playgroundWired
             ? 'la config playground ne la liste pas'
             : `ci.yml n'appelle pas \`${PLAYGROUND_SCRIPT}\`, ou ce script ne vise pas ${PLAYGROUND_CONFIG}`}).`
@@ -288,12 +323,15 @@ const exitCode = report({
         + `(E2E_GREEN_ONLY=1) · ${marketingGated.size} par test-e2e-marketing (MARKETING_GREEN_ONLY=1) · `
         + `${playgroundGated.size}/${playgroundOnDisk.length} de ${PLAYGROUND_DIR_NAME}/ par le job playground `
         + `(${playgroundWired ? 'branche' : `NON branche : ci.yml n'appelle pas ${PLAYGROUND_SCRIPT}`}) · `
+        + `${benchGated.size}/${benchOnDisk.length} de ${BENCH_DIR_NAME}/ par le job playground `
+        + `(${benchWired ? 'branche' : `NON branche : ci.yml n'appelle pas ${BENCH_SCRIPT}`}) · `
         + `${ungated.length} executee(s) par AUCUN job. Mesure en interrogeant Playwright lui-meme (--list), pas en `
         + `rejouant son filtrage. Ce garde ne dit rien de ce que ces specs VALENT : il dit seulement qu'aucune ne peut `
         + `desormais etre oubliee en silence.`,
     fixHint: 'Une spec neuve n\'a que deux fins legitimes, et il faut en choisir une :\n'
         + '  A — ELLE DOIT GARDER. L\'ajouter a `GREEN_SPECS` (packages/tests/playwright.config.ts), ou a\n'
         + '      `MARKETING_GREEN_SPECS` (playwright.marketing.config.ts) si elle vise le serveur Nuxt.\n'
+        + '      Une spec de e2e-bench/ non plus : meme job, script `' + BENCH_SCRIPT + '`.\n'
         + '      Une spec de e2e-playground/ n\'a pas de liste blanche : c\'est le job `playground` de ci.yml\n'
         + `      qui doit appeler \`${PLAYGROUND_SCRIPT}\`, et ce script viser ${PLAYGROUND_CONFIG}.\n`
         + '      ⚠️ Ne l\'y mettre qu\'apres l\'avoir verifiee verte ET stable : `pnpm -F @origam/stories build`\n'
