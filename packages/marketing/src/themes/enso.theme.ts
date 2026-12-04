@@ -43,7 +43,6 @@ const components = {
     // pas de `rounded` : il écraserait le rond de la variante `circular` (mesuré : un carré de 12 px)
     'origam-skeleton': { bgColor: 'var(--origam-color__surface---overlay)' },
     'origam-empty-state': { iconColor: 'primary' },
-    'origam-alert': ALERT_C,
     // Data Display (#1649, lot C)
     'origam-avatar': { bgColor: 'var(--origam-color__surface---overlay)', color: 'var(--origam-color__action--primary---fgSubtle)' },
     'origam-chip': { borderColor: 'var(--origam-color__border---default)' }, // la bordure par intention relève de #1744
