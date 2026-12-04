@@ -12,10 +12,40 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 
-import { DB_ENV } from '../src/consts/db.const.ts'
+import { DB_ENV, DOC_KINDS } from '../src/consts/db.const.ts'
+import { fixtureHash } from '../src/utils/doc-fixture-sync.util.ts'
 
 const marketingDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 export const dbSeedSql = path.join(marketingDir, 'src', 'assets', 'sql', 'db-seed.sql')
+const seedDir = path.join(marketingDir, 'src', 'assets', 'seed')
+
+/** Hash of the fixtures AS COMMITTED — the value the bootstrap computes at boot (#1703). */
+export function fixtureHashOnDisk () {
+    const texts = {}
+    for (const kind of DOC_KINDS) {
+        const file = path.join(seedDir, `${kind}.json`)
+        texts[kind] = fs.existsSync(file) ? fs.readFileSync(file, 'utf-8') : null
+    }
+    return fixtureHash(texts)
+}
+
+const HASH_ROW = /('seed_fixture_hash', ')([0-9a-f]+)(')/
+
+/** The fixture hash a seed dump carries (null when the row is absent). */
+export function readSeedSqlHash (sql) {
+    return sql.match(HASH_ROW)?.[2] ?? null
+}
+
+/**
+ * Stamps `seed_fixture_hash` with the hash of the fixtures AS COMMITTED (#1703). The DB it is dumped
+ * from recorded the hash of the fixtures it was SEEDED with, and `docs:dump` rewrites them afterwards:
+ * left alone, the stamp would never match the files next to it, and neither the bootstrap nor a guard
+ * could tell a seed that lags its fixtures from a faithful one.
+ */
+export function stampFixtureHash (sql, hash) {
+    if (!HASH_ROW.test(sql)) throw new Error("seed_fixture_hash is absent from the dump — run docs:seed first so doc_meta carries it.")
+    return sql.replace(HASH_ROW, `$1${hash}$3`)
+}
 
 // ─── pg_dump connection args ──────────────────────────────────────────────────
 
@@ -81,7 +111,7 @@ export function filterPgDumpOutput (raw) {
 export function findDockerDbContainer () {
     try {
         const output = execFileSync('docker', [
-            'ps', '--format', '{{.Names}}', '--filter', 'name=marketing-db',
+            'ps', '--format', '{{.Names}}', '--filter', `name=${process.env.DOCS_DB_CONTAINER || 'marketing-db'}`,
         ], { encoding: 'utf-8' }).trim()
         return output.split('\n').find(Boolean) || null
     } catch {
@@ -134,7 +164,7 @@ export function regenerateDbSeedSql () {
         }).toString()
     }
 
-    const filtered = filterPgDumpOutput(raw)
+    const filtered = stampFixtureHash(filterPgDumpOutput(raw), fixtureHashOnDisk())
     fs.writeFileSync(dbSeedSql, filtered, 'utf-8')
     console.log(`   Written ${(Buffer.byteLength(filtered, 'utf-8') / 1024 / 1024).toFixed(1)} MB → ${dbSeedSql}`)
 }

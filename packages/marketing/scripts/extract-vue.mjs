@@ -180,9 +180,10 @@ function slotMembers (checker, entry) {
  * UPDATE mask, so no curated grouping is overwritten. See ENTRY_SRC_BY_DOMAIN
  * in generate-api-docs.mjs.
  */
-function parentSlugOf (file, ownSlug) {
+function parentSlugOf (file, ownSlug, heads) {
     const dir = pascalToKebab(path.basename(path.dirname(file)))
-    return dir && dir !== ownSlug ? dir : null
+    // #1353 — a family with no homonymous component (`Grids/`, `Media/`, `Slide/`) has no head to point at.
+    return dir && dir !== ownSlug && heads.has(dir) ? dir : null
 }
 
 /**
@@ -195,6 +196,7 @@ export function extractComponents (program, checker) {
     const decls = buildDeclarationIndex(program)
     const out = []
 
+    const heads = new Set(getRealComponents().map(c => c.kebabName))
     for (const cmp of getRealComponents()) {
         const macros = macroInterfacesOf(cmp.file)
         const props = typeOfDeclaration(checker, decls, macros.props)
@@ -207,7 +209,7 @@ export function extractComponents (program, checker) {
             name: cmp.pascalName,
             tag: `origam-${cmp.kebabName}`,
             sourceFile: relSourcePath(cmp.file),
-            parentSlug: parentSlugOf(cmp.file, cmp.kebabName),
+            parentSlug: parentSlugOf(cmp.file, cmp.kebabName, heads),
             props: props
                 ? propertyMembers(checker, props).map((p) => ({
                     name: p.name,

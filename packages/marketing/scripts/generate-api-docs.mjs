@@ -66,7 +66,7 @@ import { mergers } from './merge.mjs'
 import { serialize } from './serialize.mjs'
 import { readExistingDoc } from './read-existing.mjs'
 import { mapDoc } from './doc-to-rows.ts'
-import { ingestFull, ingestSrc, orphanMissingEntries, deleteInternalComponentEntries } from './db-upsert.ts'
+import { ingestFull, ingestSrc, orphanMissingEntries, deleteInternalComponentEntries, settleCatalogueLinks } from './db-upsert.ts'
 import { getDb, closeDb, sourceCommit } from './db.ts'
 import { backfillKeys, backfillSvgKeys } from './key-backfill.ts'
 import { DB_ENV, DOC_KIND_DIRS, DOC_KINDS, DOC_META_KEYS, DOC_SAMPLE } from '../src/consts/db.const.ts'
@@ -202,6 +202,13 @@ async function runResync (manager) {
             console.error(`  ! [${domainKey}] slug collision on '${s.slug}' — '${s.name}' shadowed`)
             return false
         })
+
+        // #1353 — an `extends` edge is only a link if its target is a catalogue interface: HTMLElement and
+        // friends belong to the platform, not to the catalogue, and the edge would point at nothing.
+        if (kind === 'interface') {
+            const known = new Set(symbols.map(s => s.name))
+            for (const s of symbols) s.extends = (s.extends ?? []).filter(n => known.has(n))
+        }
         if (limitArg) symbols = symbols.slice(0, limitArg)
 
         const c = blank()
@@ -235,6 +242,17 @@ async function runResync (manager) {
             `unchanged=${c.unchanged} orphaned=${c.orphaned}` +
             (policy.orphanEntries ? ` (dead entries: ${deadEntries})` : '')
         )
+    }
+
+    // #1353 — links are settled once every family is in: a relation can target any of them.
+    if (!domainArg && !limitArg) {
+        const links = await settleCatalogueLinks(manager)
+        console.log(
+            `[links] resolved=${links.resolved} orphaned=${links.orphaned} textOnly=${links.textOnly} ` +
+            `parentsCleared=${links.parentsCleared}`
+        )
+        total.orphaned += links.orphaned
+        total.updated += links.resolved + links.parentsCleared
     }
     return total
 }

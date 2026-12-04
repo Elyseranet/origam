@@ -205,6 +205,54 @@ describe('invalidation admin — PATCH /api/admin/reference/:kind/:slug (#1063)'
     })
 })
 
+describe('invalidation admin — vues de liste de la famille (#1078)', () => {
+    it('PATCH purge catalogue, catégories, tuiles et voisins de la famille, et laisse les autres familles', async () => {
+        const captured: ICaptured[] = []
+        const storage = memoryStorage([])
+        stubNitroGlobals(storage, captured)
+        vi.stubGlobal('readBody', async () => ({ category: 'feedback' }))
+        vi.stubGlobal('createError', (o: any) => Object.assign(new Error(o.statusMessage), o))
+        const entry = { id: 'e1', editorial_locked_at: null }
+        dbState.useDb = async () => ({
+            getRepository: () => ({
+                createQueryBuilder: () => ({ where: () => ({ getOne: async () => entry }) }),
+                update: async () => undefined,
+                findOneBy: async () => ({ ...entry })
+            })
+        })
+        vi.resetModules()
+        const loaded = new Map<string, ICaptured>()
+        const keyOf = async (name: keyof typeof HANDLERS, event: any) => {
+            if (!loaded.has(name)) {
+                const before = captured.length
+                await HANDLERS[name]()
+                loaded.set(name, captured[before])
+            }
+            const c = loaded.get(name)!
+            return storedKey(c.opts.name, c.opts.getKey(event))
+        }
+        const mine = [
+            await keyOf('catalog', ev({ kind: 'component' }, { locale: 'fr' })),
+            await keyOf('catalog', ev({ kind: 'component' }, { category: 'feedback', locale: 'en' })),
+            await keyOf('categories', ev({ kind: 'component' })),
+            await keyOf('categoryTiles', ev({ kind: 'component' })),
+            await keyOf('neighbours', ev({ kind: 'component', slug: 'alert' })),
+            await keyOf('neighbours', ev({ kind: 'component', slug: 'btn' }))
+        ]
+        const others = [
+            await keyOf('catalog', ev({ kind: 'composable' }, { locale: 'fr' })),
+            await keyOf('categories', ev({ kind: 'composable' })),
+            await keyOf('neighbours', ev({ kind: 'composable', slug: 'useTheme' }))
+        ]
+        for (const k of [...mine, ...others]) storage.keys.add(k)
+        const patch = (await PATCH()).default as (e: any) => Promise<unknown>
+
+        await patch(ev({ kind: 'component', slug: 'alert' }))
+
+        expect([...storage.keys].sort()).toEqual([...others].sort())
+    })
+})
+
 describe('invalidateReferenceDoc — la clé réelle mesurée', () => {
     beforeEach(() => vi.resetModules())
 

@@ -152,6 +152,14 @@ jobs:
       - name: Run seed-tokens guard
         run: pnpm -F @origam/marketing guard:seed-tokens
 
+      # #1029 / #1353 / #1703 — kind_extra vs the component API, dangling links,
+      # and db-seed.sql stamped with the hash of the fixtures next to it.
+      - name: Run seed-sync guard self-test (detector mutation-check)
+        run: pnpm -F @origam/marketing guard:seed-sync:self
+
+      - name: Run seed-sync guard
+        run: pnpm -F @origam/marketing guard:seed-sync
+
   type-check:
     name: Type-check (vue-tsc)
     runs-on: ubuntu-latest
