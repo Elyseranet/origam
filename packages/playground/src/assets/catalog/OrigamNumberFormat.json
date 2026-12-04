@@ -21,17 +21,17 @@
     {
       "name": "format",
       "label": "format",
-      "tsType": "\"compact\" | \"percent\" | \"currency\" | \"unit\" | \"decimal\" | \"scientific\" | \"engineering\" | undefined",
+      "tsType": "\"decimal\" | \"currency\" | \"percent\" | \"unit\" | \"compact\" | \"scientific\" | \"engineering\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "decimal",
       "hasFactoryDefault": false,
       "options": [
-        "compact",
-        "percent",
-        "currency",
-        "unit",
         "decimal",
+        "currency",
+        "percent",
+        "unit",
+        "compact",
         "scientific",
         "engineering"
       ],
@@ -68,16 +68,16 @@
     {
       "name": "currencyDisplay",
       "label": "currencyDisplay",
-      "tsType": "\"symbol\" | \"name\" | \"code\" | \"narrowSymbol\" | undefined",
+      "tsType": "\"symbol\" | \"narrowSymbol\" | \"code\" | \"name\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "symbol",
       "hasFactoryDefault": false,
       "options": [
         "symbol",
-        "name",
+        "narrowSymbol",
         "code",
-        "narrowSymbol"
+        "name"
       ],
       "control": "select",
       "description": "Currency-symbol rendering — `'symbol'` (`$`), `'narrowSymbol'`\n(`$` instead of `US$`), `'code'` (`USD`) or `'name'`\n(`US dollar`).",
@@ -114,15 +114,15 @@
     {
       "name": "notation",
       "label": "notation",
-      "tsType": "\"compact\" | \"scientific\" | \"engineering\" | \"standard\" | undefined",
+      "tsType": "\"standard\" | \"compact\" | \"scientific\" | \"engineering\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
+        "standard",
         "compact",
         "scientific",
-        "engineering",
-        "standard"
+        "engineering"
       ],
       "control": "select",
       "description": "Raw `notation` override. Auto-set to `'compact'` when `format ===\n'compact'`, to `'scientific'` / `'engineering'` for the matching\nformats. Explicit values still win — useful for `format:\n'decimal'` with `notation: 'scientific'`.",

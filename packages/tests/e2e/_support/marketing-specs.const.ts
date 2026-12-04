@@ -79,5 +79,8 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-theming-split-overlay-attach.spec.ts',
     '**/marketing-catalog-index.spec.ts',
     '**/marketing-catalog-motion.spec.ts',
-    '**/marketing-select-open-no-scroll.spec.ts'
+    '**/marketing-select-open-no-scroll.spec.ts',
+    '**/catalog-fiche-a11y.spec.ts',
+    '**/marketing-dialog-playground-focus.spec.ts',
+    '**/marketing-types-hydration.spec.ts'
 ]

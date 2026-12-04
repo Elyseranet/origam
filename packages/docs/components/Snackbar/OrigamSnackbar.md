@@ -101,6 +101,19 @@ Stacks the action below the text.
 |---|---|---|
 | `update:modelValue` | `boolean` | Snackbar opens or closes. |
 
+## Tonal
+
+`tonal` paints the tonal form of an intent: pale `bgSubtle` surface, matching `fgSubtle` text and matching border colour.
+It works for `primary`, `success`, `warning`, `danger` and `info`; `secondary`, `neutral` and `ghost` have no `bgSubtle` rung and keep their surface.
+An explicit `borderColor` wins over the tonal border, and a custom (non-intent) `color` still paints the text.
+
+```vue
+<template>
+    <OrigamSnackbar v-model="open" status="success" tonal border="thin" text="Done!" />
+    <OrigamSnackbar v-model="open" bg-color="primary" tonal text="Saved." />
+</template>
+```
+
 ## Design tokens
 
 `<OrigamSnackbar>` owns the overlay shell, the wrapper box and the timer bar.
@@ -123,7 +136,7 @@ themed through the `--origam-snackbar-item---*` family documented there.
 | `--origam-snackbar__wrapper---border-style` | Wrapper border style. |
 | `--origam-snackbar--multi-line---wrapper-min-height` | Minimum wrapper height in `multi-line` mode. |
 | `--origam-snackbar--vertical---actions-margin-bottom` | Space under the actions row in `vertical` mode. |
-| `--origam-snackbar--{status}---border` | Per-status border colour override (`success`, `info`, `warning`, `danger`); falls back to `--origam-color__feedback--{status}---border`. |
+| `--origam-snackbar--{status}---bg` / `---fg` / `---border` | Per-status surface of the wrapper (`success`, `info`, `warning`, `danger`); fall back to `--origam-color__feedback--{status}---bg` / `---fg` / `---border`. An explicit `bgColor` / `color` wins over the status. |
 | `--origam-snackbar__timer---height` | Height of the timer bar. |
 | `--origam-snackbar__timer---duration` | Timer animation duration. Set inline from `timeout` — override it in CSS and the inline value still wins. |
 | `--origam-snackbar__timer-bar---background-color` | Timer-bar fill. |

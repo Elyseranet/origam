@@ -12,6 +12,17 @@ export const COMPONENT_PARAM = 'component'
 export const PROPS_PARAM = 'props'
 export const SLOT_PARAM = 'slot'
 
+/*
+ * #1727 — component test bench. `?bench=1` renders ONLY the scene, inside the
+ * same frame Histoire's sandbox gave every story (`<origam-app
+ * :full-height="false">`, `data-theme="light"`, `origamTheme`, MDI font), with
+ * no playground chrome around it. See README, "Banc de test".
+ */
+export const BENCH_PARAM = 'bench'
+
+/** `window[BENCH_HOOK]` — what a bench driver calls to change props after mount, without remounting. */
+export const BENCH_HOOK = '__origamBench'
+
 /** Set to `"true"` on `<html>` once the scene is rendered and stable. */
 export const READY_DATASET_KEY = 'playgroundReady'
 

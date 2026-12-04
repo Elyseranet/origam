@@ -228,14 +228,14 @@
     {
       "name": "weeksInMonth",
       "label": "weeksInMonth",
-      "tsType": "\"static\" | \"dynamic\" | undefined",
+      "tsType": "\"dynamic\" | \"static\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "dynamic",
       "hasFactoryDefault": false,
       "options": [
-        "static",
-        "dynamic"
+        "dynamic",
+        "static"
       ],
       "control": "select",
       "source": "types"

@@ -5,6 +5,7 @@ import type { IMarginProps } from '../../interfaces/Commons/margin.interface'
 import type { IOpacityProps } from '../../interfaces/Commons/opacity.interface'
 import type { IPaddingProps } from '../../interfaces/Commons/padding.interface'
 import type { IRoundedProps } from '../../interfaces/Commons/rounded.interface'
+import type { ITonalProps } from '../../interfaces/Commons/tonal.interface'
 
 /**
  * The prop bag `useStateEffect` reads from.
@@ -36,4 +37,5 @@ export type TStateEffectProps =
     & IPaddingProps
     & IMarginProps
     & IOpacityProps
+    & ITonalProps
     & { gap?: boolean | number | string }

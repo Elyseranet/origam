@@ -40,14 +40,14 @@
     {
       "name": "errorCorrectionLevel",
       "label": "errorCorrectionLevel",
-      "tsType": "\"M\" | \"L\" | \"Q\" | \"H\" | undefined",
+      "tsType": "\"L\" | \"M\" | \"Q\" | \"H\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "M",
       "hasFactoryDefault": false,
       "options": [
-        "M",
         "L",
+        "M",
         "Q",
         "H"
       ],

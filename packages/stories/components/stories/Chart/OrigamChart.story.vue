@@ -51,6 +51,9 @@
 						:rounded-bottom-left="state.roundedBottomLeft"
 						:rounded-bottom-right="state.roundedBottomRight"
 						:elevation="state.elevation || undefined"
+						:border="state.border || undefined"
+						:border-color="state.borderColor || undefined"
+						:border-style="state.borderStyle || undefined"
 						:aspect-ratio="state.aspectRatio || undefined"
 				/>
 			</template>
@@ -65,6 +68,11 @@
 				<StoryGroup title="Shape">
 					<HstSelect v-model="state.rounded"   title="Rounded"   :options="ROUNDED_OPTIONS"/>
 					<HstSelect v-model="state.elevation" title="Elevation" :options="ELEVATION_OPTIONS"/>
+				</StoryGroup>
+				<StoryGroup title="Border">
+					<HstSelect v-model="state.border"      title="Border"       :options="BORDER_OPTIONS"/>
+					<HstText   v-model="state.borderColor" title="Border Color"/>
+					<HstSelect v-model="state.borderStyle" title="Border Style" :options="BORDER_STYLE_OPTIONS"/>
 				</StoryGroup>
 				<StoryGroup title="Rounded — per corner">
 					<HstText v-model="state.roundedTopLeft"     title="Rounded Top Left"/>
@@ -366,6 +374,13 @@
 			</origam-chart>
 		</Variant>
 
+		<Variant title="Prop — border">
+			<div style="display: flex; flex-direction: column; gap: 16px;">
+				<origam-chart type="line" :series="FIXTURE_SALES_SERIES" :categories="FIXTURE_MONTHS" :height="200" data-cy="chart-border-default"/>
+				<origam-chart type="line" :series="FIXTURE_SALES_SERIES" :categories="FIXTURE_MONTHS" :height="200" border="3px solid red" data-cy="chart-border-set"/>
+			</div>
+		</Variant>
+
 		<Variant
 				title="Default"
 				:init-state="() => useStoryInitState<Partial<IChartProps>>({
@@ -437,6 +452,8 @@
 	import StoryGroup from '@stories/components/_shared/StoryGroup.vue'
 	import { useStoryInitState } from '@stories/composables'
 	import {
+		BORDER_OPTIONS,
+		BORDER_STYLE_OPTIONS,
 		COLOR_OPTIONS,
 		ELEVATION_OPTIONS,
 		ROUNDED_OPTIONS

@@ -162,9 +162,14 @@
 
 	/*********************************************************
 	 * Color
+	 *
+	 * @description
+	 * #1744 — `statusForcesIntent` is off (like Alert, #1654): `status` no longer
+	 * paints an inline intent over `--origam-badge--{status}---background-color`
+	 * / `---color`, and an explicit `bgColor` / `color` wins.
 	 ********************************************************/
 
-	const { colorClasses, colorStyles, borderClasses, borderStyles, roundedClasses, roundedStyles, elevationClasses, elevationStyles } = useStateEffect(props, isHover, ref(false), hoverState, undefined)
+	const { colorClasses, colorStyles, borderClasses, borderStyles, roundedClasses, roundedStyles, elevationClasses, elevationStyles } = useStateEffect(props, isHover, ref(false), hoverState, undefined, undefined, undefined, false)
 
 	/*********************************************************
 	 * Composables
