@@ -1,3 +1,4 @@
+import type { Component } from 'vue'
 import type { TExternalSceneResult } from '../../types/Commons/external-scene.type'
 import type { IComponentDefinition } from '../Catalog/component-definition.interface'
 
@@ -14,6 +15,8 @@ export interface IHostAppProps {
     extraDefinitions: IComponentDefinition[]
     /** `?bench=1` (#1727): render the scene alone, no playground chrome. */
     bench?: boolean
+    /** Test components of the bench (#1727); empty unless the host was built with `--mode bench`. */
+    fixtures?: Record<string, Component>
 }
 
 /** A bench event-log entry: the emitting instance and the emit name. */

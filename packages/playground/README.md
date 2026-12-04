@@ -131,8 +131,8 @@ and the `noUnusedLocals` trade-off are explained in `src/shims.d.ts`.
 
 ## The committed catalogue (lot E, #1145)
 
-Every DS component's `IComponentDefinition` — **219** on `develop` @
-`7c3f0b1fb` — is a COMMITTED artefact, one JSON per component, plus an index:
+Every public DS component's `IComponentDefinition` — **215** (`meta:catalog:check`:
+"catalog up to date: 215 components", measured 2026-12-04) — is a COMMITTED artefact, one JSON per component, plus an index:
 
 ```sh
 pnpm -F @origam/playground meta:runtime && pnpm -F @origam/playground meta:unions \
@@ -394,13 +394,37 @@ it. Readiness, errors and `data-playground-instance` work as above.
 the component's own root `data-cy` (e.g. `origam-chart-radar`) and any
 `data-cy` a scene passed. Target `[data-playground-instance]` instead.
 
-The static host is `pnpm -F @origam/playground build` (`dist/`, gitignored,
+### Bench-only scene vocabulary (lot L0)
+
+Provided by the host only when `?bench=1` (`BENCH_CONTEXT_KEY`); in the public
+playground the same names are "unknown component", so a shared `?scene=` URL
+cannot reach them.
+
+| Need | Scene |
+|---|---|
+| a native wrapper (`div`, `button`, `input`, `ul`, `table`... 40 elements, `NATIVE_ELEMENTS`) | `componentName: 'html:div'`, props = attributes, text in `slotContent`, content in `children.default`. `on*` / `innerHTML` / `srcdoc` keys are dropped; `a`, `svg`, `audio`, `iframe`, `script` are not on the list |
+| a root that is a teleport, fragment or transition (overlays, `Fade`/`Slide*`: 29 components) | nothing to do: the bench adds a hidden sibling carrying `data-playground-instance` + `data-playground-marker`, so the scene becomes ready. The DS is untouched. Smoke over the 215 components: 156 -> **185 ready**, `render_timeout` 29 -> **0** |
+| a scoped slot (`#day="{ date, events }"`) or a function-only prop (`formatHoverTooltip`) | a bench test component: `componentName: 'test:<FileName>'`, one small `.vue` per case in `packages/tests/e2e-bench/_fixtures/`, wrapping the Origam component. Examples: `CalendarDaySlot`, `MediaScrubberFormat` |
+
+⛔ The test components are bundled only by `pnpm -F @origam/playground build:bench`
+(`vite --mode bench` aliases `@bench-fixtures` to `_fixtures/`; every other mode
+aliases it to an empty stub). A public build carries none.
+
+The 30 components that still end `render_failed` when opened bare need a parent
+or a required prop (Chart*, DataTable*, Bracket*, Tab...): a scene must build the
+parent, they are not a readiness gap.
+
+The 8 story targets absent from the catalogue are not missing: 5 are
+`INTERNAL_COMPONENTS` (#1249, never in the playground) and 3 (`ColorGradient`,
+`Item` = `ItemGroupItem`, `Utilities`) have no SFC of their own.
+
+The static host is `pnpm -F @origam/playground build:bench` (`dist/`, gitignored,
 CSS **not** minified: specs read declarations through the CSSOM and the
 minifier rewrites `transparent` as `#0000`). The `bench` project of
 `playwright.playground.config.ts` runs `packages/tests/e2e-bench/` against it:
 
 ```sh
-pnpm -F @origam/playground build
+pnpm -F @origam/playground build:bench
 E2E_STATIC=1 E2E_PLAYGROUND_PORT=<free port> pnpm -F @origam/tests test:e2e:bench
 ```
 

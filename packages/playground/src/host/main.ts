@@ -4,6 +4,8 @@ import { origamTheme } from 'origam/themes'
 import 'origam/styles'
 import HostApp from './HostApp.vue'
 import { catalogNameOfTag, CATALOG_COMPONENT_NAMES, loadCatalogDefinitions } from '../utils/Commons/catalog.util'
+import { BENCH_FIXTURES } from '@bench-fixtures'
+import { isBenchName } from '../utils/Commons/bench-scene.util'
 import { collectComponentNames } from '../utils/Commons/scene-instance.util'
 import { resolveExternalScene } from '../utils/Commons/scene-param.util'
 import { BENCH_PARAM } from '../consts/Commons/scene-param.const'
@@ -29,12 +31,14 @@ import { BENCH_PARAM } from '../consts/Commons/scene-param.const'
 const params = new URLSearchParams(window.location.search)
 const bench = params.has(BENCH_PARAM)
 const knownNames = new Set(CATALOG_COMPONENT_NAMES)
-const external = resolveExternalScene(params, name => knownNames.has(name), catalogNameOfTag)
-const extraDefinitions = external.status === 'scene' ? await loadCatalogDefinitions(collectComponentNames(external.scene.roots)) : []
+const fixtureNames = Object.keys(BENCH_FIXTURES)
+const isKnown = (name: string) => knownNames.has(name) || (bench && isBenchName(name, fixtureNames))
+const external = resolveExternalScene(params, isKnown, catalogNameOfTag)
+const extraDefinitions = external.status === 'scene' ? await loadCatalogDefinitions(collectComponentNames(external.scene.roots).filter(name => knownNames.has(name))) : []
 
 if (bench) {
     document.documentElement.setAttribute('data-theme', 'light')
     await import('@mdi/font/css/materialdesignicons.css')
 }
 
-createApp(HostApp, { external, extraDefinitions, bench }).use(createOrigam(bench ? { themes: origamTheme } : undefined)).mount('#app')
+createApp(HostApp, { external, extraDefinitions, bench, fixtures: BENCH_FIXTURES }).use(createOrigam(bench ? { themes: origamTheme } : undefined)).mount('#app')

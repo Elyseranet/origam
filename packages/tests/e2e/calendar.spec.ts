@@ -402,14 +402,7 @@ test.describe('OrigamCalendar — slots', () => {
         await expect(customEvent).toBeVisible()
     })
 
-    test('#day slot replaces the default month-cell content', async ({ page }) => {
-        // Canonical Variant is "Slots - Day".
-        await openVariant(page, 'Slots - Day')
-        const sandbox = sandboxOf(page)
-
-        const customCount = sandbox.locator('[data-cy="custom-day-count"]').first()
-        await expect(customCount).toBeVisible()
-    })
+    // `#day` (scoped slot) migrated to the bench: e2e-bench/calendar-day-slot.spec.ts (#1727)
 
     test('#empty slot renders when no events fall in the range', async ({ page }) => {
         // Canonical Variant is "Slots - Empty".

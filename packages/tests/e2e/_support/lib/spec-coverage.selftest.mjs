@@ -203,6 +203,21 @@ push('⛔ specs playground sur le disque mais --list vide → BLOQUANT', () => {
     if (!msg) throw new Error('un --list playground vide a ete accepte')
 })
 
+push('⛔ specs du banc sur le disque mais --list vide → BLOQUANT (#1727)', () => {
+    const msg = blindnessCheck({
+        allSpecs: ['a.spec.ts'], histoireGated: new Set(['a.spec.ts']), marketingGated: new Set(['b.spec.ts']),
+        benchOnDisk: ['e2e-bench/x.spec.ts'], benchListed: new Set()
+    })
+    if (!msg) throw new Error('un --list bench vide a ete accepte')
+})
+
+push('une spec du banc ne partage pas son id avec son homonyme de e2e/ (#1727)', () => {
+    const bench = prefixSpecPaths(new Set(['btn.spec.ts']), 'e2e-bench')
+    const { ungated } = classifySpecs(['btn.spec.ts', 'e2e-bench/btn.spec.ts'], new Set(['btn.spec.ts']), new Set())
+    eq([...bench], ['e2e-bench/btn.spec.ts'], 'id prefixe')
+    eq(ungated, ['e2e-bench/btn.spec.ts'], 'l\'homonyme garde cote e2e/ ne couvre pas celui du banc')
+})
+
 /* ─── Runner ─── */
 
 export function runFixtures ({ silent = false } = {}) {
