@@ -12,8 +12,9 @@ const HAIRLINE = 'var(--origam-color__border---subtle)'
 const RAISED = 'var(--origam-color__surface---raised)'
 const PAPER_SURFACE = { rounded: 'lg', border: true, borderColor: HAIRLINE, elevation: 'none' }
 
-// Alert, direction C : props seules, aucun contournement par `style`.
-const ALERT_C = { rounded: 'lg', elevation: 0, fontSize: 'lg', fontWeight: 'semibold' }
+// Alert, direction A (#1649 lot A) : teintée par statut via la prop `tonal` (#1744) — fond bgSubtle, texte
+// fgSubtle, filet au ton du statut. AUCUNE cssVar, et pas de `borderColor` : il écraserait le filet tonal.
+const ALERT_TONAL = { tonal: true, rounded: 'lg', elevation: 'none', border: true }
 
 // Data Visualization : surface à plat sur papier relevé (#1649, lot C). Le filet attend IBorderProps sur Chart (#1745).
 // Posé sur chaque famille rendue seule par sa fiche : <origam-chart> ne couvre que ce qu'il dispatche.
@@ -36,7 +37,12 @@ const components = {
     'origam-number-field': { variant: 'outlined', rounded: 'lg' },
     'origam-password-field': { variant: 'outlined', rounded: 'lg' },
     'origam-progress-linear': { color: 'primary', rounded: true },
-    'origam-alert': ALERT_C,
+    // Lot A (#1649) : Feedback & Status. Le Snackbar flotte (ombre lg) ; sa teinte par statut passe par `tonal`.
+    'origam-alert': ALERT_TONAL,
+    'origam-snackbar': { tonal: true, rounded: 'lg', elevation: 'lg' },
+    // pas de `rounded` : il écraserait le rond de la variante `circular` (mesuré : un carré de 12 px)
+    'origam-skeleton': { bgColor: 'var(--origam-color__surface---overlay)' },
+    'origam-empty-state': { iconColor: 'primary' },
     // --- lot E (#1649) : Overlay & Surface, Typography, Utilities ---
     // Dialog : surface FLOTTANTE (ombre lg) ; les props passent par la carte qu'il enveloppe.
     'origam-dialog': { ...PAPER_SURFACE, bgColor: RAISED, elevation: 'lg' },

@@ -87,6 +87,10 @@ const MARKETING_GREEN_SPECS = [
     // Stepper, BottomNav), filet de la Pagination, Tabs soulignés, Divider border.default, contraste AA, clair et sombre.
     'enso-lot-d-layout-navigation.spec.ts',
 
+    // #1649 (lot A) — famille Feedback & Status au thème enso : Alert teintée par statut (prop tonal), Skeleton sur overlay,
+    // EmptyState en primary, contraste AA, clair et sombre.
+    'enso-lot-a-feedback-status.spec.ts',
+
     // #1620 — rythme de fonds et jonctions (EnsoSection) sur les pages hors fiches et installation.
     'enso-section-rhythm.spec.ts',
 
