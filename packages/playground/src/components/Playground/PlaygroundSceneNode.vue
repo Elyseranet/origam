@@ -3,6 +3,7 @@
             v-if="error"
             class="pg-scene-node__error"
             role="alert"
+            v-bind="$attrs"
             data-cy="playground-preview-error"
             :data-instance-id="instance.id"
     >{{ errorLabel }}</span>
@@ -10,7 +11,7 @@
     <component
             :is="nativeTag"
             v-else-if="nativeTag"
-            v-bind="previewProps"
+            v-bind="{ ...previewProps, ...$attrs }"
             :data-instance-id="instance.id"
             :data-playground-instance="instance.id"
             :data-pg-selected="selectedMarker"
@@ -32,7 +33,7 @@
             :is="resolved"
             v-else-if="resolved"
             ref="subject"
-            v-bind="previewProps"
+            v-bind="{ ...previewProps, ...$attrs }"
             :data-instance-id="instance.id"
             :data-playground-instance="instance.id"
             :data-pg-selected="selectedMarker"
@@ -76,6 +77,13 @@
     /*********************************************************
      * Global
      ********************************************************/
+    /*
+     * The marker sibling makes this component multi-root, and Vue only falls
+     * attributes through a single root: a host's `data-cy` (marketing's
+     * `theming-live-*`) would be lost. Bound by hand on each branch instead.
+     */
+    defineOptions({ inheritAttrs: false })
+
     const props = withDefaults(defineProps<IPlaygroundSceneNodeProps>(), {
         selectedId: null
     })

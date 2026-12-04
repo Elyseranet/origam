@@ -50,7 +50,8 @@ describe('docs:sync — type definition (#1088)', () => {
         const [after] = extract("    A = 'a'", "export type TU = 'x'")
         expect(before.definition).toContain("'y'")
         expect(after.definition).not.toContain("'y'")
-    })
+    // Two `ts.createProgram` calls: 0.3-0.6 s alone, 2.2 s alone under `--coverage` (measured), over 5 s on a loaded CI runner.
+    }, 30_000)
 
     it('a type with no interpolated enum is the source line alone', () => {
         const [t] = extract("    A = 'a'", "export type TU = 'x' | 'y'")
