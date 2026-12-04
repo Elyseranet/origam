@@ -51,7 +51,8 @@ async function settledOverflow (page: Page): Promise<number> {
     return last
 }
 
-const WIDTHS = [375, 768, 1024, 1280]
+// #1550 — 320 et 360 : les plus petits ecrans courants (le ticket mesurait 344 > 320).
+const WIDTHS = [320, 360, 375, 768, 1024, 1280]
 const LOCALES = [
     { name: 'en', path: '/' },
     { name: 'fr', path: '/fr' }

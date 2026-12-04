@@ -489,7 +489,14 @@ configuré.
 
 ## 2.2 — Moyen terme (Q4 2026 / Q1 2027)
 
-### v3.0.0 — Strategy B applied **(XL)**
+### Strategy B applied — sans version annoncée **(XL)**
+
+> **3.0.0 est réservée au découpage en modules** (voir « Modularisation du DS »
+> plus bas), sans date annoncée (#1708). Strategy B ne porte donc aucun numéro :
+> elle sortira dans la version où elle est prête, rupture documentée dans le
+> CHANGELOG. Décision du propriétaire, 2026-11-29 ; `CLAUDE.md`, § « 3.0.0 IS
+> RESERVED FOR THE SPLIT INTO MODULES ».
+
 - Retire les `*Styles` returns quand la valeur est tokenisée. Classes
   utilitaires deviennent la seule API.
 - Refacto des 13 composables transversaux. CHANGELOG BREAKING détaillé.

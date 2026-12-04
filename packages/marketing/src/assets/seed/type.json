@@ -1,8 +1,8 @@
 {
   "kind": "type",
-  "exportedAt": "2026-12-03T06:44:07.082Z",
-  "sourceCommit": "8414f81a5",
-  "entryCount": 520,
+  "exportedAt": "2026-12-03T16:29:05.010Z",
+  "sourceCommit": "8ae0bec6e",
+  "entryCount": 521,
   "entries": [
     {
       "entry": {
@@ -5606,6 +5606,96 @@
       },
       "props": [],
       "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "type",
+        "slug": "component-module",
+        "name": "TComponentModule",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export type TComponentModule = 'core' | 'nav' | 'overlay' | 'feedback' | 'form' | 'data' | 'media' | 'chart'",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/types/Commons/component-module.type.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "story_url": null,
+        "doc_url": null,
+        "parent_slug": null,
+        "kind_extra": {
+          "typeKind": "type"
+        },
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "data",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "form",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "nav",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "overlay",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "core",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "feedback",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "media",
+          "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "chart",
+          "position": 7,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
       "params": [],
       "returns": [],
       "emits": [],
