@@ -1,0 +1,4 @@
+{
+"OrigamAlert::Default": {"roots":[{"id":"OrigamAlert","componentName":"OrigamAlert","props":{"text":"Alert message."}}],"approximations":[]},
+"OrigamSheet::Default": {"roots":[{"id":"OrigamSheet","componentName":"OrigamSheet","props":{"tag":"div","swipeable":false,"defaultSnap":"half","disabled":false,"persistent":false,"handleLabel":"origam.sheet.handle.aria_label","style":"padding: 16px;"},"slotContent":"Playground sheet"}],"approximations":[]}
+}

@@ -169,7 +169,7 @@
      * ⛔ The log is a native `<ol>`, not `<origam-list>`: an `origam-*` node in it
      * would make "did the scene render anything" probes count the bench itself.
      ********************************************************/
-    if (props.bench) provide(BENCH_CONTEXT_KEY, { fixtures: props.fixtures ?? {} })
+    if (props.bench) provide(BENCH_CONTEXT_KEY, { fixtures: props.fixtures ?? {}, quiet: props.benchQuiet })
 
     const benchEvents = ref<IBenchEvent[]>([])
 

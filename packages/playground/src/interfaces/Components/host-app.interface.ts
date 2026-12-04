@@ -15,6 +15,8 @@ export interface IHostAppProps {
     extraDefinitions: IComponentDefinition[]
     /** `?bench=1` (#1727): render the scene alone, no playground chrome. */
     bench?: boolean
+    /** `?bench=quiet` (#1727): the bench without emit listeners — see `IBenchContext.quiet`. */
+    benchQuiet?: boolean
     /** Test components of the bench (#1727); empty unless the host was built with `--mode bench`. */
     fixtures?: Record<string, Component>
 }

@@ -1,0 +1,5 @@
+{
+"OrigamTextField::#0": {"roots":[{"id":"OrigamTextField","componentName":"OrigamTextField","props":{"label":"Label","color":"primary","inline":false,"singleLine":false,"centerAffix":false}}],"approximations":[]},
+"OrigamField::#0": {"roots":[{"id":"OrigamField","componentName":"OrigamField","props":{"color":"primary","label":"Field label"}}],"approximations":["scoped slot #default on <origam-field>"]},
+"OrigamBtn::#0": {"roots":[{"id":"OrigamBtn","componentName":"OrigamBtn","props":{"color":"white","bgColor":"primary","text":"Button"}}],"approximations":[]}
+}
