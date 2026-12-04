@@ -35,8 +35,8 @@ export const CATALOG_AIR_TEXTURES: readonly (readonly ICatalogAirLayer[])[] = [
     [both('enso-open-400.avif', 200)],
     // T4 crête : le paysage du pied de page et un disque de soleil
     [both('page-foreground-800.avif', 400), shared('sun-disc-270.avif', 46)],
-    // T5 pinceau : un trait violet (ivoire en sombre) en travers, et la marque dorée
-    [brush, shared('gold-tick-120.avif', 60)],
+    // T5 coucher de soleil : le disque du CTA de la home, posé bas sous un lavis
+    [shared('sun-set-540.avif', 270)],
     // T6 washi : le grain du papier, sous le lavis CSS
     [both('paper-washi-1024.avif', 1024)]
 ]
