@@ -72,7 +72,7 @@ import { fileURLToPath } from 'node:url'
 import { parse as parseSFC } from '@vue/compiler-sfc'
 import { parse as parseTemplate, NodeTypes } from '@vue/compiler-dom'
 import { I18N_LOCALE_CODES } from '../src/consts/i18n-codes.const.ts'
-import { TRANSLATABLE_ATTRS, DYNAMIC_KEY_ALLOWLIST, DB_BACKED_KEY_FIELDS_NOTE } from '../src/consts/i18n-check.const.ts'
+import { TRANSLATABLE_ATTRS, DYNAMIC_KEY_ALLOWLIST, DB_BACKED_KEY_FIELDS_NOTE, LOCALE_ONLY_KEY_PATTERNS } from '../src/consts/i18n-check.const.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const marketingRoot = path.resolve(__dirname, '..')
@@ -356,8 +356,9 @@ function main() {
     const baseKeys = new Set(Object.keys(baseFlat))
     const compareKeys = new Set(Object.keys(compareFlat))
 
-    const onlyInBase = [...baseKeys].filter((k) => !compareKeys.has(k)).sort()
-    const onlyInCompare = [...compareKeys].filter((k) => !baseKeys.has(k)).sort()
+    const isLocaleOnly = (k) => LOCALE_ONLY_KEY_PATTERNS.some((re) => re.test(k))
+    const onlyInBase = [...baseKeys].filter((k) => !compareKeys.has(k) && !isLocaleOnly(k)).sort()
+    const onlyInCompare = [...compareKeys].filter((k) => !baseKeys.has(k) && !isLocaleOnly(k)).sort()
 
     const placeholderMismatches = []
 
@@ -387,7 +388,7 @@ function main() {
 
     for (const code of I18N_LOCALE_CODES) {
         deadKeys[code] = Object.keys(locales[code].flat)
-            .filter((k) => !referencedKeys.has(k))
+            .filter((k) => !referencedKeys.has(k) && !isLocaleOnly(k))
             .sort()
     }
 

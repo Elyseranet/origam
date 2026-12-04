@@ -37,8 +37,8 @@ import { collectComponentNames, findInstanceOf, mergeSnippetTables, snippetFor }
  * the engine inside `<client-only>`, and call `load()` from `onMounted`.
  */
 export function usePlaygroundHost (options: IPlaygroundHostOptions) {
-    const { t } = useT()
-    const { t: playgroundT } = usePlaygroundT()
+    const { t, locale } = useT()
+    const { t: playgroundT } = usePlaygroundT(locale)
 
     const snippets = mergeSnippetTables(createDefaultSnippets(playgroundT), createMarketingSnippets(t, options.overlayAttach))
     const parentOf = { ...SNIPPET_PARENT_OF, ...MARKETING_SNIPPET_PARENT_OF }

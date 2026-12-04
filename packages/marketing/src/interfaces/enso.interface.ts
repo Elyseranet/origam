@@ -104,6 +104,8 @@ export interface IEnsoPageHeaderProps {
     category: `${ENSO_PAGE_HEADER_CATEGORY}`
     /** `id` du `h1` ; par défaut un identifiant généré (SSR-safe). */
     titleId?: string
+    /** Action principale « Installer » (décision 8, #1648), posée avant les actions du slot par défaut. */
+    install?: boolean
 }
 
 /** `breadcrumb` : fil d'Ariane ; `eyebrow`, `title`, `intro` : le texte ; `default` : actions sous l'intro ; `seal` : le sceau à droite. */
