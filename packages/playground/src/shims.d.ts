@@ -39,6 +39,9 @@ declare module 'origam/styles'
  */
 declare module '@bench-fixtures' {
     import type { Component } from 'vue'
+    import type { TShikiHighlighterLoader } from 'origam/types'
 
     export const BENCH_FIXTURES: Record<string, Component>
+    /** `--mode bench`: a resolvable `import('shiki')` for `OrigamCode` (#1727 L7c); the public stub is `undefined`. */
+    export const BENCH_SHIKI_LOADER: TShikiHighlighterLoader | undefined
 }
