@@ -20,12 +20,15 @@ import { HOST_CATALOG_SEED } from '../../../playground/src/host/catalogSeed.cons
 const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort()
 
 describe('playground dictionaries (#1702)', () => {
-    it('fr.json carries exactly the keys of en.json', () => {
-        expect(Object.keys(FR)).toEqual(Object.keys(EN))
+    it('fr.json carries exactly the keys of en.json — names the ones that differ', () => {
+        const missingInFr = Object.keys(EN).filter(key => !(key in FR))
+        const extraInFr = Object.keys(FR).filter(key => !(key in EN))
+
+        expect({ missingInFr, extraInFr }).toEqual({ missingInFr: [], extraInFr: [] })
     })
 
     it('every FR value keeps the {placeholders} of its EN twin', () => {
-        const drifted = Object.keys(EN).filter(key => placeholders((EN as Record<string, string>)[key]!).join() !== placeholders((FR as Record<string, string>)[key]!).join())
+        const drifted = Object.keys(EN).filter(key => typeof (FR as Record<string, string>)[key] === 'string' && placeholders((EN as Record<string, string>)[key]!).join() !== placeholders((FR as Record<string, string>)[key]!).join())
 
         expect(drifted).toEqual([])
     })

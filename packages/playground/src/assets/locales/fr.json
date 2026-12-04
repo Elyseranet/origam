@@ -50,6 +50,7 @@
     "playground.code.empty": "La scène est vide — choisissez un composant dans le catalogue pour voir son code.",
     "playground.host.mode_toggle_label": "Passer en mode {target}",
     "playground.host.scene_error_title": "Cette scène ne peut pas être affichée",
+    "playground.host.bench_events_label": "Événements émis",
     "playground.host.scene_error_decode_failed": "Le paramètre de scène n'est pas un JSON base64url valide.",
     "playground.host.scene_error_invalid_scene": "La scène ou ses props ne sont pas au format attendu.",
     "playground.host.scene_error_version_mismatch": "Cette scène a été écrite pour une autre version de scène ({detail}).",
