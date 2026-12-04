@@ -35,7 +35,8 @@ const PAGES: IPageContract[] = [
     { path: '/privacy', surfaces: ['overlay', 'overlay', 'overlay', 'overlay', 'overlay', 'overlay'] },
     { path: '/contact', surfaces: ['overlay'] },
     { path: '/wireframe', surfaces: ['overlay'] },
-    { path: '/why-origam', surfaces: ['sunken', 'default', 'default', 'sunken'] },
+    // #1648 : démo sur papier, forces sur lavande (mosaïque), « ce qui manque » sur papier, cas d'usage en sunken.
+    { path: '/why-origam', surfaces: ['default', 'overlay', 'default', 'sunken'] },
     { path: '/stability' },
     // #1648 (direction A validée) : /roadmap = chiffres, frise des horizons, index du catalogue ; /changelog = une seule bande (la frise).
     // Les deux finissent en overlay : le ciel du CTA global part de la dernière bande (#1619).

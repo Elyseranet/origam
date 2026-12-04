@@ -53,6 +53,7 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/why-origam.spec.ts',
     '**/roadmap.spec.ts',
     '**/intro-content.spec.ts',
+    '**/stability.spec.ts',
     '**/changelog.spec.ts',
     '**/installation.spec.ts',
     '**/directives.spec.ts',
