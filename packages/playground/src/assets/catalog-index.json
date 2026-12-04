@@ -642,6 +642,12 @@
     "label": "Field"
   },
   {
+    "name": "OrigamFigure",
+    "tag": "origam-figure",
+    "family": "Figure",
+    "label": "Figure"
+  },
+  {
     "name": "OrigamFileField",
     "tag": "origam-file-field",
     "family": "FileField",
