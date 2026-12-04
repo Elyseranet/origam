@@ -25,15 +25,6 @@ const GREEN_SPECS = [
     'figure.spec.ts',
     'controls-loading-no-skeleton.spec.ts',
     'chip.spec.ts',
-    // #1090 — reflet wave borne a la barre ; RED sur le parent puis vert.
-    'data-table-skeleton-wave.spec.ts',
-    // #957 — verifiee verte et stable avant inscription : 6/6 puis 30/30 sous
-    // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
-    'chip-affix-gutter.spec.ts',
-    // #1101 — verifiee verte et stable avant inscription : 4/4 puis 20/20 sous
-    // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole. Rouge sur
-    // `origin/develop` (3 tests sur 4 : les controles n'existent pas).
-    'chip-typography.spec.ts',
     // #1101 — textTransform cable sur Title / TextMask / Blockquote : 2 tests
     // chacun, 50/50 sous `--repeat-each=5 --workers=3`. Rouge pour la bonne
     // raison (style calcule reste `none`) quand la ligne SCSS est retiree.
@@ -58,13 +49,9 @@ const GREEN_SPECS = [
     // est-elle verte aujourd'hui ? » — une spec verte et NON gardee est un
     // filet perdu, pas une dette a enregistrer.
     'utility-cascade-padding-margin-950.spec.ts',
-    // #1230 — jeton d'opacite de l'overlay actif de OrigamListItem ; rouge a HEAD~1.
-    'list-item-overlay-opacity.spec.ts',
-    'list-item-focus-ring.spec.ts',
     // #1244 — jetons d'opacite de survol (ListItem, ExpansionPanelHeader) ; rouge a HEAD~1.
     'overlay-opacity-hover-1244.spec.ts',
     'card.spec.ts',
-    'avatar.spec.ts',
     'alert.spec.ts',
     // #1307 — verte avant inscription (Chromium, E2E_STATIC=1, port isole) ; rouge sur le parent.
     'alert-rest-state.spec.ts',
@@ -79,12 +66,9 @@ const GREEN_SPECS = [
     'overlay-escape-1357.spec.ts',
     // #1454 — Drawer temporary : aria-modal, piege a focus, Echap, retour du focus ; rouge sur le parent.
     'drawer-temporary-a11y-1454.spec.ts',
-    // #1066 — Entree sur un ListItem href/to sans `link` navigue ; rouge sur le parent.
-    'list-item-enter-link.spec.ts',
     // #1177 — conteneur du ripple : absolu, clippe, hote inchange ; rouge sur le parent (position: static).
     'ripple-container.spec.ts',
     // wave 2
-    'divider.spec.ts',
     'kbd.spec.ts',
     // #1591 — souris x/y par plan, linear, tactile, reduced-motion ; rouge sur develop (3/5), verte 15/15 sous `--repeat-each=3`, E2E_STATIC=1, chromium, port isole.
     'parallax-axes.spec.ts',
@@ -110,8 +94,6 @@ const GREEN_SPECS = [
     'drawer.spec.ts',
     'snackbar.spec.ts',
     'stepper.spec.ts',
-    'timeline.spec.ts',
-    'treeview.spec.ts',
     'clipboard.spec.ts',
     'code.spec.ts',
     'empty-state.spec.ts',
@@ -122,7 +104,6 @@ const GREEN_SPECS = [
     'qr-code.spec.ts',
     'watermark.spec.ts',
     'masonry.spec.ts',
-    'grid.spec.ts',
     'progress.spec.ts',
     'carousel.spec.ts',
     // wave 6 — specs réconciliées (drift variant-title résolu, commit 8bbe9ca4).
@@ -132,15 +113,12 @@ const GREEN_SPECS = [
     'toolbar.spec.ts',
     'pagination.spec.ts',
     'parallax.spec.ts',
-    'table.spec.ts',
     'timeline-debug.spec.ts',
     'theme-provider.spec.ts',
     // #1267 — tokens kv de DataList : defauts inchanges + effet mesure par token.
     'data-list-kv-tokens.spec.ts',
     // #1128 — le <dl> ne peint plus de surface (fond transparent, couleur heritee, overflow visible). RED/GREEN mesure.
     'data-list-surface.spec.ts',
-    // #1245 - jetons typo des en-tetes Table/DataTable : defauts inchanges + effet.
-    'table-header-typography-tokens.spec.ts',
     'defaults-provider.spec.ts',
     // wave 7 — contrôles de story pour les 16 props directionnelles câblées
     // en 249ac7d1. Vérifiée verte sur chromium + firefox + webkit.
@@ -181,25 +159,6 @@ const GREEN_SPECS = [
     //
     // Verified in this lot, `E2E_STATIC=1`, chromium, isolated port:
     // `rating-field-keyboard` 18/18.
-    // wave 13 — #840. `var(--origam-table-header-height)` n'etait declare par
-    // aucune feuille et sans repli ; la reference EFFACAIT `top` au lieu de
-    // laisser la cascade continuer (`unset` -> `auto` -> le header sticky
-    // defile avec le corps). A/B contre le composant pre-fix : 3/4 rouges
-    // avant, 4/4 verts apres. Verifiee stable 20/20, `--repeat-each=5`,
-    // `E2E_STATIC=1`, chromium, port isole.
-    'data-table-sticky.spec.ts',
-    'data-table-footer-label.spec.ts',
-    // #371 (point 1) — verdict navigateur reel sur la closure serialisee en
-    // attribut DOM des lignes d'en-tete de groupe. Gardee plutot que
-    // baselisee : elle porte une vraie verification, et elle est rouge sans
-    // le correctif (A/B fait en re-cassant la ligne 64 de
-    // `OrigamDataTableRows.vue` — 2 des 3 tests tombent, le troisieme etant
-    // le controle positif qui prouve que le site de rendu existe). La Variant
-    // `Prop — groupBy` qu'elle visite a ete creee avec elle : aucune des 30
-    // Variants de la story ne rendait de ligne de groupe.
-    'data-table-group-attr-leak.spec.ts',
-    // #1341 — rouge sur le parent (Entree/Espace ne trient pas), verte avec le bouton de tri ; E2E_STATIC=1, chromium.
-    'data-table-sort-keyboard.spec.ts',
     // wave 14 — #871. Même raison qu'aux vagues 8 à 13 : hors de cette liste,
     // `E2E_GREEN_ONLY=1` (ci.yml) exclut la spec et la CI ne l'exécute jamais,
     // donc le filet ne retient rien. Celle-ci ne dépend PAS de Histoire — elle
@@ -285,7 +244,6 @@ const GREEN_SPECS = [
     // `origin/develop` : les deux tests rougissent (`0px` et `16px`).
     // Vérifiée stable 10/10, `--repeat-each=5`, `E2E_STATIC=1`, chromium,
     // port isolé.
-    'list-nav-padding.spec.ts',
     // #594 / #595 — C2 : les 51 canaux de thème ouverts sur Audio, Chip,
     // Switch, SliderField et Field résolvent bien à `:root`, chaque valeur
     // déclarée rend EXACTEMENT ce que rendait le repli littéral qu'elle

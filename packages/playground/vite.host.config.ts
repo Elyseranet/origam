@@ -20,6 +20,12 @@ const DS_SRC = path.resolve(__dirname, '../ds/src')
 export default defineConfig(({ mode }) => ({
     root: __dirname,
     plugins: [vue()],
+    /*
+     * #1727 — Histoire's build ships with Vue's production devtools hooks on, and specs rely on
+     * the `el.__vueParentComponent` handle they leave on every element (sheet.spec drives the
+     * exposed `snapTo()` through it). A plain production build drops it, so the bench restores it.
+     */
+    define: mode === 'bench' ? { __VUE_PROD_DEVTOOLS__: 'true' } : {},
     server: {
         port: 5183,
         fs: { allow: [path.resolve(__dirname, '../..')] }
