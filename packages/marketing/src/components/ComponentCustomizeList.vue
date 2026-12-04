@@ -13,12 +13,10 @@
         <span class="customize-list__title">{{ row.title }}</span>
         <span class="customize-list__css-var">
           <code class="customize-list__code">{{ row.cssVar }}</code>
-          <origam-clipboard
-            size="x-small"
-            elevation="0"
+          <copy-button
             :value="row.cssVar"
+            :label="row.cssVar"
             class="customize-list__copy"
-            :aria-label="`${t('reference.row_list.copy_label', 'Copy')} ${row.cssVar}`"
           />
         </span>
       </dt>

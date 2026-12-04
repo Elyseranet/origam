@@ -30,6 +30,12 @@ const MARKETING_GREEN_SPECS = [
 
     // #1655 — la fiche Alert et l'erreur d'import de /theming passent par `status` (clair et sombre).
     'marketing-alert-status.spec.ts',
+    // #1776 — axe page entiere (0 critical / serious) sur 6 fiches de familles differentes, clair et sombre, 1440 et 390 px.
+    'catalog-fiche-a11y.spec.ts',
+    // #1698 — le dialog de demonstration (apercu, playground) ne vole pas le focus du reste de la fiche.
+    'marketing-dialog-playground-focus.spec.ts',
+    // #1634 — /types/always : aucun avertissement d'hydratation, liste « Used by » identique cote serveur et hydratee.
+    'marketing-types-hydration.spec.ts',
 
     // #1428 — contraste AA des CTA primaires, 8 marques x 2 modes.
     'home-cta-contrast.spec.ts',
@@ -285,7 +291,11 @@ const MARKETING_GREEN_SPECS = [
     // #1517 lot 4B — les 6 cartes de la bibliotheque de la home ouvrent une VRAIE
     // categorie du catalogue (depend de la base, comme components.spec.ts).
     // Mesure d'admission : voir la PR #1534 (rouge sur la coquille de develop).
-    'home-library.spec.ts'
+    'home-library.spec.ts',
+
+    // #1649 lot C — rendu thémé enso des familles Data Display et Data Visualization,
+    // clair et sombre. Mesure d'admission : voir la PR (rouge sur le thème de develop, vert après).
+    'marketing-enso-data-display-viz.spec.ts'
 ]
 
 /*

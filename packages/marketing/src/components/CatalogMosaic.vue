@@ -44,7 +44,17 @@
           :active-tags="activeTags"
           :data-cy="`${dataCy}-card-${entry.tile.slug}`"
           @tag="handleTag"
-        />
+        >
+          <template
+            v-if="$slots.preview"
+            #preview="{ tile: previewTile }"
+          >
+            <slot
+              name="preview"
+              :tile="previewTile"
+            />
+          </template>
+        </catalog-tile>
       </origam-grid-item>
     </template>
   </origam-grid>
@@ -55,7 +65,7 @@ import { computed } from 'vue'
 import { CATALOG_AIR_EVERY_ROWS } from '~/consts/catalog-air.const'
 import { CATALOG_MOSAIC_COLUMNS, CATALOG_MOSAIC_GAP, CATALOG_MOSAIC_ROW_HEIGHT } from '~/consts/catalog-mosaic.const'
 import { useCatalogColumns } from '~/composables/useCatalogColumns'
-import type { ICatalogMosaicEmits, ICatalogMosaicEntry, ICatalogMosaicProps, ICatalogFilterTag } from '~/interfaces/catalog-index.interface'
+import type { ICatalogMosaicEmits, ICatalogMosaicEntry, ICatalogMosaicProps, ICatalogFilterTag, ICatalogTile } from '~/interfaces/catalog-index.interface'
 import type { TCatalogTileSpan } from '~/types/catalog-tile.type'
 import { estimateRows, isAirShownCompact, planAirSlots, toAirTile } from '~/utils/catalog-air.util'
 import { layoutMosaic } from '~/utils/catalog-mosaic.util'
@@ -79,7 +89,8 @@ const props = defineProps<ICatalogMosaicProps>()
 
 const emits = defineEmits<ICatalogMosaicEmits>()
 
-defineSlots<Record<string, never>>()
+// `preview` : l'aperçu vivant d'une tuile, posé sur sa planche à la place de l'aquarelle (#1648).
+defineSlots<{ preview?: (props: { tile: ICatalogTile }) => unknown }>()
 
 /*********************************************************
  * Placement

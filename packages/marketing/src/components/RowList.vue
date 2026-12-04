@@ -30,13 +30,11 @@
                       v-bind="{ label: view.item.label, item: view.item }"
                     >{{ view.item.label }}</slot>
                   </span>
-                  <origam-clipboard
+                  <copy-button
                     v-if="view.item.label"
-                    size="x-small"
-                    elevation="0"
                     :value="view.copyValue"
+                    :label="view.item.label"
                     class="prop-list__copy-icon"
-                    :aria-label="`${t('reference.row_list.copy_label', 'Copy')} ${view.item.label}`"
                   />
                 </span>
                 <slot

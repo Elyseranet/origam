@@ -965,20 +965,20 @@
     {
       "name": "type",
       "label": "type",
-      "tsType": "\"custom\" | \"rotate\" | \"translate\" | \"scale\" | \"scaleX\" | \"scaleY\" | \"depth\" | \"depth_inv\" | undefined",
+      "tsType": "\"scale\" | \"scaleX\" | \"scaleY\" | \"translate\" | \"rotate\" | \"depth\" | \"depth_inv\" | \"custom\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "translate",
       "hasFactoryDefault": false,
       "options": [
-        "custom",
-        "rotate",
-        "translate",
         "scale",
         "scaleX",
         "scaleY",
+        "translate",
+        "rotate",
         "depth",
-        "depth_inv"
+        "depth_inv",
+        "custom"
       ],
       "control": "select",
       "source": "types"

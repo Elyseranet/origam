@@ -27,7 +27,7 @@ const openComponent = async (page: Page, name: string) => {
     await page.goto('/')
     await page.locator('[data-cy="playground-catalog-open"]').click()
     await page.locator(`[data-cy="playground-drawer-item-${name}"]`).click()
-    await expect(page.locator('[data-cy="playground-preview-instance"]')).toBeVisible()
+    await expect(page.locator('[data-playground-instance]')).toBeVisible()
 }
 
 const chooseOption = async (page: Page, field: Locator, label: string) => {
@@ -45,7 +45,7 @@ test.describe('playground — editable controls (#1142)', () => {
     test('OrigamBtn: setting variant changes the render, reset restores the default render', async ({ page }) => {
         await openComponent(page, 'OrigamBtn')
 
-        const instance = page.locator('[data-cy="playground-preview-instance"]')
+        const instance = page.locator('[data-playground-instance]')
         const control = page.locator('[data-cy="playground-control-variant"]')
         const state = page.locator('[data-cy="playground-control-state-variant"]')
 
@@ -96,7 +96,7 @@ test.describe('playground — editable controls (#1142)', () => {
     test('OrigamBtn: padding written as NUMBER reaches the component as 40px, reset restores it', async ({ page }) => {
         await openComponent(page, 'OrigamBtn')
 
-        const instance = page.locator('[data-cy="playground-preview-instance"]')
+        const instance = page.locator('[data-playground-instance]')
         const before = await instance.evaluate(el => getComputedStyle(el).paddingLeft)
 
         await page.locator('[data-cy="playground-prop-padding"]').evaluate(el => { (el.closest('details') as HTMLDetailsElement).open = true })
@@ -118,7 +118,7 @@ test.describe('playground — editable controls (#1142)', () => {
         await page.locator('[data-cy="playground-dock-tab-events"]').click()
         await expect(page.locator('[data-cy="playground-event-log-empty"]')).toBeVisible()
 
-        await page.locator('[data-cy="playground-preview-instance"] input').first().click({ force: true })
+        await page.locator('[data-playground-instance] input').first().click({ force: true })
 
         const entry = page.locator('[data-cy="playground-event-update:modelValue"]').first()
         await expect(entry).toBeVisible()

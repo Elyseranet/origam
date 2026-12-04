@@ -290,6 +290,15 @@ describe('generateSceneCode — slots (always named and wrapped, vue-conventions
         expect(el.children[0].text.trim()).toBe('Click me')
     })
 
+    it('slotTexts (#1727) → named-slot text, before that slot\'s children; a `default` key is ignored', () => {
+        const code = generateInstanceCode(node('OrigamBtn', {}, {
+            slotTexts: { loader: 'Loading...', default: 'ignored' },
+            children: { loader: [node('OrigamIcon')] }
+        }))
+
+        expect(code).toBe('<origam-btn>\n    <template #loader>\n        Loading...\n        <origam-icon/>\n    </template>\n</origam-btn>')
+    })
+
     it('default-slot children alone → wrapped in <template #default> too', () => {
         const code = generateInstanceCode(node('OrigamCard', {}, { children: { default: [node('OrigamCardText')] } }))
 
