@@ -19,10 +19,11 @@ export interface IHostAppProps {
     fixtures?: Record<string, Component>
 }
 
-/** A bench event-log entry: the emitting instance and the emit name. */
+/** A bench event-log entry: the emitting instance, the emit name and its arguments as JSON (what Histoire's Events panel printed). */
 export interface IBenchEvent {
     instanceId: string
     name: string
+    payload: string
 }
 
 /** `window.__origamBench` — props changed after mount reach the SAME component instance (no remount). */

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
-import { selectHstOption } from './_support/histoire-controls'
+import { instance, openBench, setProps } from './_support/bench'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * OrigamExpansionPanels — runtime assertions per story Variant.
@@ -23,13 +24,66 @@ import { selectHstOption } from './_support/histoire-controls'
  * real.
  */
 
-const sandboxOf = (page: Page) => page.frameLocator('iframe[src*="__sandbox"]')
+// #1727 L5b — migrated from `e2e/expansion-panels.spec.ts`: each Histoire Variant the spec opens (by title)
+// is a scene. An `Hst*` control the spec drove becomes a `setProps` of the value it stood for, on the
+// instance `panels`. Scoped slots (#item, #header) are `test:ExpansionPanels*Slot` fixtures.
+const CHEVRON_DOWN = 'mdi:mdi-chevron-down'
+const CHEVRON_UP = 'mdi:mdi-chevron-up'
+const HEART = 'mdi:mdi-heart'
+const PANEL_ITEMS = [
+    { title: 'Item A', content: 'Content for item A' },
+    { title: 'Item B', content: 'Content for item B' },
+    { title: 'Item C', content: 'Content for item C' }
+]
+const threePanels = () => [
+    n('OrigamExpansionPanel', { title: 'Panel 1', content: 'Content for panel 1' }),
+    n('OrigamExpansionPanel', { title: 'Panel 2', content: 'Content for panel 2' }),
+    n('OrigamExpansionPanel', { title: 'Panel 3', content: 'Content for panel 3' })
+]
+const withItems = (slots: Record<string, ReturnType<typeof n>[]>) => n('OrigamExpansionPanels', { items: PANEL_ITEMS }, slots)
+const slotPanel = (title: string, content: string) => n('OrigamExpansionPanel', {}, {
+    title: [h('span', {}, title)],
+    default: [h('p', {}, content)]
+})
+
+const SCENES: Record<string, ReturnType<typeof n>> = {
+    Design: n('OrigamExpansionPanels', {
+        border: false, flat: false, expandIcon: CHEVRON_DOWN, collapseIcon: CHEVRON_UP, hideActions: false
+    }, threePanels(), { id: 'panels' }),
+    Functional: n('OrigamExpansionPanels', {
+        accordion: false, popout: false, inset: false, multiple: false, mandatory: false, disabled: false, eager: false, tag: 'div'
+    }, [
+        n('OrigamExpansionPanel', { loading: false, title: 'Step 1', content: 'First step content.' }),
+        n('OrigamExpansionPanel', { title: 'Step 2', content: 'Second step content.' }),
+        n('OrigamExpansionPanel', { title: 'Step 3', content: 'Third step content.' })
+    ]),
+    'Slots - Append': withItems({ append: [n('OrigamIcon', { icon: HEART })] }),
+    'Slots - Default': n('OrigamExpansionPanels', {}, [
+        slotPanel('Custom title one', 'Slot-driven content for panel one.'),
+        slotPanel('Custom title two', 'Slot-driven content for panel two.')
+    ]),
+    'Slots - Item': instance('test:ExpansionPanelsItemSlot'),
+    'Slots - Header': instance('test:ExpansionPanelsHeaderSlot'),
+    'Slots - Title': n('OrigamExpansionPanels', {}, [
+        n('OrigamExpansionPanel', {}, { title: [h('strong', {}, 'Custom title slot')], default: [h('p', {}, 'This is the content.')] })
+    ]),
+    'Events - update:modelValue': n('OrigamExpansionPanels', {}, [
+        n('OrigamExpansionPanel', { title: 'Panel 1', content: 'Click to fire emit' }),
+        n('OrigamExpansionPanel', { title: 'Panel 2', content: 'Click to fire emit' })
+    ]),
+    'Events - group:selected': n('OrigamExpansionPanels', {}, [
+        n('OrigamExpansionPanel', { title: 'Select me', content: 'Content' }),
+        n('OrigamExpansionPanel', { title: 'Or me', content: 'Content' })
+    ]),
+    Default: n('OrigamExpansionPanels', {
+        border: false, flat: false, expandIcon: CHEVRON_DOWN, collapseIcon: CHEVRON_UP, hideActions: false,
+        accordion: false, popout: false, inset: false, multiple: false, mandatory: false
+    }, threePanels())
+}
+const sandboxOf = (page: Page): Page => page
 
 const openVariant = async (page: Page, variant: string) => {
-    await page.goto('/stories/story/components-stories-expansionpanel-origamexpansionpanels-story-vue')
-    await page.waitForLoadState('networkidle')
-    await page.getByText(variant, { exact: true }).first().click()
-    await page.waitForTimeout(800)
+    await openBench(page, SCENES[variant])
 }
 
 // ─── Color ────────────────────────────────────────────────────────────────────
@@ -38,7 +92,7 @@ test.describe('OrigamExpansionPanels — Color', () => {
     test('color variant renders without errors', async ({ page }) => {
         await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Color', 'Success')
+        await setProps(page, 'panels', { color: 'success' })
         const root = sandbox.locator('.origam-expansion-panels').first()
         await expect(root).toBeVisible({ timeout: 8000 })
         await expect(sandbox.locator('.origam-expansion-panel')).toHaveCount(3, { timeout: 8000 })
@@ -51,7 +105,7 @@ test.describe('OrigamExpansionPanels — Density', () => {
     test('density class lands on child panels', async ({ page }) => {
         await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Density', 'Compact')
+        await setProps(page, 'panels', { density: 'compact' })
         const panels = sandbox.locator('.origam-expansion-panel')
         await expect(panels).toHaveCount(3, { timeout: 8000 })
         const childClasses = await panels.evaluateAll(els => els.map(el => el.className))
@@ -67,7 +121,7 @@ test.describe('OrigamExpansionPanels — Rounded', () => {
     test('rounded class is applied to the wrapper', async ({ page }) => {
         await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Rounded', 'small (radius.sm / 4px)')
+        await setProps(page, 'panels', { rounded: 'small' })
         const wrapper = sandbox.locator('.origam-expansion-panels').first()
         await expect(wrapper).toBeVisible({ timeout: 8000 })
         const cls = await wrapper.evaluate(el => el.className)
@@ -81,7 +135,7 @@ test.describe('OrigamExpansionPanels — Border', () => {
     test('border modifier class is applied', async ({ page }) => {
         await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Border', 'Border (legacy boolean → thin)')
+        await setProps(page, 'panels', { border: true })
         const wrapper = sandbox.locator('.origam-expansion-panels').first()
         await expect(wrapper).toBeVisible({ timeout: 8000 })
         const cls = await wrapper.evaluate(el => el.className)
@@ -95,7 +149,7 @@ test.describe('OrigamExpansionPanels — Elevation', () => {
     test('elevation variant renders without errors', async ({ page }) => {
         await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Elevation', 'MD (8)')
+        await setProps(page, 'panels', { elevation: 8 })
         await expect(sandbox.locator('.origam-expansion-panels').first()).toBeVisible({ timeout: 8000 })
     })
 })
@@ -106,8 +160,8 @@ test.describe('OrigamExpansionPanels — Icons', () => {
     test('panels render with icon variant controls', async ({ page }) => {
         await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Expand Icon', 'Star')
-        await selectHstOption(page, 'Collapse Icon', 'Heart')
+        await setProps(page, 'panels', { expandIcon: 'mdi:mdi-star' })
+        await setProps(page, 'panels', { collapseIcon: 'mdi:mdi-heart' })
         await expect(sandbox.locator('.origam-expansion-panels').first()).toBeVisible({ timeout: 8000 })
         await expect(sandbox.locator('.origam-expansion-panel')).toHaveCount(3, { timeout: 8000 })
     })

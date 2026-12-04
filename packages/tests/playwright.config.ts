@@ -24,7 +24,6 @@ const GREEN_SPECS = [
     // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
     'figure.spec.ts',
     'controls-loading-no-skeleton.spec.ts',
-    'chip.spec.ts',
     // #1101 — textTransform cable sur Title / TextMask / Blockquote : 2 tests
     // chacun, 50/50 sous `--repeat-each=5 --workers=3`. Rouge pour la bonne
     // raison (style calcule reste `none`) quand la ligne SCSS est retiree.
@@ -51,7 +50,6 @@ const GREEN_SPECS = [
     'utility-cascade-padding-margin-950.spec.ts',
     // #1244 — jetons d'opacite de survol (ListItem, ExpansionPanelHeader) ; rouge a HEAD~1.
     'overlay-opacity-hover-1244.spec.ts',
-    'card.spec.ts',
     'alert.spec.ts',
     // #1307 — verte avant inscription (Chromium, E2E_STATIC=1, port isole) ; rouge sur le parent.
     'alert-rest-state.spec.ts',
@@ -60,7 +58,6 @@ const GREEN_SPECS = [
     'alert-border.spec.ts',
     // #1744 — rouge sur le parent (54 / 56), verte 65/65 avec le correctif (Chromium, E2E_STATIC=1, port isole).
     'tonal-intent.spec.ts',
-    'badge.spec.ts',
     'tooltip.spec.ts',
     // #1357 — Echap pris en compte des l'ouverture ; rouge sur le parent.
     'overlay-escape-1357.spec.ts',
@@ -78,7 +75,6 @@ const GREEN_SPECS = [
     'tabs.spec.ts',
     // wave 3
     'select-subheader-divider.spec.ts',
-    'list.spec.ts',
     /* Promu 2026-09-30 apres #938 : il attendait 45s un `aria-controls` qui
      * n'existait pas — trois attributs du contrat combobox etaient morts sur
      * tout OrigamSelect (`aria-expanded` fige, `controls` et
@@ -86,9 +82,7 @@ const GREEN_SPECS = [
      * passe en 5,9s et tient 25/25 en --repeat-each=5, meme a load 35,8.
      * L'instabilite a donc ete TRAITEE, pas contournee : c'est ce que la
      * ROADMAP (l. 415-416) demande avant toute entree dans cette liste. */
-    'list-roles-a11y.spec.ts',
     'menu.spec.ts',
-    'expansion-panel.spec.ts',
     // wave 4
     'dialog.spec.ts',
     'drawer.spec.ts',
@@ -105,7 +99,6 @@ const GREEN_SPECS = [
     'watermark.spec.ts',
     'masonry.spec.ts',
     'progress.spec.ts',
-    'carousel.spec.ts',
     // wave 6 — specs réconciliées (drift variant-title résolu, commit 8bbe9ca4).
     // Flakiness cold-start mitigée en CI (workers=1, retries=1) ; durcissement +
     // ajout des specs -debug et des 12 specs complexes suivis dans le ticket DS #9.

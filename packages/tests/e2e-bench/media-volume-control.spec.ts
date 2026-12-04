@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * SPEC — OrigamMediaVolumeControl (#429)
@@ -47,14 +49,40 @@ import { expect, test } from '@playwright/test'
  *     séquence en deux temps rend `rgb(255, 0, 128)` des deux côtés.
  */
 
-const STORY_ID = 'components-stories-mediavolumecontrol-origammediavolumecontrol-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
+// #1727 L5b — migrated from `e2e/media-volume-control.spec.ts`. The `Design` Variant (the control + its four
+// reference matrices) and `Functional` are scenes; `Events - update:muted` feeds the emitted value back into
+// `muted` (the `test:MediaVolumeControlMuted` fixture); the controller's own `Default` Variant is the
+// `test:MediaControllerDefault` fixture. The story's scoped layout (`.story-surface`, `.story-matrix`) travels
+// as inline style.
+const LABELS = { muteLabel: 'Mute', unmuteLabel: 'Unmute', volumeLabel: 'Volume' }
+const SURFACE = 'display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 48px 16px 16px;'
+const MATRIX = 'display: flex; align-items: flex-end; gap: 20px; margin: 0; padding: 0; list-style: none;'
+const ITEM = 'display: flex; flex-direction: column; align-items: center; gap: 6px;'
 
-const DESIGN_VARIANT = 0
-const FUNCTIONAL_VARIANT = 1
-const EVENTS_MUTED_VARIANT = 2
+const matrix = (entries: Array<{ label: string, dataCy: string, props: Record<string, unknown> }>) =>
+    h('ul', { style: MATRIX }, entries.map(entry => h('li', { style: ITEM }, [
+        n('OrigamMediaVolumeControl', { volume: 0.7, muted: false, ...entry.props, ...LABELS, 'data-cy': entry.dataCy }),
+        h('span', { style: 'font-size: 11px; opacity: 0.6;' }, entry.label)
+    ])))
 
+const DESIGN = h('div', { style: SURFACE }, [
+    n('OrigamMediaVolumeControl', { volume: 0.7, muted: false, ...LABELS, 'data-cy': 'mvc-design' }),
+    matrix(['x-small', 'small', 'default', 'large', 'x-large'].map(size => ({ label: `size ${size}`, dataCy: `mvc-size-${size}`, props: { size } }))),
+    matrix(['default', 'compact', 'comfortable'].map(density => ({ label: `density ${density}`, dataCy: `mvc-density-${density}`, props: { density } }))),
+    matrix(['none', 'sm', 'full', 'large'].map(rounded => ({ label: `rounded ${rounded}`, dataCy: `mvc-rounded-${rounded}`, props: { rounded } }))),
+    matrix(['primary', 'danger', 'success'].map(color => ({ label: `color ${color}`, dataCy: `mvc-color-${color}`, props: { color } })))
+])
+
+const FUNCTIONAL = h('div', { style: SURFACE }, [
+    n('OrigamMediaVolumeControl', { volume: 0.7, muted: false, ...LABELS, 'data-cy': 'mvc-functional' })
+])
+
+const SCENES = {
+    design: DESIGN,
+    functional: FUNCTIONAL,
+    eventsMuted: instance('test:MediaVolumeControlMuted'),
+    controller: instance('test:MediaControllerDefault')
+}
 /** Les cinq échelons de `size`, tels que les tokens les déclarent. */
 const EXPECTED_SIZE = {
     'x-small': { box: '24px', icon: '14px' },
@@ -96,8 +124,8 @@ test.describe('OrigamMediaVolumeControl — surface de thème (#429)', () => {
     test.setTimeout(60000)
 
     test('les tokens du composant sont DÉCLARÉS, pas seulement lus', async ({ page }) => {
-        await page.goto(variantUrl(DESIGN_VARIANT), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.design)
+        const sandbox = page
 
         const btn = sandbox.locator(DESIGN_BTN)
         await expect(btn).toBeVisible({ timeout: 15000 })
@@ -173,8 +201,8 @@ test.describe('OrigamMediaVolumeControl — surface de thème (#429)', () => {
     })
 
     test('prop `size` — cinq échelons rendus par Vue, cinq boîtes ET cinq icônes distinctes', async ({ page }) => {
-        await page.goto(variantUrl(DESIGN_VARIANT), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.design)
+        const sandbox = page
 
         await expect(sandbox.locator('[data-cy="mvc-size-default-mute"]')).toBeVisible({ timeout: 15000 })
 
@@ -195,8 +223,8 @@ test.describe('OrigamMediaVolumeControl — surface de thème (#429)', () => {
     })
 
     test('prop `density` — trois offsets rendus par Vue, compact rétrécit et comfortable élargit', async ({ page }) => {
-        await page.goto(variantUrl(DESIGN_VARIANT), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.design)
+        const sandbox = page
 
         await expect(sandbox.locator('[data-cy="mvc-density-default-mute"]')).toBeVisible({ timeout: 15000 })
 
@@ -215,8 +243,8 @@ test.describe('OrigamMediaVolumeControl — surface de thème (#429)', () => {
     })
 
     test('prop `rounded` — la prop gagne bien le duel de cascade contre le radius scopé', async ({ page }) => {
-        await page.goto(variantUrl(DESIGN_VARIANT), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.design)
+        const sandbox = page
 
         await expect(sandbox.locator('[data-cy="mvc-rounded-sm-mute"]')).toBeVisible({ timeout: 15000 })
 
@@ -243,8 +271,8 @@ test.describe('OrigamMediaVolumeControl — surface de thème (#429)', () => {
     })
 
     test('prop `color` — trois intents repeignent le bouton ET son icône', async ({ page }) => {
-        await page.goto(variantUrl(DESIGN_VARIANT), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.design)
+        const sandbox = page
 
         await expect(sandbox.locator('[data-cy="mvc-color-primary-mute"]')).toBeVisible({ timeout: 15000 })
 
@@ -282,8 +310,8 @@ test.describe('OrigamMediaVolumeControl — surface de thème (#429)', () => {
     })
 
     test('le tooltip s\'ouvre au survol et rend un slider vertical accessible', async ({ page }) => {
-        await page.goto(variantUrl(FUNCTIONAL_VARIANT), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.functional)
+        const sandbox = page
 
         const btn = sandbox.locator('[data-cy="mvc-functional-mute"]')
         await expect(btn).toBeVisible({ timeout: 15000 })
@@ -326,8 +354,8 @@ test.describe('OrigamMediaVolumeControl — surface de thème (#429)', () => {
     })
 
     test('l\'icône suit le palier de volume', async ({ page }) => {
-        await page.goto(variantUrl(FUNCTIONAL_VARIANT), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.functional)
+        const sandbox = page
 
         const icon = sandbox.locator('[data-cy="mvc-functional-mute"] .origam-icon')
         await expect(icon).toBeVisible({ timeout: 15000 })
@@ -337,8 +365,8 @@ test.describe('OrigamMediaVolumeControl — surface de thème (#429)', () => {
     })
 
     test('emit `update:muted` — le clic bascule l\'état ET l\'aria-label', async ({ page }) => {
-        await page.goto(variantUrl(EVENTS_MUTED_VARIANT), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.eventsMuted)
+        const sandbox = page
 
         const btn = sandbox.locator('[data-cy="mvc-events-muted-mute"]')
         await expect(btn).toBeVisible({ timeout: 15000 })
@@ -386,14 +414,12 @@ test.describe('OrigamMediaVolumeControl — surface de thème (#429)', () => {
  * épingle les trois nombres pour que la revue visuelle porte sur des faits.
  */
 
-const CONTROLLER_STORY_ID = 'components-stories-mediacontroller-origammediacontroller-story-vue'
-
 test.describe('OrigamMediaVolumeControl dans OrigamMediaController (#429)', () => {
     test.setTimeout(60000)
 
     test('le volume adopte la densité compacte de la rangée transport', async ({ page }) => {
-        await page.goto(`/stories/story/${CONTROLLER_STORY_ID}?variantId=${CONTROLLER_STORY_ID}-0`, { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.controller)
+        const sandbox = page
 
         const row = sandbox.locator('.origam-media-controller__buttons-row').first()
         await expect(row).toBeVisible({ timeout: 15000 })

@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * RECIPE — Pattern canonique (réf. btn.spec.ts)
@@ -45,11 +47,28 @@ import { expect, test } from '@playwright/test'
  *   cycle=true/:cycle="true" — we assert structure only (not timing-sensitive).
  */
 
-const STORY_ID   = 'components-stories-carousel-origamcarousel-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
+// #1727 L5b — migrated from `e2e/carousel.spec.ts`: each Histoire Variant the spec opens (the index map above)
+// is a scene. The four scoped slots (#item, #arrows, #progress, #play-pause) are `test:Carousel*Slot` fixtures;
+// `#additional`, `#prev` and `#next` receive no data and ride in the scene. The bench relays every declared
+// emit (Histoire's `logEvent` on the Events / playground Variants).
+const carousel = (props: Record<string, unknown>, slots?: Record<string, ReturnType<typeof n>[]>) =>
+    n('test:CarouselSlides', props, slots)
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
-
+const SCENES: Record<number, ReturnType<typeof n>> = {
+    0: carousel({ height: 300, hideDelimiters: false, hideDelimiterBackground: false, verticalDelimiters: false }),
+    1: carousel({ bgColor: 'primary', modelValue: 0, height: 220, showArrows: true }),
+    2: carousel({ cycle: false, interval: 6000, progress: false, showArrows: true, continuous: true, reverse: false, disabled: false, mandatory: true }),
+    3: carousel({}),
+    4: carousel({}),
+    5: carousel({}, { additional: [h('div', { style: 'position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.6); color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem;' }, 'Custom additional content')] }),
+    6: instance('test:CarouselItemSlot'),
+    7: carousel({ showArrows: true }, { prev: [n('OrigamBtn', { color: 'white', icon: true, text: '←', size: 'small', style: 'margin: 0 4px;' })] }),
+    8: carousel({ showArrows: true }, { next: [n('OrigamBtn', { color: 'white', icon: true, text: '→', size: 'small', style: 'margin: 0 4px;' })] }),
+    9: instance('test:CarouselArrowsSlot'),
+    10: instance('test:CarouselProgressSlot'),
+    11: instance('test:CarouselPlayPauseSlot'),
+    12: carousel({ height: 300, cycle: false, interval: 6000, progress: false, hideDelimiters: false, hideDelimiterBackground: false, verticalDelimiters: false, showArrows: true, continuous: true, reverse: false, disabled: false })
+}
 test.describe('OrigamCarousel', () => {
     test.setTimeout(60000)
 
@@ -60,22 +79,22 @@ test.describe('OrigamCarousel', () => {
 
     test.describe('Design', () => {
         test('renders the carousel root with BEM class', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             await expect(sandbox.locator('.origam-carousel').first()).toBeVisible({ timeout: 30000 })
         })
 
         test('delimiter controls strip is visible by default', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             await expect(carousel.locator('.origam-carousel__controls')).toBeVisible()
         })
 
         test('delimiter dots are rendered (one per slide)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             // Story has 4 slides → 4 delimiter dots
@@ -84,8 +103,8 @@ test.describe('OrigamCarousel', () => {
 
         test('height prop is applied as inline style on the root', async ({ page }) => {
             // init-state: height=300 — dimensionStyles sets height via useDimension
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             const heightStyle = await carousel.evaluate(el => (el as HTMLElement).style.height)
@@ -94,8 +113,8 @@ test.describe('OrigamCarousel', () => {
 
         test('no cycle autoplay: first dot stays active after 1s', async ({ page }) => {
             // Design init-state does not set cycle — timer never starts.
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             // First dot (index 0) should be selected → carries origam-btn--active
@@ -114,14 +133,14 @@ test.describe('OrigamCarousel', () => {
 
     test.describe('State', () => {
         test('carousel renders in State variant', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             await expect(sandbox.locator('.origam-carousel').first()).toBeVisible({ timeout: 30000 })
         })
 
         test('show-arrows=true exposes the arrow controls zone', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             // Window controls zone always rendered when showArrows !== false
@@ -129,8 +148,8 @@ test.describe('OrigamCarousel', () => {
         })
 
         test('modelValue=0 selects the first delimiter dot', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             const firstDot = carousel.locator('.origam-carousel__controls-item').first()
@@ -138,8 +157,8 @@ test.describe('OrigamCarousel', () => {
         })
 
         test('clicking the next arrow advances to slide 2 (dot 2 becomes active)', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
 
@@ -161,30 +180,30 @@ test.describe('OrigamCarousel', () => {
 
     test.describe('Functional', () => {
         test('renders the carousel in Functional variant', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[2])
+            const sandbox = page
             await expect(sandbox.locator('.origam-carousel').first()).toBeVisible({ timeout: 30000 })
         })
 
         test('showArrows=true: arrow controls zone is present', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[2])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             await expect(carousel.locator('.origam-window__controls')).toBeVisible()
         })
 
         test('delimiter strip is visible (hideDelimiters defaults to false)', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[2])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             await expect(carousel.locator('.origam-carousel__controls')).toBeVisible()
         })
 
         test('cycle=false: slide does not change automatically after 1.2s', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[2])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             const firstDot = carousel.locator('.origam-carousel__controls-item').first()
@@ -194,8 +213,8 @@ test.describe('OrigamCarousel', () => {
         })
 
         test('dot click navigates to the targeted slide', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[2])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
 
@@ -212,14 +231,14 @@ test.describe('OrigamCarousel', () => {
 
     test.describe('Events - update:modelValue', () => {
         test('carousel renders in Events variant', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[3])
+            const sandbox = page
             await expect(sandbox.locator('.origam-carousel').first()).toBeVisible({ timeout: 30000 })
         })
 
         test('clicking a delimiter dot changes the active dot (proxy for emit firing)', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[3])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
 
@@ -236,14 +255,14 @@ test.describe('OrigamCarousel', () => {
 
     test.describe('Slots - Default', () => {
         test('carousel renders with default slot content', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[4])
+            const sandbox = page
             await expect(sandbox.locator('.origam-carousel').first()).toBeVisible({ timeout: 30000 })
         })
 
         test('4 window items are rendered inside the default slot', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[4])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             // origam-window-item wraps each OrigamCarouselItem
@@ -257,8 +276,8 @@ test.describe('OrigamCarousel', () => {
 
     test.describe('Slots - Additional', () => {
         test('carousel renders with additional slot overlay', async ({ page }) => {
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[5])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             // The custom additional slot replaces the default __controls content
@@ -272,8 +291,8 @@ test.describe('OrigamCarousel', () => {
 
     test.describe('Slots - Item', () => {
         test('carousel renders with custom #item slot for delimiters', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[6])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             // __controls strip is still rendered (custom item slot replaces each dot)
@@ -288,8 +307,8 @@ test.describe('OrigamCarousel', () => {
 
     test.describe('Slots - Prev', () => {
         test('carousel renders in Slots - Prev variant', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[7])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             // show-arrows is set — arrow controls zone is present
@@ -297,8 +316,8 @@ test.describe('OrigamCarousel', () => {
         })
 
         test('custom prev slot renders ← button after navigating to slide 2', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[7])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
 
@@ -318,16 +337,16 @@ test.describe('OrigamCarousel', () => {
 
     test.describe('Slots - Next', () => {
         test('carousel renders in Slots - Next variant', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[8])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             await expect(carousel.locator('.origam-window__controls')).toBeVisible()
         })
 
         test('custom next slot renders → button from slide 0 (not last slide)', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[8])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             // From slide 0 the next arrow should be visible
@@ -342,14 +361,14 @@ test.describe('OrigamCarousel', () => {
 
     test.describe('Slots - Arrows', () => {
         test('carousel renders in Slots - Arrows variant', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[9])
+            const sandbox = page
             await expect(sandbox.locator('.origam-carousel').first()).toBeVisible({ timeout: 30000 })
         })
 
         test('custom arrows slot provides the › button from slide 0', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[9])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             // From slide 0: next button (›) should be rendered by the custom slot
@@ -366,14 +385,14 @@ test.describe('OrigamCarousel', () => {
 
     test.describe('Slots - Progress', () => {
         test('carousel renders in Slots - Progress variant', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[10])
+            const sandbox = page
             await expect(sandbox.locator('.origam-carousel').first()).toBeVisible({ timeout: 30000 })
         })
 
         test('custom #progress slot outer container (height 4px) is in the DOM', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[10])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             // The custom #progress slot renders a div with height: 4px (inline style)
@@ -392,8 +411,8 @@ test.describe('OrigamCarousel', () => {
         // qu'on ait a manipuler le HstCheckbox du panneau, dont le DOM custom
         // a deja fait rougir d'autres specs de ce depot.
         test('un <button> pause reel est rendu, correctement etiquete', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[10])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
 
@@ -407,8 +426,8 @@ test.describe('OrigamCarousel', () => {
         })
 
         test('le controle est atteignable au CLAVIER et bascule a l\'Entree', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[10])
+            const sandbox = page
             const btn = sandbox.locator('[data-cy="carousel-play-pause"]').first()
             await expect(btn).toBeVisible({ timeout: 30000 })
 
@@ -423,8 +442,8 @@ test.describe('OrigamCarousel', () => {
         })
 
         test('chaque diapositive porte role=group et aria-roledescription=slide', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[10])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
 
@@ -446,8 +465,8 @@ test.describe('OrigamCarousel', () => {
         // index de Variant sont positionnels : ajouter une Variant ailleurs
         // qu'a la fin renumerote tout ce qui suit.
         test('le controle par defaut est remplace par celui du consommateur', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[11])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
 
@@ -466,14 +485,14 @@ test.describe('OrigamCarousel', () => {
 
     test.describe('Default (Playground)', () => {
         test('carousel renders in playground variant', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[12])
+            const sandbox = page
             await expect(sandbox.locator('.origam-carousel').first()).toBeVisible({ timeout: 30000 })
         })
 
         test('playground: height=300 is applied as inline style', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[12])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             const h = await carousel.evaluate(el => (el as HTMLElement).style.height)
@@ -481,16 +500,16 @@ test.describe('OrigamCarousel', () => {
         })
 
         test('playground: 4 delimiter dots are rendered', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[12])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
             await expect(carousel.locator('.origam-carousel__controls-item')).toHaveCount(4)
         })
 
         test('playground: next arrow click advances slide (dot 2 becomes active)', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[12])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
 
@@ -503,8 +522,8 @@ test.describe('OrigamCarousel', () => {
         })
 
         test('playground: dot click selects the matching slide', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[12])
+            const sandbox = page
             const carousel = sandbox.locator('.origam-carousel').first()
             await expect(carousel).toBeVisible({ timeout: 30000 })
 

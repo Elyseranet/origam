@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * RECIPE — OrigamBadge e2e spec (réf. btn.spec.ts — pattern canonique)
@@ -44,14 +46,26 @@ import { expect, test } from '@playwright/test'
  *   4. Dot mode : la pill passe à height/width 9px via CSS var override.
  */
 
-const STORY_ID   = 'components-stories-badge-origambadge-story-vue'
-// baseURL = 'http://localhost:6006/stories' (config) — goto('/stories/story/...') resolves
-// to 'http://localhost:6006/story/...' (absolute path replaces base path) → 404.
-// Prefix with '/stories' to land on 'http://localhost:6006/stories/story/...'.
-const STORY_PATH = '/stories/story/' + STORY_ID
+// #1727 L5b — migrated from `e2e/badge.spec.ts`: each Histoire Variant the spec opens (the index map above)
+// is a scene. The story's scoped `.demo-host` rule (`inline-flex`, 16px padding) travels as inline style.
+// The bench relays every declared emit (Histoire's `logEvent` on the Events Variants).
+const HEART = 'mdi:mdi-heart'
+const host = (badge: ReturnType<typeof n>) => h('div', { style: 'display: inline-flex; padding: 16px;' }, [badge])
+const avatar = () => n('OrigamAvatar', { text: 'AP' })
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
-
+const SCENES: Record<number, ReturnType<typeof n>> = {
+    0: host(n('OrigamBadge', { bgColor: 'primary', content: 3, modelValue: true, location: 'top right' }, [avatar()])),
+    1: host(n('OrigamBadge', { bgColor: 'primary', modelValue: true, content: 3 }, [avatar()])),
+    2: host(n('OrigamBadge', { modelValue: true, content: 3, dot: false, floating: false, inline: false, bgColor: 'primary' }, [avatar()])),
+    3: host(n('OrigamBadge', { modelValue: true, content: 3, bgColor: 'primary' }, [avatar()])),
+    4: host(n('OrigamBadge', { modelValue: true, content: 3, bgColor: 'primary' }, [h('span', {}, 'Custom slot content')])),
+    5: host(n('OrigamBadge', { modelValue: true, bgColor: 'success' }, { badge: [h('strong', {}, '!')], default: [avatar()] })),
+    6: host(n('OrigamBadge', { modelValue: true, content: 3, bgColor: 'primary' }, { default: [avatar()], prepend: [n('OrigamIcon', { icon: HEART, size: 'x-small' })] })),
+    7: host(n('OrigamBadge', { modelValue: true, content: 3, bgColor: 'primary' }, { default: [avatar()], append: [n('OrigamIcon', { icon: HEART, size: 'x-small' })] })),
+    16: host(n('OrigamBadge', { modelValue: true, content: 3, prependIcon: HEART, bgColor: 'primary', prependAriaLabel: 'Open details' }, [avatar()])),
+    17: host(n('OrigamBadge', { modelValue: true, content: 3, appendIcon: HEART, bgColor: 'primary', appendAriaLabel: 'Show options' }, [avatar()])),
+    19: host(n('OrigamBadge', { modelValue: true, content: 3, bgColor: 'primary', location: 'top right' }, [avatar()]))
+}
 test.describe('OrigamBadge', () => {
     // Each test opens a new page context — Histoire's Vite sandbox re-compiles the
     // variant on every cold navigation. On a warm machine this takes ~5s but on a
@@ -66,23 +80,23 @@ test.describe('OrigamBadge', () => {
 
     test.describe('Design', () => {
         test('renders the badge root with BEM class', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
         })
 
         test('modelValue=true adds --active class on the root wrapper', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             await expect(root).toHaveClass(/origam-badge--active/)
         })
 
         test('badge pill (.origam-badge__badge) is visible when modelValue=true', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const pill = root.locator('.origam-badge__badge').first()
@@ -93,8 +107,8 @@ test.describe('OrigamBadge', () => {
             // When modelValue=true (active state), useStateEffect bypasses utility classes
             // and applies color via inline styles. The resolved token emits color(srgb …)
             // in Chrome P3 wide-gamut — not rgb(). Assert non-transparent only.
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const pill = root.locator('.origam-badge__badge').first()
@@ -105,16 +119,16 @@ test.describe('OrigamBadge', () => {
         })
 
         test('content=3 renders the digit inside .origam-badge__content', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             await expect(root.locator('.origam-badge__content')).toContainText('3')
         })
 
         test('root tag defaults to <div>', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const tag = await root.evaluate(el => el.tagName.toLowerCase())
@@ -122,8 +136,8 @@ test.describe('OrigamBadge', () => {
         })
 
         test('pill has role="status" for a11y live region', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const pill = root.locator('.origam-badge__badge').first()
@@ -139,16 +153,16 @@ test.describe('OrigamBadge', () => {
 
     test.describe('State', () => {
         test('renders badge root with --active class', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             await expect(root).toHaveClass(/origam-badge--active/)
         })
 
         test('pill background is non-transparent in resting state', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const pill = root.locator('.origam-badge__badge').first()
@@ -166,24 +180,24 @@ test.describe('OrigamBadge', () => {
 
     test.describe('Functional', () => {
         test('renders badge root in visible state', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[2])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             await expect(root).toHaveClass(/origam-badge--active/)
         })
 
         test('content=3 renders the digit inside the pill', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[2])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             await expect(root.locator('.origam-badge__content')).toContainText('3')
         })
 
         test('dot=false: .origam-badge--dot is absent from root by default', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[2])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const classes = await root.getAttribute('class')
@@ -203,8 +217,8 @@ test.describe('OrigamBadge', () => {
             // transitioned `height` property does not until the transition
             // settles). Splitting the mutation and the read across a wait for
             // the transition duration observes the settled end-state instead.
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[2])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const pill = root.locator('.origam-badge__badge').first()
@@ -219,8 +233,8 @@ test.describe('OrigamBadge', () => {
         })
 
         test('SCSS --floating: adding the class is accepted without error', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[2])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             // Inject --floating and confirm no crash / no removal of --active
@@ -238,8 +252,8 @@ test.describe('OrigamBadge', () => {
             // We therefore read the CSS *custom property* value directly — it IS
             // propagated by the cascade even without the scoped attr — and confirm
             // it was authored as 'inline-flex' in the stylesheet.
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[2])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const varValue = await root.evaluate(el => {
@@ -261,8 +275,8 @@ test.describe('OrigamBadge', () => {
 
     test.describe('Events - update:hover', () => {
         test('renders a visible badge for hover event testing', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[3])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
         })
@@ -270,8 +284,8 @@ test.describe('OrigamBadge', () => {
         test('mouseenter / mouseleave do not throw (logEvent not assertable headlessly)', async ({ page }) => {
             // logEvent() is an Histoire-internal side-effect; observable only via the
             // Histoire event panel which is not inside the sandbox iframe.
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[3])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             await root.hover()
@@ -286,8 +300,8 @@ test.describe('OrigamBadge', () => {
 
     test.describe('Slots - Default', () => {
         test('default slot renders custom text content in the wrapper', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[4])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             // Story injects: <span>Custom slot content</span>
@@ -297,8 +311,8 @@ test.describe('OrigamBadge', () => {
 
     test.describe('Slots - Badge', () => {
         test('badge slot replaces default pill content with custom markup', async ({ page }) => {
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[5])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             // Story renders: <strong>!</strong> inside the #badge slot
@@ -321,8 +335,8 @@ test.describe('OrigamBadge', () => {
         // consumes `useAdjacent()`, whose `hasPrepend` also checks slot presence —
         // `.origam-badge__prepend` renders and carries the slotted MDI heart icon.
         test('renders .origam-badge__prepend with the slotted icon', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[6])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const prepend = root.locator('.origam-badge__prepend').first()
@@ -331,8 +345,8 @@ test.describe('OrigamBadge', () => {
         })
 
         test('wrapper still renders the default slot (origam-avatar) with prepend variant', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[6])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             await expect(root.locator('.origam-avatar')).toBeAttached()
@@ -342,8 +356,8 @@ test.describe('OrigamBadge', () => {
     test.describe('Slots - Append', () => {
         // Same regression guard as Slots - Prepend, mirrored for the append side.
         test('renders .origam-badge__append with the slotted icon', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[7])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const append = root.locator('.origam-badge__append').first()
@@ -352,8 +366,8 @@ test.describe('OrigamBadge', () => {
         })
 
         test('wrapper still renders the default slot (origam-avatar) with append variant', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[7])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             await expect(root.locator('.origam-avatar')).toBeAttached()
@@ -370,8 +384,8 @@ test.describe('OrigamBadge', () => {
 
     test.describe('Events - click:prepend', () => {
         test('renders .origam-badge__prepend with the prependIcon', async ({ page }) => {
-            await page.goto(variantUrl(16), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[16])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const prepend = root.locator('.origam-badge__prepend').first()
@@ -380,8 +394,8 @@ test.describe('OrigamBadge', () => {
         })
 
         test('click on prepend area does not throw', async ({ page }) => {
-            await page.goto(variantUrl(16), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[16])
+            const sandbox = page
             const prepend = sandbox.locator('.origam-badge__prepend').first()
             await expect(prepend).toBeVisible({ timeout: 20000 })
             // logEvent() is an Histoire-internal side-effect; observable only via the
@@ -395,8 +409,8 @@ test.describe('OrigamBadge', () => {
 
     test.describe('Events - click:append', () => {
         test('renders .origam-badge__append with the appendIcon', async ({ page }) => {
-            await page.goto(variantUrl(17), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[17])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const append = root.locator('.origam-badge__append').first()
@@ -405,8 +419,8 @@ test.describe('OrigamBadge', () => {
         })
 
         test('click on append area does not throw', async ({ page }) => {
-            await page.goto(variantUrl(17), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[17])
+            const sandbox = page
             const append = sandbox.locator('.origam-badge__append').first()
             await expect(append).toBeVisible({ timeout: 20000 })
             await append.click()
@@ -421,8 +435,8 @@ test.describe('OrigamBadge', () => {
 
     test.describe('Default (playground)', () => {
         test('renders badge root with --active class and content "3"', async ({ page }) => {
-            await page.goto(variantUrl(19), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[19])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             await expect(root).toHaveClass(/origam-badge--active/)
@@ -430,8 +444,8 @@ test.describe('OrigamBadge', () => {
         })
 
         test('root tag defaults to <div>', async ({ page }) => {
-            await page.goto(variantUrl(19), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[19])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const tag = await root.evaluate(el => el.tagName.toLowerCase())
@@ -439,8 +453,8 @@ test.describe('OrigamBadge', () => {
         })
 
         test('pill receives a non-transparent background from the primary token', async ({ page }) => {
-            await page.goto(variantUrl(19), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[19])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const pill = root.locator('.origam-badge__badge').first()
@@ -461,8 +475,8 @@ test.describe('OrigamBadge', () => {
             // `.origam-badge__badge` has `transition-property: all` (225ms), so
             // the class injection and the computed-style read are split across
             // a wait for the transition to reach its end-state.
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const pill = root.locator('.origam-badge__badge').first()
@@ -495,8 +509,8 @@ test.describe('OrigamBadge', () => {
             // `.origam-badge__badge` has `transition-property: all` (225ms), so
             // the class injection and the computed-style read are split across
             // a wait for the transition to reach its end-state.
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const pill = root.locator('.origam-badge__badge').first()

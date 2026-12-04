@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * Media atoms — OrigamImg / OrigamAvatar / OrigamAvatarGroup / OrigamBadge
@@ -13,22 +15,93 @@ import { expect, test } from '@playwright/test'
  *     bug — fix the SCSS / token, don't paper over it here.
  */
 
-const IMG_PATH = '/stories/story/components-stories-img-origamimg-story-vue'
-const AVATAR_PATH = '/stories/story/components-stories-avatar-origamavatar-story-vue'
-const AVATAR_GROUP_PATH = '/stories/story/components-stories-avatar-origamavatargroup-story-vue'
-const BADGE_PATH = '/stories/story/components-stories-badge-origambadge-story-vue'
+// #1727 L5b — migrated from `e2e/media.spec.ts`: each Histoire Variant the spec clicks (by title, per story)
+// is a scene, keyed `<STORY>:<title>`. The specs only ever read the Variant's INITIAL state (an `Hst*` control
+// was never driven), so each scene carries that state. Nothing here needs a fixture.
+const SEED = 'https://picsum.photos/seed'
+const WIDE = { style: 'max-width: 480px;' }
+const img = (props: Record<string, unknown>, content?: Parameters<typeof n>[2]) => n('OrigamImg', props, content)
+const host = (badge: ReturnType<typeof n>) => h('div', { style: 'display: inline-flex; padding: 16px;' }, [badge])
+const avatar = (props: Record<string, unknown> = { text: 'AP' }) => n('OrigamAvatar', props)
+const row = (children: ReturnType<typeof n>[], wrap = '') => h('div', { style: `display: flex; gap: 16px; align-items: center;${wrap}` }, children)
+const PEOPLE = [
+    { text: 'AP', bgColor: 'primary' },
+    { text: 'JC', bgColor: 'secondary' },
+    { text: 'MS', bgColor: 'success' },
+    { text: 'KL', bgColor: 'warning' },
+    { text: 'RT', bgColor: 'danger' },
+    { text: 'NB', bgColor: 'info' },
+    { text: 'OT', bgColor: 'neutral' }
+]
+const group = (props: Record<string, unknown>) => n('OrigamAvatarGroup', { items: PEOPLE, ...props })
 
+const SCENES: Record<string, ReturnType<typeof n>> = {
+    'IMG:Prop — src & alt': img({ alt: 'Demo image', aspectRatio: 16 / 9, src: `${SEED}/origam-img-basic/640/360`, ...WIDE }),
+    'IMG:Prop — cover & position': img({ alt: 'Cover demo', aspectRatio: 1, cover: false, src: `${SEED}/origam-img-cover/640/360`, ...WIDE }),
+    'IMG:Prop — rounded': img({ alt: 'Rounded demo', aspectRatio: 1, cover: true, rounded: 'default', src: `${SEED}/origam-img-rounded/640/640`, style: 'max-width: 240px;' }),
+    'IMG:Prop — aspectRatio': img({ alt: 'Aspect ratio demo', aspectRatio: 16 / 9, cover: true, src: `${SEED}/origam-img-ar/640/360`, ...WIDE }),
+    'IMG:Prop — lazySrc (preload blur)': img({ alt: 'Lazy src demo', aspectRatio: 16 / 9, cover: true, lazySrc: `${SEED}/origam-img-lazy/40/22`, src: `${SEED}/origam-img-lazy/1600/900`, ...WIDE }),
+    'IMG:Prop — gradient': img({ alt: 'Gradient demo', aspectRatio: 16 / 9, cover: true, gradient: 'to bottom, transparent 40%, rgba(0,0,0,0.6) 100%', src: `${SEED}/origam-img-grad/640/360`, ...WIDE }),
+    'IMG:Slots - Error': img({ aspectRatio: 16 / 9, alt: 'Error slot demo', eager: true, src: 'https://this-host-does-not-exist.invalid/broken.png', style: 'max-width: 480px; background: var(--origam-color__surface---overlay, #f3f4f6);' }, {
+        error: [h('div', { style: 'display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--origam-color__feedback--danger---fg, #b91c1c);' }, 'Failed to load image')]
+    }),
+
+    'AVATAR:Prop — content (text · image · icon)': row([
+        avatar({ text: 'AP', bgColor: 'primary' }),
+        avatar({ image: 'https://i.pravatar.cc/120?img=12' }),
+        avatar({ icon: 'mdi:mdi-account', bgColor: 'primary' })
+    ]),
+    'AVATAR:Prop — size': row([
+        avatar({ text: 'XS', size: 'x-small', bgColor: 'primary' }),
+        avatar({ text: 'S', size: 'small', bgColor: 'primary' }),
+        avatar({ text: 'D', size: 'default', bgColor: 'primary' }),
+        avatar({ text: 'L', size: 'large', bgColor: 'primary', 'data-cy': 'avatar-size-large' }),
+        avatar({ text: 'XL', size: 'x-large', bgColor: 'primary' })
+    ], ' flex-wrap: wrap;'),
+    'AVATAR:Prop — density': row([avatar({ text: 'AP', bgColor: 'primary' })]),
+    'AVATAR:Prop — rounded': row([
+        avatar({ text: '0', rounded: '0', bgColor: 'primary' }),
+        avatar({ text: 'SM', rounded: 'sm', bgColor: 'primary' }),
+        avatar({ text: 'LG', rounded: 'lg', bgColor: 'primary' }),
+        avatar({ text: 'F', rounded: 'circle', bgColor: 'primary' })
+    ], ' flex-wrap: wrap;'),
+    'AVATAR:Prop — elevation': h('div', { style: 'display: flex; gap: 24px; align-items: center; padding: 16px; flex-wrap: wrap;' }, [
+        avatar({ text: 'SM', elevation: 'sm', bgColor: 'primary' }),
+        avatar({ text: 'MD', elevation: 'md', bgColor: 'primary' }),
+        avatar({ text: 'LG', elevation: 'lg', bgColor: 'primary' })
+    ]),
+    'AVATAR:Prop — border': row([
+        avatar({ text: 'B', border: 'sm', bgColor: 'primary' }),
+        avatar({ text: 'B', border: 'md', bgColor: 'primary' })
+    ]),
+    // `Functional`: the story's init-state is `{ tag: 'div', … }` — the host element is a div.
+    'AVATAR:Functional': avatar({ tag: 'div', text: 'AP', bgColor: 'primary' }),
+
+    'AVATAR_GROUP:Default': group({ max: 4, direction: 'horizontal', expandOnHover: false, expandOnClick: false, bgColor: 'primary' }),
+    'AVATAR_GROUP:Prop — direction': group({ max: 4, direction: 'horizontal' }),
+    'AVATAR_GROUP:Prop — max': group({ max: 3 }),
+    'AVATAR_GROUP:Prop — expandOnClick': group({ max: 4, expandOnClick: true }),
+    'AVATAR_GROUP:Prop — expandOnHover': group({ max: 4, expandOnHover: true }),
+    'AVATAR_GROUP:Prop — density': group({ max: 4 }),
+
+    'BADGE:Default': host(n('OrigamBadge', { modelValue: true, content: 3, bgColor: 'primary', location: 'top right' }, [avatar()])),
+    'BADGE:Prop — content & max': host(n('OrigamBadge', { content: 5, modelValue: true }, [avatar({ text: 'AP', bgColor: 'primary' })])),
+    'BADGE:Prop — dot': host(n('OrigamBadge', { dot: true, modelValue: true, content: 1 }, [avatar({ text: 'AP', bgColor: 'primary' })])),
+    'BADGE:Prop — inline': host(n('OrigamBadge', { inline: true, modelValue: true, content: 'active', bgColor: 'success' }, [avatar()])),
+    'BADGE:Prop — floating': host(n('OrigamBadge', { floating: true, modelValue: true, content: 3 }, [avatar({ text: 'AP', bgColor: 'primary' })])),
+    'BADGE:Prop — status & statusIconPosition': host(n('OrigamBadge', { content: 1, modelValue: true, status: 'success', statusIconPosition: 'prepend' }, [avatar()])),
+    'BADGE:Prop — elevation': host(n('OrigamBadge', { elevation: 'md', modelValue: true, content: 3, bgColor: 'primary' }, [avatar()])),
+    'BADGE:Prop — border': host(n('OrigamBadge', { border: 'sm', modelValue: true, content: 3, bgColor: 'primary' }, [avatar()])),
+    'BADGE:Prop — modelValue': host(n('OrigamBadge', { modelValue: true, content: 7, bgColor: 'primary' }, [avatar()]))
+}
 // ─── OrigamImg ───────────────────────────────────────────────────────────────
 
 test.describe('OrigamImg', () => {
 
     test('basic usage — renders inside an OrigamResponsive sizer', async ({ page }) => {
-        await page.goto(IMG_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — src & alt', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['IMG:Prop — src & alt'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const img = sandbox.locator('.origam-img').first()
         await expect(img).toBeVisible({ timeout: 5000 })
 
@@ -40,12 +113,9 @@ test.describe('OrigamImg', () => {
     })
 
     test('cover variant — applies object-fit: cover to inner picture', async ({ page }) => {
-        await page.goto(IMG_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — cover & position', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['IMG:Prop — cover & position'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const picture = sandbox.locator('.origam-img__picture').first()
         await expect(picture).toBeAttached({ timeout: 5000 })
 
@@ -60,12 +130,9 @@ test.describe('OrigamImg', () => {
     })
 
     test('rounded variant — sets a non-zero border-radius', async ({ page }) => {
-        await page.goto(IMG_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — rounded', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['IMG:Prop — rounded'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const img = sandbox.locator('.origam-img').first()
         await expect(img).toBeVisible({ timeout: 5000 })
 
@@ -80,12 +147,9 @@ test.describe('OrigamImg', () => {
     // the ratio sits on the root; a non-zero HEIGHT on the root is the same
     // assertion made where it counts.
     test('aspect-ratio variant — the root box has a real height', async ({ page }) => {
-        await page.goto(IMG_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — aspectRatio', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['IMG:Prop — aspectRatio'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('.origam-img').first()
         await expect(root).toBeAttached({ timeout: 5000 })
 
@@ -100,12 +164,9 @@ test.describe('OrigamImg', () => {
     })
 
     test('lazy-src variant — preload class adds the blur filter', async ({ page }) => {
-        await page.goto(IMG_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — lazySrc (preload blur)', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['IMG:Prop — lazySrc (preload blur)'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const picture = sandbox.locator('.origam-img__picture').first()
         await expect(picture).toBeAttached({ timeout: 5000 })
 
@@ -120,12 +181,9 @@ test.describe('OrigamImg', () => {
     })
 
     test('gradient variant — overlay element is rendered with a background-image', async ({ page }) => {
-        await page.goto(IMG_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — gradient', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['IMG:Prop — gradient'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const overlay = sandbox.locator('.origam-img__gradient').first()
         await expect(overlay).toBeAttached({ timeout: 5000 })
 
@@ -140,13 +198,9 @@ test.describe('OrigamImg', () => {
     })
 
     test('error state — error slot renders when src is broken', async ({ page }) => {
-        await page.goto(IMG_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Slots - Error', { exact: true }).first().click()
-        // Allow the network request to fail and the error slot to mount.
-        await page.waitForTimeout(2000)
+        await openBench(page, SCENES['IMG:Slots - Error'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const errorSlot = sandbox.locator('.origam-img__error').first()
         await expect(errorSlot).toBeAttached({ timeout: 8000 })
     })
@@ -157,12 +211,9 @@ test.describe('OrigamImg', () => {
 test.describe('OrigamAvatar', () => {
 
     test('basic usage — renders three avatars (text / icon / image)', async ({ page }) => {
-        await page.goto(AVATAR_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — content (text · image · icon)', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR:Prop — content (text · image · icon)'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const avatars = sandbox.locator('.origam-avatar')
         await expect(avatars.first()).toBeVisible({ timeout: 5000 })
         // Three demo avatars in the row.
@@ -171,12 +222,9 @@ test.describe('OrigamAvatar', () => {
     })
 
     test('size variant — large bumps width to 48px (token-driven)', async ({ page }) => {
-        await page.goto(AVATAR_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — size', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR:Prop — size'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         // Use the statically-rendered size="large" avatar (data-cy hook added to story).
         // Forcing a class override on a scoped-CSS component is unreliable because the
         // SCSS rules carry a `data-v-XXXXX` attribute selector — only Vue-rendered
@@ -189,12 +237,9 @@ test.describe('OrigamAvatar', () => {
     })
 
     test('density variant — compact removes 8px from the bounding box', async ({ page }) => {
-        await page.goto(AVATAR_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — density', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR:Prop — density'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const avatar = sandbox.locator('.origam-avatar').first()
         await expect(avatar).toBeVisible({ timeout: 5000 })
 
@@ -223,12 +268,9 @@ test.describe('OrigamAvatar', () => {
     // is covered in the OrigamBadge section via "Prop — status & statusIconPosition".
 
     test('rounded variant — circle avatar has a non-zero border-radius', async ({ page }) => {
-        await page.goto(AVATAR_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — rounded', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR:Prop — rounded'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         // The story renders [rounded=0, rounded=sm, rounded=lg, rounded=circle].
         // Use the circle avatar (last): Vue has already applied the SCSS class via
         // `useRounded(props)` — we must NOT force the class via evaluate() because
@@ -242,12 +284,9 @@ test.describe('OrigamAvatar', () => {
     })
 
     test('elevation variant — adds a non-none box-shadow', async ({ page }) => {
-        await page.goto(AVATAR_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — elevation', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR:Prop — elevation'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const avatar = sandbox.locator('.origam-avatar').first()
         await expect(avatar).toBeVisible({ timeout: 5000 })
 
@@ -259,12 +298,9 @@ test.describe('OrigamAvatar', () => {
     })
 
     test('border variant — thin border applied', async ({ page }) => {
-        await page.goto(AVATAR_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — border', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR:Prop — border'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const avatar = sandbox.locator('.origam-avatar').first()
         await expect(avatar).toBeVisible({ timeout: 5000 })
 
@@ -276,16 +312,9 @@ test.describe('OrigamAvatar', () => {
     })
 
     test('tag variant — switches the host element', async ({ page }) => {
-        await page.goto(AVATAR_PATH)
-        await page.waitForLoadState('networkidle')
-        // « Functional » est le Variant canonique de l'axe `tag`. L'ancien
-        // « Prop — tag » en était un doublon exact — même init-state
-        // ({ tag: 'div' }), même template, même HstSelect sur TAG_OPTIONS —
-        // donc ce test rend et assert strictement la même chose qu'avant.
-        await page.getByText('Functional', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR:Functional'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const avatar = sandbox.locator('.origam-avatar').first()
         await expect(avatar).toBeVisible({ timeout: 5000 })
 
@@ -300,12 +329,9 @@ test.describe('OrigamAvatar', () => {
 test.describe('OrigamAvatarGroup', () => {
 
     test('basic usage — renders the cluster with the rest counter', async ({ page }) => {
-        await page.goto(AVATAR_GROUP_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Default', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR_GROUP:Default'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const group = sandbox.locator('.origam-avatar-group').first()
         await expect(group).toBeVisible({ timeout: 5000 })
 
@@ -314,12 +340,9 @@ test.describe('OrigamAvatarGroup', () => {
     })
 
     test('direction variant — vertical sets flex-direction to column', async ({ page }) => {
-        await page.goto(AVATAR_GROUP_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — direction', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR_GROUP:Prop — direction'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const group = sandbox.locator('.origam-avatar-group').first()
         await expect(group).toBeVisible({ timeout: 5000 })
 
@@ -332,12 +355,9 @@ test.describe('OrigamAvatarGroup', () => {
     })
 
     test('horizontal direction — flex-direction is row', async ({ page }) => {
-        await page.goto(AVATAR_GROUP_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — direction', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR_GROUP:Prop — direction'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const group = sandbox.locator('.origam-avatar-group').first()
         await expect(group).toBeVisible({ timeout: 5000 })
 
@@ -350,12 +370,9 @@ test.describe('OrigamAvatarGroup', () => {
     })
 
     test('max prop — constrains the visible avatars and shows the rest chip', async ({ page }) => {
-        await page.goto(AVATAR_GROUP_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — max', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR_GROUP:Prop — max'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const items = sandbox.locator('.origam-avatar-group__item')
         const rest = sandbox.locator('.origam-avatar-group__rest').first()
 
@@ -366,12 +383,9 @@ test.describe('OrigamAvatarGroup', () => {
     })
 
     test('expand-on-click — class is emitted and applies a transition', async ({ page }) => {
-        await page.goto(AVATAR_GROUP_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — expandOnClick', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR_GROUP:Prop — expandOnClick'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const group = sandbox.locator('.origam-avatar-group').first()
         await expect(group).toBeVisible({ timeout: 5000 })
 
@@ -380,12 +394,9 @@ test.describe('OrigamAvatarGroup', () => {
     })
 
     test('expand-on-hover — class is emitted on the wrapper', async ({ page }) => {
-        await page.goto(AVATAR_GROUP_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — expandOnHover', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR_GROUP:Prop — expandOnHover'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const group = sandbox.locator('.origam-avatar-group').first()
         await expect(group).toBeVisible({ timeout: 5000 })
 
@@ -394,12 +405,9 @@ test.describe('OrigamAvatarGroup', () => {
     })
 
     test('density rungs produce three distinct overlap margins (compact tightest, comfortable roomiest)', async ({ page }) => {
-        await page.goto(AVATAR_GROUP_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — density', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['AVATAR_GROUP:Prop — density'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const group = sandbox.locator('.origam-avatar-group').first()
         await expect(group).toBeVisible({ timeout: 5000 })
 
@@ -427,23 +435,17 @@ test.describe('OrigamAvatarGroup', () => {
 test.describe('OrigamBadge', () => {
 
     test('basic usage — chip is visible when modelValue=true', async ({ page }) => {
-        await page.goto(BADGE_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Default', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['BADGE:Default'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const chip = sandbox.locator('.origam-badge__badge').first()
         await expect(chip).toBeVisible({ timeout: 5000 })
     })
 
     test('content prop — chip displays the count', async ({ page }) => {
-        await page.goto(BADGE_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — content & max', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['BADGE:Prop — content & max'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const chip = sandbox.locator('.origam-badge__badge').first()
         await expect(chip).toBeVisible({ timeout: 5000 })
 
@@ -453,12 +455,9 @@ test.describe('OrigamBadge', () => {
     })
 
     test('dot variant — chip collapses to 9px circle', async ({ page }) => {
-        await page.goto(BADGE_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — dot', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['BADGE:Prop — dot'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const badge = sandbox.locator('.origam-badge').first()
         const chip = sandbox.locator('.origam-badge__badge').first()
         await expect(chip).toBeVisible({ timeout: 5000 })
@@ -471,12 +470,9 @@ test.describe('OrigamBadge', () => {
     })
 
     test('inline variant — chip moves to relative positioning', async ({ page }) => {
-        await page.goto(BADGE_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — inline', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['BADGE:Prop — inline'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const badge = sandbox.locator('.origam-badge').first()
         const chip = sandbox.locator('.origam-badge__badge').first()
         await expect(chip).toBeVisible({ timeout: 5000 })
@@ -489,12 +485,9 @@ test.describe('OrigamBadge', () => {
     })
 
     test('floating variant — class is applied to the wrapper', async ({ page }) => {
-        await page.goto(BADGE_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — floating', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['BADGE:Prop — floating'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const badge = sandbox.locator('.origam-badge').first()
         await expect(badge).toBeVisible({ timeout: 5000 })
 
@@ -503,12 +496,9 @@ test.describe('OrigamBadge', () => {
     })
 
     test('status variant — success class applies the feedback-success token', async ({ page }) => {
-        await page.goto(BADGE_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — status & statusIconPosition', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['BADGE:Prop — status & statusIconPosition'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const badge = sandbox.locator('.origam-badge').first()
         await expect(badge).toBeVisible({ timeout: 5000 })
 
@@ -525,12 +515,9 @@ test.describe('OrigamBadge', () => {
     })
 
     test('elevation variant — adds a non-none box-shadow on the chip', async ({ page }) => {
-        await page.goto(BADGE_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — elevation', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['BADGE:Prop — elevation'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const badge = sandbox.locator('.origam-badge').first()
         await expect(badge).toBeVisible({ timeout: 5000 })
 
@@ -544,12 +531,9 @@ test.describe('OrigamBadge', () => {
     })
 
     test('border variant — bumps the chip border-width', async ({ page }) => {
-        await page.goto(BADGE_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — border', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['BADGE:Prop — border'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const _badge = sandbox.locator('.origam-badge').first()
         const chip = sandbox.locator('.origam-badge__badge').first()
         await expect(chip).toBeVisible({ timeout: 5000 })
@@ -564,12 +548,9 @@ test.describe('OrigamBadge', () => {
     })
 
     test('modelValue=false — chip is hidden', async ({ page }) => {
-        await page.goto(BADGE_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — modelValue', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['BADGE:Prop — modelValue'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const chip = sandbox.locator('.origam-badge__badge').first()
         await expect(chip).toBeVisible({ timeout: 5000 })
 
@@ -583,12 +564,9 @@ test.describe('OrigamBadge', () => {
     })
 
     test('a11y — chip carries role="status" and aria-live', async ({ page }) => {
-        await page.goto(BADGE_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Default', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, SCENES['BADGE:Default'])
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const chip = sandbox.locator('.origam-badge__badge').first()
         await expect(chip).toBeVisible({ timeout: 5000 })
 

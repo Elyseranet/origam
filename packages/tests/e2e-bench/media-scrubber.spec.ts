@@ -1,4 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
+import { instance, openBench, setProps } from './_support/bench'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * OrigamMediaScrubber — runtime probes for the headless scrubber primitive:
@@ -39,40 +41,30 @@ import { expect, test, type Page } from '@playwright/test'
  *     host explicitly, which is the only way to reach that guard.
  * ─────────────────────────────────────────────────────────────────────────────
  */
-const STORY = '/stories/story/components-stories-mediascrubber-origammediascrubber-story-vue'
+// #1727 L5b — migrated from `e2e/media-scrubber.spec.ts` (its tooltip test moved at L0, see
+// `media-scrubber-format.spec.ts`). Each Histoire Variant the spec opens is a scene. The story binds a local
+// `v-model`, so the scrubber is the `test:MediaScrubberModel` fixture (it owns the model, seeded from
+// `modelValue`); the `Hst` "Disabled" checkbox becomes a `setProps` on the instance `scrubber`.
+const shell = (inner: ReturnType<typeof n>) => h('div', { style: 'display: flex; align-items: flex-start; gap: 32px; padding: 24px;' }, [inner])
 
-const sandboxOf = (page: Page) =>
-    page.frameLocator('iframe[src*="__sandbox"]')
-
-const openVariant = async (page: Page, title: string): Promise<void> => {
-    await page.goto(STORY)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(title, { exact: true }).first().click()
-    await page.waitForTimeout(400)
+const SCENES = {
+    // Default (playground): pinned modelValue 30, min 0, max 100, horizontal, in the story's 320px column.
+    Default: shell(h('div', { style: 'width: 320px;' }, [
+        instance('test:MediaScrubberModel', { modelValue: 30, min: 0, max: 100, step: 0, orientation: 'horizontal', color: 'primary', disabled: false, showThumbOnHoverOnly: false, showHoverTooltip: false, ariaLabel: 'Playground scrubber', 'data-cy': 'media-scrubber-default-host' }, { id: 'scrubber' })
+    ])),
+    // Functional: pinned modelValue 50, min 0, max 200, step 1, buffered 140.
+    Functional: shell(h('div', { style: 'width: 320px;' }, [
+        instance('test:MediaScrubberModel', { modelValue: 50, min: 0, max: 200, step: 1, buffered: 140, disabled: false, color: 'primary', 'aria-label': 'Playback position', 'data-cy': 'media-scrubber-functional-host' }, { id: 'scrubber' })
+    ])),
+    // Design: the vertical scrubber (the horizontal one only differs by its tooltip, which moved at L0).
+    Design: shell(h('div', { style: 'height: 160px;' }, [
+        instance('test:MediaScrubberModel', { modelValue: 30, min: 0, max: 100, orientation: 'vertical', color: 'primary', showThumbOnHoverOnly: false, 'aria-label': 'Level (vertical)', 'data-cy': 'media-scrubber-design-vertical' }, { id: 'scrubber' })
+    ]))
 }
-
-/**
- * Ticks the "Disabled" HstCheckbox in the Histoire controls panel.
- *
- * `HstCheckbox` renders NO `<input type="checkbox">` — measured on the built
- * bundle, the whole page contains zero of them. It renders a
- * `<label class="histoire-checkbox" role="checkbox" tabindex="0">` wrapping an
- * SVG. The `label >> input[type="checkbox"]` locator this spec used to carry
- * therefore could never resolve, on any story; it is the same locator
- * `number-field.spec.ts` guards behind `if (count() > 0)`, which is why that
- * spec's compact-mode blocks silently never execute.
- */
-const toggleDisabled = async (page: Page): Promise<void> => {
-    const control = page.locator('label.histoire-checkbox').filter({ hasText: 'Disabled' }).first()
-    await expect(control).toBeVisible({ timeout: 8000 })
-    await control.click()
-    await page.waitForTimeout(200)
-}
-
 test.describe('OrigamMediaScrubber — Default (mount + ARIA)', () => {
     test('mounts the primitive with role="slider"', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES.Default)
+        const sandbox = page
 
         const host = sandbox.locator('[data-cy="media-scrubber-default-host"]').first()
         await expect(host).toBeVisible({ timeout: 8000 })
@@ -81,15 +73,15 @@ test.describe('OrigamMediaScrubber — Default (mount + ARIA)', () => {
     })
 
     test('aria-valuenow reflects the initial modelValue', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES.Default)
+        const sandbox = page
         const host = sandbox.locator('[data-cy="media-scrubber-default-host"]').first()
         await expect(host).toHaveAttribute('aria-valuenow', '30')
     })
 
     test('paints the thumb at the expected % position', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES.Default)
+        const sandbox = page
         const thumb = sandbox.locator('[data-cy="media-scrubber-default-host"] .origam-media-scrubber__thumb').first()
         await expect(thumb).toBeAttached({ timeout: 8000 })
         const style = await thumb.getAttribute('style')
@@ -99,8 +91,8 @@ test.describe('OrigamMediaScrubber — Default (mount + ARIA)', () => {
 
 test.describe('OrigamMediaScrubber — Keyboard (horizontal)', () => {
     test('ArrowRight increases aria-valuenow', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES.Functional)
+        const sandbox = page
         const host = sandbox.locator('[data-cy="media-scrubber-functional-host"]').first()
         await expect(host).toBeVisible({ timeout: 8000 })
 
@@ -113,8 +105,8 @@ test.describe('OrigamMediaScrubber — Keyboard (horizontal)', () => {
     })
 
     test('Home jumps to min, End jumps to max', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES.Functional)
+        const sandbox = page
         const host = sandbox.locator('[data-cy="media-scrubber-functional-host"]').first()
         await expect(host).toBeVisible({ timeout: 8000 })
         await host.focus()
@@ -131,8 +123,8 @@ test.describe('OrigamMediaScrubber — Keyboard (horizontal)', () => {
 
 test.describe('OrigamMediaScrubber — Keyboard (vertical)', () => {
     test('ArrowUp increases aria-valuenow on vertical orientation', async ({ page }) => {
-        await openVariant(page, 'Design')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES.Design)
+        const sandbox = page
         const vertical = sandbox.locator('[data-cy="media-scrubber-design-vertical"]').first()
         await expect(vertical).toBeVisible({ timeout: 8000 })
         await expect(vertical).toHaveAttribute('aria-orientation', 'vertical')
@@ -148,8 +140,8 @@ test.describe('OrigamMediaScrubber — Keyboard (vertical)', () => {
 
 test.describe('OrigamMediaScrubber — Pointer (click to seek)', () => {
     test('pointerdown on the track moves the thumb to the click position', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES.Functional)
+        const sandbox = page
         const host = sandbox.locator('[data-cy="media-scrubber-functional-host"]').first()
         await expect(host).toBeVisible({ timeout: 8000 })
 
@@ -169,8 +161,8 @@ test.describe('OrigamMediaScrubber — Pointer (click to seek)', () => {
 
 test.describe('OrigamMediaScrubber — buffered prop', () => {
     test('renders the __buffer bar with the correct width', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES.Functional)
+        const sandbox = page
         const buffer = sandbox.locator('[data-cy="media-scrubber-functional-host"] .origam-media-scrubber__buffer').first()
         await expect(buffer).toBeAttached({ timeout: 8000 })
         const style = await buffer.getAttribute('style')
@@ -182,10 +174,10 @@ test.describe('OrigamMediaScrubber — buffered prop', () => {
 
 test.describe('OrigamMediaScrubber — disabled flag', () => {
     test('drops tabindex to -1 when disabled', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES.Functional)
+        const sandbox = page
 
-        await toggleDisabled(page)
+        await setProps(page, 'scrubber', { disabled: true })
 
         const host = sandbox.locator('[data-cy="media-scrubber-functional-host"]').first()
         await expect(host).toHaveAttribute('tabindex', '-1')
@@ -193,8 +185,8 @@ test.describe('OrigamMediaScrubber — disabled flag', () => {
     })
 
     test('ignores keyboard ArrowRight when disabled', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        await openBench(page, SCENES.Functional)
+        const sandbox = page
 
         const host = sandbox.locator('[data-cy="media-scrubber-functional-host"]').first()
         await expect(host).toBeVisible({ timeout: 8000 })
@@ -204,7 +196,7 @@ test.describe('OrigamMediaScrubber — disabled flag', () => {
         // reachable when the key event actually lands on the host.
         await host.focus()
 
-        await toggleDisabled(page)
+        await setProps(page, 'scrubber', { disabled: true })
 
         await host.focus()
         const before = Number(await host.getAttribute('aria-valuenow'))

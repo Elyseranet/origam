@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * OrigamList — runtime assertions per story Variant.
@@ -30,11 +32,56 @@ import { expect, test } from '@playwright/test'
  *     .origam-list-group, .origam-list-group__header
  */
 
-const STORY_ID   = 'components-stories-list-origamlist-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
+// #1727 L5b — migrated from `e2e/list.spec.ts`: each Histoire Variant the spec opens (the index map above)
+// is a scene. The scoped slots (#childrenItem / #subheader / #groupActivator / #item) are `test:List*Slot`
+// fixtures; `#divider` / `#group` receive no data and ride in the scene.
+const STAR = 'mdi:mdi-star'
+const SELECTABLE_ITEMS = [
+    { type: 'item', title: 'Option one', value: 'one' },
+    { type: 'item', title: 'Option two', value: 'two' },
+    { type: 'item', title: 'Option three', value: 'three' }
+]
+const GROUPED_ITEMS = [
+    { type: 'group', title: 'Category A', children: [{ title: 'Item A-1' }, { title: 'Item A-2' }] },
+    { type: 'group', title: 'Category B', children: [{ title: 'Item B-1' }] }
+]
+const ITEMS_WITH_DIVIDER = [
+    { type: 'item', title: 'Item Alpha' },
+    { type: 'divider' },
+    { type: 'item', title: 'Item Beta' },
+    { type: 'divider' },
+    { type: 'item', title: 'Item Gamma' }
+]
+const threeItems = () => [
+    n('OrigamListItem', { title: 'Item one' }),
+    n('OrigamListItem', { title: 'Item two', subtitle: 'With subtitle' }),
+    n('OrigamListItem', { title: 'Item three', prependIcon: STAR })
+]
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
-
+const SCENES: Record<number, ReturnType<typeof n>> = {
+    0: n('test:ListNoSelection'),
+    1: n('OrigamList', { slim: false, nav: false, disabled: false, selectStrategy: 'single-leaf', openStrategy: 'list', tag: 'div', items: SELECTABLE_ITEMS }),
+    3: n('OrigamList', { items: SELECTABLE_ITEMS }),
+    4: n('OrigamList', { items: SELECTABLE_ITEMS }),
+    5: n('OrigamList', { items: GROUPED_ITEMS }),
+    6: n('OrigamList', { items: GROUPED_ITEMS }),
+    7: n('OrigamList', {}, [
+        n('OrigamListItem', { title: 'Alpha' }),
+        n('OrigamListItem', { title: 'Beta', subtitle: 'With subtitle' }),
+        n('OrigamListItem', { title: 'Gamma' })
+    ]),
+    8: n('test:ListChildrenItemSlot'),
+    9: n('OrigamList', { items: ITEMS_WITH_DIVIDER }, {
+        divider: [h('hr', { style: 'border-color: var(--origam-color__action--primary---bg); margin: 4px 0;' })]
+    }),
+    10: n('test:ListSubheaderSlot'),
+    11: n('OrigamList', { items: GROUPED_ITEMS }, {
+        group: [h('span', { style: 'font-style: italic; opacity: 0.6;' }, 'Custom group content')]
+    }),
+    12: n('test:ListGroupActivatorSlot'),
+    13: n('test:ListItemSlot'),
+    14: n('OrigamList', { density: 'default', lines: 'one', slim: false, nav: false, disabled: false }, threeItems())
+}
 test.describe('OrigamList', () => {
     test.setTimeout(45000)
 
@@ -46,39 +93,39 @@ test.describe('OrigamList', () => {
 
     test.describe('Design', () => {
         test('renders the list root with BEM class', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
         })
 
         test('default density class is applied', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(list).toHaveClass(/origam-list--density-default/)
         })
 
         test('default lines class is applied (one-line)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(list).toHaveClass(/origam-list--one-line/)
         })
 
         test('renders 3 list-items in the default slot', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-list-item')).toHaveCount(3)
         })
 
         test('second item has a subtitle element', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[0])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             // second list-item carries subtitle text "With subtitle"
@@ -94,23 +141,23 @@ test.describe('OrigamList', () => {
 
     test.describe('Functional', () => {
         test('renders the list root', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
         })
 
         test('renders 3 selectable items from items prop', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-list-item')).toHaveCount(3)
         })
 
         test('no --nav modifier class at init (nav=false)', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             const cls = await list.evaluate(el => el.className)
@@ -118,8 +165,8 @@ test.describe('OrigamList', () => {
         })
 
         test('no --disabled modifier class at init (disabled=false)', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             const cls = await list.evaluate(el => el.className)
@@ -134,8 +181,8 @@ test.describe('OrigamList', () => {
 
     test.describe('Events - update:selected', () => {
         test('renders selectable items', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[3])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-list-item')).toHaveCount(3)
@@ -148,8 +195,8 @@ test.describe('OrigamList', () => {
 
     test.describe('Events - click:select', () => {
         test('renders selectable items', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[4])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-list-item')).toHaveCount(3)
@@ -163,8 +210,8 @@ test.describe('OrigamList', () => {
 
     test.describe('Events - click:open', () => {
         test('renders grouped list (list-group elements)', async ({ page }) => {
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[5])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             const groupCount = await sandbox.locator('.origam-list-group').count()
@@ -178,8 +225,8 @@ test.describe('OrigamList', () => {
 
     test.describe('Events - update:opened', () => {
         test('renders grouped list', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[6])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             const groupCount = await sandbox.locator('.origam-list-group').count()
@@ -194,16 +241,16 @@ test.describe('OrigamList', () => {
 
     test.describe('Slots - Default', () => {
         test('renders 3 items via default slot', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[7])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-list-item')).toHaveCount(3)
         })
 
         test('item titles are visible (Alpha, Beta, Gamma)', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[7])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(list).toContainText('Alpha')
@@ -219,8 +266,8 @@ test.describe('OrigamList', () => {
 
     test.describe('Slots - ChildrenItem', () => {
         test('renders the list root', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[8])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
         })
@@ -230,8 +277,8 @@ test.describe('OrigamList', () => {
             // The #childrenItem slot bypasses OrigamListGroup and renders children
             // directly as list-items tagged data-cy="children-item-{index}".
             // No .origam-list-group elements are produced.
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[8])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             const itemCount = await sandbox.locator('.origam-list-item').count()
@@ -246,8 +293,8 @@ test.describe('OrigamList', () => {
 
     test.describe('Slots - Divider', () => {
         test('renders the list root with items from itemsWithDivider', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[9])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
         })
@@ -259,8 +306,8 @@ test.describe('OrigamList', () => {
             // the custom slot, so .origam-list-item count is 0 and hr count
             // matches the total item count (5). This is a DS-level behavioural
             // quirk, documented here as a non-regression marker.
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[9])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             const hrCount = await sandbox.locator('hr').count()
@@ -275,15 +322,15 @@ test.describe('OrigamList', () => {
 
     test.describe('Slots - Subheader', () => {
         test('renders list with subheaders', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[10])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
         })
 
         test('custom subheader slot prepends a star character', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[10])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             // custom slot wraps title in "★ {title}"
@@ -299,8 +346,8 @@ test.describe('OrigamList', () => {
 
     test.describe('Slots - Group', () => {
         test('renders the list root', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[11])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
         })
@@ -313,15 +360,15 @@ test.describe('OrigamList', () => {
 
     test.describe('Slots - GroupActivator', () => {
         test('renders the list root', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[12])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
         })
 
         test('custom activator renders "Custom Activator" title', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[12])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(list).toContainText('Custom Activator')
@@ -335,8 +382,8 @@ test.describe('OrigamList', () => {
 
     test.describe('Slots - Item', () => {
         test('renders 3 items via custom #item slot', async ({ page }) => {
-            await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[13])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-list-item')).toHaveCount(3)
@@ -351,31 +398,31 @@ test.describe('OrigamList', () => {
 
     test.describe('Default (playground)', () => {
         test('renders the list root', async ({ page }) => {
-            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[14])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
         })
 
         test('renders 3 items', async ({ page }) => {
-            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[14])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-list-item')).toHaveCount(3)
         })
 
         test('density-default class applied', async ({ page }) => {
-            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[14])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(list).toHaveClass(/origam-list--density-default/)
         })
 
         test('one-line class applied', async ({ page }) => {
-            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[14])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             await expect(list).toHaveClass(/origam-list--one-line/)
@@ -396,8 +443,8 @@ test.describe('OrigamList', () => {
 
     test.describe('Keyboard navigation', () => {
         test('ArrowDown from the list root moves focus to the first item', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             const items = sandbox.locator('.origam-list-item')
@@ -409,8 +456,8 @@ test.describe('OrigamList', () => {
         })
 
         test('repeated ArrowDown steps through items in order', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             const items = sandbox.locator('.origam-list-item')
@@ -425,8 +472,8 @@ test.describe('OrigamList', () => {
         })
 
         test('ArrowUp steps backwards through items', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             const items = sandbox.locator('.origam-list-item')
@@ -440,8 +487,8 @@ test.describe('OrigamList', () => {
         })
 
         test('End jumps directly to the last item', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             const items = sandbox.locator('.origam-list-item')
@@ -452,8 +499,8 @@ test.describe('OrigamList', () => {
         })
 
         test('Home jumps directly to the first item', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             const items = sandbox.locator('.origam-list-item')
@@ -466,8 +513,8 @@ test.describe('OrigamList', () => {
         })
 
         test('ArrowDown wraps from the last item back to the first (focusChild fallback)', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[1])
+            const sandbox = page
             const list = sandbox.locator('.origam-list').first()
             await expect(list).toBeVisible({ timeout: 12000 })
             const items = sandbox.locator('.origam-list-item')

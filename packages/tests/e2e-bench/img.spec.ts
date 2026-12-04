@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
-import { eventLogItems, fillHstNumber, fillHstText, openEventsTab, selectHstOption } from './_support/histoire-controls'
+import { benchEvents, openBench, setProps } from './_support/bench'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * OrigamImg — e2e spec.
@@ -70,12 +71,42 @@ import { eventLogItems, fillHstNumber, fillHstText, openEventsTab, selectHstOpti
  *   15  Default (playground)
  */
 
-const STORY_ID = 'components-stories-img-origamimg-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
+// #1727 L5b — migrated from `e2e/img.spec.ts`: each Histoire Variant the spec opens (the index map above)
+// is a scene. An `Hst*` control the spec drove becomes a `setProps` of the value it stood for, on the
+// instance `img`. The bench listens to the `load` / `loadstart` / `error` emits (Histoire's `logEvent`).
+const SEED = 'https://picsum.photos/seed'
+const WIDE = { style: 'max-width: 480px;' }
+const img = (props: Record<string, unknown>, content?: Parameters<typeof n>[2]) => n('OrigamImg', props, content, { id: 'img' })
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
-
-const sandboxOf = (page: Page) => page.frameLocator('iframe[src*="__sandbox"]')
+const SCENES: Record<number, ReturnType<typeof n>> = {
+    0: img({ src: `${SEED}/origam-img-design/640/360`, alt: 'Design demo', aspectRatio: 16 / 9, cover: true, ...WIDE }),
+    // Functional: the image sits inside a paragraph, as a `span` (the story's init-state `tag: 'span'`).
+    1: h('p', { style: 'max-width: 640px;' }, [
+        img({ src: `${SEED}/origam-img-func/640/360`, alt: 'Functional demo', aspectRatio: 16 / 9, eager: true, cover: true, tag: 'span', style: 'max-width: 240px;' })
+    ]),
+    3: img({ aspectRatio: 16 / 9, alt: 'Loadstart emit demo', cover: true, eager: true, src: `${SEED}/origam-img-emit-loadstart/640/360`, ...WIDE }),
+    4: img({ aspectRatio: 16 / 9, alt: 'Error emit demo', eager: true, src: 'https://this-host-does-not-exist.invalid/broken.png', ...WIDE }),
+    5: img({ aspectRatio: 16 / 9, alt: 'Placeholder slot demo', eager: true, src: `${SEED}/origam-img-slot-placeholder/1600/900`, ...WIDE }, {
+        placeholder: [h('div', { style: 'display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--origam-color__text---secondary, #4b5563); background: var(--origam-color__surface---overlay, #f3f4f6);' }, 'Loading...')]
+    }),
+    6: img({ aspectRatio: 16 / 9, alt: 'Default slot overlay demo', cover: true, src: `${SEED}/origam-img-slot-default/640/360`, ...WIDE }, [
+        h('div', { style: 'display: flex; align-items: flex-end; height: 100%; padding: 12px; color: white; background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.4));' }, 'Caption overlay')
+    ]),
+    7: img({ aspectRatio: 16 / 9, alt: 'Error slot demo', eager: true, src: 'https://this-host-does-not-exist.invalid/broken.png', style: 'max-width: 480px; background: var(--origam-color__surface---overlay, #f3f4f6);' }, {
+        error: [h('div', { style: 'display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--origam-color__feedback--danger---fg, #b91c1c);' }, 'Failed to load image')]
+    }),
+    8: img({ alt: 'Demo image', aspectRatio: 16 / 9, src: `${SEED}/origam-img-basic/640/360`, ...WIDE }),
+    9: img({ alt: 'Cover demo', aspectRatio: 1, cover: false, src: `${SEED}/origam-img-cover/640/360`, ...WIDE }),
+    10: img({ alt: 'Rounded demo', aspectRatio: 1, cover: true, rounded: 'default', src: `${SEED}/origam-img-rounded/640/640`, style: 'max-width: 240px;' }),
+    11: img({ alt: 'Aspect ratio demo', aspectRatio: 16 / 9, cover: true, src: `${SEED}/origam-img-ar/640/360`, ...WIDE }),
+    12: img({ alt: 'Lazy src demo', aspectRatio: 16 / 9, cover: true, lazySrc: `${SEED}/origam-img-lazy/40/22`, src: `${SEED}/origam-img-lazy/1600/900`, ...WIDE }),
+    13: img({ alt: 'Gradient demo', aspectRatio: 16 / 9, cover: true, gradient: 'to bottom, transparent 40%, rgba(0,0,0,0.6) 100%', src: `${SEED}/origam-img-grad/640/360`, ...WIDE }),
+    14: h('p', { 'data-cy': 'img-tag-paragraph', style: 'max-width: 640px;' }, [
+        n('OrigamImg', { alt: 'Inline demo', 'data-cy': 'img-tag-span', eager: true, src: `${SEED}/origam-img-tag/640/360`, tag: 'span', aspectRatio: 16 / 9, style: 'max-width: 240px;' })
+    ]),
+    15: img({ src: `${SEED}/origam-img-playground/640/360`, alt: 'Playground', aspectRatio: 16 / 9, cover: true, eager: true, ...WIDE })
+}
+const sandboxOf = (page: Page): Page => page
 
 /**
  * #690 — the `Slots - Placeholder` Variant's image URL, as a route glob.
@@ -98,7 +129,7 @@ test.describe('OrigamImg — Design (index 0)', () => {
     test.setTimeout(30000)
 
     test('renders the root with an accessible name from alt', async ({ page }) => {
-        await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[0])
         const sandbox = sandboxOf(page)
         const root = sandbox.locator('.origam-img').first()
         await expect(root).toBeVisible({ timeout: 12000 })
@@ -106,7 +137,7 @@ test.describe('OrigamImg — Design (index 0)', () => {
     })
 
     test('Functional — the Aspect Ratio select really drives the render (not a lying control)', async ({ page }) => {
-        await page.goto(variantUrl(1))
+        await openBench(page, SCENES[1])
         const root = sandboxOf(page).locator('.origam-img').first()
         await expect(root).toBeVisible({ timeout: 12000 })
         // #709 — the ratio is now the native `aspect-ratio` property on the
@@ -126,15 +157,15 @@ test.describe('OrigamImg — Design (index 0)', () => {
 
         await expect.poll(read).toBeCloseTo(16 / 9, 2)
 
-        await selectHstOption(page, 'Aspect Ratio', '1 / 1 (square)')
+        await setProps(page, 'img', { aspectRatio: 1 })
         await expect.poll(read).toBeCloseTo(1, 2)
 
-        await selectHstOption(page, 'Aspect Ratio', '9 / 16 (story / reel)')
+        await setProps(page, 'img', { aspectRatio: 9 / 16 })
         await expect.poll(read).toBeCloseTo(9 / 16, 2)
     })
 
     test('aspectRatio prop is applied as a real style, not merely accepted', async ({ page }) => {
-        await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[0])
         const sandbox = sandboxOf(page)
         const root = sandbox.locator('.origam-img').first()
         await expect(root).toBeVisible({ timeout: 12000 })
@@ -165,7 +196,7 @@ test.describe('OrigamImg — Functional (index 1)', () => {
     test.setTimeout(30000)
 
     test('eager sets the native loading="eager" attribute (skips IntersectionObserver)', async ({ page }) => {
-        await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[1])
         const sandbox = sandboxOf(page)
         const img = sandbox.locator('.origam-img img').first()
         await expect(img).toHaveAttribute('loading', 'eager', { timeout: 12000 })
@@ -176,17 +207,15 @@ test.describe('OrigamImg — Events', () => {
     test.setTimeout(30000)
 
     test('Events - loadstart: the loadstart event fires as soon as loading begins', async ({ page }) => {
-        await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[3])
 
-        await openEventsTab(page)
-        await expect(eventLogItems(page).first()).toBeVisible({ timeout: 12000 })
+        await expect(benchEvents(page).first()).toBeVisible({ timeout: 12000 })
     })
 
     test('Events - error: an unreachable host fires the error event', async ({ page }) => {
-        await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[4])
 
-        await openEventsTab(page)
-        await expect(eventLogItems(page).first()).toBeVisible({ timeout: 12000 })
+        await expect(benchEvents(page).first()).toBeVisible({ timeout: 12000 })
     })
 })
 
@@ -232,7 +261,7 @@ test.describe('OrigamImg — Slots', () => {
             await route.fulfill({ status: 200, contentType: 'image/png', body: PNG_1X1 })
         })
 
-        await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[5])
         const sandbox = sandboxOf(page)
 
         // Harness check FIRST — prove the test really controls the transfer it
@@ -259,13 +288,13 @@ test.describe('OrigamImg — Slots', () => {
     })
 
     test('Slots - Default: overlay content renders on top of the image', async ({ page }) => {
-        await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[6])
         const sandbox = sandboxOf(page)
         await expect(sandbox.getByText('Caption overlay')).toBeVisible({ timeout: 12000 })
     })
 
     test('Slots - Error: custom error content replaces the broken image', async ({ page }) => {
-        await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[7])
         const sandbox = sandboxOf(page)
         await expect(sandbox.getByText('Failed to load image')).toBeVisible({ timeout: 12000 })
         // The real <img> stays hidden (v-show, never `isLoaded`) once errored —
@@ -281,7 +310,7 @@ test.describe('OrigamImg — Props', () => {
     test.setTimeout(30000)
 
     test('Prop — src & alt: both forward onto the rendered <img> attribute set', async ({ page }) => {
-        await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[8])
         const sandbox = sandboxOf(page)
         const img = sandbox.locator('.origam-img img').first()
         await expect(img).toHaveAttribute('alt', 'Demo image', { timeout: 12000 })
@@ -289,7 +318,7 @@ test.describe('OrigamImg — Props', () => {
     })
 
     test('Prop — cover & position: cover toggles object-fit (computed style resolves regardless of load state)', async ({ page }) => {
-        await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[9])
         const sandbox = sandboxOf(page)
         const img = sandbox.locator('.origam-img img').first()
         await expect(img).toHaveCount(1, { timeout: 12000 })
@@ -298,21 +327,19 @@ test.describe('OrigamImg — Props', () => {
         const fitBefore = await img.evaluate(el => getComputedStyle(el).objectFit)
         expect(fitBefore).not.toBe('cover')
 
-        await page.getByRole('checkbox', { name: 'Cover (object-fit: cover)' }).click()
+        await setProps(page, 'img', { cover: true })
         await expect.poll(() => img.evaluate(el => getComputedStyle(el).objectFit)).toBe('cover')
     })
 
     test('Prop — rounded: applies a real border-radius on the root', async ({ page }) => {
-        await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[10])
         const sandbox = sandboxOf(page)
         const root = sandbox.locator('.origam-img').first()
         await expect(root).toBeVisible({ timeout: 12000 })
 
         const before = await root.evaluate(el => getComputedStyle(el).borderRadius)
 
-        await page.locator('label.histoire-select').filter({ hasText: 'Rounded' }).locator('.v-popper--theme-dropdown').click()
-        await page.waitForTimeout(300)
-        await page.locator('.v-popper__popper:visible').getByText('large (radius.xl / 16px)', { exact: true }).click()
+        await setProps(page, 'img', { rounded: 'large' })
 
         await expect.poll(() => root.evaluate(el => getComputedStyle(el).borderRadius)).not.toBe(before)
     })
@@ -327,7 +354,7 @@ test.describe('OrigamImg — Props', () => {
     // sees rather than through an intermediate that could be right while the
     // box stayed wrong.
     test('Prop — aspectRatio: reacts to a post-mount change (#684)', async ({ page }) => {
-        await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[11])
         const sandbox = sandboxOf(page)
         const root = sandbox.locator('.origam-img').first()
         await expect(root).toBeVisible({ timeout: 12000 })
@@ -340,7 +367,7 @@ test.describe('OrigamImg — Props', () => {
 
         expect(await shape()).toBeCloseTo(9 / 16, 2) // the init-state value
 
-        await fillHstNumber(page, 'Aspect Ratio', 1)
+        await setProps(page, 'img', { aspectRatio: 1 })
         await expect.poll(shape).toBeCloseTo(1, 2)
     })
 
@@ -366,7 +393,7 @@ test.describe('OrigamImg — Props', () => {
     // explicitly as a test that "proves nothing" — so it is excluded as a
     // discriminator and reported separately instead.
     test('Prop — height/minWidth: react to a post-mount change (#684)', async ({ page }) => {
-        await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[0])
         const sandbox = sandboxOf(page)
         const root = sandbox.locator('.origam-responsive').first()
         await expect(root).toBeVisible({ timeout: 12000 })
@@ -376,25 +403,33 @@ test.describe('OrigamImg — Props', () => {
         expect(heightBefore).toBe('')
         expect(minWidthBefore).toBe('')
 
-        await fillHstText(page, 'Height', '150')
-        await fillHstText(page, 'Min Width', '300')
+        await setProps(page, 'img', { height: '150', minWidth: '300' })
 
         await expect.poll(() => root.evaluate(el => (el as HTMLElement).style.height)).toBe('150px')
         await expect.poll(() => root.evaluate(el => (el as HTMLElement).style.minWidth)).toBe('300px')
     })
 
     test('Prop — lazySrc: a second <img> pointing at the blur-preview URL is mounted alongside the real one', async ({ page }) => {
-        await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
+        // The preview <img> exists only while the real one is unresolved: hold the real transfer (as `Slots - Placeholder`
+        // does) instead of racing the CDN, which Histoire's slower frame used to lose in the test's favour.
+        let releaseImage: () => void = () => {}
+        const imageHeld = new Promise<void>((resolve) => { releaseImage = resolve })
+        await page.route('**/picsum.photos/seed/origam-img-lazy/1600/900*', async (route) => {
+            await imageHeld
+            await route.fulfill({ status: 200, contentType: 'image/png', body: PNG_1X1 })
+        })
+        await openBench(page, SCENES[12])
         const sandbox = sandboxOf(page)
         const pictures = sandbox.locator('.origam-img img')
         await expect(pictures).toHaveCount(2, { timeout: 12000 })
 
         const srcs = await pictures.evaluateAll(imgs => imgs.map(i => (i as HTMLImageElement).src))
         expect(srcs.some(s => s.includes('origam-img-lazy'))).toBe(true)
+        releaseImage()
     })
 
     test('Prop — gradient: an overlay gradient layer is painted on top of the image', async ({ page }) => {
-        await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[13])
         const sandbox = sandboxOf(page)
         const root = sandbox.locator('.origam-img').first()
         await expect(root).toBeVisible({ timeout: 12000 })
@@ -427,7 +462,7 @@ test.describe('OrigamImg — Prop — tag (index 14)', () => {
     test('span root: stays inside the <p>, survives an HTML re-parse, <img> is visible', async ({ page }) => {
         await page.route('**/picsum.photos/seed/origam-img-tag/**', (route) =>
             route.fulfill({ status: 200, contentType: 'image/png', body: PNG_1X1 }))
-        await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[14])
         const sandbox = sandboxOf(page)
         const paragraph = sandbox.locator('[data-cy="img-tag-paragraph"]')
 
@@ -461,7 +496,7 @@ test.describe('OrigamImg — Default (playground, index 15)', () => {
     test.setTimeout(30000)
 
     test('renders with the playground defaults', async ({ page }) => {
-        await page.goto(variantUrl(15), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[15])
         const sandbox = sandboxOf(page)
         await expect(sandbox.locator('.origam-img img').first()).toHaveCount(1, { timeout: 15000 })
     })

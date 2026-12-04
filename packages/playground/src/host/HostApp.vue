@@ -32,6 +32,7 @@
                         :key="index"
                         :data-event="event.name"
                         :data-instance="event.instanceId"
+                        :data-payload="event.payload"
                 >{{ event.name }}</li>
             </ol>
         </template>
@@ -178,8 +179,17 @@
     // `update:{key}` writes `{key}` back — but ONLY when the scene set `{key}`: that is
     // what a Histoire `v-model` did, and without it a set `modelValue` freezes the
     // instance (controlled, never updated). A key the scene did not set stays uncontrolled.
-    const handleBenchEmit = (instanceId: string, name: string, args: unknown[] = []) => {
-        benchEvents.value.unshift({ instanceId, name })
+    const handleBenchEmit = (instanceId: string, name: string, args: Array<unknown> = []) => {
+        // a DOM event or a cyclic payload must not break the log: the payload is best effort
+        let payload = ''
+
+        try {
+            payload = JSON.stringify(args)
+        } catch {
+            payload = '[unserialisable]'
+        }
+
+        benchEvents.value.unshift({ instanceId, name, payload })
 
         if (!name.startsWith('update:')) return
 
