@@ -37,7 +37,8 @@ import { expect, test } from '@playwright/test'
  *  11  → Slots - Append
  *  12  → Slots - Close
  *  13  → Slots - Filter
- *  14  → Default (playground)
+ *  14  → Prop — tonal (matrix)   (#1744)
+ *  15  → Default (playground)
  */
 
 const STORY_ID = 'components-stories-chip-origamchip-story-vue'
@@ -457,7 +458,7 @@ test.describe('OrigamChip', () => {
     })
 
     // ------------------------------------------------------------------ //
-    // DEFAULT playground (index 14)                                       //
+    // DEFAULT playground (index 15)                                       //
     // ------------------------------------------------------------------ //
 
     // #530 — a purely clickable chip (has a `@click` listener, not a link,
@@ -469,7 +470,7 @@ test.describe('OrigamChip', () => {
     // `isButtonSafe` / `rootTag` computeds for the exact content-model
     // guard (link / close / focusable zones still keep `span`/`a`).
     test('Default (playground): bgColor=primary, text "Chip", clickable → tag=button', async ({ page }) => {
-        await page.goto(sandboxUrl(14), { waitUntil: 'domcontentloaded' })
+        await page.goto(sandboxUrl(15), { waitUntil: 'domcontentloaded' })
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         await expect(chip).toHaveClass(/origam--bg-primary/)
