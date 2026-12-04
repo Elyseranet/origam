@@ -9,13 +9,17 @@ import type { Page } from '@playwright/test'
  * production il arrive, mais il ne dit rien de ce qui compte — que Vue ait attaché ses écouteurs. Un clic
  * donné avant ce moment réussit pour Playwright (le bouton est peint et « actionable ») et ne fait rien.
  *
- * Marqueur : `app.mount()` pose `__vue_app__` sur le conteneur une fois la page hydratée, et l'hydratation
- * est synchrone — donc dès qu'il existe, les écouteurs sont attachés. Mesuré sur le build de production :
- * absent à `commit` (false), présent 83 ms à 1,3 s plus tard selon la page.
+ * Marqueur : `useNuxtApp().isHydrating === false`. `app.mount()` pose `__vue_app__` sur le conteneur AVANT la fin
+ * de l'hydratation (mesure, build de production : ~110 ms plus tôt, `isHydrating` encore `true`) — un clic
+ * donné dans cet intervalle est perdu, d'où des « clic sans effet » intermittents. On exige donc les deux.
  */
 export async function waitForHydration (page: Page, timeout = 15_000): Promise<void> {
     await page.waitForFunction(
-        () => !!(document.getElementById('__nuxt') as (HTMLElement & { __vue_app__?: unknown }) | null)?.__vue_app__,
+        () => {
+            const mounted = !!(document.getElementById('__nuxt') as (HTMLElement & { __vue_app__?: unknown }) | null)?.__vue_app__
+            const nuxt = (window as unknown as { useNuxtApp?: () => { isHydrating?: boolean } }).useNuxtApp?.()
+            return mounted && nuxt?.isHydrating === false
+        },
         undefined,
         { timeout }
     )

@@ -30,7 +30,6 @@ export const CATALOG_CATEGORY_PASTEL: Readonly<Record<string, TCatalogPastel>> =
     'Media': 'ciel',
     'Feedback & Status': 'abricot',
     'Layout & Structure': 'matcha',
-    'Surface': 'matcha',
     'Overlay & Surface': 'matcha',
     'Utilities & Providers': 'matcha'
 }
