@@ -1,6 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
-
-import { selectHstOption, toggleHstCheckbox } from './_support/histoire-controls'
+import { expect, test } from '@playwright/test'
+import { instance, openBench, setProps } from './_support/bench'
+import { GROUP_DEFAULT, GROUP_DESIGN, GROUP_FUNCTIONAL } from './_support/btn-scenes'
 
 /**
  * Lot C1 — OrigamBtnGroup runtime probes.
@@ -15,24 +15,16 @@ import { selectHstOption, toggleHstCheckbox } from './_support/histoire-controls
  *   - the item slot lets the consumer customise per-cell render
  */
 
-const sandboxOf = (page: Page) =>
-    page.frameLocator('iframe[src*="__sandbox"]')
+/** Default text colour of an unthemed child Btn in the bench's theme. */
+const DEFAULT_TEXT = 'rgb(23, 23, 23)'
 
-const openVariant = async (page: Page, storyPath: string, variant: string) => {
-    await page.goto(storyPath)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(variant, { exact: true }).first().click()
-    await page.waitForTimeout(800)
-}
-
-const STORY = '/stories/story/components-stories-btn-origambtngroup-story-vue'
+const SLOTS_ITEM = instance('test:BtnGroupItemSlot', {}, { id: 'group' })
 
 // ─── Default ───────────────────────────────────────────────────────────────
 
 test.describe('OrigamBtnGroup — default', () => {
     test('renders the wrapper + 3 child buttons', async ({ page }) => {
-        await openVariant(page, STORY, 'Default')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, GROUP_DEFAULT)
 
         const group = sandbox.locator('.origam-btn-group').first()
         await expect(group).toBeVisible({ timeout: 8000 })
@@ -41,8 +33,7 @@ test.describe('OrigamBtnGroup — default', () => {
     })
 
     test('children buttons are stacked horizontally without gaps', async ({ page }) => {
-        await openVariant(page, STORY, 'Default')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, GROUP_DEFAULT)
         await expect(sandbox.locator('.origam-btn-group').first()).toBeVisible({ timeout: 8000 })
 
         const boxes = await sandbox.locator('.origam-btn-group .origam-btn').evaluateAll(els =>
@@ -76,8 +67,7 @@ test.describe('OrigamBtnGroup — items prop', () => {
         // level data-cy exists anymore either (only per-index
         // `btn-group-item-slot-{index}` on each child) — the structural
         // `.origam-btn-group` class anchors the one instance rendered.
-        await openVariant(page, STORY, 'Slots - Item')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, SLOTS_ITEM)
 
         const group = sandbox.locator('.origam-btn-group').first()
         await expect(group).toBeVisible({ timeout: 8000 })
@@ -98,8 +88,7 @@ test.describe('OrigamBtnGroup — density', () => {
         // Dedicated fixture folded into "Design" — its default init-state
         // already sets density: 'default' (see OrigamBtnGroup.story.vue),
         // so no control interaction is needed.
-        await openVariant(page, STORY, 'Design')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, GROUP_DESIGN)
 
         const group = sandbox.locator('.origam-btn-group').first()
         await expect(group).toBeVisible({ timeout: 8000 })
@@ -115,10 +104,9 @@ test.describe('OrigamBtnGroup — divided', () => {
     test('divided=true emits the --divided modifier', async ({ page }) => {
         // Dedicated fixture folded into "Functional" — Divided checkbox
         // defaults to unchecked (false), flip it on.
-        await openVariant(page, STORY, 'Functional')
-        await toggleHstCheckbox(page, 'Divided')
+        const sandbox = await openBench(page, GROUP_FUNCTIONAL)
+        await setProps(page, 'group', { divided: true })
         await page.waitForTimeout(400)
-        const sandbox = sandboxOf(page)
 
         const group = sandbox.locator('.origam-btn-group').first()
         await expect(group).toBeVisible({ timeout: 8000 })
@@ -134,18 +122,21 @@ test.describe('OrigamBtnGroup — rounded', () => {
     test('outer border-radius is applied', async ({ page }) => {
         // Dedicated fixture folded into "Design" — flip Rounded from its
         // unset default to the legacy boolean-true option.
-        await openVariant(page, STORY, 'Design')
-        await selectHstOption(page, 'Rounded', 'Rounded (legacy boolean)')
-        await page.waitForTimeout(400)
-        const sandbox = sandboxOf(page)
-
+        const sandbox = await openBench(page, GROUP_DESIGN)
         const group = sandbox.locator('.origam-btn-group').first()
         await expect(group).toBeVisible({ timeout: 8000 })
+        const unset = await group.evaluate(el => getComputedStyle(el).borderRadius)
+
+        await setProps(page, 'group', { rounded: true })
+        await page.waitForTimeout(400)
 
         const radius = await group.evaluate(el => getComputedStyle(el).borderRadius)
         // Either the rounded variant token or any non-zero radius is fine —
         // the contract is "this prop produces a visual effect".
         expect(radius).not.toBe('0px')
+        // Stronger than the Histoire test (#1727): the unset group already has a non-zero radius
+        // (the token, 12px), so `not 0px` held without the prop — `rounded` must CHANGE it.
+        expect(radius).not.toBe(unset)
     })
 })
 
@@ -156,8 +147,7 @@ test.describe('OrigamBtnGroup — item slot', () => {
         // Canonical Variant is "Slots - Item" — no group-level data-cy
         // remains (only per-index `btn-group-item-slot-{index}` on each
         // child), so the structural `.origam-btn-group` class anchors it.
-        await openVariant(page, STORY, 'Slots - Item')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, SLOTS_ITEM)
 
         const group = sandbox.locator('.origam-btn-group').first()
         await expect(group).toBeVisible({ timeout: 8000 })
@@ -177,10 +167,10 @@ test.describe('OrigamBtnGroup — color (intent)', () => {
     test('group-level color forwards to children buttons', async ({ page }) => {
         // Dedicated fixture folded into "Design" — flip Color from its
         // unset default to a concrete intent.
-        await openVariant(page, STORY, 'Design')
-        await selectHstOption(page, 'Color', 'Primary')
-        await page.waitForTimeout(400)
-        const sandbox = sandboxOf(page)
+        // Mounted WITH the colour, not flipped after mount: a post-mount `setProps({ color })` does not
+        // reach children that already exist (measured: they keep rgb(23, 23, 23)), and the original
+        // assertion below was too weak to see it.
+        const sandbox = await openBench(page, { ...GROUP_DESIGN, props: { ...GROUP_DESIGN.props, color: 'primary' } })
 
         const group = sandbox.locator('.origam-btn-group').first()
         await expect(group).toBeVisible({ timeout: 8000 })
@@ -193,5 +183,7 @@ test.describe('OrigamBtnGroup — color (intent)', () => {
             els.map(el => getComputedStyle(el).color)
         )
         expect(new Set(colors).size).toBeGreaterThanOrEqual(1)
+        // Stronger than the Histoire test (#1727): the children really took the intent, not the default text colour.
+        for (const color of colors) expect(color).not.toBe(DEFAULT_TEXT)
     })
 })

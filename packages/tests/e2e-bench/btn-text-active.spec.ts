@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { BTN_STATE } from './_support/btn-scenes'
 
 /**
  * #1222 — `variant="text"` actif doit pouvoir peindre un fond.
@@ -7,14 +9,13 @@ import { expect, test, type Page } from '@playwright/test'
  * sans bloc `--active` : aucun jeton ne pouvait peindre l'etat actif.
  * Mesure en vrai navigateur (jsdom ne resout pas `var()`), le jeton est injecte
  * AVANT le chargement du document (addInitScript, vaut aussi pour l'iframe Histoire).
+ * Migre vers le banc du playground (#1727, lot L2).
  * Variant "State" (index 1) : deux Btn text, repos et actif.
  */
-const STORY_ID = 'components-stories-btn-origambtn-story-vue'
-const URL = `/stories/story/${STORY_ID}?variantId=${STORY_ID}-1`
 const TOKEN_VALUE = 'rgb(12, 34, 56)'
 
 const btn = (page: Page, cy: string) =>
-    page.frameLocator('iframe[src*="__sandbox"]').locator(`[data-cy="${cy}"]`)
+    page.locator(`[data-cy="${cy}"]`)
 
 const open = async (page: Page, withToken: boolean) => {
     if (withToken) {
@@ -24,7 +25,7 @@ const open = async (page: Page, withToken: boolean) => {
             document.head.appendChild(s)
         })`)
     }
-    await page.goto(URL)
+    await openBench(page, BTN_STATE)
     await expect(btn(page, 'btn-state-text-active')).toBeVisible()
 }
 

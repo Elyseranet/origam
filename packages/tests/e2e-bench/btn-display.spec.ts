@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { fillHstText } from './_support/histoire-controls'
+import { openBench, setProps } from './_support/bench'
+import { BTN_FUNCTIONAL } from './_support/btn-scenes'
 
 /**
  * SPEC — OrigamBtn : le root doit être de niveau inline (`inline-flex`), pas `inline` (#933, #1168)
@@ -49,17 +50,17 @@ import { fillHstText } from './_support/histoire-controls'
  * boîte interne qui passe en flex pour centrer le libellé. Le centrage
  * lui-même est épinglé par `btn-vertical-center.spec.ts`.
  *
+ * ## Migre vers le banc du playground (#1727, lot L2)
+ *
+ * `fillHstText(page, 'Href (tag=a)', …)` devient `setProps` sur l'instance montee (meme effet : le
+ * controle change la prop sans remonter). Le btn est dans le document de premier niveau : plus
+ * d'iframe, `document.querySelector('.origam-btn')`.
+ *
  * ## Variants de la story OrigamBtn (index 0-based)
  *   0 → Design
  *   1 → State
  *   2 → Functional   ← ce spec (expose le contrôle « Href (tag=a) »)
  */
-
-const STORY_ID = 'components-stories-btn-origambtn-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
-
-const FUNCTIONAL_VARIANT = 2
 
 /** Largeur du conteneur block dans lequel on replace le bouton. */
 const BOX_WIDTH = 900
@@ -81,13 +82,10 @@ const BOX_WIDTH = 900
  */
 async function measureInParent (page: import('@playwright/test').Page, parentDisplay: string) {
     return page.evaluate(({ parentDisplay, boxWidth }) => {
-        const doc = document.querySelector('iframe')?.contentDocument
-        if (!doc) throw new Error('SPEC CASSÉ : iframe sandbox introuvable')
+        const btn = document.querySelector('.origam-btn') as HTMLElement | null
+        if (!btn) throw new Error('SPEC CASSÉ : aucun .origam-btn dans le banc')
 
-        const btn = doc.querySelector('.origam-btn') as HTMLElement | null
-        if (!btn) throw new Error('SPEC CASSÉ : aucun .origam-btn dans le sandbox')
-
-        const box = doc.createElement('div')
+        const box = document.createElement('div')
         box.style.display = parentDisplay
         box.style.width = `${boxWidth}px`
         box.style.textAlign = 'start'
@@ -108,14 +106,12 @@ async function measureInParent (page: import('@playwright/test').Page, parentDis
 
 test.describe('OrigamBtn — display du root (#933)', () => {
     test('rendu en `<a>` dans un parent BLOCK, le bouton reste à la largeur de son contenu', async ({ page }) => {
-        await page.goto(variantUrl(FUNCTIONAL_VARIANT))
-
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, BTN_FUNCTIONAL)
         await expect(sandbox.locator('.origam-btn')).toBeVisible()
 
         // `href` non vide ⇒ `useLink` rend un `<a>`, dont le défaut UA est
         // `inline` — le seul tag qui distingue le code cassé du code corrigé.
-        await fillHstText(page, 'Href (tag=a)', '/theming')
+        await setProps(page, BTN_FUNCTIONAL.id, { href: '/theming' })
         await expect(sandbox.locator('a.origam-btn')).toBeVisible()
 
         const m = await measureInParent(page, 'block')
@@ -135,12 +131,10 @@ test.describe('OrigamBtn — display du root (#933)', () => {
     })
 
     test('dans un parent FLEX, le root est blockifié en `flex` (#1168)', async ({ page }) => {
-        await page.goto(variantUrl(FUNCTIONAL_VARIANT))
-
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, BTN_FUNCTIONAL)
         await expect(sandbox.locator('.origam-btn')).toBeVisible()
 
-        await fillHstText(page, 'Href (tag=a)', '/theming')
+        await setProps(page, BTN_FUNCTIONAL.id, { href: '/theming' })
         await expect(sandbox.locator('a.origam-btn')).toBeVisible()
 
         const m = await measureInParent(page, 'flex')

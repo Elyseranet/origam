@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
 /**
  * SPEC — OrigamBtn : le libellé est centré verticalement (#1168)
@@ -41,6 +42,11 @@ import type { Page } from '@playwright/test'
  * `getComputedStyle` y ignore `var()` (CLAUDE.md, « getComputedStyle under
  * jsdom »). Seul un vrai navigateur calcule une position de boîte.
  *
+ * ## Migre vers le banc du playground (#1727, lot L2)
+ *
+ * La matrice (78 boutons : trop pour une scene en URL, Vite repond 431) est le composant de
+ * test `test:BtnVerticalCenterMatrix`, qui reprend le template de la Variant tel quel.
+ *
  * ## Variants de la story OrigamBtn (index 0-based)
  *   17 → Layout — vertical centring (matrix)  ← ce spec
  *        tailles × densités (parent bloc), variants (parent flex), icônes,
@@ -48,11 +54,8 @@ import type { Page } from '@playwright/test'
  *        chaque cas en `<button>` et en `<a href>`.
  */
 
-const STORY_ID = 'components-stories-btn-origambtn-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
-
-const CENTRE_VARIANT = 17
+/** Variante « Layout — vertical centring (matrix) » : le composant de test porte le template de la Variant. */
+const MATRIX = instance('test:BtnVerticalCenterMatrix', {}, { id: 'matrix' })
 
 /** Tolérance du critère, en px : l'arrondi d'une boîte, pas un décalage. */
 const TOLERANCE = 1
@@ -69,7 +72,6 @@ interface ICentreRow {
 }
 
 const measureAll = (page: Page): Promise<ICentreRow[]> => page
-    .frameLocator('iframe[src*="__sandbox"]')
     .locator('[data-cy="btn-center-matrix"]')
     .evaluate((root) => [...root.querySelectorAll<HTMLElement>('.origam-btn')].map((el) => {
         const r = el.getBoundingClientRect()
@@ -93,11 +95,10 @@ const measureAll = (page: Page): Promise<ICentreRow[]> => page
     }))
 
 const open = async (page: Page): Promise<ICentreRow[]> => {
-    await page.goto(variantUrl(CENTRE_VARIANT), { waitUntil: 'domcontentloaded' })
-    const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
-    await expect(sandbox.locator('[data-cy="btn-center-matrix"] .origam-btn').first()).toBeVisible({ timeout: 15000 })
+    await openBench(page, MATRIX)
+    await expect(page.locator('[data-cy="btn-center-matrix"] .origam-btn').first()).toBeVisible({ timeout: 15000 })
     // Les icônes MDI sont une police : on attend qu'elle soit chargée avant de mesurer.
-    await sandbox.locator('body').evaluate(() => document.fonts.ready.then(() => undefined))
+    await page.evaluate(() => document.fonts.ready.then(() => undefined))
 
     return measureAll(page)
 }
@@ -141,7 +142,7 @@ test.describe('OrigamBtn — centrage vertical du libellé (#1168)', () => {
 
     test('témoin : `wrap` sur deux lignes — le contenu reste dans le bouton, qui garde au moins sa hauteur minimale', async ({ page }) => {
         await open(page)
-        const m = await page.frameLocator('iframe[src*="__sandbox"]').locator('[data-cy="btn-center-wrap"]').evaluate((el) => {
+        const m = await page.locator('[data-cy="btn-center-wrap"]').evaluate((el) => {
             const r = el.getBoundingClientRect()
             const c = (el.querySelector('.origam-btn__content') as HTMLElement).getBoundingClientRect()
             const lh = parseFloat(getComputedStyle(el.querySelector('.origam-btn__content') as HTMLElement).lineHeight)

@@ -1,7 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { BTN_STATE } from './_support/btn-scenes'
 
 /**
  * #1097 — `disabled` reads the disabled tokens and shows `not-allowed`.
+ *
+ * Migre vers le banc du playground (#1727, lot L2).
  *
  * Real browser: jsdom does not resolve `var()` (CLAUDE.md). The disabled matrix
  * lives in the "State" Variant (index 1) of the Btn story, one button per look.
@@ -9,21 +13,19 @@ import { expect, test, type Page } from '@playwright/test'
  * (230), `--origam-btn---color-disabled` = neutral-400 (163). Grey only, no opacity veil
  * (owner decision): the label must stay >= 2:1 against its fill in light.
  */
-const STORY_ID = 'components-stories-btn-origambtn-story-vue'
-const URL = `/stories/story/${STORY_ID}?variantId=${STORY_ID}-1`
 const LOOKS = ['text', 'flat', 'elevated', 'tonal', 'outlined', 'plain', 'ghost', 'primary'] as const
 const FILLED = ['flat', 'elevated', 'primary'] as const
 const FG = 'rgb(163, 163, 163)'
 
 const btn = (page: Page, look: string) =>
-    page.frameLocator('iframe[src*="__sandbox"]').locator(`[data-cy="btn-disabled-${look}"]`)
+    page.locator(`[data-cy="btn-disabled-${look}"]`)
 
 const read = (page: Page, look: string, prop: 'backgroundColor' | 'color' | 'opacity' | 'cursor' | 'pointerEvents') =>
     btn(page, look).evaluate((el, p) => getComputedStyle(el)[p as 'color'], prop)
 
 test.describe('OrigamBtn disabled (#1097)', () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto(URL)
+        await openBench(page, BTN_STATE)
         await expect(btn(page, 'flat')).toBeVisible()
         // the surface transitions (280 ms): wait for the colour to settle
         await expect.poll(() => read(page, 'flat', 'color')).toBe(FG)

@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { BTN_LOADING } from './_support/btn-scenes'
 
 /**
  * #1086 — circular loading keeps the label VISIBLE. With a prepend / an icon the spinner REPLACES it
  * (width identical to rest); without, the button grows. Story variant 4 = "Loading".
+ * Migre vers le banc du playground (#1727, lot L2).
  */
-const STORY_ID = 'components-stories-btn-origambtn-story-vue'
-const url = `/stories/story/${STORY_ID}?variantId=${STORY_ID}-4`
-
 const measure = (page: import('@playwright/test').Page, cy: string) =>
-    page.frameLocator('iframe[src*="__sandbox"]').locator(`[data-cy="${cy}"]`).first().evaluate((el) => {
+    page.locator(`[data-cy="${cy}"]`).first().evaluate((el) => {
         const b = el.getBoundingClientRect()
         const p = el.querySelector('.origam-btn__progress')?.getBoundingClientRect()
         const c = el.querySelector('.origam-btn__content')!
@@ -26,8 +26,8 @@ const measure = (page: import('@playwright/test').Page, cy: string) =>
 
 test.describe('btn circular loading (#1086)', () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto(url, { waitUntil: 'domcontentloaded' })
-        await page.frameLocator('iframe[src*="__sandbox"]').locator('[data-cy="btn-loading-plain"]').first().waitFor()
+        await openBench(page, BTN_LOADING)
+        await page.locator('[data-cy="btn-loading-plain"]').first().waitFor()
     })
 
     test('prepend icon: spinner replaces it, same width as at rest, label visible', async ({ page }) => {
@@ -56,6 +56,6 @@ test.describe('btn circular loading (#1086)', () => {
         expect(load.contentOpacity).toBe('1')
         expect(load.overlapsLabel).toBe(false)
         expect(load.progressInside).toBe(true)
-        await expect(page.frameLocator('iframe[src*="__sandbox"]').locator('[data-cy="btn-loading-plain"]').first()).toHaveAccessibleName(/Save/)
+        await expect(page.locator('[data-cy="btn-loading-plain"]').first()).toHaveAccessibleName(/Save/)
     })
 })

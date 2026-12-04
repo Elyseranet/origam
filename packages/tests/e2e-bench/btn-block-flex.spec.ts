@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
-import type { FrameLocator, Locator } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
+import { btn, wrapper } from './_support/btn-scenes'
 
 /**
  * SPEC — OrigamBtn `block` dans un parent flex (#1095)
@@ -17,13 +19,36 @@ import type { FrameLocator, Locator } from '@playwright/test'
  * Les tests « [rouge avant] » echouent sur `origin/develop`. Les autres sont des
  * temoins de non-regression (largeur, plafond max-width, stacked, wrap).
  *
- * Variant 16 de la story OrigamBtn = « Prop — block (flex column) ».
+ * Variant 16 de la story OrigamBtn = « Prop — block (flex column) » — migree vers le banc
+ * du playground (#1727, lot L2) : meme arbre de wrappers, memes styles inline, memes data-cy.
  */
 
-const STORY_ID = 'components-stories-btn-origambtn-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-const BLOCK_VARIANT = 16
-const url = `${STORY_PATH}?variantId=${STORY_ID}-${BLOCK_VARIANT}`
+const CARD = 'display: flex; flex-direction: column; gap: 8px; width: 200px; padding: 8px; border: 1px dashed currentColor;'
+const LARGE_BLOCK = { block: true, size: 'large', text: 'Action' }
+
+/** Variant « Prop — block (flex column) » de la story OrigamBtn. */
+const SCENE = wrapper('btn-block-columns', 'display: flex; gap: 16px; align-items: stretch; flex-wrap: wrap;', [
+    wrapper('btn-block-card-short', CARD, [
+        instance('html:span', {}, { id: 'short-label', slotContent: 'Short' }),
+        btn({ ...LARGE_BLOCK, 'data-cy': 'btn-block-short' }, { id: 'short' })
+    ]),
+    wrapper('btn-block-card-long', CARD, [
+        instance('html:span', {}, { id: 'long-label', slotContent: 'A much longer paragraph of text that forces this card to be taller than its neighbour, so the row stretches the shorter one to the same height.' }),
+        btn({ ...LARGE_BLOCK, 'data-cy': 'btn-block-long' }, { id: 'long' })
+    ]),
+    wrapper('btn-block-card-tall', CARD.replace('width: 200px;', 'width: 200px; height: 200px;'), [
+        instance('html:span', {}, { id: 'tall-label', slotContent: 'Fixed height column' }),
+        btn({ ...LARGE_BLOCK, 'data-cy': 'btn-block-tall' }, { id: 'tall' })
+    ]),
+    wrapper('btn-block-row', 'display: flex; flex-direction: row; gap: 8px; width: 320px; padding: 8px; border: 1px dashed currentColor;', [
+        btn({ ...LARGE_BLOCK, text: 'Row', 'data-cy': 'btn-block-in-row' }, { id: 'row' })
+    ]),
+    wrapper('btn-block-edge', 'display: flex; flex-direction: column; gap: 8px; width: 240px; height: 360px; padding: 8px; border: 1px dashed currentColor;', [
+        btn({ block: true, stacked: true, size: 'large', prependIcon: 'mdi-home', text: 'Stacked', 'data-cy': 'btn-block-stacked' }, { id: 'stacked' }),
+        btn({ block: true, wrap: true, size: 'large', text: 'A label long enough to wrap on several lines inside the button', 'data-cy': 'btn-block-wrapped' }, { id: 'wrapped' }),
+        btn({ block: true, size: 'large', text: 'Capped', style: '--origam-btn---max-width: 120px;', 'data-cy': 'btn-block-capped' }, { id: 'capped' })
+    ])
+])
 
 interface IBox { height: number, width: number, parentContentWidth: number, parentHeight: number, flexGrow: string, flexBasis: string }
 
@@ -42,12 +67,11 @@ const box = (loc: Locator): Promise<IBox> => loc.evaluate((el) => {
     }
 })
 
-const open = async (page: import('@playwright/test').Page): Promise<FrameLocator> => {
-    await page.goto(url, { waitUntil: 'domcontentloaded' })
-    const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
-    await expect(sandbox.locator('[data-cy="btn-block-columns"]')).toBeVisible({ timeout: 15000 })
-    await sandbox.locator('body').evaluate(() => document.fonts.ready.then(() => undefined))
-    return sandbox
+const open = async (page: Page): Promise<Page> => {
+    await openBench(page, SCENE)
+    await expect(page.locator('[data-cy="btn-block-columns"]')).toBeVisible({ timeout: 15000 })
+    await page.evaluate(() => document.fonts.ready.then(() => undefined))
+    return page
 }
 
 test.describe('OrigamBtn — block dans un parent flex (#1095)', () => {

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
-
-import { toggleHstCheckbox } from './_support/histoire-controls'
+import { instance, openBench, setProps } from './_support/bench'
+import { TOGGLE_DESIGN } from './_support/btn-scenes'
 
 /**
  * Lot C1 — OrigamBtnToggle runtime probes.
@@ -31,19 +31,24 @@ import { toggleHstCheckbox } from './_support/histoire-controls'
  * `[2]` (removes); Mandatory=true + re-click the active item → stays `1`
  * (no deselect); Disabled=true + click "Two" (force) → stays `1`
  * (unchanged).
+ *
+ * Migre vers le banc du playground (#1727, lot L2). Le v-model et le `.story-status strong`
+ * de la Variant « Functional » vivent dans le composant de test `test:BtnToggleFunctional`
+ * (une scene ne porte pas de v-model) ; les cases Multiple / Mandatory / Disabled deviennent
+ * des `setProps` sur l'instance montee, comme le faisait le controle.
  */
 
-const sandboxOf = (page: Page) =>
-    page.frameLocator('iframe[src*="__sandbox"]')
+const FUNCTIONAL = instance('test:BtnToggleFunctional', {}, { id: 'functional' })
 
-const openVariant = async (page: Page, storyPath: string, variant: string) => {
-    await page.goto(storyPath)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(variant, { exact: true }).first().click()
-    await page.waitForTimeout(800)
+/** `Functional` Variant, optionally with one control flipped (what `toggleHstCheckbox` did). */
+const openFunctional = async (page: Page, control?: 'multiple' | 'mandatory' | 'disabled'): Promise<Page> => {
+    await openBench(page, FUNCTIONAL)
+    if (control) {
+        await setProps(page, 'functional', { [control]: true })
+        await page.waitForTimeout(400)
+    }
+    return page
 }
-
-const STORY = '/stories/story/components-stories-btn-origambtntoggle-story-vue'
 
 // `useGroup` toggles `origam-btn--active` on each child via the
 // `selectedClass` ref it injects through `useGroupItem`. That's our
@@ -56,8 +61,7 @@ test.describe('OrigamBtnToggle — single selection', () => {
     test('initial v-model puts the matching item in the active class', async ({ page }) => {
         // Dedicated fixture folded into "Functional" — `functionalValue`
         // starts at `1` ("One" selected), see OrigamBtnToggle.story.vue.
-        await openVariant(page, STORY, 'Functional')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openFunctional(page)
 
         const toggle = sandbox.locator('.origam-btn-toggle').first()
         await expect(toggle).toBeVisible({ timeout: 8000 })
@@ -70,8 +74,7 @@ test.describe('OrigamBtnToggle — single selection', () => {
     })
 
     test('clicking another button moves the selection there', async ({ page }) => {
-        await openVariant(page, STORY, 'Functional')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openFunctional(page)
         await expect(sandbox.locator('.origam-btn-toggle').first()).toBeVisible({ timeout: 8000 })
 
         await sandbox.locator('.origam-btn', { hasText: 'Two' }).click()
@@ -92,10 +95,7 @@ test.describe('OrigamBtnToggle — multiple selection', () => {
         // defaults to unchecked (false), flip it on. Verified empirically:
         // functionalValue starts at 1; toggling Multiple then clicking
         // "Two" produces status `[1,2]`.
-        await openVariant(page, STORY, 'Functional')
-        await toggleHstCheckbox(page, 'Multiple')
-        await page.waitForTimeout(400)
-        const sandbox = sandboxOf(page)
+        const sandbox = await openFunctional(page, 'multiple')
         await expect(sandbox.locator('.origam-btn-toggle').first()).toBeVisible({ timeout: 8000 })
 
         const status0 = await sandbox.locator('.story-status strong').textContent()
@@ -119,10 +119,7 @@ test.describe('OrigamBtnToggle — multiple selection', () => {
         // already-selected "One" produces status `[]` (JSON.stringify of
         // the now-empty array — the status text is a raw
         // `JSON.stringify(functionalValue)`, no "(empty)" fallback here).
-        await openVariant(page, STORY, 'Functional')
-        await toggleHstCheckbox(page, 'Multiple')
-        await page.waitForTimeout(400)
-        const sandbox = sandboxOf(page)
+        const sandbox = await openFunctional(page, 'multiple')
         await expect(sandbox.locator('.origam-btn-toggle').first()).toBeVisible({ timeout: 8000 })
 
         // initially `1` ("One") is selected. Click it again.
@@ -143,10 +140,7 @@ test.describe('OrigamBtnToggle — mandatory', () => {
         // defaults to unchecked (false), flip it on. Verified empirically:
         // functionalValue starts at 1; toggling Mandatory then re-clicking
         // the active "One" leaves status at `1` (no deselect).
-        await openVariant(page, STORY, 'Functional')
-        await toggleHstCheckbox(page, 'Mandatory')
-        await page.waitForTimeout(400)
-        const sandbox = sandboxOf(page)
+        const sandbox = await openFunctional(page, 'mandatory')
         await expect(sandbox.locator('.origam-btn-toggle').first()).toBeVisible({ timeout: 8000 })
 
         // story default = `1` ("One")
@@ -167,10 +161,7 @@ test.describe('OrigamBtnToggle — disabled', () => {
         // defaults to unchecked (false), flip it on. Verified empirically:
         // functionalValue starts at 1; toggling Disabled then force-clicking
         // "Two" leaves status unchanged at `1`.
-        await openVariant(page, STORY, 'Functional')
-        await toggleHstCheckbox(page, 'Disabled')
-        await page.waitForTimeout(400)
-        const sandbox = sandboxOf(page)
+        const sandbox = await openFunctional(page, 'disabled')
         await expect(sandbox.locator('.origam-btn-toggle').first()).toBeVisible({ timeout: 8000 })
 
         const status0 = await sandbox.locator('.story-status strong').textContent()
@@ -194,8 +185,7 @@ test.describe('OrigamBtnToggle — forwards density to the underlying group', ()
         // rung applies regardless (same pattern already confirmed on
         // btn-group.spec.ts / btn-propagation.spec.ts), so no control
         // interaction is needed.
-        await openVariant(page, STORY, 'Design')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, TOGGLE_DESIGN)
         await expect(sandbox.locator('.origam-btn-toggle').first()).toBeVisible({ timeout: 8000 })
 
         const group = sandbox.locator('.origam-btn-group').first()

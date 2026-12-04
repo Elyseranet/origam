@@ -1,6 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
-
-import { selectHstOption } from './_support/histoire-controls'
+import { expect, test } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
+import { GROUP_DESIGN, TOGGLE_DESIGN } from './_support/btn-scenes'
 
 /**
  * Regression spec — parent → children prop propagation across the
@@ -20,20 +20,22 @@ import { selectHstOption } from './_support/histoire-controls'
  * Pre-fix the parent props silently dropped because BtnGroup / ChipGroup
  * didn't call `provideDefaults` and OrigamBtn / OrigamChip didn't call
  * `useDefaults`. Adding both wires the contract end-to-end.
+ *
+ * Migre vers le banc du playground (#1727, lot L2) : `Slots - Item` passe par le composant
+ * de test `test:BtnGroupItemSlot`, le controle Color par un `setProps` sur l'instance montee.
  */
 
-const sandboxOf = (page: Page) => page.frameLocator('iframe[src*="__sandbox"]')
+/** Default text colour of an unthemed child Btn in the bench's theme. */
+const DEFAULT_TEXT = 'rgb(23, 23, 23)'
+const GROUP_PRIMARY = { ...GROUP_DESIGN, props: { ...GROUP_DESIGN.props, color: 'primary' } }
 
-const openVariant = async (page: Page, storyPath: string, variant: string) => {
-    await page.goto(storyPath)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(variant, { exact: true }).first().click()
-    await page.waitForTimeout(900)
-}
+const SLOTS_ITEM = instance('test:BtnGroupItemSlot', {}, { id: 'group' })
 
-const BTN_GROUP = '/stories/story/components-stories-btn-origambtngroup-story-vue'
-const BTN_TOGGLE = '/stories/story/components-stories-btn-origambtntoggle-story-vue'
-const CHIP_GROUP = '/stories/story/components-stories-chip-origamchipgroup-story-vue'
+/** Story `OrigamChipGroup` — "Default": init-state `{ color: 'primary', multiple/mandatory/filter: false, column: false, direction: 'horizontal' }`, three chips. */
+const CHIP_GROUP = instance('OrigamChipGroup', { color: 'primary', multiple: false, mandatory: false, filter: false, column: false, direction: 'horizontal' }, {
+    id: 'chips',
+    children: { default: [1, 2, 3].map((value, i) => instance('OrigamChip', { value, link: true, text: ['Alpha', 'Beta', 'Gamma'][i] }, { id: `chip-${value}` })) }
+})
 
 // ─── BtnGroup → OrigamBtn ──────────────────────────────────────────────────
 
@@ -48,10 +50,10 @@ test.describe('OrigamBtnGroup → OrigamBtn propagation', () => {
         // colour composable was patched to drop that auto-pair.
         // Dedicated fixture folded into "Design" — flip Color from its
         // unset default to Primary.
-        await openVariant(page, BTN_GROUP, 'Design')
-        await selectHstOption(page, 'Color', 'Primary')
-        await page.waitForTimeout(400)
-        const sandbox = sandboxOf(page)
+        // Mounted WITH the colour, not flipped after mount: a post-mount `setProps({ color })` does not
+        // reach children that already exist (measured: they keep rgb(23, 23, 23)), so the Histoire
+        // assertions below (`!== rgb(38, 38, 38)`) held with or without propagation.
+        const sandbox = await openBench(page, GROUP_PRIMARY)
         await expect(sandbox.locator('.origam-btn-group').first()).toBeVisible({ timeout: 8000 })
 
         const samples = await sandbox.locator('.origam-btn-group .origam-btn').evaluateAll(els =>
@@ -72,6 +74,7 @@ test.describe('OrigamBtnGroup → OrigamBtn propagation', () => {
         // `rgb(38, 38, 38)`. Every child should have a non-default text.
         for (const s of samples) {
             expect(s.color).not.toBe('rgb(38, 38, 38)')
+            expect(s.color, 'the children took the intent (stronger than the Histoire test, #1727)').not.toBe(DEFAULT_TEXT)
         }
 
         // All children share the same propagated text colour.
@@ -82,8 +85,7 @@ test.describe('OrigamBtnGroup → OrigamBtn propagation', () => {
         // Dedicated fixture folded into the canonical "Slots - Item"
         // Variant (`:items="actions"`, see OrigamBtnGroup.story.vue) —
         // same fixture btn-group.spec.ts's "items prop" test now uses.
-        await openVariant(page, BTN_GROUP, 'Slots - Item')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, SLOTS_ITEM)
         await expect(sandbox.locator('.origam-btn-group').first()).toBeVisible({ timeout: 8000 })
 
         // The story renders `items` without explicit density — children
@@ -98,6 +100,28 @@ test.describe('OrigamBtnGroup → OrigamBtn propagation', () => {
     })
 })
 
+test.describe('OrigamBtnGroup / OrigamBtnToggle → OrigamBtn — non-default density (added in the bench migration, #1727)', () => {
+    // The Histoire density tests use the group's default rung, which is also the child's own default:
+    // they hold with or without propagation. A non-default rung does not.
+    test('group density=compact reaches children passed via the item slot', async ({ page }) => {
+        const sandbox = await openBench(page, { ...SLOTS_ITEM, props: { density: 'compact' } })
+        await expect(sandbox.locator('.origam-btn-group .origam-btn').first()).toBeVisible({ timeout: 8000 })
+
+        const childClasses = await sandbox.locator('.origam-btn-group .origam-btn').evaluateAll(els => els.map(el => el.className))
+        expect(childClasses).toHaveLength(3)
+        for (const cls of childClasses) expect(cls).toContain('origam-btn--density-compact')
+    })
+
+    test('toggle density=compact reaches its children', async ({ page }) => {
+        const sandbox = await openBench(page, { ...TOGGLE_DESIGN, props: { ...TOGGLE_DESIGN.props, density: 'compact' } })
+        await expect(sandbox.locator('.origam-btn-toggle').first()).toBeVisible({ timeout: 8000 })
+
+        const childClasses = await sandbox.locator('.origam-btn-toggle .origam-btn').evaluateAll(els => els.map(el => el.className))
+        expect(childClasses).toHaveLength(3)
+        for (const cls of childClasses) expect(cls).toContain('origam-btn--density-compact')
+    })
+})
+
 // ─── BtnToggle → OrigamBtn ─────────────────────────────────────────────────
 
 test.describe('OrigamBtnToggle → OrigamBtn propagation', () => {
@@ -107,8 +131,7 @@ test.describe('OrigamBtnToggle → OrigamBtn propagation', () => {
         // baked-in 'default' rung with no control interaction needed
         // (mirrors the story's own comment on OrigamBtnGroup's
         // equivalent case).
-        await openVariant(page, BTN_TOGGLE, 'Design')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, TOGGLE_DESIGN)
         await expect(sandbox.locator('.origam-btn-toggle').first()).toBeVisible({ timeout: 8000 })
 
         const childClasses = await sandbox.locator('.origam-btn-toggle .origam-btn').evaluateAll(els =>
@@ -124,8 +147,7 @@ test.describe('OrigamBtnToggle → OrigamBtn propagation', () => {
         // Dedicated fixture folded into "Design" — its default init-state
         // already sets color: 'primary' (see OrigamBtnToggle.story.vue),
         // so no control interaction is needed.
-        await openVariant(page, BTN_TOGGLE, 'Design')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, TOGGLE_DESIGN)
         await expect(sandbox.locator('.origam-btn-toggle').first()).toBeVisible({ timeout: 8000 })
 
         const samples = await sandbox.locator('.origam-btn-toggle .origam-btn').evaluateAll(els =>
@@ -160,10 +182,10 @@ test.describe('OrigamBtn — color/bgColor semantics (universal contract)', () =
      * HstSelect popover — see `_support/histoire-controls.ts`).
      */
     test('color flows fg-only across propagation: text shifts, bg stays neutral', async ({ page }) => {
-        await openVariant(page, BTN_GROUP, 'Design')
-        await selectHstOption(page, 'Color', 'Primary')
-        await page.waitForTimeout(400)
-        const sandbox = sandboxOf(page)
+        // Mounted WITH the colour, not flipped after mount: a post-mount `setProps({ color })` does not
+        // reach children that already exist (measured: they keep rgb(23, 23, 23)), so the Histoire
+        // assertions below (`!== rgb(38, 38, 38)`) held with or without propagation.
+        const sandbox = await openBench(page, GROUP_PRIMARY)
         const firstBtn = sandbox.locator('.origam-btn-group .origam-btn').first()
         await expect(firstBtn).toBeVisible({ timeout: 8000 })
 
@@ -176,6 +198,7 @@ test.describe('OrigamBtn — color/bgColor semantics (universal contract)', () =
         expect(sample.backgroundColor).not.toBe('rgb(124, 58, 237)')
         // Text shifted off the default near-black to the intent fg token.
         expect(sample.color).not.toBe('rgb(38, 38, 38)')
+        expect(sample.color, 'the child took the intent (stronger than the Histoire test, #1727)').not.toBe(DEFAULT_TEXT)
     })
 })
 
@@ -187,8 +210,7 @@ test.describe('OrigamChipGroup → OrigamChip propagation', () => {
         // fall through to their own withDefaults — what we DO assert is
         // that NO error is thrown by the new `useDefaults` wrapping
         // (broken propagation would crash the proxy at runtime).
-        await openVariant(page, CHIP_GROUP, 'Default')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, CHIP_GROUP)
         const firstChip = sandbox.locator('.origam-chip').first()
         await expect(firstChip).toBeVisible({ timeout: 8000 })
 
