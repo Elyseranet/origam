@@ -22,11 +22,11 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         date: '2026-12-04',
         type: 'minor',
         summaryKey: 'changelog.versions.v2500.summary',
-        summaryFallback: '1 addition, 1 fix and 1 breaking change. See the full changelog for detail.',
+        summaryFallback: '1 addition, 1 change and 1 fix. See the full changelog for detail.',
         highlights: [
             { type: 'added', textKey: 'changelog.versions.v2500.h1', textFallback: 'OrigamFigure : un conteneur <figure> avec légende et crédit (#1715)' },
             { type: 'fixed', textKey: 'changelog.versions.v2500.h2', textFallback: 'useTheme : fuite mémoire côté serveur (SSR) (#1818)' },
-            { type: 'deprecated', textKey: 'changelog.versions.v2500.h3', textFallback: 'documentation VitePress (packages/docs) (#1727)' }
+            { type: 'changed', textKey: 'changelog.versions.v2500.h3', textFallback: 'documentation VitePress retirée : la doc vit sur le site marketing (#1727)' }
         ]
     },
     {

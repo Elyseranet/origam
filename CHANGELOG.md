@@ -32,7 +32,7 @@ This project follows [Semantic Versioning](https://semver.org).
 - Ils ne sont plus créés que dans le navigateur. Avec un tas limité à 1 Go, 75 requêtes passent après le correctif ; avant, le serveur s'arrêtait après 3 requêtes sous Nuxt 4.7.
 - Test de non-régression exécuté dans l'environnement `node` : rouge sans le correctif, vert avec.
 
-### Removed — documentation VitePress (`packages/docs`) (#1727)
+### Changed — documentation VitePress retirée : la doc vit sur le site marketing (#1727)
 
 - La documentation des composants vit désormais sur le site marketing. Les renvois vers `packages/docs` sont retirés des JSDoc publiés (`OrigamOtpInputField`, `useCode`, `useDefaults`, interfaces `IMarginProps`, `IPaddingProps` et `IRoundedProps`).
 - Scripts retirés du manifeste : `docs:composables` et `guards:composables-doc` (deux guards supprimés avec la doc : `guards` passe de 33 à 31).
