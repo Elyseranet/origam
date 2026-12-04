@@ -6,6 +6,7 @@
         <enso-page-header
             category="editorial"
             title-id="roadmap-title"
+            install
         >
             <template #breadcrumb>
                 <origam-breadcrumb

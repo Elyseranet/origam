@@ -194,7 +194,11 @@ test.describe('bouton Installer de l\'en-tête (#1648)', () => {
         { path: '/why-origam', label: 'Install', href: '/installation' },
         { path: '/stability', label: 'Install', href: '/installation' },
         { path: '/fr/why-origam', label: 'Installer', href: '/fr/installation' },
-        { path: '/fr/stability', label: 'Installer', href: '/fr/installation' }
+        { path: '/fr/stability', label: 'Installer', href: '/fr/installation' },
+        { path: '/roadmap', label: 'Install', href: '/installation' },
+        { path: '/changelog', label: 'Install', href: '/installation' },
+        { path: '/fr/roadmap', label: 'Installer', href: '/fr/installation' },
+        { path: '/fr/changelog', label: 'Installer', href: '/fr/installation' }
     ]) {
         test(`${ entry.path } : « ${ entry.label } » est le premier lien d'action, un OrigamBtn vers ${ entry.href }`, async ({ page }) => {
             await page.goto(entry.path, { waitUntil: 'load' })
