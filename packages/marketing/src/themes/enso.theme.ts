@@ -16,6 +16,18 @@ const PAPER_SURFACE = { rounded: 'lg', border: true, borderColor: HAIRLINE, elev
 // fgSubtle, filet au ton du statut. AUCUNE cssVar, et pas de `borderColor` : il écraserait le filet tonal.
 const ALERT_TONAL = { tonal: true, rounded: 'lg', elevation: 'none', border: true }
 
+// Graphiques (#1649) : huit séries tirées des pastels du site (jetons déclarés dans `_shared.css`).
+// `colorScheme` est la prop de palette de IChartBaseProps ; la heatmap a sa rampe `colorRange`.
+// Jetons nommés plutôt que `color-mix()` en ligne : `resolveColor` refuse le mélange direct (#1766).
+const CHART_SERIES = Array.from({ length: 8 }, (_, i) => `var(--origam-color__chart---${ i + 1 })`)
+const CHART_HEAT = ['var(--origam-color__chart---heat-start)', 'var(--origam-color__chart---heat-end)']
+const CHART = { colorScheme: CHART_SERIES }
+// Les familles qui LISENT `colorScheme`. Bullet, Candlestick et Map le déclarent sans l'utiliser (#426 : le DS
+// avertit en dev) — leurs couleurs sont sémantiques ou propres (#1766) : elles ne sont volontairement pas listées.
+const CHART_KEYS = ['origam-chart', ...[
+    'box-plot', 'cartesian', 'gauge', 'honeycomb', 'polar', 'pareto', 'pictorial',
+    'pyramid', 'radar', 'sunburst', 'polar-bar', 'streamgraph', 'word-cloud', 'treemap', 'variwide', 'sankey'
+].map(k => `origam-chart-${ k }`)]
 // Data Visualization : surface à plat sur papier relevé (#1649, lot C). Le filet attend IBorderProps sur Chart (#1745).
 // Posé sur chaque famille rendue seule par sa fiche : <origam-chart> ne couvre que ce qu'il dispatche.
 const CHART_SURFACE = { rounded: 'lg', elevation: 'none', bgColor: RAISED }
@@ -75,7 +87,6 @@ const components = {
     'origam-chart-candlestick': CHART_SURFACE,
     'origam-chart-cartesian': CHART_SURFACE,
     'origam-chart-gauge': CHART_SURFACE,
-    'origam-chart-heatmap': CHART_SURFACE,
     'origam-chart-honeycomb': CHART_SURFACE,
     'origam-chart-map': CHART_SURFACE,
     'origam-chart-pareto': CHART_SURFACE,
@@ -93,7 +104,10 @@ const components = {
     'origam-bottom-nav': { ...PAPER_SURFACE, bgColor: RAISED },
     // Media (#1649 lot F) : le lecteur vidéo reste noir (média), le lecteur audio est une surface du flux.
     'origam-video': PAPER_SURFACE,
-    'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED }
+    'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED },
+    // Palette enso pastel (#1649) : chaque famille garde la surface du lot C, puis reçoit ses couleurs.
+    ...Object.fromEntries(CHART_KEYS.map(k => [k, { ...CHART_SURFACE, ...CHART }])),
+    'origam-chart-heatmap': { ...CHART_SURFACE, ...CHART, colorRange: CHART_HEAT }
 }
 
 // Watermark : le motif est un SVG en data-URI, où `var()` ne se résout pas : encre en valeur, par mode.
