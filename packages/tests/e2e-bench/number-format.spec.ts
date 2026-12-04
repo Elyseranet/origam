@@ -1,11 +1,12 @@
 import { expect, test, type Page } from '@playwright/test'
-
-import { fillHstNumber, selectHstOption } from './_support/histoire-controls'
+import { instance, openBench, setProps } from './_support/bench'
 
 /**
  * OrigamNumberFormat — runtime probes for the Intl-backed formatter,
  * the scoped default slot, the ARIA-label expansion in compact mode
  * and the prop matrix (format / locale / currency / unit / sign).
+ *
+ * Migrated from Histoire to the bench (#1727): the `Hst*` controls are `setProps` on the mounted instance.
  *
  * REALIGNED (2026-08) — the story migrated to the canonical
  * Design/Functional/Slots structure. The pre-migration story rendered
@@ -38,16 +39,22 @@ import { fillHstNumber, selectHstOption } from './_support/histoire-controls'
  * asserting on the exact glyph layout.
  */
 
-const STORY = '/stories/story/components-stories-numberformat-origamnumberformat-story-vue'
+const ID = 'OrigamNumberFormat'
+const FUNCTIONAL = {
+    value: 1234567.89, format: 'decimal', locale: 'fr-FR', currency: 'EUR', currencyDisplay: 'symbol',
+    unit: 'kilometer-per-hour', unitDisplay: 'short', compactDisplay: 'short', useGrouping: true, signDisplay: 'auto', tag: 'span'
+}
+// Scenes = the Histoire Variants; `Slots - Default` needs the scoped `parts` slot (`test:NumberFormatPartsSlot`).
+const SCENES = {
+    Functional: instance(ID, FUNCTIONAL),
+    Default: instance(ID, { value: 1234567.89, format: 'currency', locale: 'fr-FR', currency: 'EUR', unit: 'kilometer-per-hour', useGrouping: true, signDisplay: 'auto' }),
+    'Slots - Default': instance('test:NumberFormatPartsSlot', { value: 1234567.89, format: 'currency', currency: 'EUR', locale: 'fr-FR' })
+}
 
-const sandboxOf = (page: Page) =>
-    page.frameLocator('iframe[src*="__sandbox"]')
-
-const openVariant = async (page: Page, title: string): Promise<void> => {
-    await page.goto(STORY)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(title, { exact: true }).first().click()
-    await page.waitForTimeout(400)
+/** What a control did, then one frame so the mounted instance has re-rendered before the read. */
+const ctl = async (page: Page, patch: Record<string, unknown>) => {
+    await setProps(page, ID, patch)
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => resolve(null))))
 }
 
 /**
@@ -57,13 +64,12 @@ const openVariant = async (page: Page, title: string): Promise<void> => {
 const normaliseWs = (text: string | null | undefined): string =>
     (text ?? '').replace(/\s+/g, ' ').trim()
 
-const host = (sandbox: ReturnType<typeof sandboxOf>) =>
+const host = (sandbox: Page) =>
     sandbox.locator('.origam-number-format').first()
 
 test.describe('OrigamNumberFormat — Default (smoke)', () => {
     test('mounts and renders the formatted number', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, SCENES['Default'])
 
         const el = host(sandbox)
         await expect(el).toBeVisible({ timeout: 8000 })
@@ -76,73 +82,59 @@ test.describe('OrigamNumberFormat — Default (smoke)', () => {
     })
 
     test('root carries the format modifier class', async ({ page }) => {
-        await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, SCENES['Default'])
         await expect(host(sandbox)).toHaveClass(/origam-number-format--currency/)
     })
 })
 
 test.describe('OrigamNumberFormat — Prop format (sequential)', () => {
     test('decimal renders locale-default grouping', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, SCENES['Functional'])
         // Functional init-state format is already 'decimal'.
-        await selectHstOption(page, 'Locale', 'en-US')
-        await page.waitForTimeout(300)
+        await ctl(page, { locale: 'en-US' })
         const text = normaliseWs(await host(sandbox).textContent())
         expect(text).toBe('1,234,567.89')
     })
 
     test('currency renders the $ glyph in en-US', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Locale', 'en-US')
-        await selectHstOption(page, 'Currency', 'USD')
-        await selectHstOption(page, 'Format', 'currency')
-        await page.waitForTimeout(300)
+        const sandbox = await openBench(page, SCENES['Functional'])
+        await ctl(page, { locale: 'en-US' })
+        await ctl(page, { currency: 'USD' })
+        await ctl(page, { format: 'currency' })
         const text = normaliseWs(await host(sandbox).textContent())
         expect(text).toMatch(/^\$/)
         expect(text).toContain('1,234,567')
     })
 
     test('compact (format) collapses 1234567.89 to a short K/M suffix', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Locale', 'en-US')
-        await selectHstOption(page, 'Format', 'compact')
-        await page.waitForTimeout(300)
+        const sandbox = await openBench(page, SCENES['Functional'])
+        await ctl(page, { locale: 'en-US' })
+        await ctl(page, { format: 'compact' })
         const text = normaliseWs(await host(sandbox).textContent())
         expect(text).toMatch(/[KMB]$/)
     })
 
     test('scientific surfaces an exponent (E5 / E+5)', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Format', 'scientific')
-        await page.waitForTimeout(300)
+        const sandbox = await openBench(page, SCENES['Functional'])
+        await ctl(page, { format: 'scientific' })
         const text = normaliseWs(await host(sandbox).textContent())
         expect(text).toMatch(/E/i)
     })
 
     test('different formats produce different rendered strings', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, SCENES['Functional'])
         const el = host(sandbox)
 
-        await selectHstOption(page, 'Format', 'decimal')
-        await page.waitForTimeout(200)
+        await ctl(page, { format: 'decimal' })
         const dec = normaliseWs(await el.textContent())
 
-        await selectHstOption(page, 'Format', 'currency')
-        await page.waitForTimeout(200)
+        await ctl(page, { format: 'currency' })
         const cur = normaliseWs(await el.textContent())
 
-        await selectHstOption(page, 'Format', 'percent')
-        await page.waitForTimeout(200)
+        await ctl(page, { format: 'percent' })
         const pct = normaliseWs(await el.textContent())
 
-        await selectHstOption(page, 'Format', 'compact')
-        await page.waitForTimeout(200)
+        await ctl(page, { format: 'compact' })
         const cmp = normaliseWs(await el.textContent())
 
         // None of these should be equal — if any are, our format prop is silently ignored.
@@ -153,40 +145,31 @@ test.describe('OrigamNumberFormat — Prop format (sequential)', () => {
 
 test.describe('OrigamNumberFormat — Prop locale (sequential)', () => {
     test('fr-FR places the euro symbol after the number', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Format', 'currency')
+        const sandbox = await openBench(page, SCENES['Functional'])
+        await ctl(page, { format: 'currency' })
         // Functional init-state locale is already 'fr-FR' and currency 'EUR'.
-        await page.waitForTimeout(300)
         const text = normaliseWs(await host(sandbox).textContent())
         expect(text).toMatch(/€$/)
     })
 
     test('en-US places the euro symbol before the number', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Format', 'currency')
-        await selectHstOption(page, 'Locale', 'en-US')
-        await page.waitForTimeout(300)
+        const sandbox = await openBench(page, SCENES['Functional'])
+        await ctl(page, { format: 'currency' })
+        await ctl(page, { locale: 'en-US' })
         const text = normaliseWs(await host(sandbox).textContent())
         expect(text).toMatch(/^€/)
     })
 
     test('locales render distinct strings for the same input', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, SCENES['Functional'])
         const el = host(sandbox)
-        await selectHstOption(page, 'Format', 'currency')
-
-        await page.waitForTimeout(200)
+        await ctl(page, { format: 'currency' })
         const fr = normaliseWs(await el.textContent())
 
-        await selectHstOption(page, 'Locale', 'en-US')
-        await page.waitForTimeout(200)
+        await ctl(page, { locale: 'en-US' })
         const en = normaliseWs(await el.textContent())
 
-        await selectHstOption(page, 'Locale', 'de-DE')
-        await page.waitForTimeout(200)
+        await ctl(page, { locale: 'de-DE' })
         const de = normaliseWs(await el.textContent())
 
         // The three locales must produce distinct outputs.
@@ -196,23 +179,19 @@ test.describe('OrigamNumberFormat — Prop locale (sequential)', () => {
 
 test.describe('OrigamNumberFormat — Prop unit (sequential)', () => {
     test('kilometer-per-hour renders the km/h glyph', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
-        await fillHstNumber(page, 'Value', 42)
+        const sandbox = await openBench(page, SCENES['Functional'])
+        await ctl(page, { value: 42 })
         // Functional init-state unit is already 'kilometer-per-hour'.
-        await selectHstOption(page, 'Format', 'unit')
-        await page.waitForTimeout(300)
+        await ctl(page, { format: 'unit' })
         const text = normaliseWs(await host(sandbox).textContent())
         expect(text).toContain('42')
         expect(text.toLowerCase()).toContain('km')
     })
 
     test('celsius renders the degree symbol', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Unit', 'celsius')
-        await selectHstOption(page, 'Format', 'unit')
-        await page.waitForTimeout(300)
+        const sandbox = await openBench(page, SCENES['Functional'])
+        await ctl(page, { unit: 'celsius' })
+        await ctl(page, { format: 'unit' })
         const text = normaliseWs(await host(sandbox).textContent())
         expect(text).toContain('°')
     })
@@ -220,45 +199,37 @@ test.describe('OrigamNumberFormat — Prop unit (sequential)', () => {
 
 test.describe('OrigamNumberFormat — Prop notation compact', () => {
     test('1234 → 1.2K', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Locale', 'en-US')
-        await selectHstOption(page, 'Notation', 'compact')
-        await fillHstNumber(page, 'Value', 1234)
-        await page.waitForTimeout(300)
+        const sandbox = await openBench(page, SCENES['Functional'])
+        await ctl(page, { locale: 'en-US' })
+        await ctl(page, { notation: 'compact' })
+        await ctl(page, { value: 1234 })
         const text = normaliseWs(await host(sandbox).textContent())
         expect(text).toMatch(/K$/)
     })
 
     test('1234567 → 1.2M', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Locale', 'en-US')
-        await selectHstOption(page, 'Notation', 'compact')
-        await fillHstNumber(page, 'Value', 1234567)
-        await page.waitForTimeout(300)
+        const sandbox = await openBench(page, SCENES['Functional'])
+        await ctl(page, { locale: 'en-US' })
+        await ctl(page, { notation: 'compact' })
+        await ctl(page, { value: 1234567 })
         const text = normaliseWs(await host(sandbox).textContent())
         expect(text).toMatch(/M$/)
     })
 
     test('1234567890 → 1.2B', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Locale', 'en-US')
-        await selectHstOption(page, 'Notation', 'compact')
-        await fillHstNumber(page, 'Value', 1234567890)
-        await page.waitForTimeout(300)
+        const sandbox = await openBench(page, SCENES['Functional'])
+        await ctl(page, { locale: 'en-US' })
+        await ctl(page, { notation: 'compact' })
+        await ctl(page, { value: 1234567890 })
         const text = normaliseWs(await host(sandbox).textContent())
         expect(text).toMatch(/B$/)
     })
 
     test('compact mode emits an aria-label with the long form', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
-        await selectHstOption(page, 'Locale', 'en-US')
-        await selectHstOption(page, 'Notation', 'compact')
-        await fillHstNumber(page, 'Value', 1234567)
-        await page.waitForTimeout(300)
+        const sandbox = await openBench(page, SCENES['Functional'])
+        await ctl(page, { locale: 'en-US' })
+        await ctl(page, { notation: 'compact' })
+        await ctl(page, { value: 1234567 })
         const aria = await host(sandbox).getAttribute('aria-label')
         expect(aria).not.toBeNull()
         // Long-form expansion should include "million" in en-US.
@@ -268,31 +239,25 @@ test.describe('OrigamNumberFormat — Prop notation compact', () => {
 
 test.describe('OrigamNumberFormat — Prop signDisplay', () => {
     test('auto renders the minus sign on negatives only', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, SCENES['Functional'])
         const el = host(sandbox)
         // Functional init-state signDisplay is already 'auto'.
-        await page.waitForTimeout(200)
         const pos = normaliseWs(await el.textContent())
         expect(pos).not.toMatch(/^\+/)
 
-        await fillHstNumber(page, 'Value', -1234567.89)
-        await page.waitForTimeout(300)
+        await ctl(page, { value: -1234567.89 })
         const neg = normaliseWs(await el.textContent())
         expect(neg).toMatch(/^-/)
     })
 
     test('always prefixes both signs', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, SCENES['Functional'])
         const el = host(sandbox)
-        await selectHstOption(page, 'Sign Display', 'always')
-        await page.waitForTimeout(300)
+        await ctl(page, { signDisplay: 'always' })
         const pos = normaliseWs(await el.textContent())
         expect(pos).toMatch(/^\+/)
 
-        await fillHstNumber(page, 'Value', -1234567.89)
-        await page.waitForTimeout(300)
+        await ctl(page, { value: -1234567.89 })
         const neg = normaliseWs(await el.textContent())
         expect(neg).toMatch(/^-/)
     })
@@ -329,18 +294,18 @@ test.describe('OrigamNumberFormat — Prop signDisplay', () => {
      * the type is fixed to 'exceptZero' (or the composable maps it).
      */
     test.fail('except-zero hides the sign on 0', async ({ page }) => {
-        await openVariant(page, 'Functional')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, SCENES['Functional'])
 
         // Pin the stale-formatter fallback to one that signs zero, so a
         // silently-rejected `except-zero` is observable.
-        await selectHstOption(page, 'Sign Display', 'always')
-        await fillHstNumber(page, 'Value', 0)
-        await page.waitForTimeout(300)
+        await ctl(page, { signDisplay: 'always' })
+        await ctl(page, { value: 0 })
         expect(normaliseWs(await host(sandbox).textContent())).toMatch(/^\+/)
 
-        await selectHstOption(page, 'Sign Display', 'except-zero')
-        await page.waitForTimeout(300)
+        await ctl(page, { signDisplay: 'except-zero' })
+        // On the bench the RangeError unmounts the instance (Histoire kept the stale formatter): assert it is still
+        // there, so the bug fails HERE, fast, instead of timing out on the read (a timeout is not an expected failure).
+        await expect(host(sandbox)).toBeVisible({ timeout: 3000 })
         const zero = normaliseWs(await host(sandbox).textContent())
         expect(zero).not.toMatch(/^[+-]/)
     })
@@ -348,8 +313,7 @@ test.describe('OrigamNumberFormat — Prop signDisplay', () => {
 
 test.describe('OrigamNumberFormat — Slot default scoped', () => {
     test('default slot receives `parts` and highlights the currency segment', async ({ page }) => {
-        await openVariant(page, 'Slots - Default')
-        const sandbox = sandboxOf(page)
+        const sandbox = await openBench(page, SCENES['Slots - Default'])
 
         const el = host(sandbox)
         await expect(el).toBeVisible({ timeout: 8000 })

@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test'
+import { MDI_ICONS } from '../../ds/src/enums/Commons/mdi.enum'
+import { instance, openBench } from './_support/bench'
 
 /**
- * RECIPE — OrigamPasswordField e2e spec (Histoire)
+ * RECIPE — OrigamPasswordField e2e spec (migrated from Histoire to the bench, #1727)
  *
  * ## Variant index map (grep -nE '<Variant' story.vue, 0-based)
  *
@@ -63,11 +65,21 @@ import { expect, test } from '@playwright/test'
  *     variant covers that the popup mount point exists.
  */
 
-const STORY_ID   = 'components-stories-passwordfield-origampasswordfield-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-
-/** Build a variantId URL. */
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
+// Scenes = the Histoire Variants this spec used to open by index (#1727); the story's `v-model` refs are a set `modelValue`.
+const PF = (props: Record<string, unknown> = {}, extra: Record<string, unknown> = {}) => instance('OrigamPasswordField', { label: 'Password', modelValue: '', ...props }, extra)
+const ICON = (id: string) => instance('OrigamIcon', { icon: MDI_ICONS.HEART }, { id })
+const V: Record<number, ReturnType<typeof instance>> = {
+    0: PF({ color: 'primary', variant: 'outlined' }),
+    2: PF({ disabled: false, readonly: false, error: false, loading: false, clearable: false, requirements: false, minLength: 8, needTiny: false, needUppercase: false, needNumber: false, needSpecial: false, persistentRequirements: false, strengthBar: false, minimal: false }),
+    3: PF({ label: 'Type password', color: 'primary' }),
+    7: PF({ label: 'Password (strength)', color: 'primary', strengthBar: true }),
+    9: PF({}, { children: { prepend: [ICON('icon')] } }),
+    10: PF({}, { children: { append: [ICON('icon')] } }),
+    13: PF({ modelValue: 'secret', clearable: true }, { children: { clear: [instance('OrigamIcon', { icon: MDI_ICONS.CLOSE }, { id: 'icon' })] } }),
+    18: PF({ loading: true }, { slotTexts: { loader: 'Loading...' } }),
+    23: PF({ requirements: true }, { slotTexts: { info: 'Custom requirements popup content' } }),
+    25: PF({ color: 'primary', variant: 'outlined', requirements: false, minLength: 8, needTiny: false, needUppercase: false, needNumber: false, needSpecial: false, persistentRequirements: false, disabled: false, readonly: false, error: false })
+}
 
 test.describe('OrigamPasswordField', () => {
     test.setTimeout(45000)
@@ -79,28 +91,24 @@ test.describe('OrigamPasswordField', () => {
 
     test.describe('Design', () => {
         test('renders root .origam-password-field', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
         })
 
         test('initial input type is password', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('input[type="password"]').first()).toBeAttached()
         })
 
         test('toggle icon is rendered (non-minimal default)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-password-field__toggle-icon').first()).toBeVisible()
         })
 
         test('clicking the toggle icon switches input type to text', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
 
             // Mousedown triggers handleToggleShow (not click)
@@ -109,8 +117,7 @@ test.describe('OrigamPasswordField', () => {
         })
 
         test('clicking the toggle icon a second time restores type=password', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
 
             const toggle = sandbox.locator('.origam-password-field__toggle-icon').first()
@@ -121,8 +128,7 @@ test.describe('OrigamPasswordField', () => {
         })
 
         test('no strength bar present when strengthBar prop is absent', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-password-field__strength-segment')).toHaveCount(0)
         })
@@ -135,14 +141,12 @@ test.describe('OrigamPasswordField', () => {
 
     test.describe('Functional', () => {
         test('renders without error (all props false)', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
         })
 
         test('input is interactive — typing updates value', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
             const input = sandbox.locator('input').first()
             await input.fill('secret123')
@@ -157,15 +161,13 @@ test.describe('OrigamPasswordField', () => {
 
     test.describe('Events - update:strength / Strength bar', () => {
         test('4 segments are mounted when strengthBar=true', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[7])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-password-field__strength-segment')).toHaveCount(4)
         })
 
         test('empty password → score=0, all segments have --empty modifier', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[7])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
 
             // Input is unfilled → score=0 → level=weak, 0 filled segments
@@ -175,8 +177,7 @@ test.describe('OrigamPasswordField', () => {
         })
 
         test('short password → score=1 (weak), 1 segment filled', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[7])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
 
             // "abcdefgh" = length≥8 (+1) only → score=1, level=weak
@@ -188,8 +189,7 @@ test.describe('OrigamPasswordField', () => {
         })
 
         test('fair password → score=2, 2 segments filled', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[7])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
 
             // "abcdefgh1" = length≥8 (+1) + digit (+1) → score=2, level=fair
@@ -200,8 +200,7 @@ test.describe('OrigamPasswordField', () => {
         })
 
         test('good password → score=3, 3 segments filled', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[7])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
 
             // "Abcdefgh1" = length≥8 (+1) + digit (+1) + mixed-case (+1) → score=3, level=good
@@ -213,8 +212,7 @@ test.describe('OrigamPasswordField', () => {
         })
 
         test('strong password → score=4, all 4 segments filled', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[7])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
 
             // "Abcdefgh1!" = length≥8 (+1) + digit (+1) + mixed-case (+1) + special (+1) → score=4
@@ -226,8 +224,7 @@ test.describe('OrigamPasswordField', () => {
         })
 
         test('clearing password resets bar to score=0', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[7])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
 
             const input = sandbox.locator('input').first()
@@ -246,8 +243,7 @@ test.describe('OrigamPasswordField', () => {
 
     test.describe('Events - update:modelValue', () => {
         test('input renders and accepts typing', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[3])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
 
             const input = sandbox.locator('input').first()
@@ -263,16 +259,14 @@ test.describe('OrigamPasswordField', () => {
 
     test.describe('Slots - Clear', () => {
         test('field renders with pre-set value "secret"', async ({ page }) => {
-            await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[13])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
             // The input value should be "secret" (pre-seeded by the story)
             await expect(sandbox.locator('input').first()).toHaveValue('secret')
         })
 
         test('custom clear slot renders its content (origam-icon close)', async ({ page }) => {
-            await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[13])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
             // The clear slot passes through to .origam-field__clearable — it should be visible
             // since the field is dirty (model-value="secret")
@@ -287,8 +281,7 @@ test.describe('OrigamPasswordField', () => {
 
     test.describe('Slots - Loader', () => {
         test('custom loader slot content renders when loading', async ({ page }) => {
-            await page.goto(variantUrl(18), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[18])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
             // The story slot renders <span>Loading...</span>
             await expect(sandbox.locator('text=Loading...').first()).toBeVisible({ timeout: 3000 })
@@ -302,8 +295,7 @@ test.describe('OrigamPasswordField', () => {
 
     test.describe('Slots - Info', () => {
         test('field with requirements renders (popup is closed by default)', async ({ page }) => {
-            await page.goto(variantUrl(23), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[23])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
             // The custom info slot renders inside the OrigamMenu teleport.
             // Without focus, the menu is closed. We only assert the field root
@@ -319,8 +311,7 @@ test.describe('OrigamPasswordField', () => {
 
     test.describe('Slots - Prepend', () => {
         test('prepend slot renders its content', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[9])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
             // The story passes an OrigamIcon to #prepend — the outer prepend wrapper must exist
             await expect(sandbox.locator('.origam-input__prepend').first()).toBeVisible({ timeout: 3000 })
@@ -333,8 +324,7 @@ test.describe('OrigamPasswordField', () => {
 
     test.describe('Slots - Append', () => {
         test('append slot renders its content', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[10])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-input__append').first()).toBeVisible({ timeout: 3000 })
         })
@@ -346,14 +336,12 @@ test.describe('OrigamPasswordField', () => {
 
     test.describe('Default (playground)', () => {
         test('playground renders .origam-password-field', async ({ page }) => {
-            await page.goto(variantUrl(25), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[25])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
         })
 
         test('playground input type is password by default', async ({ page }) => {
-            await page.goto(variantUrl(25), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[25])
             await expect(sandbox.locator('.origam-password-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('input[type="password"]').first()).toBeAttached()
         })

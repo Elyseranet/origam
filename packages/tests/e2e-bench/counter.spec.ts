@@ -1,9 +1,9 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
-import { fillHstNumber, toggleHstCheckbox } from './_support/histoire-controls'
+import { instance, openBench, setProps } from './_support/bench'
 
 /**
- * OrigamCounter — suite e2e canonique
+ * OrigamCounter — suite e2e canonique (migrée de Histoire vers le banc, #1727)
  *
  * Story : packages/stories/components/stories/Counter/OrigamCounter.story.vue
  * 4 Variants (0-based) :
@@ -24,10 +24,13 @@ import { fillHstNumber, toggleHstCheckbox } from './_support/histoire-controls'
  * - test.setTimeout(120000) : 16 tests séquentiels × ~30s cold = budget nécessaire.
  */
 
-const STORY_ID   = 'components-stories-counter-origamcounter-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
+// Scenes = the Histoire Variants (#1727): 0 Design, 1 Functional, 2 Slots - Default, 3 Default.
+const V = [
+    instance('OrigamCounter', { value: 50, max: 100, active: true, color: 'primary' }),
+    instance('OrigamCounter', { value: 50, max: 100, active: true }),
+    instance('test:CounterCustomSlot', { value: 42, max: 100, active: true }),
+    instance('OrigamCounter', { value: 50, max: 100, active: true })
+]
 
 /** Timeout d'attente pour toBeVisible : absorbe le cold-start HMR sandbox (≤ 30s). */
 const VIS = { timeout: 35000 }
@@ -50,8 +53,7 @@ test.describe('OrigamCounter', () => {
 
     // #1360 — dans un flex etroit (OrigamInput __details), le compteur ne doit jamais se couper.
     test('ne se coupe pas sur deux lignes dans un flex etroit (#1360)', async ({ page }) => {
-        await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, V[0])
         const counter = sandbox.locator('.origam-counter').first()
         await expect(counter).toBeVisible(VIS)
         const lines = await counter.evaluate((el) => {
@@ -75,14 +77,12 @@ test.describe('OrigamCounter', () => {
 
     test.describe('Design', () => {
         test('renders the counter root with BEM class', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             await expect(sandbox.locator('.origam-counter').first()).toBeVisible(VIS)
         })
 
         test('value=50 max=100 — affiche "50 / 100"', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             const counter = sandbox.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
             await expect(counter).toContainText('50')
@@ -90,8 +90,7 @@ test.describe('OrigamCounter', () => {
         })
 
         test('color=primary applique une couleur de texte non transparente', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             const counter = sandbox.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
             // useBothColor avec color='primary' → inline style color: var(--origam-…---fgSubtle)
@@ -102,8 +101,7 @@ test.describe('OrigamCounter', () => {
         })
 
         test('active=true — counter visible (v-show ne le cache pas)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             const counter = sandbox.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
             const display = await counter.evaluate(el => getComputedStyle(el).display)
@@ -118,14 +116,12 @@ test.describe('OrigamCounter', () => {
 
     test.describe('Functional', () => {
         test('renders visible with default init state', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[1])
             await expect(sandbox.locator('.origam-counter').first()).toBeVisible(VIS)
         })
 
         test('value=50 max=100 — affiche le format "50 / 100"', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[1])
             const counter = sandbox.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
             await expect(counter).toContainText('50')
@@ -135,16 +131,14 @@ test.describe('OrigamCounter', () => {
         test('init state (50/100) — pas de classe origam-counter--error', async ({ page }) => {
             // La classe --error n'apparaît que si parseFloat(value) > parseFloat(max).
             // Au init (50 < 100), elle ne doit pas être présente.
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[1])
             const counter = sandbox.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
             await expect(counter).not.toHaveClass(/origam-counter--error/)
         })
 
         test('max=100 présent — le séparateur "/" est affiché', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[1])
             const counter = sandbox.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
             await expect(counter).toContainText('/')
@@ -162,32 +156,28 @@ test.describe('OrigamCounter', () => {
 
     test.describe('Slots - Default', () => {
         test('renders the counter root', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             await expect(sandbox.locator('.origam-counter').first()).toBeVisible(VIS)
         })
 
         test('slot default — contient le texte "42 / 100" via le slot counter', async ({ page }) => {
             // Le slot reçoit { counter, max, value }. Le scoped slot passe counter = "42 / 100".
             // La story rend <strong>{{ counter }}</strong> items → "42 / 100 items".
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const counter = sandbox.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
             await expect(counter).toContainText('42')
         })
 
         test('slot default — contient le texte "items" (contenu personnalisé)', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const counter = sandbox.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
             await expect(counter).toContainText('items')
         })
 
         test('slot default — rend un élément <strong>', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             await expect(sandbox.locator('.origam-counter').first()).toBeVisible(VIS)
             await expect(sandbox.locator('.origam-counter strong').first()).toBeVisible()
         })
@@ -200,14 +190,12 @@ test.describe('OrigamCounter', () => {
 
     test.describe('Default (Playground)', () => {
         test('renders visible', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[3])
             await expect(sandbox.locator('.origam-counter').first()).toBeVisible(VIS)
         })
 
         test('affiche "50 / 100" avec les valeurs initiales', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[3])
             const counter = sandbox.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
             await expect(counter).toContainText('50')
@@ -215,8 +203,7 @@ test.describe('OrigamCounter', () => {
         })
 
         test('possède la classe BEM racine .origam-counter', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[3])
             const counter = sandbox.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
             await expect(counter).toHaveClass(/origam-counter/)
@@ -233,15 +220,14 @@ test.describe('OrigamCounter', () => {
 
     test.describe('#407 — active (dim/lit) & error colour', () => {
         test('active=false DIMS the counter (lower opacity) but keeps it visible — no display:none', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[1])
             const counter = sandbox.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
 
             const activeOpacity = parseFloat(await counter.evaluate(el => getComputedStyle(el).opacity))
             expect(activeOpacity).toBeCloseTo(1, 1)
 
-            await toggleHstCheckbox(page, 'Active (lit)')
+            await setProps(page, 'OrigamCounter', { active: false })
             // Toujours dans le DOM, toujours visible — plus jamais display:none.
             await expect(counter).toBeVisible(VIS)
             const display = await counter.evaluate(el => getComputedStyle(el).display)
@@ -287,19 +273,18 @@ test.describe('OrigamCounter', () => {
         })
 
         test('value > max paints origam-counter--error with a real (non-transparent) colour distinct from the base colour', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[1])
             const counter = sandbox.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
 
             const baseColor = await counter.evaluate(el => getComputedStyle(el).color)
 
-            await fillHstNumber(page, 'Value', 150)
+            await setProps(page, 'OrigamCounter', { value: 150 })
             await expect(counter).toHaveClass(/origam-counter--error/)
 
             // ⛔ `color` EST ANIME ici : le bloc `.origam-counter` declare
             // `transition-property: color, opacity` sur 150ms (OrigamCounter.vue
-            // :176-177). Une lecture SYNCHRONE juste apres `fillHstNumber`
+            // :176-177). Une lecture SYNCHRONE juste apres `setProps`
             // renvoie donc une valeur INTERMEDIAIRE de l'interpolation, et le
             // test echouait en annoncant `rgb(124, 58, 237)` — la couleur de
             // depart — sur du code parfaitement correct.
@@ -379,22 +364,8 @@ test.describe('OrigamCounter', () => {
     // ------------------------------------------------------------------ //
 
     test.describe('Density', () => {
-        /** Ouvre le picker « Density » de la variante Design et choisit une option. */
-        const pickDensity = async (page: import('@playwright/test').Page, option: string) => {
-            // Le <label> lui-même est `cursor-text` et n'ouvre rien : le
-            // déclencheur est le `.v-popper` qu'il contient.
-            const trigger = page
-                .locator('label.histoire-select', { hasText: 'Density' })
-                .first()
-                .locator('.v-popper')
-                .first()
-            await trigger.scrollIntoViewIfNeeded()
-            await trigger.click()
-            const popper = page.locator('.v-popper__popper--shown')
-            await popper.waitFor({ state: 'visible', timeout: 10000 })
-            await popper.getByText(option, { exact: true }).first().click()
-            await popper.waitFor({ state: 'hidden', timeout: 10000 })
-        }
+        const pickDensity = (page: Page, option: string) =>
+            setProps(page, 'OrigamCounter', { density: option.toLowerCase() })
 
         /**
          * `domcontentloaded` ne garantit pas que la feuille scopée du sandbox
@@ -402,8 +373,8 @@ test.describe('OrigamCounter', () => {
          * héritée (16px) et `transition-property` à sa valeur initiale. On
          * attend que le document du sandbox soit complet.
          */
-        const waitForSandboxStyles = async (page: import('@playwright/test').Page) => {
-            const counter = page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-counter').first()
+        const waitForSandboxStyles = async (page: Page) => {
+            const counter = page.locator('.origam-counter').first()
             await expect(counter).toBeVisible(VIS)
             await expect
                 .poll(async () => counter.evaluate(el => el.ownerDocument.readyState), { timeout: 20000 })
@@ -413,15 +384,14 @@ test.describe('OrigamCounter', () => {
                 .not.toBe('0s')
         }
 
-        const fontSizeOf = async (page: import('@playwright/test').Page) => {
-            const counter = page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-counter').first()
+        const fontSizeOf = async (page: Page) => {
+            const counter = page.locator('.origam-counter').first()
 
             return parseFloat(await counter.evaluate(el => getComputedStyle(el).fontSize))
         }
 
         test('density décale la police autour du token, et "default" est neutre', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             await waitForSandboxStyles(page)
 
             // Référence : aucune densité posée -> la police vaut le token seul.
@@ -453,8 +423,8 @@ test.describe('OrigamCounter', () => {
             // `font-size`. Pendant toute la transition, `getComputedStyle` rend
             // l'ANCIENNE taille — la police paraissait alors insensible à tout
             // canal, y compris à un style inline.
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const counter = page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-counter').first()
+            await openBench(page, V[0])
+            const counter = page.locator('.origam-counter').first()
             await waitForSandboxStyles(page)
 
             const transitionProperty = await counter.evaluate(el => getComputedStyle(el).transitionProperty)

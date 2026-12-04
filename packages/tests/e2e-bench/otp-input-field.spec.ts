@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test'
+import { MDI_ICONS } from '../../ds/src/enums/Commons/mdi.enum'
+import { instance, openBench } from './_support/bench'
 
 /**
- * RECIPE — OrigamOtpInputField (réf. btn.spec.ts)
+ * RECIPE — OrigamOtpInputField (migrated from Histoire to the bench, #1727)
  *
  * Navigation directe : STORY_PATH + '?variantId=' + STORY_ID + '-' + index
  * Jamais networkidle (Histoire garde un WS HMR ouvert → jamais idle).
@@ -42,10 +44,33 @@ import { expect, test } from '@playwright/test'
  * Fixed here (indices only), never by weakening an assertion.
  */
 
-const STORY_ID   = 'components-stories-otpinputfield-origamotpinputfield-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
+// Scenes = the Histoire Variants this spec used to open by index (#1727). `test:OtpInputFieldValue` is the
+// field with the `value = …` line the story prints under it (its model is read back from the DOM).
+const OTP = (props: Record<string, unknown> = {}, extra: Record<string, unknown> = {}) => instance('OrigamOtpInputField', { length: 6, modelValue: null, ...props }, extra)
+const WITH_VALUE = (props: Record<string, unknown>) => instance('test:OtpInputFieldValue', props)
+const EL = (tag: string, text: string) => instance(`html:${tag}`, {}, { id: 'slot-el', slotContent: text })
+const ICON = (icon: string) => instance('OrigamIcon', { icon }, { id: 'slot-icon' })
+const V: Record<number, ReturnType<typeof instance>> = {
+    0: OTP({ label: 'Verification code', color: 'primary' }),
+    1: OTP({ color: 'primary', length: 4, label: 'State' }),
+    2: OTP({ type: 'text', disabled: false, readonly: false, error: false, loading: false, autofocus: false, focusAll: false, required: false, hideDetails: false, label: 'Functional OTP' }),
+    3: WITH_VALUE({ length: 6, label: 'Enter OTP' }),
+    4: WITH_VALUE({ length: 4, label: 'Complete 4 digits' }),
+    5: OTP({ clearable: true, label: 'Clearable OTP' }),
+    8: OTP({ label: 'Click control', modelValue: undefined }),
+    9: OTP({ label: 'Mousedown control', modelValue: undefined }),
+    10: OTP({ length: 4, label: 'Default slot', modelValue: undefined }, { children: { default: [EL('span', 'Custom slot content')] } }),
+    11: OTP({ modelValue: undefined }, { children: { label: [EL('strong', 'Custom label')] } }),
+    12: OTP({ label: 'Floating label slot', modelValue: undefined }, { children: { floatingLabel: [EL('em', 'Custom floating label')] } }),
+    13: OTP({ label: 'Prefix slot', modelValue: undefined }, { children: { prefix: [EL('span', '+')] } }),
+    14: OTP({ label: 'Suffix slot', modelValue: undefined }, { children: { suffix: [EL('span', 'OTP')] } }),
+    15: OTP({ label: 'Prepend inner slot', modelValue: undefined }, { children: { prependInner: [ICON(MDI_ICONS.LOCK_OUTLINE)] } }),
+    16: OTP({ label: 'Append inner slot', modelValue: undefined }, { children: { appendInner: [ICON(MDI_ICONS.INFORMATION_OUTLINE)] } }),
+    17: OTP({ label: 'Clear slot', clearable: true, modelValue: undefined }, { children: { clear: [ICON(MDI_ICONS.CLOSE_CIRCLE)] } }),
+    18: OTP({ loading: true, label: 'Loading OTP', modelValue: undefined }, { slotTexts: { loader: 'Loading…' } }),
+    19: WITH_VALUE({ label: 'Verification code', length: 6, type: 'text', color: 'primary', disabled: false, readonly: false, error: false })
+}
+const valueOf = (page: import('@playwright/test').Page) => page.locator('[data-cy="otp-value"]')
 
 test.describe('OrigamOtpInputField', () => {
     test.setTimeout(45000)
@@ -57,8 +82,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Design', () => {
         test('renders root with BEM class', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
         })
@@ -70,8 +94,7 @@ test.describe('OrigamOtpInputField', () => {
         // role="group"), not per-cell forwarding (which would have
         // repeated the text as a visible floating label on every digit box).
         test('label reaches the root as a group-level aria-label', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             await expect(root).toHaveAttribute('role', 'group')
@@ -79,8 +102,7 @@ test.describe('OrigamOtpInputField', () => {
         })
 
         test('each individual cell keeps its own per-index accessible name', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const firstCell = root.locator('.origam-otp-input-field__field').first()
@@ -88,8 +110,7 @@ test.describe('OrigamOtpInputField', () => {
         })
 
         test('length=6 renders exactly 6 visible cell inputs', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // .origam-otp-input-field__field = visible cell inputs (excludes the hidden consolidation input)
@@ -98,8 +119,7 @@ test.describe('OrigamOtpInputField', () => {
         })
 
         test('hidden consolidation input carries the joined OTP value', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const hidden = root.locator('.origam-otp-input-field__input[type=hidden]')
@@ -107,8 +127,7 @@ test.describe('OrigamOtpInputField', () => {
         })
 
         test('no divider class when divider=undefined (init default)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const cls = await root.getAttribute('class')
@@ -116,8 +135,7 @@ test.describe('OrigamOtpInputField', () => {
         })
 
         test('details section is rendered by default (hideDetails=false)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             await expect(root.locator('.origam-otp-input-field__details')).toBeAttached()
@@ -131,8 +149,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('State', () => {
         test('renders root and 4 cells (length=4)', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[1])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const cells = root.locator('.origam-otp-input-field__field')
@@ -147,8 +164,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Functional', () => {
         test('renders root with 6 cells', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const cells = root.locator('.origam-otp-input-field__field')
@@ -156,8 +172,7 @@ test.describe('OrigamOtpInputField', () => {
         })
 
         test('cells are not disabled in initial state', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const firstCell = root.locator('.origam-otp-input-field__field').first()
@@ -165,8 +180,7 @@ test.describe('OrigamOtpInputField', () => {
         })
 
         test('typing a digit in the first cell advances focus to the second', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const cells = root.locator('.origam-otp-input-field__field')
@@ -182,8 +196,7 @@ test.describe('OrigamOtpInputField', () => {
             // onto the root and observing the inputs via SCSS cascade.
             // The actual prop logic is confirmed via disabled=true init not covered here;
             // we verify the SCSS rule exists and disables pointer-events on root.
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // Verify cells accept input when not disabled
@@ -193,8 +206,7 @@ test.describe('OrigamOtpInputField', () => {
         })
 
         test('Backspace clears current cell and moves focus to previous', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const cells = root.locator('.origam-otp-input-field__field')
@@ -208,8 +220,7 @@ test.describe('OrigamOtpInputField', () => {
         })
 
         test('ArrowRight moves focus to next cell', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const cells = root.locator('.origam-otp-input-field__field')
@@ -219,8 +230,7 @@ test.describe('OrigamOtpInputField', () => {
         })
 
         test('ArrowLeft moves focus to previous cell', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const cells = root.locator('.origam-otp-input-field__field')
@@ -231,8 +241,7 @@ test.describe('OrigamOtpInputField', () => {
         })
 
         test('paste fills cells from first position', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const cells = root.locator('.origam-otp-input-field__field')
@@ -241,8 +250,7 @@ test.describe('OrigamOtpInputField', () => {
             await page.evaluate(() => {
                 const dt = new DataTransfer()
                 dt.setData('Text', '123456')
-                const el = document.querySelector('iframe[src*="__sandbox"]') as HTMLIFrameElement
-                const target = el?.contentDocument?.querySelector('.origam-otp-input-field__field') as HTMLElement
+                const target = document.querySelector('.origam-otp-input-field__field') as HTMLElement
                 target?.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true }))
             })
             // After paste, hidden input should carry joined value
@@ -259,16 +267,15 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Events - update:modelValue', () => {
         test('typing a digit updates the visible value display', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[3])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const firstCell = root.locator('.origam-otp-input-field__field').first()
             await firstCell.click()
             await firstCell.press('5')
             // The story renders <div>value = {{ emitModel }}</div> outside the component
-            const valueDisplay = sandbox.locator('div').filter({ hasText: 'value =' }).first()
-            await expect(valueDisplay).toContainText('value =', { timeout: 3000 })
+            const valueDisplay = valueOf(page)
+            await expect(valueDisplay).toContainText('value = 5', { timeout: 3000 })
         })
     })
 
@@ -279,8 +286,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Events - finish', () => {
         test('filling all 4 cells triggers finish (value display shows full code)', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[4])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const cells = root.locator('.origam-otp-input-field__field')
@@ -294,7 +300,7 @@ test.describe('OrigamOtpInputField', () => {
                 await page.waitForTimeout(80)
             }
             // The story renders <div>value = {{ emitFinishModel }}</div>
-            const valueDisplay = sandbox.locator('div').filter({ hasText: 'value =' }).first()
+            const valueDisplay = valueOf(page)
             await expect(valueDisplay).toContainText('1234', { timeout: 3000 })
         })
     })
@@ -306,8 +312,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Events - click:clear', () => {
         test('renders clearable OTP field', async ({ page }) => {
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[5])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const cells = root.locator('.origam-otp-input-field__field')
@@ -321,8 +326,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Events - click:control', () => {
         test('clicking the field content does not throw', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[8])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const content = root.locator('.origam-otp-input-field__content')
@@ -336,8 +340,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Events - mousedown:control', () => {
         test('mousedown on the field content does not throw', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[9])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const content = root.locator('.origam-otp-input-field__content')
@@ -351,8 +354,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Slots - Default', () => {
         test('default slot renders custom content inside the field content area', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[10])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // Story: <span>Custom slot content</span>
@@ -362,8 +364,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Slots - Label', () => {
         test('label slot renders custom strong element (one per cell — first is sufficient)', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[11])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // The slot is forwarded to EACH OrigamField cell (length=6 → 6 copies).
@@ -375,8 +376,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Slots - FloatingLabel', () => {
         test('floating label slot renders custom em element (one per cell — first is sufficient)', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[12])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // Same as label: forwarded to every cell, use .first() to avoid strict violation.
@@ -387,8 +387,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Slots - Prefix', () => {
         test('prefix slot renders the + span', async ({ page }) => {
-            await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[13])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // Story: <span>+</span>
@@ -398,8 +397,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Slots - Suffix', () => {
         test('suffix slot renders the OTP span', async ({ page }) => {
-            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[14])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // Story: <span>OTP</span>
@@ -409,8 +407,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Slots - PrependInner', () => {
         test('prepend inner slot renders an origam-icon', async ({ page }) => {
-            await page.goto(variantUrl(15), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[15])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-icon').first()).toBeAttached()
@@ -419,8 +416,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Slots - AppendInner', () => {
         test('append inner slot renders an origam-icon', async ({ page }) => {
-            await page.goto(variantUrl(16), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[16])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-icon').first()).toBeAttached()
@@ -429,8 +425,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Slots - Clear', () => {
         test('clear slot renders a custom close icon when clearable', async ({ page }) => {
-            await page.goto(variantUrl(17), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[17])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // The clear button only appears when there is a value — we assert the root renders correctly
@@ -441,8 +436,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Slots - Loader', () => {
         test('loading=true mounts a loader overlay', async ({ page }) => {
-            await page.goto(variantUrl(18), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[18])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // The story passes loading=true; the origam-overlay is rendered
@@ -468,8 +462,7 @@ test.describe('OrigamOtpInputField', () => {
          * fail again if that wiring regresses.
          */
         test('loader slot custom content renders inside the overlay (issue #554 regression)', async ({ page }) => {
-            await page.goto(variantUrl(18), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[18])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // Confirm the overlay content div is present (loading prop active)
@@ -488,8 +481,7 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Default (playground)', () => {
         test('renders root with 6 cells and value display', async ({ page }) => {
-            await page.goto(variantUrl(19), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[19])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const cells = root.locator('.origam-otp-input-field__field')
@@ -497,8 +489,7 @@ test.describe('OrigamOtpInputField', () => {
         })
 
         test('typing fills cells and the value display shows the typed digits', async ({ page }) => {
-            await page.goto(variantUrl(19), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[19])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const cells = root.locator('.origam-otp-input-field__field')
@@ -508,7 +499,7 @@ test.describe('OrigamOtpInputField', () => {
                 await page.keyboard.press(String(i))
                 await page.waitForTimeout(80)
             }
-            const valueDisplay = sandbox.locator('div').filter({ hasText: 'value =' }).first()
+            const valueDisplay = valueOf(page)
             await expect(valueDisplay).toContainText('123456', { timeout: 3000 })
         })
     })
@@ -522,8 +513,7 @@ test.describe('OrigamOtpInputField', () => {
         test('--divided class is applied when divider prop is set', async ({ page }) => {
             // The story Design variant starts without a divider; we inject the
             // modifier class to verify the SCSS rule applies a larger max-width.
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const maxWidthWithDivider = await root.evaluate(el => {
@@ -538,8 +528,7 @@ test.describe('OrigamOtpInputField', () => {
             // SCSS scoped styles use a data-v-* attribute that is not present on
             // dynamically injected elements. We inspect the compiled stylesheet instead
             // (same pattern as btn.spec.ts for --variant-outlined).
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[0])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const ruleFound = await root.evaluate(() => {
@@ -570,24 +559,21 @@ test.describe('OrigamOtpInputField', () => {
 
     test.describe('Details section', () => {
         test('__details section is in DOM when hideDetails is false (default)', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             await expect(root.locator('.origam-otp-input-field__details')).toBeAttached()
         })
 
         test('origam-messages element is rendered inside details', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             await expect(root.locator('.origam-otp-input-field__details .origam-messages')).toBeAttached()
         })
 
         test('error SCSS modifier colors the messages section', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, V[2])
             const root = sandbox.locator('.origam-otp-input-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // Inject the error modifier class to verify the SCSS rule compiles
