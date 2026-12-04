@@ -322,9 +322,9 @@
         .filter(section => section.paragraphs.length > 0))
 
     useSeoMeta({
-        title: () => t('stability.meta.title', 'Stability and versioning · origam design system'),
+        title: () => t('stability.meta.title', 'Stability and versioning'),
         description: () => t('stability.meta.description', 'What the 2.x version number of origam means, why it releases often, how breaking changes are announced and what 3.0.0 will be.'),
-        ogTitle: () => t('stability.meta.title', 'Stability and versioning · origam design system'),
+        ogTitle: () => t('stability.meta.title', 'Stability and versioning'),
         ogDescription: () => t('stability.meta.description', 'What the 2.x version number of origam means, why it releases often, how breaking changes are announced and what 3.0.0 will be.')
     })
 </script>

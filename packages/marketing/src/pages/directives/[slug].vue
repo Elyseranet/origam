@@ -394,9 +394,9 @@ const tocSections = computed(() => {
 
 /* ── SEO ──────────────────────────────────────────────────────────── */
 useSeoMeta({
-    title: () => t('directives.detail.meta.title', `${directiveName.value} · origam directives`, { name: directiveName.value }),
+    title: () => t('directives.detail.meta.title', `${directiveName.value} · directives`, { name: directiveName.value }),
     description: () => t(directiveDescKey.value, directiveDescFallback.value),
-    ogTitle: () => t('directives.detail.meta.title', `${directiveName.value} · origam directives`, { name: directiveName.value }),
+    ogTitle: () => t('directives.detail.meta.title', `${directiveName.value} · directives`, { name: directiveName.value }),
     ogDescription: () => t(directiveDescKey.value, directiveDescFallback.value)
 })
 </script>

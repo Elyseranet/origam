@@ -317,9 +317,12 @@ const MARKETING_GREEN_SPECS = [
     // Mesure d'admission : voir la PR #1534 (rouge sur la coquille de develop).
     'home-library.spec.ts',
 
+    // #1651 #1652 #1581 — <head> SEO (titre sans doublon, hreflang, og:image). Rouge 6/6 sur le parent
+    // (build de origin/develop), verte 6/6 apres ; build servi, chromium, port isole.
+    'marketing-seo-head.spec.ts',
     // #1649 lot C — rendu thémé enso des familles Data Display et Data Visualization,
     // clair et sombre. Mesure d'admission : voir la PR (rouge sur le thème de develop, vert après).
-    'marketing-enso-data-display-viz.spec.ts'
+    'marketing-enso-data-display-viz.spec.ts',
 ]
 
 /*

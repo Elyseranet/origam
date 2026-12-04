@@ -334,9 +334,9 @@
     ])
 
     useSeoMeta({
-        title: () => t('roadmap.meta.title', 'Roadmap · origam design system'),
+        title: () => t('roadmap.meta.title', 'Roadmap'),
         description: () => t('roadmap.meta.description', 'Where origam is today, what has been delivered, and what is coming next.'),
-        ogTitle: () => t('roadmap.meta.title', 'Roadmap · origam design system'),
+        ogTitle: () => t('roadmap.meta.title', 'Roadmap'),
         ogDescription: () => t('roadmap.meta.description', 'Where origam is today, what has been delivered, and what is coming next.')
     })
 

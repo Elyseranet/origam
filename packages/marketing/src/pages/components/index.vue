@@ -19,9 +19,9 @@ import { useT } from '~/composables/useT'
 const { t } = useT()
 
 useSeoMeta({
-    title: () => t('components.meta.title', 'Components · origam design system'),
+    title: () => t('components.meta.title', 'Components'),
     description: () => t('components.meta.description', 'Browse 218 accessible, token-driven Vue 3 components grouped by category. Click any component to see its API, props, emits, slots and live examples.'),
-    ogTitle: () => t('components.meta.title', 'Components · origam design system'),
+    ogTitle: () => t('components.meta.title', 'Components'),
     ogDescription: () => t('components.meta.description', 'Browse 218 accessible, token-driven Vue 3 components grouped by category.')
 })
 

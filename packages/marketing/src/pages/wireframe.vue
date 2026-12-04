@@ -88,9 +88,9 @@ const breadcrumbItems = computed(() => [
     { title: t('wireframe.hero.title_line1', 'Wireframes') }
 ])
 useSeoMeta({
-    title: () => t('wireframe.meta.title', 'Wireframes · origam design system'),
+    title: () => t('wireframe.meta.title', 'Wireframes'),
     description: () => t('wireframe.meta.description', 'See complete UI layouts — dashboard, auth, settings, pricing and more — built entirely with origam components. No custom HTML, just the DS.'),
-    ogTitle: () => t('wireframe.meta.title', 'Wireframes · origam design system'),
+    ogTitle: () => t('wireframe.meta.title', 'Wireframes'),
     ogDescription: () => t('wireframe.meta.description', 'See complete UI layouts built entirely with origam components.')
 })
 </script>

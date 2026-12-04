@@ -108,7 +108,7 @@ const petalCount = ENSO_PETAL_FLIGHTS.length
 const galleryLabel = computed(() => t('enso_demo.gallery_label', 'Converted illustrations'))
 
 useSeoMeta({
-    title: () => t('enso_demo.meta.title', 'Enso foundations · origam'),
+    title: () => t('enso_demo.meta.title', 'Enso foundations'),
     description: () => t('enso_demo.meta.description', 'Internal control page for the enso redesign assets.'),
     robots: 'noindex, nofollow'
 })

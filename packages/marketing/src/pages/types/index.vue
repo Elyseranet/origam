@@ -19,9 +19,9 @@ import { useT } from '~/composables/useT'
 const { t } = useT()
 
 useSeoMeta({
-    title: () => t('types.meta.title', 'API Types · origam design system'),
+    title: () => t('types.meta.title', 'API Types'),
     description: () => t('types.meta.description', 'Browse TypeScript types and enums used across origam props. Click any type to see its definition, values and the components that use it.'),
-    ogTitle: () => t('types.meta.title', 'API Types · origam design system'),
+    ogTitle: () => t('types.meta.title', 'API Types'),
     ogDescription: () => t('types.meta.description', 'TypeScript types and enums used across origam props.')
 })
 

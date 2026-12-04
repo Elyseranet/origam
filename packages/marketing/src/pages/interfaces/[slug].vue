@@ -322,9 +322,9 @@ const tocSections = computed(() => {
 })
 
 useSeoMeta({
-    title: () => t('interfaces.detail.meta.title', `${interfaceName.value} · origam API interfaces`, { name: interfaceName.value }),
+    title: () => t('interfaces.detail.meta.title', `${interfaceName.value} · API interfaces`, { name: interfaceName.value }),
     description: () => t(interfaceDescKey.value, interfaceDescFb.value),
-    ogTitle: () => t('interfaces.detail.meta.title', `${interfaceName.value} · origam API interfaces`, { name: interfaceName.value }),
+    ogTitle: () => t('interfaces.detail.meta.title', `${interfaceName.value} · API interfaces`, { name: interfaceName.value }),
     ogDescription: () => t(interfaceDescKey.value, interfaceDescFb.value),
 })
 </script>
