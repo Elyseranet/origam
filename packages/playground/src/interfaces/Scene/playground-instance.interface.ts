@@ -55,6 +55,13 @@ export interface IPlaygroundInstance {
     /** Plain text or markup for the default slot. Not a component instance. */
     slotContent?: string
     /**
+     * Text for NAMED slots, keyed by slot name (#1727) — what a Histoire
+     * `Slots - Loader` Variant writes as `<template #loader>Loading…</template>`.
+     * Rendered before that slot's `children`. The default slot keeps
+     * `slotContent`; a `default` key here is ignored.
+     */
+    slotTexts?: Record<string, string>
+    /**
      * Child instances, keyed by the slot they occupy. `default` is the usual
      * key; a named slot gets its own.
      *

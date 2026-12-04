@@ -277,7 +277,7 @@ test.describe('/components/btn — page détail', () => {
         const engine = page.locator('[data-cy="component-playground-engine"]')
         await expect(engine).toBeVisible({ timeout: 30_000 })
 
-        const instance = engine.locator('.pg-preview__stage [data-cy="playground-preview-instance"]').first()
+        const instance = engine.locator('.pg-preview__stage [data-playground-instance]').first()
         await expect(instance).toBeVisible()
         await expect(instance).toHaveClass(/origam-btn/)
         await expect(instance).not.toHaveClass(/origam-btn--variant-tonal/)

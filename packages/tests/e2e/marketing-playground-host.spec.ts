@@ -35,7 +35,7 @@ import { expect, test } from '@playwright/test'
 import type { Locator, Page } from '@playwright/test'
 
 const ENGINE = '[data-cy="component-playground-engine"]'
-const INSTANCE = '[data-cy="playground-preview-instance"]'
+const INSTANCE = '[data-playground-instance]'
 
 const openFiche = async (page: Page, slug: string) => {
     await page.goto(`/components/${slug}`, { waitUntil: 'load' })
@@ -318,7 +318,7 @@ test.describe('/components/{slug} — layout measured on the real page (#1173, a
             await openFiche(page, slug)
             return page.locator(`${ENGINE} .pg-preview__stage`).evaluate(stage => {
                 const box = stage.getBoundingClientRect()
-                const instance = stage.querySelector('[data-cy="playground-preview-instance"]')!.getBoundingClientRect()
+                const instance = stage.querySelector('[data-playground-instance]')!.getBoundingClientRect()
 
                 return { left: Math.round(instance.left - box.left), right: Math.round(box.right - instance.right), width: Math.round(instance.width) }
             })
