@@ -105,14 +105,14 @@
     {
       "name": "referrerpolicy",
       "label": "referrerpolicy",
-      "tsType": "\"origin\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\" | undefined",
+      "tsType": "\"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "origin",
         "no-referrer",
         "no-referrer-when-downgrade",
+        "origin",
         "origin-when-cross-origin",
         "same-origin",
         "strict-origin",

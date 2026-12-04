@@ -22,7 +22,8 @@ import { expect, test } from '@playwright/test'
  *  10  → Slots - Append
  *  11  → Slots - Close
  *  12  → Slots - Wrapper
- *  13  → Default (playground)
+ *  13  → Prop — tonal (matrix)   (#1744)
+ *  14  → Default (playground)
  *
  * ## Color / class contract
  *
@@ -417,14 +418,14 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Default (playground)', () => {
         test('renders the alert root with BEM class', async ({ page }) => {
-            await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
+            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
             const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
         })
 
         test('default role is "status" (no status prop)', async ({ page }) => {
-            await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
+            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
             const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
@@ -433,7 +434,7 @@ test.describe('OrigamAlert', () => {
         })
 
         test('visible by default (modelValue implicit true) without an "active" interaction state (#1307)', async ({ page }) => {
-            await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
+            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
             const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
@@ -441,7 +442,7 @@ test.describe('OrigamAlert', () => {
         })
 
         test('text prop renders "Alert message." in the body', async ({ page }) => {
-            await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
+            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
             const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)

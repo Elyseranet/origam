@@ -1,6 +1,7 @@
 import { toKebabCase } from 'origam/utils'
-import { DEFAULT_SLOT_NAME, JS_IDENTIFIER_REGEX, SCENE_CODE_DEFAULTS, SLOT_ARG_SAFE_CHAR_REGEX, STATIC_SLOT_NAME_REGEX } from '../../consts/Commons/scene-code.const'
+import { JS_IDENTIFIER_REGEX, SCENE_CODE_DEFAULTS, SLOT_ARG_SAFE_CHAR_REGEX, STATIC_SLOT_NAME_REGEX } from '../../consts/Commons/scene-code.const'
 import { TAG_CASE } from '../../enums/Commons/tag-case.enum'
+import { filledSlotNames, slotTextOf } from './scene-instance.util'
 import type { ISceneCodeOptions } from '../../interfaces/Commons/scene-code-options.interface'
 import type { IPlaygroundInstance } from '../../interfaces/Scene/playground-instance.interface'
 import type { IPlaygroundScene } from '../../interfaces/Scene/playground-scene.interface'
@@ -129,7 +130,7 @@ function toSlotDirective (slotName: string): string {
  * Body
  *
  * @description
- * A slot's lines: `slotContent` (default slot only) first, then the child
+ * A slot's lines: its text (`slotContent`, or `slotTexts[name]`) first, then the child
  * instances in order. `slotContent` is emitted VERBATIM — the contract types
  * it as "plain text or markup", so escaping it would break the markup case.
  * An empty string and an absent value both mean "no content", as an empty
@@ -139,8 +140,10 @@ function slotBodyLines (instance: IPlaygroundInstance, slotName: string, depth: 
     const pad = options.indent.repeat(depth)
     const lines: string[] = []
 
-    if (slotName === DEFAULT_SLOT_NAME && instance.slotContent) {
-        for (const line of instance.slotContent.split('\n')) lines.push(line ? pad + line : '')
+    const text = slotTextOf(instance, slotName)
+
+    if (text) {
+        for (const line of text.split('\n')) lines.push(line ? pad + line : '')
     }
 
     for (const child of instance.children?.[slotName] ?? []) {
@@ -148,16 +151,6 @@ function slotBodyLines (instance: IPlaygroundInstance, slotName: string, depth: 
     }
 
     return lines
-}
-
-/**
- * The slots that actually have something to render, default first, named
- * slots in the order the scene lists them.
- */
-function filledSlotNames (instance: IPlaygroundInstance): string[] {
-    const names = [DEFAULT_SLOT_NAME, ...Object.keys(instance.children ?? {}).filter(name => name !== DEFAULT_SLOT_NAME)]
-
-    return names.filter(name => (name === DEFAULT_SLOT_NAME && !!instance.slotContent) || (instance.children?.[name]?.length ?? 0) > 0)
 }
 
 /*********************************************************

@@ -56,16 +56,16 @@
     {
       "name": "animationType",
       "label": "animationType",
-      "tsType": "\"rotate\" | \"zoom\" | \"pulse\" | \"pan\" | undefined",
+      "tsType": "\"pan\" | \"rotate\" | \"pulse\" | \"zoom\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "pan",
       "hasFactoryDefault": false,
       "options": [
+        "pan",
         "rotate",
-        "zoom",
         "pulse",
-        "pan"
+        "zoom"
       ],
       "control": "select",
       "description": "Animation strategy. See {@link TTextMaskAnimation}.",
@@ -74,15 +74,15 @@
     {
       "name": "align",
       "label": "align",
-      "tsType": "\"left\" | \"right\" | \"center\" | undefined",
+      "tsType": "\"left\" | \"center\" | \"right\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "left",
       "hasFactoryDefault": false,
       "options": [
         "left",
-        "right",
-        "center"
+        "center",
+        "right"
       ],
       "control": "select",
       "description": "`text-align` of the masked content.",

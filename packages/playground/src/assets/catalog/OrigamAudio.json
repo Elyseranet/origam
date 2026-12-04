@@ -7,15 +7,15 @@
     {
       "name": "variant",
       "label": "variant",
-      "tsType": "\"normal\" | \"compact\" | \"expanded\" | \"minimal\" | undefined",
+      "tsType": "\"expanded\" | \"compact\" | \"normal\" | \"minimal\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "expanded",
       "hasFactoryDefault": false,
       "options": [
-        "normal",
-        "compact",
         "expanded",
+        "compact",
+        "normal",
         "minimal"
       ],
       "control": "select",

@@ -18,7 +18,7 @@
     {
       "name": "type",
       "label": "type",
-      "tsType": "\"line\" | \"area\" | \"bar\" | \"column\" | undefined",
+      "tsType": "\"line\" | \"area\" | \"column\" | \"bar\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "line",
@@ -26,8 +26,8 @@
       "options": [
         "line",
         "area",
-        "bar",
-        "column"
+        "column",
+        "bar"
       ],
       "control": "select",
       "description": "Rendering mode.\n`'line'` — polyline connecting data points.\n`'area'` — line with a translucent fill below.\n`'column'` — vertical bars.\n`'bar'` — horizontal bars.\nDefault `'line'`.",

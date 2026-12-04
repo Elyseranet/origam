@@ -41,15 +41,15 @@
     {
       "name": "variant",
       "label": "variant",
-      "tsType": "\"tonal\" | \"outlined\" | \"filled\" | undefined",
+      "tsType": "\"filled\" | \"outlined\" | \"tonal\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "outlined",
       "hasFactoryDefault": false,
       "options": [
-        "tonal",
+        "filled",
         "outlined",
-        "filled"
+        "tonal"
       ],
       "control": "select",
       "description": "Visual variant. Defaults to 'outlined'.",
