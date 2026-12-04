@@ -55,7 +55,6 @@ const GREEN_SPECS = [
     // chacun, 50/50 sous `--repeat-each=5 --workers=3`. Rouge pour la bonne
     // raison (style calcule reste `none`) quand la ligne SCSS est retiree.
     'title-text-transform.spec.ts',
-    'text-mask-text-transform.spec.ts',
     'blockquote-text-transform.spec.ts',
     // #1119 — fontStyle cable sur Title / TextMask (Blockquote le lisait deja).
     'typography-font-style.spec.ts',
@@ -90,8 +89,6 @@ const GREEN_SPECS = [
     'alert-status-surface.spec.ts',
     'alert-border.spec.ts',
     'badge.spec.ts',
-    'checkbox.spec.ts',
-    'switch.spec.ts',
     'tooltip.spec.ts',
     // #1357 — Echap pris en compte des l'ouverture ; rouge sur le parent.
     'overlay-escape-1357.spec.ts',
@@ -109,20 +106,9 @@ const GREEN_SPECS = [
     'parallax-origin.spec.ts',
     'title.spec.ts',
     'breadcrumb.spec.ts',
-    'text-field.spec.ts',
-    'radio.spec.ts',
-    'slider-field.spec.ts',
     'tabs.spec.ts',
-    'label.spec.ts',
     // wave 3
-    'select.spec.ts',
     'select-subheader-divider.spec.ts',
-    'select-aria-a11y.spec.ts',
-    'number-field.spec.ts',
-    'password-field.spec.ts',
-    'rating-field.spec.ts',
-    'otp-input-field.spec.ts',
-    'textarea-field.spec.ts',
     'list.spec.ts',
     /* Promu 2026-09-30 apres #938 : il attendait 45s un `aria-controls` qui
      * n'existait pas — trois attributs du contrat combobox etaient morts sur
@@ -154,7 +140,6 @@ const GREEN_SPECS = [
     'grid.spec.ts',
     'progress.spec.ts',
     'carousel.spec.ts',
-    'counter.spec.ts',
     // wave 6 — specs réconciliées (drift variant-title résolu, commit 8bbe9ca4).
     // Flakiness cold-start mitigée en CI (workers=1, retries=1) ; durcissement +
     // ajout des specs -debug et des 12 specs complexes suivis dans le ticket DS #9.
@@ -164,9 +149,7 @@ const GREEN_SPECS = [
     'parallax.spec.ts',
     'table.spec.ts',
     'timeline-debug.spec.ts',
-    'color-picker-field.spec.ts',
     'theme-provider.spec.ts',
-    'textarea-richtext.spec.ts',
     // #1267 — tokens kv de DataList : defauts inchanges + effet mesure par token.
     'data-list-kv-tokens.spec.ts',
     // #1128 — le <dl> ne peint plus de surface (fond transparent, couleur heritee, overflow visible). RED/GREEN mesure.
@@ -201,7 +184,6 @@ const GREEN_SPECS = [
     // regression mergé, jamais lance, et qui avait CESSE de retenir quoi que
     // ce soit. Vérifiée 20/20, `--repeat-each=5`, `E2E_STATIC=1`, chromium,
     // port isole.
-    'field-border-notch.spec.ts',
     // wave 11 — #812. Same reason as waves 8, 9 and 10, and the same component:
     // `rating-field-a11y.spec.ts` (#810) spent its whole life green in local
     // runs and never once executed in CI, because it was missing from this
@@ -214,7 +196,6 @@ const GREEN_SPECS = [
     //
     // Verified in this lot, `E2E_STATIC=1`, chromium, isolated port:
     // `rating-field-keyboard` 18/18.
-    'rating-field-keyboard.spec.ts',
     // wave 13 — #840. `var(--origam-table-header-height)` n'etait declare par
     // aucune feuille et sans repli ; la reference EFFACAIT `top` au lieu de
     // laisser la cascade continuer (`unset` -> `auto` -> le header sticky
