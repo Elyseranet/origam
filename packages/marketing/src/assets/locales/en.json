@@ -1353,6 +1353,7 @@
         "row_list": {
             "required": "required",
             "copy_label": "Copy",
+            "copied_label": "Copied",
             "default_label": "Default",
             "undocumented": "Not documented yet",
             "fold": {

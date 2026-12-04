@@ -25,6 +25,15 @@ const MARKETING_GREEN_SPECS = [
     // #1693 — ouvrir un OrigamSelect a la souris ne fait pas defiler la page (fiche /components/btn).
     'marketing-select-open-no-scroll.spec.ts',
 
+    // #1776 — axe page entiere (0 critical / serious) sur 6 fiches de familles differentes, clair et sombre, 1440 et 390 px.
+    'catalog-fiche-a11y.spec.ts',
+
+    // #1698 — le dialog de demonstration (apercu, playground) ne vole pas le focus du reste de la fiche.
+    'marketing-dialog-playground-focus.spec.ts',
+
+    // #1634 — /types/always : aucun avertissement d'hydratation, liste « Used by » identique cote serveur et hydratee.
+    'marketing-types-hydration.spec.ts',
+
     // #1428 — contraste AA des CTA primaires, 8 marques x 2 modes.
     'home-cta-contrast.spec.ts',
 
