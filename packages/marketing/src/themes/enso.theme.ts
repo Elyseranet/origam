@@ -26,7 +26,7 @@ const CHART = { colorScheme: CHART_SERIES }
 const CHART_KEYS = ['origam-chart', ...[
     'box-plot', 'cartesian', 'gauge', 'honeycomb', 'polar', 'pareto', 'pictorial',
     'pyramid', 'radar', 'sunburst', 'polar-bar', 'streamgraph', 'word-cloud', 'treemap', 'variwide', 'sankey'
-].map(k => `origam-chart-${ k }`)],
+].map(k => `origam-chart-${ k }`)]
 // Data Visualization : surface à plat sur papier relevé (#1649, lot C). Le filet attend IBorderProps sur Chart (#1745).
 // Posé sur chaque famille rendue seule par sa fiche : <origam-chart> ne couvre que ce qu'il dispatche.
 const CHART_SURFACE = { rounded: 'lg', elevation: 'none', bgColor: RAISED }
@@ -66,7 +66,6 @@ const components = {
     'origam-chart-candlestick': CHART_SURFACE,
     'origam-chart-cartesian': CHART_SURFACE,
     'origam-chart-gauge': CHART_SURFACE,
-    'origam-chart-heatmap': CHART_SURFACE,
     'origam-chart-honeycomb': CHART_SURFACE,
     'origam-chart-map': CHART_SURFACE,
     'origam-chart-pareto': CHART_SURFACE,
@@ -85,8 +84,9 @@ const components = {
     // Media (#1649 lot F) : le lecteur vidéo reste noir (média), le lecteur audio est une surface du flux.
     'origam-video': PAPER_SURFACE,
     'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED },
-    ...Object.fromEntries(CHART_KEYS.map(k => [k, CHART])),
-    'origam-chart-heatmap': { ...CHART, colorRange: CHART_HEAT }
+    // Palette enso pastel (#1649) : chaque famille garde la surface du lot C, puis reçoit ses couleurs.
+    ...Object.fromEntries(CHART_KEYS.map(k => [k, { ...CHART_SURFACE, ...CHART }])),
+    'origam-chart-heatmap': { ...CHART_SURFACE, ...CHART, colorRange: CHART_HEAT }
 }
 
 // Tier 3, faute de prop (en attendant #1656) : bandeau d'en-tête du Code et de la Table.
