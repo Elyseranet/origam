@@ -19,6 +19,11 @@ import { expect, test } from '@playwright/test'
 import type { Locator, Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
+// Le fichier pese ~15 min a lui seul (171 tests independants) : sans ceci, Playwright le garde entier
+// dans UN shard (fullyParallel: false) et ce shard depasse le timeout du job. `parallel` ne change que
+// la repartition entre shards ; `workers: 1` garde l'execution sequentielle dans chaque shard.
+test.describe.configure({ mode: 'parallel' })
+
 const PAGES = [
     { route: 'components', prefix: 'components', categorised: true },
     { route: 'composables', prefix: 'composables', categorised: true },
