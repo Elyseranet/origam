@@ -1839,10 +1839,10 @@ The global pre-delivery policy (TU + e2e + security) applies. Specific to
 origam:
 - Run tests on **Node 24** (`.nvmrc`); Node 18 produces unrelated
   `crypto.hash` failures.
-- `pnpm -F origam guards` must stay at **31/31** (measured 2026-12-03, worktree
-  `chore/1727-delete-docs` off `origin/develop` @ `aea2a83cc`, real exit code hors pipe; guards
-  `composables-doc-sync` and `md-table-cells` removed by #1727 with `packages/docs`, which took
-  the count from `33/33` — set by #1342 on 2026-11-11 — down by two; it read `32/32` on 2026-10-22, `31/31` on 2026-09-29, `30/30` on 2026-09-25, `29/29` on
+- `pnpm -F origam guards` must stay at **31/31** (measured 2026-12-04, worktree
+  `chore/1727-delete-docs` after the merge of `origin/develop` (`e3523e094`), real exit code hors pipe;
+  #1727 removed two guards, `composables-doc-sync` and `md-table-cells`, with `packages/docs`; it read
+  `33/33` on 2026-11-11 (guard `main-css-fresh` added by #1342), `32/32` on 2026-10-22, `31/31` on 2026-09-29, `30/30` on 2026-09-25, `29/29` on
   2026-09-24, `28/28` on 2026-09-17, `27/27` an hour before that, `25/25` and
   `17/17` earlier still — **recount, never quote**. This line has been stale SIX
   times; an agent caught it again on 2026-09-29 while the paragraph still said
