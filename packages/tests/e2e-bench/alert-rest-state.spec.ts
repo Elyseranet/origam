@@ -1,26 +1,22 @@
 import { expect, test } from '@playwright/test'
-
-import { selectHstOption } from './_support/histoire-controls'
+import { instance, openBench, setProps } from './_support/bench'
 
 /**
  * #1307 — at rest, `<OrigamAlert>` must carry neither `--hover` nor `--active`
  * and paint its intent's `bg` token as-is. Pre-fix `hover` defaulted to `true`
  * (forced) and `modelValue` (visibility) fed the "active" state, so the fill
  * was darkened by `bgHover` / `bgActive` without any interaction.
+ *
+ * Migrated from `e2e/alert-rest-state.spec.ts` (#1727, L7b): the `Status`
+ * HstSelect of the `Design` Variant becomes `setProps` on the mounted instance.
  */
-const STORY = '/stories/story/components-stories-alert-origamalert-story-vue'
-
 test.describe('OrigamAlert — resting state (#1307)', () => {
     test('status="error": no hover/active class, background = danger bg token; hover still engages on mouseenter', async ({ page }) => {
-        await page.goto(STORY)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Design', { exact: true }).first().click()
-        await page.waitForTimeout(800)
-        await selectHstOption(page, 'Status', 'Error')
-        await page.waitForTimeout(500)
+        await openBench(page, instance('OrigamAlert', { text: 'Alert message.', title: 'Alert title' }, { id: 'alert' }))
+        await setProps(page, 'alert', { status: 'error' })
 
-        const alert = page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-alert').first()
-        await expect(alert).toBeVisible({ timeout: 8000 })
+        const alert = page.locator('.origam-alert').first()
+        await expect(alert).toBeVisible()
 
         await expect(alert).not.toHaveClass(/origam-alert--hover/)
         await expect(alert).not.toHaveClass(/origam-alert--active/)
@@ -35,23 +31,26 @@ test.describe('OrigamAlert — resting state (#1307)', () => {
         })
 
         await page.mouse.move(0, 0)
-        await page.waitForTimeout(500)
-        const rest = await read()
-        expect(rest.expected).not.toBe('rgba(0, 0, 0, 0)')
-        expect(rest.actual).toBe(rest.expected)
+        await expect.poll(async () => { const r = await read(); return r.actual === r.expected }).toBe(true)
+        expect((await read()).expected).not.toBe('rgba(0, 0, 0, 0)')
 
         await alert.hover()
         await expect(alert).toHaveClass(/origam-alert--hover/)
     })
 
     test('badge (same pattern): visibility is not a pressed state — pill paints its intent bg token at rest', async ({ page }) => {
-        await page.goto('/stories/story/components-stories-badge-origambadge-story-vue')
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Design', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openBench(page, instance('html:div', { style: 'display: inline-flex; padding: 16px' }, {
+            id: 'host',
+            children: {
+                default: [instance('OrigamBadge', { bgColor: 'primary', content: 3, modelValue: true, location: 'top right' }, {
+                    id: 'badge',
+                    children: { default: [instance('OrigamAvatar', { text: 'AP' }, { id: 'avatar' })] }
+                })]
+            }
+        }))
 
-        const pill = page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-badge__badge').first()
-        await expect(pill).toBeVisible({ timeout: 8000 })
+        const pill = page.locator('.origam-badge__badge').first()
+        await expect(pill).toBeVisible()
 
         const { actual, expected } = await pill.evaluate((el) => {
             const probe = document.createElement('div')

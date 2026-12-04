@@ -294,11 +294,16 @@ test.describe('OrigamPickerTitle', () => {
         await expect(title.evaluate((el) => el.tagName.toLowerCase())).resolves.toBe('span')
     })
 
-    test.fixme('Tag — polymorphic tag renders an h2 [STORY COVERAGE MISSING]', async () => {
-        // TAG_OPTIONS (@stories/const/tag.const.ts, shared across many
-        // stories) does not include 'h2' — only (none)/button/a/div/span/
-        // router-link/nuxt-link. Needs either a dedicated fixture or an
-        // 'h2' entry added to TAG_OPTIONS, not a spec-only change.
+    // A scene can set any tag, so the `h2` case Histoire's TAG_OPTIONS could not reach is a real test (from #1810).
+    test('Tag — polymorphic tag renders an h2', async ({ page }) => {
+        await gotoVariant(page, STORIES.pickerTitle, 'Functional')
+        const sb = sandbox(page)
+        const title = sb.locator('.origam-picker-title').first()
+        await expect(title.evaluate((el) => el.tagName.toLowerCase())).resolves.toBe('div')
+
+        await setProps(page, 'c', { tag: 'h2' })
+        await page.waitForTimeout(300)
+        await expect(title.evaluate((el) => el.tagName.toLowerCase())).resolves.toBe('h2')
     })
 
     // "Slot — default (rich content)" is now the "Slots - Default" Variant.

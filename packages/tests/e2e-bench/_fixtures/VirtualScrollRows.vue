@@ -1,16 +1,18 @@
+
 <template>
     <div class="story-shell">
         <origam-virtual-scroll
-                :item-height="48"
-                :height="320"
-                :items="ROWS"
+                :items="rows"
+                :item-height="itemHeight"
+                :height="height"
                 class="story-host"
+                style="width: 100%; max-width: 480px"
         >
             <template #item="{ item, index }">
                 <div
                         class="story-row"
-                        :style="{ height: '48px', minHeight: '48px', lineHeight: '48px' }"
-                        :data-cy="`row-design-${index}`"
+                        :style="{ height: `${itemHeight}px`, minHeight: `${itemHeight}px`, lineHeight: `${itemHeight}px` }"
+                        :data-cy="`row-${index}`"
                 >{{ item.label }}</div>
             </template>
         </origam-virtual-scroll>
@@ -18,40 +20,33 @@
 </template>
 
 <script setup lang="ts">
+    import { computed } from 'vue'
+
     /*********************************************************
      * Global
      *
      * @description
-     * `#item` receives `{ item, index }`. `Design` Variant of the Histoire `OrigamVirtualScroll` story
-     * (200 rows).
+     * The `Design` / `Default` Variants of the Histoire `OrigamVirtualScroll` story:
+     * the `#item="{ item, index }"` slot is scoped, so it cannot travel in a JSON
+     * scene. `rowCount` is 200 (`Design`) or 1000 (`Default`); the rows are the
+     * story's `Row #0000` labels.
      ********************************************************/
+    const props = withDefaults(defineProps<{
+        itemHeight?: number
+        height?: number
+        rowCount?: number
+    }>(), {
+        itemHeight: 48,
+        height: 320,
+        rowCount: 200
+    })
+
     defineSlots<Record<string, never>>()
 
-    const ROWS = Array.from({ length: 200 }, (_, i) => ({ id: i, label: `Row ${i + 1}` }))
+    const rows = computed(() => Array.from({ length: props.rowCount }, (_, i) => ({ id: i, label: `Row #${i.toString().padStart(4, '0')}` })))
 
     /*********************************************************
      * Expose
      ********************************************************/
     defineExpose({})
 </script>
-
-<style scoped>
-    /* the Histoire story's own scoped CSS, verbatim — the layout it measured */
-    .story-shell { display: flex; flex-direction: column; gap: 12px; }
-    .story-host {
-        width: 100%;
-        max-width: 480px;
-        border: 1px solid var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12));
-        border-radius: 6px;
-    }
-    .story-row {
-        display: flex;
-        align-items: center;
-        padding: 0 16px;
-        height: 48px;
-        min-height: 48px;
-        font: 0.875rem/1 system-ui, sans-serif;
-        border-bottom: 1px solid var(--origam-color__border---subtle, rgba(0, 0, 0, 0.06));
-        box-sizing: border-box;
-    }
-</style>

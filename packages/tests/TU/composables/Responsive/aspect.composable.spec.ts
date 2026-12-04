@@ -15,7 +15,7 @@
 // geometry assertions — no `var()`, no `getComputedStyle`. That is the only
 // reason they are legitimate under jsdom (repo CLAUDE.md: jsdom never resolves
 // `var()` and fabricates a `16px` that looks like a real measurement). Every
-// geometry verdict for #709 lives in `packages/tests/e2e/responsive-aspect-ratio.spec.ts`,
+// geometry verdict for #709 lives in `packages/tests/e2e-bench/responsive-aspect-ratio.spec.ts`,
 // against a real browser.
 //
 // NOTE: jsdom sets window.innerWidth = 1024 and window.innerHeight = 768 by

@@ -36,8 +36,6 @@ const GREEN_SPECS = [
     // #1101 — textTransform cable sur Title / TextMask / Blockquote : 2 tests
     // chacun, 50/50 sous `--repeat-each=5 --workers=3`. Rouge pour la bonne
     // raison (style calcule reste `none`) quand la ligne SCSS est retiree.
-    'title-text-transform.spec.ts',
-    'blockquote-text-transform.spec.ts',
     // #1119 — fontStyle cable sur Title / TextMask (Blockquote le lisait deja).
     // #1152 — Variants « Events - update:hover » (Btn, BreadcrumbItem,
     // BracketMatch, BracketCompetitor, Sheet) : 5/5 puis 25/25 sous
@@ -57,9 +55,7 @@ const GREEN_SPECS = [
     // #1244 — jetons d'opacite de survol (ListItem, ExpansionPanelHeader) ; rouge a HEAD~1.
     'alert.spec.ts',
     // #1307 — verte avant inscription (Chromium, E2E_STATIC=1, port isole) ; rouge sur le parent.
-    'alert-rest-state.spec.ts',
     // #1654 — verte avec le correctif, rouge sur le parent (Chromium, E2E_STATIC=1, port isole).
-    'alert-status-surface.spec.ts',
     // #1744 — rouge sur le parent (54 / 56), verte 65/65 avec le correctif (Chromium, E2E_STATIC=1, port isole).
     // #1357 — Echap pris en compte des l'ouverture ; rouge sur le parent.
     // #1454 — Drawer temporary : aria-modal, piege a focus, Echap, retour du focus ; rouge sur le parent.
@@ -79,7 +75,6 @@ const GREEN_SPECS = [
     // wave 4
     'clipboard.spec.ts',
     'code.spec.ts',
-    'empty-state.spec.ts',
     // wave 5
     'blockquote.spec.ts',
     'skeleton.spec.ts',
@@ -90,10 +85,8 @@ const GREEN_SPECS = [
     // ajout des specs -debug et des 12 specs complexes suivis dans le ticket DS #9.
     'app.spec.ts',
     'toolbar.spec.ts',
-    'parallax.spec.ts',
     // #859 — direct-typing wiring, verified stable (--repeat-each=5, 30/30)
     // #1267 — tokens kv de DataList : defauts inchanges + effet mesure par token.
-    'data-list-kv-tokens.spec.ts',
     // #1128 — le <dl> ne peint plus de surface (fond transparent, couleur heritee, overflow visible). RED/GREEN mesure.
     // #1245 - jetons typo des en-tetes Table/DataTable : defauts inchanges + effet.
     // wave 7 — contrôles de story pour les 16 props directionnelles câblées
