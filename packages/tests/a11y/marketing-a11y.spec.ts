@@ -43,6 +43,8 @@ function scanPage (page: Page) {
     return new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
         .exclude('nuxt-devtools-frame')
+        // overlay d'erreurs du dev server Nuxt 4.7, absent du build livré : 0 violation `region` mesurée en prod, cf. #1822
+        .exclude('nuxt-error-overlay-badge')
 }
 
 /**
