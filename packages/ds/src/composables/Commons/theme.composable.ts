@@ -181,6 +181,13 @@ function applyModeToDocument (resolvedMode: TModeResolved) {
  * toujours sur une valeur concrete) — contrairement a `data-theme`, qui
  * est retire quand `theme === 'auto'`, car la matrice de tokens n'a pas
  * d'equivalent "sans mode".
+ *
+ * @description
+ * Les trois `watch` n'existent que dans le navigateur : ils n'ecrivent que
+ * dans `document` / `localStorage`. Cote serveur ils etaient des no-op, mais
+ * ils s'abonnaient au singleton MODULE (`_serverSingleton`) et aucun scope
+ * n'y est jamais arrete : chaque requete SSR y laissait son `nuxtApp`
+ * (~76 Mo retenus par rendu de /enums, OOM en quelques requetes).
  ********************************************************/
 export function useTheme () {
     const state = themeSingleton()
@@ -207,21 +214,23 @@ export function useTheme () {
         return mode.value
     })
 
-    watch(theme, (next) => {
-        applyToDocument(next)
-        writePersisted(next)
-    }, { immediate: true })
+    if (typeof window !== 'undefined') {
+        watch(theme, (next) => {
+            applyToDocument(next)
+            writePersisted(next)
+        }, { immediate: true })
 
-    // The brand attribute follows the raw value (`auto` removes it). The mode
-    // attribute follows the RESOLVED value and stays concrete at all times —
-    // the token matrix has no mode-less fallback.
-    watch(resolvedMode, (next) => {
-        applyModeToDocument(next)
-    }, { immediate: true })
+        // The brand attribute follows the raw value (`auto` removes it). The mode
+        // attribute follows the RESOLVED value and stays concrete at all times —
+        // the token matrix has no mode-less fallback.
+        watch(resolvedMode, (next) => {
+            applyModeToDocument(next)
+        }, { immediate: true })
 
-    watch(mode, (next) => {
-        writePersistedMode(next)
-    })
+        watch(mode, (next) => {
+            writePersistedMode(next)
+        })
+    }
 
     function setTheme (next: TTheme) {
         theme.value = next
