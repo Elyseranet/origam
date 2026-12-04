@@ -255,9 +255,8 @@ export default defineNuxtConfig({
             // aucun rechargement.
             //
             // Gardé par `packages/tests/e2e/marketing-theme-honored.spec.ts`.
-            htmlAttrs: {
-                lang: MARKETING_DEFAULTS.defaultLocale
-            },
+            // Pas de `htmlAttrs.lang` ici : Nuxt 4.7 refuse un `lang` figé quand un
+            // module i18n est installé. `@nuxtjs/i18n` pose `<html lang>` par locale.
             link: [
                 ...BRAND_HEAD_LINKS
 
