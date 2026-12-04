@@ -137,6 +137,9 @@ import type { ICatalogFilterTag, ICatalogTile, ICatalogTileEmits, ICatalogTilePr
  * (planche en haut). Une carte n'a qu'UNE cible de
  * navigation, son nom, étendue à toute la carte par un pseudo-élément ; les tags sont des boutons posés
  * au-dessus (un bouton ne peut pas vivre dans un lien). Aucun aperçu de composant ici : ils restent sur la fiche.
+ *
+ * Une tuile sans destination (`tile.to` vide : les forces de /why-origam, les modèles de /wireframe) n'a pas de lien : rien
+ * ne se soulève ni ne s'étend au survol et son texte n'est pas tronqué. `tile.featured` : mise en avant, pastel et cerisier.
  ********************************************************/
 const props = defineProps<ICatalogTileProps>()
 
@@ -164,12 +167,13 @@ const hasPlate = computed(() => isHorizontal.value || isVertical.value)
 const plateIcons = computed(() => (isApi.value && props.tile.usedByIcons.length > 0 ? props.tile.usedByIcons : [props.tile.icon]))
 const featuredAir = CATALOG_FEATURED_AIR
 const hasPreview = computed(() => slots.preview !== undefined)
+const isPlain = computed(() => !props.tile.to)
 const hasSeveralImages = computed(() => plateIcons.value.length > 1)
 
 const tileClasses = computed(() => [
     `catalog-tile--${ shape.value }`,
     `catalog-tile--pastel-${ props.tile.pastel }`,
-    { 'catalog-tile--api': isApi.value, 'catalog-tile--compact': props.compact }
+    { 'catalog-tile--api': isApi.value, 'catalog-tile--compact': props.compact, 'catalog-tile--plain': isPlain.value }
 ])
 
 const backgroundColor = 'var(--origam-color__surface---raised)'
@@ -293,7 +297,7 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         outline-offset: 2px;
     }
 
-    &:is(:hover, :has(.catalog-tile__link:focus-visible)) {
+    &:where(:not(.catalog-tile--plain)):is(:hover, :has(.catalog-tile__link:focus-visible)) {
         --catalog-tile---border: var(--catalog-tile---dot);
 
         .catalog-tile__link :deep(.origam-btn__content) {
@@ -315,6 +319,12 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         .catalog-tile__icon {
             transform: scale(1.07) rotate(-2deg);
         }
+    }
+
+    &--plain &__desc {
+        display: block;
+        -webkit-line-clamp: unset;
+        line-clamp: unset;
     }
 
     &--horizontal :deep(.origam-card__content) {

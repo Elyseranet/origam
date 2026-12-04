@@ -15,7 +15,7 @@ import type { Page } from '@playwright/test'
 
 const PLANES = ['back', 'front'] as const
 const ALPHA_INVISIBLE = 1 / 255
-const TEXTS = ['page-header-breadcrumb', 'page-header-eyebrow', 'page-header-title', 'page-header-intro', 'why-hero-demo-link', 'why-hero-usecases-link']
+const TEXTS = ['page-header-breadcrumb', 'page-header-eyebrow', 'page-header-title', 'page-header-intro', 'page-header-install', 'why-hero-demo-link', 'why-hero-usecases-link']
 const FUJI = /hero-mountains|hero-sky|hero-sun|cta-mountains/
 
 async function openPage (page: Page, mode: 'light' | 'dark'): Promise<void> {
@@ -182,5 +182,36 @@ test.describe('EnsoPageHeader — en-tête « Vallée » sur /why-origam', () =>
         })
         expect(metrics.height).toBe(110)
         expect(metrics.top + metrics.height / 2).toBeGreaterThan(metrics.introBottom)
+    })
+})
+
+/**
+ * Décision 8 (#1648) : « Installer » est l'action principale des pages de l'Introduction. Le bouton vit dans
+ * `EnsoPageHeader` (prop `install`), pour que les quatre pages l'aient sans le recopier ; les autres en-têtes n'en ont pas.
+ */
+test.describe('bouton Installer de l\'en-tête (#1648)', () => {
+    for (const entry of [
+        { path: '/why-origam', label: 'Install', href: '/installation' },
+        { path: '/stability', label: 'Install', href: '/installation' },
+        { path: '/fr/why-origam', label: 'Installer', href: '/fr/installation' },
+        { path: '/fr/stability', label: 'Installer', href: '/fr/installation' }
+    ]) {
+        test(`${ entry.path } : « ${ entry.label } » est le premier lien d'action, un OrigamBtn vers ${ entry.href }`, async ({ page }) => {
+            await page.goto(entry.path, { waitUntil: 'load' })
+            const install = page.locator('[data-cy="page-header-install"]')
+            await expect(install).toHaveCount(1)
+            await expect(install).toHaveClass(/origam-btn/)
+            await expect(install).toHaveAttribute('href', entry.href)
+            await expect(install).toContainText(entry.label)
+            // Avant toute autre action du slot : l'ordre de tabulation suit l'ordre visuel.
+            const first = await page.locator('[data-cy="page-header-actions"] a').first().getAttribute('data-cy')
+            expect(first).toBe('page-header-install')
+        })
+    }
+
+    test('un en-tête qui ne le demande pas n\'a pas de bouton Installer', async ({ page }) => {
+        await page.goto('/support', { waitUntil: 'load' })
+        await expect(page.locator('[data-cy="enso-page-header"]')).toHaveCount(1)
+        await expect(page.locator('[data-cy="page-header-install"]')).toHaveCount(0)
     })
 })

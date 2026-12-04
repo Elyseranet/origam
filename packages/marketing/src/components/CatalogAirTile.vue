@@ -195,22 +195,34 @@ $pastels: sakura, lavande;
         opacity: var(--catalog-air__sun---opacity);
     }
 
-    // T5 pinceau : un trait violet (ivoire en sombre) en travers, et la marque dorée.
-    &--t5 &__layer--0 {
-        inset: 26% auto auto 8%;
-        inline-size: 84%;
-        block-size: 48%;
-        --catalog-air---fit: fill;
-        rotate: -4deg;
-        opacity: var(--catalog-air__brush---opacity);
+    // T5 coucher de soleil : le disque du CTA de la home, posé bas à gauche et coupé par le bord, sous un lavis pastel.
+    &--t5 {
+        background:
+            wash.enso-wash(color-mix(in srgb, var(--catalog-air---dot) 22%, var(--catalog-air---past))),
+            var(--catalog-air---past);
     }
 
-    &--t5 &__layer--1 {
-        inset: auto 10% 14% auto;
-        inline-size: 30%;
-        block-size: 14%;
-        rotate: 28deg;
-        opacity: var(--catalog-air__tick---opacity);
+    &--t5 &__layer--0 {
+        inset: auto auto -34% 10%;
+        inline-size: 46%;
+        block-size: auto;
+        aspect-ratio: 540 / 533;
+        opacity: var(--catalog-air__sunset---opacity);
+    }
+
+    // Le lavis qui voile le bas du disque : le pastel monte de la ligne d'horizon, le soleil s'y enfonce.
+    &--t5::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0 0;
+        block-size: 62%;
+        background: linear-gradient(to top, var(--catalog-air---past) 8%, color-mix(in srgb, var(--catalog-air---past) 55%, transparent) 55%, transparent);
+    }
+
+    &--t5#{&}--compact &__layer--0 {
+        inset-block: auto -42px;
+        inline-size: 84px;
+        block-size: 83px;
     }
 
     // T6 washi et lavis : le lavis montant d'EnsoSection (un seul dessin), teinté du pastel, sous le grain du papier.
