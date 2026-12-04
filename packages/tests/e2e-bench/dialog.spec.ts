@@ -649,7 +649,7 @@ test('contentGap="24px" spaces two blocks of the dialog content by 24px', async 
     await sandbox.locator('[data-cy="dialog-content-gap-open"]').click()
     await expect(sandbox.locator('#gap-b')).toBeVisible({ timeout: 10000 })
     // The open transition scales the content: measure once it has settled (Histoire's slower iframe did this by luck).
-    await sandbox.locator('.origam-overlay__content').first().evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)))
+    await sandbox.locator('.origam-overlay__content').first().evaluate((el) => Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished)))
     const m = await sandbox.locator('#gap-a').evaluate((a) => {
         const b = a.ownerDocument.querySelector('#gap-b') as HTMLElement
         const content = a.closest('.origam-card__content') as HTMLElement
