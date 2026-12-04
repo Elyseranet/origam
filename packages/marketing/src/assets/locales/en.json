@@ -2851,5 +2851,18 @@
             "title": "Enso foundations · origam",
             "description": "Internal control page for the enso redesign assets."
         }
+    },
+    "error_page": {
+        "eyebrow_404": "Error 404",
+        "eyebrow_500": "Error 500",
+        "title_404": "This page isn't here.",
+        "title_500": "Something broke on our side.",
+        "intro_404": "The address leads nowhere. The page may have moved, or it never existed.",
+        "intro_500": "The page couldn't load, and it isn't your fault. Try again in a moment.",
+        "home": "Back to home",
+        "components": "Browse components",
+        "search": "Search the site",
+        "retry": "Try again",
+        "actions_label": "Where to go"
     }
 }
