@@ -71,6 +71,9 @@ const MARKETING_GREEN_SPECS = [
     // #1589 — 5/5 puis 25/25 sous `--repeat-each=5`, build de production servi, chromium, port isole.
     'marketing-theming-enso-header.spec.ts',
 
+    // #1649 lot E — rendu enso de Dialog (#1523), Picker, Blockquote, Watermark, clair et sombre, AA.
+    'marketing-enso-lot-e.spec.ts',
+
     // #1586 — fiches du catalogue [slug] (8 catégories) : en-tête Vallée, un seul bord gauche, pas de décor dans le corps, 390 px, axe.
     'catalog-detail-enso.spec.ts',
 
