@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
 /**
  * OrigamTextMask — VAGUE 3, critere C2 annonce « bloquant ».
@@ -31,17 +32,15 @@ import { expect, test, type Page } from '@playwright/test'
  * les deux etaient la valeur de repli fabriquee par le navigateur.
  */
 
-const STORY = '/stories/story/components-stories-textmask-origamtextmask-story-vue'
+// Histoire's `Design` Variant (init-state), in its padded surface `div` — migre vers le banc (#1727).
+const DESIGN = instance('html:div', { style: 'padding: 32px; background: var(--origam-color__surface---default);' }, {
+    id: 'shell',
+    children: { default: [instance('OrigamTextMask', { text: 'ORIGAM', background: 'primary', fontWeight: 'black', lineHeight: 'tight', align: 'left' }, { id: 'mask' })] }
+})
 
-const sandboxOf = (page: Page) =>
-    page.frameLocator('iframe[src*="__sandbox"]')
+const sandboxOf = (page: Page) => page
 
-const openVariant = async (page: Page, variant: string) => {
-    await page.goto(STORY)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(variant, { exact: true }).first().click()
-    await page.waitForTimeout(800)
-}
+const openVariant = async (page: Page, _variant: string) => { await openBench(page, DESIGN) }
 
 test.describe('OrigamTextMask — la police par defaut est reellement resolue (C2)', () => {
     test('font-size / font-weight / line-height ont une valeur calculee non vide', async ({ page }) => {

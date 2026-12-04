@@ -1,9 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
-
-import { fillHstText, selectHstOption, toggleHstCheckbox } from './_support/histoire-controls'
+import { instance, openBench, setProps } from './_support/bench'
 
 /**
- * OrigamTextMask — runtime probes.
+ * OrigamTextMask — runtime probes. Migre de Histoire vers le banc (#1727): each Hst control is `setProps` on the mounted instance.
  *
  * REALIGNED (2026-08) — the story migrated to the canonical
  * Design/Functional/Slots structure. None of the old dedicated `Prop —
@@ -38,22 +37,26 @@ import { fillHstText, selectHstOption, toggleHstCheckbox } from './_support/hist
  *   - Rich slot markup is preserved in the DOM.
  */
 
-const STORY = '/stories/story/components-stories-textmask-origamtextmask-story-vue'
-
-const sandboxOf = (page: Page) =>
-    page.frameLocator('iframe[src*="__sandbox"]')
-
-const openVariant = async (page: Page, variant: string) => {
-    await page.goto(STORY)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(variant, { exact: true }).first().click()
-    await page.waitForTimeout(800)
+// The Histoire Variants this spec opened by title (#1727). A `Hst*` control is `setProps` on the MOUNTED instance `mask`.
+const SURFACE = 'padding: 32px; background: var(--origam-color__surface---default);'
+const MASK = (props: Record<string, unknown>, extra: Record<string, unknown> = {}) => instance('OrigamTextMask', props, { id: 'mask', ...extra })
+const SHELL = (style: string, child: ReturnType<typeof instance>) => instance('html:div', { style }, { id: 'shell', children: { default: [child] } })
+const SCENES: Record<string, ReturnType<typeof instance>> = {
+    'Design': SHELL(SURFACE, MASK({ text: 'ORIGAM', background: 'primary', fontWeight: 'black', lineHeight: 'tight', align: 'left' })),
+    'Functional': SHELL(SURFACE, MASK({ text: 'ANIMATED', background: 'primary', animated: false, animationType: 'pan', animationDuration: '3s', tag: 'span', fontWeight: 'black' })),
+    'Slots - Default': SHELL(`${SURFACE} text-align: center;`, MASK({ background: { from: 'primary', via: 'warning', to: 'danger', direction: 135 } as never, animated: true, tag: 'div' }, {
+        children: { default: [
+            instance('html:h1', { style: 'font-size: 6rem; font-weight: 900; margin: 0; line-height: 1;' }, { id: 'h1', slotContent: 'DESIGN' }),
+            instance('html:span', { style: 'font-size: 2rem; font-weight: 600; display: block; margin-top: 8px;' }, { id: 'sub', slotContent: '— system —' })
+        ] }
+    }))
 }
 
-const mask = (sandbox: ReturnType<typeof sandboxOf>) =>
-    sandbox.locator('[data-cy="origam-text-mask"]').first()
+const sandboxOf = (page: Page) => page
 
-const BACKGROUND_FIELD = 'Background (string | preset | css gradient)'
+const openVariant = async (page: Page, variant: string) => { await openBench(page, SCENES[variant]) }
+
+const mask = (sandbox: Page) => sandbox.locator('[data-cy="origam-text-mask"]').first()
 
 test.describe('OrigamTextMask — render', () => {
 
@@ -111,7 +114,7 @@ test.describe('OrigamTextMask — background source', () => {
         const el = mask(sandbox)
         await expect(el).toBeVisible({ timeout: 8000 })
 
-        await fillHstText(page, BACKGROUND_FIELD, 'gradient-sunset')
+        await setProps(page, 'mask', { background: 'gradient-sunset' })
         await page.waitForTimeout(300)
 
         const bg = await el.evaluate((node) => getComputedStyle(node).backgroundImage)
@@ -129,7 +132,7 @@ test.describe('OrigamTextMask — background source', () => {
         const el = mask(sandbox)
         await expect(el).toBeVisible({ timeout: 8000 })
 
-        await fillHstText(page, BACKGROUND_FIELD, 'linear-gradient(90deg, #ff0080, #00ffcc)')
+        await setProps(page, 'mask', { background: 'linear-gradient(90deg, #ff0080, #00ffcc)' })
         await page.waitForTimeout(300)
 
         const bg = await el.evaluate((node) => getComputedStyle(node).backgroundImage)
@@ -150,7 +153,7 @@ test.describe('OrigamTextMask — animation', () => {
         const el = mask(sandbox)
         await expect(el).toBeVisible({ timeout: 8000 })
 
-        await toggleHstCheckbox(page, 'Animated')
+        await setProps(page, 'mask', { animated: true })
         await page.waitForTimeout(300)
 
         const animName = await el.evaluate((node) => getComputedStyle(node).animationName)
@@ -164,14 +167,14 @@ test.describe('OrigamTextMask — animation', () => {
         const el = mask(sandbox)
         await expect(el).toBeVisible({ timeout: 8000 })
 
-        await toggleHstCheckbox(page, 'Animated')
+        await setProps(page, 'mask', { animated: true })
         await page.waitForTimeout(300)
 
         const names: string[] = []
         names.push(await el.evaluate((node) => getComputedStyle(node).animationName)) // 'pan' (init value)
 
         for (const label of ['Rotate', 'Pulse', 'Zoom']) {
-            await selectHstOption(page, 'Animation Type', label)
+            await setProps(page, 'mask', { animationType: label.toLowerCase() })
             await page.waitForTimeout(300)
             names.push(await el.evaluate((node) => getComputedStyle(node).animationName))
         }
@@ -191,7 +194,7 @@ test.describe('OrigamTextMask — animation', () => {
         const el = mask(sandbox)
         await expect(el).toBeVisible({ timeout: 8000 })
 
-        await toggleHstCheckbox(page, 'Animated')
+        await setProps(page, 'mask', { animated: true })
         await page.waitForTimeout(300)
 
         const animName = await el.evaluate((node) => getComputedStyle(node).animationName)

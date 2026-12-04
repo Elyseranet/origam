@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
 /**
  * Color gradient transversal — runtime probes.
@@ -14,8 +15,7 @@ import { expect, test, type Page } from '@playwright/test'
  *   4. Text gradient (color on a title) → DOM `background-clip: text`
  *      + `color: transparent`
  *
- * The story file is at
- *   stories/components/stories/ColorGradient/OrigamColorGradient.story.vue
+ * Migre de Histoire vers le banc (#1727).
  *
  * NOTE — DS BUG (useStateEffect, gradient support):
  *   OrigamBtn uses `useStateEffect` for color resolution. Unlike
@@ -40,17 +40,30 @@ import { expect, test, type Page } from '@playwright/test'
  *   CSS rule text directly from the stylesheet.
  */
 
-const sandboxOf = (page: Page) =>
-    page.frameLocator('iframe[src*="__sandbox"]')
+const sandboxOf = (page: Page) => page
 
-const openVariant = async (page: Page, storyPath: string, variant: string) => {
-    await page.goto(storyPath)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(variant, { exact: true }).first().click()
-    await page.waitForTimeout(800)
-}
+// Histoire's `Design` Variant, reduced to the instances this spec reads (#1727): a column `div` of buttons and texts.
+const BTN = (cy: string, bgColor: unknown, text: string) => instance('OrigamBtn', { bgColor: bgColor as never, text, 'data-cy': cy }, { id: cy })
+const DESIGN = instance('html:div', { style: 'display: flex; flex-direction: column; gap: 16px; padding: 24px; align-items: flex-start;' }, {
+    id: 'shell',
+    children: { default: [
+        BTN('raw-string-btn-1', 'linear-gradient(135deg, #ff0080, #7928ca)', 'Pink to violet'),
+        BTN('raw-string-btn-3', 'radial-gradient(circle, #fff, #2193b0)', 'Radial sky'),
+        BTN('object-btn-1', { from: 'primary', to: 'success', direction: 135 }, 'primary → success'),
+        BTN('object-btn-4', { stops: [{ color: 'primary', position: 0 }, { color: '#ffffff', position: 50 }, { color: 'success', position: 100 }] }, '3-stop with positions'),
+        BTN('preset-btn-sunset', 'gradient-sunset', 'Sunset'),
+        BTN('preset-btn-ocean', 'gradient-ocean', 'Ocean'),
+        BTN('preset-btn-forest', 'gradient-forest', 'Forest'),
+        BTN('preset-btn-fire', 'gradient-fire', 'Fire'),
+        BTN('preset-btn-midnight', 'gradient-midnight', 'Midnight'),
+        instance('OrigamTitle', { color: { from: 'primary', to: 'success' } as never, style: 'font-size: 48px; font-weight: 700;', 'data-cy': 'text-gradient-title' }, { id: 'title', slotContent: 'Gradient title' }),
+        instance('OrigamLabel', { color: 'gradient-sunset', style: 'font-size: 24px; font-weight: 600;', 'data-cy': 'text-gradient-label' }, { id: 'label', slotContent: 'Sunset label' })
+    ] }
+})
 
-const STORY = '/stories/story/components-stories-colorgradient-origamcolorgradient-story-vue'
+const openVariant = async (page: Page, _storyPath: string, _variant: string) => { await openBench(page, DESIGN) }
+
+const STORY = ''
 
 /**
  * Read the `background-image` value from the `useStyle`-injected CSS rule
@@ -58,7 +71,7 @@ const STORY = '/stories/story/components-stories-colorgradient-origamcolorgradie
  * injects a `#<id> { ... }` rule into the document head via `useStyleTag`.
  * This helper walks `document.styleSheets` to find that rule.
  */
-async function getInjectedBgImage (locator: ReturnType<ReturnType<typeof sandboxOf>['locator']>): Promise<string> {
+async function getInjectedBgImage (locator: import('@playwright/test').Locator): Promise<string> {
     return locator.evaluate((el: Element) => {
         const id = (el as HTMLElement).id
         if (!id) return ''

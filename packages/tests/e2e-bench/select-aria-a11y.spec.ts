@@ -1,8 +1,9 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { instance, openBench } from './_support/bench'
 
 /**
  * #1331 / #1425 — le menu ouvert d'`<origam-select>` suit le pattern WAI-ARIA
@@ -10,10 +11,21 @@ import { fileURLToPath } from 'node:url'
  * `role="menu"`, des `option` sans contrôle interactif imbriqué, et le bouton
  * de fermeture d'une pastille nomme sa valeur. Verdict axe en navigateur réel.
  */
-const STORY_ID = 'components-stories-select-origamselect-story-vue'
-const STORY = resolve(dirname(fileURLToPath(import.meta.url)), '../../stories/components/stories/Select/OrigamSelect.story.vue')
-const variantIndex = (title: string) =>
-    [ ...readFileSync(STORY, 'utf8').matchAll(/<Variant\b[^>]*?\btitle\s*=\s*"([^"]*)"/gs) ].map((m) => m[1]).indexOf(title)
+// The two Histoire Variants this spec opened by title (#1727).
+const STRING_ITEMS = ['France', 'Germany', 'Spain', 'Italy', 'Portugal']
+const GROUPED_ITEMS = [
+    { type: 'subheader', title: 'Automatic' },
+    { value: 'linkedin', title: 'LinkedIn' },
+    { value: 'bluesky', title: 'Bluesky' },
+    { type: 'divider' },
+    { type: 'subheader', title: 'Manual' },
+    { value: 'instagram', title: 'Instagram' }
+]
+const SCENES = {
+    'Items - subheader / divider': instance('OrigamSelect', { items: GROUPED_ITEMS, label: 'Networks', 'data-cy': 'select-grouped-items' }),
+    'Multiple - closable chips': instance('OrigamSelect', { modelValue: ['France', 'Germany'], items: STRING_ITEMS, autocomplete: true, chips: true, closableChips: true, multiple: true, label: 'Closable chips', 'data-cy': 'select-closable-chips' })
+} as const
+const open = (page: Page, variant: keyof typeof SCENES) => openBench(page, SCENES[variant])
 
 const CASES = [
     { name: 'single', variant: 'Items - subheader / divider', cy: 'select-grouped-items' },
@@ -23,8 +35,7 @@ const CASES = [
 for (const c of CASES) {
     test.describe(`OrigamSelect ARIA, menu ouvert — ${c.name}`, () => {
         test('axe : 0 serious/critical, un seul combobox, pas de role=menu', async ({ page }) => {
-            await page.goto(`/stories/story/${STORY_ID}?variantId=${STORY_ID}-${variantIndex(c.variant)}`, { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await open(page, c.variant)
             await sandbox.locator(`[data-cy="${c.cy}"]`).first().locator('.origam-field').click()
             await expect(sandbox.locator('[role="option"]').first()).toBeVisible()
 
@@ -32,18 +43,17 @@ for (const c of CASES) {
             expect(comboboxes).toEqual([ 'INPUT' ])
             await expect(sandbox.locator('[role="menu"]')).toHaveCount(0)
 
-            // axe descend dans l'iframe du sandbox, là où vit le menu téléporté.
+            // axe sees the whole bench page (menu teleported included); the bench's own event log is not the DS.
             const axe = await new AxeBuilder({ page }).analyze()
-            const inSandbox = (v: { nodes: { target: unknown[] }[] }) => v.nodes.some((n) => n.target.length > 1 && String(n.target[0]).startsWith('iframe'))
-            const bad = axe.violations.filter((v) => (v.impact === 'serious' || v.impact === 'critical') && inSandbox(v))
+            const inScene = (v: { nodes: { target: unknown[] }[] }) => v.nodes.some((n) => !n.target.some((t) => String(t).includes('host-bench-events')))
+            const bad = axe.violations.filter((v) => (v.impact === 'serious' || v.impact === 'critical') && inScene(v))
             expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([])
         })
     })
 }
 
 test('multiple : option sans contrôle interactif, fermeture de pastille nomme la valeur', async ({ page }) => {
-    await page.goto(`/stories/story/${STORY_ID}?variantId=${STORY_ID}-${variantIndex('Multiple - closable chips')}`, { waitUntil: 'domcontentloaded' })
-    const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+    const sandbox = await open(page, 'Multiple - closable chips')
     await sandbox.locator('[data-cy="select-closable-chips"] .origam-field').click()
     const opts = sandbox.locator('[role="option"]')
     await expect(opts.first()).toBeVisible()
@@ -55,8 +65,7 @@ test('multiple : option sans contrôle interactif, fermeture de pastille nomme l
 })
 
 test('multiple : un clic DANS la case (inert) bascule l\'option, et la listbox ne porte plus aria-live', async ({ page }) => {
-    await page.goto(`/stories/story/${STORY_ID}?variantId=${STORY_ID}-${variantIndex('Multiple - closable chips')}`, { waitUntil: 'domcontentloaded' })
-    const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+    const sandbox = await open(page, 'Multiple - closable chips')
     await sandbox.locator('[data-cy="select-closable-chips"] .origam-field').click()
     await expect(sandbox.locator('[role="listbox"]')).not.toHaveAttribute('aria-live', /.+/)
     const spain = sandbox.locator('[role="option"]', { hasText: 'Spain' })
@@ -77,8 +86,7 @@ test('région live « aucun résultat » : texte de la locale, masquée visuelle
     const noData: string = en.origam.no_data_text
     expect(noData).toBeTruthy()
 
-    await page.goto(`/stories/story/${STORY_ID}?variantId=${STORY_ID}-${variantIndex('Multiple - closable chips')}`, { waitUntil: 'domcontentloaded' })
-    const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+    const sandbox = await open(page, 'Multiple - closable chips')
     const select = sandbox.locator('[data-cy="select-closable-chips"]')
     const live = select.locator('output.origam-select__announcement')
 

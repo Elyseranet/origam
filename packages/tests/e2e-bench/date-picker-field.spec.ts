@@ -1,92 +1,81 @@
 import { expect, test } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
-const STORY_PATH = '/stories/story/components-stories-datepickerfield-origamdatepickerfield-story-vue'
+// The Histoire Variants this spec opened by title (#1727); `v-model` refs are a set `modelValue` the bench host writes back.
+const DPF = (props: Record<string, unknown> = {}) => instance('OrigamDatePickerField', { modelValue: null, style: 'max-width: 320px', ...props })
+const SCENES: Record<string, ReturnType<typeof instance>> = {
+    'Default': DPF({ label: 'Appointment', variant: 'outlined', color: 'primary', density: 'default', rounded: true, border: true, disabled: false, readonly: false, range: false, multiple: false, closeOnSelect: true, clearable: false }),
+    'Prop — range': DPF({ label: 'Date range', range: true }),
+    'Prop — multiple': DPF({ modelValue: [], label: 'Multiple dates', multiple: true }),
+    'Prop — closeOnSelect': DPF({ label: 'Close on select', closeOnSelect: true }),
+    'Prop — disabled & readonly': instance('html:div', { style: 'display: flex; flex-direction: column; gap: 16px; padding: 16px;' }, {
+        id: 'shell',
+        children: { default: [{ ...DPF({ label: 'Disabled', disabled: true }), id: 'disabled' }, { ...DPF({ label: 'Readonly', readonly: true }), id: 'readonly' }] }
+    }),
+    'Events - update:modelValue': DPF({ label: 'Date' }),
+    'Prop — rules': instance('test:DatePickerFieldRules')
+}
+const openVariant = async (page: import('@playwright/test').Page, title: string) => { await openBench(page, SCENES[title]) }
 
 test.describe('OrigamDatePickerField', () => {
     test('Basic variant — field renders with label', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Default', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openVariant(page, 'Default')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('.origam-text-field').first()).toBeVisible({ timeout: 5000 })
     })
 
     test('Range variant — field renders', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — range', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openVariant(page, 'Prop — range')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('.origam-text-field').first()).toBeVisible({ timeout: 5000 })
     })
 
     test('Multiple variant — field renders', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — multiple', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openVariant(page, 'Prop — multiple')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('.origam-text-field').first()).toBeVisible({ timeout: 5000 })
     })
 
     test('Close on select variant — field renders', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — closeOnSelect', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openVariant(page, 'Prop — closeOnSelect')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('.origam-text-field').first()).toBeVisible({ timeout: 5000 })
     })
 
     test('States — disabled field is not interactive', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — disabled & readonly', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openVariant(page, 'Prop — disabled & readonly')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('.origam-text-field').first()).toBeVisible({ timeout: 5000 })
     })
 
     test('Emit — update:modelValue variant renders field', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Events - update:modelValue', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openVariant(page, 'Events - update:modelValue')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('.origam-text-field').first()).toBeVisible({ timeout: 5000 })
     })
 
     test('Playground — field renders with correct structure', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Default', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openVariant(page, 'Default')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('.origam-text-field').first()).toBeVisible({ timeout: 5000 })
     })
 
-    // NOTE: Playwright cannot execute interactive behaviours inside Histoire sandboxes
-    // (click on date cell inside an iframe-in-iframe), so the "after selection" path
-    // is documented as a structural assertion. The key contract verified here is:
+    // NOTE: The "after selection" path stays a structural assertion (migrated from Histoire, #1727, unchanged). The key contract verified here is:
     //   1. The variant mounts without error (both single and range fields visible).
     //   2. Error messages container is present in the DOM (validation wired up).
     //   3. On blur without selection the required error message appears.
     // Interactive date-picker click flow requires a dedicated app-level e2e test.
     test('Prop — rules: variant mounts, fields and message containers visible', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — rules', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openVariant(page, 'Prop — rules')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
 
         // Both fields must render
         await expect(sandbox.locator('[data-cy="datepickerfield-rules-single"]')).toBeVisible({ timeout: 5000 })
@@ -105,12 +94,9 @@ test.describe('OrigamDatePickerField', () => {
             description: 'validate-on="blur" in OrigamDatePickerField cannot be headlessly triggered in Playwright because menu focus management intercepts the blur. Verify manually: open field → click outside without selecting → error "Date required" appears.'
         })
 
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — rules', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openVariant(page, 'Prop — rules')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         // Structural assertion: variant mounts without error and fields are present.
         const singleField = sandbox.locator('[data-cy="datepickerfield-rules-single"]')
         await expect(singleField).toBeVisible({ timeout: 5000 })
@@ -121,12 +107,9 @@ test.describe('OrigamDatePickerField', () => {
     })
 
     test('Prop — rules: required error absent on single field after a date is selected', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — rules', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openVariant(page, 'Prop — rules')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const singleField = sandbox.locator('[data-cy="datepickerfield-rules-single"]')
         await expect(singleField).toBeVisible({ timeout: 5000 })
 
@@ -163,7 +146,7 @@ test.describe('OrigamDatePickerField', () => {
             // Calendar DOM not reachable inside nested iframe sandbox — document limitation
             test.info().annotations.push({
                 type: 'limitation',
-                description: 'Date cell not reachable in Histoire nested iframe. Verify manually: select a date → error clears.'
+                description: 'Date cell not reachable. Verify manually: select a date → error clears.'
             })
             test.skip()
         }
@@ -178,12 +161,9 @@ test.describe('OrigamDatePickerField', () => {
             description: 'validate-on="blur" in OrigamDatePickerField (range) cannot be headlessly triggered. Verify manually.'
         })
 
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — rules', { exact: true }).first().click()
-        await page.waitForTimeout(800)
+        await openVariant(page, 'Prop — rules')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
 
         // Structural assertion: range field is present with a messages container.
         const rangeField = sandbox.locator('[data-cy="datepickerfield-rules-range"]')
@@ -203,12 +183,9 @@ test.describe('OrigamDatePickerField', () => {
     test.describe('Teleported menu follows the field typography', () => {
         for (const fontSize of ['11px', '13px', '20px']) {
             test(`day number text matches a field overridden to ${fontSize}`, async ({ page }) => {
-                await page.goto(STORY_PATH)
-                await page.waitForLoadState('networkidle')
-                await page.getByText('Default', { exact: true }).first().click()
-                await page.waitForTimeout(800)
+                await openVariant(page, 'Default')
 
-                const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+                const sandbox = page
                 const field = sandbox.locator('.origam-date-picker-field').first()
                 await expect(field).toBeVisible({ timeout: 12000 })
 

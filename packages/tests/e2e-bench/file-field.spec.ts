@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
 /**
  * OrigamFileField — 11 PDF-aligned display modes (Phase 3 ·N).
@@ -19,21 +20,28 @@ import { expect, test } from '@playwright/test'
  *
  * Conventions:
  *   - `getByRole('link', { name, exact })` for variant nav (NOT getByText).
- *   - The Histoire sandbox is iframed; component locators go through
- *     `page.frameLocator('iframe[src*="__sandbox"]')`.
+ *   - Migre de Histoire vers le banc (#1727): no sandbox iframe, locators go through `page`.
  *   - Cross-Variant assertions are the bare minimum to detect a silently
  *     broken prop (per the "test-as-you-build" rule in CLAUDE.md).
  */
-const STORY_PATH = '/stories/story/components-stories-filefield-origamfilefield-story-vue'
+const FF = (props: Record<string, unknown>) => instance('OrigamFileField', { ...props, style: 'max-width: 400px' })
 
-const navigateToVariant = async (page: import('@playwright/test').Page, name: string) => {
-    await page.goto(STORY_PATH)
-    await page.waitForLoadState('networkidle')
-    await page.getByRole('link', { name, exact: true }).click()
-    // Histoire mounts the new variant inside the sandbox iframe; give it a
-    // tick to swap the preview.
-    await page.waitForTimeout(800)
+// The Histoire Variants this spec used to open by title (#1727). `v-model` refs become a set `modelValue` (the bench
+// host writes `update:modelValue` back into it); the two seeded dropzones carry real `File`s, hence a test component.
+const SCENES: Record<string, ReturnType<typeof instance>> = {
+    'Prop — single + paperclip': FF({ modelValue: null, label: 'Document', display: 'list', 'data-cy': 'file-field-single-paperclip' }),
+    'Prop — empty state': FF({ modelValue: null, label: 'Document', placeholder: 'No file selected', 'data-cy': 'file-field-empty' }),
+    'Prop — multiple (chips)': FF({ modelValue: [], label: 'Documents', multiple: true, display: 'chips', 'data-cy': 'file-field-chips' }),
+    'Prop — multiple (counter)': FF({ modelValue: [], label: 'Documents', multiple: true, display: 'counter', 'data-cy': 'file-field-counter' }),
+    'Prop — dropzone (empty)': FF({ modelValue: null, label: 'Upload', dropzone: true, 'data-cy': 'file-field-dropzone-empty' }),
+    'Prop — dropzone (single file)': instance('test:FileFieldDropzoneSingle'),
+    'Prop — dropzone (multiple files)': instance('test:FileFieldDropzoneMultiple'),
+    'Prop — dropzone (error)': FF({ modelValue: null, label: 'Upload', dropzone: true, error: 'File is too large — max 2 MB allowed', 'data-cy': 'file-field-dropzone-error' }),
+    'Prop — disabled & readonly': FF({ modelValue: null, label: 'Upload', dropzone: true, disabled: true, 'data-cy': 'file-field-disabled' }),
+    'Prop — showSize': FF({ modelValue: [], label: 'Upload', multiple: true, showSize: true, 'data-cy': 'file-field-show-size' })
 }
+
+const navigateToVariant = (page: import('@playwright/test').Page, name: string) => openBench(page, SCENES[name])
 
 test.describe('OrigamFileField — PDF P3 11 modes', () => {
     // Mode 11 (Show size) drives a native file-input change event through
@@ -48,7 +56,7 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
     test('Mode 1 — Single + paperclip: file input + paperclip prepend', async ({ page }) => {
         await navigateToVariant(page, 'Prop — single + paperclip')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('[data-cy="file-field-single-paperclip"]')
 
         await expect(root).toBeVisible({ timeout: 5000 })
@@ -60,7 +68,7 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
     test('Mode 2 — Empty: placeholder text visible, no files', async ({ page }) => {
         await navigateToVariant(page, 'Prop — empty state')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('[data-cy="file-field-empty"]')
 
         await expect(root).toBeVisible({ timeout: 5000 })
@@ -76,7 +84,7 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
     test('Mode 3 — Multiple chips: each file is a closable chip', async ({ page }) => {
         await navigateToVariant(page, 'Prop — multiple (chips)')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('[data-cy="file-field-chips"]')
 
         await expect(root).toBeVisible({ timeout: 5000 })
@@ -98,7 +106,7 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
     test('Mode 4 — Multiple counter: counter pill + "{n} files" text', async ({ page }) => {
         await navigateToVariant(page, 'Prop — multiple (counter)')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('[data-cy="file-field-counter"]')
 
         await expect(root).toBeVisible({ timeout: 5000 })
@@ -132,7 +140,7 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
     test('Mode 5 — Dropzone empty: dropzone mounted, no --dragging', async ({ page }) => {
         await navigateToVariant(page, 'Prop — dropzone (empty)')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('[data-cy="file-field-dropzone-empty"]')
 
         await expect(root).toBeVisible({ timeout: 5000 })
@@ -144,7 +152,7 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
     test('#1383 — Dropzone: keyboard focus on the input paints a visible ring on the dropzone', async ({ page }) => {
         await navigateToVariant(page, 'Prop — dropzone (empty)')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('[data-cy="file-field-dropzone-empty"]')
         const zone = root.locator('.origam-file-field__dropzone')
         await expect(zone).toBeVisible({ timeout: 5000 })
@@ -164,7 +172,7 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
         // dropzone variant and fire a synthetic dragenter to trigger the state.
         await navigateToVariant(page, 'Prop — dropzone (empty)')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('[data-cy="file-field-dropzone-empty"]')
         const zone = root.locator('.origam-file-field__dropzone')
 
@@ -184,7 +192,7 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
     test('Mode 7 — Dropzone single: collapsed card preview', async ({ page }) => {
         await navigateToVariant(page, 'Prop — dropzone (single file)')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('[data-cy="file-field-dropzone-single"]')
 
         await expect(root).toBeVisible({ timeout: 5000 })
@@ -199,7 +207,7 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
     test('Mode 8 — Dropzone multiple: file cards stacked', async ({ page }) => {
         await navigateToVariant(page, 'Prop — dropzone (multiple files)')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('[data-cy="file-field-dropzone-multiple"]')
 
         await expect(root).toBeVisible({ timeout: 5000 })
@@ -214,7 +222,7 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
     test('Mode 9 — Dropzone error: --error class + message visible', async ({ page }) => {
         await navigateToVariant(page, 'Prop — dropzone (error)')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('[data-cy="file-field-dropzone-error"]')
 
         await expect(root).toBeVisible({ timeout: 5000 })
@@ -230,7 +238,7 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
     test('Mode 10 — Disabled: input disabled + dropzone has pointer-events:none', async ({ page }) => {
         await navigateToVariant(page, 'Prop — disabled & readonly')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('[data-cy="file-field-disabled"]')
 
         await expect(root).toBeVisible({ timeout: 5000 })
@@ -249,7 +257,7 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
     test('Mode 11 — Show size: filename + size suffix visible', async ({ page }) => {
         await navigateToVariant(page, 'Prop — showSize')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const root = sandbox.locator('[data-cy="file-field-show-size"]')
 
         await expect(root).toBeVisible({ timeout: 5000 })

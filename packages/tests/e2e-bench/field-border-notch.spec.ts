@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { selectHstOption } from './_support/histoire-controls'
+import { instance, openBench, setProps } from './_support/bench'
 
 /**
  * Issue #726 — `border` / `outlined` must feed the FIELD's notched outline,
@@ -45,31 +45,19 @@ import { selectHstOption } from './_support/histoire-controls'
  * whole outline is `var(--origam-field---border-*)`-driven.
  */
 
-const TEXTFIELD = 'components-stories-textfield-origamtextfield-story-vue'
-const SELECT    = 'components-stories-select-origamselect-story-vue'
-const FIELD     = 'components-stories-field-origamfield-story-vue'
-const SWITCH    = 'components-stories-switch-origamswitch-story-vue'
+// Histoire's `Design` Variant (index 0) of each story (#1727); the `Border` / `Label` controls are `setProps` on the mounted instance.
+const TEXTFIELD = instance('OrigamTextField', { label: 'Label', color: 'primary' }, { id: 'c' })
+const SELECT = instance('OrigamSelect', { label: 'Select', color: 'primary', items: ['France', 'Germany', 'Spain', 'Italy', 'Portugal'] }, { id: 'c' })
+const FIELD = instance('test:FieldNativeInput', { label: 'Field label', color: 'primary' }, { id: 'c' })
+const SWITCH = instance('OrigamSwitch', { label: 'Switch', color: 'primary' }, { id: 'c' })
 
-/**
- * Le libelle `BORDER_OPTIONS` de l'echelon utilitaire `thick`.
- *
- * ⛔ IL DOIT CORRESPONDRE AU CARACTERE PRES a l'entree de
- * `packages/stories/const/border.const.ts` : `selectHstOption` clique via
- * `getByText(..., { exact: true })`.
- *
- * Cette constante disait `3px`. `#730` / PR #791 (`fd9c5cbca`, 2026-09-16) a
- * corrige le libelle en `2px` — la valeur reellement rendue —, ce qui a rendu
- * CETTE spec rouge le jour meme : les 4 tests echouaient en
- * `locator.click: Test timeout of 60000ms exceeded`, l'option cliquee
- * n'existant plus. Personne ne l'a su : la spec est hors `GREEN_SPECS`, donc
- * AUCUN job de CI ne l'execute (#824). Elle est restee rouge et muette.
- */
-const BORDER_THICK = 'Width — thick (utility, 2px)'
+/** The `thick` rung of `BORDER_OPTIONS` ("Width — thick (utility, 2px)"). */
+const BORDER_THICK = 'thick'
 
-const sandboxOf = (page: Page) => page.frameLocator('iframe[src*="__sandbox"]')
+const sandboxOf = (page: Page) => page
 
-const open = async (page: Page, story: string, variant = 0) => {
-    await page.goto(`/stories/story/${story}?variantId=${story}-${variant}`, { waitUntil: 'domcontentloaded' })
+const open = async (page: Page, scene: ReturnType<typeof instance>) => {
+    await openBench(page, scene)
     await sandboxOf(page).locator('.origam-input, .origam-field').first().waitFor({ timeout: 20000 })
     await page.waitForTimeout(700)
 }
@@ -149,7 +137,7 @@ test.describe('#726 — border feeds the field notch, not the input root', () =>
     test.setTimeout(60000)
 
     test('TextField: border="thick" never crosses the floating label', async ({ page }) => {
-        await open(page, TEXTFIELD, 0)
+        await open(page, TEXTFIELD)
         await floatLabel(page)
 
         // Baseline: no border prop, label already uncrossed.
@@ -157,7 +145,7 @@ test.describe('#726 — border feeds the field notch, not the input root', () =>
         expect(baseline.labelFound).toBe(true)
         expect(baseline.area).toBe(0)
 
-        await selectHstOption(page, 'Border', BORDER_THICK)
+        await setProps(page, 'c', { border: BORDER_THICK })
         await floatLabel(page)
 
         const withBorder = await labelCrossingArea(page)
@@ -174,7 +162,7 @@ test.describe('#726 — border feeds the field notch, not the input root', () =>
     })
 
     test('Select: uncrossed by default AND with border="thick"', async ({ page }) => {
-        await open(page, SELECT, 0)
+        await open(page, SELECT)
         await floatLabel(page)
 
         // OrigamSelect declares `border: true` as its own default, so pre-fix
@@ -184,7 +172,7 @@ test.describe('#726 — border feeds the field notch, not the input root', () =>
         expect(byDefault.area).toBe(0)
         expect(await cssOf(page, '.origam-input', 'border-top-width')).toBe('0px')
 
-        await selectHstOption(page, 'Border', BORDER_THICK)
+        await setProps(page, 'c', { border: BORDER_THICK })
         await floatLabel(page)
 
         const withBorder = await labelCrossingArea(page)
@@ -194,12 +182,12 @@ test.describe('#726 — border feeds the field notch, not the input root', () =>
     })
 
     test('Field WITHOUT a label still paints its outline (no regression)', async ({ page }) => {
-        await open(page, FIELD, 0)
-        await selectHstOption(page, 'Border', BORDER_THICK)
+        await open(page, FIELD)
+        await setProps(page, 'c', { border: BORDER_THICK })
         await page.waitForTimeout(400)
 
         // Clear the label → the "no label" case the fix must not break.
-        await page.getByRole('textbox', { name: 'Label', exact: true }).fill('')
+        await setProps(page, 'c', { label: '' })
         await page.waitForTimeout(600)
 
         const field = sandboxOf(page).locator('.origam-field').first()
@@ -218,11 +206,11 @@ test.describe('#726 — border feeds the field notch, not the input root', () =>
     })
 
     test('Switch: a field-less OrigamInput keeps its own root border (no regression)', async ({ page }) => {
-        await open(page, SWITCH, 0)
+        await open(page, SWITCH)
 
         expect(await cssOf(page, '.origam-input', 'border-top-width')).toBe('0px')
 
-        await selectHstOption(page, 'Border', BORDER_THICK)
+        await setProps(page, 'c', { border: BORDER_THICK })
         await page.waitForTimeout(500)
 
         // No field here, so nothing was re-routed: useBorder still paints the

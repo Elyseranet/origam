@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
 /**
  * OrigamFileFieldListItem / OrigamFileFieldDragNDropItem — `downloadable`
@@ -18,52 +19,45 @@ import { expect, test } from '@playwright/test'
  *
  * Conventions (mirrors `file-field.spec.ts`):
  *   - `getByRole('link', { name, exact })` for variant nav, NOT getByText.
- *   - Component locators go through the `__sandbox` iframe.
+ *   - Migre de Histoire vers le banc (#1727): no iframe, locators go through `page`.
  *   - Assertions are on ABSOLUTE facts (button present / absent, accessible
  *     name non-empty), never on a mere difference between two readings.
  */
 
+// Both Variants wrap the item in the story's padded container (the list item in a `<ul role="list">`); the item is a
+// test component because its `file` prop is a `File` (#1727, G3). `downloadable` is the ONLY difference between the two.
+const ITEM = (name: 'ListItem' | 'DragNDropItem', fileName: string, downloadable: boolean) =>
+    instance(`test:FileField${name}Mock`, { fileName, ...(downloadable ? { downloadable: true } : {}) }, { id: 'item' })
+const SCENES = {
+    ListItem: (downloadable: boolean) => instance('html:ul', { role: 'list', style: 'padding: 24px; max-width: 480px; margin: 0; list-style: none;' }, {
+        id: 'list', children: { default: [ITEM('ListItem', downloadable ? 'downloadable.pdf' : 'removable.pdf', downloadable)] }
+    }),
+    DragNDropItem: (downloadable: boolean) => ITEM('DragNDropItem', downloadable ? 'downloadable.pdf' : 'removable.pdf', downloadable)
+}
+
 const STORIES = [
-    {
-        label: 'ListItem',
-        path: '/stories/story/components-stories-filefield-origamfilefieldlistitem-story-vue'
-    },
-    {
-        label: 'DragNDropItem',
-        path: '/stories/story/components-stories-filefield-origamfilefielddragndropitem-story-vue'
-    }
+    { label: 'ListItem' as const },
+    { label: 'DragNDropItem' as const }
 ]
 
 const DOWNLOAD_BTN = '[data-cy="file-field-item-download"]'
 
-const navigateToVariant = async (
-    page: import('@playwright/test').Page,
-    path: string,
-    name: string
-) => {
-    await page.goto(path)
-    await page.waitForLoadState('networkidle')
-    await page.getByRole('link', { name, exact: true }).click()
-    await page.waitForTimeout(800)
-}
+const open = (page: import('@playwright/test').Page, label: keyof typeof SCENES, name: string) =>
+    openBench(page, SCENES[label](name === 'Events - click:download'))
 
 for (const story of STORIES) {
     test.describe(`Origam FileField ${story.label} — downloadable (#418)`, () => {
         test.setTimeout(45000)
 
         test('renders a download button on the `downloadable` variant', async ({ page }) => {
-            await navigateToVariant(page, story.path, 'Events - click:download')
-
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await open(page, story.label, 'Events - click:download')
 
             await expect(sandbox.locator(DOWNLOAD_BTN).first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator(DOWNLOAD_BTN)).toHaveCount(1)
         })
 
         test('renders NO download button when `downloadable` is absent', async ({ page }) => {
-            await navigateToVariant(page, story.path, 'Events - click:remove')
-
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await open(page, story.label, 'Events - click:remove')
 
             // Wait for the item itself, so an empty count cannot be "the
             // variant had not mounted yet".
@@ -75,9 +69,7 @@ for (const story of STORIES) {
         })
 
         test('the download button carries a non-empty accessible name', async ({ page }) => {
-            await navigateToVariant(page, story.path, 'Events - click:download')
-
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await open(page, story.label, 'Events - click:download')
             const btn = sandbox.locator(DOWNLOAD_BTN).first()
 
             await expect(btn).toBeVisible({ timeout: 12000 })
@@ -91,9 +83,7 @@ for (const story of STORIES) {
         })
 
         test('the download button stays reachable and is not disabled', async ({ page }) => {
-            await navigateToVariant(page, story.path, 'Events - click:download')
-
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await open(page, story.label, 'Events - click:download')
             const btn = sandbox.locator(DOWNLOAD_BTN).first()
 
             await expect(btn).toBeVisible({ timeout: 12000 })

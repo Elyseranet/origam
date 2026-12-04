@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
 /**
  * Pattern canonique — navigation directe par variantId (cf. btn.spec.ts).
@@ -26,53 +27,62 @@ import { expect, test } from '@playwright/test'
  *  18  → Default (playground)
  */
 
-const STORY_ID   = 'components-stories-colorpickerfield-origamcolorpickerfield-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
-
+// The Histoire Variants this spec opened by index (#1727); `v-model` refs are a set `modelValue` the bench host writes back.
+const CPF = (props: Record<string, unknown> = {}, extra: Record<string, unknown> = {}) =>
+    instance('OrigamColorPickerField', { modelValue: null, label: 'Colour', style: 'max-width: 320px', ...props }, extra)
+const SCENES = {
+    playground: CPF({ label: 'Brand colour', closeOnSelect: false, disabled: false, readonly: false, clearable: false, loading: false }),
+    functional: instance('test:ColorPickerFieldRules', { closeOnSelect: false, openOnClear: false, loading: false, disabled: false, readonly: false, validateOn: 'blur', label: 'Colour' }),
+    states: instance('html:div', { style: 'display: flex; flex-direction: column; gap: 16px; padding: 16px; max-width: 320px;' }, {
+        id: 'shell',
+        children: { default: [CPF({ label: 'Disabled', disabled: true }, { id: 'disabled' }), CPF({ label: 'Readonly', readonly: true }, { id: 'readonly' })] }
+    }),
+    colorSelection: CPF({}, { slotTexts: { colorSelection: 'Custom colour selection' } }),
+    emit: CPF(),
+    rules: instance('test:ColorPickerFieldRules')
+}
 test.describe('OrigamColorPickerField', () => {
     test.setTimeout(45000)
 
     test('Basic variant — field renders with a visible input', async ({ page }) => {
-        await page.goto(variantUrl(18), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES.playground)
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('.origam-color-picker-field').first()).toBeVisible({ timeout: 12000 })
     })
 
     test('Functional — field renders under the closeOnSelect control', async ({ page }) => {
-        await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES.functional)
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('.origam-color-picker-field').first()).toBeVisible({ timeout: 12000 })
     })
 
     test('States — disabled state prevents menu from opening', async ({ page }) => {
-        await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES.states)
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('.origam-color-picker-field').first()).toBeVisible({ timeout: 12000 })
     })
 
     test('Slot — colorSelection renders custom content', async ({ page }) => {
-        await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES.colorSelection)
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('.origam-color-picker-field').first()).toBeVisible({ timeout: 12000 })
     })
 
     test('Emit — update:modelValue variant renders field', async ({ page }) => {
-        await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES.emit)
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('.origam-color-picker-field').first()).toBeVisible({ timeout: 12000 })
     })
 
     test('Playground — field renders and has the active-menu class when picker opens', async ({ page }) => {
-        await page.goto(variantUrl(18), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES.playground)
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const field = sandbox.locator('.origam-color-picker-field').first()
         await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -95,15 +105,12 @@ test.describe('OrigamColorPickerField', () => {
      *   2. After the user selects a colour (opens picker → clicks a swatch),
      *      the error message must disappear.
      *
-     * NOTE: This spec is written to run against a live Histoire server
-     * (`pnpm -F @origam/stories dev`). It cannot be run headlessly in a
-     * build-only CI environment without the dev server running.
-     * Run manually: `pnpm -F @origam/tests test:e2e -- --grep "rules"`
+     * Migre de Histoire vers le banc (#1727): runs headless against the built bench.
      */
     test('Prop — rules: error message appears when field is empty after blur', async ({ page }) => {
-        await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES.rules)
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
 
         // The field should be present and empty initially
         const field = sandbox.locator('[data-cy="colorpickerfield-rules"]')
@@ -184,9 +191,9 @@ test.describe('OrigamColorPickerField', () => {
      * OrigamColorPicker.vue:159-180.
      */
     test.fail('Prop — rules: error message disappears after a colour is selected', async ({ page }) => {
-        await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES.rules)
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const field = sandbox.locator('[data-cy="colorpickerfield-rules"]')
         await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -232,8 +239,8 @@ test.describe('OrigamColorPickerField', () => {
     test.describe('Teleported menu follows the field typography', () => {
         for (const fontSize of ['11px', '13px', '20px']) {
             test(`channel label text matches a field overridden to ${fontSize}`, async ({ page }) => {
-                await page.goto(variantUrl(18), { waitUntil: 'domcontentloaded' })
-                const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+                await openBench(page, SCENES.playground)
+                const sandbox = page
                 const field = sandbox.locator('.origam-color-picker-field').first()
                 await expect(field).toBeVisible({ timeout: 12000 })
 

@@ -1,8 +1,28 @@
 import { expect, test } from '@playwright/test'
+import { instance, openBench, setProps } from './_support/bench'
 
-import { toggleHstCheckbox } from './_support/histoire-controls'
+const today = new Date().toISOString().slice(0, 10)
+const minDate = new Date(new Date().setDate(new Date().getDate() - 30)).toISOString().slice(0, 10)
+const maxDate = new Date(new Date().setDate(new Date().getDate() + 30)).toISOString().slice(0, 10)
 
-const STORY_PATH = '/stories/story/components-stories-datepicker-origamdatepicker-story-vue'
+// The Histoire Variants this spec opened by title (#1727); `v-model` refs are a set `modelValue` the bench host writes back.
+const DP = (props: Record<string, unknown>, extra: Record<string, unknown> = {}) => instance('OrigamDatePicker', props, { id: 'dp', ...extra })
+const SCENES: Record<string, ReturnType<typeof instance>> = {
+    'Prop — modelValue (single date)': DP({ modelValue: today, 'data-cy': 'date-picker-single' }),
+    'Prop — range': DP({ modelValue: [], range: true, 'data-cy': 'date-picker-range' }),
+    'Prop — multiple': DP({ modelValue: [], multiple: true, 'data-cy': 'date-picker-multiple' }),
+    'Prop — min & max (date constraints)': DP({ modelValue: today, min: minDate, max: maxDate, 'data-cy': 'date-picker-constraints' }),
+    'Prop — showWeek': DP({ modelValue: today, showWeek: true, 'data-cy': 'date-picker-show-week' }),
+    'Design': DP({ bgColor: 'primary', viewMode: 'month', 'data-cy': 'date-picker-design' }),
+    'Slots - Header': DP({ modelValue: today, 'data-cy': 'date-picker-slot-header' }, { slotTexts: { header: 'Custom header' } }),
+    'Slots - Actions': DP({ modelValue: today, 'data-cy': 'date-picker-slot-actions' }, { children: { actions: [
+        instance('OrigamBtn', { color: 'primary', text: 'OK', size: 'small' }, { id: 'ok' }),
+        instance('OrigamBtn', { text: 'Cancel', size: 'small' }, { id: 'cancel' })
+    ] } }),
+    'Events - update:modelValue': DP({ modelValue: today, 'data-cy': 'date-picker-emit-model-value' }),
+    'Default': DP({ modelValue: today, bgColor: 'primary', viewMode: 'month', 'data-cy': 'date-picker-playground' })
+}
+const openVariant = async (page: import('@playwright/test').Page, title: string) => { await openBench(page, SCENES[title]) }
 
 /**
  * OrigamDatePicker — e2e spec.
@@ -16,47 +36,37 @@ const STORY_PATH = '/stories/story/components-stories-datepicker-origamdatepicke
  */
 test.describe('OrigamDatePicker', () => {
     test('Single date variant — calendar grid is visible', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — modelValue (single date)', { exact: true }).first().click()
+        await openVariant(page, 'Prop — modelValue (single date)')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('[data-cy="date-picker-single"]').first()).toBeVisible({ timeout: 10000 })
     })
 
     test('Range variant — picker renders in range mode', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — range', { exact: true }).first().click()
+        await openVariant(page, 'Prop — range')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('[data-cy="date-picker-range"]').first()).toBeVisible({ timeout: 10000 })
     })
 
     test('Multiple variant — picker renders in multiple mode', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — multiple', { exact: true }).first().click()
+        await openVariant(page, 'Prop — multiple')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('[data-cy="date-picker-multiple"]').first()).toBeVisible({ timeout: 10000 })
     })
 
     test('Constraints variant — picker renders with min/max', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — min & max (date constraints)', { exact: true }).first().click()
+        await openVariant(page, 'Prop — min & max (date constraints)')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('[data-cy="date-picker-constraints"]').first()).toBeVisible({ timeout: 10000 })
     })
 
     test('Show week numbers — picker has show-week class', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — showWeek', { exact: true }).first().click()
+        await openVariant(page, 'Prop — showWeek')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const picker = sandbox.locator('[data-cy="date-picker-show-week"]').first()
         await expect(picker).toBeVisible({ timeout: 10000 })
         await expect(picker).toHaveClass(/origam-date-picker--show-week/)
@@ -69,37 +79,31 @@ test.describe('OrigamDatePicker', () => {
     // Les trois tests suivants couvrent : le header par defaut est rendu, le
     // controle le masque reellement, et le slot le remplace reellement.
     test('Design variant — header is rendered by default', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Design', { exact: true }).first().click()
+        await openVariant(page, 'Design')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const picker = sandbox.locator('[data-cy="date-picker-design"]').first()
         await expect(picker).toBeVisible({ timeout: 10000 })
         await expect(picker.locator('.origam-date-picker-header')).toBeVisible({ timeout: 5000 })
     })
 
     test('Design variant — "Hide Header" checkbox actually removes the header', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Design', { exact: true }).first().click()
+        await openVariant(page, 'Design')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const picker = sandbox.locator('[data-cy="date-picker-design"]').first()
         await expect(picker).toBeVisible({ timeout: 10000 })
         await expect(picker.locator('.origam-date-picker-header')).toBeVisible({ timeout: 5000 })
 
-        await toggleHstCheckbox(page, 'Hide Header')
+        await setProps(page, 'dp', { hideHeader: true })
 
         await expect(picker.locator('.origam-date-picker-header')).toHaveCount(0)
     })
 
     test('Slots - Header — custom slot content replaces the default header', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Slots - Header', { exact: true }).first().click()
+        await openVariant(page, 'Slots - Header')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const picker = sandbox.locator('[data-cy="date-picker-slot-header"]').first()
         await expect(picker).toBeVisible({ timeout: 10000 })
 
@@ -110,39 +114,31 @@ test.describe('OrigamDatePicker', () => {
     })
 
     test('Slot — actions renders action buttons', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Slots - Actions', { exact: true }).first().click()
+        await openVariant(page, 'Slots - Actions')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('[data-cy="date-picker-slot-actions"]').first()).toBeVisible({ timeout: 10000 })
         await expect(sandbox.getByRole('button', { name: /ok/i })).toBeVisible({ timeout: 5000 })
     })
 
     test('Emit — update:modelValue variant renders picker', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Events - update:modelValue', { exact: true }).first().click()
+        await openVariant(page, 'Events - update:modelValue')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('[data-cy="date-picker-emit-model-value"]').first()).toBeVisible({ timeout: 10000 })
     })
 
     test('Playground — picker renders and allows date selection', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Default', { exact: true }).first().click()
+        await openVariant(page, 'Default')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         await expect(sandbox.locator('[data-cy="date-picker-playground"]').first()).toBeVisible({ timeout: 10000 })
     })
 
     test('Two-button toolbar — year -> month -> day flow, chevron pivot, arrows (#1365)', async ({ page }) => {
-        await page.goto(STORY_PATH)
-        await page.waitForLoadState('networkidle')
-        await page.getByText('Prop — modelValue (single date)', { exact: true }).first().click()
+        await openVariant(page, 'Prop — modelValue (single date)')
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const picker = sandbox.locator('[data-cy="date-picker-single"]').first()
         await expect(picker).toBeVisible({ timeout: 10000 })
 
