@@ -188,12 +188,10 @@
               <dt class="prop-list__dt">
                 <div class="prop-list__name-btn">
                   <span class="prop-list__name-mono">{{ item.label }}</span>
-                  <origam-clipboard
-                    size="x-small"
-                    elevation="0"
+                  <copy-button
                     :value="item.label"
+                    :label="item.label"
                     class="prop-list__copy-icon"
-                    :aria-label="`${t('reference.row_list.copy_label', 'Copy')} ${item.label}`"
                   />
                 </div>
 
