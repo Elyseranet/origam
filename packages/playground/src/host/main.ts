@@ -1,10 +1,12 @@
 import { createApp } from 'vue'
 import { createOrigam } from 'origam'
+import { origamTheme } from 'origam/themes'
 import 'origam/styles'
 import HostApp from './HostApp.vue'
 import { catalogNameOfTag, CATALOG_COMPONENT_NAMES, loadCatalogDefinitions } from '../utils/Commons/catalog.util'
 import { collectComponentNames } from '../utils/Commons/scene-instance.util'
 import { resolveExternalScene } from '../utils/Commons/scene-param.util'
+import { BENCH_PARAM } from '../consts/Commons/scene-param.const'
 
 /*
  * The standalone host — "a minimal page to open it" (lot 2, see README).
@@ -17,9 +19,22 @@ import { resolveExternalScene } from '../utils/Commons/scene-param.util'
  * #1441 — a scene (`?scene=`) or a one-component shortcut (`?component=`)
  * is resolved BEFORE mounting, so the registry can be seeded with the
  * definitions it names. See README, "Pilotage externe".
+ *
+ * #1727 — `?bench=1` reproduces the frame Histoire gave every story
+ * (`packages/stories/histoire.setup.ts`): the DS's own `origamTheme` (its
+ * `components` block sets e.g. Btn's `size: 'small'`, which the e2e specs
+ * assert), `data-theme="light"`, and the MDI icon font. Without the same
+ * frame a migrated spec would measure a different render.
  */
+const params = new URLSearchParams(window.location.search)
+const bench = params.has(BENCH_PARAM)
 const knownNames = new Set(CATALOG_COMPONENT_NAMES)
-const external = resolveExternalScene(window.location.search, name => knownNames.has(name), catalogNameOfTag)
+const external = resolveExternalScene(params, name => knownNames.has(name), catalogNameOfTag)
 const extraDefinitions = external.status === 'scene' ? await loadCatalogDefinitions(collectComponentNames(external.scene.roots)) : []
 
-createApp(HostApp, { external, extraDefinitions }).use(createOrigam()).mount('#app')
+if (bench) {
+    document.documentElement.setAttribute('data-theme', 'light')
+    await import('@mdi/font/css/materialdesignicons.css')
+}
+
+createApp(HostApp, { external, extraDefinitions, bench }).use(createOrigam(bench ? { themes: origamTheme } : undefined)).mount('#app')

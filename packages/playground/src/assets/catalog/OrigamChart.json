@@ -7,13 +7,12 @@
     {
       "name": "type",
       "label": "type",
-      "tsType": "\"map\" | \"line\" | \"area\" | \"bar\" | \"column\" | \"pie\" | \"donut\" | \"scatter\" | \"radar\" | \"spline\" | \"stepped-line\" | \"gauge\" | \"pyramid\" | \"funnel\" | \"honeycomb\" | \"treemap\" | \"sankey\" | \"word-cloud\" | \"heatmap\" | \"sunburst\" | \"box-plot\" | \"pictorial\" | \"candlestick\" | \"streamgraph\" | \"variwide\" | \"polar-bar\" | \"bullet\" | \"pareto\" | \"sparkline\" | undefined",
+      "tsType": "\"line\" | \"area\" | \"bar\" | \"column\" | \"pie\" | \"donut\" | \"scatter\" | \"radar\" | \"spline\" | \"stepped-line\" | \"gauge\" | \"pyramid\" | \"funnel\" | \"honeycomb\" | \"treemap\" | \"sankey\" | \"word-cloud\" | \"heatmap\" | \"sunburst\" | \"box-plot\" | \"pictorial\" | \"candlestick\" | \"streamgraph\" | \"variwide\" | \"polar-bar\" | \"bullet\" | \"pareto\" | \"map\" | \"sparkline\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "line",
       "hasFactoryDefault": false,
       "options": [
-        "map",
         "line",
         "area",
         "bar",
@@ -41,6 +40,7 @@
         "polar-bar",
         "bullet",
         "pareto",
+        "map",
         "sparkline"
       ],
       "control": "select",

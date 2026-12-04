@@ -91,6 +91,8 @@ const GREEN_SPECS = [
     // #1654 — verte avec le correctif, rouge sur le parent (Chromium, E2E_STATIC=1, port isole).
     'alert-status-surface.spec.ts',
     'alert-border.spec.ts',
+    // #1744 — rouge sur le parent (54 / 56), verte 65/65 avec le correctif (Chromium, E2E_STATIC=1, port isole).
+    'tonal-intent.spec.ts',
     'badge.spec.ts',
     'checkbox.spec.ts',
     'switch.spec.ts',

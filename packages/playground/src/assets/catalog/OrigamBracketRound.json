@@ -88,20 +88,20 @@
     {
       "name": "color",
       "label": "color",
-      "tsType": "\"success\" | \"info\" | \"warning\" | \"ghost\" | \"primary\" | \"neutral\" | \"secondary\" | \"danger\" | undefined",
+      "tsType": "\"neutral\" | \"primary\" | \"secondary\" | \"ghost\" | \"success\" | \"warning\" | \"danger\" | \"info\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "primary",
       "hasFactoryDefault": false,
       "options": [
-        "success",
-        "info",
-        "warning",
-        "ghost",
-        "primary",
         "neutral",
+        "primary",
         "secondary",
-        "danger"
+        "ghost",
+        "success",
+        "warning",
+        "danger",
+        "info"
       ],
       "control": "select",
       "description": "Forward intent color.",

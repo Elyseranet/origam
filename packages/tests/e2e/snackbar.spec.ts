@@ -17,7 +17,8 @@ import { expect, test } from '@playwright/test'
  *   5  → Slots - Prepend
  *   6  → Slots - Text
  *   7  → Slots - Action
- *   8  → Default (playground)
+ *   8  → Prop — tonal (matrix)   (#1744)
+ *   9  → Default (playground)
  *
  * ## DOM structure (verified via Playwright probe)
  *
@@ -377,20 +378,20 @@ test.describe('OrigamSnackbar', () => {
     })
 
     // ------------------------------------------------------------------ //
-    // DEFAULT — playground (index 8)                                       //
+    // DEFAULT — playground (index 9)                                       //
     // init: { text: 'Snackbar message', timeout: 5000, multiLine: false,  //
     //         vertical: false, timer: false }                              //
     // ------------------------------------------------------------------ //
 
     test.describe('Default (playground)', () => {
         test('renders the show btn', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
+            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
             const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
             await expect(sandbox.locator('.origam-btn').first()).toBeVisible(VIS)
         })
 
         test('clicking show btn opens the snackbar', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
+            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
             const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
             await sandbox.locator('.origam-btn').first().click()
             await expect(
@@ -399,7 +400,7 @@ test.describe('OrigamSnackbar', () => {
         })
 
         test('playground snackbar displays the init text', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
+            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
             const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
             await sandbox.locator('.origam-btn').first().click()
             await expect(
