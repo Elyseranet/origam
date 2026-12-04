@@ -183,7 +183,7 @@ defineExpose({})
     }
 
     &__cross {
-        color: var(--origam-color__primary---600);
+        color: var(--origam-color__action--primary---fgSubtle);
     }
 
     &__description {
