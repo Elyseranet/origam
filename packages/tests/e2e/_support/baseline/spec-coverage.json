@@ -1,7 +1,6 @@
 [
     "api-docs-generated.spec.ts",
     "changelog.spec.ts",
-    "client-only.spec.ts",
     "composables.spec.ts",
     "home-benefits.spec.ts",
     "home-hero.spec.ts",
@@ -21,7 +20,6 @@
     "token-intent-contrast.spec.ts",
     "tokens-prefers-color-scheme.spec.ts",
     "types.spec.ts",
-    "utilities.spec.ts",
     "why-origam.spec.ts",
     "wireframe.spec.ts"
 ]

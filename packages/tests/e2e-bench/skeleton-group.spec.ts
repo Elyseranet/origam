@@ -1,5 +1,8 @@
-import { expect, test } from '@playwright/test'
-import type { Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
+
+/** Histoire variant position -> `variant` of the `SkeletonGroupScenes` bench fixture (same markup, same data-cy). */
+const VARIANTS = ['design', 'functional', 'slots-default', 'default']
 
 /**
  * OrigamSkeletonGroup — e2e spec (#1073 lot 1)
@@ -15,17 +18,14 @@ import type { Page } from '@playwright/test'
  * the zone, blocks out of the accessibility tree, one animation clock.
  */
 
-const STORY_ID   = 'components-stories-skeleton-origamskeletongroup-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
 
 const READY = 12000
 
 const open = async (page: Page, idx: number, reducedMotion: 'reduce' | 'no-preference' = 'no-preference') => {
     await page.emulateMedia({ reducedMotion })
-    await page.goto(variantUrl(idx), { waitUntil: 'domcontentloaded' })
-    const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+    await openBench(page, instance('test:SkeletonGroupScenes', { variant: VARIANTS[idx] }))
+    const sandbox = page
     await expect(sandbox.locator('.origam-skeleton-group').first()).toBeVisible({ timeout: READY })
     return sandbox
 }

@@ -1,5 +1,8 @@
-import { expect, test } from '@playwright/test'
-import type { FrameLocator, Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
+
+/** Histoire variant position -> `variant` of the `ParallaxLayerScenes` bench fixture (same markup, same data-cy). */
+const VARIANTS = ['design', 'functional', 'origin', 'scroll-container', 'slots-default', 'default']
 
 /**
  * #1603 — OrigamParallax : origine du defilement, axe du chemin CSS,
@@ -13,12 +16,10 @@ import type { FrameLocator, Page } from '@playwright/test'
  * Chaque mesure lit le rect du plan relativement a l'hote.
  */
 
-const STORY_ID = 'components-stories-parallax-origamparallaxlayer-story-vue'
-const urlOf = (idx: number) => `/stories/story/${STORY_ID}?variantId=${STORY_ID}-${idx}`
 
-async function open (page: Page, idx: number, ready: string): Promise<FrameLocator> {
-    await page.goto(urlOf(idx), { waitUntil: 'domcontentloaded' })
-    const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+async function open (page: Page, idx: number, ready: string): Promise<Page> {
+    await openBench(page, instance('test:ParallaxLayerScenes', { variant: VARIANTS[idx] }))
+    const sandbox = page
     await expect(sandbox.locator(`[data-cy="${ready}"]`)).toBeVisible({ timeout: 12000 })
     // Laisse passer le premier tick rAF / l'enregistrement des plans.
     await page.waitForTimeout(400)
@@ -26,7 +27,7 @@ async function open (page: Page, idx: number, ready: string): Promise<FrameLocat
 }
 
 /** Position du plan dans son hote (px), en une seule evaluation. */
-async function offsetOf (sandbox: FrameLocator, cy: string) {
+async function offsetOf (sandbox: Page, cy: string) {
     return sandbox.locator(`[data-cy="${cy}"]`).evaluate((el) => {
         const host = el.closest('.origam-parallax') as HTMLElement
         const l = el.getBoundingClientRect()
@@ -35,7 +36,7 @@ async function offsetOf (sandbox: FrameLocator, cy: string) {
     })
 }
 
-async function scrollTo (page: Page, sandbox: FrameLocator, top: number) {
+async function scrollTo (page: Page, sandbox: Page, top: number) {
     await sandbox.locator('body').evaluate(async (_b, y) => {
         window.scrollTo({ top: y, behavior: 'auto' })
         window.dispatchEvent(new Event('scroll'))
@@ -125,7 +126,7 @@ test.describe('#1603 — reduced-motion : aucun ecouteur inutile', () => {
             }
         })
         await open(page, 3, 'parallax-plain-layer')
-        const ev = await page.frames().find(f => f.url().includes('__sandbox'))!.evaluate(() => (window as any).__ev)
+        const ev = await page.evaluate(() => (window as any).__ev)
         // `resize` n'est pas assertable : l'iframe Histoire en pose elle-meme deux
         // (passifs) — mesure A/B : 4 avant correctif, 2 apres, les 2 du runtime ont disparu.
         expect(ev.filter((t: string) => t === 'scroll')).toEqual([])
@@ -135,7 +136,7 @@ test.describe('#1603 — reduced-motion : aucun ecouteur inutile', () => {
 test.describe('#1603 — gestionnaire mousemove legacy', () => {
     test('un hote sans <origam-parallax-element> ne mesure pas l\'hote a chaque mouvement', async ({ page }) => {
         const sandbox = await open(page, 3, 'parallax-plain-layer')
-        const frame = page.frames().find(f => f.url().includes('__sandbox'))!
+        const frame = page
         await frame.evaluate(() => {
             const w = window as unknown as { __rects: number }
             w.__rects = 0

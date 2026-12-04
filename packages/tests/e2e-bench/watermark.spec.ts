@@ -1,4 +1,9 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench, setProps } from './_support/bench'
+
+/** Histoire variant position -> `variant` of the `WatermarkScenes` bench fixture (same markup, same data-cy). */
+const openVariant = (page: Page, variant: string) => openBench(page, instance('test:WatermarkScenes', { variant }))
+
 
 /**
  * OrigamWatermark — runtime probes.
@@ -33,10 +38,7 @@ import { expect, test } from '@playwright/test'
  * therefore use timeout:30000.
  */
 
-const STORY_ID   = 'components-stories-watermark-origamwatermark-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
 
 /**
  * Decode the SVG payload from the layer's backgroundImage inline style.
@@ -68,8 +70,8 @@ test.describe('OrigamWatermark', () => {
 
     test.describe('Design variant', () => {
         test('renders root and layer with BEM classes', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const root  = sandbox.locator('.origam-watermark').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const layer = root.locator('.origam-watermark__layer').first()
@@ -77,16 +79,16 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('layer carries aria-hidden="true" so screen readers skip the overlay', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
             await expect(layer).toHaveAttribute('aria-hidden', 'true')
         })
 
         test('layer backgroundImage is a data:image/svg+xml URL', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
             const raw = await layer.evaluate((el) => (el as HTMLElement).style.backgroundImage)
@@ -94,8 +96,8 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('SVG contains a <text> glyph with text CONFIDENTIAL', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
             const svg = await getDecodedBackground(layer)
@@ -105,8 +107,8 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('SVG viewBox matches tile = gap(120) + fontSize(16) = 136', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
             const svg = await getDecodedBackground(layer)
@@ -114,8 +116,8 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('SVG rotate() transform uses init angle -30', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
             const svg = await getDecodedBackground(layer)
@@ -123,8 +125,8 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('SVG opacity attribute matches init opacity=0.1', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
             const svg = await getDecodedBackground(layer)
@@ -132,8 +134,8 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('root has position:relative (computed) so absolute layer is bounded', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const root = sandbox.locator('[data-cy="origam-watermark"]').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const position = await root.evaluate(
@@ -143,8 +145,8 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('layer inline style has pointer-events:none', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
             const pe = await layer.evaluate(
@@ -162,8 +164,8 @@ test.describe('OrigamWatermark', () => {
 
     test.describe('Functional variant', () => {
         test('renders root and layer', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const root = sandbox.locator('.origam-watermark').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const layer = root.locator('.origam-watermark__layer').first()
@@ -171,8 +173,8 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('zIndex=1 (init) is set on the layer inline style', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
             const zi = await layer.evaluate((el) => (el as HTMLElement).style.zIndex)
@@ -180,8 +182,8 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('antiTamper=false (init) — layer stays removed after DOM removal', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const root = sandbox.locator('[data-cy="origam-watermark"]').first()
             await expect(root).toBeVisible({ timeout: 30000 })
 
@@ -198,17 +200,13 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('antiTamper=true — layer is re-injected after DOM removal', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const root = sandbox.locator('[data-cy="origam-watermark"]').first()
             await expect(root).toBeVisible({ timeout: 30000 })
 
-            // HstCheckbox in Histoire renders as a <label role="checkbox"> — no real <input>.
-            // The label with text "Anti-Tamper" is the second occurrence (the first is the
-            // StoryGroup legend). We target the clickable label inside the controls panel.
-            const checkbox = page.locator('label.histoire-checkbox').filter({ hasText: /^Anti-Tamper$/ }).first()
-            await expect(checkbox).toBeVisible({ timeout: 8000 })
-            await checkbox.click()
+            // The Histoire control (`Anti-Tamper` checkbox) is `setProps` on the mounted fixture.
+            await setProps(page, 'test:WatermarkScenes', { antiTamper: true })
             // Allow Vue reactivity to propagate the prop change + install the MutationObserver
             await page.waitForTimeout(300)
 
@@ -232,8 +230,8 @@ test.describe('OrigamWatermark', () => {
 
     test.describe('Slots - Default variant', () => {
         test('renders root with slotted <article> content visible', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-default')
+            const sandbox = page
             const root = sandbox.locator('.origam-watermark').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const heading = root.locator('article h2').first()
@@ -242,16 +240,16 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('layer aria-hidden="true" on the Slots variant', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-default')
+            const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
             await expect(layer).toHaveAttribute('aria-hidden', 'true')
         })
 
         test('SVG opacity is 0.08 (static prop)', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-default')
+            const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
             const svg = await getDecodedBackground(layer)
@@ -259,8 +257,8 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('SVG fill uses the static color #dc2626', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-default')
+            const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
             const svg = await getDecodedBackground(layer)
@@ -276,8 +274,8 @@ test.describe('OrigamWatermark', () => {
 
     test.describe('Default (playground) variant', () => {
         test('renders root and layer', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'default')
+            const sandbox = page
             const root = sandbox.locator('.origam-watermark').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             const layer = root.locator('.origam-watermark__layer').first()
@@ -285,8 +283,8 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('playground init — SVG text + angle=-30 + opacity=0.1 + tile=136', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'default')
+            const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
             const svg = await getDecodedBackground(layer)
@@ -299,8 +297,8 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('slot button inside the playground is still clickable (pointer-events passthrough)', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'default')
+            const sandbox = page
             const root = sandbox.locator('.origam-watermark').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             // The playground slot contains <button type="button">I am still clickable</button>
@@ -311,8 +309,8 @@ test.describe('OrigamWatermark', () => {
         })
 
         test('origam-watermark--anti-tamper class absent when antiTamper=false (init)', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'default')
+            const sandbox = page
             const root = sandbox.locator('[data-cy="origam-watermark"]').first()
             await expect(root).toBeVisible({ timeout: 30000 })
             await expect(root).not.toHaveClass(/origam-watermark--anti-tamper/)

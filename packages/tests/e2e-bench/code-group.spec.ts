@@ -1,6 +1,9 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
-import type { FrameLocator, Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
+
+/** Histoire variant position -> `variant` of the `CodeGroupScenes` bench fixture (same markup, same data-cy). */
+const VARIANTS = ['design', 'functional', 'functional-slot-form-origam-code-children', 'functional-several-groups-labels-keep-the-names-distinct', 'events-copy', 'events-update-modelvalue', 'slots-default', 'slots-copy', 'default']
 
 /**
  * OrigamCodeGroup — tabs, shared copy, distinct scroller names, one surface
@@ -28,10 +31,7 @@ import type { FrameLocator, Page } from '@playwright/test'
  *   in a real browser, so `var()`-driven values resolve.
  */
 
-const STORY_ID = 'components-stories-code-origamcodegroup-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
 
 const IGNORED_RULES = new Set<string>([
     'frame-title',
@@ -44,9 +44,9 @@ const IGNORED_RULES = new Set<string>([
     'aria-tooltip-name'
 ])
 
-async function open (page: Page, idx: number): Promise<FrameLocator> {
-    await page.goto(variantUrl(idx), { waitUntil: 'domcontentloaded' })
-    const frame = page.frameLocator('iframe[src*="__sandbox"]')
+async function open (page: Page, idx: number): Promise<Page> {
+    await openBench(page, instance('test:CodeGroupScenes', { variant: VARIANTS[idx] }))
+    const frame = page
     await expect(frame.locator('.origam-code-group').first()).toBeVisible({ timeout: 30000 })
     return frame
 }

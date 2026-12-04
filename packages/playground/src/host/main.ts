@@ -4,7 +4,7 @@ import { origamTheme } from 'origam/themes'
 import 'origam/styles'
 import HostApp from './HostApp.vue'
 import { catalogNameOfTag, CATALOG_COMPONENT_NAMES, loadCatalogDefinitions } from '../utils/Commons/catalog.util'
-import { BENCH_FIXTURES } from '@bench-fixtures'
+import { BENCH_FIXTURES, BENCH_SHIKI_LOADER } from '@bench-fixtures'
 import { isBenchName } from '../utils/Commons/bench-scene.util'
 import { collectComponentNames } from '../utils/Commons/scene-instance.util'
 import { resolveExternalScene } from '../utils/Commons/scene-param.util'
@@ -59,4 +59,4 @@ if (bench) {
     await Promise.race([fontReady, new Promise(resolve => setTimeout(resolve, 5000))])
 }
 
-createApp(HostApp, { external, extraDefinitions, bench, benchQuiet: params.get(BENCH_PARAM) === 'quiet', fixtures: BENCH_FIXTURES }).use(createOrigam(bench ? { themes: origamTheme } : undefined)).mount('#app')
+createApp(HostApp, { external, extraDefinitions, bench, benchQuiet: params.get(BENCH_PARAM) === 'quiet', fixtures: BENCH_FIXTURES }).use(createOrigam(bench ? { themes: origamTheme, code: { highlighter: BENCH_SHIKI_LOADER } } : undefined)).mount('#app')

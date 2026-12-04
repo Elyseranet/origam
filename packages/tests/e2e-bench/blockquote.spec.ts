@@ -1,4 +1,9 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
+
+/** Histoire variant position -> `variant` of the `BlockquoteScenes` bench fixture (same markup, same data-cy). */
+const openVariant = (page: Page, variant: string) => openBench(page, instance('test:BlockquoteScenes', { variant }))
+
 
 /**
  * OrigamBlockquote — runtime probes.
@@ -29,10 +34,7 @@ import { expect, test } from '@playwright/test'
  *     See manual test checklist at the bottom of this file.
  */
 
-const STORY_ID   = 'components-stories-blockquote-origamblockquote-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
 
 /** Absorbs cold Playwright sandbox startup (~15s). */
 const VIS = { timeout: 20000 }
@@ -47,14 +49,14 @@ test.describe('OrigamBlockquote', () => {
 
     test.describe('Design', () => {
         test('renders root with BEM class origam-blockquote', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             await expect(sandbox.locator('.origam-blockquote').first()).toBeVisible(VIS)
         })
 
         test('root element is a native <blockquote>', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             const tag = await host.evaluate(el => el.tagName.toLowerCase())
@@ -62,16 +64,16 @@ test.describe('OrigamBlockquote', () => {
         })
 
         test('variant=default class is applied', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             await expect(host).toHaveClass(/origam-blockquote--variant-default/)
         })
 
         test('variant=default paints a non-zero left accent border (border-inline-start)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             const width = await host.evaluate(el =>
@@ -83,32 +85,32 @@ test.describe('OrigamBlockquote', () => {
         })
 
         test('bgColor=primary accent class is applied', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             await expect(host).toHaveClass(/origam-blockquote--accent-primary/)
         })
 
         test('align=left class is applied', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             await expect(host).toHaveClass(/origam-blockquote--align-left/)
         })
 
         test('body slot renders inside .origam-blockquote__body', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const body = sandbox.locator('.origam-blockquote__body').first()
             await expect(body).toBeVisible(VIS)
             await expect(body).toContainText('Talk is cheap')
         })
 
         test('attribution footer renders with author and source', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const footer = sandbox.locator('.origam-blockquote__attribution').first()
             await expect(footer).toBeVisible(VIS)
             const text = await footer.textContent()
@@ -117,8 +119,8 @@ test.describe('OrigamBlockquote', () => {
         })
 
         test('attribution footer starts with em-dash —', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const footer = sandbox.locator('.origam-blockquote__attribution').first()
             await expect(footer).toBeVisible(VIS)
             const text = await footer.textContent()
@@ -126,8 +128,8 @@ test.describe('OrigamBlockquote', () => {
         })
 
         test('source is rendered in a <cite> element', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const cite = sandbox.locator('.origam-blockquote__source').first()
             await expect(cite).toBeVisible(VIS)
             const tag = await cite.evaluate(el => el.tagName.toLowerCase())
@@ -135,8 +137,8 @@ test.describe('OrigamBlockquote', () => {
         })
 
         test('variant=default does NOT render the decorative quote mark', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             // showQuoteMark is only true for variant='quoted'
@@ -153,8 +155,8 @@ test.describe('OrigamBlockquote', () => {
 
     test.describe('Functional', () => {
         test('cite prop is set as the cite HTML attribute', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             const cite = await host.evaluate(el => el.getAttribute('cite'))
@@ -162,32 +164,32 @@ test.describe('OrigamBlockquote', () => {
         })
 
         test('author prop renders inside .origam-blockquote__author', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const author = sandbox.locator('.origam-blockquote__author').first()
             await expect(author).toBeVisible(VIS)
             await expect(author).toContainText('Linus Torvalds')
         })
 
         test('source prop renders inside .origam-blockquote__source', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const source = sandbox.locator('.origam-blockquote__source').first()
             await expect(source).toBeVisible(VIS)
             await expect(source).toContainText('LKML, 2003')
         })
 
         test('color=primary text class is applied', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             await expect(host).toHaveClass(/origam-blockquote--color-primary/)
         })
 
         test('attribution footer has has-attribution class', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             await expect(host).toHaveClass(/origam-blockquote--has-attribution/)
@@ -201,8 +203,8 @@ test.describe('OrigamBlockquote', () => {
 
     test.describe('Slots - Default', () => {
         test('rich HTML slot content renders in the body', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-default')
+            const sandbox = page
             const body = sandbox.locator('.origam-blockquote__body').first()
             await expect(body).toBeVisible(VIS)
             // The slot contains <em> and <strong> tags
@@ -211,8 +213,8 @@ test.describe('OrigamBlockquote', () => {
         })
 
         test('attribution footer renders with author and source via props', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-default')
+            const sandbox = page
             const footer = sandbox.locator('.origam-blockquote__attribution').first()
             await expect(footer).toBeVisible(VIS)
             const text = await footer.textContent()
@@ -228,8 +230,8 @@ test.describe('OrigamBlockquote', () => {
 
     test.describe('Slots - Author', () => {
         test('custom #author slot renders a link in the attribution', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-author')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             const link = sandbox.locator('.origam-blockquote__author a').first()
@@ -241,16 +243,16 @@ test.describe('OrigamBlockquote', () => {
         })
 
         test('variant=elegant class is applied', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-author')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             await expect(host).toHaveClass(/origam-blockquote--variant-elegant/)
         })
 
         test('cite prop set as attribute on the blockquote element', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-author')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             const cite = await host.evaluate(el => el.getAttribute('cite'))
@@ -265,8 +267,8 @@ test.describe('OrigamBlockquote', () => {
 
     test.describe('Slots - Source', () => {
         test('custom #source slot renders a link inside <cite>', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-source')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             const sourceLink = sandbox.locator('.origam-blockquote__source a').first()
@@ -276,16 +278,16 @@ test.describe('OrigamBlockquote', () => {
         })
 
         test('source slot content contains the expected text', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-source')
+            const sandbox = page
             const source = sandbox.locator('.origam-blockquote__source').first()
             await expect(source).toBeVisible(VIS)
             await expect(source).toContainText('Discours de la méthode')
         })
 
         test('color=success text class is applied', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-source')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             await expect(host).toHaveClass(/origam-blockquote--color-success/)
@@ -323,11 +325,11 @@ test.describe('OrigamBlockquote', () => {
      * deux aller-retours — piege `alert.spec.ts` du CLAUDE.md.
      */
     test.describe('Preset de variant', () => {
-        const PRESET = 5
+        const PRESET = 'prop-variant-preset-matrix'
 
         const gotoMatrix = async (page: import('@playwright/test').Page) => {
-            await page.goto(variantUrl(PRESET), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, PRESET)
+            const sandbox = page
             await expect(sandbox.locator('[data-cy="bq-preset-default"]')).toBeVisible(VIS)
             return sandbox
         }
@@ -491,14 +493,14 @@ test.describe('OrigamBlockquote', () => {
 
     test.describe('Default (playground)', () => {
         test('renders with BEM root class', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'default')
+            const sandbox = page
             await expect(sandbox.locator('.origam-blockquote').first()).toBeVisible(VIS)
         })
 
         test('variant=default + bgColor=primary classes coexist', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'default')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             await expect(host).toHaveClass(/origam-blockquote--variant-default/)
@@ -506,16 +508,16 @@ test.describe('OrigamBlockquote', () => {
         })
 
         test('quote mark is absent (variant is not quoted)', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'default')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             await expect(sandbox.locator('.origam-blockquote__mark--bg')).toHaveCount(0)
         })
 
         test('cite attribute is set on the root element', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'default')
+            const sandbox = page
             const host = sandbox.locator('.origam-blockquote').first()
             await expect(host).toBeVisible(VIS)
             const cite = await host.evaluate(el => el.getAttribute('cite'))

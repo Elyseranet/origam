@@ -30,7 +30,7 @@
 // `getComputedStyle()`-under-jsdom trap this repo's CLAUDE.md warns about
 // (that trap is specifically about `var()` CSS custom-property resolution;
 // nothing here reads a computed style, only plain DOM content set via a JS
-// property write). The existing `packages/tests/e2e/code.spec.ts` suite is
+// property write). The existing `packages/tests/e2e-bench/code.spec.ts` suite is
 // the real-browser regression net for the DEFAULT (no-option) path and is
 // unaffected by this change — re-run it after any edit here.
 

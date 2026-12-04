@@ -19,3 +19,10 @@ const modules = import.meta.glob<{ default: Component }>('./*.vue', { eager: tru
 export const BENCH_FIXTURES: Record<string, Component> = Object.fromEntries(
     Object.entries(modules).map(([path, module]) => [path.replace(/^\.\/(.*)\.vue$/, '$1'), module.default])
 )
+
+/**
+ * `OrigamCode` loads `shiki` through a bare dynamic import marked `@vite-ignore`, which a
+ * browser cannot resolve in a built bundle (#1580). The bench hands the DS its own loader
+ * (`createOrigam({ code: { highlighter } })`) so the highlighting specs really run.
+ */
+export const BENCH_SHIKI_LOADER = () => import('shiki')

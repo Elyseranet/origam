@@ -28,11 +28,11 @@ const GREEN_SPECS = [
     // #1555 — 4/4 puis 20/20 sous `--repeat-each=5`, E2E_STATIC=1, chromium, port isole ; rouge sur le parent (9999px sur Btn, BtnGroup, BtnToggle).
     // #1179 — verifiee verte et stable avant inscription : 9/9 puis 45/45 sous
     // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
-    'code-group.spec.ts',
     // #1715 — verifiee verte et stable avant inscription : 12/12 puis 60/60 sous
+    // #1090 — reflet wave borne a la barre ; RED sur le parent puis vert.
+    // #957 — verifiee verte et stable avant inscription : 6/6 puis 30/30 sous
     // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
     'figure.spec.ts',
-    'controls-loading-no-skeleton.spec.ts',
     // #1101 — textTransform cable sur Title / TextMask / Blockquote : 2 tests
     // chacun, 50/50 sous `--repeat-each=5 --workers=3`. Rouge pour la bonne
     // raison (style calcule reste `none`) quand la ligne SCSS est retiree.
@@ -53,7 +53,6 @@ const GREEN_SPECS = [
     // est-elle verte aujourd'hui ? » — une spec verte et NON gardee est un
     // filet perdu, pas une dette a enregistrer.
     // #1244 — jetons d'opacite de survol (ListItem, ExpansionPanelHeader) ; rouge a HEAD~1.
-    'alert.spec.ts',
     // #1307 — verte avant inscription (Chromium, E2E_STATIC=1, port isole) ; rouge sur le parent.
     // #1654 — verte avec le correctif, rouge sur le parent (Chromium, E2E_STATIC=1, port isole).
     // #1744 — rouge sur le parent (54 / 56), verte 65/65 avec le correctif (Chromium, E2E_STATIC=1, port isole).
@@ -61,9 +60,7 @@ const GREEN_SPECS = [
     // #1454 — Drawer temporary : aria-modal, piege a focus, Echap, retour du focus ; rouge sur le parent.
     // #1177 — conteneur du ripple : absolu, clippe, hote inchange ; rouge sur le parent (position: static).
     // wave 2
-    'kbd.spec.ts',
     // #1591 — souris x/y par plan, linear, tactile, reduced-motion ; rouge sur develop (3/5), verte 15/15 sous `--repeat-each=3`, E2E_STATIC=1, chromium, port isole.
-    'parallax-origin.spec.ts',
     // wave 3
     /* Promu 2026-09-30 apres #938 : il attendait 45s un `aria-controls` qui
      * n'existait pas — trois attributs du contrat combobox etaient morts sur
@@ -73,18 +70,10 @@ const GREEN_SPECS = [
      * L'instabilite a donc ete TRAITEE, pas contournee : c'est ce que la
      * ROADMAP (l. 415-416) demande avant toute entree dans cette liste. */
     // wave 4
-    'clipboard.spec.ts',
-    'code.spec.ts',
     // wave 5
-    'blockquote.spec.ts',
-    'skeleton.spec.ts',
-    'skeleton-group.spec.ts',
-    'watermark.spec.ts',
     // wave 6 — specs réconciliées (drift variant-title résolu, commit 8bbe9ca4).
     // Flakiness cold-start mitigée en CI (workers=1, retries=1) ; durcissement +
     // ajout des specs -debug et des 12 specs complexes suivis dans le ticket DS #9.
-    'app.spec.ts',
-    'toolbar.spec.ts',
     // #859 — direct-typing wiring, verified stable (--repeat-each=5, 30/30)
     // #1267 — tokens kv de DataList : defauts inchanges + effet mesure par token.
     // #1128 — le <dl> ne peint plus de surface (fond transparent, couleur heritee, overflow visible). RED/GREEN mesure.

@@ -1,4 +1,5 @@
-import { expect, test, type FrameLocator, type Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
 /**
  * Phase 4 — Playwright spec for the global utility classes
@@ -24,7 +25,9 @@ import { expect, test, type FrameLocator, type Page } from '@playwright/test'
  * → total assertion count documented at bottom of each describe block.
  */
 
-const STORY_BASE = '/stories/story/components-stories-utilities-origamutilities-story-vue'
+
+/** A Histoire Variant title -> the `variant` of the `UtilitiesScenes` bench fixture. */
+const slugOf = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 // Variant titles exactly as declared in OrigamUtilities.story.vue
 const VARIANTS = {
@@ -49,12 +52,9 @@ const TEXT_SIZES = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-async function gotoVariant(page: Page, variantTitle: string): Promise<FrameLocator> {
-    await page.goto(STORY_BASE)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(variantTitle, { exact: true }).first().click()
-    await page.waitForTimeout(600)
-    return page.frameLocator('iframe[src*="__sandbox"]')
+async function gotoVariant(page: Page, variantTitle: string): Promise<Page> {
+    await openBench(page, instance('test:UtilitiesScenes', { variant: slugOf(variantTitle) }))
+    return page
 }
 
 /** True when a computed style value represents "nothing" (0, transparent, none). */

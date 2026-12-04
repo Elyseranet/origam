@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
 /**
  * OrigamClientOnly — runtime probes.
@@ -22,17 +23,13 @@ import { expect, test, type Page } from '@playwright/test'
  * reliably observable from outside the page.
  */
 
-const sandboxOf = (page: Page) =>
-    page.frameLocator('iframe[src*="__sandbox"]')
+const sandboxOf = (page: Page) => page
 
-const openVariant = async (page: Page, variant: string) => {
-    await page.goto(STORY)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(variant, { exact: true }).first().click()
-    await page.waitForTimeout(500)
-}
+/** The Histoire variant title picked in the sidebar -> `variant` of the bench fixture. */
+const slugOf = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-const STORY = '/stories/story/components-stories-clientonly-origamclientonly-story-vue'
+const openVariant = (page: Page, variant: string) =>
+    openBench(page, instance('test:ClientOnlyScenes', { variant: slugOf(variant) }))
 
 test.describe('OrigamClientOnly — Variant: Functional', () => {
     test('renders the default slot after mount, not the placeholder', async ({ page }) => {
