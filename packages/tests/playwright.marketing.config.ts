@@ -25,6 +25,15 @@ const MARKETING_GREEN_SPECS = [
     // #1693 — ouvrir un OrigamSelect a la souris ne fait pas defiler la page (fiche /components/btn).
     'marketing-select-open-no-scroll.spec.ts',
 
+    // #1776 — axe page entiere (0 critical / serious) sur 6 fiches de familles differentes, clair et sombre, 1440 et 390 px.
+    'catalog-fiche-a11y.spec.ts',
+
+    // #1698 — le dialog de demonstration (apercu, playground) ne vole pas le focus du reste de la fiche.
+    'marketing-dialog-playground-focus.spec.ts',
+
+    // #1634 — /types/always : aucun avertissement d'hydratation, liste « Used by » identique cote serveur et hydratee.
+    'marketing-types-hydration.spec.ts',
+
     // #1428 — contraste AA des CTA primaires, 8 marques x 2 modes.
     'home-cta-contrast.spec.ts',
 
@@ -283,7 +292,10 @@ const MARKETING_GREEN_SPECS = [
 
     // #1651 #1652 #1581 — <head> SEO (titre sans doublon, hreflang, og:image). Rouge 6/6 sur le parent
     // (build de origin/develop), verte 6/6 apres ; build servi, chromium, port isole.
-    'marketing-seo-head.spec.ts'
+    'marketing-seo-head.spec.ts',
+    // #1649 lot C — rendu thémé enso des familles Data Display et Data Visualization,
+    // clair et sombre. Mesure d'admission : voir la PR (rouge sur le thème de develop, vert après).
+    'marketing-enso-data-display-viz.spec.ts',
 ]
 
 /*

@@ -3,7 +3,7 @@
 			:id="id"
 			class="origam-chart-bullet"
 			:class="rootClasses"
-			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, headerTypographyStyles]"
+			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, borderStyles, headerTypographyStyles]"
 			:aria-label="ariaLabel"
 			data-cy="origam-chart-bullet"
 	>
@@ -240,6 +240,7 @@
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
+	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
 	import type { IChartBulletBullet, IChartBulletDatum, IChartBulletEmits, IChartBulletProps, IChartBulletSlots } from '../../interfaces/Chart/chart-bullet.interface'
@@ -306,6 +307,7 @@
 	const { marginClasses, marginStyles } = useMargin(props)
 	const { paddingClasses, paddingStyles } = usePadding(props)
 	const { roundedClasses, roundedStyles } = useRounded(props)
+	const { borderClasses, borderStyles } = useBorder(props)
 	const { headerTypographyStyles } = useChartHeaderTypography(props)
 	const chartAnimationStyle = useChartAnimationStyle(props)
 
@@ -644,6 +646,7 @@
 		marginClasses.value,
 		paddingClasses.value,
 		roundedClasses.value,
+		borderClasses.value,
 		props.class
 	])
 

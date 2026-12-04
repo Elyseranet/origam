@@ -3,7 +3,7 @@
 			:id="id"
 			class="origam-chart-sparkline"
 			:class="rootClasses"
-			:style="[rootStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles]"
+			:style="[rootStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, borderStyles]"
 			:aria-label="ariaLabel"
 			data-cy="origam-chart-sparkline"
 	>
@@ -181,6 +181,7 @@
 	import { useElevation } from '../../composables/Commons/elevation.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
+	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
 	import type { IChartPoint } from '../../interfaces/Chart/chart-point.interface'
@@ -239,6 +240,7 @@
 	const { marginClasses, marginStyles } = useMargin(props)
 	const { paddingClasses, paddingStyles } = usePadding(props)
 	const { roundedClasses, roundedStyles } = useRounded(props)
+	const { borderClasses, borderStyles } = useBorder(props)
 
 	/*********************************************************
 	 * Measured SVG coordinate space — viewBox follows the rendered box
@@ -560,6 +562,7 @@
 		marginClasses.value,
 		paddingClasses.value,
 		roundedClasses.value,
+		borderClasses.value,
 		props.class
 	])
 
