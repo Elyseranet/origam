@@ -445,6 +445,7 @@ export function mapComposableDoc (entry: any, ch: IComposableChildren, _locale?:
         signature: entry.signature ?? '',
         params: ch.params.map(mapComposableParam),
         returns: ch.returns.map(mapComposableReturn),
+        sourceFile: entry.source_file ?? undefined,
         examples: ch.examples.map((r: any): IComposableExample => ({
             titleKey: r.title_key ?? '',
             titleFallback: r.title_fallback ?? '',

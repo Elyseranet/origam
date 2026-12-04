@@ -710,6 +710,18 @@
                 "parallax": {
                     "layer": "Parallax layer",
                     "element": "Parallax element"
+                },
+                "timeline": {
+                    "created": "Project created",
+                    "created_when": "Monday",
+                    "review": "Review requested",
+                    "review_when": "Tuesday",
+                    "shipped": "Shipped",
+                    "shipped_when": "Friday"
+                },
+                "empty_state": {
+                    "title": "No projects yet",
+                    "description": "Create your first project to get started."
                 }
             },
             "fallback_slot_text": "Content",
@@ -1852,7 +1864,7 @@
             },
             "used_by": "Used by",
             "used_by_prop": "prop",
-        "used_by_count": {
+            "used_by_count": {
                 "one": "{count} reference",
                 "other": "{count} references"
             },
