@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
 /**
  * SPEC — OrigamSwitch (pattern canonique btn.spec.ts)
@@ -70,14 +71,31 @@ import { expect, test } from '@playwright/test'
  *   elles s'exécutent sur un sandbox déjà monté.
  */
 
-const STORY_ID   = 'components-stories-switch-origamswitch-story-vue'
-// Histoire serves under base '/stories/' (histoire.config.js vite.base = '/stories/').
-// The webServer in playwright.config.ts listens on http://localhost:6006, but Histoire
-// answers on /stories/**. We use an absolute path so page.goto() bypasses the
-// baseURL resolution and lands on the right URL regardless of baseURL trailing-slash.
-const STORY_PATH = '/stories/story/' + STORY_ID
-
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
+// Scenes = the Histoire Variants this spec used to open by index (#1727). `test:ModelEcho` is the
+// `<origam-switch v-model/><div>value = …</div>` pair.
+const SW = (props: Record<string, unknown>, extra: Record<string, unknown> = {}) => instance('OrigamSwitch', props, extra)
+const ECHO = (props: Record<string, unknown>, extra: Record<string, unknown> = {}) => instance('test:ModelEcho', { is: 'OrigamSwitch', ...props }, extra)
+const SCENES = [
+    SW({ modelValue: false, color: 'primary', label: 'Switch' }),
+    SW({ modelValue: false, bgColor: 'primary', label: 'Switch' }),
+    ECHO({ label: 'Switch' }),
+    instance('html:div', { style: 'display: flex; gap: 16px; flex-wrap: wrap; align-items: center;' }, {
+        id: 'loading',
+        children: { default: [
+            SW({ loading: { type: 'circular' }, modelValue: true, label: 'Saving switch (circular)', 'data-cy': 'switch-loading-circular' }, { id: 'circular' }),
+            SW({ loading: { type: 'line' }, modelValue: true, label: 'Saving switch (line)', 'data-cy': 'switch-loading-line' }, { id: 'line' })
+        ] }
+    }),
+    ECHO({ label: 'Toggle me', 'data-cy': 'switch-emit-update' }),
+    SW({ label: 'Focus me', 'data-cy': 'switch-emit-focused' }),
+    SW({ indeterminate: true, label: 'Indeterminate switch', 'data-cy': 'switch-emit-indeterminate' }),
+    SW({ label: 'Click the label', 'data-cy': 'switch-emit-click-label' }),
+    SW({ label: 'Focus & blur me', 'data-cy': 'switch-emit-focus' }),
+    SW({ modelValue: false, loading: true, label: 'Loading switch', 'data-cy': 'switch-slot-loader' }, { slotTexts: { loader: 'Loading...' } }),
+    SW({ label: 'Custom track false', 'data-cy': 'switch-slot-track-false' }, { slotTexts: { 'track.false': 'OFF' } }),
+    ECHO({ label: 'Custom track', 'data-cy': 'switch-slot-track' }, { slotTexts: { 'track.true': 'ON', 'track.false': 'OFF' } }),
+    ECHO({ label: 'Enable feature', color: 'primary', inset: false, indeterminate: false, disabled: false, readonly: false, 'data-cy': 'switch-playground' })
+]
 
 test.describe('OrigamSwitch', () => {
     test.setTimeout(45000)
@@ -89,28 +107,24 @@ test.describe('OrigamSwitch', () => {
 
     test.describe('Design', () => {
         test('renders the switch root with BEM class origam-switch', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             await expect(sandbox.locator('.origam-switch').first()).toBeVisible({ timeout: 12000 })
         })
 
         test('track is present as origam-switch-track (sub-component BEM root)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             await expect(sandbox.locator('.origam-switch').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-switch-track').first()).toBeAttached()
         })
 
         test('thumb is present as origam-switch__thumb', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             await expect(sandbox.locator('.origam-switch').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-switch__thumb').first()).toBeAttached()
         })
 
         test('color=primary: control input carries origam--color-primary, thumb painted currentColor', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             await expect(sandbox.locator('.origam-switch').first()).toBeVisible({ timeout: 12000 })
 
             // Le canal couleur vit sur __input ; le SCSS le lit via :has() sur le
@@ -127,8 +141,7 @@ test.describe('OrigamSwitch', () => {
         })
 
         test('track default color is grey (no bgColor provided at init)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             await expect(sandbox.locator('.origam-switch').first()).toBeVisible({ timeout: 12000 })
 
             const trackBg = await sandbox.locator('.origam-switch-track').first().evaluate(
@@ -154,16 +167,14 @@ test.describe('OrigamSwitch', () => {
         })
 
         test('label text is rendered', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const sw = sandbox.locator('.origam-switch').first()
             await expect(sw).toBeVisible({ timeout: 12000 })
             await expect(sw).toContainText('Switch')
         })
 
         test('inset=false: switch does NOT carry origam-switch--inset by default', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const sw = sandbox.locator('.origam-switch').first()
             await expect(sw).toBeVisible({ timeout: 12000 })
             const cls = await sw.getAttribute('class')
@@ -178,8 +189,7 @@ test.describe('OrigamSwitch', () => {
 
     test.describe('State', () => {
         test('renders switch with bgColor=primary on track', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[1])
             await expect(sandbox.locator('.origam-switch').first()).toBeVisible({ timeout: 12000 })
 
             const trackBg = await sandbox.locator('.origam-switch-track').first().evaluate(
@@ -198,16 +208,14 @@ test.describe('OrigamSwitch', () => {
 
     test.describe('Functional', () => {
         test('renders the switch component (input toggle present)', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[2])
             await expect(sandbox.locator('.origam-switch').first()).toBeVisible({ timeout: 12000 })
             // The underlying native input must be present
             await expect(sandbox.locator('.origam-switch input[type="checkbox"]').first()).toBeAttached()
         })
 
         test('enabled=false: no loading class in initial state', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[2])
             const sw = sandbox.locator('.origam-switch').first()
             await expect(sw).toBeVisible({ timeout: 12000 })
             const cls = await sw.getAttribute('class') ?? ''
@@ -215,8 +223,7 @@ test.describe('OrigamSwitch', () => {
         })
 
         test('clicking the input toggles the model value display', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[2])
             await expect(sandbox.locator('.origam-switch').first()).toBeVisible({ timeout: 12000 })
 
             // The story renders "value = {{ functionalModel }}" next to the switch
@@ -229,8 +236,7 @@ test.describe('OrigamSwitch', () => {
         })
 
         test('SCSS --indeterminate: indeterminate state adds the modifier class', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[2])
             const sw = sandbox.locator('.origam-switch').first()
             await expect(sw).toBeVisible({ timeout: 12000 })
 
@@ -251,14 +257,12 @@ test.describe('OrigamSwitch', () => {
 
     test.describe('Events - update:modelValue', () => {
         test('switch-emit-update is visible (index 4)', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[4])
             await expect(sandbox.locator('[data-cy="switch-emit-update"]')).toBeVisible({ timeout: 12000 })
         })
 
         test('clicking the input toggles value false → true', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[4])
             await expect(sandbox.locator('[data-cy="switch-emit-update"]')).toBeVisible({ timeout: 12000 })
 
             // Story shows "value = {{ emitModel }}" in a sibling div
@@ -273,14 +277,12 @@ test.describe('OrigamSwitch', () => {
 
     test.describe('Events - update:focused', () => {
         test('switch-emit-focused is visible (index 5)', async ({ page }) => {
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[5])
             await expect(sandbox.locator('[data-cy="switch-emit-focused"]')).toBeVisible({ timeout: 12000 })
         })
 
         test('focusing the input does not throw', async ({ page }) => {
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[5])
             await expect(sandbox.locator('[data-cy="switch-emit-focused"]')).toBeVisible({ timeout: 12000 })
             const input = sandbox.locator('[data-cy="switch-emit-focused"] input').first()
             await input.focus()
@@ -290,14 +292,12 @@ test.describe('OrigamSwitch', () => {
 
     test.describe('Events - update:indeterminate', () => {
         test('switch-emit-indeterminate is visible (index 6)', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[6])
             await expect(sandbox.locator('[data-cy="switch-emit-indeterminate"]')).toBeVisible({ timeout: 12000 })
         })
 
         test('indeterminate switch carries origam-switch--indeterminate modifier', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[6])
             await expect(sandbox.locator('[data-cy="switch-emit-indeterminate"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="switch-emit-indeterminate"]')).toHaveClass(/origam-switch--indeterminate/)
         })
@@ -305,16 +305,14 @@ test.describe('OrigamSwitch', () => {
 
     test.describe('Events - click:label', () => {
         test('switch-emit-click-label is visible (index 7)', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[7])
             await expect(sandbox.locator('[data-cy="switch-emit-click-label"]')).toBeVisible({ timeout: 12000 })
         })
     })
 
     test.describe('Events - focus / blur', () => {
         test('switch-emit-focus is visible (index 8)', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[8])
             await expect(sandbox.locator('[data-cy="switch-emit-focus"]')).toBeVisible({ timeout: 12000 })
         })
     })
@@ -325,8 +323,7 @@ test.describe('OrigamSwitch', () => {
 
     test.describe('Slots - Loader', () => {
         test('switch-slot-loader renders with custom loader slot text (index 9)', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[9])
             const sw = sandbox.locator('[data-cy="switch-slot-loader"]')
             await expect(sw).toBeVisible({ timeout: 12000 })
             // Story passes loading + custom #loader slot with "Loading..." text
@@ -336,8 +333,7 @@ test.describe('OrigamSwitch', () => {
 
     test.describe('Slots - Track False', () => {
         test('switch-slot-track-false renders with custom track.false slot (index 10)', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[10])
             const sw = sandbox.locator('[data-cy="switch-slot-track-false"]')
             await expect(sw).toBeVisible({ timeout: 12000 })
             // Story puts "OFF" text in the track.false slot
@@ -348,8 +344,7 @@ test.describe('OrigamSwitch', () => {
 
     test.describe('Slots - Track True', () => {
         test('switch-slot-track renders both track.true and track.false slots (index 11)', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[11])
             const sw = sandbox.locator('[data-cy="switch-slot-track"]')
             await expect(sw).toBeVisible({ timeout: 12000 })
             await expect(sw.locator('.origam-switch-track__true')).toBeAttached()
@@ -357,8 +352,7 @@ test.describe('OrigamSwitch', () => {
         })
 
         test('track.true/false slot content renders ON / OFF labels', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[11])
             const sw = sandbox.locator('[data-cy="switch-slot-track"]')
             await expect(sw).toBeVisible({ timeout: 12000 })
             await expect(sw).toContainText('ON')
@@ -366,8 +360,7 @@ test.describe('OrigamSwitch', () => {
         })
 
         test('toggling input switches visible slot (true/false visibility flip)', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[11])
             const sw = sandbox.locator('[data-cy="switch-slot-track"]')
             await expect(sw).toBeVisible({ timeout: 12000 })
 
@@ -395,21 +388,18 @@ test.describe('OrigamSwitch', () => {
 
     test.describe('Default (Playground)', () => {
         test('switch-playground renders without errors (index 12)', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[12])
             await expect(sandbox.locator('[data-cy="switch-playground"]')).toBeVisible({ timeout: 12000 })
         })
 
         test('playground switch has an underlying input[type=checkbox]', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[12])
             await expect(sandbox.locator('[data-cy="switch-playground"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="switch-playground"] input[type="checkbox"]')).toBeAttached()
         })
 
         test('playground: clicking toggles the value display false → true', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[12])
             await expect(sandbox.locator('[data-cy="switch-playground"]')).toBeVisible({ timeout: 12000 })
 
             const valueDiv = sandbox.locator('div').filter({ hasText: /^value = / }).first()
@@ -427,8 +417,7 @@ test.describe('OrigamSwitch', () => {
 
     test.describe('BEM / SCSS contracts', () => {
         test('origam-switch--inset: track adopts inset height token', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const sw = sandbox.locator('.origam-switch').first()
             await expect(sw).toBeVisible({ timeout: 12000 })
 
@@ -446,8 +435,7 @@ test.describe('OrigamSwitch', () => {
         })
 
         test('disabled track: opacity is reduced (origam-switch-track--disabled)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             await expect(sandbox.locator('.origam-switch').first()).toBeVisible({ timeout: 12000 })
 
             const opacity = await sandbox.locator('.origam-switch-track').first().evaluate(el => {
@@ -460,8 +448,7 @@ test.describe('OrigamSwitch', () => {
 
         test('thumb white default: no color prop → thumb is rgb(255,255,255)', async ({ page }) => {
             // Variant 1 (State) init has bgColor=primary but no color → thumb stays white
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[1])
             await expect(sandbox.locator('.origam-switch').first()).toBeVisible({ timeout: 12000 })
 
             const thumbBg = await sandbox.locator('.origam-switch__thumb').first().evaluate(
@@ -501,8 +488,7 @@ test.describe('OrigamSwitch', () => {
          * Chromium sur le Histoire statique — `0px` avant, `1px` après.
          */
         test('la bordure par defaut du track est peinte, et un override la remplace', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const sw = sandbox.locator('.origam-switch').first()
             await expect(sw).toBeVisible({ timeout: 12000 })
 
@@ -539,8 +525,7 @@ test.describe('OrigamSwitch', () => {
         })
 
         test('rounded prop reaches the track and overrides the default pill radius', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const sw = sandbox.locator('.origam-switch').first()
             await expect(sw).toBeVisible({ timeout: 12000 })
 
@@ -561,8 +546,7 @@ test.describe('OrigamSwitch', () => {
         })
 
         test('elevation prop reaches the track and paints a visible box-shadow', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const sw = sandbox.locator('.origam-switch').first()
             await expect(sw).toBeVisible({ timeout: 12000 })
 
@@ -595,8 +579,7 @@ test.describe('OrigamSwitch', () => {
             // was clearly visible below the track) — this spec locks in the
             // CSSOM-level contract so a future browser-engine change or CSS
             // refactor that accidentally re-introduces clipping is caught.
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const sw = sandbox.locator('.origam-switch').first()
             await expect(sw).toBeVisible({ timeout: 12000 })
 
@@ -666,8 +649,7 @@ test.describe('OrigamSwitch', () => {
      */
     test.describe('Focus-visible ring — outlines the track, not the square hit-area', () => {
         test('outline moves from .origam-selection-control__input to .origam-switch-track', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const sw = sandbox.locator('.origam-switch').first()
             await expect(sw).toBeVisible({ timeout: 12000 })
 
@@ -687,8 +669,7 @@ test.describe('OrigamSwitch', () => {
         })
 
         test('the relocated ring still resolves a real color and width (not silently dropped)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const sw = sandbox.locator('.origam-switch').first()
             await expect(sw).toBeVisible({ timeout: 12000 })
 
@@ -707,8 +688,7 @@ test.describe('OrigamSwitch', () => {
         })
 
         test('regression: with the ring on the track, .origam-selection-control__input paints no visible halo past the track', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const sw = sandbox.locator('.origam-switch').first()
             await expect(sw).toBeVisible({ timeout: 12000 })
 

@@ -1,9 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
+import { benchEvents, instance, openBench, setProps } from './_support/bench'
 
-import { selectHstOption, toggleHstCheckbox } from './_support/histoire-controls'
-import { recordOverlayTransitionClasses } from './_support/transition-recorder'
+import { MDI_ICONS } from '../../ds/src/enums/Commons/mdi.enum'
+import { recordOverlayTransitionClasses } from '../e2e/_support/transition-recorder'
 
-import type { ITransitionRecorderWindow } from './_support/transition-recorder.interface'
+import type { ITransitionRecorderWindow } from '../e2e/_support/transition-recorder.interface'
 
 /**
  * RECIPE — OrigamSelect e2e spec (follows btn.spec.ts canonical pattern)
@@ -52,55 +53,33 @@ import type { ITransitionRecorderWindow } from './_support/transition-recorder.i
  *   Les items téléportés sont toujours dans le même sandbox iframe.
  */
 
-const STORY_ID   = 'components-stories-select-origamselect-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
-
-/**
- * Drives a Histoire `HstSelect` sidebar control by its visible title.
- *
- * The control is NOT a native `<select>` — it renders a `v-popper` dropdown
- * whose options are plain divs. Clicking the trigger then the option by exact
- * text is stable; do not try `selectOption()` on it.
- *
- * The retry wrapper is REQUIRED, not defensive. Under a full 3-browser run the
- * panel intermittently stays open after its option is clicked — never
- * reproducible in isolation, where it always closes within one frame. Both
- * observed symptoms come from that single fault:
- *
- *   - `locator.click: Test timeout` … `<div …>X-Small</div> … subtree
- *     intercepts pointer events` — the stale panel covers the NEXT control's
- *     trigger, so the following `pickControl` can never click it;
- *   - `expect(locator).toHaveCount(0)` … `Received: 1` — a bare wait on the
- *     panel closing, which simply never happens.
- *
- * Neither symptom reaches a height assertion, so a failure here looks nothing
- * like the mismatch this suite is about. Retrying the whole interaction and
- * settling on the OUTCOME — the trigger displaying the chosen value — is what
- * makes it deterministic. Escape clears any panel a previous attempt left
- * behind. Match the trigger text exactly: `Large` is a substring of `X-Large`.
- */
-const pickControl = async (page: Page, title: string, option: string) => {
-    const row = page.locator('label.histoire-select', { hasText: title }).first()
-    const trigger = row.locator('.v-popper').first()
-    const shownPanels = page.locator('.v-popper__popper--shown')
-
-    await expect(async () => {
-        if (await shownPanels.count() > 0) {
-            await page.keyboard.press('Escape')
-            await expect(shownPanels).toHaveCount(0, { timeout: 2000 })
-        }
-
-        await trigger.click()
-        await page.locator('.v-popper__popper--shown')
-            .locator('div.htw-cursor-pointer')
-            .filter({ hasText: new RegExp(`^${option}$`) })
-            .first()
-            .click({ timeout: 5000 })
-
-        await expect(trigger).toHaveText(new RegExp(`^${option}$`), { timeout: 2000 })
-    }).toPass({ timeout: 25000 })
+// Scenes = the Histoire Variants this spec used to open by index (#1727), keyed by that index. What an
+// `Hst*` control did (size / density / loading) is `setProps` on the MOUNTED instance. `test:SelectScopedSlots`
+// holds the scoped `#chip` / `#selection` slots, which a JSON scene cannot express.
+const STRING_ITEMS = ['France', 'Germany', 'Spain', 'Italy', 'Portugal']
+const SEL = (props: Record<string, unknown>, extra: Record<string, unknown> = {}) =>
+    instance('OrigamSelect', { items: STRING_ITEMS, ...props }, { id: 'select', ...extra })
+const ICON = (icon: string) => instance('OrigamIcon', { icon }, { id: 'icon' })
+const SCENES: Record<number, ReturnType<typeof instance>> = {
+    0: SEL({ label: 'Select', color: 'primary' }),
+    1: SEL({ label: 'Select', multiple: false, chips: false, closableChips: false, autocomplete: false, clearable: false, disabled: false, readonly: false, error: false, hideNoData: false, hideSelected: false, openOnClear: false }),
+    3: SEL({ label: 'Select one', 'data-cy': 'select-emit-update' }),
+    4: SEL({ label: 'Open / close dropdown', 'data-cy': 'select-emit-menu' }),
+    5: SEL({ clearable: true, label: 'Clearable select', 'data-cy': 'select-emit-clear' }),
+    6: SEL({ appendIcon: MDI_ICONS.STAR, label: 'Click append icon', 'data-cy': 'select-emit-click-append' }),
+    8: SEL({ label: 'Click control', 'data-cy': 'select-emit-click-control' }),
+    9: SEL({ prependIcon: MDI_ICONS.EARTH, label: 'Click prepend icon', 'data-cy': 'select-emit-click-prepend' }),
+    11: SEL({ label: 'Mousedown control', 'data-cy': 'select-emit-mousedown-control' }),
+    18: SEL({ 'data-cy': 'select-slot-label' }, { children: { label: [instance('html:span', { style: 'font-style: italic; color: var(--origam-color__action--primary---bg);' }, { id: 'lbl', slotContent: 'Custom label' })] } }),
+    20: SEL({ label: 'Prefix slot', 'data-cy': 'select-slot-prefix' }, { children: { prefix: [instance('html:span', {}, { id: 'prefix', slotContent: '+33' })] } }),
+    21: SEL({ label: 'Suffix slot', 'data-cy': 'select-slot-suffix' }, { children: { suffix: [instance('html:span', {}, { id: 'suffix', slotContent: 'kg' })] } }),
+    22: SEL({ loading: true, label: 'Loading select', 'data-cy': 'select-slot-loader' }, { children: { loader: [instance('html:span', {}, { id: 'loader', slotContent: 'Loading…' })] } }),
+    23: SEL({ items: [], label: 'No data slot', 'data-cy': 'select-slot-no-data' }, { children: { noData: [instance('html:div', { style: 'padding: 16px; text-align: center;' }, { id: 'nodata', slotContent: 'Nothing to show here' })] } }),
+    24: instance('test:SelectScopedSlots', { kind: 'chip', 'data-cy': 'select-slot-chip' }),
+    25: instance('test:SelectScopedSlots', { kind: 'selection', 'data-cy': 'select-slot-selection' }),
+    27: SEL({ label: 'Items prepend slot', 'data-cy': 'select-slot-items-prepend' }, { children: { 'items.prepend': [instance('html:div', { style: 'padding: 8px 16px; font-size: 0.75rem;' }, { id: 'start', slotContent: 'Start of list' })] } }),
+    28: SEL({ label: 'Items append slot', 'data-cy': 'select-slot-items-append' }, { children: { 'items.append': [instance('html:div', { style: 'padding: 8px 16px; font-size: 0.75rem;' }, { id: 'end', slotContent: 'End of list' })] } }),
+    29: instance('test:ModelEcho', { is: 'OrigamSelect', initial: null, items: STRING_ITEMS, label: 'Select', color: 'primary', multiple: false, chips: false, closableChips: false, autocomplete: false, clearable: false, disabled: false, readonly: false, error: false, 'data-cy': 'select-playground', statusCy: 'select-playground-status' })
 }
 
 test.describe('OrigamSelect', () => {
@@ -113,16 +92,14 @@ test.describe('OrigamSelect', () => {
 
     test.describe('Design', () => {
         test('renders root .origam-select with single/multiple modifier', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
             await expect(select).toHaveClass(/origam-select--single/)
         })
 
         test('renders inner .origam-field and input', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
             await expect(select.locator('.origam-field').first()).toBeVisible({ timeout: 5000 })
@@ -130,8 +107,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('label prop renders the field label', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
             // The label text is rendered in .origam-field__label
@@ -139,16 +115,14 @@ test.describe('OrigamSelect', () => {
         })
 
         test('menu-icon (.origam-select__menu-icon) is present as dropdown affordance', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
             await expect(select.locator('.origam-select__menu-icon').first()).toBeVisible({ timeout: 5000 })
         })
 
         test('clicking the field opens the dropdown list', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
 
@@ -157,8 +131,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('dropdown items render France / Germany / Spain from stringItems', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
 
@@ -170,8 +143,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('selecting an item renders the selection div (.origam-select__selection)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
 
@@ -191,8 +163,7 @@ test.describe('OrigamSelect', () => {
 
     test.describe('Functional', () => {
         test('renders in default state (no disabled/error class)', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[1])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
             // Disabled class must not be present in init-state
@@ -206,8 +177,7 @@ test.describe('OrigamSelect', () => {
 
     test.describe('Events', () => {
         test('update:modelValue — selecting an item fires the emit', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[3])
             const field = sandbox.locator('[data-cy="select-emit-update"]')
             await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -221,8 +191,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('update:menu — opening dropdown makes .origam-select--active-menu visible', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[4])
             const field = sandbox.locator('[data-cy="select-emit-menu"]')
             await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -234,8 +203,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('click:clear — clear button present and clickable on clearable select', async ({ page }) => {
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[5])
             const field = sandbox.locator('[data-cy="select-emit-clear"]')
             await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -256,8 +224,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('click:append — append icon rendered when appendIcon prop set', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[6])
             const field = sandbox.locator('[data-cy="select-emit-click-append"]')
             await expect(field).toBeVisible({ timeout: 12000 })
             // Outer append zone (.origam-input__append) must be present
@@ -265,8 +232,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('click:control — clicking the control focuses the field and opens the menu (#456)', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[8])
             const field = sandbox.locator('[data-cy="select-emit-click-control"] .origam-field')
             await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -284,8 +250,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('click:prepend — prepend icon rendered when prependIcon prop set', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[9])
             const field = sandbox.locator('[data-cy="select-emit-click-prepend"]')
             await expect(field).toBeVisible({ timeout: 12000 })
             // Outer prepend zone (.origam-input__prepend) must be present
@@ -293,8 +258,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('mousedown:control — mousedown on the control opens the menu (#456)', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[11])
             const field = sandbox.locator('[data-cy="select-emit-mousedown-control"] .origam-field')
             await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -317,8 +281,7 @@ test.describe('OrigamSelect', () => {
 
     test.describe('Slots', () => {
         test('Slots - Loader — custom loader slot content renders', async ({ page }) => {
-            await page.goto(variantUrl(22), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[22])
             const field = sandbox.locator('[data-cy="select-slot-loader"]')
             await expect(field).toBeVisible({ timeout: 12000 })
             // The loader slot content "Loading…" must be in the DOM
@@ -326,8 +289,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('Slots - NoData — custom noData slot renders on open with empty items', async ({ page }) => {
-            await page.goto(variantUrl(23), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[23])
             const field = sandbox.locator('[data-cy="select-slot-no-data"]')
             await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -338,8 +300,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('Slots - Chip — custom chip slot renders on multiple selection', async ({ page }) => {
-            await page.goto(variantUrl(24), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[24])
             const field = sandbox.locator('[data-cy="select-slot-chip"]')
             await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -363,8 +324,7 @@ test.describe('OrigamSelect', () => {
         // Workaround: none headlessly. The story renders correctly when interacted
         // with in a real browser.
         test.fail('Slots - Selection — custom selection slot renders on multiple', async ({ page }) => {
-            await page.goto(variantUrl(25), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[25])
             const field = sandbox.locator('[data-cy="select-slot-selection"]')
             await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -378,8 +338,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('Slots - Label — custom label slot renders', async ({ page }) => {
-            await page.goto(variantUrl(18), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[18])
             const field = sandbox.locator('[data-cy="select-slot-label"]')
             await expect(field).toBeVisible({ timeout: 12000 })
             // Custom italic label
@@ -387,24 +346,21 @@ test.describe('OrigamSelect', () => {
         })
 
         test('Slots - Prefix — custom prefix slot renders inside the field', async ({ page }) => {
-            await page.goto(variantUrl(20), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[20])
             const field = sandbox.locator('[data-cy="select-slot-prefix"]')
             await expect(field).toBeVisible({ timeout: 12000 })
             await expect(field.locator('.origam-field__prefix').first()).toContainText('+33', { timeout: 5000 })
         })
 
         test('Slots - Suffix — custom suffix slot renders inside the field', async ({ page }) => {
-            await page.goto(variantUrl(21), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[21])
             const field = sandbox.locator('[data-cy="select-slot-suffix"]')
             await expect(field).toBeVisible({ timeout: 12000 })
             await expect(field.locator('.origam-field__suffix').first()).toContainText('kg', { timeout: 5000 })
         })
 
         test('Slots - Items.Prepend — prepend content renders at top of list', async ({ page }) => {
-            await page.goto(variantUrl(27), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[27])
             const field = sandbox.locator('[data-cy="select-slot-items-prepend"]')
             await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -414,8 +370,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('Slots - Items.Append — append content renders at bottom of list', async ({ page }) => {
-            await page.goto(variantUrl(28), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[28])
             const field = sandbox.locator('[data-cy="select-slot-items-append"]')
             await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -432,23 +387,20 @@ test.describe('OrigamSelect', () => {
 
     test.describe('Playground (Default)', () => {
         test('renders the select component', async ({ page }) => {
-            await page.goto(variantUrl(29), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[29])
             const select = sandbox.locator('[data-cy="select-playground"]')
             await expect(select).toBeVisible({ timeout: 12000 })
         })
 
         test('status div present and contains "value ="', async ({ page }) => {
-            await page.goto(variantUrl(29), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[29])
             const status = sandbox.locator('[data-cy="select-playground-status"]')
             await expect(status).toBeVisible({ timeout: 12000 })
             await expect(status).toContainText('value =', { timeout: 5000 })
         })
 
         test('selecting an item updates the status binding', async ({ page }) => {
-            await page.goto(variantUrl(29), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[29])
             const select = sandbox.locator('[data-cy="select-playground"]')
             await expect(select).toBeVisible({ timeout: 12000 })
 
@@ -468,8 +420,7 @@ test.describe('OrigamSelect', () => {
 
     test.describe('dropdown surface', () => {
         test('menu width matches activator width', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
 
@@ -491,8 +442,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('dropdown is flush with activator (no top/left gap)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
 
@@ -514,8 +464,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('list items show cursor:pointer (clickable affordance)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
 
@@ -538,8 +487,7 @@ test.describe('OrigamSelect', () => {
         // sits on the control-height scale, so an unsized select renders the
         // `md` rung on both sides.
         test('dropdown list items render at the control height rung (36px)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
 
@@ -552,8 +500,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('list items have a visible hover state layer', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
 
@@ -626,12 +573,11 @@ test.describe('OrigamSelect', () => {
         // transform-scale, fade, and any other substitution.
         test('open animation uses OrigamExpandY transition', async ({ page }) => {
             await page.addInitScript(recordOverlayTransitionClasses)
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
 
-            const recorded = () => sandbox.locator('body').evaluate(
+            const recorded = () => page.locator('body').evaluate(
                 () => (window as unknown as ITransitionRecorderWindow).__origamOverlayTransitionClasses ?? null
             )
 
@@ -668,8 +614,7 @@ test.describe('OrigamSelect', () => {
         // was only called when isFocused=true. Fixed: icon handler only toggles when
         // already focused; unfocused clicks let the event bubble to handleMousedownControl.
         test('menu-icon first click stays open (no double-toggle regression)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
 
@@ -684,8 +629,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('menu-icon second click (already focused) closes the menu', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
 
@@ -703,8 +647,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('selection is not duplicated after re-focus (no double title in input)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
 
@@ -731,8 +674,7 @@ test.describe('OrigamSelect', () => {
             // possible headlessly. The Design variant (index 0) is a non-autocomplete select.
             // This test targets the Events - update:modelValue variant (index 3) which is
             // a plain select — verifying the layout contract for non-autocomplete mode.
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[3])
             const field = sandbox.locator('[data-cy="select-emit-update"]')
             await expect(field).toBeVisible({ timeout: 12000 })
 
@@ -749,8 +691,7 @@ test.describe('OrigamSelect', () => {
         })
 
         test('loading=true (Slots - Loader variant) — custom loader slot text rendered', async ({ page }) => {
-            await page.goto(variantUrl(22), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[22])
             const field = sandbox.locator('[data-cy="select-slot-loader"]')
             await expect(field).toBeVisible({ timeout: 12000 })
             // The story provides a custom #loader slot: <span>Loading…</span>.
@@ -769,8 +710,7 @@ test.describe('OrigamSelect', () => {
 
     test.describe('Loading', () => {
         test('Functional init-state: no loader present when loading=false', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[1])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
             // loading=false → no loader element mounted
@@ -783,34 +723,29 @@ test.describe('OrigamSelect', () => {
         // Functional Variant pilot via the same shared helpers
         // (toggleHstCheckbox / selectHstOption) used throughout this suite.
         test('loading=true (bool) → default linear progress mounted', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[1])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
-            await toggleHstCheckbox(page, 'Loading')
+            await setProps(page, 'select', { loading: true })
             const loader = select.locator('.origam-field__loader')
             await expect(loader).toBeVisible({ timeout: 5000 })
             await expect(loader.locator('.origam-progress--linear')).toBeVisible()
         })
 
         test('loading={ type: "circular" } → circular progress mounted', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[1])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
-            await toggleHstCheckbox(page, 'Loading')
-            await selectHstOption(page, 'Loading Kind', '{ type: circular }')
+            await setProps(page, 'select', { loading: { type: 'circular' } })
             const loader = select.locator('.origam-field__loader')
             await expect(loader.locator('.origam-progress--circular')).toBeVisible({ timeout: 5000 })
         })
 
         test('a loading select keeps its input and label (no skeleton replaces them)', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[1])
             const select = sandbox.locator('.origam-select').first()
             await expect(select).toBeVisible({ timeout: 12000 })
-            await toggleHstCheckbox(page, 'Loading')
-            await selectHstOption(page, 'Loading Kind', '{ type: line }')
+            await setProps(page, 'select', { loading: { type: 'line' } })
             await expect(select.locator('.origam-field__loader')).toBeVisible({ timeout: 5000 })
             await expect(select.locator('input')).toHaveCount(1)
             await expect(select.locator('.origam-field__skeleton')).toHaveCount(0)
@@ -838,7 +773,7 @@ test.describe('OrigamSelect', () => {
          * assertion from being decided on the first frame.
          */
         const expectRowMatchesControl = async (page: Page) => {
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const field = sandbox.locator('.origam-select .origam-field').first()
             const row = sandbox.locator('.origam-list-item').first()
 
@@ -853,7 +788,7 @@ test.describe('OrigamSelect', () => {
         }
 
         const openDropdown = async (page: Page) => {
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const field = sandbox.locator('.origam-select .origam-field').first()
             await field.click()
             await expect(sandbox.locator('.origam-list-item').first()).toBeVisible({ timeout: 8000 })
@@ -861,11 +796,10 @@ test.describe('OrigamSelect', () => {
         }
 
         test('density=compact cascades to the menu list', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             await expect(sandbox.locator('.origam-select').first()).toBeVisible({ timeout: 12000 })
 
-            await pickControl(page, 'Density', 'Compact')
+            await setProps(page, 'select', { density: 'compact' })
             await openDropdown(page)
 
             await expect(sandbox.locator('.origam-list').first())
@@ -873,11 +807,10 @@ test.describe('OrigamSelect', () => {
         })
 
         test('size=small cascades to the menu rows', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             await expect(sandbox.locator('.origam-select').first()).toBeVisible({ timeout: 12000 })
 
-            await pickControl(page, 'Size', 'Small')
+            await setProps(page, 'select', { size: 'small' })
             await openDropdown(page)
 
             await expect(sandbox.locator('.origam-list-item').first())
@@ -896,12 +829,11 @@ test.describe('OrigamSelect', () => {
             ['X-Large', 'Comfortable']
         ] as const) {
             test(`menu row matches the control height — size=${size} density=${density}`, async ({ page }) => {
-                await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-                const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+                const sandbox = await openBench(page, SCENES[0])
                 await expect(sandbox.locator('.origam-select').first()).toBeVisible({ timeout: 12000 })
 
-                await pickControl(page, 'Size', size)
-                await pickControl(page, 'Density', density)
+                await setProps(page, 'select', { size: size.toLowerCase() })
+                await setProps(page, 'select', { density: density.toLowerCase() })
 
                 await openDropdown(page)
                 // 1px of tolerance for sub-pixel layout rounding only.
@@ -915,8 +847,7 @@ test.describe('OrigamSelect', () => {
         // than the bug this suite guards. `OrigamSelect` therefore hands the
         // list an explicit `default` rung rather than forwarding `undefined`.
         test('menu row matches the control height — no size, no density', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SCENES[0])
             await expect(sandbox.locator('.origam-select').first()).toBeVisible({ timeout: 12000 })
 
             await openDropdown(page)
@@ -935,8 +866,7 @@ test.describe('OrigamSelect', () => {
     test.describe('Teleported menu follows the field typography', () => {
         for (const fontSize of ['11px', '13px', '20px']) {
             test(`option text matches a field overridden to ${fontSize}`, async ({ page }) => {
-                await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-                const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+                const sandbox = await openBench(page, SCENES[0])
                 const select = sandbox.locator('.origam-select').first()
                 await expect(select).toBeVisible({ timeout: 12000 })
 
