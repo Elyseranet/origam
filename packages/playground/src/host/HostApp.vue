@@ -8,6 +8,33 @@
                 :title="t('playground.host.scene_error_title', 'This scene cannot be shown')"
                 :text="errorText"
         />
+        <template v-else-if="bench">
+            <origam-app
+                    data-cy="host-bench"
+                    :full-height="false"
+            >
+                <template #default>
+                    <playground-scene-node
+                            v-for="root in scene.roots"
+                            :key="root.id"
+                            :instance="root"
+                            :registry="registry"
+                            @instance-emit="handleBenchEmit"
+                    />
+                </template>
+            </origam-app>
+            <ol
+                    data-cy="host-bench-events"
+                    :aria-label="benchEventsLabel"
+            >
+                <li
+                        v-for="(event, index) in benchEvents"
+                        :key="index"
+                        :data-event="event.name"
+                        :data-instance="event.instanceId"
+                >{{ event.name }}</li>
+            </ol>
+        </template>
         <playground
                 v-else
                 :scene="scene"
@@ -34,16 +61,16 @@
 
 <script setup lang="ts">
     import { computed, nextTick, onMounted, ref } from 'vue'
-    import { Playground } from '../components'
+    import { Playground, PlaygroundSceneNode } from '../components'
     import { useComponentRegistry } from '../composables/Registry/registry.composable'
     import { useT } from '../composables/I18n/useT'
     import { createEmptyScene } from '../consts/Commons/scene.const'
     import { createDefaultSnippets, SNIPPET_PARENT_OF } from '../consts/Commons/snippets.const'
-    import { ERROR_DATASET_KEY, READY_DATASET_KEY } from '../consts/Commons/scene-param.const'
-    import { attachSnippets, countInstances } from '../utils/Commons/scene-instance.util'
+    import { BENCH_HOOK, ERROR_DATASET_KEY, READY_DATASET_KEY } from '../consts/Commons/scene-param.const'
+    import { attachSnippets, countInstances, findInstance } from '../utils/Commons/scene-instance.util'
     import { waitForSceneReady } from '../utils/Commons/scene-ready.util'
     import { HOST_CATALOG_SEED } from './catalogSeed.const'
-    import type { IHostAppProps } from '../interfaces/Components/host-app.interface'
+    import type { IBenchEvent, IBenchHook, IHostAppProps } from '../interfaces/Components/host-app.interface'
     import type { IPlaygroundScene } from '../interfaces/Scene/playground-scene.interface'
 
     /*********************************************************
@@ -130,8 +157,43 @@
         ? t(`playground.host.scene_error_${props.external.code}`, props.external.code, { detail: props.external.detail ?? '' })
         : '')
 
+    /*********************************************************
+     * Test bench (#1727)
+     *
+     * @description
+     * `?bench=1` replaces Histoire's sandbox: the scene alone, its emits in a
+     * plain `<ol>` (Histoire's Events panel), and `window.__origamBench.setProps`
+     * for what a `Hst*` control did — change a prop on the MOUNTED instance, so a
+     * "post-mount reactivity" assertion keeps its force (a new URL would remount).
+     * ⛔ The log is a native `<ol>`, not `<origam-list>`: an `origam-*` node in it
+     * would make "did the scene render anything" probes count the bench itself.
+     ********************************************************/
+    const benchEvents = ref<IBenchEvent[]>([])
+
+    const benchEventsLabel = computed(() => t('playground.host.bench_events_label', 'Emitted events'))
+
+    const handleBenchEmit = (instanceId: string, name: string) => {
+        benchEvents.value.unshift({ instanceId, name })
+    }
+
+    const benchHook: IBenchHook = {
+        setProps: (instanceId, patch) => {
+            const instance = findInstance(scene.value.roots, instanceId)
+
+            if (!instance) throw new Error(`bench: no instance "${instanceId}"`)
+
+            const next = { ...instance.props, ...patch } as Record<string, unknown>
+
+            for (const key of Object.keys(patch)) if (patch[key] === undefined) delete next[key]
+
+            instance.props = next as typeof instance.props
+        }
+    }
+
     onMounted(async () => {
         const dataset = document.documentElement.dataset
+
+        if (props.bench) Object.assign(window, { [BENCH_HOOK]: benchHook })
 
         if (props.external.status === 'error') {
             dataset[ERROR_DATASET_KEY] = props.external.code

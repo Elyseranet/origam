@@ -79,6 +79,7 @@ describe('resolveExternalScene', () => {
         ['broken JSON', `?scene=${encodeTextParam('{x')}`, PLAYGROUND_SCENE_ERROR.DECODE_FAILED],
         ['not a scene', `?scene=${encodeSceneParam([1])}`, PLAYGROUND_SCENE_ERROR.INVALID_SCENE],
         ['instance without props', `?scene=${encodeSceneParam(scene({ roots: [{ id: 'a', componentName: 'OrigamBtn' }] }))}`, PLAYGROUND_SCENE_ERROR.INVALID_SCENE],
+        ['slotTexts with a non-string value (#1727)', `?scene=${encodeSceneParam(scene({ roots: [{ id: 'a', componentName: 'OrigamBtn', props: {}, slotTexts: { loader: 1 } }] }))}`, PLAYGROUND_SCENE_ERROR.INVALID_SCENE],
         ['other version', `?scene=${encodeSceneParam(scene({ version: 999 }))}`, PLAYGROUND_SCENE_ERROR.VERSION_MISMATCH],
         ['unknown component in scene', `?scene=${encodeSceneParam(scene({ roots: [{ id: 'a', componentName: 'OrigamNope', props: {} }] }))}`, PLAYGROUND_SCENE_ERROR.UNKNOWN_COMPONENT],
         ['unknown nested component', `?scene=${encodeSceneParam(scene({ roots: [{ id: 'a', componentName: 'OrigamCard', props: {}, children: { default: [{ id: 'b', componentName: 'OrigamNope', props: {} }] } }] }))}`, PLAYGROUND_SCENE_ERROR.UNKNOWN_COMPONENT],
