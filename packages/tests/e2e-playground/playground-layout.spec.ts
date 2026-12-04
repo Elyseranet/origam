@@ -24,7 +24,7 @@ const openComponent = async (page: Page, name: string) => {
     await page.goto('/')
     await page.locator('[data-cy="playground-catalog-open"]').click()
     await page.locator(`[data-cy="playground-drawer-item-${name}"]`).click()
-    await expect(page.locator('[data-cy="playground-preview-instance"]').first()).toBeVisible()
+    await expect(page.locator('[data-playground-instance]').first()).toBeVisible()
 }
 
 const box = (page: Page, selector: string) => page.locator(selector).first().evaluate(element => {

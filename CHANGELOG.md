@@ -16,6 +16,22 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.49.0] - 2026-12-03
+
+### Added — `tonal` : forme tonale d'une intention sur Alert, Snackbar, Badge, Avatar et Chip (#1744)
+
+- Nouvelle prop `tonal` (`ITonalProps`, interface Commons) : fond pâle `bgSubtle` de l'intention, texte `fgSubtle`, bordure assortie (`border` pour success, warning, danger et info ; `fgSubtle` pour primary, qui n'a pas de jeton `border`). L'intention est la première trouvée parmi `status`, `bgColor` et `color`. Valeurs : `primary`, `success`, `warning`, `danger`, `info`. `secondary`, `neutral` et `ghost` n'ont pas de jeton `bgSubtle` et gardent leur surface.
+- Une couleur `color` personnalisée (hex, `var()`) peint toujours le texte ; un `borderColor` explicite l'emporte sur la bordure tonale.
+- Ce n'est pas un preset de `variant` (ADR-005 D7) : une table de preset est un sac de props statique, alors que la surface tonale dépend d'une intention dynamique. La prop est consommée une seule fois, dans `useStateEffect`.
+- Contraste mesuré en navigateur (WCAG, texte sur le fond de page composé, `bgSubtle` étant translucide) : clair 4,65 à 6,04 ; sombre 5,21 à 10,43, soit au moins 4,5:1 pour chaque intention et chaque composant.
+
+### Fixed — Alert, Snackbar, Badge, Chip : les jetons de statut et la bordure d'intention peignent enfin (#1744)
+
+- **Alert** : la classe de statut relaie `--origam-alert--{statut}---border` sur `--origam-alert---border-color` (elle ne posait que le fond et le texte).
+- **Snackbar** et **Badge** : le statut ne force plus l'intention en inline (`statusForcesIntent` à `false`, comme Alert depuis #1654). Les jetons `--origam-snackbar--{statut}---bg/fg/border` et `--origam-badge--{statut}---background-color/---color` redéclarés par un thème peignent désormais, et un `bgColor` / `color` explicite l'emporte sur le statut. Le wrapper de Snackbar porte la classe de statut et peint la surface ; l'item intérieur est transparent et hérite la couleur du texte.
+- **Chip** : le thème par défaut n'épingle plus la bordure du chip sur `--origam-color__action--primary---bg` ; avec `border`, la bordure suit `color` (`currentColor`).
+- Rupture assumée, comme les précédentes tant qu'aucune application cliente ne dépend du paquet : un `bgColor` posé en même temps qu'un `status` sur Snackbar ou Badge peint désormais le `bgColor`, plus le statut.
+
 ## [2.48.13] - 2026-12-03
 
 ### Added — props thémables manquantes : `OrigamPagination` `rounded`, `OrigamChart` `border` (#1745)

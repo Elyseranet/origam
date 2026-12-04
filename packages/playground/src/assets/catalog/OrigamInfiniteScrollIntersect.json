@@ -7,14 +7,14 @@
     {
       "name": "side",
       "label": "side",
-      "tsType": "\"both\" | \"start\" | \"end\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"both\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "both",
         "start",
-        "end"
+        "end",
+        "both"
       ],
       "control": "select",
       "source": "types"

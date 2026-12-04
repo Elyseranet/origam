@@ -1352,6 +1352,7 @@
         "row_list": {
             "required": "required",
             "copy_label": "Copy",
+            "copied_label": "Copied",
             "default_label": "Default",
             "undocumented": "Not documented yet",
             "fold": {
@@ -2803,8 +2804,10 @@
             "cta_secondary": "Learn more"
         },
         "card": {
-            "components_label": "Components used",
-            "chips_label": "Components used in this wireframe"
+            "components_line": {
+                "one": "{count} component",
+                "other": "{count} components"
+            }
         }
     },
     "legal_notice": {

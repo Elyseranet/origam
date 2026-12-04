@@ -8,7 +8,7 @@ import { useOpacity } from './opacity.composable'
 import { usePadding } from './padding.composable'
 import { useRounded } from './rounded.composable'
 
-import { getForeground, isCssColor, isIntent, isParsableColor, isUtilityIntent, parseColor, rawBgExprWithState, tokenForegroundForIntent, tokenStylesForIntent, warnLegacyColor } from '../../utils/Commons/color.util'
+import { getForeground, isCssColor, isIntent, isParsableColor, isUtilityIntent, parseColor, rawBgExprWithState, tokenForegroundForIntent, tokenStylesForIntent, tonalTokensForIntent, warnLegacyColor } from '../../utils/Commons/color.util'
 
 import type { IBorderProps } from '../../interfaces/Commons/border.interface'
 import type { IMarginProps } from '../../interfaces/Commons/margin.interface'
@@ -18,6 +18,7 @@ import type { IRoundedProps } from '../../interfaces/Commons/rounded.interface'
 import type { IActiveState, IHoverState } from '../../interfaces/Commons/state-effect.interface'
 
 import type { TBgFgRole, TColor } from '../../types/Commons/color.type'
+import type { TIntent } from '../../types/Commons/intent.type'
 import type { TStateEffectProps } from '../../types/Commons/state-effect.type'
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -164,6 +165,11 @@ function resolveForeground (color: TColor | undefined, bgColor: TColor | undefin
  * valeur de repos (`props.xxx`).
  *
  * @description
+ * #1744 — `tonal` remplace le fond par `bgSubtle`, le texte par `fgSubtle` et,
+ * sans `borderColor` explicite, la couleur de bordure par celle de l'intention
+ * (`tonalTokensForIntent`). Les classes utilitaires de couleur sont alors vides.
+ *
+ * @description
  * ⛔ `status` (`success|info|warning|error`) ECRASE `color`/`bgColor` —
  * il n'est PAS surchargeable par les props de couleur du consommateur,
  * sinon le statut serait cosmetiquement sans effet. Les props directionnelles
@@ -248,9 +254,32 @@ export function useStateEffect (
      * names the key, which is every call site today.
      ********************************************************/
     const opacity  = pickEffective(() => props.opacity, isHover, isActive, hoverState, activeState, 'opacity')
-    const borderColor = pickEffective(
+    const restBorderColor = pickEffective(
         () => props.borderColor, isHover, isActive, hoverState, activeState, 'borderColor',
     )
+
+    /*********************************************************
+     * tonal (#1744)
+     *
+     * @description
+     * Intent painted by the tonal form: first intent among status, bgColor and
+     * color (an explicit `bgColor` / `color` beats `status` when the component
+     * opted out of `statusForcesIntent`, like #1654). `undefined` when `tonal`
+     * is off or that intent has no `bgSubtle` rung.
+     ********************************************************/
+    const tonalTokens = computed(() => {
+        if (!props.tonal) return null
+        const status = (props as TStateEffectProps & { status?: string }).status
+        const fromStatus = status ? (statusToIntent[status] ?? status) : undefined
+        const pool = statusForcesIntent
+            ? [fromStatus, baseBgColor.value, baseColor.value]
+            : [baseBgColor.value, baseColor.value, fromStatus]
+        const intent = pool.find(isIntent) as TIntent | undefined
+
+        return intent ? tonalTokensForIntent(intent) : null
+    })
+    // An explicit `borderColor` (prop or state override) wins over the tonal border.
+    const borderColor = computed(() => restBorderColor.value ?? tonalTokens.value?.border)
 
     // ── Color axis (preserved verbatim from useColorEffect) ──────────
     // Helper: same intent on the override slot is equivalent to no
@@ -263,7 +292,7 @@ export function useStateEffect (
     const colorClasses = computed<string[]>(() => {
         // Bypass utility layer in hover/active/disabled — resolved token
         // is no longer the resting `--origam-color__action--*---bg`.
-        if (isHover.value || isActive.value || isDisabled.value) return []
+        if (isHover.value || isActive.value || isDisabled.value || tonalTokens.value) return []
 
         const classes: string[] = []
         const bgVal = bgColor.value
@@ -285,6 +314,15 @@ export function useStateEffect (
         const activeHasOwnBg = activeState.value?.bgColor != null && !sameIntent(activeState.value.bgColor, props.bgColor)
 
         const bgRole = resolveBgRole(isHover.value, isActive.value, hoverHasOwnBg, activeHasOwnBg)
+
+        const tonal = tonalTokens.value
+        if (tonal) {
+            // A CUSTOM `color` (hex, `var()`) keeps painting the text; an intent `color`
+            // (a theme often pins one on the component) never overrides the tonal text.
+            const customFg = color.value && !isIntent(color.value) ? resolveForeground(color.value, undefined, null) : null
+            const fgDecl = customFg ?? `color: ${tonal.fg}`
+            return [`background-color: ${tonal.bg}`, fgDecl]
+        }
 
         const { bgDecl, bgIntentFg } = resolveBackground(bgColor.value, bgRole)
         const fgDecl = resolveForeground(color.value, bgColor.value, bgIntentFg)

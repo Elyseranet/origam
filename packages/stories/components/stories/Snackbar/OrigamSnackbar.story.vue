@@ -22,6 +22,7 @@
 							:padding="state.padding"
 							:margin="state.margin"
 							:bg-color="state.bgColor"
+							:tonal="state.tonal"
 							:status="state.status"
 							:status-icon-position="state.statusIconPosition"
 							:rounded="state.rounded"
@@ -40,6 +41,7 @@
 				<StoryGroup title="Color">
 					<HstSelect v-model="state.color"   title="Color"    :options="COLOR_OPTIONS"/>
 					<HstSelect v-model="state.bgColor" title="Bg Color" :options="COLOR_OPTIONS"/>
+					<HstCheckbox v-model="state.tonal" title="Tonal"/>
 				</StoryGroup>
 				<StoryGroup title="Status">
 					<HstSelect v-model="state.status"             title="Status"          :options="STATUS_OPTIONS"/>
@@ -196,6 +198,17 @@
 			</div>
 		</Variant>
 
+		<Variant title="Prop — tonal (matrix)">
+			<div style="min-height: 120px;" data-cy="snackbar-tonal-matrix">
+				<origam-snackbar :model-value="true" :timeout="-1" status="success" tonal border="thin" text="snackbar-tonal-success" location="top left"/>
+				<origam-snackbar :model-value="true" :timeout="-1" status="warning" tonal border="thin" text="snackbar-tonal-warning" location="top right"/>
+				<origam-snackbar :model-value="true" :timeout="-1" status="error" tonal border="thin" text="snackbar-tonal-danger" location="bottom left"/>
+				<origam-snackbar :model-value="true" :timeout="-1" status="info" tonal border="thin" text="snackbar-tonal-info" location="bottom right"/>
+				<origam-snackbar :model-value="true" :timeout="-1" bg-color="primary" tonal border="thin" text="snackbar-tonal-primary" location="top"/>
+				<origam-snackbar :model-value="true" :timeout="-1" status="success" border="thin" text="snackbar-plain-success" location="bottom"/>
+			</div>
+		</Variant>
+
 		<Variant
 				title="Default"
 				:init-state="() => useStoryInitState<ISnackbarProps>({
@@ -223,6 +236,7 @@
 				<StoryGroup title="Design">
 					<HstSelect v-model="state.color"    title="Color"    :options="COLOR_OPTIONS"/>
 					<HstSelect v-model="state.bgColor"  title="Bg Color" :options="COLOR_OPTIONS"/>
+					<HstCheckbox v-model="state.tonal" title="Tonal"/>
 					<HstSelect v-model="state.status"   title="Status"   :options="STATUS_OPTIONS"/>
 					<HstSelect v-model="state.rounded"  title="Rounded"  :options="ROUNDED_OPTIONS"/>
 					<HstSelect v-model="state.elevation" title="Elevation" :options="ELEVATION_OPTIONS"/>

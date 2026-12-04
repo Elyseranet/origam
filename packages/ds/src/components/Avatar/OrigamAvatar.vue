@@ -141,12 +141,16 @@
 	 * across all 7 marketing themes × 2 modes × 8 intents (112 combinations)
 	 * except the 3 marque/mode combos #819 reported failing (see the PR
 	 * description for the full before/after table).
+	 *
+	 * @description
+	 * #1744 — `tonal` is excluded too: it paints the intent's own `fgSubtle` on
+	 * its `bgSubtle`, and the saturated pairing would undo it.
 	 ********************************************************/
 	const avatarColorStyles = computed<string[]>(() => {
 		const bg = effectiveBgColor.value
 		const fg = effectiveColor.value
 
-		if (!bg || bg === 'ghost' || !isIntent(bg) || (fg != null && isIntent(fg))) {
+		if (props.tonal || !bg || bg === 'ghost' || !isIntent(bg) || (fg != null && isIntent(fg))) {
 			return colorStyles.value
 		}
 

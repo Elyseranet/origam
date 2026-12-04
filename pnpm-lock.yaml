@@ -237,6 +237,9 @@ importers:
 
   packages/playground:
     dependencies:
+      '@mdi/font':
+        specifier: ^7.4.47
+        version: 7.4.47
       origam:
         specifier: workspace:*
         version: link:../ds

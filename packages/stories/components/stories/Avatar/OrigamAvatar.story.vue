@@ -19,6 +19,7 @@
 				<StoryGroup title="Color">
 					<HstSelect v-model="state.color"   title="Color"    :options="COLOR_OPTIONS"/>
 					<HstSelect v-model="state.bgColor" title="Bg Color" :options="COLOR_OPTIONS"/>
+					<HstCheckbox v-model="state.tonal" title="Tonal"/>
 				</StoryGroup>
 				<StoryGroup title="Sizing">
 					<HstSelect v-model="state.size"    title="Size"    :options="SIZE_OPTIONS"/>
@@ -201,6 +202,17 @@
 			</div>
 		</Variant>
 
+		<Variant title="Prop — tonal (matrix)">
+			<div style="display: flex; gap: 12px; align-items: center; padding: 16px;" data-cy="avatar-tonal-matrix">
+				<origam-avatar bg-color="success" tonal border="thin" text="AB" data-cy="avatar-tonal-success"/>
+				<origam-avatar bg-color="warning" tonal border="thin" text="AB" data-cy="avatar-tonal-warning"/>
+				<origam-avatar bg-color="danger" tonal border="thin" text="AB" data-cy="avatar-tonal-danger"/>
+				<origam-avatar bg-color="info" tonal border="thin" text="AB" data-cy="avatar-tonal-info"/>
+				<origam-avatar bg-color="primary" tonal border="thin" text="AB" data-cy="avatar-tonal-primary"/>
+				<origam-avatar bg-color="success" border="thin" text="AB" data-cy="avatar-plain-success"/>
+			</div>
+		</Variant>
+
 		<Variant
 				title="Default"
 				:init-state="() => useStoryInitState<IAvatarProps>({ text: 'AP', bgColor: 'primary' })"
@@ -221,6 +233,7 @@
 				<StoryGroup title="Design">
 					<HstSelect v-model="state.color"     title="Color"     :options="COLOR_OPTIONS"/>
 					<HstSelect v-model="state.bgColor"   title="Bg Color"  :options="COLOR_OPTIONS"/>
+					<HstCheckbox v-model="state.tonal" title="Tonal"/>
 					<HstSelect v-model="state.size"      title="Size"      :options="SIZE_OPTIONS"/>
 					<HstSelect v-model="state.density"   title="Density"   :options="DENSITY_OPTIONS"/>
 					<HstSelect v-model="state.rounded"   title="Rounded"   :options="ROUNDED_OPTIONS"/>
@@ -289,6 +302,7 @@
 	const sharedAvatarProps = (s: Record<string, unknown>): Record<string, unknown> => ({
 		color: s.color,
 		bgColor: s.bgColor,
+		tonal: s.tonal,
 		size: s.size,
 		density: s.density,
 		rounded: s.rounded,

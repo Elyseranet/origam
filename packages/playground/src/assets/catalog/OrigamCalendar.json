@@ -71,14 +71,14 @@
     {
       "name": "timeFormat",
       "label": "timeFormat",
-      "tsType": "\"24h\" | \"12h\" | undefined",
+      "tsType": "\"12h\" | \"24h\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "24h",
       "hasFactoryDefault": false,
       "options": [
-        "24h",
-        "12h"
+        "12h",
+        "24h"
       ],
       "control": "select",
       "description": "Clock format for time labels. Default `'24h'`.",

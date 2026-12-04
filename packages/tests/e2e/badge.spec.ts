@@ -23,7 +23,8 @@ import { expect, test } from '@playwright/test'
  *   15 → Prop — modelValue
  *   16 → Events - click:prepend
  *   17 → Events - click:append
- *   18 → Default (playground)
+ *   18  → Prop — tonal (matrix)   (#1744)
+ *   19 → Default (playground)
  *
  * ## Comportement spécifique à Badge
  *
@@ -413,14 +414,14 @@ test.describe('OrigamBadge', () => {
     })
 
     // ------------------------------------------------------------------ //
-    // DEFAULT — playground (index 18)                                      //
+    // DEFAULT — playground (index 19)                                      //
     // init: { modelValue: true, content: 3, bgColor: 'primary',           //
     //         location: 'top right' }                                      //
     // ------------------------------------------------------------------ //
 
     test.describe('Default (playground)', () => {
         test('renders badge root with --active class and content "3"', async ({ page }) => {
-            await page.goto(variantUrl(18), { waitUntil: 'domcontentloaded' })
+            await page.goto(variantUrl(19), { waitUntil: 'domcontentloaded' })
             const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
@@ -429,7 +430,7 @@ test.describe('OrigamBadge', () => {
         })
 
         test('root tag defaults to <div>', async ({ page }) => {
-            await page.goto(variantUrl(18), { waitUntil: 'domcontentloaded' })
+            await page.goto(variantUrl(19), { waitUntil: 'domcontentloaded' })
             const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })
@@ -438,7 +439,7 @@ test.describe('OrigamBadge', () => {
         })
 
         test('pill receives a non-transparent background from the primary token', async ({ page }) => {
-            await page.goto(variantUrl(18), { waitUntil: 'domcontentloaded' })
+            await page.goto(variantUrl(19), { waitUntil: 'domcontentloaded' })
             const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
             const root = sandbox.locator('.origam-badge').first()
             await expect(root).toBeVisible({ timeout: 30000 })

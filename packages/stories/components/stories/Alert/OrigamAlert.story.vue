@@ -26,6 +26,7 @@
           :status-icon-position="state.statusIconPosition"
           :color="state.color"
           :bg-color="state.bgColor"
+          :tonal="state.tonal"
           :density="state.density"
           :rounded="state.rounded"
           :elevation="state.elevation"
@@ -52,6 +53,7 @@
         <StoryGroup title="Color">
           <HstSelect v-model="state.color" title="Color" :options="COLOR_OPTIONS"/>
           <HstSelect v-model="state.bgColor" title="Bg Color" :options="COLOR_OPTIONS"/>
+          <HstCheckbox v-model="state.tonal" title="Tonal"/>
         </StoryGroup>
         <StoryGroup title="Typography">
           <HstSelect v-model="state.fontSize" title="Font Size" :options="FONT_SIZE_OPTIONS"/>
@@ -229,6 +231,18 @@
       </origam-alert>
     </Variant>
 
+    <Variant title="Prop — tonal (matrix)">
+      <div style="display: flex; flex-direction: column; gap: 8px;" data-cy="alert-tonal-matrix">
+        <origam-alert status="success" tonal border="thin" text="success" data-cy="alert-tonal-success"/>
+        <origam-alert status="warning" tonal border="thin" text="warning" data-cy="alert-tonal-warning"/>
+        <origam-alert status="error" tonal border="thin" text="error" data-cy="alert-tonal-danger"/>
+        <origam-alert status="info" tonal border="thin" text="info" data-cy="alert-tonal-info"/>
+        <origam-alert bg-color="primary" tonal border="thin" text="primary" data-cy="alert-tonal-primary"/>
+        <origam-alert bg-color="secondary" tonal text="secondary (no bgSubtle rung)" data-cy="alert-tonal-secondary"/>
+        <origam-alert status="success" border="thin" text="success, not tonal" data-cy="alert-plain-success"/>
+      </div>
+    </Variant>
+
     <Variant
       title="Default"
       :init-state="() => useStoryInitState<IAlertProps>({ text: 'Alert message.', status: undefined })"
@@ -246,6 +260,7 @@
           <HstSelect v-model="state.status" title="Status" :options="STATUS_OPTIONS"/>
           <HstSelect v-model="state.color" title="Color" :options="COLOR_OPTIONS"/>
           <HstSelect v-model="state.bgColor" title="Bg Color" :options="COLOR_OPTIONS"/>
+          <HstCheckbox v-model="state.tonal" title="Tonal"/>
           <HstSelect v-model="state.density" title="Density" :options="DENSITY_OPTIONS"/>
           <HstSelect v-model="state.rounded" title="Rounded" :options="ROUNDED_OPTIONS"/>
           <HstSelect v-model="state.elevation" title="Elevation" :options="ELEVATION_OPTIONS"/>
