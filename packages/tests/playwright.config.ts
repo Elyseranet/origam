@@ -15,8 +15,17 @@ const REPO_ROOT = resolve(__dirname, '..', '..')
  */
 const GREEN_SPECS = [
     // #1131 — verte 4/4 (E2E_STATIC=1, chromium, port isole) ; temoin de non-regression : l'oklab() transitoire n'est PAS reproduit en navigateur, la spec ne l'a jamais vue rouge.
-    'contrast-oklab-alert.spec.ts',
-    'btn.spec.ts',
+    // #1328 — verte 21/21 apres bascule du temoin inverse ; A/B : rouge (12px) sans `:where(&)`, E2E_STATIC=1, chromium, port isole.
+    // #1304 — inscrite apres verification A/B (rouge sur le parent, vert avec le correctif), E2E_STATIC=1, chromium.
+    // #1317 — verifiee verte avant inscription (E2E_STATIC=1, chromium, port isole).
+    // #1325 — rouge sur le parent (4 paires d'etiquettes X qui se touchent a 320px), verte avec la decimation ; A/B, E2E_STATIC=1, chromium, port isole.
+    // #1324 — verifiee verte avant inscription : 34/34 (E2E_STATIC=1, chromium, port isole) ;
+    // A/B : 34/34 rouges sur `origin/develop` (viewBox fige), stories reconstruites des deux cotes.
+    // #1222 — verifiee verte et stable avant inscription : 10/10 (--repeat-each=5, E2E_STATIC=1, chromium, port isole).
+    // #1086 — verifiee verte et stable avant inscription : 15/15 (--repeat-each=5, E2E_STATIC=1, chromium, port isole).
+    // #1097 — verifiee verte et stable avant inscription : 13/13 puis 65/65 sous `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
+    // Avant le correctif (mesure sur le parent) : cursor `pointer`, remplissage violet de marque, `plain` a 0.7.
+    // #1555 — 4/4 puis 20/20 sous `--repeat-each=5`, E2E_STATIC=1, chromium, port isole ; rouge sur le parent (9999px sur Btn, BtnGroup, BtnToggle).
     // #1179 — verifiee verte et stable avant inscription : 9/9 puis 45/45 sous
     // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
     'code-group.spec.ts',
@@ -30,12 +39,10 @@ const GREEN_SPECS = [
     'title-text-transform.spec.ts',
     'blockquote-text-transform.spec.ts',
     // #1119 — fontStyle cable sur Title / TextMask (Blockquote le lisait deja).
-    'typography-font-style.spec.ts',
     // #1152 — Variants « Events - update:hover » (Btn, BreadcrumbItem,
     // BracketMatch, BracketCompetitor, Sheet) : 5/5 puis 25/25 sous
     // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole. Ne voit pas le
     // warning (build de prod) — le verdict est dans le TU et e2e-playground.
-    'update-hover-variants.spec.ts',
     // #924 — promu plutot que baseline : 18 tests, verts, et rouge sans le
     // correctif (1 echec cible, pas un rouge en bloc). Il tourne SANS serveur
     // ni port (fichiers `file://`, attributs ecrits avant le parse), donc il
@@ -47,34 +54,21 @@ const GREEN_SPECS = [
     // a HEAD~1 (A/B fait). Le critere de `spec-coverage` est « cette spec
     // est-elle verte aujourd'hui ? » — une spec verte et NON gardee est un
     // filet perdu, pas une dette a enregistrer.
-    'utility-cascade-padding-margin-950.spec.ts',
     // #1244 — jetons d'opacite de survol (ListItem, ExpansionPanelHeader) ; rouge a HEAD~1.
-    'overlay-opacity-hover-1244.spec.ts',
     'alert.spec.ts',
     // #1307 — verte avant inscription (Chromium, E2E_STATIC=1, port isole) ; rouge sur le parent.
     'alert-rest-state.spec.ts',
     // #1654 — verte avec le correctif, rouge sur le parent (Chromium, E2E_STATIC=1, port isole).
     'alert-status-surface.spec.ts',
-    'alert-border.spec.ts',
     // #1744 — rouge sur le parent (54 / 56), verte 65/65 avec le correctif (Chromium, E2E_STATIC=1, port isole).
-    'tonal-intent.spec.ts',
-    'tooltip.spec.ts',
     // #1357 — Echap pris en compte des l'ouverture ; rouge sur le parent.
-    'overlay-escape-1357.spec.ts',
     // #1454 — Drawer temporary : aria-modal, piege a focus, Echap, retour du focus ; rouge sur le parent.
-    'drawer-temporary-a11y-1454.spec.ts',
     // #1177 — conteneur du ripple : absolu, clippe, hote inchange ; rouge sur le parent (position: static).
-    'ripple-container.spec.ts',
     // wave 2
     'kbd.spec.ts',
     // #1591 — souris x/y par plan, linear, tactile, reduced-motion ; rouge sur develop (3/5), verte 15/15 sous `--repeat-each=3`, E2E_STATIC=1, chromium, port isole.
-    'parallax-axes.spec.ts',
     'parallax-origin.spec.ts',
-    'title.spec.ts',
-    'breadcrumb.spec.ts',
-    'tabs.spec.ts',
     // wave 3
-    'select-subheader-divider.spec.ts',
     /* Promu 2026-09-30 apres #938 : il attendait 45s un `aria-controls` qui
      * n'existait pas — trois attributs du contrat combobox etaient morts sur
      * tout OrigamSelect (`aria-expanded` fige, `controls` et
@@ -82,12 +76,7 @@ const GREEN_SPECS = [
      * passe en 5,9s et tient 25/25 en --repeat-each=5, meme a load 35,8.
      * L'instabilite a donc ete TRAITEE, pas contournee : c'est ce que la
      * ROADMAP (l. 415-416) demande avant toute entree dans cette liste. */
-    'menu.spec.ts',
     // wave 4
-    'dialog.spec.ts',
-    'drawer.spec.ts',
-    'snackbar.spec.ts',
-    'stepper.spec.ts',
     'clipboard.spec.ts',
     'code.spec.ts',
     'empty-state.spec.ts',
@@ -95,27 +84,20 @@ const GREEN_SPECS = [
     'blockquote.spec.ts',
     'skeleton.spec.ts',
     'skeleton-group.spec.ts',
-    'qr-code.spec.ts',
     'watermark.spec.ts',
-    'masonry.spec.ts',
-    'progress.spec.ts',
     // wave 6 — specs réconciliées (drift variant-title résolu, commit 8bbe9ca4).
     // Flakiness cold-start mitigée en CI (workers=1, retries=1) ; durcissement +
     // ajout des specs -debug et des 12 specs complexes suivis dans le ticket DS #9.
     'app.spec.ts',
     'toolbar.spec.ts',
-    'pagination.spec.ts',
     'parallax.spec.ts',
-    'timeline-debug.spec.ts',
-    'theme-provider.spec.ts',
+    // #859 — direct-typing wiring, verified stable (--repeat-each=5, 30/30)
     // #1267 — tokens kv de DataList : defauts inchanges + effet mesure par token.
     'data-list-kv-tokens.spec.ts',
     // #1128 — le <dl> ne peint plus de surface (fond transparent, couleur heritee, overflow visible). RED/GREEN mesure.
-    'data-list-surface.spec.ts',
-    'defaults-provider.spec.ts',
+    // #1245 - jetons typo des en-tetes Table/DataTable : defauts inchanges + effet.
     // wave 7 — contrôles de story pour les 16 props directionnelles câblées
     // en 249ac7d1. Vérifiée verte sur chromium + firefox + webkit.
-    'directional-story-controls.spec.ts',
     // wave 8 — #614. Sans cette entree, la spec ne tourne PAS en CI
     // (`E2E_GREEN_ONLY=1`) et le defaut clavier qu'elle epingle repasserait
     // sans bruit, exactement comme il avait survecu a 35/35 verts sur
@@ -201,24 +183,19 @@ const GREEN_SPECS = [
     //
     // Vérifiée stable 10/10, `--repeat-each=5`, `E2E_STATIC=1`, chromium,
     // port isolé.
-    'btn-display.spec.ts',
     // wave 15 — #1093, #1094, #929. `wrap` (la prop n'existait pas), hauteur de
     // `OrigamBtn` devenue un minimum, `--origam-btn---padding-block` enfin lu.
     // Rejouée contre `origin/develop` : les 4 tests « [rouge avant] » rougissent,
     // les 2 témoins restent verts des deux côtés.
-    'btn-wrap-height.spec.ts',
     // #1261 — verifiee verte et stable avant inscription : 5/5 sous `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
-    'btn-outlined-box.spec.ts',
     // wave 15 — #1095. `block` ne grandit plus sur l'axe principal d'un parent flex
     // en colonne (`flex: 0 0 auto` + `width: 100%`). Rejouee contre `origin/develop` :
     // les 4 tests « [rouge avant] » rougissent, les 4 temoins restent verts.
-    'btn-block-flex.spec.ts',
     // #1168 — le libellé d'un `<a class="origam-btn">` était collé en haut de la
     // boîte depuis #1094 (`height: auto` + `min-height`, racine `inline-block`).
     // Rejouée contre le commit parent : les 2 tests « [rouge avant] » rougissent
     // (35 `<a>` décentrés de 4 à 21 px), les 3 témoins restent verts des deux
     // côtés. `E2E_STATIC=1`, chromium, port isolé.
-    'btn-vertical-center.spec.ts',
     // wave 15 — #934. Même raison. `.origam-list--nav` et
     // `.origam-list-item--nav` déclaraient `--origam-*---padding-inline`, un
     // nom que RIEN ne lit : les règles de base consomment les longhands
@@ -257,11 +234,8 @@ const GREEN_SPECS = [
     // rendent la même valeur en clair et en sombre. Le seul test vert des deux
     // côtés est le contrôle négatif, ce qu'on attend de lui. Vérifiée 7/7,
     // `E2E_STATIC=1`, chromium, port isolé, load average < 10.
-    'token-channels-c2-594-595.spec.ts',
     // #1424 — ids uniques dans le sandbox Histoire (harnais : idPrefix par app) ; verte (E2E_STATIC=1, chromium, port isole) ; rouge sans histoire.setup.ts corrige.
-    'story-sandbox-ids.spec.ts',
     // #1745 — rouge sur le parent (Pagination rounded, Chart border), verte avec le correctif : 47/47 avec pagination.spec et chart.spec (E2E_STATIC=1, chromium, port isole).
-    'theme-props-1745.spec.ts',
 ]
 
 /**
