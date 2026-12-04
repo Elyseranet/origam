@@ -81,7 +81,8 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-catalog-index.spec.ts',
     '**/marketing-catalog-motion.spec.ts',
     '**/marketing-select-open-no-scroll.spec.ts',
+    '**/marketing-scroll-hydration.spec.ts',
     '**/catalog-fiche-a11y.spec.ts',
     '**/marketing-dialog-playground-focus.spec.ts',
-    '**/marketing-types-hydration.spec.ts'
+    '**/marketing-types-hydration.spec.ts',
 ]
