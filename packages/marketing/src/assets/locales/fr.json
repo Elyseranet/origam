@@ -11,7 +11,6 @@
         "playground_toolbar": "Barre d'outils de l'éditeur",
         "themes_tooling": "Compatibilité des outils",
         "themes_preview_tiles": "Aperçus des thèmes",
-        "roadmap_effort": "Effort",
         "donate_qr": "Code QR menant à la page de dons",
         "github": "origam sur GitHub"
     },
@@ -207,12 +206,9 @@
         },
         "list": {
             "eyebrow": "HISTORIQUE DES VERSIONS",
-            "title_line1": "Choisissez une version.",
-            "title_line2": "Voyez ce qui a changé.",
-            "subtitle": "Sélectionnez n'importe quelle version pour voir exactement ce qui a été livré — le résumé et ses points marquants."
-        },
-        "select": {
-            "label": "Choisir une version"
+            "title_line1": "{minors} versions mineures,",
+            "title_line2": "{versions} versions.",
+            "subtitle": "Les mineures portent les nouveautés et, avant la 3.0.0, les ruptures documentées. Les correctifs sont comptés sous chaque mineure."
         },
         "type": {
             "unreleased": "Prochain",
@@ -225,17 +221,6 @@
             "changed": "Modif",
             "fixed": "Correction",
             "deprecated": "Déprécié"
-        },
-        "unreleased": {
-            "label": "Pas encore publié"
-        },
-        "aria": {
-            "version": "Version",
-            "highlights": "Points marquants de la version",
-            "version_links": "Liens de version"
-        },
-        "panel": {
-            "full_link": "Journal complet sur GitHub"
         },
         "versions": {
             "v260": {
@@ -300,6 +285,34 @@
                 "h3": "Architecture CSS-first / JS-fallback — composable useCssSupport() avec 20 flags de fonctionnalités modernes",
                 "h4": "Nombreux correctifs critiques — id OrigamMessages, boucle réactive OrigamNumberField, crash OrigamOtpInputField"
             }
+        },
+        "filter": {
+            "label": "Filtrer le journal",
+            "all": "Toutes les mineures",
+            "breaking": "Ruptures"
+        },
+        "search": {
+            "label": "Rechercher une version"
+        },
+        "status": {
+            "count": "Mineures affichées : {count}"
+        },
+        "empty": {
+            "title": "Aucune version ne correspond à cette recherche.",
+            "reset": "Afficher toutes les versions"
+        },
+        "badge": {
+            "breaking": "Rupture"
+        },
+        "patches": {
+            "none": "Aucun correctif",
+            "one": "1 correctif",
+            "many": "{count} correctifs"
+        },
+        "more": {
+            "show": "Afficher le détail",
+            "highlights_title": "Dans cette version",
+            "patches_title": "Correctifs"
         }
     },
     "chrome": {
@@ -4410,49 +4423,25 @@
             "title_line2": "Publique.",
             "subtitle": "origam est un design system Vue 3 en phase de démarrage. Voici où nous en sommes aujourd'hui, ce que nous avons livré, et ce qui arrive.",
             "actions_label": "Explorer la feuille de route",
-            "cta_status": "Voir où on en est",
             "cta_phases": "Aller à la suite"
-        },
-        "status": {
-            "eyebrow": "OÙ ON EN EST",
-            "title_line1": "Où en est la {version}",
-            "title_line2": "aujourd'hui.",
-            "subtitle": "Un état de ce qui marche, de ce qui avance et de ce qui manque encore — chaque ligne ci-dessous a été mesurée, pas recopiée.",
-            "npm_published": "Publié sur npm — origam {version}, publication automatisée avec attestation sigstore",
-            "monorepo": "Monorepo en place — 5 packages pnpm workspace (ds, docs, marketing, stories, tests), la bibliothèque publiant toujours depuis packages/ds",
-            "bundle_monitoring": "Aucun suivi de la taille du bundle — aucun budget de poids n'est imposé sur les sous-exports",
-            "docs_deployed": "Documentation et stories déployées — la référence VitePress et le build Histoire répondent tous deux en HTTP 200",
-            "unit_tests": "{unit} fichiers de tests unitaires et {e2e} fichiers de tests e2e",
-            "guards": "{guards} garde-fous d'architecture",
-            "inspection": "Inspectés le 1er septembre 2026 : 216 composants sur 8 critères — rendu, canal du thème, réactivité, résolution des props, emits, sémantique, cohérence story et doc, chaînes en dur : zéro défaut à cette date",
-            "sonarqube": "SonarQube branché avec la couverture des tests unitaires et une quality gate qui bloque sur la sécurité et la criticité",
-            "dependency_automation": "Mises à jour de dépendances automatisées — Dependabot ouvre chaque semaine des pull requests groupées pour npm et GitHub Actions",
-            "a11y_sweep": "Les overlays n'ont toujours pas d'assertions de piège au focus — un seul composant de toute la famille est couvert, alors que le balayage par composant barre désormais la CI sur une baseline de violations vide",
-            "visual_regression": "La régression visuelle est seulement amorcée — la suite en conteneur épinglé ne couvre qu'un composant pour l'instant",
-            "measured_on": "Mesuré le {date}",
-            "live_title": "En place aujourd’hui ({count})",
-            "pending_title": "Pas encore ({count})"
         },
         "delivered": {
             "eyebrow": "DÉJÀ LIVRÉ",
             "title_line1": "Un design system complet.",
             "subtitle": "Tout ce qui est déjà livré est consigné version par version dans le changelog.",
-            "cta_changelog": "Lire le changelog"
+            "cta_changelog": "Ce qui a été livré, version par version"
         },
         "overview": {
             "label": "Ce qu'origam est déjà",
             "components": "familles de composants",
             "composables": "composables",
             "directives": "directives",
-            "stories": "stories interactives",
-            "themes": "thèmes de base (clair + sombre)",
-            "token_tiers": "niveaux de design tokens",
-            "measured_on": "Mesuré le {date}"
+            "stories": "stories interactives"
         },
         "phases": {
             "eyebrow": "LA SUITE",
             "title": "Trois horizons.",
-            "subtitle": "Uniquement ce qui est engagé, chaque chantier avec son ticket. Ouvrez un horizon pour lire chaque chantier en entier.",
+            "subtitle": "Uniquement ce qui est engagé, chaque chantier avec son ticket.",
             "items_count": "{count} chantiers",
             "short_term": {
                 "eyebrow": "Horizon 1",
@@ -4523,24 +4512,17 @@
                 }
             }
         },
-        "effort": {
-            "small": "S",
-            "medium": "M",
-            "large": "L",
-            "xlarge": "XL"
-        },
         "catalogue": {
             "eyebrow": "TOUT LE CATALOGUE EST LIVRÉ",
             "title_line1": "{count} composants",
             "title_line1_unavailable": "Tout le catalogue de composants",
             "title_line2": "déjà livrés.",
             "subtitle": "Chaque composant d’origam est publié sur npm et utilisable aujourd’hui — il n’y a pas de liste d’attente. Ce qu’il reste à construire est au-dessus, dans les phases de la roadmap.",
-            "measured_live": "{count} composants dans {categories} catégories, lus en direct dans le catalogue",
-            "measured_unavailable": "Lu en direct dans le catalogue",
             "category_other": "Autres",
             "empty_title": "Catalogue indisponible pour le moment",
             "empty_description": "La liste des composants n’a pas pu être chargée. Tous les composants restent publiés sur npm — parcourez-les sur la page composants.",
-            "empty_cta": "Parcourir les composants"
+            "empty_cta": "Parcourir les composants",
+            "tile_count": "{count} composants"
         }
     },
     "stability": {

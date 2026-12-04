@@ -11,7 +11,6 @@
         "playground_toolbar": "Editor toolbar",
         "themes_tooling": "Tooling compatibility",
         "themes_preview_tiles": "Theme preview tiles",
-        "roadmap_effort": "Effort",
         "donate_qr": "QR code linking to the donation page",
         "github": "origam on GitHub"
     },
@@ -207,12 +206,9 @@
         },
         "list": {
             "eyebrow": "RELEASE HISTORY",
-            "title_line1": "Pick a release.",
-            "title_line2": "See what shipped.",
-            "subtitle": "Choose any version to see exactly what shipped — the summary plus its key highlights."
-        },
-        "select": {
-            "label": "Select a version"
+            "title_line1": "{minors} minor versions,",
+            "title_line2": "{versions} versions.",
+            "subtitle": "Minor versions carry the new features and, before 3.0.0, the documented breaking changes. Patches are counted under each minor."
         },
         "type": {
             "unreleased": "Next",
@@ -225,17 +221,6 @@
             "changed": "Changed",
             "fixed": "Fixed",
             "deprecated": "Deprecated"
-        },
-        "unreleased": {
-            "label": "Not yet released"
-        },
-        "aria": {
-            "version": "Version",
-            "highlights": "Release highlights",
-            "version_links": "Version links"
-        },
-        "panel": {
-            "full_link": "Full changelog on GitHub"
         },
         "versions": {
             "v260": {
@@ -300,6 +285,34 @@
                 "h3": "CSS-first / JS-fallback principle — useCssSupport() composable wrapping CSS.supports() with 20 feature flags",
                 "h4": "Multiple critical bug fixes — OrigamMessages id binding, OrigamNumberField reactive loop, OrigamOtpInputField crash"
             }
+        },
+        "filter": {
+            "label": "Filter the changelog",
+            "all": "All minor versions",
+            "breaking": "Breaking changes"
+        },
+        "search": {
+            "label": "Search a version"
+        },
+        "status": {
+            "count": "Minor versions shown: {count}"
+        },
+        "empty": {
+            "title": "No version matches this search.",
+            "reset": "Show all versions"
+        },
+        "badge": {
+            "breaking": "Breaking"
+        },
+        "patches": {
+            "none": "No patch",
+            "one": "1 patch",
+            "many": "{count} patches"
+        },
+        "more": {
+            "show": "Show details",
+            "highlights_title": "In this release",
+            "patches_title": "Patches"
         }
     },
     "chrome": {
@@ -1899,49 +1912,25 @@
             "title_line2": "Public.",
             "subtitle": "origam is an early-stage Vue 3 design system. Here is where we stand today, what we have already shipped, and what is on the horizon.",
             "actions_label": "Explore the roadmap",
-            "cta_status": "See where we stand",
             "cta_phases": "Jump to what's next"
-        },
-        "status": {
-            "eyebrow": "WHERE WE STAND",
-            "title_line1": "Where {version}",
-            "title_line2": "stands.",
-            "subtitle": "A snapshot of what works, what is in progress, and what is still missing — every line below was measured, not transcribed.",
-            "npm_published": "Published on npm — origam {version}, released automatically with sigstore provenance",
-            "monorepo": "Monorepo in place — 5 pnpm workspace packages (ds, docs, marketing, stories, tests), the library still publishing from packages/ds",
-            "bundle_monitoring": "No bundle-size monitoring — no size budget is enforced on any sub-export",
-            "docs_deployed": "Documentation and stories deployed — the VitePress reference and the Histoire build both answer HTTP 200",
-            "unit_tests": "{unit} unit test files and {e2e} e2e test files",
-            "guards": "{guards} architecture guards",
-            "inspection": "Inspected on 1 September 2026: 216 components against 8 criteria — rendering, theme channel, reactivity, prop resolution, emits, semantics, story and doc sync, hardcoded strings: zero defect at that date",
-            "sonarqube": "SonarQube wired with unit-test coverage and a quality gate that blocks on security and critical issues",
-            "dependency_automation": "Automated dependency updates — Dependabot opens grouped weekly pull requests for npm and GitHub Actions",
-            "a11y_sweep": "Overlays still lack focus-trap assertions — one component out of the whole overlay family is covered, even though the per-component sweep now gates CI on an empty violation baseline",
-            "visual_regression": "Visual regression only started — the pinned-container suite covers a single component so far",
-            "measured_on": "Measured on {date}",
-            "live_title": "Live today ({count})",
-            "pending_title": "Not yet ({count})"
         },
         "delivered": {
             "eyebrow": "ALREADY SHIPPED",
             "title_line1": "A full design system.",
             "subtitle": "Everything already shipped is written down release by release in the changelog.",
-            "cta_changelog": "Read the changelog"
+            "cta_changelog": "What shipped, version by version"
         },
         "overview": {
             "label": "What origam already is",
             "components": "component families",
             "composables": "composables",
             "directives": "directives",
-            "stories": "interactive stories",
-            "themes": "base themes (light + dark)",
-            "token_tiers": "design-token tiers",
-            "measured_on": "Measured on {date}"
+            "stories": "interactive stories"
         },
         "phases": {
             "eyebrow": "WHAT'S NEXT",
             "title": "Three horizons.",
-            "subtitle": "Only what is committed, each item with its ticket. Open a horizon to read every item in full.",
+            "subtitle": "Only what is committed, each item with its ticket.",
             "items_count": "{count} items",
             "short_term": {
                 "eyebrow": "Horizon 1",
@@ -2012,24 +2001,17 @@
                 }
             }
         },
-        "effort": {
-            "small": "S",
-            "medium": "M",
-            "large": "L",
-            "xlarge": "XL"
-        },
         "catalogue": {
             "eyebrow": "THE WHOLE CATALOGUE IS SHIPPED",
             "title_line1": "{count} components",
             "title_line1_unavailable": "The whole component catalogue",
             "title_line2": "already shipped.",
             "subtitle": "Every component in origam is published on npm and usable today — there is no waiting list. What is left to build is above, in the roadmap phases.",
-            "measured_live": "{count} components in {categories} categories, read live from the catalogue",
-            "measured_unavailable": "Read live from the catalogue",
             "category_other": "Other",
             "empty_title": "Catalogue unavailable right now",
             "empty_description": "The component list could not be loaded. Every component is still published on npm — browse them on the components page.",
-            "empty_cta": "Browse the components"
+            "empty_cta": "Browse the components",
+            "tile_count": "{count} components"
         }
     },
     "stability": {
