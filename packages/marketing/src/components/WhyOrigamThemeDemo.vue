@@ -5,6 +5,7 @@
     data-cy="why-demo"
   >
     <origam-container>
+      <div class="why-demo__head">
       <header class="why-demo__header why-section">
         <p class="why-section__eyebrow">
           {{ t('why_origam.demo.eyebrow', 'SEE IT RUN') }}
@@ -23,6 +24,17 @@
           {{ t('why_origam.demo.subtitle', 'The panel on the right is the theme that painted the panel on the left — read from the theme object itself, not retyped. Switch identities and watch both sides move together.') }}
         </p>
       </header>
+
+      <enso-seal
+        :value="WHY_DEMO_THEMES.length"
+        class="why-demo__seal"
+        data-cy="why-demo-seal"
+      >
+        <template #caption>
+          {{ t('why_origam.hero.identities_label', 'Brand identities shipped with the site') }}
+        </template>
+      </enso-seal>
+      </div>
 
       <origam-sheet
         tag="div"
@@ -167,14 +179,14 @@
                 >
                   <origam-card
                     class="why-demo__card"
-                    :title="t('why_origam.demo.card_title', 'Release 2.18')"
+                    :title="t('why_origam.demo.card_title', `Release ${ releaseVersion }`, { version: releaseVersion })"
                     :subtitle="t('why_origam.demo.card_subtitle', 'Shipping today')"
                     :text="t('why_origam.demo.card_text', 'Not one line of this card is styled by this page. Every radius, border, shadow and tone comes from the identity you picked.')"
                   >
                     <template #header.prepend>
                       <!--
                         Decorative only — the card title right next to it already
-                        says "Release 2.18". `OrigamAvatar` renders a plain `<div>`
+                        says "Release x.y.z". `OrigamAvatar` renders a plain `<div>`
                         with no `role`, so an `aria-label` on it is an INVALID
                         ARIA attribute (axe: aria-prohibited-attr, WCAG 4.1.2) — a
                         role-less div cannot carry an accessible name. `aria-hidden`
@@ -253,7 +265,7 @@
                         class="why-demo__field"
                         hide-details="auto"
                         :label="t('why_origam.demo.card_field_label', 'Release tag')"
-                        :placeholder="t('why_origam.demo.card_field_placeholder', 'v2.18.4')"
+                        :placeholder="t('why_origam.demo.card_field_placeholder', `v${ releaseVersion }`, { version: releaseVersion })"
                         data-cy="why-demo-card-field"
                       />
                     </template>
@@ -310,10 +322,14 @@
 
     import { useT } from '~/composables/useT'
 
+    import { CHANGELOG_VERSIONS } from '~/consts/changelog-versions.const'
     import { WHY_DEMO_THEMES } from '~/consts/why-origam-demo.const'
+    import { currentChangelogVersion } from '~/utils/stability.util'
     import { buildComponentsExtract } from '~/utils/why-origam-demo.util'
 
     const { t } = useT()
+
+    const releaseVersion = currentChangelogVersion(CHANGELOG_VERSIONS)?.version ?? ''
 
     const selectedTheme = ref<string>('origam')
     const selectedMode = ref<'light' | 'dark'>('light')
@@ -408,8 +424,32 @@
     }
 
     .why-demo {
-        &__header {
+        &__head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--origam-space---6, 1.5rem) var(--origam-space---10, 2.5rem);
             margin-block-end: var(--origam-space---10, 2.5rem);
+        }
+
+        &__header {
+            flex: 1 1 32rem;
+        }
+
+        &__seal {
+            --enso-seal---size: 96px;
+
+            :deep(.enso-seal__caption) {
+                display: block;
+                text-align: start;
+            }
+
+            flex: none;
+            grid-auto-flow: column;
+            align-items: center;
+            justify-items: start;
+            gap: var(--origam-space---4, 1rem);
         }
 
         /*
