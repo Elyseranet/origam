@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { instance, openBench, setProps } from './_support/bench'
 
@@ -21,6 +23,15 @@ const BUNNY_POSTER = 'https://peach.blender.org/wp-content/uploads/title_anounce
 const ENGLISH_VTT = `data:text/vtt,${encodeURIComponent('WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nHello captions.\n')}`
 const SHELL = 'display: flex; flex-direction: column; gap: 16px; padding: 16px; max-width: 960px'
 const VIDEO_STYLE = 'width: 100%; max-width: 720px'
+
+// A CI never depends on the network: every remote media / poster URL of the story is answered with a
+// tiny local WebM (10 s, 64x36), so `loadedmetadata` fires deterministically.
+const TINY_WEBM = readFileSync(fileURLToPath(new URL('./_fixtures/tiny.webm', import.meta.url)))
+
+test.beforeEach(async ({ page }) => {
+    await page.route(/upload\.wikimedia\.org|peach\.blender\.org|download\.blender\.org/, route =>
+        route.fulfill({ status: 200, contentType: 'video/webm', body: TINY_WEBM, headers: { 'accept-ranges': 'bytes' } }))
+})
 
 const video = (props: Record<string, unknown>, extra: Record<string, unknown> = {}) =>
     instance('html:div', { style: SHELL }, {
