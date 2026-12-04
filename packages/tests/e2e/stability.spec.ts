@@ -18,7 +18,10 @@ import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const changelog = readFileSync(resolve(here, '..', '..', '..', 'CHANGELOG.md'), 'utf8')
+const repo = resolve(here, '..', '..', '..')
+const changelog = readFileSync(resolve(repo, 'CHANGELOG.md'), 'utf8')
+// Les notes que la page lit : le fichier généré depuis CHANGELOG.md (la dérive est gardée par `changelog:generate:check`).
+const generated = readFileSync(resolve(repo, 'packages/marketing/src/consts/changelog-versions.const.ts'), 'utf8')
 
 const releases = changelog.split(/^## \[/m).slice(1)
     .map(block => ({ version: /^(\d+\.\d+\.\d+)\]/.exec(block)?.[1], body: block }))
@@ -67,7 +70,8 @@ test.describe('/stability — anatomie du numéro et frise', () => {
             await expect(item).toHaveAttribute('data-cy', `stability-timeline-${ line }`)
             await expect(item.locator('.stability-timeline__version')).toHaveText(line)
 
-            const breaking = /BREAKING|rupture/i.test(release.body.split('\n## ')[0]!)
+            const notes = generated.split(`version: '${ release.version }'`)[1]!.split("version: '")[0]!
+            const breaking = /BREAKING|rupture/i.test(notes)
             await expect(item.locator('[data-cy="stability-timeline-breaking"]')).toHaveCount(breaking ? 1 : 0)
         }
     })
