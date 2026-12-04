@@ -87,14 +87,14 @@
     {
       "name": "autoFlow",
       "label": "autoFlow",
-      "tsType": "\"column\" | \"row\" | \"row dense\" | \"column dense\" | undefined",
+      "tsType": "\"row\" | \"column\" | \"row dense\" | \"column dense\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "row",
       "hasFactoryDefault": false,
       "options": [
-        "column",
         "row",
+        "column",
         "row dense",
         "column dense"
       ],

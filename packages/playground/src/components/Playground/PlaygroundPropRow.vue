@@ -7,6 +7,7 @@
         <div class="pg-prop__line">
             <origam-tooltip
                     :text="typeLabel"
+                    :aria-label="typeLabel"
                     location="start"
             >
                 <template #activator="{ props: activatorProps }">

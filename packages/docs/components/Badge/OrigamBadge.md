@@ -89,7 +89,7 @@ where overlap would crop the badge.
 
 `status` applies the feedback intent ladder — same semantic tokens as
 `OrigamAvatar`. The colour pair `--origam-color__feedback--{intent}---{bg|fg}`
-keeps the badge readable in both light and dark themes.
+keeps the badge readable in both light and dark themes. A theme redeclares the surface through `--origam-badge--{status}---background-color` / `---color`; an explicit `bgColor` / `color` wins over the status.
 
 ```vue
 <template>
@@ -97,6 +97,19 @@ keeps the badge readable in both light and dark themes.
     <OrigamBadge :model-value="true" status="warning" :content="1" />
     <OrigamBadge :model-value="true" status="error"   :content="1" />
     <OrigamBadge :model-value="true" status="info"    :content="1" />
+</template>
+```
+
+## Tonal
+
+`tonal` paints the tonal form of an intent: pale `bgSubtle` surface, matching `fgSubtle` text and matching border colour.
+It works for `primary`, `success`, `warning`, `danger` and `info`; `secondary`, `neutral` and `ghost` have no `bgSubtle` rung and keep their surface.
+An explicit `borderColor` wins over the tonal border, and a custom (non-intent) `color` still paints the text.
+
+```vue
+<template>
+    <OrigamBadge :model-value="true" status="success" tonal border="thin" :content="1" />
+    <OrigamBadge :model-value="true" bg-color="primary" tonal border="thin" :content="1" />
 </template>
 ```
 
@@ -193,6 +206,7 @@ interface IBadgeProps extends ICommonsComponentProps, ITagProps,
     inline?: boolean
     label?: string         // i18n key for aria-label, defaults to 'origam.badge'
     max?: number | string
+    tonal?: boolean        // tonal form of the intent (#1744)
     modelValue?: boolean
     offsetX?: number | string
     offsetY?: number | string
