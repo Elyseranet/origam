@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
+import { openBench, setProps } from './_support/bench'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * OrigamCard — spec e2e (pattern canonique btn.spec.ts)
@@ -58,20 +60,83 @@ import type { Page } from '@playwright/test'
  *     Histoire, non exposés au test.
  */
 
-const STORY_ID   = 'components-stories-card-origamcard-story-vue'
-// Histoire serves under /stories/ (histoire.config.js base: '/stories/').
-// Use absolute path /stories/story/... which resolves against origin only.
-const STORY_PATH = '/stories/story/' + STORY_ID
+// #1727 L5b — migrated from `e2e/card.spec.ts`: each Histoire Variant the spec opens (the index map above) is
+// a scene. Nothing here needs a fixture: none of the Card slots the spec opens receives data. The bench relays
+// every declared emit (Histoire's `logEvent` on the Events / playground Variants).
+const ACCOUNT = 'mdi:mdi-account'
+const DOTS_VERTICAL = 'mdi:mdi-dots-vertical'
+const card = (props: Record<string, unknown>, content?: Parameters<typeof n>[2]) => n('OrigamCard', props, content)
+const row = (testId: string, children: ReturnType<typeof n>[], gap = 16, align = '') =>
+    h('div', { 'data-cy': testId, style: `display: flex; gap: ${gap}px;${align}` }, children)
+const GRID_CARD = 'display: grid; grid-template-columns: 1fr 1fr; width: 320px;'
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
-
+const SCENES: Record<number, ReturnType<typeof n>> = {
+    0: card({ title: 'Card title', subtitle: 'Subtitle', text: 'Body text.', bgColor: 'primary' }),
+    1: card({ bgColor: 'primary', title: 'Card', text: 'Interact with this card.' }),
+    2: card({ title: 'Card', text: 'Body text.', loading: false }),
+    3: card({ title: 'Prepend click', prependIcon: ACCOUNT, prependAriaLabel: 'Open details' }),
+    4: card({ title: 'Append click', appendIcon: DOTS_VERTICAL, appendAriaLabel: 'Show options' }),
+    5: card({ title: 'Active state', text: 'Click and hold to trigger active.' }),
+    6: card({ title: 'Hover state', text: 'Hover over this card.' }),
+    7: card({}, [h('p', {}, 'Custom slot content — any markup goes here.')]),
+    8: card({}, { header: [h('strong', {}, 'Custom header slot')], default: [h('p', {}, 'Body content.')] }),
+    9: card({ title: 'Footer card', text: 'Card with footer.' }, {
+        footer: [n('OrigamBtn', { text: 'Cancel' }), n('OrigamBtn', { bgColor: 'primary', text: 'Confirm' })]
+    }),
+    10: card({ loading: true, title: 'Custom loader' }, { loader: [h('span', {}, 'Loading...')] }),
+    11: card({ title: 'Asset slot' }, {
+        asset: [h('figure', { style: 'margin: 0; height: 120px; display: flex; align-items: center; justify-content: center; background: var(--origam-color__surface---raised);' }, [h('figcaption', {}, 'Custom asset placeholder')])]
+    }),
+    12: card({}, {
+        wrapper: [h('div', { style: 'padding: 24px; border: 2px dashed var(--origam-color__border---subtle);' }, [h('span', {}, 'Custom wrapper content')])]
+    }),
+    13: card({ title: 'Header prepend slot' }, { 'header.prepend': [n('OrigamIcon', { icon: ACCOUNT })] }),
+    14: card({ title: 'Header append slot' }, { 'header.append': [n('OrigamIcon', { icon: DOTS_VERTICAL })] }),
+    15: card({}, { 'header.title': [h('strong', {}, 'Custom title')] }),
+    16: card({ title: 'With subtitle slot' }, { 'header.subtitle': [h('em', {}, 'Custom subtitle text')] }),
+    17: card({}, { 'header.content': [h('span', {}, 'Custom header content')] }),
+    18: card({ title: 'Text slot' }, { text: [h('span', {}, 'Custom text slot content')] }),
+    19: card({
+        elevation: '0 4px 12px rgba(0,0,0,.24)',
+        title: 'Custom elevation',
+        text: 'elevation accepts a free-form box-shadow value (var(...), calc(...), multiple comma-separated layers, inset, …) — emitted verbatim instead of being bucketised onto the origam shadow ladder.',
+        style: 'width: 280px;'
+    }),
+    20: card({
+        borderTop: 4, borderRight: 2, borderBottom: 4, borderLeft: 2,
+        borderTopColor: 'danger', borderRightColor: 'primary', borderBottomColor: 'success', borderLeftColor: 'info',
+        title: 'Per-side border',
+        text: 'Each side reads its own width (borderTop/Right/Bottom/Left) and color (borderTopColor/…) — issue #215. Specific per-side props win over the global border/borderColor shorthand for the physical side they target.',
+        style: 'width: 280px;'
+    }),
+    22: row('card-loading-skeleton', [
+        card({ 'data-cy': 'card-skeleton-full', loading: { type: 'skeleton' }, title: 'Hidden while loading', image: 'placeholder', style: 'width: 280px;' }, { footer: [h('span', {}, 'Actions')] }),
+        card({ 'data-cy': 'card-skeleton-minimal', loading: { type: 'skeleton', animation: 'none' }, title: 'Hidden while loading', style: 'width: 280px;' })
+    ], 16, ' align-items: flex-start;'),
+    23: row('card-content-display', [
+        card({ 'data-cy': 'card-content-default', flat: false, style: GRID_CARD }, [
+            h('span', { 'data-cy': 'card-content-default-a' }, 'A'), h('span', { 'data-cy': 'card-content-default-b' }, 'B')
+        ]),
+        card({ 'data-cy': 'card-content-contents', flat: false, contentDisplay: 'contents', style: GRID_CARD }, [
+            h('span', { 'data-cy': 'card-content-contents-a' }, 'A'), h('span', { 'data-cy': 'card-content-contents-b' }, 'B')
+        ]),
+        card({ 'data-cy': 'card-content-gap', flat: false, contentDisplay: 'grid', contentGap: '24px', style: 'width: 320px;' }, [
+            h('span', { 'data-cy': 'card-content-gap-a' }, 'A'), h('span', { 'data-cy': 'card-content-gap-b' }, 'B')
+        ])
+    ], 16, ' align-items: flex-start;'),
+    24: card({
+        'data-cy': 'card-hover-object', flat: false, border: 'thin', borderColor: 'var(--origam-color__border---subtle)',
+        hover: { borderColor: 'var(--origam-color__border---strong)' }, title: 'Hover me', style: 'width: 280px;'
+    }),
+    25: n('OrigamCard', { title: 'Card title', subtitle: 'Subtitle', text: 'Body text.', bgColor: 'primary', prependAriaLabel: 'Open details', appendAriaLabel: 'Show options' }, undefined, { id: 'card' })
+}
 /**
  * Attend que la card soit visible dans le sandbox iframe.
  * Encapsule le frameLocator + toBeVisible pour mutualiser le timeout.
  * Avec /stories/story/... → Histoire monte le composant en ~1-2s.
  */
 async function expectCardVisible(page: Page, timeout = 12000) {
-    const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+    const sandbox = page
     await expect(sandbox.locator('.origam-card').first()).toBeVisible({ timeout })
     return sandbox
 }
@@ -87,19 +152,19 @@ test.describe('OrigamCard', () => {
 
     test.describe('Design', () => {
         test('renders the card root with BEM class origam-card', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[0])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card').first()).toHaveClass(/origam-card/)
         })
 
         test('bgColor=primary applies the utility class origam--bg-primary', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[0])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card').first()).toHaveClass(/origam--bg-primary/)
         })
 
         test('bgColor=primary produces a non-transparent background from the token', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[0])
             const sandbox = await expectCardVisible(page)
             const card = sandbox.locator('.origam-card').first()
             const bg = await card.evaluate(el => getComputedStyle(el).backgroundColor)
@@ -109,27 +174,27 @@ test.describe('OrigamCard', () => {
         })
 
         test('title prop renders text inside origam-card__header', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[0])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__header')).toBeVisible({ timeout: 5000 })
             await expect(sandbox.locator('.origam-card__header')).toContainText('Card title')
         })
 
         test('text prop renders inside origam-card__text', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[0])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__text')).toContainText('Body text.')
         })
 
         test('default density class is applied (density-default)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[0])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card').first()).toHaveClass(/origam-card--density-default/)
         })
 
         test('no rounded modifier class in default init-state', async ({ page }) => {
             // Verifying absence guards against spurious class emission.
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[0])
             const sandbox = await expectCardVisible(page)
             const classes = await sandbox.locator('.origam-card').first().getAttribute('class') ?? ''
             expect(classes).not.toContain('origam-card--rounded ')
@@ -147,7 +212,7 @@ test.describe('OrigamCard', () => {
             // `flat`, so a card with no explicit `flat` prop now falls back
             // to OrigamCard's own component-level default, which is
             // `undefined` — i.e. NOT flat, and hoverable.
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[0])
             const sandbox = await expectCardVisible(page)
             const classes = await sandbox.locator('.origam-card').first().getAttribute('class') ?? ''
             expect(classes).not.toContain('origam-card--flat')
@@ -161,20 +226,20 @@ test.describe('OrigamCard', () => {
 
     test.describe('State', () => {
         test('renders card root with bgColor=primary utility class', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[1])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card').first()).toHaveClass(/origam--bg-primary/)
         })
 
         test('resting state: no active modifier class', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[1])
             const sandbox = await expectCardVisible(page)
             const classes = await sandbox.locator('.origam-card').first().getAttribute('class') ?? ''
             expect(classes).not.toContain('origam-card--active')
         })
 
         test('card underlay is always rendered as a span', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[1])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__underlay')).toBeAttached()
         })
@@ -188,34 +253,34 @@ test.describe('OrigamCard', () => {
 
     test.describe('Functional', () => {
         test('renders card with title in functional variant', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[2])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__header')).toContainText('Card')
         })
 
         test('enabled=false: no loading class in initial state', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[2])
             const sandbox = await expectCardVisible(page)
             const classes = await sandbox.locator('.origam-card').first().getAttribute('class') ?? ''
             expect(classes).not.toContain('origam-card--loading')
         })
 
         test('disabled=false: no disabled class in initial state', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[2])
             const sandbox = await expectCardVisible(page)
             const classes = await sandbox.locator('.origam-card').first().getAttribute('class') ?? ''
             expect(classes).not.toContain('origam-card--disabled')
         })
 
         test('disabled=false: pointer-events are not blocked', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[2])
             const sandbox = await expectCardVisible(page)
             const pe = await sandbox.locator('.origam-card').first().evaluate(el => getComputedStyle(el).pointerEvents)
             expect(pe).not.toBe('none')
         })
 
         test('default tag renders as div element', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[2])
             const sandbox = await expectCardVisible(page)
             const tag = await sandbox.locator('.origam-card').first().evaluate(el => el.tagName.toLowerCase())
             expect(tag).toBe('div')
@@ -228,12 +293,12 @@ test.describe('OrigamCard', () => {
 
     test.describe('Events - click:prepend', () => {
         test('card with prepend icon is visible', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[3])
             await expectCardVisible(page)
         })
 
         test('prepend area is rendered inside card header', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[3])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__header')).toBeVisible({ timeout: 5000 })
             await expect(sandbox.locator('.origam-card__header .origam-card-header__prepend')).toBeVisible({ timeout: 5000 })
@@ -242,12 +307,12 @@ test.describe('OrigamCard', () => {
 
     test.describe('Events - click:append', () => {
         test('card with append icon is visible', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[4])
             await expectCardVisible(page)
         })
 
         test('append area is rendered inside card header', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[4])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__header .origam-card-header__append')).toBeVisible({ timeout: 5000 })
         })
@@ -255,7 +320,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('Events - update:active', () => {
         test('card for active event is visible', async ({ page }) => {
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[5])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card').first()).toHaveClass(/origam-card/)
         })
@@ -263,7 +328,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('Events - update:hover', () => {
         test('card for hover event is visible', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[6])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card').first()).toHaveClass(/origam-card/)
         })
@@ -275,7 +340,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('Slots - Default', () => {
         test('custom default slot content renders inside origam-card__content', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[7])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__content')).toBeVisible({ timeout: 5000 })
             await expect(sandbox.locator('.origam-card__content')).toContainText('Custom slot content')
@@ -284,7 +349,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('Slots - Header', () => {
         test('custom header slot content renders inside card', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[8])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card')).toContainText('Custom header slot')
         })
@@ -292,13 +357,13 @@ test.describe('OrigamCard', () => {
 
     test.describe('Slots - Footer', () => {
         test('footer slot renders origam-card__footer element', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[9])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__footer')).toBeVisible({ timeout: 5000 })
         })
 
         test('footer slot renders action buttons inside card', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[9])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__footer .origam-btn').first()).toBeVisible({ timeout: 5000 })
         })
@@ -306,7 +371,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('Slots - Loader', () => {
         test('custom loader slot renders when loading=true', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[10])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card--loading')).toBeVisible({ timeout: 5000 })
             await expect(sandbox.locator('.origam-card')).toContainText('Loading...')
@@ -315,13 +380,13 @@ test.describe('OrigamCard', () => {
 
     test.describe('Slots - Asset', () => {
         test('asset slot renders origam-card__asset element', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[11])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__asset')).toBeVisible({ timeout: 5000 })
         })
 
         test('asset slot renders custom content', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[11])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__asset')).toContainText('Custom asset placeholder')
         })
@@ -329,14 +394,14 @@ test.describe('OrigamCard', () => {
 
     test.describe('Slots - Wrapper', () => {
         test('custom wrapper slot replaces default card inner structure', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[12])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card')).toContainText('Custom wrapper content')
         })
 
         test('when wrapper slot is used, origam-card__content is absent', async ({ page }) => {
             // The #wrapper slot replaces the entire inner structure including __content.
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[12])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__content')).not.toBeAttached()
         })
@@ -344,7 +409,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('Slots - Header.prepend', () => {
         test('header.prepend slot renders a custom icon in the header', async ({ page }) => {
-            await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[13])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__header')).toBeVisible({ timeout: 5000 })
             await expect(sandbox.locator('.origam-card__header .origam-icon')).toBeVisible({ timeout: 5000 })
@@ -353,7 +418,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('Slots - Header.append', () => {
         test('header.append slot renders a custom icon in the header', async ({ page }) => {
-            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[14])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__header')).toBeVisible({ timeout: 5000 })
             await expect(sandbox.locator('.origam-card__header .origam-icon')).toBeVisible({ timeout: 5000 })
@@ -362,7 +427,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('Slots - Header.title', () => {
         test('header.title slot renders custom title markup', async ({ page }) => {
-            await page.goto(variantUrl(15), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[15])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__header')).toContainText('Custom title')
         })
@@ -370,7 +435,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('Slots - Header.subtitle', () => {
         test('header.subtitle slot renders custom subtitle markup', async ({ page }) => {
-            await page.goto(variantUrl(16), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[16])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__header')).toContainText('Custom subtitle text')
         })
@@ -386,8 +451,8 @@ test.describe('OrigamCard', () => {
             // section is never mounted and the slot content is silently ignored.
             // The card root itself is still rendered (origam-card class present).
             // Asserting on the card's existence guards against structural regression.
-            await page.goto(variantUrl(17), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, SCENES[17])
+            const sandbox = page
             await expect(sandbox.locator('.origam-card').first()).toBeAttached({ timeout: 12000 })
             await expect(sandbox.locator('.origam-card').first()).toHaveClass(/origam-card/)
         })
@@ -398,7 +463,7 @@ test.describe('OrigamCard', () => {
             // Variant 18: the #text slot replaces the internal <origam-card-text> component.
             // When using the slot, the .origam-card__text class is NOT emitted (it lives on
             // the replaced component). Assert on the card container containing the text.
-            await page.goto(variantUrl(18), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[18])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card')).toContainText('Custom text slot content')
         })
@@ -412,7 +477,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('Prop — elevation custom', () => {
         test('custom box-shadow string is emitted verbatim on the card root', async ({ page }) => {
-            await page.goto(variantUrl(19), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[19])
             const sandbox = await expectCardVisible(page)
             const card = sandbox.locator('.origam-card').first()
             await expect(card).toBeVisible({ timeout: 8000 })
@@ -431,7 +496,7 @@ test.describe('OrigamCard', () => {
         test('custom box-shadow does NOT resolve to a --origam-shadow-* token (regression guard)', async ({ page }) => {
             // Before the fix, `parseInt('0 4px 12px rgba(...)', 10)` read the
             // leading `0` and silently resolved to the `none` rung — no shadow.
-            await page.goto(variantUrl(19), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[19])
             const sandbox = await expectCardVisible(page)
             const card = sandbox.locator('.origam-card').first()
             const styleAttr = await card.getAttribute('style')
@@ -447,7 +512,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('Prop — border per-side', () => {
         test('emits independent border-{side}-width declarations per side', async ({ page }) => {
-            await page.goto(variantUrl(20), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[20])
             const sandbox = await expectCardVisible(page)
             const card = sandbox.locator('.origam-card').first()
             await expect(card).toBeVisible({ timeout: 8000 })
@@ -469,7 +534,7 @@ test.describe('OrigamCard', () => {
         })
 
         test('resolves a distinct border-{side}-color per side from semantic intents', async ({ page }) => {
-            await page.goto(variantUrl(20), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[20])
             const sandbox = await expectCardVisible(page)
             const card = sandbox.locator('.origam-card').first()
 
@@ -496,7 +561,7 @@ test.describe('OrigamCard', () => {
             // The four per-side colors are all distinct, so they cannot collapse
             // into a shorthand: their presence as literal physical longhands proves
             // useBorder emits `border-{side}-color`, never a logical property.
-            await page.goto(variantUrl(20), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[20])
             const sandbox = await expectCardVisible(page)
             const card = sandbox.locator('.origam-card').first()
             const styleAttr = await card.getAttribute('style')
@@ -523,7 +588,7 @@ test.describe('OrigamCard', () => {
         }
 
         test('default keeps the wrapper a block: both children share the first grid cell', async ({ page }) => {
-            await page.goto(variantUrl(23), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[23])
             const sandbox = await expectCardVisible(page)
             const m = await sandbox.locator('[data-cy="card-content-default"]')
                 .evaluate(measure, 'card-content-default-b')
@@ -532,7 +597,7 @@ test.describe('OrigamCard', () => {
         })
 
         test('contentDisplay="contents" flattens the wrapper: children become grid items', async ({ page }) => {
-            await page.goto(variantUrl(23), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[23])
             const sandbox = await expectCardVisible(page)
             const m = await sandbox.locator('[data-cy="card-content-contents"]')
                 .evaluate(measure, 'card-content-contents-b')
@@ -541,7 +606,7 @@ test.describe('OrigamCard', () => {
         })
 
         test('the token --origam-card__content---display is read by the wrapper', async ({ page }) => {
-            await page.goto(variantUrl(23), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[23])
             const sandbox = await expectCardVisible(page)
             const display = await sandbox.locator('[data-cy="card-content-default"]').evaluate((card) => {
                 const content = card.querySelector('.origam-card__content') as HTMLElement
@@ -554,7 +619,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('contentGap', () => {
         test('contentGap="24px" on a grid wrapper spaces the blocks by 24px', async ({ page }) => {
-            await page.goto(variantUrl(23), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[23])
             const sandbox = await expectCardVisible(page)
             const m = await sandbox.locator('[data-cy="card-content-gap"]').evaluate((card) => {
                 const content = card.querySelector('.origam-card__content') as HTMLElement
@@ -567,7 +632,7 @@ test.describe('OrigamCard', () => {
         })
 
         test('the token --origam-card__content---gap is read by the wrapper', async ({ page }) => {
-            await page.goto(variantUrl(23), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[23])
             const sandbox = await expectCardVisible(page)
             const rowGap = await sandbox.locator('[data-cy="card-content-default"]').evaluate((card) => {
                 const content = card.querySelector('.origam-card__content') as HTMLElement
@@ -581,7 +646,7 @@ test.describe('OrigamCard', () => {
 
     test.describe('hover as an object (#1100)', () => {
         test('hover={ borderColor } repaints the border on pointer-over only', async ({ page }) => {
-            await page.goto(variantUrl(24), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[24])
             const sandbox = await expectCardVisible(page)
             const card = sandbox.locator('[data-cy="card-hover-object"]')
             const color = () => card.evaluate(el => getComputedStyle(el).borderTopColor)
@@ -601,26 +666,26 @@ test.describe('OrigamCard', () => {
 
     test.describe('Default (Playground)', () => {
         test('playground renders card root with origam-card class', async ({ page }) => {
-            await page.goto(variantUrl(25), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[25])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card').first()).toHaveClass(/origam-card/)
         })
 
         test('playground bgColor=primary applies utility class', async ({ page }) => {
-            await page.goto(variantUrl(25), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[25])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card').first()).toHaveClass(/origam--bg-primary/)
         })
 
         test('playground renders title and text', async ({ page }) => {
-            await page.goto(variantUrl(25), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[25])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card__header')).toContainText('Card title')
             await expect(sandbox.locator('.origam-card__text')).toContainText('Body text.')
         })
 
         test('playground has density-default modifier class', async ({ page }) => {
-            await page.goto(variantUrl(25), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[25])
             const sandbox = await expectCardVisible(page)
             await expect(sandbox.locator('.origam-card').first()).toHaveClass(/origam-card--density-default/)
         })
@@ -632,14 +697,14 @@ test.describe('OrigamCard', () => {
 
     test.describe('Non-regression — rounded BEM modifiers (Design variant)', () => {
         test('origam-card--rounded-shaped absent from default init-state', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[0])
             const sandbox = await expectCardVisible(page)
             const classes = await sandbox.locator('.origam-card').first().getAttribute('class') ?? ''
             expect(classes).not.toContain('origam-card--rounded-shaped')
         })
 
         test('origam-card--rounded-shaped-invert absent from default init-state', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[0])
             const sandbox = await expectCardVisible(page)
             const classes = await sandbox.locator('.origam-card').first().getAttribute('class') ?? ''
             expect(classes).not.toContain('origam-card--rounded-shaped-invert')
@@ -655,7 +720,7 @@ test.describe('OrigamCard', () => {
             // Pre-fix border rungs were read via a singular shorthand; the fix
             // (per-side reads) is guarded by verifying the default init-state
             // produces no border class spuriously.
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
+            await openBench(page, SCENES[0])
             const sandbox = await expectCardVisible(page)
             const classes = await sandbox.locator('.origam-card').first().getAttribute('class') ?? ''
             expect(classes).not.toContain('origam-card--border-top')
@@ -670,7 +735,7 @@ test.describe('OrigamCard — loading skeleton (#1073 lot 2b, Variant 22)', () =
     test.setTimeout(45000)
 
     test('draws its own anatomy as light primitives inside ONE group — one announcement', async ({ page }) => {
-        await page.goto(variantUrl(22), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[22])
         const sandbox = await expectCardVisible(page)
         const full = sandbox.locator('[data-cy="card-skeleton-full"]')
 
@@ -689,14 +754,14 @@ test.describe('OrigamCard — loading skeleton (#1073 lot 2b, Variant 22)', () =
     })
 
     test('no fixed template left: no __loader wrapper', async ({ page }) => {
-        await page.goto(variantUrl(22), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[22])
         const sandbox = await expectCardVisible(page)
 
         await expect(sandbox.locator('.origam-card__loader')).toHaveCount(0)
     })
 
     test('draws only the parts the card has: no media, no actions without image / footer', async ({ page }) => {
-        await page.goto(variantUrl(22), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[22])
         const sandbox = await expectCardVisible(page)
         const minimal = sandbox.locator('[data-cy="card-skeleton-minimal"]')
 
@@ -707,14 +772,14 @@ test.describe('OrigamCard — loading skeleton (#1073 lot 2b, Variant 22)', () =
     })
 
     test('the real content is not rendered while the skeleton shows', async ({ page }) => {
-        await page.goto(variantUrl(22), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[22])
         const sandbox = await expectCardVisible(page)
 
         await expect(sandbox.locator('[data-cy="card-skeleton-full"]')).not.toContainText('Hidden while loading')
     })
 
     test('pulse is one finite clock on the group; reduced-motion switches it off', async ({ page }) => {
-        await page.goto(variantUrl(22), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[22])
         let sandbox = await expectCardVisible(page)
         const motion = await sandbox.locator('[data-cy="card-skeleton-full"] .origam-skeleton-group').evaluate((el) => {
             const cs = getComputedStyle(el)
@@ -724,7 +789,7 @@ test.describe('OrigamCard — loading skeleton (#1073 lot 2b, Variant 22)', () =
         expect(Number.isFinite(Number(motion.count))).toBe(true)
 
         await page.emulateMedia({ reducedMotion: 'reduce' })
-        await page.goto(variantUrl(22), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[22])
         sandbox = await expectCardVisible(page)
         const reduced = await sandbox.locator('[data-cy="card-skeleton-full"] .origam-skeleton-group').evaluate(
             (el) => getComputedStyle(el).animationName
@@ -739,9 +804,9 @@ test.describe('OrigamCard — overlay opacity (#1276, Playground)', () => {
     test.setTimeout(45000)
 
     async function measure(page: Page, disabled: boolean) {
-        await page.goto(variantUrl(25), { waitUntil: 'domcontentloaded' })
-        await page.getByText('Link', { exact: true }).first().click()
-        if (disabled) await page.getByText('Disabled', { exact: true }).first().click()
+        await openBench(page, SCENES[25])
+        await setProps(page, 'card', { link: true })
+        if (disabled) await setProps(page, 'card', { disabled: true })
         const sandbox = await expectCardVisible(page)
         return sandbox.locator('.origam-card').first().evaluate((el) => {
             const o = el.querySelector('.origam-card__overlay')
@@ -759,8 +824,8 @@ test.describe('OrigamCard — overlay opacity (#1276, Playground)', () => {
     })
 
     test('clickable card: overlay darkens to 0.12 on hover', async ({ page }) => {
-        await page.goto(variantUrl(25), { waitUntil: 'domcontentloaded' })
-        await page.getByText('Link', { exact: true }).first().click()
+        await openBench(page, SCENES[25])
+        await setProps(page, 'card', { link: true })
         const card = (await expectCardVisible(page)).locator('.origam-card').first()
         await card.hover()
         await expect.poll(() => card.evaluate((el) => getComputedStyle(el.querySelector('.origam-card__overlay')!).opacity)).toBe('0.12')

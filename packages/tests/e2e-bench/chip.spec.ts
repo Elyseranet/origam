@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * RECIPE — Pattern canonique pour les specs e2e origam / Histoire (v3)
@@ -41,10 +43,34 @@ import { expect, test } from '@playwright/test'
  *  15  → Default (playground)
  */
 
-const STORY_ID = 'components-stories-chip-origamchip-story-vue'
+// #1727 L5b — migrated from `e2e/chip.spec.ts`: each Histoire Variant the spec opens (the index in the
+// header above) is a scene. `MDI_ICONS.HEART` / `ARROW_RIGHT` / `CLOSE` are spelled out. The bench
+// carries a click listener (the `Default` Variant's `logEvent`) through `test:ChipClickable`.
+const HEART = 'mdi:mdi-heart'
+const ARROW_RIGHT = 'mdi:mdi-arrow-right'
+const CLOSE = 'mdi:mdi-close'
+const group = (props: Record<string, unknown>, chips: ReturnType<typeof n>[]) => h('div', {}, [n('OrigamChipGroup', props, chips)])
 
-const sandboxUrl = (idx: number) =>
-    `/stories/__sandbox.html?storyId=${STORY_ID}&variantId=${STORY_ID}-${idx}`
+const SCENES: Record<number, ReturnType<typeof n>> = {
+    0: n('OrigamChip', { text: 'Chip', bgColor: 'primary' }),
+    1: n('OrigamChip', { bgColor: 'primary', text: 'Chip' }),
+    2: n('OrigamChip', { text: 'Chip', bgColor: 'primary' }),
+    3: n('OrigamChip', { link: true, bgColor: 'primary', text: 'Click me' }),
+    4: n('OrigamChip', { bgColor: 'primary', prependIcon: HEART, text: 'Click the icon', prependAriaLabel: 'Open details' }),
+    5: n('OrigamChip', { bgColor: 'primary', appendIcon: ARROW_RIGHT, text: 'Click the chevron', appendAriaLabel: 'Show options' }),
+    6: n('OrigamChip', { closable: true, bgColor: 'primary', text: 'Close me' }),
+    7: group({}, [n('OrigamChip', { value: 1, link: true, text: 'Option A' }), n('OrigamChip', { value: 2, link: true, text: 'Option B' })]),
+    8: group({}, [n('OrigamChip', { value: 1, link: true, text: 'A' }), n('OrigamChip', { value: 2, link: true, text: 'B' })]),
+    9: n('OrigamChip', {}, [h('span', { style: 'font-style: italic;' }, 'Custom slot content')]),
+    10: n('OrigamChip', { text: 'With prepend' }, { prepend: [n('OrigamIcon', { icon: HEART, size: 'x-small' })] }),
+    11: n('OrigamChip', { text: 'With append' }, { append: [n('OrigamIcon', { icon: ARROW_RIGHT, size: 'x-small' })] }),
+    12: n('OrigamChip', { closable: true, text: 'Custom close' }, { close: [n('OrigamIcon', { icon: CLOSE, size: 'x-small' })] }),
+    13: group({ filter: true }, [
+        n('OrigamChip', { value: 1, filter: true, link: true, text: 'Option A' }, { filter: [n('OrigamIcon', { icon: HEART, size: 'x-small' })] }),
+        n('OrigamChip', { value: 2, filter: true, link: true, text: 'Option B' })
+    ]),
+    15: n('test:ChipClickable', { text: 'Chip', bgColor: 'primary' })
+}
 
 test.describe('OrigamChip', () => {
     test.setTimeout(60000)
@@ -55,7 +81,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Design: root BEM class, bgColor=primary, text, size, density, pill, label', async ({ page }) => {
-        await page.goto(sandboxUrl(0), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[0])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
 
@@ -101,7 +127,7 @@ test.describe('OrigamChip', () => {
     // #1105 — `density` était inerte : `--origam-chip---density` écrit, jamais lu.
     // Mutation + mesure dans UN evaluate (classe liée à un computed, cf. CLAUDE.md).
     test('Design → density: compact < default < comfortable (hauteur calculée)', async ({ page }) => {
-        await page.goto(sandboxUrl(0), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[0])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         const h = await chip.evaluate(el => {
@@ -122,7 +148,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Design → Rounded SCSS: --rounded-shaped, --rounded-shaped-invert, --label radius', async ({ page }) => {
-        await page.goto(sandboxUrl(0), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[0])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
 
@@ -196,7 +222,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('State: bgColor=primary, overlay opacity 0 at rest', async ({ page }) => {
-        await page.goto(sandboxUrl(1), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[1])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         await expect(chip).toHaveClass(/origam--bg-primary/)
@@ -215,7 +241,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Functional: no disabled/closable by default, SCSS --disabled/--label rules work', async ({ page }) => {
-        await page.goto(sandboxUrl(2), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[2])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         await expect(chip).toHaveClass(/origam--bg-primary/)
@@ -266,7 +292,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Events - click: chip is visible, has --link class, click does not throw', async ({ page }) => {
-        await page.goto(sandboxUrl(3), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[3])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         await expect(chip).toContainText('Click me')
@@ -280,7 +306,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Events - click:prepend: prepend area present, click does not throw', async ({ page }) => {
-        await page.goto(sandboxUrl(4), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[4])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         const prepend = chip.locator('.origam-chip__prepend').first()
@@ -294,7 +320,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Events - click:append: append area present, click does not throw', async ({ page }) => {
-        await page.goto(sandboxUrl(5), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[5])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         const append = chip.locator('.origam-chip__append').first()
@@ -308,7 +334,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Events - click:close: close button present with correct margin, click does not throw', async ({ page }) => {
-        await page.goto(sandboxUrl(6), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[6])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         await expect(chip).toContainText('Close me')
@@ -334,7 +360,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Events - group:selected: chip-group renders 2 chips, click does not throw', async ({ page }) => {
-        await page.goto(sandboxUrl(7), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[7])
         const chips = page.locator('.origam-chip')
         await expect(chips.first()).toBeVisible({ timeout: 30000 })
         await expect(chips).toHaveCount(2)
@@ -356,7 +382,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Keyboard: Enter on a focused chip toggles group selection', async ({ page }) => {
-        await page.goto(sandboxUrl(7), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[7])
         const first = page.locator('.origam-chip').first()
         await expect(first).toBeVisible({ timeout: 30000 })
         await expect(first).not.toHaveClass(/origam-chip--selected/)
@@ -368,7 +394,7 @@ test.describe('OrigamChip', () => {
     })
 
     test('Keyboard: Space on a focused chip toggles group selection', async ({ page }) => {
-        await page.goto(sandboxUrl(7), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[7])
         const second = page.locator('.origam-chip').nth(1)
         await expect(second).toBeVisible({ timeout: 30000 })
         await expect(second).not.toHaveClass(/origam-chip--selected/)
@@ -384,7 +410,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Events - update:modelValue: chip-group renders chips A and B, click does not throw', async ({ page }) => {
-        await page.goto(sandboxUrl(8), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[8])
         const chips = page.locator('.origam-chip')
         await expect(chips.first()).toBeVisible({ timeout: 30000 })
         await expect(chips).toHaveCount(2)
@@ -396,7 +422,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Slots - Default: custom italic content rendered inside chip content area', async ({ page }) => {
-        await page.goto(sandboxUrl(9), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[9])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         // Story renders: <span style="font-style: italic;">Custom slot content</span>
@@ -409,7 +435,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Slots - Prepend: origam-icon in prepend area, chip text "With prepend"', async ({ page }) => {
-        await page.goto(sandboxUrl(10), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[10])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         await expect(chip).toContainText('With prepend')
@@ -421,7 +447,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Slots - Append: origam-icon in append area, chip text "With append"', async ({ page }) => {
-        await page.goto(sandboxUrl(11), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[11])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         await expect(chip).toContainText('With append')
@@ -433,7 +459,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Slots - Close: custom icon in close button, chip text "Custom close"', async ({ page }) => {
-        await page.goto(sandboxUrl(12), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[12])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         await expect(chip).toContainText('Custom close')
@@ -447,7 +473,7 @@ test.describe('OrigamChip', () => {
     // ------------------------------------------------------------------ //
 
     test('Slots - Filter: chip-group renders, clicking a chip shows filter area', async ({ page }) => {
-        await page.goto(sandboxUrl(13), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[13])
         const chips = page.locator('.origam-chip')
         await expect(chips.first()).toBeVisible({ timeout: 30000 })
         await expect(chips).toHaveCount(2)
@@ -470,7 +496,7 @@ test.describe('OrigamChip', () => {
     // `isButtonSafe` / `rootTag` computeds for the exact content-model
     // guard (link / close / focusable zones still keep `span`/`a`).
     test('Default (playground): bgColor=primary, text "Chip", clickable → tag=button', async ({ page }) => {
-        await page.goto(sandboxUrl(15), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[15])
         const chip = page.locator('.origam-chip').first()
         await expect(chip).toBeVisible({ timeout: 30000 })
         await expect(chip).toHaveClass(/origam--bg-primary/)

@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { readFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { instance, openBench } from './_support/bench'
+import { n } from './_support/data-layout-scene'
 
 /**
  * SPEC — le rôle ARIA de `<origam-list>` décrit ce que la liste EST (#424)
@@ -59,27 +58,29 @@ import { fileURLToPath } from 'node:url'
  * les assertions ci-dessous nomment donc l'`<input>`, jamais `.origam-field`.
  */
 
-const SELECT_ID = 'components-stories-select-origamselect-story-vue'
-const MENU_ID = 'components-stories-menu-origammenu-story-vue'
-const LIST_ID = 'components-stories-list-origamlist-story-vue'
-const LIST_STORY = resolve(dirname(fileURLToPath(import.meta.url)), '../../stories/components/stories/List/OrigamList.story.vue')
+// #1727 L5b — migrated from `e2e/list-roles-a11y.spec.ts`. The Design Variants of the Select / Menu stories and
+// three Variants of the List story (found by title there) are scenes. The Menu's `#activator` slot receives
+// `{ props }` (`test:MenuActivatorBtn`); the two List Variants that bind no listener are fixtures too, because
+// the bench relays every declared emit and a list with an `update:selected` listener is a `listbox`.
+const SELECTABLE_ITEMS = [
+    { type: 'item', title: 'Option one', value: 'one' },
+    { type: 'item', title: 'Option two', value: 'two' },
+    { type: 'item', title: 'Option three', value: 'three' }
+]
 
-/** Index d'une Variant de la story List retrouvé par TITRE : un index écrit en dur dérive dès qu'on insère une Variant. */
-const listVariant = (title: string) =>
-    [ ...readFileSync(LIST_STORY, 'utf8').matchAll(/<Variant\b[^>]*?\btitle\s*=\s*"([^"]*)"/gs) ].map((m) => m[1]).indexOf(title)
-
-const url = (storyId: string, idx: number) =>
-    `/stories/story/${storyId}?variantId=${storyId}-${idx}`
-
-/** Design, la première Variant de chaque story. */
-const DESIGN = 0
-
+const SCENES = {
+    select: instance('OrigamSelect', { label: 'Select', color: 'primary', items: ['France', 'Germany', 'Spain', 'Italy', 'Portugal'] }),
+    menu: instance('test:MenuActivatorBtn'),
+    listDesign: instance('test:ListNoSelection'),
+    listSelect: n('OrigamList', { items: SELECTABLE_ITEMS }),
+    listLinks: instance('test:ListLinkRows')
+}
 test.describe('OrigamSelect — le contrat combobox tient (mode sélection)', () => {
     test.setTimeout(45000)
 
     test('la liste du dropdown reste un listbox, ses lignes restent des options', async ({ page }) => {
-        await page.goto(url(SELECT_ID, DESIGN), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.select)
+        const sandbox = page
 
         const field = sandbox.locator('.origam-field').first()
         await expect(field).toBeVisible({ timeout: 12000 })
@@ -110,8 +111,8 @@ test.describe('OrigamSelect — le contrat combobox tient (mode sélection)', ()
     })
 
     test('aria-controls du combobox designe bien un element portant role=listbox', async ({ page }) => {
-        await page.goto(url(SELECT_ID, DESIGN), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.select)
+        const sandbox = page
 
         const field = sandbox.locator('.origam-field').first()
         await expect(field).toBeVisible({ timeout: 12000 })
@@ -202,8 +203,8 @@ test.describe('OrigamMenu — la liste d\'items cesse de se dire listbox (mode l
     test.setTimeout(45000)
 
     test('la liste du menu s\'annonce list, ses lignes listitem', async ({ page }) => {
-        await page.goto(url(MENU_ID, DESIGN), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.menu)
+        const sandbox = page
 
         const activator = sandbox.locator('.origam-btn').first()
         await expect(activator).toBeVisible({ timeout: 12000 })
@@ -248,8 +249,8 @@ test.describe('OrigamList — les deux modes sur la story de la liste elle-meme'
     test.setTimeout(45000)
 
     test('la Variant Design, qui ne demande aucune selection, s\'annonce list', async ({ page }) => {
-        await page.goto(url(LIST_ID, DESIGN), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.listDesign)
+        const sandbox = page
 
         const list = sandbox.locator('.origam-list').first()
         await expect(list).toBeVisible({ timeout: 12000 })
@@ -262,8 +263,8 @@ test.describe('OrigamList — les deux modes sur la story de la liste elle-meme'
     })
 
     test('la Variant « Events - update:selected », qui lie une selection, s\'annonce listbox', async ({ page }) => {
-        await page.goto(url(LIST_ID, listVariant('Events - update:selected')), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.listSelect)
+        const sandbox = page
 
         const list = sandbox.locator('.origam-list').first()
         await expect(list).toBeVisible({ timeout: 12000 })
@@ -281,8 +282,8 @@ test.describe('OrigamList — une ligne lien garde son rôle link (#1249)', () =
     test.setTimeout(45000)
 
     test('role=listitem sur un conteneur, <a> sans rôle, axe sans violation', async ({ page }) => {
-        await page.goto(url(LIST_ID, listVariant('Functional - Link rows')), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES.listLinks)
+        const sandbox = page
 
         const link = sandbox.locator('[data-cy="list-link-row"]')
         await expect(link).toBeVisible({ timeout: 12000 })

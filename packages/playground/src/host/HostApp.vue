@@ -32,6 +32,7 @@
                         :key="index"
                         :data-event="event.name"
                         :data-instance="event.instanceId"
+                        :data-payload="event.payload"
                 >{{ event.name }}</li>
             </ol>
         </template>
@@ -175,8 +176,17 @@
 
     const benchEventsLabel = computed(() => t('playground.host.bench_events_label', 'Emitted events'))
 
-    const handleBenchEmit = (instanceId: string, name: string) => {
-        benchEvents.value.unshift({ instanceId, name })
+    const handleBenchEmit = (instanceId: string, name: string, args: Array<unknown> = []) => {
+        // a DOM event or a cyclic payload must not break the log: the payload is best effort
+        let payload = ''
+
+        try {
+            payload = JSON.stringify(args)
+        } catch {
+            payload = '[unserialisable]'
+        }
+
+        benchEvents.value.unshift({ instanceId, name, payload })
     }
 
     const benchHook: IBenchHook = {

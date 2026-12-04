@@ -1,4 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
 /**
  * OrigamMediaController — runtime probes for the reusable controls
@@ -9,22 +11,24 @@ import { expect, test, type Page } from '@playwright/test'
  * HstSelect picker dropdown (custom DOM, brittle).
  */
 
-const STORY = '/stories/story/components-stories-mediacontroller-origammediacontroller-story-vue'
-
-const sandboxOf = (page: Page) =>
-    page.frameLocator('iframe[src*="__sandbox"]')
+// #1727 L5b — migrated from `e2e/media-controller.spec.ts`: each Histoire Variant the spec opens (by title) is a
+// `test:MediaController*` fixture, because the controller takes the `state` / `methods` pair of a
+// `useMediaPlayer` bound to an `<audio>` element, which a scene cannot express.
+const FIXTURES: Record<string, string> = {
+    Default: 'test:MediaControllerDefault',
+    'Variant — inset (overlay over the media surface)': 'test:MediaControllerInset',
+    'Variant — playlist controls (previous/next/shuffle/loop)': 'test:MediaControllerPlaylist',
+    'Variant — #extraControlsRight slot': 'test:MediaControllerExtras'
+}
 
 const openVariant = async (page: Page, title: string): Promise<void> => {
-    await page.goto(STORY)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(title, { exact: true }).first().click()
-    await page.waitForTimeout(400)
+    await openBench(page, instance(FIXTURES[title]))
 }
 
 test.describe('OrigamMediaController — Default (mount + ARIA)', () => {
     test('mounts the controls shell + play button', async ({ page }) => {
         await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        const sandbox = page
 
         const host = sandbox.locator('[data-cy="media-controller-playground-host"]').first()
         await expect(host).toBeVisible({ timeout: 8000 })
@@ -36,7 +40,7 @@ test.describe('OrigamMediaController — Default (mount + ARIA)', () => {
 
     test('clicking play, then pause, flips the aria-label both ways', async ({ page }) => {
         await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        const sandbox = page
 
         const playBtn = sandbox.locator('[data-cy="origam-media-controller-play"]').first()
         await expect(playBtn).toHaveAttribute('aria-label', 'Play', { timeout: 8000 })
@@ -51,7 +55,7 @@ test.describe('OrigamMediaController — Default (mount + ARIA)', () => {
 test.describe('OrigamMediaController — Config menu', () => {
     test('opens the config menu, navigates to speed, picks 2× and updates the rate', async ({ page }) => {
         await openVariant(page, 'Default')
-        const sandbox = sandboxOf(page)
+        const sandbox = page
 
         const cog = sandbox.locator('[data-cy="origam-media-controller-config-btn"]').first()
         await expect(cog).toBeVisible({ timeout: 8000 })
@@ -74,7 +78,7 @@ test.describe('OrigamMediaController — Config menu', () => {
 test.describe('OrigamMediaController — inset Variant', () => {
     test('the inset host carries the --inset modifier class', async ({ page }) => {
         await openVariant(page, 'Variant — inset (overlay over the media surface)')
-        const sandbox = sandboxOf(page)
+        const sandbox = page
 
         const insetOnHost = sandbox.locator('[data-cy="media-controller-inset-on-host"]').first()
         await expect(insetOnHost).toBeVisible({ timeout: 8000 })
@@ -91,7 +95,7 @@ test.describe('OrigamMediaController — inset Variant', () => {
 test.describe('OrigamMediaController — extras-right slot', () => {
     test('injected buttons render alongside the cog', async ({ page }) => {
         await openVariant(page, 'Variant — #extraControlsRight slot')
-        const sandbox = sandboxOf(page)
+        const sandbox = page
 
         const share = sandbox.locator('[data-cy="media-controller-extras-share"]').first()
         const pin = sandbox.locator('[data-cy="media-controller-extras-pin"]').first()
@@ -111,7 +115,7 @@ test.describe('OrigamMediaController — extras-right slot', () => {
 test.describe('OrigamMediaController — playlist controls (previous/next/loop/shuffle)', () => {
     test('previous/next/shuffle/loop render with an accessible name when show*=true', async ({ page }) => {
         await openVariant(page, 'Variant — playlist controls (previous/next/shuffle/loop)')
-        const sandbox = sandboxOf(page)
+        const sandbox = page
 
         const previous = sandbox.locator('[data-cy="origam-media-controller-previous"]').first()
         const next = sandbox.locator('[data-cy="origam-media-controller-next"]').first()
@@ -127,7 +131,7 @@ test.describe('OrigamMediaController — playlist controls (previous/next/loop/s
 
     test('clicking loop cycles none → all → one → none, toggling aria-pressed', async ({ page }) => {
         await openVariant(page, 'Variant — playlist controls (previous/next/shuffle/loop)')
-        const sandbox = sandboxOf(page)
+        const sandbox = page
 
         const loop = sandbox.locator('[data-cy="origam-media-controller-loop"]').first()
         await expect(loop).toHaveAttribute('aria-label', 'Loop off', { timeout: 8000 })
@@ -148,7 +152,7 @@ test.describe('OrigamMediaController — playlist controls (previous/next/loop/s
 
     test('clicking shuffle flips aria-pressed', async ({ page }) => {
         await openVariant(page, 'Variant — playlist controls (previous/next/shuffle/loop)')
-        const sandbox = sandboxOf(page)
+        const sandbox = page
 
         const shuffle = sandbox.locator('[data-cy="origam-media-controller-shuffle"]').first()
         await expect(shuffle).toHaveAttribute('aria-pressed', 'false', { timeout: 8000 })
@@ -196,8 +200,8 @@ test.describe('OrigamMediaController — tokens déclarés (#429)', () => {
     test.setTimeout(45000)
 
     test('les 4 variables sont déclarées, à leur valeur de repli exacte', async ({ page }) => {
-        await page.goto(`${STORY}?variantId=components-stories-mediacontroller-origammediacontroller-story-vue-0`, { waitUntil: 'domcontentloaded' })
-        const sandbox = sandboxOf(page)
+        await openVariant(page, 'Default')
+        const sandbox = page
 
         const controller = sandbox.locator('.origam-media-controller').first()
         await expect(controller).toBeVisible({ timeout: 15000 })
@@ -234,8 +238,8 @@ test.describe('OrigamMediaController — tokens déclarés (#429)', () => {
     })
 
     test('le compteur de temps peint exactement ce qu\'il peignait avant', async ({ page }) => {
-        await page.goto(`${STORY}?variantId=components-stories-mediacontroller-origammediacontroller-story-vue-0`, { waitUntil: 'domcontentloaded' })
-        const sandbox = sandboxOf(page)
+        await openVariant(page, 'Default')
+        const sandbox = page
 
         const time = sandbox.locator('[data-cy="origam-media-controller-time"]')
         await expect(time).toBeVisible({ timeout: 15000 })

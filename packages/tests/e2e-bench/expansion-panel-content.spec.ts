@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { selectHstOption } from './_support/histoire-controls'
+import { instance, openBench, setProps } from './_support/bench'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * OrigamExpansionPanelContent — e2e spec.
@@ -29,17 +30,34 @@ import { selectHstOption } from './_support/histoire-controls'
  * retrying (a one-shot `evaluate` read), an explicit wait is used instead.
  */
 
-const STORY_ID = 'components-stories-expansionpanel-origamexpansionpanelcontent-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
+// #1727 L5b — migrated from `e2e/expansion-panel-content.spec.ts`: each Histoire Variant the spec opens (the
+// index map above) is a scene. The content is rendered through the panel's `#wrapper="wrapperProps"` scoped
+// slot, hence the `test:ExpansionPanelContentWrapper` fixture (its props reach `<origam-expansion-panel-content>`,
+// and `setProps` replaces the `HstCheckbox` / `HstSelect` clicks).
+const wrapped = (panelTitle: string, props: Record<string, unknown>, slots?: Record<string, ReturnType<typeof n>[]>) =>
+    n('test:ExpansionPanelContentWrapper', { panelTitle, ...props }, slots, { id: 'content' })
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
-
+const SCENES: Record<number, ReturnType<typeof n>> = {
+    0: wrapped('Design variant', { content: 'Lorem ipsum body.' }),
+    1: wrapped('Functional variant', { content: 'Functional variant body.', eager: false, loading: false, loadingText: '' }),
+    2: wrapped('Open for details', {}, {
+        default: [
+            h('p', { style: 'margin: 0 0 8px;' }, 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'),
+            h('ul', { style: 'margin: 0; padding-left: 16px;' }, [h('li', {}, 'Item one'), h('li', {}, 'Item two'), h('li', {}, 'Item three')])
+        ]
+    }),
+    3: wrapped('Loading panel', { loading: true }, { loader: [h('span', {}, 'Loading...')] }),
+    4: n('OrigamExpansionPanels', { modelValue: 'skeleton-panel', 'data-cy': 'panel-loading-skeleton' }, [
+        n('OrigamExpansionPanel', { value: 'skeleton-panel', title: 'Loading panel', content: 'Hidden while loading', loading: { type: 'skeleton' } })
+    ]),
+    5: wrapped('Playground', { content: 'Lorem ipsum body.' })
+}
 test.describe('OrigamExpansionPanelContent — Design (index 0)', () => {
     test.setTimeout(45000)
 
     test('content prop renders inside the panel once expanded', async ({ page }) => {
-        await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES[0])
+        const sandbox = page
         const header = sandbox.locator('.origam-expansion-panel-header').first()
         await expect(header).toBeVisible({ timeout: 12000 })
 
@@ -50,8 +68,8 @@ test.describe('OrigamExpansionPanelContent — Design (index 0)', () => {
     })
 
     test('content region carries role="region" and aria-labelledby pointing at the real header id', async ({ page }) => {
-        await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES[0])
+        const sandbox = page
         const header = sandbox.locator('.origam-expansion-panel-header').first()
         await expect(header).toBeVisible({ timeout: 12000 })
         await header.click()
@@ -67,8 +85,8 @@ test.describe('OrigamExpansionPanelContent — Design (index 0)', () => {
     })
 
     test('collapsed: the host region is present but CSS-hidden (v-show), and its body has never lazily mounted', async ({ page }) => {
-        await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES[0])
+        const sandbox = page
 
         // The region host itself mounts immediately (it is the `<component>`
         // gated by `v-show="isSelected"`, not `v-if`) — verified hidden via
@@ -92,11 +110,11 @@ test.describe('OrigamExpansionPanelContent — Functional (index 1)', () => {
     // (proven by the Design-variant "collapsed content is lazily unmounted"
     // test above); WITH eager it is present but `display: none` until expanded.
     test('eager mounts the content into the DOM before any expand (still hidden until expanded)', async ({ page }) => {
-        await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES[1])
+        const sandbox = page
 
-        // Toggle "Eager (no lazy mount)" — HstCheckbox in the right-hand panel.
-        await page.getByRole('checkbox', { name: 'Eager (no lazy mount)' }).click()
+        // The "Eager (no lazy mount)" checkbox of the Histoire panel is the `eager` prop.
+        await setProps(page, 'content', { eager: true })
 
         const content = sandbox.locator('.origam-expansion-panel-content').first()
         await expect(content).toHaveCount(1)
@@ -110,12 +128,11 @@ test.describe('OrigamExpansionPanelContent — Functional (index 1)', () => {
     })
 
     test('loading renders the progress indicator instead of the body, once expanded', async ({ page }) => {
-        await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
+        await openBench(page, SCENES[1])
 
-        await page.getByRole('checkbox', { name: 'Eager (no lazy mount)' }).click()
-        await page.getByRole('checkbox', { name: 'Loading' }).click()
+        await setProps(page, 'content', { eager: true, loading: true })
 
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = page
         const header = sandbox.locator('.origam-expansion-panel-header').first()
         await header.click()
 
@@ -129,8 +146,8 @@ test.describe('OrigamExpansionPanelContent — Slots', () => {
     test.setTimeout(45000)
 
     test('Slots - Default renders custom markup, not the content prop', async ({ page }) => {
-        await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES[2])
+        const sandbox = page
         const header = sandbox.locator('.origam-expansion-panel-header').first()
         await expect(header).toBeVisible({ timeout: 12000 })
         await header.click()
@@ -142,8 +159,8 @@ test.describe('OrigamExpansionPanelContent — Slots', () => {
     })
 
     test('Slots - Loader replaces the built-in renderer while loading', async ({ page }) => {
-        await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES[3])
+        const sandbox = page
         const header = sandbox.locator('.origam-expansion-panel-header').first()
         await expect(header).toBeVisible({ timeout: 12000 })
         await header.click()
@@ -161,8 +178,8 @@ test.describe('OrigamExpansionPanelContent — Default (playground, index 5)', (
     test.setTimeout(45000)
 
     test('color / rounded / border props are forwarded and produce a distinct class', async ({ page }) => {
-        await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES[5])
+        const sandbox = page
         const header = sandbox.locator('.origam-expansion-panel-header').first()
         await expect(header).toBeVisible({ timeout: 12000 })
         await header.click()
@@ -170,7 +187,7 @@ test.describe('OrigamExpansionPanelContent — Default (playground, index 5)', (
         const content = sandbox.locator('.origam-expansion-panel-content').first()
         await expect(content).toBeVisible({ timeout: 8000 })
 
-        await selectHstOption(page, 'Rounded', 'large (radius.xl / 16px)')
+        await setProps(page, 'content', { rounded: 'large' })
 
         await expect(content).toHaveClass(/origam--rounded-xl|origam-expansion-panel-content--rounded/)
     })
@@ -180,8 +197,8 @@ test.describe('OrigamExpansionPanelContent — loading skeleton (#1073 lot 2b, V
     test.setTimeout(45000)
 
     test('three lines in ONE group: one announcement instead of three', async ({ page }) => {
-        await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES[4])
+        const sandbox = page
         const content = sandbox.locator('.origam-expansion-panel-content').first()
         await expect(content).toBeVisible({ timeout: 12000 })
 
@@ -195,8 +212,8 @@ test.describe('OrigamExpansionPanelContent — loading skeleton (#1073 lot 2b, V
     })
 
     test('the panel no longer renders an empty __loader div for the skeleton kind (#1076 point 3)', async ({ page }) => {
-        await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES[4])
+        const sandbox = page
         await expect(sandbox.locator('.origam-expansion-panel').first()).toBeVisible({ timeout: 12000 })
 
         await expect(sandbox.locator('.origam-expansion-panel__loader')).toHaveCount(0)
@@ -204,8 +221,8 @@ test.describe('OrigamExpansionPanelContent — loading skeleton (#1073 lot 2b, V
 
     test('reduced-motion switches the group pulse off', async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'reduce' })
-        await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, SCENES[4])
+        const sandbox = page
         const group = sandbox.locator('.origam-expansion-panel-content .origam-skeleton-group').first()
         await expect(group).toBeVisible({ timeout: 12000 })
 

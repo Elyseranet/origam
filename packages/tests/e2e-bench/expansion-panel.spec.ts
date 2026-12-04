@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { eventLogItems, openEventsTab } from './_support/histoire-controls'
+import { benchEvents, openBench } from './_support/bench'
+import { h, n } from './_support/data-layout-scene'
 
 /**
  * OrigamExpansionPanel / OrigamExpansionPanelHeader — e2e spec
@@ -57,18 +58,49 @@ import { eventLogItems, openEventsTab } from './_support/histoire-controls'
 // STORY IDs
 // ─────────────────────────────────────────────────────────────────────────────
 
-const HEADER_STORY_ID   = 'components-stories-expansionpanel-origamexpansionpanelheader-story-vue'
-const PANEL_STORY_ID    = 'components-stories-expansionpanel-origamexpansionpanel-story-vue'
+// #1727 L5b — migrated from `e2e/expansion-panel.spec.ts`: each Histoire Variant the spec opens (the index
+// maps above) is a scene. Histoire's Events panel becomes the bench's emit log (`benchEvents`): it is
+// NEWEST-first and each entry carries the emit's arguments as JSON in `data-payload`. Every slot of these two
+// stories receives no data, so they ride in the scene as slot children.
+const COG_OUTLINE = 'mdi:mdi-cog-outline'
+const OPEN_IN_NEW = 'mdi:mdi-open-in-new'
+const CHEVRON_DOWN = 'mdi:mdi-chevron-down'
+const CHEVRON_UP = 'mdi:mdi-chevron-up'
 
-const HEADER_STORY_PATH = '/stories/story/' + HEADER_STORY_ID
-const PANEL_STORY_PATH  = '/stories/story/' + PANEL_STORY_ID
+/** Header story: the header is passed through the panel's `#header` slot. */
+const header = (props: Record<string, unknown>, content?: Parameters<typeof n>[2], body = 'Body') =>
+    n('OrigamExpansionPanels', {}, [n('OrigamExpansionPanel', { content: body }, { header: [n('OrigamExpansionPanelHeader', props, content)] })])
+/** Panel story: one panel inside the group. */
+const panel = (props: Record<string, unknown>, content?: Parameters<typeof n>[2]) =>
+    n('OrigamExpansionPanels', {}, [n('OrigamExpansionPanel', props, content)])
 
-const headerVariantUrl = (idx: number) =>
-    `${HEADER_STORY_PATH}?variantId=${HEADER_STORY_ID}-${idx}`
+const HEADER: Record<number, ReturnType<typeof n>> = {
+    0: header({ title: 'Section heading' }, undefined, 'Body content'),
+    1: header({ bgColor: 'primary', title: 'State header' }),
+    2: header({ hideActions: false, readonly: false, static: false, focusable: true, ripple: true, title: 'Functional header' }),
+    3: header({ title: 'Click the append icon', appendIcon: OPEN_IN_NEW, appendAriaLabel: 'Show options' }),
+    4: header({ title: 'Click the prepend icon', prependIcon: COG_OUTLINE, prependAriaLabel: 'Open details' }),
+    5: header({}, [h('span', {}, 'Custom default slot content')]),
+    6: header({ title: 'With prepend slot' }, { prepend: [n('OrigamIcon', { icon: COG_OUTLINE })] }),
+    7: header({ title: 'With append slot' }, { append: [n('OrigamIcon', { icon: OPEN_IN_NEW })] }),
+    8: header({}, { title: [h('strong', {}, 'Custom title slot content')] }),
+    9: header({ title: 'Section heading', hideActions: false, readonly: false, static: false, focusable: true, appendAriaLabel: 'Show options', prependAriaLabel: 'Open details' }, undefined, 'Body content')
+}
 
-const panelVariantUrl = (idx: number) =>
-    `${PANEL_STORY_PATH}?variantId=${PANEL_STORY_ID}-${idx}`
-
+const PANEL: Record<number, ReturnType<typeof n>> = {
+    0: panel({ expandIcon: CHEVRON_DOWN, collapseIcon: CHEVRON_UP, hideActions: false, title: 'Design panel', content: 'Panel body content goes here.' }),
+    1: panel({ bgColor: 'primary', title: 'State panel', content: 'Panel body content goes here.' }),
+    2: panel({ disabled: false, readonly: false, focusable: false, eager: false, tag: 'div', title: 'Functional panel', content: 'Panel body content goes here.' }),
+    3: panel({ title: 'Select me', content: 'Panel body content.' }),
+    4: panel({ title: 'Panel', content: 'Content here' }, { header: [h('span', { style: 'padding: 16px; font-weight: 600;' }, 'Custom header via slot')] }),
+    5: panel({ title: 'Panel with slot content' }, [h('p', {}, 'This content was inserted via the default slot.'), h('p', {}, 'It supports rich markup.')]),
+    6: panel({ content: 'Content here' }, { title: [h('strong', {}, 'Custom Title'), n('OrigamIcon', { icon: 'mdi:mdi-star', style: 'margin-left: 8px;' })] }),
+    7: panel({ title: 'With prepend', content: 'Content here' }, { prepend: [n('OrigamIcon', { icon: 'mdi:mdi-folder' })] }),
+    8: panel({ title: 'With append', content: 'Content here' }, { append: [n('OrigamIcon', { icon: 'mdi:mdi-information-outline' })] }),
+    9: panel({ loading: true, title: 'Loading panel', content: 'Content here' }, { loader: [h('span', {}, 'Loading…')] }),
+    10: panel({ title: 'Panel', content: 'Content here' }, { wrapper: [h('span', { style: 'padding: 16px; display: block;' }, 'Custom wrapper slot content')] }),
+    12: panel({ title: 'Panel title', content: 'Panel content text', expandIcon: CHEVRON_DOWN, collapseIcon: CHEVRON_UP })
+}
 // ─────────────────────────────────────────────────────────────────────────────
 // OrigamExpansionPanelHeader
 // ─────────────────────────────────────────────────────────────────────────────
@@ -81,15 +113,15 @@ test.describe('OrigamExpansionPanelHeader', () => {
 
     test.describe('Design', () => {
         test('renders the header root with BEM class', async ({ page }) => {
-            await page.goto(headerVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[0])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
         })
 
         test('header is a <button> element by default (tag=button)', async ({ page }) => {
-            await page.goto(headerVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[0])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             const tag = await header.evaluate(el => el.tagName.toLowerCase())
@@ -97,24 +129,24 @@ test.describe('OrigamExpansionPanelHeader', () => {
         })
 
         test('title prop renders text inside the title span', async ({ page }) => {
-            await page.goto(headerVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[0])
+            const sandbox = page
             const title = sandbox.locator('.origam-expansion-panel-header__title').first()
             await expect(title).toBeVisible({ timeout: 12000 })
             await expect(title).toContainText('Section heading')
         })
 
         test('aria-expanded is false in collapsed state', async ({ page }) => {
-            await page.goto(headerVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[0])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header).toHaveAttribute('aria-expanded', 'false')
         })
 
         test('click toggles aria-expanded to true', async ({ page }) => {
-            await page.goto(headerVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[0])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await header.click()
@@ -122,8 +154,8 @@ test.describe('OrigamExpansionPanelHeader', () => {
         })
 
         test('click adds the --active modifier class', async ({ page }) => {
-            await page.goto(headerVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[0])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await header.click()
@@ -131,8 +163,8 @@ test.describe('OrigamExpansionPanelHeader', () => {
         })
 
         test('click reveals the panel content', async ({ page }) => {
-            await page.goto(headerVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[0])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await header.click()
@@ -141,8 +173,8 @@ test.describe('OrigamExpansionPanelHeader', () => {
         })
 
         test('second click collapses — aria-expanded returns to false', async ({ page }) => {
-            await page.goto(headerVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[0])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await header.click()
@@ -152,8 +184,8 @@ test.describe('OrigamExpansionPanelHeader', () => {
         })
 
         test('expand/collapse icon area is present (append slot)', async ({ page }) => {
-            await page.goto(headerVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[0])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header.locator('.origam-expansion-panel-header__append')).toBeAttached()
@@ -165,16 +197,16 @@ test.describe('OrigamExpansionPanelHeader', () => {
 
     test.describe('State', () => {
         test('renders with bgColor=primary utility class', async ({ page }) => {
-            await page.goto(headerVariantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[1])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header).toHaveClass(/origam--bg-primary/)
         })
 
         test('overlay opacity is 0 at rest (no hover)', async ({ page }) => {
-            await page.goto(headerVariantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[1])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             const overlayOpacity = await header.locator('.origam-expansion-panel-header__overlay').evaluate(
@@ -189,31 +221,31 @@ test.describe('OrigamExpansionPanelHeader', () => {
 
     test.describe('Functional', () => {
         test('renders the header in functional variant', async ({ page }) => {
-            await page.goto(headerVariantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[2])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
         })
 
         test('focusable=true applies the --focusable modifier class', async ({ page }) => {
-            await page.goto(headerVariantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[2])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header).toHaveClass(/origam-expansion-panel-header--focusable/)
         })
 
         test('hideActions=false: the append area (chevron) is visible', async ({ page }) => {
-            await page.goto(headerVariantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[2])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header.locator('.origam-expansion-panel-header__append')).toBeVisible()
         })
 
         test('readonly=false: click toggles the panel (not locked)', async ({ page }) => {
-            await page.goto(headerVariantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[2])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await header.click()
@@ -221,8 +253,8 @@ test.describe('OrigamExpansionPanelHeader', () => {
         })
 
         test('SCSS --static: adding the class applies the modifier', async ({ page }) => {
-            await page.goto(headerVariantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[2])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             const classes = await header.evaluate(el => {
@@ -237,8 +269,8 @@ test.describe('OrigamExpansionPanelHeader', () => {
 
     test.describe('Events - click:append', () => {
         test('renders with an append icon (OPEN_IN_NEW)', async ({ page }) => {
-            await page.goto(headerVariantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[3])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             // Append area contains at least one origam-icon
@@ -249,15 +281,14 @@ test.describe('OrigamExpansionPanelHeader', () => {
         // assertion after it. Same decorative pattern as the panel's
         // `group:selected` test below; replaced by a real Events-tab readback.
         test('clicking the append icon emits click:append', async ({ page }) => {
-            await page.goto(headerVariantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[3])
+            const sandbox = page
             const append = sandbox.locator('.origam-expansion-panel-header__append').first()
             await expect(append).toBeVisible({ timeout: 20000 })
             await append.click()
             await page.waitForTimeout(300)
 
-            await openEventsTab(page)
-            await expect(eventLogItems(page).filter({ hasText: 'click:append' })).toHaveCount(1)
+            await expect(benchEvents(page).filter({ hasText: 'click:append' })).toHaveCount(1)
         })
     })
 
@@ -265,8 +296,8 @@ test.describe('OrigamExpansionPanelHeader', () => {
 
     test.describe('Events - click:prepend', () => {
         test('renders with a prepend icon (COG_OUTLINE)', async ({ page }) => {
-            await page.goto(headerVariantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[4])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header.locator('.origam-expansion-panel-header__prepend .origam-icon').first()).toBeAttached()
@@ -275,15 +306,14 @@ test.describe('OrigamExpansionPanelHeader', () => {
         // Was `click on the prepend area does not throw` — see the append
         // test above; same repair.
         test('clicking the prepend icon emits click:prepend', async ({ page }) => {
-            await page.goto(headerVariantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[4])
+            const sandbox = page
             const prepend = sandbox.locator('.origam-expansion-panel-header__prepend').first()
             await expect(prepend).toBeVisible({ timeout: 20000 })
             await prepend.click()
             await page.waitForTimeout(300)
 
-            await openEventsTab(page)
-            await expect(eventLogItems(page).filter({ hasText: 'click:prepend' })).toHaveCount(1)
+            await expect(benchEvents(page).filter({ hasText: 'click:prepend' })).toHaveCount(1)
         })
     })
 
@@ -291,8 +321,8 @@ test.describe('OrigamExpansionPanelHeader', () => {
 
     test.describe('Slots - Default', () => {
         test('default slot renders custom content in the title area', async ({ page }) => {
-            await page.goto(headerVariantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[5])
+            const sandbox = page
             const title = sandbox.locator('.origam-expansion-panel-header__title').first()
             await expect(title).toBeVisible({ timeout: 12000 })
             await expect(title).toContainText('Custom default slot content')
@@ -303,8 +333,8 @@ test.describe('OrigamExpansionPanelHeader', () => {
 
     test.describe('Slots - Prepend', () => {
         test('prepend slot renders an origam-icon inside the prepend area', async ({ page }) => {
-            await page.goto(headerVariantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[6])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header.locator('.origam-expansion-panel-header__prepend .origam-icon')).toBeAttached()
@@ -315,8 +345,8 @@ test.describe('OrigamExpansionPanelHeader', () => {
 
     test.describe('Slots - Append', () => {
         test('append slot renders an origam-icon inside the append area', async ({ page }) => {
-            await page.goto(headerVariantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[7])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header.locator('.origam-expansion-panel-header__append .origam-icon').first()).toBeAttached()
@@ -329,16 +359,16 @@ test.describe('OrigamExpansionPanelHeader', () => {
 
     test.describe('Slots - Title', () => {
         test('title slot renders custom content with no `title` prop set', async ({ page }) => {
-            await page.goto(headerVariantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[8])
+            const sandbox = page
             const title = sandbox.locator('.origam-expansion-panel-header__title').first()
             await expect(title).toBeVisible({ timeout: 12000 })
             await expect(title).toContainText('Custom title slot content')
         })
 
         test('title span mounts even without the `title` prop (hasTitle honours slots.title)', async ({ page }) => {
-            await page.goto(headerVariantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[8])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header.locator('.origam-expansion-panel-header__title')).toHaveCount(1)
@@ -350,16 +380,16 @@ test.describe('OrigamExpansionPanelHeader', () => {
 
     test.describe('Default (playground)', () => {
         test('renders a header with title "Section heading"', async ({ page }) => {
-            await page.goto(headerVariantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[9])
+            const sandbox = page
             const title = sandbox.locator('.origam-expansion-panel-header__title').first()
             await expect(title).toBeVisible({ timeout: 12000 })
             await expect(title).toContainText('Section heading')
         })
 
         test('is a <button> element (default tag)', async ({ page }) => {
-            await page.goto(headerVariantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[9])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             const tag = await header.evaluate(el => el.tagName.toLowerCase())
@@ -367,8 +397,8 @@ test.describe('OrigamExpansionPanelHeader', () => {
         })
 
         test('expand icon (chevron-down) is present in the append area', async ({ page }) => {
-            await page.goto(headerVariantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, HEADER[9])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header.locator('.origam-expansion-panel-header__append .origam-icon')).toBeAttached()
@@ -388,31 +418,31 @@ test.describe('OrigamExpansionPanel', () => {
 
     test.describe('Design', () => {
         test('renders the panel root with BEM class', async ({ page }) => {
-            await page.goto(panelVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[0])
+            const sandbox = page
             const panel = sandbox.locator('.origam-expansion-panel').first()
             await expect(panel).toBeVisible({ timeout: 12000 })
         })
 
         test('renders the inner header with title "Design panel"', async ({ page }) => {
-            await page.goto(panelVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[0])
+            const sandbox = page
             const title = sandbox.locator('.origam-expansion-panel-header__title').first()
             await expect(title).toBeVisible({ timeout: 12000 })
             await expect(title).toContainText('Design panel')
         })
 
         test('expand icon (chevron) is present in collapsed state', async ({ page }) => {
-            await page.goto(panelVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[0])
+            const sandbox = page
             const panel = sandbox.locator('.origam-expansion-panel').first()
             await expect(panel).toBeVisible({ timeout: 12000 })
             await expect(panel.locator('.origam-expansion-panel-header__append .origam-icon')).toBeAttached()
         })
 
         test('panel is not active in initial state', async ({ page }) => {
-            await page.goto(panelVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[0])
+            const sandbox = page
             const panel = sandbox.locator('.origam-expansion-panel').first()
             await expect(panel).toBeVisible({ timeout: 12000 })
             const classes = await panel.getAttribute('class')
@@ -420,8 +450,8 @@ test.describe('OrigamExpansionPanel', () => {
         })
 
         test('clicking the header expands the panel (--active class)', async ({ page }) => {
-            await page.goto(panelVariantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[0])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await header.click()
@@ -435,8 +465,8 @@ test.describe('OrigamExpansionPanel', () => {
 
     test.describe('State', () => {
         test('renders panel with bgColor=primary utility class', async ({ page }) => {
-            await page.goto(panelVariantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[1])
+            const sandbox = page
             const panel = sandbox.locator('.origam-expansion-panel').first()
             await expect(panel).toBeVisible({ timeout: 12000 })
             await expect(panel).toHaveClass(/origam--bg-primary/)
@@ -448,15 +478,15 @@ test.describe('OrigamExpansionPanel', () => {
 
     test.describe('Functional', () => {
         test('renders the panel in functional variant', async ({ page }) => {
-            await page.goto(panelVariantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[2])
+            const sandbox = page
             const panel = sandbox.locator('.origam-expansion-panel').first()
             await expect(panel).toBeVisible({ timeout: 12000 })
         })
 
         test('disabled=false: panel does NOT carry the --disabled class initially', async ({ page }) => {
-            await page.goto(panelVariantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[2])
+            const sandbox = page
             const panel = sandbox.locator('.origam-expansion-panel').first()
             await expect(panel).toBeVisible({ timeout: 12000 })
             const classes = await panel.getAttribute('class')
@@ -465,8 +495,8 @@ test.describe('OrigamExpansionPanel', () => {
 
         test('SCSS --disabled: injecting the class makes header pointer-events none', async ({ page }) => {
             // Verifies the SCSS rule is compiled and applied for the disabled state.
-            await page.goto(panelVariantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[2])
+            const sandbox = page
             const panel = sandbox.locator('.origam-expansion-panel').first()
             await expect(panel).toBeVisible({ timeout: 12000 })
             const ptrEvents = await sandbox.locator('.origam-expansion-panel-header').first().evaluate(el => {
@@ -482,8 +512,8 @@ test.describe('OrigamExpansionPanel', () => {
 
     test.describe('Events - group:selected', () => {
         test('renders panel titled "Select me"', async ({ page }) => {
-            await page.goto(panelVariantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[3])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header.locator('.origam-expansion-panel-header__title')).toContainText('Select me')
@@ -505,22 +535,21 @@ test.describe('OrigamExpansionPanel', () => {
     // observable from the outer Playwright page.
 
         test('clicking the header emits group:selected once, with value true', async ({ page }) => {
-            await page.goto(panelVariantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[3])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await header.click()
             await page.waitForTimeout(300)
 
-            await openEventsTab(page)
-            const logged = eventLogItems(page).filter({ hasText: 'group:selected' })
+            const logged = benchEvents(page).filter({ hasText: 'group:selected' })
             await expect(logged).toHaveCount(1)
-            await expect(logged.first()).toContainText('{ value: true }')
+            await expect(logged.first()).toHaveAttribute('data-payload', '[{"value":true}]')
         })
 
         test('collapsing again emits a second group:selected, with value false', async ({ page }) => {
-            await page.goto(panelVariantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[3])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await header.click()
@@ -529,23 +558,20 @@ test.describe('OrigamExpansionPanel', () => {
             await expect(header).toHaveAttribute('aria-expanded', 'false')
             await page.waitForTimeout(300)
 
-            await openEventsTab(page)
-            // Histoire's event log is OLDEST-first: `.first()` is the opening
-            // event, `.last()` the collapse. Verified empirically — asserting
-            // on `.first()` here reads back `group:selected{ value: true }`.
-            const logged = eventLogItems(page).filter({ hasText: 'group:selected' })
+            // The bench log is NEWEST-first (Histoire's was oldest-first): `.last()` is the opening
+            // event, `.first()` the collapse. The payload is the emit's arguments as JSON.
+            const logged = benchEvents(page).filter({ hasText: 'group:selected' })
             await expect(logged).toHaveCount(2)
-            await expect(logged.first()).toContainText('{ value: true }')
-            await expect(logged.last()).toContainText('{ value: false }')
+            await expect(logged.last()).toHaveAttribute('data-payload', '[{"value":true}]')
+            await expect(logged.first()).toHaveAttribute('data-payload', '[{"value":false}]')
         })
 
         test('no group:selected is logged before any interaction', async ({ page }) => {
-            await page.goto(panelVariantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[3])
+            const sandbox = page
             await expect(sandbox.locator('.origam-expansion-panel-header').first()).toBeVisible({ timeout: 12000 })
 
-            await openEventsTab(page)
-            await expect(eventLogItems(page).filter({ hasText: 'group:selected' })).toHaveCount(0)
+            await expect(benchEvents(page).filter({ hasText: 'group:selected' })).toHaveCount(0)
         })
     })
 
@@ -553,8 +579,8 @@ test.describe('OrigamExpansionPanel', () => {
 
     test.describe('Slots - Header', () => {
         test('header slot renders custom content instead of origam-expansion-panel-header', async ({ page }) => {
-            await page.goto(panelVariantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[4])
+            const sandbox = page
             const panel = sandbox.locator('.origam-expansion-panel').first()
             await expect(panel).toBeVisible({ timeout: 12000 })
             // Custom header via slot — OrigamExpansionPanelHeader is NOT rendered
@@ -575,8 +601,8 @@ test.describe('OrigamExpansionPanel', () => {
 
     test.describe('Slots - Default', () => {
         test('panel renders with a header in collapsed state', async ({ page }) => {
-            await page.goto(panelVariantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[5])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header.locator('.origam-expansion-panel-header__title')).toContainText('Panel with slot content')
@@ -587,8 +613,8 @@ test.describe('OrigamExpansionPanel', () => {
             // be in the DOM at mount time. We assert the toggle fires correctly via aria-expanded
             // and the --active class on the panel root, which are reliable without eager.
             // DS bug #25: aria-controls is set to a non-existent id without eager — tracked in task #25.
-            await page.goto(panelVariantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[5])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await header.click()
@@ -623,8 +649,8 @@ test.describe('OrigamExpansionPanel', () => {
         // ─────────────────────────────────────────────────────────────────────
 
         test('#420 at rest — a never-opened panel does not show its default-slot body', async ({ page }) => {
-            await page.goto(panelVariantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[5])
+            const sandbox = page
             await expect(sandbox.locator('.origam-expansion-panel-header').first()).toBeVisible({ timeout: 12000 })
 
             // `toBeHidden` is satisfied both by "absent from the DOM" (lazy
@@ -636,8 +662,8 @@ test.describe('OrigamExpansionPanel', () => {
         })
 
         test('#420 at rest — the body is wrapped by origam-expansion-panel-content[role=region]', async ({ page }) => {
-            await page.goto(panelVariantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[5])
+            const sandbox = page
             const panel = sandbox.locator('.origam-expansion-panel').first()
             await expect(panel).toBeVisible({ timeout: 12000 })
 
@@ -650,8 +676,8 @@ test.describe('OrigamExpansionPanel', () => {
         })
 
         test('#420 counter-test — opening the panel does reveal the body', async ({ page }) => {
-            await page.goto(panelVariantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[5])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
 
@@ -666,8 +692,8 @@ test.describe('OrigamExpansionPanel', () => {
         // `aria-expanded` flipped back to false, which says nothing about
         // whether the body actually left the screen.
         test('#420 back at rest — closing the panel hides the body again', async ({ page }) => {
-            await page.goto(panelVariantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[5])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
 
@@ -692,8 +718,8 @@ test.describe('OrigamExpansionPanel', () => {
 
     test.describe('Slots - Title', () => {
         test('title slot content is rendered inside the panel header', async ({ page }) => {
-            await page.goto(panelVariantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[6])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             const title = header.locator('.origam-expansion-panel-header__title')
@@ -706,8 +732,8 @@ test.describe('OrigamExpansionPanel', () => {
 
     test.describe('Slots - Prepend', () => {
         test('prepend slot renders an origam-icon in the prepend area', async ({ page }) => {
-            await page.goto(panelVariantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[7])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header.locator('.origam-expansion-panel-header__prepend .origam-icon')).toBeAttached()
@@ -718,8 +744,8 @@ test.describe('OrigamExpansionPanel', () => {
 
     test.describe('Slots - Append', () => {
         test('append slot renders an origam-icon in the append area', async ({ page }) => {
-            await page.goto(panelVariantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[8])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await expect(header.locator('.origam-expansion-panel-header__append .origam-icon').first()).toBeAttached()
@@ -730,8 +756,8 @@ test.describe('OrigamExpansionPanel', () => {
 
     test.describe('Slots - Loader', () => {
         test('loading=true adds the --loading modifier class to the panel', async ({ page }) => {
-            await page.goto(panelVariantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[9])
+            const sandbox = page
             const panel = sandbox.locator('.origam-expansion-panel').first()
             await expect(panel).toBeVisible({ timeout: 12000 })
             // OrigamExpansionPanel with loading=true gets the --loading modifier from useLoader
@@ -743,8 +769,8 @@ test.describe('OrigamExpansionPanel', () => {
 
     test.describe('Slots - Wrapper', () => {
         test('wrapper slot renders custom content (replaces panel-content)', async ({ page }) => {
-            await page.goto(panelVariantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[10])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             await header.click()
@@ -758,24 +784,24 @@ test.describe('OrigamExpansionPanel', () => {
 
     test.describe('Default (playground)', () => {
         test('renders panel with title "Panel title"', async ({ page }) => {
-            await page.goto(panelVariantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[12])
+            const sandbox = page
             const title = sandbox.locator('.origam-expansion-panel-header__title').first()
             await expect(title).toBeVisible({ timeout: 12000 })
             await expect(title).toContainText('Panel title')
         })
 
         test('expand icon (chevron) is visible in the append area', async ({ page }) => {
-            await page.goto(panelVariantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[12])
+            const sandbox = page
             const panel = sandbox.locator('.origam-expansion-panel').first()
             await expect(panel).toBeVisible({ timeout: 12000 })
             await expect(panel.locator('.origam-expansion-panel-header__append .origam-icon')).toBeAttached()
         })
 
         test('toggle: click expands then collapses', async ({ page }) => {
-            await page.goto(panelVariantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, PANEL[12])
+            const sandbox = page
             const header = sandbox.locator('.origam-expansion-panel-header').first()
             await expect(header).toBeVisible({ timeout: 12000 })
             // Expand
@@ -796,8 +822,8 @@ test.describe('OrigamExpansionPanel — overlay confined to the header (#1704)',
     test.setTimeout(45000)
 
     test('elementFromPoint on the panel content hits the content, not the header overlay', async ({ page }) => {
-        await page.goto(panelVariantUrl(5), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, PANEL[5])
+        const sandbox = page
         const header = sandbox.locator('.origam-expansion-panel-header').first()
         await expect(header).toBeVisible({ timeout: 12000 })
         await header.click()
@@ -816,8 +842,8 @@ test.describe('OrigamExpansionPanel — overlay confined to the header (#1704)',
     })
 
     test('the overlay box equals the header padding box', async ({ page }) => {
-        await page.goto(panelVariantUrl(5), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, PANEL[5])
+        const sandbox = page
         const header = sandbox.locator('.origam-expansion-panel-header').first()
         await expect(header).toBeVisible({ timeout: 12000 })
         await header.click()
