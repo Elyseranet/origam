@@ -66,6 +66,8 @@ export interface IComposableDoc extends ICatalogImportable {
      * Maps to the real return object keys.
      */
     returns: IReferenceRow[]
+    /** Repo-relative path of the source file, as extracted from the DS — absent for a composable whose file no longer exists. */
+    sourceFile?: string
     /** 2-3 runnable usage examples */
     examples: IComposableExample[]
     /**

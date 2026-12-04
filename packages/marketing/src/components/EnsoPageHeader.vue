@@ -82,7 +82,31 @@
           <slot name="intro" />
         </p>
 
-        <slot name="default" />
+        <div
+          v-if="install"
+          class="enso-page-header__actions"
+          data-cy="page-header-actions"
+        >
+          <origam-btn
+            variant="flat"
+            color="var(--origam-color__action--primary---fg)"
+            bg-color="var(--origam-color__action--primary---bg)"
+            rounded="lg"
+            size="large"
+            prepend-icon="mdi-download"
+            :href="localeHref(CTA_START_HREF)"
+            data-cy="page-header-install"
+          >
+            {{ t('home.hero.cta_start', 'Install') }}
+          </origam-btn>
+
+          <slot name="default" />
+        </div>
+
+        <slot
+          v-else
+          name="default"
+        />
       </div>
 
       <div
@@ -98,6 +122,9 @@
 
 <script setup lang="ts">
 import { computed, useId } from 'vue'
+import { CTA_START_HREF } from '~/consts/cta.const'
+import { useLocaleHref } from '~/composables/useLocaleHref'
+import { useT } from '~/composables/useT'
 import { ensoPageHeaderCloudView, ensoPageHeaderPlaneViews } from '~/utils/enso.util'
 import type { IEnsoPageHeaderProps, IEnsoPageHeaderSlots } from '~/interfaces/enso.interface'
 
@@ -112,8 +139,12 @@ import type { IEnsoPageHeaderProps, IEnsoPageHeaderSlots } from '~/interfaces/en
  * page : l'en-tête n'est pas un bloc coloré.
  ********************************************************/
 const props = withDefaults(defineProps<IEnsoPageHeaderProps>(), {
-    titleId: undefined
+    titleId: undefined,
+    install: false
 })
+
+const { t } = useT()
+const { localeHref } = useLocaleHref()
 
 defineEmits([])
 
@@ -217,6 +248,14 @@ defineExpose({})
 
     &__eyebrow {
         margin: 0;
+    }
+
+    // Action principale (décision 8, #1648) : Installer d'abord, puis les liens propres à la page (slot par défaut).
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 16px;
     }
 
     &__title {

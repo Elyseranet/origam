@@ -38,18 +38,6 @@
                         class="roadmap-hero__action"
                         variant="text"
                         append-icon="mdi-arrow-down"
-                        href="#roadmap-status-title"
-                        data-cy="roadmap-hero-status-link"
-                    >
-                        <template #default>
-                            {{ t('roadmap.hero.cta_status', 'See where we stand') }}
-                        </template>
-                    </origam-btn>
-
-                    <origam-btn
-                        class="roadmap-hero__action"
-                        variant="text"
-                        prepend-icon="mdi-map-marker-path"
                         href="#roadmap-phases-title"
                         data-cy="roadmap-hero-phases-link"
                     >
@@ -62,122 +50,8 @@
         </enso-page-header>
 
         <enso-section
-            surface="default"
-            after="header"
-            class="roadmap-status"
-            aria-labelledby="roadmap-status-title"
-            data-cy="roadmap-status"
-        >
-            <origam-container class="home-container">
-                <header class="roadmap-status__header roadmap-section">
-                    <p class="home-eyebrow">
-                        {{ t('roadmap.status.eyebrow', 'WHERE WE STAND') }}
-                    </p>
-
-                    <origam-title
-                        id="roadmap-status-title"
-                        tag="h2"
-                        class="roadmap-section__title"
-                    >
-                        <template #default>
-                            {{ statusTitleLine1 }}
-                            {{ statusTitleLine2 }}
-                        </template>
-                    </origam-title>
-
-                    <p class="roadmap-section__subtitle">
-                        {{ t('roadmap.status.subtitle', 'A snapshot of what works, what is in progress, and what is still missing.') }}
-                    </p>
-                </header>
-
-                <origam-sheet
-                    tag="div"
-                    rounded="lg"
-                    :border="false"
-                    class="roadmap-status__panel"
-                    data-cy="roadmap-status-panel"
-                >
-                    <template #default>
-                        <origam-chip
-                            size="small"
-                            pill
-                            prepend-icon="mdi-calendar-check-outline"
-                            class="roadmap-measured"
-                            data-cy="roadmap-status-measured"
-                        >
-                            <template #default>
-                                {{ measuredOnLabel }}
-                            </template>
-                        </origam-chip>
-
-                        <origam-grid
-                            tag="div"
-                            columns="repeat(2, minmax(0, 1fr))"
-                            gap="lg"
-                            class="roadmap-status__columns"
-                        >
-                            <origam-grid-item
-                                tag="div"
-                                class="roadmap-status__col"
-                                data-tone="live"
-                            >
-                                <p class="roadmap-status__col-title roadmap-status__col-title--live">
-                                    <origam-icon
-                                        icon="mdi-check-circle"
-                                        aria-hidden="true"
-                                    />
-                                    {{ statusLiveTitle }}
-                                </p>
-
-                                <ul
-                                    class="roadmap-status__list"
-                                    data-cy="roadmap-status-live"
-                                >
-                                    <li
-                                        v-for="item in statusLive"
-                                        :key="item.labelKey"
-                                        class="roadmap-status__item"
-                                    >
-                                        {{ t(item.labelKey, item.labelKey, statusParams) }}
-                                    </li>
-                                </ul>
-                            </origam-grid-item>
-
-                            <origam-grid-item
-                                tag="div"
-                                class="roadmap-status__col"
-                                data-tone="pending"
-                            >
-                                <p class="roadmap-status__col-title roadmap-status__col-title--pending">
-                                    <origam-icon
-                                        icon="mdi-close-circle-outline"
-                                        aria-hidden="true"
-                                    />
-                                    {{ statusPendingTitle }}
-                                </p>
-
-                                <ul
-                                    class="roadmap-status__list"
-                                    data-cy="roadmap-status-pending"
-                                >
-                                    <li
-                                        v-for="item in statusPending"
-                                        :key="item.labelKey"
-                                        class="roadmap-status__item"
-                                    >
-                                        {{ t(item.labelKey, item.labelKey, statusParams) }}
-                                    </li>
-                                </ul>
-                            </origam-grid-item>
-                        </origam-grid>
-                    </template>
-                </origam-sheet>
-            </origam-container>
-        </enso-section>
-
-        <enso-section
             surface="overlay"
-            after="default"
+            after="header"
             class="roadmap-delivered"
             aria-labelledby="roadmap-delivered-title"
             data-cy="roadmap-delivered"
@@ -203,62 +77,30 @@
                     </p>
                 </header>
 
-                <origam-chip
-                    size="small"
-                    pill
-                    prepend-icon="mdi-calendar-check-outline"
-                    class="roadmap-measured roadmap-measured--standalone"
-                    data-cy="roadmap-overview-measured"
-                >
-                    <template #default>
-                        {{ overviewMeasuredOnLabel }}
-                    </template>
-                </origam-chip>
-
-                <origam-grid
-                    tag="ul"
-                    columns="repeat(3, minmax(0, 1fr))"
-                    gap="md"
-                    class="roadmap-overview"
+                <ul
+                    class="roadmap-stats"
                     data-cy="roadmap-overview"
                     :aria-label="t('roadmap.overview.label', 'What origam already is')"
                 >
-                    <origam-grid-item
+                    <li
                         v-for="stat in overviewStats"
                         :key="stat.labelKey"
-                        tag="li"
-                        class="roadmap-overview__item"
+                        class="roadmap-stats__item"
                     >
-                        <origam-card
-                            flat
-                            border
-                            rounded="lg"
-                            class="roadmap-overview__card"
-                        >
-                            <template #default>
-                                <origam-icon
-                                    :icon="stat.icon"
-                                    color="primary"
-                                    class="roadmap-overview__icon"
-                                    aria-hidden="true"
-                                />
-
-                                <strong class="roadmap-overview__value">{{ stat.value }}</strong>
-
-                                <span class="roadmap-overview__label">{{ t(stat.labelKey, stat.labelKey) }}</span>
-                            </template>
-                        </origam-card>
-                    </origam-grid-item>
-                </origam-grid>
+                        <strong class="roadmap-stats__value">{{ stat.value }}</strong>
+                        <span class="roadmap-stats__label">{{ t(stat.labelKey, stat.labelKey) }}</span>
+                    </li>
+                </ul>
 
                 <origam-btn
+                    class="roadmap-delivered__changelog"
                     variant="text"
-                    prepend-icon="mdi-history"
+                    append-icon="mdi-arrow-right"
                     :href="localeHref('/changelog')"
                     data-cy="roadmap-delivered-changelog"
                 >
                     <template #default>
-                        {{ t('roadmap.delivered.cta_changelog', 'Read the changelog') }}
+                        {{ t('roadmap.delivered.cta_changelog', 'What shipped, version by version') }}
                     </template>
                 </origam-btn>
             </origam-container>
@@ -288,104 +130,63 @@
                     </origam-title>
 
                     <p class="roadmap-section__subtitle">
-                        {{ t('roadmap.phases.subtitle', 'Only what is committed, each item with its ticket. Open a horizon to read every item in full.') }}
+                        {{ t('roadmap.phases.subtitle', 'Only what is committed, each item with its ticket.') }}
                     </p>
                 </header>
 
-                <div
-                    class="roadmap-phases__list"
+                <ol
+                    class="roadmap-horizons"
                     data-cy="roadmap-phases-list"
                 >
-                    <details
+                    <li
                         v-for="phase in phases"
                         :key="phase.id"
-                        :open="phase.defaultOpen"
-                        class="roadmap-phases__phase"
-                        :data-intent="phase.intent"
-                        :data-cy="`roadmap-phase-${phase.id}`"
+                        class="roadmap-horizon"
+                        :data-cy="`roadmap-phase-${ phase.id }`"
                     >
-                        <summary class="roadmap-phases__summary">
-                            <origam-icon
-                                :icon="phase.icon"
-                                aria-hidden="true"
-                                class="roadmap-phases__summary-icon"
-                            />
+                        <p class="roadmap-horizon__eyebrow">
+                            {{ t(phase.eyebrowKey, phase.eyebrowKey) }}
+                        </p>
 
-                            <origam-title
-                                tag="h3"
-                                class="roadmap-phases__summary-title"
-                            >
-                                <template #default>
-                                    {{ t(phase.titleKey, phase.titleKey) }}
-                                </template>
-                            </origam-title>
-
-                            <origam-chip
-                                :color="phase.intent"
-                                size="x-small"
-                                pill
-                                class="roadmap-phases__summary-due"
-                            >
-                                <template #default>
-                                    {{ t(phase.eyebrowKey, phase.eyebrowKey) }}
-                                </template>
-                            </origam-chip>
-
-                            <span class="roadmap-phases__summary-count">{{ phaseItemsLabels[phase.id] }}</span>
-
-                            <origam-icon
-                                icon="mdi-chevron-down"
-                                aria-hidden="true"
-                                class="roadmap-phases__chevron"
-                            />
-                        </summary>
-
-                        <origam-grid
-                            tag="ul"
-                            columns="repeat(2, minmax(0, 1fr))"
-                            gap="lg"
-                            class="roadmap-phases__items"
+                        <origam-title
+                            tag="h3"
+                            class="roadmap-horizon__title"
                         >
-                            <origam-grid-item
+                            <template #default>
+                                {{ t(phase.titleKey, phase.titleKey) }}
+                            </template>
+                        </origam-title>
+
+                        <p class="roadmap-horizon__count">
+                            {{ phaseItemsLabels[phase.id] }}
+                        </p>
+
+                        <ul class="roadmap-horizon__items">
+                            <li
                                 v-for="item in phase.items"
                                 :key="item.titleKey"
-                                tag="li"
-                                class="roadmap-phases__item"
+                                class="roadmap-horizon__item"
+                                :class="{ 'roadmap-horizon__item--highlight': item.highlight }"
                             >
-                                <origam-avatar
-                                    :icon="item.icon"
-                                    :color="phase.intent"
-                                    rounded="lg"
-                                    :size="36"
-                                    class="roadmap-phases__item-avatar"
+                                <span
+                                    v-if="item.highlight"
+                                    class="roadmap-horizon__sakura enso-art"
+                                    :style="sakuraVars"
                                     aria-hidden="true"
+                                    data-cy="roadmap-sakura"
                                 />
 
-                                <div class="roadmap-phases__item-content">
-                                    <strong class="roadmap-phases__item-title">
-                                        {{ t(item.titleKey, item.titleKey) }}
-                                    </strong>
+                                <strong class="roadmap-horizon__item-title">
+                                    {{ t(item.titleKey, item.titleKey) }}
+                                </strong>
 
-                                    <p class="roadmap-phases__item-desc">
-                                        {{ t(item.descriptionKey, item.descriptionKey) }}
-                                    </p>
-                                </div>
-
-                                <origam-chip
-                                    v-if="item.effortKey"
-                                    size="x-small"
-                                    pill
-                                    class="roadmap-phases__effort"
-                                    :aria-label="t('a11y.roadmap_effort', 'Effort')"
-                                >
-                                    <template #default>
-                                        {{ t(item.effortKey, item.effortKey) }}
-                                    </template>
-                                </origam-chip>
-                            </origam-grid-item>
-                        </origam-grid>
-                    </details>
-                </div>
+                                <p class="roadmap-horizon__item-desc">
+                                    {{ t(item.descriptionKey, item.descriptionKey) }}
+                                </p>
+                            </li>
+                        </ul>
+                    </li>
+                </ol>
             </origam-container>
         </enso-section>
 
@@ -409,7 +210,7 @@
                     >
                         <template #default>
                             {{ catalogueTitleLine1 }}
-                            {{ t('roadmap.catalogue.title_line2', 'already shipped.') }}
+                            <span class="roadmap-section__title-soft">{{ t('roadmap.catalogue.title_line2', 'already shipped.') }}</span>
                         </template>
                     </origam-title>
 
@@ -418,76 +219,53 @@
                     </p>
                 </header>
 
-                <origam-chip
-                    size="small"
-                    pill
-                    prepend-icon="mdi-database-outline"
-                    class="roadmap-measured roadmap-measured--standalone"
-                    data-cy="roadmap-catalogue-measured"
-                >
-                    <template #default>
-                        {{ catalogueMeasuredLabel }}
-                    </template>
-                </origam-chip>
-
-                <origam-grid
+                <ul
                     v-if="hasCatalogue"
-                    tag="ul"
-                    columns="minmax(0, 1fr)"
-                    gap="lg"
                     class="roadmap-catalogue__groups"
                     data-cy="roadmap-catalogue-groups"
                 >
-                    <origam-grid-item
+                    <li
                         v-for="group in catalogueGroups"
                         :key="group.key"
-                        tag="li"
                         class="roadmap-catalogue__group"
-                        :data-cy="group.dataCy"
                     >
-                        <header class="roadmap-catalogue__group-header">
-                            <origam-title
-                                tag="h3"
-                                class="roadmap-catalogue__group-title"
-                            >
-                                <template #default>
-                                    {{ group.label }}
-                                </template>
-                            </origam-title>
+                        <origam-card
+                            flat
+                            border
+                            rounded="lg"
+                            :to="componentsHref"
+                            bg-color="var(--roadmap-tile-bg)"
+                            border-color="var(--roadmap-tile-border)"
+                            class="roadmap-catalogue__tile"
+                            :class="`roadmap-catalogue__tile--${ group.pastel }`"
+                            :data-cy="group.dataCy"
+                        >
+                            <template #default>
+                                <strong class="roadmap-catalogue__name">{{ group.label }}</strong>
+                                <span class="roadmap-catalogue__count">{{ tileCountLabel(group.count) }}</span>
+                            </template>
+                        </origam-card>
+                    </li>
 
-                            <origam-chip
-                                size="x-small"
-                                pill
-                                class="roadmap-catalogue__group-count"
-                            >
-                                <template #default>
-                                    {{ group.count }}
-                                </template>
-                            </origam-chip>
-                        </header>
-
-                        <ul class="roadmap-catalogue__chips">
-                            <li
-                                v-for="component in group.links"
-                                :key="component.slug"
-                                class="roadmap-catalogue__chip-item"
-                            >
-                                <origam-chip
-                                    link
-                                    pill
-                                    size="small"
-                                    :to="component.to"
-                                    class="roadmap-catalogue__chip"
-                                    :data-cy="`roadmap-catalogue-component-${ component.slug }`"
-                                >
-                                    <template #default>
-                                        {{ component.name }}
-                                    </template>
-                                </origam-chip>
-                            </li>
-                        </ul>
-                    </origam-grid-item>
-                </origam-grid>
+                    <li class="roadmap-catalogue__group">
+                        <origam-card
+                            flat
+                            border
+                            rounded="lg"
+                            :to="componentsHref"
+                            class="roadmap-catalogue__tile"
+                            data-cy="roadmap-catalogue-browse"
+                        >
+                            <template #default>
+                                <strong class="roadmap-catalogue__name">{{ t('roadmap.catalogue.empty_cta', 'Browse the components') }}</strong>
+                                <origam-icon
+                                    icon="mdi-arrow-right"
+                                    aria-hidden="true"
+                                />
+                            </template>
+                        </origam-card>
+                    </li>
+                </ul>
 
                 <origam-empty-state
                     v-else
@@ -521,35 +299,33 @@
     import { computed } from 'vue'
     import { useT } from '~/composables/useT'
     import { useVersion } from '~/composables/useVersion'
-    import { BUILD_STATS } from '~/consts/build-stats.const'
-    import { formatMeasuredOn } from '~/utils/build-stats.util'
     import { useReferenceCatalog, useReferenceCategories } from '~/composables/useApiReference'
     import {
-        ROADMAP_STATUS_ITEMS,
         ROADMAP_OVERVIEW_STATS,
         ROADMAP_PHASES,
         ROADMAP_CATALOGUE_FALLBACK_CATEGORY
     } from '~/consts/roadmap.const'
+    import { CATALOG_CATEGORY_PASTEL, CATALOG_PASTEL_FALLBACK } from '~/consts/catalog-tile.const'
+    import { ENSO_SAKURA_CORNER } from '~/consts/enso.const'
+    import { ensoArtVars } from '~/utils/enso.util'
     import { useLocaleHref } from '~/composables/useLocaleHref'
     import { groupComponentsByCategory } from '~/utils/components-catalog.util'
     import type { IComponentEntry } from '~/interfaces/components-catalog.interface'
     import type { IRoadmapCatalogueGroup } from '~/interfaces/roadmap.interface'
     definePageMeta({ ctaSurface: 'overlay', ctaPetals: true })
 
-
     /*********************************************************
      * Global
      *
      * @description
-     * Translation entry point and the LIVE package version. The badge used to
-     * hardcode "v2.6.0", which drifted four minor versions behind what npm
-     * actually served. `useVersion` is the single source of truth (live
-     * registry, build-time fallback) — the same one the home hero reads, so a
-     * release only requires bumping the package, never editing a badge string.
+     * Translation entry point and the LIVE package version. `useVersion` is the
+     * single source of truth (live registry, build-time fallback) — the same one
+     * the home hero reads, so a release only requires bumping the package.
      ********************************************************/
-    const { t, locale } = useT()
+    const { t } = useT()
     const { version } = useVersion()
     const { localeHref } = useLocaleHref()
+    const localePath = useLocalePath()
 
     const breadcrumbItems = computed(() => [
         { title: t('nav.home', 'Home'), to: localeHref('/') },
@@ -564,91 +340,8 @@
         ogDescription: () => t('roadmap.meta.description', 'Where origam is today, what has been delivered, and what is coming next.')
     })
 
-    /*********************************************************
-     * Version interpolation
-     *
-     * @description
-     * #913 — the SAME page rendered two different versions of itself. Fifteen
-     * lines under the badge, the "WHERE WE STAND" title read a locale value
-     * whose text was the LITERAL string "Where 2.17.1" — no interpolation, so
-     * `useVersion()` never reached it. #743 had already fixed the badge this
-     * way and left the title behind; substituting a fresh number in the locale
-     * would only restart the same drift, eight versions later.
-     *
-     * BOTH title halves take `{version}` even though only line 1 uses it
-     * today: the number sits on line 1 in EN and the FR value was reshaped to
-     * match, so `i18n:check`'s EN/FR placeholder parity stays at 0 gaps.
-     * Handing the parameter to both means a future rewording can move the
-     * number across without touching this file.
-     *
-     * `statusParams` hands `{ version }` to EVERY status entry rather than to
-     * the one that needs it today: vue-i18n drops a named parameter a message
-     * does not reference, so this costs nothing and means the next status line
-     * that wants the live version only edits a locale value — no code change at
-     * all. `roadmap.status.npm_published` is the one consuming it today.
-     ********************************************************/
     const heroBadge = computed(() =>
         t('roadmap.hero.badge', `v${ version.value } — published on npm`, { version: version.value })
-    )
-
-    const statusTitleLine1 = computed(() =>
-        t('roadmap.status.title_line1', `Where ${ version.value }`, { version: version.value })
-    )
-
-    const statusTitleLine2 = computed(() =>
-        t('roadmap.status.title_line2', 'stands.', { version: version.value })
-    )
-
-    const statusParams = computed(() => ({
-        version: version.value,
-        unit: BUILD_STATS.unitTestFiles,
-        e2e: BUILD_STATS.e2eTestFiles,
-        guards: BUILD_STATS.architectureGuards
-    }))
-
-    /*********************************************************
-     * Measurement date
-     *
-     * @description
-     * #1545 — the two pills used to carry a date typed into the locale
-     * (« 25 September 2026 »), which aged with every PR. The date is now the
-     * one BUILD_STATS was measured on, rendered in the active language.
-     ********************************************************/
-    const measuredOn = computed(() => formatMeasuredOn(BUILD_STATS.measuredOn, locale.value))
-
-    const measuredOnLabel = computed(() =>
-        t('roadmap.status.measured_on', `Measured on ${ measuredOn.value }`, { date: measuredOn.value })
-    )
-
-    const overviewMeasuredOnLabel = computed(() =>
-        t('roadmap.overview.measured_on', `Measured on ${ measuredOn.value }`, { date: measuredOn.value })
-    )
-
-    /*********************************************************
-     * Status — two columns instead of nineteen identical rows
-     *
-     * @description
-     * The status used to render as a flat list of 19 rows, each a bordered
-     * card carrying the same icon + text rhythm, with a green tick or a red
-     * cross as the ONLY carrier of the distinction — invisible to a
-     * red-green colour-blind reader.
-     *
-     * Splitting the same 19 items into "live today" / "not yet" moves that
-     * information onto the column POSITION and the column TITLE, where colour
-     * is a reinforcement rather than the signal. No item is dropped: the two
-     * arrays below partition `ROADMAP_STATUS_ITEMS`, and the counts in the
-     * column titles are derived from the arrays, so they cannot drift from
-     * what is rendered underneath them.
-     ********************************************************/
-    const statusLive = computed(() => ROADMAP_STATUS_ITEMS.filter(item => item.done))
-    const statusPending = computed(() => ROADMAP_STATUS_ITEMS.filter(item => !item.done))
-
-    const statusLiveTitle = computed(() =>
-        t('roadmap.status.live_title', `Live today (${ statusLive.value.length })`, { count: statusLive.value.length })
-    )
-
-    const statusPendingTitle = computed(() =>
-        t('roadmap.status.pending_title', `Not yet (${ statusPending.value.length })`, { count: statusPending.value.length })
     )
 
     /*********************************************************
@@ -656,20 +349,13 @@
      *
      * @description
      * Only the committed horizons are listed here: what is already shipped
-     * lives in the changelog, linked from the section above.
+     * lives in the changelog, linked from the section above. The item count of
+     * each horizon is resolved here, keyed by phase id, so the template reads a
+     * plain property.
      ********************************************************/
     const overviewStats = computed(() => ROADMAP_OVERVIEW_STATS)
     const phases = computed(() => ROADMAP_PHASES)
 
-    /*********************************************************
-     * Phase summaries
-     *
-     * @description
-     * Each `<summary>` announces how many items the phase hides, so a reader
-     * decides whether to open it without opening it. The count is resolved
-     * here, keyed by phase id, rather than computed in the template: the
-     * template stays free of expressions and reads a plain property.
-     ********************************************************/
     const phaseItemsLabels = computed<Record<string, string>>(() =>
         Object.fromEntries(
             ROADMAP_PHASES.map(phase => [
@@ -679,43 +365,26 @@
         )
     )
 
-    /*********************************************************
-     * Outbound links
-     ********************************************************/
+    const sakuraVars = ensoArtVars(ENSO_SAKURA_CORNER, 110)
+
+    const componentsHref = computed(() => localePath('/components'))
+
+    const tileCountLabel = (count: number): string =>
+        t('roadmap.catalogue.tile_count', `${ count } components`, { count })
 
     /*********************************************************
-     * Shipped catalogue
+     * Catalogue index
      *
      * @description
-     * The section this replaces was titled "15 components & features / already
-     * shipped" and rendered 15 hand-written tiles. A reader counted 15 and
-     * concluded origam ships 15 components, while the whole catalogue is
-     * published. Two things had to change together — the wording AND the
-     * source.
-     *
-     * ⛔ A corrected literal would have been the same defect with a nicer
-     * number. The catalogue is editorial data and its size DIFFERS PER
-     * ENVIRONMENT — measured the day this was written: 218 entries on the
-     * local dev server, 194 on the deployed one. A hardcoded figure would
-     * therefore already have been false on one of the two, before any
-     * component was ever merged. So nothing here counts: the title, the pill
-     * and the list all read the response the page just received, and the
-     * `t()` fallbacks take `{count}` rather than a number.
-     *
-     * Same two endpoints as `pages/components/index.vue`, so there is one
-     * source of truth and the Nuxt fetch cache is shared when a visitor walks
-     * from one page to the other. The difference is the SCOPE: that page shows
-     * the top-level families, this one shows every entry, because the claim it
-     * makes is about the whole catalogue.
+     * Same two endpoints as `pages/components/index.vue`, so there is one source
+     * of truth and the Nuxt fetch cache is shared when a visitor walks from one
+     * page to the other. Each category becomes one pastel tile with its count;
+     * the pastel is the one the catalogue cards already give that category.
      *
      * ⛔ These two awaits are LAST in the script on purpose. A top-level await
      * splits `setup()`, and anything registered after the split runs outside
-     * the synchronous window Vue expects for lifecycle registration. Every
-     * statement above is therefore already evaluated when the first fetch
-     * suspends, and nothing below registers a hook.
+     * the synchronous window Vue expects for lifecycle registration.
      ********************************************************/
-    const localePath = useLocalePath()
-
     const { data: catalogueData } = await useReferenceCatalog<IComponentEntry>('component')
     const { data: catalogueCategoriesData } = await useReferenceCategories('component')
 
@@ -724,13 +393,6 @@
     const catalogueCount = computed(() => catalogueEntries.value.length)
     const hasCatalogue = computed(() => catalogueCount.value > 0)
 
-    /*
-     * The fallback bucket is the only group whose label is translated: every
-     * other one is the raw `doc_entry.category` value the API serves, which is
-     * what `/components` renders too. Translating those would need a key per
-     * category, kept in sync by hand with editable DB rows — the exact drift
-     * this section was rewritten to remove.
-     */
     const catalogueGroups = computed<IRoadmapCatalogueGroup[]>(() =>
         groupComponentsByCategory(
             catalogueEntries.value,
@@ -743,11 +405,7 @@
                 : group.category,
             count: group.entries.length,
             dataCy: `roadmap-catalogue-category-${ group.category.toLowerCase().replace(/[^a-z0-9]+/g, '-') }`,
-            links: group.entries.map(entry => ({
-                slug: entry.slug,
-                name: entry.name,
-                to: localePath(`/components/${ entry.slug }`)
-            }))
+            pastel: CATALOG_CATEGORY_PASTEL[group.category] ?? CATALOG_PASTEL_FALLBACK
         }))
     )
 
@@ -756,69 +414,27 @@
             ? t('roadmap.catalogue.title_line1', `${ catalogueCount.value } components`, { count: catalogueCount.value })
             : t('roadmap.catalogue.title_line1_unavailable', 'The whole component catalogue')
     )
-
-    const catalogueMeasuredLabel = computed(() =>
-        hasCatalogue.value
-            ? t(
-                'roadmap.catalogue.measured_live',
-                `${ catalogueCount.value } components in ${ catalogueGroups.value.length } categories, read live from the catalogue`,
-                { count: catalogueCount.value, categories: catalogueGroups.value.length }
-            )
-            : t('roadmap.catalogue.measured_unavailable', 'Read live from the catalogue')
-    )
-
-    const componentsHref = computed(() => localePath('/components'))
 </script>
 
 <style scoped lang="scss">
     @use '../assets/scss/editorial';
 
+    .roadmap {
+        @include editorial.editorial-page;
+    }
+
     .roadmap-section {
         @include editorial.editorial-header;
 
-        /*
-          The site chrome is a FIXED app bar. Without this, the hero's two
-          anchor links scroll their target heading to viewport top and the
-          bar covers it — measured in Chromium before this rule:
-          `#roadmap-status-title` landed at `top: 0` under a 56 px bar, i.e.
-          the reader jumps to a section whose title is invisible. The token
-          carries the bar height (56 px), the extra rung is breathing room.
-        */
         &__title {
             scroll-margin-block-start: calc(
                 var(--marketing-header-height) + var(--origam-space---6, 1.5rem)
             );
         }
-    }
 
-    .roadmap {
-        @include editorial.editorial-page;
-    }
-
-    .roadmap-measured {
-        --origam-chip---background-color: var(--origam-color__surface---sunken);
-
-        /*
-          ⛔ Ce chip porte une PHRASE (« Measured against the repository on
-          25 September 2026 »), pas une etiquette. `OrigamChip` est
-          `white-space: nowrap` par defaut (`OrigamChip.vue:548`) — juste pour
-          une etiquette courte, faux pour une phrase : mesure du 2026-10-02 a
-          400px de large, le chip etait rendu a 390px de large a partir de
-          x=16, donc jusqu'a 406 dans un viewport de 400, et c'etait le SEUL
-          debordement restant de /roadmap (6px). On autorise donc le retour a
-          la ligne et on borne la largeur au conteneur.
-        */
-        max-inline-size: 100%;
-        white-space: normal;
-
-        align-self: flex-start;
-        margin-block-end: var(--origam-space---5, 1.25rem);
-        font-family: var(--origam-font__family---mono, monospace);
-        color: var(--origam-color__text---secondary, #525252);
-
-        &--standalone {
-            display: inline-flex;
-            margin-block-end: var(--origam-space---4, 1rem);
+        &__title-soft {
+            display: block;
+            color: var(--origam-color__text---secondary);
         }
     }
 
@@ -831,393 +447,227 @@
         }
     }
 
-    .roadmap-status {
-        /*
-          ⛔ The padding goes through the component's OWN vars, not through
-          `<origam-sheet padding="6">`. The prop is not ignored by accident —
-          it emits `.origam--p-6`, a (0,1,0) utility declaring the `padding`
-          SHORTHAND, while `OrigamSheet`'s scoped rule declares all four
-          longhands at (0,2,0). The utility can never win, whatever the load
-          order. Measured in Chromium on this page: class present,
-          `padding-top` computed `0px`. Same cascade family as #391 / #514.
-          Reported — do not "restore" the prop here, it would render nothing.
-        */
-        &__panel {
-            display: block;
-            --origam-sheet---padding-block-start: var(--origam-space---6, 1.5rem);
-            --origam-sheet---padding-block-end: var(--origam-space---6, 1.5rem);
-            --origam-sheet---padding-inline-start: var(--origam-space---6, 1.5rem);
-            --origam-sheet---padding-inline-end: var(--origam-space---6, 1.5rem);
-        }
-
-        /*
-          `success---fg` is the ON-SATURATED foreground (white on a green
-          fill), which can be near-black in some identities, hence why this rule
-          reads `fgSubtle` — the intent's own hue, meant for a
-          neutral surface.
-        */
-        &__col {
-            padding-inline-start: var(--origam-space---5, 1.25rem);
-            border-inline-start: 2px solid var(--origam-color__border---subtle);
-
-            &[data-tone='live'] {
-                border-inline-start-color: var(--origam-color__feedback--success---fgSubtle, #166534);
-            }
-        }
-
-        &__col-title {
-            display: flex;
-            align-items: center;
-            gap: var(--origam-space---2, 0.5rem);
-            margin: 0 0 var(--origam-space---4, 1rem);
-            font-size: var(--origam-font__size---lg, 1rem);
-            font-weight: var(--origam-font__weight---semibold, 600);
-
-            &--live {
-                color: var(--origam-color__feedback--success---fgSubtle, #15803d);
-            }
-
-            &--pending {
-                color: var(--origam-color__text---secondary, #525252);
-            }
-        }
-
-        &__list {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: var(--origam-space---3, 0.75rem);
-        }
-
-        &__item {
-            font-size: var(--origam-font-size---sm, 0.875rem);
-            line-height: 1.6;
-            color: var(--origam-color__text---secondary, #525252);
-        }
-    }
-
-    .roadmap-delivered {
-        &__panel {
-            display: block;
-            --origam-sheet---padding-block-start: var(--origam-space---6, 1.5rem);
-            --origam-sheet---padding-block-end: var(--origam-space---6, 1.5rem);
-            --origam-sheet---padding-inline-start: var(--origam-space---6, 1.5rem);
-            --origam-sheet---padding-inline-end: var(--origam-space---6, 1.5rem);
-        }
-
-        &__wave {
-            padding-inline-start: var(--origam-space---5, 1.25rem);
-            border-inline-start: 2px solid var(--origam-color__border---subtle);
-        }
-
-        &__wave-title {
-            margin: 0 0 var(--origam-space---4, 1rem);
-            --origam-title---font-size: var(--origam-font-size---sm, 0.875rem);
-            font-weight: var(--origam-font__weight---semibold, 600);
-            text-transform: uppercase;
-            letter-spacing: var(--origam-letter-spacing---wide, 0.08em);
-            color: var(--origam-color__text---primary, #0a0a0a);
-        }
-
-        &__wave-list {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: var(--origam-space---2, 0.5rem);
-        }
-
-        &__wave-item {
-            display: grid;
-            grid-template-columns: auto minmax(0, 1fr);
-            align-items: start;
-            gap: var(--origam-space---2, 0.5rem);
-            font-size: var(--origam-font-size---sm, 0.875rem);
-            line-height: 1.55;
-            color: var(--origam-color__text---secondary, #525252);
-        }
-
-        &__wave-icon {
-            font-size: var(--origam-font__size---lg, 1rem);
-            margin-block-start: 0.15em;
-        }
-    }
-
-    .roadmap-overview {
+    .roadmap-stats {
         list-style: none;
+        margin: 0 0 var(--origam-space---5, 1.25rem);
         padding: 0;
-        margin: 0 0 var(--origam-space---10, 2.5rem);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-block: 1px solid var(--origam-color__border---default);
 
         &__item {
-            list-style: none;
-            display: flex;
-        }
+            display: grid;
+            gap: 6px;
+            align-content: start;
+            padding: 22px 18px;
 
-        &__card {
-            flex: 1;
-            --origam-card---padding-block-start: var(--origam-space---5, 1.25rem);
-            --origam-card---padding-block-end: var(--origam-space---5, 1.25rem);
-            --origam-card---padding-inline-start: var(--origam-space---4, 1rem);
-            --origam-card---padding-inline-end: var(--origam-space---4, 1rem);
-
-            :deep(.origam-card__content) {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: var(--origam-space---1, 0.25rem);
-                text-align: center;
+            & + & {
+                border-inline-start: 1px solid var(--origam-color__border---default);
             }
-        }
-
-        &__icon {
-            margin-block-end: var(--origam-space---1, 0.25rem);
-            font-size: var(--origam-font-size---xl, 1.5rem);
         }
 
         &__value {
-            font-size: var(--origam-font-size---section, 2rem);
-            font-weight: var(--origam-font__weight---bold, 700);
-            line-height: 1.1;
-            color: var(--origam-color__text---primary, #0a0a0a);
+            font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+            font-weight: var(--home-fw-title);
+            line-height: 1;
+            letter-spacing: -0.03em;
         }
 
         &__label {
-            font-size: var(--origam-font-size---sm, 0.875rem);
-            line-height: 1.4;
-            color: var(--origam-color__text---secondary, #525252);
+            font-size: var(--home-fs-lead);
+            font-weight: 600;
+            line-height: 1.35;
         }
     }
 
-    .roadmap-phases {
-        &__list {
-            display: flex;
-            flex-direction: column;
-            gap: var(--origam-space---4, 1rem);
-        }
+    .roadmap-horizons {
+        --roadmap-line-top: 33px;
 
-        &__phase {
-            border: 1px solid var(--origam-color__border---subtle);
-            border-radius: var(--origam-radius---lg, 12px);
+        list-style: none;
+        margin: 0;
+        padding: 26px 0 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        position: relative;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset-inline: 0;
+            inset-block-start: var(--roadmap-line-top);
+            block-size: 2px;
+            background: var(--origam-color__border---default);
+        }
+    }
+
+    .roadmap-horizon {
+        position: relative;
+        display: grid;
+        gap: 8px;
+        align-content: start;
+        padding: 28px 24px 0 0;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0 auto auto 0;
+            inline-size: 16px;
+            block-size: 16px;
+            border-radius: 50%;
             background: var(--origam-color__surface---default);
-            overflow: hidden;
+            border: 3px solid var(--origam-color__pastel--lavande---dot);
         }
 
-        &__summary {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: var(--origam-space---3, 0.75rem);
-            min-block-size: 44px;
-            padding: var(--origam-space---4, 1rem) var(--origam-space---5, 1.25rem);
-            cursor: pointer;
-            list-style: none;
-
-            &::-webkit-details-marker {
-                display: none;
-            }
-
-            &:hover {
-                background: var(--origam-color__surface---raised);
-            }
-
-            &:focus-visible {
-                outline: 2px solid var(--origam-color__action--primary---bg);
-                outline-offset: -2px;
-            }
+        &:first-child::before {
+            background: var(--origam-color__pastel--sakura---dot);
+            border-color: var(--origam-color__pastel--sakura---dot);
         }
 
-        &__summary-icon {
-            flex-shrink: 0;
-            font-size: var(--origam-font-size---xl, 1.25rem);
+        &__eyebrow {
+            margin: 0;
+            font-family: var(--origam-font__family---mono, monospace);
+            font-size: var(--home-fs-small);
             color: var(--origam-color__text---secondary);
         }
 
-        &__summary-title {
+        &__title {
             margin: 0;
-            flex: 1 1 auto;
-            min-inline-size: 0;
-            --origam-title---font-size: var(--origam-font-size---lg, 1.125rem);
-            font-weight: var(--origam-font__weight---bold, 700);
-            color: var(--origam-color__text---primary, #0a0a0a);
+            font-size: 1.75rem;
+            font-weight: var(--home-fw-title);
+            line-height: 1;
+            letter-spacing: -0.03em;
         }
 
-        &__summary-due {
-            flex-shrink: 0;
-        }
-
-        &__summary-count {
-            flex-shrink: 0;
-            font-size: var(--origam-font-size---sm, 0.875rem);
-            font-family: var(--origam-font__family---mono, monospace);
-            color: var(--origam-color__text---secondary, #525252);
-        }
-
-        &__chevron {
-            flex-shrink: 0;
-            font-size: var(--origam-font-size---xl, 1.25rem);
-            color: var(--origam-color__text---secondary, #525252);
+        &__count {
+            margin: 0;
+            font-size: var(--home-fs-small);
+            color: var(--origam-color__text---secondary);
         }
 
         &__items {
             list-style: none;
-            margin: 0;
-            padding: 0 var(--origam-space---5, 1.25rem) var(--origam-space---6, 1.5rem);
-            border-block-start: 1px solid var(--origam-color__border---subtle);
-            padding-block-start: var(--origam-space---5, 1.25rem);
+            margin: 6px 0 0;
+            padding: 0;
+            display: grid;
+            gap: 8px;
+        }
+
+        &__sakura {
+            @include editorial.editorial-sakura-corner(110px);
+
+            inset: -58px -8px auto auto;
         }
 
         &__item {
-            list-style: none;
-            display: flex;
-            align-items: flex-start;
-            gap: var(--origam-space---3, 0.75rem);
+            position: relative;
+            display: grid;
+            gap: 4px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--origam-color__border---default);
+            background: var(--origam-color__surface---raised);
+
+            &--highlight {
+                background: var(--origam-color__pastel--lavande---bg);
+                border-color: var(--origam-color__pastel--lavande---border);
+            }
         }
 
-        &__item-avatar {
-            flex-shrink: 0;
-            margin-block-start: 2px;
-        }
-
-        &__item-content {
-            flex: 1;
-            min-inline-size: 0;
+        &__item-title,
+        &__item-desc {
+            position: relative;
         }
 
         &__item-title {
-            display: block;
-            font-size: var(--origam-font-size---sm, 0.875rem);
-            font-weight: var(--origam-font__weight---semibold, 600);
-            color: var(--origam-color__text---primary, #0a0a0a);
-            margin-block-end: var(--origam-space---1, 0.25rem);
+            font-size: 0.9rem;
+            line-height: 1.35;
         }
 
         &__item-desc {
             margin: 0;
-            font-size: var(--origam-font-size---sm, 0.875rem);
-            line-height: 1.55;
-            color: var(--origam-color__text---secondary, #525252);
+            font-size: var(--home-fs-small);
+            line-height: 1.5;
+            color: var(--origam-color__text---secondary);
         }
-
-        &__effort {
-            flex-shrink: 0;
-            margin-block-start: 2px;
-            font-family: var(--origam-font__family---mono, monospace);
-        }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        .roadmap-phases__chevron {
-            transition: rotate var(--origam-motion__duration---fast, 100ms) var(--origam-motion__easing---standard, cubic-bezier(0.4, 0, 0.2, 1));
-        }
-    }
-
-    .roadmap-phases__phase[open] .roadmap-phases__chevron {
-        rotate: 180deg;
     }
 
     .roadmap-catalogue {
         &__groups {
             list-style: none;
-            padding: 0;
             margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
         }
 
-        &__group {
-            list-style: none;
+        &__tile {
+            --roadmap-tile-bg: var(--origam-color__surface---raised);
+            --roadmap-tile-border: var(--origam-color__border---default);
+
+            block-size: 100%;
+            padding: 16px 18px;
+            display: grid;
+            gap: 4px;
+            align-content: start;
+
+            &--sakura { --roadmap-tile-bg: var(--origam-color__pastel--sakura---bg); --roadmap-tile-border: var(--origam-color__pastel--sakura---border); }
+            &--lavande { --roadmap-tile-bg: var(--origam-color__pastel--lavande---bg); --roadmap-tile-border: var(--origam-color__pastel--lavande---border); }
+            &--ciel { --roadmap-tile-bg: var(--origam-color__pastel--ciel---bg); --roadmap-tile-border: var(--origam-color__pastel--ciel---border); }
+            &--abricot { --roadmap-tile-bg: var(--origam-color__pastel--abricot---bg); --roadmap-tile-border: var(--origam-color__pastel--abricot---border); }
+            &--matcha { --roadmap-tile-bg: var(--origam-color__pastel--matcha---bg); --roadmap-tile-border: var(--origam-color__pastel--matcha---border); }
         }
 
-        &__group-header {
-            display: flex;
-            align-items: center;
-            gap: var(--origam-space---3, 0.75rem);
-            margin-block-end: var(--origam-space---4, 1rem);
-            padding-block-end: var(--origam-space---2, 0.5rem);
-            border-block-end: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
-        }
-
-        &__group-title {
+        &__name,
+        &__count {
             display: block;
-            margin: 0;
-            --origam-title---font-size: var(--origam-font__size---lg, 1rem);
-            font-weight: var(--origam-font__weight---semibold, 600);
-            color: var(--origam-color__text---primary, #0a0a0a);
         }
 
-        &__group-count {
-            --origam-chip---background-color: var(--origam-color__surface---sunken);
-
-            flex-shrink: 0;
-            font-family: var(--origam-font__family---mono, monospace);
+        &__name {
+            font-size: 0.9375rem;
+            line-height: 1.3;
         }
 
-        &__chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--origam-space---2, 0.5rem);
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        &__chip-item {
-            list-style: none;
-            display: flex;
-        }
-
-        &__chip {
-            --origam-chip---background-color: var(--origam-color__surface---sunken);
-
-            font-family: var(--origam-font__family---mono, monospace);
-            text-decoration: none;
-            color: var(--origam-color__text---secondary, #525252);
-
-            &:hover {
-                --origam-chip---background-color: var(--origam-color__action--primary---bgSubtle, #ede9fe);
-
-                color: var(--origam-color__action--primary---fgSubtle, #6d28d9);
-            }
-
-            &:focus-visible {
-                outline: 2px solid var(--origam-color__action--primary---bg, #7c3aed);
-                outline-offset: 2px;
-            }
-        }
-
-        &__empty {
-            margin-block-start: var(--origam-space---4, 1rem);
+        &__count {
+            font-size: 0.8125rem;
+            color: var(--origam-color__text---secondary);
         }
     }
 
-    @media (max-width: 48rem) {
-        .roadmap-status__columns,
-        .roadmap-delivered__waves,
-        .roadmap-phases__items {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        /*
-          6 numbers divide by 2, so two columns fill without a remainder.
-          The 15 wave-4 tiles do NOT — two columns would strand the 15th
-          alone on its own row, the exact orphan this redesign removed from
-          the numbers grid. They keep 3 columns down to this breakpoint
-          (15 / 3 = 5 full rows) and drop straight to 1 below it.
-        */
-        .roadmap-overview {
+    @media (max-width: 900px) {
+        .roadmap-stats {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            &__item:nth-child(3) {
+                border-inline-start: 0;
+            }
+
+            &__item:nth-child(n + 3) {
+                border-block-start: 1px solid var(--origam-color__border---default);
+            }
         }
 
-        .roadmap-phases {
-            &__summary-title {
-                flex: 1 1 100%;
-                order: -1;
-            }
+        .roadmap-horizons {
+            grid-template-columns: minmax(0, 1fr);
+            padding-block-start: 0;
 
-            &__item {
-                flex-wrap: wrap;
+            &::before {
+                inset: 0 auto 0 7px;
+                inline-size: 2px;
+                block-size: auto;
             }
+        }
+
+        .roadmap-horizon {
+            padding: 0 0 28px 30px;
+
+            &::before {
+                inset-block-start: 4px;
+            }
+        }
+
+        .roadmap-catalogue__groups {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 </style>

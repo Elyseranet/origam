@@ -7,7 +7,7 @@
   import type { ICommand } from 'origam/interfaces'
   import type { INavLink, INavSection } from '~/interfaces/nav.interface'
 
-  import { SKIP_LINK_HREF, SKIP_LINK_TARGET_ID } from '~/consts/a11y.const'
+  import { DISCLOSURE_ACTIVATOR_PROPS, DISCLOSURE_PANEL_ROLE, SKIP_LINK_HREF, SKIP_LINK_TARGET_ID } from '~/consts/a11y.const'
   import { NAV_SECTIONS, NAV_THEMING_LINK } from '~/consts/nav.const'
   import { GITHUB_STARS_MIN_DISPLAY } from '~/consts/adoption.const'
   import { SEARCH_SHORTCUT } from '~/consts/chrome.const'
@@ -94,6 +94,8 @@
   const currentLocale = computed(() => availableLocales.value.find(l => l.code === locale.value))
   const currentLocaleLabel = computed(() => currentLocale.value?.code.toUpperCase() ?? locale.value.toUpperCase())
   const languageAriaLabel = computed(() => t('a11y.language', 'Change language'))
+  // #1606 — le nom accessible COMMENCE par le texte visible (« FR »).
+  const languageButtonAriaLabel = computed(() => t('a11y.language_current', '{lang}, change language', { lang: currentLocaleLabel.value }))
   const changeLocale = (code: string) => setLocale(code as typeof locale.value)
 
   // #1103 — sans mode épinglé (`$origam.mode === 'auto'`), le serveur ne connaît
@@ -195,6 +197,9 @@
             :key="section.titleKey"
             class="appbar-menu appbar-menu--nav"
             location="bottom"
+            :role="DISCLOSURE_PANEL_ROLE"
+            :aria-label="t(section.titleKey, section.titleFallback)"
+            :activator-props="DISCLOSURE_ACTIVATOR_PROPS"
           >
             <template #activator="{ props: menuProps }">
               <origam-btn
@@ -315,12 +320,15 @@
           <origam-menu
             class="appbar-menu appbar-menu--lang"
             location="bottom"
+            :role="DISCLOSURE_PANEL_ROLE"
+            :aria-label="languageAriaLabel"
+            :activator-props="DISCLOSURE_ACTIVATOR_PROPS"
           >
             <template #activator="{ props }">
               <origam-btn
                 class="appbar-actions__btn appbar-actions__btn--lang"
                 variant="outlined"
-                :aria-label="languageAriaLabel"
+                :aria-label="languageButtonAriaLabel"
                 :prepend-icon="MDI_ICONS.TRANSLATE"
                 :text="currentLocaleLabel"
                 :append-icon="MDI_ICONS.CHEVRON_DOWN"
@@ -345,6 +353,9 @@
           <origam-menu
             class="appbar-menu appbar-menu--mobile"
             location="bottom"
+            :role="DISCLOSURE_PANEL_ROLE"
+            :aria-label="mobileMenuAriaLabel"
+            :activator-props="DISCLOSURE_ACTIVATOR_PROPS"
           >
             <template #activator="{ props: menuProps }">
               <origam-btn
@@ -358,23 +369,31 @@
             </template>
 
             <template #default>
-              <origam-list
-                nav
-                :aria-label="mobileListAriaLabel"
+              <template
+                v-for="section in NAV_SECTIONS"
+                :key="section.titleKey"
               >
-                <template
-                  v-for="section in NAV_SECTIONS"
-                  :key="section.titleKey"
+                <origam-list-subheader
+                  :title="t(section.titleKey, section.titleFallback)"
+                  aria-hidden="true"
+                />
+                <origam-list
+                  nav
+                  :aria-label="t(section.titleKey, section.titleFallback)"
                 >
-                  <origam-list-subheader :title="t(section.titleKey, section.titleFallback)"/>
                   <origam-list-item
                     v-for="item in section.items"
                     :key="item.href"
                     :title="t(item.i18nKey, item.i18nFallback)"
                     :href="navLinkHref(item)"
                   />
-                </template>
-                <origam-divider/>
+                </origam-list>
+              </template>
+              <origam-divider/>
+              <origam-list
+                nav
+                :aria-label="mobileListAriaLabel"
+              >
                 <origam-list-item
                   :title="themingLabel"
                   :href="navLinkHref(NAV_THEMING_LINK)"
@@ -385,13 +404,22 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 />
-                <origam-divider/>
-                <origam-list-subheader :title="languageAriaLabel"/>
+              </origam-list>
+              <origam-divider/>
+              <origam-list-subheader
+                :title="languageAriaLabel"
+                aria-hidden="true"
+              />
+              <origam-list
+                nav
+                :aria-label="languageAriaLabel"
+              >
                 <origam-list-item
                   v-for="loc in availableLocales"
                   :key="loc.code"
                   :title="loc.name"
                   :active="loc.code === locale"
+                  data-cy="locale-option-mobile"
                   @click="changeLocale(loc.code)"
                 />
               </origam-list>
