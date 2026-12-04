@@ -574,8 +574,15 @@ test.describe('OrigamCode', () => {
             mode: 'light' | 'dark'
         ) {
             return sandboxHtml.evaluate((html: HTMLElement, mode: string) => {
-                if (mode === 'dark') html.setAttribute('data-mode', 'dark')
-                else html.removeAttribute('data-mode')
+                // The bench host pins `data-theme="light"`, and the brand axis wins over `data-mode`
+                // (#807): flip BOTH, or the tokens go dark on a light surface (measured 1.07:1).
+                if (mode === 'dark') {
+                    html.setAttribute('data-theme', 'dark')
+                    html.setAttribute('data-mode', 'dark')
+                } else {
+                    html.setAttribute('data-theme', 'light')
+                    html.removeAttribute('data-mode')
+                }
 
                 function parseRgb (str: string) {
                     const m = str.match(/rgba?\(([^)]+)\)/i)
