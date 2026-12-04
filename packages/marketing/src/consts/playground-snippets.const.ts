@@ -421,10 +421,12 @@ export function createMarketingSnippets (t: TTranslate, overlayAttach: string): 
         })),
 
         /* ── Overlays : rendues EN PLACE via `attach` (#945) ─────────────── */
-        OrigamDialog: snippet(node('OrigamDialog', { modelValue: true, attach: overlayAttach, title: t('components.playground.snippet.dialog.title', 'Example dialog') })),
+        /* `retainFocus: false` (#1698) : un dialogue ouvert EN DEMONSTRATION ne doit pas piéger le focus —
+           son piège (écouteur `focusin` du document) reprend tout focus posé hors de lui, donc le reste de la fiche. */
+        OrigamDialog: snippet(node('OrigamDialog', { modelValue: true, retainFocus: false, attach: overlayAttach, title: t('components.playground.snippet.dialog.title', 'Example dialog') })),
         /* Le corps d'un dialogue de confirmation est un SLOT NOMMÉ ; un
            `slotContent` remplacerait tout le chrome de la carte. */
-        OrigamDialogConfirmation: snippet(node('OrigamDialogConfirmation', { modelValue: true, attach: overlayAttach, title: t('components.playground.snippet.dialog_confirmation.title', 'Delete item?') })),
+        OrigamDialogConfirmation: snippet(node('OrigamDialogConfirmation', { modelValue: true, retainFocus: false, attach: overlayAttach, title: t('components.playground.snippet.dialog_confirmation.title', 'Delete item?') })),
         OrigamMenu: snippet(node('OrigamMenu', { modelValue: true, attach: overlayAttach, items: [one, two, three] })),
         OrigamTooltip: snippet(node('OrigamTooltip', { modelValue: true, attach: overlayAttach, text: t('components.playground.snippet.tooltip.text', 'Tooltip content') })),
         OrigamOverlay: snippet(node('OrigamOverlay', { modelValue: true, attach: overlayAttach }, t('components.playground.snippet.overlay.text', 'Overlay content'))),

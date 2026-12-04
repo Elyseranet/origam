@@ -79,15 +79,15 @@
     {
       "name": "controls",
       "label": "controls",
-      "tsType": "\"none\" | \"custom\" | \"native\" | undefined",
+      "tsType": "\"custom\" | \"native\" | \"none\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "custom",
       "hasFactoryDefault": false,
       "options": [
-        "none",
         "custom",
-        "native"
+        "native",
+        "none"
       ],
       "control": "select",
       "description": "Which control surface to render. `'custom'` paints the in-house\ntoolbar; `'native'` exposes the browser's built-in `controls`\nattribute; `'none'` renders neither so the consumer can drive\nplayback through the `#controls` slot or programmatically.",

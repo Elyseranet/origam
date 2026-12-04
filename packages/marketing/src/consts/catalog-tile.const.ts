@@ -1,3 +1,4 @@
+import type { ICatalogAirTile } from '../interfaces/catalog-air.interface'
 import type { TCatalogCapability, TCatalogPastel } from '../types/catalog-tile.type'
 
 /** Capacités exposées en tags, dans l'ordre d'affichage, avec leur clé i18n. */
@@ -34,3 +35,6 @@ export const CATALOG_CATEGORY_PASTEL: Readonly<Record<string, TCatalogPastel>> =
 }
 
 export const CATALOG_PASTEL_FALLBACK: TCatalogPastel = 'lavande'
+
+/** Le décor d'une tuile mise en avant : la tuile d'air T1 (branche de cerisier) en lavande, réutilisée telle quelle derrière le contenu. */
+export const CATALOG_FEATURED_AIR: ICatalogAirTile = { rank: 0, row: 0, col: 0, cols: 2, texture: 0, pastel: 'lavande', pastelCompact: 'lavande' }

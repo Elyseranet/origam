@@ -17,15 +17,15 @@
     {
       "name": "mode",
       "label": "mode",
-      "tsType": "\"shift\" | \"horizontal\" | \"vertical\" | undefined",
+      "tsType": "\"horizontal\" | \"vertical\" | \"shift\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "vertical",
       "hasFactoryDefault": false,
       "options": [
-        "shift",
         "horizontal",
-        "vertical"
+        "vertical",
+        "shift"
       ],
       "control": "select",
       "source": "types"
@@ -43,14 +43,14 @@
     {
       "name": "position",
       "label": "position",
-      "tsType": "\"center\" | \"start\" | \"end\" | undefined",
+      "tsType": "\"start\" | \"center\" | \"end\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "start",
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
+        "center",
         "end"
       ],
       "control": "select",
