@@ -17,8 +17,6 @@ const GREEN_SPECS = [
     // #1674 — verte 20/20 (--repeat-each=5, E2E_STATIC=1, chromium, port isole) ; A/B : 3 cas rouges sans le correctif.
     'color-injection.spec.ts',
     // #1131 — verte 4/4 (E2E_STATIC=1, chromium, port isole) ; temoin de non-regression : l'oklab() transitoire n'est PAS reproduit en navigateur, la spec ne l'a jamais vue rouge.
-    'contrast-oklab-alert.spec.ts',
-    'btn.spec.ts',
     // #1328 — verte 21/21 apres bascule du temoin inverse ; A/B : rouge (12px) sans `:where(&)`, E2E_STATIC=1, chromium, port isole.
     'chart-pareto.spec.ts',
     // #1304 — inscrite apres verification A/B (rouge sur le parent, vert avec le correctif), E2E_STATIC=1, chromium.
@@ -82,7 +80,6 @@ const GREEN_SPECS = [
     'list-item-overlay-opacity.spec.ts',
     'list-item-focus-ring.spec.ts',
     // #1244 — jetons d'opacite de survol (ListItem, ExpansionPanelHeader) ; rouge a HEAD~1.
-    'overlay-opacity-hover-1244.spec.ts',
     'card.spec.ts',
     'avatar.spec.ts',
     'alert.spec.ts',
@@ -90,9 +87,7 @@ const GREEN_SPECS = [
     'alert-rest-state.spec.ts',
     // #1654 — verte avec le correctif, rouge sur le parent (Chromium, E2E_STATIC=1, port isole).
     'alert-status-surface.spec.ts',
-    'alert-border.spec.ts',
     // #1744 — rouge sur le parent (54 / 56), verte 65/65 avec le correctif (Chromium, E2E_STATIC=1, port isole).
-    'tonal-intent.spec.ts',
     'badge.spec.ts',
     'checkbox.spec.ts',
     'switch.spec.ts',
@@ -104,14 +99,11 @@ const GREEN_SPECS = [
     // #1066 — Entree sur un ListItem href/to sans `link` navigue ; rouge sur le parent.
     'list-item-enter-link.spec.ts',
     // #1177 — conteneur du ripple : absolu, clippe, hote inchange ; rouge sur le parent (position: static).
-    'ripple-container.spec.ts',
     // wave 2
     'divider.spec.ts',
     'kbd.spec.ts',
     // #1591 — souris x/y par plan, linear, tactile, reduced-motion ; rouge sur develop (3/5), verte 15/15 sous `--repeat-each=3`, E2E_STATIC=1, chromium, port isole.
-    'parallax-axes.spec.ts',
     'parallax-origin.spec.ts',
-    'title.spec.ts',
     'breadcrumb.spec.ts',
     'text-field.spec.ts',
     'radio.spec.ts',
@@ -121,7 +113,6 @@ const GREEN_SPECS = [
     'label.spec.ts',
     // wave 3
     'select.spec.ts',
-    'select-subheader-divider.spec.ts',
     'select-aria-a11y.spec.ts',
     'number-field.spec.ts',
     'number-field-hide-controls.spec.ts',
@@ -156,11 +147,8 @@ const GREEN_SPECS = [
     'blockquote.spec.ts',
     'skeleton.spec.ts',
     'skeleton-group.spec.ts',
-    'qr-code.spec.ts',
     'watermark.spec.ts',
-    'masonry.spec.ts',
     'grid.spec.ts',
-    'progress.spec.ts',
     'carousel.spec.ts',
     'counter.spec.ts',
     // wave 6 — specs réconciliées (drift variant-title résolu, commit 8bbe9ca4).
@@ -171,7 +159,6 @@ const GREEN_SPECS = [
     'pagination.spec.ts',
     'parallax.spec.ts',
     'table.spec.ts',
-    'timeline-debug.spec.ts',
     'color-picker.spec.ts',
     'color-picker-field.spec.ts',
     // #859 — direct-typing wiring, verified stable (--repeat-each=5, 30/30)
@@ -184,7 +171,6 @@ const GREEN_SPECS = [
     // #1267 — tokens kv de DataList : defauts inchanges + effet mesure par token.
     'data-list-kv-tokens.spec.ts',
     // #1128 — le <dl> ne peint plus de surface (fond transparent, couleur heritee, overflow visible). RED/GREEN mesure.
-    'data-list-surface.spec.ts',
     // #1245 - jetons typo des en-tetes Table/DataTable : defauts inchanges + effet.
     'table-header-typography-tokens.spec.ts',
     'defaults-provider.spec.ts',

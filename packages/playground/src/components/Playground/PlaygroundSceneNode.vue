@@ -152,6 +152,7 @@
      ********************************************************/
     const emitListeners = computed<Record<string, (...args: unknown[]) => void>>(() => {
         const instance = props.instance
+        if (bench?.quiet) return {}
         const events = props.registry.getComponentMetadata(instance.componentName)?.events ?? []
 
         return Object.fromEntries(events.map(event => [event.name, (...args: unknown[]) => emits('instance-emit', instance.id, event.name, args)]))

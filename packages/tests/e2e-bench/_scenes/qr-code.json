@@ -1,0 +1,6 @@
+{
+"OrigamQrCode::0": {"roots":[{"id":"OrigamQrCode-1","componentName":"OrigamQrCode","props":{"value":"https://origam.dev","size":200}}],"approximations":[]},
+"OrigamQrCode::1": {"roots":[{"id":"OrigamQrCode-1","componentName":"OrigamQrCode","props":{"value":"https://origam.dev","errorCorrectionLevel":"M","quietZone":4,"tag":"div","size":200,"border":"thin","rounded":"medium"}}],"approximations":[]},
+"OrigamQrCode::2": {"roots":[{"id":"OrigamQrCode-2","componentName":"OrigamQrCode","props":{"value":"https://origam.dev/center-slot","errorCorrectionLevel":"H","size":200},"children":{"center":[{"id":"span-1","componentName":"html:span","props":{"style":"display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--origam-color__surface---raised,#fff);color:var(--origam-color__text---accent,#f97316);font-size:18px;line-height:1;box-shadow:0 1px 4px rgb(0 0 0 / 0.18);"},"slotContent":"★"}]}}],"approximations":[]},
+"OrigamQrCode::3": {"roots":[{"id":"OrigamQrCode-1","componentName":"OrigamQrCode","props":{"value":"https://origam.dev","size":200,"errorCorrectionLevel":"M","quietZone":4,"tag":"div"}}],"approximations":[]}
+}

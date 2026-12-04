@@ -41,4 +41,4 @@ if (bench) {
     await import('@mdi/font/css/materialdesignicons.css')
 }
 
-createApp(HostApp, { external, extraDefinitions, bench, fixtures: BENCH_FIXTURES }).use(createOrigam(bench ? { themes: origamTheme } : undefined)).mount('#app')
+createApp(HostApp, { external, extraDefinitions, bench, benchQuiet: params.get(BENCH_PARAM) === 'quiet', fixtures: BENCH_FIXTURES }).use(createOrigam(bench ? { themes: origamTheme } : undefined)).mount('#app')
