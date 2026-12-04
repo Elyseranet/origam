@@ -1,4 +1,8 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
+
+/** Histoire variant position -> `variant` of the `CodeScenes` bench fixture (same markup, same data-cy). */
+const VARIANTS = ['design', 'functional', 'functional-open-lang-outside-the-bundled-set', 'functional-no-filename-lang-badge-header', 'functional-compact-install-pill', 'functional-empty-lines-1216', 'events-copy', 'slots-default', 'slots-header', 'slots-footer', 'default']
 
 /**
  * OrigamCode — runtime behaviour specs.
@@ -43,28 +47,11 @@ import { expect, test } from '@playwright/test'
  *   Design/Slots-Header, en light ET dark, et échoue sous 4.5:1.
  */
 
-const STORY_ID   = 'components-stories-code-origamcode-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
 
-/**
- * Navigate to a Variant and wait until the sandbox iframe has its `src`
- * attribute set (Histoire injects it asynchronously after navigation).
- * Without this guard, tests that run immediately after a "heavy" previous
- * test can race against Histoire's JS loading the iframe — the iframe is
- * present in the DOM but still empty.
- */
-async function gotoVariant (page: import('@playwright/test').Page, idx: number) {
-    await page.goto(variantUrl(idx), { waitUntil: 'domcontentloaded' })
-    // Wait until Histoire has injected the sandbox src (may take 1-3s on cold starts).
-    await page.waitForFunction(
-        () => {
-            const iframe = document.querySelector('iframe')
-            return !!(iframe && iframe.getAttribute('src')?.includes('__sandbox'))
-        },
-        { timeout: 20000 }
-    )
+/** Open a Variant of the fixture; `openBench` already waits for the scene to render. */
+async function gotoVariant (page: Page, idx: number) {
+    await openBench(page, instance('test:CodeScenes', { variant: VARIANTS[idx] }))
 }
 
 test.describe('OrigamCode', () => {
@@ -78,14 +65,14 @@ test.describe('OrigamCode', () => {
     test.describe('Design', () => {
         test('renders the code root with BEM class origam-code', async ({ page }) => {
             await gotoVariant(page, 0)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
         })
 
         test('default tag renders as <figure>', async ({ page }) => {
             await gotoVariant(page, 0)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const tag = await code.evaluate(el => el.tagName.toLowerCase())
@@ -94,7 +81,7 @@ test.describe('OrigamCode', () => {
 
         test('header bar is rendered as <figcaption> when tag=figure', async ({ page }) => {
             await gotoVariant(page, 0)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const header = code.locator('.origam-code__header').first()
@@ -105,7 +92,7 @@ test.describe('OrigamCode', () => {
 
         test('filename prop renders inside the header with data-cy', async ({ page }) => {
             await gotoVariant(page, 0)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const filename = code.locator('[data-cy="origam-code-filename"]')
@@ -115,7 +102,7 @@ test.describe('OrigamCode', () => {
 
         test('lang=ts adds origam-code--lang-ts modifier class', async ({ page }) => {
             await gotoVariant(page, 0)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             await expect(code).toHaveClass(/origam-code--lang-ts/)
@@ -123,7 +110,7 @@ test.describe('OrigamCode', () => {
 
         test('line-numbers prop adds origam-code--line-numbers modifier class', async ({ page }) => {
             await gotoVariant(page, 0)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             await expect(code).toHaveClass(/origam-code--line-numbers/)
@@ -131,7 +118,7 @@ test.describe('OrigamCode', () => {
 
         test('shiki pipeline runs — code__row elements are painted into the DOM', async ({ page }) => {
             await gotoVariant(page, 0)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             // Wait for at least one row — proves the async shiki highlight finished.
             const firstRow = sandbox.locator('.origam-code__row').first()
             await expect(firstRow).toBeVisible({ timeout: 16000 })
@@ -141,7 +128,7 @@ test.describe('OrigamCode', () => {
 
         test('rows carry sequential data-line attributes starting at 1', async ({ page }) => {
             await gotoVariant(page, 0)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             await expect(sandbox.locator('.origam-code__row').first()).toBeVisible({ timeout: 16000 })
             const lines = await sandbox.locator('.origam-code__row').evaluateAll(
                 els => els.map(el => el.getAttribute('data-line'))
@@ -153,7 +140,7 @@ test.describe('OrigamCode', () => {
 
         test('shiki emits dual-theme token spans (--shiki-light + --shiki-dark)', async ({ page }) => {
             await gotoVariant(page, 0)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             await expect(sandbox.locator('.origam-code__row').first()).toBeVisible({ timeout: 16000 })
             const code = sandbox.locator('.origam-code__code').first()
             const dualThemeCount = await code.evaluate(el => {
@@ -171,7 +158,7 @@ test.describe('OrigamCode', () => {
 
         test('copy button is visible inside the header (not floating) when filename set', async ({ page }) => {
             await gotoVariant(page, 0)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const headerCopy = code.locator('.origam-code__header [data-cy="origam-code-copy"]')
@@ -189,7 +176,7 @@ test.describe('OrigamCode', () => {
     test.describe('Functional', () => {
         test('origam-code--copyable class applied when copyable=true', async ({ page }) => {
             await gotoVariant(page, 1)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             await expect(code).toHaveClass(/origam-code--copyable/)
@@ -197,7 +184,7 @@ test.describe('OrigamCode', () => {
 
         test('origam-code--has-header applied when showHeader=true', async ({ page }) => {
             await gotoVariant(page, 1)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             await expect(code).toHaveClass(/origam-code--has-header/)
@@ -205,7 +192,7 @@ test.describe('OrigamCode', () => {
 
         test('pre + code elements are present in the DOM structure', async ({ page }) => {
             await gotoVariant(page, 1)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             await expect(code.locator('pre.origam-code__pre')).toHaveCount(1)
@@ -221,7 +208,7 @@ test.describe('OrigamCode', () => {
     test.describe('Functional - No filename (lang badge header)', () => {
         test('lang badge is rendered when no filename', async ({ page }) => {
             await gotoVariant(page, 3)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const langBadge = code.locator('[data-cy="origam-code-lang"]')
@@ -231,7 +218,7 @@ test.describe('OrigamCode', () => {
 
         test('copy button lives in header when no filename (copyable=true)', async ({ page }) => {
             await gotoVariant(page, 3)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             await expect(code.locator('.origam-code__header [data-cy="origam-code-copy"]')).toBeVisible()
@@ -247,14 +234,14 @@ test.describe('OrigamCode', () => {
     test.describe('Functional - Compact (install pill)', () => {
         test('compact renders origam-code--compact modifier', async ({ page }) => {
             await gotoVariant(page, 4)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code--compact').first()
             await expect(code).toBeVisible({ timeout: 12000 })
         })
 
         test('compact is inline-flex (single-line pill layout)', async ({ page }) => {
             await gotoVariant(page, 4)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code--compact').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const display = await code.evaluate(el => getComputedStyle(el).display)
@@ -263,7 +250,7 @@ test.describe('OrigamCode', () => {
 
         test('compact preserves <figure> semantics', async ({ page }) => {
             await gotoVariant(page, 4)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code--compact').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const tag = await code.evaluate(el => el.tagName.toLowerCase())
@@ -272,7 +259,7 @@ test.describe('OrigamCode', () => {
 
         test('compact has no header element', async ({ page }) => {
             await gotoVariant(page, 4)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code--compact').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             await expect(code.locator('.origam-code__header')).toHaveCount(0)
@@ -280,7 +267,7 @@ test.describe('OrigamCode', () => {
 
         test('prompt prefix renders as aria-hidden', async ({ page }) => {
             await gotoVariant(page, 4)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code--compact').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const prompt = code.locator('[data-cy="origam-code-prompt"]')
@@ -290,7 +277,7 @@ test.describe('OrigamCode', () => {
 
         test('prompt is positioned before the code in document order', async ({ page }) => {
             await gotoVariant(page, 4)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code--compact').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const promptLeft = await code.locator('[data-cy="origam-code-prompt"]').evaluate(
@@ -304,7 +291,7 @@ test.describe('OrigamCode', () => {
 
         test('compact copy is an icon button (not labeled "Copy")', async ({ page }) => {
             await gotoVariant(page, 4)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code--compact').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const compactCopy = code.locator('.origam-code__copy--compact')
@@ -315,7 +302,7 @@ test.describe('OrigamCode', () => {
         test('compact copy button writes only the code (prompt excluded) to clipboard', async ({ page, context }) => {
             await context.grantPermissions(['clipboard-read', 'clipboard-write'])
             await gotoVariant(page, 4)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code--compact').first()
             await expect(code).toBeVisible({ timeout: 12000 })
 
@@ -351,7 +338,7 @@ test.describe('OrigamCode', () => {
     test.describe('Events - copy', () => {
         test('copy button is visible and has accessible aria-label', async ({ page }) => {
             await gotoVariant(page, 6)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const copyBtn = code.locator('[data-cy="origam-code-copy"]').first()
@@ -362,7 +349,7 @@ test.describe('OrigamCode', () => {
         test('clicking copy toggles aria-label to "copied" feedback', async ({ page, context }) => {
             await context.grantPermissions(['clipboard-read', 'clipboard-write'])
             await gotoVariant(page, 6)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
 
@@ -393,7 +380,7 @@ test.describe('OrigamCode', () => {
     test.describe('Slots - Default', () => {
         test('default slot renders the code block (figure + pre + code)', async ({ page }) => {
             await gotoVariant(page, 7)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             await expect(code.locator('pre.origam-code__pre code.origam-code__code')).toHaveCount(1)
@@ -401,7 +388,7 @@ test.describe('OrigamCode', () => {
 
         test('default slot variant has no footer element', async ({ page }) => {
             await gotoVariant(page, 7)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             await expect(code.locator('footer.origam-code__footer')).toHaveCount(0)
@@ -415,7 +402,7 @@ test.describe('OrigamCode', () => {
     test.describe('Slots - Header', () => {
         test('custom header slot content is rendered inside the header zone', async ({ page }) => {
             await gotoVariant(page, 8)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             // The custom #header slot renders a <span> with the filename text + a <select>
@@ -433,7 +420,7 @@ test.describe('OrigamCode', () => {
     test.describe('Slots - Footer', () => {
         test('footer slot renders as a <footer> element with class origam-code__footer', async ({ page }) => {
             await gotoVariant(page, 9)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const footer = code.locator('footer.origam-code__footer')
@@ -444,7 +431,7 @@ test.describe('OrigamCode', () => {
 
         test('footer slot content is rendered inside the footer element', async ({ page }) => {
             await gotoVariant(page, 9)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
             const footer = code.locator('footer.origam-code__footer')
@@ -461,14 +448,14 @@ test.describe('OrigamCode', () => {
     test.describe('Default (playground)', () => {
         test('renders the code root', async ({ page }) => {
             await gotoVariant(page, 10)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
         })
 
         test('highlightLines="2" → row 2 carries origam-code__row--highlighted', async ({ page }) => {
             await gotoVariant(page, 10)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             // Wait for shiki to paint the rows first.
             await expect(sandbox.locator('.origam-code__row').first()).toBeVisible({ timeout: 16000 })
 
@@ -481,7 +468,7 @@ test.describe('OrigamCode', () => {
         test('copy button writes the playground snippet to clipboard', async ({ page, context }) => {
             await context.grantPermissions(['clipboard-read', 'clipboard-write'])
             await gotoVariant(page, 10)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const code = sandbox.locator('.origam-code').first()
             await expect(code).toBeVisible({ timeout: 12000 })
 
@@ -512,7 +499,7 @@ test.describe('OrigamCode', () => {
 
         test('dual-theme shiki — no bare color: inline style (only --shiki-* vars)', async ({ page }) => {
             await gotoVariant(page, 10)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             await expect(sandbox.locator('.origam-code__row').first()).toBeVisible({ timeout: 16000 })
             const code = sandbox.locator('.origam-code__code').first()
 
@@ -527,7 +514,7 @@ test.describe('OrigamCode', () => {
 
         test('theme switch light→dark changes token span computed colour (CSS cascade, no JS re-render)', async ({ page }) => {
             await gotoVariant(page, 10)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             await expect(sandbox.locator('.origam-code__row').first()).toBeVisible({ timeout: 16000 })
 
             // Optional-peer guard: skip when shiki couldn't load → plain fallback,
@@ -583,7 +570,7 @@ test.describe('OrigamCode', () => {
          * pattern as the "theme switch" test above, which already passes).
          */
         async function contrastReport (
-            sandboxHtml: ReturnType<import('@playwright/test').FrameLocator['locator']>,
+            sandboxHtml: ReturnType<import('@playwright/test').Page['locator']>,
             mode: 'light' | 'dark'
         ) {
             return sandboxHtml.evaluate((html: HTMLElement, mode: string) => {
@@ -640,7 +627,7 @@ test.describe('OrigamCode', () => {
 
         test('Design (ts) — every distinct shiki colour clears 4.5:1 in light AND dark', async ({ page }) => {
             await gotoVariant(page, 0)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             await expect(sandbox.locator('.origam-code__row').first()).toBeVisible({ timeout: 16000 })
 
             const shikiSpanCount = await sandbox.locator('.origam-code__code span[style*="--shiki-light"]').count()
@@ -663,7 +650,7 @@ test.describe('OrigamCode', () => {
 
         test('Slots - Header (vue) — tag-name colour clears 4.5:1 in light AND dark', async ({ page }) => {
             await gotoVariant(page, 8)
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             await expect(sandbox.locator('.origam-code__row').first()).toBeVisible({ timeout: 16000 })
 
             const shikiSpanCount = await sandbox.locator('.origam-code__code span[style*="--shiki-light"]').count()
@@ -701,7 +688,7 @@ test.describe('OrigamCode — empty lines (#1216)', () => {
 
     test('an empty row keeps the height of a filled row', async ({ page }) => {
         await gotoVariant(page, 5)
-        const sandbox = page.frameLocator('iframe').first()
+        const sandbox = page
         const rows = sandbox.locator('[data-cy="code-empty-lines"] .origam-code__row')
         await expect(rows.first()).toBeVisible({ timeout: 15000 })
         const heights = await rows.evaluateAll(els => {

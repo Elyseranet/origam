@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
 /**
  * Color gradient transversal — runtime probes.
@@ -40,17 +41,13 @@ import { expect, test, type Page } from '@playwright/test'
  *   CSS rule text directly from the stylesheet.
  */
 
-const sandboxOf = (page: Page) =>
-    page.frameLocator('iframe[src*="__sandbox"]')
+const sandboxOf = (page: Page) => page
 
-const openVariant = async (page: Page, storyPath: string, variant: string) => {
-    await page.goto(storyPath)
-    await page.waitForLoadState('networkidle')
-    await page.getByText(variant, { exact: true }).first().click()
-    await page.waitForTimeout(800)
-}
+/** The Histoire variant title picked in the sidebar -> `variant` of the bench fixture. */
+const slugOf = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-const STORY = '/stories/story/components-stories-colorgradient-origamcolorgradient-story-vue'
+const openVariant = (page: Page, variant: string) =>
+    openBench(page, instance('test:ColorGradientScenes', { variant: slugOf(variant) }))
 
 /**
  * Read the `background-image` value from the `useStyle`-injected CSS rule
@@ -94,7 +91,7 @@ async function getInjectedBgImage (locator: ReturnType<ReturnType<typeof sandbox
 test.describe('Color gradient — raw CSS string', () => {
     test.beforeEach(() => { test.fail() })
     test('linear-gradient(135deg, #ff0080, #7928ca) renders verbatim', async ({ page }) => {
-        await openVariant(page, STORY, 'Design')
+        await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
         const btn = sandbox.locator('[data-cy="raw-string-btn-1"]').first()
         await expect(btn).toBeVisible({ timeout: 8000 })
@@ -112,7 +109,7 @@ test.describe('Color gradient — raw CSS string', () => {
     })
 
     test('radial-gradient renders as radial-gradient(...)', async ({ page }) => {
-        await openVariant(page, STORY, 'Design')
+        await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
         const btn = sandbox.locator('[data-cy="raw-string-btn-3"]').first()
         await expect(btn).toBeVisible({ timeout: 8000 })
@@ -130,7 +127,7 @@ test.describe('Color gradient — raw CSS string', () => {
 test.describe('Color gradient — IGradient object (intent stops)', () => {
     test.beforeEach(() => { test.fail() })
     test('{ from: primary, to: success } emits intent CSS-var references', async ({ page }) => {
-        await openVariant(page, STORY, 'Design')
+        await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
         const btn = sandbox.locator('[data-cy="object-btn-1"]').first()
         await expect(btn).toBeVisible({ timeout: 8000 })
@@ -146,7 +143,7 @@ test.describe('Color gradient — IGradient object (intent stops)', () => {
     })
 
     test('stops array with 3 colors emits the matching number of positioned stops', async ({ page }) => {
-        await openVariant(page, STORY, 'Design')
+        await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
         const btn = sandbox.locator('[data-cy="object-btn-4"]').first()
         await expect(btn).toBeVisible({ timeout: 8000 })
@@ -165,7 +162,7 @@ test.describe('Color gradient — IGradient object (intent stops)', () => {
 test.describe('Color gradient — preset name', () => {
     test.beforeEach(() => { test.fail() })
     test('bg-color="gradient-sunset" resolves to var(--origam-gradient---sunset)', async ({ page }) => {
-        await openVariant(page, STORY, 'Design')
+        await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
         const btn = sandbox.locator('[data-cy="preset-btn-sunset"]').first()
         await expect(btn).toBeVisible({ timeout: 8000 })
@@ -176,7 +173,7 @@ test.describe('Color gradient — preset name', () => {
     })
 
     test('all 5 presets resolve to their respective CSS vars', async ({ page }) => {
-        await openVariant(page, STORY, 'Design')
+        await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
         const presets = ['sunset', 'ocean', 'forest', 'fire', 'midnight']
         for (const p of presets) {
@@ -196,7 +193,7 @@ test.describe('Color gradient — preset name', () => {
 
 test.describe('Color gradient — text gradient (background-clip)', () => {
     test('color={ from, to } on title produces background-clip: text + color: transparent', async ({ page }) => {
-        await openVariant(page, STORY, 'Design')
+        await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
         const title = sandbox.locator('[data-cy="text-gradient-title"]').first()
         await expect(title).toBeVisible({ timeout: 8000 })
@@ -214,7 +211,7 @@ test.describe('Color gradient — text gradient (background-clip)', () => {
     })
 
     test('color="gradient-sunset" on label triggers the preset text gradient', async ({ page }) => {
-        await openVariant(page, STORY, 'Design')
+        await openVariant(page, 'Design')
         const sandbox = sandboxOf(page)
         const label = sandbox.locator('[data-cy="text-gradient-label"]').first()
         await expect(label).toBeVisible({ timeout: 8000 })

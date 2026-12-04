@@ -1,4 +1,9 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
+
+/** Histoire variant position -> `variant` of the `AlertScenes` bench fixture (same markup, same data-cy). */
+const openVariant = (page: Page, variant: string) => openBench(page, instance('test:AlertScenes', { variant }))
+
 
 /**
  * OrigamAlert — e2e spec (recipe btn.spec.ts / avatar.spec.ts pattern)
@@ -43,10 +48,7 @@ import { expect, test } from '@playwright/test'
  *   test.setTimeout(60000) covers the full sequence: gotoVariant + VIS wait.
  */
 
-const STORY_ID   = 'components-stories-alert-origamalert-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
 
 /** Visibility timeout: absorbs cold Playwright sandbox startup (~15s). */
 const VIS = { timeout: 20000 }
@@ -61,15 +63,15 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Design', () => {
         test('renders the alert root with BEM class', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
         })
 
         test('default role is "status" (no status prop)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             const role = await alert.getAttribute('role')
@@ -77,40 +79,40 @@ test.describe('OrigamAlert', () => {
         })
 
         test('text prop renders "Alert message." in the body', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert.locator('.origam-alert__body')).toContainText('Alert message.')
         })
 
         test('default density class is applied (density-default)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert).toHaveClass(/origam-alert--density-default/)
         })
 
         test('visible by default (modelValue=true) without an "active" interaction state (#1307)', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert).not.toHaveClass(/origam-alert--active/)
         })
 
         test('underlay element is present in the DOM', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert.locator('.origam-alert__underlay')).toBeAttached()
         })
 
         test('content area is present in the DOM', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'design')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert.locator('.origam-alert__content')).toBeAttached()
@@ -130,8 +132,8 @@ test.describe('OrigamAlert', () => {
             // useStateEffect returns colorClasses=[] when isActive=true (classes-first rule).
             // Background is owned by useStyle (injected <style> tag via colorStyles), not a utility class.
             // We assert via getComputedStyle rather than a class assertion.
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'state')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             const bg = await alert.evaluate(el => getComputedStyle(el).backgroundColor)
@@ -140,8 +142,8 @@ test.describe('OrigamAlert', () => {
         })
 
         test('bgColor=info produces a non-transparent background', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'state')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             const bg = await alert.evaluate(el => getComputedStyle(el).backgroundColor)
@@ -150,8 +152,8 @@ test.describe('OrigamAlert', () => {
         })
 
         test('renders hover instruction text', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'state')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert).toContainText('Hover over this alert.')
@@ -165,16 +167,16 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Functional', () => {
         test('renders with modelValue=true (visible, not "active")', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert).not.toHaveClass(/origam-alert--active/)
         })
 
         test('closable=false: close button is absent in initial state', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             // data-cy="close" is on the inner btn — should not be present when closable=false
@@ -182,8 +184,8 @@ test.describe('OrigamAlert', () => {
         })
 
         test('SCSS --density-comfortable: adding the class sets density to -8px', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             const densityValue = await alert.evaluate(el => {
@@ -195,8 +197,8 @@ test.describe('OrigamAlert', () => {
         })
 
         test('SCSS --density-compact: adding the class sets density to 8px', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             const densityValue = await alert.evaluate(el => {
@@ -208,8 +210,8 @@ test.describe('OrigamAlert', () => {
         })
 
         test('SCSS --density-default: density variable is 0px', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             const densityValue = await alert.evaluate(el => {
@@ -219,8 +221,8 @@ test.describe('OrigamAlert', () => {
         })
 
         test('SCSS --warning: injecting status class sets a non-empty background-color variable', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             const bg = await alert.evaluate(el => {
@@ -232,8 +234,8 @@ test.describe('OrigamAlert', () => {
         })
 
         test('SCSS --rounded: adding class produces a non-zero border-radius', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'functional')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             const radius = await alert.evaluate(el => {
@@ -251,16 +253,16 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Events - click:close', () => {
         test('renders a closable alert with the close button', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'events-click-close')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert.locator('[data-cy="close"]')).toBeVisible()
         })
 
         test('clicking the close button does not throw', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'events-click-close')
+            const sandbox = page
             const closeBtn = sandbox.locator('[data-cy="close"]').first()
             await expect(closeBtn).toBeVisible(VIS)
             await closeBtn.click()
@@ -269,8 +271,8 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Events - update:hover', () => {
         test('renders an alert with hover instruction text', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'events-update-hover')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert).toContainText('Hover over this alert to fire update:hover.')
@@ -288,8 +290,8 @@ test.describe('OrigamAlert', () => {
          * externally observable proof the emit path actually runs.
          */
         test('hovering toggles the origam-alert--hover class (real state change, not a no-op)', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'events-update-hover')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
 
@@ -305,8 +307,8 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Events - update:modelValue', () => {
         test('renders a closable alert for dismiss interaction', async ({ page }) => {
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'events-update-modelvalue')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert.locator('[data-cy="close"]')).toBeVisible()
@@ -317,8 +319,8 @@ test.describe('OrigamAlert', () => {
             // The alert stays active after click; the emit is an Histoire-internal side-effect
             // that cannot be observed from the outer page. We verify the close button is present
             // and the click does not throw.
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'events-update-modelvalue')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             const closeBtn = alert.locator('[data-cy="close"]').first()
@@ -334,8 +336,8 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Slots - Default', () => {
         test('default slot renders custom content', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-default')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert).toContainText('Custom default slot content')
@@ -344,8 +346,8 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Slots - Title', () => {
         test('title slot renders custom strong element in the title area', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-title')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert.locator('.origam-alert__title')).toBeVisible()
@@ -355,8 +357,8 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Slots - Text', () => {
         test('text slot renders custom italic content in the body', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-text')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert.locator('.origam-alert__body')).toBeVisible()
@@ -366,8 +368,8 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Slots - Prepend', () => {
         test('prepend slot renders an origam-icon in the prepend area', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-prepend')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert.locator('.origam-alert__prepend')).toBeAttached()
@@ -377,8 +379,8 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Slots - Append', () => {
         test('append slot renders an origam-icon in the append area', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-append')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert.locator('.origam-alert__append')).toBeAttached()
@@ -388,8 +390,8 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Slots - Close', () => {
         test('close slot renders a custom origam-icon; default data-cy="close" btn is absent', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-close')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             // The custom close slot replaces OrigamBtn — origam-icon is direct child
@@ -401,8 +403,8 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Slots - Wrapper', () => {
         test('wrapper slot replaces default layout; origam-alert__content is absent', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'slots-wrapper')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert).toContainText('Custom wrapper slot content')
@@ -418,15 +420,15 @@ test.describe('OrigamAlert', () => {
 
     test.describe('Default (playground)', () => {
         test('renders the alert root with BEM class', async ({ page }) => {
-            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'default')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
         })
 
         test('default role is "status" (no status prop)', async ({ page }) => {
-            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'default')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             const role = await alert.getAttribute('role')
@@ -434,16 +436,16 @@ test.describe('OrigamAlert', () => {
         })
 
         test('visible by default (modelValue implicit true) without an "active" interaction state (#1307)', async ({ page }) => {
-            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'default')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert).not.toHaveClass(/origam-alert--active/)
         })
 
         test('text prop renders "Alert message." in the body', async ({ page }) => {
-            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openVariant(page, 'default')
+            const sandbox = page
             const alert = sandbox.locator('.origam-alert').first()
             await expect(alert).toBeVisible(VIS)
             await expect(alert.locator('.origam-alert__body')).toContainText('Alert message.')

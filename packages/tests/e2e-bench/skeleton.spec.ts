@@ -1,5 +1,8 @@
-import { expect, test } from '@playwright/test'
-import type { FrameLocator, Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
+
+/** Histoire variant position -> `variant` of the `SkeletonScenes` bench fixture (same markup, same data-cy). */
+const VARIANTS = ['design', 'design-shapes-primitives', 'design-animations-one-group-each', 'functional', 'functional-host-state-origam-skeleton', 'slots-default', 'default']
 
 /**
  * OrigamSkeleton — e2e spec (#1073 lot 1, #1074, #1075, #1076)
@@ -32,25 +35,22 @@ import type { FrameLocator, Page } from '@playwright/test'
  * the circle test below reproduces #1075 for real.
  */
 
-const STORY_ID   = 'components-stories-skeleton-origamskeleton-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
 
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
 
 const READY = 12000
 
-const sandboxOf = (page: Page): FrameLocator => page.frameLocator('iframe[src*="__sandbox"]')
+const sandboxOf = (page: Page): Page => page
 
 const open = async (page: Page, idx: number, reducedMotion: 'reduce' | 'no-preference' = 'no-preference') => {
     await page.emulateMedia({ reducedMotion })
-    await page.goto(variantUrl(idx), { waitUntil: 'domcontentloaded' })
+    await openBench(page, instance('test:SkeletonScenes', { variant: VARIANTS[idx] }))
     const sandbox = sandboxOf(page)
     await expect(sandbox.locator('.origam-skeleton, [data-cy^="skeleton-host"]').first()).toBeVisible({ timeout: READY })
     return sandbox
 }
 
 /** Animations running on the page that come from the skeleton rules. */
-const skeletonAnimations = (sandbox: FrameLocator, selector: string) =>
+const skeletonAnimations = (sandbox: Page, selector: string) =>
     sandbox.locator(selector).first().evaluate((el) => {
         return el.ownerDocument.getAnimations()
             .filter((a) => /skeleton/.test((a as CSSAnimation).animationName ?? ''))
@@ -424,7 +424,7 @@ test.describe('OrigamSkeleton', () => {
 
     test.describe('Slots - Default', () => {
         test('loading=false renders the slot and no placeholder', async ({ page }) => {
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
+            await openBench(page, instance('test:SkeletonScenes', { variant: VARIANTS[5] }))
             const sandbox = sandboxOf(page)
             const slot = sandbox.locator('span').filter({ hasText: 'Custom slot content visible when not loading' })
 

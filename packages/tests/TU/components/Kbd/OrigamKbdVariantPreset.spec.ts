@@ -11,7 +11,7 @@
  * JAMAIS un `var()` et rend un `16px` fabrique (CLAUDE.md #398) ; or toute
  * cette surface est pilotee par des tokens. On lit donc l'ATTRIBUT `style`
  * et les classes — les deux outils que le CLAUDE.md declare fiables. Le
- * verdict de rendu, lui, est dans `audit:kbd-preset` et `e2e/kbd.spec.ts`,
+ * verdict de rendu, lui, est dans `audit:kbd-preset` et `e2e-bench/kbd.spec.ts`,
  * en vrai navigateur.
  */
 import { describe, expect, it } from 'vitest'

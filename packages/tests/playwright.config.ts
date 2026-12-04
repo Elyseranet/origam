@@ -39,10 +39,6 @@ const GREEN_SPECS = [
     'btn-disabled.spec.ts',
     // #1555 — 4/4 puis 20/20 sous `--repeat-each=5`, E2E_STATIC=1, chromium, port isole ; rouge sur le parent (9999px sur Btn, BtnGroup, BtnToggle).
     'btn-radius-1555.spec.ts',
-    // #1179 — verifiee verte et stable avant inscription : 9/9 puis 45/45 sous
-    // `--repeat-each=5`, E2E_STATIC=1, chromium, port isole.
-    'code-group.spec.ts',
-    'controls-loading-no-skeleton.spec.ts',
     'chip.spec.ts',
     // #1090 — reflet wave borne a la barre ; RED sur le parent puis vert.
     'data-table-skeleton-wave.spec.ts',
@@ -85,7 +81,6 @@ const GREEN_SPECS = [
     'overlay-opacity-hover-1244.spec.ts',
     'card.spec.ts',
     'avatar.spec.ts',
-    'alert.spec.ts',
     // #1307 — verte avant inscription (Chromium, E2E_STATIC=1, port isole) ; rouge sur le parent.
     'alert-rest-state.spec.ts',
     // #1654 — verte avec le correctif, rouge sur le parent (Chromium, E2E_STATIC=1, port isole).
@@ -107,10 +102,8 @@ const GREEN_SPECS = [
     'ripple-container.spec.ts',
     // wave 2
     'divider.spec.ts',
-    'kbd.spec.ts',
     // #1591 — souris x/y par plan, linear, tactile, reduced-motion ; rouge sur develop (3/5), verte 15/15 sous `--repeat-each=3`, E2E_STATIC=1, chromium, port isole.
     'parallax-axes.spec.ts',
-    'parallax-origin.spec.ts',
     'title.spec.ts',
     'breadcrumb.spec.ts',
     'text-field.spec.ts',
@@ -149,15 +142,9 @@ const GREEN_SPECS = [
     'stepper.spec.ts',
     'timeline.spec.ts',
     'treeview.spec.ts',
-    'clipboard.spec.ts',
-    'code.spec.ts',
     'empty-state.spec.ts',
     // wave 5
-    'blockquote.spec.ts',
-    'skeleton.spec.ts',
-    'skeleton-group.spec.ts',
     'qr-code.spec.ts',
-    'watermark.spec.ts',
     'masonry.spec.ts',
     'grid.spec.ts',
     'progress.spec.ts',
@@ -166,8 +153,6 @@ const GREEN_SPECS = [
     // wave 6 — specs réconciliées (drift variant-title résolu, commit 8bbe9ca4).
     // Flakiness cold-start mitigée en CI (workers=1, retries=1) ; durcissement +
     // ajout des specs -debug et des 12 specs complexes suivis dans le ticket DS #9.
-    'app.spec.ts',
-    'toolbar.spec.ts',
     'pagination.spec.ts',
     'parallax.spec.ts',
     'table.spec.ts',

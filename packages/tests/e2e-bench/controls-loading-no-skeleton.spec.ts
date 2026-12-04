@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
 /*********************************************************
  * Lot 2a (#1080) - a control mid-action keeps its content
  *
  * @description
- * Each story carries a FIXED `Loading` Variant (#1076 point 6). Variant
- * indices are the position of `<Variant title="Loading">` in the story file:
- * Btn 4, Switch 3, Field 3, TextField 3, Select 2, TextareaField 7.
+ * The fixed `Loading` Variant of Btn, Switch, Field, TextField, Select and
+ * TextareaField (#1076 point 6) lives in the `ControlsLoadingScenes` bench
+ * fixture, one `variant` per control.
  *
  * @description
  * Real browser, because jsdom never resolves `var()` nor computes an
@@ -14,19 +15,13 @@ import { expect, test } from '@playwright/test'
  * on `aria-disabled`, the click guard and the duplicated class fail.
  ********************************************************/
 
-const url = (story: string, idx: number) => `/stories/story/${story}?variantId=${story}-${idx}`
-
-const BTN = 'components-stories-btn-origambtn-story-vue'
-const SWITCH = 'components-stories-switch-origamswitch-story-vue'
-const FIELD = 'components-stories-field-origamfield-story-vue'
-const TEXTFIELD = 'components-stories-textfield-origamtextfield-story-vue'
-const SELECT = 'components-stories-select-origamselect-story-vue'
-const TEXTAREA = 'components-stories-textareafield-origamtextareafield-story-vue'
+const openLoading = (page: import('@playwright/test').Page, variant: 'btn' | 'switch' | 'field' | 'text-field' | 'select' | 'textarea-field') =>
+    openBench(page, instance('test:ControlsLoadingScenes', { variant }))
 
 test.describe('OrigamBtn - action in flight', () => {
     test('keeps its accessible name, busy + aria-disabled, focus, a single --loading class', async ({ page }) => {
-        await page.goto(url(BTN, 4), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openLoading(page, 'btn')
+        const sandbox = page
         const btn = sandbox.locator('[data-cy="btn-loading-circular-override"]')
         await expect(btn).toBeVisible({ timeout: 12000 })
 
@@ -66,16 +61,16 @@ test.describe('OrigamBtn - action in flight', () => {
     })
 
     test('width is stable with a prepend icon: the spinner takes its place', async ({ page }) => {
-        await page.goto(url(BTN, 4), { waitUntil: 'domcontentloaded' })
-        const btn = page.frameLocator('iframe[src*="__sandbox"]').locator('[data-cy="btn-loading-prepend"]')
+        await openLoading(page, 'btn')
+        const btn = page.locator('[data-cy="btn-loading-prepend"]')
         await expect(btn).toBeVisible({ timeout: 12000 })
         const w = await loadingVsIdle(btn)
         expect(Math.abs(w.loading - w.idle)).toBeLessThanOrEqual(0.5)
     })
 
     test('without an icon the button grows by exactly the spinner width + gap', async ({ page }) => {
-        await page.goto(url(BTN, 4), { waitUntil: 'domcontentloaded' })
-        const btn = page.frameLocator('iframe[src*="__sandbox"]').locator('[data-cy="btn-loading-circular-override"]')
+        await openLoading(page, 'btn')
+        const btn = page.locator('[data-cy="btn-loading-circular-override"]')
         await expect(btn).toBeVisible({ timeout: 12000 })
         const w = await loadingVsIdle(btn)
         expect(w.spinner).toBeGreaterThan(0)
@@ -83,8 +78,8 @@ test.describe('OrigamBtn - action in flight', () => {
     })
 
     test('Enter on a busy button does not reach a consumer click handler', async ({ page }) => {
-        await page.goto(url(BTN, 4), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openLoading(page, 'btn')
+        const sandbox = page
         const btn = sandbox.locator('[data-cy="btn-loading-circular-override"]')
         await expect(btn).toBeVisible({ timeout: 12000 })
 
@@ -102,8 +97,8 @@ test.describe('OrigamBtn - action in flight', () => {
 
 test.describe('Switch / Field / TextField / Select / TextareaField - save in flight', () => {
     test('OrigamSwitch keeps its checkbox, checked state and label', async ({ page }) => {
-        await page.goto(url(SWITCH, 3), { waitUntil: 'domcontentloaded' })
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openLoading(page, 'switch')
+        const sandbox = page
         const sw = sandbox.locator('[data-cy="switch-loading-circular"]')
         await expect(sw).toBeVisible({ timeout: 12000 })
         await expect(sw.locator('input[type="checkbox"]')).toBeChecked()
@@ -111,15 +106,15 @@ test.describe('Switch / Field / TextField / Select / TextareaField - save in fli
         await expect(sw.locator('.origam-switch__skeleton')).toHaveCount(0)
     })
 
-    for (const [name, story, idx, cy] of [
-        ['OrigamField', FIELD, 3, 'field-loading-line'],
-        ['OrigamTextField', TEXTFIELD, 3, 'textfield-loading-line'],
-        ['OrigamSelect', SELECT, 2, 'select-loading-line'],
-        ['OrigamTextareaField', TEXTAREA, 7, 'textarea-loading-line']
+    for (const [name, variant, cy] of [
+        ['OrigamField', 'field', 'field-loading-line'],
+        ['OrigamTextField', 'text-field', 'textfield-loading-line'],
+        ['OrigamSelect', 'select', 'select-loading-line'],
+        ['OrigamTextareaField', 'textarea-field', 'textarea-loading-line']
     ] as const) {
         test(`${name} keeps its input and label mounted`, async ({ page }) => {
-            await page.goto(url(story, idx), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            await openLoading(page, variant)
+            const sandbox = page
             const root = sandbox.locator(`[data-cy="${cy}"]`)
             await expect(root).toBeVisible({ timeout: 12000 })
             await expect(root.locator('input, textarea').first()).toBeAttached()
