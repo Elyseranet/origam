@@ -88,6 +88,14 @@ describe('marketing snippets (ex-COMPONENT_PREVIEW_ADAPTERS)', () => {
         expect(new Set(attached)).toEqual(new Set([ATTACH]))
     })
 
+    // #1746 — sans snippet, l'aperçu posait « Content » dans leur slot par défaut.
+    it.each(['OrigamTimeline', 'OrigamEmptyState', 'OrigamProgress'])('%s carries a real demo snippet, not the « Content » fallback', name => {
+        const [snippet] = SNIPPETS[name] ?? []
+        expect(snippet).toBeDefined()
+        expect(Object.keys(snippet!.instances[0]!.props).length).toBeGreaterThan(0)
+        expect(JSON.stringify(snippet)).not.toContain('Content')
+    })
+
     it('lists reasons only for real components, and nothing it can render', () => {
         expect(Object.keys(PLAYGROUND_UNAVAILABLE_REASONS).filter(name => !NAMES.has(name))).toEqual([])
         expect(Object.keys(PLAYGROUND_UNAVAILABLE_REASONS).filter(name => name in SNIPPETS)).toEqual([])

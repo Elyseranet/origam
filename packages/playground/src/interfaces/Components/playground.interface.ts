@@ -39,6 +39,12 @@ export interface IPlaygroundProps {
      * (#1173)
      */
     embedded?: boolean
+    /**
+     * The language of the playground's own chrome — any BCP 47 string, narrowed
+     * to a shipped dictionary (`en`, `fr`), English otherwise. A host passes its
+     * active locale; omitted, the playground stays in English. (#1702)
+     */
+    locale?: string
 }
 
 /*********************************************************

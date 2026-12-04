@@ -37,6 +37,11 @@ const components = {
     'origam-password-field': { variant: 'outlined', rounded: 'lg' },
     'origam-progress-linear': { color: 'primary', rounded: true },
     'origam-alert': ALERT_C,
+    // --- lot E (#1649) : Overlay & Surface, Typography, Utilities ---
+    // Dialog : surface FLOTTANTE (ombre lg) ; les props passent par la carte qu'il enveloppe.
+    'origam-dialog': { ...PAPER_SURFACE, bgColor: RAISED, elevation: 'lg' },
+    'origam-picker': { bgColor: RAISED }, // le reste attend #1745
+    'origam-blockquote': { rounded: 'lg' },
     // Data Display (#1649, lot C)
     'origam-avatar': { bgColor: 'var(--origam-color__surface---overlay)', color: 'var(--origam-color__action--primary---fgSubtle)' },
     'origam-chip': { borderColor: 'var(--origam-color__border---default)' }, // la bordure par intention relève de #1744
@@ -75,6 +80,9 @@ const components = {
     'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED }
 }
 
+// Watermark : le motif est un SVG en data-URI, où `var()` ne se résout pas : encre en valeur, par mode.
+const watermark = (theme: IOrigamTheme) => ({ 'origam-watermark': { color: theme.vars?.color?.text?.primary, opacity: 0.06 } })
+
 // Tier 3, faute de prop (en attendant #1656) : bandeau d'en-tête du Code et de la Table.
 const cssVars = {
     '--origam-code__header---background-color': 'transparent',
@@ -87,7 +95,7 @@ export const ensoLightTheme: IOrigamTheme = {
     label: 'Enso',
     // `--origam-radius---btn` : token du site, lu par le déclencheur de recherche de l'en-tête et la page des directives (le bouton, lui, suit `--origam-btn---border-radius` du DS : 12px)
     vars: { ...baseLight.vars, rounded: { ...baseLight.vars?.rounded, btn: '12px' } },
-    components: { ...baseLight.components, ...components },
+    components: { ...baseLight.components, ...components, ...watermark(baseLight) },
     cssVars: { ...cssVars, '--origam-btn---border-color': '#171717' } // #1488, repris d'origam.theme.ts
 }
 
@@ -96,7 +104,7 @@ export const ensoDarkTheme: IOrigamTheme = {
     name: 'enso',
     label: 'Enso',
     vars: { ...baseDark.vars, rounded: { ...baseDark.vars?.rounded, btn: '12px' } },
-    components: { ...baseDark.components, ...components },
+    components: { ...baseDark.components, ...components, ...watermark(baseDark) },
     cssVars: { ...cssVars, '--origam-btn---border-color': '#fafafa' }
 }
 

@@ -375,8 +375,8 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
     { key: 'category', label: composableDomain.value },
     { key: 'status', label: t('composables.detail.hero.stable_label', 'stable'), isStatus: true }
 ].filter(tag => tag.label))
-  const sourceFileName = computed(() => composableName.value.replace(/^use/, '').replace(/([A-Z])/g, m => m.toLowerCase()))
-  const sourceUrl = computed(() => githubSourceUrl(`packages/ds/src/composables/${composableDomain.value}/${sourceFileName.value}.composable.ts`))
+  /* Chemin réel, tel qu'extrait du DS : le recomposer depuis le nom donnait `coloreffect.composable.ts` (#1633). Pas de chemin connu, pas de lien. */
+  const sourceUrl = computed(() => displayDoc.value?.sourceFile ? githubSourceUrl(displayDoc.value.sourceFile) : undefined)
   const composableDescFb = computed(() => displayDoc.value?.descriptionFallback ?? catalogEntry.value?.descriptionFallback ?? '')
 
 
