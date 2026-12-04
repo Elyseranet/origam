@@ -40,15 +40,15 @@
     {
       "name": "selectMode",
       "label": "selectMode",
-      "tsType": "\"none\" | \"multiple\" | \"single\" | undefined",
+      "tsType": "\"single\" | \"multiple\" | \"none\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "none",
       "hasFactoryDefault": false,
       "options": [
-        "none",
+        "single",
         "multiple",
-        "single"
+        "none"
       ],
       "control": "select",
       "source": "types"
@@ -56,14 +56,14 @@
     {
       "name": "selectableNodes",
       "label": "selectableNodes",
-      "tsType": "\"all\" | \"leaf\" | undefined",
+      "tsType": "\"leaf\" | \"all\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "leaf",
       "hasFactoryDefault": false,
       "options": [
-        "all",
-        "leaf"
+        "leaf",
+        "all"
       ],
       "control": "select",
       "source": "types"

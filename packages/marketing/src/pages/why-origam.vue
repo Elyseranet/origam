@@ -112,10 +112,8 @@
               :data-cy="`why-strength-${ view.id }`"
               :compact="false"
               :active-tags="[]"
-              :highlight="view.highlight"
-              plain
             >
-              <template #plate>
+              <template #preview>
                 <enso-seal
                   v-if="view.plate !== null"
                   :value="view.plate"

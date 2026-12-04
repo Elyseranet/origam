@@ -93,6 +93,10 @@ export interface ICatalogTile {
     nature: string | null
     /** Texte minuscule et sans accent sur lequel la recherche porte. */
     haystack: string
+    /** Ligne mono déjà résolue : prend la place de celle que la tuile déduit de son format (tuile qui n'est pas une entrée du catalogue). */
+    line?: { label: string, items: string }
+    /** Mise en avant : le fond pastel et le cerisier de la tuile d'air (texture T1, pastel de la tuile) passent derrière le contenu. */
+    featured?: boolean
 }
 
 /** L'état de filtrage, tel que l'URL le porte : catégories (OU entre elles) et capacités (ET entre elles). */
@@ -198,15 +202,6 @@ export interface ICatalogTileProps {
     /** Mosaïque à une colonne : la taille devient de la richesse du contenu. */
     compact: boolean
     activeTags: string[]
-    /** Carte hors catalogue : le nom n'est pas un lien, ni survol ni troncature du texte. */
-    plain?: boolean
-    /** Mise en avant : fond pastel et branche de cerisier. */
-    highlight?: boolean
-}
-
-/** `plate` : le contenu de la planche (carte horizontale ou verticale), à la place de l'aquarelle du composant. */
-export interface ICatalogTileSlots {
-    plate?: () => unknown
 }
 
 export interface ICatalogTileEmits {

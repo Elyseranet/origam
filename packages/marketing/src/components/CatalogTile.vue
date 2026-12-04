@@ -12,14 +12,26 @@
     :data-cy="dataCy"
     :data-tile="`${tile.cols}x${tile.rows}`"
     :data-shape="shape"
+    :data-featured="tile.featured || undefined"
   >
+    <catalog-air-tile
+      v-if="tile.featured"
+      class="catalog-tile__featured"
+      :air="featuredAir"
+      :compact="false"
+      aria-hidden="true"
+    />
+
     <span
       v-if="hasPlate"
       class="catalog-tile__plate"
-      :class="{ 'catalog-tile__plate--users': hasSeveralImages }"
+      :class="{ 'catalog-tile__plate--users': hasSeveralImages, 'catalog-tile__plate--live': hasPreview }"
       aria-hidden="true"
     >
-      <slot name="plate">
+      <slot
+        name="preview"
+        :tile="tile"
+      >
         <i
           v-for="icon in plateIcons"
           :key="icon"
@@ -50,12 +62,8 @@
         class="catalog-tile__name"
         :class="{ 'catalog-tile__name--code': isApi }"
       >
-        <template v-if="plain">
-          {{ tile.name }}
-        </template>
-
         <origam-btn
-          v-else
+          v-if="tile.to"
           :to="href"
           variant="text"
           :ripple="false"
@@ -64,6 +72,9 @@
         >
           {{ tile.name }}
         </origam-btn>
+        <template v-else>
+          {{ tile.name }}
+        </template>
       </origam-title>
 
       <p
@@ -113,9 +124,10 @@
 import { computed } from 'vue'
 import { CATALOG_TILE_FALLBACKS } from '~/consts/catalog-index.const'
 import { CATALOG_API_KINDS, CATALOG_TILE_MAX_TAGS } from '~/consts/catalog-mosaic.const'
+import { CATALOG_FEATURED_AIR } from '~/consts/catalog-tile.const'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
-import type { ICatalogFilterTag, ICatalogTileEmits, ICatalogTileProps, ICatalogTileSlots } from '~/interfaces/catalog-index.interface'
+import type { ICatalogFilterTag, ICatalogTile, ICatalogTileEmits, ICatalogTileProps } from '~/interfaces/catalog-index.interface'
 
 /*********************************************************
  * Props, emits & slots
@@ -126,18 +138,15 @@ import type { ICatalogFilterTag, ICatalogTileEmits, ICatalogTileProps, ICatalogT
  * navigation, son nom, étendue à toute la carte par un pseudo-élément ; les tags sont des boutons posés
  * au-dessus (un bouton ne peut pas vivre dans un lien). Aucun aperçu de composant ici : ils restent sur la fiche.
  *
- * `plain` : une carte hors catalogue (les forces de /why-origam, #1648) : son nom n'est pas un lien, rien ne
- * se soulève ni ne s'étend au survol, le texte n'est pas tronqué. Le slot `plate` remplace l'aquarelle de la planche.
- * `highlight` : mise en avant, fond pastel et branche de cerisier.
+ * Une tuile sans destination (`tile.to` vide : les forces de /why-origam, les modèles de /wireframe) n'a pas de lien : rien
+ * ne se soulève ni ne s'étend au survol et son texte n'est pas tronqué. `tile.featured` : mise en avant, pastel et cerisier.
  ********************************************************/
-const props = withDefaults(defineProps<ICatalogTileProps>(), {
-    plain: false,
-    highlight: false
-})
+const props = defineProps<ICatalogTileProps>()
 
 const emits = defineEmits<ICatalogTileEmits>()
 
-defineSlots<ICatalogTileSlots>()
+// `preview` remplace l'aquarelle de la planche par un aperçu vivant (#1648) ; `tile.to` vide : tuile sans destination, son nom n'est pas un lien.
+const slots = defineSlots<{ preview?: (props: { tile: ICatalogTile }) => unknown }>()
 
 /*********************************************************
  * Format
@@ -156,15 +165,18 @@ const hasPlate = computed(() => isHorizontal.value || isVertical.value)
 // Liste API : la planche montre les aquarelles des composants qui emploient l'entrée (plusieurs : une planche, un seul : le sien) ;
 // sans composant lié, l'icône de sa catégorie (déjà dans `tile.icon`).
 const plateIcons = computed(() => (isApi.value && props.tile.usedByIcons.length > 0 ? props.tile.usedByIcons : [props.tile.icon]))
+const featuredAir = CATALOG_FEATURED_AIR
+const hasPreview = computed(() => slots.preview !== undefined)
+const isPlain = computed(() => !props.tile.to)
 const hasSeveralImages = computed(() => plateIcons.value.length > 1)
 
 const tileClasses = computed(() => [
     `catalog-tile--${ shape.value }`,
     `catalog-tile--pastel-${ props.tile.pastel }`,
-    { 'catalog-tile--api': isApi.value, 'catalog-tile--compact': props.compact, 'catalog-tile--plain': props.plain, 'catalog-tile--highlight': props.highlight }
+    { 'catalog-tile--api': isApi.value, 'catalog-tile--compact': props.compact, 'catalog-tile--plain': isPlain.value }
 ])
 
-const backgroundColor = computed(() => (props.highlight ? 'var(--catalog-tile---pastel-bg)' : 'var(--origam-color__surface---raised)'))
+const backgroundColor = 'var(--origam-color__surface---raised)'
 // Sans `flat`, OrigamCard assombrit son fond de 20 % au survol (`color-mix(…, black 20%)`) : c'est le voile gris de la carte entière.
 // `flat` coupe cet état de survol (mesuré : le fond reste rgb(255,250,247)). La prop `hover` pouvait fixer le fond, mais un objet de survol par
 // carte coûtait ~1 s de rendu sur les 1 010 cartes de /interfaces. La bordure passe par une variable que le CSS rebascule au survol ET
@@ -188,6 +200,8 @@ const showTags = computed(() => tags.value.length > 0)
  * les valeurs documentées (carré d'une liste API) ou les composants qui l'emploient (horizontal d'une liste API).
  ********************************************************/
 const line = computed(() => {
+    if (props.tile.line) return props.tile.line
+
     if (isApi.value) {
         return isHorizontal.value && props.tile.usedBy.length > 0
             ? { label: tn('catalog_index.used_by_label', props.tile.usedByCount, CATALOG_TILE_FALLBACKS.usedBy), items: props.tile.usedBy.map(user => user.name).join(', ') }
@@ -250,15 +264,27 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
     @each $pastel in $pastels {
         &--pastel-#{$pastel} {
             --catalog-tile---dot: var(--origam-color__pastel--#{$pastel}---dot);
-            --catalog-tile---pastel-bg: var(--origam-color__pastel--#{$pastel}---bg);
-            --catalog-tile---pastel-border: var(--origam-color__pastel--#{$pastel}---border);
         }
     }
 
     :deep(.origam-card__content) {
+        position: relative;
+        z-index: 1;
         block-size: 100%;
         min-inline-size: 0;
         min-block-size: 0;
+    }
+
+    &[data-featured] {
+        --catalog-tile__sakura---opacity: 0.3;
+    }
+
+    & &__featured {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        block-size: 100%;
+        border-radius: 0;
     }
 
     &--api {
@@ -295,27 +321,6 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
         }
     }
 
-    &--highlight {
-        --catalog-tile---border: var(--catalog-tile---pastel-border);
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset-block-start: -12px;
-            inset-inline-start: -14px;
-            z-index: 3;
-            inline-size: 150px;
-            block-size: 110px;
-            background: image-set(url('/brand/enso/shared/sakura-corner-220.avif') 1x, url('/brand/enso/shared/sakura-corner-440.avif') 2x) left top / contain no-repeat;
-            transform: scaleX(-1);
-            pointer-events: none;
-        }
-
-        .catalog-tile__name {
-            --origam-title---font-size: 21px;
-        }
-    }
-
     &--plain &__desc {
         display: block;
         -webkit-line-clamp: unset;
@@ -347,6 +352,21 @@ $pastels: sakura, lavande, ciel, abricot, matcha;
             block-size: 22%;
             background: image-set(url('/brand/enso/shared/brush-violet-480.avif') 1x, url('/brand/enso/shared/brush-violet-960.avif') 2x) center / 100% 100% no-repeat;
             opacity: 0.22;
+        }
+
+        &--live {
+            padding: 8px;
+            background: var(--origam-color__surface---sunken);
+            box-shadow: inset 0 0 0 1px var(--origam-color__border---default);
+
+            &::after {
+                display: none;
+            }
+
+            > :deep(*) {
+                position: relative;
+                z-index: 1;
+            }
         }
 
         &--users {

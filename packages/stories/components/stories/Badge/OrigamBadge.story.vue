@@ -15,6 +15,7 @@
 							:content="state.content"
 							:color="state.color"
 							:bg-color="state.bgColor"
+							:tonal="state.tonal"
 							:rounded="state.rounded"
 							:elevation="state.elevation"
 							:border="state.border"
@@ -45,6 +46,7 @@
 				<StoryGroup title="Color">
 					<HstSelect v-model="state.color"   title="Color"    :options="COLOR_OPTIONS"/>
 					<HstSelect v-model="state.bgColor" title="Bg Color" :options="COLOR_OPTIONS"/>
+					<HstCheckbox v-model="state.tonal" title="Tonal"/>
 				</StoryGroup>
 				<StoryGroup title="Shape">
 					<HstSelect v-model="state.rounded"   title="Rounded"   :options="ROUNDED_OPTIONS"/>
@@ -389,6 +391,17 @@
 			</div>
 		</Variant>
 
+				<Variant title="Prop — tonal (matrix)">
+					<div style="display: flex; gap: 12px; align-items: center; padding: 16px;" data-cy="badge-tonal-matrix">
+						<origam-badge :model-value="true" status="success" tonal border="thin" inline content="success" data-cy="badge-tonal-success"/>
+						<origam-badge :model-value="true" status="warning" tonal border="thin" inline content="warning" data-cy="badge-tonal-warning"/>
+						<origam-badge :model-value="true" status="error" tonal border="thin" inline content="error" data-cy="badge-tonal-danger"/>
+						<origam-badge :model-value="true" status="info" tonal border="thin" inline content="info" data-cy="badge-tonal-info"/>
+						<origam-badge :model-value="true" bg-color="primary" tonal border="thin" inline content="primary" data-cy="badge-tonal-primary"/>
+						<origam-badge :model-value="true" status="success" border="thin" inline content="plain" data-cy="badge-plain-success"/>
+					</div>
+				</Variant>
+
 				<Variant
 				title="Default"
 				:init-state="() => useStoryInitState<IBadgeProps>({ modelValue: true, content: 3, bgColor: 'primary', location: 'top right' })"
@@ -409,6 +422,7 @@
 				<StoryGroup title="Design">
 					<HstSelect v-model="state.color"   title="Color"    :options="COLOR_OPTIONS"/>
 					<HstSelect v-model="state.bgColor" title="Bg Color" :options="COLOR_OPTIONS"/>
+					<HstCheckbox v-model="state.tonal" title="Tonal"/>
 					<HstSelect v-model="state.rounded"   title="Rounded"   :options="ROUNDED_OPTIONS"/>
 					<HstSelect v-model="state.elevation" title="Elevation" :options="ELEVATION_OPTIONS"/>
 					<HstSelect v-model="state.border"    title="Border"    :options="BORDER_OPTIONS"/>

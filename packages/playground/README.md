@@ -371,3 +371,38 @@ animation), the scene is reported ready rather than failed.
 ```sh
 E2E_PLAYGROUND_PORT=<free port> pnpm -F @origam/tests test:e2e:playground   # includes playground-external-scene.spec.ts
 ```
+
+## Banc de test — replacing Histoire (#1727)
+
+`?bench=1` (with `?scene=` or `?component=`) renders **the scene alone**, in
+the frame Histoire's sandbox gave every story (`packages/stories/histoire.setup.ts`):
+`createOrigam({ themes: origamTheme })`, `data-theme="light"`, the MDI icon
+font, and an `<origam-app :full-height="false">` wrapper. No topbar, no
+inspector: a component spec measures the component, and an axe scan sees only
+it. Readiness, errors and `data-playground-instance` work as above.
+
+| Histoire feature | Bench equivalent |
+|---|---|
+| `?variantId=<story>-<n>` | the Variant written as a scene (`?scene=`) |
+| `frameLocator('iframe[src*="__sandbox"]')` | none: the component is in the top document |
+| `HstSelect` / `HstText` / … on a mounted Variant | `window.__origamBench.setProps(instanceId, patch)` — same instance, no remount |
+| Events panel (`logEvent`) | `<ol data-cy="host-bench-events">`, newest first, one `<li data-event>` per declared emit |
+| a story's own `data-cy` | an ordinary scene prop, fallen through onto the root |
+| text in a named slot | `IPlaygroundInstance.slotTexts` (`{ loader: 'Loading…' }`) |
+
+⛔ The scene node no longer sets `data-cy` on the rendered root: it OVERWROTE
+the component's own root `data-cy` (e.g. `origam-chart-radar`) and any
+`data-cy` a scene passed. Target `[data-playground-instance]` instead.
+
+The static host is `pnpm -F @origam/playground build` (`dist/`, gitignored,
+CSS **not** minified: specs read declarations through the CSSOM and the
+minifier rewrites `transparent` as `#0000`). The `bench` project of
+`playwright.playground.config.ts` runs `packages/tests/e2e-bench/` against it:
+
+```sh
+pnpm -F @origam/playground build
+E2E_STATIC=1 E2E_PLAYGROUND_PORT=<free port> pnpm -F @origam/tests test:e2e:bench
+```
+
+Helpers: `packages/tests/e2e-bench/_support/bench.ts` (`instance`, `openBench`,
+`setProps`, `benchEvents`).

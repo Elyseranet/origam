@@ -7,20 +7,20 @@
     {
       "name": "intent",
       "label": "intent",
-      "tsType": "\"success\" | \"info\" | \"warning\" | \"ghost\" | \"primary\" | \"neutral\" | \"secondary\" | \"danger\" | undefined",
+      "tsType": "\"neutral\" | \"primary\" | \"secondary\" | \"ghost\" | \"success\" | \"warning\" | \"danger\" | \"info\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "info",
       "hasFactoryDefault": false,
       "options": [
-        "success",
-        "info",
-        "warning",
-        "ghost",
-        "primary",
         "neutral",
+        "primary",
         "secondary",
-        "danger"
+        "ghost",
+        "success",
+        "warning",
+        "danger",
+        "info"
       ],
       "control": "select",
       "description": "Semantic intent — drives icon defaults and surface colouring via\n`--origam-color__feedback--{intent}---*` tokens.",

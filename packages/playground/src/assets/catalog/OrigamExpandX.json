@@ -7,15 +7,15 @@
     {
       "name": "mode",
       "label": "mode",
-      "tsType": "\"default\" | \"in-out\" | \"out-in\" | undefined",
+      "tsType": "\"in-out\" | \"out-in\" | \"default\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "in-out",
       "hasFactoryDefault": false,
       "options": [
-        "default",
         "in-out",
-        "out-in"
+        "out-in",
+        "default"
       ],
       "control": "select",
       "source": "types"

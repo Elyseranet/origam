@@ -28,6 +28,7 @@ export function strengthToTile (view: IWhyStrengthView): ICatalogTile {
         variantsCount: 0,
         variants: [],
         nature: null,
-        haystack: ''
+        haystack: '',
+        featured: view.highlight
     }
 }

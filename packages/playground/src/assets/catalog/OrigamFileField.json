@@ -246,15 +246,15 @@
     {
       "name": "display",
       "label": "display",
-      "tsType": "\"list\" | \"counter\" | \"chips\" | undefined",
+      "tsType": "\"list\" | \"chips\" | \"counter\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "list",
       "hasFactoryDefault": false,
       "options": [
         "list",
-        "counter",
-        "chips"
+        "chips",
+        "counter"
       ],
       "control": "select",
       "description": "How a multi-file selection is rendered:\n  - `'list'`     (default) — vertical card stack under the field.\n  - `'chips'`    — each file as a closable `<OrigamChip>` inline.\n  - `'counter'`  — single text \"{n} files\" + an `<OrigamCounter>`.\n\nSingle-file selection ignores this prop and always shows the file\nname with a paperclip prepend.",
@@ -1485,16 +1485,16 @@
     {
       "name": "variant",
       "label": "variant",
-      "tsType": "\"outlined\" | \"plain\" | \"underlined\" | \"filled\" | \"solo\" | undefined",
+      "tsType": "\"underlined\" | \"filled\" | \"solo\" | \"outlined\" | \"plain\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "outlined",
-        "plain",
         "underlined",
         "filled",
-        "solo"
+        "solo",
+        "outlined",
+        "plain"
       ],
       "control": "select",
       "source": "types"

@@ -1032,6 +1032,16 @@
       "control": "select",
       "description": "Letter-spacing token. Maps to `--origam-font__letterSpacing---{letterSpacing}`\n(tight -0.025em · normal 0em · wide 0.0094em · wider 0.0125em · widest 0.0893em).\nWhen unset, the component keeps its theme letter-spacing.",
       "source": "types"
+    },
+    {
+      "name": "tonal",
+      "label": "tonal",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
     }
   ],
   "events": [
