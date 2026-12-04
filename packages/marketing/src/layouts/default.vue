@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, ref, watch } from 'vue'
+  import { computed, watch } from 'vue'
   import { useI18n } from 'vue-i18n'
   import type { LocaleObject } from '@nuxtjs/i18n'
   import { useHydration, useTheme } from 'origam/composables'
@@ -39,7 +39,7 @@
   const { stars } = useGithubStars()
   const showGithubStars = computed(() => stars.value !== null && stars.value >= GITHUB_STARS_MIN_DISPLAY)
 
-  const paletteOpen = ref(false)
+  const paletteOpen = useSearchPalette()
   const { commands, category, isLoading, ensureLoaded, setQuery, resetQuery, setCategory, cycleCategory, getHref } = useGlobalSearch()
 
   watch(paletteOpen, (open) => {
@@ -122,6 +122,10 @@
 
 
   const route = useRoute()
+
+  // La page d'erreur porte son propre paysage en pied de page : pas de second CTA « Crépuscule » dessous.
+  const error = useError()
+  const hasError = computed(() => Boolean(error.value))
 
   // Surface de la dernière section, déclarée par la page (`definePageMeta({ ctaSurface })`) : le ciel du CTA en part.
   // Dosage D1 (#1623) : les pages éditoriales déclarent `ctaPetals`, le CTA y ajoute ses pétales.
@@ -442,6 +446,7 @@
     </origam-main>
 
     <home-cta
+      v-if="!hasError"
       :surface="ctaSurface"
       :petals="ctaPetals"
     />
