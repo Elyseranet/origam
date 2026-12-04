@@ -85,7 +85,7 @@ for (const mode of ['light', 'dark'] as const) {
       for (const a of m.alerts) {
         expect(a.radius, a.status).toBe('12px')
         expect(a.borderWidth, a.status).toBe('1px')
-        expect(a.shadow, a.status).toBe('rgba(0, 0, 0, 0) 0px 0px 0px 0px')
+        expect(a.shadow, a.status).toMatch(/^(none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/) // l'échelon none d'enso rend le mot-clé (cf. enso.theme.ts)
         // Teinte, pas aplat : le fond du statut est translucide (alpha < 0,5), le texte n'est plus blanc.
         expect(channels(a.bg)[3], `${a.status} bg ${a.bg}`).toBeLessThan(0.5)
         expect(channels(a.borderColor)[3], `${a.status} filet ${a.borderColor}`).toBeGreaterThan(0.5)
@@ -120,18 +120,20 @@ for (const mode of ['light', 'dark'] as const) {
     test('EmptyState : icône en primary pour tous les presets', async ({ page }) => {
       await open(page, 'empty-state', '.origam-empty-state', '0px')
       // L'aperçu de la fiche passe par le slot par défaut (« Content », #1746) : l'icône n'est pas rendue.
-      // On lit donc la prop résolue par le thème sur l'instance, pas le pixel.
+      // On lit la classe `--intent-{iconColor ?? intent du preset}` que le composant émet : sans le thème,
+      // chaque preset garde son intent (neutral, danger, warning, secondary). `__vueParentComponent`
+      // n'existe pas dans un build de production : la lecture précédente rendait `undefined` partout.
       const m = await page.evaluate(() => {
         const h = document.documentElement
         return {
           theme: h.getAttribute('data-theme'),
           mode: h.getAttribute('data-mode'),
-          props: [...document.querySelectorAll('.origam-empty-state')].map(e => (e as unknown as { __vueParentComponent?: { props: { iconColor?: string } } }).__vueParentComponent?.props.iconColor)
+          intents: [...document.querySelectorAll('.origam-empty-state')].map(e => [...e.classList].find(c => c.startsWith('origam-empty-state--intent-')))
         }
       })
       expect([m.theme, m.mode]).toEqual(['enso', mode])
-      expect(m.props.length).toBeGreaterThan(0)
-      expect(new Set(m.props)).toEqual(new Set(['primary']))
+      expect(m.intents.length).toBeGreaterThan(0)
+      expect(new Set(m.intents)).toEqual(new Set(['origam-empty-state--intent-primary']))
     })
   })
 }
