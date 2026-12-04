@@ -18,6 +18,29 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.49.0',
+        date: '2026-12-03',
+        type: 'minor',
+        summaryKey: 'changelog.versions.v2490.summary',
+        summaryFallback: '1 addition and 1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v2490.h1', textFallback: 'tonal : forme tonale d\'une intention sur Alert, Snackbar, Badge, Avatar et Chip (#1744)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2490.h2', textFallback: 'Alert, Snackbar, Badge, Chip : les jetons de statut et la bordure d\'intention peignent enfin (#1744)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
+        version: '2.48.13',
+        date: '2026-12-03',
+        type: 'patch',
+        summaryKey: 'changelog.versions.v24813.summary',
+        summaryFallback: '1 addition. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v24813.h1', textFallback: 'props thémables manquantes : OrigamPagination rounded, OrigamChart border (#1745)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.48.12',
         date: '2026-12-03',
         type: 'patch',

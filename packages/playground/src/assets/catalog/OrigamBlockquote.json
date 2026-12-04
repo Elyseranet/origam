@@ -7,16 +7,16 @@
     {
       "name": "variant",
       "label": "variant",
-      "tsType": "\"default\" | \"minimal\" | \"elegant\" | \"quoted\" | \"pull\" | undefined",
+      "tsType": "\"default\" | \"elegant\" | \"quoted\" | \"minimal\" | \"pull\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "default",
       "hasFactoryDefault": false,
       "options": [
         "default",
-        "minimal",
         "elegant",
         "quoted",
+        "minimal",
         "pull"
       ],
       "control": "select",
@@ -59,17 +59,17 @@
     {
       "name": "lang",
       "label": "lang",
-      "tsType": "\"auto\" | \"fr\" | \"en\" | \"es\" | \"de\" | undefined",
+      "tsType": "\"fr\" | \"en\" | \"es\" | \"de\" | \"auto\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "auto",
       "hasFactoryDefault": false,
       "options": [
-        "auto",
         "fr",
         "en",
         "es",
-        "de"
+        "de",
+        "auto"
       ],
       "control": "select",
       "description": "Locale hint that determines which decorative quote glyphs render\nfor `variant=\"quoted\"`. See `TBlockquoteLang`.",
@@ -78,15 +78,15 @@
     {
       "name": "align",
       "label": "align",
-      "tsType": "\"left\" | \"right\" | \"center\" | undefined",
+      "tsType": "\"left\" | \"center\" | \"right\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "left",
       "hasFactoryDefault": false,
       "options": [
         "left",
-        "right",
-        "center"
+        "center",
+        "right"
       ],
       "control": "select",
       "description": "Horizontal alignment of the citation body and attribution.\n\n## ADR-005 D7 — exemption « famille B », documentée ICI et non\nimplicitement\n\n`'center'` sur `pull` n'est plus calculé par le composant : c'est\n`BLOCKQUOTE_VARIANT_PRESETS.pull.align`, résolu au rang PRESET de la\nchaîne. La sémantique est identique à celle du `computed`\n`effectiveAlign` qu'il remplace — un `align` écrit au site d'appel\ngagne, parce que le rang 1 du résolveur (`if (wasPassed) return\nfallback`) précède le rang preset.\n\n⚠️ **Rupture, assumée.** Le centrage de `pull` dépend désormais du\nrésolveur, que seul `createOrigam()` installe. Un consommateur qui\nimporte le composant sans installer le plugin obtient `'left'` (la\nvaleur `withDefaults`, qui n'existe que comme plancher sans variant).\nAvant la conversion, le `computed` centrait sans plugin.",

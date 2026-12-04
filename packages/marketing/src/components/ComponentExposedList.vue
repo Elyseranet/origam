@@ -20,12 +20,10 @@
         >
           {{ t(EXPOSED_KIND_LABELS[view.kind].key, EXPOSED_KIND_LABELS[view.kind].fallback) }}
         </origam-chip>
-        <origam-clipboard
-          size="x-small"
-          elevation="0"
+        <copy-button
           :value="view.item.label"
+          :label="view.item.label"
           class="exposed-list__copy"
-          :aria-label="`${t('reference.row_list.copy_label', 'Copy')} ${view.item.label}`"
         />
       </dt>
       <dd

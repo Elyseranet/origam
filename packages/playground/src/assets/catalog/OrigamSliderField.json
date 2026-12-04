@@ -199,15 +199,15 @@
     {
       "name": "variant",
       "label": "variant",
-      "tsType": "\"field\" | \"audio\" | \"timer\" | undefined",
+      "tsType": "\"field\" | \"timer\" | \"audio\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "field",
       "hasFactoryDefault": false,
       "options": [
         "field",
-        "audio",
-        "timer"
+        "timer",
+        "audio"
       ],
       "control": "select",
       "description": "Visual variant of the slider.\n\n- `'field'`  → default, wraps the slider in `<origam-input>` chrome\n              (label, messages, prepend/append). Use for form-grade\n              sliders (e.g. settings panels, ColorPicker HSL slider).\n- `'timer'`  → bare wrapper without `<origam-input>`. Hairline rail\n              (2 px at rest, 4 px on hover/focus), thumb hidden\n              until hover/focus/scrub. Use for media-scrubber-style\n              UI (video timeline, volume slider).\n- `'audio'`  → same as `timer`, plus a waveform background painted\n              from `peaks`. Use for `OrigamAudio` waveform scrubbing.",

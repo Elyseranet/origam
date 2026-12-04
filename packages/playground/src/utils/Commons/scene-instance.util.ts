@@ -136,6 +136,7 @@ export function cloneWithFreshIds (instance: IPlaygroundInstance, createId: () =
     }
 
     if (instance.slotContent !== undefined) clone.slotContent = instance.slotContent
+    if (instance.slotTexts !== undefined) clone.slotTexts = { ...instance.slotTexts }
 
     if (instance.children) {
         clone.children = Object.fromEntries(Object.entries(instance.children).map(([slot, list]) => [slot, list.map(child => cloneWithFreshIds(child, createId))]))
@@ -217,6 +218,21 @@ export function collectParentIds (instances: IPlaygroundInstance[]): string[] {
 
         return children.length > 0 ? [instance.id, ...collectParentIds(children)] : []
     })
+}
+
+/** The text a slot renders before its children: `slotContent` for the default slot, `slotTexts[name]` otherwise. */
+export function slotTextOf (instance: IPlaygroundInstance, slotName: string): string {
+    return (slotName === DEFAULT_SLOT_NAME ? instance.slotContent : instance.slotTexts?.[slotName]) ?? ''
+}
+
+/**
+ * The slots that actually have something to render, default first, named
+ * slots in the order the scene lists them (texts, then children).
+ */
+export function filledSlotNames (instance: IPlaygroundInstance): string[] {
+    const names = [...new Set([DEFAULT_SLOT_NAME, ...Object.keys(instance.slotTexts ?? {}), ...Object.keys(instance.children ?? {})])]
+
+    return names.filter(name => !!slotTextOf(instance, name) || (instance.children?.[name]?.length ?? 0) > 0)
 }
 
 /**
