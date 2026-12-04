@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { eventLogItems, openEventsTab, toggleHstCheckbox } from './_support/histoire-controls'
+import { benchEvents, instance, openBench } from './_support/bench'
 
 /**
  * #812 — `OrigamRatingField` is operable from the keyboard, and the focus it
@@ -47,18 +47,12 @@ import { eventLogItems, openEventsTab, toggleHstCheckbox } from './_support/hist
  * remove, but no consumer markup was exercised) · touch / mobile a11y.
  */
 
-const RF_ID = 'components-stories-ratingfield-origamratingfield-story-vue'
-const rfUrl = (idx: number) => `/stories/story/${RF_ID}?variantId=${RF_ID}-${idx}`
-
-/** Variant 1 = "Functional" — label 'Rating', model starts at 3, and carries
- *  the Half Increments / Readonly / Disabled / Clearable controls. */
-const VARIANT_FUNCTIONAL = 1
-/** Variant 11 = "Default" playground — label 'Rating', modelValue 3, and the
- *  only one wiring `@update:model-value="logEvent(…)"`. */
-const VARIANT_DEFAULT = 11
-
-const R_ID = 'components-stories-radio-origamradio-story-vue'
-const rUrl = (idx: number) => `/stories/story/${R_ID}?variantId=${R_ID}-${idx}`
+// Migre de Histoire vers le banc (#1727). Variant "Functional" = label 'Rating', model starts at 3; a Hst checkbox
+// (Half Increments / Readonly / Disabled) becomes the prop on the scene. The bench log replaces Histoire's Events tab.
+const FUNCTIONAL = { length: 5, halfIncrements: false, hover: false, clearable: false, disabled: false, readonly: false, ripple: true, label: 'Rating', hint: '', persistentHint: false, hideDetails: false, error: false, modelValue: 3 }
+const RF_FUNCTIONAL = (patch: Record<string, unknown> = {}) => instance('OrigamRatingField', { ...FUNCTIONAL, ...patch })
+const RF_DEFAULT = instance('OrigamRatingField', { color: 'primary', length: 5, label: 'Rating', modelValue: 3 })
+const RADIO = instance('OrigamRadio', { label: 'Radio option', value: 'opt', color: 'primary', modelValue: '' })
 
 interface IKeyboardState {
     /** `radio[<value>]` when a rating radio holds focus, else TAG.class. */
@@ -77,7 +71,7 @@ interface IKeyboardState {
 }
 
 const readState = (page: Page): Promise<IKeyboardState> => page.evaluate(() => {
-    const d = (document.querySelector('iframe[src*="__sandbox"]') as HTMLIFrameElement).contentDocument!
+    const d = document
     const a = d.activeElement as HTMLElement | null
     const checked = d.querySelector('.origam-rating-field input[type="radio"]:checked') as HTMLInputElement | null
 
@@ -93,7 +87,7 @@ const readState = (page: Page): Promise<IKeyboardState> => page.evaluate(() => {
         const cell = a.closest('.origam-rating-field-item') as HTMLElement | null
 
         if (cell) {
-            const cs = d.defaultView!.getComputedStyle(cell)
+            const cs = getComputedStyle(cell)
 
             outline = cs.outlineWidth
             outlineStyle = cs.outlineStyle
@@ -111,10 +105,9 @@ const readState = (page: Page): Promise<IKeyboardState> => page.evaluate(() => {
     }
 })
 
-/** Puts the caret inside the sandbox document so the next `Tab` starts from
- *  its `<body>` rather than from Histoire's own chrome. */
+/** Puts the caret in the page so the next `Tab` starts from its `<body>`. */
 const enterSandbox = async (page: Page) => {
-    await page.frameLocator('iframe[src*="__sandbox"]').locator('body').click({ position: { x: 2, y: 2 } })
+    await page.locator('body').click({ position: { x: 2, y: 2 } })
 }
 
 /**
@@ -127,7 +120,7 @@ const enterSandbox = async (page: Page) => {
  * style still said `2px`.
  */
 const focusRingIsPainted = async (page: Page, radioValue: string): Promise<boolean> => {
-    const root = page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()
+    const root = page.locator('.origam-rating-field').first()
     const box = await root.boundingBox()
 
     if (!box) throw new Error('rating field has no box')
@@ -159,16 +152,15 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     // ------------------------------------------------------------------ //
 
     test('positive control — OrigamRadio answers Tab and Space, before and after', async ({ page }) => {
-        await page.goto(rUrl(0))
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, RADIO)
+        const sandbox = page
 
         await expect(sandbox.locator('.origam-radio').first()).toBeVisible({ timeout: 30000 })
         await enterSandbox(page)
         await page.keyboard.press('Tab')
 
         const focusedIsTheRadio = await page.evaluate(() => {
-            const d = (document.querySelector('iframe[src*="__sandbox"]') as HTMLIFrameElement).contentDocument!
-            const a = d.activeElement as HTMLInputElement | null
+            const a = document.activeElement as HTMLInputElement | null
 
             return !!a && a.tagName === 'INPUT' && a.type === 'radio'
         })
@@ -184,8 +176,8 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     // ------------------------------------------------------------------ //
 
     test('Tab reaches the group — exactly one stop for the whole rating', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_FUNCTIONAL))
-        await expect(page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
+        await openBench(page, RF_FUNCTIONAL())
+        await expect(page.locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
         await enterSandbox(page)
 
         await page.keyboard.press('Tab')
@@ -198,8 +190,8 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     })
 
     test('the phantom value=0 radio is gone — it was reachable by arrow and invisible', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_FUNCTIONAL))
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        await openBench(page, RF_FUNCTIONAL())
+        const sandbox = page
 
         await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
         await expect(sandbox.locator('.origam-rating-field input[type="radio"]')).toHaveCount(5)
@@ -210,8 +202,8 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     // ------------------------------------------------------------------ //
 
     test('the focused star is visibly outlined — computed AND photographed', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_FUNCTIONAL))
-        await expect(page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
+        await openBench(page, RF_FUNCTIONAL())
+        await expect(page.locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
         await enterSandbox(page)
         await page.keyboard.press('Tab')
 
@@ -231,8 +223,8 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     // ------------------------------------------------------------------ //
 
     test('ArrowRight / ArrowDown move the focus AND the selection, and wrap', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_FUNCTIONAL))
-        await expect(page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
+        await openBench(page, RF_FUNCTIONAL())
+        await expect(page.locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
         await enterSandbox(page)
         await page.keyboard.press('Tab')
 
@@ -247,8 +239,8 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     })
 
     test('ArrowLeft / ArrowUp move the focus AND the selection, and wrap', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_FUNCTIONAL))
-        await expect(page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
+        await openBench(page, RF_FUNCTIONAL())
+        await expect(page.locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
         await enterSandbox(page)
         await page.keyboard.press('Tab')
 
@@ -263,8 +255,8 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     })
 
     test('the MODEL follows the arrows — the rendered fill moves, not just :checked', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_FUNCTIONAL))
-        await expect(page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
+        await openBench(page, RF_FUNCTIONAL())
+        await expect(page.locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
         await enterSandbox(page)
         await page.keyboard.press('Tab')
 
@@ -279,15 +271,14 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     })
 
     test('the arrows emit update:modelValue', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_DEFAULT))
-        await expect(page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
-        await openEventsTab(page)
+        await openBench(page, RF_DEFAULT)
+        await expect(page.locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
         await enterSandbox(page)
         await page.keyboard.press('Tab')
         await page.keyboard.press('ArrowRight')
 
-        await expect.poll(async () => eventLogItems(page).count(), { timeout: 10000 }).toBeGreaterThan(0)
-        await expect(eventLogItems(page).first()).toContainText('update:modelValue')
+        await expect.poll(async () => benchEvents(page).count(), { timeout: 10000 }).toBeGreaterThan(0)
+        await expect(benchEvents(page).first()).toContainText('update:modelValue')
     })
 
     // ------------------------------------------------------------------ //
@@ -295,8 +286,8 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     // ------------------------------------------------------------------ //
 
     test('Home goes to the first star, End to the last — focus AND selection', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_FUNCTIONAL))
-        await expect(page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
+        await openBench(page, RF_FUNCTIONAL())
+        await expect(page.locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
         await enterSandbox(page)
         await page.keyboard.press('Tab')
 
@@ -314,8 +305,8 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     // ------------------------------------------------------------------ //
 
     test('Space selects the focused star when it is not already selected', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_FUNCTIONAL))
-        const root = page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()
+        await openBench(page, RF_FUNCTIONAL())
+        const root = page.locator('.origam-rating-field').first()
 
         await expect(root).toBeVisible({ timeout: 30000 })
 
@@ -330,8 +321,8 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     })
 
     test('Enter is a no-op — the radiogroup pattern gives it no role', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_FUNCTIONAL))
-        await expect(page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
+        await openBench(page, RF_FUNCTIONAL())
+        await expect(page.locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
         await enterSandbox(page)
         await page.keyboard.press('Tab')
 
@@ -346,12 +337,11 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     // ------------------------------------------------------------------ //
 
     test('halfIncrements — the arrows step by 0.5 and the half ring is PAINTED', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_FUNCTIONAL))
-        const root = page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()
+        await openBench(page, RF_FUNCTIONAL({ halfIncrements: true }))
+        const root = page.locator('.origam-rating-field').first()
 
         await expect(root).toBeVisible({ timeout: 30000 })
-        await toggleHstCheckbox(page, 'Half Increments')
-        await expect(page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field input[type="radio"]')).toHaveCount(10)
+        await expect(page.locator('.origam-rating-field input[type="radio"]')).toHaveCount(10)
 
         await root.evaluate((el) => (el.querySelector('input[type="radio"][value="2.5"]') as HTMLInputElement).focus())
         expect((await readState(page)).active).toBe('radio[2.5]')
@@ -378,11 +368,10 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     // ------------------------------------------------------------------ //
 
     test('readonly — the group stays reachable and focus-visible, and every key is inert', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_FUNCTIONAL))
-        const root = page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()
+        await openBench(page, RF_FUNCTIONAL({ readonly: true }))
+        const root = page.locator('.origam-rating-field').first()
 
         await expect(root).toBeVisible({ timeout: 30000 })
-        await toggleHstCheckbox(page, 'Readonly')
         await expect(root).toHaveClass(/origam-rating-field--readonly/)
         await expect(root).toHaveAttribute('aria-readonly', 'true')
 
@@ -423,19 +412,16 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
      * harness, not to the component, so the filter below keeps only violations
      * that actually touch `origam-` markup.
      */
+    const AXE_PATCH: Record<string, Record<string, unknown>> = { default: {}, Readonly: { readonly: true }, Disabled: { disabled: true }, 'Half Increments': { halfIncrements: true } }
     for (const state of [null, 'Readonly', 'Disabled', 'Half Increments'] as (string | null)[]) {
         test(`axe reports nothing on the component itself — ${state ?? 'default'}`, async ({ page }) => {
-            await page.goto(rfUrl(VARIANT_FUNCTIONAL))
-            const frame = page.frameLocator('iframe[src*="__sandbox"]')
+            await openBench(page, RF_FUNCTIONAL(AXE_PATCH[state ?? 'default']))
+            const frame = page
 
             await expect(frame.locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
+            await page.waitForTimeout(400)
 
-            if (state) {
-                await toggleHstCheckbox(page, state)
-                await page.waitForTimeout(400)
-            }
-
-            const result = await new AxeBuilder({ page }).include('iframe[src*="__sandbox"]').analyze()
+            const result = await new AxeBuilder({ page }).analyze()
             const ours = result.violations.filter((v) => v.nodes.some((n) => n.html.includes('origam-') || n.target.join(' ').includes('origam')))
 
             expect(
@@ -446,11 +432,10 @@ test.describe('OrigamRatingField — keyboard operability (#812)', () => {
     }
 
     test('disabled — the group is out of the tab order (native, no code of ours)', async ({ page }) => {
-        await page.goto(rfUrl(VARIANT_FUNCTIONAL))
+        await openBench(page, RF_FUNCTIONAL({ disabled: true }))
 
-        await expect(page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
-        await toggleHstCheckbox(page, 'Disabled')
-        await expect(page.frameLocator('iframe[src*="__sandbox"]').locator('.origam-rating-field input[type="radio"]').first()).toBeDisabled()
+        await expect(page.locator('.origam-rating-field').first()).toBeVisible({ timeout: 30000 })
+        await expect(page.locator('.origam-rating-field input[type="radio"]').first()).toBeDisabled()
 
         await enterSandbox(page)
 

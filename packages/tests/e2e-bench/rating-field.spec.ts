@@ -1,12 +1,9 @@
 import { expect, test } from '@playwright/test'
+import { MDI_ICONS } from '../../ds/src/enums/Commons/mdi.enum'
+import { benchEvents, instance, openBench } from './_support/bench'
 
 /**
- * RECIPE — Pattern canonique (réf. btn.spec.ts)
- *
- * Navigation directe par variantId : STORY_PATH + '?variantId=' + STORY_ID + '-' + index
- * JAMAIS waitForLoadState('networkidle') — Histoire garde un WS HMR ouvert.
- * Localisation : frameLocator('iframe[src*="__sandbox"]') + BEM classes.
- * test.setTimeout(45000) pour absorber le cold-start headless.
+ * Migre de Histoire vers le banc (#1727) : un Variant devient une SCENE (index = ordre des Variants de la story).
  *
  * ## OrigamRatingField — Variants (0-based)
  *   0  Design      (init: color:'primary', length:5)
@@ -44,9 +41,24 @@ import { expect, test } from '@playwright/test'
 // OrigamRatingField                                                    //
 // ------------------------------------------------------------------ //
 
-const RF_ID   = 'components-stories-ratingfield-origamratingfield-story-vue'
-const RF_PATH = '/stories/story/' + RF_ID
-const rfUrl   = (idx: number) => `${RF_PATH}?variantId=${RF_ID}-${idx}`
+const RFIELD = (props: Record<string, unknown>, extra: Record<string, unknown> = {}) => instance('OrigamRatingField', props, extra)
+const FUNCTIONAL = { length: 5, halfIncrements: false, hover: false, clearable: false, disabled: false, readonly: false, ripple: true, label: 'Rating', hint: '', persistentHint: false, hideDetails: false, error: false, modelValue: 3 }
+const RF = [
+    RFIELD({ color: 'primary', length: 5, label: 'Rating', modelValue: 3 }),
+    RFIELD(FUNCTIONAL),
+    RFIELD({ label: 'Rate this', modelValue: 3 }),
+    RFIELD({ modelValue: 3 }, { children: { default: [instance('html:span', {}, { id: 'custom', slotContent: 'Custom default slot content' })] } }),
+    RFIELD({ label: 'Rating', modelValue: 3 }, { children: { prepend: [instance('OrigamIcon', { icon: MDI_ICONS.HEART }, { id: 'icon' })] } }),
+    RFIELD({ label: 'Rating', modelValue: 3 }, { children: { append: [instance('OrigamIcon', { icon: MDI_ICONS.STAR }, { id: 'icon' })] } }),
+    RFIELD({ modelValue: 3 }, { children: { label: [instance('html:strong', {}, { id: 'strong', slotContent: 'Rate this product' })] } }),
+    RFIELD({ label: 'Rating', modelValue: 3 }, { children: { details: [instance('html:span', {}, { id: 'details', slotContent: 'Custom details area' })] } }),
+    instance('test:RatingFieldMessageSlot', { label: 'Rating', error: true, errorMessages: ['Error'], modelValue: 3 }),
+    RFIELD({ label: 'Rating', error: true, errorMessages: ['Error one', 'Error two'], modelValue: 3 }, {
+        children: { messages: [instance('html:span', { style: 'color: var(--origam-color__feedback--danger---fgSubtle);' }, { id: 'messages', slotContent: 'Custom error display' })] }
+    }),
+    instance('test:RatingFieldItemLabelSlot', { itemLabels: ['Terrible', 'Bad', 'OK', 'Good', 'Excellent'], itemLabelPosition: 'top', modelValue: 3 }),
+    RFIELD({ color: 'primary', length: 5, label: 'Rating', modelValue: 3 })
+]
 
 test.describe('OrigamRatingField', () => {
     test.setTimeout(45000)
@@ -58,14 +70,12 @@ test.describe('OrigamRatingField', () => {
 
     test.describe('Design', () => {
         test('renders the rating-field root with BEM class', async ({ page }) => {
-            await page.goto(rfUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[0])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
         })
 
         test('renders 5 visible star items inside __content (length=5)', async ({ page }) => {
-            await page.goto(rfUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[0])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             // The component also renders a hidden item (index=-1, showStar=false)
             // in __empty. Total .origam-rating-field-item = 6 (1 hidden + 5
@@ -78,8 +88,7 @@ test.describe('OrigamRatingField', () => {
         })
 
         test('renders 5 native radio inputs — one per star, and no phantom', async ({ page }) => {
-            await page.goto(rfUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[0])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             // ⚠️ This count was 6 until #812. The sixth was the `__empty` item's
             // radio: `value=0`, never checked, 0×0 and transparent, yet a full
@@ -96,8 +105,7 @@ test.describe('OrigamRatingField', () => {
         })
 
         test('inner btn elements use text variant — no background, no box-shadow', async ({ page }) => {
-            await page.goto(rfUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[0])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             const btn = sandbox.locator('.origam-rating-field-item .origam-btn').first()
             await expect(btn).toBeVisible({ timeout: 12000 })
@@ -119,8 +127,7 @@ test.describe('OrigamRatingField', () => {
         })
 
         test('label "Rating" is rendered inside the field', async ({ page }) => {
-            await page.goto(rfUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[0])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field')).toContainText('Rating')
         })
@@ -136,8 +143,7 @@ test.describe('OrigamRatingField', () => {
 
     test.describe('Functional', () => {
         test('renders without disabled state by default', async ({ page }) => {
-            await page.goto(rfUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[1])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             // disabled=false → no disabled attribute on radio inputs
             const disabledInputs = sandbox.locator('input[type="radio"][disabled]')
@@ -145,30 +151,26 @@ test.describe('OrigamRatingField', () => {
         })
 
         test('hover=false by default — no origam-rating-field--hover class', async ({ page }) => {
-            await page.goto(rfUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[1])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field--hover')).toHaveCount(0)
         })
 
         test('readonly=false by default — no origam-rating-field--readonly class', async ({ page }) => {
-            await page.goto(rfUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[1])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field--readonly')).toHaveCount(0)
         })
 
         test('clearable=false by default — no clear button rendered', async ({ page }) => {
-            await page.goto(rfUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[1])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             // clearable=false OR modelValue=0 → no clear button
             await expect(sandbox.locator('[data-cy="rating-field-clear"]')).toHaveCount(0)
         })
 
         test('renders 5 visible star items inside __content (length=5, no half increments)', async ({ page }) => {
-            await page.goto(rfUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[1])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             const visibleItems = sandbox.locator('.origam-rating-field__content .origam-rating-field-item')
             await expect(visibleItems).toHaveCount(5)
@@ -181,20 +183,19 @@ test.describe('OrigamRatingField', () => {
 
     test.describe('Events - update:modelValue', () => {
         test('renders a rating field with label "Rate this"', async ({ page }) => {
-            await page.goto(rfUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[2])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field')).toContainText('Rate this')
         })
 
         test('clicking the first star btn does not throw (event fires)', async ({ page }) => {
-            await page.goto(rfUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[2])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             // NOTE: logEvent() is Histoire-internal — not assertable from the outer page.
             // We verify the click is accepted without error by the component.
             const firstBtn = sandbox.locator('.origam-rating-field-item .origam-btn').first()
             await firstBtn.click({ force: true })
+            await expect(benchEvents(page).filter({ hasText: /^update:modelValue$/ })).not.toHaveCount(0)
         })
     })
 
@@ -204,8 +205,7 @@ test.describe('OrigamRatingField', () => {
 
     test.describe('Slots - Default', () => {
         test('default slot renders custom content inside the field', async ({ page }) => {
-            await page.goto(rfUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[3])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field span')).toContainText('Custom default slot content')
         })
@@ -218,8 +218,7 @@ test.describe('OrigamRatingField', () => {
 
     test.describe('Slots - Prepend', () => {
         test('prepend slot renders an origam-icon in the prepend area', async ({ page }) => {
-            await page.goto(rfUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[4])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 20000 })
             await expect(sandbox.locator('.origam-icon').first()).toBeAttached()
         })
@@ -232,8 +231,7 @@ test.describe('OrigamRatingField', () => {
 
     test.describe('Slots - Append', () => {
         test('append slot renders an origam-icon in the append area', async ({ page }) => {
-            await page.goto(rfUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[5])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 20000 })
             await expect(sandbox.locator('.origam-icon').first()).toBeAttached()
         })
@@ -245,8 +243,7 @@ test.describe('OrigamRatingField', () => {
 
     test.describe('Slots - Label', () => {
         test('label slot renders custom label markup (strong tag)', async ({ page }) => {
-            await page.goto(rfUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[6])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field strong')).toContainText('Rate this product')
         })
@@ -258,8 +255,7 @@ test.describe('OrigamRatingField', () => {
 
     test.describe('Slots - Details', () => {
         test('details slot renders custom details area content', async ({ page }) => {
-            await page.goto(rfUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[7])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field')).toContainText('Custom details area')
         })
@@ -279,8 +275,7 @@ test.describe('OrigamRatingField', () => {
          * #message="{message}">`).
          */
         test('custom message slot renders the error message text', async ({ page }) => {
-            await page.goto(rfUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[8])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field')).toContainText('Error')
         })
@@ -292,8 +287,7 @@ test.describe('OrigamRatingField', () => {
 
     test.describe('Slots - Messages', () => {
         test('custom messages slot renders the custom error display', async ({ page }) => {
-            await page.goto(rfUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[9])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field')).toContainText('Custom error display')
         })
@@ -319,8 +313,7 @@ test.describe('OrigamRatingField', () => {
          * index, not just when a per-index override happens to exist.
          */
         test('itemLabel generic slot renders one <strong> per item (regression for #452)', async ({ page }) => {
-            await page.goto(rfUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[10])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field strong')).toHaveCount(5)
         })
@@ -336,8 +329,7 @@ test.describe('OrigamRatingField', () => {
          * contain the actual label text, not just exist.
          */
         test('itemLabel generic slot receives the real label text, not an empty scope', async ({ page }) => {
-            await page.goto(rfUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[10])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             const strongs = sandbox.locator('.origam-rating-field strong')
             await expect(strongs).toHaveCount(5)
@@ -353,23 +345,20 @@ test.describe('OrigamRatingField', () => {
 
     test.describe('Default (playground)', () => {
         test('renders with label "Rating"', async ({ page }) => {
-            await page.goto(rfUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[11])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field')).toContainText('Rating')
         })
 
         test('renders 5 visible star items inside __content (length=5)', async ({ page }) => {
-            await page.goto(rfUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[11])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             const visibleItems = sandbox.locator('.origam-rating-field__content .origam-rating-field-item')
             await expect(visibleItems).toHaveCount(5)
         })
 
         test('modelValue=3 → the radio with value=3 is checked', async ({ page }) => {
-            await page.goto(rfUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[11])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             // The field renders 6 inputs: hidden value=0 + visible values 1..5.
             // isChecked(value) is true when normalizedValue === value.
@@ -387,8 +376,7 @@ test.describe('OrigamRatingField', () => {
          * If the DS renders the clear button when clearable is falsy → regression.
          */
         test('clearable not set → no clear button even with modelValue=3', async ({ page }) => {
-            await page.goto(rfUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[11])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="rating-field-clear"]')).toHaveCount(0)
         })
@@ -406,8 +394,7 @@ test.describe('OrigamRatingField', () => {
          * defaults to false) and verifies the class is absent.
          */
         test('hover prop absent → no origam-rating-field--hover class', async ({ page }) => {
-            await page.goto(rfUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RF[0])
             await expect(sandbox.locator('.origam-rating-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field--hover')).toHaveCount(0)
         })
@@ -418,9 +405,21 @@ test.describe('OrigamRatingField', () => {
 // OrigamRatingFieldItem                                                //
 // ------------------------------------------------------------------ //
 
-const RFI_ID   = 'components-stories-ratingfield-origamratingfielditem-story-vue'
-const RFI_PATH = '/stories/story/' + RFI_ID
-const rfiUrl   = (idx: number) => `${RFI_PATH}?variantId=${RFI_ID}-${idx}`
+const SHELL = (child: ReturnType<typeof instance>) => instance('html:div', { style: 'padding: 24px; display: flex; gap: 4px; align-items: center;' }, { id: 'shell', children: { default: [child] } })
+const ITEM = (props: Record<string, unknown>) => SHELL(instance('OrigamRatingFieldItem', props, { id: 'item' }))
+const BASE = { value: 3, name: 'rating', showStar: true, isFilled: true, color: 'warning' }
+// index = Variant order of the story; 5 and 6 (change / keydown) were never exercised here
+const RFI = [
+    ITEM(BASE),
+    ITEM({ value: 3, length: 5, itemAriaLabel: 'origam.rating.aria_label.item', name: 'rating', showStar: true, isFilled: true, isHovered: false, isHovering: false, disabled: false, readonly: false, halfIncrements: false, checked: false, ripple: true, tag: 'label', color: 'warning' }),
+    ITEM(BASE),
+    ITEM(BASE),
+    ITEM(BASE),
+    ITEM(BASE),
+    ITEM(BASE),
+    instance('test:RatingFieldItemSlot'),
+    ITEM({ ...BASE, length: 5, itemAriaLabel: 'origam.rating.aria_label.item', isHovered: false, isHovering: false })
+]
 
 test.describe('OrigamRatingFieldItem', () => {
     test.setTimeout(45000)
@@ -433,21 +432,18 @@ test.describe('OrigamRatingFieldItem', () => {
 
     test.describe('Design', () => {
         test('renders the rating-field-item root with BEM class', async ({ page }) => {
-            await page.goto(rfiUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[0])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
         })
 
         test('showStar=true → origam-btn is rendered inside the item', async ({ page }) => {
-            await page.goto(rfiUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[0])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field-item .origam-btn').first()).toBeAttached()
         })
 
         test('btn uses text variant (no background, no box-shadow)', async ({ page }) => {
-            await page.goto(rfiUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[0])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             const btn = sandbox.locator('.origam-rating-field-item .origam-btn').first()
             await expect(btn).toBeVisible({ timeout: 12000 })
@@ -467,23 +463,20 @@ test.describe('OrigamRatingFieldItem', () => {
         })
 
         test('isFilled=true → full icon is used (icon !== empty star)', async ({ page }) => {
-            await page.goto(rfiUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[0])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             // A filled item renders an .origam-icon inside the btn
             await expect(sandbox.locator('.origam-rating-field-item .origam-btn .origam-icon').first()).toBeAttached()
         })
 
         test('renders a hidden native radio input', async ({ page }) => {
-            await page.goto(rfiUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[0])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('input[type="radio"]').first()).toBeAttached()
         })
 
         test('native radio value matches value prop (3)', async ({ page }) => {
-            await page.goto(rfiUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[0])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             const radioValue = await sandbox.locator('input[type="radio"]').first().getAttribute('value')
             expect(radioValue).toBe('3')
@@ -501,30 +494,26 @@ test.describe('OrigamRatingFieldItem', () => {
 
     test.describe('Functional', () => {
         test('renders without disabled attribute by default', async ({ page }) => {
-            await page.goto(rfiUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[1])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('input[type="radio"][disabled]')).toHaveCount(0)
         })
 
         test('checked=false by default — radio is not checked', async ({ page }) => {
-            await page.goto(rfiUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[1])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('input[type="radio"]:checked')).toHaveCount(0)
         })
 
         test('halfIncrements=false → no half/full BEM modifier class', async ({ page }) => {
-            await page.goto(rfiUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[1])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field-item--half')).toHaveCount(0)
             await expect(sandbox.locator('.origam-rating-field-item--full')).toHaveCount(0)
         })
 
         test('showStar=true → btn is rendered', async ({ page }) => {
-            await page.goto(rfiUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[1])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-btn').first()).toBeAttached()
         })
@@ -536,8 +525,7 @@ test.describe('OrigamRatingFieldItem', () => {
 
     test.describe('Events - click', () => {
         test('renders item in the events-click variant', async ({ page }) => {
-            await page.goto(rfiUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[2])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
         })
 
@@ -546,11 +534,11 @@ test.describe('OrigamRatingFieldItem', () => {
          * We verify the click is accepted without error by the component.
          */
         test('clicking the btn does not throw', async ({ page }) => {
-            await page.goto(rfiUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[2])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             const btn = sandbox.locator('.origam-rating-field-item .origam-btn').first()
             await btn.click({ force: true })
+            await expect(benchEvents(page).filter({ hasText: /^click$/ })).not.toHaveCount(0)
         })
     })
 
@@ -560,8 +548,7 @@ test.describe('OrigamRatingFieldItem', () => {
 
     test.describe('Events - mouseenter', () => {
         test('renders item in the events-mouseenter variant', async ({ page }) => {
-            await page.goto(rfiUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[3])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
         })
 
@@ -569,11 +556,11 @@ test.describe('OrigamRatingFieldItem', () => {
          * NOTE: mouseenter fires logEvent() — not assertable headlessly from outer page.
          */
         test('hovering the btn does not throw', async ({ page }) => {
-            await page.goto(rfiUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[3])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             const btn = sandbox.locator('.origam-rating-field-item .origam-btn').first()
             await btn.hover()
+            await expect(benchEvents(page).filter({ hasText: /^mouseenter$/ })).not.toHaveCount(0)
         })
     })
 
@@ -583,8 +570,7 @@ test.describe('OrigamRatingFieldItem', () => {
 
     test.describe('Events - mouseleave', () => {
         test('renders item in the events-mouseleave variant', async ({ page }) => {
-            await page.goto(rfiUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[4])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
         })
 
@@ -592,12 +578,12 @@ test.describe('OrigamRatingFieldItem', () => {
          * NOTE: mouseleave fires logEvent() — not assertable headlessly.
          */
         test('hover then move away does not throw', async ({ page }) => {
-            await page.goto(rfiUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[4])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             const btn = sandbox.locator('.origam-rating-field-item .origam-btn').first()
             await btn.hover()
             await page.mouse.move(0, 0)
+            await expect(benchEvents(page).filter({ hasText: /^mouseleave$/ })).not.toHaveCount(0)
         })
     })
 
@@ -627,16 +613,14 @@ test.describe('OrigamRatingFieldItem', () => {
 
     test.describe('Slots - Item', () => {
         test('item slot variant: 5 rating-field-item roots render, each with exactly one origam-btn', async ({ page }) => {
-            await page.goto(rfiUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[7])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             const btnsInsideItems = sandbox.locator('.origam-rating-field-item .origam-btn')
             await expect(btnsInsideItems).toHaveCount(5)
         })
 
         test('custom #item slot content is honoured: each origam-btn carries the story-provided aria-label (1..5)', async ({ page }) => {
-            await page.goto(rfiUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[7])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             const visibleItems = sandbox.locator('.origam-rating-field-item')
             await expect(visibleItems).toHaveCount(5)
@@ -655,21 +639,18 @@ test.describe('OrigamRatingFieldItem', () => {
 
     test.describe('Default (playground)', () => {
         test('renders the item root in playground', async ({ page }) => {
-            await page.goto(rfiUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[8])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
         })
 
         test('isFilled=true → origam-btn is present', async ({ page }) => {
-            await page.goto(rfiUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[8])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rating-field-item .origam-btn').first()).toBeAttached()
         })
 
         test('native radio value matches value prop (3)', async ({ page }) => {
-            await page.goto(rfiUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, RFI[8])
             await expect(sandbox.locator('.origam-rating-field-item').first()).toBeVisible({ timeout: 12000 })
             const radioValue = await sandbox.locator('input[type="radio"]').first().getAttribute('value')
             expect(radioValue).toBe('3')

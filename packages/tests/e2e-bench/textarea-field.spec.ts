@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { MDI_ICONS } from '../../ds/src/enums/Commons/mdi.enum'
+import { benchEvents, instance, openBench } from './_support/bench'
 
 /**
  * OrigamTextareaField — e2e spec
@@ -50,10 +52,44 @@ import { expect, test } from '@playwright/test'
  * Non-headless limitations documented inline where applicable.
  */
 
-const STORY_ID   = 'components-stories-textareafield-origamtextareafield-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
+// Migre de Histoire vers le banc (#1727) : un Variant devient une SCENE (index = ordre des Variants de la story).
+const TA = (props: Record<string, unknown>, extra: Record<string, unknown> = {}) => instance('OrigamTextareaField', props, extra)
+const WRAP = (cy: string, child: ReturnType<typeof instance>) => instance('html:div', { 'data-cy': cy }, { id: 'wrap', children: { default: [child] } })
+const ICON = (icon: string) => instance('OrigamIcon', { icon }, { id: 'icon' })
+const SPAN = (text: string, style?: string) => instance('html:span', style ? { style } : {}, { id: 'span', slotContent: text })
+const TEXTAREA = [
+    TA({ modelValue: '', label: 'Label', color: 'primary' }),
+    TA({ modelValue: '', bgColor: 'primary', label: 'State textarea' }),
+    TA({ modelValue: '', label: 'Label', rows: 3, autoGrow: false, noResize: false, counter: false, disabled: false, readonly: false, error: false }),
+    TA({ modelValue: '', mode: 'plain', output: 'html', toolbarPosition: 'top', disabled: false, readonly: false, label: 'Rich mode textarea' }),
+    instance('test:TextareaFieldRichPre', { output: 'html' }),
+    instance('test:TextareaFieldRichPre', { output: 'markdown' }),
+    WRAP('textarea-rich-toolbar-filtered', TA({ modelValue: '', mode: 'rich', toolbar: ['bold', 'italic'], label: 'Filtered toolbar' })),
+    TA({ loading: { type: 'circular' }, modelValue: 'Saved text', label: 'Saving textarea (circular)', 'data-cy': 'textarea-loading-circular' }),
+    TA({ modelValue: '', label: 'Type here', 'data-cy': 'textarea-emit-update' }),
+    TA({ modelValue: '', label: 'Focus & blur', 'data-cy': 'textarea-emit-focus' }),
+    TA({ modelValue: '', label: 'Click the control', 'data-cy': 'textarea-emit-click-control' }),
+    TA({ modelValue: '', label: 'Mousedown on control', 'data-cy': 'textarea-emit-mousedown-control' }),
+    TA({ modelValue: '', label: 'Auto-grow (watch height)', autoGrow: true, 'data-cy': 'textarea-emit-height' }),
+    instance('test:TextareaFieldFormatEmit'),
+    TA({ label: 'Default slot', 'data-cy': 'textarea-slot-default' }, { children: { default: [SPAN('Custom slot content')] } }),
+    TA({ modelValue: '', label: 'Prepend slot', 'data-cy': 'textarea-slot-prepend' }, { children: { prepend: [ICON(MDI_ICONS.TEXT_BOX)] } }),
+    TA({ modelValue: '', label: 'Append slot', 'data-cy': 'textarea-slot-append' }, { children: { append: [ICON(MDI_ICONS.STAR)] } }),
+    TA({ modelValue: '', label: 'Prepend inner slot', 'data-cy': 'textarea-slot-prepend-inner' }, { children: { prependInner: [ICON(MDI_ICONS.TEXT_BOX)] } }),
+    TA({ modelValue: '', label: 'Append inner slot', 'data-cy': 'textarea-slot-append-inner' }, { children: { appendInner: [ICON(MDI_ICONS.CLOSE)] } }),
+    TA({ modelValue: '', label: 'Clearable', clearable: true, 'data-cy': 'textarea-slot-clear' }, { children: { clear: [ICON(MDI_ICONS.CLOSE_CIRCLE)] } }),
+    instance('test:TextareaFieldCounterSlot', { label: 'Custom counter', counter: 200, 'data-cy': 'textarea-slot-counter' }),
+    TA({ modelValue: '', label: 'Custom details', 'data-cy': 'textarea-slot-details' }, { children: { details: [SPAN('Custom hint text', 'font-size: 0.75rem;')] } }),
+    TA({ modelValue: '', 'data-cy': 'textarea-slot-floating-label' }, { children: { floatingLabel: [SPAN('Floating label', 'font-style: italic;')] } }),
+    TA({ modelValue: '', 'data-cy': 'textarea-slot-label' }, { children: { label: [SPAN('Custom label', 'font-style: italic;')] } }),
+    TA({ loading: true, label: 'Loading textarea', 'data-cy': 'textarea-slot-loader' }, { children: { loader: [SPAN('Loading...')] } }),
+    instance('test:TextareaFieldMessageSlot', { modelValue: '', label: 'Single message', error: true, errorMessages: ['Error'], 'data-cy': 'textarea-slot-message' }),
+    TA({ modelValue: '', label: 'Custom messages', error: true, errorMessages: ['Error one', 'Error two'], 'data-cy': 'textarea-slot-messages' }, { children: { messages: [SPAN('Custom error display', 'color: var(--origam-color__action--danger---bg);')] } }),
+    TA({ modelValue: '', label: 'With prefix', 'data-cy': 'textarea-slot-prefix' }, { children: { prefix: [SPAN('Note:')] } }),
+    TA({ modelValue: '', label: 'With suffix', 'data-cy': 'textarea-slot-suffix' }, { children: { suffix: [SPAN('chars')] } }),
+    instance('test:TextareaFieldToolbarSlot'),
+    TA({ modelValue: '', label: 'Message', color: 'primary', rows: 4, autoGrow: false, noResize: false, disabled: false, readonly: false, error: false, 'data-cy': 'textarea-playground' })
+]
 
 test.describe('OrigamTextareaField', () => {
     test.setTimeout(45000)
@@ -65,14 +101,12 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Design', () => {
         test('renders root with BEM class origam-textarea-field', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[0])
             await expect(sandbox.locator('.origam-textarea-field').first()).toBeVisible({ timeout: 12000 })
         })
 
         test('renders a <textarea> element in plain mode', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[0])
             await expect(sandbox.locator('.origam-textarea-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('textarea').first()).toBeAttached()
         })
@@ -81,8 +115,7 @@ test.describe('OrigamTextareaField', () => {
             // color='primary' is passed to OrigamInput which emits it via inline style
             // (colorStyles) rather than a utility class when props flow through filterProps.
             // We assert the field renders and does not fall back to the browser default.
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[0])
             const root = sandbox.locator('.origam-textarea-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // The field must at minimum be present; color propagation is verified
@@ -103,8 +136,7 @@ test.describe('OrigamTextareaField', () => {
             // not as a utility class, when props arrive via v-bind spread.
             // We assert the component renders correctly without asserting the specific
             // utility class — that is covered by unit tests closer to the composable.
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[1])
             const root = sandbox.locator('.origam-textarea-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-field').first()).toBeAttached()
@@ -119,16 +151,14 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Functional', () => {
         test('renders root with a textarea in initial state', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[2])
             const root = sandbox.locator('.origam-textarea-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('textarea').first()).toBeAttached()
         })
 
         test('initial state: no disabled class on root', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[2])
             const root = sandbox.locator('.origam-textarea-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const classes = await root.getAttribute('class')
@@ -136,8 +166,7 @@ test.describe('OrigamTextareaField', () => {
         })
 
         test('initial state: no no-resize class (noResize=false)', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[2])
             const root = sandbox.locator('.origam-textarea-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const classes = await root.getAttribute('class')
@@ -145,8 +174,7 @@ test.describe('OrigamTextareaField', () => {
         })
 
         test('initial state: no auto-grow class (autoGrow=false)', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[2])
             const root = sandbox.locator('.origam-textarea-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             const classes = await root.getAttribute('class')
@@ -154,8 +182,7 @@ test.describe('OrigamTextareaField', () => {
         })
 
         test('textarea is enabled and writable in initial state', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[2])
             await expect(sandbox.locator('.origam-textarea-field').first()).toBeVisible({ timeout: 12000 })
             const textarea = sandbox.locator('textarea').first()
             await textarea.fill('test input')
@@ -163,8 +190,7 @@ test.describe('OrigamTextareaField', () => {
         })
 
         test('SCSS: injecting origam-textarea-field--no-resize disables CSS resize', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[2])
             await expect(sandbox.locator('.origam-textarea-field').first()).toBeVisible({ timeout: 12000 })
             // The SCSS rule `.origam-textarea-field--no-resize :deep(.origam-field__input) { resize: none }`.
             // Textarea itself always has `resize: none` from the base `textarea { resize: none }` rule
@@ -183,8 +209,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Functional - Rich Mode', () => {
         test('renders root in initial plain mode (no rich toolbar)', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[3])
             const root = sandbox.locator('.origam-textarea-field').first()
             await expect(root).toBeVisible({ timeout: 12000 })
             // Plain mode: <textarea> is present, rich host is absent
@@ -193,8 +218,7 @@ test.describe('OrigamTextareaField', () => {
         })
 
         test('plain mode: rich host div is absent', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[3])
             await expect(sandbox.locator('.origam-textarea-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="origam-textarea-rich-host"]')).not.toBeAttached()
         })
@@ -207,14 +231,12 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Events - update:modelValue', () => {
         test('renders the textarea with data-cy attribute', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[8])
             await expect(sandbox.locator('[data-cy="textarea-emit-update"]')).toBeVisible({ timeout: 12000 })
         })
 
         test('typing into the textarea does not throw', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[8])
             await expect(sandbox.locator('[data-cy="textarea-emit-update"]')).toBeVisible({ timeout: 12000 })
             const textarea = sandbox.locator('[data-cy="textarea-emit-update"] textarea').first()
             await textarea.fill('hello world')
@@ -229,14 +251,12 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Events - focus', () => {
         test('renders the focus-event textarea', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[9])
             await expect(sandbox.locator('[data-cy="textarea-emit-focus"]')).toBeVisible({ timeout: 12000 })
         })
 
         test('clicking the textarea does not throw (focus/blur handlers fire)', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[9])
             await expect(sandbox.locator('[data-cy="textarea-emit-focus"]')).toBeVisible({ timeout: 12000 })
             const textarea = sandbox.locator('[data-cy="textarea-emit-focus"] textarea').first()
             await textarea.click()
@@ -252,14 +272,12 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Events - click:control', () => {
         test('renders the click:control textarea', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[10])
             await expect(sandbox.locator('[data-cy="textarea-emit-click-control"]')).toBeVisible({ timeout: 12000 })
         })
 
         test('clicking the control area does not throw', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[10])
             await expect(sandbox.locator('[data-cy="textarea-emit-click-control"]')).toBeVisible({ timeout: 12000 })
             await sandbox.locator('[data-cy="textarea-emit-click-control"]').click()
         })
@@ -272,8 +290,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Events - mousedown:control', () => {
         test('renders the mousedown:control textarea', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[11])
             await expect(sandbox.locator('[data-cy="textarea-emit-mousedown-control"]')).toBeVisible({ timeout: 12000 })
         })
     })
@@ -285,16 +302,14 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Events - update:height', () => {
         test('auto-grow is active: origam-textarea-field--auto-grow class present', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[12])
             const root = sandbox.locator('[data-cy="textarea-emit-height"]')
             await expect(root).toBeVisible({ timeout: 12000 })
             await expect(root).toHaveClass(/origam-textarea-field--auto-grow/)
         })
 
         test('auto-grow textarea grows after content is added', async ({ page }) => {
-            await page.goto(variantUrl(12), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[12])
             await expect(sandbox.locator('[data-cy="textarea-emit-height"]')).toBeVisible({ timeout: 12000 })
             const textarea = sandbox.locator('[data-cy="textarea-emit-height"] textarea').first()
             const heightBefore = await textarea.evaluate((el) => el.getBoundingClientRect().height)
@@ -314,23 +329,20 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Events - format', () => {
         test('renders in rich mode: rich toolbar is visible', async ({ page }) => {
-            await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[13])
             const root = sandbox.locator('[data-cy="textarea-rich-emit-format"]')
             await expect(root).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-rich-toolbar').first()).toBeAttached()
         })
 
         test('rich host contenteditable div is present', async ({ page }) => {
-            await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[13])
             await expect(sandbox.locator('[data-cy="textarea-rich-emit-format"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="origam-textarea-rich-host"]')).toBeAttached()
         })
 
         test('clicking a toolbar button does not throw', async ({ page }) => {
-            await page.goto(variantUrl(13), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[13])
             await expect(sandbox.locator('[data-cy="textarea-rich-emit-format"]')).toBeVisible({ timeout: 12000 })
             // Click the first toolbar button (Bold) — logEvent fires, no error expected
             const firstBtn = sandbox.locator('.origam-rich-toolbar__btn').first()
@@ -345,8 +357,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - Default', () => {
         test('default slot content renders inside the field', async ({ page }) => {
-            await page.goto(variantUrl(14), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[14])
             await expect(sandbox.locator('[data-cy="textarea-slot-default"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-default"]')).toContainText('Custom slot content')
         })
@@ -354,8 +365,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - Prepend', () => {
         test('prepend slot renders an origam-icon outside the field control', async ({ page }) => {
-            await page.goto(variantUrl(15), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[15])
             await expect(sandbox.locator('[data-cy="textarea-slot-prepend"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-prepend"] .origam-input__prepend .origam-icon')).toBeAttached()
         })
@@ -363,8 +373,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - Append', () => {
         test('append slot renders an origam-icon outside the field control', async ({ page }) => {
-            await page.goto(variantUrl(16), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[16])
             await expect(sandbox.locator('[data-cy="textarea-slot-append"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-append"] .origam-input__append .origam-icon')).toBeAttached()
         })
@@ -372,8 +381,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - PrependInner', () => {
         test('prependInner slot renders an icon inside the field', async ({ page }) => {
-            await page.goto(variantUrl(17), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[17])
             await expect(sandbox.locator('[data-cy="textarea-slot-prepend-inner"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-prepend-inner"] .origam-field__prepend-inner')).toBeAttached()
         })
@@ -381,8 +389,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - AppendInner', () => {
         test('appendInner slot renders an icon inside the field', async ({ page }) => {
-            await page.goto(variantUrl(18), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[18])
             await expect(sandbox.locator('[data-cy="textarea-slot-append-inner"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-append-inner"] .origam-field__append-inner')).toBeAttached()
         })
@@ -390,8 +397,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - Clear', () => {
         test('clear slot renders custom clear icon when clearable', async ({ page }) => {
-            await page.goto(variantUrl(19), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[19])
             await expect(sandbox.locator('[data-cy="textarea-slot-clear"]')).toBeVisible({ timeout: 12000 })
             // Clearable icon is only shown when the field has value — check the origam-field__clear slot is mounted
             await sandbox.locator('[data-cy="textarea-slot-clear"] textarea').first().fill('some text')
@@ -402,8 +408,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - Counter', () => {
         test('custom counter slot renders its span content', async ({ page }) => {
-            await page.goto(variantUrl(20), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[20])
             await expect(sandbox.locator('[data-cy="textarea-slot-counter"]')).toBeVisible({ timeout: 12000 })
             // Click to focus so counter renders via persistentCounter || isFocused
             await sandbox.locator('[data-cy="textarea-slot-counter"] textarea').first().click()
@@ -413,8 +418,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - Details', () => {
         test('details slot renders custom hint text', async ({ page }) => {
-            await page.goto(variantUrl(21), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[21])
             await expect(sandbox.locator('[data-cy="textarea-slot-details"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-details"]')).toContainText('Custom hint text')
         })
@@ -422,8 +426,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - FloatingLabel', () => {
         test('floatingLabel slot renders italic label content', async ({ page }) => {
-            await page.goto(variantUrl(22), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[22])
             await expect(sandbox.locator('[data-cy="textarea-slot-floating-label"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-floating-label"]')).toContainText('Floating label')
         })
@@ -431,8 +434,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - Label', () => {
         test('label slot renders italic custom label', async ({ page }) => {
-            await page.goto(variantUrl(23), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[23])
             await expect(sandbox.locator('[data-cy="textarea-slot-label"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-label"]')).toContainText('Custom label')
         })
@@ -446,16 +448,14 @@ test.describe('OrigamTextareaField', () => {
             // are NOT mounted because the named slot replaces the entire fallback block.
             // The observable fact: the textarea root is present and "Loading..." is
             // rendered (tested in the next case). There is no wrapper div to assert here.
-            await page.goto(variantUrl(24), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[24])
             await expect(sandbox.locator('[data-cy="textarea-slot-loader"]')).toBeVisible({ timeout: 12000 })
             // The textarea root stays attached while loading.
             await expect(sandbox.locator('[data-cy="textarea-slot-loader"]')).toBeAttached()
         })
 
         test('loader slot: custom loading span text is rendered', async ({ page }) => {
-            await page.goto(variantUrl(24), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[24])
             await expect(sandbox.locator('[data-cy="textarea-slot-loader"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-loader"]')).toContainText('Loading...')
         })
@@ -463,8 +463,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - Message', () => {
         test('message slot renders single italic error message', async ({ page }) => {
-            await page.goto(variantUrl(25), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[25])
             await expect(sandbox.locator('[data-cy="textarea-slot-message"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-message"]')).toContainText('Error')
         })
@@ -472,8 +471,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - Messages', () => {
         test('messages slot renders custom error display', async ({ page }) => {
-            await page.goto(variantUrl(26), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[26])
             await expect(sandbox.locator('[data-cy="textarea-slot-messages"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-messages"]')).toContainText('Custom error display')
         })
@@ -481,8 +479,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - Prefix', () => {
         test('prefix slot renders "Note:" text before the input', async ({ page }) => {
-            await page.goto(variantUrl(27), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[27])
             await expect(sandbox.locator('[data-cy="textarea-slot-prefix"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-prefix"]')).toContainText('Note:')
         })
@@ -490,8 +487,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - Suffix', () => {
         test('suffix slot renders "chars" text after the input', async ({ page }) => {
-            await page.goto(variantUrl(28), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[28])
             await expect(sandbox.locator('[data-cy="textarea-slot-suffix"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-suffix"]')).toContainText('chars')
         })
@@ -499,8 +495,7 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Slots - Toolbar', () => {
         test('custom toolbar slot renders role=toolbar with Bold/Italic/UL buttons', async ({ page }) => {
-            await page.goto(variantUrl(29), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[29])
             await expect(sandbox.locator('[data-cy="textarea-rich-slot-toolbar"]')).toBeVisible({ timeout: 12000 })
             // Custom toolbar slot replaces origam-rich-toolbar with a native <div role="toolbar">
             await expect(sandbox.locator('[role="toolbar"]')).toBeAttached()
@@ -510,8 +505,7 @@ test.describe('OrigamTextareaField', () => {
         })
 
         test('clicking Bold button in custom toolbar does not throw', async ({ page }) => {
-            await page.goto(variantUrl(29), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[29])
             await expect(sandbox.locator('[data-cy="textarea-rich-slot-toolbar"]')).toBeVisible({ timeout: 12000 })
             // Click the rich host to focus it first
             const richHost = sandbox.locator('[data-cy="origam-textarea-rich-host"]')
@@ -530,14 +524,12 @@ test.describe('OrigamTextareaField', () => {
 
     test.describe('Default (Playground)', () => {
         test('renders the playground textarea', async ({ page }) => {
-            await page.goto(variantUrl(30), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[30])
             await expect(sandbox.locator('[data-cy="textarea-playground"]')).toBeVisible({ timeout: 12000 })
         })
 
         test('textarea accepts text input', async ({ page }) => {
-            await page.goto(variantUrl(30), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[30])
             await expect(sandbox.locator('[data-cy="textarea-playground"]')).toBeVisible({ timeout: 12000 })
             const textarea = sandbox.locator('[data-cy="textarea-playground"] textarea').first()
             await textarea.fill('playground input')
@@ -545,8 +537,7 @@ test.describe('OrigamTextareaField', () => {
         })
 
         test('initial state: rows=4, label=Message, no disabled/error classes', async ({ page }) => {
-            await page.goto(variantUrl(30), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, TEXTAREA[30])
             const root = sandbox.locator('[data-cy="textarea-playground"]')
             await expect(root).toBeVisible({ timeout: 12000 })
             const classes = await root.getAttribute('class')

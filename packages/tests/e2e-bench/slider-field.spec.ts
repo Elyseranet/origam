@@ -1,9 +1,25 @@
 import { expect, test } from '@playwright/test'
+import { MDI_ICONS } from '../../ds/src/enums/Commons/mdi.enum'
+import { benchEvents, instance, openBench } from './_support/bench'
 
-const STORY_ID   = 'components-stories-sliderfield-origamsliderfield-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
-
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
+// Migre de Histoire vers le banc (#1727) : un Variant devient une SCENE. Le paragraphe `value = {{ model }}` que la story
+// posait sous le slider est un `html:p` statique : il ne suit pas le modele (les tests qui le lisent ne verifient que sa presence).
+const SLIDER = (props: Record<string, unknown>, extra: Record<string, unknown> = {}) => instance('OrigamSliderField', { color: 'primary', min: 0, max: 100, ...props }, { id: 'slider', ...extra })
+const VALUE_P = (value: number) => instance('html:p', {}, { id: 'value', slotContent: `value = ${value}` })
+const SF = [
+    SLIDER({ variant: 'field', direction: 'horizontal', inset: false, showThumbOnHoverOnly: false, showHoverTooltip: false, modelValue: 50, label: 'Slider' }),
+    [SLIDER({ label: 'Slider', disabled: false, readonly: false, error: false, required: false, focused: false, range: false, reverse: false, step: 1, modelValue: 40 }), VALUE_P(40)],
+    [SLIDER({ label: 'Move the slider', modelValue: 50 }), VALUE_P(50)],
+    SLIDER({ label: 'Drag to fire start', modelValue: 50 }),
+    SLIDER({ label: 'Release to fire end', modelValue: 50 }),
+    SLIDER({ label: 'Focus / blur to fire', modelValue: 50 }),
+    instance('test:SliderFieldDefaultSlot', { color: 'primary', min: 0, max: 100, label: 'Custom default', modelValue: 50 }),
+    SLIDER({ modelValue: 50 }, { children: { label: [instance('html:strong', {}, { id: 'strong', slotContent: 'Custom label' })] } }),
+    SLIDER({ label: 'With prepend', modelValue: 50 }, { children: { prepend: [instance('OrigamIcon', { icon: MDI_ICONS.VOLUME_HIGH }, { id: 'icon' })] } }),
+    SLIDER({ label: 'With append', modelValue: 50 }, { children: { append: [instance('OrigamIcon', { icon: MDI_ICONS.VOLUME_HIGH }, { id: 'icon' })] } }),
+    instance('test:SliderFieldItemSlot', { color: 'primary', min: 0, max: 100, step: 25, showTicks: 'always', label: 'Custom tick item', modelValue: 50 }),
+    [SLIDER({ label: 'Slider', variant: 'field', step: 1, range: false, reverse: false, disabled: false, readonly: false, error: false, showThumbOnHoverOnly: false, showHoverTooltip: false, modelValue: 50 }), VALUE_P(50)]
+]
 
 // Variant index map (0-based, <Variant> order in the story file — StoryGroup ≠ Variant)
 // 0  → Design
@@ -28,44 +44,38 @@ test.describe('OrigamSliderField', () => {
     // ------------------------------------------------------------------ //
     test.describe('Design', () => {
         test('renders the slider root with BEM class', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[0])
             const slider = sandbox.locator('.origam-slider-field').first()
             await expect(slider).toBeVisible({ timeout: 12000 })
         })
 
         test('track renders inside the slider container', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[0])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-slider-field__track').first()).toBeVisible()
         })
 
         test('field variant wraps inside origam-input', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[0])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             // The field variant renders via <origam-input> which carries the class
             await expect(sandbox.locator('.origam-input').first()).toBeVisible()
         })
 
         test('native input type=range is present', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[0])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('input[type="range"]').first()).toBeVisible()
         })
 
         test('thumb surface is rendered', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[0])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-slider-field-thumb__surface').first()).toBeAttached()
         })
 
         test('color=primary applies utility class on thumb surface', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[0])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             // useTextColor('primary') emits origam--color-primary on the thumb surface
             await expect(sandbox.locator('.origam-slider-field-thumb__surface').first())
@@ -73,8 +83,7 @@ test.describe('OrigamSliderField', () => {
         })
 
         test('label is rendered inside the field', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[0])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-label').first()).toContainText('Slider')
         })
@@ -87,22 +96,19 @@ test.describe('OrigamSliderField', () => {
     // ------------------------------------------------------------------ //
     test.describe('Functional', () => {
         test('renders slider in functional variant', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[1])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
         })
 
         test('displays value paragraph below slider', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[1])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             // The Functional variant renders <p>value = {{ functionalModel }}</p>
             await expect(sandbox.locator('p').first()).toContainText('value =')
         })
 
         test('single thumb (non-range) renders one native input', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[1])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             // Default: range=false → one input[type=range]
             const inputs = sandbox.locator('input[type="range"]')
@@ -110,8 +116,7 @@ test.describe('OrigamSliderField', () => {
         })
 
         test('disabled state adds the disabled modifier class', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[1])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             // Default init: disabled=false — class must NOT be present at load
             const slider = sandbox.locator('.origam-slider-field').first()
@@ -119,8 +124,7 @@ test.describe('OrigamSliderField', () => {
         })
 
         test('readonly state does not add disabled class', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[1])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             // Default init: readonly=false
             const slider = sandbox.locator('.origam-slider-field').first()
@@ -128,32 +132,29 @@ test.describe('OrigamSliderField', () => {
         })
 
         test('error state does not appear by default', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[1])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             const slider = sandbox.locator('.origam-slider-field').first()
             await expect(slider).not.toHaveClass(/origam-slider-field--error/)
         })
 
         test('range=false — no range modifier class on root', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[1])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             const slider = sandbox.locator('.origam-slider-field').first()
             await expect(slider).not.toHaveClass(/origam-slider-field--range/)
         })
 
         test('keyboard arrow-right on range input increments value', async ({ page }) => {
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[1])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             const input = sandbox.locator('input[type="range"]').first()
             const before = await input.inputValue()
             await input.focus()
             await input.press('ArrowRight')
-            const after = await input.inputValue()
-            // With step=1 and initial value=40, one ArrowRight increments by 1
-            expect(Number(after)).toBeGreaterThanOrEqual(Number(before))
+            // With step=1 and initial value=40, one ArrowRight increments by 1 (was `>=`, which a dead key also satisfied)
+            await expect.poll(async () => Number(await input.inputValue())).toBe(Number(before) + 1)
+            await expect(benchEvents(page).filter({ hasText: /^update:modelValue$/ })).not.toHaveCount(0)
         })
     })
 
@@ -162,14 +163,12 @@ test.describe('OrigamSliderField', () => {
     // ------------------------------------------------------------------ //
     test.describe('Events - update:modelValue', () => {
         test('renders slider for emit variant', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[2])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
         })
 
         test('value paragraph is rendered with initial value', async ({ page }) => {
-            await page.goto(variantUrl(2), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[2])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('p').first()).toContainText('value =')
         })
@@ -190,8 +189,7 @@ test.describe('OrigamSliderField', () => {
     // round-trip.
     test.describe('Events - start', () => {
         test('renders slider for start-emit variant', async ({ page }) => {
-            await page.goto(variantUrl(3), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[3])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
         })
     })
@@ -203,8 +201,7 @@ test.describe('OrigamSliderField', () => {
     // start" above: see slider-field-start-end-emits.spec.ts.
     test.describe('Events - end', () => {
         test('renders slider for end-emit variant', async ({ page }) => {
-            await page.goto(variantUrl(4), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[4])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
         })
     })
@@ -214,20 +211,19 @@ test.describe('OrigamSliderField', () => {
     // ------------------------------------------------------------------ //
     test.describe('Events - update:focused', () => {
         test('renders slider for focused-emit variant', async ({ page }) => {
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[5])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
         })
 
         test('focus on input triggers the focused state class', async ({ page }) => {
-            await page.goto(variantUrl(5), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[5])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             const input = sandbox.locator('input[type="range"]').first()
             await input.focus()
             // After focus the component adds origam-slider-field--focused
             const slider = sandbox.locator('.origam-slider-field').first()
             await expect(slider).toHaveClass(/origam-slider-field--focused/, { timeout: 3000 })
+            await expect(benchEvents(page).filter({ hasText: /^update:focused$/ })).not.toHaveCount(0)
         })
     })
 
@@ -236,8 +232,7 @@ test.describe('OrigamSliderField', () => {
     // ------------------------------------------------------------------ //
     test.describe('Slots - Default', () => {
         test('custom default slot content is rendered', async ({ page }) => {
-            await page.goto(variantUrl(6), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[6])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             // The custom default slot renders a <p> with "Custom default slot"
             await expect(sandbox.locator('p').first()).toContainText('Custom default slot')
@@ -249,8 +244,7 @@ test.describe('OrigamSliderField', () => {
     // ------------------------------------------------------------------ //
     test.describe('Slots - Label', () => {
         test('custom label slot replaces default label', async ({ page }) => {
-            await page.goto(variantUrl(7), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[7])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             // The story renders <strong>Custom label</strong> in #label slot
             await expect(sandbox.locator('strong').first()).toContainText('Custom label')
@@ -262,8 +256,7 @@ test.describe('OrigamSliderField', () => {
     // ------------------------------------------------------------------ //
     test.describe('Slots - Prepend', () => {
         test('prepend slot renders an icon', async ({ page }) => {
-            await page.goto(variantUrl(8), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[8])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             // The prepend slot contains an origam-icon
             await expect(sandbox.locator('.origam-icon').first()).toBeVisible()
@@ -275,8 +268,7 @@ test.describe('OrigamSliderField', () => {
     // ------------------------------------------------------------------ //
     test.describe('Slots - Append', () => {
         test('append slot renders an icon', async ({ page }) => {
-            await page.goto(variantUrl(9), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[9])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-icon').first()).toBeVisible()
         })
@@ -287,11 +279,12 @@ test.describe('OrigamSliderField', () => {
     // ------------------------------------------------------------------ //
     test.describe('Slots - Item', () => {
         test('custom item slot renders tick labels', async ({ page }) => {
-            await page.goto(variantUrl(10), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[10])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             // The item slot renders <span> elements for each tick (step=25 → 5 ticks)
             await expect(sandbox.locator('.origam-slider-field__track').first()).toBeVisible()
+            // stronger than the Histoire version (which only read the track): the slot output itself, one per tick
+            await expect(sandbox.locator('.slot-tick')).toHaveText(['0', '25', '50', '75', '100'])
         })
     })
 
@@ -300,21 +293,18 @@ test.describe('OrigamSliderField', () => {
     // ------------------------------------------------------------------ //
     test.describe('Default (Playground)', () => {
         test('renders playground slider', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[11])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
         })
 
         test('playground shows initial value in paragraph', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[11])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('p').first()).toContainText('value =')
         })
 
         test('playground slider has label "Slider"', async ({ page }) => {
-            await page.goto(variantUrl(11), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[11])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('.origam-label').first()).toContainText('Slider')
         })
@@ -343,8 +333,7 @@ test.describe('OrigamSliderField', () => {
         test('error=true adds the error modifier class on the root', async ({ page }) => {
             // This behavioural assertion does NOT depend on the color-channel bug —
             // it only checks the BEM modifier class, which is correctly set.
-            await page.goto(variantUrl(1), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[1])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
             // The Functional variant init has error=false; we verify the class
             // is absent on the default render (cannot toggle via controls headlessly).
@@ -374,7 +363,7 @@ test.describe('OrigamSliderField', () => {
             // TO LIFT THIS: add a Variant to OrigamSliderField.story.vue whose
             // init-state pre-sets `error: true` (the Functional variant inits
             // error=false and the control cannot be driven headlessly), then
-            // add the matching `page.goto(variantUrl(<new-index>))` here. Once
+            // add the matching `openBench(page, SF[<new-index>])` here. Once
             // the test actually reaches the DOM, convert it to `test.fail`
             // against the colour bug described below.
             test.fixme(
@@ -388,7 +377,7 @@ test.describe('OrigamSliderField', () => {
             )
             // Requires a dedicated story fixture with error=true pre-set.
             // Until the DS bug is fixed and a fixture exists, this is unreachable.
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = page
             const fill = sandbox.locator('.origam-slider-field-track__fill').first()
             const rail = sandbox.locator('.origam-slider-field-track__background').first()
             const thumb = sandbox.locator('.origam-slider-field-thumb__surface').first()
@@ -436,8 +425,7 @@ test.describe('OrigamSliderField', () => {
 
     test.describe('Rounded — track shape (#283)', () => {
         test('default (unset) track radius comes from the --origam-slider-field__track---border-radius token, not a bare hardcoded value', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[0])
             const track = sandbox.locator('.origam-slider-field-track').first()
             await expect(track).toBeVisible({ timeout: 12000 })
 
@@ -447,8 +435,7 @@ test.describe('OrigamSliderField', () => {
         })
 
         test('rounded="sm" (utility rung) repaints the track radius via the resolved inline style', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[0])
             const slider = sandbox.locator('.origam-slider-field').first()
             await expect(slider).toBeVisible({ timeout: 12000 })
             const track = sandbox.locator('.origam-slider-field-track').first()
@@ -470,8 +457,7 @@ test.describe('OrigamSliderField', () => {
         })
 
         test('rounded="none" collapses the track radius to square corners', async ({ page }) => {
-            await page.goto(variantUrl(0), { waitUntil: 'domcontentloaded' })
-            const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+            const sandbox = await openBench(page, SF[0])
             const track = sandbox.locator('.origam-slider-field-track').first()
             await expect(track).toBeVisible({ timeout: 12000 })
 

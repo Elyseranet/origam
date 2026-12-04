@@ -1,7 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
+import { instance, openBench } from './_support/bench'
 
-const STORY_ID = 'components-stories-textareafield-origamtextareafield-story-vue'
-const STORY_PATH = '/stories/story/' + STORY_ID
 
 // This spec exercises variants of the same OrigamTextareaField.story.vue
 // chunk as textarea-field.spec.ts, which already uses 12000ms for the
@@ -16,18 +15,22 @@ const STORY_PATH = '/stories/story/' + STORY_ID
 // contended CI load, not a product race. Matching the sibling spec's value.
 const ARROW_TIMEOUT = 12000
 
-// Deep-link straight to a variant. The previous per-test navigation used
-// `page.goto(STORY_PATH)` + `waitForLoadState('networkidle')` — which NEVER
-// resolves under Histoire's HMR websocket, burning the whole 30s test budget
-// (textarea-richtext:110 timed out in CI) — plus a brittle `getByText().click()`
-// and a fixed `waitForTimeout`. This resolves deterministically and fast.
-const variantUrl = (idx: number) => `${STORY_PATH}?variantId=${STORY_ID}-${idx}`
-const gotoVariant = (page: Page, idx: number) => page.goto(variantUrl(idx), { waitUntil: 'domcontentloaded' })
+// Migre de Histoire vers le banc (#1727) : un Variant de OrigamTextareaField.story.vue devient une SCENE (meme index
+// que dans textarea-field.spec.ts ; les cases inutilisees restent vides).
+const TEXTAREA: Record<number, ReturnType<typeof instance>> = {
+    4: instance('test:TextareaFieldRichPre', { output: 'html' }),
+    5: instance('test:TextareaFieldRichPre', { output: 'markdown' }),
+    6: instance('html:div', { 'data-cy': 'textarea-rich-toolbar-filtered' }, {
+        id: 'wrap',
+        children: { default: [instance('OrigamTextareaField', { modelValue: '', mode: 'rich', toolbar: ['bold', 'italic'], label: 'Filtered toolbar' })] }
+    }),
+    13: instance('test:TextareaFieldFormatEmit'),
+    29: instance('test:TextareaFieldToolbarSlot')
+}
 
 test.describe('OrigamTextareaField — richtext mode', () => {
     test('Mode rich (HTML) — renders contenteditable host with toolbar', async ({ page }) => {
-        await gotoVariant(page, 4)
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, TEXTAREA[4])
         const editor = sandbox.locator('[data-cy="textarea-rich-html"] [data-cy="origam-textarea-rich-host"]')
         await expect(editor).toBeVisible({ timeout: ARROW_TIMEOUT })
         const ce = await editor.getAttribute('contenteditable')
@@ -51,14 +54,25 @@ test.describe('OrigamTextareaField — richtext mode', () => {
             description: 'editor.type() does not propagate to Vue v-model inside nested Histoire iframe sandbox. Verify manually: type text → pre output updates with sanitised HTML.'
         })
 
-        await gotoVariant(page, 4)
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, TEXTAREA[4])
         const editor = sandbox.locator('[data-cy="textarea-rich-html"] [data-cy="origam-textarea-rich-host"]')
         await expect(editor).toBeVisible({ timeout: ARROW_TIMEOUT })
 
         // Structural assertion: the output pre element is present in the DOM.
         const output = sandbox.locator('[data-cy="textarea-rich-html-output"]')
         await expect(output).toBeAttached({ timeout: ARROW_TIMEOUT })
+    })
+
+    // Added by the migration (#1727): the Histoire version could only assert structure (typing did not reach the v-model
+    // through the nested sandbox iframe). The bench has no iframe, so the model output is asserted for real.
+    test('Mode rich (HTML) — typing reaches the v-model output', async ({ page }) => {
+        const sandbox = await openBench(page, TEXTAREA[4])
+        const editor = sandbox.locator('[data-cy="textarea-rich-html"] [data-cy="origam-textarea-rich-host"]')
+        await expect(editor).toBeVisible({ timeout: ARROW_TIMEOUT })
+        await editor.click()
+        await page.keyboard.type('hello')
+
+        await expect(sandbox.locator('[data-cy="textarea-rich-html-output"]')).toContainText('hello', { timeout: ARROW_TIMEOUT })
     })
 
     test('Toolbar bold — clicking toggles <strong> wrapping', async ({ page }) => {
@@ -71,8 +85,7 @@ test.describe('OrigamTextareaField — richtext mode', () => {
             description: 'editor.type() does not drive <strong> wrapping in nested iframe sandbox. Bold aria-pressed toggle is asserted instead; check <strong> output manually.'
         })
 
-        await gotoVariant(page, 4)
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, TEXTAREA[4])
         const boldBtn = sandbox.locator('[data-cy="textarea-rich-html"] [data-cy="origam-rich-toolbar-bold"]')
         await expect(boldBtn).toBeVisible({ timeout: ARROW_TIMEOUT })
 
@@ -89,8 +102,7 @@ test.describe('OrigamTextareaField — richtext mode', () => {
     })
 
     test('Sanitisation — pasting <script> never lands in the DOM', async ({ page }) => {
-        await gotoVariant(page, 4)
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, TEXTAREA[4])
         const editor = sandbox.locator('[data-cy="textarea-rich-html"] [data-cy="origam-textarea-rich-host"]')
         await expect(editor).toBeVisible({ timeout: ARROW_TIMEOUT })
 
@@ -124,8 +136,7 @@ test.describe('OrigamTextareaField — richtext mode', () => {
             description: 'editor.type() does not drive the markdown v-model inside the nested iframe sandbox (and hangs). Structure is asserted; check `**` markdown output manually.'
         })
 
-        await gotoVariant(page, 5)
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, TEXTAREA[5])
         const editor = sandbox.locator('[data-cy="textarea-rich-markdown"] [data-cy="origam-textarea-rich-host"]')
         await expect(editor).toBeVisible({ timeout: ARROW_TIMEOUT })
         expect(await editor.getAttribute('contenteditable')).toBe('true')
@@ -135,8 +146,7 @@ test.describe('OrigamTextareaField — richtext mode', () => {
     })
 
     test('Prop toolbar — filtered list hides removed commands', async ({ page }) => {
-        await gotoVariant(page, 6)
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, TEXTAREA[6])
         const container = sandbox.locator('[data-cy="textarea-rich-toolbar-filtered"]')
         await expect(container).toBeVisible({ timeout: ARROW_TIMEOUT })
 
@@ -147,8 +157,7 @@ test.describe('OrigamTextareaField — richtext mode', () => {
     })
 
     test('Slot toolbar — replaces the default toolbar', async ({ page }) => {
-        await gotoVariant(page, 29)
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, TEXTAREA[29])
         const custom = sandbox.locator('[data-cy="textarea-rich-slot-toolbar-custom"]')
         await expect(custom).toBeVisible({ timeout: ARROW_TIMEOUT })
 
@@ -157,8 +166,7 @@ test.describe('OrigamTextareaField — richtext mode', () => {
     })
 
     test('Emit format — counter increments on every toolbar click', async ({ page }) => {
-        await gotoVariant(page, 13)
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, TEXTAREA[13])
         const editor = sandbox.locator('[data-cy="textarea-rich-emit-format"] [data-cy="origam-textarea-rich-host"]')
         const boldBtn = sandbox.locator('[data-cy="textarea-rich-emit-format"] [data-cy="origam-rich-toolbar-bold"]')
         await expect(editor).toBeVisible({ timeout: ARROW_TIMEOUT })
@@ -175,8 +183,7 @@ test.describe('OrigamTextareaField — richtext mode', () => {
     })
 
     test('Keyboard nav — toolbar buttons are reachable via Tab', async ({ page }) => {
-        await gotoVariant(page, 4)
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, TEXTAREA[4])
         const boldBtn = sandbox.locator('[data-cy="textarea-rich-html"] [data-cy="origam-rich-toolbar-bold"]')
         await expect(boldBtn).toBeVisible({ timeout: ARROW_TIMEOUT })
         await boldBtn.focus()
@@ -185,8 +192,7 @@ test.describe('OrigamTextareaField — richtext mode', () => {
     })
 
     test('ARIA — toolbar carries role + label, buttons have aria-pressed', async ({ page }) => {
-        await gotoVariant(page, 4)
-        const sandbox = page.frameLocator('iframe[src*="__sandbox"]')
+        const sandbox = await openBench(page, TEXTAREA[4])
         const toolbar = sandbox.locator('[data-cy="textarea-rich-html"] [data-cy="origam-rich-toolbar"]')
         await expect(toolbar).toBeVisible({ timeout: ARROW_TIMEOUT })
         expect(await toolbar.getAttribute('role')).toBe('toolbar')
