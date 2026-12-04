@@ -5,6 +5,7 @@
         "search": "Search the documentation",
         "star_count": "GitHub stars",
         "language": "Change language",
+        "language_current": "{lang}, change language",
         "showcase_grid": "Component showcase",
         "showcase_chip_list": "Chip intents",
         "playground_toolbar": "Editor toolbar",

@@ -5,6 +5,7 @@
         "search": "Rechercher dans la documentation",
         "star_count": "Étoiles GitHub",
         "language": "Changer de langue",
+        "language_current": "{lang}, changer de langue",
         "showcase_grid": "Vitrine des composants",
         "showcase_chip_list": "Intentions des chips",
         "playground_toolbar": "Barre d'outils de l'éditeur",
