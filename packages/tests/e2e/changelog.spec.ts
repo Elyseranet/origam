@@ -19,6 +19,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { waitForHydration } from './_support/hydration'
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 const releases = [...readFileSync(resolve(repo, 'CHANGELOG.md'), 'utf8').matchAll(/^## \[(\d+\.\d+)\.(\d+)\]/gm)]
@@ -30,14 +31,14 @@ const BASE = '/changelog'
 test.describe('changelog — DS-first', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('la page se charge sans erreur JS console', async ({ page }) => {
         const errors: string[] = []
         page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         expect(errors.filter(e => !e.includes('favicon') && !e.includes('DevTools'))).toHaveLength(0)
     })
 
@@ -89,7 +90,9 @@ test.describe('changelog — DS-first', () => {
     })
 
     test('les correctifs sont comptés sous leur mineure et repliés', async ({ page }) => {
-        const withPatches = page.locator('[data-cy="changelog-list"] > li').filter({ has: page.locator('[data-cy^="changelog-more-"]') }).first()
+        // Le premier panneau peut ne porter que des détails (« Show details », sans chip) : on vise une mineure
+        // qui a des correctifs, indépendamment de l'ordre des releases.
+        const withPatches = page.locator('[data-cy="changelog-list"] > li').filter({ has: page.locator('[data-cy^="changelog-more-"] .origam-expansion-panel-header .origam-chip') }).first()
         const header = withPatches.locator('.origam-expansion-panel-header').first()
         await expect(header).toHaveAttribute('aria-expanded', 'false')
         await expect(header.locator('.origam-chip').first()).toHaveText(/\d+ patch/)
@@ -171,7 +174,8 @@ test.describe('changelog — DS-first', () => {
 
         await input.fill(releases[0][1])
         await expect(entries.first().locator('h3')).toHaveText(releases[0][1])
-        expect(await entries.count()).toBeLessThan(MINORS)
+        // La plus récente est déjà la première entrée AVANT le filtrage : on attend que la liste se réduise.
+        await expect.poll(() => entries.count()).toBeLessThan(MINORS)
 
         await input.fill('zzz-aucune-version-ne-contient-ceci')
         await expect(page.locator('[data-cy="changelog-empty"]')).toBeVisible()

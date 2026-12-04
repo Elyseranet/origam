@@ -75,10 +75,15 @@ test.describe('/components/{slug} — playground engine (#1145)', () => {
     test('btn: the toolbar theme reaches the preview, light and dark', async ({ page }) => {
         await openFiche(page, 'btn')
 
-        const read = () => page.evaluate(({ engine, instance }) => {
+        // #1780 — l'instance transitionne ses couleurs et ses ombres quand le theme change : lire tout de
+        // suite rend une valeur a mi-course (`0.115423px`). On force le calcul de style (c'est lui qui
+        // demarre les transitions), puis on attend la FIN de celles de l'instance — un etat, pas un delai.
+        const read = () => page.evaluate(async ({ engine, instance }) => {
             const root = document.querySelector(engine) as HTMLElement
             const el = root.querySelector(`.pg-preview__stage ${instance}`) as HTMLElement
             const style = getComputedStyle(el)
+            void style.boxShadow
+            await Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished.catch(() => undefined)))
 
             return {
                 theme: root.getAttribute('data-theme'),

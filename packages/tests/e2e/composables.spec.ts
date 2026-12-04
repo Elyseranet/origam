@@ -17,11 +17,12 @@
  */
 
 import { expect, test } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 test.describe('Composables catalogue — /composables', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/composables')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('returns 200 — page loads without error', async ({ page }) => {
@@ -86,7 +87,7 @@ test.describe('Composable detail — /composables/use-color', () => {
 
     test.beforeEach(async ({ page }) => {
         await page.goto(`/composables/${FIRST_SLUG}`)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('returns 200 and detail article is present', async ({ page }) => {
@@ -153,7 +154,7 @@ test.describe('Composable detail — /composables/use-color', () => {
 
     test('not-found page for unknown slug', async ({ page }) => {
         await page.goto('/composables/xxxxxxxxxxx-unknown')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await expect(page.locator('[data-cy="composable-not-found"]')).toBeVisible()
         const backBtn = page.locator('[data-cy="composable-not-found-back"]')
         await expect(backBtn).toBeVisible()

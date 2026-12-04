@@ -26,8 +26,6 @@ import { requireMarketingDb } from './_support/require-marketing-db'
 
 // ── Tier 2 — Runtime (best-effort; skips if OrigamSelect won't open headlessly) ─
 
-test.use({ baseURL: 'http://localhost:3000' })
-
 test.describe('Tier 2 — Runtime: preset canvas inline CSS vars', () => {
     // #835 — ce bloc navigue vers /theming avec des presets réels, il lui faut
     // donc la base. Le contrôle statique équivalent (aucune page, aucune base)

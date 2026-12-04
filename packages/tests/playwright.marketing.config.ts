@@ -315,6 +315,16 @@ const MARKETING_GREEN_SPECS = [
     'catalog-slot-zones.spec.ts',
     'marketing-component-type-links.spec.ts',
 
+    // #1491 / #1705 / #1706 / #1707 / #1610 — specs rendues stables sur le build de production servi
+    // (`--repeat-each=5 --retries=0`, port isole, base seedee) : 255/255 pour les trois premieres + live-switch
+    // avant correctif, 165/165 pour controls, brand-presets, changelog et feedback-tokens apres.
+    'home-themes.spec.ts',
+    'marketing-theme-live-switch.spec.ts',
+    'changelog.spec.ts',
+    'marketing-brand-presets.spec.ts',
+    'marketing-theming-controls.spec.ts',
+    'theming-feedback-tokens.spec.ts',
+
     // #1517 lot 4B — les 6 cartes de la bibliotheque de la home ouvrent une VRAIE
     // categorie du catalogue (depend de la base, comme components.spec.ts).
     // Mesure d'admission : voir la PR #1534 (rouge sur la coquille de develop).

@@ -37,6 +37,7 @@
  */
 
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 // '/figma-plugin' a été ajouté par un autre agent (purge-figma-vitrine),
 // en parallèle de ce chantier — non touché ici (hors périmètre). À noter :
@@ -97,11 +98,7 @@ const OPEN_MENU_CONTENT = '.origam-menu__content:visible'
 async function waitForPrimaryNav (page: Page): Promise<void> {
     await page.locator('.primary-nav').waitFor({ state: 'visible', timeout: 15_000 })
 
-    await page.waitForFunction(
-        () => Boolean((document.querySelector('#__nuxt') as unknown as { __vue_app__?: unknown } | null)?.__vue_app__),
-        undefined,
-        { timeout: 15_000 }
-    )
+    await waitForHydration(page)
 }
 
 /**

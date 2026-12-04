@@ -17,20 +17,21 @@
 
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { waitForHydration } from './_support/hydration'
 
 const BASE = '/installation'
 
 test.describe('installation — DS-first', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('la page se charge sans erreur JS console', async ({ page }) => {
         const errors: string[] = []
         page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         const criticalErrors = errors.filter(e =>
             !e.includes('favicon') && !e.includes('DevTools')
         )
@@ -160,7 +161,7 @@ test.describe('installation — DS-first', () => {
     test('aucun débordement horizontal à 390 px', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 })
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
         expect(overflow).toBeLessThanOrEqual(0)
     })

@@ -16,6 +16,7 @@
 
 import { expect, test } from '@playwright/test'
 import { requireMarketingDb } from './_support/require-marketing-db'
+import { waitForHydration } from './_support/hydration'
 
 // #835 — voir marketing-theme-builder.spec.ts pour le contexte complet.
 requireMarketingDb()
@@ -23,7 +24,7 @@ requireMarketingDb()
 test.describe('Types — catalogue /types', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/types')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('page renders with hero badge and title', async ({ page }) => {
@@ -67,7 +68,7 @@ test.describe('Types — catalogue /types', () => {
     test('card links to detail page', async ({ page }) => {
         const colorCard = page.locator('[data-cy="types-card-color"]')
         await colorCard.click()
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await expect(page).toHaveURL('/types/color')
     })
 
@@ -91,7 +92,7 @@ test.describe('Types — catalogue /types', () => {
 test.describe('Types — detail /types/color', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/types/color')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('page is accessible (no not-found state)', async ({ page }) => {
@@ -194,7 +195,7 @@ test.describe('Types — detail /types/color', () => {
 test.describe('Types — detail /types/rounded (enum values)', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/types/rounded')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('page renders with TRounded title', async ({ page }) => {
@@ -243,8 +244,7 @@ test.describe('Types — detail /types/rounded (enum values)', () => {
 test.describe('Types — not found slug', () => {
     test('unknown slug shows not-found state with back button', async ({ page }) => {
         await page.goto('/types/this-type-does-not-exist-xyz')
-        await page.waitForLoadState('networkidle')
-
+        await waitForHydration(page)
         const notFound = page.locator('[data-cy="type-not-found"]')
         await expect(notFound).toBeVisible()
 
