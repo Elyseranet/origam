@@ -268,7 +268,7 @@ export async function deleteInternalComponentEntries (manager: EntityManager, sl
  *     renamed; the same rule every other reconciliation here applies).
  *   • relation with no slug and no matching entry stays: a text-only mention (`color.util.ts`).
  *   • `parent_slug` naming no live entry of the same kind → cleared (a family directory without a
- *     homonymous head component, e.g. `Grids/`).
+ *     homonymous head component, e.g. `Grids/`), unless the entry has no category (see below).
  *
  * Rows an editor locked (`edited_by_user`) are never touched.
  */
@@ -307,6 +307,10 @@ export async function settleCatalogueLinks (manager: EntityManager) {
 
     for (const e of entries) {
         if (!e.parent_slug || bySlug.get(e.parent_slug)?.has(e.kind)) continue
+        // An entry with no category is not in the index; the family pointer is what keeps it out of the main
+        // prev/next sequence (it would otherwise be queued at the tail and break "prev/next == index").
+        // It is a data gap to fill (category), not a link to drop.
+        if (!e.category) continue
         await manager.update(DocEntry, { id: e.id }, { parent_slug: null })
         out.parentsCleared++
     }

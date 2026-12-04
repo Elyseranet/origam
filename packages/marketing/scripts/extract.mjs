@@ -438,7 +438,9 @@ export function extractFile (domainKey, file, program, checker) {
  * catalogue that would otherwise announce test hooks as public API.
  ********************************************************/
 function composableOfFile (file, results) {
-    const base = path.basename(file, '.composable.ts')
+    // `use-audio-player.composable.ts` already carries the prefix: without this strip
+    // the slug came out `use-use-audio-player`, a twin of the curated `use-audio-player` (#1694).
+    const base = path.basename(file, '.composable.ts').replace(/^use-/, '')
     const slug = `use-${toSlug(base, 'standard')}`
     const expected = `use${base.charAt(0).toUpperCase()}${base.slice(1)}`.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
     const candidates = results.filter(r => /^use[A-Z]/.test(r.name))

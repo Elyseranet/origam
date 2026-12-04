@@ -139,7 +139,8 @@ export function scanLinks (seeds) {
                 const hits = byName.get(r.to_name) ?? byName.get(String(r.to_name ?? '').replace(/^Origam/, '')) ?? []
                 if (hits.length === 1) found.push({ id: `${id}: ${r.rel_type} '${r.to_name}' has no target`, detail: `Resolves to ${hits[0]} — run docs:sync.` })
             }
-            if (entry.parent_slug && !kindsBySlug.get(entry.parent_slug)?.has(kind)) {
+            // An uncategorised entry keeps its pointer on purpose (settleCatalogueLinks): it is not in the index.
+            if (entry.parent_slug && entry.category && !kindsBySlug.get(entry.parent_slug)?.has(kind)) {
                 found.push({ id: `${id}: parent_slug '${entry.parent_slug}'`, detail: `No ${kind} has this slug.` })
             }
         }
@@ -215,9 +216,10 @@ function runSelfTest () {
         eq(scanLinks(mk('color.util.ts')).length, 0, 'texte seul')
     })
     check('parent_slug sans tete -> rouge ; avec tete -> vert', () => {
-        const mk = (parent) => ({ component: { entries: [entry('head'), { entry: { slug: 'kid', name: 'K', parent_slug: parent } }] } })
+        const mk = (parent, category = 'Cat') => ({ component: { entries: [entry('head'), { entry: { slug: 'kid', name: 'K', category, parent_slug: parent } }] } })
         eq(scanLinks(mk('grids')).length, 1, 'orphelin')
         eq(scanLinks(mk('head')).length, 0, 'conforme')
+        eq(scanLinks(mk('grids', '')).length, 0, 'sans categorie : hors index, pointeur conserve')
     })
     check('estampille SQL : egale -> vert ; differente ou absente -> rouge', () => {
         const sql = (h) => `INSERT INTO public.doc_meta (id, key, value) VALUES ('1', 'seed_fixture_hash', '${h}');`

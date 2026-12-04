@@ -1,7 +1,7 @@
 {
   "kind": "type",
-  "exportedAt": "2026-12-03T16:44:41.771Z",
-  "sourceCommit": "8ae0bec6e",
+  "exportedAt": "2026-12-04T15:58:55.824Z",
+  "sourceCommit": "9b0fa2a7c",
   "entryCount": 521,
   "entries": [
     {
@@ -26382,7 +26382,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export type TStateEffectProps =\n    & IColorProps\n    & IBgColorProps\n    & IBorderProps\n    & IRoundedProps\n    & IElevationProps\n    & IPaddingProps\n    & IMarginProps\n    & IOpacityProps\n    & { gap?: boolean | number | string }",
+        "definition": "export type TStateEffectProps =\n    & IColorProps\n    & IBgColorProps\n    & IBorderProps\n    & IRoundedProps\n    & IElevationProps\n    & IPaddingProps\n    & IMarginProps\n    & IOpacityProps\n    & ITonalProps\n    & { gap?: boolean | number | string }",
         "signature": null,
         "tag": null,
         "value": null,
@@ -27194,16 +27194,16 @@
           "description_fallback": "Opens the link editor for the current selection — inserts or edits an anchor tag."
         },
         {
-          "value": "italic",
-          "position": 1,
-          "description_key": "types.detail.textarea_toolbar_command.italic",
-          "description_fallback": "Toggles italic on the current selection. Keyboard shortcut: Ctrl/Cmd+I."
-        },
-        {
           "value": "bold",
-          "position": 2,
+          "position": 1,
           "description_key": "types.detail.textarea_toolbar_command.bold",
           "description_fallback": "Toggles bold on the current selection. Keyboard shortcut: Ctrl/Cmd+B."
+        },
+        {
+          "value": "italic",
+          "position": 2,
+          "description_key": "types.detail.textarea_toolbar_command.italic",
+          "description_fallback": "Toggles italic on the current selection. Keyboard shortcut: Ctrl/Cmd+I."
         },
         {
           "value": "underline",

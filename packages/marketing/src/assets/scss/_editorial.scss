@@ -113,3 +113,19 @@ $editorial-surfaces: (
         color: var(--origam-color__text---secondary);
     }
 }
+
+/*
+ * Le bourgeon de cerisier d'une carte mise en avant (#1648) : l'aquarelle `ENSO_SAKURA_CORNER`,
+ * posée par la classe globale `.enso-art` + `ensoArtVars()`, dans l'angle d'une carte. Le parent
+ * est `position: relative` ; l'appelant donne l'ancrage (`inset`). Même opacité que les tuiles
+ * « mise en avant » du catalogue (`--catalog-tile__sakura---opacity`, clair et sombre).
+ */
+@mixin editorial-sakura-corner($width) {
+    position: absolute;
+    z-index: 0;
+    inline-size: $width;
+    aspect-ratio: var(--enso-art-ratio);
+    background: var(--enso-art) center / contain no-repeat;
+    opacity: var(--catalog-tile__sakura---opacity);
+    pointer-events: none;
+}
