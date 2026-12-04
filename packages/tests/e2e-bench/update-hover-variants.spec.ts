@@ -59,7 +59,8 @@ test.describe(`${VARIANT_TITLE} Variants (#1152)`, () => {
             await target.hover()
             if (hoverClass) await expect(target).toHaveClass(new RegExp(`\\b${hoverClass}\\b`))
 
-            await page.mouse.move(0, 0)
+            // not (0, 0): the bench frame zeroes the body margin (L5), so a component at the top-left covers the origin
+            await page.mouse.move(page.viewportSize()!.width - 1, page.viewportSize()!.height - 1)
             if (hoverClass) await expect(target).not.toHaveClass(new RegExp(`\\b${hoverClass}\\b`))
         })
     }

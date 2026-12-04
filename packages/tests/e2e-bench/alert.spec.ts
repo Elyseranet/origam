@@ -300,7 +300,8 @@ test.describe('OrigamAlert', () => {
             await alert.hover()
             await expect(alert).toHaveClass(/origam-alert--hover/)
 
-            await page.mouse.move(0, 0)
+            // not (0, 0): the bench frame zeroes the body margin (L5), so a component at the top-left covers the origin
+            await page.mouse.move(page.viewportSize()!.width - 1, page.viewportSize()!.height - 1)
             await expect(alert).not.toHaveClass(/origam-alert--hover/)
         })
     })
