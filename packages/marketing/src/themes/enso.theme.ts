@@ -43,7 +43,6 @@ const components = {
     // pas de `rounded` : il écraserait le rond de la variante `circular` (mesuré : un carré de 12 px)
     'origam-skeleton': { bgColor: 'var(--origam-color__surface---overlay)' },
     'origam-empty-state': { iconColor: 'primary' },
-    'origam-alert': ALERT_C,
     // --- lot E (#1649) : Overlay & Surface, Typography, Utilities ---
     // Dialog : surface FLOTTANTE (ombre lg) ; les props passent par la carte qu'il enveloppe.
     'origam-dialog': { ...PAPER_SURFACE, bgColor: RAISED, elevation: 'lg' },
