@@ -200,7 +200,7 @@ test.describe('playground — multi-component scene and snippets (#1144)', () =>
         test(`axe-core: zero violation on the ${name} default snippet`, async ({ page }) => {
             test.slow()
             await openComponent(page, name)
-            await expect(preview(page).locator('[data-cy="playground-preview-instance"]').first()).toBeVisible()
+            await expect(preview(page).locator('[data-playground-instance]').first()).toBeVisible()
 
             await expectNoViolation(page)
         })

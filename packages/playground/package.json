@@ -28,9 +28,12 @@
     "meta:catalog": "node scripts/generate-catalog.mjs",
     "meta:catalog:check": "node scripts/generate-catalog.mjs --check",
     "type-check": "vue-tsc --noEmit -p tsconfig.json",
-    "dev": "vite --config vite.host.config.ts"
+    "dev": "vite --config vite.host.config.ts",
+    "build": "vite build --config vite.host.config.ts",
+    "preview": "vite preview --config vite.host.config.ts"
   },
   "dependencies": {
+    "@mdi/font": "^7.4.47",
     "origam": "workspace:*",
     "vue": "3.5.46"
   },

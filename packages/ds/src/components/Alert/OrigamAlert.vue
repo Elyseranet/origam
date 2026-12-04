@@ -468,21 +468,25 @@
     &--warning {
       --origam-alert---background-color: var(--origam-alert--warning---bg, var(--origam-color__feedback--warning---bg, rgb(251, 140, 0)));
       --origam-alert---color: var(--origam-alert--warning---fg, var(--origam-color__feedback--warning---fg, #ffffff));
+      --origam-alert---border-color: var(--origam-alert--warning---border, var(--origam-color__feedback--warning---border));
     }
 
     &--success {
       --origam-alert---background-color: var(--origam-alert--success---bg, var(--origam-color__feedback--success---bg, rgb(76, 175, 80)));
       --origam-alert---color: var(--origam-alert--success---fg, var(--origam-color__feedback--success---fg, #ffffff));
+      --origam-alert---border-color: var(--origam-alert--success---border, var(--origam-color__feedback--success---border));
     }
 
     &--info {
       --origam-alert---background-color: var(--origam-alert--info---bg, var(--origam-color__feedback--info---bg, rgb(33, 150, 243)));
       --origam-alert---color: var(--origam-alert--info---fg, var(--origam-color__feedback--info---fg, #ffffff));
+      --origam-alert---border-color: var(--origam-alert--info---border, var(--origam-color__feedback--info---border));
     }
 
     &--error {
       --origam-alert---background-color: var(--origam-alert--danger---bg, var(--origam-color__feedback--danger---bg, rgb(207, 102, 121)));
       --origam-alert---color: var(--origam-alert--danger---fg, var(--origam-color__feedback--danger---fg, #ffffff));
+      --origam-alert---border-color: var(--origam-alert--danger---border, var(--origam-color__feedback--danger---border));
     }
 
     &--absolute {

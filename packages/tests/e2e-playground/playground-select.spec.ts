@@ -70,7 +70,7 @@ test.describe('playground — Chart* snippets (#1164)', () => {
         test(`${name}: the default snippet paints an svg, not the empty state`, async ({ page }) => {
             await openComponent(page, name)
 
-            const instance = stage(page).locator('[data-cy="playground-preview-instance"]').first()
+            const instance = stage(page).locator('[data-playground-instance]').first()
 
             await expect(instance).toBeVisible()
             await expect(stage(page).locator('[data-cy="playground-preview-error"]')).toHaveCount(0)
@@ -122,7 +122,7 @@ test.describe('playground — selection by click in the preview (#1164)', () => 
         /* One instance: no selection mode to offer at all (#1173). */
         await expect(toggle(page)).toHaveCount(0)
 
-        await stage(page).locator('[data-cy="playground-preview-instance"]').click()
+        await stage(page).locator('[data-playground-instance]').click()
 
         await expect(stage(page).locator('[aria-expanded]').first()).toHaveAttribute('aria-expanded', 'true')
         await expect(page.getByRole('listbox').filter({ visible: true })).toHaveCount(1)
