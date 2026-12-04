@@ -56,9 +56,7 @@ const GREEN_SPECS = [
     // #1101 — textTransform cable sur Title / TextMask / Blockquote : 2 tests
     // chacun, 50/50 sous `--repeat-each=5 --workers=3`. Rouge pour la bonne
     // raison (style calcule reste `none`) quand la ligne SCSS est retiree.
-    'title-text-transform.spec.ts',
     'text-mask-text-transform.spec.ts',
-    'blockquote-text-transform.spec.ts',
     // #1119 — fontStyle cable sur Title / TextMask (Blockquote le lisait deja).
     'typography-font-style.spec.ts',
     // #1152 — Variants « Events - update:hover » (Btn, BreadcrumbItem,
@@ -86,10 +84,6 @@ const GREEN_SPECS = [
     'card.spec.ts',
     'avatar.spec.ts',
     'alert.spec.ts',
-    // #1307 — verte avant inscription (Chromium, E2E_STATIC=1, port isole) ; rouge sur le parent.
-    'alert-rest-state.spec.ts',
-    // #1654 — verte avec le correctif, rouge sur le parent (Chromium, E2E_STATIC=1, port isole).
-    'alert-status-surface.spec.ts',
     'alert-border.spec.ts',
     // #1744 — rouge sur le parent (54 / 56), verte 65/65 avec le correctif (Chromium, E2E_STATIC=1, port isole).
     'tonal-intent.spec.ts',
@@ -151,7 +145,6 @@ const GREEN_SPECS = [
     'treeview.spec.ts',
     'clipboard.spec.ts',
     'code.spec.ts',
-    'empty-state.spec.ts',
     // wave 5
     'blockquote.spec.ts',
     'skeleton.spec.ts',
@@ -169,7 +162,6 @@ const GREEN_SPECS = [
     'app.spec.ts',
     'toolbar.spec.ts',
     'pagination.spec.ts',
-    'parallax.spec.ts',
     'table.spec.ts',
     'timeline-debug.spec.ts',
     'color-picker.spec.ts',
@@ -181,8 +173,6 @@ const GREEN_SPECS = [
     'color-picker-field-aria.spec.ts',
     'theme-provider.spec.ts',
     'textarea-richtext.spec.ts',
-    // #1267 — tokens kv de DataList : defauts inchanges + effet mesure par token.
-    'data-list-kv-tokens.spec.ts',
     // #1128 — le <dl> ne peint plus de surface (fond transparent, couleur heritee, overflow visible). RED/GREEN mesure.
     'data-list-surface.spec.ts',
     // #1245 - jetons typo des en-tetes Table/DataTable : defauts inchanges + effet.

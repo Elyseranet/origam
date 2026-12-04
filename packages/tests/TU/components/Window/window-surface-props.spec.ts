@@ -7,7 +7,7 @@
 //
 // ⛔ jsdom's getComputedStyle NEVER resolves var() (see root CLAUDE.md) — so
 // this spec asserts on `wrapper.classes()` only (reliable under jsdom). The
-// companion e2e spec (`packages/tests/e2e/window-surface-props.spec.ts`)
+// companion e2e spec (`packages/tests/e2e-bench/window-surface-props.spec.ts`)
 // proves the CSS actually paints in a real browser.
 
 import { describe, expect, it, vi } from 'vitest'
