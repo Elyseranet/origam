@@ -1,8 +1,8 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-04T16:02:28.754Z",
-  "sourceCommit": "64c24ed97",
-  "entryCount": 215,
+  "exportedAt": "2026-12-04T19:41:54.215Z",
+  "sourceCommit": "2cd0d29eb",
+  "entryCount": 216,
   "entries": [
     {
       "entry": {
@@ -470,8 +470,8 @@
               "label": "closable",
               "props": {
                 "text": "Click × to close.",
-                "color": "primary",
                 "title": "Dismissable",
+                "status": "info",
                 "closable": true
               }
             }
@@ -76872,7 +76872,7 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-grids--design",
-        "parent_slug": "grids",
+        "parent_slug": null,
         "kind_extra": {
           "a11y": {
             "notes": [
@@ -78000,16 +78000,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "family",
-          "to_kind": "component",
-          "to_slug": "grids",
-          "to_name": "Grids",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.grids.description",
-          "description_fallback": "Responsive 12-column grid system (Container, Row, Col, Spacer)."
-        },
         {
           "rel_type": "family",
           "to_kind": "component",
@@ -86318,7 +86308,7 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-grids--design",
-        "parent_slug": "grids",
+        "parent_slug": null,
         "kind_extra": {
           "a11y": {
             "notes": [
@@ -87179,16 +87169,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "family",
-          "to_kind": "component",
-          "to_slug": "grids",
-          "to_name": "Grids",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.grids.description",
-          "description_fallback": "Responsive 12-column grid system (Container, Row, Col, Spacer)."
-        },
         {
           "rel_type": "family",
           "to_kind": "component",
@@ -114358,7 +114338,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-fade",
+          "to_slug": "fade",
           "to_name": "Fade",
           "prop_name": null,
           "position": 2,
@@ -114368,7 +114348,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-slide-x",
+          "to_slug": "slide-x",
           "to_name": "SlideX",
           "prop_name": null,
           "position": 3,
@@ -114378,7 +114358,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-slide-y",
+          "to_slug": "slide-y",
           "to_name": "SlideY",
           "prop_name": null,
           "position": 4,
@@ -114388,7 +114368,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-scale-rotate",
+          "to_slug": "scale-rotate",
           "to_name": "ScaleRotate",
           "prop_name": null,
           "position": 5,
@@ -114745,7 +114725,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-fade",
+          "to_slug": "fade",
           "to_name": "Fade",
           "prop_name": null,
           "position": 2,
@@ -114755,7 +114735,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-slide-x",
+          "to_slug": "slide-x",
           "to_name": "SlideX",
           "prop_name": null,
           "position": 3,
@@ -114765,7 +114745,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-slide-y",
+          "to_slug": "slide-y",
           "to_name": "SlideY",
           "prop_name": null,
           "position": 4,
@@ -114775,7 +114755,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-scale-rotate",
+          "to_slug": "scale-rotate",
           "to_name": "ScaleRotate",
           "prop_name": null,
           "position": 5,
@@ -122533,6 +122513,1117 @@
     {
       "entry": {
         "kind": "component",
+        "slug": "figure",
+        "name": "Figure",
+        "category": "Data Display",
+        "domain": null,
+        "icon": "mdi-image-frame",
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": null,
+        "tag": "origam-figure",
+        "value": null,
+        "source_file": "packages/ds/src/components/Figure/OrigamFigure.vue",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "story_url": null,
+        "parent_slug": null,
+        "kind_extra": {
+          "playground": {
+            "controls": [
+              {
+                "kind": "select",
+                "prop": "color",
+                "options": [
+                  {
+                    "label": "(none)",
+                    "value": ""
+                  },
+                  {
+                    "label": "primary",
+                    "value": "primary"
+                  },
+                  {
+                    "label": "secondary",
+                    "value": "secondary"
+                  },
+                  {
+                    "label": "success",
+                    "value": "success"
+                  },
+                  {
+                    "label": "danger",
+                    "value": "danger"
+                  },
+                  {
+                    "label": "warning",
+                    "value": "warning"
+                  },
+                  {
+                    "label": "info",
+                    "value": "info"
+                  }
+                ],
+                "labelKey": "components.figure.playground.color",
+                "defaultValue": "",
+                "labelFallback": "Color / Intent"
+              },
+              {
+                "kind": "select",
+                "prop": "bgColor",
+                "options": [
+                  {
+                    "label": "(none)",
+                    "value": ""
+                  },
+                  {
+                    "label": "primary",
+                    "value": "primary"
+                  },
+                  {
+                    "label": "secondary",
+                    "value": "secondary"
+                  },
+                  {
+                    "label": "success",
+                    "value": "success"
+                  },
+                  {
+                    "label": "danger",
+                    "value": "danger"
+                  },
+                  {
+                    "label": "warning",
+                    "value": "warning"
+                  },
+                  {
+                    "label": "info",
+                    "value": "info"
+                  }
+                ],
+                "labelKey": "components.figure.playground.bg_color",
+                "defaultValue": "",
+                "labelFallback": "Background color"
+              },
+              {
+                "kind": "select",
+                "prop": "elevation",
+                "options": [
+                  {
+                    "label": "(default)",
+                    "value": ""
+                  },
+                  {
+                    "label": "string",
+                    "value": "string"
+                  },
+                  {
+                    "label": "number",
+                    "value": "number"
+                  }
+                ],
+                "labelKey": "components.figure.playground.elevation",
+                "defaultValue": "",
+                "labelFallback": "Elevation"
+              },
+              {
+                "kind": "select",
+                "prop": "captionPosition",
+                "options": [
+                  {
+                    "label": "(default)",
+                    "value": ""
+                  },
+                  {
+                    "label": "BLOCK.TOP",
+                    "value": "BLOCK.TOP"
+                  },
+                  {
+                    "label": "top",
+                    "value": "top"
+                  },
+                  {
+                    "label": "BLOCK.BOTTOM",
+                    "value": "BLOCK.BOTTOM"
+                  },
+                  {
+                    "label": "bottom",
+                    "value": "bottom"
+                  }
+                ],
+                "labelKey": "components.figure.playground.caption_position",
+                "defaultValue": "",
+                "labelFallback": "Caption Position"
+              },
+              {
+                "kind": "select",
+                "prop": "margin",
+                "options": [
+                  {
+                    "label": "(default)",
+                    "value": ""
+                  },
+                  {
+                    "label": "string",
+                    "value": "string"
+                  },
+                  {
+                    "label": "number",
+                    "value": "number"
+                  },
+                  {
+                    "label": "false",
+                    "value": "false"
+                  },
+                  {
+                    "label": "true",
+                    "value": "true"
+                  }
+                ],
+                "labelKey": "components.figure.playground.margin",
+                "defaultValue": "",
+                "labelFallback": "Margin"
+              },
+              {
+                "kind": "select",
+                "prop": "marginTop",
+                "options": [
+                  {
+                    "label": "(default)",
+                    "value": ""
+                  },
+                  {
+                    "label": "string",
+                    "value": "string"
+                  },
+                  {
+                    "label": "number",
+                    "value": "number"
+                  },
+                  {
+                    "label": "false",
+                    "value": "false"
+                  },
+                  {
+                    "label": "true",
+                    "value": "true"
+                  }
+                ],
+                "labelKey": "components.figure.playground.margin_top",
+                "defaultValue": "",
+                "labelFallback": "Margin Top"
+              },
+              {
+                "kind": "select",
+                "prop": "marginLeft",
+                "options": [
+                  {
+                    "label": "(default)",
+                    "value": ""
+                  },
+                  {
+                    "label": "string",
+                    "value": "string"
+                  },
+                  {
+                    "label": "number",
+                    "value": "number"
+                  },
+                  {
+                    "label": "false",
+                    "value": "false"
+                  },
+                  {
+                    "label": "true",
+                    "value": "true"
+                  }
+                ],
+                "labelKey": "components.figure.playground.margin_left",
+                "defaultValue": "",
+                "labelFallback": "Margin Left"
+              },
+              {
+                "kind": "select",
+                "prop": "marginBottom",
+                "options": [
+                  {
+                    "label": "(default)",
+                    "value": ""
+                  },
+                  {
+                    "label": "string",
+                    "value": "string"
+                  },
+                  {
+                    "label": "number",
+                    "value": "number"
+                  },
+                  {
+                    "label": "false",
+                    "value": "false"
+                  },
+                  {
+                    "label": "true",
+                    "value": "true"
+                  }
+                ],
+                "labelKey": "components.figure.playground.margin_bottom",
+                "defaultValue": "",
+                "labelFallback": "Margin Bottom"
+              }
+            ],
+            "defaultSlotContent": "Content"
+          }
+        },
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [
+        {
+          "name": "caption",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 0,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "credit",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 1,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "captionPosition",
+          "type_label": "TBlock",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 2,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "id",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 3,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "class",
+          "type_label": "string | Array<string> | object",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 4,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "style",
+          "type_label": "string | Array<string> | object | StyleValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 5,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "height",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 6,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "maxHeight",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 7,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "maxWidth",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 8,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "minHeight",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 9,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "minWidth",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 10,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "width",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 11,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "margin",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 12,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginTop",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 13,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginLeft",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 14,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginBottom",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 15,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginRight",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 16,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginBlock",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 17,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginInline",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 18,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginInlineStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 19,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginInlineEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 20,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginBlockStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 21,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "marginBlockEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 22,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "padding",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 23,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingTop",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 24,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingLeft",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 25,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingBottom",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 26,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingRight",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 27,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingBlock",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 28,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingInline",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 29,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingInlineStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 30,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingInlineEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 31,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingBlockStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 32,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "paddingBlockEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 33,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "rounded",
+          "type_label": "TBoxValue | TRounded | null",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 34,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedTopRight",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 35,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedTopLeft",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 36,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedBottomLeft",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 37,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedBottomRight",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 38,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedStartStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 39,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedStartEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 40,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedEndStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 41,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedEndEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 42,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "border",
+          "type_label": "boolean | number | string | TDirectionBoth | Array<TDirectionBoth>",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 43,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderTop",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 44,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderLeft",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 45,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBottom",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 46,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderRight",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 47,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBlock",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 48,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInline",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 49,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInlineStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 50,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInlineEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 51,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBlockStart",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 52,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBlockEnd",
+          "type_label": "TBoxValue",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 53,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderColor",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 54,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderStyle",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 55,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderTopColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 56,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderRightColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 57,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBottomColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 58,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderLeftColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 59,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInlineStartColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 60,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInlineEndColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 61,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBlockStartColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 62,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderBlockEndColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 63,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "elevation",
+          "type_label": "TElevation",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 64,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "color",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 65,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "bgColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 66,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [
+        {
+          "slot": "default",
+          "slot_props": "—",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "slot": "caption",
+          "slot_props": "—",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "slot": "credit",
+          "slot_props": "—",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "component",
         "slug": "file-field",
         "name": "FileField",
         "category": "Form & Input",
@@ -128055,18 +129146,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "related",
-          "to_kind": "component",
-          "to_slug": "grids",
-          "to_name": "Grids (Container / Row / Col)",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.grids.description",
-          "description_fallback": "Bootstrap-style 12-column responsive grid system (Container, Row, Col, Spacer)."
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -129269,7 +130349,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "icon-class",
+          "to_slug": "class-icon",
           "to_name": "ClassIcon",
           "prop_name": null,
           "position": 0,
@@ -129279,7 +130359,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "icon-svg",
+          "to_slug": "svg-icon",
           "to_name": "SvgIcon",
           "prop_name": null,
           "position": 1,
@@ -129289,7 +130369,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "icon-component",
+          "to_slug": "component-icon",
           "to_name": "ComponentIcon",
           "prop_name": null,
           "position": 2,
@@ -129299,7 +130379,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "icon-ligature",
+          "to_slug": "ligature-icon",
           "to_name": "LigatureIcon",
           "prop_name": null,
           "position": 3,
@@ -133536,16 +134616,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "family",
-          "to_kind": "component",
-          "to_slug": "item",
-          "to_name": "Item",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.item.description",
-          "description_fallback": "A single registered item inside an ItemGroup. Provides its selection state to consumers via the default slot."
-        },
         {
           "rel_type": "related",
           "to_kind": "component",
@@ -146953,16 +148023,6 @@
         {
           "rel_type": "related",
           "to_kind": "component",
-          "to_slug": "grids",
-          "to_name": "Grids",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.grids.description",
-          "description_fallback": "Uniform grid layout — use Grids for equal-height cards, Masonry for variable-height items."
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "component",
           "to_slug": "virtual-scroll",
           "to_name": "VirtualScroll",
           "prop_name": null,
@@ -146991,7 +148051,7 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-audio--design",
-        "parent_slug": "media",
+        "parent_slug": null,
         "kind_extra": {
           "a11y": {
             "notes": [
@@ -147654,16 +148714,6 @@
         {
           "rel_type": "related",
           "to_kind": "component",
-          "to_slug": "media",
-          "to_name": "Media",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.media.description",
-          "description_fallback": "Family root entry for the media controls (controller + scrubber + volume)."
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "component",
           "to_slug": "media-scrubber",
           "to_name": "MediaScrubber",
           "prop_name": null,
@@ -147712,7 +148762,7 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-audio--design",
-        "parent_slug": "media",
+        "parent_slug": null,
         "kind_extra": {
           "a11y": {
             "notes": [
@@ -148522,16 +149572,6 @@
         {
           "rel_type": "related",
           "to_kind": "component",
-          "to_slug": "media",
-          "to_name": "Media",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.media.description",
-          "description_fallback": "Media family root (controller + scrubber + volume)."
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "component",
           "to_slug": "media-controller",
           "to_name": "MediaController",
           "prop_name": null,
@@ -148570,7 +149610,7 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-media-volume-control--design",
-        "parent_slug": "media",
+        "parent_slug": null,
         "kind_extra": {
           "a11y": {
             "notes": [
@@ -149019,16 +150059,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "family",
-          "to_kind": "component",
-          "to_slug": "media",
-          "to_name": "Media",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.media.description",
-          "description_fallback": "Full-featured media player with controls, scrubber and volume."
-        },
         {
           "rel_type": "family",
           "to_kind": "component",
@@ -179167,7 +180197,7 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": "/stories/?story=components-grids--design",
-        "parent_slug": "grids",
+        "parent_slug": null,
         "kind_extra": {
           "a11y": {
             "notes": [
@@ -180401,16 +181431,6 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "grids",
-          "to_name": "Grids",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.grids.description",
-          "description_fallback": "Responsive 12-column grid system based on CSS Grid."
-        },
-        {
-          "rel_type": "family",
-          "to_kind": "component",
           "to_slug": "container",
           "to_name": "Container",
           "prop_name": null,
@@ -180741,7 +181761,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-fade",
+          "to_slug": "fade",
           "to_name": "Fade",
           "prop_name": null,
           "position": 1,
@@ -191577,7 +192597,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-fade",
+          "to_slug": "fade",
           "to_name": "Fade",
           "prop_name": null,
           "position": 1,
@@ -191938,7 +192958,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-fade",
+          "to_slug": "fade",
           "to_name": "Fade",
           "prop_name": null,
           "position": 1,
@@ -195093,7 +196113,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "grids",
+          "to_slug": "row",
           "to_name": "Row",
           "prop_name": null,
           "position": 2,
@@ -206551,18 +207571,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "family",
-          "to_kind": "component",
-          "to_slug": "rich-toolbar",
-          "to_name": "RichToolbar",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.catalog.rich_toolbar.description",
-          "description_fallback": "Formatting toolbar shown above a rich TextareaField."
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
@@ -214498,7 +215507,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-fade",
+          "to_slug": "fade",
           "to_name": "Fade",
           "prop_name": null,
           "position": 0,
@@ -214508,7 +215517,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-slide-x",
+          "to_slug": "slide-x",
           "to_name": "SlideX",
           "prop_name": null,
           "position": 1,
@@ -214518,7 +215527,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-slide-y",
+          "to_slug": "slide-y",
           "to_name": "SlideY",
           "prop_name": null,
           "position": 2,
@@ -214528,7 +215537,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-expand-x",
+          "to_slug": "expand-x",
           "to_name": "ExpandX",
           "prop_name": null,
           "position": 3,
@@ -214538,7 +215547,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-expand-y",
+          "to_slug": "expand-y",
           "to_name": "ExpandY",
           "prop_name": null,
           "position": 4,
@@ -214548,7 +215557,7 @@
         {
           "rel_type": "family",
           "to_kind": "component",
-          "to_slug": "transition-scale-rotate",
+          "to_slug": "scale-rotate",
           "to_name": "ScaleRotate",
           "prop_name": null,
           "position": 5,
@@ -217877,18 +218886,7 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "related",
-          "to_kind": "component",
-          "to_slug": "media",
-          "to_name": "Media",
-          "prop_name": null,
-          "position": 0,
-          "description_key": "components.related.media.description",
-          "description_fallback": "OrigamMedia is the image/iframe companion. Video shares media-player composables with it."
-        }
-      ]
+      "relations": []
     },
     {
       "entry": {
