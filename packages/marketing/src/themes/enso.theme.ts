@@ -36,6 +36,16 @@ const components = {
     'origam-textarea-field': { variant: 'outlined', rounded: 'lg' },
     'origam-number-field': { variant: 'outlined', rounded: 'lg' },
     'origam-password-field': { variant: 'outlined', rounded: 'lg' },
+    // Form & Input (#1649 lot B) : boutons, contrôles de sélection et champs hors famille texte
+    'origam-btn': { variant: 'tonal', rounded: 'lg', elevation: 'none' }, // le défaut du DS (variant text, élevation du token) ne suit pas le langage enso : à plat, tonal, 12 px
+    'origam-checkbox': { color: 'primary' },
+    'origam-radio': { color: 'primary' },
+    // origam-switch : pas de `color` tant que #1661 est ouvert — la piste active reste grise, le pouce violet y tombe à 1,14:1 (< 3:1, mesuré clair et sombre)
+    'origam-slider-field': { color: 'primary' },
+    'origam-file-field': { rounded: 'lg' },
+    'origam-otp-input-field': { variant: 'outlined', rounded: 'lg' },
+    'origam-color-picker-field': { variant: 'outlined', rounded: 'lg' },
+    'origam-date-picker-field': { variant: 'outlined', rounded: 'lg' },
     'origam-progress-linear': { color: 'primary', rounded: true },
     // Lot A (#1649) : Feedback & Status. Le Snackbar flotte (ombre lg) ; sa teinte par statut passe par `tonal`.
     'origam-alert': ALERT_TONAL,

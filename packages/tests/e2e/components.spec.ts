@@ -279,7 +279,7 @@ test.describe('/components/btn — page détail', () => {
         const instance = engine.locator('.pg-preview__stage [data-playground-instance]').first()
         await expect(instance).toBeVisible()
         await expect(instance).toHaveClass(/origam-btn/)
-        await expect(instance).not.toHaveClass(/origam-btn--variant-tonal/)
+        await expect(instance).not.toHaveClass(/origam-btn--variant-outlined/)
 
         await engine.locator('[data-cy="playground-dock-handle"]').click()
         const code = engine.locator('[data-cy="playground-code"] code')
@@ -287,8 +287,8 @@ test.describe('/components/btn — page détail', () => {
         const initialCodeText = await code.textContent()
 
         await engine.locator('[data-cy="playground-control-input-variant"]').click()
-        await page.getByRole('option', { name: 'tonal', exact: true }).click()
-        await expect(instance).toHaveClass(/origam-btn--variant-tonal/)
+        await page.getByRole('option', { name: 'outlined', exact: true }).click()
+        await expect(instance).toHaveClass(/origam-btn--variant-outlined/)
         await expect(code).not.toHaveText(initialCodeText ?? '')
     })
 
