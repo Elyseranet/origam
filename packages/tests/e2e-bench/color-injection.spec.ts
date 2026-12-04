@@ -2,6 +2,10 @@ import { expect, test } from '@playwright/test'
 import { instance, openBench } from './_support/bench'
 
 /**
+ * Migrated from `e2e/color-injection.spec.ts` (Histoire, #1727 L6): the `Injection guard` Variant
+ * of the ColorGradient story, as a scene (its 4 instances are Btn / Title, the component itself
+ * is not mounted). Test bodies unchanged apart from the navigation.
+ *
  * #1674 — a colour value must never produce more than one declaration.
  * Real browser: `getComputedStyle` is the verdict (jsdom cannot resolve this).
  */

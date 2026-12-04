@@ -55,12 +55,15 @@ export function measure (root = defaultRoot, now = new Date()) {
     const chartBody = block(read(root, `${ds}/src/enums/Chart/chart.enum.ts`), 'enum CHART_TYPE', '{', '}', 'CHART_TYPE')
     const chartTypes = (chartBody.match(/^\s*[A-Z_]+\s*=/gm) ?? []).length
 
-    // story balayée = chaîne littérale du tableau SWEPT_STORIES (après le « = », pas le type `string[]`)
-    const swept = read(root, 'packages/tests/a11y/components.spec.ts')
-    const sweptStart = swept.indexOf('const SWEPT_STORIES')
-    if (sweptStart < 0) throw new Error('SWEPT_STORIES introuvable')
-    const sweptBody = block(swept.slice(sweptStart), '=', '[', ']', 'SWEPT_STORIES')
-    const a11ySweptStories = (sweptBody.match(/'[^']+\.story\.vue'/g) ?? []).length
+    // story balayée = scène « <Nom>::default » du balayage a11y du banc (e2e-bench/_support/a11y-scenes.json, #1727)
+    const scenesPath = 'packages/tests/e2e-bench/_support/a11y-scenes.json'
+    let scenes
+    try {
+        scenes = JSON.parse(read(root, scenesPath))
+    } catch (e) {
+        throw new Error(`a11y-scenes.json illisible : ${e.message}`)
+    }
+    const a11ySweptStories = Object.keys(scenes).filter(k => k.endsWith('::default')).length
 
     // garde exécuté = entrée du tableau GUARDS de run-all.mjs
     const guardsBody = block(read(root, `${ds}/scripts/guards/run-all.mjs`), 'const GUARDS', '[', ']', 'GUARDS')

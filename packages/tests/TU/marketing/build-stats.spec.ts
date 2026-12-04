@@ -22,7 +22,7 @@ function fixture (name: string, tweak: (root: string) => void = () => {}) {
     put('packages/ds/src/components/B/OrigamB.vue', '')
     put('packages/ds/src/components/index.ts', "export * from './A'\nexport * from './B'\n")
     put('packages/ds/src/enums/Chart/chart.enum.ts', "export enum CHART_TYPE {\n  LINE = 'line',\n  BAR = 'bar'\n}\n")
-    put('packages/tests/a11y/components.spec.ts', "const SWEPT_STORIES: readonly string[] = [\n  'components/stories/A/OrigamA.story.vue'\n]\n")
+    put('packages/tests/e2e-bench/_support/a11y-scenes.json', '{"OrigamA::default": {"roots": []}, "OrigamA::Prop — color": {"roots": []}}')
     put('packages/ds/scripts/guards/run-all.mjs', "const GUARDS = [\n  'a.mjs'\n]\n")
     put('packages/tests/TU/x.spec.ts', '')
     put('packages/tests/e2e/y.spec.ts', '')
@@ -52,8 +52,8 @@ describe('generate-build-stats', () => {
     })
 
     it('échoue si une source a changé de forme', () => {
-        const root = fixture('moved', r => writeFileSync(join(r, 'packages/tests/a11y/components.spec.ts'), ''))
-        expect(() => measure(root)).toThrow(/SWEPT_STORIES/)
+        const root = fixture('moved', r => writeFileSync(join(r, 'packages/tests/e2e-bench/_support/a11y-scenes.json'), ''))
+        expect(() => measure(root)).toThrow(/a11y-scenes/)
     })
 
     it('render produit un module typé portant les valeurs mesurées', () => {

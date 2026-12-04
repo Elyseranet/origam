@@ -29,11 +29,17 @@ import type { IBenchHook } from '../../../playground/src/interfaces/Components/h
 export const instance = (componentName: string, props: IPlaygroundInstance['props'] = {}, extra: Partial<IPlaygroundInstance> = {}): IPlaygroundInstance =>
     ({ id: extra.id ?? componentName, componentName, props, ...extra })
 
-export const benchUrl = (roots: IPlaygroundInstance[]) =>
-    `/?${BENCH_PARAM}=1&${SCENE_PARAM}=${encodeSceneParam({ version: SCENE_VERSION, roots, selectedInstanceId: null })}`
+export const benchUrl = (roots: IPlaygroundInstance[], quiet = false) =>
+    `/?${BENCH_PARAM}=${quiet ? 'quiet' : '1'}&${SCENE_PARAM}=${encodeSceneParam({ version: SCENE_VERSION, roots, selectedInstanceId: null })}`
 
-export async function openBench (page: Page, roots: IPlaygroundInstance | IPlaygroundInstance[]): Promise<Page> {
-    await page.goto(benchUrl(Array.isArray(roots) ? roots : [roots]), { waitUntil: 'domcontentloaded' })
+/**
+ * `quiet`: no emit listener on any instance (`?bench=quiet`). The emit log attaches a
+ * listener to every declared emit, and a component that reads `attrs.onClick` (ListItem)
+ * then renders as a different component than the Histoire story did. Use it for a11y and
+ * structure; leave it off when the spec reads the event log.
+ */
+export async function openBench (page: Page, roots: IPlaygroundInstance | IPlaygroundInstance[], quiet = false): Promise<Page> {
+    await page.goto(benchUrl(Array.isArray(roots) ? roots : [roots], quiet), { waitUntil: 'domcontentloaded' })
 
     const html = page.locator('html')
 

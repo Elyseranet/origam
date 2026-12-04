@@ -36,7 +36,7 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:debug": "playwright test --debug",
     "test:e2e:report": "playwright show-report",
-    "test:a11y": "playwright test --config=playwright.a11y.config.ts",
+    "test:a11y": "playwright test -c playwright.playground.config.ts --project=bench a11y-components",
     "test:vrt": "playwright test --config=playwright.vrt.config.ts",
     "test:vrt:update": "playwright test --config=playwright.vrt.config.ts --update-snapshots",
     "test:vrt:report": "playwright show-report vrt/.report",

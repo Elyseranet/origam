@@ -444,7 +444,7 @@ packages/
   tests/             — Centralised test runner
     TU/              — Vitest unit specs
     e2e/             — Playwright e2e + a11y specs
-    vitest.config.ts, playwright.config.ts, playwright.a11y.config.ts
+    vitest.config.ts, playwright.config.ts, playwright.playground.config.ts
 ```
 
 The root holds only:
