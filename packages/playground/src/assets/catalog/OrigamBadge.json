@@ -838,6 +838,16 @@
       "hasFactoryDefault": false,
       "control": "text",
       "source": "types"
+    },
+    {
+      "name": "tonal",
+      "label": "tonal",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
     }
   ],
   "events": [

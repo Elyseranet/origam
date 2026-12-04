@@ -24,6 +24,24 @@ export default defineConfig({
         port: 5183,
         fs: { allow: [path.resolve(__dirname, '../..')] }
     },
+    /*
+     * #1727 — the static host the e2e `bench` project serves (`vite build` +
+     * `vite preview`), as `E2E_STATIC=1` serves the built Histoire. `main.ts`
+     * awaits at top level, hence `esnext`. Output (`dist/`) stays inside this package
+     * and is gitignored.
+     *
+     * ⛔ `cssMinify: false`: specs inspect DECLARATIONS through the CSSOM (e.g.
+     * btn.spec reads `background-color: transparent` with or without
+     * `!important`), and the default minifier rewrites `transparent` as `#0000`
+     * — measured: 2 of btn.spec's 30 tests turn red on correct code. A test
+     * bench serves the authored CSS; its weight is irrelevant.
+     */
+    build: {
+        target: 'esnext',
+        cssMinify: false,
+        outDir: 'dist',
+        emptyOutDir: true
+    },
     resolve: {
         /*
          * ⛔ Order matters: Vite's object-form `alias` matches a string
@@ -44,6 +62,7 @@ export default defineConfig({
             'origam/interfaces': path.join(DS_SRC, 'interfaces/index.ts'),
             'origam/utils': path.join(DS_SRC, 'utils/index.ts'),
             'origam/styles': path.join(DS_SRC, 'assets/css/main.css'),
+            'origam/themes': path.join(DS_SRC, 'themes/index.ts'),
             origam: path.join(DS_SRC, 'origam.ts')
         }
     }

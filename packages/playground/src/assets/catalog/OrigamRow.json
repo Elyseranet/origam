@@ -18,13 +18,13 @@
     {
       "name": "direction",
       "label": "direction",
-      "tsType": "\"column\" | \"row\" | \"column-reverse\" | \"row-reverse\" | undefined",
+      "tsType": "\"row\" | \"column\" | \"column-reverse\" | \"row-reverse\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "column",
         "row",
+        "column",
         "column-reverse",
         "row-reverse"
       ],
@@ -750,14 +750,14 @@
     {
       "name": "align",
       "label": "align",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"baseline\" | \"stretch\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"baseline\" | \"stretch\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "baseline",
         "stretch"
       ],
@@ -767,14 +767,14 @@
     {
       "name": "alignSm",
       "label": "alignSm",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"baseline\" | \"stretch\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"baseline\" | \"stretch\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "baseline",
         "stretch"
       ],
@@ -784,14 +784,14 @@
     {
       "name": "alignMd",
       "label": "alignMd",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"baseline\" | \"stretch\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"baseline\" | \"stretch\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "baseline",
         "stretch"
       ],
@@ -801,14 +801,14 @@
     {
       "name": "alignLg",
       "label": "alignLg",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"baseline\" | \"stretch\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"baseline\" | \"stretch\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "baseline",
         "stretch"
       ],
@@ -818,14 +818,14 @@
     {
       "name": "alignXl",
       "label": "alignXl",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"baseline\" | \"stretch\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"baseline\" | \"stretch\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "baseline",
         "stretch"
       ],
@@ -835,14 +835,14 @@
     {
       "name": "alignXxl",
       "label": "alignXxl",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"baseline\" | \"stretch\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"baseline\" | \"stretch\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "baseline",
         "stretch"
       ],
@@ -852,14 +852,14 @@
     {
       "name": "justify",
       "label": "justify",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"space-between\" | \"space-around\" | \"space-evenly\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"space-between\" | \"space-around\" | \"space-evenly\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "space-between",
         "space-around",
         "space-evenly"
@@ -870,14 +870,14 @@
     {
       "name": "justifySm",
       "label": "justifySm",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"space-between\" | \"space-around\" | \"space-evenly\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"space-between\" | \"space-around\" | \"space-evenly\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "space-between",
         "space-around",
         "space-evenly"
@@ -888,14 +888,14 @@
     {
       "name": "justifyMd",
       "label": "justifyMd",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"space-between\" | \"space-around\" | \"space-evenly\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"space-between\" | \"space-around\" | \"space-evenly\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "space-between",
         "space-around",
         "space-evenly"
@@ -906,14 +906,14 @@
     {
       "name": "justifyLg",
       "label": "justifyLg",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"space-between\" | \"space-around\" | \"space-evenly\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"space-between\" | \"space-around\" | \"space-evenly\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "space-between",
         "space-around",
         "space-evenly"
@@ -924,14 +924,14 @@
     {
       "name": "justifyXl",
       "label": "justifyXl",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"space-between\" | \"space-around\" | \"space-evenly\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"space-between\" | \"space-around\" | \"space-evenly\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "space-between",
         "space-around",
         "space-evenly"
@@ -942,14 +942,14 @@
     {
       "name": "justifyXxl",
       "label": "justifyXxl",
-      "tsType": "\"center\" | \"start\" | \"end\" | \"space-between\" | \"space-around\" | \"space-evenly\" | undefined",
+      "tsType": "\"start\" | \"end\" | \"center\" | \"space-between\" | \"space-around\" | \"space-evenly\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "options": [
-        "center",
         "start",
         "end",
+        "center",
         "space-between",
         "space-around",
         "space-evenly"

@@ -75,6 +75,17 @@ background. Use `:style` for one-off custom hexes.
 </template>
 ```
 
+### Tonal form (#1744)
+
+`tonal` paints `bgSubtle` / `fgSubtle` / matching border for `primary`, `success`, `warning`, `danger` and `info`.
+It replaces the saturated bg / fg pairing of the next section.
+
+```vue
+<template>
+    <OrigamAvatar bg-color="success" tonal border="thin" text="S" />
+</template>
+```
+
 ### Foreground auto-derives from an intent `bgColor` (#819)
 
 When `bg-color` is a recognised intent (`neutral` / `primary` / `secondary`
@@ -205,6 +216,7 @@ interface IAvatarProps extends ICommonsComponentProps, IDensityProps,
     end?: boolean
     image?: string | ISrcObject
     text?: string
+    tonal?: boolean        // tonal form of the intent (#1744)
 }
 ```
 

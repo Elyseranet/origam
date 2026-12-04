@@ -57,6 +57,19 @@ const visible = ref(true)
 </template>
 ```
 
+## Tonal
+
+`tonal` paints the tonal form of an intent: pale `bgSubtle` surface, matching `fgSubtle` text and matching border colour.
+It works for `primary`, `success`, `warning`, `danger` and `info`; `secondary`, `neutral` and `ghost` have no `bgSubtle` rung and keep their surface.
+An explicit `borderColor` wins over the tonal border, and a custom (non-intent) `color` still paints the text.
+
+```vue
+<template>
+    <OrigamAlert status="success" tonal border="thin" text="Saved" />
+    <OrigamAlert bg-color="primary" tonal text="Info" />
+</template>
+```
+
 ## Density
 
 ```vue
@@ -121,7 +134,7 @@ The styles are bound inline on that element via `useTypography(props, 'alert__ti
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `status` | `TStatus` | — | Semantic intent (`info`, `success`, `warning`, `error`). Paints the surface through the `--origam-alert--{status}---bg/fg` tokens (`error` reads `danger`), so a theme can redeclare them; an explicit `color` / `bgColor` wins over the status. Also selects the default icon. |
+| `status` | `TStatus` | — | Semantic intent (`info`, `success`, `warning`, `error`). Paints the surface through the `--origam-alert--{status}---bg/fg` tokens (and the border colour through `---border`) (`error` reads `danger`), so a theme can redeclare them; an explicit `color` / `bgColor` wins over the status. Also selects the default icon. |
 | `statusIconPosition` | `TStatusPosition` | — | Which adjacent slot the status icon occupies. |
 | `icon` | `TIcon` | — | Explicit icon, overriding the one implied by `status`. |
 | `prependIcon` | `TIcon` | — | Icon in the prepend (left) column. |
@@ -135,6 +148,7 @@ The styles are bound inline on that element via `useTypography(props, 'alert__ti
 |---|---|---|---|
 | `color` | `TColor` | — | Foreground / accent intent. |
 | `bgColor` | `TColor` | — | Background intent. |
+| `tonal` | `boolean` | `false` | Tonal form of the intent: pale `bgSubtle` surface, matching `fgSubtle` text and matching border colour. The intent is the first found among `status`, `bgColor` and `color` (an explicit `bgColor` / `color` comes first where `status` does not force the intent); `primary`, `success`, `warning`, `danger` and `info` only — `secondary`, `neutral` and `ghost` have no `bgSubtle` rung and keep their surface. A custom (non-intent) `color` still paints the text; an explicit `borderColor` wins over the tonal border. |
 
 > Because Alert binds `useActive(props, 'modelValue')`, `useColorEffect` returns
 > no utility class while the alert is visible — the surface is painted by the

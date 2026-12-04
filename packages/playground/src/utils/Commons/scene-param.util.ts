@@ -51,6 +51,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> => value !==
 function isInstanceShape (value: unknown): value is IPlaygroundInstance {
     if (!isRecord(value) || typeof value.id !== 'string' || typeof value.componentName !== 'string' || !isRecord(value.props)) return false
     if (value.slotContent !== undefined && typeof value.slotContent !== 'string') return false
+    if (value.slotTexts !== undefined && !(isRecord(value.slotTexts) && Object.values(value.slotTexts).every(text => typeof text === 'string'))) return false
     if (value.children === undefined) return true
     if (!isRecord(value.children)) return false
 
