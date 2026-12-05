@@ -55,7 +55,7 @@ export function getRealComponents () {
     const internal = new Set(getInternalComponentNames())
     const vueFiles = walk(
         COMPONENTS_DIR,
-        f => f.endsWith('.vue') && !f.endsWith('.story.vue') && path.basename(f).startsWith('Origam')
+        f => f.endsWith('.vue') && path.basename(f).startsWith('Origam')
             && !internal.has(path.basename(f, '.vue'))
     )
     const seen = new Map()

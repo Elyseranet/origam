@@ -12,7 +12,6 @@ export default typescriptEslint.config(
 			'**/dist',
 			'**/.history',
 			'**/node_modules',
-			'**/stories',
 			// `.claude/worktrees/<agent>/` are stale git worktree copies
 			// from earlier agent runs (`isolation: "worktree"`). They
 			// contain duplicates of files we already lint at the repo
@@ -152,8 +151,8 @@ export default typescriptEslint.config(
 						message: "Do NOT use the @origam alias inside src/. mkdist keeps imports verbatim — once published, '@origam/*' cannot be resolved by consumers and the lib breaks at runtime. Use a relative path ('../../components', '../utils', ...) instead. The alias is allowed in stories/ only."
 					},
 					{
-						group: ["@stories", "@stories/*", "@cypress", "@cypress/*"],
-						message: "Aliases pointing to non-src directories must never be reached from src/. They only exist for dev tooling (Histoire, Cypress) and would leak external paths into the published bundle."
+						group: ["@cypress", "@cypress/*"],
+						message: "Aliases pointing to non-src directories must never be reached from src/. They only exist for dev tooling (Cypress) and would leak external paths into the published bundle."
 					}
 				]
 			}]

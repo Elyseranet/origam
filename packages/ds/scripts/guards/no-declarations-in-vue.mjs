@@ -97,7 +97,7 @@ const ROOTS = [
 ]
 
 function listVueFiles (dir, repoRoot) {
-    return listRepoFiles(dir, repoRoot).filter(f => f.endsWith('.vue') && !f.endsWith('.story.vue'))
+    return listRepoFiles(dir, repoRoot).filter(f => f.endsWith('.vue'))
 }
 
 function lineOf (content, offset) {

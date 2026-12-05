@@ -3,7 +3,7 @@
     "version": "2.5.1",
     "private": true,
     "type": "module",
-    "description": "origam monorepo — Vue 3 design system (lib + marketing + stories + docs + tests). Workspace root, not published. The publishable package lives in packages/ds.",
+    "description": "origam monorepo — Vue 3 design system (lib + marketing + playground + tests). Workspace root, not published. The publishable package lives in packages/ds.",
     "license": "MIT",
     "author": "Prioul Arnaud",
     "homepage": "https://github.com/Elyseranet/origam#readme",
@@ -23,10 +23,8 @@
     "scripts": {
         "build:lib": "pnpm -F origam build",
         "build:marketing": "pnpm -F @origam/marketing build",
-        "build:stories": "pnpm -F @origam/stories build",
         "build:all": "pnpm -r build",
         "guards": "pnpm -F origam guards",
-        "dev:stories": "pnpm -F @origam/stories dev",
         "dev:marketing": "pnpm -F @origam/marketing dev",
         "test:unit": "pnpm -F @origam/tests test:unit",
         "test:unit:run": "pnpm -F @origam/tests test:unit:run",
@@ -39,7 +37,6 @@
         "lint:staged": "lint-staged --no-stash",
         "clean": "pnpm -r exec rm -rf dist node_modules && rm -rf node_modules",
         "prepare": "husky",
-        "build:embeds": "pnpm run build:stories",
         "sonar": "node scripts/sonar.mjs",
         "sonar:gate": "node scripts/sonar-gate.mjs"
     },
@@ -77,10 +74,7 @@
             "browserslist": "^4.28.7",
             "baseline-browser-mapping": "^2.11.0",
             "sharp": "^0.35.5",
-            "js-yaml@3": "^3.15.2",
-            "linkify-it": "^5.0.2",
             "js-cookie": "^3.0.7",
-            "markdown-it": "^14.3.3",
             "devalue@5": "^5.9.3",
             "undici@8": "^8.12.2",
             "serialize-javascript@7": "^7.1.3",
@@ -100,7 +94,6 @@
         "auditConfig": {
             "ignoreGhsas": [
                 "GHSA-vfj7-8cjw-p6xm",
-                "GHSA-hp3w-g68c-fv3c",
                 "GHSA-gcqx-w48m-w2h4",
                 "GHSA-g3hv-75wg-m249",
                 "GHSA-3g3m-2fjr-6pw4",

@@ -417,7 +417,6 @@ export function mapComponentDoc (entry: any, ch: IComponentChildren, _locale?: T
         family,
         related: related.length > 0 ? related : undefined,
         parentSlug: entry.parent_slug ?? undefined,
-        storyUrl: entry.story_url ?? undefined,
         // Rich blocks stored in kind_extra: anatomy / a11y / playground pass through; rows are normalised above.
         anatomy: kindExtra.anatomy as IComponentDoc['anatomy'],
         cssVars: Array.isArray(kindExtra.cssVars) ? kindExtra.cssVars.map(mapCssVarRow) : undefined,
@@ -524,7 +523,6 @@ export function mapDirectiveDoc (entry: any, ch: IDirectiveChildren, _locale?: T
         related: related.length > 0 ? related : undefined,
         noteKey: entry.note_key ?? undefined,
         noteFallback: entry.note_fallback ?? undefined,
-        storyUrl: entry.story_url ?? undefined,
     }
 }
 

@@ -401,7 +401,7 @@ function run () {
     }
 
     // ---- read set: every var(--origam-*) inside every .vue <style> block ----
-    const vueFiles = walkFiles(SRC_DIR, (f) => f.endsWith('.vue') && !f.endsWith('.story.vue'))
+    const vueFiles = walkFiles(SRC_DIR, (f) => f.endsWith('.vue'))
     const vueStyles = new Map()
     // `<script>` / `<script setup>` blocks of the same SFCs — script, not style,
     // so they feed the DORMANT direction only, exactly like a standalone `.ts`.

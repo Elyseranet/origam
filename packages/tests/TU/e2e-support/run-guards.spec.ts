@@ -20,10 +20,8 @@ import { afterEach, describe, expect, it } from 'vitest'
  * script (not a reimplementation of its logic) as a child process, pointed
  * at synthetic guards we control via RUN_GUARDS_FIXTURE_FILES (see the
  * script's own comment on that env var). Using a fixture instead of the real
- * `audit-variant-titles.mjs` / `audit-variant-pins.mjs` guards keeps this
- * spec independent of whatever drift those two happen to have on a given day
- * (variant-titles was observed red on 2026-08-31 for unrelated reasons —
- * this spec must stay meaningful regardless of that state).
+ * `audit-spec-coverage.mjs` guard keeps this spec independent of whatever
+ * state that guard happens to be in on a given day.
  */
 
 const HERE = dirname(fileURLToPath(import.meta.url))

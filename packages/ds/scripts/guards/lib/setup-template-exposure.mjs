@@ -72,7 +72,6 @@ export function listSfc (dir, filter = () => true) {
         }
 
         if (!entry.name.endsWith('.vue')) continue
-        if (entry.name.endsWith('.story.vue')) continue
         if (!filter(full)) continue
 
         out.push(full)

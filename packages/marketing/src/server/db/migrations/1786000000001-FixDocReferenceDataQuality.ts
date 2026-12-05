@@ -47,10 +47,12 @@ export class FixDocReferenceDataQuality1786000000001 implements MigrationInterfa
             .where('kind = :kind AND slug = :slug AND description_fallback = :placeholder', { kind: 'component', slug: 'btn', placeholder: DATA_QUALITY_PLACEHOLDER_BTN_DESCRIPTION })
             .execute()
 
-        await entries()
-            .set({ story_url: DATA_QUALITY_BTN_STORY_URL })
-            .where('kind = :kind AND slug = :slug AND story_url = :placeholder', { kind: 'component', slug: 'btn', placeholder: DATA_QUALITY_PLACEHOLDER_STORY_URL })
-            .execute()
+        // Raw SQL: `story_url` is dropped by DropDocEntryStoryUrl1796400000001 (#1727), so the column is no
+        // longer on the DocEntry entity, and the query builder refuses a property it cannot find.
+        await q.query(
+            `UPDATE ${DB_TABLES.DOC_ENTRY} SET story_url = $1 WHERE kind = $2 AND slug = $3 AND story_url = $4`,
+            [DATA_QUALITY_BTN_STORY_URL, 'component', 'btn', DATA_QUALITY_PLACEHOLDER_STORY_URL]
+        )
 
         await entries()
             .set({ category: DATA_QUALITY_MERGED_CATEGORY })

@@ -58,23 +58,27 @@ surfaces. Treat them as building blocks, not as references.
 
 ---
 
-## ⛔ "Test-as-you-build" rule for stories (mandatory)
+## ⛔ "Test-as-you-build" rule for the playground bench (mandatory)
 
-**Every new story MUST ship with a matching Playwright spec that asserts
-every prop / Variant produces a distinct runtime behaviour.** Don't write
-the story and call it done — write the story AND
-`packages/tests/e2e/{component}.spec.ts` together. The spec must:
+**Every new or changed component prop MUST ship with a matching Playwright
+spec on the playground bench that asserts it produces a distinct runtime
+behaviour.** Don't write the component change and call it done — write it AND
+`packages/tests/e2e-bench/{component}.spec.ts` together (the bench is the only
+browser test surface since `packages/stories` was deleted, #1727; see
+`packages/playground/README.md`, "Banc de test"). The spec must:
 
-1. Navigate to each `<Variant>` (via the dedicated Variant titles, not
-   via the HstSelect picker dropdown which is custom DOM and brittle).
-2. For each prop exposed in the variant's controls, programmatically
-   exercise the prop (mouse, scroll, value swap, …) and assert the
-   computed style / class actually changes between values.
+1. Open the component as a SCENE (`openBench` / `instance(...)` from
+   `e2e-bench/_support/bench.ts`), one scene per behaviour — a slot that
+   receives data or a function-only prop goes through a `test:<Name>`
+   fixture in `e2e-bench/_fixtures/`.
+2. For each prop, programmatically exercise it (`setProps` on the mounted
+   instance, mouse, scroll, …) and assert the computed style / class
+   actually changes between values.
 3. Catch silently-ignored props (component types `IXxxProps` but the
    `<style>` block is empty, or a class is emitted without a matching
    SCSS rule). If the SCSS is missing, **fix it in the same PR**, don't
    defer to a remediation ticket — that's how the user ends up clicking
-   through 10 broken Variants.
+   through 10 broken scenes.
 
 If a prop can't be tested headlessly (audio, deviceorientation on
 desktop without sensor support), document that in the spec with a
@@ -95,8 +99,10 @@ Before claiming a fix:
    re-run an existing one) and confirm green.
 2. **SCSS / CSS rules** — grep the rendered class output OR ask the user
    for a screenshot of the DOM-inspected element with computed styles.
-3. **Stories / Histoire interactions (mouse, scroll, focus, drag, …)** —
-   you cannot test these in CLI. Acknowledge the limitation explicitly:
+3. **Browser interactions (mouse, scroll, focus, drag, …)** — run them
+   headless on the playground bench (`e2e-bench/`). When a behaviour cannot be
+   exercised headlessly (audio, deviceorientation), acknowledge the
+   limitation explicitly:
    *"I can't verify interactive behaviour from here — please reload and
    confirm X, Y, Z. If it still fails, paste the console errors or a
    screenshot."* Do **not** say "it's fixed" — say "I changed X, please
@@ -156,7 +162,7 @@ sheets and `useStyle()`-generated rules, never the SFC's own scoped CSS.
 |---|---|
 | Is a class emitted? | `wrapper.classes()` |
 | Does a `useStyle()`-generated rule contain the declaration? | Read the text of the `<style>` tag(s) `useStyle()` injects into `<head>` |
-| Does the **computed** property actually change? | **Playwright against Histoire — real browser, the only valid verdict** (`E2E_STATIC=1`, see "Running the full e2e suite" above) |
+| Does the **computed** property actually change? | **Playwright against the playground bench — real browser, the only valid verdict** (`E2E_STATIC=1` serves the built host, see "Running the bench e2e suite" below) |
 
 This is the technical reason behind the existing "Don't claim it's fixed"
 rule above (§2, "grep the rendered class output OR ask for a screenshot") —
@@ -197,8 +203,8 @@ const props = withDefaults(defineProps<IXxxProps>(), {
 })
 ```
 
-The shared `XXX_DEFAULTS` constant stays exported (for story-side
-iteration and consumer reference) but is **never** referenced inside
+The shared `XXX_DEFAULTS` constant stays exported (for consumer
+reference) but is **never** referenced inside
 `withDefaults`. The crash propagates through the import graph and
 breaks unrelated specs — failures look like
 `TypeError: Cannot read properties of undefined (reading '<key>')`
@@ -208,70 +214,27 @@ import the component directly.
 This rule applies to **every** component using `withDefaults`. Audit
 your delivery once before commit.
 
-## ⛔ Story sync on every component change (mandatory)
+## ⛔ Playground sync on every component change (mandatory)
 
 **Every PR that adds, renames, or removes a prop / slot / emit on a
-component MUST update the matching `.story.vue` in the
-same commit.** A Variant that doesn't reflect the live API is a
-documentation lie that wastes the user's debugging cycle.
+component MUST update, in the same commit, the bench spec that covers it**
+(`packages/tests/e2e-bench/{component}.spec.ts`, and the `test:<Name>` fixture
+in `e2e-bench/_fixtures/` when a scoped slot or a function prop is involved).
+The playground catalogue itself is generated from the DS source
+(`pnpm -F @origam/playground run meta:catalog`); the `playground` CI job fails
+on drift (`meta:catalog:check`), so re-extract it in the same commit.
 
-(`packages/docs` — the VitePress `.md` reference — was deleted in #1727;
-there is no `.md` to keep in sync any more. `packages/stories` follows once
-the playground replaces it, #1727 lots 2 to 4.)
-
-### Story file structure (canonical)
-
-Every `packages/stories/components/stories/{Name}/Origam{Name}.story.vue`
-MUST follow this exact section order. The reference implementation is
-`Btn/OrigamBtn.story.vue` — mirror it. Props are grouped **by type**,
-and the story is organised so a user can test the component's design,
-then its state, then its behaviour, then its events and slots.
-
-1. **DESIGN** — a single `<Variant title="Design">` whose `#default`
-   renders the component driven by its **visual** props (variant,
-   color/bgColor, size, density, rounded, elevation, border(+color/
-   style), dimension, status, icons, align/justify/position…). The
-   `#controls` block is split into labelled **parts** via the shared
-   `<StoryGroup title="…">` (fieldset/legend) so linked props sit
-   together (e.g. Color, Sizing, Shape, Border, Status, Icons,
-   Dimension).
-2. **ÉTAT (design + functional)** — a `<Variant title="State">` for
-   `hover` / `active` (and the surface they paint), when the component
-   exposes them. Parts: Surface / Interaction. Omit if absent.
-3. **FONCTIONNEL** — a `<Variant title="Functional">` driven by the
-   **behaviour** props (disabled, loading, readonly, modelValue/value,
-   block/slim/stacked, tag/href/to, data…), `#controls` split into
-   `<StoryGroup>` parts (States, Layout, Loading, Link, Data…).
-4. **EMITS** — one Variant per emit, title `Events - {name}`, wiring
-   `@{name}="logEvent('{name}', $event)"`.
-5. **SLOTS** — one Variant per slot, title `Slots - {Name}`, with a
-   custom snippet that visibly differs from the default render.
-6. **PLAYGROUND** — `<Variant title="Default">` **LAST**: `v-bind="state"`
-   plus a full `#controls` panel (parts: Content / Design / Functional).
-
-Rules that hold for every story:
-- Every prop Variant types its state: `:init-state="() => useStoryInitState<IXxxProps>({…})"`
-  with the matching Commons interface.
-- Controls use `HstSelect :options="XXX_OPTIONS"` (SCREAMING_SNAKE sets
-  from `@stories/const`), `HstText` (string), `HstNumber` (number),
-  `HstCheckbox` (boolean). For an enum/union prop without an existing
-  `*_OPTIONS`, build the options inline from the **real** enum
-  (`@origam/enums`) — never invent values.
-- Use the real component API only (read the interface); never fabricate
-  props/emits/slots. Omit a section the component doesn't have.
-- `group="components"` on `<Story>`.
-
-### Pre-commit sanity
+`packages/docs` (VitePress) and `packages/stories` (Histoire) were deleted in
+#1727: there is no `.md` and no `.story.vue` to keep in sync any more.
 
 Before committing, eyeball:
-- every prop in the `.vue` has a control somewhere (Design / State /
-  Functional / Default)
-- every emit in the `.vue` has an `Events - {name}` Variant
-- every slot in the `.vue` has a `Slots - {Name}` Variant
+- every prop / slot / emit you touched has a scene and an assertion in the
+  bench spec;
+- the catalogue re-extraction produces no diff you did not expect.
 
-If you're spawning an agent on a component, **the agent prompt
-MUST include this rule explicitly** so the deliverable lands
-story + implementation together — not as a follow-up.
+If you're spawning an agent on a component, **the agent prompt MUST include
+this rule explicitly** so the deliverable lands implementation + bench spec
+together — not as a follow-up.
 
 ## ⛔ NEVER `git stash` — commit instead (mandatory)
 
@@ -397,7 +360,7 @@ Two habits that catch it:
 ## Tech stack (snapshot)
 
 - **Vue 3** (Composition API + `<script setup lang="ts">`), strict TS.
-- **Vite + Histoire** for dev and stories.
+- **Vite** for dev; the **playground** (`packages/playground`) is the browser test bench.
 - **unbuild** for the published library (consumed by external apps).
 - **Playwright** (e2e + a11y), **Vitest** (unit tests, jsdom).
 - **No design-token build step.** The token stylesheets are plain
@@ -416,7 +379,7 @@ run on Node 18 because `@vitejs/plugin-vue` calls `crypto.hash()` (Node 21+).
 
 The repo is a **pnpm workspace** with 5 packages. The only package
 published to npm is `packages/ds/` (as `origam`). Everything else stays
-private and supports the lib (stories, tests, marketing).
+private and supports the lib (playground, tests, marketing).
 
 ```
 packages/
@@ -438,12 +401,12 @@ packages/
     build.config.ts  — unbuild entry
   marketing/         — Nuxt 4 marketing site (landing + showcase + docs hub)
     pages/, components/, scripts/
-  stories/           — Histoire stories (~208 specs)
-    components/, foundations/
-    histoire.config.js
+  playground/        — Playground + browser test bench of the components
+    src/, scripts/
   tests/             — Centralised test runner
     TU/              — Vitest unit specs
-    e2e/             — Playwright e2e + a11y specs
+    e2e/             — Playwright specs that need no component server (file://) and marketing
+    e2e-bench/       — Playwright specs of the components, on the playground bench
     vitest.config.ts, playwright.config.ts, playwright.playground.config.ts
 ```
 
@@ -452,7 +415,6 @@ The root holds only:
 - `pnpm-workspace.yaml` (lists `packages/*`)
 - `pnpm-lock.yaml`
 - Top-level docs (`README.md`, `CLAUDE.md`, `ROADMAP.md`, `CHANGELOG.md`)
-- `docker/` (Dockerfile.stories, nginx.conf)
 - `.github/workflows/`, `.husky/`, `.nvmrc`, `eslint.config.js`
 
 ---
@@ -490,39 +452,34 @@ Root scripts already delegate, so the most common entries are:
 |---|---|
 | Build the lib | `pnpm -F origam build` *(or root `pnpm run build:lib`)* |
 | Build everything | `pnpm -r build` *(or root `pnpm run build:all`)* |
-| Run stories locally | `pnpm -F @origam/stories dev` *(`http://localhost:6006`)* |
+| Run the playground locally | `pnpm -F @origam/playground dev` *(bench mode: `--mode bench`)* |
 | Run marketing locally | `pnpm -F @origam/marketing dev` *(`http://localhost:3000`)* |
 | Unit tests (watch) | `pnpm -F @origam/tests test:unit` |
 | Unit tests (CI) | `pnpm -F @origam/tests test:unit:run` |
-| E2E — one spec, while iterating | `pnpm -F @origam/tests exec playwright test <spec>` |
-| E2E — the full suite | see **Running the full e2e suite** below |
+| E2E — one component spec, while iterating | `pnpm -F @origam/tests exec playwright test -c playwright.playground.config.ts --project=bench <spec>` |
+| E2E — the full bench suite | see **Running the bench e2e suite** below |
 | A11y tests | `pnpm -F @origam/tests test:a11y` |
 | Lint (root) | `pnpm run lint:fix` |
 
-### ⛔ Running the full e2e suite — measured, 2026-08-31
+### ⛔ Running the bench e2e suite
 
-**Build the static Histoire first and run against it, exactly like CI:**
+The component specs live in `packages/tests/e2e-bench/` and run against the
+playground host in bench mode (`?bench=1`, see `packages/playground/README.md`,
+"Banc de test"). **Build the static host first and run against it, exactly like
+CI:**
 
 ```sh
-pnpm -F @origam/stories build
+pnpm -F @origam/playground run build:bench; echo $?    # capture it, a stale bundle reads green
 cd packages/tests
-E2E_STATIC=1 pnpm exec playwright test --project=chromium
+E2E_STATIC=1 E2E_PLAYGROUND_PORT=<free port> pnpm exec playwright test \
+  -c playwright.playground.config.ts --project=bench
 ```
 
-Same commit, same machine, chromium, full suite — the only variable is which
-server the specs hit:
-
-| | live `histoire dev` | prebuilt `histoire preview` |
-|---|---|---|
-| duration | **53.9 min** | **15.7 min** |
-| failures | **7** | **2** |
-
-**3.4× faster, and most "flaky" specs stop being flaky.** Against the dev
-server every spec pays a per-story Vite cold compile, so parallel workers
-starve each other; the failures that follow are uniform `toBeVisible` /
-`page.goto` timeouts that look exactly like product defects and are not.
-`playwright.config.ts` already says this in its `webServer` comment — CI has
-always done it right, and only local runs went the slow way.
+`E2E_STATIC=1` serves the built host with `vite preview` instead of a Vite dev
+server: no per-module cold compile, so parallel workers do not starve each
+other, and the `webServer` never reuses a running server. Against a dev server
+the failures are uniform `toBeVisible` / `page.goto` timeouts that look exactly
+like product defects and are not.
 
 ⛔ **Two traps that cost a full day of triage:**
 
@@ -562,40 +519,26 @@ always done it right, and only local runs went the slow way.
   manufacture failures. That measures your own load, not your code.
 
 ⛔ **YOU MAY BE MEASURING ANOTHER WORKTREE'S BUILD. Check the port owner first.**
-Measured 2026-09-05, three false diagnoses in one session, in both directions:
-a correct fix looked broken, and a stale bundle looked green. `histoire preview`
-binds :6006 from *whichever* worktree started it, and there are ~55 of them.
-Playwright's `reuseExistingServer` then happily attaches to the neighbour's
-build. The manifest guard in `e2e-global-setup.ts` catches the case **and aborts
-the run with `exit 1`** — the claim that stood here, that it "returns `exit 0`",
-is false. Remeasured 2026-09-16: from this worktree, pointed at a neighbour's
-:6006, real `$?` captured outside any pipe:
-
-```
-✗ Histoire server on this port does NOT serve this worktree's stories — run aborted.
-  • [variant drift] components/stories/Dialog/OrigamDialog.story.vue
-  • [variant drift] components/stories/SliderField/OrigamSliderFieldTrack.story.vue
-REAL_EXIT=1
-```
-
-The guard `throw`s from `globalSetup`, and a throwing `globalSetup` fails the
-Playwright run. Checking the port owner is still worth doing — it tells you
-*which* worktree you hit, which the abort message cannot — but the exit code
-alone will not lie to you here.
+A static `vite preview` binds its port from *whichever* worktree started it, and
+there are dozens of them. A spec then measures a neighbour's build: a correct fix
+looks broken, a stale bundle looks green. The bench config starts its server with
+`--strictPort` and, under `E2E_STATIC=1`, `reuseExistingServer: false`, so a busy
+port fails loudly instead of being adopted — but checking who owns it still tells
+you *which* worktree you hit:
 
 ```sh
-lsof -ti :6006                              # is anyone there?
+lsof -ti :5183                              # is anyone there?
 lsof -p <pid> -a -d cwd -Fn | grep '^n'     # WHICH worktree is serving
-E2E_HISTOIRE_PORT=6009 E2E_STATIC=1 pnpm exec playwright test …   # or just isolate
+E2E_PLAYGROUND_PORT=5190 E2E_STATIC=1 pnpm exec playwright test …   # or just isolate
 ```
 
-Same session, same cause, two more ways to fool yourself:
+Two more ways to fool yourself:
 
-- **A stories build whose `$?` you did not capture may have left a stale
-  bundle.** `pnpm -F @origam/stories build >/dev/null 2>&1` without `echo $?`
-  is how a fix "fails" three runs in a row on correct code.
+- **A host build whose `$?` you did not capture may have left a stale
+  bundle.** `pnpm -F @origam/playground run build:bench >/dev/null 2>&1` without
+  `echo $?` is how a fix "fails" three runs in a row on correct code.
 - **Before concluding a CSS fix does not take, look at what is actually
-  served**: `curl` the `style-*.css` the page links and `grep` the token name
+  served**: `curl` the `assets/*.css` the page links and `grep` the token name
   in it. If the corrected name is there, the fix is not the problem.
 
 ⛔ **You edited a marketing THEME and the page renders the old values — the
@@ -673,22 +616,14 @@ Common root: **before concluding "the prop does nothing", prove your harness can
 actuate it.** Three separate lots of the blockers campaign lost time to a
 measurement artefact that looked exactly like a product defect.
 
-⛔ **Third qualification, measured 2026-09-09: inside Histoire's `__sandbox`
-iframe the single-`evaluate` rule produces FALSE NEGATIVES.** An element **already
-rendered by Vue** does not recalc after a mutation there — `getComputedStyle`
-returns the stale value even for a `background-color` written **inline** — while a
-`<div>` created in the same document responds correctly. Negative control, same
-`evaluate`:
-
-```
-fresh div, inline background-color   → rgb(9, 9, 9)      ✅ responds
-rendered <nav>, same write           → rgba(0, 0, 0, 0)  ❌ stale
-rendered <nav>, inline outline       → ignored too
-```
-
-This cost four consecutive diagnoses of "my fix does not take" on a fix that took.
-**Inject the theme with `addInitScript` before the document loads** — which is
-also the real-world scenario for a theme — instead of mutating after render.
+⛔ **Third qualification, measured 2026-09-09 (in Histoire's `__sandbox` iframe, since
+deleted): mutating an element Vue already rendered may not recalc, so the
+single-`evaluate` rule can give FALSE NEGATIVES.** `getComputedStyle` returned the
+stale value even for a `background-color` written **inline**, while a `<div>`
+created in the same document responded correctly. The bench has no iframe, but
+the safe shape does not change: **inject the theme with `addInitScript` before
+the document loads** — which is also the real-world scenario for a theme —
+instead of mutating after render.
 
 ⛔ **`getPropertyValue()` on a CSS shorthand returns `""` whenever the value
 contains `var()`** (deferred substitution). Querying `background`, `border`,
@@ -733,15 +668,9 @@ typo, unrelated, and the wrong number circulated in this repo's docs for
 months. Same family: a piped `pnpm build | tail -30` returns `exit 0` while the
 build fails. **Capture the real `$?`.**
 
-⛔ **A green e2e run still needs the static Histoire and an unowned port.** The
-gate only checks Variant navigation drift — it says nothing about the server
-you are about to hit. Build first, and isolate the port if `lsof -ti :6006`
-answers (it usually does — there are ~150 worktrees):
-
-```sh
-pnpm -F @origam/stories build; echo $?          # capture it, a stale bundle reads green
-E2E_STATIC=1 E2E_HISTOIRE_PORT=6031 pnpm -F @origam/tests test:e2e <spec> --project=chromium
-```
+⛔ **A green e2e run still needs the static host and an unowned port.** Build
+first (`pnpm -F @origam/playground run build:bench; echo $?`) and isolate the port
+if `lsof -ti :5183` answers.
 
 ### Adding dependencies
 
@@ -755,7 +684,7 @@ E2E_STATIC=1 E2E_HISTOIRE_PORT=6031 pnpm -F @origam/tests test:e2e <spec> --proj
 
 - `packages/ds/` follows the historical `origam` semver
   (`2.5.x → 2.6.x → 3.0.0`). It is the single npm publish.
-- `@origam/marketing`, `@origam/stories`,
+- `@origam/marketing`, `@origam/playground`,
   and `@origam/tests` are all `private: true`,
   versioned independently (`0.x.y`). They never publish to npm; tags
   reference the lib version only.
@@ -1341,10 +1270,10 @@ D7 lists four requirements. Here is the file that discharges each, in commit
 
 | D7 requirement | Where the pilot satisfies it |
 |---|---|
-| `.vue` + `.story.vue` + `.md` in the **same commit** | `4630927ca` — 26 files, +1271 / −107 |
-| the story exposes the **resolved preset** AND an **override** of it | `packages/stories/components/stories/Kbd/OrigamKbd.story.vue:91` — `<Variant title="Prop — variant (preset matrix)">`, rendering the 3 variants in SIMPLE and COMBINATION form plus two `variant` + competing-`bg-color` cases, each on a stable `data-cy` |
+| `.vue` + its test surface + doc in the **same commit** | `4630927ca` — 26 files, +1271 / −107 *(historical: it carried a `.story.vue` and a `.md`, both deleted since — the surface is now the bench spec)* |
+| the scene exposes the **resolved preset** AND an **override** of it | *(historical — it was `packages/stories/components/stories/Kbd/OrigamKbd.story.vue`, deleted in #1727; the Kbd scenes now live in `e2e-bench/_fixtures/KbdScenes.vue`)* a preset matrix, rendering the 3 variants in SIMPLE and COMBINATION form plus two `variant` + competing-`bg-color` cases, each on a stable `data-cy` |
 | the doc gains a **"preset by variant"** column, or renders the table verbatim | *(historical — `packages/docs` was deleted in #1727, so this requirement no longer applies)* `packages/docs/components/Kbd/OrigamKbd.md:44-70` — § *"A variant is a props preset, not CSS"*: the precedence chain, then the whole table verbatim (`bgColor` / `border` / `borderColor` / `elevation` per variant), with a dash meaning *the preset sets nothing* |
-| e2e asserts (a) the preset applies, (b) an explicit prop beats it, (c) the emitted class carries no DS style | `packages/tests/e2e/kbd.spec.ts` — `describe('Preset de variant')` at `:313` holds (a) ×2 (simple form `:316`, combination `:336`) and (b) ×2 (`:357`, `:372`); **(c)** is `:258` — *« echanger la classe de variant ne change RIEN — le DS n'y attache aucune regle »* |
+| e2e asserts (a) the preset applies, (b) an explicit prop beats it, (c) the emitted class carries no DS style | `packages/tests/e2e-bench/kbd.spec.ts` — `describe('Preset de variant')` at `:313` holds (a) ×2 (simple form `:316`, combination `:336`) and (b) ×2 (`:357`, `:372`); **(c)** is `:258` — *« echanger la classe de variant ne change RIEN — le DS n'y attache aucune regle »* |
 
 Two things the pilot added beyond D7, and both are worth copying:
 
@@ -1357,7 +1286,7 @@ Two things the pilot added beyond D7, and both are worth copying:
   `pnpm -F @origam/tests audit:kbd-preset -- --json <file>`, then
   `-- --compare <before> <after>`. It mounts the component under **8 identities
   × 2 modes** and reads 11 longhands on every painted surface, each `__key`
-  included. Histoire cannot answer this question (it is pinned
+  included. The bench cannot answer this question (it is pinned
   `data-theme="light"` and its `createOrigam` registers only `origamTheme`), and
   a static `file://` page cannot either (the preset is resolved **at runtime** by
   the props resolver, so a page that never mounts Vue shows tokens and never a
@@ -1445,7 +1374,7 @@ baselines are generated AND compared inside the same pinned Docker image
 (`mcr.microsoft.com/playwright:v<@playwright/test version>-jammy`, resolved from
 the lockfile, never retyped), so `process.platform` is `linux` on both sides.
 The reason is concrete: the DS's `Inter` is **not** shipped as a `@font-face`
-(no `.woff`/`.woff2` anywhere in `packages/ds` or `packages/stories`), so the
+(no `.woff`/`.woff2` anywhere in `packages/ds` or `packages/playground`), so the
 browser falls back to the system font, which differs between macOS and Ubuntu in
 both metrics and antialiasing. A pixel tolerance wide enough to absorb that
 would also absorb a real padding or colour regression. **So never run
@@ -1607,9 +1536,8 @@ a drive-by edit.
 ## Component conventions (origam-specific)
 
 - Files: `Origam{PascalCase}.vue` per component dir under
-  `packages/ds/src/components/{Name}/`. The matching story lives in
-  `packages/stories/components/stories/{Name}/Origam{Name}.story.vue`;
-  the e2e spec in `packages/tests/e2e/{component}.spec.ts`.
+  `packages/ds/src/components/{Name}/`. The browser spec
+  lives in `packages/tests/e2e-bench/{component}.spec.ts` (playground bench).
 - Composables: `packages/ds/src/composables/{Domain}/{kebabCase}.composable.ts`.
 - Types: `T` prefix, files under `packages/ds/src/types/{Domain}/{kebab-case}.type.ts`.
 - Interfaces: `I` prefix, files under `packages/ds/src/interfaces/{Domain}/{kebab-case}.interface.ts`.
@@ -1839,9 +1767,10 @@ The global pre-delivery policy (TU + e2e + security) applies. Specific to
 origam:
 - Run tests on **Node 24** (`.nvmrc`); Node 18 produces unrelated
   `crypto.hash` failures.
-- `pnpm -F origam guards` must stay at **31/31** (measured 2026-12-04, worktree
-  `chore/1727-delete-docs` after the merge of `origin/develop` (`e3523e094`), real exit code hors pipe;
-  #1727 removed two guards, `composables-doc-sync` and `md-table-cells`, with `packages/docs`; it read
+- `pnpm -F origam guards` must stay at **31/31** (measured 2026-12-05, worktree
+  `feature/1727-delete-stories` off `origin/develop` (`08790b1c2`), real exit code hors pipe;
+  #1727 lot 4 removed no `guards` entry — only the two e2e audits `variant-titles` and `variant-pins`,
+  which are not counted here; lot 1 removed two guards, `composables-doc-sync` and `md-table-cells`, with `packages/docs`; it read
   `33/33` on 2026-11-11 (guard `main-css-fresh` added by #1342), `32/32` on 2026-10-22, `31/31` on 2026-09-29, `30/30` on 2026-09-25, `29/29` on
   2026-09-24, `28/28` on 2026-09-17, `27/27` an hour before that, `25/25` and
   `17/17` earlier still — **recount, never quote**. This line has been stale SIX
@@ -1999,8 +1928,8 @@ origam:
   ⛔ La leçon qui SURVIT au correctif : **une garde qui énumère le disque
   mesure ta machine, pas le dépôt.** Toute nouvelle garde qui parcourt un arbre
   doit passer par `listRepoFiles`, jamais par `readdirSync`.
-- `pnpm -F origam guards:self` must stay at **27/27** (measured 2026-10-22, this
-  worktree, real exit code hors pipe ; ce fichier lisait `17/17` le 2026-09-25,
+- `pnpm -F origam guards:self` must stay at **27/27** (measured 2026-12-05, worktree
+  `feature/1727-delete-stories`, real exit code hors pipe ; ce fichier lisait `17/17` le 2026-09-25,
   `16/16` le 2026-09-24, puis `15/15`, `14/14` et `13/13` — **recount, never
   quote**).
 

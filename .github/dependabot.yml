@@ -22,9 +22,6 @@ updates:
       - dependency-name: typescript
         update-types:
           - version-update:semver-major
-      # histoire beta.2 breaks `histoire build` (HistoireSdkError: Unsupported wire value, PR #1667); stay on beta.1.
-      - dependency-name: histoire
-      - dependency-name: "@histoire/*"
     groups:
       vue:
         patterns:

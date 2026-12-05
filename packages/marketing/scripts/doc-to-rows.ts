@@ -39,7 +39,6 @@ function base (kind, doc) {
             package_note: orNull(doc.packageNote),
             note_key: orNull(doc.noteKey),
             note_fallback: orNull(doc.noteFallback),
-            story_url: orNull(doc.storyUrl),
             parent_slug: orNull(doc.parentSlug),
             kind_extra: null,
         },

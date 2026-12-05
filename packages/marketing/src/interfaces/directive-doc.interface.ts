@@ -64,6 +64,4 @@ export interface IDirectiveDoc extends ICatalogImportable {
     /** Optional note rendered as a callout below the args table */
     noteKey?: string
     noteFallback?: string
-    /** Link to the Histoire story, if available */
-    storyUrl?: string
 }

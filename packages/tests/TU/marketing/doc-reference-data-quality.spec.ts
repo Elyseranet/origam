@@ -23,11 +23,10 @@ const composables = loadKind('composable')
 const bySlug = (records: IFixtureRecord[], slug: string) => records.find(record => record.entry.slug === slug)!
 
 describe('#1699 — component entries', () => {
-    it('Btn carries a real description and story URL, not the admin test data', () => {
+    it('Btn carries a real description, not the admin test data', () => {
         const { entry } = bySlug(components, 'btn')
         expect(entry.description_fallback).not.toBe('test camel')
         expect(entry.description_fallback.length).toBeGreaterThan(30)
-        expect(entry.story_url).not.toContain('example.com')
     })
 
     it('has no « Surface » category left next to « Overlay & Surface »', () => {

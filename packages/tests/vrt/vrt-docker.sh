@@ -63,6 +63,9 @@ if [ -z "$PLAYWRIGHT_VERSION" ]; then
     exit 1
 fi
 IMAGE="mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-jammy"
+# The image ships Node 26, which has no `corepack` any more: pnpm is installed with npm, at the
+# version the root `packageManager` field pins.
+PNPM_VERSION="$(node -p "require('$REPO_ROOT/package.json').packageManager.split('@')[1].split('+')[0]")"
 
 echo "== VRT (Docker) =========================================="
 echo "Mode  : $MODE"
@@ -84,12 +87,12 @@ done < <(cd "$REPO_ROOT" && find . -maxdepth 3 -type d -name node_modules -not -
 
 CONTAINER_CMD='
 set -euo pipefail
-corepack enable
+npm install -g "pnpm@$PNPM_VERSION"
 export PNPM_HOME=/pnpm-home
 export PATH="$PNPM_HOME:$PATH"
 pnpm config set store-dir /pnpm-store
 pnpm install --frozen-lockfile
-pnpm -F @origam/stories build
+pnpm -F @origam/playground run build:bench
 '
 
 if [ "$MODE" = "update" ]; then
@@ -101,7 +104,7 @@ fi
 docker run --rm \
     -w /work \
     -e CI=1 \
-    -e E2E_STATIC=1 \
+    -e "PNPM_VERSION=$PNPM_VERSION" \
     "${VOLUME_ARGS[@]}" \
     "$IMAGE" \
     bash -c "$CONTAINER_CMD"

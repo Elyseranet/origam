@@ -75,7 +75,6 @@
             "field_icon": "Icon",
             "field_description_key": "Description key (i18n)",
             "field_description_fallback": "Description (fallback)",
-            "field_story_url": "Story URL",
             "field_note_key": "Note key (i18n)",
             "field_note_fallback": "Note (fallback)",
             "field_slug": "Slug",
@@ -357,7 +356,6 @@
                 "title": "{name} · components"
             },
             "external_links_label": "External resources",
-            "story_link": "View story",
             "doc_link": "Full docs",
             "not_found": {
                 "title": "Component not found",
@@ -481,7 +479,6 @@
                 "props_count": "{count} props",
                 "family_count": "{count} in family",
                 "source_label": "Source",
-                "story_label": "Story",
                 "docs_label": "Docs",
                 "import_label": "Copy import",
                 "import_copied": "Copied!",
@@ -942,7 +939,6 @@
             "category": "Directive",
             "external_links_label": "External resources",
             "hero": {
-                "story_label": "Story",
                 "source_label": "Source",
                 "signature_copy_label": "Copy directive signature"
             },
@@ -1364,7 +1360,6 @@
         "third_party": {
             "title": "No third party",
             "body": "Nothing on the pages of this site is fetched from another company's server. The typefaces — Sora, Inter, Fraunces and JetBrains Mono — are served by this site itself, from its own /fonts folder. They used to be requested from Google Fonts, which revealed your IP address and browser to Google on every page; that request no longer exists. The nineteen public pages were each loaded with the network log open, and none of them contacted any host other than this one.",
-            "embeds": "The component stories and the reference documentation are separate projects, kept in the source repository. This site no longer publishes them or links to them, so nothing here opens a page that was not measured.",
             "links": "The other external addresses on this site — the GitHub repository, the donation page, Discord — are ordinary links. Nothing is requested from them unless you click."
         },
         "method": {

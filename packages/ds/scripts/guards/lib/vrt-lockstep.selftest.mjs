@@ -34,7 +34,7 @@ const YML = [
     '      - name: Install',
     '        run: pnpm install --frozen-lockfile',
     '      - name: Build',
-    '        run: pnpm -F @origam/stories build',
+    '        run: pnpm -F @origam/playground run build:bench',
     '      - name: Run',
     '        run: pnpm -F @origam/tests exec playwright test --config=playwright.vrt.config.ts',
     '  after:',
@@ -46,7 +46,7 @@ const SH = [
     'set -euo pipefail',
     'corepack enable',
     'pnpm install --frozen-lockfile',
-    'pnpm -F @origam/stories build',
+    'pnpm -F @origam/playground run build:bench',
     '\'',
     '',
     'if [ "$MODE" = "update" ]; then',
@@ -58,7 +58,7 @@ const SH = [
 
 const EXPECTED = [
     'pnpm install --frozen-lockfile',
-    'pnpm -F @origam/stories build',
+    'pnpm -F @origam/playground run build:bench',
     'pnpm -F @origam/tests exec playwright test --config=playwright.vrt.config.ts'
 ]
 
@@ -103,7 +103,7 @@ check('version verrouillee dans le lockfile', playwrightVersionFromLock("  '@pla
 const DRIFTED_YML = YML.replace('v1.59.1-jammy', 'v1.60.0-jammy')
 check('une image qui derive est vue', imageVersionFromJob(extractJobBlock(DRIFTED_YML, 'vrt')), '1.60.0')
 
-const DEAD_STEP_SH = SH.replace('pnpm -F @origam/stories build', 'pnpm -F origam tokens:build\npnpm -F @origam/stories build')
+const DEAD_STEP_SH = SH.replace('pnpm -F @origam/playground run build:bench', 'pnpm -F origam tokens:build\npnpm -F @origam/playground run build:bench')
 check('une etape en trop dans le script est vue', pnpmStepsFromDockerScript(DEAD_STEP_SH, 'test'), [
     EXPECTED[0],
     'pnpm -F origam tokens:build',
@@ -112,9 +112,9 @@ check('une etape en trop dans le script est vue', pnpmStepsFromDockerScript(DEAD
 ])
 
 const REORDERED_YML = YML
-    .replace('        run: pnpm install --frozen-lockfile', '        run: pnpm -F @origam/stories build')
-    .replace('        run: pnpm -F @origam/stories build\n      - name: Run', '        run: pnpm install --frozen-lockfile\n      - name: Run')
-check('un ordre inverse est vu', pnpmStepsFromJob(extractJobBlock(REORDERED_YML, 'vrt'))[0], 'pnpm -F @origam/stories build')
+    .replace('        run: pnpm install --frozen-lockfile', '        run: pnpm -F @origam/playground run build:bench')
+    .replace('        run: pnpm -F @origam/playground run build:bench\n      - name: Run', '        run: pnpm install --frozen-lockfile\n      - name: Run')
+check('un ordre inverse est vu', pnpmStepsFromJob(extractJobBlock(REORDERED_YML, 'vrt'))[0], 'pnpm -F @origam/playground run build:bench')
 
 const MULTILINE_YML = YML.replace(
     '        run: pnpm install --frozen-lockfile',

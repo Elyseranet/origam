@@ -20,7 +20,7 @@ export const NATIVE_ELEMENT_PREFIX = 'html:'
 export const TEST_COMPONENT_PREFIX = 'test:'
 
 /**
- * Measured over the `<Variant>` bodies of `packages/stories` (controls excluded):
+ * Measured over the `<Variant>` bodies of the former `packages/stories` (controls excluded):
  * every element used by 3 or more Variants, plus the table/definition-list
  * families. ⛔ Left out on purpose: `a` (a `href` is a navigation vector),
  * `audio`, `svg` and its children (another XML namespace — the scene would

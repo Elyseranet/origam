@@ -88,8 +88,8 @@ export default defineNuxtConfig({
     // The `vite.resolve.alias` block at the bottom of this file could not help:
     // it governs bundling, not Nuxt's module resolution. Pointing straight at
     // the source makes this entry consistent with the 11 sibling `origam/*`
-    // aliases already declared there, and with how `stories` and `tests`
-    // resolve the DS (`packages/tests/vitest.config.ts` states outright that
+    // aliases already declared there, and with how `tests`
+    // resolves the DS (`packages/tests/vitest.config.ts` states outright that
     // its aliases exist so specs "don't require a full `pnpm -F origam build`").
     // Measured: identical module output either way — 218 registered Origam
     // components, byte-for-byte the same list, with and without `ds/dist`.

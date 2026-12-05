@@ -30,7 +30,6 @@ export interface IAdminPatch {
     icon?: string | null
     descriptionKey?: string | null
     descriptionFallback?: string | null
-    storyUrl?: string | null
     noteKey?: string | null
     noteFallback?: string | null
 }

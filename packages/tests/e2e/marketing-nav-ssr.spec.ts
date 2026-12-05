@@ -72,7 +72,7 @@ const PAGES_WITH_BASELINE: IPageBaseline[] = [
 // All 14 NAV_SECTIONS hrefs, in NAV_SECTIONS order (3 sections: introduction,
 // getting_started, features) — sourced from
 // packages/marketing/src/consts/nav.const.ts. Stories / Docs were removed
-// with packages/stories and packages/docs (the latter deleted in #1727).
+// with packages/stories and packages/docs (both deleted in #1727).
 const STABLE_SITEMAP_HREFS = [
     '/why-origam',
     '/stability',

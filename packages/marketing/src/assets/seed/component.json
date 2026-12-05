@@ -22,7 +22,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-alert--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -1741,7 +1740,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-app--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -2143,7 +2141,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-app-bar--design",
         "parent_slug": "app",
         "kind_extra": {
           "a11y": {
@@ -3606,7 +3603,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-audio--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -5393,7 +5389,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "audio",
         "kind_extra": null,
         "svg_title_key": null,
@@ -5492,7 +5487,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-avatar--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -6888,7 +6882,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-avatar--design",
         "parent_slug": "avatar",
         "kind_extra": {
           "a11y": {
@@ -8071,7 +8064,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-badge--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -9285,7 +9277,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-blockquote--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -10656,7 +10647,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-bottom-nav--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -12114,7 +12104,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-bracket--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -13361,7 +13350,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-bracket--design",
         "parent_slug": "bracket",
         "kind_extra": {
           "a11y": {
@@ -14829,7 +14817,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-bracket--design",
         "parent_slug": "bracket",
         "kind_extra": {
           "a11y": {
@@ -16228,7 +16215,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-bracket--design",
         "parent_slug": "bracket",
         "kind_extra": {
           "a11y": {
@@ -16797,7 +16783,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-breadcrumb--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -18077,7 +18062,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-breadcrumb--design",
         "parent_slug": "breadcrumb",
         "kind_extra": {
           "a11y": {
@@ -18773,7 +18757,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-breadcrumb--design",
         "parent_slug": "breadcrumb",
         "kind_extra": {
           "a11y": {
@@ -20144,7 +20127,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-btn--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -22160,7 +22142,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-btn--design",
         "parent_slug": "btn",
         "kind_extra": {
           "a11y": {
@@ -23367,7 +23348,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-btn--design",
         "parent_slug": "btn",
         "kind_extra": {
           "a11y": {
@@ -24601,7 +24581,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-calendar--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -26108,7 +26087,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-card--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -27974,7 +27952,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-card--design",
         "parent_slug": "card",
         "kind_extra": {
           "a11y": {
@@ -29314,7 +29291,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-card--design",
         "parent_slug": "card",
         "kind_extra": {
           "a11y": {
@@ -30380,7 +30356,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-carousel--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -31899,7 +31874,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-carousel--design",
         "parent_slug": "carousel",
         "kind_extra": {
           "a11y": {
@@ -33157,7 +33131,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -34914,7 +34887,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -35266,7 +35238,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -36653,7 +36624,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart-bullet--design",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -38254,7 +38224,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart-candlestick--design",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -39765,7 +39734,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart-cartesian--design",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -41339,7 +41307,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart-gauge--design",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -42682,7 +42649,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart-heatmap--design",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -44173,7 +44139,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart-honeycomb--design",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -45664,7 +45629,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart-legend--design",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -45953,7 +45917,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart-map--design",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -47468,7 +47431,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart-pareto--design",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -49075,7 +49037,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart-pictorial--design",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -50574,7 +50535,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart-polar--design",
         "parent_slug": "chart",
         "kind_extra": {
           "a11y": {
@@ -52011,7 +51971,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chart-polar-bar--design",
         "parent_slug": "chart-polar",
         "kind_extra": {
           "a11y": {
@@ -53443,7 +53402,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -54685,7 +54643,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -55813,7 +55770,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": null,
         "svg_title_key": null,
@@ -55910,7 +55866,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -57124,7 +57079,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -58303,7 +58257,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -59528,7 +59481,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -60809,7 +60761,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": null,
         "svg_title_key": null,
@@ -60940,7 +60891,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -62132,7 +62082,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -63341,7 +63290,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "chart",
         "kind_extra": {
           "playground": {
@@ -64648,7 +64596,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-checkbox--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -66405,7 +66352,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-checkboxbtn--design",
         "parent_slug": "checkbox",
         "kind_extra": {
           "a11y": {
@@ -67510,7 +67456,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "checkbox",
         "kind_extra": {
           "playground": {
@@ -69119,7 +69064,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chip--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -70861,7 +70805,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-chipgroup--design",
         "parent_slug": "chip",
         "kind_extra": {
           "a11y": {
@@ -72116,7 +72059,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-icon--design",
         "parent_slug": "icon",
         "kind_extra": {
           "a11y": {
@@ -73166,7 +73108,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-clientonly--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -73313,7 +73254,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-clipboard--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -74451,7 +74391,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-code--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -75915,7 +75854,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-codegroup--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -76871,7 +76809,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-grids--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -78030,7 +77967,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-colorpicker--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -79709,7 +79645,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-colorpicker--design",
         "parent_slug": "color-picker",
         "kind_extra": {
           "a11y": {
@@ -80093,7 +80028,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-colorpicker--design",
         "parent_slug": "color-picker",
         "kind_extra": {
           "a11y": {
@@ -80524,7 +80458,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-colorpickerfield--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -82648,7 +82581,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-colorpicker--design",
         "parent_slug": "color-picker",
         "kind_extra": {
           "a11y": {
@@ -83105,7 +83037,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-colorpicker--design",
         "parent_slug": "color-picker",
         "kind_extra": {
           "a11y": {
@@ -83489,7 +83420,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-commandpalette--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -84215,7 +84145,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-icon--design",
         "parent_slug": "icon",
         "kind_extra": {
           "a11y": {
@@ -85263,7 +85192,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-confirmwrapper--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -86307,7 +86235,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-grids--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -87199,7 +87126,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-contextualmenu--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -89103,7 +89029,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-counter--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -90207,7 +90132,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datalist--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -91589,7 +91513,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datatable--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -93908,7 +93831,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "data-table",
         "kind_extra": {
           "playground": {
@@ -94294,7 +94216,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datatable--design",
         "parent_slug": "data-table",
         "kind_extra": {
           "a11y": {
@@ -95113,7 +95034,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datatable--design",
         "parent_slug": "data-table",
         "kind_extra": {
           "a11y": {
@@ -95780,7 +95700,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datatable--design",
         "parent_slug": "data-table",
         "kind_extra": {
           "a11y": {
@@ -96374,7 +96293,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "data-table",
         "kind_extra": {
           "playground": {
@@ -96674,7 +96592,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datatable--design",
         "parent_slug": "data-table",
         "kind_extra": {
           "a11y": {
@@ -97135,7 +97052,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datatable--design",
         "parent_slug": "data-table",
         "kind_extra": {
           "a11y": {
@@ -97591,7 +97507,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "data-list",
         "kind_extra": {
           "a11y": {
@@ -98569,7 +98484,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "data-list",
         "kind_extra": {
           "a11y": {
@@ -99554,7 +99468,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datepicker--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -101585,7 +101498,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "date-picker",
         "kind_extra": {
           "a11y": {
@@ -102210,7 +102122,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datepickerfield--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -104431,7 +104342,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "date-picker",
         "kind_extra": {
           "a11y": {
@@ -105044,7 +104954,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datepicker--design",
         "parent_slug": "date-picker",
         "kind_extra": {
           "a11y": {
@@ -105719,7 +105628,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datepicker--design",
         "parent_slug": "date-picker",
         "kind_extra": {
           "a11y": {
@@ -106177,7 +106085,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datepicker--design",
         "parent_slug": "date-picker",
         "kind_extra": {
           "a11y": {
@@ -106623,7 +106530,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-defaults-provider--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -106840,7 +106746,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-dialog--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -109104,7 +109009,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-dialog--design",
         "parent_slug": "dialog",
         "kind_extra": {
           "a11y": {
@@ -111329,7 +111233,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-divider--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -111876,7 +111779,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-drawer--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -113368,7 +113270,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-emptystate--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -114015,7 +113916,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-transition--design",
         "parent_slug": "transition",
         "kind_extra": {
           "a11y": {
@@ -114395,7 +114295,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-transition--design",
         "parent_slug": "transition",
         "kind_extra": {
           "a11y": {
@@ -114782,7 +114681,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-expansionpanel--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -116311,7 +116209,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-expansionpanel--design",
         "parent_slug": "expansion-panel",
         "kind_extra": {
           "a11y": {
@@ -117478,7 +117375,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-expansionpanel--design",
         "parent_slug": "expansion-panel",
         "kind_extra": {
           "a11y": {
@@ -118923,7 +118819,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-expansionpanel--design",
         "parent_slug": "expansion-panel",
         "kind_extra": {
           "a11y": {
@@ -120309,7 +120204,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-transition--design",
         "parent_slug": "transition",
         "kind_extra": {
           "a11y": {
@@ -120626,7 +120520,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-field--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -122528,7 +122421,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": null,
         "kind_extra": {
           "exposed": [
@@ -123677,7 +123569,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-filefield--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -126080,7 +125971,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-filefield--design",
         "parent_slug": "file-field",
         "kind_extra": {
           "a11y": {
@@ -126651,7 +126541,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-filefield--design",
         "parent_slug": "file-field",
         "kind_extra": {
           "a11y": {
@@ -127258,7 +127147,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-form--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -127911,7 +127799,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-grid--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -129204,7 +129091,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-grid--design",
         "parent_slug": "grid",
         "kind_extra": {
           "a11y": {
@@ -129529,7 +129415,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-icon--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -130444,7 +130329,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-img--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -131874,7 +131758,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-infinite-scroll--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -132275,7 +132158,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-infinite-scroll--design",
         "parent_slug": "infinite-scroll",
         "kind_extra": {
           "a11y": {
@@ -132532,7 +132414,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-inline-edit--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -132974,7 +132855,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-input--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -134316,7 +134196,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-itemgroup--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -134694,7 +134573,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "item-group",
         "kind_extra": {
           "playground": {
@@ -134848,7 +134726,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-kbd--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -135742,7 +135619,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-label--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -136907,7 +136783,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-layout--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -138026,7 +137901,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-lazy--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -138434,7 +138308,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-icon--design",
         "parent_slug": "icon",
         "kind_extra": {
           "a11y": {
@@ -139706,7 +139579,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-list--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -141435,7 +141307,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-list--design",
         "parent_slug": "list",
         "kind_extra": {
           "a11y": {
@@ -142619,7 +142490,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-list-item--design",
         "parent_slug": "list",
         "kind_extra": {
           "a11y": {
@@ -144281,7 +144151,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-list-subheader--design",
         "parent_slug": "list",
         "kind_extra": {
           "a11y": {
@@ -145351,7 +145220,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-loader--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -145798,7 +145666,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-main--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -146928,7 +146795,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-masonry--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -148088,7 +147954,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-audio--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -148799,7 +148664,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-audio--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -149647,7 +149511,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-media-volume-control--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -150137,7 +150000,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-menu--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -152202,7 +152064,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-messages--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -153347,7 +153208,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-numberfield--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -155601,7 +155461,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-numberformat--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -156082,7 +155941,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-otpinputfield--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -157828,7 +157686,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-overlay--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -158496,7 +158353,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-overlay-scrim--design",
         "parent_slug": "overlay",
         "kind_extra": {
           "a11y": {
@@ -158890,7 +158746,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-pagination--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -160190,7 +160045,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-parallax--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -161314,7 +161168,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-parallax--design",
         "parent_slug": "parallax",
         "kind_extra": {
           "a11y": {
@@ -162457,7 +162310,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-parallax--design",
         "parent_slug": "parallax",
         "kind_extra": {
           "a11y": {
@@ -162802,7 +162654,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-passwordfield--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -165180,7 +165031,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datepicker--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -166739,7 +166589,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-datepicker--design",
         "parent_slug": "picker",
         "kind_extra": {
           "a11y": {
@@ -167196,7 +167045,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-progress--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -168266,7 +168114,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-progress-circular--design",
         "parent_slug": "progress",
         "kind_extra": {
           "a11y": {
@@ -169146,7 +168993,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-progress-linear--design",
         "parent_slug": "progress",
         "kind_extra": {
           "a11y": {
@@ -170166,7 +170012,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-qrcode--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -171325,7 +171170,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-radio--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -173125,7 +172969,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-radio-btn--design",
         "parent_slug": "radio",
         "kind_extra": {
           "a11y": {
@@ -174217,7 +174060,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-radio--design",
         "parent_slug": "radio",
         "kind_extra": {
           "a11y": {
@@ -175889,7 +175731,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-rating-field--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -177621,7 +177462,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-rating-field--design",
         "parent_slug": "rating-field",
         "kind_extra": {
           "a11y": {
@@ -178916,7 +178756,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-responsive--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -180032,7 +179871,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -180234,7 +180072,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-grids--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -181516,7 +181353,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-transition--design",
         "parent_slug": "transition",
         "kind_extra": {
           "a11y": {
@@ -181866,7 +181702,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-select--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -184492,7 +184327,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-selection-control--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -185722,7 +185556,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-selection-control--design",
         "parent_slug": "selection-control",
         "kind_extra": {
           "a11y": {
@@ -186294,7 +186127,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-sheet--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -187795,7 +187627,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-skeleton--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -188459,7 +188290,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-skeleton-origamskeletongroup",
         "parent_slug": "skeleton",
         "kind_extra": {
           "playground": {
@@ -188635,7 +188465,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "slide",
         "kind_extra": {
           "playground": {
@@ -189688,7 +189517,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-sliderfield--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -191539,7 +191367,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-slider-field--design",
         "parent_slug": "slider-field",
         "kind_extra": {
           "a11y": {
@@ -192341,7 +192168,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-transition--design",
         "parent_slug": "transition",
         "kind_extra": {
           "a11y": {
@@ -192702,7 +192528,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-transition--design",
         "parent_slug": "transition",
         "kind_extra": {
           "a11y": {
@@ -193063,7 +192888,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -193265,7 +193089,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-snackbar--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -194795,7 +194618,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-snackbar--design",
         "parent_slug": "snackbar",
         "kind_extra": {
           "a11y": {
@@ -195264,7 +195086,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-snackbar--design",
         "parent_slug": "snackbar",
         "kind_extra": {
           "a11y": {
@@ -195955,7 +195776,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-spacer--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -196178,7 +195998,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-stepper--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -197233,7 +197052,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-stepper--design",
         "parent_slug": "stepper",
         "kind_extra": {
           "a11y": {
@@ -197770,7 +197588,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-icon--design",
         "parent_slug": "icon",
         "kind_extra": {
           "a11y": {
@@ -199039,7 +198856,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-switch--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -200611,7 +200427,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-switch--design",
         "parent_slug": "switch",
         "kind_extra": {
           "a11y": {
@@ -201583,7 +201398,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-system-bar--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -202282,7 +202096,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-tabs--design",
         "parent_slug": "tabs",
         "kind_extra": {
           "a11y": {
@@ -203063,7 +202876,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-table--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -204102,7 +203914,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-tabs--design",
         "parent_slug": "tabs",
         "kind_extra": {
           "a11y": {
@@ -204470,7 +204281,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-tabs--design",
         "parent_slug": "tabs",
         "kind_extra": {
           "a11y": {
@@ -204949,7 +204759,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-tabs--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -205469,7 +205278,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-textareafield--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -207629,7 +207437,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "textarea-field",
         "kind_extra": {
           "playground": {
@@ -207767,7 +207574,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-text-field--design",
         "parent_slug": null,
         "kind_extra": {
           "playground": {
@@ -209742,7 +209548,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-textmask--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -210311,7 +210116,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-themeprovider--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -210500,7 +210304,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-timeline--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -211053,7 +210856,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-timeline--design",
         "parent_slug": "timeline",
         "kind_extra": {
           "a11y": {
@@ -211743,7 +211545,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-title--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -212823,7 +212624,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-toolbar--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -214346,7 +214146,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-tooltip--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -215288,7 +215087,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-transition--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -215622,7 +215420,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -215824,7 +215621,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -216026,7 +215822,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -216134,7 +215929,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-treeview--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -216793,7 +216587,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-treeview--design",
         "parent_slug": "treeview",
         "kind_extra": {
           "a11y": {
@@ -217306,7 +217099,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-video--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -218944,7 +218736,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-virtual-scroll--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -219406,7 +219197,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-watermark--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -219838,7 +219628,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-window--design",
         "parent_slug": null,
         "kind_extra": {
           "a11y": {
@@ -221176,7 +220965,6 @@
         "package_note": "origam",
         "note_key": null,
         "note_fallback": null,
-        "story_url": "/stories/?story=components-window--design",
         "parent_slug": "window",
         "kind_extra": {
           "a11y": {
@@ -221498,7 +221286,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -221650,7 +221437,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -221802,7 +221588,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {
@@ -221954,7 +221739,6 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "story_url": null,
         "parent_slug": "transition",
         "kind_extra": {
           "playground": {

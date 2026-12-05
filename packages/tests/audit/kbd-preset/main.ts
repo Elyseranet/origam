@@ -26,7 +26,7 @@ import type { IKbdProbeConfig } from './probe-cases.interface'
  *
  * @description
  * ⛔ POURQUOI PAS HISTOIRE. Le bac a sable Histoire est epingle
- * `data-theme="light"` par `packages/stories/histoire.setup.ts` et son
+ * `data-theme="light"` par le setup d'Histoire (supprime en #1727) et son
  * `createOrigam` n'enregistre QUE `origamTheme` : les 7 marques n'y sont
  * pas atteignables, donc la matrice 8 identites y est structurellement
  * immesurable. S'ajoutent deux pieges du depot : dans l'iframe `__sandbox`

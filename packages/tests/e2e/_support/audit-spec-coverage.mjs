@@ -37,8 +37,8 @@
  * « un motif `testMatch` sans `** /` prefixe est prefixe par Playwright » —
  * une subtilite dont depend tout le classement.
  *
- * `--list` n'amorce PAS le `webServer` : aucune instance de Histoire ni de
- * Nuxt n'est requise (verifie — les deux invocations sortent en quelques
+ * `--list` n'amorce PAS le `webServer` : aucune instance de Nuxt ni du
+ * playground n'est requise (verifie — les deux invocations sortent en quelques
  * secondes sur un port ou rien n'ecoute).
  *
  * ─── LE CRITERE VOULU / OUBLI ────────────────────────────────────────────
@@ -74,7 +74,7 @@ const CI_YAML_PATH = path.join(REPO_ROOT, '.github/workflows/ci.yml')
 
 /*
  * Le testDir du playground (#1143) — une troisieme config, a cote de
- * Histoire et de Nuxt. Ses specs portent l'id `e2e-playground/<fichier>`,
+ * la config par defaut et de Nuxt. Ses specs portent l'id `e2e-playground/<fichier>`,
  * jamais leur seul nom : voir `prefixSpecPaths`.
  */
 const PLAYGROUND_DIR_NAME = 'e2e-playground'
@@ -221,13 +221,13 @@ function specsOnDisk (dir, prefix = '') {
     return out
 }
 
-const histoireGated = listSpecFiles({
-    label: 'test-e2e (Histoire, E2E_GREEN_ONLY=1)',
+const defaultGated = listSpecFiles({
+    label: 'test-e2e (config par defaut, E2E_GREEN_ONLY=1)',
     configArgs: [],
     // Un port ou rien n'ecoute : `--list` n'amorce pas le webServer, et si un
     // jour il le faisait, l'echec serait BRUYANT au lieu de brancher le garde
     // sur le serveur d'un worktree voisin (le piege :6006 de CLAUDE.md).
-    env: { E2E_GREEN_ONLY: '1', E2E_HISTOIRE_PORT: '6199' }
+    env: { E2E_GREEN_ONLY: '1' }
 })
 
 const marketingGated = listSpecFiles({
@@ -283,7 +283,7 @@ const allSpecs = [...specsOnDisk(E2E_DIR), ...playgroundOnDisk, ...benchOnDisk].
 
 /* ⛔ Un balayage vide est BLOQUANT — un garde livre dans ce depot a deja
  * annonce `PASS` apres avoir lu zero fichier. */
-const blind = blindnessCheck({ allSpecs, histoireGated, marketingGated, playgroundOnDisk, playgroundListed, benchOnDisk, benchListed })
+const blind = blindnessCheck({ allSpecs, defaultGated, marketingGated, playgroundOnDisk, playgroundListed, benchOnDisk, benchListed })
 if (blind) {
     console.log('─'.repeat(70))
     console.log('Guard: spec-coverage — BALAYAGE NON EXPLOITABLE')
@@ -293,7 +293,7 @@ if (blind) {
     process.exit(1)
 }
 
-const gated = new Set([...histoireGated, ...marketingGated, ...playgroundGated, ...benchGated])
+const gated = new Set([...defaultGated, ...marketingGated, ...playgroundGated, ...benchGated])
 const { ungated, newUngated } = classifySpecs(allSpecs, gated, new Set())
 
 if (argv.includes('--update-baseline')) {
@@ -319,7 +319,7 @@ const exitCode = report({
     baselinePath: BASELINE_PATH,
     currentIds: ungated,
     detailsById: details,
-    coverageNote: `${allSpecs.length} spec(s) sur le disque · ${histoireGated.size} executee(s) par le job test-e2e `
+    coverageNote: `${allSpecs.length} spec(s) sur le disque · ${defaultGated.size} executee(s) par le job test-e2e `
         + `(E2E_GREEN_ONLY=1) · ${marketingGated.size} par test-e2e-marketing (MARKETING_GREEN_ONLY=1) · `
         + `${playgroundGated.size}/${playgroundOnDisk.length} de ${PLAYGROUND_DIR_NAME}/ par le job playground `
         + `(${playgroundWired ? 'branche' : `NON branche : ci.yml n'appelle pas ${PLAYGROUND_SCRIPT}`}) · `
@@ -334,9 +334,8 @@ const exitCode = report({
         + '      Une spec de e2e-bench/ non plus : meme job, script `' + BENCH_SCRIPT + '`.\n'
         + '      Une spec de e2e-playground/ n\'a pas de liste blanche : c\'est le job `playground` de ci.yml\n'
         + `      qui doit appeler \`${PLAYGROUND_SCRIPT}\`, et ce script viser ${PLAYGROUND_CONFIG}.\n`
-        + '      ⚠️ Ne l\'y mettre qu\'apres l\'avoir verifiee verte ET stable : `pnpm -F @origam/stories build`\n'
-        + '      puis `E2E_STATIC=1 E2E_HISTOIRE_PORT=<libre> pnpm -F @origam/tests exec playwright test <spec>\n'
-        + '      --project=chromium --repeat-each=5`. Une spec instable rendrait la CI rouge en permanence,\n'
+        + '      ⚠️ Ne l\'y mettre qu\'apres l\'avoir verifiee verte ET stable :\n'
+        + '      `pnpm -F @origam/tests exec playwright test <spec> --project=chromium --repeat-each=5`. Une spec instable rendrait la CI rouge en permanence,\n'
         + '      ce qui est le defaut d\'a cote (#771).\n'
         + '  B — ELLE NE DOIT PAS GARDER (sonde de diagnostic, defaut encore ouvert, instabilite connue).\n'
         + '      L\'ajouter a packages/tests/e2e/_support/baseline/spec-coverage.json ET ecrire POURQUOI dans\n'

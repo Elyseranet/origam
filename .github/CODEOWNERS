@@ -1,9 +1,8 @@
 # Default — every change requires review from the project maintainer.
 *                       @arnaudprioul
 
-# CI / Docker / release infrastructure
+# CI / release infrastructure
 /.github/               @arnaudprioul
-/docker/                @arnaudprioul
 
 # Design tokens (frozen hand-maintained stylesheets; review extra carefully)
 /packages/ds/src/assets/css/tokens/  @arnaudprioul
