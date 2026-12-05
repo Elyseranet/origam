@@ -24,6 +24,15 @@
   import { ensoArtVars, ensoPaperVars } from '~/utils/enso.util'
 
   const { t } = useT()
+
+  const siteUrl = useSiteConfig().url
+  const ogImage = `${ siteUrl }${ MARKETING_DEFAULTS.ogImagePath }`
+  useSeoMeta({
+      ogImage,
+      ogImageWidth: MARKETING_DEFAULTS.ogImageSize,
+      ogImageHeight: MARKETING_DEFAULTS.ogImageSize,
+      twitterImage: ogImage
+  })
   const { localeHref, navLinkHref } = useLocaleHref()
 
   const { resolvedMode, toggleMode } = useTheme()
@@ -73,6 +82,15 @@
 
   const { locale, locales, setLocale } = useI18n()
   const availableLocales = computed(() => locales.value as LocaleObject[])
+
+  // #1652 — hreflang absolus (langue de chaque locale + x-default) ; l'hôte vient du site config, il suit donc l'environnement.
+  const switchLocalePath = useSwitchLocalePath()
+  useHead(() => ({
+      link: [
+          ...availableLocales.value.map((l) => ({ rel: 'alternate', hreflang: l.language, href: siteUrl + switchLocalePath(l.code) })),
+          { rel: 'alternate', hreflang: 'x-default', href: siteUrl + switchLocalePath(MARKETING_DEFAULTS.defaultLocale) }
+      ]
+  }))
   const currentLocale = computed(() => availableLocales.value.find(l => l.code === locale.value))
   const currentLocaleLabel = computed(() => currentLocale.value?.code.toUpperCase() ?? locale.value.toUpperCase())
   const languageAriaLabel = computed(() => t('a11y.language', 'Change language'))
@@ -606,7 +624,7 @@
     inline-size: 220px;
     block-size: 38px;
     padding-inline: var(--origam-space---3, 0.75rem);
-    background-color: var(--origam-color__surface---variant, rgba(0, 0, 0, 0.04));
+    background-color: var(--origam-color__surface---sunken, rgba(0, 0, 0, 0.04));
     border: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.12));
     border-radius: var(--origam-radius---btn, 10px);
     cursor: pointer;
@@ -616,7 +634,7 @@
     transition: background-color 0.15s ease, border-color 0.15s ease;
 
     &:hover {
-      background-color: var(--origam-color__surface---variant, rgba(0, 0, 0, 0.06));
+      background-color: var(--origam-color__surface---sunken, rgba(0, 0, 0, 0.06));
       border-color: var(--origam-color__border---subtle, rgba(0, 0, 0, 0.2));
     }
 

@@ -14,7 +14,7 @@
  * cette surface est pilotee par des tokens. On lit donc l'ATTRIBUT `style`
  * et les classes — les deux outils que le CLAUDE.md declare fiables, un
  * `style` inline litteral se resolvant correctement. Le verdict de rendu
- * est dans `e2e/blockquote.spec.ts`, en vrai navigateur.
+ * est dans `e2e-bench/blockquote.spec.ts`, en vrai navigateur.
  *
  * ⛔ ET C'EST LA RAISON D'ETRE DES CONTROLES NEGATIFS EN FIN DE FICHIER.
  * « Rien n'a ete emis » et « la valeur est correcte » se ressemblent dans

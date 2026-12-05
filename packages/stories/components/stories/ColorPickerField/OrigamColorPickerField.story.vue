@@ -369,5 +369,3 @@
 		{ label: 'lazy',   value: 'lazy' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/ColorPickerField/OrigamColorPickerField.md"/>

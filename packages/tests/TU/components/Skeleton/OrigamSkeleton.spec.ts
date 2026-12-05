@@ -5,7 +5,7 @@
 // classes emitted, the ARIA attributes, the inline declarations and the
 // absence of per-instance <style> tags. The motion itself (reduced-motion,
 // finite loop, 1.6 s, circle) is measured in a real browser by
-// `e2e/skeleton.spec.ts`.
+// `e2e-bench/skeleton.spec.ts`.
 
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'

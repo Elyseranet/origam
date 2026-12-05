@@ -664,5 +664,3 @@
 		letter-spacing: 0.05em;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Bracket/OrigamBracket.md"/>

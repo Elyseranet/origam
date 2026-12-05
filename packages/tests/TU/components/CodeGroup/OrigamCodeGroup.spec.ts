@@ -11,7 +11,7 @@ import { createOrigam } from '@origam/origam'
  * Attributes and classes only (`attributes()`, `classes()`, emitted events):
  * no `getComputedStyle` on a `var()`-driven property, which jsdom cannot
  * resolve. The painted result (one visible border, no repeated header) is
- * measured in a real browser by `e2e/code-group.spec.ts`.
+ * measured in a real browser by `e2e-bench/code-group.spec.ts`.
  ********************************************************/
 
 const ITEMS = [

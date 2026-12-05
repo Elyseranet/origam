@@ -205,5 +205,3 @@
 	const prependIcon = MDI_ICONS.PHONE
 	const appendIcon = MDI_ICONS.OPEN_IN_NEW
 </script>
-
-<docs lang="md" src="@docs/components/DataList/OrigamDataText.md"/>

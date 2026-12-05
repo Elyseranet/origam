@@ -263,7 +263,7 @@
         &__meta {
             margin-block-start: var(--origam-space---6, 1.5rem);
             color: var(--origam-color__text---secondary);
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
         }
     }
 </style>

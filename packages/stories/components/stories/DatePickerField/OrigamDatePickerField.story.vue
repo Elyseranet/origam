@@ -504,5 +504,3 @@
 		return !!v || 'Date required'
 	}]
 </script>
-
-<docs lang="md" src="@docs/components/DatePickerField/OrigamDatePickerField.md"/>

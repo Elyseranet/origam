@@ -555,5 +555,3 @@
 	const slotTextOpen       = ref(false)
 	const playgroundOpen     = ref(false)
 </script>
-
-<docs lang="md" src="@docs/components/Dialog/OrigamDialog.md"/>

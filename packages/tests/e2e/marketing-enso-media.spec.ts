@@ -13,7 +13,8 @@ const BASE_URL = process.env.MARKETING_BASE_URL ?? 'http://localhost:3000'
 
 const HAIRLINE = { light: 'rgba(0, 0, 0, 0.04)', dark: 'rgb(54, 46, 65)' } as const
 const RAISED = { light: 'rgb(255, 250, 247)', dark: 'rgb(36, 27, 48)' } as const
-const NO_SHADOW = 'rgba(0, 0, 0, 0) 0px 0px 0px 0px'
+// l'échelon none d'enso rend le mot-clé (cf. enso.theme.ts) ; l'ombre nulle transparente reste admise : aucune ne peint
+const NO_SHADOW = /^(none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/
 
 interface IMeasure { theme: string | null, mode: string | null, bg: string, color: string, radius: string, borderWidth: string, borderColor: string, shadow: string }
 
@@ -56,7 +57,7 @@ for (const mode of ['light', 'dark'] as const) {
       expect(m.radius).toBe('12px')
       expect(m.borderWidth).toBe('1px')
       expect(m.borderColor).toBe(HAIRLINE[mode])
-      expect(m.shadow).toBe(NO_SHADOW)
+      expect(m.shadow).toMatch(NO_SHADOW)
       expect(m.bg).toBe('rgb(0, 0, 0)')
     })
 
@@ -66,7 +67,7 @@ for (const mode of ['light', 'dark'] as const) {
       expect(m.radius).toBe('12px')
       expect(m.borderWidth).toBe('1px')
       expect(m.borderColor).toBe(HAIRLINE[mode])
-      expect(m.shadow).toBe(NO_SHADOW)
+      expect(m.shadow).toMatch(NO_SHADOW)
       expect(m.bg).toBe(RAISED[mode])
       expect(contrast(m.color, m.bg)).toBeGreaterThanOrEqual(4.5)
     })

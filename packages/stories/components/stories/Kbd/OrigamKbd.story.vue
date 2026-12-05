@@ -167,5 +167,3 @@
 		{ label: 'Tonal', value: 'tonal' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Kbd/OrigamKbd.md"/>

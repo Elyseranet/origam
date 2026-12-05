@@ -1,8 +1,7 @@
 # Visual regression testing (VRT) — mode d'emploi
 
 Filet de non-régression **visuelle** et **déterministe**, établi en réponse
-à ADR-005 (`packages/docs/internal/adr-005-variant-as-props-preset.md`,
-branche `docs/adr-005-variant-props-preset`) : la migration `variant` (CSS →
+à ADR-005 (`adr/adr-005-variant-as-props-preset.md`) : la migration `variant` (CSS →
 préconfiguration de props) peut faire cesser silencieusement un variant de
 peindre — aucun test de type ne voit ça, et sur 175 specs e2e une seule
 appelait `toHaveScreenshot` (`e2e/icons.spec.ts:522`, sans image de

@@ -183,6 +183,7 @@ export * from './ExpansionPanel/expansion-panel-header.interface'
 export * from './ExpansionPanel/expansion-panel-content.interface'
 
 export * from './Field/field.interface'
+export * from './Figure/figure.interface'
 
 export * from './FileField/file-field.interface'
 export * from './FileField/file-field-dragndrop-item.interface'

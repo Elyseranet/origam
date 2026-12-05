@@ -368,8 +368,3 @@
 		gap: 4px;
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartSunburst.md"
-/>

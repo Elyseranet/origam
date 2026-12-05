@@ -335,5 +335,3 @@
 .demo-card__price { font-weight: 700; font-size: 1.15rem; color: var(--origam-color__text---primary); }
 .demo-card__hint  { font-size: 0.75rem; color: var(--origam-color__text---secondary); }
 </style>
-
-<docs lang="md" src="@docs/components/ItemGroup/OrigamItemGroupItem.md"/>

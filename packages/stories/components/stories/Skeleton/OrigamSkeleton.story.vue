@@ -182,5 +182,3 @@
 	const SKELETON_ANIMATION_OPTIONS: Array<{ label: string; value: TSkeletonAnimation }> = Object.values(SKELETON_ANIMATION)
 		.map((value) => ({ label: value, value }))
 </script>
-
-<docs lang="md" src="@docs/components/Skeleton/OrigamSkeleton.md"/>

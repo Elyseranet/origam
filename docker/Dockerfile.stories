@@ -15,7 +15,6 @@ RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
 # Cache pnpm install — only invalidates when manifests or lockfile change.
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json .npmrc ./
 COPY packages/ds/package.json packages/ds/package.json
-COPY packages/docs/package.json packages/docs/package.json
 COPY packages/stories/package.json packages/stories/package.json
 COPY packages/tests/package.json packages/tests/package.json
 COPY packages/marketing/package.json packages/marketing/package.json
@@ -26,15 +25,12 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 
 COPY tsconfig*.json ./
 COPY packages/ds packages/ds
-COPY packages/docs packages/docs
 COPY packages/stories packages/stories
 
-# Stories embed component docs (`<docs src="@docs/...">`), so the docs
-# folder must be present at build time.
 RUN pnpm -F @origam/stories build
 
 # -----------------------------------------------------------------------------
-# Serve stage — same nginx config as docs.
+# Serve stage — same nginx config as the marketing embeds.
 # -----------------------------------------------------------------------------
 FROM nginx:1.27-alpine AS serve
 

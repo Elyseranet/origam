@@ -130,5 +130,3 @@
 		{ label: 'Error',    value: 'error'    },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Stepper/OrigamStepperItem.md"/>

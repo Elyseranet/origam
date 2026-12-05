@@ -22,20 +22,21 @@
 
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { waitForHydration } from './_support/hydration'
 
 const BASE = '/why-origam'
 
 test.describe('why-origam — redesign', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('la page se charge sans erreur JS console', async ({ page }) => {
         const errors: string[] = []
         page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         const criticalErrors = errors.filter(e =>
             !e.includes('favicon') && !e.includes('DevTools')
         )

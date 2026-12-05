@@ -16,6 +16,27 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.0] - 2026-12-04
+
+### Added — `OrigamFigure` : un conteneur `<figure>` avec légende et crédit (#1715)
+
+- Racine `<figure>` fixe, qui compose n'importe quel média passé dans le slot par défaut.
+- Props `caption` (légende), `credit` (attribution, rendue en `<small>` dans la légende) et `captionPosition` (`top` ou `bottom`, `bottom` par défaut), plus la surface Commons héritée.
+- Slots `default`, `caption` et `credit` ; aucun emit.
+- Le `<figcaption>` est le premier ou le dernier enfant (ordre du DOM), et il n'est rendu que si une légende, un crédit ou leur slot est fourni.
+- Jetons `--origam-figure__caption---*` en clair et en sombre.
+
+### Fixed — `useTheme` : fuite mémoire côté serveur (SSR) (#1818)
+
+- Les trois `watch` de `useTheme()` n'écrivent que dans `document` et `localStorage`, mais ils étaient créés aussi côté serveur, abonnés à un singleton de module dont aucun scope n'est jamais arrêté en SSR. Chaque requête gardait donc son application en mémoire : environ 76 Mo par rendu, mesurés par heap snapshot sur le site marketing.
+- Ils ne sont plus créés que dans le navigateur. Avec un tas limité à 1 Go, 75 requêtes passent après le correctif ; avant, le serveur s'arrêtait après 3 requêtes sous Nuxt 4.7.
+- Test de non-régression exécuté dans l'environnement `node` : rouge sans le correctif, vert avec.
+
+### Changed — documentation VitePress retirée : la doc vit sur le site marketing (#1727)
+
+- La documentation des composants vit désormais sur le site marketing. Les renvois vers `packages/docs` sont retirés des JSDoc publiés (`OrigamOtpInputField`, `useCode`, `useDefaults`, interfaces `IMarginProps`, `IPaddingProps` et `IRoundedProps`).
+- Scripts retirés du manifeste : `docs:composables` et `guards:composables-doc` (deux guards supprimés avec la doc : `guards` passe de 33 à 31).
+
 ## [2.49.0] - 2026-12-03
 
 ### Added — `tonal` : forme tonale d'une intention sur Alert, Snackbar, Badge, Avatar et Chip (#1744)
@@ -3119,7 +3140,7 @@ juste à côté de l'autre corrigée aurait été incohérent.
 
 Non touché volontairement : `changelog.versions.v210.h1` / `v200.h1`
 (légitimes, ces versions ont réellement livré ça), les ADR
-`packages/docs/internal/adr-00{1,2,3,4}-*.md` (historique de décision), et
+`adr/adr-00{1,2,3,4}-*.md` (historique de décision), et
 `packages/docs/integrations/theming-authoring.md`, qui mentionne l'export
 Tokens Studio comme **format d'entrée possible** du champ `tokens` — une
 capacité d'`IOrigamTheme`, pas notre pipeline de build.

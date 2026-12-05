@@ -41,6 +41,7 @@
 
 import { expect, test, type Page } from '@playwright/test'
 import { requireMarketingDb } from './_support/require-marketing-db'
+import { waitForHydration } from './_support/hydration'
 
 // #835 — voir marketing-theme-builder.spec.ts pour le contexte complet.
 requireMarketingDb()
@@ -70,7 +71,7 @@ test.describe('Theme Builder · lot A — themed background covers the full page
             await page.setViewportSize({ width: 1512, height: 829 })
             await applyBrand(page, theme)
             await page.goto('/theming')
-            await page.waitForLoadState('networkidle')
+            await waitForHydration(page)
             await page.waitForTimeout(400)
 
             const metrics = await page.evaluate(() => {
@@ -91,7 +92,7 @@ test.describe('Theme Builder · lot A — themed background covers the full page
             await page.setViewportSize({ width: 1512, height: 829 })
             await applyBrand(page, theme)
             await page.goto('/theming')
-            await page.waitForLoadState('networkidle')
+            await waitForHydration(page)
             await page.waitForTimeout(400)
 
             const wrapper = page.locator('.origam-layout__wrapper')
@@ -127,7 +128,7 @@ test.describe('Theme Builder · lot B — Color/Rounded/Elevation/Border render 
             await page.setViewportSize({ width: 1512, height: 829 })
             await applyBrand(page, theme)
             await page.goto('/theming')
-            await page.waitForLoadState('networkidle')
+            await waitForHydration(page)
             await expandControlGroups(page, ['color', 'size-density'])
             await page.waitForTimeout(300)
 
@@ -169,7 +170,7 @@ test.describe('Theme Builder · lot D — Color select chrome matches the Rounde
                     { name: 'origam-mode', value: mode, url: 'http://localhost:3000' }
                 ])
                 await page.goto('/theming')
-                await page.waitForLoadState('networkidle')
+                await waitForHydration(page)
                 await expandControlGroups(page, ['color', 'shape'])
                 await page.waitForTimeout(300)
 
@@ -208,8 +209,7 @@ test.describe('Theme Builder · lot C — preview stays visible while scrolling 
     test('preview column is still in the viewport after scrolling deep into the props panel', async ({ page }) => {
         await page.setViewportSize({ width: 1512, height: 829 })
         await page.goto('/theming')
-        await page.waitForLoadState('networkidle')
-
+        await waitForHydration(page)
         await expandControlGroups(page, [
             'color', 'size-density', 'shape', 'border', 'elevation',
             'dimensions', 'states', 'icons', 'link-tag', 'other'
@@ -235,7 +235,7 @@ test.describe('Theme Builder · lot C — preview stays visible while scrolling 
     test('sticky preview does not clamp naturally short content (no forced height at page load)', async ({ page }) => {
         await page.setViewportSize({ width: 1512, height: 829 })
         await page.goto('/theming')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await page.waitForTimeout(400)
 
         const metrics = await page.evaluate(() => {

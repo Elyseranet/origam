@@ -53,9 +53,9 @@ import { usePassedProps } from './passedProps.composable'
  * que les deux soient rendus paresseux.
  *
  * @description
- * S'y ajoute une surface publique reelle : `useDefaults` a une page de doc
- * dediee (`packages/docs/composables/useDefaults.md`) et est cite par
- * `docs/guide/composables.md` et `docs/composables/Commons.md`. C'est
+ * S'y ajoute une surface publique reelle : `useDefaults` avait une page de doc
+ * dediee et etait citee par la reference des composables (supprimes avec
+ * `packages/docs`, #1727). C'etait
  * exactement le controle que #544 reclamait, et qui avait deja evite une
  * suppression fautive sur `useCountdown` et `provideLocale`.
  *

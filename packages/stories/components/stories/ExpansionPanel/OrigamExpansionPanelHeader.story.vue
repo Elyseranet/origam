@@ -330,5 +330,3 @@
 	const prependIcon = MDI_ICONS.COG_OUTLINE
 	const appendIcon = MDI_ICONS.OPEN_IN_NEW
 </script>
-
-<docs lang="md" src="@docs/components/ExpansionPanel/OrigamExpansionPanelHeader.md"/>

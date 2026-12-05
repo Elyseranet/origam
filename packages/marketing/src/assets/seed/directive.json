@@ -1,7 +1,7 @@
 {
   "kind": "directive",
-  "exportedAt": "2026-12-03T16:29:04.893Z",
-  "sourceCommit": "8ae0bec6e",
+  "exportedAt": "2026-12-04T21:54:44.233Z",
+  "sourceCommit": "ff2a3bdbf",
   "entryCount": 6,
   "entries": [
     {
@@ -23,7 +23,6 @@
         "note_key": "directives.click_outside.note",
         "note_fallback": "The directive attaches listeners in capture phase on the document (or the nearest Shadow Root) so it intercepts clicks before any element handler can stop propagation.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "signatureLang": "ts",
@@ -126,7 +125,6 @@
         "note_key": "directives.contrast.note",
         "note_fallback": "The threshold and algorithm are set globally in createOrigam({ contrast: { threshold: 4.5 } }). Individual elements can override with v-contrast=\"false\" but cannot raise the threshold above the global value.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "signatureLang": "ts",
@@ -213,7 +211,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "signatureLang": "ts",
@@ -307,7 +304,6 @@
         "note_key": "directives.intersect.note",
         "note_fallback": "IntersectionObserver is not available in IE 11 without a polyfill. Origam does not bundle a polyfill — add one via the project if IE 11 support is required.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "signatureLang": "ts",
@@ -387,16 +383,6 @@
           "position": 0,
           "description_key": "directives.related.infinite_scroll",
           "description_fallback": "Uses v-intersect internally to detect when the sentinel element reaches the viewport and triggers the next-page load."
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "component",
-          "to_slug": "lazy-img",
-          "to_name": "Img (lazy)",
-          "prop_name": null,
-          "position": 1,
-          "description_key": "directives.related.img",
-          "description_fallback": "OrigamImg lazy-loading mode is powered by v-intersect."
         }
       ]
     },
@@ -419,7 +405,6 @@
         "note_key": null,
         "note_fallback": null,
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "signatureLang": "ts",
@@ -531,7 +516,6 @@
         "note_key": "directives.touch.note",
         "note_fallback": "The swipe threshold (minimum displacement and velocity) is not currently configurable per-instance. Adjust at the DS level if needed.",
         "story_url": null,
-        "doc_url": null,
         "parent_slug": null,
         "kind_extra": {
           "signatureLang": "ts",

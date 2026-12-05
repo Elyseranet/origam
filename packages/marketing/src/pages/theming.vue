@@ -398,7 +398,7 @@
   })
 
   useSeoMeta({
-    title: () => t('theming.meta.title', 'Theme builder · origam design system'),
+    title: () => t('theming.meta.title', 'Theme builder'),
     description: () =>
       t(
         'theming.meta.description',

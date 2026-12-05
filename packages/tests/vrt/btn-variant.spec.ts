@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
  * Visual-regression net for `OrigamBtn`'s `variant` prop.
  *
  * WHY THIS SPEC EXISTS — see packages/tests/vrt/VRT.md for the full
- * writeup. Short version: ADR-005 (docs/adr-005-variant-props-preset)
+ * writeup. Short version: ADR-005 (adr/adr-005-variant-as-props-preset.md)
  * turns `variant` from a CSS class into a props preset. A renamed prop is
  * caught by the type-checker; a variant that silently stops painting is
  * not — nothing in the existing 175 e2e specs asserted on a rendered

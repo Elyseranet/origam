@@ -88,9 +88,9 @@ const breadcrumbItems = computed(() => [
     { title: t('wireframe.hero.title_line1', 'Wireframes') }
 ])
 useSeoMeta({
-    title: () => t('wireframe.meta.title', 'Wireframes · origam design system'),
+    title: () => t('wireframe.meta.title', 'Wireframes'),
     description: () => t('wireframe.meta.description', 'See complete UI layouts — dashboard, auth, settings, pricing and more — built entirely with origam components. No custom HTML, just the DS.'),
-    ogTitle: () => t('wireframe.meta.title', 'Wireframes · origam design system'),
+    ogTitle: () => t('wireframe.meta.title', 'Wireframes'),
     ogDescription: () => t('wireframe.meta.description', 'See complete UI layouts built entirely with origam components.')
 })
 </script>
@@ -107,7 +107,7 @@ useSeoMeta({
     &__subtitle {
         margin: var(--origam-space---4, 1rem) 0 0;
         max-inline-size: 42rem;
-        font-size: var(--origam-font-size---lg, 1.125rem);
+        font-size: var(--origam-font__size---xl, 1.125rem);
         line-height: 1.65;
         color: var(--origam-color__text---secondary, #525252);
     }

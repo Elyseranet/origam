@@ -25,6 +25,7 @@
 
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { waitForHydration } from './_support/hydration'
 
 // @ts-expect-error script .mjs sans déclaration de types
 import { measure } from '../../marketing/scripts/generate-build-stats.mjs'
@@ -37,14 +38,14 @@ const BASE = '/roadmap'
 test.describe('roadmap — DS-first', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('la page se charge sans erreur JS console', async ({ page }) => {
         const errors: string[] = []
         page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         // Sans base de données (CI), l'API du catalogue répond 503 : c'est l'état dégradé testé plus bas.
         const criticalErrors = errors.filter(e =>
             !e.includes('favicon') && !e.includes('DevTools') && !e.includes('503')

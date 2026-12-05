@@ -248,8 +248,3 @@
 		{ label: 'Full',    value: 'full' }
 	]
 </script>
-
-<docs
-		lang="md"
-		src="@docs/components/Picker/OrigamPicker.md"
-/>

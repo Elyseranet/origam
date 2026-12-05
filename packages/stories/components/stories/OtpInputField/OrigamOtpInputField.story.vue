@@ -392,5 +392,3 @@
 		{ label: 'auto',   value: 'auto' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/OtpInputField/OrigamOtpInputField.md"/>

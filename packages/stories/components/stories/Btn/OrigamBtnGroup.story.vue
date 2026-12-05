@@ -219,5 +219,3 @@
 		{ text: 'Delete' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Btn/OrigamBtnGroup.md"/>

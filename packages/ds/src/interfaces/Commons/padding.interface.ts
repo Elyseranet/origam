@@ -13,8 +13,7 @@ import type { TBoxValue } from '../../types/Commons/box-value.type'
  *      — physical side
  *
  * Each rung only overrides the edge(s) it targets. See
- * `resolveSpacingValue` for the accepted value forms, and
- * `packages/docs/guide/spacing-and-corners.md` for the full reference.
+ * `resolveSpacingValue` for the accepted value forms.
  *
  * ⚠️ The 4-value `padding` shorthand distributes as
  * **Haut/Gauche/Bas/Droite**, NOT the CSS clockwise order (issue #216).

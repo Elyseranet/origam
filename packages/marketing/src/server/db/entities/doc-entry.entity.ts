@@ -69,9 +69,6 @@ export class DocEntry extends DocRowBase {
     story_url!: string | null
 
     @Column({ type: 'text', nullable: true })
-    doc_url!: string | null
-
-    @Column({ type: 'text', nullable: true })
     parent_slug!: string | null
 
     @Column({ type: 'jsonb', nullable: true })

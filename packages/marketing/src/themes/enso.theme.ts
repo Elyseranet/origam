@@ -12,9 +12,22 @@ const HAIRLINE = 'var(--origam-color__border---subtle)'
 const RAISED = 'var(--origam-color__surface---raised)'
 const PAPER_SURFACE = { rounded: 'lg', border: true, borderColor: HAIRLINE, elevation: 'none' }
 
-// Alert, direction C : props seules, aucun contournement par `style`.
-const ALERT_C = { rounded: 'lg', elevation: 0, fontSize: 'lg', fontWeight: 'semibold' }
+// Alert, direction A (#1649 lot A) : teintée par statut via la prop `tonal` (#1744) — fond bgSubtle, texte
+// fgSubtle, filet au ton du statut. AUCUNE cssVar, et pas de `borderColor` : il écraserait le filet tonal.
+const ALERT_TONAL = { tonal: true, rounded: 'lg', elevation: 'none', border: true }
 
+// Graphiques (#1649) : huit séries tirées des pastels du site (jetons déclarés dans `_shared.css`).
+// `colorScheme` est la prop de palette de IChartBaseProps ; la heatmap a sa rampe `colorRange`.
+// Jetons nommés plutôt que `color-mix()` en ligne : `resolveColor` refuse le mélange direct (#1766).
+const CHART_SERIES = Array.from({ length: 8 }, (_, i) => `var(--origam-color__chart---${ i + 1 })`)
+const CHART_HEAT = ['var(--origam-color__chart---heat-start)', 'var(--origam-color__chart---heat-end)']
+const CHART = { colorScheme: CHART_SERIES }
+// Les familles qui LISENT `colorScheme`. Bullet, Candlestick et Map le déclarent sans l'utiliser (#426 : le DS
+// avertit en dev) — leurs couleurs sont sémantiques ou propres (#1766) : elles ne sont volontairement pas listées.
+const CHART_KEYS = ['origam-chart', ...[
+    'box-plot', 'cartesian', 'gauge', 'honeycomb', 'polar', 'pareto', 'pictorial',
+    'pyramid', 'radar', 'sunburst', 'polar-bar', 'streamgraph', 'word-cloud', 'treemap', 'variwide', 'sankey'
+].map(k => `origam-chart-${ k }`)]
 // Data Visualization : surface à plat sur papier relevé (#1649, lot C). Le filet attend IBorderProps sur Chart (#1745).
 // Posé sur chaque famille rendue seule par sa fiche : <origam-chart> ne couvre que ce qu'il dispatche.
 const CHART_SURFACE = { rounded: 'lg', elevation: 'none', bgColor: RAISED }
@@ -35,8 +48,23 @@ const components = {
     'origam-textarea-field': { variant: 'outlined', rounded: 'lg' },
     'origam-number-field': { variant: 'outlined', rounded: 'lg' },
     'origam-password-field': { variant: 'outlined', rounded: 'lg' },
+    // Form & Input (#1649 lot B) : boutons, contrôles de sélection et champs hors famille texte
+    'origam-btn': { variant: 'tonal', rounded: 'lg', elevation: 'none' }, // le défaut du DS (variant text, élevation du token) ne suit pas le langage enso : à plat, tonal, 12 px
+    'origam-checkbox': { color: 'primary' },
+    'origam-radio': { color: 'primary' },
+    // origam-switch : pas de `color` tant que #1661 est ouvert — la piste active reste grise, le pouce violet y tombe à 1,14:1 (< 3:1, mesuré clair et sombre)
+    'origam-slider-field': { color: 'primary' },
+    'origam-file-field': { rounded: 'lg' },
+    'origam-otp-input-field': { variant: 'outlined', rounded: 'lg' },
+    'origam-color-picker-field': { variant: 'outlined', rounded: 'lg' },
+    'origam-date-picker-field': { variant: 'outlined', rounded: 'lg' },
     'origam-progress-linear': { color: 'primary', rounded: true },
-    'origam-alert': ALERT_C,
+    // Lot A (#1649) : Feedback & Status. Le Snackbar flotte (ombre lg) ; sa teinte par statut passe par `tonal`.
+    'origam-alert': ALERT_TONAL,
+    'origam-snackbar': { tonal: true, rounded: 'lg', elevation: 'lg' },
+    // pas de `rounded` : il écraserait le rond de la variante `circular` (mesuré : un carré de 12 px)
+    'origam-skeleton': { bgColor: 'var(--origam-color__surface---overlay)' },
+    'origam-empty-state': { iconColor: 'primary' },
     // --- lot E (#1649) : Overlay & Surface, Typography, Utilities ---
     // Dialog : surface FLOTTANTE (ombre lg) ; les props passent par la carte qu'il enveloppe.
     'origam-dialog': { ...PAPER_SURFACE, bgColor: RAISED, elevation: 'lg' },
@@ -59,7 +87,6 @@ const components = {
     'origam-chart-candlestick': CHART_SURFACE,
     'origam-chart-cartesian': CHART_SURFACE,
     'origam-chart-gauge': CHART_SURFACE,
-    'origam-chart-heatmap': CHART_SURFACE,
     'origam-chart-honeycomb': CHART_SURFACE,
     'origam-chart-map': CHART_SURFACE,
     'origam-chart-pareto': CHART_SURFACE,
@@ -77,7 +104,10 @@ const components = {
     'origam-bottom-nav': { ...PAPER_SURFACE, bgColor: RAISED },
     // Media (#1649 lot F) : le lecteur vidéo reste noir (média), le lecteur audio est une surface du flux.
     'origam-video': PAPER_SURFACE,
-    'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED }
+    'origam-audio': { ...PAPER_SURFACE, bgColor: RAISED },
+    // Palette enso pastel (#1649) : chaque famille garde la surface du lot C, puis reçoit ses couleurs.
+    ...Object.fromEntries(CHART_KEYS.map(k => [k, { ...CHART_SURFACE, ...CHART }])),
+    'origam-chart-heatmap': { ...CHART_SURFACE, ...CHART, colorRange: CHART_HEAT }
 }
 
 // Watermark : le motif est un SVG en data-URI, où `var()` ne se résout pas : encre en valeur, par mode.
@@ -86,14 +116,19 @@ const watermark = (theme: IOrigamTheme) => ({ 'origam-watermark': { color: theme
 // Tier 3, faute de prop (en attendant #1656) : bandeau d'en-tête du Code et de la Table.
 const cssVars = {
     '--origam-code__header---background-color': 'transparent',
-    '--origam-table__header-cell---background-color': 'transparent'
+    '--origam-table__header-cell---background-color': 'transparent',
+    // `elevation: 'none'` (Btn ci-dessus) émet `var(--origam-shadow---none)` = `0 0 0 0 transparent`, quand la
+    // feuille du variant pose `none` : la valeur calculée change au montage et lance une transition box-shadow
+    // par bouton. Sur un index de 458 tuiles, chaque appel `getAnimations()` de v-contrast les parcourt toutes
+    // et la page gèle. Le mot-clé, au rendu identique, supprime la transition (le DS n'a pas de prop pour l'émettre).
+    '--origam-shadow---none': 'none'
 }
 
 export const ensoLightTheme: IOrigamTheme = {
     ...baseLight,
     name: 'enso',
     label: 'Enso',
-    // `--origam-radius---btn` : token du site (_shared.css le lit en :root:root) ; sans lui le bouton retombe à 10px
+    // `--origam-radius---btn` : token du site, lu par le déclencheur de recherche de l'en-tête et la page des directives (le bouton, lui, suit `--origam-btn---border-radius` du DS : 12px)
     vars: { ...baseLight.vars, rounded: { ...baseLight.vars?.rounded, btn: '12px' } },
     components: { ...baseLight.components, ...components, ...watermark(baseLight) },
     cssVars: { ...cssVars, '--origam-btn---border-color': '#171717' } // #1488, repris d'origam.theme.ts

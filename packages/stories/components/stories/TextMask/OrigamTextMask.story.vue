@@ -181,5 +181,3 @@
 		{ label: 'Zoom',   value: 'zoom' }
 	]
 </script>
-
-<docs lang="md" src="@docs/components/TextMask/OrigamTextMask.md"/>

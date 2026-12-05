@@ -31,3 +31,17 @@ declare module 'origam/styles'
  *     here too. Unused bindings stay caught by ESLint's
  *     `@typescript-eslint/no-unused-vars` (error, all `.ts` / `.vue`).
  */
+
+/*
+ * #1727 — the bench's test components (`packages/tests/e2e-bench/_fixtures`).
+ * `vite.host.config.ts` aliases this to the real registry ONLY in `--mode
+ * bench`, and to an empty stub otherwise, so a public build carries none.
+ */
+declare module '@bench-fixtures' {
+    import type { Component } from 'vue'
+    import type { TShikiHighlighterLoader } from 'origam/types'
+
+    export const BENCH_FIXTURES: Record<string, Component>
+    /** `--mode bench`: a resolvable `import('shiki')` for `OrigamCode` (#1727 L7c); the public stub is `undefined`. */
+    export const BENCH_SHIKI_LOADER: TShikiHighlighterLoader | undefined
+}

@@ -1,8 +1,8 @@
 /**
  * Brand presets — Theme Builder (/theming).
  *
- * Vérifie que les 8 thèmes de marque (cartoon, apple, geek, glass, editorial,
- * material, ecom, sobre) + origam sont listés dans le select de presets (un
+ * Vérifie que les 7 thèmes de marque (cartoon, apple, geek, glass, editorial,
+ * material, ecom) + origam sont listés dans le select de presets (un
  * preset par thème, pas par mode) et qu'un seed injecte réellement des tokens
  * dans les DEUX modes (light + dark) du state du builder.
  *
@@ -12,6 +12,7 @@
  */
 
 import { expect, test, type Page } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 import { readGeneratedTheme } from './_support/theming-code'
 
 const STORAGE_KEY = 'origam_theme_builder_state'
@@ -40,7 +41,11 @@ function parseExportedArray (code: string): Record<string, unknown>[] {
     return new Function(`"use strict"; return (${code.slice(start, end + 1)});`)() as Record<string, unknown>[]
 }
 
-/** Les 9 labels attendus (un par thème, plus de -light/-dark). */
+/**
+ * Les 8 labels attendus (un par thème, plus de -light/-dark). `sobre` n'a plus
+ * d'entrée propre : c'est la baseline DS, listée sous « Origam »
+ * (`theme-builder-presets.const.ts`). Le select en compte donc 8 + « — none — ».
+ */
 const EXPECTED_LABELS = [
     'Origam',
     'Cartoon',
@@ -50,7 +55,6 @@ const EXPECTED_LABELS = [
     'Editorial',
     'Material',
     'E-commerce',
-    'Sobre',
 ]
 
 /** Labels qui NE doivent PAS être présents (ancien format par mode). */
@@ -61,12 +65,13 @@ const UNEXPECTED_LABELS = [
 ]
 
 test.describe('Brand presets — listing dans le select', () => {
-    test('les 9 presets (un par thème) sont listés dans le select de seed', async ({ page }) => {
+    test('les 8 presets (un par thème) sont listés dans le select de seed', async ({ page }) => {
         await page.goto('/theming')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
 
         await page.evaluate(k => window.localStorage.removeItem(k), STORAGE_KEY)
-        await page.reload({ waitUntil: 'networkidle' })
+        await page.reload({ waitUntil: 'load' })
+        await waitForHydration(page)
 
         const presetSelect = page.locator('[data-cy="theming-preset"]')
         await expect(presetSelect).toBeVisible()
@@ -93,9 +98,10 @@ test.describe('Brand presets — listing dans le select', () => {
 test.describe('Brand presets — seed de tokens (light + dark)', () => {
     test('cartoon seede des tokens dans light ET dark', async ({ page }) => {
         await page.goto('/theming')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await page.evaluate(k => window.localStorage.removeItem(k), STORAGE_KEY)
-        await page.reload({ waitUntil: 'networkidle' })
+        await page.reload({ waitUntil: 'load' })
+        await waitForHydration(page)
 
         await page.locator('[data-cy="theming-preset"]').click()
         await page.waitForTimeout(400)
@@ -131,9 +137,10 @@ test.describe('Brand presets — seed de tokens (light + dark)', () => {
 
     test('editorial seede des tokens light + dark (border-radius: 0px)', async ({ page }) => {
         await page.goto('/theming')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await page.evaluate(k => window.localStorage.removeItem(k), STORAGE_KEY)
-        await page.reload({ waitUntil: 'networkidle' })
+        await page.reload({ waitUntil: 'load' })
+        await waitForHydration(page)
 
         await page.locator('[data-cy="theming-preset"]').click()
         await page.waitForTimeout(400)
@@ -160,9 +167,10 @@ test.describe('Brand presets — seed de tokens (light + dark)', () => {
 
     test('ecom seede des tokens light (couleurs chaudes) + dark', async ({ page }) => {
         await page.goto('/theming')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await page.evaluate(k => window.localStorage.removeItem(k), STORAGE_KEY)
-        await page.goto('/theming', { waitUntil: 'networkidle', timeout: 60000 })
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForHydration(page)
 
         await page.locator('[data-cy="theming-preset"]').click()
         await page.waitForTimeout(400)

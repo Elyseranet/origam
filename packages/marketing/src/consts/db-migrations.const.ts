@@ -52,3 +52,7 @@ export const DATA_QUALITY_DOUBLE_PREFIX_PATTERN = 'use-use-%'
 /** `color` paints a Badge's text, `bgColor` its fill: the Badge examples set the wrong one (#1746). */
 export const DATA_QUALITY_BADGE_COLOR_REGEX = '(<origam-badge[^>]*) color="'
 export const DATA_QUALITY_BADGE_BG_COLOR_REPLACEMENT = '\\1 bg-color="'
+
+/** The Alert « Dismissable » demo set `color` (paints the text) where it means a status (#1655). */
+export const ALERT_DEMO_TITLE_MARKER_BEFORE = '"color": "primary", "title": "Dismissable"'
+export const ALERT_DEMO_TITLE_MARKER_AFTER = '"status": "info", "title": "Dismissable"'

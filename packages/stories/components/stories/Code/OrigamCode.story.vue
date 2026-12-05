@@ -388,5 +388,3 @@ export const useCounter = defineStore('counter', {
 
 	const slotHeaderState = reactive({ lang: CODE_LANG.VUE as TCodeLang })
 </script>
-
-<docs lang="md" src="@docs/components/Code/OrigamCode.md"/>

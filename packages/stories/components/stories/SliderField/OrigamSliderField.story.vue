@@ -377,5 +377,3 @@
 		{ label: 'true',    value: true        },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/SliderField/OrigamSliderField.md"/>

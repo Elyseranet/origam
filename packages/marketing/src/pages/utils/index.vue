@@ -19,9 +19,9 @@ import { useT } from '~/composables/useT'
 const { t } = useT()
 
 useSeoMeta({
-    title: () => t('utils.meta.title', 'Utils · origam design system'),
+    title: () => t('utils.meta.title', 'Utils'),
     description: () => t('utils.meta.description', 'Browse the origam utility helpers grouped by category. Each exposes a documented signature, parameters, return value and usage examples.'),
-    ogTitle: () => t('utils.meta.title', 'Utils · origam design system'),
+    ogTitle: () => t('utils.meta.title', 'Utils'),
     ogDescription: () => t('utils.meta.description', 'Utility helpers used across the origam design system.')
 })
 

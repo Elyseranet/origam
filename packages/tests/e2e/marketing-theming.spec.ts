@@ -29,6 +29,7 @@ import AxeBuilder from '@axe-core/playwright'
 import * as path from 'node:path'
 import * as fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { waitForHydration } from './_support/hydration'
 
 // ── helpers ────────────────────────────────────────────────────────────────
 
@@ -178,8 +179,7 @@ test.describe('A · Vérif finale install model', () => {
 
     test('A5 · l\'appbar n\'a plus de menu de marque, le bouton clair / sombre reste', async ({ page }) => {
         await page.goto('/')
-        await page.waitForLoadState('networkidle')
-
+        await waitForHydration(page)
         await expect(page.getByRole('button', { name: 'Switch brand theme' })).toHaveCount(0)
         await expect(page.locator('[data-cy^="theme-menu-"]')).toHaveCount(0)
         await expect(page.getByRole('button', { name: 'Toggle light and dark mode' })).toHaveCount(1)

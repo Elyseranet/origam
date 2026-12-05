@@ -487,8 +487,3 @@
 	const emitCtrlModel   = ref<number | null>(0)
 	const playgroundModel = ref<number | null>(0)
 </script>
-
-<docs
-		lang="md"
-		src="@docs/components/NumberField/OrigamNumberField.md"
-/>

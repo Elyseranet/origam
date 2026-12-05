@@ -160,7 +160,6 @@ export const appleLightTheme: IOrigamTheme = {
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
         '--origam-btn---box-shadow-ghost': 'none',
-        '--origam-card---box-shadow': 'var(--origam-shadow---card-elevated)',
         '--origam-code---border-radius': '12px',
         '--origam-appbar---bg': 'color-mix(in srgb, #ffffff 80%, transparent)',
         // ⛔ vibrancy iOS/macOS HIG (Refs #33) — chrome flottant : saturate(180%) blur(20px).
@@ -383,7 +382,6 @@ export const appleDarkTheme: IOrigamTheme = {
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
         '--origam-btn---box-shadow-ghost': 'none',
-        '--origam-card---box-shadow': 'var(--origam-shadow---card-elevated)',
         '--origam-code---border-radius': '12px',
         '--origam-appbar---bg': 'color-mix(in srgb, #000000 80%, transparent)',
         // ⛔ vibrancy (Refs #33) — même traitement que light : voir commentaire détaillé

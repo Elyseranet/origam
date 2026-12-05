@@ -202,5 +202,3 @@
 		TAG_OPTIONS
 	} from '@stories/const'
 </script>
-
-<docs lang="md" src="@docs/components/Card/OrigamCardText.md"/>

@@ -173,5 +173,3 @@
 		}
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Treeview/OrigamTreeviewNode.md"/>

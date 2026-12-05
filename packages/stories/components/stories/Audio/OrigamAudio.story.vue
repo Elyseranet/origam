@@ -607,8 +607,3 @@
 		padding: 8px;
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Audio/OrigamAudio.md"
-/>

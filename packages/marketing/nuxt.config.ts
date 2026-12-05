@@ -255,9 +255,8 @@ export default defineNuxtConfig({
             // aucun rechargement.
             //
             // Gardé par `packages/tests/e2e/marketing-theme-honored.spec.ts`.
-            htmlAttrs: {
-                lang: MARKETING_DEFAULTS.defaultLocale
-            },
+            // Pas de `htmlAttrs.lang` ici : Nuxt 4.7 refuse un `lang` figé quand un
+            // module i18n est installé. `@nuxtjs/i18n` pose `<html lang>` par locale.
             link: [
                 ...BRAND_HEAD_LINKS
 
@@ -319,8 +318,8 @@ export default defineNuxtConfig({
             cookieKey: I18N_COOKIE_KEY,
             redirectOn: 'root',
             alwaysRedirect: false
-        },
-        baseUrl: process.env.NUXT_PUBLIC_SITE_URL ?? MARKETING_DEFAULTS.siteUrl
+        }
+        // Pas de `baseUrl` : @nuxtjs/i18n lit l'URL du site dans le site config (`site.url`), ce qui évite le désaccord signalé par [Nuxt Site Config] (#1581).
     },
 
     vite: {

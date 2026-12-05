@@ -120,7 +120,6 @@
 			</template>
 		</Variant>
 
-
 		<Variant
 				title="Prop — size"
 				:init-state="() => useStoryInitState<Partial<IIconComponentProps>>({ icon: 'home', size: undefined })"
@@ -225,5 +224,3 @@
 		{ label: 'cloud_download', value: 'cloud_download' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Icon/OrigamLigatureIcon.md"/>

@@ -1,5 +1,5 @@
 // #1216 — a source ending in "\n" must not get a numbered trailing row.
-// (The height half of the defect is CSS and is asserted in e2e/code.spec.ts.)
+// (The height half of the defect is CSS and is asserted in e2e-bench/code.spec.ts.)
 import { describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 

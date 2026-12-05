@@ -229,5 +229,3 @@
 		{ title: 'Barrages', subtitle: 'À venir' }
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Stepper/OrigamStepper.md"/>

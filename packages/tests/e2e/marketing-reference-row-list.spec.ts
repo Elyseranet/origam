@@ -53,7 +53,7 @@ async function expectCopied (page: Page, rowCy: string, expected: string): Promi
     const row = page.locator(`[data-cy="${rowCy}"]`)
 
     await expect(async () => {
-        // Le survol doit atteindre la ligne : le voile d'en-tête d'`OrigamExpansionPanel` la recouvrait (défaut DS, contourné dans la fiche).
+        // Le survol doit atteindre la ligne (#1704 : le voile d'en-tête d'`OrigamExpansionPanel` ne la recouvre plus).
         await row.hover()
         await row.locator('[data-cy="origam-clipboard-default-trigger"]').click()
         const clip = await page.evaluate(() => (window as unknown as { __clip: string[] }).__clip)
@@ -103,6 +103,21 @@ test.describe('/components/btn — props table (#1169)', () => {
         await expect(row.locator('.prop-list__ty .prop-list__type-chip')).toHaveText('boolean')
         await expect(row.locator('.prop-list__df .prop-list__default')).toHaveText(/^default\s+false$/i)
         await expect(row.locator('.prop-list__df .prop-list__default-label')).toHaveText(/^default$/i)
+    })
+
+    test('le voile d\'en-tête d\'un groupe ne recouvre pas ses lignes (#1704)', async ({ page }) => {
+        const row = page.locator('[data-cy="prop-row-icon"]')
+
+        await row.scrollIntoViewIfNeeded()
+
+        const hit = await row.evaluate((el) => {
+            const box = el.getBoundingClientRect()
+            const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+
+            return { inside: !!top && el.contains(top), overlay: top?.closest('[class*="__overlay"]') != null }
+        })
+
+        expect(hit).toEqual({ inside: true, overlay: false })
     })
 
     test('the copy button still copies the paste-ready attribute', async ({ page }) => {

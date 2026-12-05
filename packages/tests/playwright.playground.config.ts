@@ -17,7 +17,7 @@ const REPO_ROOT = resolve(__dirname, '..', '..')
  * - `bench` (`./e2e-bench`, #1727) — component specs migrated from Histoire,
  *   each opening `/?bench=1&scene=…` (see `e2e-bench/_support/bench.ts`).
  *
- * `E2E_STATIC=1` serves the BUILT host (`pnpm -F @origam/playground build`,
+ * `E2E_STATIC=1` serves the BUILT host (`pnpm -F @origam/playground build:bench`,
  * then `vite preview`), exactly as it serves the built Histoire in
  * `playwright.config.ts`: no per-module Vite cold compile, which is what made
  * the live-server runs slow and flaky there.
@@ -52,7 +52,7 @@ export default defineConfig({
     webServer: {
         command: STATIC
             ? `pnpm -F @origam/playground preview --port ${PLAYGROUND_PORT} --strictPort`
-            : `pnpm -F @origam/playground dev --port ${PLAYGROUND_PORT} --strictPort`,
+            : `pnpm -F @origam/playground dev --mode bench --port ${PLAYGROUND_PORT} --strictPort`,
         cwd: REPO_ROOT,
         url: `http://localhost:${PLAYGROUND_PORT}/`,
         reuseExistingServer: !process.env.CI && !STATIC,

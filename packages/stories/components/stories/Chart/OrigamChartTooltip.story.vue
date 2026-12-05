@@ -302,8 +302,3 @@
 		margin-left: auto;
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartTooltip.md"
-/>

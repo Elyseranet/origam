@@ -213,5 +213,3 @@
 
 	const ACTIVE_TAB_OPTIONS: Array<IOptions<string>> = installItems.map((item) => ({ label: item.label, value: item.label }))
 </script>
-
-<docs lang="md" src="@docs/components/Code/OrigamCodeGroup.md"/>

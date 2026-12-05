@@ -129,8 +129,3 @@
 		border: 1px dashed var(--origam-color__border---default);
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Audio/OrigamAudioWaveform.md"
-/>

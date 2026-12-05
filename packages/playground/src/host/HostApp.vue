@@ -9,6 +9,11 @@
                 :text="errorText"
         />
         <template v-else-if="bench">
+            <div
+                    class="host__bench-rest"
+                    data-cy="host-bench-rest"
+                    aria-hidden="true"
+            />
             <origam-app
                     data-cy="host-bench"
                     :full-height="false"
@@ -32,6 +37,7 @@
                         :key="index"
                         :data-event="event.name"
                         :data-instance="event.instanceId"
+                        :data-payload="event.payload"
                 >{{ event.name }}</li>
             </ol>
         </template>
@@ -60,12 +66,13 @@
 </template>
 
 <script setup lang="ts">
-    import { computed, nextTick, onMounted, ref } from 'vue'
+    import { computed, nextTick, onMounted, provide, ref } from 'vue'
     import { Playground, PlaygroundSceneNode } from '../components'
     import { useComponentRegistry } from '../composables/Registry/registry.composable'
     import { useT } from '../composables/I18n/useT'
     import { createEmptyScene } from '../consts/Commons/scene.const'
     import { createDefaultSnippets, SNIPPET_PARENT_OF } from '../consts/Commons/snippets.const'
+    import { BENCH_CONTEXT_KEY } from '../consts/Commons/bench.const'
     import { BENCH_HOOK, ERROR_DATASET_KEY, READY_DATASET_KEY } from '../consts/Commons/scene-param.const'
     import { attachSnippets, countInstances, findInstance } from '../utils/Commons/scene-instance.util'
     import { waitForSceneReady } from '../utils/Commons/scene-ready.util'
@@ -168,12 +175,33 @@
      * ⛔ The log is a native `<ol>`, not `<origam-list>`: an `origam-*` node in it
      * would make "did the scene render anything" probes count the bench itself.
      ********************************************************/
+    if (props.bench) provide(BENCH_CONTEXT_KEY, { fixtures: props.fixtures ?? {}, quiet: props.benchQuiet })
+
     const benchEvents = ref<IBenchEvent[]>([])
 
     const benchEventsLabel = computed(() => t('playground.host.bench_events_label', 'Emitted events'))
 
-    const handleBenchEmit = (instanceId: string, name: string) => {
-        benchEvents.value.unshift({ instanceId, name })
+    // `update:{key}` writes `{key}` back — but ONLY when the scene set `{key}`: that is
+    // what a Histoire `v-model` did, and without it a set `modelValue` freezes the
+    // instance (controlled, never updated). A key the scene did not set stays uncontrolled.
+    const handleBenchEmit = (instanceId: string, name: string, args: Array<unknown> = []) => {
+        // a DOM event or a cyclic payload must not break the log: the payload is best effort
+        let payload = ''
+
+        try {
+            payload = JSON.stringify(args)
+        } catch {
+            payload = '[unserialisable]'
+        }
+
+        benchEvents.value.unshift({ instanceId, name, payload })
+
+        if (!name.startsWith('update:')) return
+
+        const key = name.slice('update:'.length)
+        const instance = findInstance(scene.value.roots, instanceId)
+
+        if (instance && key in instance.props) instance.props = { ...instance.props, [key]: args[0] } as typeof instance.props
     }
 
     const benchHook: IBenchHook = {
@@ -217,5 +245,14 @@
 <style lang="scss" scoped>
     .host {
         height: 100vh;
+    }
+
+    .host__bench-rest {
+        position: fixed;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        inline-size: 1px;
+        block-size: 1px;
+        z-index: 2147483647;
     }
 </style>

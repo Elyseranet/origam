@@ -314,5 +314,3 @@
 	const slotItemModel    = ref()
 	const playgroundModel  = ref()
 </script>
-
-<docs lang="md" src="@docs/components/Radio/OrigamRadioGroup.md"/>

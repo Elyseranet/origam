@@ -407,9 +407,9 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
 
   /* ── SEO ──────────────────────────────────────────────────────────── */
   useSeoMeta({
-    title: () => t('composables.detail.meta.title', `${ composableName.value } · origam composables`, { name: composableName.value }),
+    title: () => t('composables.detail.meta.title', `${ composableName.value } · composables`, { name: composableName.value }),
     description: () => composableDescFb.value,
-    ogTitle: () => t('composables.detail.meta.title', `${ composableName.value } · origam composables`, { name: composableName.value }),
+    ogTitle: () => t('composables.detail.meta.title', `${ composableName.value } · composables`, { name: composableName.value }),
     ogDescription: () => composableDescFb.value,
   })
 </script>

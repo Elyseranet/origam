@@ -345,5 +345,3 @@
 		{ label: 'reposition', value: SCROLL_STRATEGIES.REPOSITION }
 	]
 </script>
-
-<docs lang="md" src="@docs/components/ContextualMenu/OrigamContextualMenu.md"/>

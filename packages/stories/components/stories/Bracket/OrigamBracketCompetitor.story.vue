@@ -254,5 +254,3 @@
 		width: 240px;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Bracket/OrigamBracketCompetitor.md"/>

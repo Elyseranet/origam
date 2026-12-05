@@ -44,7 +44,7 @@ import path from 'node:path'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
-import { collectSources, splitSource, walkSources, IGNORED_DIRS } from './marketing-token-scan.mjs'
+import { collectSources, readRuntimeLayoutVars, splitSource, walkSources, IGNORED_DIRS } from './marketing-token-scan.mjs'
 import { analyseChannels } from '../token-var-channels.mjs'
 
 let failures = 0
@@ -359,9 +359,21 @@ console.log('\nMUTATION — un séparateur de bloc écrit `-` au lieu de `__` do
     }
 }
 
+{
+    // #965 — les noms posés au runtime par le layout du DS (aucune feuille ne les
+    // déclare) : seuls ceux de LAYOUT_POSITION_VARS entrent, pas toute chaîne du fichier.
+    const dir = mkdtempSync(path.join(tmpdir(), 'layout-vars-'))
+    const file = path.join(dir, 'layout.const.ts')
+    writeFileSync(file, "const OTHER = '--origam-not---taken'\nexport const LAYOUT_POSITION_VARS = {\n    top: '--origam-layout---position-top',\n    left: '--origam-layout---position-left'\n} as const\n")
+    const got = [ ...readRuntimeLayoutVars(file) ].sort().join(',')
+    rmSync(dir, { recursive: true, force: true })
+    if (got === '--origam-layout---position-left,--origam-layout---position-top') ok('readRuntimeLayoutVars ne reprend que les noms de LAYOUT_POSITION_VARS')
+    else fail(`readRuntimeLayoutVars — obtenu [${got}]`)
+}
+
 console.log('')
 if (failures) {
     console.log(`FAIL — ${failures} cas de self-test en échec.`)
     process.exit(1)
 }
-console.log('PASS — 4 cas de decoupage, 3 cas de collecte TS, 2 cas de portee globale, 5 cas d\'enumeration (dont 2 pour #966), 4 cas de mutation.')
+console.log('PASS — 4 cas de decoupage, 3 cas de collecte TS, 2 cas de portee globale, 5 cas d\'enumeration (dont 2 pour #966), 4 cas de mutation, 1 cas de noms runtime du layout (#965).')

@@ -234,5 +234,3 @@
 
 	const defaultExpanded: string[] = ['src', 'src/components', 'tokens']
 </script>
-
-<docs lang="md" src="@docs/components/Treeview/OrigamTreeview.md"/>

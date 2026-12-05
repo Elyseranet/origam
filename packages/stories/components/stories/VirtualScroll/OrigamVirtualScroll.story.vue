@@ -267,5 +267,3 @@
 		font: inherit;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/VirtualScroll/OrigamVirtualScroll.md"/>

@@ -26,8 +26,8 @@ import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
  * ⛔ Cette banniere a longtemps decrit un `isClearClickable` — il
  * n'existe NULLE PART dans le code, ni ici ni ailleurs dans
  * `packages/ds/src` (verifie par recherche : la seule occurrence du depot
- * etait cette phrase). Le generateur de `packages/docs/composables/Commons.md`
- * recopie les bannieres, donc la doc publiee nommait un symbole
+ * etait cette phrase). Le generateur de la reference des composables (supprime avec
+ * `packages/docs`, #1727) recopiait les bannieres, donc la doc publiee nommait un symbole
  * inexistant — le defaut #493 exactement. La zone « clear » n'expose que
  * `hasClear` et le handler `clickClear` ; elle ne passe par
  * `useAccessibleCommand` ni par aucun test de clicabilite, parce qu'elle

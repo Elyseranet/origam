@@ -189,5 +189,3 @@
 		{ label: 'center', value: 'center' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Progress/OrigamProgress.md"/>

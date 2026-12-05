@@ -387,5 +387,3 @@
 	.story-arrow--prev { left: 8px; }
 	.story-arrow--next { right: 8px; }
 </style>
-
-<docs lang="md" src="@docs/components/Window/OrigamWindow.md"/>

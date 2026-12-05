@@ -6,6 +6,7 @@
     <enso-page-header
       category="editorial"
       title-id="changelog-title"
+      install
     >
       <template #breadcrumb>
         <origam-breadcrumb
@@ -322,9 +323,9 @@ const breadcrumbItems = computed(() => [
 ])
 
 useSeoMeta({
-    title: () => t('changelog.meta.title', 'Changelog · origam design system'),
+    title: () => t('changelog.meta.title', 'Changelog'),
     description: () => t('changelog.meta.description', 'Every release of the origam design system, curated and accessible in one place.'),
-    ogTitle: () => t('changelog.meta.title', 'Changelog · origam design system'),
+    ogTitle: () => t('changelog.meta.title', 'Changelog'),
     ogDescription: () => t('changelog.meta.description', 'Every release of the origam design system, curated and accessible in one place.')
 })
 

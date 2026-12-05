@@ -146,5 +146,3 @@
 		}, 600)
 	}
 </script>
-
-<docs lang="md" src="@docs/components/InfiniteScroll/OrigamInfiniteScrollIntersect.md"/>

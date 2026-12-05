@@ -76,7 +76,6 @@
             "field_description_key": "Description key (i18n)",
             "field_description_fallback": "Description (fallback)",
             "field_story_url": "Story URL",
-            "field_doc_url": "Doc URL",
             "field_note_key": "Note key (i18n)",
             "field_note_fallback": "Note (fallback)",
             "field_slug": "Slug",
@@ -193,7 +192,7 @@
     },
     "changelog": {
         "meta": {
-            "title": "Changelog · origam design system",
+            "title": "Changelog",
             "description": "Every release of the origam design system, curated and accessible in one place."
         },
         "hero": {
@@ -334,7 +333,7 @@
     },
     "components": {
         "meta": {
-            "title": "Components · origam design system",
+            "title": "Components",
             "description": "Browse 218 accessible, token-driven Vue 3 components grouped by category. Click any component to see its API, props, emits, slots and live examples."
         },
         "hero": {
@@ -355,7 +354,7 @@
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam components"
+                "title": "{name} · components"
             },
             "external_links_label": "External resources",
             "story_link": "View story",
@@ -749,7 +748,7 @@
     },
     "composables": {
         "meta": {
-            "title": "Composables · origam design system",
+            "title": "Composables",
             "description": "Browse 80+ composables grouped by domain. Each exposes a documented signature, parameters, return values and usage examples."
         },
         "hero": {
@@ -770,7 +769,7 @@
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam composables"
+                "title": "{name} · composables"
             },
             "external_links_label": "External resources",
             "consumed_label": "Consumed interfaces",
@@ -817,7 +816,7 @@
     },
     "consts": {
         "meta": {
-            "title": "Constants · origam design system",
+            "title": "Constants",
             "description": "Browse the SCREAMING_SNAKE_CASE constants exported by origam. Click any constant to see its definition, values and the parts of the DS that use it."
         },
         "hero": {
@@ -838,7 +837,7 @@
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam constants"
+                "title": "{name} · constants"
             },
             "external_links_label": "External resources",
             "hero": {
@@ -917,7 +916,7 @@
     },
     "directives": {
         "meta": {
-            "title": "Directives · origam design system",
+            "title": "Directives",
             "description": "Six runtime directives that extend Vue templates with click-outside detection, contrast enforcement, hover classes, intersection tracking, ripple effects, and touch/swipe gestures."
         },
         "hero": {
@@ -938,7 +937,7 @@
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam directives"
+                "title": "{name} · directives"
             },
             "category": "Directive",
             "external_links_label": "External resources",
@@ -991,7 +990,7 @@
     },
     "enums": {
         "meta": {
-            "title": "API Enums · origam design system",
+            "title": "API Enums",
             "description": "Browse TypeScript enums used across origam props. Click any enum to see its definition, members and the components that use it."
         },
         "hero": {
@@ -1012,7 +1011,7 @@
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam API enums"
+                "title": "{name} · API enums"
             },
             "external_links_label": "External resources",
             "hero": {
@@ -1072,7 +1071,7 @@
     },
     "home": {
         "meta": {
-            "title": "origam · the Vue 3 design system that folds to your brand",
+            "title": "The Vue 3 design system that folds to your brand",
             "description": "97 Vue 3 component families, from forms to charts. A theme is one object: you set props first, then tokens. MIT licensed."
         },
         "hero": {
@@ -1169,7 +1168,7 @@
     },
     "installation": {
         "meta": {
-            "title": "Installation · origam design system",
+            "title": "Installation",
             "description": "Install origam with npm i origam, register the plugin and render your first component. 97 Vue 3 families, Nuxt module included."
         },
         "hero": {
@@ -1231,7 +1230,7 @@
     },
     "interfaces": {
         "meta": {
-            "title": "API Interfaces · origam design system",
+            "title": "API Interfaces",
             "description": "Browse TypeScript prop interfaces used across origam components. Click any interface to see its definition, properties and the components that use it."
         },
         "hero": {
@@ -1257,7 +1256,7 @@
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam API interfaces"
+                "title": "{name} · API interfaces"
             },
             "external_links_label": "External resources",
             "hero": {
@@ -1903,7 +1902,7 @@
     },
     "roadmap": {
         "meta": {
-            "title": "Roadmap · origam design system",
+            "title": "Roadmap",
             "description": "Where origam is today, what has been delivered, and what is coming next. Public, updated with each release."
         },
         "hero": {
@@ -2016,7 +2015,7 @@
     },
     "stability": {
         "meta": {
-            "title": "Stability and versioning · origam design system",
+            "title": "Stability and versioning",
             "description": "What the 2.x version number of origam means, why it releases often, how breaking changes are announced and what 3.0.0 will be."
         },
         "hero": {
@@ -2084,7 +2083,7 @@
     },
     "support": {
         "meta": {
-            "title": "Support origam · Vue 3 design system",
+            "title": "Support origam",
             "description": "origam is free and MIT-licensed, maintained by one developer. Donations fund the maintenance work."
         },
         "hero": {
@@ -2107,7 +2106,7 @@
     },
     "theming": {
         "meta": {
-            "title": "Theme builder · origam design system",
+            "title": "Theme builder",
             "description": "Configure a default origam theme visually — edit component props and CSS tokens with a live preview, then export a ready-to-use theme module."
         },
         "eyebrow": "Theme Builder",
@@ -2499,7 +2498,7 @@
     },
     "types": {
         "meta": {
-            "title": "API Types · origam design system",
+            "title": "API Types",
             "description": "Browse TypeScript types and enums used across origam props. Click any type to see its definition, values and the components that use it."
         },
         "hero": {
@@ -2524,7 +2523,7 @@
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam API types"
+                "title": "{name} · API types"
             },
             "external_links_label": "External resources",
             "hero": {
@@ -2567,7 +2566,7 @@
     },
     "utils": {
         "meta": {
-            "title": "Utils · origam design system",
+            "title": "Utils",
             "description": "Browse the origam utility helpers grouped by category. Each exposes a documented signature, parameters, return value and usage examples."
         },
         "hero": {
@@ -2588,7 +2587,7 @@
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam utils"
+                "title": "{name} · utils"
             },
             "external_links_label": "External resources",
             "hero": {
@@ -2630,7 +2629,7 @@
     },
     "why_origam": {
         "meta": {
-            "title": "Why origam? · Vue 3 design system",
+            "title": "Why origam?",
             "description": "What origam is, what makes it different, and when to choose it, or not."
         },
         "hero": {
@@ -2772,7 +2771,7 @@
     },
     "wireframe": {
         "meta": {
-            "title": "Wireframes · origam design system",
+            "title": "Wireframes",
             "description": "See complete UI layouts — dashboard, auth, settings, pricing and more — built entirely with origam components. No custom HTML, just the DS."
         },
         "hero": {
@@ -2866,7 +2865,7 @@
         "stage_text": "Washi paper, title, falling petals and the new assets below.",
         "gallery_label": "Converted illustrations",
         "meta": {
-            "title": "Enso foundations · origam",
+            "title": "Enso foundations",
             "description": "Internal control page for the enso redesign assets."
         }
     },

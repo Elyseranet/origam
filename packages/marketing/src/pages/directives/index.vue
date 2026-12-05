@@ -19,9 +19,9 @@ import { useT } from '~/composables/useT'
 const { t } = useT()
 
 useSeoMeta({
-    title: () => t('directives.meta.title', 'Directives · origam design system'),
+    title: () => t('directives.meta.title', 'Directives'),
     description: () => t('directives.meta.description', 'Six runtime directives that extend Vue templates with click-outside detection, contrast enforcement, hover classes, intersection tracking, ripple effects, and touch/swipe gestures.'),
-    ogTitle: () => t('directives.meta.title', 'Directives · origam design system'),
+    ogTitle: () => t('directives.meta.title', 'Directives'),
     ogDescription: () => t('directives.meta.description', 'Six runtime directives that extend Vue templates with click-outside detection, contrast enforcement, hover classes, intersection tracking, ripple effects, and touch/swipe gestures.')
 })
 

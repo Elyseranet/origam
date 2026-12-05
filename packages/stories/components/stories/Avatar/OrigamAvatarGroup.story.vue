@@ -331,5 +331,3 @@
 		{ text: 'OT', bgColor: 'neutral' }
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Avatar/OrigamAvatarGroup.md"/>

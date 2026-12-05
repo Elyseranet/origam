@@ -1,0 +1,3 @@
+{
+"OrigamDataList::Design": {"roots":[{"id":"OrigamDataList-1","componentName":"OrigamDataList","props":{"items":[{"title":{"text":"Status"},"text":[{"text":"Active"}]},{"title":{"text":"Created"},"text":[{"text":"2024-01-15"}]},{"title":{"text":"Owner"},"text":[{"text":"Alice Dupont"}]},{"title":{"text":"Priority"},"text":[{"text":"High"}]}],"border":false}}],"approximations":[]}
+}

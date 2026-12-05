@@ -6,7 +6,7 @@
  * Body keys are in **camelCase** (matching the *Doc shape returned by the
  * public GET /api/reference/:kind/:slug) — no client-side conversion needed:
  *   category, icon, descriptionKey, descriptionFallback,
- *   noteKey, noteFallback, storyUrl, docUrl
+ *   noteKey, noteFallback, storyUrl
  *
  * [SRC] fields (kind, slug, name, definition, signature, tag, value,
  * sourceFile, packageNote, kindExtra, domain, parentSlug, …) are
@@ -18,12 +18,13 @@
  *
  * Response: the updated entry in camelCase (same field naming as *Doc).
  *
- * Cache invalidation: the Nitro cache for this doc is cleared so the next
+ * Cache invalidation: the Nitro cache for this doc AND the kind's list views
+ * (catalogue, categories, category tiles, neighbours) is cleared so the next
  * public GET reflects the edit immediately.
  */
 
 import { DocEntry } from '../../../../db/entities'
-import { invalidateReferenceDoc } from '../../../../../utils/reference-cache.util'
+import { invalidateReferenceDoc, invalidateReferenceKind } from '../../../../../utils/reference-cache.util'
 import { ENTRY_EDIT_MAP, ENTRY_SRC_CAMEL } from '../../../../../consts/admin-mappers.const'
 import { toDbPayload, toCamelEntry } from '../../../../../utils/admin-mappers.util'
 
@@ -99,6 +100,8 @@ export default defineEventHandler(async (event) => {
     // Invalidate the Nitro cache for this doc so the public GET reflects edits
     // (non bloquant : invalidateReferenceDoc journalise et n'échoue jamais)
     await invalidateReferenceDoc(useStorage(), kind, slug)
+    // #1078 : les vues de liste (catalogue, catégories, tuiles, voisins) de la famille changent aussi
+    await invalidateReferenceKind(useStorage(), kind)
 
     return toCamelEntry(updated!)
 })

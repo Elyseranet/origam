@@ -293,16 +293,14 @@ const sideColorValue = (side: TThemeBuilderBorderSide): unknown => {
         color: var(--origam-color__text---secondary);
     }
 
+    // Une colonne, comme la grille des coins de `ThemeBuilderRoundedField` : dans le rail (~145 px par
+    // colonne une fois les boutons +/- retires) l'`<input>` d'un champ nombre tombait a 0 px de large —
+    // valeur invisible, champ non saisissable (mesure : `getBoundingClientRect().width === 0`).
     &__side-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
         gap: var(--origam-space---2);
         align-items: end;
-    }
-
-    &__side-uniform,
-    &__side-link {
-        grid-column: span 2;
     }
 
     &__side-link {

@@ -329,5 +329,3 @@
 		text-underline-offset: 0.15em;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Blockquote/OrigamBlockquote.md"/>

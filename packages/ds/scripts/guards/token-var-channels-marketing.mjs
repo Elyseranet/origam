@@ -67,13 +67,14 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { analyseChannels } from './token-var-channels.mjs'
-import { collectSources, readEmittedFromSheets, readSourceTree } from './lib/marketing-token-scan.mjs'
+import { collectSources, readEmittedFromSheets, readRuntimeLayoutVars, readSourceTree } from './lib/marketing-token-scan.mjs'
 import { report, writeBaseline } from './lib/baseline.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DS_ROOT = path.resolve(__dirname, '../..')
 const REPO_ROOT = path.resolve(DS_ROOT, '../..')
 const TOKENS_CSS_DIR = path.join(DS_ROOT, 'src/assets/css/tokens')
+const LAYOUT_CONST_FILE = path.join(DS_ROOT, 'src/consts/Commons/layout.const.ts')
 const MARKETING_ROOT = path.join(REPO_ROOT, 'packages/marketing')
 
 const BASELINE_PATH = path.join(__dirname, 'baseline/token-var-channels-marketing.json')
@@ -82,7 +83,10 @@ function run () {
     const showWhy = process.argv.includes('--why')
     const updateBaseline = process.argv.includes('--update-baseline')
 
-    const dsEmitted = readEmittedFromSheets(TOKENS_CSS_DIR)
+    const dsEmitted = new Set([
+        ...readEmittedFromSheets(TOKENS_CSS_DIR),
+        ...readRuntimeLayoutVars(LAYOUT_CONST_FILE)
+    ])
     const sources = readSourceTree(MARKETING_ROOT, REPO_ROOT)
     const { consumerTexts, localDeclarations } = collectSources(sources)
 

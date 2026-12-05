@@ -202,5 +202,3 @@
 		{ label: 'default', value: TRANSITION_MODE.DEFAULT }
 	]
 </script>
-
-<docs lang="md" src="@docs/components/DatePicker/OrigamDatePickerMonth.md"/>

@@ -330,5 +330,3 @@
 			.filter((entry) => entry.length > 0)
 	}
 </script>
-
-<docs lang="md" src="@docs/components/RatingField/OrigamRatingField.md"/>

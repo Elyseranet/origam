@@ -437,5 +437,3 @@
 	const emitFocusModel   = ref('')
 	const emitStrengthModel = ref('')
 </script>
-
-<docs lang="md" src="@docs/components/PasswordField/OrigamPasswordField.md"/>

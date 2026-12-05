@@ -605,5 +605,3 @@
 		color: var(--origam-color__text---secondary);
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Video/OrigamVideo.md"/>

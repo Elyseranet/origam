@@ -12,9 +12,8 @@ dist
 .env.*
 !env.example
 
-# Built embeds (Histoire stories + VitePress docs) served at /stories and /docs
+# Built embeds (Histoire stories) served at /stories
 public/stories
-public/docs
 wireframe/
 
 graphify-out/

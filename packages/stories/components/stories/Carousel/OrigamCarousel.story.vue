@@ -435,5 +435,3 @@
 		{ label: 'right', value: 'right' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Carousel/OrigamCarousel.md"/>

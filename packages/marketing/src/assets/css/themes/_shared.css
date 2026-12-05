@@ -67,7 +67,7 @@
     /* ── Button display tokens (theme-overridable) ───────────────────────── */
     --origam-gradient---btn-primary: none;
     --origam-shadow---btn-primary: rgba(255, 255, 255, 0.20) 0px 1px 0px 0px inset, rgba(124, 58, 237, 0.50) 0px 8px 24px -8px;
-    --origam-color---btn-primary-text: var(--origam-color__text---ink, #0a0a0a);
+    --origam-color---btn-primary-text: var(--origam-color__text---primary, #0a0a0a);
     --origam-gradient---btn-secondary: none;
     --origam-color---btn-secondary-bg: transparent;
     --origam-color---btn-secondary-border: transparent;
@@ -84,38 +84,8 @@
     --origam-gradient---hero-glow: none;
     --origam-gradient---hero-grid: none;
     --origam-gradient---cta-glow-top: none;
-    --origam-gradient---hero-title: linear-gradient(var(--origam-color__text---ink, #0a0a0a), var(--origam-color__text---ink, #0a0a0a));
-    --origam-gradient---kpi-value: linear-gradient(var(--origam-color__text---ink, #0a0a0a), var(--origam-color__text---ink, #0a0a0a));
-
-    /*
-     * OrigamBtn / OrigamBtnGroup border-radius live-link.
-     *
-     * ⛔ CE COMMENTAIRE DISAIT FAUX — corrige le 2026-09-25 (#961).
-     *
-     * Il affirmait : « Style Dictionary bakes component tokens to literals at
-     * build time (e.g. --origam-btn---border-radius: 4px) ». C'est faux deux
-     * fois. Le pipeline Style Dictionary a ete SUPPRIME le 2026-08-31 et il n'y
-     * a plus d'etape de build du tout ; et le token n'est pas un litteral —
-     * `light.css:147` declare `--origam-btn---border-radius: var(--origam-radius---sm)`.
-     *
-     * La VRAIE raison de ce re-pointage, elle, tient toujours : le DS fait
-     * pointer le rayon du bouton vers `--origam-radius---sm`, un rung de
-     * l'echelle generale. Le marketing veut que ce rayon suive un rung qui lui
-     * est propre, `--origam-radius---btn` (declare 10px ligne 37 de ce fichier),
-     * pour que chaque identite le regle sans redeclarer le token de composant.
-     * C'est ce que la declaration ci-dessous fait, et c'est pourquoi elle reste.
-     *
-     * Re-pointing them here with specificity 0,2,0 means:
-     *   - themes that declare --origam-radius---btn (cartoon 14px, apple 12px,
-     *     glass 999px, geek 4px / 8px, ecom 6px, material 999px …) at 0,3,0
-     *     automatically propagate that value into the button and group border-radius
-     *     without any per-theme duplication of these component tokens.
-     *   - OrigamBtnGroup---border-radius follows btn via the chain:
-     *       --origam-btn-group---border-radius: var(--origam-btn---border-radius)
-     *     declared in OrigamBtnGroup.vue global <style>.
-     */
-    --origam-btn---border-radius: var(--origam-radius---btn, 4px);
-    --origam-btn-group---border-radius: var(--origam-btn---border-radius, var(--origam-radius---btn, 4px));
+    --origam-gradient---hero-title: linear-gradient(var(--origam-color__text---primary, #0a0a0a), var(--origam-color__text---primary, #0a0a0a));
+    --origam-gradient---kpi-value: linear-gradient(var(--origam-color__text---primary, #0a0a0a), var(--origam-color__text---primary, #0a0a0a));
 
     /* ── OrigamCode — follow the active theme ────────────────────────────────
        Re-point the code tokens (base + compact, used by the hero install
@@ -192,4 +162,35 @@
     --catalog-tile__tag---background-color: rgba(146, 132, 248, 0.14);
     --origam-color__brand-deep---ink: #0e0915;
     --origam-color__text---source: #c3b8d6;
+}
+
+/*
+ * Séries des graphiques (#1649). Huit jetons tirés des pastilles pastel ci-dessus, mêlées à l'encre du mode
+ * (`text.primary`) : même teinte par rang en clair et en sombre, seul le dosage d'encre change.
+ * `heat-start` / `heat-end` bornent la rampe séquentielle de la heatmap (lavande seule).
+ * `color-mix()` est refusé par `resolveColor` quand il est posé directement dans la prop (#1766) : d'où les jetons nommés.
+ */
+:root:root {
+    --origam-color__chart---1: var(--origam-color__pastel--lavande---dot);
+    --origam-color__chart---2: color-mix(in srgb, var(--origam-color__pastel--sakura---dot), var(--origam-color__text---primary) 25%);
+    --origam-color__chart---3: color-mix(in srgb, var(--origam-color__pastel--abricot---dot), var(--origam-color__text---primary) 20%);
+    --origam-color__chart---4: color-mix(in srgb, var(--origam-color__pastel--ciel---dot), var(--origam-color__text---primary) 50%);
+    --origam-color__chart---5: color-mix(in srgb, var(--origam-color__pastel--matcha---dot), var(--origam-color__text---primary) 50%);
+    --origam-color__chart---6: color-mix(in srgb, var(--origam-color__pastel--lavande---dot), var(--origam-color__text---primary) 20%);
+    --origam-color__chart---7: color-mix(in srgb, var(--origam-color__pastel--abricot---dot), var(--origam-color__text---primary) 35%);
+    --origam-color__chart---8: color-mix(in srgb, var(--origam-color__pastel--sakura---dot), var(--origam-color__text---primary) 5%);
+    --origam-color__chart---heat-start: var(--origam-color__pastel--lavande---bg);
+    --origam-color__chart---heat-end: color-mix(in srgb, var(--origam-color__pastel--lavande---dot), var(--origam-color__text---primary) 50%);
+}
+
+:root:root[data-mode='dark'] {
+    --origam-color__chart---1: color-mix(in srgb, var(--origam-color__pastel--lavande---dot), var(--origam-color__text---primary) 25%);
+    --origam-color__chart---2: color-mix(in srgb, var(--origam-color__pastel--sakura---dot), var(--origam-color__text---primary) 60%);
+    --origam-color__chart---3: var(--origam-color__pastel--abricot---dot);
+    --origam-color__chart---4: color-mix(in srgb, var(--origam-color__pastel--ciel---dot), var(--origam-color__text---primary) 40%);
+    --origam-color__chart---5: color-mix(in srgb, var(--origam-color__pastel--matcha---dot), var(--origam-color__text---primary) 60%);
+    --origam-color__chart---6: var(--origam-color__pastel--lavande---dot);
+    --origam-color__chart---7: color-mix(in srgb, var(--origam-color__pastel--abricot---dot), var(--origam-color__text---primary) 35%);
+    --origam-color__chart---8: var(--origam-color__pastel--sakura---dot);
+    --origam-color__chart---heat-end: color-mix(in srgb, var(--origam-color__pastel--lavande---dot), var(--origam-color__text---primary) 60%);
 }

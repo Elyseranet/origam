@@ -608,7 +608,7 @@
               v-model:scene="playgroundScene"
               :registry="hostEntry.registry"
               :theme="playgroundTheme"
-              :mode="playgroundResolvedMode"
+              :mode="playgroundMode"
               :locale="locale"
               embedded
               class="component-playground__engine"
@@ -1268,12 +1268,9 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
    * (follow the site) until the Light / Dark / Auto group says otherwise
    * (#1173). Neither ever changes the site itself.
    */
-  const { theme: siteTheme, resolvedMode: siteMode } = useTheme()
+  const { theme: siteTheme } = useTheme()
   const playgroundTheme = ref<string>(siteTheme.value)
   const playgroundMode = ref<TMode>(COLOR_MODE.AUTO)
-  const playgroundResolvedMode = computed<TMode>(() =>
-    playgroundMode.value === COLOR_MODE.AUTO ? siteMode.value : playgroundMode.value
-  )
 
   const playgroundThemeItems = computed(() =>
     PLAYGROUND_HOST_THEMES.map(theme => ({ title: t(theme.labelKey, theme.labelFallback), value: theme.key }))
@@ -1312,9 +1309,9 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
 
   /* ── SEO ──────────────────────────────────────────────────────────── */
   useSeoMeta({
-    title: () => t('components.detail.meta.title', `${ componentName.value } · origam components`, { name: componentName.value }),
+    title: () => t('components.detail.meta.title', `${ componentName.value } · components`, { name: componentName.value }),
     description: () => t(componentDescKey.value, componentDescFallback.value),
-    ogTitle: () => t('components.detail.meta.title', `${ componentName.value } · origam components`, { name: componentName.value }),
+    ogTitle: () => t('components.detail.meta.title', `${ componentName.value } · components`, { name: componentName.value }),
     ogDescription: () => t(componentDescKey.value, componentDescFallback.value)
   })
 </script>
@@ -1410,7 +1407,7 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
       margin: 0;
       font-size: 1.1875rem;
       font-weight: 700;
-      color: var(--origam-color__text---ink);
+      color: var(--origam-color__text---primary);
     }
 
     &__desc {
@@ -1957,7 +1954,7 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
       display: block;
       font-size: var(--origam-font__size---md, 0.875rem);
       font-weight: 700;
-      color: var(--origam-color__text---ink);
+      color: var(--origam-color__text---primary);
       margin: 0 0 var(--origam-space---3, 0.75rem);
       display: flex;
       align-items: center;
@@ -2004,7 +2001,6 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
       &:hover {
         .component-family__card {
           transform: translateY(-2px);
-          box-shadow: var(--origam-shadow---card-elevated);
         }
       }
 
@@ -2084,7 +2080,6 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
       &:hover {
         .component-related__card {
           transform: translateY(-2px);
-          box-shadow: var(--origam-shadow---card-elevated);
         }
       }
 

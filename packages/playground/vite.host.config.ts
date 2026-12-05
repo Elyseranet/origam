@@ -17,9 +17,15 @@ import path from 'node:path'
  */
 const DS_SRC = path.resolve(__dirname, '../ds/src')
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
     root: __dirname,
     plugins: [vue()],
+    /*
+     * #1727 — Histoire's build ships with Vue's production devtools hooks on, and specs rely on
+     * the `el.__vueParentComponent` handle they leave on every element (sheet.spec drives the
+     * exposed `snapTo()` through it). A plain production build drops it, so the bench restores it.
+     */
+    define: mode === 'bench' ? { __VUE_PROD_DEVTOOLS__: 'true' } : {},
     server: {
         port: 5183,
         fs: { allow: [path.resolve(__dirname, '../..')] }
@@ -53,6 +59,7 @@ export default defineConfig({
          * its own specific entry is ever reached. Every `origam/<subpath>`
          * entry must therefore come BEFORE the bare `origam` entry.
          */
+        dedupe: ['vue'],
         alias: {
             'origam/composables': path.join(DS_SRC, 'composables/index.ts'),
             'origam/components': path.join(DS_SRC, 'components/index.ts'),
@@ -63,7 +70,11 @@ export default defineConfig({
             'origam/utils': path.join(DS_SRC, 'utils/index.ts'),
             'origam/styles': path.join(DS_SRC, 'assets/css/main.css'),
             'origam/themes': path.join(DS_SRC, 'themes/index.ts'),
-            origam: path.join(DS_SRC, 'origam.ts')
+            origam: path.join(DS_SRC, 'origam.ts'),
+            // #1727 — test components exist in the bench build only (`--mode bench`).
+            '@bench-fixtures': mode === 'bench'
+                ? path.resolve(__dirname, '../tests/e2e-bench/_fixtures/index.ts')
+                : path.resolve(__dirname, 'src/host/bench-fixtures.stub.ts')
         }
     }
-})
+}))

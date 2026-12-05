@@ -28,12 +28,15 @@ const MARKETING_GREEN_SPECS = [
     // #1693 — ouvrir un OrigamSelect a la souris ne fait pas defiler la page (fiche /components/btn).
     'marketing-select-open-no-scroll.spec.ts',
 
+    // #1659 — le rayon du bouton vient du DS, pas d'un re-pointage de `_shared.css` (clair et sombre).
+    'marketing-btn-radius.spec.ts',
+
+    // #1655 — la fiche Alert et l'erreur d'import de /theming passent par `status` (clair et sombre).
+    'marketing-alert-status.spec.ts',
     // #1776 — axe page entiere (0 critical / serious) sur 6 fiches de familles differentes, clair et sombre, 1440 et 390 px.
     'catalog-fiche-a11y.spec.ts',
-
     // #1698 — le dialog de demonstration (apercu, playground) ne vole pas le focus du reste de la fiche.
     'marketing-dialog-playground-focus.spec.ts',
-
     // #1634 — /types/always : aucun avertissement d'hydratation, liste « Used by » identique cote serveur et hydratee.
     'marketing-types-hydration.spec.ts',
 
@@ -65,6 +68,9 @@ const MARKETING_GREEN_SPECS = [
     // #1649 lot F — famille Media du thème enso : lecteurs vidéo et audio, surfaces à plat, clair et sombre.
     'marketing-enso-media.spec.ts',
 
+    // #1649 — palette pastel des graphiques : 8 jetons de série, camembert, heatmap, clair et sombre.
+    'marketing-enso-chart-palette.spec.ts',
+
     // #1588 — pages legal, privacy, contact, wireframe : en-tête commun, aucun reste de l'ancien hero, axe, alignement du corps.
     'enso-legal-pages.spec.ts',
 
@@ -77,6 +83,11 @@ const MARKETING_GREEN_SPECS = [
     // #1586 — fiches du catalogue [slug] (8 catégories) : en-tête Vallée, un seul bord gauche, pas de décor dans le corps, 390 px, axe.
     'catalog-detail-enso.spec.ts',
 
+    // #1649 lot B — le thème enso habille la famille Form & Input (Btn tonal sans ombre, coche / point / rail
+    // au violet, champs a 12 px, Switch garde sa piste lisible), clair et sombre, AA lu dans chaque mode.
+    // Mesure d'admission : voir la PR (A/B rouge sur le parent, repeat-each).
+    'marketing-enso-form.spec.ts',
+
     // #1621 — fiches en vraies sections titrées, sommaire « rail d'encre » (bande de puces à 390), lien Source (#1617).
     'catalog-fiche-sections.spec.ts',
 
@@ -86,6 +97,10 @@ const MARKETING_GREEN_SPECS = [
     // #1649 (lot D) — familles Layout & Structure + Navigation au thème enso : surface à plat (Drawer, SystemBar,
     // Stepper, BottomNav), filet de la Pagination, Tabs soulignés, Divider border.default, contraste AA, clair et sombre.
     'enso-lot-d-layout-navigation.spec.ts',
+
+    // #1649 (lot A) — famille Feedback & Status au thème enso : Alert teintée par statut (prop tonal), Skeleton sur overlay,
+    // EmptyState en primary, contraste AA, clair et sombre.
+    'enso-lot-a-feedback-status.spec.ts',
 
     // #1620 — rythme de fonds et jonctions (EnsoSection) sur les pages hors fiches et installation.
     'enso-section-rhythm.spec.ts',
@@ -300,14 +315,27 @@ const MARKETING_GREEN_SPECS = [
     'catalog-slot-zones.spec.ts',
     'marketing-component-type-links.spec.ts',
 
+    // #1491 / #1705 / #1706 / #1707 / #1610 — specs rendues stables sur le build de production servi
+    // (`--repeat-each=5 --retries=0`, port isole, base seedee) : 255/255 pour les trois premieres + live-switch
+    // avant correctif, 165/165 pour controls, brand-presets, changelog et feedback-tokens apres.
+    'home-themes.spec.ts',
+    'marketing-theme-live-switch.spec.ts',
+    'changelog.spec.ts',
+    'marketing-brand-presets.spec.ts',
+    'marketing-theming-controls.spec.ts',
+    'theming-feedback-tokens.spec.ts',
+
     // #1517 lot 4B — les 6 cartes de la bibliotheque de la home ouvrent une VRAIE
     // categorie du catalogue (depend de la base, comme components.spec.ts).
     // Mesure d'admission : voir la PR #1534 (rouge sur la coquille de develop).
     'home-library.spec.ts',
 
+    // #1651 #1652 #1581 — <head> SEO (titre sans doublon, hreflang, og:image). Rouge 6/6 sur le parent
+    // (build de origin/develop), verte 6/6 apres ; build servi, chromium, port isole.
+    'marketing-seo-head.spec.ts',
     // #1649 lot C — rendu thémé enso des familles Data Display et Data Visualization,
     // clair et sombre. Mesure d'admission : voir la PR (rouge sur le thème de develop, vert après).
-    'marketing-enso-data-display-viz.spec.ts'
+    'marketing-enso-data-display-viz.spec.ts',
 ]
 
 /*

@@ -163,5 +163,3 @@
 		{ label: 'dark',  value: 'dark' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/ThemeProvider/OrigamThemeProvider.md"/>

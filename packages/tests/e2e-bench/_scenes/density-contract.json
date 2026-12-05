@@ -1,0 +1,5 @@
+{
+"OrigamAlert::Default": {"roots":[{"id":"OrigamAlert","componentName":"OrigamAlert","props":{"text":"Alert message."}}],"approximations":[]},
+"OrigamBtnGroup::Design": {"roots":[{"id":"OrigamBtnGroup","componentName":"OrigamBtnGroup","props":{"density":"default","border":false},"children":{"default":[{"id":"OrigamBtn","componentName":"OrigamBtn","props":{"text":"One"}},{"id":"OrigamBtn-2","componentName":"OrigamBtn","props":{"text":"Two"}},{"id":"OrigamBtn-3","componentName":"OrigamBtn","props":{"text":"Three"}}]}}],"approximations":[]},
+"OrigamBreadcrumb::Design": {"roots":[{"id":"OrigamBreadcrumb","componentName":"OrigamBreadcrumb","props":{"density":"default","border":false,"divider":"/","items":[{"title":"Home","href":"/"},{"title":"Section","href":"/section"},{"title":"Current"}]}}],"approximations":[]}
+}

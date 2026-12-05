@@ -319,5 +319,3 @@
   const heartIcon = MDI_ICONS.HEART
   const closeCircleIcon = MDI_ICONS.CLOSE_CIRCLE
 </script>
-
-<docs lang="md" src="@docs/components/Alert/OrigamAlert.md"/>

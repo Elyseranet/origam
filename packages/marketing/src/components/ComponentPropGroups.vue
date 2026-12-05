@@ -53,16 +53,6 @@
 
 <style scoped lang="scss">
   .prop-groups {
-    /*
-     * Le bouton d'en-tête d'`OrigamExpansionPanel` n'est pas positionné : son voile `__overlay`
-     * (absolu, 100 % × 100 %) s'ancre alors sur le panneau entier et recouvre le contenu — survol,
-     * bouton de copie et sélection de texte des lignes mortes (mesuré : `elementFromPoint` rend le voile).
-     * Contournement ici, le défaut est dans le DS.
-     */
-    :deep(.origam-expansion-panel-header) {
-      position: relative;
-    }
-
     /* La liste de props habite déjà le cadre du groupe : pas de second cadre dedans. */
     :deep(.prop-list) {
       border: 0;

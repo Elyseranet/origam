@@ -222,5 +222,3 @@
 		commits: 10 + (i * 17 % 190),
 	}))
 </script>
-
-<docs lang="md" src="@docs/components/DataTable/OrigamDataTableRows.md"/>

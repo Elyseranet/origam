@@ -298,9 +298,9 @@ const breadcrumbItems = computed(() => [
 ])
 
 useSeoMeta({
-    title: () => t('why_origam.meta.title', 'Why origam? · Vue 3 design system'),
+    title: () => t('why_origam.meta.title', 'Why origam?'),
     description: () => t('why_origam.meta.description', 'What origam is, what makes it different, and when to choose it, or not.'),
-    ogTitle: () => t('why_origam.meta.title', 'Why origam? · Vue 3 design system'),
+    ogTitle: () => t('why_origam.meta.title', 'Why origam?'),
     ogDescription: () => t('why_origam.meta.description', 'What origam is, what makes it different, and when to choose it, or not.')
 })
 
@@ -431,7 +431,7 @@ const noFits = computed(() => useCases.value.filter(u => !u.fits))
         &__icon {
             flex: none;
             margin-block-start: 0.15em;
-            font-size: var(--origam-font-size---lg, 1.125rem);
+            font-size: var(--origam-font__size---xl, 1.125rem);
             /* `fgSubtle` et pas `fg` — meme raison qu'au-dessus (#951). */
             color: var(--origam-color__feedback--warning---fgSubtle);
         }
@@ -445,7 +445,7 @@ const noFits = computed(() => useCases.value.filter(u => !u.fits))
 
         &__row-text {
             margin: 0;
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
             line-height: 1.6;
             color: var(--origam-color__text---secondary);
         }
@@ -495,14 +495,14 @@ const noFits = computed(() => useCases.value.filter(u => !u.fits))
 
         &__item-title {
             margin: 0 0 var(--origam-space---1, 0.25rem);
-            --origam-title---font-size: var(--origam-font-size---sm, 0.875rem);
+            --origam-title---font-size: var(--origam-font__size---md, 0.875rem);
             font-weight: var(--origam-font__weight---semibold, 600);
             color: var(--origam-color__text---primary);
         }
 
         &__item-text {
             margin: 0;
-            font-size: var(--origam-font-size---sm, 0.875rem);
+            font-size: var(--origam-font__size---md, 0.875rem);
             line-height: 1.6;
             color: var(--origam-color__text---secondary);
         }

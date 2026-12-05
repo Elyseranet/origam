@@ -251,9 +251,9 @@ const breadcrumbItems = computed(() => [
  * Titre et description de la page, dans la langue courante.
  ********************************************************/
 useSeoMeta({
-    title: () => t('installation.meta.title', 'Installation · origam design system'),
+    title: () => t('installation.meta.title', 'Installation'),
     description: () => t('installation.meta.description', 'Install origam with npm i origam, register the plugin and render your first component. 97 Vue 3 families, Nuxt module included.'),
-    ogTitle: () => t('installation.meta.title', 'Installation · origam design system'),
+    ogTitle: () => t('installation.meta.title', 'Installation'),
     ogDescription: () => t('installation.meta.description', 'Install origam with npm i origam, register the plugin and render your first component. 97 Vue 3 families, Nuxt module included.')
 })
 

@@ -297,5 +297,3 @@
 		{ value: REFERRER_POLICY.UNSAFE_URL,                            label: 'unsafe-url' },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Carousel/OrigamCarouselItem.md"/>

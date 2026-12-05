@@ -1,0 +1,5 @@
+{
+"OrigamTitle::Design": {"roots":[{"id":"OrigamTitle","componentName":"OrigamTitle","props":{"tag":"h1","text":"OrigamTitle"}}],"approximations":[]},
+"OrigamTextMask::Design": {"roots":[{"id":"div","componentName":"html:div","props":{"style":"padding: 32px; background: var(--origam-color__surface---default);"},"children":{"default":[{"id":"OrigamTextMask","componentName":"OrigamTextMask","props":{"text":"ORIGAM","background":"primary","fontWeight":"black","lineHeight":"tight","align":"left"}}]}}],"approximations":[]},
+"OrigamBlockquote::Design": {"roots":[{"id":"OrigamBlockquote","componentName":"OrigamBlockquote","props":{"variant":"default","accentColor":"primary","align":"left","lang":"auto","author":"Linus Torvalds","source":"LKML, 2003","cite":"https://lkml.org/lkml/2003/8/26/142"},"slotContent":"Talk is cheap. Show me the code."}],"approximations":["script: BLOCKQUOTE_VARIANTS is not defined"]}
+}

@@ -455,5 +455,3 @@
 	const slotLoaderOpen       = ref(false)
 	const playgroundOpen       = ref(false)
 </script>
-
-<docs lang="md" src="@docs/components/Dialog/OrigamDialogConfirmation.md"/>

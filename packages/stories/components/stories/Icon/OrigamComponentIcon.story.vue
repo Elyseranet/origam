@@ -128,7 +128,6 @@
 			</origam-component-icon>
 		</Variant>
 
-
 		<Variant
 				title="Prop — size"
 				:init-state="() => useStoryInitState<Partial<IIconComponentProps>>({ size: undefined })"
@@ -220,5 +219,3 @@
 		},
 	})
 </script>
-
-<docs lang="md" src="@docs/components/Icon/OrigamComponentIcon.md"/>

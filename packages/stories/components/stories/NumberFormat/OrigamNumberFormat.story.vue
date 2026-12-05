@@ -254,5 +254,3 @@
 		font-weight: 700;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/NumberFormat/OrigamNumberFormat.md"/>

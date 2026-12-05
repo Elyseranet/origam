@@ -370,8 +370,3 @@
 		gap: 4px;
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartVariwide.md"
-/>

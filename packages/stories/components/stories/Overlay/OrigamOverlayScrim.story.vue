@@ -182,5 +182,3 @@
 		min-height: 80px;
 	}
 </style>
-
-<docs lang="md" src="@docs/components/Overlay/OrigamOverlayScrim.md"/>

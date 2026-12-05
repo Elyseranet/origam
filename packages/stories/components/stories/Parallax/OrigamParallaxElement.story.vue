@@ -262,5 +262,3 @@
 		color: 'var(--origam-color__text---primary)'
 	}
 </script>
-
-<docs lang="md" src="@docs/components/Parallax/OrigamParallaxElement.md"/>

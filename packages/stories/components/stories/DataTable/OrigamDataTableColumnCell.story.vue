@@ -155,5 +155,3 @@
 		(o) => o.value === undefined || o.value === ALIGN.START || o.value === ALIGN.END || o.value === ALIGN.CENTER
 	)
 </script>
-
-<docs lang="md" src="@docs/components/DataTable/OrigamDataTableColumnCell.md"/>

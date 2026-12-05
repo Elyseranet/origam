@@ -378,8 +378,3 @@
 		font-size: 1rem;
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartPareto.md"
-/>

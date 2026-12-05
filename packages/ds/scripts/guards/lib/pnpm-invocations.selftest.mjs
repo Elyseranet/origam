@@ -28,7 +28,7 @@ function scriptCalls (line) {
 const MUST_PARSE = [
     ['forme courte', 'pnpm -F origam build', 'origam', 'build'],
     ['forme longue', 'pnpm --filter @origam/tests test:unit:run', '@origam/tests', 'test:unit:run'],
-    ['filtre colle', 'pnpm --filter=@origam/docs dev', '@origam/docs', 'dev'],
+    ['filtre colle', 'pnpm --filter=@origam/stories dev', '@origam/stories', 'dev'],
     ['sous-commande run explicite', 'pnpm -F origam run type-check', 'origam', 'type-check'],
     ['flag recursif avant le filtre', 'pnpm -r -F @origam/tests test:coverage', '@origam/tests', 'test:coverage'],
     ['valeur JSON avec guillemet et virgule', '    "test:e2e": "pnpm -F @origam/tests test:e2e",', '@origam/tests', 'test:e2e'],

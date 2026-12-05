@@ -351,8 +351,3 @@
 		font-style: italic;
 	}
 </style>
-
-<docs
-		lang="md"
-		src="@docs/components/Chart/OrigamChartBoxPlot.md"
-/>

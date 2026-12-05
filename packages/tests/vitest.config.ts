@@ -36,8 +36,8 @@ export default defineConfig({
             }
         },
         vue(),
-        // Walk up to the repo root tsconfig.json so the @origam / @stories /
-        // @docs path aliases resolve consistently with the rest of the build.
+        // Walk up to the repo root tsconfig.json so the @origam / @stories
+        // path aliases resolve consistently with the rest of the build.
         tsconfigPaths({
             projects: [resolve(REPO_ROOT, 'tsconfig.json')]
         })

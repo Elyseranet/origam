@@ -258,7 +258,6 @@
 			</div>
 		</Variant>
 
-
 		<Variant
 				title="Default"
 				:init-state="() => useStoryInitState<ISheetProps>({
@@ -360,5 +359,3 @@
 		{ label: 'full',   value: 'full' }
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Sheet/OrigamSheet.md"/>

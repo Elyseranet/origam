@@ -59,6 +59,9 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
     test.describe('ordre prev / next == ordre de l’index', () => {
         for (const kind of KINDS) {
             test(`catégorie ${kind}`, async ({ request }) => {
+                // Une requête par fiche, non mise en cache : 1 010 interfaces × ~55 ms mesurés dépassent les 30 s par défaut.
+                test.setTimeout(180_000)
+
                 const catalog: ICatalogRow[] = await (await request.get(`/api/reference/${kind}`)).json()
                 const categories: string[] = await (await request.get(`/api/reference/categories/${kind}`)).json()
                 const order = indexOrder(kind, catalog, categories)

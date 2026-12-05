@@ -119,7 +119,6 @@
 			</template>
 		</Variant>
 
-
 		<Variant
 				title="Prop — size"
 				:init-state="() => useStoryInitState<IIconComponentProps>({ icon: MDI_HOME, size: undefined })"
@@ -208,5 +207,3 @@
 		{ label: 'Menu',     value: 'mdi mdi-menu'         },
 	]
 </script>
-
-<docs lang="md" src="@docs/components/Icon/OrigamClassIcon.md"/>

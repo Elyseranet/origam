@@ -300,9 +300,9 @@ const tocSections = computed(() => {
 })
 
 useSeoMeta({
-    title: () => t('types.detail.meta.title', `${typeName.value} · origam API types`, { name: typeName.value }),
+    title: () => t('types.detail.meta.title', `${typeName.value} · API types`, { name: typeName.value }),
     description: () => t(typeDescKey.value, typeDescFallback.value),
-    ogTitle: () => t('types.detail.meta.title', `${typeName.value} · origam API types`, { name: typeName.value }),
+    ogTitle: () => t('types.detail.meta.title', `${typeName.value} · API types`, { name: typeName.value }),
     ogDescription: () => t(typeDescKey.value, typeDescFallback.value),
 })
 </script>

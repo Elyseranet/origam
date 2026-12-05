@@ -196,5 +196,3 @@
 	const emitSelected = ref<unknown[]>([])
 	const playgroundSelected = ref<unknown[]>([])
 </script>
-
-<docs lang="md" src="@docs/components/DataTable/OrigamDataTableRow.md"/>
