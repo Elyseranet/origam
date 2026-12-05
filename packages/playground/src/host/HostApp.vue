@@ -9,6 +9,11 @@
                 :text="errorText"
         />
         <template v-else-if="bench">
+            <div
+                    class="host__bench-rest"
+                    data-cy="host-bench-rest"
+                    aria-hidden="true"
+            />
             <origam-app
                     data-cy="host-bench"
                     :full-height="false"
@@ -240,5 +245,14 @@
 <style lang="scss" scoped>
     .host {
         height: 100vh;
+    }
+
+    .host__bench-rest {
+        position: fixed;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        inline-size: 1px;
+        block-size: 1px;
+        z-index: 2147483647;
     }
 </style>
