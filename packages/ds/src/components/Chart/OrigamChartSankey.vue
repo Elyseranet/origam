@@ -201,7 +201,7 @@
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
-	import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
+	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 	import { buildSankeyLinkSpecs, groupSankeyColumns, orderSankeyColumns, sankeyNodeHeight, sankeyRibbonPath, stackSankeyBands, sumSankeyFlows } from '../../utils/Chart/sankey-layout.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
@@ -297,7 +297,7 @@
 
 	const resolveColor = (raw: TIntent | string | undefined): string => {
 		if (!raw) return 'currentColor'
-		if (/^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw)) {
+		if (isChartRawColor(raw)) {
 			return raw
 		}
 		if (isIntent(raw)) {
