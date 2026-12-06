@@ -21,6 +21,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.50.0',
         date: '2026-12-04',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2500.summary',
         summaryFallback: '1 addition, 1 change and 1 fix. See the full changelog for detail.',
         highlights: [
@@ -34,6 +35,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.49.0',
         date: '2026-12-03',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2490.summary',
         summaryFallback: '1 addition and 1 fix. See the full changelog for detail.',
         highlights: [
@@ -46,6 +48,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.13',
         date: '2026-12-03',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v24813.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -57,6 +60,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.12',
         date: '2026-12-03',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v24812.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -68,6 +72,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.11',
         date: '2026-12-03',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v24811.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -79,6 +84,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.10',
         date: '2026-12-03',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v24810.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -90,6 +96,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.9',
         date: '2026-12-03',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2489.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -101,6 +108,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.8',
         date: '2026-12-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2488.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -112,6 +120,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.7',
         date: '2026-12-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2487.summary',
         summaryFallback: '1 change. See the full changelog for detail.',
         highlights: [
@@ -123,6 +132,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.6',
         date: '2026-12-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2486.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -134,6 +144,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.5',
         date: '2026-12-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2485.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -145,6 +156,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.4',
         date: '2026-12-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2484.summary',
         summaryFallback: '1 change and 1 fix. See the full changelog for detail.',
         highlights: [
@@ -157,6 +169,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.3',
         date: '2026-11-29',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2483.summary',
         summaryFallback: '1 addition and 1 fix. See the full changelog for detail.',
         highlights: [
@@ -169,6 +182,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.2',
         date: '2026-11-27',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2482.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -180,6 +194,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.1',
         date: '2026-11-27',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2481.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -191,6 +206,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.48.0',
         date: '2026-11-26',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2480.summary',
         summaryFallback: '1 change. See the full changelog for detail.',
         highlights: [
@@ -202,6 +218,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.47.0',
         date: '2026-11-26',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2470.summary',
         summaryFallback: '1 change. See the full changelog for detail.',
         highlights: [
@@ -213,6 +230,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.46.1',
         date: '2026-11-26',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2461.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -224,6 +242,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.46.0',
         date: '2026-11-26',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2460.summary',
         summaryFallback: '3 fixes. See the full changelog for detail.',
         highlights: [
@@ -237,6 +256,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.45.0',
         date: '2026-11-25',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2450.summary',
         summaryFallback: '1 change and 2 fixes. See the full changelog for detail.',
         highlights: [
@@ -250,6 +270,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.44.1',
         date: '2026-11-25',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2441.summary',
         summaryFallback: '5 fixes. See the full changelog for detail.',
         highlights: [
@@ -265,6 +286,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.44.0',
         date: '2026-11-25',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2440.summary',
         summaryFallback: '2 additions and 15 fixes. See the full changelog for detail.',
         highlights: [
@@ -281,6 +303,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.43.0',
         date: '2026-11-22',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2430.summary',
         summaryFallback: '1 change and 3 fixes. See the full changelog for detail.',
         highlights: [
@@ -295,6 +318,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.42.0',
         date: '2026-11-22',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2420.summary',
         summaryFallback: '10 fixes. See the full changelog for detail.',
         highlights: [
@@ -311,6 +335,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.41.1',
         date: '2026-11-22',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2411.summary',
         summaryFallback: '1 addition, 1 change and 7 fixes. See the full changelog for detail.',
         highlights: [
@@ -327,6 +352,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.41.0',
         date: '2026-11-21',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2410.summary',
         summaryFallback: '1 addition, 1 change and 1 fix. See the full changelog for detail.',
         highlights: [
@@ -340,6 +366,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.40.1',
         date: '2026-11-21',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2401.summary',
         summaryFallback: '2 fixes. See the full changelog for detail.',
         highlights: [
@@ -352,6 +379,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.40.0',
         date: '2026-11-21',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2400.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -363,6 +391,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.39.1',
         date: '2026-11-20',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2391.summary',
         summaryFallback: '1 addition and 1 fix. See the full changelog for detail.',
         highlights: [
@@ -375,6 +404,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.39.0',
         date: '2026-11-18',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2390.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -386,6 +416,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.38.2',
         date: '2026-11-18',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2382.summary',
         summaryFallback: '1 change and 2 fixes. See the full changelog for detail.',
         highlights: [
@@ -399,6 +430,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.38.1',
         date: '2026-11-17',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2381.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -410,6 +442,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.38.0',
         date: '2026-11-16',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2380.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -421,6 +454,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.42',
         date: '2026-11-11',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23742.summary',
         summaryFallback: '1 change. See the full changelog for detail.',
         highlights: [
@@ -432,6 +466,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.41',
         date: '2026-11-11',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23741.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -443,6 +478,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.40',
         date: '2026-11-05',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23740.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -454,6 +490,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.39',
         date: '2026-11-05',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23739.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -465,6 +502,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.38',
         date: '2026-11-05',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23738.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -476,6 +514,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.37',
         date: '2026-11-04',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23737.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -487,6 +526,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.36',
         date: '2026-11-04',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23736.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -498,6 +538,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.35',
         date: '2026-11-04',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23735.summary',
         summaryFallback: '1 addition and 1 fix. See the full changelog for detail.',
         highlights: [
@@ -510,6 +551,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.34',
         date: '2026-11-04',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23734.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -521,6 +563,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.33',
         date: '2026-11-03',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23733.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -532,6 +575,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.32',
         date: '2026-11-03',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23732.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -543,6 +587,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.31',
         date: '2026-11-03',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23731.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -554,6 +599,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.30',
         date: '2026-11-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23730.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -565,6 +611,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.29',
         date: '2026-11-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23729.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -576,6 +623,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.28',
         date: '2026-11-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23728.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -587,6 +635,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.27',
         date: '2026-11-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23727.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -598,6 +647,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.26',
         date: '2026-11-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23726.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -609,6 +659,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.25',
         date: '2026-11-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23725.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -620,6 +671,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.24',
         date: '2026-11-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23724.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -631,6 +683,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.23',
         date: '2026-11-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23723.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -642,6 +695,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.22',
         date: '2026-11-01',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23722.summary',
         summaryFallback: '1 change. See the full changelog for detail.',
         highlights: [
@@ -653,6 +707,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.21',
         date: '2026-10-29',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23721.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -664,6 +719,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.20',
         date: '2026-10-28',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23720.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -675,6 +731,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.19',
         date: '2026-10-28',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23719.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -686,6 +743,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.18',
         date: '2026-10-28',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23718.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -697,6 +755,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.17',
         date: '2026-10-28',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23717.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -708,6 +767,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.16',
         date: '2026-10-28',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23716.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -719,6 +779,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.15',
         date: '2026-10-22',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23715.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -730,6 +791,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.14',
         date: '2026-10-22',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23714.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -741,6 +803,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.13',
         date: '2026-10-22',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23713.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -752,6 +815,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.12',
         date: '2026-10-22',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23712.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -763,6 +827,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.11',
         date: '2026-10-22',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23711.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -774,6 +839,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.10',
         date: '2026-10-22',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v23710.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -785,6 +851,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.9',
         date: '2026-10-22',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2379.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -796,6 +863,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.8',
         date: '2026-10-21',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2378.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -807,6 +875,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.7',
         date: '2026-10-21',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2377.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -818,6 +887,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.6',
         date: '2026-10-21',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2376.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -829,6 +899,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.5',
         date: '2026-10-21',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2375.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -840,6 +911,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.4',
         date: '2026-10-20',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2374.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -851,6 +923,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.3',
         date: '2026-10-19',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2373.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -862,6 +935,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.2',
         date: '2026-10-19',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2372.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -873,6 +947,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.1',
         date: '2026-10-19',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2371.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -884,6 +959,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.37.0',
         date: '2026-10-19',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2370.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -895,6 +971,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.36.0',
         date: '2026-10-19',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2360.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -906,6 +983,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.35.1',
         date: '2026-10-19',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2351.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -917,6 +995,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.35.0',
         date: '2026-10-19',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2350.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -928,6 +1007,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.34.0',
         date: '2026-10-19',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2340.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -939,6 +1019,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.33.0',
         date: '2026-10-18',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2330.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -950,6 +1031,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.32.2',
         date: '2026-10-17',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2322.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -961,6 +1043,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.32.1',
         date: '2026-10-16',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2321.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -972,6 +1055,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.32.0',
         date: '2026-10-15',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2320.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -983,6 +1067,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.31.0',
         date: '2026-10-15',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2310.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -994,6 +1079,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.30.0',
         date: '2026-10-15',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2300.summary',
         summaryFallback: '1 change. See the full changelog for detail.',
         highlights: [
@@ -1005,6 +1091,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.29.2',
         date: '2026-10-15',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2292.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -1016,6 +1103,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.29.1',
         date: '2026-10-15',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2291.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -1027,6 +1115,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.29.0',
         date: '2026-10-15',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2290.summary',
         summaryFallback: '1 change. See the full changelog for detail.',
         highlights: [
@@ -1038,6 +1127,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.28.0',
         date: '2026-10-15',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2280.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -1049,8 +1139,9 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.27.0',
         date: '2026-10-15',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2270.summary',
-        summaryFallback: '1 breaking change. See the full changelog for detail.',
+        summaryFallback: '1 breaking or removed item. See the full changelog for detail.',
         highlights: [
             { type: 'deprecated', textKey: 'changelog.versions.v2270.h1', textFallback: 'OrigamSkeleton : les gabarits card et list-item (BREAKING, #1073 lot 3, #1083)' }
         ]
@@ -1060,6 +1151,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.26.2',
         date: '2026-10-15',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2262.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -1071,6 +1163,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.26.1',
         date: '2026-10-14',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2261.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -1082,6 +1175,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.26.0',
         date: '2026-10-14',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2260.summary',
         summaryFallback: '1 change. See the full changelog for detail.',
         highlights: [
@@ -1093,6 +1187,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.25.0',
         date: '2026-10-14',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2250.summary',
         summaryFallback: '1 change. See the full changelog for detail.',
         highlights: [
@@ -1104,6 +1199,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.24.0',
         date: '2026-10-14',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2240.summary',
         summaryFallback: '1 change and 1 fix. See the full changelog for detail.',
         highlights: [
@@ -1116,6 +1212,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.23.2',
         date: '2026-10-13',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2232.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -1127,6 +1224,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.23.1',
         date: '2026-10-13',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2231.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -1138,6 +1236,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.23.0',
         date: '2026-10-08',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2230.summary',
         summaryFallback: '1 addition, 1 change and 1 fix. See the full changelog for detail.',
         highlights: [
@@ -1151,6 +1250,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.22.0',
         date: '2026-10-07',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2220.summary',
         summaryFallback: '2 additions and 2 fixes. See the full changelog for detail.',
         highlights: [
@@ -1165,8 +1265,9 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.21.0',
         date: '2026-10-01',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2210.summary',
-        summaryFallback: '1 change, 1 fix and 1 breaking change. See the full changelog for detail.',
+        summaryFallback: '1 change, 1 fix and 1 breaking or removed item. See the full changelog for detail.',
         highlights: [
             { type: 'changed', textKey: 'changelog.versions.v2210.h1', textFallback: '⚠️ OrigamBlockquote : le variant est un preset de props, plus un bloc SCSS' },
             { type: 'deprecated', textKey: 'changelog.versions.v2210.h2', textFallback: '⚠️ 8 tokens typographiques de variant' },
@@ -1178,6 +1279,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.20.0',
         date: '2026-10-01',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2200.summary',
         summaryFallback: '1 addition and 1 change. See the full changelog for detail.',
         highlights: [
@@ -1190,6 +1292,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.19.0',
         date: '2026-09-30',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2190.summary',
         summaryFallback: '1 change. See the full changelog for detail.',
         highlights: [
@@ -1201,6 +1304,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.21',
         date: '2026-09-30',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v21821.summary',
         summaryFallback: '1 addition and 1 fix. See the full changelog for detail.',
         highlights: [
@@ -1213,6 +1317,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.20',
         date: '2026-09-30',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v21820.summary',
         summaryFallback: '1 addition. See the full changelog for detail.',
         highlights: [
@@ -1224,6 +1329,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.19',
         date: '2026-09-30',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v21819.summary',
         summaryFallback: '1 addition, 1 change and 4 fixes. See the full changelog for detail.',
         highlights: [
@@ -1240,6 +1346,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.18',
         date: '2026-09-30',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v21818.summary',
         summaryFallback: '2 fixes. See the full changelog for detail.',
         highlights: [
@@ -1252,6 +1359,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.17',
         date: '2026-09-29',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v21817.summary',
         summaryFallback: 'Dix-huit commits, dont la réparation qui débloquait Type-check (vue-tsc) sur develop et bloquait donc toute PR.',
         highlights: [
@@ -1267,6 +1375,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.16',
         date: '2026-09-27',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v21816.summary',
         summaryFallback: '⚠️ Ce tag couvre deux merges, pas un — dérogation assumée à la règle « un ticket = un merge = un tag ».',
         highlights: [
@@ -1280,6 +1389,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.15',
         date: '2026-09-26',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v21815.summary',
         summaryFallback: 'Un correctif de DS et deux de marketing. Le correctif DS est la moitié invisible d\'un défaut signalé sur capture : la puce se voyait, l\'indentation de 40px qui l\'accompagnait non.',
         highlights: [
@@ -1293,6 +1403,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.14',
         date: '2026-09-26',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v21814.summary',
         summaryFallback: 'Un seul correctif, sur deux props que 21 composants ignoraient en silence depuis toujours — la classe était émise, et rien ne bougeait.',
         highlights: [
@@ -1304,6 +1415,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.13',
         date: '2026-09-26',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v21813.summary',
         summaryFallback: 'Deux correctifs, dont la cause racine du journal de 5,5 Go de #853.',
         highlights: [
@@ -1316,6 +1428,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.12',
         date: '2026-09-25',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v21812.summary',
         summaryFallback: 'Un seul des 19 commits touche packages/ds/src, donc le code publié : le reste est marketing, outillage et documentation.',
         highlights: [
@@ -1331,6 +1444,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.11',
         date: '2026-09-24',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v21811.summary',
         summaryFallback: '1 addition and 5 fixes. See the full changelog for detail.',
         highlights: [
@@ -1347,6 +1461,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.10',
         date: '2026-09-24',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v21810.summary',
         summaryFallback: '3 fixes. See the full changelog for detail.',
         highlights: [
@@ -1360,6 +1475,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.9',
         date: '2026-09-23',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2189.summary',
         summaryFallback: '2 fixes. See the full changelog for detail.',
         highlights: [
@@ -1372,6 +1488,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.8',
         date: '2026-09-23',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2188.summary',
         summaryFallback: '3 fixes. See the full changelog for detail.',
         highlights: [
@@ -1385,6 +1502,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.7',
         date: '2026-09-23',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2187.summary',
         summaryFallback: '2 fixes. See the full changelog for detail.',
         highlights: [
@@ -1397,6 +1515,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.6',
         date: '2026-09-23',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2186.summary',
         summaryFallback: '2 fixes. See the full changelog for detail.',
         highlights: [
@@ -1409,6 +1528,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.5',
         date: '2026-09-23',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2185.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -1420,6 +1540,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.4',
         date: '2026-09-23',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2184.summary',
         summaryFallback: '6 fixes. See the full changelog for detail.',
         highlights: [
@@ -1436,6 +1557,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.3',
         date: '2026-09-23',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2183.summary',
         summaryFallback: 'La directive v-contrast, câblée sur 30 composants, n\'émettait jamais rien — ni classe, ni color: !important, ni console.warn — dès que fond et texte étaient tous deux OPAQUES, c\'est-à-dire…',
         highlights: [
@@ -1447,6 +1569,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.2',
         date: '2026-09-23',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2182.summary',
         summaryFallback: '1 addition and 3 fixes. See the full changelog for detail.',
         highlights: [
@@ -1461,6 +1584,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.1',
         date: '2026-09-22',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2181.summary',
         summaryFallback: 'Récolte de deux dépréciations posées "pour la prochaine majeure" avant que le CLAUDE.md n\'acte que 3.0.0 est réservé à la séparation en modules et que les ruptures, elles, ne le sont pas…',
         highlights: [
@@ -1477,6 +1601,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.18.0',
         date: '2026-09-19',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2180.summary',
         summaryFallback: '80 commits depuis v2.17.1. L\'essentiel est du correctif : des tokens qui ne peignaient rien, des props déclarées et inertes, et une famille de défauts d\'accessibilité où le clavier…',
         highlights: [
@@ -1493,6 +1618,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.17.1',
         date: '2026-09-14',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2171.summary',
         summaryFallback: 'Hotfix. Quatre correctifs, aucune rupture d\'API. Trois des quatre ont invalidé le diagnostic du ticket qui les demandait — les causes réelles sont consignées ci-dessous, parce qu\'elles sont…',
         highlights: [
@@ -1507,8 +1633,9 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.17.0',
         date: '2026-09-14',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2170.summary',
-        summaryFallback: '8 breaking changes. See the full changelog for detail.',
+        summaryFallback: '8 breaking or removed items. See the full changelog for detail.',
         highlights: [
             { type: 'deprecated', textKey: 'changelog.versions.v2170.h1', textFallback: 'aspect ratio now uses CSS aspect-ratio; an explicit height also constrains the width' },
             { type: 'deprecated', textKey: 'changelog.versions.v2170.h2', textFallback: 'inline removed from IResponsiveProps (so from <OrigamResponsive>, <OrigamImg>, <OrigamCarouselItem>)' },
@@ -1523,6 +1650,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.16.0',
         date: '2026-08-19',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2160.summary',
         summaryFallback: 'A release about things that were declared but did nothing. Seven components emitted events they never declared; one prop had been inert since it shipped; another prop had no reason to exist…',
         highlights: [
@@ -1536,6 +1664,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.15.0',
         date: '2026-08-14',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2150.summary',
         summaryFallback: 'A structural release. Most of it is invisible at runtime — public typing surface that was missing, and internal files moved to where you would expect to find them.',
         highlights: [
@@ -1552,6 +1681,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.14.1',
         date: '2026-08-13',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2141.summary',
         summaryFallback: 'Two fixes, both found while converting variants to props presets on the v3 line.',
         highlights: [
@@ -1564,6 +1694,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.14.0',
         date: '2026-08-07',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2140.summary',
         summaryFallback: 'Reported from a real integration, not from a code review. Each item was reproduced before being fixed, and the fix verified against the running component.',
         highlights: [
@@ -1579,8 +1710,9 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.13.0',
         date: '2026-08-05',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v2130.summary',
-        summaryFallback: '1 addition, 1 change, 6 fixes and 4 breaking changes. See the full changelog for detail.',
+        summaryFallback: '1 addition, 1 change, 6 fixes and 4 breaking or removed items. See the full changelog for detail.',
         highlights: [
             { type: 'deprecated', textKey: 'changelog.versions.v2130.h1', textFallback: '<origam-select> dropdown rows now follow the control' },
             { type: 'deprecated', textKey: 'changelog.versions.v2130.h2', textFallback: 'useStyle() no longer overwrites a consumer id' },
@@ -1595,6 +1727,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.12.1',
         date: '2026-07-31',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v2121.summary',
         summaryFallback: 'Hotfix — vue-router 5 is now accepted. A consuming project could not upgrade to Nuxt 4.5.1: Nuxt pulls vue-router 5, while origam declared an optional peer of vue-router: "^4.5.0".',
         highlights: [
@@ -1606,6 +1739,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.12.0',
         date: '2026-07-29',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2120.summary',
         summaryFallback: 'Hotfix — vue-i18n is optional again. A consuming project reported that origam could not be enabled at all: createOrigam() reached createLocale(), which imported vue-i18n at module level…',
         highlights: [
@@ -1620,6 +1754,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.11.0',
         date: '2026-07-28',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2110.summary',
         summaryFallback: 'Theming-resolution release. Every fix here has the same root cause: a component declared theme-able props but never consumed them, so an IOrigamTheme.components block was a silent no-op.',
         highlights: [
@@ -1635,6 +1770,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.10.0',
         date: '2026-07-27',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v2100.summary',
         summaryFallback: 'Field-rendering release. No new API — no component, prop, emit or slot was added, and no source file was created.',
         highlights: [
@@ -1651,6 +1787,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.9.0',
         date: '2026-07-22',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v290.summary',
         summaryFallback: 'Theming-enablement release. This ships the design-token hooks and the useDefaults wiring that let a consumer configure a component\'s appearance entirely from an IOrigamTheme object…',
         highlights: [
@@ -1667,6 +1804,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.8.1',
         date: '2026-07-15',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v281.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -1678,6 +1816,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.8.0',
         date: '2026-07-15',
         type: 'minor',
+        breaking: true,
         summaryKey: 'changelog.versions.v280.summary',
         summaryFallback: '2 additions, 1 change and 1 fix. See the full changelog for detail.',
         highlights: [
@@ -1692,6 +1831,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.7.3',
         date: '2026-07-10',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v273.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -1703,6 +1843,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.7.2',
         date: '2026-07-09',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v272.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -1714,6 +1855,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.7.1',
         date: '2026-07-09',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v271.summary',
         summaryFallback: '1 fix. See the full changelog for detail.',
         highlights: [
@@ -1725,6 +1867,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.7.0',
         date: '2026-07-08',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v270.summary',
         summaryFallback: '2 additions, 1 change and 2 fixes. See the full changelog for detail.',
         highlights: [
@@ -1740,6 +1883,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.6.3',
         date: '2026-07-03',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v263.summary',
         summaryFallback: '2 changes. See the full changelog for detail.',
         highlights: [
@@ -1752,6 +1896,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.6.2',
         date: '2026-07-03',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v262.summary',
         summaryFallback: '1 change and 2 fixes. See the full changelog for detail.',
         highlights: [
@@ -1765,6 +1910,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.6.1',
         date: '2026-07-02',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v261.summary',
         summaryFallback: '2 additions, 1 change and 5 fixes. See the full changelog for detail.',
         highlights: [
@@ -1781,6 +1927,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.6.0',
         date: '2026-06-11',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v260.summary',
         summaryFallback: 'The bracket + a11y + theming release. v-contrast directive, OrigamBracket double-elimination, two-axis theming engine, monorepo migration. 170 commits.',
         highlights: [
@@ -1797,6 +1944,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.5.1',
         date: '2026-05-27',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v251.summary',
         summaryFallback: 'Patch. Two housekeeping commits with no public API impact.',
         highlights: [
@@ -1809,6 +1957,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.5.0',
         date: '2026-05-24',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v250.summary',
         summaryFallback: 'The accessibility release. WCAG 2.1 AA pass across the entire component catalogue. 35 targeted fixes across 36 components.',
         highlights: [
@@ -1823,6 +1972,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.4.0',
         date: '2026-05-23',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v240.summary',
         summaryFallback: 'The chart engine + media kit + Wave 4 release. 27 chart primitives, atomic media kit (OrigamAudio + OrigamVideo), 6 utility components, OrigamCalendar, gradient support. 149 commits.',
         highlights: [
@@ -1839,6 +1989,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.3.0',
         date: '2026-05-15',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v230.summary',
         summaryFallback: 'The features release. Four new components, official Nuxt module, SSR safety audit. 378 unit tests. 0 lint errors.',
         highlights: [
@@ -1853,6 +2004,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.2.1',
         date: '2026-05-14',
         type: 'patch',
+        breaking: false,
         summaryKey: 'changelog.versions.v221.summary',
         summaryFallback: 'Patch. First version published to npm (2.2.0 was tagged but never published). One package.json exports fix.',
         highlights: [
@@ -1865,6 +2017,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.2.0',
         date: '2026-05-14',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v220.summary',
         summaryFallback: 'The ready-for-npm release. Package metadata, peer dependencies, tree-shaking signals, README. Tarball shrunk from 5.6 MB to 867.9 kB. No API change vs 2.1.0.',
         highlights: [
@@ -1878,6 +2031,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.1.0',
         date: '2026-05-07',
         type: 'minor',
+        breaking: false,
         summaryKey: 'changelog.versions.v210.summary',
         summaryFallback: 'The classes-first release. 13 transversal composables now emit utility classes for tokenised values. The inline-style stack on a typical button drops from ~12 to ~6 declarations.',
         highlights: [
@@ -1892,6 +2046,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         version: '2.0.0',
         date: '2026-04-26',
         type: 'major',
+        breaking: false,
         summaryKey: 'changelog.versions.v200.summary',
         summaryFallback: 'The design tokens release. Every component now resolves colors, spacing, typography and motion through a centralised, theme-aware token pipeline. 50+ components migrated.',
         highlights: [

@@ -3,9 +3,6 @@ import type { IStabilityAnatomyPart, IStabilitySection } from '../interfaces/sta
 /** Nombre de mineures de la frise de /stability. */
 export const STABILITY_TIMELINE_COUNT = 4
 
-/** Une note du changelog annonce une rupture : le mot BREAKING, ou « rupture » (les notes sont rédigées en français). */
-export const STABILITY_BREAKING_PATTERN = /BREAKING|rupture/i
-
 /** Les trois parties du numéro, chacune avec le paragraphe de la page qui l'explique (clés existantes de `stability.sections`). */
 export const STABILITY_ANATOMY: IStabilityAnatomyPart[] = [
     { key: 'major', titleKey: 'stability.anatomy.major', titleFallback: 'Major', textKey: 'stability.sections.number.p1', pastel: 'lavande' },

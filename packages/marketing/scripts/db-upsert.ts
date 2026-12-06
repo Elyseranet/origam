@@ -224,6 +224,20 @@ export async function ingestSrc (manager: EntityManager, record, opts: {
 }
 
 /**
+ * The slug an extracted symbol must be ingested under (#1772). A composable's slug comes from its FILE name, so a
+ * renamed file would add an empty twin next to the curated row, which kept the old slug and has no `source_file`.
+ * When the symbol's own slug has no row, and exactly one row of the same kind and name exists that either has no
+ * `source_file` yet or already holds this symbol's file, and whose slug the extraction did not produce itself, that
+ * row IS the symbol: it is ingested under its slug and gains the file.
+ */
+export async function adoptRenamedSlug (manager: EntityManager, kind: string, symbol: { slug: string, name: string, sourceFile?: string }, seenSlugs: Set<string>): Promise<string> {
+    if (await manager.findOne(DocEntry, { where: { kind, slug: symbol.slug } })) return symbol.slug
+    const candidates = (await manager.find(DocEntry, { where: { kind, name: symbol.name } }))
+        .filter(row => (!row.source_file || row.source_file === symbol.sourceFile) && !seenSlugs.has(row.slug))
+    return candidates.length === 1 ? candidates[0].slug : symbol.slug
+}
+
+/**
  * Flag every entry of `kind` whose slug the re-sync did NOT see — the symbol
  * was deleted from the design system but the catalogue still announces it.
  * Soft-delete only, like every other reconciliation here: `orphaned_at` is set,

@@ -1,20 +1,15 @@
 import type { IChangelogMinor, IChangelogVersion } from '~/interfaces/changelog.interface'
-import { CHANGELOG_BREAKING_RE, CHANGELOG_GENERATED_SUMMARY_RE } from '~/consts/changelog.const'
+import { CHANGELOG_GENERATED_SUMMARY_RE } from '~/consts/changelog.const'
 import { CHANGELOG_FILTER } from '~/enums/changelog.enum'
 
 const minorKey = (version: string): string => version.split('.').slice(0, 2).join('.')
 
 const patchNumber = (version: string): number => Number(version.split('.')[2] ?? 0)
 
-/** A release breaks when one of its own highlights says so : a patch never does (#1648, /stability). */
-export function isBreakingRelease (entry: IChangelogVersion): boolean {
-    return entry.highlights.some(h => CHANGELOG_BREAKING_RE.test(h.textFallback))
-}
-
 function describeMinor (key: string, head: IChangelogVersion, patches: IChangelogVersion[]): IChangelogMinor {
     const written = !CHANGELOG_GENERATED_SUMMARY_RE.test(head.summaryFallback)
-    const breaking = isBreakingRelease(head)
-    const first = (breaking && head.highlights.find(h => CHANGELOG_BREAKING_RE.test(h.textFallback))) || head.highlights[0]
+    const breaking = head.breaking
+    const first = (breaking && head.highlights.find(h => h.type === 'deprecated')) || head.highlights[0]
     const useSummary = written || !first
 
     return {

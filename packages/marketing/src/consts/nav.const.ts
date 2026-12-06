@@ -40,5 +40,3 @@ export const NAV_THEMING_LINK: INavLink = {
     i18nFallback: 'Theming',
     href: '/theming'
 }
-
-export const TWITTER_LINK = 'https://twitter.com/origam'
