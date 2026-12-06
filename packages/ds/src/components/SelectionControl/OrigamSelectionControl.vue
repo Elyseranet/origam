@@ -77,7 +77,7 @@
   import OrigamLabel from '../Label/OrigamLabel.vue'
 
   import { useDensity } from '../../composables/Commons/density.composable'
-  import { useProps } from '../../composables/Commons/props.composable'
+  import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
   import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
   import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
   import { useStyle } from '../../composables/Commons/style.composable'
@@ -270,7 +270,7 @@
    ********************************************************/
 
   const labelProps = computed(() => {
-    return origamLabelRef.value?.filterProps(props, [ 'text', 'color', 'bgColor', 'border', 'elevation', 'class', 'style', 'id', 'for' ])
+    return filterPropsOf(OrigamLabel, props, [ 'text', 'color', 'bgColor', 'border', 'elevation', 'class', 'style', 'id', 'for' ])
   })
 
   const handleFocus = (e: FocusEvent) => {
