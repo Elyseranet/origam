@@ -56,13 +56,14 @@ test.describe('SiteFooter — deux niveaux', () => {
         await expect(page.locator('.site-footer__legal [data-cy="footer-legal"] a')).toHaveCount(4)
     })
 
-    test('niveau 1 : le logo mène à l\'accueil, aucune rangée de liens, deux réseaux au moins', async ({ page }) => {
+    test('niveau 1 : le logo mène à l\'accueil, aucune rangée de liens, le réseau GitHub', async ({ page }) => {
         await openHome(page, 'light')
 
         await expect(page.locator('[data-cy="footer-brand"]')).toHaveAttribute('href', '/')
 
         await expect(page.locator('[data-cy="footer-nav"]')).toHaveCount(0)
-        await expect(page.locator('.site-footer__main a')).toHaveCount(3)
+        // #1560 — le lien X/Twitter est retiré : logo + GitHub.
+        await expect(page.locator('.site-footer__main a')).toHaveCount(2)
 
         const github = page.locator('[data-cy="footer-social-github"]')
         await expect(github).toHaveAttribute('href', /github\.com/)
