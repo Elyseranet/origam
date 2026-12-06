@@ -837,3 +837,40 @@ test.describe('OrigamCard — overlay opacity (#1276, Playground)', () => {
         expect(m.content).toBe('0.6')
     })
 })
+
+// #1765 — a decorative card takes no active state, and a click handled by an interactive child
+// (panel header, button…) never activates the card. Measured as the card's painted background.
+test.describe('Card - active state (#1765)', () => {
+    test.setTimeout(45000)
+
+    const BTN = h('button', { 'data-cy': 'inner-btn', type: 'button' }, 'Inner')
+    const bg = (page: Page, sel = '.origam-card') => page.locator(sel).first().evaluate((el) => getComputedStyle(el).backgroundColor)
+
+    test('a click on a non-clickable card or on its child button does not change its background', async ({ page }) => {
+        await openBench(page, card({ bgColor: 'primary', flat: true }, [h('div', { 'data-cy': 'body', style: 'padding: 24px' }, 'Body'), BTN]))
+        await expect(page.locator('.origam-card').first()).toBeVisible({ timeout: 12000 })
+        const before = await bg(page)
+
+        await page.locator('[data-cy="body"]').click()
+        await page.locator('[data-cy="inner-btn"]').click()
+        await page.mouse.move(0, 0)
+        await page.waitForTimeout(400)
+
+        expect(await bg(page)).toBe(before)
+    })
+
+    test('a clickable card activates on its own click, not on its child button', async ({ page }) => {
+        await openBench(page, card({ bgColor: 'primary', link: true, flat: true }, [h('div', { 'data-cy': 'body', style: 'padding: 24px' }, 'Body'), BTN]))
+        await expect(page.locator('.origam-card').first()).toBeVisible({ timeout: 12000 })
+        const before = await bg(page)
+
+        await page.locator('[data-cy="inner-btn"]').click()
+        await page.mouse.move(0, 0)
+        await page.waitForTimeout(400)
+        expect(await bg(page), 'child click must not activate the card').toBe(before)
+
+        await page.locator('[data-cy="body"]').click()
+        await page.mouse.move(0, 0)
+        await expect.poll(() => bg(page)).not.toBe(before)
+    })
+})

@@ -96,9 +96,11 @@
 					<slot name="header">
 						<origam-card-header
 								key="item"
+								:append-aria-label="appendAriaLabel"
 								:append-avatar="appendAvatar"
 								:append-icon="appendIcon"
 								:density="density"
+								:prepend-aria-label="prependAriaLabel"
 								:prepend-avatar="prependAvatar"
 								:prepend-icon="prependIcon"
 								:subtitle="subtitle"
@@ -215,6 +217,7 @@
 	import vContrast from '../../directives/Contrast/contrast.directive'
 	import vRipple from '../../directives/Ripple/ripple.directive'
 
+	import { CARD_INTERACTIVE_CHILD_SELECTOR } from '../../consts/Card/card.const'
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 	import { LOADER_KIND } from '../../enums/Commons/loader.enum'
@@ -398,8 +401,16 @@
 	// Combined click handler — drives both `isActive` (so `activeColor`
 	// / `activeBgColor` resolve via `useStateEffect`) and the link
 	// navigation when the Card is interactive (`link` prop / clickable).
+	// #1765 — only a clickable card has an active state, and a click handled by an interactive
+	// child (expansion panel header, button…) is not a click on the card.
+	const isChildClick = (event: MouseEvent) => {
+		const hit = (event.target as Element | null)?.closest?.(CARD_INTERACTIVE_CHILD_SELECTOR)
+
+		return !!hit && hit !== root.value && !!root.value?.contains(hit)
+	}
+
 	const handleClick = (event: MouseEvent) => {
-		onActive()
+		if (isClickable.value && !isChildClick(event)) onActive()
 		if (isClickable.value && link.navigate) {
 			link.navigate(event)
 		}

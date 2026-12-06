@@ -543,3 +543,20 @@ test.describe('OrigamTextField', () => {
         })
     })
 })
+
+// #1614 — the native <input> inherits the app font instead of the UA control font (Arial 13.33px).
+test('the <input> inherits the font of its surroundings (#1614)', async ({ page }) => {
+    await openBench(page, instance('OrigamTextField', { label: 'Name', modelValue: 'x' }))
+    const input = page.locator('input').first()
+    await expect(input).toBeVisible({ timeout: 12000 })
+
+    const m = await input.evaluate((el) => {
+        document.body.style.fontFamily = 'Georgia, serif'
+        const parent = getComputedStyle(el.parentElement!)
+        const cs = getComputedStyle(el)
+        return { family: cs.fontFamily, parentFamily: parent.fontFamily, size: cs.fontSize, parentSize: parent.fontSize }
+    })
+
+    expect(m.family).toBe(m.parentFamily)
+    expect(m.size).toBe(m.parentSize)
+})

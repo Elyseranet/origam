@@ -658,6 +658,8 @@
 
 		input {
 			color: inherit;
+			// #1614 — form controls do not inherit the font by default (UA: Arial 13.33px)
+			font: inherit;
 			opacity: var(--origam-text-field__input---opacity, 0);
 			flex: 1;
 			transition: var(--origam-text-field__input---transition-duration, 0.15s) opacity var(--origam-text-field__input---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));

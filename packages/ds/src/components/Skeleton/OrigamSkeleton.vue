@@ -137,12 +137,16 @@
 
 	const animationClasses = computed(() => getSkeletonHostClasses(animation.value))
 
+	// #1796 — `circular` is a structural shape (D5 family B): it owns its radius, so `rounded`
+	// (prop or theme) must not reach the element, or the circle becomes a rounded square.
+	const isCircular = computed(() => props.variant === 'circular')
+
 	const skeletonClasses = computed(() => [
 		'origam-skeleton',
 		`origam-skeleton--${props.variant}`,
 		animationClasses.value,
 		colorClasses.value,
-		roundedClasses.value,
+		isCircular.value ? [] : roundedClasses.value,
 		sizeClasses.value,
 		props.class
 	])
@@ -150,7 +154,7 @@
 	const skeletonStyles = computed<StyleValue>(() => [
 		dimensionStyles.value,
 		colorStyles.value,
-		roundedStyles.value,
+		isCircular.value ? [] : roundedStyles.value,
 		sizeStyles.value,
 		props.style
 	] as StyleValue)
