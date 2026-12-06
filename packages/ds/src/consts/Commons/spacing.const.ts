@@ -209,5 +209,6 @@ export const UTILITY_RADIUS_FALLBACK: Readonly<Record<string, string>> = {
     md:   '8px',
     lg:   '12px',
     xl:   '16px',
+    '2xl': '24px',
     full: '9999px'
 }
