@@ -8,6 +8,12 @@ A waiver is not a way to make an alert quiet. It is a decision that the alert is
 **not actionable** and that we accept a measured risk, in writing, with a date
 and a way out. Anything that can be fixed is fixed instead.
 
+## Reporting a vulnerability
+
+Report a vulnerability **privately** through GitHub: on the repository, open
+**Security > Report a vulnerability** (private vulnerability reporting). Do not open
+a public issue or pull request for it.
+
 ## Rules
 
 1. **Explicit approval by the maintainer.** Never granted by an agent or a
@@ -31,7 +37,7 @@ fixed, not a way to close a ticket.
 ### GHSA-fc5q-39xc-vjpf (`picomatch`)
 
 - **Granted**: 2026-11-17, by the maintainer (Arnaud Prioul), explicitly
-- **Review date**: 2026-12-17
+- **Review date**: 2027-01-06 (re-checked 2026-12-06: `npm view picomatch versions` ends at 4.0.7, the advisory still reads `first_patched_version: null`, `<= 4.0.7`; lockfile resolves 2.3.2 / 4.0.5 / 4.0.7. Renewal pending maintainer approval)
 - **Remediation ticket**: #1370 (found while closing #1366, PR #1369)
 - **Why a waiver**: no patched version is published (`patched_versions: <0.0.0`).
   Re-checked with `npm view picomatch versions` on 2026-11-17: 4.0.7 is the
@@ -67,7 +73,7 @@ fixed, not a way to close a ticket.
 > ci-dessous qui la mentionnent sont conservées pour l'historique.
 
 - **Granted**: 2026-10-13, by the maintainer (Arnaud Prioul), explicitly
-- **Review date**: 2026-11-13
+- **Review date**: 2027-01-06 (re-checked 2026-12-06: `npm view braces versions` ends at 3.0.3, advisory `first_patched_version: null`, `<= 3.0.3`; still reached through `nitropack 2.14.0 > globby > fast-glob > micromatch 4.0.8 > braces 3.0.3`, nothing else in the tree. Renewal pending maintainer approval)
 - **Remediation ticket**: #1070 (parent audit ticket: #1065, PR #1068)
 - **Why a waiver**: no patched version is published for any of the three
   (`patched_versions: <0.0.0`). Re-checked with `npm view` on 2026-10-13:
@@ -89,38 +95,10 @@ fixed, not a way to close a ticket.
 - **Exit**: drop the matching `ignoreGhsas` entry as soon as a patched version
   is published or the chain no longer resolves the module.
 
-### GHSA-g3hv-75wg-m249 (`minimatch`), GHSA-3g3m-2fjr-6pw4 (`glob`)
-
-- **Granted**: 2026-11-01, by the maintainer (Arnaud Prioul), explicitly
-- **Review date**: 2027-02-01
-- **Remediation ticket**: #1301
-- **Why a waiver**: severity **moderate**. No fix exists in the major line in use:
-  fixes are published only in `minimatch >=11.0.1` and `glob >=14.0.2`. Every
-  consumer's latest release still declares the old major, so there is no consumer
-  version to move to (checked with `npm view` on 2026-11-01). A cross-major
-  override was not retained: unmeasured risk on lint, nitropack build and tests.
-
-| module | versions | pulled by (latest version, range it declares) |
-|---|---|---|
-| `minimatch` | 10.2.6 | `eslint` 10.14 (`^10.2.6`), `@eslint/config-array` 0.23.5 (`^10.2.4`), `@typescript-eslint/typescript-estree` 8.72 (`^10.2.2`), `glob@13` |
-| `minimatch` | 9.0.9 | `glob@10.5.0`, `editorconfig` (latest 3.0.2, `~10.2.4`) |
-| `minimatch` | 5.1.9 | `readdir-glob` (latest 3.0.0, `^10.2.2`) |
-| `glob` | 13.0.6 | `@vercel/nft` 1.11.0 (`^13`) |
-| `glob` | 10.5.0 | `archiver-utils` 5.0.2 (`^10`), `js-beautify` (latest 2.0.3, `^13.0.6`) |
-
-- **Reachability** (assessment, not a proof): lint, build (nitropack) and test
-  tooling only. Absent from the published `origam` tarball (its dependencies are
-  `@mdi/font` and `qrcode-generator`) and absent from
-  `packages/marketing/.output/server/node_modules` after a build. Patterns come
-  from configuration, not end users.
-- **Exit**: drop both entries as soon as eslint, `@typescript-eslint`,
-  `@vercel/nft`, `archiver-utils` and `js-beautify` publish a version accepting
-  the new major, or the chain no longer resolves the modules.
-
 ### GHSA-gcqx-w48m-w2h4 (`deepmerge`)
 
 - **Granted**: 2026-10-28, by the maintainer (Arnaud Prioul), explicitly
-- **Review date**: 2027-01-28
+- **Review date**: 2027-01-28 (re-checked 2026-12-06: `deepmerge` latest is still 4.3.1, advisory `first_patched_version: null`; still pulled by `@rollup/plugin-node-resolve 16.0.3`)
 - **Remediation ticket**: #1277
 - **Why a waiver**: severity **low**. No patched version is published
   (`patched_versions: <0.0.0`, `deepmerge >=4.2.0 <=4.3.1`: `mergeObject()` allows
@@ -148,6 +126,17 @@ override moved to `^3.4.4`; the patch, `pnpm.patchedDependencies` and the
 ---
 
 ## Revoked
+
+### GHSA-g3hv-75wg-m249 (`minimatch`) and GHSA-3g3m-2fjr-6pw4 (`glob`)
+
+- **Granted**: 2026-11-01 (#1301). **Revoked**: 2026-12-06 (#1070).
+- **Reason**: the fixes (`minimatch >=11.0.1`, `glob >=13.0.7` / `>=14.0.2`) are already
+  what the lockfile resolves, through the overrides `minimatch@9` / `minimatch@10` ->
+  `^11.0.8` and `glob@13` -> `^14.0.6`: only `minimatch 11.0.10` and `glob 14.0.7`
+  remain. The waiver described a state that had stopped being true.
+- **Verified**: entries removed from `ignoreGhsas`, `pnpm audit` exit 0. Positive control:
+  with the overrides re-pinned to `glob@13: 13.0.6` and `minimatch: 10.2.6`, `pnpm audit`
+  exits 1 and returns both advisories; restored, exit 0.
 
 ### GHSA-w3rx-r6r6-pgpr and GHSA-5p2g-fcmc-qvqq — `image-size`
 
