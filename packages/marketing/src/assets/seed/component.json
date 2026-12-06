@@ -111844,7 +111844,7 @@
               },
               {
                 "type": "color",
-                "value": "var(--origam-color__overlay---scrim)",
+                "value": "var(--origam-color---black)",
                 "tokenPath": "--origam-drawer__scrim---background",
                 "descriptionKey": "components.drawer.tokens.scrim_background",
                 "descriptionFallback": "Background of the scrim shown behind the temporary drawer."
@@ -158379,7 +158379,7 @@
             "excerpt": [
               {
                 "type": "color",
-                "value": "var(--origam-color__overlay---scrim)",
+                "value": "var(--origam-color---black)",
                 "tokenPath": "--origam-overlay-scrim---background-color",
                 "descriptionKey": "components.overlay_scrim.tokens.background_color",
                 "descriptionFallback": "Scrim background. References color.overlay.scrim semantic token."
@@ -189576,7 +189576,7 @@
               },
               {
                 "type": "color",
-                "value": "var(--origam-color__surface---disabled)",
+                "value": "color-mix(in srgb, var(--origam-color__text---primary) 55%, var(--origam-color__surface---default))",
                 "tokenPath": "--origam-slider-field__track---background-color",
                 "descriptionKey": "components.slider_field.tokens.track_bg",
                 "descriptionFallback": "Unfilled rail color."
@@ -191394,7 +191394,7 @@
               },
               {
                 "type": "color",
-                "value": "var(--origam-color__surface---disabled)",
+                "value": "color-mix(in srgb, var(--origam-color__text---primary) 55%, var(--origam-color__surface---default))",
                 "tokenPath": "--origam-slider-field__track---background-color",
                 "descriptionKey": "components.slider_field_track.tokens.background_color",
                 "descriptionFallback": "Rail background color."
