@@ -1,7 +1,7 @@
 {
   "kind": "type",
-  "exportedAt": "2026-12-06T12:08:23.251Z",
-  "sourceCommit": "86d3d29c7",
+  "exportedAt": "2026-12-06T15:16:12.825Z",
+  "sourceCommit": "b76b91d99",
   "entryCount": 522,
   "entries": [
     {
@@ -8812,7 +8812,7 @@
         "icon": null,
         "description_key": "types.catalog.grid_gap_size.description",
         "description_fallback": "Named gap size tokens for OrigamGrid: xs, sm, md, lg, xl.",
-        "definition": "export type TGridGapSize = Exclude<TRoundedToken, 'none' | 'full'>",
+        "definition": "export type TGridGapSize = Exclude<TRoundedToken, 'none' | '2xl' | 'full'>",
         "signature": null,
         "tag": null,
         "value": null,
@@ -23398,7 +23398,7 @@
         "icon": null,
         "description_key": "types.catalog.rounded.description",
         "description_fallback": "Corner-radius variant tokens — x-small through x-large plus shaped and shaped-invert.",
-        "definition": "export type TRounded = `${ROUNDED}` | `${ROUNDED_TOKEN}`\n\n// Where ROUNDED is:\nexport enum ROUNDED {\n    X_SMALL = 'x-small',\n    SMALL = 'small',\n    DEFAULT = 'default',\n    MEDIUM = 'medium',\n    LARGE = 'large',\n    X_LARGE = 'x-large',\n    SHAPED = 'shaped',\n    SHAPED_INVERT = 'shaped-invert'\n}\n\n// Where ROUNDED_TOKEN is:\nexport enum ROUNDED_TOKEN {\n    NONE = 'none',\n    XS = 'xs',\n    SM = 'sm',\n    MD = 'md',\n    LG = 'lg',\n    XL = 'xl',\n    FULL = 'full'\n}",
+        "definition": "export type TRounded = `${ROUNDED}` | `${ROUNDED_TOKEN}`\n\n// Where ROUNDED is:\nexport enum ROUNDED {\n    X_SMALL = 'x-small',\n    SMALL = 'small',\n    DEFAULT = 'default',\n    MEDIUM = 'medium',\n    LARGE = 'large',\n    X_LARGE = 'x-large',\n    SHAPED = 'shaped',\n    SHAPED_INVERT = 'shaped-invert'\n}\n\n// Where ROUNDED_TOKEN is:\nexport enum ROUNDED_TOKEN {\n    NONE = 'none',\n    XS = 'xs',\n    SM = 'sm',\n    MD = 'md',\n    LG = 'lg',\n    XL = 'xl',\n    XL2 = '2xl',\n    FULL = 'full'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -23503,8 +23503,14 @@
           "description_fallback": "Inverted pill shape — concave corners on the ends."
         },
         {
-          "value": "full",
+          "value": "2xl",
           "position": 14,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "full",
+          "position": 15,
           "description_key": null,
           "description_fallback": null
         }
@@ -23587,7 +23593,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export type TRoundedToken = `${ROUNDED_TOKEN}`\n\n// Where ROUNDED_TOKEN is:\nexport enum ROUNDED_TOKEN {\n    NONE = 'none',\n    XS = 'xs',\n    SM = 'sm',\n    MD = 'md',\n    LG = 'lg',\n    XL = 'xl',\n    FULL = 'full'\n}",
+        "definition": "export type TRoundedToken = `${ROUNDED_TOKEN}`\n\n// Where ROUNDED_TOKEN is:\nexport enum ROUNDED_TOKEN {\n    NONE = 'none',\n    XS = 'xs',\n    SM = 'sm',\n    MD = 'md',\n    LG = 'lg',\n    XL = 'xl',\n    XL2 = '2xl',\n    FULL = 'full'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -23644,8 +23650,14 @@
           "description_fallback": null
         },
         {
-          "value": "full",
+          "value": "2xl",
           "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "full",
+          "position": 7,
           "description_key": null,
           "description_fallback": null
         }

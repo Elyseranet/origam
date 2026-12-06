@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-06T12:08:22.771Z",
-  "sourceCommit": "86d3d29c7",
+  "exportedAt": "2026-12-06T15:16:12.475Z",
+  "sourceCommit": "b76b91d99",
   "entryCount": 216,
   "entries": [
     {
@@ -92017,13 +92017,25 @@
           "description_fallback": null
         },
         {
+          "name": "scrollableLabel",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 8,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "ariaRowcount",
           "type_label": "number",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 8,
+          "position": 9,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92035,7 +92047,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 9,
+          "position": 10,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92047,7 +92059,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 10,
+          "position": 11,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92059,7 +92071,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 11,
+          "position": 12,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92071,7 +92083,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 12,
+          "position": 13,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92083,7 +92095,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 13,
+          "position": 14,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92095,7 +92107,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 14,
+          "position": 15,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92107,7 +92119,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 15,
+          "position": 16,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92119,7 +92131,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 16,
+          "position": 17,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92131,7 +92143,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 17,
+          "position": 18,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92143,7 +92155,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 18,
+          "position": 19,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92155,7 +92167,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 19,
+          "position": 20,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92167,7 +92179,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 20,
+          "position": 21,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92179,7 +92191,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 21,
+          "position": 22,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92191,7 +92203,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 22,
+          "position": 23,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92203,7 +92215,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 23,
+          "position": 24,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92215,7 +92227,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 24,
+          "position": 25,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92227,7 +92239,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 25,
+          "position": 26,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92239,7 +92251,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 26,
+          "position": 27,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92251,7 +92263,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 27,
+          "position": 28,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92263,7 +92275,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 28,
+          "position": 29,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92275,7 +92287,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 29,
+          "position": 30,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92287,7 +92299,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 30,
+          "position": 31,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92299,7 +92311,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 31,
+          "position": 32,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92311,7 +92323,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 32,
+          "position": 33,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92323,7 +92335,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 33,
+          "position": 34,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92335,7 +92347,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 34,
+          "position": 35,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92347,7 +92359,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 35,
+          "position": 36,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92359,7 +92371,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 36,
+          "position": 37,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92371,7 +92383,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 37,
+          "position": 38,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92383,7 +92395,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 38,
+          "position": 39,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92395,7 +92407,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 39,
+          "position": 40,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92407,7 +92419,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 40,
+          "position": 41,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92419,7 +92431,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 41,
+          "position": 42,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92431,7 +92443,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 42,
+          "position": 43,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92443,7 +92455,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 43,
+          "position": 44,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92455,7 +92467,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 44,
+          "position": 45,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92467,7 +92479,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 45,
+          "position": 46,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92479,7 +92491,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 46,
+          "position": 47,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92491,7 +92503,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 47,
+          "position": 48,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92503,7 +92515,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 48,
+          "position": 49,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92515,7 +92527,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 49,
+          "position": 50,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92527,7 +92539,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 50,
+          "position": 51,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92539,7 +92551,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 51,
+          "position": 52,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92551,7 +92563,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 52,
+          "position": 53,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92563,7 +92575,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 53,
+          "position": 54,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92575,7 +92587,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 54,
+          "position": 55,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92587,7 +92599,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 55,
+          "position": 56,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92599,7 +92611,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 56,
+          "position": 57,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92611,7 +92623,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 57,
+          "position": 58,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92623,7 +92635,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 58,
+          "position": 59,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92635,7 +92647,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 59,
+          "position": 60,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92647,7 +92659,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 60,
+          "position": 61,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92659,7 +92671,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 61,
+          "position": 62,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92671,7 +92683,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 62,
+          "position": 63,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92683,7 +92695,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 63,
+          "position": 64,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92695,7 +92707,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 64,
+          "position": 65,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92707,7 +92719,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 65,
+          "position": 66,
           "default_value": "false",
           "description_key": "components.data_table.props.hover.description",
           "description_fallback": "Enables hover highlight on rows."
@@ -92719,7 +92731,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 66,
+          "position": 67,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92731,7 +92743,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 67,
+          "position": 68,
           "default_value": "undefined",
           "description_key": "components.data_table.props.height.description",
           "description_fallback": "Fixed table container height. Enables vertical scrolling when set."
@@ -92743,7 +92755,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 68,
+          "position": 69,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92755,7 +92767,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 69,
+          "position": 70,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92767,7 +92779,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 70,
+          "position": 71,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92779,7 +92791,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 71,
+          "position": 72,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92791,7 +92803,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 72,
+          "position": 73,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92803,7 +92815,7 @@
           "type_kind": "type",
           "optional": false,
           "required": false,
-          "position": 73,
+          "position": 74,
           "default_value": "'default'",
           "description_key": "components.data_table.props.density.description",
           "description_fallback": "Vertical padding density of header and body cells."
@@ -92815,7 +92827,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 74,
+          "position": 75,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92827,7 +92839,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 75,
+          "position": 76,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92839,7 +92851,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 76,
+          "position": 77,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92851,7 +92863,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 77,
+          "position": 78,
           "default_value": "undefined",
           "description_key": "components.data_table.props.cell_props.description",
           "description_fallback": "Props or prop factory applied to every body cell element."
@@ -92863,7 +92875,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 78,
+          "position": 79,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92875,7 +92887,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 79,
+          "position": 80,
           "default_value": "false",
           "description_key": "components.data_table.props.expand_on_click.description",
           "description_fallback": "Clicking a row toggles its expansion state."
@@ -92887,7 +92899,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 80,
+          "position": 81,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92899,7 +92911,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 81,
+          "position": 82,
           "default_value": "undefined",
           "description_key": "components.data_table.props.expanded.description",
           "description_fallback": "Set of row keys that are currently expanded."
@@ -92911,7 +92923,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 82,
+          "position": 83,
           "default_value": "[]",
           "description_key": "components.data_table.props.group_by.description",
           "description_fallback": "Column keys to group rows by. Groups are collapsible."
@@ -92923,7 +92935,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 83,
+          "position": 84,
           "default_value": "undefined",
           "description_key": "components.data_table.props.headers.description",
           "description_fallback": "Column definitions. Each object: { key, title, sortable, align, width, fixed, … }."
@@ -92935,7 +92947,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 84,
+          "position": 85,
           "default_value": "[]",
           "description_key": "components.data_table.props.items.description",
           "description_fallback": "Data source. Each element should be a plain object. Pass returnObject=true to receive the original object in emits."
@@ -92947,7 +92959,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 85,
+          "position": 86,
           "default_value": "'id'",
           "description_key": "components.data_table.props.item_value.description",
           "description_fallback": "Key path used to derive the unique identifier for each row (for selection and expansion state)."
@@ -92959,7 +92971,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 86,
+          "position": 87,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -92971,7 +92983,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 87,
+          "position": 88,
           "default_value": "undefined",
           "description_key": "components.data_table.props.row_props.description",
           "description_fallback": "Props or prop factory applied to every data row element."
@@ -92983,7 +92995,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 88,
+          "position": 89,
           "default_value": "false",
           "description_key": "components.data_table.props.return_object.description",
           "description_fallback": "When true, selection emits return the original objects rather than the itemValue keys."
@@ -92995,7 +93007,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 89,
+          "position": 90,
           "default_value": "false",
           "description_key": "components.data_table.props.show_select.description",
           "description_fallback": "Prepends a checkbox column for row selection."
@@ -93007,7 +93019,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 90,
+          "position": 91,
           "default_value": "'page'",
           "description_key": "components.data_table.props.select_strategy.description",
           "description_fallback": "Selection scope when clicking 'select all': 'page' selects only visible page rows; 'all' selects every row."
@@ -93019,7 +93031,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 91,
+          "position": 92,
           "default_value": "[]",
           "description_key": "components.data_table.props.model_value.description",
           "description_fallback": "v-model for selected row keys (or objects if returnObject=true)."
@@ -93031,7 +93043,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 92,
+          "position": 93,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93043,7 +93055,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 93,
+          "position": 94,
           "default_value": "[]",
           "description_key": "components.data_table.props.sort_by.description",
           "description_fallback": "Active sort columns. Each entry: { key: string, order: \"asc\" | \"desc\" }."
@@ -93055,7 +93067,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 94,
+          "position": 95,
           "default_value": "undefined",
           "description_key": "components.data_table.props.custom_key_sort.description",
           "description_fallback": "Custom compare function for key-based sorting."
@@ -93067,7 +93079,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 95,
+          "position": 96,
           "default_value": "false",
           "description_key": "components.data_table.props.multi_sort.description",
           "description_fallback": "Enables sorting by multiple columns simultaneously. Sort priority shown via badge on header cells."
@@ -93079,7 +93091,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 96,
+          "position": 97,
           "default_value": "false",
           "description_key": "components.data_table.props.must_sort.description",
           "description_fallback": "When true, the last active sort column cannot be unsorted — cycling is asc → desc → asc."
@@ -93091,7 +93103,7 @@
           "type_kind": "type",
           "optional": false,
           "required": false,
-          "position": 97,
+          "position": 98,
           "default_value": "undefined",
           "description_key": "components.data_table.props.color.description",
           "description_fallback": "Intent or custom colour applied to selected rows and interactive states."
@@ -93103,7 +93115,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 98,
+          "position": 99,
           "default_value": "false",
           "description_key": "components.data_table.props.loading.description",
           "description_fallback": "Shows a loading overlay on the table. Dims existing data rows to 50% opacity."
@@ -93115,7 +93127,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 99,
+          "position": 100,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93127,7 +93139,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 100,
+          "position": 101,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93139,7 +93151,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 101,
+          "position": 102,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93151,7 +93163,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 102,
+          "position": 103,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93163,7 +93175,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 103,
+          "position": 104,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93175,7 +93187,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 104,
+          "position": 105,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93187,7 +93199,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 105,
+          "position": 106,
           "default_value": "1",
           "description_key": "components.data_table.props.page.description",
           "description_fallback": "Current page index (1-based)."
@@ -93199,7 +93211,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 106,
+          "position": 107,
           "default_value": "10",
           "description_key": "components.data_table.props.items_per_page.description",
           "description_fallback": "Number of rows per page."
@@ -93211,7 +93223,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 107,
+          "position": 108,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93223,7 +93235,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 108,
+          "position": 109,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93235,7 +93247,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 109,
+          "position": 110,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93247,7 +93259,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 110,
+          "position": 111,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93259,7 +93271,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 111,
+          "position": 112,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93271,7 +93283,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 112,
+          "position": 113,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93283,7 +93295,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 113,
+          "position": 114,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93295,7 +93307,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 114,
+          "position": 115,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93307,7 +93319,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 115,
+          "position": 116,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93319,7 +93331,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 116,
+          "position": 117,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93331,7 +93343,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 117,
+          "position": 118,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93343,7 +93355,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 118,
+          "position": 119,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93355,7 +93367,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 119,
+          "position": 120,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93367,7 +93379,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 120,
+          "position": 121,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93379,7 +93391,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 121,
+          "position": 122,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93391,7 +93403,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 122,
+          "position": 123,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93403,7 +93415,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 123,
+          "position": 124,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93415,7 +93427,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 124,
+          "position": 125,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93427,7 +93439,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 125,
+          "position": 126,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93439,7 +93451,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 126,
+          "position": 127,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93451,7 +93463,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 127,
+          "position": 128,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93463,7 +93475,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 128,
+          "position": 129,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93475,7 +93487,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 129,
+          "position": 130,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203023,13 +203035,25 @@
           "description_fallback": "When false the caption is visually hidden but remains accessible to screen readers."
         },
         {
+          "name": "scrollableLabel",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 4,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "ariaRowcount",
           "type_label": "number",
           "type_slug": "",
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 4,
+          "position": 5,
           "default_value": "undefined",
           "description_key": "components.table.props.aria_rowcount.description",
           "description_fallback": "Total row count passed as aria-rowcount — useful for virtual or paginated tables where not all rows are in the DOM."
@@ -203041,7 +203065,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 5,
+          "position": 6,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203053,7 +203077,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 6,
+          "position": 7,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203065,7 +203089,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 7,
+          "position": 8,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203077,7 +203101,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 8,
+          "position": 9,
           "default_value": "false",
           "description_key": "components.table.props.border.description",
           "description_fallback": "Applies a border to the table container."
@@ -203089,7 +203113,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 9,
+          "position": 10,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203101,7 +203125,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 10,
+          "position": 11,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203113,7 +203137,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 11,
+          "position": 12,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203125,7 +203149,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 12,
+          "position": 13,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203137,7 +203161,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 13,
+          "position": 14,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203149,7 +203173,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 14,
+          "position": 15,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203161,7 +203185,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 15,
+          "position": 16,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203173,7 +203197,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 16,
+          "position": 17,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203185,7 +203209,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 17,
+          "position": 18,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203197,7 +203221,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 18,
+          "position": 19,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203209,7 +203233,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 19,
+          "position": 20,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203221,7 +203245,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 20,
+          "position": 21,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203233,7 +203257,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 21,
+          "position": 22,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203245,7 +203269,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 22,
+          "position": 23,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203257,7 +203281,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 23,
+          "position": 24,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203269,7 +203293,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 24,
+          "position": 25,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203281,7 +203305,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 25,
+          "position": 26,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203293,7 +203317,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 26,
+          "position": 27,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203305,7 +203329,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 27,
+          "position": 28,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203317,7 +203341,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 28,
+          "position": 29,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203329,7 +203353,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 29,
+          "position": 30,
           "default_value": "undefined",
           "description_key": "components.table.props.rounded.description",
           "description_fallback": "Border-radius token."
@@ -203341,7 +203365,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 30,
+          "position": 31,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203353,7 +203377,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 31,
+          "position": 32,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203365,7 +203389,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 32,
+          "position": 33,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203377,7 +203401,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 33,
+          "position": 34,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203389,7 +203413,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 34,
+          "position": 35,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203401,7 +203425,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 35,
+          "position": 36,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203413,7 +203437,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 36,
+          "position": 37,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203425,7 +203449,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 37,
+          "position": 38,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203437,7 +203461,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 38,
+          "position": 39,
           "default_value": "undefined",
           "description_key": "components.table.props.elevation.description",
           "description_fallback": "Box-shadow elevation token."
@@ -203449,7 +203473,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 39,
+          "position": 40,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203461,7 +203485,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 40,
+          "position": 41,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203473,7 +203497,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 41,
+          "position": 42,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203485,7 +203509,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 42,
+          "position": 43,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203497,7 +203521,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 43,
+          "position": 44,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203509,7 +203533,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 44,
+          "position": 45,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203521,7 +203545,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 45,
+          "position": 46,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203533,7 +203557,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 46,
+          "position": 47,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203545,7 +203569,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 47,
+          "position": 48,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203557,7 +203581,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 48,
+          "position": 49,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203569,7 +203593,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 49,
+          "position": 50,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203581,7 +203605,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 50,
+          "position": 51,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203593,7 +203617,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 51,
+          "position": 52,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203605,7 +203629,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 52,
+          "position": 53,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203617,7 +203641,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 53,
+          "position": 54,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203629,7 +203653,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 54,
+          "position": 55,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203641,7 +203665,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 55,
+          "position": 56,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203653,7 +203677,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 56,
+          "position": 57,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203665,7 +203689,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 57,
+          "position": 58,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203677,7 +203701,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 58,
+          "position": 59,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203689,7 +203713,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 59,
+          "position": 60,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203701,7 +203725,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 60,
+          "position": 61,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203713,7 +203737,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 61,
+          "position": 62,
           "default_value": "false",
           "description_key": "components.table.props.hover.description",
           "description_fallback": "Highlights rows on mouse hover."
@@ -203725,7 +203749,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 62,
+          "position": 63,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203737,7 +203761,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 63,
+          "position": 64,
           "default_value": "undefined",
           "description_key": "components.table.props.height.description",
           "description_fallback": "Constrains the table height — triggers the sticky header/footer scroll container."
@@ -203749,7 +203773,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 64,
+          "position": 65,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203761,7 +203785,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 65,
+          "position": 66,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203773,7 +203797,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 66,
+          "position": 67,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203785,7 +203809,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 67,
+          "position": 68,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203797,7 +203821,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 68,
+          "position": 69,
           "default_value": "undefined",
           "description_key": "components.table.props.width.description",
           "description_fallback": "Overrides the table width."
@@ -203809,7 +203833,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 69,
+          "position": 70,
           "default_value": "'default'",
           "description_key": "components.table.props.density.description",
           "description_fallback": "Adjusts cell padding density."
@@ -203821,7 +203845,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 70,
+          "position": 71,
           "default_value": "'table'",
           "description_key": "components.table.props.tag.description",
           "description_fallback": "Root HTML element — defaults to the semantic <table> element."
@@ -203833,7 +203857,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 71,
+          "position": 72,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -203845,7 +203869,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 72,
+          "position": 73,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
