@@ -97,6 +97,7 @@
         "String"
       ],
       "required": false,
+      "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "text",
       "source": "types"

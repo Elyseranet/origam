@@ -19,7 +19,7 @@
         "pill"
       ],
       "control": "select",
-      "description": "Shape of the placeholder. `circular` is structural: it always renders a circle\nand ignores `rounded` and the per-corner radius props, whether set on the\nelement or by a theme (#1796).",
+      "description": "*******************************************************\nvariant",
       "source": "types"
     },
     {
