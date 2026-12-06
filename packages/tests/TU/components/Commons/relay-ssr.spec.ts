@@ -8,7 +8,7 @@ import { renderToString } from '@vue/server-renderer'
 import { createSSRApp, h } from 'vue'
 import { describe, expect, it } from 'vitest'
 
-import { OrigamAppBar, OrigamCheckbox, OrigamRadioBtn, OrigamSwitch } from '@origam/components'
+import { OrigamAppBar, OrigamBtnToggle, OrigamCheckbox, OrigamRadioBtn, OrigamSwitch } from '@origam/components'
 import { createOrigam } from '@origam/origam'
 import { origamTheme } from '@origam/themes'
 
@@ -34,6 +34,10 @@ describe('template-ref relay — SSR markup carries the relayed props (#1239)', 
 
         expect(html).toContain('origam-toolbar--border')
         expect(html).toContain('origam--rounded-lg')
+    })
+
+    it('btn-toggle: variant reaches the inner btn-group', async () => {
+        expect(await render(() => h(OrigamBtnToggle, { variant: 'outlined' }))).toContain('origam-btn-group--variant-outlined')
     })
 
     it('radio-btn: color reaches the inner selection control', async () => {
