@@ -446,15 +446,16 @@ test.describe('OrigamSwitch', () => {
             expect(parseFloat(opacity)).toBeLessThan(1)
         })
 
-        test('thumb white default: no color prop → thumb is rgb(255,255,255)', async ({ page }) => {
-            // Variant 1 (State) init has bgColor=primary but no color → thumb stays white
+        test('thumb default: no color prop → thumb is the surface (checked-thumb token, #925)', async ({ page }) => {
+            // Variant 1 (State) init has bgColor=primary but no color → thumb stays light. #925 : coche, il lit
+            // `--origam-switch__thumb---background-color-checked` (surface---default), plus un blanc fige.
             const sandbox = await openBench(page, SCENES[1])
             await expect(sandbox.locator('.origam-switch').first()).toBeVisible({ timeout: 12000 })
 
             const thumbBg = await sandbox.locator('.origam-switch__thumb').first().evaluate(
                 el => getComputedStyle(el).backgroundColor
             )
-            expect(thumbBg).toBe('rgb(255, 255, 255)')
+            expect(thumbBg).toBe('rgb(247, 245, 239)')
         })
     })
 

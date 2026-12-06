@@ -191,9 +191,6 @@
 	const sliderFieldTrackBgClasses = computed(() => {
 		return [
 			'origam-slider-field-track__background',
-			{
-				'origam-slider-field-track__background--opacity': !!color.value
-			},
 			backgroundColorClasses.value
 		]
 	})
@@ -327,10 +324,6 @@
 			position: absolute;
 			user-select: none;
 			white-space: nowrap;
-		}
-
-		&__background--opacity {
-			opacity: 0.38;
 		}
 	}
 </style>
