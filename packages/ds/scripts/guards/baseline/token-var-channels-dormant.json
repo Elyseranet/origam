@@ -378,7 +378,6 @@
     "--origam-switch__label---color-error",
     "--origam-switch__label---font-size",
     "--origam-switch__label---padding-inline",
-    "--origam-switch__thumb---background-color-checked",
     "--origam-switch__thumb---background-color-disabled",
     "--origam-switch__thumb---box-shadow",
     "--origam-switch__thumb---transition-duration",

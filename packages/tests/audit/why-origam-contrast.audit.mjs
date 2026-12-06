@@ -43,7 +43,7 @@
 
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
-import { existsSync, realpathSync } from 'node:fs'
+import { existsSync, mkdirSync, realpathSync } from 'node:fs'
 import { extname, join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
@@ -304,6 +304,9 @@ function buildHarness () {
 
 const outFlag = process.argv.indexOf('--json')
 const outPath = outFlag >= 0 ? process.argv[outFlag + 1] : null
+// #925 — `--shots <dir>` : capture des deux Switch (off / on) par identite x mode, pour les comparaisons avant/apres.
+const shotsFlag = process.argv.indexOf('--shots')
+const shotsDir = shotsFlag >= 0 ? process.argv[shotsFlag + 1] : null
 
 buildHarness()
 
@@ -338,6 +341,13 @@ try {
              * transition, not just past a paint.
              ********************************************************/
             await page.waitForTimeout(500)
+
+            if (shotsDir) {
+                mkdirSync(shotsDir, { recursive: true })
+                for (const part of ['switch-off', 'switch-on']) {
+                    await page.locator(`[data-probe-part="${part}"]`).first().screenshot({ path: join(shotsDir, `${identity}-${mode}-${part}.png`) })
+                }
+            }
 
             actuation.push(await page.evaluate(() => ({
                 attrs: `${document.documentElement.getAttribute('data-theme') ?? '(none)'}|${document.documentElement.getAttribute('data-mode') ?? '(none)'}`,
