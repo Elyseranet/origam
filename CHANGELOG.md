@@ -16,6 +16,33 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.1] - 2026-12-06
+
+### Changed — comportements par défaut modifiés (à lire avant de monter de version)
+
+- `OrigamOverlayScrim` : `scrim` vaut désormais `true` par défaut. Sans la prop, le voile était transparent et laissait passer les clics (#1806).
+- `OrigamCard` : une carte non cliquable (ni `href`, `to`, `onClick` ni `link`) ne peint plus d'état de survol ni d'assombrissement au clic. `update:hover` est toujours émis ; une prop `hover` explicite reste un opt-in qui peint (#1765).
+- `OrigamSwitch` : en coché, `color` colore le rail (teinte `fgSubtle` de l'intention) et le pouce lit `--origam-switch__thumb---background-color-checked` (surface claire). Rail et pouce ≥ 3:1 sur 8 identités × 2 modes (#925, #1661).
+- `OrigamBtn` variante `ghost` : voile au repos ramené de 12 % à 10 % pour tenir 4,5:1 sur le texte en clair (#1758).
+
+### Fixed
+
+- **Thème clair** : les 3 jetons de scrim étaient blancs, un dialogue n'avait aucun voile visible sur une page claire (#1537).
+- `OrigamTooltip` : fermé, il ne porte plus de `role="tooltip"` sans nom accessible (#1785).
+- `OrigamDialog` : `size` ne réduit plus la typographie du contenu (#1538).
+- **Typage chez le consommateur** : le build émet un `.vue.d.ts` par composant (222/222) ; un projet consommateur passe de 2 433 erreurs vue-tsc imputables au paquet à 0, et les composants exposant `forwardRefs` acceptent leurs slots (#1133, #1332).
+- `OrigamCode` : coloration syntaxique résolue en production dans Nuxt (alias `#origam-shiki`, stub si `shiki` est absent) ; le mode sombre suit un `OrigamThemeProvider` en sous-arbre. Hors Nuxt, le comportement par défaut est inchangé et documenté dans le README (#1580, #1532).
+- `useGroup` : un groupe `mandatory` sélectionne son premier enfant même quand celui-ci s'enregistre après le montage (Tabs, Carousel, SlideGroup, ChipGroup…) (#1808).
+- Charts : `color-mix()`, `oklch()` et `light-dark()` sont acceptés comme couleurs de série au lieu de retomber sur `currentColor` (#1766).
+- **SSR** : 10 composants (dont `OrigamBtnToggle`, `OrigamAppBar`, `OrigamSwitch`, `OrigamField`, `OrigamCheckbox`, `OrigamRadio`) relaient leurs props via `filterPropsOf` ; le rendu serveur correspond au rendu client (#1239, partiel).
+- `rounded="2xl"` émet sa classe utilitaire `.origam--rounded-2xl` (#1567).
+- `OrigamSkeleton` : un `rounded` posé par un thème n'écrase plus la forme de la variante `circular` (#1796).
+- `OrigamCard` : `prependAriaLabel` / `appendAriaLabel` sont transmis à l'en-tête (#1813).
+- `OrigamTable` : le conteneur de défilement est focusable et nommé (`scrollableLabel`) (#1549).
+- `OrigamTextField` : l'`<input>` hérite de la police de l'application (#1614).
+- `OrigamTextField`, `OrigamTextareaField`, `OrigamPasswordField`, `OrigamFileField` : `elevation` n'est plus relayée à l'`OrigamInput` englobant, l'ombre n'est plus dessinée deux fois (#335).
+- Jetons : rail du `OrigamSliderField` ≥ 3:1, anneau de focus de `OrigamField` (#970, #819, #1758).
+
 ## [2.50.0] - 2026-12-04
 
 ### Added — `OrigamFigure` : un conteneur `<figure>` avec légende et crédit (#1715)

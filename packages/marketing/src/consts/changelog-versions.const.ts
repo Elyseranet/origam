@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.1',
+        date: '2026-12-06',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2501.summary',
+        summaryFallback: '1 change and 15 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'changed', textKey: 'changelog.versions.v2501.h1', textFallback: 'comportements par défaut modifiés (à lire avant de monter de version)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2501.h2', textFallback: 'Thème clair : les 3 jetons de scrim étaient blancs, un dialogue n\'avait aucun voile visible sur une page claire (#1537).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2501.h3', textFallback: 'OrigamTooltip : fermé, il ne porte plus de role="tooltip" sans nom accessible (#1785).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2501.h4', textFallback: 'OrigamDialog : size ne réduit plus la typographie du contenu (#1538).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2501.h5', textFallback: 'Typage chez le consommateur' },
+            { type: 'fixed', textKey: 'changelog.versions.v2501.h6', textFallback: 'OrigamCode : coloration syntaxique résolue en production dans Nuxt (alias #origam-shiki, stub si shiki est absent) ; le mode sombre suit un…' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.0',
         date: '2026-12-04',
         type: 'minor',
