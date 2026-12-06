@@ -50,7 +50,8 @@ export const ecomLightTheme: IOrigamTheme = {
                     bg: 'transparent',
                     bgHover: 'rgba(225, 29, 72, 0.06)',
                     bgDisabled: 'transparent',
-                    fg: '#e11d48',
+                    // #819 — l'encre du texte `ghost` suit `primary.fgSubtle` (#be123c, 5.93:1 sur la creme) : #e11d48 mesurait 4.43:1 (AA 4.5:1).
+                    fg: 'var(--origam-color__action--primary---fgSubtle)',
                     fgDisabled: '#a3a3a3'
                 }
             },

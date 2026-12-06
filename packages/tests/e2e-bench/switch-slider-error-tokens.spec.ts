@@ -125,10 +125,17 @@ test.describe('OrigamSliderFieldTrack — default palette (background/fill/tick)
 
         const bgResult = await bg.evaluate((el) => {
             const cs = getComputedStyle(el)
-            return { color: cs.backgroundColor, varValue: cs.getPropertyValue('--origam-slider-field__track---background-color').trim() }
+            // #1758 — le jeton est desormais un `color-mix()` : sa valeur brute n'est pas une couleur
+            // comparable. On le fait resoudre par le navigateur sur un element temoin.
+            const probe = document.createElement('div')
+            probe.style.backgroundColor = 'var(--origam-slider-field__track---background-color)'
+            el.parentElement!.appendChild(probe)
+            const resolved = getComputedStyle(probe).backgroundColor
+            probe.remove()
+            return { color: cs.backgroundColor, resolved, varValue: cs.getPropertyValue('--origam-slider-field__track---background-color').trim() }
         })
         expect(bgResult.varValue).not.toBe('')
-        expect(rgbToHexLike(bgResult.color)).toBe(bgResult.varValue.toLowerCase())
+        expect(bgResult.color).toBe(bgResult.resolved)
         // Old defect: hardcoded rgb(148, 148, 148) regardless of theme.
         expect(bgResult.color).not.toBe('rgb(148, 148, 148)')
 

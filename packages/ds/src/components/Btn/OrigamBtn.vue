@@ -1052,11 +1052,13 @@
 		// le voile a 12 % au repos et le remplacerait par un aplat neutre au
 		// survol : changement de rendu, pas correction. Ils restent dormants —
 		// meme arbitrage.
+		// #1758 — voile au repos 12 -> 10 % : a 12 %, le texte `primary` (primary---700) retombait a 4.48:1 sur son
+		// propre voile (< 4.5:1) ; a 10 %, 4.61:1. Le survol (18 %) reste a 4.11:1, hors du perimetre du ticket.
 		&--variant-ghost {
 			--origam-btn---border-compensation: var(--origam-btn---border-width-ghost, var(--origam-border__width---thin));
 			background-color: var(
 				--origam-btn---background-color-ghost,
-				color-mix(in srgb, currentColor 12%, transparent)
+				color-mix(in srgb, currentColor 10%, transparent)
 			) !important;
 			border-width: var(--origam-btn---border-width-ghost, var(--origam-border__width---thin));
 			border-style: solid;

@@ -7,6 +7,14 @@ import { expect, test } from '@playwright/test'
 
 import { origamDarkTheme, origamLightTheme } from '../../ds/src/themes/origam.theme'
 import { themeToCss } from '../../ds/src/utils/Commons/apply-theme.util'
+import { appleThemes } from '../../marketing/src/themes/apple.theme'
+import { cartoonThemes } from '../../marketing/src/themes/cartoon.theme'
+import { ecomThemes } from '../../marketing/src/themes/ecom.theme'
+import { editorialThemes } from '../../marketing/src/themes/editorial.theme'
+import { ensoThemes } from '../../marketing/src/themes/enso.theme'
+import { geekThemes } from '../../marketing/src/themes/geek.theme'
+import { glassThemes } from '../../marketing/src/themes/glass.theme'
+import { materialThemes } from '../../marketing/src/themes/material.theme'
 
 /**
  * #789 — contraste WCAG AA des paires `fg`/`bg` d'intention, a pleine opacite.
@@ -72,6 +80,20 @@ interface IProbeConfig {
     /** `true` = le consommateur appelle `createOrigam()`. */
     runtimeTheme: boolean
     label: string
+    /** #819 — blocs runtime d'une MARQUE (clair + sombre), poses apres ceux de la racine. */
+    brandCss?: string
+}
+
+/** #819 — les marques du site, chacune avec ses deux blocs runtime (`createOrigam({ themes })`). */
+const BRANDS: Record<string, Array<Parameters<typeof themeToCss>[0]>> = {
+    apple: appleThemes,
+    cartoon: cartoonThemes,
+    ecom: ecomThemes,
+    editorial: editorialThemes,
+    enso: ensoThemes as Array<Parameters<typeof themeToCss>[0]>,
+    geek: geekThemes,
+    glass: glassThemes,
+    material: materialThemes
 }
 
 /**
@@ -89,7 +111,16 @@ const CONFIGS: IProbeConfig[] = [
     { id: 'S-dark-auto', attrs: '', colorScheme: 'dark', runtimeTheme: false, label: 'origam/styles seul — sombre AUTO (#805)' },
     { id: 'T-light', attrs: ' data-mode="light"', colorScheme: 'light', runtimeTheme: true, label: 'createOrigam() — clair' },
     { id: 'T-dark', attrs: ' data-mode="dark"', colorScheme: 'light', runtimeTheme: true, label: 'createOrigam() — sombre (toggleMode)' },
-    { id: 'T-dark-brand', attrs: ' data-theme="dark" data-mode="dark"', colorScheme: 'light', runtimeTheme: true, label: 'createOrigam() — sombre (marque + mode)' }
+    { id: 'T-dark-brand', attrs: ' data-theme="dark" data-mode="dark"', colorScheme: 'light', runtimeTheme: true, label: 'createOrigam() — sombre (marque + mode)' },
+    // #819 — marques x modes : les memes paires d'intention, sous le bloc runtime de la marque.
+    ...Object.entries(BRANDS).flatMap(([brand, themes]) => (['light', 'dark'] as const).map((mode): IProbeConfig => ({
+        id: `B-${brand}-${mode}`,
+        attrs: ` data-theme="${brand}" data-mode="${mode}"`,
+        colorScheme: 'light',
+        runtimeTheme: true,
+        label: `marque ${brand} — ${mode}`,
+        brandCss: themes.map(themeToCss).join('\n')
+    })))
 ]
 
 /**
@@ -140,6 +171,7 @@ function buildPage (cfg: IProbeConfig): string {
 <meta charset="utf-8">
 <style>${MAIN_CSS}</style>
 ${cfg.runtimeTheme ? `<style id="origam-theme">${THEME_LIGHT_CSS}</style><style id="origam-theme-dark">${THEME_DARK_CSS}</style>` : ''}
+${cfg.brandCss ? `<style id="origam-brand">${cfg.brandCss}</style>` : ''}
 <style>
   html, body { margin: 0; padding: 0; }
   body { background-color: var(--origam-color__surface---default); }
