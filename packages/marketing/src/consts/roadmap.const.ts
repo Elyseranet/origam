@@ -36,14 +36,6 @@ export const ROADMAP_PHASES: IRoadmapPhase[] = [
             {
                 titleKey: 'roadmap.phases.short_term.variant_preset.title',
                 descriptionKey: 'roadmap.phases.short_term.variant_preset.description'
-            },
-            {
-                titleKey: 'roadmap.phases.short_term.playground.title',
-                descriptionKey: 'roadmap.phases.short_term.playground.description'
-            },
-            {
-                titleKey: 'roadmap.phases.short_term.theme_builder.title',
-                descriptionKey: 'roadmap.phases.short_term.theme_builder.description'
             }
         ]
     },
@@ -79,10 +71,6 @@ export const ROADMAP_PHASES: IRoadmapPhase[] = [
             {
                 titleKey: 'roadmap.phases.mid_term.section.title',
                 descriptionKey: 'roadmap.phases.mid_term.section.description'
-            },
-            {
-                titleKey: 'roadmap.phases.mid_term.figure.title',
-                descriptionKey: 'roadmap.phases.mid_term.figure.description'
             },
             {
                 titleKey: 'roadmap.phases.mid_term.commons.title',

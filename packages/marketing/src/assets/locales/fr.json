@@ -333,7 +333,7 @@
     "components": {
         "meta": {
             "title": "Composants",
-            "description": "Parcourez 218 composants Vue 3 accessibles et pilotés par tokens, groupés par catégorie. Cliquez sur un composant pour voir son API, ses props, emits, slots et exemples."
+            "description": "Parcourez {count} familles de composants Vue 3 accessibles et pilotées par tokens, groupées par catégorie. Cliquez sur un composant pour voir son API, ses props, emits, slots et exemples."
         },
         "hero": {
             "title_line1": "Catalogue de",
@@ -4443,14 +4443,6 @@
                 "variant_preset": {
                     "title": "Variant = preset de props",
                     "description": "Le variant d’un composant devient un preset de props au lieu de règles CSS. Kbd est converti ; Btn, BtnGroup et Chip suivent. Tickets #1011, #1027, #1116."
-                },
-                "playground": {
-                    "title": "Un seul playground pour les fiches composants et le Theme Builder",
-                    "description": "Les fiches composants et le Theme Builder prévisualisent les composants avec le même moteur de playground. Tickets #1145, #1056."
-                },
-                "theme_builder": {
-                    "title": "Theme Builder : résumé, téléchargement, variables globales",
-                    "description": "Le thème généré devient un résumé avec téléchargement en .ts ou .json, les libellés suivent les tokens sémantiques et les variables globales du thème deviennent modifiables. Ticket #1686."
                 }
             },
             "mid_term": {
@@ -4483,10 +4475,6 @@
                 "section": {
                     "title": "Nouveau composant : OrigamSection",
                     "description": "Prévu, pas encore implémenté. Périmètre à définir. Ticket #1714."
-                },
-                "figure": {
-                    "title": "Composant d’image avec figure et figcaption",
-                    "description": "OrigamImg ne prend pas en charge figure ni figcaption. Un nouveau composant ou une extension ajoutera légendes et crédits. Ticket #1715."
                 },
                 "commons": {
                     "title": "Ordonner composants et sous-composants",

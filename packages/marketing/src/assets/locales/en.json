@@ -333,7 +333,7 @@
     "components": {
         "meta": {
             "title": "Components",
-            "description": "Browse 218 accessible, token-driven Vue 3 components grouped by category. Click any component to see its API, props, emits, slots and live examples."
+            "description": "Browse {count} accessible, token-driven Vue 3 component families grouped by category. Click any component to see its API, props, emits, slots and live examples."
         },
         "hero": {
             "title_line1": "Component",
@@ -1932,14 +1932,6 @@
                 "variant_preset": {
                     "title": "Variant as a props preset",
                     "description": "A component variant becomes a preset of props instead of CSS rules. Kbd is converted; Btn, BtnGroup and Chip follow. Tickets #1011, #1027, #1116."
-                },
-                "playground": {
-                    "title": "One playground for component pages and the Theme Builder",
-                    "description": "Component pages and the Theme Builder preview components with the same playground engine. Tickets #1145, #1056."
-                },
-                "theme_builder": {
-                    "title": "Theme Builder: summary, download, global variables",
-                    "description": "The generated theme becomes a summary with a .ts or .json download, labels follow semantic tokens, and global theme variables become editable. Ticket #1686."
                 }
             },
             "mid_term": {
@@ -1972,10 +1964,6 @@
                 "section": {
                     "title": "New component: OrigamSection",
                     "description": "Planned, not implemented yet. Scope still to be defined. Ticket #1714."
-                },
-                "figure": {
-                    "title": "Image component with figure and figcaption",
-                    "description": "OrigamImg has no figure or figcaption support. A new component or an extension will add captions and credits. Ticket #1715."
                 },
                 "commons": {
                     "title": "Order components and sub-components",
