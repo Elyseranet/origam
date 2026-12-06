@@ -708,7 +708,8 @@ export const glassDarkTheme: IOrigamTheme = {
         // re-declared explicitly), extended to sheet whose DS default
         // (`{color.surface.default}` = opaque `#07060f`) was genuinely
         // opaque. See the light theme's cssVars block for the full note.
-        '--origam-card---background': 'rgba(255, 255, 255, 0.05)',
+        // #1827 — voile sombre teinté : un blanc à 5 % laissait le blob saturé (rose/bleu, accentué par saturate 2.2) sous le chip, le bouton et le libellé du champ (2,9 à 3,7:1 à 390 px).
+        '--origam-card---background': 'rgba(12, 10, 28, 0.28)',
         '--origam-sheet---background': 'rgba(255, 255, 255, 0.05)',
         '--origam-appbar---backdrop-filter': 'saturate(2) brightness(1.1) blur(26px)',
         '--origam-menu---backdrop-filter': 'blur(30px) saturate(2.3) brightness(1.05)',

@@ -34,6 +34,7 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-theme-live-switch.spec.ts',
     '**/marketing-directive-related-link-name.spec.ts',
     '**/marketing-theming-color-grid-clip.spec.ts',
+    '**/marketing-why-demo-glass-contrast.spec.ts',
     '**/marketing-primary-nav.spec.ts',
     '**/marketing-site-chrome.spec.ts',
     '**/marketing-enso-chrome.spec.ts',
