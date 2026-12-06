@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { instance, openBench } from './_support/bench'
 
 /** Histoire variant position -> `variant` of the `CodeScenes` bench fixture (same markup, same data-cy). */
-const VARIANTS = ['design', 'functional', 'functional-open-lang-outside-the-bundled-set', 'functional-no-filename-lang-badge-header', 'functional-compact-install-pill', 'functional-empty-lines-1216', 'events-copy', 'slots-default', 'slots-header', 'slots-footer', 'default']
+const VARIANTS = ['design', 'functional', 'functional-open-lang-outside-the-bundled-set', 'functional-no-filename-lang-badge-header', 'functional-compact-install-pill', 'functional-empty-lines-1216', 'events-copy', 'slots-default', 'slots-header', 'slots-footer', 'default', 'subtree-mode']
 
 /**
  * OrigamCode — runtime behaviour specs.
@@ -705,5 +705,33 @@ test.describe('OrigamCode — empty lines (#1216)', () => {
         expect(heights).toHaveLength(7)
         expect(heights[3]).toBeGreaterThan(10)
         expect(heights[3]).toBe(heights[0])
+    })
+})
+
+// -------------------------------------------------------------------- //
+// #1532 — the syntax colour follows the NEAREST `data-mode`, not only    //
+// `html[data-mode]`. Variant 11 = 3 sub-trees under a light page.        //
+// -------------------------------------------------------------------- //
+test.describe('OrigamCode — mode of the sub-tree (#1532)', () => {
+    test.setTimeout(45000)
+
+    test('a token resolves --shiki-dark / --shiki-light according to its nearest data-mode', async ({ page }) => {
+        await gotoVariant(page, 11)
+        const token = (cy: string) => `[data-cy="${cy}"] .origam-code__code span[style*="--shiki-light"]`
+        await expect(page.locator(token('code-mode-dark')).first()).toBeVisible({ timeout: 16000 })
+        const read = (cy: string) => page.locator(token(cy)).first().evaluate(el => {
+            const own = (name: string) => el.style.getPropertyValue(name).trim()
+            const colour = getComputedStyle(el).color
+            const probe = document.createElement('i')
+            const resolve = (v: string) => { probe.style.color = v; document.body.append(probe); const c = getComputedStyle(probe).color; probe.remove(); return c }
+            return { colour, light: resolve(own('--shiki-light')), dark: resolve(own('--shiki-dark')) }
+        })
+        const dark = await read('code-mode-dark')
+        const lightInDark = await read('code-mode-light-in-dark')
+        const darkInLight = await read('code-mode-dark-in-light')
+        expect(dark.dark).not.toBe(dark.light)
+        expect(dark.colour).toBe(dark.dark)
+        expect(lightInDark.colour).toBe(lightInDark.light)
+        expect(darkInLight.colour).toBe(darkInLight.dark)
     })
 })

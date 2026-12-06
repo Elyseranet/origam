@@ -115,6 +115,21 @@
 				</template>
 			</origam-code>
     </template>
+    <template v-if="variant === 'subtree-mode'">
+        <origam-theme-provider mode="dark" data-cy="code-mode-dark">
+            <origam-code lang="ts" :code="shortSnippet"/>
+        </origam-theme-provider>
+        <origam-theme-provider mode="dark">
+            <origam-theme-provider mode="light" data-cy="code-mode-light-in-dark">
+                <origam-code lang="ts" :code="shortSnippet"/>
+            </origam-theme-provider>
+        </origam-theme-provider>
+        <origam-theme-provider mode="light">
+            <origam-theme-provider mode="dark" data-cy="code-mode-dark-in-light">
+                <origam-code lang="ts" :code="shortSnippet"/>
+            </origam-theme-provider>
+        </origam-theme-provider>
+    </template>
     <template v-if="variant === 'default'">
         <template v-for="state in [states['default']]" :key="state">
 <origam-code v-bind="state" :code="playgroundSnippet" @copy="logEvent('copy', $event)"/>
@@ -139,7 +154,7 @@
      * one with `variant`. Generated from the story, then owned here: the story
      * itself is deleted with `packages/stories`.
      ********************************************************/
-    defineProps<{ variant: 'design' | 'functional' | 'functional-open-lang-outside-the-bundled-set' | 'functional-no-filename-lang-badge-header' | 'functional-compact-install-pill' | 'functional-empty-lines-1216' | 'events-copy' | 'slots-default' | 'slots-header' | 'slots-footer' | 'default' }>()
+    defineProps<{ variant: 'design' | 'functional' | 'functional-open-lang-outside-the-bundled-set' | 'functional-no-filename-lang-badge-header' | 'functional-compact-install-pill' | 'functional-empty-lines-1216' | 'events-copy' | 'slots-default' | 'slots-header' | 'slots-footer' | 'subtree-mode' | 'default' }>()
     defineSlots<Record<string, never>>()
     const dockerSnippet = 'FROM node:22\nRUN npm ci'
 

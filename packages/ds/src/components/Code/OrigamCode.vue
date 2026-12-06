@@ -708,31 +708,39 @@
 	 * when `data-mode="dark"`. Legacy single-axis `data-theme="dark"` (no
 	 * `data-mode` present) is still honoured, and `prefers-color-scheme` is the
 	 * fallback ONLY when neither axis pins a choice (SSR / un-themed host). */
-	.origam-code__code span {
-		color: var(--shiki-light);
+	/* #1532 — the mode is read from the NEAREST `[data-mode]` ancestor, not from
+	 * `html` only, so an `<OrigamThemeProvider mode>` sub-tree (dark in a light
+	 * page, light in a dark page) paints its own colours. `--origam-code-dark-on`
+	 * is an INHERITED switch: empty value (valid) = dark, `initial` (guaranteed
+	 * invalid) = light; the nearest declaration wins. A token's dark colour
+	 * `var(--origam-code-dark-on) var(--shiki-dark)` is therefore invalid in light,
+	 * and `color` falls back to `--shiki-light`. */
+	:where(:root) {
+		--origam-code-dark-on: initial;
 	}
 
-	.origam-code .shiki {
-		background-color: var(--shiki-light-bg, transparent);
+	[data-mode="dark"],
+	html:not([data-mode])[data-theme="dark"] {
+		--origam-code-dark-on: ;
 	}
 
-	html[data-mode="dark"] .origam-code__code span,
-	html:not([data-mode])[data-theme="dark"] .origam-code__code span {
-		color: var(--shiki-dark);
-	}
-
-	html[data-mode="dark"] .origam-code .shiki,
-	html:not([data-mode])[data-theme="dark"] .origam-code .shiki {
-		background-color: var(--shiki-dark-bg, transparent);
+	[data-mode="light"] {
+		--origam-code-dark-on: initial;
 	}
 
 	@media (prefers-color-scheme: dark) {
-		html:not([data-mode]):not([data-theme="light"]):not([data-theme="dark"]) .origam-code__code span {
-			color: var(--shiki-dark);
+		html:not([data-mode]):not([data-theme="light"]):not([data-theme="dark"]) {
+			--origam-code-dark-on: ;
 		}
+	}
 
-		html:not([data-mode]):not([data-theme="light"]):not([data-theme="dark"]) .origam-code .shiki {
-			background-color: var(--shiki-dark-bg, transparent);
-		}
+	.origam-code__code span {
+		--origam-code-dark-fg: var(--origam-code-dark-on) var(--shiki-dark);
+		color: var(--origam-code-dark-fg, var(--shiki-light));
+	}
+
+	.origam-code .shiki {
+		--origam-code-dark-bg: var(--origam-code-dark-on) var(--shiki-dark-bg, transparent);
+		background-color: var(--origam-code-dark-bg, var(--shiki-light-bg, transparent));
 	}
 </style>
