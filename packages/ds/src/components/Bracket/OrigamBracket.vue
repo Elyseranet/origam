@@ -649,6 +649,14 @@
 		connectorPaths.value = paths
 	}
 
+	const resolveNextMatchIndex = (match: IBracketMatch, index: number, nextRound: IBracketRound): number => {
+		const found = match.nextMatchId != null
+			? nextRound.matches.findIndex(m => m.id === match.nextMatchId)
+			: -1
+
+		return found === -1 ? Math.floor(index / 2) : found
+	}
+
 	const measureSingleConnectors = (): void => {
 		const treeEl = treeRef.value
 
@@ -683,11 +691,7 @@
 			for (let i = 0; i < round.matches.length; i += 1) {
 				const match = round.matches[i]
 
-				let nextIndex = -1
-				if (match.nextMatchId != null) {
-					nextIndex = nextRound.matches.findIndex(m => m.id === match.nextMatchId)
-				}
-				if (nextIndex === -1) nextIndex = Math.floor(i / 2)
+				const nextIndex = resolveNextMatchIndex(match, i, nextRound)
 
 				const nextMatch = nextRound.matches[nextIndex]
 				const fromRect = fromCards[i]
@@ -1013,8 +1017,17 @@
 		position: relative;
 		color: var(--origam-bracket---color, currentColor);
 		background-color: var(--origam-bracket---background-color, transparent);
-		padding-block: var(--origam-bracket---padding-block, 16px);
-		padding-inline: var(--origam-bracket---padding-inline, 16px);
+		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
+		// `:where(.origam-bracket[data-v-hash])` = (0,0,0), so the
+		// scale-driven utility class (`.origam--p-6` from `padding="6"`)
+		// wins the cascade. Without it the scoped compiler pushes this
+		// rule to (0,2,0) and beats the utility's (0,1,0). Only the
+		// DEFAULT is lowered — modifier / state rules keep their (0,2,0).
+		:where(&) {
+			padding-block: var(--origam-bracket---padding-block, 16px);
+			padding-inline: var(--origam-bracket---padding-inline, 16px);
+		}
+
 		overflow: auto;
 
 		&__tree {
@@ -1098,6 +1111,12 @@
 		}
 
 		&__connector {
+			// ⛔ `---stroke-color` and `---stroke-color-winner` LEFT UNDECLARED (#592):
+			// both fall back to `--origam-bracket-match---border-color`, which #592
+			// declared, so the connector tracks the match box's border by default.
+			// Declaring the stroke tokens at `:root` would substitute that reference
+			// once at root and freeze the link — same mechanism as the long note in
+			// OrigamBracketMatch.vue's border block.
 			stroke: var(--origam-bracket-connector---stroke-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12))));
 			stroke-width: var(--origam-bracket-connector---stroke-width, var(--origam-bracket-match---border-width, 1px));
 			stroke-dasharray: var(--origam-bracket-connector---stroke-dasharray, none);
@@ -1125,6 +1144,15 @@
 			gap: 1px;
 		}
 
+		// ⛔ `--origam-bracket-round-robin---header-background` and
+		// `---cell-background-diag` LEFT UNDECLARED (#592): both fall back to
+		// `--origam-color__surface---subtle`, a name no token sheet declares (the DS
+		// has `sunken`, not `subtle`), so the literal `#f5f5f5` is what paints — in
+		// dark mode too. Choosing the replacement is a design decision, not a
+		// rename; see the note in OrigamBracketMatch.vue.
+		//
+		// NOTE also: no Variant of any Bracket story renders the round-robin layout,
+		// so these two channels have never been exercised by a spec either.
 		&__rr-corner {
 			background: var(--origam-bracket-round-robin---header-background, var(--origam-color__surface---subtle, #f5f5f5));
 		}

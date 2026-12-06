@@ -71,13 +71,28 @@ export function resolveBracketRadius (value: TBracketRounded): string | null {
     return convertToUnit(value) ?? null
 }
 
+/*********************************************************
+ * shadowVarForElevation
+ *
+ * @description
+ * Numeric elevation ladder → shadow-rung `var()` (upper bounds inclusive).
+ * Each rung is a literal so every emitted token name stays statically known.
+ ********************************************************/
+function shadowVarForElevation (value: number): string {
+    if (value <= 0) return 'var(--origam-shadow---none)'
+    if (value <= 2) return 'var(--origam-shadow---xs)'
+    if (value <= 4) return 'var(--origam-shadow---sm)'
+    if (value <= 8) return 'var(--origam-shadow---md)'
+    if (value <= 16) return 'var(--origam-shadow---lg)'
+
+    return 'var(--origam-shadow---xl)'
+}
+
 /** `elevation` → `box-shadow` (numeric ladder bucketised to a shadow rung). */
 export function resolveBracketShadow (value: TBracketElevation): string | null {
     if (value == null || value === false) return null
     if (typeof value === 'number') {
-        const rung = value <= 0 ? 'none' : value <= 2 ? 'xs' : value <= 4 ? 'sm' : value <= 8 ? 'md' : value <= 16 ? 'lg' : 'xl'
-
-        return `var(--origam-shadow---${rung})`
+        return shadowVarForElevation(value)
     }
     if (typeof value === 'string' && SHADOW_RUNGS.includes(value)) return `var(--origam-shadow---${value})`
     if (value === true) return 'var(--origam-shadow---md)'
@@ -174,6 +189,38 @@ export function bracketSurfaceVars (input: IBracketSurfaceInput): Record<string,
         const width = resolveBracketBorderWidth(input[widthProp as keyof IBracketSurfaceInput] as TBracketBorder)
 
         if (width) vars[`--origam-bracket-match---border-${axis}-width`] = width
+    })
+
+    /*********************************************************
+     * LOGICAL PER-SIDE — BLOCK AXIS ONLY (#1013)
+     *
+     * @description
+     * `BORDER_LOGICAL_SIDE_MAP` is deliberately NOT iterated here: it
+     * carries all four logical edges, and this layer can only honour the
+     * two BLOCK ones. See `IBracketSurfaceInput` for the measurement —
+     * `block-start`/`block-end` are `top`/`bottom` invariantly in
+     * `horizontal-tb` (which this component's sheet already assumes for
+     * `borderBlock`), whereas `inline-start`/`inline-end` flip under RTL
+     * and no `var()` fallback chain can express that.
+     *
+     * @description
+     * The two inline edges are removed from Bracket's prop surface by
+     * `Omit<>` instead, so nothing is declared-but-ignored. Filtering the
+     * shared map here would silently DROP two declared props — the exact
+     * failure this ticket exists to remove — so the restriction lives in
+     * the TYPE, and this loop names its two edges explicitly.
+     ********************************************************/
+    const BLOCK_EDGES = [
+        {edge: 'block-start', widthProp: 'borderBlockStart', colorProp: 'borderBlockStartColor'},
+        {edge: 'block-end', widthProp: 'borderBlockEnd', colorProp: 'borderBlockEndColor'}
+    ] as const
+
+    BLOCK_EDGES.forEach(({edge, widthProp, colorProp}) => {
+        const width = resolveBracketBorderWidth(input[widthProp])
+        if (width) vars[`--origam-bracket-match---border-${edge}-width`] = width
+
+        const edgeColor = resolveBracketBorderColor(input[colorProp])
+        if (edgeColor) vars[`--origam-bracket-match---border-${edge}-color`] = edgeColor
     })
 
     return vars

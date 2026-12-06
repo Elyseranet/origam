@@ -29,13 +29,12 @@
 						:disabled="isDisabled"
 						:error="isValid === false"
 						:focused="isFocused"
-						:role="role"
 						v-bind="{...fieldProps}"
 						@click="handleControlClick"
 						@mousedown="handleControlMousedown"
 						@click:clear="handleClear"
-						@click:prepend-inner="handleClickPrependInner"
-						@click:append-inner="handleClickAppendInner"
+						@click:prepend-inner="prependInnerRelay"
+						@click:append-inner="appendInnerRelay"
 				>
 					<template
 							v-if="slots.loader"
@@ -72,18 +71,18 @@
 						<slot name="prefix"/>
 					</template>
 
-					<template #default="{class: fieldSlotClass, ref, ...fieldSlotProps}">
+					<template #default="{class: fieldSlotClass, ref, isActive: fieldIsActive, isFocused: fieldIsFocused, ...fieldSlotProps}">
 						<div
 								:class="fieldSlotClass"
 								data-no-activator=""
 						>
 							<slot
 									name="default"
-									v-bind="{ref, ...fieldSlotProps}"
+									v-bind="{ref, isActive: fieldIsActive, isFocused: fieldIsFocused, ...fieldSlotProps}"
 							/>
 							<input
 									ref="inputRef"
-									v-intersect="intersect"
+									v-intersect.once="intersect"
 									:autofocus="autofocus"
 									:disabled="isDisabled"
 									:name="name"
@@ -91,6 +90,7 @@
 									:readonly="isReadonly"
 									:required="required || undefined"
 									:aria-required="required ? 'true' : undefined"
+									:role="role"
 									:size="1"
 									:type="resolvedInputType"
 									:value="displayValue"
@@ -196,7 +196,7 @@
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMask } from '../../composables/Commons/mask.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -207,12 +207,10 @@
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 	import { TEXT_FIELD_TYPE } from '../../enums/TextField/text-field.enum'
 
-	import type { ITextFieldProps, ITextFieldSlots } from '../../interfaces/TextField/text-field.interface'
+	import type { ITextFieldProps, ITextFieldSlots, ITextFieldEmits } from '../../interfaces/TextField/text-field.interface'
 
-	import type { ITextFieldEmits } from '../../interfaces/TextField/text-field.interface'
 
 	import type { TOrigamField } from '../../types/Field/field.type'
 	import type { TOrigamInput } from '../../types/Input/input.type'
@@ -229,12 +227,34 @@
 	 * Props, emits, slots and composables.
 	 ********************************************************/
 
+	/*********************************************************
+	 * inheritAttrs: false — #818
+	 *
+	 * @description
+	 * `filterInputAttrs(attrs)` below already redistributes EVERY
+	 * fall-through attr explicitly: `rootAttrs` (class/style/id/data-*) onto
+	 * `<origam-input>`, `inputAttrs` (everything else — including the
+	 * combobox ARIA bridge `OrigamSelect.comboboxAriaAttrs` sends here:
+	 * `aria-haspopup`/`aria-expanded`/`aria-controls`/`aria-autocomplete`/
+	 * `aria-activedescendant`) onto the real `<input>` a few lines below.
+	 * Without this flag, Vue's default attrs inheritance ALSO merges the
+	 * raw, unfiltered `$attrs` onto this component's root (`<origam-input>`),
+	 * which itself doesn't opt out either — so the same ARIA attrs land a
+	 * SECOND time on `OrigamInput`'s wrapper `<div>`, which has no
+	 * supporting role. That double application is the `aria-allowed-attr`
+	 * / `aria-prohibited-attr` violation baselined for `OrigamSelect`'s
+	 * consumers (`OrigamDataTable*`) and `OrigamNumberField` — verified via
+	 * axe-core against a real browser, not jsdom (see root CLAUDE.md on why
+	 * `getComputedStyle`/jsdom can't be trusted for this class of bug).
+	 ********************************************************/
+	defineOptions({ inheritAttrs: false })
+
 	const props = withDefaults(defineProps<ITextFieldProps>(), {
 		type: TEXT_FIELD_TYPE.TEXT,
 		centerAffix: true,
 		direction: DIRECTION.HORIZONTAL,
 		density: DENSITY.DEFAULT,
-		clearIcon: MDI_ICONS.CLOSE_CIRCLE_OUTLINE,
+		clearIcon: 'mdi:mdi-close-circle-outline',
 		rounded: true
 	})
 	const emits = defineEmits<ITextFieldEmits>()
@@ -258,8 +278,8 @@
 	 ********************************************************/
 
 	const {
-		onClickPrependInner: handleClickPrependInner,
-		onClickAppendInner: handleClickAppendInner
+		appendInnerRelay,
+		prependInnerRelay
 	} = useAdjacentInner(props)
 
 	/*********************************************************
@@ -307,9 +327,7 @@
 	 ********************************************************/
 
 	const intersect = computed(() => {
-		return [{
-			handler: handleIntersect
-		}, null, ['once']]
+		return {handler: handleIntersect}
 	})
 	const handleIntersect = (isIntersecting: boolean, entries: IntersectionObserverEntry[]) => {
 		if (!props.autofocus || !isIntersecting) return
@@ -475,7 +493,7 @@
 				// (some chars may have been silently dropped).
 				if (el.value !== r.masked) el.value = r.masked
 				const pos = r.masked.length
-				try { el.setSelectionRange(pos, pos) } catch (err) { void err }
+				try { el.setSelectionRange(pos, pos) } catch { /* selection range unsupported on this input type */ }
 			})
 			return
 		}
@@ -542,7 +560,33 @@
 		return base
 	})
 
-	const [rootAttrs, inputAttrs] = filterInputAttrs(attrs)
+	/*********************************************************
+	 * Attrs distribution — REACTIVE, not a setup snapshot — #938
+	 *
+	 * @description
+	 * `filterInputAttrs` COPIES keys out of the `$attrs` proxy into two
+	 * plain objects, so calling it once in the `setup()` body froze the
+	 * distribution at mount time.
+	 * Every fall-through attr that CHANGES afterwards was therefore lost:
+	 * measured on `OrigamSelect`'s combobox bridge, the `<input>` kept
+	 * `aria-expanded="false"` after the listbox opened, and never received
+	 * the `aria-controls` / `aria-activedescendant` that are `undefined`
+	 * while the menu is closed.
+	 * Reading `attrs` inside a `computed` re-runs the split on every attrs
+	 * change, which is what the `<input>` v-bind below needs.
+	 * The template spreads these as `{ ...rootAttrs }` / `{ ...inputAttrs }`
+	 * — the SFC compiler wraps a known `computed` binding in `unref()`, so
+	 * the spread sees the object, not the ref.
+	 * ⚠️ The same eager call exists in every other field component that
+	 * uses `filterInputAttrs` (Checkbox, Radio, Switch, FileField,
+	 * PasswordField, OtpInputField, TextareaField, RatingField,
+	 * SelectionControl, and their group wrappers). It only bites where a
+	 * fall-through attr is expected to change after mount, which is why
+	 * only the combobox path is corrected here.
+	 ********************************************************/
+	const filteredAttrs = computed(() => filterInputAttrs(attrs))
+	const rootAttrs = computed(() => filteredAttrs.value[0])
+	const inputAttrs = computed(() => filteredAttrs.value[1])
 
 	/*********************************************************
 	 * Forwarded props
@@ -562,11 +606,15 @@
 		 * FIELD below. The input is the OUTER box and carries no notch, so a
 		 * border painted here runs straight through the floating label; the
 		 * field's `__outline--notch` leg opens around it instead.
+		 *
+		 * `elevation` is withheld for the same reason (#335): the input also
+		 * spans the messages row, so a shadow painted on it is taller than
+		 * the field's own and shows as a second crescent at the right cap.
 		 ********************************************************/
-		return origamInputRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'focused', ...BORDER_PROP_KEYS])
+		return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'elevation', ...BORDER_PROP_KEYS])
 	})
 	const fieldProps = computed(() => {
-		return origamFieldRef.value?.filterProps(props, ['class', 'id', 'active', 'dirty', 'disabled', 'focused', 'error', 'style'])
+		return filterPropsOf(OrigamField, props, ['class', 'id', 'active', 'dirty', 'disabled', 'focused', 'error', 'style'])
 	})
 
 	/*********************************************************
@@ -614,6 +662,8 @@
 
 		input {
 			color: inherit;
+			// #1614 — form controls do not inherit the font by default (UA: Arial 13.33px)
+			font: inherit;
 			opacity: var(--origam-text-field__input---opacity, 0);
 			flex: 1;
 			transition: var(--origam-text-field__input---transition-duration, 0.15s) opacity var(--origam-text-field__input---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));

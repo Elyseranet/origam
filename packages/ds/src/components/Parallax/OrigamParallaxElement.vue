@@ -13,7 +13,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, inject, StyleValue } from 'vue'
+	import { computed, inject, onBeforeUnmount, onMounted, StyleValue } from 'vue'
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useElevation } from '../../composables/Commons/elevation.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
@@ -95,6 +95,16 @@
 
 	const {transformStyles, strength, customMovement} = useParallaxTransform(props)
 
+	/*********************************************************
+	 * Legacy consumer registration (#1603)
+	 *
+	 * @description
+	 * Tells the host a legacy consumer exists, so its movement handler works.
+	 ********************************************************/
+	let detach: (() => void) | undefined
+	onMounted(() => { detach = parallax.attach?.() })
+	onBeforeUnmount(() => detach?.())
+
 	const transform = computed(() => {
 		return transformCalculation()
 	})
@@ -175,12 +185,9 @@
 		if (parallax.event.value !== PARALLAX_EVENT.SCROLL) {
 			movementX = props.axis === AXIS.Y ? 0 : x
 			movementY = props.axis === AXIS.X ? 0 : y
-		} else if (parallax.event.value === PARALLAX_EVENT.SCROLL) {
+		} else {
 			movementX = props.axis === AXIS.X ? y : 0
 			movementY = props.axis === AXIS.Y || !props.axis ? y : 0
-		} else if (props.cycle > 0) {
-			movementX = props.axis === AXIS.X ? x : 0
-			movementY = props.axis === AXIS.Y ? y : 0
 		}
 
 		return {

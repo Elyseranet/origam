@@ -373,17 +373,42 @@
 		border-color: var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)));
 		border-radius: var(--origam-bracket-match---border-radius, 6px);
 
+		// ⛔ THE 14 PER-SIDE LONGHANDS BELOW ARE LEFT UNDECLARED ON PURPOSE (#592).
+		// Each falls back to the general knob above it (`---border-width`,
+		// `---border-color`, `---border-radius`), which #592 DID declare in the
+		// token sheets. That cascade is the feature: a theme sets the general
+		// token once and all four sides follow — measured in Chromium, setting
+		// only `---border-width: 5px` gives 5px on all four sides.
+		//
+		// Declaring a longhand would destroy it. A custom property is substituted
+		// ON THE ELEMENT THAT DECLARES IT, so a `:root` declaration of
+		// `---border-top-width: var(---border-block-width, var(---border-width, 1px))`
+		// resolves to `1px` AT ROOT and every descendant inherits that literal.
+		// A consumer then setting `---border-width: 3px` on a wrapper would move
+		// the shorthand and nothing else — the four sides would stay pinned at 1px.
 		border-block-width: var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px));
 		border-inline-width: var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px));
 
-		border-top-width: var(--origam-bracket-match---border-top-width, var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px)));
+		// #1013 — le rung `---border-block-{start,end}-*` s'insere ICI, entre
+		// le physique (plus specifique, gagne) et l'axe (moins specifique).
+		// L'ordre de la chaine de repli EST la table de precedence de
+		// `useBorder` : physique par cote > logique par cote > axe > global.
+		//
+		// ⛔ Seul l'axe de BLOC est servi. `block-start`/`block-end` valent
+		// invariablement `top`/`bottom` en `horizontal-tb`, hypothese que ces
+		// deux lignes faisaient DEJA pour `---border-block-width`. Les aretes
+		// INLINE basculent en RTL et aucune chaine `var()` ne peut l'exprimer
+		// (la substitution est aveugle au mode d'ecriture) : les 4 props
+		// inline sont retirees de la surface de Bracket par `Omit<>` plutot
+		// que declarees et ignorees. Voir `IBracketSurfaceInput`.
+		border-top-width: var(--origam-bracket-match---border-top-width, var(--origam-bracket-match---border-block-start-width, var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px))));
 		border-right-width: var(--origam-bracket-match---border-right-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px)));
-		border-bottom-width: var(--origam-bracket-match---border-bottom-width, var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px)));
+		border-bottom-width: var(--origam-bracket-match---border-bottom-width, var(--origam-bracket-match---border-block-end-width, var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px))));
 		border-left-width: var(--origam-bracket-match---border-left-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px)));
 
-		border-top-color: var(--origam-bracket-match---border-top-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12))));
+		border-top-color: var(--origam-bracket-match---border-top-color, var(--origam-bracket-match---border-block-start-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
 		border-right-color: var(--origam-bracket-match---border-right-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12))));
-		border-bottom-color: var(--origam-bracket-match---border-bottom-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12))));
+		border-bottom-color: var(--origam-bracket-match---border-bottom-color, var(--origam-bracket-match---border-block-end-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
 		border-left-color: var(--origam-bracket-match---border-left-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12))));
 
 		border-top-left-radius: var(--origam-bracket-match---border-top-left-radius, var(--origam-bracket-match---border-radius, 6px));
@@ -475,13 +500,17 @@
 			cursor: pointer;
 
 			&:hover {
-				background-color: var(--origam-bracket-match--hover---background-color, var(--origam-color__surface---elevated, #fafafa));
+				// ⛔ LEFT UNDECLARED (#592). Its fallback names
+			// `--origam-color__surface---elevated`, which NO token sheet declares —
+			// the DS vocabulary has `raised` and `sunken`, not `elevated`. So the
+			// literal `#fafafa` is what paints, in dark mode too. Declaring this
+			// token means choosing a semantic token on the strength of a name, which
+			// is the mistake #550 recorded on OrigamBottomNav. Pending the
+			// arbitration on the missing `surface---elevated` / `surface---subtle` /
+			// `text---tertiary` names — 13 such reads repo-wide, 5 in this family.
+			background-color: var(--origam-bracket-match--hover---background-color, var(--origam-color__surface---elevated, #fafafa));
 				border-color: var(--origam-bracket-match--hover---border-color, var(--origam-color__border---default, rgba(0, 0, 0, 0.24)));
 			}
-		}
-
-		&--status-completed {
-			opacity: 0.95;
 		}
 
 		// #511 — `origam-bracket-match--final` was posed on `is-final` matches

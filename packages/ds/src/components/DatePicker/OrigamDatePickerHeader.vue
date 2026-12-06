@@ -12,8 +12,7 @@
 			<div
 					key="prepend"
 					class="origam-date-picker-header__prepend"
-					:role="isPrependClickable ? 'button' : undefined"
-					:tabindex="isPrependClickable ? 0 : undefined"
+					v-bind="prependCommandAttrs"
 					@click="handleClickPrepend"
 					@keydown="handleKeydownPrepend"
 			>
@@ -54,8 +53,7 @@
 			<div
 					key="append"
 					class="origam-date-picker-header__append"
-					:role="isAppendClickable ? 'button' : undefined"
-					:tabindex="isAppendClickable ? 0 : undefined"
+					v-bind="appendCommandAttrs"
 					@click="handleClickAppend"
 					@keydown="handleKeydownAppend"
 			>
@@ -94,9 +92,8 @@
 
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 
-	import type { IDatePickerHeaderProps } from '../../interfaces/DatePicker/date-picker-header.interface'
+	import type { IDatePickerHeaderProps, IDatePickerHeaderEmits, IDatePickerHeaderSlots } from '../../interfaces/DatePicker/date-picker-header.interface'
 
-	import type { IDatePickerHeaderEmits, IDatePickerHeaderSlots } from '../../interfaces/DatePicker/date-picker-header.interface'
 
 	import { hasEvent } from '../../utils/Commons/commons.util'
 	import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
@@ -156,8 +153,8 @@
 		onClickAppend: handleClickAppend,
 		onKeydownPrepend: handleKeydownPrepend,
 		onKeydownAppend: handleKeydownAppend,
-		isPrependClickable,
-		isAppendClickable,
+		prependCommandAttrs,
+		appendCommandAttrs,
 		hasAppend,
 		hasPrepend
 	} = useAdjacent(props, toRef(props, 'prependIcon'), toRef(props, 'appendIcon'))

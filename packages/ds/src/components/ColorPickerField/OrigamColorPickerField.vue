@@ -3,19 +3,20 @@
 			:id="id"
 			ref="origamTextFieldRef"
 			v-model:focused="isFocused"
-			:aria-label="t(accessibleLabel)"
+			:aria-label="label ? t(label) : undefined"
 			:class="colorPickerFieldClasses"
 			:counter-value="counterValue"
 			:dirty="isDirty"
 			:placeholder="placeholder"
 			:style="colorPickerFieldStyles"
-			:title="t(accessibleLabel)"
+			:title="label ? t(label) : undefined"
 			:validation-value="effectiveValidationValue"
 
-			v-bind="{ ...textFieldProps }"
+			v-bind="{ ...textFieldProps, ...comboboxAriaAttrs }"
 			@blur="handleBlur"
 			@change="handleChange"
 			@click:clear="handleClear"
+			@input="handleInput"
 			@mousedown:control="handleMousedownControl"
 	>
 		<template
@@ -139,13 +140,15 @@
 	import OrigamTranslateScale from '../Transition/OrigamTranslateScale.vue'
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePopupDialogAria } from '../../composables/Commons/popup-dialog-aria.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useTeleportTypography } from '../../composables/Commons/teleport-typography.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { COLOR_NULL } from '../../consts/ColorPicker/color-picker.const'
 	import { ORIGAM_FORM_KEY } from '../../consts/Form/form.const'
+	import { MENU_WRAPPER_ARIA_RESET } from '../../consts/Menu/menu.const'
 
 	import { BLOCK } from '../../enums/Commons/anchor.enum'
 	import { DENSITY } from '../../enums/Commons/density.enum'
@@ -161,8 +164,8 @@
 	import type { TTransitionProps } from '../../types/Transition/transition.type'
 
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
-	import { HSVtoCSS } from '../../utils/Commons/color.util'
-	import { matchesSelector } from '../../utils/Commons/commons.util'
+	import { HSVtoCSS, isCompleteCssColor } from '../../utils/Commons/color.util'
+	import { has, matchesSelector } from '../../utils/Commons/commons.util'
 
 	import { computed, inject, nextTick, ref, shallowRef, StyleValue, useSlots, watch } from "vue"
 
@@ -224,9 +227,117 @@
 		})
 	}
 
+	/*********************************************************
+	 * selectedValue (#859)
+	 *
+	 * @description
+	 * Normalises `COLOR_NULL` (`{h:0,s:0,v:0,a:1}`) to `null` — measured
+	 * defect, confirmed in Chromium: `handleClear` writes `COLOR_NULL` to
+	 * `model`, a TRUTHY object, while every consumer of `selectedValue`
+	 * (the template's `v-if="selectedValue"` gating the selection-text
+	 * span, `hasSelectedValue`, the `:bg-color` swatch fallback) treats it
+	 * as "no value" via a truthiness/`!== null` check. Pre-fix, clicking
+	 * the clear button left the span rendering the sentinel's own
+	 * `JSON.stringify` (`{ "h": 0, "s": 0, "v": 0, "a": 1 }`) instead of
+	 * hiding it. `COLOR_NULL` itself stays untouched (it is a published
+	 * export — changing its shape would be an API break) and `model`
+	 * still holds it internally (`isDirty` still compares against it);
+	 * only the PUBLIC read this component exposes downstream is
+	 * normalised, at this single pass-through point.
+	 *
+	 * @description
+	 * ⛔ `model.value === COLOR_NULL` (reference equality) does NOT
+	 * catch this — measured, first attempt failed silently. `model` is
+	 * built on a plain `ref()` inside `useVModel`, and Vue 3 deep-wraps
+	 * any OBJECT assigned to a `ref` in a reactive `Proxy` — reading
+	 * `model.value` back returns that Proxy, never the original
+	 * `COLOR_NULL` literal, so `=== COLOR_NULL` is always `false` even
+	 * right after `model.value = COLOR_NULL`. A STRUCTURAL check
+	 * (`has(…, ['h','s','v','a'])`, the same helper `parseColor` already
+	 * uses for its own HSVA-shape test) survives the Proxy wrap because
+	 * it reads through it instead of comparing identities.
+	 ********************************************************/
 	const selectedValue = computed(() => {
-		return model.value
+		const v = model.value
+
+		return v !== null && typeof v === 'object' && has(v, ['h', 's', 'v', 'a']) ? null : v
 	})
+
+	/*********************************************************
+	 * commitTypedColor (#859)
+	 *
+	 * @description
+	 * Reads the RAW text the user types into the underlying
+	 * `<origam-text-field>` and commits it to `model` — the piece that
+	 * was entirely missing pre-fix. Wired via `@input` / `@change`
+	 * (below), NOT a `v-model` on the inner text field.
+	 *
+	 * @description
+	 * ⛔ `v-model:model-value` was tried first and REVERTED — measured
+	 * regression, not a style choice. Making the inner
+	 * `<origam-text-field>`'s `modelValue` CONTROLLED (both the prop AND
+	 * `onUpdate:modelValue` present) changes `useVModel`'s
+	 * controlled/uncontrolled detection for that field, which shifted the
+	 * render cascade that `useValidation`'s `watch(validationModel, …)`
+	 * (`validation.composable.ts:154`) relies on to observe the
+	 * `undefined -> value` transition once `validationValue` first
+	 * arrives through the two ref-gated `textFieldProps` /
+	 * `OrigamTextField`'s own `inputProps` hops. With the extra
+	 * reactivity hop, the watch's baseline read already saw the settled
+	 * value and never fired again — `rules` stopped being evaluated at
+	 * all (TU regression: `OrigamColorPickerField.spec.ts` "#693 …repli
+	 * reste le modele", `seen` went from `['#ff0000']` to `[]`).
+	 * `@input`/`@change` are plain NATIVE DOM event fallthrough (same
+	 * mechanism `@change` already used pre-fix, confirmed reaching the
+	 * real `<input>` — see the ticket's own addEventListener probe) and
+	 * touch none of TextField's internal v-model machinery.
+	 *
+	 * @description
+	 * A value is committed the instant it becomes a syntactically
+	 * COMPLETE CSS color (`isCompleteCssColor` — hex, functional
+	 * notation, named color, `var()`), never before. Typing `#ff00aa`
+	 * therefore commits progressively (`#ff0` alone is already a valid
+	 * 3-digit shorthand and commits; `#ff` does not, and is silently
+	 * REJECTED — not written to the model). Committing a syntactically
+	 * incomplete value would be a worse defect than the one this fixes.
+	 * An empty field clears to `null` — see the dedicated banner on the
+	 * empty-string branch below for why that's `null` and NOT
+	 * `COLOR_NULL` despite `handleClear` using the latter.
+	 *
+	 * @description
+	 * The underlying `<input>` is never visible (CSS positions it behind
+	 * the swatch/hex `colorSelection` span, see the `<style>` block below)
+	 * and is left UNCONTROLLED — its own native typed text is exactly
+	 * what the browser already shows, nothing here overwrites it. Only
+	 * the swatch/span (driven by `model`/`selectedValue`) is the real
+	 * visible readout.
+	 ********************************************************/
+	const commitTypedColor = (raw: string) => {
+		if (raw === '') {
+			/*********************************************************
+			 * `null`, NOT `COLOR_NULL` (#859)
+			 *
+			 * @description
+			 * Deliberate deviation from `handleClear`'s convention. The
+			 * template's selection-text span is gated on
+			 * `v-if="selectedValue"` (a TRUTHY check, not `!== null`), and
+			 * `COLOR_NULL` (`{h:0,s:0,v:0,a:1}`) is a truthy object —
+			 * writing it here renders the span with a stringified object
+			 * instead of hiding it (caught by this ticket's own e2e spec:
+			 * clearing the typed input left 1
+			 * `.origam-color-picker-field__selection-text` in the DOM
+			 * where 0 was expected). `null` is what the field's OWN
+			 * initial/untouched state already uses and correctly hides
+			 * the span.
+			 ********************************************************/
+			model.value = null
+			return
+		}
+
+		if (isCompleteCssColor(raw)) {
+			model.value = raw
+		}
+	}
 
 	/*********************************************************
 	 * effectiveValidationValue (#693)
@@ -294,14 +405,36 @@
 		'--origam-color-picker-edit__label---font-size': fontSize
 	}))
 
+	const { comboboxAriaAttrs, menuAriaProps } = usePopupDialogAria('origam-color-picker-field', () => (props.label ? t(props.label) : undefined), menu)
+
 	const menuProps = computed(() => {
 		const consumerContentProps = (props.menuProps?.contentProps ?? {}) as Record<string, any>
 
 		return {
 			...props.menuProps,
+			...menuAriaProps.value,
 			activatorProps: {
-				...(props.menuProps?.activatorProps || {}),
-				'aria-haspopup': 'colorpickerbox' // Set aria-haspopup to 'listbox'
+				/*********************************************************
+				 * role + aria-haspopup — #818
+				 *
+				 * @description
+				 * `'colorpickerbox'` was never a valid `aria-haspopup` token
+				 * (spec allows `false|true|menu|listbox|tree|grid|dialog`) —
+				 * axe-core's `aria-valid-attr-value` flagged it, measured
+				 * against a real browser. The popup is a free-form panel
+				 * (a color canvas + swatches), not a list of options, so
+				 * `'dialog'` is the correct token — same family as the
+				 * WAI-ARIA "Date Picker Dialog" pattern `OrigamDatePickerField`
+				 * uses right below.
+				 *
+				 * @description
+				 * #1308 — role + `aria-haspopup`/`aria-expanded` live on the <input>
+				 * (`comboboxAriaAttrs`), as in `OrigamSelect` (#1247).
+				 * `activator="parent"` is the role-less `.origam-field` wrapper, so the
+				 * menu's default ARIA is neutralised there.
+				 ********************************************************/
+				...MENU_WRAPPER_ARIA_RESET,
+				...(props.menuProps?.activatorProps || {})
 			},
 			contentProps: {
 				...consumerContentProps,
@@ -340,10 +473,12 @@
 			isFocused.value = true
 		}
 	}
-	const handleChange = () => {
+	const handleInput = (e: Event) => {
+		commitTypedColor((e.target as HTMLInputElement)?.value ?? '')
+	}
+	const handleChange = (e: Event) => {
 		if (matchesSelector(origamTextFieldRef.value, ':autofill') || matchesSelector(origamTextFieldRef.value, ':-webkit-autofill')) {
-			// (e.target as HTMLInputElement).value
-			// TODO -  Select date
+			commitTypedColor((e.target as HTMLInputElement)?.value ?? '')
 		}
 	}
 	const handleAfterLeave = () => {
@@ -364,7 +499,7 @@
 	 ********************************************************/
 
 	const textFieldProps = computed(() => {
-		return origamTextFieldRef.value?.filterProps(props, ['class', 'id', 'style', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused'])
+		return filterPropsOf(OrigamTextField, props, ['class', 'id', 'style', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused'])
 	})
 
 	const colorPickerProps = computed(() => {
@@ -393,38 +528,15 @@
 		return isDirty.value || (!isFocused.value && props.label && !props.persistentPlaceholder) ? undefined : props.placeholder
 	})
 	/*********************************************************
-	 * toggleLabel / accessibleLabel (#665)
+	 * Accessible name (#665, #1251)
 	 *
 	 * @description
-	 * This was previously named `label`, a bare `const` that SHADOWED the
-	 * `label` PROP (`IColorPickerFieldProps` -> `ITextFieldProps` ->
-	 * `IFieldProps.label`, `field.interface.ts:43`) inside this
-	 * `<script setup>` block. The template's `:aria-label="t(label)"` /
-	 * `:title="t(label)"` therefore always resolved to this toggle
-	 * wording, never to the field's own label — every
-	 * `<origam-color-picker-field>` announced "Open"/"Close" to assistive
-	 * tech regardless of its `label` prop. Renamed so the identifier can
-	 * no longer mask `props.label`. Same defect and same correction as
-	 * `OrigamSelect` (#622 / PR #656).
-	 *
-	 * @description
-	 * `<origam-field>` already renders a real `<label for>` (OrigamField ->
-	 * OrigamLabel, `for: id.value` / `text: props.label`) linked to this
-	 * very `<input>` via its `id`, so `props.label` is ALREADY the input's
-	 * accessible name whenever it is set. `accessibleLabel` keeps
-	 * `aria-label` / `title` consistent with that native label instead of
-	 * re-introducing a second, independently-maintained source of truth
-	 * for the same text — it falls back to `toggleLabel` only for a
-	 * labelless field, the one case where `<origam-field>` renders no
-	 * `<label for>` at all and the toggle wording is the only accessible
-	 * name available.
+	 * `aria-label` / `title` mirror `props.label` only. Without a `label`
+	 * prop NOTHING is emitted: the name then comes from an external
+	 * `<label for>` / the consumer's `aria-labelledby`, which an `aria-label`
+	 * would override (it ranks above `<label for>` in the name computation).
+	 * The open/close wording stays on the toggle button, not on the input.
 	 ********************************************************/
-	const toggleLabel = computed(() => {
-		return menu.value ? props.closeText : props.openText
-	})
-	const accessibleLabel = computed(() => {
-		return props.label || toggleLabel.value
-	})
 
 	watch(selectedValue, () => {
 		isFocused.value = hasSelectedValue.value
@@ -482,7 +594,13 @@
 >
 	.origam-color-picker-field {
 		:deep(.origam-field) {
-			--origam-field---padding-start: 0;
+			// #800 — l'unite est obligatoire : sans elle, `0` est un `<number>`
+			// et tout `max()` / `calc()` qui lit ce token JETTE sa declaration.
+			// Sans effet de rendu ici (mesure Chromium, avant/apres identiques) :
+			// ce champ est TOUJOURS prepended — le `#prependInner` du swatch est
+			// inconditionnel — donc son `padding-inline` vient de la regle
+			// `.origam-field--prepended`, qui n'utilise pas de `max()`.
+			--origam-field---padding-start: 0px;
 		}
 
 		:deep(.origam-field__prepend-inner) {

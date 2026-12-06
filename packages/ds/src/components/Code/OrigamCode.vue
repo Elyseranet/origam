@@ -44,11 +44,17 @@
 
 		<span v-if="compact && prompt" class="origam-code__prompt" aria-hidden="true" data-cy="origam-code-prompt">{{ prompt }}</span>
 
-		<div
+		<!--
+			#781: a section element, not a div with an explicit region role.
+			It maps to the region role natively once named, and the scroller
+			label is never empty. Tabindex 0 stays on purpose: the box scrolls,
+			and a scroll container no keyboard can reach fails WCAG 2.1.1
+			(axe-core scrollable-region-focusable).
+		-->
+		<section
 				class="origam-code__scroller"
 				:aria-label="scrollerLabel"
 				:style="scrollerStyles"
-				role="region"
 				tabindex="0"
 		>
 			<pre class="origam-code__pre" :class="preClasses"><code
@@ -56,7 +62,7 @@
 					class="origam-code__code"
 					:data-lang="lang"
 			></code></pre>
-		</div>
+		</section>
 
 		<origam-btn
 				v-if="copyable && compact"
@@ -106,6 +112,8 @@
 	import type { ICodeEmits, ICodeProps, ICodeSlots } from '../../interfaces/Code/code.interface'
 
 	import { parseHighlightLines } from '../../utils/Code/parse-highlight-lines.util'
+	import { trimBlankLines } from '../../utils/Code/trim-blank-lines.util'
+	import { warnAsyncRejection } from '../../utils/Commons/console.util'
 
 	/*********************************************************
 	 * Global
@@ -142,7 +150,10 @@
 		prompt: undefined,
 		code: undefined,
 		highlightLines: null,
-		filename: undefined
+		filename: undefined,
+		hideHeader: false,
+		flat: false,
+		scrollerAriaLabel: undefined
 	})
 
 	const emit = defineEmits<ICodeEmits>()
@@ -196,6 +207,8 @@
 	 * generique d'origine.
 	 ********************************************************/
 	const scrollerLabel = computed(() => {
+		if (props.scrollerAriaLabel) return props.scrollerAriaLabel
+
 		if (props.filename) return t('origam.code.scroller_aria_label_filename', {filename: props.filename})
 
 		if (props.lang && props.lang !== CODE_LANG.PLAINTEXT) return t('origam.code.scroller_aria_label_lang', {lang: props.lang})
@@ -230,7 +243,7 @@
 	const sourceCode = computed(() => {
 		if (typeof props.code === 'string') return props.code
 		const fromSlot = extractSlotText()
-		return fromSlot.replace(/^\n+/, '').replace(/\n+$/, '')
+		return trimBlankLines(fromSlot)
 	})
 
 	/*********************************************************
@@ -280,6 +293,8 @@
 		return new Set(arr)
 	})
 
+	const onRebuildRejection = (err: unknown): void => warnAsyncRejection('OrigamCode', err)
+
 	async function rebuild () {
 		const token = ++_renderToken
 		isHighlighting.value = true
@@ -287,6 +302,21 @@
 			const html = await highlight(formattedCode.value, props.lang)
 			if (token !== _renderToken) return
 			paintIntoDom(html)
+		} catch (err) {
+			/*********************************************************
+			 * #1189 — safety net
+			 *
+			 * @description
+			 * Whatever rejects upstream, the block must never stay empty:
+			 * paint the code as plain escaped rows, same path as the `null`
+			 * highlighter fallback.
+			 ********************************************************/
+			console.warn('[origam] OrigamCode: highlighting failed — rendering plain code.', err)
+			if (token === _renderToken) {
+				const plain = document.createElement('div')
+				plain.textContent = formattedCode.value
+				paintIntoDom(plain.innerHTML)
+			}
 		} finally {
 			if (token === _renderToken) isHighlighting.value = false
 		}
@@ -309,7 +339,14 @@
 		// Split on line spans. shiki emits `<span class="line">…</span>\n`
 		// per logical line; the regex preserves the order and lets us wrap
 		// each one with our own row container.
-		const lines = inner.split(/\n/).filter((l, idx, arr) => !(idx === arr.length - 1 && l.trim() === ''))
+		/*********************************************************
+		 * Trailing newline (#1216)
+		 *
+		 * @description
+		 * A source ending in a newline makes shiki emit a last EMPTY `.line`
+		 * span: drop it so the trailing newline gets no line number.
+		 ********************************************************/
+		const lines = inner.split(/\n/).filter((l, idx, arr) => !(idx === arr.length - 1 && l.replace(/<span class="line"><\/span>/, '').trim() === ''))
 		const highlightSet = highlightedLines.value
 		const rows = lines.map((line, i) => {
 			const lineNo = i + 1
@@ -325,7 +362,7 @@
 
 	watch(
 		[formattedCode, () => props.lang],
-		() => { void rebuild() },
+		() => { rebuild().catch(onRebuildRejection) },
 		{ immediate: false }
 	)
 
@@ -340,7 +377,7 @@
 		})
 	})
 
-	onMounted(() => { void rebuild() })
+	onMounted(() => { rebuild().catch(onRebuildRejection) })
 
 	/*********************************************************
 	 * Copy-to-clipboard with feedback.
@@ -372,7 +409,7 @@
 	/*********************************************************
 	 * Class & Style.
 	 ********************************************************/
-	const showHeader = computed(() => !props.compact && (!!props.filename || !!slots.header || props.copyable))
+	const showHeader = computed(() => !props.compact && !props.hideHeader && (!!props.filename || !!slots.header || props.copyable))
 
 	/**
 	 * Compact-mode copy control is an icon button, not a text "Copy". It swaps
@@ -398,22 +435,23 @@
 			'origam-code--wrap': props.wrap,
 			'origam-code--has-header': showHeader.value,
 			'origam-code--copyable': props.copyable,
-			'origam-code--max-height': props.maxHeight != null
+			'origam-code--max-height': props.maxHeight != null,
+			'origam-code--flat': props.flat
 		},
-		borderClasses.value,
-		roundedClasses.value,
-		elevationClasses.value,
+		props.flat ? [] : borderClasses.value,
+		props.flat ? [] : roundedClasses.value,
+		props.flat ? [] : elevationClasses.value,
 		paddingClasses.value,
-		marginClasses.value,
+		props.flat ? [] : marginClasses.value,
 		colorClasses.value,
 		props.class
 	])
 
 	const codeStyles = computed(() => [
-		borderStyles.value,
-		roundedStyles.value,
+		props.flat ? {} : borderStyles.value,
+		props.flat ? {} : roundedStyles.value,
 		paddingStyles.value,
-		marginStyles.value,
+		props.flat ? {} : marginStyles.value,
 		colorStyles.value,
 		dimensionStyles.value,
 		typographyStyles.value,
@@ -487,6 +525,13 @@
 		white-space: nowrap;
 	}
 
+	.origam-code--flat {
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		margin: 0;
+	}
+
 	.origam-code__prompt {
 		flex: none;
 		color: var(--origam-code__prompt---color);
@@ -495,8 +540,7 @@
 
 	.origam-code__copy--compact {
 		flex: none;
-		--origam-btn---min-height: 0;
-		--origam-btn---min-width: 0;
+		--origam-btn---min-width: 0px;
 		--origam-btn---height: auto;
 		--origam-btn---padding-block: var(--origam-code__compact-copy---padding-block);
 		--origam-btn---padding-inline: var(--origam-code__compact-copy---padding-inline);
@@ -539,8 +583,7 @@
 	}
 
 	.origam-code__copy {
-		--origam-btn---min-height: 0;
-		--origam-btn---min-width: 0;
+		--origam-btn---min-width: 0px;
 		--origam-btn---border-radius: var(--origam-code__copy---border-radius);
 		--origam-btn---font-size: var(--origam-code__copy---font-size);
 		--origam-btn---color: var(--origam-code__copy---color);
@@ -589,7 +632,11 @@
 		display: block;
 		padding-inline: var(--origam-code__row---padding-inline);
 		white-space: pre;
-		min-height: var(--origam-code---line-height);
+		/**
+		 * 1lh = the row's own computed line-height. The token is unitless (1.6),
+		 * so it was an invalid min-height and an empty row collapsed to 0 px (#1216).
+		 */
+		min-height: 1lh;
 	}
 
 	.origam-code--wrap .origam-code__row {
@@ -661,31 +708,39 @@
 	 * when `data-mode="dark"`. Legacy single-axis `data-theme="dark"` (no
 	 * `data-mode` present) is still honoured, and `prefers-color-scheme` is the
 	 * fallback ONLY when neither axis pins a choice (SSR / un-themed host). */
-	.origam-code__code span {
-		color: var(--shiki-light);
+	/* #1532 — the mode is read from the NEAREST `[data-mode]` ancestor, not from
+	 * `html` only, so an `<OrigamThemeProvider mode>` sub-tree (dark in a light
+	 * page, light in a dark page) paints its own colours. `--origam-code-dark-on`
+	 * is an INHERITED switch: empty value (valid) = dark, `initial` (guaranteed
+	 * invalid) = light; the nearest declaration wins. A token's dark colour
+	 * `var(--origam-code-dark-on) var(--shiki-dark)` is therefore invalid in light,
+	 * and `color` falls back to `--shiki-light`. */
+	:where(:root) {
+		--origam-code-dark-on: initial;
 	}
 
-	.origam-code .shiki {
-		background-color: var(--shiki-light-bg, transparent);
+	[data-mode="dark"],
+	html:not([data-mode])[data-theme="dark"] {
+		--origam-code-dark-on: ;
 	}
 
-	html[data-mode="dark"] .origam-code__code span,
-	html:not([data-mode])[data-theme="dark"] .origam-code__code span {
-		color: var(--shiki-dark);
-	}
-
-	html[data-mode="dark"] .origam-code .shiki,
-	html:not([data-mode])[data-theme="dark"] .origam-code .shiki {
-		background-color: var(--shiki-dark-bg, transparent);
+	[data-mode="light"] {
+		--origam-code-dark-on: initial;
 	}
 
 	@media (prefers-color-scheme: dark) {
-		html:not([data-mode]):not([data-theme="light"]):not([data-theme="dark"]) .origam-code__code span {
-			color: var(--shiki-dark);
+		html:not([data-mode]):not([data-theme="light"]):not([data-theme="dark"]) {
+			--origam-code-dark-on: ;
 		}
+	}
 
-		html:not([data-mode]):not([data-theme="light"]):not([data-theme="dark"]) .origam-code .shiki {
-			background-color: var(--shiki-dark-bg, transparent);
-		}
+	.origam-code__code span {
+		--origam-code-dark-fg: var(--origam-code-dark-on) var(--shiki-dark);
+		color: var(--origam-code-dark-fg, var(--shiki-light));
+	}
+
+	.origam-code .shiki {
+		--origam-code-dark-bg: var(--origam-code-dark-on) var(--shiki-dark-bg, transparent);
+		background-color: var(--origam-code-dark-bg, var(--shiki-light-bg, transparent));
 	}
 </style>

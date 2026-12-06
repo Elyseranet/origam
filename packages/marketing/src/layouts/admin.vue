@@ -122,13 +122,13 @@ async function handleLogout () {
 
 .admin-appbar {
     --origam-toolbar---background: var(--origam-color__surface---default, #ffffff);
-    --origam-title---font-size: var(--origam-font-size---base, 1rem);
+    --origam-title---font-size: var(--origam-font__size---lg, 1rem);
     --origam-title---font-weight: 700;
     --origam-layout---position-left: 0px;
     border-block-end: 1px solid var(--origam-color__border---default, rgba(0, 0, 0, 0.08));
 
     &__btn {
-        --origam-btn---font-size: var(--origam-font-size---sm, 0.875rem);
+        --origam-btn---font-size: var(--origam-font__size---md, 0.875rem);
     }
 }
 

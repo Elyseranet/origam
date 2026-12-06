@@ -1,43 +1,34 @@
-export interface IRoadmapStatusItem {
-    labelKey: string
-    done: boolean
-}
-
-export interface IRoadmapWaveItem {
-    nameKey: string
-    noteKey?: string
-    done: boolean
-}
-
-export interface IRoadmapWave {
-    titleKey: string
-    items: IRoadmapWaveItem[]
-}
+import type { TCatalogPastel } from '~/types/catalog-tile.type'
 
 export interface IRoadmapPhaseItem {
     titleKey: string
     descriptionKey: string
-    icon: string
-    effortKey?: string
+    /** The one item of the page the owner wants to stand out (3.0.0, #1648): lavender pastel. */
+    highlight?: boolean
 }
 
 export interface IRoadmapPhase {
     id: string
     eyebrowKey: string
     titleKey: string
-    intent: 'primary' | 'secondary' | 'warning' | 'info' | 'success'
-    icon: string
     items: IRoadmapPhaseItem[]
 }
 
-export interface IRoadmapWave4Component {
-    nameKey: string
-    noteKey: string
-    icon: string
+/**
+ * One category pavé of the catalogue index.
+ *
+ * `count` and `dataCy` are resolved in the page's `computed`: the template
+ * must stay free of expressions.
+ */
+export interface IRoadmapCatalogueGroup {
+    key: string
+    label: string
+    count: number
+    dataCy: string
+    pastel: TCatalogPastel
 }
 
 export interface IRoadmapStat {
     value: string
     labelKey: string
-    icon: string
 }

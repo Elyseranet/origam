@@ -7,6 +7,9 @@
     "open": "Ouvrir",
     "close": "Fermer",
     "dismiss": "Dismiss",
+    "select": {
+      "remove_item": "Retirer {title}"
+    },
     "confirm_edit": {
       "ok": "OK",
       "cancel": "Annuler"
@@ -51,6 +54,12 @@
         "placeholder": "Entrer une date"
       }
     },
+    "date_picker_controls": {
+      "prev": "Précédent",
+      "next": "Suivant",
+      "choose_month": "Choisir le mois, actuellement {0}",
+      "choose_year": "Choisir l'année, actuellement {0}"
+    },
     "no_data_text": "Aucune donnée disponible",
     "bracket": {
       "aria_label": "Tableau du tournoi",
@@ -83,6 +92,7 @@
       "pause": "Mettre le carrousel en pause",
       "play": "Lancer le carrousel",
       "slide": "diapositive",
+      "role_description": "carrousel",
       "aria_label": {
         "delimiter": "Diapositive {0} de {1}"
       }
@@ -116,7 +126,16 @@
     },
     "password_field": {
       "show": "Afficher le mot de passe",
-      "hide": "Masquer le mot de passe"
+      "hide": "Masquer le mot de passe",
+      "requirement_min_length": "Au moins {count} caractères",
+      "requirement_uppercase": "Au moins 1 majuscule",
+      "requirement_number": "Au moins 1 chiffre",
+      "requirement_special": "Au moins 1 caractère spécial",
+      "message_min_length": "{count} caractères",
+      "message_tiny": "une minuscule",
+      "message_uppercase": "une majuscule",
+      "message_number": "un chiffre",
+      "message_special": "un caractère spécial (!@#$%)"
     },
     "file_field": {
       "counter": "{0} fichier(s)",
@@ -157,8 +176,8 @@
       "page": "Page",
       "of": "sur",
       "info": "Affichage de {0}-{1} sur {2}",
-      "next": "Suivant",
-      "previous": "Précédent"
+      "next": "Suivante",
+      "previous": "Précédente"
     },
     "code": {
       "copy": "Copier",
@@ -168,6 +187,11 @@
       "scroller_aria_label": "Bloc de code, zone défilante",
       "scroller_aria_label_filename": "{filename}, bloc de code, zone défilante",
       "scroller_aria_label_lang": "Bloc de code {lang}, zone défilante"
+    },
+    "code_group": {
+      "tabs_aria_label": "Variantes du code",
+      "scroller_aria_label": "{label}, bloc de code {position} sur {total}, zone défilante",
+      "scroller_aria_label_group": "{group}, {label}, bloc de code {position} sur {total}, zone défilante"
     },
     "qr_code": {
       "aria_label": "QR code pour {value}"
@@ -197,6 +221,10 @@
     "data_table_row": {
       "expand_row": "Développer la ligne",
       "collapse_row": "Réduire la ligne"
+    },
+    "data_table_group_header_row": {
+      "expand_group": "Développer le groupe",
+      "collapse_group": "Réduire le groupe"
     },
     "rating": {
       "aria_label": {
@@ -286,7 +314,9 @@
     "command_palette": {
       "aria_label": "Palette de commandes",
       "placeholder": "Rechercher…",
-      "empty_text": "Aucun résultat"
+      "empty_text": "Aucun résultat",
+      "footer_navigate": "Naviguer",
+      "footer_select": "Sélectionner"
     },
     "chart": {
       "aria_label": "Graphique",
@@ -303,17 +333,22 @@
       "box_plot": {
         "aria_label": "boîte à moustaches",
         "desc_one": "Boîte à moustaches avec {count} catégorie.",
-        "desc_other": "Boîte à moustaches avec {count} catégories."
+        "desc_other": "Boîte à moustaches avec {count} catégories.",
+        "box_aria_label": "{0} : min={1} Q1={2} médiane={3} Q3={4} max={5}"
       },
       "bullet": {
         "aria_label": "graphique à puce",
         "desc_one": "Graphique à puce avec {count} indicateur.",
-        "desc_other": "Graphique à puce avec {count} indicateurs."
+        "desc_other": "Graphique à puce avec {count} indicateurs.",
+        "bullet_aria_label": "{0} : valeur {1}, cible {2}, {3} % d'atteinte"
       },
       "candlestick": {
         "aria_label": "graphique en chandeliers",
         "desc_one": "Graphique en chandeliers avec {count} chandelier.",
-        "desc_other": "Graphique en chandeliers avec {count} chandeliers."
+        "desc_other": "Graphique en chandeliers avec {count} chandeliers.",
+        "direction_bullish": "haussier",
+        "direction_bearish": "baissier",
+        "candle_aria_label": "{0} : {1}, ouverture {2}, plus haut {3}, plus bas {4}, clôture {5}"
       },
       "gauge": {
         "aria_label": "jauge",
@@ -344,12 +379,15 @@
         "aria_label": "diagramme de Pareto",
         "cumulative_label": "% cumulé",
         "desc_one": "Diagramme de Pareto avec {count} catégorie, triée par valeur décroissante.",
-        "desc_other": "Diagramme de Pareto avec {count} catégories, triées par valeur décroissante."
+        "desc_other": "Diagramme de Pareto avec {count} catégories, triées par valeur décroissante.",
+        "bar_aria_label": "{0} : {1} ({2} %, cumul {3} %)"
       },
       "pictorial": {
         "aria_label": "graphique pictural",
         "desc_one": "Graphique pictural avec {count} colonne.",
-        "desc_other": "Graphique pictural avec {count} colonnes."
+        "desc_other": "Graphique pictural avec {count} colonnes.",
+        "fill_column_aria_label": "{0} : {1} — {2} % du maximum",
+        "column_aria_label": "{0} : {1} ({2} icônes sur {3})"
       },
       "range_selector": {
         "aria_label": "Sélecteur de plage du graphique"
@@ -477,6 +515,10 @@
     "treeview": {
       "aria_label": "Arborescence de fichiers",
       "node_children_aria_label": "Contenu de {0}"
+    },
+    "slider_field": {
+      "thumb_start_aria_label": "{0} (début)",
+      "thumb_end_aria_label": "{0} (fin)"
     }
   }
 }

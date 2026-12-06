@@ -1,0 +1,3 @@
+{
+"OrigamMain::#0": {"roots":[{"id":"OrigamLayout","componentName":"OrigamLayout","props":{"style":"height: 280px; border: 1px dashed var(--origam-color__border---default, #ccc);"},"children":{"default":[{"id":"OrigamMain","componentName":"OrigamMain","props":{"tag":"main"},"children":{"default":[{"id":"div","componentName":"html:div","props":{"class":"demo-content"},"slotContent":"Main content"}]}}]}}],"approximations":[]}
+}

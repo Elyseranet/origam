@@ -1,0 +1,3 @@
+{
+"OrigamBracketCompetitor::Default": {"roots":[{"id":"div-2","componentName":"html:div","props":{"style":"display:flex;flex-direction:column;gap:8px;width:240px;"},"children":{"default":[{"id":"OrigamBracketCompetitor-1","componentName":"OrigamBracketCompetitor","props":{"competitor":{"id":"tl","name":"Team Liquid","seed":3,"avatar":"https://i.pravatar.cc/40?img=12"},"score":2,"color":"primary","isWinner":false,"isLoser":false,"advantageRounds":0,"showScore":true,"showSeed":true,"interactive":true,"tag":"div"}}]}}],"approximations":[]}
+}

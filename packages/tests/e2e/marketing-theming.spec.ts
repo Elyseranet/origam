@@ -29,6 +29,7 @@ import AxeBuilder from '@axe-core/playwright'
 import * as path from 'node:path'
 import * as fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { waitForHydration } from './_support/hydration'
 
 // ── helpers ────────────────────────────────────────────────────────────────
 
@@ -58,7 +59,9 @@ async function getBodyBg (page: Page): Promise<string> {
 
 // ── constants ──────────────────────────────────────────────────────────────
 
-const BRANDS = ['sobre', 'glass', 'geek', 'cartoon', 'editorial', 'material', 'ecom', 'apple'] as const
+// #1515 — le site rend toujours `origam` (le cookie de marque est ignoré) ; les 8 marques
+// restent enregistrées pour les sous-arbres, couverts par marketing-theme-live-switch.spec.ts.
+const BRANDS = ['enso'] as const
 const MODES  = ['light', 'dark'] as const
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -86,21 +89,13 @@ test.describe('A · Vérif finale install model', () => {
     // ── A2. body background = token surface-default ───────────────────────
 
     test.describe('A2 · body bg token-driven', () => {
-        test('sobre/dark = rgb(10, 10, 10)', async ({ page }) => {
-            await page.goto('/'); await applyTheme(page, 'sobre', 'dark')
-            expect(await getBodyBg(page)).toBe('rgb(10, 10, 10)')
+        test('origam/dark = rgb(27, 17, 39)', async ({ page }) => {
+            await page.goto('/'); await applyTheme(page, 'origam', 'dark')
+            expect(await getBodyBg(page)).toBe('rgb(27, 17, 39)')
         })
-        test('sobre/light = rgb(255, 255, 255)', async ({ page }) => {
-            await page.goto('/'); await applyTheme(page, 'sobre', 'light')
-            expect(await getBodyBg(page)).toBe('rgb(255, 255, 255)')
-        })
-        test('apple/dark = rgb(0, 0, 0)', async ({ page }) => {
-            await page.goto('/'); await applyTheme(page, 'apple', 'dark')
-            expect(await getBodyBg(page)).toBe('rgb(0, 0, 0)')
-        })
-        test('geek/dark = rgb(10, 6, 18)', async ({ page }) => {
-            await page.goto('/'); await applyTheme(page, 'geek', 'dark')
-            expect(await getBodyBg(page)).toBe('rgb(10, 6, 18)')
+        test('origam/light = rgb(247, 245, 239)', async ({ page }) => {
+            await page.goto('/'); await applyTheme(page, 'origam', 'light')
+            expect(await getBodyBg(page)).toBe('rgb(247, 245, 239)')
         })
         test('cada brand dark a une bg rgb valide (tokens injectés)', async ({ page }) => {
             await page.goto('/')
@@ -169,50 +164,25 @@ test.describe('A · Vérif finale install model', () => {
         expect(fs.existsSync(cssFile), `${cssFile} ne doit plus exister`).toBe(false)
         expect(fs.existsSync(scssFile), `${scssFile} ne doit plus exister`).toBe(false)
 
-        const buildScript = fs.readFileSync(
-            path.join(REPO_ROOT, 'packages/ds/scripts/build-tokens.mjs'),
-            'utf-8'
-        )
-        expect(buildScript, 'le générateur ré-écrit themes-all.css — la branche morte est revenue')
-            .not.toContain('themes-all.css')
+        // #835 — la 4e assertion de ce test lisait `packages/ds/scripts/build-tokens.mjs`
+        // et vérifiait que ce générateur ne réécrivait plus `themes-all.css`. Le fichier
+        // a été supprimé le 2026-08-31 (pipeline Style Dictionary retiré, voir CLAUDE.md
+        // « Design tokens ») : il n'y a plus de générateur du tout, donc plus rien contre
+        // quoi cette assertion puisse échouer OU passer avec un sens — elle ne faisait
+        // que crasher (ENOENT). Retirée : les deux assertions ci-dessus (exports
+        // package.json + fichiers CSS/SCSS absents) restent, et couvrent encore un objet
+        // réel. Si le pipeline est un jour réintroduit, cette régression statique devra
+        // être réécrite contre le nouveau générateur — pas restaurée telle quelle.
     })
 
-    // ── A5. ThemeSwitcher — exactement 8 options ─────────────────────────
+    // ── A5. #1515 — plus de sélecteur de marque dans l'appbar ─────────────
 
-    test.describe('A5 · ThemeSwitcher — 8 brands installedThemes', () => {
-        test('8 options [role=option] dans le menu', async ({ page }) => {
-            await page.goto('/')
-            await page.waitForLoadState('networkidle')
-
-            // Le ThemeSwitcher rend un OrigamBtn qui contient .theme-switcher__label.
-            // On cible le bouton parent du span — le span seul ne déclenche pas le menu.
-            const activatorBtn = page.locator('button:has(.theme-switcher__label)').first()
-            await activatorBtn.click()
-            await page.waitForTimeout(600)
-
-            // OrigamMenu téléporte le contenu dans le body via un <div role="menu" ...>
-            // Les OrigamListItem portent role="option".
-            const options = page.locator('[role="option"]')
-            await options.first().waitFor({ state: 'visible', timeout: 3000 }).catch(() => {})
-            const count = await options.count()
-
-            expect(count, `ThemeSwitcher: ${count} options, attendu 8`).toBe(8)
-        })
-
-        test("aucune option ne porte le label 'origam'", async ({ page }) => {
-            await page.goto('/')
-            await page.waitForLoadState('networkidle')
-            const activatorBtn = page.locator('button:has(.theme-switcher__label)').first()
-            await activatorBtn.click()
-            await page.waitForTimeout(600)
-
-            const options = page.locator('[role="option"]')
-            await options.first().waitFor({ state: 'visible', timeout: 3000 }).catch(() => {})
-            const labels = await options.allTextContents()
-            for (const label of labels) {
-                expect(label.toLowerCase()).not.toContain('origam')
-            }
-        })
+    test('A5 · l\'appbar n\'a plus de menu de marque, le bouton clair / sombre reste', async ({ page }) => {
+        await page.goto('/')
+        await waitForHydration(page)
+        await expect(page.getByRole('button', { name: 'Switch brand theme' })).toHaveCount(0)
+        await expect(page.locator('[data-cy^="theme-menu-"]')).toHaveCount(0)
+        await expect(page.getByRole('button', { name: 'Toggle light and dark mode' })).toHaveCount(1)
     })
 
 })

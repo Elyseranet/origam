@@ -50,7 +50,8 @@ export const ecomLightTheme: IOrigamTheme = {
                     bg: 'transparent',
                     bgHover: 'rgba(225, 29, 72, 0.06)',
                     bgDisabled: 'transparent',
-                    fg: '#e11d48',
+                    // #819 — l'encre du texte `ghost` suit `primary.fgSubtle` (#be123c, 5.93:1 sur la creme) : #e11d48 mesurait 4.43:1 (AA 4.5:1).
+                    fg: 'var(--origam-color__action--primary---fgSubtle)',
                     fgDisabled: '#a3a3a3'
                 }
             },
@@ -118,7 +119,7 @@ export const ecomLightTheme: IOrigamTheme = {
         'origam-btn-group': { variant: 'flat', rounded: 'sm', elevation: 1 },
         'origam-btn-toggle': { variant: 'flat', rounded: 'sm', elevation: 1 },
         'origam-card': { rounded: 'md', border: true, flat: false, elevation: 1 },
-        'origam-chip': { variant: 'outlined', rounded: 'sm', border: true, pill: false },
+        'origam-chip': { rounded: 'sm', border: true, pill: false },
         'origam-alert': { rounded: 'sm', border: true },
         'origam-field': { variant: 'outlined', rounded: 'sm', border: true },
         'origam-text-field': { variant: 'outlined', rounded: 'sm', border: true },
@@ -175,7 +176,10 @@ export const ecomLightTheme: IOrigamTheme = {
         // dédié posé plus bas (`--origam-switch__thumb---background-color:
         // #ffffff`, constant, même valeur les 2 modes) pour honorer "thumb
         // blanc".
-        'origam-switch': { rounded: 'sm', border: true },
+        // #931 — `border: true` retiré (doublon depuis #919, cf. cartoon.theme.ts
+        // pour le détail mesuré). La prop peignait le wrapper racine et l'anneau
+        // du pouce, jamais le track : celui-ci garde le 1px du défaut DS (#727).
+        'origam-switch': { rounded: 'sm' },
         // SliderField (Refs #36) — ⚠️ BLOQUÉ, confirmé EMPIRIQUEMENT
         // (Playwright) : `OrigamSliderField.vue` utilise un simple
         // `withDefaults(defineProps<...>(), {...})` (grep confirmé, PAS de
@@ -221,10 +225,20 @@ export const ecomLightTheme: IOrigamTheme = {
         // #35's verified pattern) — `color` est la SEULE route thémable (pas
         // de cssVar dédiée sur BreadcrumbItem, vérifié — `--origam-breadcrumb-item
         // ---color-token` existe mais n'est jamais défini nulle part, mort).
-        // Valeur light ici (#e11d48 = action.primary.bg) ; ecomDarkTheme
-        // surcharge avec fgSubtle (#fb7185, spec explicite — divergence réelle
-        // de token, pas juste une valeur adaptée).
-        'origam-breadcrumb-item': { color: 'var(--origam-color__action--primary---bg)' },
+        // ⛔ CORRECTIF CONTRASTE (Refs #871) : ce bloc posait
+        // `action.primary---bg` (#e11d48) comme ENCRE, sur la surface creme
+        // #fff7f0 → 4.43:1, juste sous le seuil AA de 4.5:1. Bascule sur
+        // `action.primary---fgSubtle` (#be123c) → 5.93:1.
+        //
+        // C'est une erreur de ROLE, pas de valeur : `bg` est un jeton de
+        // SURFACE, `fgSubtle` est la teinte de l'intention prevue pour ETRE
+        // LUE sur une surface neutre. ecomDarkTheme posait deja `fgSubtle`
+        // pour son propre override — le bloc clair etait le seul des deux a
+        // se tromper de jeton. Les deux modes sont maintenant symetriques.
+        //
+        // Ecart visuel : rose-600 → rose-700, un cran plus profond sur un
+        // texte de lien. La famille de teinte ne bouge pas.
+        'origam-breadcrumb-item': { color: 'var(--origam-color__action--primary---fgSubtle)' },
         'origam-snackbar': { rounded: 'sm', border: true, elevation: 2 }
     },
     cssVars: {
@@ -243,7 +257,6 @@ export const ecomLightTheme: IOrigamTheme = {
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
         '--origam-btn---box-shadow-ghost': 'none',
-        '--origam-btn---border-radius': 'var(--origam-radius---btn, 6px)',
         '--origam-card---border-style': 'solid',
         '--origam-card---border-top-width': '1px',
         '--origam-card---border-right-width': '1px',
@@ -302,7 +315,8 @@ export const ecomLightTheme: IOrigamTheme = {
         // Valeur light ici ; ecomDarkTheme surcharge la couleur (rgba avec la
         // teinte rose dark #f43f5e).
         '--origam-field---focus-ring-width': '3px',
-        '--origam-field---focus-ring-color': 'rgba(225, 29, 72, 0.18)',
+        // #970 — anneau opaque dans la teinte de marque (border.focus) : le glow a 0.18 d'alpha mesurait 1.32:1 (< 3:1, WCAG 1.4.11).
+        '--origam-field---focus-ring-color': 'var(--origam-color__border---focus)',
         '--origam-field---focus-ring-offset': '0px',
         // Erreur : `--origam-field--error---border-color` défaut =
         // var(--origam-color__feedback--danger---border) = #dc2626 (light) /
@@ -498,7 +512,30 @@ export const ecomDarkTheme: IOrigamTheme = {
                     bgHover: '#fb7185',
                     bgSubtle: 'rgba(244, 63, 94, 0.14)',
                     bgDisabled: '#3d2518',
-                    fg: '#ffffff',
+                    // ⛔ CORRECTIF CONTRASTE (Refs #871) : #ffffff sur
+                    // #f43f5e = 3.67:1 (echec WCAG AA, seuil 4.5:1 pour du
+                    // texte). #1a0f0a sur #f43f5e = 5.12:1.
+                    //
+                    // Meme cause exacte qu'apple.theme.ts : le mode sombre
+                    // eclaircit l'accent (rose-600 #e11d48 en clair ->
+                    // rose-500 #f43f5e ici) et gardait l'encre blanche du
+                    // jumeau clair. Mesure sur
+                    // `--origam-badge__badge---{background-color,color}`, qui
+                    // lit `action.primary.{bg,fg}` — comme
+                    // `--origam-btn--primary---*`.
+                    //
+                    // ⚠️ ON NE TOUCHE PAS A L'ACCENT #f43f5e : la spec le
+                    // fixe explicitement pour le sombre (cf. le commentaire
+                    // du bloc `components` plus bas, qui distingue #f43f5e de
+                    // #fb7185). C'est l'encre qui etait fausse, pas la teinte.
+                    //
+                    // #1a0f0a = `text.inverse` de cette palette, et c'est
+                    // DEJA la convention du fichier : les QUATRE intentions
+                    // `feedback` sombres encrent leur accent eclairci en
+                    // #1a0f0a. `action.primary` etait la seule exception, et
+                    // #ffffff y etait de toute facon un intrus — tout le
+                    // reste du bloc `text` sombre est en creme #fff7f0.
+                    fg: '#1a0f0a',
                     fgSubtle: '#fb7185',
                     fgDisabled: '#a3786a'
                 },
@@ -556,7 +593,7 @@ export const ecomDarkTheme: IOrigamTheme = {
                 }
             },
             'btn-primary-bg': '#f43f5e',
-            'btn-primary-text': '#ffffff',
+            'btn-primary-text': '#0a0a0a',
             'btn-secondary-bg': 'transparent',
             'btn-secondary-border': 'rgba(251, 146, 60, 0.30)',
             'btn-secondary-text': '#fff7f0'
@@ -582,6 +619,12 @@ export const ecomDarkTheme: IOrigamTheme = {
         // correspond à action.primary.fgSubtle (PAS action.primary.bg =
         // #f43f5e, une teinte différente) : divergence réelle de token,
         // override dédié nécessaire (même pattern qu'editorial.theme.ts #35).
+        //
+        // ⚠️ Depuis #871, ecomLightTheme pose LUI AUSSI `fgSubtle` (il posait
+        // `bg`, qui tombait à 4.43:1 sur la crème). Cet override devient donc
+        // une redite de la valeur héritée. Il est CONSERVÉ à dessein : c'est
+        // lui qui porte la spec #36, et il garde le sombre épinglé si la
+        // valeur claire rebouge un jour.
         'origam-breadcrumb-item': { color: 'var(--origam-color__action--primary---fgSubtle)' }
     },
     cssVars: {
@@ -600,7 +643,6 @@ export const ecomDarkTheme: IOrigamTheme = {
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
         '--origam-btn---box-shadow-ghost': 'none',
-        '--origam-btn---border-radius': 'var(--origam-radius---btn, 6px)',
         '--origam-card---border-style': 'solid',
         '--origam-card---border-top-width': '1px',
         '--origam-card---border-right-width': '1px',
@@ -637,7 +679,7 @@ export const ecomDarkTheme: IOrigamTheme = {
 
         // ── Field focus (Refs #36) — teinte rose dark (#f43f5e), même
         // mécanisme/limitation qu'en light (cf. commentaire ecomLightTheme).
-        '--origam-field---focus-ring-color': 'rgba(244, 63, 94, 0.18)',
+        '--origam-field---focus-ring-color': 'var(--origam-color__border---focus)',
 
         // ── Overlay scrim (Refs #36) — valeur DIFFÉRENTE du light
         // (rgba(0,0,0,.62) vs rgba(26,15,10,.55), spec explicite), pas juste
@@ -671,7 +713,17 @@ export const ecomDarkTheme: IOrigamTheme = {
         // ── Switch thumb (Refs #36) — même override que light : "thumb
         // blanc" constant, ne doit PAS suivre surface.default (qui serait
         // brun foncé #1a0f0a en dark sans cet override, vérifié).
-        '--origam-switch__thumb---background-color': '#ffffff'
+        '--origam-switch__thumb---background-color': '#ffffff',
+        // #919 — le pouce fixe blanc ci-dessus rend le dosage DS par défaut
+        // (color-mix 60 %, packages/ds/src/assets/css/tokens/dark.css) trop
+        // clair en dark : track-vs-page passait (6.83:1) mais pouce-vs-track
+        // tombait a 2.75:1 (mesure Playwright/Chromium — un pouce blanc fixe
+        // se rapproche trop d'un track qui monte vers le blanc). Dosage reduit
+        // a 48 % (meme raisonnement que glass.theme.ts) pour satisfaire les
+        // deux contraintes a la fois. Remesure : track-vs-page 4.77:1,
+        // pouce-vs-track 3.95:1. Le light n'a pas besoin de cet override : il
+        // passe deja les deux contraintes au dosage DS par defaut (60 %).
+        '--origam-switch__track---background-color': 'color-mix(in srgb, var(--origam-color__text---primary) 48%, var(--origam-color__surface---default))'
     }
 }
 

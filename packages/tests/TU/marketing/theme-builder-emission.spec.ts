@@ -28,9 +28,7 @@ const stubEntries = computed(() => [
         ],
         propGroups: [],
         tokenGroups: [],
-        tokens: [],
-        previewAdapter: {},
-        previewable: false
+        tokens: []
     }
 ])
 
@@ -107,5 +105,65 @@ describe('theme-builder emission — "— none —" = undefined', () => {
         tb.setProp('btn', 'closable', false)
         tb.setProp('btn', 'variant', THEME_BUILDER_UNSET_VALUE)
         expect(emittedComponent()).toEqual({ 'origam-btn': { closable: false } })
+    })
+})
+
+describe('#1055 — components emitted BEFORE cssVars (PROPS-FIRST)', () => {
+    it('JSON object and generated TS both list components first', () => {
+        const tb = useThemeBuilder()
+        tb.setProp('btn', 'rounded', 'lg')
+        tb.state.cssVars.light['--origam-color__primary---default'] = '#ff0000'
+        const keys = Object.keys(tb.themeObjects.value[0])
+        expect(keys).toContain('components')
+        expect(keys).toContain('cssVars')
+        expect(keys.indexOf('components')).toBeLessThan(keys.indexOf('cssVars'))
+        const ts = tb.generatedCode.value
+        expect(ts.indexOf('components: {')).toBeGreaterThan(-1)
+        expect(ts.indexOf('components: {')).toBeLessThan(ts.indexOf('cssVars: {'))
+        const json = tb.generatedJson.value
+        expect(json.indexOf('"components"')).toBeLessThan(json.indexOf('"cssVars"'))
+    })
+})
+
+describe('§6.1 — résumé par nature et code d\'un seul mode', () => {
+    it('editBreakdown sépare props, variables du thème et jetons de composant', () => {
+        const tb = useThemeBuilder()
+        expect(tb.editBreakdown.value.total).toBe(0)
+
+        tb.setProp('btn', 'variant', 'outlined')
+        tb.setToken('light', '--origam-color__action--primary---bg', '#ff0000')
+        tb.setToken('dark', '--origam-color__action--primary---bg', '#00ff00')
+        tb.setToken('light', '--origam-btn---border-radius', '0px')
+
+        // la variable éditée dans les deux modes ne compte qu'une fois
+        expect(tb.editBreakdown.value).toEqual({ props: 1, vars: 1, tokens: 1, total: 3 })
+    })
+
+    it('codeFor([mode]) n\'émet que ce mode ; generatedCode émet les deux', () => {
+        const tb = useThemeBuilder()
+        tb.setToken('light', '--origam-color__action--primary---bg', '#ff0000')
+
+        expect(tb.codeFor(['light'])).not.toContain('mode:')
+        expect(tb.codeFor(['dark'])).toContain('mode: "dark"')
+        expect(tb.codeFor(['dark'])).not.toContain('#ff0000')
+        expect(tb.generatedCode.value).toContain('mode: "dark"')
+        expect(tb.codeFor(['light'])).toContain('#ff0000')
+    })
+})
+
+describe('#1769 — une seule marque : base sans mode + objet dark', () => {
+    it('les deux entrées partagent le name ; seul l\'objet dark porte un mode et pas de components', () => {
+        const tb = useThemeBuilder()
+        tb.state.name = 'Ma Marque'
+        tb.setProp('btn', 'rounded', 'lg')
+        tb.state.cssVars.dark['--origam-color__primary---default'] = '#112233'
+        const [base, dark] = tb.themeObjects.value
+        expect(base.name).toBe('ma-marque')
+        expect(dark.name).toBe('ma-marque')
+        expect(base.mode).toBeUndefined()
+        expect(base.components).toEqual({ 'origam-btn': { rounded: 'lg' } })
+        expect(dark.mode).toBe('dark')
+        expect(dark.components).toBeUndefined()
+        expect(tb.generatedCode.value).not.toMatch(/ma-marque-(light|dark)/)
     })
 })

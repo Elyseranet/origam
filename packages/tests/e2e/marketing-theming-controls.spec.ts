@@ -15,6 +15,12 @@
  */
 
 import { expect, test, type Page } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
+import { requireMarketingDb } from './_support/require-marketing-db'
+import { readGeneratedTheme } from './_support/theming-code'
+
+// #835 — voir marketing-theme-builder.spec.ts pour le contexte complet.
+requireMarketingDb()
 
 /** All prop groups render collapsed (<details>) by default — expand before interacting. */
 async function expandGroup (page: Page, groupId: string): Promise<void> {
@@ -23,6 +29,20 @@ async function expandGroup (page: Page, groupId: string): Promise<void> {
     if (!isOpen) {
         await group.locator('summary').click()
     }
+}
+
+/**
+ * Les contrôles Color / Rounded / Elevation / Border sont des `<origam-select>` posés à plat (#294 : plus de
+ * déclencheur ni de popover). Seuls Padding / Margin gardent un déclencheur — voir leur bloc plus bas.
+ * `data-cy` d'un select est posé sur sa racine `.origam-input` (ou sur un `<div>` autour) ; la valeur
+ * affichée est un TEXTE de cette racine (son `<input role="combobox">` reste vide : mesuré).
+ */
+const selectBox = (page: Page, cy: string) => page.locator(`[data-cy="${cy}"]`).first()
+
+/** Ouvre le select `cy` et clique l'option au libellé exact (« Large » ne doit pas attraper « X-Large »). */
+async function pickOption (page: Page, cy: string, label: string): Promise<void> {
+    await page.locator(`[data-cy="${cy}"]`).first().click()
+    await page.locator('.origam-list-item', { hasText: new RegExp(`^\\s*${ label }\\s*$`) }).first().click()
 }
 
 /** The rich-control trigger is a toggle button — clicking it while already open would close it. */
@@ -34,84 +54,70 @@ async function ensureOpen (trigger: ReturnType<Page['locator']>): Promise<void> 
 }
 
 async function generatedCode (page: Page): Promise<string> {
-    const block = page.locator('[data-cy="theming-generated-code"]')
-    await expect(block).toBeVisible()
-    return (await block.innerText()).trim()
+    return readGeneratedTheme(page)
 }
 
 test.describe('Theme Builder · Color control (Btn)', () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto('/theming')
-        await page.waitForLoadState('networkidle')
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForHydration(page)
         await expandGroup(page, 'color')
     })
 
-    test('picking a theme intent updates the trigger and marks the row edited', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-color-trigger"]')
-        const initial = await trigger.locator('input').inputValue()
+    test('picking a theme intent updates the select and marks the row edited', async ({ page }) => {
+        const box = selectBox(page, 'theming-prop-color-select')
+        const initial = await box.textContent()
 
-        await ensureOpen(trigger)
-        await page.locator('[data-cy="theming-prop-color-intent-secondary"]').click()
+        await pickOption(page, 'theming-prop-color-select', 'Secondary')
 
-        await expect(trigger.locator('input')).toHaveValue(/secondary/i)
-        expect(await trigger.locator('input').inputValue()).not.toBe(initial)
+        await expect(box).toContainText(/secondary/i)
+        expect(await box.textContent()).not.toBe(initial)
         await expect(page.locator('[data-cy="theming-prop-color"]')).toHaveClass(/tb-row--edited/)
     })
 
     test('per-row reset restores the DS default without touching other props', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-color-trigger"]')
-        const initial = await trigger.locator('input').inputValue()
+        const box = selectBox(page, 'theming-prop-color-select')
+        const initial = await box.textContent()
 
-        await ensureOpen(trigger)
-        await page.locator('[data-cy="theming-prop-color-intent-danger"]').click()
-        await expect(trigger.locator('input')).toHaveValue(/danger/i)
+        await pickOption(page, 'theming-prop-color-select', 'Danger')
+        await expect(box).toContainText(/danger/i)
 
         await page.locator('[data-cy="theming-prop-color-reset"]').click()
-        await expect(trigger.locator('input')).toHaveValue(initial)
+        await expect.poll(() => box.textContent()).toBe(initial)
         await expect(page.locator('[data-cy="theming-prop-color"]')).not.toHaveClass(/tb-row--edited/)
     })
 
     test('"Other…" reveals the custom colour picker field', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-color-trigger"]')
-        await ensureOpen(trigger)
-        await page.locator('[data-cy="theming-prop-color-custom-trigger"]').click()
+        await pickOption(page, 'theming-prop-color-select', 'Other…')
 
-        await expect(page.locator('[data-cy="theming-prop-color-custom-input"]')).toBeVisible()
+        await expect(page.locator('[data-cy="theming-prop-color-custom"]')).toBeVisible()
     })
 })
 
 test.describe('Theme Builder · Rounded control (Btn)', () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto('/theming')
-        await page.waitForLoadState('networkidle')
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForHydration(page)
         await expandGroup(page, 'shape')
     })
 
     test('select exposes the real ROUNDED rungs plus "Other…"', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-rounded-trigger"]')
-        await ensureOpen(trigger)
         await page.locator('[data-cy="theming-prop-rounded-select"]').click()
 
-        const options = await page.locator('.origam-list-item').allInnerTexts()
-        for (const label of ['None', 'X-Small', 'Small', 'Default', 'Medium', 'Large', 'X-Large', 'Shaped', 'Shaped invert', 'Other']) {
-            expect(options.some(o => o.includes(label)), `missing option "${label}"`).toBe(true)
+        const options = (await page.locator('.origam-list-item:visible').allInnerTexts()).map(o => o.toLowerCase())
+        for (const label of ['none', 'X-Small', 'Small', 'Default', 'Medium', 'Large', 'X-Large', 'Shaped', 'Shaped invert', 'Other']) {
+            expect(options.some(o => o.includes(label.toLowerCase())), `missing option "${label}"`).toBe(true)
         }
     })
 
-    test('picking a named rung updates the trigger label', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-rounded-trigger"]')
-        await ensureOpen(trigger)
-        await page.locator('[data-cy="theming-prop-rounded-select"]').click()
-        await page.locator('.origam-list-item', { hasText: 'Large' }).first().click()
+    test('picking a named rung updates the select', async ({ page }) => {
+        await pickOption(page, 'theming-prop-rounded-select', 'Large')
 
-        await expect(trigger.locator('input')).toHaveValue(/large/i)
+        await expect(selectBox(page, 'theming-prop-rounded-select')).toContainText(/large/i)
     })
 
     test('"Other…" reveals a 4-corner editor with a link toggle', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-rounded-trigger"]')
-        await ensureOpen(trigger)
-        await page.locator('[data-cy="theming-prop-rounded-select"]').click()
-        await page.locator('.origam-list-item', { hasText: 'Other' }).first().click()
+        await pickOption(page, 'theming-prop-rounded-select', 'Other…')
 
         await expect(page.locator('[data-cy="theming-prop-rounded-corner-topLeft"]')).toBeVisible()
         await expect(page.locator('[data-cy="theming-prop-rounded-corner-topRight"]')).toBeVisible()
@@ -121,10 +127,7 @@ test.describe('Theme Builder · Rounded control (Btn)', () => {
     })
 
     test('unlinking the corners and setting them independently serialises TL/TR/BL/BR into the generated code', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-rounded-trigger"]')
-        await ensureOpen(trigger)
-        await page.locator('[data-cy="theming-prop-rounded-select"]').click()
-        await page.locator('.origam-list-item', { hasText: 'Other' }).first().click()
+        await pickOption(page, 'theming-prop-rounded-select', 'Other…')
 
         await page.locator('[data-cy="theming-prop-rounded-link"]').click()
         await expect(page.locator('[data-cy="theming-prop-rounded-link"]')).toHaveAttribute('aria-pressed', 'false')
@@ -146,16 +149,13 @@ test.describe('Theme Builder · Rounded control (Btn)', () => {
 
 test.describe('Theme Builder · Elevation control (Btn)', () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto('/theming')
-        await page.waitForLoadState('networkidle')
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForHydration(page)
         await expandGroup(page, 'elevation')
     })
 
     test('"Other…" exposes both the depth slider (Option A) and the shadow composer (Option B)', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-elevation-trigger"]')
-        await ensureOpen(trigger)
-        await page.locator('[data-cy="theming-prop-elevation-select"]').click()
-        await page.locator('.origam-list-item', { hasText: 'Other' }).first().click()
+        await pickOption(page, 'theming-prop-elevation-select', 'Other…')
 
         await expect(page.locator('[data-cy="theming-prop-elevation-mode-depth"]')).toBeVisible()
         await expect(page.locator('[data-cy="theming-prop-elevation-mode-shadow"]')).toBeVisible()
@@ -170,17 +170,15 @@ test.describe('Theme Builder · Elevation control (Btn)', () => {
         await expect(page.locator('[data-cy="theming-prop-elevation-opacity"]')).toBeVisible()
     })
 
-    test('setting a custom depth writes straight into `elevation` and updates the trigger label', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-elevation-trigger"]')
-        await ensureOpen(trigger)
-        await page.locator('[data-cy="theming-prop-elevation-select"]').click()
-        await page.locator('.origam-list-item', { hasText: 'Other' }).first().click()
+    test('setting a custom depth writes straight into `elevation` and keeps the depth field, and serialises it', async ({ page }) => {
+        await pickOption(page, 'theming-prop-elevation-select', 'Other…')
 
         const depthInput = page.locator('[data-cy="theming-prop-elevation-depth"] input')
         await depthInput.fill('18')
         await depthInput.blur()
 
-        await expect(trigger.locator('input')).toHaveValue(/18/)
+        await expect(selectBox(page, 'theming-prop-elevation-select')).toContainText(/other/i)
+        await expect(depthInput).toHaveValue('18')
         const code = await generatedCode(page)
         expect(code).toMatch(/elevation:\s*(?:"18"|18)/)
     })
@@ -188,44 +186,36 @@ test.describe('Theme Builder · Elevation control (Btn)', () => {
 
 test.describe('Theme Builder · Border composite control (Btn)', () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto('/theming')
-        await page.waitForLoadState('networkidle')
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForHydration(page)
         await expandGroup(page, 'border')
     })
 
-    test('popover groups width, style and colour under one composite control', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-border-trigger"]')
-        await ensureOpen(trigger)
-
-        const fieldsets = page.locator('[data-cy="theming-prop-border-popover"] fieldset')
-        await expect(fieldsets).toHaveCount(4) // width select + custom-width fieldset (hidden until "Other…") + style + color
+    test('width, style and colour are three facets of one composite control', async ({ page }) => {
+        const row = page.locator('.tb-row[data-cy="theming-prop-border"]')
+        for (const legend of ['Border — Width', 'Border — Style', 'Border — Colour']) {
+            await expect(row.locator('legend', { hasText: legend }).first()).toBeVisible()
+        }
         await expect(page.locator('[data-cy="theming-prop-border-width-select"]')).toBeVisible()
         await expect(page.locator('[data-cy="theming-prop-border-style-select"]')).toBeVisible()
     })
 
-    test('editing all 3 facets composes a single summary label and paints the live preview', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-border-trigger"]')
-        await ensureOpen(trigger)
-
-        await page.locator('[data-cy="theming-prop-border-width-select"]').click()
-        await page.locator('.origam-list-item', { hasText: 'Thick' }).first().click()
-
-        await page.locator('[data-cy="theming-prop-border-style-select"]').click()
-        await page.locator('.origam-list-item', { hasText: 'Dashed' }).first().click()
-
+    test('editing all 3 facets writes each value and paints the live preview', async ({ page }) => {
+        await pickOption(page, 'theming-prop-border-width-select', 'Thick')
+        await pickOption(page, 'theming-prop-border-style-select', 'Dashed')
         await page.locator('[data-cy="theming-prop-border-color-intent-danger"]').click()
 
-        await expect(trigger.locator('input')).toHaveValue(/thick.*dashed.*danger/i)
+        await expect(selectBox(page, 'theming-prop-border-width-select')).toContainText(/thick/i)
+        await expect(selectBox(page, 'theming-prop-border-style-select')).toContainText(/dashed/i)
+        const code = await generatedCode(page)
+        expect(code).toMatch(/borderColor:\s*"danger"/)
 
         const liveBtn = page.locator('[data-cy="theming-live-btn-light"]')
         await expect(liveBtn).toHaveCSS('border-style', 'dashed')
     })
 
     test('per-side width: unlinking reveals 4 independent fields, stays unlinked after a write, and paints the live preview (DS #215)', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-border-trigger"]')
-        await ensureOpen(trigger)
-        await page.locator('[data-cy="theming-prop-border-width-select"]').click()
-        await page.locator('.origam-list-item', { hasText: 'Other' }).first().click()
+        await pickOption(page, 'theming-prop-border-width-select', 'Other…')
 
         const linkBtn = page.locator('[data-cy="theming-prop-border-width-link"]')
         await expect(linkBtn).toHaveAttribute('aria-pressed', 'true')
@@ -262,18 +252,12 @@ test.describe('Theme Builder · Border composite control (Btn)', () => {
         expect(codeAfterRelink).not.toMatch(/borderRight:/)
     })
 
-    test('per-side colour: toggling reveals 4 independent colour pickers and paints the live preview (DS #215)', async ({ page }) => {
-        const trigger = page.locator('[data-cy="theming-prop-border-trigger"]')
-        await ensureOpen(trigger)
-
+    test('per-side colour: toggling reveals 4 independent colour selects and paints the live preview (DS #215)', async ({ page }) => {
         const colorToggle = page.locator('[data-cy="theming-prop-border-color-toggle"]')
         await expect(colorToggle).toBeVisible()
         await colorToggle.click()
 
-        const topColorTrigger = page.locator('[data-cy="theming-prop-border-side-color-top-trigger"]')
-        await expect(topColorTrigger).toBeVisible()
-        await topColorTrigger.click()
-        await page.locator('[data-cy="theming-prop-border-side-color-top-intent-success"]').click()
+        await pickOption(page, 'theming-prop-border-side-color-top-select', 'Success')
 
         const code = await generatedCode(page)
         expect(code).toMatch(/borderTopColor:\s*"success"/)
@@ -286,8 +270,8 @@ test.describe('Theme Builder · Border composite control (Btn)', () => {
 
 test.describe('Theme Builder · Padding / Margin box-model control (Blockquote)', () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto('/theming')
-        await page.waitForLoadState('networkidle')
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForHydration(page)
         await page.locator('[data-cy="theming-nav-search"] input').fill('blockquote')
         await page.locator('[data-cy="theming-nav-item-blockquote"]').click()
         await expandGroup(page, 'spacing')

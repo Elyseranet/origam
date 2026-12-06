@@ -3,7 +3,7 @@
 			:is="link.tag.value"
 			:id="id"
 			v-ripple="isRipple"
-			v-contrast
+			v-contrast="!isDisabled"
 			:data-origam-color-locked="colorLocked"
 			:class="btnClasses"
 			:disabled="isDisabled || undefined"
@@ -12,6 +12,7 @@
 			:href="hrefAttr"
 			:type="typeAttr"
 			:value="valueAttr"
+			@click.capture="handleClickCapture"
 			@click="handleClick"
 			@mouseenter="handleMouseenter"
 			@mouseleave="handleMouseleave"
@@ -25,101 +26,116 @@
 				class="origam-btn__underlay"
 		/>
 
-		<origam-progress
-				v-if="isOverlayLoading"
-				ref="origamProgressRef"
-				class="origam-btn__progress"
+		<slot
+				v-if="isOverlayLoading && spinnerHost === 'root'"
+				name="loader"
 				v-bind="progressProps"
-				:thickness="loaderConfig.kind === 'line' ? 3 : undefined"
-				:color="color"
-				:active="true"
-		/>
+		>
+			<origam-progress
+					ref="origamProgressRef"
+					class="origam-btn__progress"
+					v-bind="progressProps"
+					tag="span"
+					aria-hidden="true"
+					:thickness="loaderKind === 'line' ? 3 : undefined"
+					:color="color"
+					:active="true"
+			/>
+		</slot>
 
 		<slot name="wrapper">
-			<origam-loader
-					:loading="isSkeletonLoading"
-					class="origam-btn__loader"
-			>
-				<template
-						v-if="hasLoader && isSkeletonLoading"
-						#loader
+			<span class="origam-btn__loader">
+				<span
+						v-if="hasPrepend"
+						key="prepend"
+						class="origam-btn__prepend"
 				>
-					<slot
-							name="loader"
-							v-bind="progressProps"
-					>
-						<origam-skeleton
-								variant="rectangular"
-								:width="'100%'"
-								:height="'100%'"
-								v-bind="loaderConfig.overrides"
+					<slot name="prepend">
+						<origam-avatar
+								v-if="prependAvatar"
+								key="prepend-avatar"
+								:density="density"
+								:image="prependAvatar"
+						/>
+						<origam-icon
+								v-if="prependIcon"
+								key="prepend-icon"
+								:density="density"
+								:icon="prependIcon"
 						/>
 					</slot>
-				</template>
+				<slot
+						v-if="isOverlayLoading && spinnerHost === 'prepend'"
+						name="loader"
+						v-bind="progressProps"
+				>
+					<origam-progress
+							ref="origamProgressRef"
+							class="origam-btn__progress"
+							v-bind="progressProps"
+							tag="span"
+							aria-hidden="true"
+							:thickness="loaderKind === 'line' ? 3 : undefined"
+							:color="color"
+							:active="true"
+					/>
+				</slot>
+				</span>
 
-				<template #default>
-          <span
-		          v-if="hasPrepend"
-		          key="prepend"
-		          class="origam-btn__prepend"
-		          @click="handleClickPrepend"
-          >
-            <slot name="prepend">
-              <origam-avatar
-		              v-if="prependAvatar"
-		              key="prepend-avatar"
-		              :density="density"
-		              :image="prependAvatar"
-              />
-              <origam-icon
-		              v-if="prependIcon"
-		              key="prepend-icon"
-		              :density="density"
-		              :icon="prependIcon"
-              />
-            </slot>
-          </span>
+				<span
+						class="origam-btn__content"
+						data-no-activator=""
+				>
+					<slot name="default">
+						<template v-if="hasIcon">
+							<origam-icon
+									key="content-icon"
+									:icon="icon"
+							/>
+						</template>
+						<template v-else>
+							{{ text }}
+						</template>
+					</slot>
+				<slot
+						v-if="isOverlayLoading && spinnerHost === 'content'"
+						name="loader"
+						v-bind="progressProps"
+				>
+					<origam-progress
+							ref="origamProgressRef"
+							class="origam-btn__progress"
+							v-bind="progressProps"
+							tag="span"
+							aria-hidden="true"
+							:thickness="loaderKind === 'line' ? 3 : undefined"
+							:color="color"
+							:active="true"
+					/>
+				</slot>
+				</span>
 
-					<span
-							class="origam-btn__content"
-							data-no-activator=""
-					>
-            <slot name="default">
-              <template v-if="hasIcon">
-                <origam-icon
-		                key="content-icon"
-		                :icon="icon"
-                />
-              </template>
-              <template v-else>
-                {{ text }}
-              </template>
-            </slot>
-          </span>
-
-					<span
-							v-if="hasAppend"
-							key="append"
-							class="origam-btn__append"
-							@click="handleClickAppend"
-					>
-            <slot name="append">
-             <origam-avatar
-		             v-if="appendAvatar"
-		             key="append-avatar"
-		             :density="density"
-		             :image="appendAvatar"
-             />
-             <origam-icon
-		             v-if="appendIcon"
-		             key="append-icon"
-		             :density="density"
-		             :icon="appendIcon"
-             />
-           </slot>
-          </span>
-				</template>
-			</origam-loader>
+				<span
+						v-if="hasAppend"
+						key="append"
+						class="origam-btn__append"
+				>
+					<slot name="append">
+						<origam-avatar
+								v-if="appendAvatar"
+								key="append-avatar"
+								:density="density"
+								:image="appendAvatar"
+						/>
+						<origam-icon
+								v-if="appendIcon"
+								key="append-icon"
+								:density="density"
+								:icon="appendIcon"
+						/>
+					</slot>
+				</span>
+			</span>
 		</slot>
 	</component>
 </template>
@@ -128,13 +144,11 @@
 		lang="ts"
 		setup
 >
-	import { computed, onMounted, ref, StyleValue, toRef, useAttrs, useSlots } from 'vue'
+	import { computed, ref, StyleValue, toRef, useAttrs, useSlots, watchEffect } from 'vue'
 	import type { ComputedRef, ExtractPropTypes } from 'vue'
 	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
-	import OrigamLoader from '../Loader/OrigamLoader.vue'
 	import OrigamProgress from '../Progress/OrigamProgress.vue'
-	import OrigamSkeleton from '../Skeleton/OrigamSkeleton.vue'
 
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
 	import { useDensity } from '../../composables/Commons/density.composable'
@@ -154,9 +168,8 @@
 	import { useTypography } from '../../composables/Commons/typography.composable'
 	import { useVariant } from '../../composables/Commons/variant.composable'
 
-	import { warnDeprecatedEmit } from '../../utils/Commons/color.util'
+	import { warnMissingNativeControlName } from '../../utils/Commons/a11y.util'
 
-	import { ADJACENT_EMIT_REPLACEMENT } from '../../consts/Btn/btn.const'
 	import { ORIGAM_BTN_TOGGLE_KEY } from '../../consts/Btn/btn-toggle.const'
 
 	import vContrast from '../../directives/Contrast/contrast.directive'
@@ -168,11 +181,10 @@
 	import { SIZES } from '../../enums/Commons/size.enum'
 
 	import type { IAdjacentProps } from '../../interfaces/Commons/adjacent.interface'
-	import type { IBtnProps } from '../../interfaces/Btn/btn.interface'
+	import type { IBtnProps, IBtnEmits, IBtnSlots } from '../../interfaces/Btn/btn.interface'
 	import type { IProgressProps } from '../../interfaces/Progress/progress.interface'
 	import type { IStatusProps } from '../../interfaces/Commons/status.interface'
 
-	import type { IBtnEmits, IBtnSlots } from '../../interfaces/Btn/btn.interface'
 
 	import type { TOrigamProgress } from '../../types/Progress/progress.type'
 
@@ -236,7 +248,13 @@
 		}
 
 		if (link.isLink.value) {
-			return link.isActive?.value
+			/*********************************************************
+			 * Link active (#1125)
+			 *
+			 * @description
+			 * Exact match only: a parent route in the matched chain is not "the current page". An explicit `active` still wins (above).
+			 ********************************************************/
+			return link.isExactActive?.value
 		}
 
 		return active.value
@@ -257,7 +275,7 @@
 	 *  Kept out of the template so the markup stays as readable as a wireframe.
 	 ********************************************************/
 	const isAnchor = computed(() => link.tag.value === 'a')
-	const ariaDisabled = computed(() => (isAnchor.value && isDisabled.value ? 'true' : undefined))
+	const ariaDisabled = computed(() => ((isAnchor.value && isDisabled.value) || isLoading.value ? 'true' : undefined))
 	const hrefAttr = computed(() => (isAnchor.value && isDisabled.value ? undefined : link.href.value))
 	const typeAttr = computed(() => (isAnchor.value ? undefined : 'button'))
 
@@ -275,11 +293,7 @@
 	 * Ripple
 	 ********************************************************/
 	const isRipple = computed(() => {
-		return [
-			!isDisabled.value && props.ripple,
-			null,
-			props.icon ? ['center'] : null
-		]
+		return !isDisabled.value && props.ripple && (props.icon ? {center: true} : true)
 	})
 
 	/*********************************************************
@@ -287,7 +301,7 @@
 	 ********************************************************/
 	const {densityClasses} = useDensity(props)
 	const {dimensionStyles} = useDimension(props)
-	const {loaderClasses, loaderConfig} = useLoader(props, LOADER_KIND.CIRCULAR)
+	const {loaderClasses, isLoading, loaderConfig} = useLoader(props, LOADER_KIND.CIRCULAR)
 	const {locationStyles} = useLocation(props)
 	const {positionClasses} = usePosition(props)
 	const {sizeClasses, sizeStyles} = useSize(props)
@@ -320,22 +334,35 @@
 	} = useStateEffect(props, isHover, isActive as ComputedRef<boolean>, hoverState, activeState, isDisabled, toRef(props, 'flat'))
 	const {variantClasses} = useVariant(props)
 	const {
-		onClickPrepend: handleClickPrepend,
-		onClickAppend: handleClickAppend,
-		isPrependClickable,
-		isAppendClickable,
 		hasAppend,
 		hasPrepend
 	} = useAdjacent(props, prependIcon, appendIcon)
 
-	onMounted(() => {
-		if (isPrependClickable.value) warnDeprecatedEmit('OrigamBtn', 'click:prepend', ADJACENT_EMIT_REPLACEMENT)
-		if (isAppendClickable.value) warnDeprecatedEmit('OrigamBtn', 'click:append', ADJACENT_EMIT_REPLACEMENT)
-	})
-
 	/*********************************************************
 	 * Click handler
 	 ********************************************************/
+	/*********************************************************
+	 * Click capture while loading
+	 *
+	 * @description
+	 * `aria-disabled` is not `disabled`: the keyboard (Enter / Space) still activates a busy button, an anchor would still follow its `href`, and a consumer's `@click` would still run - a double submit while the first one is in flight, which is what `loading` exists to prevent.
+	 *
+	 * @description
+	 * The capture listener runs first on the target, so it swallows all three.
+	 ********************************************************/
+	const handleClickCapture = (e: MouseEvent) => {
+		/*********************************************************
+		 * Disabled anchor (#1097)
+		 *
+		 * @description
+		 * A disabled anchor is no longer shielded by `pointer-events: none`; a native disabled <button> never reaches here.
+		 ********************************************************/
+		if (!isLoading.value && !isDisabled.value) return
+
+		e.preventDefault()
+		e.stopImmediatePropagation()
+	}
+
 	const handleClick = (e: MouseEvent) => {
 		if (
 				isDisabled.value ||
@@ -365,31 +392,70 @@
 	const hasIcon = computed(() => {
 		return !!(icon.value && props.icon !== true)
 	})
-	const hasLoader = computed(() => {
-		return slots.loader || loaderConfig.value.isActive
+
+	/*********************************************************
+	 * Icon-only accessible name — ⛔ issue #653
+	 *
+	 * @description
+	 * #427 was closed as "corrigé et mergé" while its own closing commit
+	 * (`20123d8a`) said in writing that this exact finding was NOT fixed.
+	 * An icon-only `<origam-btn icon="…"/>` renders a real `<button>` whose
+	 * only child is an `aria-hidden` glyph: axe reports `button-name`,
+	 * impact **critical**, and a screen reader announces "button" and
+	 * nothing else (WCAG 2.1 4.1.2).
+	 *
+	 * @description
+	 * Unlike the adjacent zones (#747), the role here CANNOT be withdrawn —
+	 * the element IS a `<button>`, and that is the correct semantic. And no
+	 * label is fabricated: a guessed string would silence axe while telling
+	 * the user nothing (#622). All the DS can legitimately do is say so, in
+	 * development, once per component. `title` counts as a name source
+	 * because the accname algorithm accepts it as the last fallback.
+	 ********************************************************/
+	const isUnnamedIconOnly = computed(() => {
+		if (!hasIcon.value) return false
+		if (slots.default || props.text) return false
+
+		return !(attrs['aria-label'] || attrs['aria-labelledby'] || attrs.title)
 	})
 
-	// Skeleton mode REPLACES the btn content entirely — OrigamLoader's
-	// v-if removes the default slot from the DOM, so the btn collapses
-	// to the skeleton's bounds. Used as the `:loading` prop of the
-	// wrapping OrigamLoader.
-	const isSkeletonLoading = computed(() => {
-		return loaderConfig.value.isActive && loaderConfig.value.kind === 'skeleton'
+	if (import.meta.env?.DEV) {
+		watchEffect(() => {
+			if (isUnnamedIconOnly.value) {
+				warnMissingNativeControlName(
+					'OrigamBtn',
+					'icon-only mode renders a <button> whose only content is an aria-hidden glyph'
+				)
+			}
+		})
+	}
+
+	/*********************************************************
+	 * Loader overlay
+	 *
+	 * @description
+	 * An action in flight NEVER replaces the btn content: the label, prepend and append stay rendered (accessible name intact, width stable), and an indicator is laid over them - a thin strip for `line`, a centred spinner for everything else.
+	 *
+	 * @description
+	 * `skeleton` is refused at compile time (`TControlLoadingValue`); a value that slips past the types at runtime degrades to the spinner rather than to a placeholder.
+	 ********************************************************/
+	const isOverlayLoading = computed(() => loaderConfig.value.isActive)
+
+	const spinnerHost = computed(() => {
+		if (loaderKind.value !== 'circular') return 'root'
+		if (hasPrepend.value) return 'prepend'
+		return hasIcon.value ? 'content' : 'root'
 	})
 
-	// Line / circular loaders OVERLAY the regular content (so the label
-	// stays in the DOM, reserving the btn's natural width and — for
-	// linear — staying visible behind the progress strip). Driven inside
-	// the #default slot of OrigamLoader, which renders only when
-	// `:loading` is false (= non-skeleton modes).
-	const isOverlayLoading = computed(() => {
-		return loaderConfig.value.isActive && (
-			loaderConfig.value.kind === 'line' ||
-			loaderConfig.value.kind === 'circular'
-		)
-	})
+	const loaderKind = computed(() => (loaderConfig.value.kind === 'line' ? 'line' : 'circular'))
 
-	const ariaBusy = computed(() => (loaderConfig.value.isActive ? 'true' : undefined))
+	/*********************************************************
+	 * aria-busy
+	 *
+	 * @description
+	 * `aria-busy` + `aria-disabled`, never the native `disabled`: the button keeps focus (and its place in the tab order) while the action runs.
+	 ********************************************************/
+	const ariaBusy = computed(() => (isLoading.value ? 'true' : undefined))
 
 	/*********************************************************
 	 * Forwarded props
@@ -406,14 +472,14 @@
 		// dump: depth 2 was a <button> with bg rgb(239,239,239) and
 		// border "2px outset rgb(0,0,0)" — straight UA defaults.
 		const cfg = loaderConfig.value
-		return Object.assign({
+		return {
 					size: '23',
 					indeterminate: cfg.indeterminate,
 					modelValue: cfg.modelValue,
-					type: cfg.kind === 'line' ? PROGRESS_TYPE.LINEAR : PROGRESS_TYPE.CIRCULAR
-				},
-				origamProgressRef.value?.filterProps(props as Partial<ExtractPropTypes<IProgressProps>>, ['class', 'style', 'id', 'tag', 'size', 'type']) ?? {},
-				cfg.overrides)
+					type: loaderKind.value === 'line' ? PROGRESS_TYPE.LINEAR : PROGRESS_TYPE.CIRCULAR,
+				...origamProgressRef.value?.filterProps(props as Partial<ExtractPropTypes<IProgressProps>>, ['class', 'style', 'id', 'tag', 'size', 'type']),
+				...cfg.overrides
+		}
 	})
 
 	/*********************************************************
@@ -424,7 +490,15 @@
 			borderStyles.value,
 			paddingStyles.value,
 			marginStyles.value,
-			colorStyles.value,
+			/*********************************************************
+			 * Disabled tokens (#1097)
+			 *
+			 * @description
+			 * Disabled reads the disabled tokens, not the brand colour; the fill goes through the base var so `text` / `outlined` / `plain` / `ghost` keep their own.
+			 ********************************************************/
+			isDisabled.value
+				? ['--origam-btn---background-color: var(--origam-btn---background-color-disabled)', 'color: var(--origam-btn---color-disabled)']
+				: colorStyles.value,
 			dimensionStyles.value,
 			locationStyles.value,
 			roundedStyles.value,
@@ -447,16 +521,18 @@
 				// so consumers can pick either spelling.
 				'origam-btn--flat': props.flat,
 				'origam-btn--icon': !!props.icon,
-				'origam-btn--loading': loaderConfig.value.isActive,
+				[`origam-btn--spinner-${spinnerHost.value}`]: isLoading.value,
+				// `origam-btn--loading` comes from `loaderClasses` below: one
+				// source, emitted once.
 				// Loader-kind discriminator so SCSS can branch per kind:
-				//   • `--loader-line`     → linear progress strip overlay,
+				//   - `--loader-line`     -> linear progress strip overlay,
 				//      keeps the label visible (like OrigamCard's loader).
-				//   • `--loader-circular` → centred spinner; label hidden.
-				//   • `--loader-skeleton` → full-box shimmer; label hidden,
-				//      btn keeps a min-width so it doesn't collapse.
-				[`origam-btn--loader-${loaderConfig.value.kind}`]: loaderConfig.value.isActive,
+				//   - `--loader-circular` -> centred spinner over the label,
+				//      which stays in the DOM (width and name preserved).
+				[`origam-btn--loader-${loaderKind.value}`]: isLoading.value,
 				'origam-btn--slim': props.slim,
-				'origam-btn--stacked': props.stacked
+				'origam-btn--stacked': props.stacked,
+				'origam-btn--wrap': props.wrap
 			},
 			variantClasses.value,
 			borderClasses.value,
@@ -517,6 +593,38 @@
 	.origam-btn {
 		$this: &;
 
+		// ⛔ #933 — `display` was never declared here. The root then fell back
+		// to the UA default, which for the `<a>` / `<span>` tags `useLink`
+		// renders is `inline`. An inline box ignores `height`, `min-width` and
+		// vertical `padding`, and it stretches to the full line box — so a Btn
+		// dropped into a plain block parent (`<p>`, `<div>`) rendered as a
+		// full-width, 15px-tall strip. Every Btn in this DS *looked* correct
+		// only because its parent happened to be a flex/grid container, which
+		// blockifies the child: measured on the marketing site, all 9 visible
+		// Btn roots computed `display: block` with a `display: flex` parent,
+		// and the single Btn inside a `<p>` computed `inline` at 984px wide.
+		//
+		// The root must stay INLINE-LEVEL (#933) — `vertical-align: middle` right
+		// below only has meaning on an inline-level box, and a Btn in a `<p>`
+		// must shrink to its content. Inside a flex/grid parent it blockifies to
+		// `flex`; `&--block` declares `flex` explicitly.
+		//
+		// ⛔ #1168 — it is `inline-flex`, not `inline-block`. Since #1094 the
+		// height is `auto` + `min-height`, and `__loader`'s `height: 100%` no
+		// longer resolves against an auto height: on an `<a>` (`href` / `to`) the
+		// label sat at the TOP of the box — 12 px of content glued under the top
+		// edge of a 28 px button (published 2.29.1 → 2.32.1). A `<button>` hid
+		// it, because the UA centres a button's content on its own. A flex root
+		// centres `__loader` with `align-items: center` below, on every tag.
+		//
+		// `inline-flex` rather than `inline-grid`, measured: the ripple directive
+		// appends an in-flow `origam-ripple__container` to this root while the
+		// pointer is down. A grid root gives it an implicit row that takes half
+		// the free height, and the label jumps 4 px on every press; a flex row
+		// leaves the label where it is.
+		display: inline-flex;
+		align-items: center;
+
 		position: var(--origam-btn---position, relative);
 		vertical-align: middle;
 		flex-shrink: 0;
@@ -532,12 +640,36 @@
 		transition-duration: var(--origam-btn---transition-duration, 0.28s);
 		transition-timing-function: var(--origam-btn---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
 
-		padding: 0 calc(16px + var(--origam-btn---density-padding-x, 0px));
+		// ⛔ #929 — le padding vertical est LU depuis `--origam-btn---padding-block`
+		// (repli `0` : un bouton qui ne le pose pas ne bouge pas). Il n'etait
+		// qu'ecrit, jamais lu. Les rubriques `&--size-*` / `&--slim` ne posent
+		// plus que `padding-inline`, sans quoi leur shorthand `padding: 0 …`
+		// remettrait ce bloc a zero.
+		padding-block: var(--origam-btn---padding-block, 0);
+		padding-inline: calc(16px + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
 
 		width: var(--origam-btn---width, auto);
-		min-width: var(--origam-btn---min-width, calc(var(--origam-btn---width, 64px) + var(--origam-btn---density, 0px)));
+		min-width: calc(var(--origam-btn---min-width, 64px) + var(--origam-btn---density, 0px));
 		max-width: var(--origam-btn---max-width, 100%);
-		height: calc(var(--origam-btn---height, 36px) + var(--origam-btn---density, 0px));
+		// ⛔ #1094 — la hauteur est un MINIMUM, plus une valeur fixe : `height: auto`
+		// laisse un contenu a deux lignes (`wrap`) agrandir le bouton, et le
+		// `min-height` ci-dessous garde la taille du token pour un contenu d'une
+		// ligne. La prop `height` reste prioritaire (declaration inline).
+		height: auto;
+		// ⛔ C2 (#597) — `--origam-btn---min-height` reste NON DECLARE, a dessein.
+		// Son repli est `calc(height + density)`, deux vars reglees PAR INSTANCE
+		// (`&--size-*` / `&--density-*` plus bas dans ce bloc). Une custom property
+		// est substituee SUR L'ELEMENT QUI LA DECLARE : une declaration `:root`
+		// figerait la hauteur minimale a la taille/densite racine et les props
+		// `size` / `density` cesseraient d'agir sur elle. Faux positif de la garde,
+		// qui compare des noms et non des chaines de repli.
+		//
+		// ⛔ #1094 — ce `min-height` est desormais le SEUL garant de la hauteur au repos
+		// (la hauteur est `auto`). `--origam-btn---min-height` peut le RELEVER (le site
+		// marketing le fait : 34 / 38 / 44 px) ; le poser a `0` SUPPRIME le plancher et le
+		// bouton retombe a la hauteur de son contenu. Avec une hauteur fixe, ce `0` etait
+		// sans effet : c'est pourquoi Chip / Code / graphes l'ecrivaient en pure perte, et
+		// pourquoi ces ecritures ont ete retirees dans le meme lot.
 		min-height: var(--origam-btn---min-height, calc(var(--origam-btn---height, 36px) + var(--origam-btn---density, 0px)));
 		max-height: var(--origam-btn---max-height, 100%);
 
@@ -560,7 +692,7 @@
 		// → `light.css`/`dark.css`), always defined (`0` at rest), so the
 		// `var()` fallback never falls through to the btn's own value —
 		// measured, see the #391/#530 root-vs-token audit
-		// (`docs/mesures/`): on every conflict of this shape checked in a
+		// (supprimé du dépôt, #1346 — historique git): on every conflict of this shape checked in a
 		// real browser, the globally-registered token wins, never the
 		// component-local declaration. So the STANDALONE default below
 		// reads the BTN's OWN var directly (no group fallback) — this is
@@ -609,7 +741,7 @@
 			--origam-btn---height: var(--origam-btn---height-xs, 20px);
 			--origam-btn---font-size: 0.625rem;
 			--origam-btn---min-width: 36px;
-			padding: 0 calc(var(--origam-btn---padding-xs, 8px) + var(--origam-btn---density-padding-x, 0px));
+			padding-inline: calc(var(--origam-btn---padding-xs, 8px) + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
 
 			:deep(.origam-icon) {
 				--origam-btn---font-size: 16px;
@@ -620,7 +752,7 @@
 			--origam-btn---height: var(--origam-btn---height-sm, 28px);
 			--origam-btn---font-size: 0.75rem;
 			--origam-btn---min-width: 50px;
-			padding: 0 calc(var(--origam-btn---padding-sm, 12px) + var(--origam-btn---density-padding-x, 0px));
+			padding-inline: calc(var(--origam-btn---padding-sm, 12px) + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
 
 			:deep(.origam-icon) {
 				--origam-btn---font-size: 20px;
@@ -628,10 +760,7 @@
 		}
 
 		&--size-default {
-			--origam-btn---height: var(--origam-btn---height-md, 36px);
-			--origam-btn---font-size: 0.875rem;
-			--origam-btn---min-width: 64px;
-			padding: 0 calc(var(--origam-btn---padding-md, 16px) + var(--origam-btn---density-padding-x, 0px));
+			padding-inline: calc(var(--origam-btn---padding-md, 16px) + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
 
 			:deep(.origam-icon) {
 				--origam-btn---font-size: 24px;
@@ -642,7 +771,7 @@
 			--origam-btn---height: var(--origam-btn---height-lg, 44px);
 			--origam-btn---font-size: 1rem;
 			--origam-btn---min-width: 78px;
-			padding: 0 calc(var(--origam-btn---padding-lg, 20px) + var(--origam-btn---density-padding-x, 0px));
+			padding-inline: calc(var(--origam-btn---padding-lg, 20px) + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
 
 			:deep(.origam-icon) {
 				--origam-btn---font-size: 28px;
@@ -653,7 +782,7 @@
 			--origam-btn---height: var(--origam-btn---height-xl, 52px);
 			--origam-btn---font-size: 1.125rem;
 			--origam-btn---min-width: 92px;
-			padding: 0 calc(var(--origam-btn---padding-xl, 24px) + var(--origam-btn---density-padding-x, 0px));
+			padding-inline: calc(var(--origam-btn---padding-xl, 24px) + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
 
 			:deep(.origam-icon) {
 				--origam-btn---font-size: 32px;
@@ -666,7 +795,6 @@
 		}
 
 		&--density-default {
-			--origam-btn---density: 0px;
 			--origam-btn---density-padding-x: 0px;
 		}
 
@@ -778,10 +906,15 @@
 		&--icon {
 			--origam-btn---border-radius: var(--origam-btn---border-radius-icon, 50%);
 
-			--origam-btn---min-width: 0;
+			--origam-btn---min-width: 0px;
 			--origam-btn---width: calc(var(--origam-btn---height, 36px) + var(--origam-btn---density, 0px));
 
 			padding: 0;
+			// #1094 — un bouton icone est CARRE : sa largeur derive du meme token que sa
+			// hauteur (`--origam-btn---width` ci-dessus). Aucun libelle ne peut deborder,
+			// donc la hauteur reste fixe — sans quoi un contenu plus haut que le carre
+			// (icone de Chip, `min-height: 0` des consommateurs) le deformerait.
+			height: calc(var(--origam-btn---height, 36px) + var(--origam-btn---density, 0px));
 
 			#{$this}__loader {
 				display: flex;
@@ -806,8 +939,15 @@
 		}
 
 		&--variant-text {
-			background-color: transparent !important;
+			background-color: transparent;
 			box-shadow: none;
+
+			// #1222 — active fill is opt-in: `-background-color-text-active` is
+			// NOT declared in the sheets (like `-background-color-active` on
+			// outlined), so the default render stays transparent.
+			&#{$this}--active {
+				background-color: var(--origam-btn---background-color-text-active, transparent);
+			}
 		}
 
 		&--variant-elevated {
@@ -843,6 +983,7 @@
 		}
 
 		&--variant-outlined {
+			--origam-btn---border-compensation: var(--origam-btn---border-width-outlined, var(--origam-border__width---thin));
 			background-color: transparent !important;
 			border-width: var(--origam-btn---border-width-outlined, var(--origam-border__width---thin));
 			border-style: solid;
@@ -863,6 +1004,15 @@
 			// no longer forced to share one token. Themes that don't
 			// declare it fall straight through to the existing behaviour
 			// (their own `-background-color`), so this is additive only.
+			//
+			// ⛔ C2 (#597) — `--origam-btn---background-color-active` reste NON
+			// DECLARE, a dessein. Son repli est le bouton general
+			// `--origam-btn---background-color`, lui DECLARE dans les feuilles et
+			// surcharge par intention / variante sur l'element. Le declarer a
+			// `:root` y substituerait la couleur RACINE une fois pour toutes :
+			// l'etat actif d'un bouton `primary` repeindrait le gris secondaire.
+			// Non declare, le repli est evalue sur l'element et suit la couleur
+			// reelle du bouton — c'est une cascade voulue, pas un oubli.
 			&#{$this}--active {
 				background-color: var(--origam-btn---background-color-active, var(--origam-btn---background-color)) !important;
 				color: var(--origam-btn---color);
@@ -875,16 +1025,40 @@
 			box-shadow: none;
 			opacity: var(--origam-btn---opacity-plain, var(--origam-opacity---70));
 
-			&:hover,
+			&:hover:not(#{$this}--disabled),
 			&:focus-visible {
 				opacity: 1;
 			}
 		}
 
+		// ⛔ C2 (#597) — les 5 tokens `ghost` lus ici restent NON DECLARES, a
+		// dessein, pour DEUX raisons independantes :
+		//
+		//  1. chaque repli est un `color-mix()` relatif a `currentColor` (ou a
+		//     `white`) : il doit etre evalue SUR LE BOUTON, dont la couleur
+		//     depend de l'intention. Une declaration `:root` le figerait a la
+		//     teinte racine et le verre prendrait la meme nuance partout.
+		//  2. `--origam-btn---background-color-ghost` est lu DEUX FOIS avec DEUX
+		//     replis differents (12 % ici, 18 % dans la branche
+		//     `@supports not (backdrop-filter)` plus bas). Le declarer
+		//     imposerait une seule valeur aux deux branches : c'est un choix de
+		//     design a arbitrer, pas une correction mecanique.
+		//
+		// Les jumeaux `--origam-btn--ghost---{background-color,color,
+		// background-color-hover}` existent bien dans les feuilles, mais ils ne
+		// portent PAS un voile relatif : `--origam-color__action--ghost---bg` vaut
+		// `rgba(0, 0, 0, 0)` (mesure, light.css:108) et `---bgHover` un neutre
+		// OPAQUE (`neutral---100`, light.css:109). Les cabler ici supprimerait donc
+		// le voile a 12 % au repos et le remplacerait par un aplat neutre au
+		// survol : changement de rendu, pas correction. Ils restent dormants —
+		// meme arbitrage.
+		// #1758 — voile au repos 12 -> 10 % : a 12 %, le texte `primary` (primary---700) retombait a 4.48:1 sur son
+		// propre voile (< 4.5:1) ; a 10 %, 4.61:1. Le survol (18 %) reste a 4.11:1, hors du perimetre du ticket.
 		&--variant-ghost {
+			--origam-btn---border-compensation: var(--origam-btn---border-width-ghost, var(--origam-border__width---thin));
 			background-color: var(
 				--origam-btn---background-color-ghost,
-				color-mix(in srgb, currentColor 12%, transparent)
+				color-mix(in srgb, currentColor 10%, transparent)
 			) !important;
 			border-width: var(--origam-btn---border-width-ghost, var(--origam-border__width---thin));
 			border-style: solid;
@@ -912,7 +1086,7 @@
 				) !important;
 			}
 
-			&:hover,
+			&:hover:not(#{$this}--disabled),
 			&:focus-visible {
 				background-color: var(
 					--origam-btn---background-color-ghost-hover,
@@ -929,17 +1103,30 @@
 
 		&--block {
 			display: flex;
-			flex: 1 0 auto;
+			// #1095 — `flex: 1 0 auto` faisait GRANDIR le bouton sur l'axe principal
+			// d'un parent flex en colonne (80 px au lieu de 44 px dans une carte a
+			// hauteur egale). La pleine largeur est portee par `width`, pas par `grow`.
+			flex: 0 0 auto;
+			width: 100%;
 
 			--origam-btn---min-width: 100%;
 		}
 
+		/*********************************************************
+		 * Disabled (#1097)
+		 *
+		 * @description
+		 * The root keeps its pointer events so `cursor: not-allowed` can show (`pointer-events: none` hands the cursor to the parent). A native `disabled` <button> fires no click, an anchor is stopped by `handleClickCapture`, and the hover surfaces are switched off here and on the `plain` / `ghost` hover rules (`:not(--disabled)`).
+		 *
+		 * @description
+		 * No opacity veil: the grey tokens carry the state (owner decision). `opacity: 1` is written directly because `plain` sets its own `opacity` (70 %). `--origam-btn---opacity-disabled` is therefore no longer read.
+		 ********************************************************/
 		&--disabled {
-			pointer-events: none;
-			--origam-btn---opacity: var(--origam-btn---opacity-disabled, 0.5);
+			cursor: not-allowed;
+			opacity: 1;
 
-			&:hover {
-				--origam-btn---opacity: var(--origam-btn---opacity-disabled, 0.5);
+			> #{$this}__overlay {
+				--origam-btn__overlay---opacity: 0;
 			}
 		}
 
@@ -980,41 +1167,31 @@
 			}
 		}
 
-		// Circular spinner — centred absolutely over the
-		// (invisible-but-still-laid-out) label. The `inset: 0` +
-		// `margin: auto` pattern centres an absolutely-positioned
-		// element when it has intrinsic width/height (the spinner is
-		// 16-23 px square from its `size` prop). Hiding the label via
-		// opacity preserves the btn's natural width.
+		// Circular spinner (#1086, decision n°2 of #1073): the label stays visible and keeps its accessible name.
+		// Default host (no prepend, no icon): in flow before the label, the button grows by spinner + gap.
 		&--loader-circular {
-			#{$this}__content,
-			#{$this}__prepend,
-			#{$this}__append {
+			:deep(#{$this}__progress) {
+				flex: none;
+				margin-inline-end: 0.5em;
+				pointer-events: none;
+			}
+		}
+
+		// With a prepend (or an icon-only button) the spinner REPLACES it: same box, so the width is unchanged.
+		&--spinner-prepend #{$this}__prepend,
+		&--spinner-content #{$this}__content {
+			position: relative;
+
+			> :not(#{$this}__progress) {
 				opacity: 0;
 			}
 
 			:deep(#{$this}__progress) {
 				position: absolute !important;
 				inset: 0 !important;
-				margin: auto !important;
-				pointer-events: none;
-			}
-		}
-
-		// Skeleton — rectangular placeholder REPLACES the btn content
-		// entirely (OrigamLoader's #loader branch). The btn collapses to
-		// the skeleton's natural size unless we give it a sensible
-		// min-width / min-height.
-		&--loader-skeleton {
-			min-width: var(--origam-btn---loader-skeleton-min-width, 96px);
-			min-height: var(--origam-btn---loader-skeleton-min-height, 36px);
-
-			:deep(.origam-skeleton--rectangular) {
-				position: absolute;
-				inset: 0;
-				width: 100%;
-				height: 100%;
-				border-radius: inherit;
+				width: 100% !important;
+				height: 100% !important;
+				margin: 0 !important;
 			}
 		}
 
@@ -1030,6 +1207,7 @@
 			#{$this}__content {
 				flex-direction: column;
 				line-height: 1.25;
+				white-space: normal;
 			}
 
 			#{$this}__prepend,
@@ -1049,43 +1227,39 @@
 				margin-top: 4px;
 			}
 
-			#{$this}__content {
-				white-space: normal;
-			}
-
 			&#{$this}--size-x-small {
 				--origam-btn---height: 56px;
 				font-size: 0.625rem;
 				min-width: 56px;
-				padding: 0 calc(12px + var(--origam-btn---density-padding-x, 0px));
+				padding-inline: calc(12px + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
 			}
 
 			&#{$this}--size-small {
 				--origam-btn---height: 64px;
 				font-size: 0.75rem;
 				min-width: 64px;
-				padding: 0 calc(14px + var(--origam-btn---density-padding-x, 0px));
+				padding-inline: calc(14px + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
 			}
 
 			&#{$this}--size-default {
 				--origam-btn---height: 72px;
 				font-size: 0.875rem;
 				min-width: 72px;
-				padding: 0 calc(16px + var(--origam-btn---density-padding-x, 0px));
+				padding-inline: calc(16px + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
 			}
 
 			&#{$this}--size-large {
 				--origam-btn---height: 80px;
 				font-size: 1rem;
 				min-width: 80px;
-				padding: 0 calc(18px + var(--origam-btn---density-padding-x, 0px));
+				padding-inline: calc(18px + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
 			}
 
 			&#{$this}--size-x-large {
 				--origam-btn---height: 88px;
 				font-size: 1.125rem;
 				min-width: 88px;
-				padding: 0 calc(20px + var(--origam-btn---density-padding-x, 0px));
+				padding-inline: calc(20px + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
 			}
 
 			&#{$this}--density-comfortable {
@@ -1098,7 +1272,18 @@
 		}
 
 		&--slim {
-			padding: 0 8px;
+			padding-inline: 8px;
+		}
+
+		// #1093 — le libelle reste sur UNE ligne (`__content { white-space: nowrap }`)
+		// sauf demande : `wrap` le laisse passer a la ligne. Le bouton grandit alors
+		// (sa hauteur est un minimum, #1094) au lieu de laisser le texte deborder.
+		// `text-align: center` : un `<a>` / `<span>` ne centre pas ses lignes seul.
+		&--wrap {
+			#{$this}__content {
+				white-space: normal;
+				text-align: var(--origam-btn__content---text-align, center);
+			}
 		}
 
 		&--rounded {
@@ -1172,7 +1357,7 @@
 
 		&__content {
 			grid-area: content;
-			justify-content: center;
+			justify-content: var(--origam-btn__content---justify-content, center);
 			white-space: nowrap;
 
 			margin-inline-start: var(--origam-btn__content---margin-inline-start);
@@ -1221,8 +1406,5 @@
 
 		--origam-btn__prepend---margin-inline-start: calc(var(--origam-btn---height) / -9);
 		--origam-btn__prepend---margin-inline-end: calc(var(--origam-btn---height) / 4.5);
-
-		--origam-btn---min-width: calc(var(--origam-btn---width, 36px) + var(--origam-btn---density, 0));
-		--origam-btn---min-height: calc(var(--origam-btn---height, 36px) + var(--origam-btn---density, 0));
 	}
 </style>

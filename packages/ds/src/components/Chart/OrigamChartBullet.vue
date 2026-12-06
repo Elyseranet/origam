@@ -3,7 +3,7 @@
 			:id="id"
 			class="origam-chart-bullet"
 			:class="rootClasses"
-			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, headerTypographyStyles]"
+			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, borderStyles, headerTypographyStyles]"
 			:aria-label="ariaLabel"
 			data-cy="origam-chart-bullet"
 	>
@@ -37,11 +37,12 @@
 					ref="svgRef"
 					class="origam-chart-bullet__svg origam-chart__svg"
 					:class="svgClasses"
-					:viewBox="`0 0 ${ SVG_WIDTH } ${ SVG_HEIGHT }`"
-					role="img"
+					:viewBox="`0 0 ${ svgWidth } ${ svgHeight }`"
+					:role="CHART_SVG_ROLE"
 					:aria-label="svgAriaLabel"
 					preserveAspectRatio="xMidYMid meet"
 					data-cy="origam-chart-bullet-svg"
+					@keydown="onChartKeydown"
 					@mousemove="onSvgMouseMove"
 					@mouseleave="onSvgMouseLeave"
 			>
@@ -79,7 +80,8 @@
 								:height="barH(bullet)"
 								:style="{ fill: bullet.barFill }"
 								:data-cy="`origam-chart-bullet-bar-${ bullet.index }`"
-								tabindex="0"
+								tabindex="-1"
+								data-chart-point
 								role="button"
 								:aria-label="bulletAriaLabel(bullet)"
 								@click="onBulletActivate(bullet, $event)"
@@ -115,7 +117,7 @@
 								v-else
 								class="origam-chart__bullet-label"
 								:x="bullet.slotX + bullet.slotW / 2"
-								:y="SVG_HEIGHT - PADDING.bottom + LABEL_GAP"
+								:y="svgHeight - PADDING.bottom + LABEL_GAP"
 								text-anchor="middle"
 								dominant-baseline="hanging"
 								:data-cy="`origam-chart-bullet-label-${ bullet.index }`"
@@ -217,6 +219,7 @@
 		lang="ts"
 		setup
 >
+	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,
 		ref,
@@ -227,7 +230,9 @@
 	import OrigamChartTooltip from './OrigamChartTooltip.vue'
 
 	import { useChartHeaderTypography } from '../../composables/Chart/chart-header-typography.composable'
+	import { useChartSize } from '../../composables/Chart/chart-size.composable'
 	import { useChartAnimationStyle } from '../../composables/Chart/chart-animation.composable'
+	import { useChartRoving } from '../../composables/Chart/chart-roving.composable'
 	import { useUnsupportedProp } from '../../composables/Commons/unsupportedProp.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
@@ -235,6 +240,7 @@
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
+	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
 	import type { IChartBulletBullet, IChartBulletDatum, IChartBulletEmits, IChartBulletProps, IChartBulletSlots } from '../../interfaces/Chart/chart-bullet.interface'
@@ -242,7 +248,7 @@
 	import type { IChartPoint } from '../../interfaces/Chart/chart-point.interface'
 	import type { IChartSeries } from '../../interfaces/Chart/chart-series.interface'
 
-	import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
+	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
@@ -301,14 +307,15 @@
 	const { marginClasses, marginStyles } = useMargin(props)
 	const { paddingClasses, paddingStyles } = usePadding(props)
 	const { roundedClasses, roundedStyles } = useRounded(props)
+	const { borderClasses, borderStyles } = useBorder(props)
 	const { headerTypographyStyles } = useChartHeaderTypography(props)
 	const chartAnimationStyle = useChartAnimationStyle(props)
 
 	/*********************************************************
 	 * Static SVG coordinate space — CSS scales to fit.
 	 ********************************************************/
-	const SVG_WIDTH = 600
-	const SVG_HEIGHT = 400
+	const { resizeRef: svgRef, width: svgWidth, height: svgHeight } = useChartSize(CHART_SIZE_FALLBACK.bullet)
+	const { onKeydown: onChartKeydown } = useChartRoving(svgRef)
 
 	const AXIS_TICK_COUNT = 5
 	const TARGET_TICK_FRACTION = 0.7
@@ -321,15 +328,15 @@
 		: { top: 24, right: 24, bottom: 48, left: 40 }
 	)
 
-	const plotW = computed(() => SVG_WIDTH - PADDING.value.left - PADDING.value.right)
-	const plotH = computed(() => SVG_HEIGHT - PADDING.value.top - PADDING.value.bottom)
+	const plotW = computed(() => svgWidth.value - PADDING.value.left - PADDING.value.right)
+	const plotH = computed(() => svgHeight.value - PADDING.value.top - PADDING.value.bottom)
 
 	/*********************************************************
 	 * Colour resolution helpers
 	 ********************************************************/
 	const resolveColor = (raw: TIntent | string | undefined): string => {
 		if (!raw) return 'currentColor'
-		if (/^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw)) {
+		if (isChartRawColor(raw)) {
 			return raw
 		}
 		if (isIntent(raw)) {
@@ -540,11 +547,10 @@
 		const max = globalMax.value
 		for (let i = 0; i <= AXIS_TICK_COUNT; i++) {
 			const v = (i / AXIS_TICK_COUNT) * max
-			const label = props.xAxisFormat
-				? props.xAxisFormat(v)
-				: props.yAxisFormat
-					? props.yAxisFormat(v)
-					: String(Math.round(v * 10) / 10)
+			let label: string
+			if (props.xAxisFormat) label = props.xAxisFormat(v)
+			else if (props.yAxisFormat) label = props.yAxisFormat(v)
+			else label = String(Math.round(v * 10) / 10)
 
 			const pad = PADDING.value
 			const x = isHorizontal.value
@@ -580,7 +586,6 @@
 	/*********************************************************
 	 * Hover / tooltip
 	 ********************************************************/
-	const svgRef = ref<SVGSVGElement | null>(null)
 	const mousePos = ref<{ x: number, y: number }>({ x: 0, y: 0 })
 	const hoveredIndex = ref<number | null>(null)
 
@@ -640,7 +645,9 @@
 		elevationClasses.value,
 		marginClasses.value,
 		paddingClasses.value,
-		roundedClasses.value
+		roundedClasses.value,
+		borderClasses.value,
+		props.class
 	])
 
 	const rootStyles = computed<StyleValue>(() => {
@@ -677,7 +684,7 @@ return [ out, props.style as StyleValue ]
 
 	const bulletAriaLabel = (bullet: IChartBulletBullet): string => {
 		const pct = bullet.datum.target ? Math.round((bullet.datum.value / bullet.datum.target) * 100) : 0
-		return `${ bullet.category }: value ${ bullet.datum.value }, target ${ bullet.datum.target }, ${ pct }% achievement`
+		return t('origam.chart.bullet.bullet_aria_label', bullet.category, bullet.datum.value, bullet.datum.target, pct)
 	}
 
 	/*********************************************************

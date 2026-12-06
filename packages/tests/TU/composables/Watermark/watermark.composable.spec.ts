@@ -109,7 +109,7 @@ describe('useWatermark', () => {
      * `CSSStyleDeclaration.backgroundImage` set via JS — the assertion
      * `layer.style.backgroundImage.toContain('data:image/svg+xml')`
      * reads empty string. The composable behaviour is exercised in the
-     * Playwright e2e spec (tests/e2e/watermark.spec.ts) which uses a
+     * Playwright e2e spec (tests/e2e-bench/watermark.spec.ts) which uses a
      * real browser. Tracking in the post-monorepo cleanup ticket.
      */
     it.skip('install() mounts a layer on the target host with the resolved pattern', () => {

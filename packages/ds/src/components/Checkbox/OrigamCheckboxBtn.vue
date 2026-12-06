@@ -47,16 +47,14 @@
 	import OrigamSelectionControl from '../SelectionControl/OrigamSelectionControl.vue'
 
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 
-	import type { ICheckboxBtnProps, ICheckboxBtnSlots } from '../../interfaces/Checkbox/checkbox-btn.interface'
+	import type { ICheckboxBtnProps, ICheckboxBtnSlots, ICheckboxBtnEmits } from '../../interfaces/Checkbox/checkbox-btn.interface'
 
-	import type { ICheckboxBtnEmits } from '../../interfaces/Checkbox/checkbox-btn.interface'
 
 	import type { TOrigamSelectionControl } from '../../types/SelectionControl/selection-control.type'
 
@@ -71,9 +69,9 @@
 
 	const props = withDefaults(defineProps<ICheckboxBtnProps>(), {
 		density: DENSITY.DEFAULT,
-		trueIcon: MDI_ICONS.CHECKBOX_MARKED_OUTLINE,
-		falseIcon: MDI_ICONS.CHECKBOX_BLANK_OUTLINE,
-		indeterminateIcon: MDI_ICONS.MINUS_BOX
+		trueIcon: 'mdi:mdi-checkbox-marked-outline',
+		falseIcon: 'mdi:mdi-checkbox-blank-outline',
+		indeterminateIcon: 'mdi:mdi-minus-box'
 	})
 
 	const emits = defineEmits<ICheckboxBtnEmits>()
@@ -146,7 +144,7 @@
 
 		if (!wasPropPassed('multiple')) excludes.push('multiple')
 
-		return origamSelectionControlRef.value?.filterProps(props, excludes)
+		return filterPropsOf(OrigamSelectionControl, props, excludes)
 	})
 
 	/*********************************************************

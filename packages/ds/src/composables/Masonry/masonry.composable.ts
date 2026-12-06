@@ -50,6 +50,39 @@ export function pickColumnsForWidth (
  *
  * No DOM access. Fully deterministic. Easy to unit-test.
  */
+/** Index of the shortest column (ties → leftmost — `<` not `<=`). */
+function shortestColumn (columnHeights: ReadonlyArray<number>): number {
+    let col = 0
+    let min = columnHeights[0]
+    for (let c = 1; c < columnHeights.length; c++) {
+        if (columnHeights[c] < min) {
+            min = columnHeights[c]
+            col = c
+        }
+    }
+    return col
+}
+
+/** Column height without its trailing gap (an empty column stays 0). */
+function columnContentHeight (columnHeight: number, gap: number): number {
+    return columnHeight > 0 ? columnHeight - gap : 0
+}
+
+/**
+ * Centre alignment: shift each column's items by half the unused
+ * height. Computed per-column because columns rarely have the same
+ * accumulated height.
+ */
+function centerColumns (items: IMasonryItemRect[], columnHeights: ReadonlyArray<number>, gap: number, maxHeight: number): void {
+    const columnUsed = new Array<number>(columnHeights.length).fill(0)
+    for (const item of items) {
+        const colHeight = columnContentHeight(columnHeights[item.column], gap)
+        const shift = Math.max(0, (maxHeight - colHeight) / 2)
+        if (columnUsed[item.column] === 0) columnUsed[item.column] = shift
+        item.top += columnUsed[item.column]
+    }
+}
+
 export function bucketFill (
     heights: ReadonlyArray<number>,
     containerWidth: number,
@@ -64,15 +97,7 @@ export function bucketFill (
     const items: IMasonryItemRect[] = []
 
     for (let i = 0; i < heights.length; i++) {
-        // Find shortest column (ties → leftmost — `>` not `>=`).
-        let col = 0
-        let min = columnHeights[0]
-        for (let c = 1; c < cols; c++) {
-            if (columnHeights[c] < min) {
-                min = columnHeights[c]
-                col = c
-            }
-        }
+        const col = shortestColumn(columnHeights)
         const left = col * (itemWidth + gap)
         const top = columnHeights[col]
         const height = Math.max(0, heights[i])
@@ -91,25 +116,13 @@ export function bucketFill (
 
     // Subtract the trailing gap (one per non-empty column) so the
     // container hugs the last item.
-    let maxHeight = 0
-    for (let c = 0; c < cols; c++) {
-        const h = columnHeights[c] > 0 ? columnHeights[c] - gap : 0
-        if (h > maxHeight) maxHeight = h
-    }
+    const maxHeight = columnHeights.reduce((max, h) => {
+        const content = columnContentHeight(h, gap)
+        return content > max ? content : max
+    }, 0)
 
-    // Centre alignment: shift each column's items by half the unused
-    // height. Computed per-column because columns rarely have the same
-    // accumulated height.
     if (align === 'center' && maxHeight > 0) {
-        const columnUsed = new Array<number>(cols).fill(0)
-        for (const item of items) {
-            const colHeight = (columnHeights[item.column] > 0)
-                ? columnHeights[item.column] - gap
-                : 0
-            const shift = Math.max(0, (maxHeight - colHeight) / 2)
-            if (columnUsed[item.column] === 0) columnUsed[item.column] = shift
-            item.top += columnUsed[item.column]
-        }
+        centerColumns(items, columnHeights, gap, maxHeight)
     }
 
     return {
@@ -123,19 +136,26 @@ export function bucketFill (
  * SSR-safe `ResizeObserver` factory. Returns `null` on the server side
  * — the composable falls back to a one-shot measurement on `onMounted`.
  */
-function createResizeObserver (callback: () => void): ResizeObserver | null {
+function createResizeObserver (schedule: (cb: () => void) => void, callback: () => void): ResizeObserver | null {
     if (typeof window === 'undefined' || typeof ResizeObserver === 'undefined') {
         return null
     }
-    return new ResizeObserver(() => {
-        // Throttle through rAF so we coalesce multiple synchronous
-        // resize events (browser fires one per affected element).
-        if (typeof window !== 'undefined') {
-            window.requestAnimationFrame(callback)
-        } else {
-            callback()
-        }
-    })
+
+    /*********************************************************
+     * Throttled observer
+     *
+     * @description
+     * Coalesce multiple synchronous resize events through one frame —
+     * the browser fires one per affected element.
+     *
+     * @description
+     * The scheduler is INJECTED by the caller rather than being
+     * `window.requestAnimationFrame` directly: this factory sits at
+     * module level and owns no scope, so it could never cancel the
+     * frame it armed (#719). The caller's scheduler is bound to the
+     * component's lifetime and does.
+     ********************************************************/
+    return new ResizeObserver(() => schedule(callback))
 }
 
 /**
@@ -168,6 +188,42 @@ export function useMasonry (options: IUseMasonryOptions) {
 
     let containerObserver: ResizeObserver | null = null
     let itemObserver: ResizeObserver | null = null
+
+    /*********************************************************
+     * scheduleFrame — rAF bound to the component's lifetime (#719)
+     *
+     * @description
+     * Two sites armed a frame nothing cancelled: the first-paint
+     * measurement, and the `ResizeObserver` throttle. `relayout()` reads
+     * the container's `clientWidth` and every item's `offsetHeight`; a
+     * frame landing after the environment is destroyed is the #706
+     * family.
+     *
+     * @description
+     * The ResizeObserver case is why the flag exists alongside the
+     * cancel: the RO callback is itself a deferred continuation, so a
+     * schedule request can arrive AFTER `onBeforeUnmount` has run and
+     * there is no handle to cancel at that moment.
+     *
+     * @description
+     * Every armed id is tracked, NOT just the latest. Collapsing them into
+     * a single handle would make a later call supersede an earlier one —
+     * a coalescing semantic this scope never had, and one no failing test
+     * asks for. The fix adds cancellation at dispose and nothing else.
+     ********************************************************/
+    const frames = new Set<number>()
+    let disposed = false
+
+    const scheduleFrame = (cb: () => void) => {
+        if (disposed || typeof window === 'undefined') return
+
+        const id = window.requestAnimationFrame(() => {
+            frames.delete(id)
+            cb()
+        })
+
+        frames.add(id)
+    }
 
     const setItem = (index: number, el: HTMLElement | null) => {
         const previous = items.get(index)
@@ -232,10 +288,10 @@ export function useMasonry (options: IUseMasonryOptions) {
 
             // Lazily create observers on first non-null container.
             if (!containerObserver) {
-                containerObserver = createResizeObserver(relayout)
+                containerObserver = createResizeObserver(scheduleFrame, relayout)
             }
             if (!itemObserver) {
-                itemObserver = createResizeObserver(relayout)
+                itemObserver = createResizeObserver(scheduleFrame, relayout)
             }
 
             if (containerObserver) containerObserver.observe(container)
@@ -246,7 +302,7 @@ export function useMasonry (options: IUseMasonryOptions) {
             // First-paint measurement. Wait one frame so the children have
             // had time to lay out (especially images / web fonts).
             if (typeof window !== 'undefined') {
-                window.requestAnimationFrame(relayout)
+                scheduleFrame(relayout)
             } else {
                 relayout()
             }
@@ -255,6 +311,12 @@ export function useMasonry (options: IUseMasonryOptions) {
     )
 
     onBeforeUnmount(() => {
+        disposed = true
+
+        for (const id of frames) window.cancelAnimationFrame(id)
+
+        frames.clear()
+
         containerObserver?.disconnect()
         itemObserver?.disconnect()
         containerObserver = null

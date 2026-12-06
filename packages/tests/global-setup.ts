@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -42,6 +43,13 @@ const REPO_ROOT = resolve(__dirname, '..', '..')
  * (local dev, `nuxt build`) always wins.
  */
 export default function globalSetup (): void {
+    // `catalog-exports.const.ts` est généré (gitignore) avant dev / build / typecheck ; un runner neuf ne l'a pas,
+    // et `server/api/reference/[kind]/[slug].get.ts` l'importe. Analyse statique des barils du DS : aucun build requis.
+    const catalogExportsPath = resolve(REPO_ROOT, 'packages/marketing/src/consts/catalog-exports.const.ts')
+    if (!existsSync(catalogExportsPath)) {
+        execFileSync(process.execPath, [resolve(REPO_ROOT, 'packages/marketing/scripts/generate-catalog-exports.mjs')], { stdio: 'inherit' })
+    }
+
     const nuxtTsconfigDir = resolve(REPO_ROOT, 'packages/marketing/.nuxt')
     const nuxtTsconfigPath = resolve(nuxtTsconfigDir, 'tsconfig.json')
     if (existsSync(nuxtTsconfigPath)) return

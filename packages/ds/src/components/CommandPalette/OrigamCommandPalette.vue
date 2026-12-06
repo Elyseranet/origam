@@ -1,5 +1,8 @@
 <template>
-	<teleport to="body">
+	<teleport
+			:disabled="!teleportTarget"
+			:to="teleportTarget"
+	>
 		<transition name="origam-command-palette--fade">
 			<div
 					v-if="isActive"
@@ -8,6 +11,7 @@
 					:class="rootClasses"
 					:style="rootStyles"
 					:data-cy="dataCy"
+					v-bind="{ ...$attrs }"
 					@click.self="handleBackdropClick"
 					@keydown="handleKeydown"
 			>
@@ -21,12 +25,14 @@
 						tabindex="-1"
 				>
 					<div class="origam-command-palette__search">
-						<origam-icon
-								:icon="MDI_ICONS.MAGNIFY"
-								:size="20"
-								aria-hidden="true"
-								class="origam-command-palette__search-icon"
-						/>
+						<slot name="search-icon">
+							<origam-icon
+									:icon="searchIcon"
+									:size="20"
+									aria-hidden="true"
+									class="origam-command-palette__search-icon"
+							/>
+						</slot>
 						<input
 								:id="inputId"
 								ref="inputRef"
@@ -61,11 +67,13 @@
 								v-if="loading"
 								class="origam-command-palette__loading"
 						>
-							<origam-icon
-									:icon="MDI_ICONS.LOADING"
-									:size="20"
-									class="origam-command-palette__loading-icon"
-							/>
+							<slot name="loading">
+								<origam-icon
+										:icon="loadingIcon"
+										:size="20"
+										class="origam-command-palette__loading-icon"
+								/>
+							</slot>
 						</div>
 
 						<template
@@ -177,6 +185,7 @@
 
 	import { useHotkey } from '../../composables/Commons/hotkey.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
+	import { useTeleport } from '../../composables/Commons/teleport.composable'
 
 	import { useTypography } from '../../composables/Commons/typography.composable'
 
@@ -185,18 +194,51 @@
 	import { COMMAND_PALETTE_DEFAULT_HOTKEY, COMMAND_PALETTE_DEFAULT_MAX_HEIGHT, COMMAND_PALETTE_DEFAULT_WIDTH } from '../../consts/CommandPalette/command-palette.const'
 	import { IN_BROWSER } from '../../consts/Commons/commons.const'
 
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
-
 	import type { ICommand } from '../../interfaces/CommandPalette/command.interface'
-	import type { ICommandPaletteProps, ICommandPaletteSlots } from '../../interfaces/CommandPalette/command-palette.interface'
+	import type { ICommandPaletteProps, ICommandPaletteSlots, ICommandPaletteEmits } from '../../interfaces/CommandPalette/command-palette.interface'
 
-	import type { ICommandPaletteEmits } from '../../interfaces/CommandPalette/command-palette.interface'
 
 	import type { IRenderedGroup } from '../../interfaces/CommandPalette/command-palette-rendered-group.interface'
 
+	import { consoleWarn } from '../../utils/Commons/console.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
 
 	import { fuzzyMatch, type IFuzzyMatchResult } from '../../utils/CommandPalette/fuzzy-match.util'
+
+	/*********************************************************
+	 * inheritAttrs — #916 / #853
+	 *
+	 * @description
+	 * The single root is a `<teleport>` (to `document.body` by default, or
+	 * wherever `attach` resolves via `useTeleport`), and Vue treats the
+	 * TELEPORT shapeFlag like a fragment for automatic attrs inheritance —
+	 * its own message says "renders fragment or text or teleport root
+	 * nodes". It therefore logs "Extraneous non-props attributes", whose
+	 * component trace serialises every ancestor's props including Vue
+	 * Router's `RouteProvider` vnode: ~4.4 MB per occurrence, the mechanism
+	 * behind #853's 5.5 GB log.
+	 *
+	 * This palette does NOT go through `OrigamOverlay` — it owns a hand-rolled
+	 * `<teleport>` — so #915's fix on the overlay does not reach it. `attach`
+	 * is resolved the same way `OrigamOverlay` resolves it though — through
+	 * the shared `useTeleport()` composable, the single consumption point for
+	 * the whole DS (#attach-harmonisation).
+	 *
+	 * ⛔ The flag alone would SILENTLY swallow the consumer's attributes, and
+	 * there is a real one: `packages/marketing/src/layouts/default.vue` passes
+	 * `data-cy="global-command-palette"`, which is not a declared prop and so
+	 * arrives in `$attrs`. They are therefore forwarded explicitly onto the
+	 * backdrop root above — the visible root of the teleported subtree, the
+	 * element already carrying `id`, `class`, `style` and `data-cy`.
+	 *
+	 * ⚠️ `v-bind="{ ...$attrs }"` sits AFTER `:data-cy="dataCy"` ON PURPOSE. The
+	 * component hardcodes `dataCy = 'origam-command-palette'`; placed before
+	 * the spread it would mask the consumer's own value, which is exactly
+	 * #492's silent loss. Standard Vue merge order applies: for a scalar key
+	 * the later source wins, while `class` and `style` are concatenated by
+	 * `mergeProps` rather than replaced.
+	 ********************************************************/
+	defineOptions({ inheritAttrs: false })
 
 	/*********************************************************
 	 * Global
@@ -210,6 +252,9 @@
 		maxHeight: COMMAND_PALETTE_DEFAULT_MAX_HEIGHT,
 		width: COMMAND_PALETTE_DEFAULT_WIDTH,
 		loading: false,
+		searchIcon: 'mdi:mdi-magnify',
+		loadingIcon: 'mdi:mdi-loading',
+		filter: true,
 		closeOnSelect: true,
 		closeOnEscape: true,
 		closeOnBackdrop: true
@@ -242,6 +287,18 @@
 	watch(isActive, (next) => {
 		if (next !== registryOpen.value) registryOpen.value = next
 	})
+
+	/*********************************************************
+	 * Teleport — #attach-harmonisation
+	 *
+	 * @description
+	 * `attach` was previously absent and the palette hard-coded
+	 * `<teleport to="body">`. `useTeleport` is the single resolution
+	 * point the rest of the Overlay family (`OrigamOverlay`) already
+	 * consumes — deferred into a `computed` (never read eagerly in
+	 * `setup()`) so a themed `attach` value is honoured.
+	 ********************************************************/
+	const { teleportTarget } = useTeleport(computed(() => props.attach || false))
 
 	/*********************************************************
 	 * IDs & refs
@@ -351,7 +408,7 @@
 	 ********************************************************/
 
 	const sourceCommands = computed<ReadonlyArray<ICommand>>(() => {
-		if (props.commands && props.commands.length > 0) return props.commands
+		if (props.commands && (props.commands.length > 0 || props.filter !== true)) return props.commands
 
 		return registryCommands.value
 	})
@@ -363,6 +420,14 @@
 	const query = ref<string>('')
 
 	const filtered = computed<ReadonlyArray<IFuzzyMatchResult<ICommand>>>(() => {
+		if (typeof props.filter === 'function') {
+			return props.filter(sourceCommands.value, query.value).map((item) => ({ item, score: 0 }))
+		}
+
+		if (props.filter === false) {
+			return sourceCommands.value.map((item) => ({ item, score: 0 }))
+		}
+
 		return fuzzyMatch(sourceCommands.value as ReadonlyArray<ICommand>, query.value, (cmd) => ({
 			label: cmd.label,
 			haystack: [
@@ -492,8 +557,12 @@
 		}
 	}
 
+	function warnPerformFailure (error: unknown): void {
+		consoleWarn(`<OrigamCommandPalette> command perform() rejected: ${String(error)}`)
+	}
+
 	function handleItemClick (cmd: ICommand): void {
-		void selectCommand(cmd)
+		selectCommand(cmd).catch(warnPerformFailure)
 	}
 
 	function handleItemHover (cmd: ICommand): void {
@@ -503,7 +572,7 @@
 
 	function handleEnter (): void {
 		const cmd = flatResults.value[activeIndex.value]
-		if (cmd) void selectCommand(cmd)
+		if (cmd) selectCommand(cmd).catch(warnPerformFailure)
 	}
 
 	function handleEscape (): void {
@@ -552,11 +621,19 @@
 
 	/*********************************************************
 	 * Footer fallback strings
+	 *
+	 * @description
+	 * Les trois indices du pied de palette passent par `t()` (#764, C8).
+	 * `closeText` REUTILISE la cle generique `origam.close` deja livree
+	 * dans les deux locales plutot que d'en creer une quatrieme : c'est
+	 * le meme mot, dans le meme sens, en anglais comme en francais.
+	 * `navigate` / `select` n'avaient pas d'equivalent existant et
+	 * vivent dans l'espace de noms du composant.
 	 ********************************************************/
 
-	const navigateText = 'Navigate'
-	const selectText = 'Select'
-	const closeText = 'Close'
+	const navigateText = computed<string>(() => t('origam.command_palette.footer_navigate'))
+	const selectText = computed<string>(() => t('origam.command_palette.footer_select'))
+	const closeText = computed<string>(() => t('origam.close'))
 	const hasDefaultFooter = computed<boolean>(() => true)
 
 	/*********************************************************

@@ -83,9 +83,11 @@
 						>
 							<template v-if="item.title">
 								<origam-data-title
+										:append-aria-label="appendAriaLabel"
 										:append-avatar="appendAvatar"
 										:append-icon="appendIcon"
 										:density="density"
+										:prepend-aria-label="prependAriaLabel"
 										:prepend-avatar="prependAvatar"
 										:prepend-icon="prependIcon"
 										class="origam-data-list__title"
@@ -375,7 +377,16 @@
 		background-color: var(--origam-data-list---background-color, transparent);
 		color: var(--origam-data-list---color, inherit);
 		border-radius: var(--origam-data-list---border-radius, 0);
-		padding: var(--origam-data-list---padding, 0);
+		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
+		// `:where(.origam-data-list[data-v-hash])` = (0,0,0), so the
+		// scale-driven utility class (`.origam--p-6` from `padding="6"`)
+		// wins the cascade. Without it the scoped compiler pushes this
+		// rule to (0,2,0) and beats the utility's (0,1,0). Only the
+		// DEFAULT is lowered — modifier / state rules keep their (0,2,0).
+		:where(&) {
+			padding: var(--origam-data-list---padding, 0);
+		}
+
 		gap: var(--origam-data-list---gap, 0);
 
 		&__title {
@@ -399,13 +410,18 @@
 
 		&__kv-row {
 			display: grid;
-			grid-template-columns:
-				var(--origam-data-list__kv---key-width, 160px)
-				1fr;
+			grid-template-columns: var(
+				--origam-data-list__kv---row-columns,
+				var(--origam-data-list__kv---key-width, 160px) 1fr
+			);
 			column-gap: var(--origam-data-list__kv---gap-key-value, 1rem);
+			row-gap: var(--origam-data-list__kv---row-gap, normal);
+			padding-inline: var(--origam-data-list__kv---row-padding-inline, 0);
+			border-radius: var(--origam-data-list__kv---row-radius, 0);
+			background: var(--origam-data-list__kv---row-background, none);
 			align-items: center;
 			padding-block: var(--origam-data-list__kv---row-padding-block, 0.75rem);
-			border-bottom: 1px solid var(--origam-data-list__kv---row-divider, transparent);
+			border-bottom: var(--origam-data-list__kv---row-border-width, 1px) solid var(--origam-data-list__kv---row-divider, transparent);
 
 			&:last-child {
 				border-bottom: 0;
@@ -417,6 +433,8 @@
 			font-size: var(--origam-data-list__kv---key-font-size, 0.875rem);
 			font-weight: var(--origam-data-list__kv---key-font-weight, 500);
 			line-height: var(--origam-data-list__kv---key-line-height, 1.5);
+			letter-spacing: var(--origam-data-list__kv---key-letter-spacing, inherit);
+			text-transform: var(--origam-data-list__kv---key-text-transform, inherit);
 			margin: 0;
 		}
 
@@ -424,6 +442,8 @@
 			color: var(--origam-data-list__kv---value-color, inherit);
 			font-size: var(--origam-data-list__kv---value-font-size, 0.875rem);
 			line-height: var(--origam-data-list__kv---value-line-height, 1.5);
+			font-weight: var(--origam-data-list__kv---value-font-weight, inherit);
+			font-variant-numeric: var(--origam-data-list__kv---value-font-variant-numeric, inherit);
 			margin: 0;
 			min-width: 0;
 			display: flex;

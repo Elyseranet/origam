@@ -17,14 +17,15 @@
  * tsconfig.json maps `#app` → this file via `compilerOptions.paths`.
  */
 
-import type { App } from 'vue'
-import type { Ref } from 'vue'
+import type { App, Ref } from 'vue'
 
 declare module '#app' {
     // ── Core Nuxt app instance ────────────────────────────────────────────
 
     interface NuxtApp {
         vueApp: App<Element>
+        hook (name: 'app:rendered', callback: (ctx: { ssrContext?: { head: { push (input: Record<string, unknown>): unknown } } }) => void | Promise<void>): () => void
+        hook (name: 'app:mounted', callback: () => void | Promise<void>): () => void
     }
 
     // ── Plugin helpers ────────────────────────────────────────────────────
@@ -76,10 +77,4 @@ declare module '#app' {
     }
 
     function useHead(input: Record<string, unknown>): void
-
-    function useRequestHeaders<K extends string = string>(
-        include: K[]
-    ): { [key in Lowercase<K>]?: string }
-
-    function useRequestHeaders(): Readonly<Record<string, string>>
 }

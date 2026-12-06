@@ -1,11 +1,10 @@
 import { ALIGN } from '../../enums/Commons/align.enum'
-import type { IDataTableItem } from './items.interface'
 import type {
     TDataTableCompareFunction,
     TDataTableHeaderCell
 } from '../../types/DataTable/data-table.type'
 import type { TFilterFunction } from '../../types/Commons/filters.type'
-import type { TSelectItemKey } from '../../types/Commons/commons.type'
+import type { TAnyString, TSelectItemKey } from '../../types/Commons/commons.type'
 
 /*********************************************************
  * IDataTableHeaderProps / IDataTableHeader / IInternalDataTableHeader
@@ -19,11 +18,11 @@ import type { TSelectItemKey } from '../../types/Commons/commons.type'
  ********************************************************/
 export interface IDataTableHeaderProps {
     headers?: Array<IDataTableHeader>
-    items?: Array<IDataTableItem>
+    items?: Array<any>
 }
 
 export interface IDataTableHeader<T = any> {
-    key?: 'data-table-group' | 'data-table-select' | 'data-table-expand' | (string & {})
+    key?: 'data-table-group' | 'data-table-select' | 'data-table-expand' | TAnyString
     value?: TSelectItemKey<T>
     title?: string
 

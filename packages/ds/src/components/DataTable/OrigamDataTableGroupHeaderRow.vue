@@ -15,6 +15,8 @@
 				>
 					<origam-data-table-column-cell class="origam-data-table-group-header-row__column">
 						<origam-btn
+								:aria-expanded="isGroupOpen(item)"
+								:aria-label="isGroupOpen(item) ? t('origam.data_table_group_header_row.collapse_group') : t('origam.data_table_group_header_row.expand_group')"
 								:icon="groupIcon"
 								size="small"
 								variant="text"
@@ -58,11 +60,11 @@
 
 	import { useGroupBy } from '../../composables/DataTable/group.composable'
 	import { useHeaders } from '../../composables/DataTable/headers.composable'
+	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useSelection } from '../../composables/DataTable/select.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTextColor } from '../../composables/Commons/textColor.composable'
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 
 	import type { IDataTableGroupHeaderRowEmits, IDataTableGroupHeaderRowProps, IDataTableGroupHeaderRowSlots } from '../../interfaces/DataTable/group.interface'
 
@@ -83,6 +85,8 @@
 	/*********************************************************
 	 * Composables
 	 ********************************************************/
+
+	const {t} = useLocale()
 
 	const {isGroupOpen, toggleGroup, extractRows} = useGroupBy()
 	const {isSelected, isSomeSelected, select} = useSelection()
@@ -109,7 +113,7 @@
 		return extractRows([props.item])
 	})
 	const groupIcon = computed(() => {
-		return isGroupOpen(props.item) ? MDI_ICONS.CHEVRON_DOWN : MDI_ICONS.CHEVRON_RIGHT
+		return isGroupOpen(props.item) ? 'mdi:mdi-chevron-down' : 'mdi:mdi-chevron-right'
 	})
 
 	/*********************************************************
@@ -201,12 +205,19 @@
 		scoped
 >
 	.origam-data-table-group-header-row {
-		background-color: var(--origam-data-table-group-header-row---background-color, var(--origam-data-table---group-header-row-background-color, var(--origam-color__surface---overlay)));
-		color: var(--origam-data-table-group-header-row---color, var(--origam-data-table---group-header-row-color, var(--origam-color__text---primary)));
-		font-weight: var(--origam-data-table-group-header-row---font-weight, var(--origam-data-table---group-header-row-font-weight, 500));
+		background-color: var(--origam-data-table-group-header-row---background-color, var(--origam-color__surface---overlay));
+		color: var(--origam-data-table-group-header-row---color, var(--origam-color__text---primary));
+		font-weight: var(--origam-data-table-group-header-row---font-weight, 500);
 
 		&__column {
-			padding-inline-start: calc(var(--origam-data-table-group-header-row--depth, 0) * var(--origam-data-table-group-header-row__column---padding-inline-start-factor, var(--origam-data-table---group-header-row-column-padding-inline-start-factor, 16px)));
+			// ⛔ C2 (#597) — `--origam-data-table-group-header-row--depth` reste NON
+			// DECLARE, a dessein : ce n'est PAS un token de theme mais une DONNEE
+			// d'instance, ecrite en style inline par ce composant
+			// (`dataTableGroupHeaderRowStyles`, `props.item.depth`). La declarer
+			// dans les feuilles exposerait la profondeur d'un noeud comme un
+			// reglage de theme, et son repli `0` doit rester SANS UNITE : c'est un
+			// multiplicateur de `calc()`, `0px * 16px` serait invalide (#568).
+			padding-inline-start: calc(var(--origam-data-table-group-header-row--depth, 0) * var(--origam-data-table-group-header-row__column---padding-inline-start-factor, 16px));
 		}
 	}
 </style>

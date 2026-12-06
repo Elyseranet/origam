@@ -2,19 +2,17 @@
     "a11y": {
         "skip_to_content": "Skip to content",
         "toggle_theme": "Toggle light and dark mode",
-        "toggle_brand_theme": "Switch brand theme",
         "search": "Search the documentation",
         "star_count": "GitHub stars",
         "language": "Change language",
-        "themes_chips_list": "Available themes",
+        "language_current": "{lang}, change language",
         "showcase_grid": "Component showcase",
         "showcase_chip_list": "Chip intents",
         "playground_toolbar": "Editor toolbar",
         "themes_tooling": "Tooling compatibility",
         "themes_preview_tiles": "Theme preview tiles",
-        "roadmap_effort": "Effort",
-        "donate": "Support origam with a donation",
-        "donate_qr": "QR code linking to the donation page"
+        "donate_qr": "QR code linking to the donation page",
+        "github": "origam on GitHub"
     },
     "admin": {
         "appbar": {
@@ -51,7 +49,7 @@
         },
         "dashboard": {
             "title": "Dashboard",
-            "subtitle": "Overview of all reference families.",
+            "subtitle": "Overview of all reference categories.",
             "total_entries": "entries",
             "entries": "entries"
         },
@@ -77,8 +75,6 @@
             "field_icon": "Icon",
             "field_description_key": "Description key (i18n)",
             "field_description_fallback": "Description (fallback)",
-            "field_story_url": "Story URL",
-            "field_doc_url": "Doc URL",
             "field_note_key": "Note key (i18n)",
             "field_note_fallback": "Note (fallback)",
             "field_slug": "Slug",
@@ -128,9 +124,74 @@
         "name": "origam",
         "tagline": "The Vue 3 design system that just works."
     },
+    "catalog_index": {
+        "count": {
+            "component": {
+                "one": "{count} component",
+                "other": "{count} components"
+            },
+            "directive": {
+                "one": "{count} directive",
+                "other": "{count} directives"
+            },
+            "composable": {
+                "one": "{count} composable",
+                "other": "{count} composables"
+            },
+            "type": {
+                "one": "{count} type",
+                "other": "{count} types"
+            },
+            "enum": {
+                "one": "{count} enum",
+                "other": "{count} enums"
+            },
+            "interface": {
+                "one": "{count} interface",
+                "other": "{count} interfaces"
+            },
+            "util": {
+                "one": "{count} util",
+                "other": "{count} utils"
+            },
+            "const": {
+                "one": "{count} constant",
+                "other": "{count} constants"
+            }
+        },
+        "phrase_lead": "I am looking for",
+        "band_label": "Filter by category",
+        "band_eyebrow": "Browse by category",
+        "of_total": "of {total}",
+        "active_label": "Active filters",
+        "clear_all": "Clear all",
+        "remove_filter": "Remove the {label} filter",
+        "not_documented": "Not documented yet",
+        "variants_label": {
+            "one": "{count} variant",
+            "other": "{count} variants"
+        },
+        "values_label": {
+            "one": "{count} documented value",
+            "other": "{count} documented values"
+        },
+        "used_by_label": {
+            "one": "used by {count} component",
+            "other": "used by {count} components"
+        },
+        "family_label": {
+            "one": "{count} sub-component",
+            "other": "{count} sub-components"
+        },
+        "tags_label": "Filter by tag",
+        "empty_description": "Nothing matches these filters. Remove one, or clear them all.",
+        "phrase_uses_lead": "linked to",
+        "phrase_uses_placeholder": "any component",
+        "linked_to_tag": "Linked to {name}"
+    },
     "changelog": {
         "meta": {
-            "title": "Changelog · origam design system",
+            "title": "Changelog",
             "description": "Every release of the origam design system, curated and accessible in one place."
         },
         "hero": {
@@ -143,12 +204,9 @@
         },
         "list": {
             "eyebrow": "RELEASE HISTORY",
-            "title_line1": "Pick a release.",
-            "title_line2": "See what shipped.",
-            "subtitle": "Choose any version to see exactly what shipped — the summary plus its key highlights."
-        },
-        "select": {
-            "label": "Select a version"
+            "title_line1": "{minors} minor versions,",
+            "title_line2": "{versions} versions.",
+            "subtitle": "Minor versions carry the new features and, before 3.0.0, the documented breaking changes. Patches are counted under each minor."
         },
         "type": {
             "unreleased": "Next",
@@ -162,33 +220,7 @@
             "fixed": "Fixed",
             "deprecated": "Deprecated"
         },
-        "unreleased": {
-            "label": "Not yet released"
-        },
-        "aria": {
-            "version": "Version",
-            "highlights": "Release highlights",
-            "version_links": "Version links"
-        },
-        "panel": {
-            "full_link": "Full changelog on GitHub"
-        },
-        "cta": {
-            "title": "Stay in the loop.",
-            "description": "Watch the repository on GitHub to be notified of every new release.",
-            "cta_github": "Star on GitHub",
-            "cta_fulllog": "Read full CHANGELOG",
-            "actions_label": "Follow origam"
-        },
         "versions": {
-            "unreleased": {
-                "summary": "Work in progress — not yet released. Brand themes extracted from the DS, glassmorphism tokens, and SSR gaps resolved.",
-                "h1": "OrigamCode — compact and prompt display modes; two-axis theming (data-theme × data-mode) support",
-                "h2": "backdrop-filter glassmorphism tokens on Card / Sheet / Toolbar / Menu",
-                "h3": "Brand themes removed from the DS (ADR-004) — now installed via createOrigam() with a themes option instead of bundled in the lib",
-                "h4": "OrigamImg — markBooted rAF guard behind IN_BROWSER (SSR crash fixed)",
-                "h5": "Six SSR/theming gaps resolved: theme cookie race, data-mode on first SSR render, hydration mismatch on theme toggle"
-            },
             "v260": {
                 "summary": "The bracket + a11y + theming release. v-contrast directive, OrigamBracket double-elimination, two-axis theming engine, monorepo migration. 170 commits.",
                 "h1": "v-contrast directive — runtime WCAG 2.1 AA text-legibility guard applied to every colour-bearing component",
@@ -251,24 +283,59 @@
                 "h3": "CSS-first / JS-fallback principle — useCssSupport() composable wrapping CSS.supports() with 20 feature flags",
                 "h4": "Multiple critical bug fixes — OrigamMessages id binding, OrigamNumberField reactive loop, OrigamOtpInputField crash"
             }
+        },
+        "filter": {
+            "label": "Filter the changelog",
+            "all": "All minor versions",
+            "breaking": "Breaking changes"
+        },
+        "search": {
+            "label": "Search a version"
+        },
+        "status": {
+            "count": "Minor versions shown: {count}"
+        },
+        "empty": {
+            "title": "No version matches this search.",
+            "reset": "Show all versions"
+        },
+        "badge": {
+            "breaking": "Breaking"
+        },
+        "patches": {
+            "none": "No patch",
+            "one": "1 patch",
+            "many": "{count} patches"
+        },
+        "more": {
+            "show": "Show details",
+            "highlights_title": "In this release",
+            "patches_title": "Patches"
         }
     },
     "chrome": {
         "search_placeholder": "Search…",
         "search_shortcut": "⌘K",
         "search_empty": "No results",
-        "star_count": "4.2k",
-        "theme": "Theme",
-        "theme_active": "Theme: {label}",
-        "theme_select_label": "Select brand theme"
+        "search_filter_label": "Filter by category",
+        "search_filter_all": "All",
+        "search_filter_hint": "switch category",
+        "search_loading": "Loading the catalogue…",
+        "search_group_pages": "Pages",
+        "search_page_installation": "Getting started — install origam in your project",
+        "search_page_changelog": "Release history and migration notes",
+        "search_page_roadmap": "Upcoming features and milestones",
+        "search_page_wireframe": "Design wireframe & component previews",
+        "search_page_theming": "Visual theme builder — customise design tokens",
+        "search_page_why_origam": "Design decisions and philosophy",
+        "search_page_stability": "Version numbers, release cadence and deprecation policy"
     },
     "components": {
         "meta": {
-            "title": "Components · origam design system",
-            "description": "Browse 218 accessible, token-driven Vue 3 components grouped by category. Click any component to see its API, props, emits, slots and live examples."
+            "title": "Components",
+            "description": "Browse {count} accessible, token-driven Vue 3 component families grouped by category. Click any component to see its API, props, emits, slots and live examples."
         },
         "hero": {
-            "badge": "218 components — Vue 3",
             "title_line1": "Component",
             "title_line2": "catalogue.",
             "subtitle": "Every component in origam is accessible, token-driven and themeable. Explore them by category, read the API and see them in action.",
@@ -277,25 +344,19 @@
             "count_families": "component families across",
             "count_categories": "categories",
             "count_filtered_of": "of",
-            "count_filtered_match": "components match"
+            "count_filtered_match": "components match",
+            "phrase_placeholder": "a name, a use…",
+            "seal_caption": "component families"
         },
         "catalog": {
-            "eyebrow": "BROWSE BY CATEGORY",
-            "title": "All components.",
-            "empty_title": "No components found",
-            "empty_desc": "No component matches your search. Try a different term."
+            "empty_title": "No components found"
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam components"
+                "title": "{name} · components"
             },
-            "breadcrumb_label": "Page location",
-            "breadcrumb_catalog": "Components",
             "external_links_label": "External resources",
-            "story_link": "View story",
             "doc_link": "Full docs",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "not_found": {
                 "title": "Component not found",
                 "desc": "No component matches the slug",
@@ -303,7 +364,7 @@
             },
             "no_doc": {
                 "title": "Documentation coming soon",
-                "desc": "The detailed API reference for this component is being written. Check the Histoire stories or VitePress docs in the meantime."
+                "desc": "The detailed API reference for this component is being written. In the meantime, the source on GitHub is the reference."
             },
             "anatomy": {
                 "title": "Anatomy",
@@ -313,32 +374,27 @@
                 "col_class": "Class",
                 "col_description": "Description"
             },
-            "css_vars": {
-                "title": "CSS variables",
-                "eyebrow": "Customisation",
-                "desc": "CSS custom properties exposed by this component. Override them to customise the component without losing theme compatibility.",
-                "col_variable": "Variable",
-                "col_default": "Default",
-                "col_description": "Description"
-            },
             "exposed": {
                 "title": "Exposed members",
-                "eyebrow": "API",
                 "desc": "Properties and methods accessible via template ref (defineExpose). Use them for programmatic control.",
                 "col_name": "Name",
                 "col_type": "Type",
-                "col_description": "Description"
+                "col_description": "Description",
+                "kind_method": "method",
+                "kind_reactive": "reactive",
+                "kind_value": "value",
+                "returns": "Returns",
+                "type": "Type"
             },
             "composable": {
                 "title": "Composable",
-                "eyebrow": "API",
                 "desc": "Headless composable for using this component logic without the template.",
                 "signature_label": "Signature",
                 "usage_label": "Usage"
             },
             "a11y": {
                 "title": "Accessibility",
-                "eyebrow": "Inclusion",
+                "eyebrow": "Accessibility",
                 "desc": "ARIA roles, keyboard navigation and focus management. Sourced from the real component template.",
                 "roles_label": "ARIA roles",
                 "keyboard_label": "Keyboard interactions",
@@ -346,20 +402,9 @@
                 "col_action": "Action",
                 "notes_label": "Notes"
             },
-            "tokens": {
-                "title": "Design tokens",
-                "eyebrow": "Foundation",
-                "desc": "DTCG token excerpt from the component token file. Built with Style Dictionary v4.",
-                "col_token": "Token path",
-                "col_value": "Value",
-                "col_type": "Type",
-                "col_description": "Description",
-                "source_label": "Source",
-                "pipeline_label": "Pipeline"
-            },
             "playground": {
                 "title": "Playground",
-                "eyebrow": "Interactive",
+                "eyebrow": "Try it",
                 "desc": "Edit props live and see the component update in real time. The generated code snippet updates as you change values.",
                 "preview_label": "Live preview",
                 "code_label": "Generated code",
@@ -370,11 +415,11 @@
                 "render_failed": "This component raised an error while rendering with these props:",
                 "reason": {
                     "needs_parent": "This is an internal sub-part: it is injected by its parent component and cannot render on its own. See the parent component page for a live example.",
-                    "portal": "This component teleports its surface to the end of <body> once activated, so it never renders inside this preview box. Use the props panel and the generated snippet, then try it in your own page.",
-                    "runtime_data": "This component requires runtime data its parent owns (a DOM element, a controller object, or a File), which a static preview cannot provide.",
-                    "media_source": "This component requires a media source (audio or video URL). The marketing site ships no sample media, so the preview stays empty on purpose.",
-                    "layout_only": "This component renders no visible surface of its own: it only pushes its siblings apart inside a flex container."
-                }
+                    "portal": "This component teleports its surface to the end of <body> once activated, so it never renders inside this preview box. Use the props panel and the generated snippet, then try it in your own page."
+                },
+                "eyebrow": "Preview",
+                "title": "Variants, rendered live",
+                "desc": "The documented variants of this component, mounted by the same engine as the playground."
             },
             "examples": {
                 "title": "Examples",
@@ -383,30 +428,35 @@
             },
             "family": {
                 "title": "Family",
-                "eyebrow": "Ecosystem",
-                "desc": "Components from the same folder that share conventions and often compose together."
+                "count": {
+                    "one": "{count} component shipped with this one",
+                    "other": "{count} components shipped with this one"
+                }
             },
             "related": {
                 "title": "Related elements",
-                "eyebrow": "Ecosystem",
-                "desc": "Components and directives from different folders that collaborate with this one.",
                 "kind_component": "component",
-                "kind_directive": "directive"
+                "kind_directive": "directive",
+                "count": {
+                    "one": "{count} element from another family that works alongside it",
+                    "other": "{count} elements from other families that work alongside it"
+                }
             },
             "props": {
                 "title": "Props",
-                "eyebrow": "API",
                 "desc": "All props accepted by this component, with their type, default value and description.",
                 "table_caption": "Props",
                 "col_name": "Name",
                 "col_type": "Type",
                 "col_default": "Default",
                 "col_description": "Description",
-                "required": "required"
+                "group_count": {
+                    "one": "{count} prop",
+                    "other": "{count} props"
+                }
             },
             "emits": {
                 "title": "Emits",
-                "eyebrow": "API",
                 "desc": "Events emitted by this component.",
                 "table_caption": "Events",
                 "col_event": "Event",
@@ -415,18 +465,20 @@
             },
             "slots": {
                 "title": "Slots",
-                "eyebrow": "API",
                 "desc": "Content slots exposed by this component.",
                 "table_caption": "Slots",
                 "col_slot": "Slot",
                 "col_slot_props": "Slot props",
-                "col_description": "Description"
+                "col_description": "Description",
+                "zone_label": "Zone {nums}",
+                "zones_label": "Zones {nums}",
+                "zone_aria": "{zones}: where #{slot} renders in the anatomy diagram",
+                "schema_hint": "Hover, focus or tap a slot, or pick a zone on the diagram, to link the two."
             },
             "hero": {
                 "props_count": "{count} props",
                 "family_count": "{count} in family",
                 "source_label": "Source",
-                "story_label": "Story",
                 "docs_label": "Docs",
                 "import_label": "Copy import",
                 "import_copied": "Copied!",
@@ -438,16 +490,265 @@
                 "beta": "beta",
                 "experimental": "experimental",
                 "deprecated": "deprecated"
+            },
+            "api": {
+                "eyebrow": "API",
+                "title": "Props, slots, events",
+                "desc": "What the component accepts, emits and exposes."
+            },
+            "ecosystem": {
+                "eyebrow": "Ecosystem",
+                "title": "Family and neighbours",
+                "desc": "The components that ship alongside this one, and the elements it works with."
+            },
+            "cross_categories": {
+                "title": "In the other categories",
+                "references": {
+                    "one": "{count} reference",
+                    "other": "{count} references"
+                },
+                "categories": {
+                    "one": "{count} category",
+                    "other": "{count} categories"
+                },
+                "summary": "{refs} across {categories}"
+            },
+            "customize": {
+                "eyebrow": "Customize",
+                "title": "What a theme can override",
+                "desc": "The design tokens behind this component, each with the CSS variable to override and its default value."
             }
+        },
+        "playground": {
+            "snippet": {
+                "preview_label": "Preview",
+                "chart": {
+                    "series_revenue": "Revenue",
+                    "series_costs": "Costs",
+                    "month_jan": "Jan",
+                    "month_feb": "Feb",
+                    "month_mar": "Mar",
+                    "month_apr": "Apr",
+                    "month_may": "May",
+                    "month_jun": "Jun",
+                    "series_progress": "Progress"
+                },
+                "common": {
+                    "one": "One",
+                    "two": "Two",
+                    "three": "Three",
+                    "left": "Left",
+                    "right": "Right",
+                    "middle": "Middle",
+                    "center": "Center"
+                },
+                "transition": {
+                    "translated": "Translated content",
+                    "sliding": "Sliding content",
+                    "expanding": "Expanding content",
+                    "snack": "Snack content",
+                    "transitioned": "Transitioned content",
+                    "fading": "Fading content",
+                    "rotating": "Rotating content",
+                    "client_only": "Client-only content"
+                },
+                "data_table": {
+                    "person_ada": "Ada Lovelace",
+                    "role_owner": "Owner",
+                    "header_name": "Name",
+                    "header_role": "Role",
+                    "header_seats": "Seats",
+                    "person_alan": "Alan Turing",
+                    "role_admin": "Admin",
+                    "person_grace": "Grace Hopper",
+                    "role_member": "Member"
+                },
+                "btn": {
+                    "text": "Button"
+                },
+                "card": {
+                    "text": "Card content"
+                },
+                "chip": {
+                    "text": "Chip"
+                },
+                "alert": {
+                    "text": "A short alert message."
+                },
+                "text_field": {
+                    "label": "Label",
+                    "value": "Value"
+                },
+                "textarea_field": {
+                    "label": "Message",
+                    "value": "A few lines of text."
+                },
+                "number_field": {
+                    "label": "Amount"
+                },
+                "password_field": {
+                    "label": "Password"
+                },
+                "select": {
+                    "label": "Pick one"
+                },
+                "checkbox": {
+                    "label": "Checkbox"
+                },
+                "switch": {
+                    "label": "Switch"
+                },
+                "radio": {
+                    "label": "Radio"
+                },
+                "title": {
+                    "text": "The quick brown fox"
+                },
+                "badge": {
+                    "text": "Inbox"
+                },
+                "blockquote": {
+                    "text": "Design is not just what it looks like. Design is how it works."
+                },
+                "breadcrumb": {
+                    "home": "Home",
+                    "library": "Library",
+                    "data": "Data"
+                },
+                "chip_group": {
+                    "design": "Design",
+                    "code": "Code",
+                    "ship": "Ship"
+                },
+                "selection_control_group": {
+                    "email": "Email",
+                    "sms": "SMS"
+                },
+                "expansion_panels": {
+                    "first_title": "First panel",
+                    "first_text": "The content of the first panel.",
+                    "second_title": "Second panel",
+                    "second_text": "The content of the second panel."
+                },
+                "form": {
+                    "email": "Email",
+                    "submit": "Submit"
+                },
+                "list": {
+                    "inbox": "Inbox",
+                    "starred": "Starred",
+                    "archive": "Archive"
+                },
+                "list_group": {
+                    "title": "Reports",
+                    "weekly": "Weekly",
+                    "monthly": "Monthly"
+                },
+                "tab_panels": {
+                    "panel_one": "Panel one"
+                },
+                "responsive": {
+                    "text": "Responsive box"
+                },
+                "lazy": {
+                    "text": "Lazily mounted content"
+                },
+                "watermark": {
+                    "text": "Protected content"
+                },
+                "theme_provider": {
+                    "text": "Themed button"
+                },
+                "defaults_provider": {
+                    "text": "Button with defaults"
+                },
+                "clipboard": {
+                    "text": "Copy the install command"
+                },
+                "img": {
+                    "alt": "Sample image"
+                },
+                "data_text": {
+                    "text": "A short data value"
+                },
+                "data_title": {
+                    "text": "A data title"
+                },
+                "data_list": {
+                    "plan": "Plan",
+                    "pro": "Pro",
+                    "seats": "Seats"
+                },
+                "inline_edit": {
+                    "value": "Click to edit"
+                },
+                "text_mask": {
+                    "text": "Gradient text"
+                },
+                "bracket": {
+                    "semis": "Semi-finals",
+                    "final": "Final"
+                },
+                "chart_range_selector": {
+                    "one_month": "1M",
+                    "six_months": "6M",
+                    "one_year": "1Y"
+                },
+                "tab": {
+                    "text": "Tab one"
+                },
+                "dialog": {
+                    "title": "Example dialog"
+                },
+                "dialog_confirmation": {
+                    "title": "Delete item?"
+                },
+                "tooltip": {
+                    "text": "Tooltip content"
+                },
+                "overlay": {
+                    "text": "Overlay content"
+                },
+                "snackbar": {
+                    "text": "Saved successfully."
+                },
+                "carousel": {
+                    "slide_one": "Slide one",
+                    "slide_two": "Slide two"
+                },
+                "parallax": {
+                    "layer": "Parallax layer",
+                    "element": "Parallax element"
+                },
+                "timeline": {
+                    "created": "Project created",
+                    "created_when": "Monday",
+                    "review": "Review requested",
+                    "review_when": "Tuesday",
+                    "shipped": "Shipped",
+                    "shipped_when": "Friday"
+                },
+                "empty_state": {
+                    "title": "No projects yet",
+                    "description": "Create your first project to get started."
+                }
+            },
+            "fallback_slot_text": "Content",
+            "theme_origam": "Origam",
+            "theme_label": "Preview theme",
+            "rendered_by_parent": "This sub-part is rendered by its parent: the preview shows {parent}, with this part inside it. Theme it from the Theme Builder, or edit the parent here.",
+            "mode_light": "Light",
+            "mode_dark": "Dark",
+            "mode_auto": "Auto",
+            "mode_label": "Preview mode"
         }
     },
     "composables": {
         "meta": {
-            "title": "Composables · origam design system",
+            "title": "Composables",
             "description": "Browse 80+ composables grouped by domain. Each exposes a documented signature, parameters, return values and usage examples."
         },
         "hero": {
-            "badge": "80+ composables — Vue 3",
             "title_line1": "Composable",
             "title_line2": "catalogue.",
             "subtitle": "Every origam composable is documented with its real TypeScript signature, parameters and return values — sourced directly from the DS source code.",
@@ -456,23 +757,18 @@
             "count_filtered_of": "of",
             "count_filtered_match": "composables match",
             "count_total": "composables across",
-            "count_domains": "domains"
+            "count_domains": "domains",
+            "phrase_placeholder": "a name, a use…",
+            "seal_caption": "composables"
         },
         "catalog": {
-            "eyebrow": "BROWSE BY DOMAIN",
-            "title": "All composables.",
-            "empty_title": "No composables found",
-            "empty_desc": "No composable matches \"{query}\". Try a different term."
+            "empty_title": "No composables found"
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam composables"
+                "title": "{name} · composables"
             },
-            "breadcrumb_label": "Page location",
-            "breadcrumb_catalog": "Composables",
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "consumed_label": "Consumed interfaces",
             "hero": {
                 "source_label": "Source",
@@ -496,8 +792,7 @@
             "params": {
                 "eyebrow": "API",
                 "title": "Parameters",
-                "desc": "Input parameters accepted by this composable.",
-                "required": "required"
+                "desc": "Input parameters accepted by this composable."
             },
             "returns": {
                 "eyebrow": "API",
@@ -518,11 +813,10 @@
     },
     "consts": {
         "meta": {
-            "title": "Constants · origam design system",
+            "title": "Constants",
             "description": "Browse the SCREAMING_SNAKE_CASE constants exported by origam. Click any constant to see its definition, values and the parts of the DS that use it."
         },
         "hero": {
-            "badge": "Exported constants",
             "title_line1": "API",
             "title_line2": "constants.",
             "subtitle": "Every SCREAMING_SNAKE_CASE constant exported by origam. Fully documented with definitions, values and cross-references to the parts of the DS that use them.",
@@ -531,23 +825,18 @@
             "count_filtered_of": "of",
             "count_filtered_match": "constants match",
             "count_total": "constants across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "a constant, a value…",
+            "seal_caption": "constants"
         },
         "catalog": {
-            "eyebrow": "BROWSE BY CATEGORY",
-            "title": "All constants.",
-            "empty_title": "No constants found",
-            "empty_desc": "No constant matches \"{query}\". Try a different term."
+            "empty_title": "No constants found"
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam constants"
+                "title": "{name} · constants"
             },
-            "breadcrumb_label": "Page location",
-            "breadcrumb_catalog": "Constants",
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "hero": {
                 "source_label": "Source"
             },
@@ -583,13 +872,51 @@
             "const": "const"
         }
     },
+    "contact": {
+        "meta": {
+            "title": "Contact",
+            "description": "How to reach the origam project: GitHub issues for defects, GitHub discussions for questions. No support address is published."
+        },
+        "hero": {
+            "badge": "One maintainer",
+            "title": "Contact",
+            "lead": "origam is maintained by one developer. Everything goes through GitHub, in the open — a question asked there helps the next person who searches for it, and nothing gets buried in a mailbox."
+        },
+        "issues": {
+            "title": "Report a bug",
+            "body": "Open an issue on the repository. A useful report names the component, the version of origam, what you expected and what happened instead — a minimal reproduction is worth more than a paragraph of description.",
+            "cta": "Open an issue on GitHub"
+        },
+        "discussions": {
+            "title": "Ask a question",
+            "body": "Use the discussions of the repository for anything that is not a defect: how to use a component, an idea for one that does not exist yet, or feedback on the documentation.",
+            "cta": "Open a discussion on GitHub"
+        },
+        "support": {
+            "title": "Support the project",
+            "body": "origam is free and MIT-licensed. If it saves you time, the support page explains how a donation funds the maintenance work.",
+            "cta": "Go to the support page"
+        },
+        "no_email": {
+            "title": "There is no support address",
+            "body": "This project publishes no email address, and none is hidden behind a form on this site. Requests made in the open are answered in the open: there is no private channel, and no commitment on response time."
+        }
+    },
+    "cta": {
+        "title": "Install origam.",
+        "description": "One command, then the plugin and a first component. On Nuxt, one module to add.",
+        "command_label": "Install command",
+        "copy": "Copy",
+        "copied": "Copied",
+        "alternatives": "or",
+        "github": "View the GitHub repository"
+    },
     "directives": {
         "meta": {
-            "title": "Directives · origam design system",
+            "title": "Directives",
             "description": "Six runtime directives that extend Vue templates with click-outside detection, contrast enforcement, hover classes, intersection tracking, ripple effects, and touch/swipe gestures."
         },
         "hero": {
-            "badge": "6 directives — Vue 3",
             "title_line1": "Template",
             "title_line2": "directives.",
             "subtitle": "Six runtime directives that extend any Vue template. From click-outside detection to ripple effects, swipe gestures, viewport tracking, hover classes, and WCAG contrast enforcement.",
@@ -597,27 +924,21 @@
             "search_label": "Filter directives by name",
             "count_filtered_of": "of",
             "count_filtered_match": "directives match",
-            "count_total": "directives — globally registered"
+            "count_total": "directives — globally registered",
+            "phrase_placeholder": "a directive, a use…",
+            "seal_caption": "directives"
         },
         "catalog": {
-            "eyebrow": "API REFERENCE",
-            "title": "All directives.",
             "empty_title": "No directives found",
-            "empty_desc": "No directive matches \"{query}\". Try a different term.",
             "card_tag": "directive"
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam directives"
+                "title": "{name} · directives"
             },
-            "breadcrumb_label": "Page location",
-            "breadcrumb_catalog": "Directives",
             "category": "Directive",
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "hero": {
-                "story_label": "Story",
                 "source_label": "Source",
                 "signature_copy_label": "Copy directive signature"
             },
@@ -629,14 +950,15 @@
             "signature": {
                 "eyebrow": "API",
                 "title": "Signature",
-                "desc": "All accepted forms of the directive binding."
+                "desc": "All accepted forms of the directive binding.",
+                "title_forms": "Accepted binding forms",
+                "desc_forms": "Every shape the directive value can take, from the shortest to the most detailed."
             },
             "args": {
                 "eyebrow": "API",
                 "title": "Value / Arguments",
                 "desc": "Shape of the binding value and each property in the options object.",
-                "table_caption": "Value shape",
-                "required": "required"
+                "table_caption": "Value shape"
             },
             "modifiers": {
                 "eyebrow": "API",
@@ -664,11 +986,10 @@
     },
     "enums": {
         "meta": {
-            "title": "API Enums · origam design system",
+            "title": "API Enums",
             "description": "Browse TypeScript enums used across origam props. Click any enum to see its definition, members and the components that use it."
         },
         "hero": {
-            "badge": "TypeScript enums",
             "title_line1": "API",
             "title_line2": "enums.",
             "subtitle": "Every TypeScript enum used across origam props. Fully documented with definitions, members and cross-references to the components that use them.",
@@ -677,23 +998,18 @@
             "count_filtered_of": "of",
             "count_filtered_match": "enums match",
             "count_total": "enums across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "an enum, a value…",
+            "seal_caption": "enums"
         },
         "catalog": {
-            "eyebrow": "BROWSE BY CATEGORY",
-            "title": "All enums.",
-            "empty_title": "No enums found",
-            "empty_desc": "No enum matches \"{query}\". Try a different term."
+            "empty_title": "No enums found"
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam API enums"
+                "title": "{name} · API enums"
             },
-            "breadcrumb_label": "Page location",
-            "breadcrumb_catalog": "Enums",
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "hero": {
                 "source_label": "Source"
             },
@@ -714,7 +1030,7 @@
             "values": {
                 "eyebrow": "Members",
                 "title": "Members",
-                "desc": "All members of this enum. Click a value to copy it to clipboard.",
+                "desc": "Each member of this enum, the value it holds and what it does.",
                 "copy_label": "Copy value"
             },
             "used_by": {
@@ -733,163 +1049,80 @@
         }
     },
     "footer": {
-        "tagline": "The Vue 3 design system that just works.",
-        "product": {
-            "title": "Product",
-            "charts": "Charts",
-            "themes": "Themes"
-        },
-        "resources": {
-            "title": "Resources",
+        "brand_tagline": "DESIGN SYSTEM",
+        "social": {
             "github": "GitHub",
-            "community": "Community",
-            "discord": "Discord",
-            "discussions": "Discussions",
-            "twitter": "Twitter",
-            "support": "Support origam"
+            "youtube": "YouTube"
         },
         "legal": {
-            "title": "Legal",
-            "license": "MIT License",
+            "title": "Legal information",
+            "heading": "Information",
             "privacy": "Privacy",
-            "contact": "Contact"
+            "contact": "Contact",
+            "support": "Support origam",
+            "legal_notice": "Legal notice"
         },
-        "copyright": "© 2026 origam · MIT",
-        "made_with": "Made with origam, by humans.",
-        "donate": "Support origam"
+        "copyright": "© 2026 Elysera · MIT license · Made with origam"
     },
     "home": {
         "meta": {
-            "title": "origam · Vue 3 design system",
-            "description": "218 components. 26 chart primitives. Full a11y. Design tokens out of the box. Built for Vue 3 with TypeScript-first DX."
+            "title": "The Vue 3 design system that folds to your brand",
+            "description": "97 Vue 3 component families, from forms to charts. A theme is one object: you set props first, then tokens. MIT licensed."
         },
         "hero": {
-            "badge": "v{version} — 26 charts shipped, WCAG 2.1 AA pass",
-            "title_line1": "The Vue 3 design system",
-            "title_line2": "that just works.",
-            "subtitle": "218 components. 26 chart primitives. Full a11y. Design tokens out of the box. Built for Vue 3 with TypeScript-first DX.",
-            "cta_components": "Browse components",
-            "cta_github": "Star on GitHub",
-            "install": "npm install origam",
-            "copy": "Copy",
-            "copied": "Copied",
-            "ctas_label": "Hero calls to action"
+            "eyebrow": "VUE 3 DESIGN SYSTEM",
+            "title": "The Vue 3 design system that folds to your brand",
+            "tagline": "Props first, CSS second.",
+            "description": "97 component families, from forms to charts, and a Nuxt module in the same package. A theme is one object: written once, applied to the whole catalogue.",
+            "cta_start": "Install",
+            "cta_github": "View on GitHub",
+            "ctas_label": "Hero calls to action",
+            "proof": "MIT license · Vue 3.5+ · Nuxt module included",
+            "install": "npm i origam"
         },
-        "kpis": {
-            "title": "origam by the numbers",
-            "components_value": "218",
-            "components_label": "Components",
-            "charts_value": "26",
-            "charts_label": "Chart primitives",
-            "a11y_value": "100%",
-            "a11y_label": "WCAG 2.1 AA",
-            "size_value": "<50kb",
-            "size_label": "Tree-shakable",
-            "license_value": "MIT",
-            "license_label": "Open source"
-        },
-        "features": {
-            "eyebrow": "WHAT'S INSIDE",
-            "title": "Everything you'd expect. Nothing you wouldn't.",
-            "title_line1": "Everything you'd expect.",
-            "title_line2": "Nothing you wouldn't.",
-            "subtitle": "A complete toolkit for shipping Vue 3 apps — from atomic primitives to complex data viz, every piece tested, themed and a11y-compliant.",
-            "charts": {
-                "title": "26 chart primitives",
-                "description": "Line, area, bar, donut, candlestick, heatmap — Highcharts-tier coverage without the license."
+        "benefits": {
+            "label": "Why Origam",
+            "components": {
+                "title": "A whole catalogue",
+                "description": "97 families, including 29 chart types"
             },
-            "a11y": {
-                "title": "WCAG 2.1 AA verified",
-                "description": "Each component ships with axe-core + Playwright a11y tests. Keyboard, screen-readers, motion: covered."
+            "theming": {
+                "title": "Theming by props",
+                "description": "One theme object configures the whole catalogue"
             },
-            "tokens": {
-                "title": "Design tokens",
-                "description": "Multi-theme via Tokens Studio. Switch between light, dark, or your own brand at runtime with zero remount."
+            "accessibility": {
+                "title": "Tested accessibility",
+                "description": "Tested automatically with axe-core on 220 stories"
             },
-            "typescript": {
-                "title": "TypeScript first",
-                "description": "Strict mode, full type inference, generics on Data Table/List. Your IDE will thank you."
-            },
-            "css": {
-                "title": "CSS-first",
-                "description": "Container queries, :has(), color-mix(), view-transition-name. We use modern CSS so you don't reinvent it."
-            },
-            "composition": {
-                "title": "Composition API",
-                "description": "Built on script setup + Composition API. Headless composables exposed when you need to go low-level."
+            "ecosystem": {
+                "title": "Vue, Nuxt, SSR",
+                "description": "Nuxt module and server rendering in the same package"
             }
         },
         "playground": {
-            "eyebrow": "LIVE PLAYGROUND",
-            "title": "Try before you ship.",
-            "file": "App.vue",
-            "caption": "The Vue 3 design system that just works. Try a component live.",
-            "preview_title": "Hello Origam",
-            "preview_text": "The Vue 3 design system that just works. Try a component live.",
-            "preview_cta": "Get started"
+            "title": "A few lines, real components.",
+            "btn_primary": "Primary",
+            "btn_secondary": "Secondary",
+            "btn_ghost": "Ghost"
         },
-        "showcase": {
-            "eyebrow": "SHOWCASE",
-            "title": "218 components. One vibe.",
-            "title_line1": "218 components.",
-            "title_line2": "One vibe.",
-            "view_all": "View all",
-            "data_table": {
-                "title": "Data Table",
-                "caption": "Sortable · filterable · virtualized",
-                "badge": "Data",
-                "col_project": "PROJECT",
-                "col_name": "Name",
-                "col_owner": "Owner",
-                "col_status": "Status",
-                "row_menu": "Row actions",
-                "row1_name": "Aurora release",
-                "row1_owner": "Arnaud",
-                "row1_status": "Shipped",
-                "row2_name": "Tokens v2",
-                "row2_owner": "Léa",
-                "row2_status": "In review",
-                "row3_name": "A11y audit",
-                "row3_owner": "Jade",
-                "row3_status": "Shipped",
-                "row4_name": "Chart engine",
-                "row4_owner": "Marc",
-                "row4_status": "Draft",
-                "row5_name": "New theme",
-                "row5_owner": "Romi",
-                "row5_status": "In review"
-            },
-            "chart_line": {
-                "title": "Chart Line",
-                "caption": "+12.4% this month"
-            },
-            "switch": {
-                "title": "Switch",
-                "caption": "inset · flat · default",
-                "state_off": "Off",
-                "state_on": "On"
-            },
-            "chips": {
-                "title": "Chips",
-                "caption": "6 intents",
-                "primary": "Primary",
-                "neutral": "Neutral",
-                "success": "Success",
-                "warning": "Warning",
-                "danger": "Danger",
-                "info": "Info"
-            },
-            "avatar_group": {
-                "title": "Avatar Group",
-                "caption": "+3 members"
-            }
+        "library": {
+            "eyebrow": "A complete catalogue",
+            "title": "From form to chart.",
+            "text": "97 component families in one package, charts included: no separate library to wire in.",
+            "forms": "Forms",
+            "navigation": "Navigation",
+            "data": "Data",
+            "charts": "Charts",
+            "charts_hint": "{count} types, from line to heatmap",
+            "feedback": "Alerts and status",
+            "overlays": "Dialogs and menus",
+            "layout": "Layout"
         },
         "themes": {
             "eyebrow": "THEMING",
-            "title_line1": "One design system.",
-            "title_line2": "Every brand.",
-            "subtitle": "DTCG-compliant design tokens, multi-theme out of the box. Switch between light, dark or your custom brand at runtime — zero remount, zero flicker.",
-            "chip_sobre": "Sobre",
+            "title_line1": "One theme object.",
+            "title_line2": "One identity per brand.",
+            "subtitle": "Eight identities, written with the public theme object, as yours will be. Light or dark, they switch at runtime.",
             "chip_glass": "Glass",
             "chip_geek": "Geek",
             "chip_cartoon": "Cartoon",
@@ -898,67 +1131,78 @@
             "chip_ecom": "Ecom",
             "chip_apple": "Apple",
             "tooling_label": "Tooling",
-            "tokens_studio": "→ tokens.studio compatible",
-            "style_dictionary": "→ Style Dictionary v4",
+            "tooling_theming": "→ props first, whole catalogue",
+            "tooling_tokens": "→ plain CSS/SCSS tokens, no build step",
             "preview_light": "light.json",
             "preview_dark": "dark.json",
             "preview_brand_a": "brand-a.json",
             "preview_brand_b": "brand-b.json",
-            "preview_button": "Button",
-            "actions_label": "Try the theme builder",
-            "cta_builder": "Try the theme builder"
+            "preview_open": "Customize",
+            "preview_open_aria": "Customize the {theme} theme in the Theme Builder",
+            "actions_label": "Open the Theme Builder",
+            "cta_builder": "Open the Theme Builder",
+            "note": "The npm package ships the base origam theme. The others are examples, to open in the Theme Builder."
         },
-        "cta": {
-            "title": "Ready to ship faster?",
-            "description": "Spin up your Vue 3 project with origam in 30 seconds.",
-            "cta_start": "Get started",
-            "cta_docs": "Read docs",
-            "actions_label": "Get started"
+        "proof": {
+            "eyebrow": "Measured in the code",
+            "title": "What the repository lets you verify",
+            "intro": "Figures measured in the code, at every release.",
+            "families_label": "component families",
+            "charts_label": "chart types",
+            "a11y_label": "stories tested with axe-core",
+            "unit_label": "unit test files",
+            "e2e_label": "e2e test files",
+            "license_label": "open source licence",
+            "families_definition": "A top-level folder of packages/ds/src/components.",
+            "charts_definition": "A value of the CHART_TYPE enum.",
+            "a11y_definition": "An entry of SWEPT_STORIES, swept on its default variant; only serious and critical violations block.",
+            "unit_definition": "A *.spec.ts file under packages/tests/TU: files, not a number of tests.",
+            "e2e_definition": "A *.spec.ts file under packages/tests/e2e: files, not a number of tests.",
+            "license_definition": "The license field of the published package."
         }
     },
     "installation": {
         "meta": {
-            "title": "Installation · origam design system",
-            "description": "Get origam up and running in minutes. Install the npm package, register the plugin, and start building with 218 accessible Vue 3 components."
+            "title": "Installation",
+            "description": "Install origam with npm i origam, register the plugin and render your first component. 97 Vue 3 families, Nuxt module included."
         },
         "hero": {
             "badge": "npm install origam",
             "title_line1": "Up and running",
             "title_line2": "in minutes.",
-            "subtitle": "Install origam, register the plugin, and start building with 218 accessible, token-driven Vue 3 components right away."
+            "subtitle": "Install origam, register the plugin and build with 97 Vue 3 component families."
         },
         "steps": {
             "eyebrow": "STEP BY STEP",
-            "title_line1": "Five steps.",
-            "title_line2": "You're set.",
-            "subtitle": "From zero to a fully themed Vue 3 app with origam — no boilerplate needed.",
-            "list_label": "Installation steps",
             "install": {
-                "title": "1. Install",
+                "title": "Install",
                 "description": "Add origam to your project with your preferred package manager.",
                 "pm_label": "Package manager",
                 "copy": "Copy",
                 "copied": "Copied"
             },
             "register": {
-                "title": "2. Register the plugin",
+                "title": "Register the plugin",
                 "description": "Import the token sheets and register origam as a Vue plugin in your entry file.",
-                "note": "createOrigam() accepts an optional options bag to configure icons, locale, display, SSR, aliases and more. By default, all components and directives are registered globally."
+                "note": "createOrigam() accepts an optional options bag to configure icons, locale, display, SSR, aliases and more. By default, all components and directives are registered globally — but no theme is installed until you pass one explicitly, as shown above."
             },
             "use": {
-                "title": "3. Use a component",
+                "title": "Use a component",
                 "description": "All components are globally registered. Drop any Origam component into your templates — no per-file import needed."
             },
             "theming": {
-                "title": "4. Theming",
+                "title": "Theming",
                 "description": "origam ships with light and dark themes. Switch statically via an HTML attribute, or at runtime with the useTheme composable.",
+                "eyebrow": "If you need it",
+                "tabs_label": "Theming examples",
+                "tab_scoped": "Sub-tree",
                 "sub_static": "Static switch — HTML attribute (omit to follow system preference):",
                 "sub_runtime": "Runtime switch — useTheme composable:",
                 "sub_scoped": "Scoped sub-tree override:",
                 "note": "Import origam/tokens/css/dark once at boot to enable the dark token sheet."
             },
             "nuxt": {
-                "title": "5. Nuxt integration",
+                "title": "Nuxt integration",
                 "description": "Using Nuxt 3 or Nuxt 4? The official origam Nuxt module is included in the same package — no extra install required.",
                 "note": "The Nuxt module is delivered as a sub-export (origam/nuxt) — no separate package to install. It auto-imports all components and composables, and resolves themes SSR-safely."
             }
@@ -967,6 +1211,8 @@
             "eyebrow": "REQUIREMENTS",
             "title": "Peer dependencies.",
             "subtitle": "origam has a minimal footprint. Vue 3 is the only mandatory peer — everything else is optional and tree-shaken when unused.",
+            "tag_required": "Required",
+            "tag_optional": "Optional",
             "table_caption": "Peer dependencies",
             "col_pkg": "Package",
             "col_required": "Required",
@@ -975,22 +1221,14 @@
             "vue_i18n_used_by": "Optional — locale composable",
             "vue_router_used_by": "Optional — link components",
             "node_note": "Node >= 22 is required to build origam from source. Consumers need only Vue 3.5+ at runtime."
-        },
-        "cta": {
-            "title": "Ready to build?",
-            "description": "Explore the full component catalogue, browse interactive stories, or dive into the source on GitHub.",
-            "cta_components": "Browse components",
-            "cta_github": "View on GitHub",
-            "actions_label": "Explore origam"
         }
     },
     "interfaces": {
         "meta": {
-            "title": "API Interfaces · origam design system",
+            "title": "API Interfaces",
             "description": "Browse TypeScript prop interfaces used across origam components. Click any interface to see its definition, properties and the components that use it."
         },
         "hero": {
-            "badge": "TypeScript interfaces",
             "title_line1": "API",
             "title_line2": "interfaces.",
             "subtitle": "Every prop interface used across origam components. Fully documented with definitions, properties, extends chains and cross-references to the components that use them.",
@@ -999,13 +1237,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "interfaces match",
             "count_total": "interfaces across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "an interface, a prop…",
+            "seal_caption": "interfaces"
         },
         "catalog": {
-            "eyebrow": "BROWSE BY CATEGORY",
-            "title": "All interfaces.",
-            "empty_title": "No interfaces found",
-            "empty_desc": "No interface matches \"{query}\". Try a different term."
+            "empty_title": "No interfaces found"
         },
         "kind": {
             "interface": "interface",
@@ -1014,13 +1251,9 @@
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam API interfaces"
+                "title": "{name} · API interfaces"
             },
-            "breadcrumb_label": "Page location",
-            "breadcrumb_catalog": "Interfaces",
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "hero": {
                 "source_label": "Source"
             },
@@ -1064,12 +1297,12 @@
         }
     },
     "nav": {
+        "home": "Home",
         "components": "Components",
-        "docs": "Docs",
-        "stories": "Stories",
         "changelog": "Changelog",
         "github": "GitHub",
         "why_origam": "Why origam?",
+        "stability": "Stability",
         "roadmap": "Roadmap",
         "installation": "Installation",
         "wireframe": "Wireframe",
@@ -1089,364 +1322,750 @@
         "a11y": {
             "open_section": "Open {section} menu",
             "nav_primary": "Primary navigation",
-            "sitemap": "Site map"
+            "sitemap": "Site map",
+            "open_menu": "Open the navigation menu",
+            "mobile_menu": "Navigation menu"
+        }
+    },
+    "privacy": {
+        "meta": {
+            "title": "Privacy",
+            "description": "What this site stores and sends, measured in its own source code: no analytics, no tracker, preference cookies only, and no third party on its own pages."
+        },
+        "hero": {
+            "badge": "Measured, not drafted",
+            "title": "Privacy",
+            "lead": "This page lists only what was verified in the source code of this site, and by loading a page with the network log open. It is deliberately short — there is very little to report. Each statement names the thing it describes, so you can check it yourself in your browser."
+        },
+        "collect": {
+            "title": "What is not collected",
+            "body": "There is no analytics, no tracking pixel and no third-party measurement script anywhere on this site. Nothing records which pages you visit, how long you stay, or where you arrived from. No visitor account exists, so nothing is attached to an identity."
+        },
+        "cookies": {
+            "title": "Cookies",
+            "intro": "Browsing this site sets cookies for two things only, both of them preferences you chose yourself:",
+            "locale": "origam_locale — the display language, so the site does not revert to English on your next visit.",
+            "theme": "origam-mode — the light or dark appearance you selected.",
+            "admin": "A separate session cookie exists for the private administration area. It is created by logging in there and never by browsing the public site."
+        },
+        "storage": {
+            "title": "Local storage",
+            "body": "The theme builder saves your work in progress in your browser, under the key origam_theme_builder_state, alongside origam-theme and origam-mode for your appearance choice. These entries never leave the browser: they are not sent to any server, and clearing the site data removes them."
+        },
+        "forms": {
+            "title": "Forms and search",
+            "body": "This site carries a single form — the property panel of the theme builder — and it submits nothing: it edits a preview inside the page. The search field filters a catalogue your browser has already downloaded, so what you type into it is never sent anywhere."
+        },
+        "third_party": {
+            "title": "No third party",
+            "body": "Nothing on the pages of this site is fetched from another company's server. The typefaces — Sora, Inter, Fraunces and JetBrains Mono — are served by this site itself, from its own /fonts folder. They used to be requested from Google Fonts, which revealed your IP address and browser to Google on every page; that request no longer exists. The nineteen public pages were each loaded with the network log open, and none of them contacted any host other than this one.",
+            "links": "The other external addresses on this site — the GitHub repository, the donation page, Discord — are ordinary links. Nothing is requested from them unless you click."
+        },
+        "method": {
+            "title": "How this page was established",
+            "body": "Every statement above comes from reading the source code of this site and from loading a page in a browser with the network log open — not from a template. Nothing here was assumed.",
+            "scope": "It describes the behaviour of the application itself. What the server hosting it records at the network level was not measured, and is therefore not described here.",
+            "reviewed": "Last verified against the source code on 17 September 2026."
+        }
+    },
+    "reference": {
+        "row_list": {
+            "required": "required",
+            "copy_label": "Copy",
+            "copied_label": "Copied",
+            "default_label": "Default",
+            "undocumented": "Not documented yet",
+            "fold": {
+                "one": "{count} not documented yet",
+                "other": "{count} not documented yet"
+            }
+        }
+    },
+    "catalog_nav": {
+        "category_menu_label": "Change category — current: {name}",
+        "related_show_all": "Show all {count}",
+        "related_show_fewer": "Show fewer",
+        "prev_next_label": "Previous and next in {name}",
+        "previous": "Previous",
+        "next": "Next",
+        "other_category": "Other category"
+    },
+    "catalog_categories": {
+        "component": {
+            "form_input": "Form & Input",
+            "data_display": "Data Display",
+            "data_visualization": "Data Visualization",
+            "layout_structure": "Layout & Structure",
+            "navigation": "Navigation",
+            "overlay_surface": "Overlay & Surface",
+            "feedback_status": "Feedback & Status",
+            "media": "Media",
+            "typography": "Typography",
+            "utilities_providers": "Utilities & Providers"
+        },
+        "composable": {
+            "form_input": "Form & Input",
+            "data_display": "Data Display",
+            "data_visualization": "Data Visualization",
+            "layout_structure": "Layout & Structure",
+            "navigation": "Navigation",
+            "overlay_surface": "Overlay & Surface",
+            "feedback_status": "Feedback & Status",
+            "media": "Media",
+            "utilities_providers": "Utilities & Providers",
+            "style_theming": "Style & Theming",
+            "selection_data": "Selection & Data",
+            "interaction_state": "Interaction & State",
+            "scroll_observers": "Scroll & Observers",
+            "locale_dates": "Locale & Dates",
+            "internals_reactivity": "Internals & Reactivity"
+        },
+        "const": {
+            "form_input": "Form & Input",
+            "data_display": "Data Display",
+            "navigation": "Navigation",
+            "feedback_status": "Feedback & Status",
+            "media": "Media",
+            "typography": "Typography",
+            "animation": "Animation",
+            "audio": "Audio",
+            "blockquote": "Blockquote",
+            "browser_runtime": "Browser & Runtime",
+            "calendar": "Calendar",
+            "chart": "Chart",
+            "chart_map": "Chart & Map",
+            "charts_data_viz": "Charts & Data Viz",
+            "code": "Code",
+            "code_syntax": "Code & Syntax",
+            "codegroup": "CodeGroup",
+            "color": "Color",
+            "color_a11y": "Color & A11y",
+            "color_contrast": "Color & Contrast",
+            "color_theming": "Color & Theming",
+            "commons": "Commons",
+            "component_internals": "Component Internals",
+            "components": "Components",
+            "composables_internals": "Composables & Internals",
+            "css_support": "CSS Support",
+            "datatable": "DataTable",
+            "date_time": "Date & Time",
+            "directives": "Directives",
+            "elevation_shadows": "Elevation & Shadows",
+            "environment_detection": "Environment Detection",
+            "events_interaction": "Events & Interaction",
+            "feature_detection": "Feature Detection",
+            "feedback_notifications": "Feedback & Notifications",
+            "form_validation": "Form & Validation",
+            "grids": "Grids",
+            "icon": "Icon",
+            "icons": "Icons",
+            "injection_keys": "Injection Keys",
+            "input": "Input",
+            "interaction_animation": "Interaction & Animation",
+            "interaction_gestures": "Interaction & Gestures",
+            "interactivity": "Interactivity",
+            "internals": "Internals",
+            "internationalisation": "Internationalisation",
+            "kbd": "Kbd",
+            "layout_sizing": "Layout & Sizing",
+            "menu": "Menu",
+            "navigation_disclosure": "Navigation & Disclosure",
+            "numberfield": "NumberField",
+            "nuxt_ssr": "Nuxt / SSR",
+            "overlay_positioning": "Overlay & Positioning",
+            "overlay_z_index": "Overlay & Z-index",
+            "parallax": "Parallax",
+            "passwordfield": "PasswordField",
+            "provide_inject": "Provide / Inject",
+            "qr_code": "QR Code",
+            "qrcode": "QrCode",
+            "ratingfield": "RatingField",
+            "skeleton": "Skeleton",
+            "snackbar": "Snackbar",
+            "tabs": "Tabs",
+            "textareafield": "TextareaField",
+            "theme": "Theme",
+            "theme_mode": "Theme & Mode",
+            "utilities": "Utilities",
+            "virtual_scroll": "Virtual Scroll",
+            "watermark": "Watermark"
+        },
+        "directive": {
+            "directive": "Directive"
+        },
+        "enum": {
+            "form_input": "Form & Input",
+            "data_display": "Data Display",
+            "navigation": "Navigation",
+            "feedback_status": "Feedback & Status",
+            "media": "Media",
+            "typography": "Typography",
+            "animation_motion": "Animation & Motion",
+            "animation_transitions": "Animation & Transitions",
+            "audio": "Audio",
+            "behavior": "Behavior",
+            "bracket": "Bracket",
+            "calendar": "Calendar",
+            "card": "Card",
+            "chart": "Chart",
+            "code": "Code",
+            "colorpicker": "ColorPicker",
+            "commons": "Commons",
+            "datalist": "DataList",
+            "datatable": "DataTable",
+            "datepicker": "DatePicker",
+            "filefield": "FileField",
+            "grid": "Grid",
+            "icon": "Icon",
+            "interaction": "Interaction",
+            "interaction_events": "Interaction & Events",
+            "kbd": "Kbd",
+            "layout_positioning": "Layout & Positioning",
+            "layout_sizing": "Layout & Sizing",
+            "masonry": "Masonry",
+            "numberformat": "NumberFormat",
+            "passwordfield": "PasswordField",
+            "qrcode": "QrCode",
+            "shape_appearance": "Shape & Appearance",
+            "sheet": "Sheet",
+            "skeleton": "Skeleton",
+            "snackbar": "Snackbar",
+            "stepper": "Stepper",
+            "textfield": "TextField",
+            "textmask": "TextMask",
+            "timeline": "Timeline",
+            "transition": "Transition",
+            "treeview": "Treeview",
+            "video": "Video"
+        },
+        "interface": {
+            "form_input": "Form & Input",
+            "data_display": "Data Display",
+            "layout_structure": "Layout & Structure",
+            "navigation": "Navigation",
+            "feedback_status": "Feedback & Status",
+            "media": "Media",
+            "interaction_state": "Interaction & State",
+            "accessibility": "Accessibility",
+            "action_command": "Action & Command",
+            "alert": "Alert",
+            "animation_transition": "Animation & Transition",
+            "app": "App",
+            "audio": "Audio",
+            "avatar": "Avatar",
+            "badge": "Badge",
+            "behavior": "Behavior",
+            "behaviour": "Behaviour",
+            "blockquote": "Blockquote",
+            "border_shape": "Border & Shape",
+            "bottomnav": "BottomNav",
+            "bracket": "Bracket",
+            "breadcrumb": "Breadcrumb",
+            "btn": "Btn",
+            "calendar": "Calendar",
+            "card": "Card",
+            "carousel": "Carousel",
+            "chart": "Chart",
+            "checkbox": "Checkbox",
+            "chip": "Chip",
+            "clientonly": "ClientOnly",
+            "code": "Code",
+            "codegroup": "CodeGroup",
+            "color": "Color",
+            "color_intent": "Color & Intent",
+            "colorpicker": "ColorPicker",
+            "colorpickerfield": "ColorPickerField",
+            "commandpalette": "CommandPalette",
+            "commons": "Commons",
+            "component_context": "Component Context",
+            "component_emits": "Component Emits",
+            "component_props": "Component Props",
+            "component_provide": "Component Provide",
+            "component_slots": "Component Slots",
+            "components": "Components",
+            "composable_options": "Composable Options",
+            "composable_return": "Composable Return",
+            "composable_returns": "Composable Returns",
+            "contextualmenu": "ContextualMenu",
+            "counter": "Counter",
+            "csssupport": "CssSupport",
+            "data_filtering": "Data & Filtering",
+            "data_items": "Data & Items",
+            "data_models": "Data & Models",
+            "data_state": "Data & State",
+            "data_shapes": "Data Shapes",
+            "data_table": "Data Table",
+            "data_visualisation": "Data Visualisation",
+            "datalist": "DataList",
+            "datatable": "DataTable",
+            "date_time": "Date & Time",
+            "date_picker": "Date Picker",
+            "datepicker": "DatePicker",
+            "datepickerfield": "DatePickerField",
+            "defaultsprovider": "DefaultsProvider",
+            "design_variants": "Design & Variants",
+            "dialog": "Dialog",
+            "directives": "Directives",
+            "directives_utilities": "Directives & Utilities",
+            "disclosure": "Disclosure",
+            "display_responsive": "Display & Responsive",
+            "divider": "Divider",
+            "drawer": "Drawer",
+            "emptystate": "EmptyState",
+            "events_emits": "Events & Emits",
+            "expansionpanel": "ExpansionPanel",
+            "expensionpanel": "ExpensionPanel",
+            "form_validation": "Form & Validation",
+            "forms_inputs": "Forms & Inputs",
+            "grid": "Grid",
+            "grids": "Grids",
+            "group_selection": "Group & Selection",
+            "icon": "Icon",
+            "icons": "Icons",
+            "img": "Img",
+            "infinitescroll": "InfiniteScroll",
+            "internal": "Internal",
+            "internationalisation": "Internationalisation",
+            "itemgroup": "ItemGroup",
+            "kbd": "Kbd",
+            "layout": "Layout",
+            "layout_sizing": "Layout & Sizing",
+            "list": "List",
+            "loader": "Loader",
+            "locale_i18n": "Locale & i18n",
+            "locale_rtl": "Locale & RTL",
+            "main": "Main",
+            "mask": "Mask",
+            "masonry": "Masonry",
+            "menu": "Menu",
+            "messages": "Messages",
+            "motion_parallax": "Motion & Parallax",
+            "navigation_scroll": "Navigation & Scroll",
+            "numberfield": "NumberField",
+            "numberformat": "NumberFormat",
+            "nuxt": "Nuxt",
+            "observers_events": "Observers & Events",
+            "otpinputfield": "OtpInputField",
+            "overlay": "Overlay",
+            "overlay_feedback": "Overlay & Feedback",
+            "pagination": "Pagination",
+            "parallax": "Parallax",
+            "performance": "Performance",
+            "picker": "Picker",
+            "plugin_configuration": "Plugin & Configuration",
+            "progress": "Progress",
+            "provide_inject": "Provide / Inject",
+            "qrcode": "QrCode",
+            "radio": "Radio",
+            "ratingfield": "RatingField",
+            "rendering": "Rendering",
+            "responsive": "Responsive",
+            "scroll": "Scroll",
+            "select": "Select",
+            "shape": "Shape",
+            "sheet": "Sheet",
+            "skeleton": "Skeleton",
+            "slide": "Slide",
+            "sliderfield": "SliderField",
+            "slots": "Slots",
+            "snackbar": "Snackbar",
+            "state_interaction": "State & Interaction",
+            "stepper": "Stepper",
+            "switch": "Switch",
+            "systembar": "SystemBar",
+            "table": "Table",
+            "tabs": "Tabs",
+            "textareafield": "TextareaField",
+            "textmask": "TextMask",
+            "theme": "Theme",
+            "theme_defaults": "Theme & Defaults",
+            "themeprovider": "ThemeProvider",
+            "timeline": "Timeline",
+            "title": "Title",
+            "toolbar": "Toolbar",
+            "tooltip": "Tooltip",
+            "touch_gesture": "Touch & Gesture",
+            "transition": "Transition",
+            "treeview": "Treeview",
+            "utilities": "Utilities",
+            "utilities_internals": "Utilities & Internals",
+            "virtualscroll": "VirtualScroll",
+            "visual_style": "Visual Style",
+            "watermark": "Watermark",
+            "window": "Window"
+        },
+        "type": {
+            "form_input": "Form & Input",
+            "data_display": "Data Display",
+            "navigation": "Navigation",
+            "feedback_status": "Feedback & Status",
+            "media": "Media",
+            "interaction_state": "Interaction & State",
+            "alert": "Alert",
+            "animation_transition": "Animation & Transition",
+            "app": "App",
+            "audio": "Audio",
+            "avatar": "Avatar",
+            "badge": "Badge",
+            "blockquote": "Blockquote",
+            "bottomnav": "BottomNav",
+            "bracket": "Bracket",
+            "breadcrumb": "Breadcrumb",
+            "btn": "Btn",
+            "calendar": "Calendar",
+            "card": "Card",
+            "carousel": "Carousel",
+            "chart": "Chart",
+            "checkbox": "Checkbox",
+            "chip": "Chip",
+            "clientonly": "ClientOnly",
+            "clipboard": "Clipboard",
+            "code": "Code",
+            "codegroup": "CodeGroup",
+            "color_intent": "Color & Intent",
+            "colorpicker": "ColorPicker",
+            "colorpickerfield": "ColorPickerField",
+            "commandpalette": "CommandPalette",
+            "commons": "Commons",
+            "confirmwrapper": "ConfirmWrapper",
+            "contextualmenu": "ContextualMenu",
+            "counter": "Counter",
+            "data_selection": "Data & Selection",
+            "datalist": "DataList",
+            "datatable": "DataTable",
+            "datepicker": "DatePicker",
+            "datepickerfield": "DatePickerField",
+            "defaultsprovider": "DefaultsProvider",
+            "dialog": "Dialog",
+            "divider": "Divider",
+            "drawer": "Drawer",
+            "emptystate": "EmptyState",
+            "expansionpanel": "ExpansionPanel",
+            "field": "Field",
+            "filefield": "FileField",
+            "form": "Form",
+            "grid": "Grid",
+            "grids": "Grids",
+            "icon": "Icon",
+            "img": "Img",
+            "infinitescroll": "InfiniteScroll",
+            "inlineedit": "InlineEdit",
+            "input": "Input",
+            "itemgroup": "ItemGroup",
+            "kbd": "Kbd",
+            "label": "Label",
+            "layout": "Layout",
+            "layout_sizing": "Layout & Sizing",
+            "lazy": "Lazy",
+            "list": "List",
+            "loader": "Loader",
+            "main": "Main",
+            "masonry": "Masonry",
+            "menu": "Menu",
+            "messages": "Messages",
+            "misc": "Misc",
+            "numberfield": "NumberField",
+            "numberformat": "NumberFormat",
+            "otpinputfield": "OtpInputField",
+            "overlay": "Overlay",
+            "pagination": "Pagination",
+            "parallax": "Parallax",
+            "passwordfield": "PasswordField",
+            "picker": "Picker",
+            "progress": "Progress",
+            "qrcode": "QrCode",
+            "radio": "Radio",
+            "ratingfield": "RatingField",
+            "responsive": "Responsive",
+            "select": "Select",
+            "selectioncontrol": "SelectionControl",
+            "shape_appearance": "Shape & Appearance",
+            "sheet": "Sheet",
+            "skeleton": "Skeleton",
+            "slide": "Slide",
+            "sliderfield": "SliderField",
+            "snackbar": "Snackbar",
+            "stepper": "Stepper",
+            "switch": "Switch",
+            "systembar": "SystemBar",
+            "table": "Table",
+            "tabs": "Tabs",
+            "textareafield": "TextareaField",
+            "textfield": "TextField",
+            "textmask": "TextMask",
+            "theme_tokens": "Theme & Tokens",
+            "themeprovider": "ThemeProvider",
+            "time_calendar": "Time & Calendar",
+            "timeline": "Timeline",
+            "title": "Title",
+            "toolbar": "Toolbar",
+            "tooltip": "Tooltip",
+            "transition": "Transition",
+            "treeview": "Treeview",
+            "video": "Video",
+            "virtualscroll": "VirtualScroll",
+            "watermark": "Watermark",
+            "window": "Window"
+        },
+        "util": {
+            "media": "Media",
+            "bracket": "Bracket",
+            "calendar": "Calendar",
+            "chart": "Chart",
+            "code": "Code",
+            "codegroup": "CodeGroup",
+            "color": "Color",
+            "colorpicker": "ColorPicker",
+            "commandpalette": "CommandPalette",
+            "commons": "Commons",
+            "datalist": "DataList",
+            "datatable": "DataTable",
+            "date": "Date",
+            "dom": "DOM",
+            "input": "Input",
+            "list": "List",
+            "mask": "Mask",
+            "parallax": "Parallax",
+            "qrcode": "QrCode",
+            "skeleton": "Skeleton",
+            "slide": "Slide",
+            "snackbar": "Snackbar",
+            "textarea": "Textarea",
+            "theme": "Theme"
+        }
+    },
+    "catalog_tags": {
+        "capability_events": "Events",
+        "capability_keyboard": "Keyboard",
+        "capability_tokens": "Tokens"
+    },
+    "catalog_fiche": {
+        "toc_heading": "On this page",
+        "ecosystem_eyebrow": "Ecosystem",
+        "ecosystem_title": "The same subject in the other categories",
+        "import_label": "Copy import statement",
+        "import_copy": "Copy",
+        "import_copied": "Copied",
+        "definition_toggle": "See the TypeScript declaration",
+        "facts": {
+            "nature": "Kind",
+            "nature_type": "Type",
+            "nature_enum": "Enum",
+            "nature_interface": "Interface",
+            "nature_const": "Constant",
+            "values": "Values",
+            "values_count": {
+                "one": "{count} value",
+                "other": "{count} values"
+            },
+            "properties": "Properties",
+            "properties_count": {
+                "one": "{count} own property",
+                "other": "{count} own properties"
+            },
+            "extends": "Extends",
+            "extends_count": {
+                "one": "{count} interface",
+                "other": "{count} interfaces"
+            },
+            "used_by": "Used by",
+            "used_by_prop": "prop",
+            "used_by_count": {
+                "one": "{count} reference",
+                "other": "{count} references"
+            },
+            "import": "Import"
+        },
+        "definition_eyebrow": "What it is",
+        "definition_lead": "What this is and where it is used. The TypeScript declaration stays one click away.",
+        "overview_title": "Good to know",
+        "overview_lead": "What the parameters and the return value do not say on their own.",
+        "signature_toggle": "See the TypeScript signature",
+        "used_by_partial": {
+            "one": "{shown} of {count} reference",
+            "other": "{shown} of {count} references"
+        },
+        "used_by_count": {
+            "one": "{count} reference",
+            "other": "{count} references"
+        },
+        "used_by_show_all": {
+            "one": "Show all {count}",
+            "other": "Show all {count}"
         }
     },
     "roadmap": {
         "meta": {
-            "title": "Roadmap · origam design system",
-            "description": "Where origam is today, what has been delivered, and what is coming next. Public, honest, updated with each release."
+            "title": "Roadmap",
+            "description": "Where origam is today, what has been delivered, and what is coming next. Public, updated with each release."
         },
         "hero": {
-            "badge": "v{version} — Wave 4 shipped",
+            "badge": "v{version} — published on npm",
             "title_line1": "Roadmap.",
-            "title_line2": "Honest & public.",
-            "subtitle": "origam is an early-stage Vue 3 design system. Here is where we stand today, what we have already shipped, and what is on the horizon."
-        },
-        "status": {
-            "eyebrow": "WHERE WE STAND",
-            "title_line1": "Post-2.6.0",
-            "title_line2": "Status.",
-            "subtitle": "An honest snapshot of what works, what is in progress, and what is still missing.",
-            "npm_published": "First public release on npm — tarball 869 kB, 0 critical vulnerabilities",
-            "pre_delivery": "Pre-delivery automated via prepublishOnly (tokens + build + 220 unit tests)",
-            "readme_changelog": "README correct, CHANGELOG up to date",
-            "monorepo": "Monorepo migration complete (May 2026) — 6 pnpm workspace packages",
-            "doc_online": "No online documentation yet. No deployed stories.",
-            "ci": "CI pipeline incomplete — lint / test / build / publish not yet automated",
-            "playwright_coverage": "Partial Playwright coverage (~100 specs for 161 stories)",
-            "bundle_monitoring": "No bundle-size monitoring yet. No systematic a11y audit.",
-            "wave4_shipped": "Wave 4 shipped — 13 components + gradient support + OrigamTextMask (v2.6.0)"
+            "title_line2": "Public.",
+            "subtitle": "origam is an early-stage Vue 3 design system. Here is where we stand today, what we have already shipped, and what is on the horizon.",
+            "actions_label": "Explore the roadmap",
+            "cta_phases": "Jump to what's next"
         },
         "delivered": {
             "eyebrow": "ALREADY SHIPPED",
             "title_line1": "A full design system.",
-            "title_line2": "Already in production.",
-            "subtitle": "origam is not starting from zero — here is the scope already shipped on npm, with the latest waves below.",
-            "badge_done": "Delivered"
+            "subtitle": "Everything already shipped is written down release by release in the changelog.",
+            "cta_changelog": "What shipped, version by version"
         },
         "overview": {
             "label": "What origam already is",
             "components": "component families",
             "composables": "composables",
             "directives": "directives",
-            "stories": "interactive stories",
-            "themes": "base themes (light + dark)",
-            "token_tiers": "design-token tiers"
-        },
-        "waves": {
-            "wave1": {
-                "title": "Wave 1 — New components",
-                "tabs": "Tabs / Tab / TabPanel / TabPanels — 3 variants, 2 orientations, ARIA WAI-ARIA APG, lazy panel mount",
-                "command_palette": "CommandPalette (⌘K) — fuzzy match, useHotkey cross-platform, reuses OrigamKbd",
-                "snackbar_stack": "SnackbarStack — 8 locations, FIFO max stack, useSnackbarStack singleton, role=status/alert per intent",
-                "bracket": "Bracket (tournament bracket) — 3 variants (single-elim, double-elim, round-robin), SVG connectors"
-            },
-            "wave2": {
-                "title": "Wave 2 — Enrichments",
-                "parallax": "OrigamParallax — multi-layer, direction, easing, CSS-first scroll-driven animation",
-                "code": "OrigamCode — Shiki syntax highlighting, 14 languages, 2 themes, line numbers, copy, filename",
-                "textarea_richtext": "OrigamTextareaField — rich mode contenteditable editor with 9 toolbar commands",
-                "text_field_mask": "OrigamTextField — mask engine with 13 built-in patterns + Luhn + IBAN mod-97"
-            },
-            "wave3": {
-                "title": "Wave 3 — Infrastructure",
-                "nuxt_module": "Official Nuxt module (sub-export origam/nuxt) — auto-import, SSR-safe theme plugin",
-                "ssr_safety": "SSR safety audit + useCssSupportClient + OrigamClientOnly",
-                "monorepo": "pnpm monorepo — 6 packages (ds, marketing, stories, docs, tests, figma-plugin)"
-            },
-            "wave4": {
-                "title": "Wave 4 — New components & features",
-                "grid": "OrigamGrid — declarative CSS Grid with columns, rows, areas, gap, auto-flow",
-                "masonry": "OrigamMasonry — CSS-first via grid-template-rows: masonry, JS fallback",
-                "blockquote": "OrigamBlockquote — typography: quote + author + source + variants",
-                "empty_state": "OrigamEmptyState — 5 presets: no-data, no-results, error, offline, locked",
-                "clipboard": "OrigamClipboard — copy wrapper + Copied! feedback, no dependencies",
-                "inline_edit": "OrigamInlineEdit — edit-in-place pattern, v-model + validators, ARIA live",
-                "number_format": "OrigamNumberFormat — i18n formatting via Intl.NumberFormat, display only",
-                "qr_code": "OrigamQRCode — SVG output, ISO/IEC 18004, error correction level, logo overlay",
-                "watermark": "OrigamWatermark — diagonal repeat overlay, SVG text or canvas data-URI",
-                "video": "OrigamVideo — custom player: play/pause, scrubber, PIP, captions, HLS optional",
-                "sound": "OrigamSound — audio player + waveform via Web Audio API, Media Session API",
-                "calendar": "OrigamCalendar — month/week/day/agenda views, RRULE, drag-to-create, 100 % in-house",
-                "chart": "OrigamChart — SVG-native: line, area, bar, pie, radar, scatter — no d3 or chart.js",
-                "gradient": "Gradient support — color/bgColor/textColor props accept gradient values",
-                "text_mask": "OrigamTextMask — text reveal via background-clip: text, gradient + image backgrounds"
-            }
+            "stories": "interactive stories"
         },
         "phases": {
             "eyebrow": "WHAT'S NEXT",
-            "title": "A phased roadmap.",
-            "subtitle": "Each phase builds on the previous. The order reflects real technical dependencies, not arbitrary milestones.",
+            "title": "Three horizons.",
+            "subtitle": "Only what is committed, each item with its ticket.",
+            "items_count": "{count} items",
             "short_term": {
-                "eyebrow": "Q3 2026",
-                "title": "Short term",
-                "ci": {
-                    "title": "Complete CI / CD pipeline",
-                    "description": "GitHub Actions: lint, token:lint, unit tests, e2e, build on every PR. Automated publish on tag v*."
-                },
-                "deployment": {
-                    "title": "Deploy VitePress + Histoire",
-                    "description": "Docs on origam.dev, stories on stories.origam.dev. Blocks all external adoption."
-                },
-                "playwright": {
-                    "title": "Full Playwright coverage",
-                    "description": "100 % of public components covered — one spec per component exercising every Variant and prop."
-                },
-                "a11y_audit": {
-                    "title": "Overlay a11y audit",
-                    "description": "Focus trap, focus restoration, aria-modal, Esc key for Dialog, Menu, Tooltip, Drawer, Snackbar."
-                },
-                "bundle_size": {
-                    "title": "Bundle-size monitoring",
-                    "description": "size-limit on every sub-export. PR comments auto-generated. The 5.6 MB → 869 kB drop must stay an asset."
-                },
-                "tu_audit": {
-                    "title": "Unit test suite consolidation",
-                    "description": "Standardize on a single tests/unit/{Domain}/{name}.spec.ts convention and lift branch coverage on the transversal composables, mocking CSS.supports in jsdom."
-                },
-                "api_audit": {
-                    "title": "Pre-v3 API audit",
-                    "description": "A full deprecation inventory in the v2-to-v3 migration guide, missing {'@'}deprecated markers completed, and a codemod for the mechanical renames."
-                },
-                "dependency_automation": {
-                    "title": "Automated dependency updates",
-                    "description": "Renovate with grouped update policies, automatic merges for patch-level dev dependencies, and a weekly grouped PR for minor bumps."
-                },
-                "sonarqube": {
-                    "title": "SonarQube — A rating, zero debt",
-                    "description": "The Sonar scan is already wired (build.yml + sonar-project.properties) but incomplete. Feed the Vitest lcov coverage into Sonar (sonar.javascript.lcov.reportPaths), enable a blocking quality gate, and clear every bug / vulnerability / security hotspot / code smell to reach an A rating on all axes with zero technical debt. Run on PRs and add it to the pre-delivery checks."
-                },
-                "ci_e2e": {
-                    "title": "CI E2E — job cancelled on every run",
-                    "description": "The Playwright E2E job is cancelled on every CI run (the 5 other jobs pass): it exceeds its 30-min timeout even on the green subset. Cause: the Playwright webServer runs Histoire in Vite DEV mode, which compiles each story on first access (19-30 s cold-start per story) — too slow on a fresh runner. Decide: fix by pointing the e2e webServer at the static Histoire build already produced by build:embeds (public/stories, served via http-server — no Vite cold-start), or make the e2e job non-blocking / move it to a separate nightly workflow until then."
+                "eyebrow": "Horizon 1",
+                "title": "In progress",
+                "variant_preset": {
+                    "title": "Variant as a props preset",
+                    "description": "A component variant becomes a preset of props instead of CSS rules. Kbd is converted; Btn, BtnGroup and Chip follow. Tickets #1011, #1027, #1116."
                 }
             },
             "mid_term": {
-                "eyebrow": "Q4 2026 / Q1 2027",
-                "title": "Mid term",
-                "v3": {
-                    "title": "v3.0.0 — Strategy B",
-                    "description": "Remove *Styles returns when the value is tokenised. Utility classes become the sole API. ~2× less reactive computation."
+                "eyebrow": "Horizon 2",
+                "title": "Next",
+                "btn_content_justify": {
+                    "title": "Button content alignment",
+                    "description": "OrigamBtn always centres its content. A contentJustify prop will align it to the start or stretch it. Ticket #1111."
                 },
-                "modularization": {
-                    "title": "Modular sub-exports (origam/core, origam/form, origam/chart, …)",
-                    "description": "Split the published library into tree-shakable sub-exports by domain, so an app only pays for what it actually imports. The existing origam barrel stays available for backward compatibility."
+                "overlay_a11y": {
+                    "title": "Overlay accessibility audit",
+                    "description": "Audit of Dialog, Menu, Tooltip, Drawer, Snackbar and the other overlays: focus trap, focus restoration, Escape handling, announcements, ARIA roles. Ticket #1710."
                 },
-                "motion_tokens": {
-                    "title": "Motion & a11y media tokens",
-                    "description": "tokens/semantic/motion.json — durations, easings. Auto 0ms if prefers-reduced-motion. High-contrast ramp."
-                },
-                "vrt": {
-                    "title": "Visual regression testing",
-                    "description": "Playwright toHaveScreenshot() per Variant, or Chromatic / Lost-Pixel. Baseline on main, diff blocks PR."
-                },
-                "accent_color": {
-                    "title": "accentColor rename (breaking v3)",
-                    "description": "bgColor → accentColor prop rename, aligned with the CSS accent-color standard. Full deprecation path included."
-                },
-                "list_semantics": {
-                    "title": "Semantic list variants (OrigamList)",
-                    "description": "OrigamList / OrigamListItem render div role=\"listbox\" today. A new variant prop (unordered → ul/li, ordered → ol/li, nav, listbox) will emit real ul/ol/li semantics, replacing the boolean nav prop."
-                },
-                "turborepo": {
-                    "title": "Turborepo build cache",
-                    "description": "Replace raw pnpm -r scripts with Turborepo pipelines. Remote cache drastically cuts CI rebuild time."
-                },
-                "variant_presets": {
-                    "title": "variant as a preset of real props",
-                    "description": "Turn each visual variant into a transparent, fully overridable preset of component props instead of hardcoded styling — piloted on OrigamBlockquote, then generalized."
+                "admin_content": {
+                    "title": "Edit the site content from the admin",
+                    "description": "The section texts of this site become editable from the admin instead of being fixed in translation files. Ticket #1544."
                 },
                 "add_more": {
-                    "title": "OrigamAddMore — form field repeater",
-                    "description": "A new form component for repeating a group of fields with an 'Add more' action, min/max bounds, and full keyboard and screen-reader support."
-                },
-                "content_justify": {
-                    "title": "OrigamBtn — contentJustify prop",
-                    "description": "A props-first way to control how a button's content aligns inside its layout, for buttons that don't rely on the prepend/append icon slots."
-                },
-                "background_directive": {
-                    "title": "v-background directive",
-                    "description": "Compose one or several backgrounds on any element — image or color gradient (tokenised intents + custom). Per-layer position, size, repeat and a simple mask. Each layer renders as a pseudo-element (default, zero extra DOM) or an injected div, switchable in the directive config."
-                },
-                "textmask_stroke": {
-                    "title": "TextMask — colored stroke & fill",
-                    "description": "Extend OrigamTextMask with an outlined mode: transparent text with a colored per-letter stroke (-webkit-text-stroke) and/or a distinct fill, for outline-only and contrasted headline effects. Stays real, selectable text; CSS-first with a solid fallback."
-                },
-                "theming_completion": {
-                    "title": "Complete the /theming builder",
-                    "description": "The marketing theme builder shipped as a partial V1 (~14 core components, tokens capped, modals/slot-driven not previewable). Finish it: cover all editable components, handle overlay/slot-driven previews, lift the token cap, and rework the UI — the current ergonomics are clearly not good enough. Stays data-driven and DS-first."
+                    "title": "New component: OrigamAddMore",
+                    "description": "Planned, not implemented yet. Scope still to be defined. Ticket #1711."
                 },
                 "wizard_form": {
-                    "title": "OrigamWizardForm — multi-step form",
-                    "description": "Composes the existing OrigamForm and OrigamStepper — no reimplementation of validation or step navigation. Per-step validation blocks progression until the active step is valid; a single v-model aggregates every step's values."
+                    "title": "New component: OrigamWizardForm",
+                    "description": "Planned, not implemented yet. Steps, validation and integration still to be defined. Ticket #1712."
                 },
                 "page": {
-                    "title": "OrigamPage — page wrapper",
-                    "description": "A deliberately simple structural wrapper with three optional zones — header, content, footer — rendered as real semantic elements. No imposed scroll or sticky behaviour, just a consistent page skeleton on top of the DS spacing tokens."
+                    "title": "New component: OrigamPage",
+                    "description": "Planned, not implemented yet. Scope still to be defined. Ticket #1713."
                 },
                 "section": {
-                    "title": "OrigamSection — section schemas",
-                    "description": "OrigamSection was removed from the repository on 2026-08-26 — it was an empty 14-line shell with no shipped value. This milestone creates it from scratch: predefined section schemas such as hero, split, centered or full-bleed, as overridable prop presets on a real section element, props-first."
+                    "title": "New component: OrigamSection",
+                    "description": "Planned, not implemented yet. Scope still to be defined. Ticket #1714."
+                },
+                "commons": {
+                    "title": "Order components and sub-components",
+                    "description": "Internal building blocks with no standalone rendering (Input, Field, Overlay, Picker…) move to a Commons folder. Ticket #1716."
                 }
             },
             "long_term": {
-                "eyebrow": "> 6 MONTHS",
-                "title": "Long term",
-                "vapor": {
-                    "title": "Vue Vapor mode (exploratory)",
-                    "description": "No-virtual-DOM compilation — ~40 % less runtime overhead. POC on 5 pivot components, benchmarks first."
+                "eyebrow": "Horizon 3",
+                "title": "Later",
+                "modules": {
+                    "title": "3.0.0: split into modules, no announced date",
+                    "description": "The design system is split into modules. 3.0.0 is reserved for this split, and no date is announced. Ticket #1708."
                 },
-                "web_components": {
-                    "title": "Web Components export",
-                    "description": "origam/elements sub-export via defineCustomElement. Cross-framework demo (React, Svelte, Angular)."
-                },
-                "theme_builder": {
-                    "title": "Theme Builder UI",
-                    "description": "Standalone app consuming origam itself: edit primitive tokens, preview components in real time, export brand JSON."
-                },
-                "marketing_db": {
-                    "title": "Marketing — database + auto DS sync",
-                    "description": "Persist the whole reference catalogue (components, composables, types, enums, interfaces, utils, consts) in a database (Nitro + TypeORM / PostgreSQL) instead of static glob files. A sync job reads the DS source and upserts the DB on every release, so the reference docs follow the design system automatically. Editorial content lives in the same tables with a DS-auto vs edited flag."
-                },
-                "marketing_cms": {
-                    "title": "Marketing — admin backend (CMS)",
-                    "description": "A back-office to manage all site content when auto-generation falls short: edit any page (reference + editorial), reorder, publish/hide, without touching code. Fully translatable (DB-driven i18n, per-locale completeness) and built with origam itself — a full-scale DS showcase. Auth + roles, change audit, pre-publish guardrail. Stack: Nitro + TypeORM/PostgreSQL + Redis."
-                },
-                "server_components": {
-                    "title": "Vue Server Components",
-                    "description": "Track the Vue compiler ecosystem and align with a React-Server-Components-style pattern once it stabilizes."
-                },
-                "ai_figma": {
-                    "title": "AI-assisted generation (Figma → code)",
-                    "description": "Make the Figma plugin bidirectional — turning Figma designs into origam components automatically speeds up new component creation."
-                },
-                "maintenance_eol": {
-                    "title": "Maintenance & EOL policy",
-                    "description": "A documented LTS policy: after v3.0 ships, the v2.x branch keeps receiving security and critical bugfixes for a defined window."
-                }
-            },
-            "ongoing": {
-                "eyebrow": "EVERY SPRINT",
-                "title": "Continuous hygiene",
-                "dependencies": {
-                    "title": "Dependency hygiene",
-                    "description": "Weekly automated dependency updates; zero high or critical vulnerability tolerated at merge time."
-                },
-                "doc": {
-                    "title": "Documentation coverage",
-                    "description": "No component merges without its doc page. Quarterly audit of the documentation links."
-                },
-                "performance": {
-                    "title": "Performance budget",
-                    "description": "Bundle-size checks block any PR that exceeds its budget; every changed component is profiled before merge."
-                },
-                "refactor": {
-                    "title": "Boy-scout refactors",
-                    "description": "Any PR touching a component with legacy patterns (hardcoded colors, inline-only styling) migrates it before merge."
-                },
-                "quality_gate": {
-                    "title": "Code-quality gate",
-                    "description": "Static analysis, strict linting, and type-checking run on every PR — no unexplained escape hatches."
-                },
-                "changelog": {
-                    "title": "Changelog discipline",
-                    "description": "The changelog is updated with every pull request, not just at release time."
-                },
-                "test_as_you_build": {
-                    "title": "Test-as-you-build",
-                    "description": "Every new story ships with its end-to-end coverage in the same pull request — checked automatically in CI."
-                },
-                "security": {
-                    "title": "Security checks on every PR",
-                    "description": "Secret scanning on every pull request, plus a dedicated security review for any change to server code, services, or build configuration."
+                "migration": {
+                    "title": "API audit and migration guide",
+                    "description": "An audit of the public API and a migration guide, ahead of 3.0.0. Ticket #1709."
                 }
             }
         },
-        "effort": {
-            "small": "S",
-            "medium": "M",
-            "large": "L",
-            "xlarge": "XL"
-        },
-        "cta": {
-            "title": "Follow the progress.",
-            "description": "Star the repository on GitHub to stay updated. Contributions and feedback are welcome.",
-            "cta_github": "Star on GitHub",
-            "cta_changelog": "Read CHANGELOG",
-            "actions_label": "Follow origam"
-        },
-        "wave4_grid": {
-            "eyebrow": "WAVE 4 — SHIPPED",
-            "title_line1": "15 components & features",
+        "catalogue": {
+            "eyebrow": "THE WHOLE CATALOGUE IS SHIPPED",
+            "title_line1": "{count} components",
+            "title_line1_unavailable": "The whole component catalogue",
             "title_line2": "already shipped.",
-            "subtitle": "Everything in Wave 4 is live on npm. These are the components and features available right now in origam.",
-            "badge_shipped": "Shipped",
-            "grid": {
-                "name": "OrigamGrid",
-                "note": "Declarative CSS Grid with columns, rows, areas, gap, auto-flow"
+            "subtitle": "Every component in origam is published on npm and usable today — there is no waiting list. What is left to build is above, in the roadmap phases.",
+            "category_other": "Other",
+            "empty_title": "Catalogue unavailable right now",
+            "empty_description": "The component list could not be loaded. Every component is still published on npm — browse them on the components page.",
+            "empty_cta": "Browse the components",
+            "tile_count": "{count} components"
+        }
+    },
+    "stability": {
+        "meta": {
+            "title": "Stability and versioning",
+            "description": "What the 2.x version number of origam means, why it releases often, how breaking changes are announced and what 3.0.0 will be."
+        },
+        "hero": {
+            "badge": "Versioning policy",
+            "title": "Stability and versioning",
+            "lead": "A high version number and frequent releases do not mean origam breaks often: {count} versions are documented in the changelog. This page says what the number means and where changes are written down."
+        },
+        "sections": {
+            "number": {
+                "title": "What the 2.x number means",
+                "p1": "The 2.x number is historical. In practice origam is a pre-1.0 project that carries a 2.x label.",
+                "p2": "Below 3.0.0, the minor and patch numbers are bookkeeping, not a compatibility contract.",
+                "eyebrow": "The number"
             },
-            "masonry": {
-                "name": "OrigamMasonry",
-                "note": "CSS-first via grid-template-rows: masonry, JS fallback"
+            "cadence": {
+                "title": "Why releases are frequent",
+                "p1": "Every merged change to the published package gets its own patch release. Changes are not held back to be batched into a weekly or monthly release, so the patch number climbs quickly.",
+                "p2": "A patch is a bug fix. A minor is a medium feature with limited impact on existing usage. Changes that do not touch the published package, such as this site, the documentation, the tests or the tooling, produce no release at all.",
+                "eyebrow": "Cadence"
             },
-            "blockquote": {
-                "name": "OrigamBlockquote",
-                "note": "Typography: quote + author + source + variants"
+            "breaking": {
+                "title": "How breaking changes ship",
+                "p1": "Until 3.0.0, a breaking change can ship in a minor release. It is then documented explicitly in the CHANGELOG.",
+                "p2": "The CHANGELOG is where to look before upgrading across a minor version.",
+                "cta": "Read the changelog",
+                "eyebrow": "Breaking changes",
+                "p3": "A patch never contains a breaking change. If a release breaks something, it is a minor, and the CHANGELOG says so.",
+                "p4": "To rule out any surprise, pin the exact version of origam in your package.json, with no ^ or ~ in front of it (npm install origam --save-exact), and read the CHANGELOG before moving to the next minor."
             },
-            "empty_state": {
-                "name": "OrigamEmptyState",
-                "note": "5 presets: no-data, no-results, error, offline, locked"
+            "major": {
+                "title": "What 3.0.0 will be",
+                "p1": "3.0.0 is reserved for splitting the package into modules. It will be the first announced major breaking release.",
+                "p2": "Nothing else ships under that number: not a batch of bug fixes, not a dependency upgrade. This page gives no date for it.",
+                "cta": "See the roadmap",
+                "eyebrow": "Next major"
             },
-            "clipboard": {
-                "name": "OrigamClipboard",
-                "note": "Copy wrapper + Copied! feedback, no dependencies"
+            "deprecation": {
+                "title": "Deprecation policy",
+                "p1": "There is no long deprecation cycle. At the current stage of the project the clean break is preferred to a compatibility layer: a deprecated API is removed as soon as someone gets to it, in a minor release, and the removal is written in the CHANGELOG.",
+                "p2": "Deprecations that were announced for the next major are not held back until 3.0.0. This is a rule for the current stage of the project, not a permanent guarantee.",
+                "eyebrow": "Deprecation"
             },
-            "inline_edit": {
-                "name": "OrigamInlineEdit",
-                "note": "Edit-in-place pattern, v-model + validators, ARIA live"
-            },
-            "number_format": {
-                "name": "OrigamNumberFormat",
-                "note": "i18n formatting via Intl.NumberFormat, display only"
-            },
-            "qr_code": {
-                "name": "OrigamQRCode",
-                "note": "SVG output, ISO/IEC 18004, error correction level, logo overlay"
-            },
-            "watermark": {
-                "name": "OrigamWatermark",
-                "note": "Diagonal repeat overlay, SVG text or canvas data-URI"
-            },
-            "video": {
-                "name": "OrigamVideo",
-                "note": "Custom player: play/pause, scrubber, PIP, captions, HLS optional"
-            },
-            "sound": {
-                "name": "OrigamSound",
-                "note": "Audio player + waveform via Web Audio API, Media Session API"
-            },
-            "calendar": {
-                "name": "OrigamCalendar",
-                "note": "Month/week/day/agenda views, RRULE, drag-to-create, 100 % in-house"
-            },
-            "chart": {
-                "name": "OrigamChart",
-                "note": "SVG-native: line, area, bar, pie, radar, scatter — no d3 or chart.js"
-            },
-            "gradient": {
-                "name": "Gradient support",
-                "note": "color/bgColor/textColor props now accept gradient values"
-            },
-            "text_mask": {
-                "name": "OrigamTextMask",
-                "note": "Text reveal via background-clip: text, gradient + image backgrounds"
+            "limits": {
+                "title": "What this page does not promise",
+                "p1": "This page describes how versions are numbered and announced. origam publishes no long-term-support line, no support window and no guaranteed response time.",
+                "eyebrow": "Limits",
+                "p2": "I am the only maintainer of origam."
+            }
+        },
+        "anatomy": {
+            "major": "Major",
+            "minor": "Minor",
+            "patch": "Patch",
+            "label": "Version {version}"
+        },
+        "timeline": {
+            "title": "The last {count} minors",
+            "lead": "One entry per minor, with the breaking change flagged when there is one. The detail is in the changelog.",
+            "breaking": "Breaking",
+            "patches": {
+                "one": "{count} patch",
+                "other": "{count} patches"
             }
         }
     },
     "support": {
         "meta": {
-            "title": "Support origam · Vue 3 design system",
+            "title": "Support origam",
             "description": "origam is free and MIT-licensed, maintained by one developer. Donations fund the maintenance work."
         },
         "hero": {
@@ -1457,20 +2076,22 @@
         "give": {
             "title": "Make a donation",
             "hint": "Scan the code with your phone, or use the button below. Payments are handled by PayPal — no account is required to give by card.",
-            "cta": "Donate via PayPal"
+            "cta": "Donate via PayPal",
+            "eyebrow": "Give"
         },
         "what": {
             "title": "What it changes",
             "body": "Donations buy maintenance time: answering issues, keeping dependencies patched, testing across browsers, and writing the documentation that makes a component usable rather than merely shipped. They are not a support contract and they buy no priority — they simply make the unglamorous work sustainable.",
-            "alt": "Not in a position to give? Reporting a precise bug, improving a documentation page or telling someone about origam helps just as much."
+            "alt": "Not in a position to give? Reporting a precise bug, improving a documentation page or telling someone about origam helps just as much.",
+            "eyebrow": "What it funds"
         }
     },
     "theming": {
         "meta": {
-            "title": "Theme builder · origam design system",
+            "title": "Theme builder",
             "description": "Configure a default origam theme visually — edit component props and CSS tokens with a live preview, then export a ready-to-use theme module."
         },
-        "eyebrow": "Theme builder",
+        "eyebrow": "Theme Builder",
         "title": "Theme Builder",
         "lead": "Pick a component, tune its props and CSS tokens, watch the preview update, then export a ready-to-register theme module.",
         "name": {
@@ -1504,7 +2125,22 @@
             "reset_prop": "Reset {label}",
             "edited": "Edited",
             "no_props": "This component exposes no themable props.",
-            "no_tokens": "No editable CSS tokens registered for this component yet."
+            "no_tokens": "No editable CSS tokens registered for this component yet.",
+            "tab_component_tokens": "Tokens",
+            "tab_theme": "Theme",
+            "theme_intro": "Global variables of the theme — surfaces, text, actions, radii… Every component reads them, so the preview updates as a whole.",
+            "count_props": {
+                "one": "{count} prop",
+                "other": "{count} props"
+            },
+            "count_tokens": {
+                "one": "{count} token",
+                "other": "{count} tokens"
+            },
+            "count_vars": {
+                "one": "{count} variable",
+                "other": "{count} variables"
+            }
         },
         "control": {
             "custom": "Other…",
@@ -1629,7 +2265,6 @@
             "editorial": "Editorial",
             "material": "Material",
             "ecom": "E-commerce",
-            "sobre": "Sobre",
             "label": "Preset",
             "none": "— none —"
         },
@@ -1647,7 +2282,7 @@
             "search": "Search component…",
             "no_result": "No component matches “{query}”.",
             "total": "{count} components",
-            "previewable": "Live preview available"
+            "cat_other": "Other"
         },
         "props": {
             "legend": "Default props",
@@ -1666,7 +2301,32 @@
             "error": "Preview failed to render with the current props."
         },
         "output": {
-            "title": "Generated theme"
+            "title": "Generated theme",
+            "download_ts": "Download {file}",
+            "download_json": "JSON",
+            "download_json_label": "Download {file}",
+            "view_code": "View the code",
+            "empty": "No changes yet",
+            "empty_hint": "Edit a prop or a theme variable to build your theme.",
+            "modifications": {
+                "one": "{count} change",
+                "other": "{count} changes"
+            },
+            "detail_props": {
+                "one": "{count} prop",
+                "other": "{count} props"
+            },
+            "detail_vars": {
+                "one": "{count} theme variable",
+                "other": "{count} theme variables"
+            },
+            "detail_tokens": {
+                "one": "{count} component token",
+                "other": "{count} component tokens"
+            },
+            "detail_modes": "light and dark",
+            "code_mode": "Mode shown",
+            "close": "Close"
         },
         "export": {
             "filename": "Downloads {file}"
@@ -1705,15 +2365,125 @@
         "dev_banner": {
             "title": "Feature under development",
             "text": "The Theme Builder is under active development — some features may be incomplete or change."
+        },
+        "theme_part": {
+            "bg": "background",
+            "bg_hover": "hover background",
+            "bg_subtle": "subtle background",
+            "bg_disabled": "disabled background",
+            "fg": "text",
+            "fg_subtle": "subtle text",
+            "fg_disabled": "disabled text",
+            "default": "default",
+            "raised": "raised",
+            "overlay": "overlay",
+            "sunken": "sunken",
+            "disabled": "disabled",
+            "primary": "primary",
+            "secondary": "secondary",
+            "tertiary": "tertiary",
+            "inverse": "inverse",
+            "on_color": "on colour",
+            "subtle": "subtle",
+            "strong": "strong",
+            "focus": "focus",
+            "ghost": "ghost",
+            "success": "success",
+            "warning": "warning",
+            "danger": "danger",
+            "info": "info",
+            "none": "none",
+            "xs": "extra small",
+            "sm": "small",
+            "md": "medium",
+            "lg": "large",
+            "xl": "extra large",
+            "2xl": "2× extra large",
+            "3xl": "3× extra large",
+            "4xl": "4× extra large",
+            "5xl": "5× extra large",
+            "full": "full",
+            "thin": "thin",
+            "solid": "solid",
+            "dashed": "dashed",
+            "dotted": "dotted",
+            "sans": "sans-serif",
+            "serif": "serif",
+            "mono": "monospace",
+            "regular": "regular",
+            "medium": "medium",
+            "semibold": "semibold",
+            "bold": "bold",
+            "tight": "tight",
+            "snug": "snug",
+            "normal": "normal",
+            "relaxed": "relaxed",
+            "loose": "loose",
+            "wide": "wide",
+            "wider": "wider",
+            "widest": "widest",
+            "instant": "instant",
+            "fast": "fast",
+            "slow": "slow",
+            "xslow": "extra slow",
+            "standard": "standard",
+            "accelerate": "accelerate",
+            "decelerate": "decelerate",
+            "linear": "linear",
+            "sharp": "sharp",
+            "ink": "ink"
+        },
+        "theme_group": {
+            "color": "Brand colours",
+            "color_surface": "Surfaces",
+            "color_text": "Text",
+            "color_action": "Actions",
+            "color_border": "Borders",
+            "color_feedback": "Status feedback",
+            "rounded": "Radii",
+            "border_width": "Border widths",
+            "border_style": "Border styles",
+            "typo_family": "Font families",
+            "typo_size": "Font sizes",
+            "typo_weight": "Font weights",
+            "typo_line_height": "Line heights",
+            "typo_letter_spacing": "Letter spacing",
+            "shadow": "Shadows",
+            "spacing": "Spacing",
+            "motion_duration": "Durations",
+            "motion_easing": "Easings"
+        },
+        "scope": {
+            "label": "What to edit",
+            "component": "Component",
+            "theme": "Theme",
+            "groups_label": "Theme groups",
+            "group_count": {
+                "one": "{count} group",
+                "other": "{count} groups"
+            },
+            "group_vars": {
+                "one": "{count} variable · read by every component",
+                "other": "{count} variables · read by every component"
+            },
+            "mode_label": "Mode being edited"
+        },
+        "scene": {
+            "label": "Theme preview scene",
+            "card_title": "Booking",
+            "card_text": "Pick a slot, then confirm.",
+            "field": "Full name",
+            "confirm": "Confirm",
+            "cancel": "Cancel",
+            "alert": "Your slot is held for 10 minutes."
         }
     },
     "types": {
         "meta": {
-            "title": "API Types · origam design system",
+            "title": "API Types",
             "description": "Browse TypeScript types and enums used across origam props. Click any type to see its definition, values and the components that use it."
         },
         "hero": {
-            "badge": "TypeScript types & enums",
             "title_line1": "API",
             "title_line2": "types.",
             "subtitle": "Every TypeScript type and enum used across origam props. Fully documented with definitions, accepted values and cross-references to the components that use them.",
@@ -1722,13 +2492,12 @@
             "count_filtered_of": "of",
             "count_filtered_match": "types match",
             "count_total": "types and enums across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "a type, a value…",
+            "seal_caption": "types and enums"
         },
         "catalog": {
-            "eyebrow": "BROWSE BY CATEGORY",
-            "title": "All types.",
-            "empty_title": "No types found",
-            "empty_desc": "No type matches \"{query}\". Try a different term."
+            "empty_title": "No types found"
         },
         "kind": {
             "type": "type",
@@ -1736,13 +2505,9 @@
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam API types"
+                "title": "{name} · API types"
             },
-            "breadcrumb_label": "Page location",
-            "breadcrumb_catalog": "Types",
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "hero": {
                 "source_label": "Source"
             },
@@ -1783,11 +2548,10 @@
     },
     "utils": {
         "meta": {
-            "title": "Utils · origam design system",
+            "title": "Utils",
             "description": "Browse the origam utility helpers grouped by category. Each exposes a documented signature, parameters, return value and usage examples."
         },
         "hero": {
-            "badge": "Utility helpers — TypeScript",
             "title_line1": "Util",
             "title_line2": "catalogue.",
             "subtitle": "Every origam utility helper is documented with its real TypeScript signature, parameters and return value — sourced directly from the DS source code.",
@@ -1796,23 +2560,18 @@
             "count_filtered_of": "of",
             "count_filtered_match": "utils match",
             "count_total": "utils across",
-            "count_categories": "categories"
+            "count_categories": "categories",
+            "phrase_placeholder": "a util, a use…",
+            "seal_caption": "utils"
         },
         "catalog": {
-            "eyebrow": "BROWSE BY CATEGORY",
-            "title": "All utils.",
-            "empty_title": "No utils found",
-            "empty_desc": "No util matches \"{query}\". Try a different term."
+            "empty_title": "No utils found"
         },
         "detail": {
             "meta": {
-                "title": "{name} · origam utils"
+                "title": "{name} · utils"
             },
-            "breadcrumb_label": "Page location",
-            "breadcrumb_catalog": "Utils",
             "external_links_label": "External resources",
-            "toc_label": "Table of contents",
-            "toc_heading": "On this page",
             "hero": {
                 "stable_label": "stable",
                 "source_label": "Source",
@@ -1831,8 +2590,7 @@
             "params": {
                 "eyebrow": "API",
                 "title": "Parameters",
-                "desc": "Input parameters accepted by this util.",
-                "required": "required"
+                "desc": "Input parameters accepted by this util."
             },
             "returns": {
                 "eyebrow": "API",
@@ -1853,14 +2611,51 @@
     },
     "why_origam": {
         "meta": {
-            "title": "Why origam? · Vue 3 design system",
-            "description": "An honest look at what origam is, what makes it different, and when you should — or shouldn't — choose it."
+            "title": "Why origam?",
+            "description": "What origam is, what makes it different, and when to choose it, or not."
         },
         "hero": {
-            "badge": "Honest by design",
+            "badge": "Theming by props",
             "title_line1": "Why origam?",
-            "title_line2": "An honest answer.",
-            "subtitle": "We built origam for Vue 3 teams who care about design quality, accessibility, and token-driven consistency. Here's what we do well — and where we're still growing."
+            "title_line2": "Props first, CSS second.",
+            "subtitle": "Origam is for Vue 3 developers who want to theme through props and ship one base in several identities. Here is what it does well, and what it still lacks.",
+            "actions_label": "Explore the proof",
+            "cta_demo": "See it run",
+            "identities_label": "Brand identities shipped with the site",
+            "cta_use_cases": "When to choose it"
+        },
+        "demo": {
+            "eyebrow": "SEE IT RUN",
+            "title_line1": "One object.",
+            "title_line2": "Every identity.",
+            "subtitle": "The panel on the right is the theme that painted the panel on the left — read from the theme object itself, not retyped. Switch identities and watch both sides move together.",
+            "axis_brand": "Brand",
+            "axis_mode": "Mode",
+            "identity_origam": "origam",
+            "identity_apple": "Apple",
+            "identity_cartoon": "Cartoon",
+            "identity_ecom": "E-commerce",
+            "identity_editorial": "Editorial",
+            "identity_geek": "Geek",
+            "identity_glass": "Glass",
+            "identity_material": "Material",
+            "mode_light": "Light",
+            "mode_dark": "Dark",
+            "announcement": "Identity: {name}",
+            "pane_render": "Rendered now",
+            "card_title": "Release {version}",
+            "card_subtitle": "Shipping today",
+            "card_text": "Not one line of this card is styled by this page. Every radius, border, shadow and tone comes from the identity you picked.",
+            "card_cta": "Deploy",
+            "card_cta_secondary": "Changelog",
+            "card_chip": "Stable",
+            "card_switch": "Auto-update",
+            "card_field_label": "Release tag",
+            "card_field_placeholder": "v{version}",
+            "disclaimer": "Live components from the published origam package. Not a screenshot.",
+            "pane_code": "The props that did it",
+            "code_note": "What this identity declares — the rest is inherited from the baseline. Props, not a stylesheet.",
+            "cta_builder": "Build your own identity"
         },
         "strengths": {
             "eyebrow": "WHAT WE DO WELL",
@@ -1870,72 +2665,55 @@
             "subtitle": "Every API, every composable, every prop — designed for Composition API and TypeScript from day one.",
             "vue3": {
                 "title": "Vue 3 native",
-                "description": "Built with Composition API and script setup. No legacy Options API shim, no Vue 2 baggage — just clean, idiomatic Vue 3."
+                "description": "Built with Composition API and script setup. No legacy Options API shim, no Vue 2 baggage — just clean, idiomatic Vue 3.",
+                "eyebrow": "Vue 3"
             },
-            "tokens": {
-                "title": "Design tokens DTCG",
-                "description": "Tokens Studio-compatible, Style Dictionary v4. 8 themes switch at runtime with zero remount and zero flicker."
+            "theming": {
+                "title": "Theming, props-first",
+                "description": "A theme is an IOrigamTheme object: its components block sets component props first, semantic tokens second. A single resolver (ADR-005) applies it across the whole catalogue with no per-component opt-in. The package ships the base theme; the site's {count} other identities are examples written with the same API.",
+                "eyebrow": "Theme",
+                "plate": "props"
             },
             "charts": {
-                "title": "218 components + 26 chart primitives",
-                "description": "From atomic buttons to line, area, donut, heatmap and candlestick charts — all in one coherent package."
+                "title": "{families} families, {charts} chart types",
+                "description": "From the atomic button to line, area, donut, heatmap and candlestick charts, in one coherent package.",
+                "eyebrow": "Catalogue"
             },
             "a11y": {
-                "title": "WCAG 2.1 AA verified",
-                "description": "axe-core + Playwright a11y tests ship with every component. Keyboard, screen-readers and reduced-motion: covered."
+                "title": "Tested with axe-core on {count} stories",
+                "description": "An axe-core sweep runs over every story in the catalogue, on its default variant, on every CI run; only serious and critical violations block. It is an automated check, not a WCAG conformance audit.",
+                "eyebrow": "Accessibility"
             },
             "css": {
                 "title": "CSS-first architecture",
-                "description": "Container queries, :has(), color-mix(), view-transition-name. We use the platform so your bundle doesn't pay for polyfills."
+                "description": "We reach for :has() and color-mix() directly in the DS's own CSS. Container queries and view-transition-name are feature-detected via useCssSupport() and exposed to your components — we don't rely on them internally yet.",
+                "eyebrow": "CSS"
             },
             "treeshake": {
-                "title": "< 50 kb tree-shakable",
-                "description": "ESM-first build. Import what you use; the rest never reaches your users."
+                "title": "Pay for what it does",
+                "description": "ESM build: you import only what you use.",
+                "eyebrow": "Bundle"
             },
             "composables": {
                 "title": "Headless composables",
-                "description": "Every component exposes its logic as a standalone composable. Use our UI or build your own on top of our primitives."
+                "description": "Cross-cutting logic — color, layout, accessibility — ships as reusable composables. Complex families like Chart, DataTable and Transition expose their own dedicated logic too — not every component does.",
+                "eyebrow": "Logic"
             },
             "mit": {
                 "title": "MIT licensed",
-                "description": "No license fees, no usage restrictions. origam is and will remain open source."
+                "description": "No license fees, no usage restrictions. origam is and will remain open source.",
+                "eyebrow": "License"
             }
         },
-        "comparison": {
-            "eyebrow": "HONEST COMPARISON",
-            "title": "How does origam compare?",
-            "subtitle": "A feature-by-feature look at the Vue ecosystem's main design systems. Assessments are our own and may be out of date — always verify against the project's current docs.",
-            "disclaimer": "Some assessments reflect our interpretation of publicly available documentation. Competitors ship fast — check their docs.",
-            "col_library": "Library",
-            "col_vue_native": "Vue 3 native",
-            "col_design_tokens": "DTCG tokens",
-            "col_a11y_tested": "A11y tested",
-            "col_css_first": "CSS-first",
-            "col_tree_shakable": "Tree-shakable",
-            "col_charts": "Charts included",
-            "origam": "origam",
-            "vuetify": "Vuetify",
-            "vuetify_note": "Mature Material Design system, large community and ecosystem.",
-            "prime_vue": "PrimeVue",
-            "prime_vue_note": "Very large component count, has its own token system (PrimeFlex).",
-            "quasar": "Quasar",
-            "quasar_note": "Full multi-platform framework (web, Cordova, Electron). Different scope.",
-            "element_plus": "Element Plus",
-            "element_plus_note": "Popular in the Chinese developer community, wide component coverage.",
-            "naive_ui": "Naive UI",
-            "naive_ui_note": "TypeScript-first, theme customisation via JS, lightweight.",
-            "yes": "Yes",
-            "no": "No"
-        },
         "weaknesses": {
-            "eyebrow": "LET'S BE HONEST",
+            "eyebrow": "WHAT IS MISSING",
             "title": "Where we're still growing.",
             "title_line1": "Where we're",
             "title_line2": "still growing.",
             "subtitle": "origam is young. That's a strength in terms of API freshness — and a constraint in terms of maturity.",
             "community": {
-                "title": "Smaller community",
-                "description": "Vuetify and PrimeVue have years of production usage, thousands of Stack Overflow answers, and rich third-party template markets. origam doesn't — yet."
+                "title": "A community still to build",
+                "description": "origam is young and maintained by one person: me. That means few third-party resources and no template marketplace. It is the state of a design system that is just starting, not a hidden flaw."
             },
             "templates": {
                 "title": "Fewer ready-made templates",
@@ -1955,38 +2733,27 @@
                 "title": "Greenfield Vue 3 project",
                 "description": "Starting fresh on Vue 3 with a design team that works in Figma and tokens? origam is built for this exact setup."
             },
-            "token_team": {
-                "title": "Design-token-driven team",
-                "description": "If your designer uses Tokens Studio or Style Dictionary, origam integrates natively — no translation layer needed."
-            },
             "saas_product": {
                 "title": "SaaS / product requiring multiple brand themes",
                 "description": "Need to ship the same app in client-A colours and client-B colours? Multi-theme at runtime is a first-class feature."
             },
             "dataviz": {
                 "title": "Data-heavy UI with charts",
-                "description": "26 chart primitives — line, area, bar, donut, heatmap, candlestick — themed and accessible, in one install."
+                "description": "{count} chart types (line, area, bar, donut, heatmap, candlestick), themeable and tested with axe-core, in a single install."
             },
             "migration": {
-                "title": "Migrating a large Vuetify 2 codebase",
-                "description": "If you have thousands of Vuetify components to migrate, Vuetify 3 will be a lower-friction path than origam."
+                "title": "Migrating a large existing codebase",
+                "description": "Moving thousands of components from another library will take real work: Origam is not the shortest path."
             },
             "ecosystem": {
-                "title": "Needing a large third-party template market",
-                "description": "If you rely on pre-built admin themes or marketplace templates, Vuetify or PrimeVue have a larger catalogue today."
+                "title": "Needing ready-made templates",
+                "description": "If you rely on admin themes or a template marketplace, Origam does not offer one today."
             }
-        },
-        "cta": {
-            "title": "Ready to try it?",
-            "description": "Install origam in 30 seconds and see how far the defaults take you.",
-            "cta_components": "Browse components",
-            "cta_install": "Get started",
-            "actions_label": "Try origam"
         }
     },
     "wireframe": {
         "meta": {
-            "title": "Wireframes · origam design system",
+            "title": "Wireframes",
             "description": "See complete UI layouts — dashboard, auth, settings, pricing and more — built entirely with origam components. No custom HTML, just the DS."
         },
         "hero": {
@@ -2038,15 +2805,63 @@
             "cta_secondary": "Learn more"
         },
         "card": {
-            "components_label": "Components used",
-            "chips_label": "Components used in this wireframe"
-        },
-        "cta": {
-            "title": "Start building.",
-            "description": "All 218 components are available today. Install origam and compose any layout in minutes.",
-            "actions_label": "Explore origam",
-            "cta_components": "Browse components",
-            "cta_install": "Installation guide"
+            "components_line": {
+                "one": "{count} component",
+                "other": "{count} components"
+            }
         }
+    },
+    "legal_notice": {
+        "title": "Legal notice",
+        "eyebrow": "Legal information",
+        "intro": "Information about the publisher and the hosting provider of this website.",
+        "to_complete": "To complete",
+        "publisher_title": "Publisher",
+        "host_title": "Hosting provider",
+        "content_title": "Website content",
+        "content_body": "origam is a public Vue design system. The source repository is published under the MIT License.",
+        "meta_title": "Legal notice",
+        "meta_description": "Publisher and hosting information for the origam website.",
+        "field_name": "Name",
+        "field_status": "Status",
+        "field_form": "Legal form",
+        "field_capital": "Share capital",
+        "field_siren": "SIREN",
+        "field_rcs": "RCS",
+        "field_vat": "VAT number",
+        "field_address": "Address",
+        "field_phone": "Telephone",
+        "field_email": "Email",
+        "field_publication_director": "Publication director",
+        "field_host_name": "Name",
+        "field_host_address": "Address",
+        "field_host_phone": "Telephone",
+        "field_host_country": "Country"
+    },
+    "enso_demo": {
+        "title": "Enso foundations",
+        "intro": "Control page for the enso redesign: the shared decorations and every converted illustration, in light and dark side by side.",
+        "mode_light": "Light",
+        "mode_dark": "Dark",
+        "stage_eyebrow": "Gold eyebrow mark",
+        "stage_text": "Washi paper, title, falling petals and the new assets below.",
+        "gallery_label": "Converted illustrations",
+        "meta": {
+            "title": "Enso foundations",
+            "description": "Internal control page for the enso redesign assets."
+        }
+    },
+    "error_page": {
+        "eyebrow_404": "Error 404",
+        "eyebrow_500": "Error 500",
+        "title_404": "This page isn't here.",
+        "title_500": "Something broke on our side.",
+        "intro_404": "The address leads nowhere. The page may have moved, or it never existed.",
+        "intro_500": "The page couldn't load, and it isn't your fault. Try again in a moment.",
+        "home": "Back to home",
+        "components": "Browse components",
+        "search": "Search the site",
+        "retry": "Try again",
+        "actions_label": "Where to go"
     }
 }

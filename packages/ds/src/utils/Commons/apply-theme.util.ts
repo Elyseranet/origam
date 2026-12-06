@@ -1,7 +1,8 @@
 import type { IOrigamTheme } from '../../interfaces/Commons/theme.interface'
+import type { ISemanticTree, IThemeVars } from '../../interfaces/Commons/semantic-tree.interface'
 
 import type { TInstalledThemes } from '../../types/Commons/installed-theme.type'
-import type { ISemanticTree, IThemeVars, TSemanticLeaf } from '../../types/Commons/semantic-tree.type'
+import type { TSemanticLeaf } from '../../types/Commons/semantic-tree.type'
 import type { TModeResolved } from '../../types/Commons/theme.type'
 import type { TThemeVars } from '../../types/Commons/token-tree.type'
 
@@ -103,7 +104,8 @@ export function resolveThemeVars (theme: IOrigamTheme): TThemeVars {
  * Compute the CSS selector a theme block targets, from its `name` / `mode`:
  *   - neither            → `:root`
  *   - name only          → `[data-theme="<name>"]`
- *   - mode only          → `[data-mode="<mode>"]`
+ *   - mode only          → `html[data-mode="<mode>"], [data-mode="<mode>"]:not([data-theme])`
+ *                          (dark adds `:not([data-theme="light"])`, see #1102)
  *   - name + mode        → `[data-theme="<name>"][data-mode="<mode>"]`
  *
  * A `mode` of `'auto'` is treated as "no mode scoping".
@@ -114,8 +116,39 @@ export function themeSelector (theme: IOrigamTheme): string {
 
     if (!hasName && !hasMode) return ':root'
 
-    // A mode-only theme (the DS dark baseline) keeps the plain attribute selector.
-    if (!hasName) return `[data-mode="${theme.mode}"]`
+    /*********************************************************
+     * Unnamed (mode-only) theme — #1102
+     *
+     * @description
+     * A mode-only theme must beat the built-in palette of ITS mode (#1102), and
+     * still lose to every named brand. Specificities (root CLAUDE.md, §Multi-theme):
+     *
+     *   built-in dark   [data-mode="dark"]:not([data-theme="light"])   (0,2,0)
+     *   built-in light  :root, [data-theme="light"], [data-mode="light"] (0,1,0)
+     *   named brand     :root:root[data-theme=X](…[data-mode=Y])   (0,3,0) / (0,4,0)
+     *   sub-tree brand  [data-theme=X](…[data-mode=Y])             (0,1,0) / (0,2,0)
+     *                   (never matched by the sub-tree form below)
+     *
+     * The document-root form is anchored on the `html` TYPE selector, which adds
+     * (0,0,1) to the sheet's own selector: dark = (0,2,1), light = (0,1,1). That
+     * beats the palette independently of source order, and stays below every
+     * `:root:root[…]` brand block. The sub-tree form excludes any element that
+     * carries a `data-theme` (`:not([data-theme])`): a sub-tree brand
+     * `[data-theme=X][data-mode=dark]` (0,2,0) can then never tie with it, and
+     * the extra `:not()` lifts dark to (0,3,0) / light to (0,2,0), so a bare
+     * `<OrigamThemeProvider mode>` sub-tree still beats the palette in any order.
+     * `:not([data-theme="light"])` keeps #807: the brand axis governs when the
+     * two contradict, so `data-theme="light" data-mode="dark"` stays light.
+     ********************************************************/
+    if (!hasName) {
+        const root = theme.mode === 'dark'
+            ? 'html[data-mode="dark"]:not([data-theme="light"])'
+            : 'html[data-mode="light"]'
+        const subtree = theme.mode === 'dark'
+            ? '[data-mode="dark"]:not([data-theme]):not([data-theme="light"])'
+            : '[data-mode="light"]:not([data-theme])'
+        return `${root}, ${subtree}`
+    }
 
     // Named brand themes emit TWO selectors:
     //   - `:root:root[data-theme=…]` (specificity 0,3,0) → wins at the document
@@ -142,6 +175,77 @@ export function themeToCss (theme: IOrigamTheme): string {
         .map(name => `  ${name}: ${vars[name]};`)
         .join('\n')
     return `${themeSelector(theme)} {\n${decls}\n}\n`
+}
+
+/*********************************************************
+ * isModePinned
+ *
+ * @description
+ * Is the colour mode PINNED by the visitor or the configuration? Pinned means a
+ * `light` / `dark` mode cookie, or a configured `defaultMode` of `light` /
+ * `dark`. Anything else (`auto`, absent, junk) leaves the mode to the system.
+ * @description
+ * Shared by both Nuxt plugins so server and client never disagree on it (#1103).
+ ********************************************************/
+export function isModePinned (cookieValue: string | null | undefined, defaultMode: string | undefined): boolean {
+    const concrete = (v: string | null | undefined) => v === 'light' || v === 'dark'
+    return concrete(cookieValue) || concrete(defaultMode)
+}
+
+/*********************************************************
+ * knownBrand
+ *
+ * @description
+ * Trust boundary for the brand cookie (#1120): the value is returned only when
+ * it is `auto` or names an INSTALLED theme, otherwise `null` so the caller
+ * falls back to the configured default. A whitelist scan (`some`), never a
+ * property lookup, so `__proto__` / `constructor` are just unknown names.
+ * @description
+ * Shared by both Nuxt plugins so server and client never disagree on it.
+ ********************************************************/
+export function knownBrand (value: string | null | undefined, themes: readonly { name?: string }[] | undefined): string | null {
+    if (!value) {
+        return null
+    }
+    return value === 'auto' || (themes ?? []).some(t => t.name === value) ? value : null
+}
+
+/*********************************************************
+ * themeToUnpinnedCss
+ *
+ * @description
+ * Serialise a MODE-SCOPED theme (`mode` = `light` | `dark`) for a page whose
+ * mode is NOT pinned (#1103): no `data-mode` on `<html>`, the system decides.
+ * Returns `''` for a mode-agnostic theme — its selector never mentions
+ * `data-mode`, so the plain `themeToCss` block already serves both modes.
+ * @description
+ * light → wrapped in `@media not (prefers-color-scheme: dark)`; dark → wrapped
+ * in `@media (prefers-color-scheme: dark)`.
+ * @description
+ * Selectors are ROOT-ONLY and carry `:not([data-mode])`, so the moment a mode is
+ * pinned (the client writes `data-mode`) they stop matching and the regular
+ * `[data-mode]` blocks take over. No sub-tree form is emitted on purpose: an
+ * `<OrigamThemeProvider>` nested in a pinned page must never match them.
+ * @description
+ * Specificity is kept equal to the pinned form: named brand
+ * `:root:root[…]:not([data-mode])` = (0,4,0); unnamed
+ * `html:not([data-theme]):not([data-mode])` = (0,2,1), which beats the built-in
+ * #794 rule (0,2,0) and stays under every named brand.
+ ********************************************************/
+export function themeToUnpinnedCss (theme: IOrigamTheme): string {
+    if (theme.mode !== 'light' && theme.mode !== 'dark') return ''
+    const vars = resolveThemeVars(theme)
+    const decls = Object.keys(vars)
+        .map(name => `    ${name}: ${vars[name]};`)
+        .join('\n')
+    const hasName = typeof theme.name === 'string' && theme.name.length > 0
+    const selector = hasName
+        ? `:root:root[data-theme="${theme.name}"]:not([data-mode])`
+        : 'html:not([data-theme]):not([data-mode])'
+    const query = theme.mode === 'dark'
+        ? '(prefers-color-scheme: dark)'
+        : 'not (prefers-color-scheme: dark)'
+    return `@media ${query} {\n  ${selector} {\n${decls}\n  }\n}\n`
 }
 
 /**
@@ -192,6 +296,18 @@ export function applyThemes (themes: IOrigamTheme[]): string[] {
     return ids
 }
 
+/*********************************************************
+ * mergeThemeMeta
+ *
+ * @description
+ * First non-empty `label` / `description` / `swatch` wins.
+ ********************************************************/
+function mergeThemeMeta (meta: { label?: string, description?: string, swatch?: string }, theme: IOrigamTheme) {
+    if (meta.label === undefined && theme.label) meta.label = theme.label
+    if (meta.description === undefined && theme.description) meta.description = theme.description
+    if (meta.swatch === undefined && theme.swatch) meta.swatch = theme.swatch
+}
+
 /**
  * Collapse an `IOrigamTheme[]` into the distinct-brand summary exposed to
  * consumers: one entry per `name`, listing every concrete mode that brand was
@@ -215,10 +331,7 @@ export function installedThemesFromList (themes: IOrigamTheme[]): TInstalledThem
         if (theme.mode === 'light' || theme.mode === 'dark') {
             modesByName.get(theme.name)!.add(theme.mode)
         }
-        const meta = metaByName.get(theme.name)!
-        if (meta.label === undefined && theme.label) meta.label = theme.label
-        if (meta.description === undefined && theme.description) meta.description = theme.description
-        if (meta.swatch === undefined && theme.swatch) meta.swatch = theme.swatch
+        mergeThemeMeta(metaByName.get(theme.name)!, theme)
     }
 
     return order.map((name) => {

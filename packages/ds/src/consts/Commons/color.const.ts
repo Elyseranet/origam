@@ -1,4 +1,6 @@
-import { INTENT } from '../../enums'
+import { INTENT } from '../../enums/Commons/intent.enum'
+
+import type { ITonalTokens } from '../../interfaces/Commons/tonal.interface'
 import { HSLtoRGB, HSVtoRGB } from '../../utils/Commons/color.util'
 
 export const CSS_COLOR_REGEX = /^(?<fn>(?:rgb|hsl)a?)\((?<values>.+)\)/
@@ -103,6 +105,47 @@ export const COLOR_INTENTS: ReadonlySet<string> = new Set(Object.values(INTENT))
 export const COLOR_UTILITY_INTENTS: ReadonlySet<string> = new Set(
     Object.values(INTENT).filter(intent => intent !== INTENT.GHOST)
 )
+
+/*********************************************************
+ * TONAL_TOKENS
+ *
+ * @description
+ * #1744 — the tonal form of each intent that declares a `bgSubtle` rung:
+ * pale surface, matching text, matching border. Written out in full (not
+ * assembled from the intent name) so `ts-token-refs` checks each name against
+ * the sheets. `primary` declares no `border` rung, so its border takes `fgSubtle`.
+ *
+ * @description
+ * `secondary`, `neutral` and `ghost` have no `bgSubtle` rung: they are absent
+ * and keep their normal surface.
+ ********************************************************/
+export const TONAL_TOKENS: Readonly<Record<string, ITonalTokens>> = {
+    primary: {
+        bg: 'var(--origam-color__action--primary---bgSubtle)',
+        fg: 'var(--origam-color__action--primary---fgSubtle)',
+        border: 'var(--origam-color__action--primary---fgSubtle)'
+    },
+    success: {
+        bg: 'var(--origam-color__feedback--success---bgSubtle)',
+        fg: 'var(--origam-color__feedback--success---fgSubtle)',
+        border: 'var(--origam-color__feedback--success---border)'
+    },
+    warning: {
+        bg: 'var(--origam-color__feedback--warning---bgSubtle)',
+        fg: 'var(--origam-color__feedback--warning---fgSubtle)',
+        border: 'var(--origam-color__feedback--warning---border)'
+    },
+    danger: {
+        bg: 'var(--origam-color__feedback--danger---bgSubtle)',
+        fg: 'var(--origam-color__feedback--danger---fgSubtle)',
+        border: 'var(--origam-color__feedback--danger---border)'
+    },
+    info: {
+        bg: 'var(--origam-color__feedback--info---bgSubtle)',
+        fg: 'var(--origam-color__feedback--info---fgSubtle)',
+        border: 'var(--origam-color__feedback--info---border)'
+    }
+}
 
 // ── State darken progression (cross-component) ──────────────────────────────
 // Hover / active states derive from the rest-state bgColor by mixing

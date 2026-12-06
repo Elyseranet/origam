@@ -13,8 +13,7 @@
 		        v-if="hasPrepend"
 		        key="prepend"
 		        class="origam-confirm-wrapper__prepend"
-		        :role="isPrependClickable ? 'button' : undefined"
-		        :tabindex="isPrependClickable ? 0 : undefined"
+		        v-bind="prependCommandAttrs"
 		        @click="handleClickPrepend"
 		        @keydown="handleKeydownPrepend"
         >
@@ -52,8 +51,7 @@
 						v-if="hasAppend"
 						key="append"
 						class="origam-confirm-wrapper__append"
-						:role="isAppendClickable ? 'button' : undefined"
-						:tabindex="isAppendClickable ? 0 : undefined"
+						v-bind="appendCommandAttrs"
 						@click="handleClickAppend"
 						@keydown="handleKeydownAppend"
 				>
@@ -108,7 +106,6 @@
 			>
 				<origam-messages
 						:id="messagesId"
-						:active="hasMessages"
 						:messages="messages"
 				>
 					<template
@@ -150,9 +147,8 @@
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
-	import type { IConfirmWrapperProps, IConfirmWrapperSlots } from '../../interfaces/ConfirmWrapper/confirm-wrapper.interface'
+	import type { IConfirmWrapperProps, IConfirmWrapperSlots, IConfirmWrapperEmits } from '../../interfaces/ConfirmWrapper/confirm-wrapper.interface'
 
-	import type { IConfirmWrapperEmits } from '../../interfaces/ConfirmWrapper/confirm-wrapper.interface'
 	import type { TOrigamLabel } from '../../types/Label/label.type'
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
@@ -213,8 +209,8 @@
 		onClickAppend: handleClickAppend,
 		onKeydownPrepend: handleKeydownPrepend,
 		onKeydownAppend: handleKeydownAppend,
-		isPrependClickable,
-		isAppendClickable
+		prependCommandAttrs,
+		appendCommandAttrs
 	} = useAdjacent(props)
 
 	/*********************************************************
@@ -528,10 +524,6 @@
 			}
 		}
 
-		&--disabled {
-			pointer-events: none;
-		}
-
 		&--vertical {
 			#{$this}__content {
 				grid-template-areas: "field field" "confirm confirm";
@@ -566,6 +558,8 @@
 		}
 
 		&--disabled {
+			pointer-events: none;
+
 			#{$this}__details,
 			#{$this}__prepend,
 			#{$this}__append {

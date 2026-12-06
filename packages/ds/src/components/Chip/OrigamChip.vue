@@ -44,8 +44,7 @@
 				v-if="hasPrepend"
 				key="prepend"
 				class="origam-chip__prepend"
-				:role="isPrependZoneFocusable ? 'button' : undefined"
-				:tabindex="isPrependZoneFocusable ? 0 : undefined"
+				v-bind="prependCommandAttrs"
 				@click="handleClickPrepend"
 				@keydown="handleKeydownPrepend"
 		>
@@ -81,8 +80,7 @@
 				v-if="hasAppend"
 				key="append"
 				class="origam-chip__append"
-				:role="isAppendZoneFocusable ? 'button' : undefined"
-				:tabindex="isAppendZoneFocusable ? 0 : undefined"
+				v-bind="appendCommandAttrs"
 				@click="handleClickAppend"
 				@keydown="handleKeydownAppend"
 		>
@@ -111,7 +109,7 @@
 				:icon="true"
 				size="x-small"
 				density="compact"
-				:style="{'--origam-btn---min-width': '0', '--origam-btn---min-height': '0'}"
+				:style="{'--origam-btn---min-width': '0'}"
 				@click.stop="handleClickClose"
 		>
 			<slot
@@ -141,6 +139,7 @@
 	import OrigamExpandX from '../Transition/OrigamExpandX.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
+	import { useAccessibleCommand } from '../../composables/Commons/accessibleCommand.composable'
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
 	import { useDensity } from '../../composables/Commons/density.composable'
 	import { useGroupItem } from '../../composables/Commons/groupItem.composable'
@@ -159,11 +158,9 @@
 	import vRipple from '../../directives/Ripple/ripple.directive'
 
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 	import { SIZES } from '../../enums/Commons/size.enum'
 
-	import type { IChipProps } from '../../interfaces/Chip/chip.interface'
-	import type { IChipEmits, IChipSlots } from '../../interfaces/Chip/chip.interface'
+	import type { IChipProps, IChipEmits, IChipSlots } from '../../interfaces/Chip/chip.interface'
 
 	import { computed, StyleValue, toRef, useAttrs, useSlots } from 'vue'
 
@@ -177,8 +174,8 @@
 
 	const props = withDefaults(defineProps<IChipProps>(), {
 		tag: 'span',
-		closeIcon: MDI_ICONS.CLOSE_CIRCLE_OUTLINE,
-		filterIcon: MDI_ICONS.CHECK,
+		closeIcon: 'mdi:mdi-close-circle-outline',
+		filterIcon: 'mdi:mdi-check',
 		closeLabel: 'origam.close',
 		modelValue: true,
 		// Default size — without this `withDefaults` value, `useSize`
@@ -288,6 +285,30 @@
 	const isAppendZoneFocusable = computed(() => isAppendClickable.value && !link.isLink.value)
 
 	/*********************************************************
+	 * prependCommandAttrs / appendCommandAttrs — #747
+	 *
+	 * @description
+	 * Built locally rather than taken from `useAdjacent`, because the gate
+	 * is `isXxxZoneFocusable` (link-aware) and not raw clickability. The
+	 * hook's own pair is never read here, so its lazy warning never fires
+	 * twice for the same zone.
+	 ********************************************************/
+	const prependCommandAttrs = useAccessibleCommand({
+		component: 'OrigamChip',
+		zone: 'prepend',
+		prop: 'prependAriaLabel',
+		active: isPrependZoneFocusable,
+		label: () => props.prependAriaLabel
+	})
+	const appendCommandAttrs = useAccessibleCommand({
+		component: 'OrigamChip',
+		zone: 'append',
+		prop: 'appendAriaLabel',
+		active: isAppendZoneFocusable,
+		label: () => props.appendAriaLabel
+	})
+
+	/*********************************************************
 	 * rootTag / typeAttr — issue #530 (a11y sweep)
 	 *
 	 * @description
@@ -343,7 +364,7 @@
 		return !props.disabled && (!!group || props.link || link.isClickable.value)
 	})
 	const rippleProps = computed(() => {
-		return [isClickable.value && props.ripple, null]
+		return isClickable.value && props.ripple
 	})
 	const isSelected = computed(() => {
 		return !group || group.isSelected.value
@@ -516,7 +537,16 @@
 		// Pinning `content-box` here keeps the token math identical no
 		// matter which tag ends up on the root.
 		box-sizing: content-box;
+		// #1101 — `font-family` / `letter-spacing` : lus par le var GENERIQUE
+		// que `useTypography` emet en inline quand la prop est posee. Le
+		// generique n'est volontairement declare dans AUCUNE feuille (meme
+		// regle que `---font-size`) : un token statique porteur de ce nom
+		// gagnerait toujours et figerait la valeur heritee du contexte. Sans
+		// prop, le repli `inherit` laisse le chip heriter, comme avant.
+		font-family: var(--origam-chip---font-family, inherit);
 		font-weight: var(--origam-chip---font-weight, 400);
+		letter-spacing: var(--origam-chip---letter-spacing, inherit);
+		text-transform: var(--origam-chip---text-transform, inherit);
 		max-width: 100%;
 		min-width: 0;
 		overflow: hidden;
@@ -546,6 +576,44 @@
 		&__close {
 			align-items: center;
 			display: inline-flex;
+		}
+
+		// #957 — `__close` owned both of its margin channels since forever;
+		// `__prepend` / `__append` owned NEITHER, so a chip with an icon
+		// rendered it glued to its label (measured: 0px, `margin-inline-end:
+		// 0px`, `gap: normal`, on all 8 identities) and no theme could fix it
+		// — the channel had never been opened. Default 6px is not a new design
+		// value: it is `--origam-chip__close---margin-inline-start`'s, i.e.
+		// the component's own precedent for "gutter between an affix and the
+		// label".
+		//
+		// ⛔ The gutter is CONDITIONAL on the label being non-empty, and that
+		// is the whole difficulty. `__content` has NO `v-if`: an icon-only
+		// chip (`<origam-chip prepend-icon="…"/>`, no text, no default slot)
+		// still renders `<div class="origam-chip__content">` holding the
+		// empty text node Vue emits for `{{ text }}`. An unconditional margin
+		// would therefore hang a 6px PHANTOM gutter off the trailing edge of
+		// every icon-only chip, in 217 places. Measured in Chromium, which is
+		// what makes `:empty` the right discriminator here:
+		//
+		//   content = "text"                  → :empty false → gutter 6px
+		//   content = <div></div>             → :empty true  → gutter 0px
+		//   content = empty text node (Vue!)  → :empty true  → gutter 0px
+		//   content = " " (one space)         → :empty false → gutter 6px
+		//
+		// `__prepend` needs `:has(+ …)` because the element it depends on is
+		// its FOLLOWING sibling; `__append` reads its PRECEDING sibling, so a
+		// plain `+` combinator suffices. Both keep the declaration on the
+		// element the token NAMES, so `--origam-chip__prepend---*` stays
+		// readable as "the prepend zone's own margin". Where `:has()` is
+		// unsupported the prepend gutter is simply absent — today's rendering,
+		// not a regression.
+		&__prepend:has(+ #{$this}__content:not(:empty)) {
+			margin-inline-end: var(--origam-chip__prepend---margin-inline-end, 6px);
+		}
+
+		&__content:not(:empty) + &__append {
+			margin-inline-start: var(--origam-chip__append---margin-inline-start, 6px);
 		}
 
 		&__close {
@@ -614,39 +682,73 @@
 			color: var(--origam-chip--selected---color);
 		}
 
+		/*
+		 * ⛔ #595 — `--origam-chip---font-size` est lu par les cinq paliers et
+		 * DOIT rester non declare. C est le premier maillon d une chaine de
+		 * replis dont le second est par-palier : le declarer a `:root` figerait
+		 * la meme taille de police pour `x-small` comme pour `x-large` et
+		 * rendrait `--origam-chip---font-size-{xs..xl}` inatteignables — la
+		 * prop `size` perdrait son canal typographique. Meme piege que la
+		 * cascade de replis de Card (#593).
+		 *
+		 * Les cinq `---height-{xs..xl}`, eux, sont un niveau unique : ils
+		 * viennent d etre declares a leur valeur livree (20/24/32/38/44px).
+		 */
 		&--size-x-small {
 			font-size: var(--origam-chip---font-size, var(--origam-chip---font-size-xs, 0.625rem));
 			line-height: 1;
-			height: var(--origam-chip---height-xs, 20px);
+			height: calc(var(--origam-chip---height-xs, 20px) + var(--origam-chip---density, 0px));
 			padding: 0 var(--origam-chip---padding-xs, 8px);
 		}
 
 		&--size-small {
 			font-size: var(--origam-chip---font-size, var(--origam-chip---font-size-sm, 0.75rem));
 			line-height: 1;
-			height: var(--origam-chip---height-sm, 24px);
+			height: calc(var(--origam-chip---height-sm, 24px) + var(--origam-chip---density, 0px));
 			padding: 0 var(--origam-chip---padding-sm, 10px);
 		}
 
 		&--size-default {
 			font-size: var(--origam-chip---font-size, var(--origam-chip---font-size-md, 0.875rem));
 			line-height: 1;
-			height: var(--origam-chip---height-md, 32px);
+			height: calc(var(--origam-chip---height-md, 32px) + var(--origam-chip---density, 0px));
 			padding: 0 var(--origam-chip---padding-md, 12px);
 		}
 
 		&--size-large {
 			font-size: var(--origam-chip---font-size, var(--origam-chip---font-size-lg, 1rem));
 			line-height: 1;
-			height: var(--origam-chip---height-lg, 38px);
+			height: calc(var(--origam-chip---height-lg, 38px) + var(--origam-chip---density, 0px));
 			padding: 0 var(--origam-chip---padding-lg, 14px);
 		}
 
 		&--size-x-large {
 			font-size: var(--origam-chip---font-size, var(--origam-chip---font-size-xl, 1.125rem));
 			line-height: 1;
-			height: var(--origam-chip---height-xl, 44px);
+			height: calc(var(--origam-chip---height-xl, 44px) + var(--origam-chip---density, 0px));
 			padding: 0 var(--origam-chip---padding-xl, 17px);
+		}
+
+		/*
+		 * ⛔ #595 — QUATORZE tokens `--origam-chip--*` que les feuilles declarent
+		 * et que ce SCSS ne lit PAS. Ils restent en baseline
+		 * `token-var-channels-dormant.json`, voici pourquoi :
+		 *
+		 *   · les douze `--{success,warning,danger,info}---{background-color,
+		 *     color,border-color}` et les deux `--outlined---{background-color,
+		 *     border-color}` supposent des regles `&--danger` / `&--outlined`
+		 *     que le composant n a pas et ne doit pas avoir : l intention est
+		 *     peinte par `useColorEffect` (style INLINE) et par les classes
+		 *     utilitaires `.origam--bg-*`. Une regle de variante au selecteur
+		 *     perdrait de toute facon contre l inline, ou — pire, avec un
+		 *     `!important` — empecherait la prop de peindre : c est exactement
+		 *     l incident qui a produit l ADR-005 et le garde `no-variant-css`.
+		 *     La classe emise reste un point d accroche CONSOMMATEUR ;
+		 *   · `---density` est desormais LU par les cinq `height` (#1105), comme
+		 *     `--origam-btn---density` : `calc(height-palier + density)`.
+		 */
+		&--density-comfortable {
+			--origam-chip---density: 8px;
 		}
 
 		&--density-default {
@@ -748,14 +850,5 @@
 		&--filter {
 			user-select: none;
 		}
-	}
-</style>
-
-<style
-		lang="scss"
-		scoped
->
-	.origam-chip {
-		--origam-chip---density: 0px;
 	}
 </style>

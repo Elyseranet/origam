@@ -20,8 +20,7 @@
         <div
           key="prepend"
           class="origam-alert__prepend"
-          :role="isPrependClickable ? 'button' : undefined"
-          :tabindex="isPrependClickable ? 0 : undefined"
+          v-bind="prependCommandAttrs"
           @click="handleClickPrepend"
           @keydown="handleKeydownPrepend"
         >
@@ -71,8 +70,7 @@
         <div
           key="append"
           class="origam-alert__append"
-          :role="isAppendClickable ? 'button' : undefined"
-          :tabindex="isAppendClickable ? 0 : undefined"
+          v-bind="appendCommandAttrs"
           @click="handleClickAppend"
           @keydown="handleKeydownAppend"
         >
@@ -117,7 +115,7 @@
   lang="ts"
   setup
 >
-  import type { ComputedRef, StyleValue } from 'vue'
+  import type { StyleValue } from 'vue'
   import { computed, useSlots } from 'vue'
   import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
   import OrigamBtn from '../Btn/OrigamBtn.vue'
@@ -139,12 +137,10 @@
   import { useTypography } from '../../composables/Commons/typography.composable'
 
   import { DENSITY } from '../../enums/Commons/density.enum'
-  import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
   import { STATUS } from '../../enums/Commons/status.enum'
 
-  import type { IAlertProps } from '../../interfaces/Alert/alert.interface'
+  import type { IAlertProps, IAlertEmits, IAlertSlots } from '../../interfaces/Alert/alert.interface'
 
-  import type { IAlertEmits, IAlertSlots } from '../../interfaces/Alert/alert.interface'
 
   /*********************************************************
    * Global
@@ -155,10 +151,10 @@
   const props = withDefaults(defineProps<IAlertProps>(), {
     tag: 'div',
     density: DENSITY.DEFAULT,
-    closeIcon: MDI_ICONS.CLOSE,
+    closeIcon: 'mdi:mdi-close',
     closeLabel: 'origam.close',
     modelValue: true,
-    hover: true
+    hover: false
   })
 
   const emits = defineEmits<IAlertEmits>()
@@ -187,7 +183,12 @@
    * @description
    * Hover, active state and color resolution for the alert.
    ********************************************************/
-  const { classes: activeClasses, isOn: isActive, config: activeState, toggle: onActive } = useStateFlag(props, {state: 'active', source: 'modelValue'})
+  /*********************************************************
+   * @description
+   * `modelValue` is the VISIBILITY, not an interaction state: a visible alert is not "active" (#1307).
+   ********************************************************/
+  const { isOn: isActive, toggle: onActive } = useStateFlag(props, {state: 'active', source: 'modelValue'})
+  const isPressed = computed(() => false)
   const {
     isOn: isHover,
     config: hoverState,
@@ -216,7 +217,7 @@
     paddingStyles,
     marginClasses,
     marginStyles
-  } = useStateEffect(props, isHover, isActive as unknown as ComputedRef<boolean>, hoverState, activeState)
+  } = useStateEffect(props, isHover, isPressed, hoverState, undefined, undefined, undefined, false)
 
   /*********************************************************
    * Adjacent (prepend / append)
@@ -231,8 +232,8 @@
     onClickAppend: handleClickAppend,
     onKeydownPrepend: handleKeydownPrepend,
     onKeydownAppend: handleKeydownAppend,
-    isPrependClickable,
-    isAppendClickable,
+    prependCommandAttrs,
+    appendCommandAttrs,
     hasAppend,
     hasPrepend
   } = useAdjacent(props, prependIcon, appendIcon)
@@ -296,7 +297,6 @@
     return [
       'origam-alert',
       hoverClasses.value,
-      activeClasses.value,
       statusClasses.value,
       colorClasses.value,
       densityClasses.value,
@@ -352,14 +352,23 @@
     overflow: hidden;
     position: var(--origam-alert---position);
 
-    padding-block-start: calc(var(--origam-alert---padding-block-start) - var(--origam-alert---density));
-    padding-block-end: calc(var(--origam-alert---padding-block-end) - var(--origam-alert---density));
-    padding-inline-start: calc(var(--origam-alert---padding-inline-start) - var(--origam-alert---density));
-    padding-inline-end: calc(var(--origam-alert---padding-inline-end) - var(--origam-alert---density));
-    margin-block-start: var(--origam-alert---margin-block-start);
-    margin-block-end: var(--origam-alert---margin-block-end);
-    margin-inline-start: var(--origam-alert---margin-inline-start);
-    margin-inline-end: var(--origam-alert---margin-inline-end);
+    // ⛔ #950 — zero-specificity defaults. `:where(&)` compiles to
+    // `:where(.origam-alert[data-v-hash])` = (0,0,0), so the scale-driven
+    // utility classes (`.origam--p-6` from `padding="6"`, `.origam--m-6`
+    // from `margin="6"`) win the cascade. Without it the scoped compiler
+    // pushes this rule to (0,2,0), beats the utility's (0,1,0), and the
+    // scale form of both props goes silently inert. Only the DEFAULT is
+    // lowered — modifier / state rules keep their (0,2,0) and still win.
+    :where(&) {
+      padding-block-start: calc(var(--origam-alert---padding-block-start) - var(--origam-alert---density));
+      padding-block-end: calc(var(--origam-alert---padding-block-end) - var(--origam-alert---density));
+      padding-inline-start: calc(var(--origam-alert---padding-inline-start) - var(--origam-alert---density));
+      padding-inline-end: calc(var(--origam-alert---padding-inline-end) - var(--origam-alert---density));
+      margin-block-start: var(--origam-alert---margin-block-start);
+      margin-block-end: var(--origam-alert---margin-block-end);
+      margin-inline-start: var(--origam-alert---margin-inline-start);
+      margin-inline-end: var(--origam-alert---margin-inline-end);
+    }
 
     border-top-width: var(--origam-alert---border-top-width, var(--origam-alert---border-width, 0));
     border-right-width: var(--origam-alert---border-right-width, var(--origam-alert---border-width, 0));
@@ -451,9 +460,6 @@
       --origam-alert---density: -8px;
     }
 
-    &--density-default {
-      --origam-alert---density: 0px;
-    }
 
     &--density-compact {
       --origam-alert---density: 8px;
@@ -462,21 +468,25 @@
     &--warning {
       --origam-alert---background-color: var(--origam-alert--warning---bg, var(--origam-color__feedback--warning---bg, rgb(251, 140, 0)));
       --origam-alert---color: var(--origam-alert--warning---fg, var(--origam-color__feedback--warning---fg, #ffffff));
+      --origam-alert---border-color: var(--origam-alert--warning---border, var(--origam-color__feedback--warning---border));
     }
 
     &--success {
       --origam-alert---background-color: var(--origam-alert--success---bg, var(--origam-color__feedback--success---bg, rgb(76, 175, 80)));
       --origam-alert---color: var(--origam-alert--success---fg, var(--origam-color__feedback--success---fg, #ffffff));
+      --origam-alert---border-color: var(--origam-alert--success---border, var(--origam-color__feedback--success---border));
     }
 
     &--info {
       --origam-alert---background-color: var(--origam-alert--info---bg, var(--origam-color__feedback--info---bg, rgb(33, 150, 243)));
       --origam-alert---color: var(--origam-alert--info---fg, var(--origam-color__feedback--info---fg, #ffffff));
+      --origam-alert---border-color: var(--origam-alert--info---border, var(--origam-color__feedback--info---border));
     }
 
     &--error {
       --origam-alert---background-color: var(--origam-alert--danger---bg, var(--origam-color__feedback--danger---bg, rgb(207, 102, 121)));
       --origam-alert---color: var(--origam-alert--danger---fg, var(--origam-color__feedback--danger---fg, #ffffff));
+      --origam-alert---border-color: var(--origam-alert--danger---border, var(--origam-color__feedback--danger---border));
     }
 
     &--absolute {

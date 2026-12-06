@@ -229,6 +229,34 @@
 		lang="scss"
 		scoped
 >
+	/*
+	 * ⛔ Neutralise la feuille du NAVIGATEUR, pas celle d'un consommateur.
+	 *
+	 * Le theme de base du DS (`themes/origam.theme.ts`) pose `tag: 'ul'` sur
+	 * `origam-grid` et `tag: 'li'` sur `origam-grid-item` — choix semantique
+	 * volontaire. Mais une grille n'est pas une liste a puces, et le navigateur
+	 * applique quand meme ses styles de `ul` : une PUCE par element et une
+	 * INDENTATION de 40px.
+	 *
+	 * Mesure sur `/wireframe` avant correctif : `list-style-type: circle` sur
+	 * 9 `origam-grid-item` visibles, et `padding-inline-start: 40px` sur 3 des
+	 * 7 grilles de la page. Les autres pages du site ne montraient rien parce
+	 * qu'elles remettaient `list-style: none` a la main, page par page — c'est
+	 * exactement le signal qu'il manquait quelque chose ICI.
+	 *
+	 * ⚠️ `:where()` n'est pas decoratif : il met la specificite a ZERO. Une
+	 * regle scopee ordinaire vaudrait (0,2,0) et CONFISQUERAIT le canal
+	 * `padding` — les classes utilitaires emises par `usePadding` valent
+	 * (0,1,0) et perdraient. C'est precisement le defaut mesure dans #950.
+	 * A (0,0,0) la regle bat l'origine NAVIGATEUR (toute declaration d'auteur
+	 * la bat, quelle que soit sa specificite) et perd contre tout ce qu'un
+	 * consommateur ecrit.
+	 */
+	:where(.origam-grid) {
+		list-style: none;
+		padding-inline-start: 0;
+	}
+
 	.origam-grid {
 		display: grid;
 		grid-template-columns: var(--origam-grid---template-columns, none);
@@ -238,6 +266,25 @@
 		grid-auto-columns: var(--origam-grid---auto-columns, auto);
 		grid-auto-rows: var(--origam-grid---auto-rows, auto);
 		gap: var(--origam-grid---gap, var(--origam-grid---gap-md));
+		// ⛔ C2 (#597) — `--origam-grid---column-gap` et `---row-gap` restent NON
+		// DECLARES, a dessein, et ils sont les SEULS de ce bloc dans ce cas
+		// (mesure : les 8 autres sont declares dans light.css, ces deux-la a 0).
+		//
+		// La difference n'est pas la forme du repli, c'est QUI le repli designe :
+		//
+		//  - les 8 autres lisent LEUR PROPRE token, que `gridStyles` ci-dessus
+		//    ecrit en style INLINE sur l'element. La declaration de l'element bat
+		//    celle de `:root`, donc la prop continue d'agir et la declaration de
+		//    feuille est inoffensive.
+		//  - ces deux-ci lisent le token DU VOISIN en repli
+		//    (`var(--origam-grid---column-gap, var(--origam-grid---gap))`), et
+		//    c'est `--origam-grid---gap` — lui aussi ecrit inline par la prop
+		//    `gap` — qui porte la valeur utile. Les declarer a `:root` ferait
+		//    resoudre le premier echelon et la chaine NE CONSULTERAIT JAMAIS
+		//    `---gap` : la prop `gap` cesserait d'agir sur les deux gouttieres.
+		//
+		// Faux positif de la garde, qui compare des noms et non des chaines de
+		// repli.
 		column-gap: var(--origam-grid---column-gap, var(--origam-grid---gap));
 		row-gap: var(--origam-grid---row-gap, var(--origam-grid---gap));
 		align-items: var(--origam-grid---align-items, stretch);

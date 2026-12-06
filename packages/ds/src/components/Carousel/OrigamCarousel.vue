@@ -117,15 +117,13 @@
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 	import { SIZES } from '../../enums/Commons/size.enum'
 
 	import { intentBgExpr, isCssColor, isIntent } from '../../utils/Commons/color.util'
 
-	import type { ICarouselProps } from '../../interfaces/Carousel/carousel.interface'
+	import type { ICarouselProps, ICarouselEmits, ICarouselSlots } from '../../interfaces/Carousel/carousel.interface'
 	import type { IGroupProvide } from '../../interfaces/Commons/group.interface'
 
-	import type { ICarouselEmits, ICarouselSlots } from '../../interfaces/Carousel/carousel.interface'
 
 	import type { TOrigamWindow } from '../../types/Window/window.type'
 
@@ -140,7 +138,7 @@
 	 ********************************************************/
 
 	const props = withDefaults(defineProps<ICarouselProps>(), {
-		delimiterIcon: MDI_ICONS.CIRCLE,
+		delimiterIcon: 'mdi:mdi-circle',
 		height: 500,
 		interval: 6000,
 		continuous: true,
@@ -163,6 +161,8 @@
 	const origamWindowRef = ref<TOrigamWindow>()
 
 	let slideTimeout = -1
+	let restartFrame = -1
+	let disposed = false
 
 	// Real-time progress driven by the cycle timer: starts at 0 the moment
 	// the timer is (re)armed, climbs to 100 over `interval` ms via rAF,
@@ -256,12 +256,43 @@
 	})
 
 	const playPauseIcon = computed(() => {
-		return isPaused.value ? MDI_ICONS.PLAY : MDI_ICONS.PAUSE
+		return isPaused.value ? 'mdi:mdi-play' : 'mdi:mdi-pause'
 	})
 
+	/*********************************************************
+	 * Frame de redemarrage non annulee (#753 — hors releve du ticket)
+	 *
+	 * @description
+	 * `onBeforeUnmount` annulait `slideTimeout`, mais pas CETTE frame.
+	 * Mesure A/B contre le commit parent : apres `unmount()` la frame
+	 * reste armee (1 frame attribuee a ce fichier), ce qui la place dans
+	 * la meme famille que les autres sites du ticket.
+	 *
+	 * @description
+	 * ⛔ CE QUE LA MESURE N'A PAS CONFIRME, et qu'une premiere version de
+	 * ce commentaire affirmait a tort : elle ne reconstruit PAS un timer
+	 * orphelin. Son corps est `startTimeout`, qui ouvre sur
+	 * `if (!props.cycle || !origamWindowRef.value) return` — apres le
+	 * demontage la ref vaut `undefined`, donc le corps sort
+	 * immediatement. Verifie : la sonde « ne reconstruit pas de timer »
+	 * passe AUSSI sur le code non corrige, elle ne discrimine rien.
+	 * Le defaut reel est donc une frame qui survit avec un corps inerte
+	 * — plus benin que ce que j'avais ecrit, et corrige quand meme parce
+	 * qu'il ne tient qu'a une garde incidente dans une autre fonction.
+	 ********************************************************/
 	const restartTimeout = () => {
 		window.clearTimeout(slideTimeout)
-		window.requestAnimationFrame(startTimeout)
+
+		if (disposed) return
+
+		window.cancelAnimationFrame(restartFrame)
+		restartFrame = window.requestAnimationFrame(() => {
+			restartFrame = -1
+
+			if (disposed) return
+
+			startTimeout()
+		})
 	}
 
 	watch(model, restartTimeout)
@@ -281,6 +312,13 @@
 
 	onMounted(startTimeout)
 	onBeforeUnmount(() => {
+		disposed = true
+
+		if (restartFrame !== -1) {
+			window.cancelAnimationFrame(restartFrame)
+			restartFrame = -1
+		}
+
 		window.clearTimeout(slideTimeout)
 		stopProgress()
 	})
@@ -298,18 +336,17 @@
 		value: unknown
 		disabled: boolean | undefined
 	}, index: number, group: IGroupProvide) => {
-		return Object.assign({},
-				item,
-				{
+		// The SELECTED dot is active. When the consumer passes an `active`
+		// STATE object, the selected dot wears that surface (forced);
+		// otherwise it just reads as active.
+		const selectedActive = props.active && typeof props.active === 'object' ? { ...props.active, enabled: true } : true
+
+		return {
+				...item,
 					id: `carousel-item-${item.id}`,
 					'aria-label': t('origam.carousel.aria_label.delimiter', index + 1, group.items.value.length),
-					// The SELECTED dot is active. When the consumer passes an
-					// `active` STATE object, the selected dot wears that surface
-					// (forced); otherwise it just reads as active. Hover applies
-					// to any dot on hover.
-					active: group.isSelected(item.id)
-						? (props.active && typeof props.active === 'object' ? { ...props.active, enabled: true } : true)
-						: false,
+					// Hover applies to any dot on hover.
+					active: group.isSelected(item.id) ? selectedActive : false,
 					hover: props.hover,
 					class: [
 						'origam-carousel__controls-item'
@@ -319,7 +356,7 @@
 					bgColor: props.bgColor,
 					size: SIZES.SMALL,
 					density: DENSITY.COMPACT
-				})
+		}
 	}
 
 	const slots = useSlots()

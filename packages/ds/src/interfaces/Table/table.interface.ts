@@ -6,7 +6,7 @@ import type {
 import type { IDensityProps } from '../Commons/density.interface'
 import type { IDimensionProps } from '../Commons/dimension.interface'
 import type { IElevationProps } from '../Commons/elevation.interface'
-import type { IHoverProps } from '../Commons/hover.interface'
+import type { IHoverEmits, IHoverProps } from '../Commons/hover.interface'
 import type { IMarginProps } from '../Commons/margin.interface'
 import type { IPaddingProps } from '../Commons/padding.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
@@ -17,10 +17,19 @@ export interface ITableProps extends ICommonsComponentProps, IBorderProps, IRoun
     fixedFooter?: boolean
     caption?: string
     captionVisible?: boolean
+    /*********************************************************
+     * scrollableLabel
+     *
+     * @description
+     * Accessible name of the scroll container. When the content overflows, the container
+     * becomes keyboard-focusable (`tabindex="0"`, WCAG 2.1.1) and, if named, a `region`.
+     * Falls back to the `caption`; with neither, the container is focusable but unnamed.
+     ********************************************************/
+    scrollableLabel?: string
     ariaRowcount?: number
 }
 
-export interface ITableEmits {}
+export interface ITableEmits extends IHoverEmits {}
 
 /** Slot signatures for `<OrigamTable>`. */
 export interface ITableSlots {

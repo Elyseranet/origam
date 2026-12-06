@@ -4,18 +4,21 @@ import type { ComputedRef, Ref } from 'vue'
 import { useBorder } from './border.composable'
 import { useElevation } from './elevation.composable'
 import { useMargin } from './margin.composable'
+import { useOpacity } from './opacity.composable'
 import { usePadding } from './padding.composable'
 import { useRounded } from './rounded.composable'
 
-import { getForeground, intentBgExpr, isCssColor, isIntent, isParsableColor, isUtilityIntent, parseColor, rawBgExprWithState, tokenForegroundForIntent, tokenStylesForIntent, warnLegacyColor } from '../../utils/Commons/color.util'
+import { getForeground, isCssColor, isIntent, isParsableColor, isUtilityIntent, parseColor, rawBgExprWithState, tokenForegroundForIntent, tokenStylesForIntent, tonalTokensForIntent, warnLegacyColor } from '../../utils/Commons/color.util'
 
 import type { IBorderProps } from '../../interfaces/Commons/border.interface'
 import type { IMarginProps } from '../../interfaces/Commons/margin.interface'
+import type { IOpacityProps } from '../../interfaces/Commons/opacity.interface'
 import type { IPaddingProps } from '../../interfaces/Commons/padding.interface'
 import type { IRoundedProps } from '../../interfaces/Commons/rounded.interface'
 import type { IActiveState, IHoverState } from '../../interfaces/Commons/state-effect.interface'
 
 import type { TBgFgRole, TColor } from '../../types/Commons/color.type'
+import type { TIntent } from '../../types/Commons/intent.type'
 import type { TStateEffectProps } from '../../types/Commons/state-effect.type'
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -27,7 +30,8 @@ import type { TStateEffectProps } from '../../types/Commons/state-effect.type'
 // now `boolean | IHoverState | IActiveState`) and emits 8 axes of state-
 // aware classes + styles.
 //
-// Axes covered (8 — matches the surface of IStateEffectConfig):
+// Axes covered (10 — matches the surface of IStateEffectConfig; 9 opacity
+// and 10 borderColor are documented at their pickEffective call below):
 //   1. color          — foreground / text
 //   2. bgColor        — surface background
 //   3. border         — width / style / direction / color
@@ -36,7 +40,6 @@ import type { TStateEffectProps } from '../../types/Commons/state-effect.type'
 //   6. padding        — inner spacing (single scalar)
 //   7. margin         — outer spacing (single scalar)
 //   8. gap            — flex / grid gap (single scalar)
-//
 // Color resolution keeps the existing `useColorEffect` semantics
 // verbatim (intent darkening at -20 % hover / -30 % active, same-intent
 // rule, color-clash auto-contrast). Only the WIRING changes: instead
@@ -55,15 +58,17 @@ import type { TStateEffectProps } from '../../types/Commons/state-effect.type'
 /**
  * Pick the effective value for a given axis based on the active state.
  *
- * Resolution order (per axis):
- *   1. isActive=true AND activeState?.{axis} != null  → activeState.{axis}
- *   2. isHover=true  AND hoverState?.{axis}  != null  → hoverState.{axis}
- *   3. default                                        → props[axis]
+ * Resolution order (per axis), matching the body below line for line:
+ *   1. isHover=true  AND hoverState?.{axis}  != null  → hoverState.{axis}
+ *   2. isActive=true AND activeState?.{axis} != null  → activeState.{axis}
+ *   3. default                                        → rest()
  *
- * `active` outranks `hover` when both are engaged (the user is pressing
- * AND hovering) — matches the existing role precedence in useColorEffect
- * where `active` takes precedence over `hover` (bg goes to bgActive, not
- * bgHover).
+ * ⛔ `hover` outranks `active`, not the reverse: hovering an element that is
+ * already pressed or selected shows the HOVER surface. This block previously
+ * claimed the opposite while the body did what it does now — measured with
+ * hoverState.bgColor='success' / activeState.bgColor='danger' over a resting
+ * 'primary', both engaged resolves to 'success'. Same precedence as the
+ * `bgRole` ternary in `colorStyles` below, and as `useColorEffect`.
  */
 function pickEffective<T> (
     // The RESTING value is passed as a GETTER, not an eager value: reading
@@ -94,6 +99,56 @@ function pickEffective<T> (
 
 const noopRef = computed(() => false)
 
+/**
+ * Display priority: normal → active → HOVER. Hover takes precedence over
+ * active, so a simultaneous press+hover lands on the hover surface.
+ */
+function resolveBgRole (isHover: boolean, isActive: boolean, hoverHasOwnBg: boolean, activeHasOwnBg: boolean): TBgFgRole {
+    if (isHover && !hoverHasOwnBg) return 'hover'
+    if (isActive && !activeHasOwnBg) return 'active'
+    return 'default'
+}
+
+/** Background declaration + the intent's fixed contrast fg (text never darkens with bg). */
+function resolveBackground (bgColor: TColor | undefined, bgRole: TBgFgRole): { bgDecl: string | null, bgIntentFg: string | null } {
+    if (bgColor && isIntent(bgColor)) {
+        const m = tokenStylesForIntent(bgColor, bgRole)
+        return {
+            bgDecl: `background-color: ${m['background-color']}`,
+            bgIntentFg: tokenStylesForIntent(bgColor, 'default').color
+        }
+    }
+    if (bgColor === 'transparent') {
+        return { bgDecl: `background-color: ${rawBgExprWithState('transparent', bgRole)}`, bgIntentFg: null }
+    }
+    if (bgColor && typeof bgColor === 'string' && isCssColor(bgColor)) {
+        warnLegacyColor('bgColor', bgColor)
+        return { bgDecl: `background-color: ${rawBgExprWithState(bgColor, bgRole)}`, bgIntentFg: null }
+    }
+    return { bgDecl: null, bgIntentFg: null }
+}
+
+function resolveForeground (color: TColor | undefined, bgColor: TColor | undefined, bgIntentFg: string | null): string | null {
+    if (color && isIntent(color)) {
+        // Color-clash auto-contrast: same intent on both axes →
+        // swap to bg's paired contrast token instead of intent's
+        // own hue (unreadable hue-on-hue otherwise).
+        const clash = bgIntentFg && bgColor && isIntent(bgColor) && color === bgColor
+        return `color: ${clash ? bgIntentFg : tokenForegroundForIntent(color)}`
+    }
+    if (color && typeof color === 'string' && isCssColor(color)) {
+        if (color !== 'transparent') warnLegacyColor('color', color)
+        return `color: ${color}`
+    }
+    if (color) return null
+    if (bgIntentFg) return `color: ${bgIntentFg}`
+    if (bgColor && typeof bgColor === 'string' && bgColor !== 'transparent' && isParsableColor(bgColor)) {
+        const parsed = parseColor(bgColor)
+        if (parsed.a == null || parsed.a === 1) return `color: ${getForeground(parsed)}`
+    }
+    return null
+}
+
 /*********************************************************
  * useStateEffect
  *
@@ -102,11 +157,17 @@ const noopRef = computed(() => false)
  * `useBorder` + `useRounded` + `useElevation` + `usePadding` + `useMargin`
  * que chaque composant visuel devait repeter. Lit les etats `isHover`/
  * `isActive`/`isDisabled` (et leurs overrides `hoverState`/`activeState`)
- * et resout 8 axes state-aware : color, bgColor, border, rounded,
- * elevation, padding, margin, gap — chacun avec classes ET styles.
+ * et resout 10 axes state-aware : color, bgColor, border, borderColor,
+ * rounded, elevation, padding, margin, gap, opacity — chacun avec
+ * classes ET styles.
  * Priorite de resolution par axe : HOVER gagne sur ACTIVE (survoler un
  * element presse/selectionne montre la surface hover), qui gagne sur la
  * valeur de repos (`props.xxx`).
+ *
+ * @description
+ * #1744 — `tonal` remplace le fond par `bgSubtle`, le texte par `fgSubtle` et,
+ * sans `borderColor` explicite, la couleur de bordure par celle de l'intention
+ * (`tonalTokensForIntent`). Les classes utilitaires de couleur sont alors vides.
  *
  * @description
  * ⛔ `status` (`success|info|warning|error`) ECRASE `color`/`bgColor` —
@@ -133,6 +194,13 @@ export function useStateEffect (
      * boolean without losing the "flat overrides elevation" behaviour.
      */
     flat: Ref<boolean> | ComputedRef<boolean> = noopRef,
+    /**
+     * #1654 — `false` stops `status` from forcing the colour axis. The component
+     * then owns its status surface through its own `--{name}--{status}---bg/fg`
+     * tokens, and an explicit `color` / `bgColor` wins. Default `true` keeps
+     * every other consumer unchanged.
+     */
+    statusForcesIntent: boolean = true,
 ) {
     // ── Status overrides color/bgColor (non-overridable by props) ────
     // A `status` ('success' | 'info' | 'warning' | 'error') carries its
@@ -147,7 +215,7 @@ export function useStateEffect (
         error: 'danger'
     }
     const statusIntent = computed<TColor | undefined>(() => {
-        const status = (props as TStateEffectProps & { status?: string }).status
+        const status = statusForcesIntent ? (props as TStateEffectProps & { status?: string }).status : undefined
         return status ? (statusToIntent[status] ?? (status as TColor)) : undefined
     })
 
@@ -166,6 +234,52 @@ export function useStateEffect (
     const gap      = pickEffective<boolean | number | string>(
         () => props.gap, isHover, isActive, hoverState, activeState, 'gap',
     )
+    /*********************************************************
+     * Axes 9 and 10 — opacity, borderColor (ADR-005 lot 3)
+     *
+     * @description
+     * `opacity` is the half of `OrigamBtn`'s `plain` variant a preset
+     * could not express: `{ opacity: 70, hover: { opacity: 100 } }`.
+     *
+     * @description
+     * `borderColor` was ALREADY forwarded to `useBorder` below, but read
+     * straight from `props` and documented as "not state-swappable".
+     * That held while no state override could name it; `outlined
+     * --active` paints a border-COLOUR, so the getter now reads the
+     * resolved ref instead.
+     *
+     * @description
+     * Behaviour is unchanged for every existing consumer: `pickEffective`
+     * falls back to `props.borderColor` whenever neither state override
+     * names the key, which is every call site today.
+     ********************************************************/
+    const opacity  = pickEffective(() => props.opacity, isHover, isActive, hoverState, activeState, 'opacity')
+    const restBorderColor = pickEffective(
+        () => props.borderColor, isHover, isActive, hoverState, activeState, 'borderColor',
+    )
+
+    /*********************************************************
+     * tonal (#1744)
+     *
+     * @description
+     * Intent painted by the tonal form: first intent among status, bgColor and
+     * color (an explicit `bgColor` / `color` beats `status` when the component
+     * opted out of `statusForcesIntent`, like #1654). `undefined` when `tonal`
+     * is off or that intent has no `bgSubtle` rung.
+     ********************************************************/
+    const tonalTokens = computed(() => {
+        if (!props.tonal) return null
+        const status = (props as TStateEffectProps & { status?: string }).status
+        const fromStatus = status ? (statusToIntent[status] ?? status) : undefined
+        const pool = statusForcesIntent
+            ? [fromStatus, baseBgColor.value, baseColor.value]
+            : [baseBgColor.value, baseColor.value, fromStatus]
+        const intent = pool.find(isIntent) as TIntent | undefined
+
+        return intent ? tonalTokensForIntent(intent) : null
+    })
+    // An explicit `borderColor` (prop or state override) wins over the tonal border.
+    const borderColor = computed(() => restBorderColor.value ?? tonalTokens.value?.border)
 
     // ── Color axis (preserved verbatim from useColorEffect) ──────────
     // Helper: same intent on the override slot is equivalent to no
@@ -178,7 +292,7 @@ export function useStateEffect (
     const colorClasses = computed<string[]>(() => {
         // Bypass utility layer in hover/active/disabled — resolved token
         // is no longer the resting `--origam-color__action--*---bg`.
-        if (isHover.value || isActive.value || isDisabled.value) return []
+        if (isHover.value || isActive.value || isDisabled.value || tonalTokens.value) return []
 
         const classes: string[] = []
         const bgVal = bgColor.value
@@ -199,66 +313,25 @@ export function useStateEffect (
         const hoverHasOwnBg  = hoverState.value?.bgColor != null && !sameIntent(hoverState.value.bgColor, props.bgColor)
         const activeHasOwnBg = activeState.value?.bgColor != null && !sameIntent(activeState.value.bgColor, props.bgColor)
 
-        const bgRole: TBgFgRole =
-            isHover.value && !hoverHasOwnBg ? 'hover' :
-            isActive.value && !activeHasOwnBg ? 'active' :
-            'default'
+        const bgRole = resolveBgRole(isHover.value, isActive.value, hoverHasOwnBg, activeHasOwnBg)
 
-        let bgDecl: string | null = null
-        let fgDecl: string | null = null
-        let bgIntentFg: string | null = null
-
-        // ── Background resolution ───────────────────────────────────
-        if (bgColor.value && isIntent(bgColor.value)) {
-            const m = tokenStylesForIntent(bgColor.value, bgRole)
-            bgDecl = `background-color: ${m['background-color']}`
-            // Intent's contrast fg is fixed across roles (text never darkens with bg)
-            bgIntentFg = tokenStylesForIntent(bgColor.value, 'default').color
-        } else if (bgColor.value === 'transparent') {
-            bgDecl = `background-color: ${rawBgExprWithState('transparent', bgRole)}`
-        } else if (bgColor.value && typeof bgColor.value === 'string' && isCssColor(bgColor.value)) {
-            warnLegacyColor('bgColor', bgColor.value)
-            bgDecl = `background-color: ${rawBgExprWithState(bgColor.value, bgRole)}`
+        const tonal = tonalTokens.value
+        if (tonal) {
+            // A CUSTOM `color` (hex, `var()`) keeps painting the text; an intent `color`
+            // (a theme often pins one on the component) never overrides the tonal text.
+            const customFg = color.value && !isIntent(color.value) ? resolveForeground(color.value, undefined, null) : null
+            const fgDecl = customFg ?? `color: ${tonal.fg}`
+            return [`background-color: ${tonal.bg}`, fgDecl]
         }
 
-        // ── Foreground resolution ───────────────────────────────────
-        if (color.value && isIntent(color.value)) {
-            // Color-clash auto-contrast: same intent on both axes →
-            // swap to bg's paired contrast token instead of intent's
-            // own hue (unreadable hue-on-hue otherwise).
-            if (
-                bgIntentFg &&
-                bgColor.value &&
-                isIntent(bgColor.value) &&
-                color.value === bgColor.value
-            ) {
-                fgDecl = `color: ${bgIntentFg}`
-            } else {
-                fgDecl = `color: ${tokenForegroundForIntent(color.value)}`
-            }
-        } else if (color.value && typeof color.value === 'string' && isCssColor(color.value)) {
-            if (color.value !== 'transparent') warnLegacyColor('color', color.value)
-            fgDecl = `color: ${color.value}`
-        } else if (!color.value && bgIntentFg) {
-            fgDecl = `color: ${bgIntentFg}`
-        } else if (!color.value && bgColor.value && typeof bgColor.value === 'string'
-                   && bgColor.value !== 'transparent' && isParsableColor(bgColor.value)) {
-            const parsed = parseColor(bgColor.value)
-            if (parsed.a == null || parsed.a === 1) {
-                fgDecl = `color: ${getForeground(parsed)}`
-            }
-        }
+        const { bgDecl, bgIntentFg } = resolveBackground(bgColor.value, bgRole)
+        const fgDecl = resolveForeground(color.value, bgColor.value, bgIntentFg)
 
         const styles: string[] = []
         if (bgDecl) styles.push(bgDecl)
         if (fgDecl) styles.push(fgDecl)
         return styles
     })
-
-    // Silence unused-var warning — `intentBgExpr` is re-exported for
-    // back-compat from this composable so consumers can opt out and
-    // hand-roll the expression. Future: drop once nobody imports it.
-    void intentBgExpr
 
     // ── Other axes — delegate to existing composables via Ref overloads
     // Border goes through the props-object overload (not the bare Ref) so
@@ -279,13 +352,49 @@ export function useStateEffect (
     // them, so every one of the ~30 components routed through
     // `useStateEffect` (Card, Btn, Sheet, Alert, …) still silently dropped
     // them even after that fix.
+    /*********************************************************
+     * #1013 — LES 8 CLES LOGIQUES PAR COTE
+     *
+     * @description
+     * ⛔ `borderBlockStart` / `borderBlockEnd` / `borderInlineStart` /
+     * `borderInlineEnd` + leurs 4 jumelles `*Color` ont ete ajoutees ici
+     * DANS LE MEME COMMIT ou `useBorder` a appris a les lire.
+     * @description
+     * Deliberement : le faire en deux commits est exactement comment
+     * `borderBlock` / `borderInline` sont devenus la DEUXIEME instance du
+     * defaut decrit juste au-dessus.
+     * @description
+     * Mesure : 22 a 23 interfaces de composant atteignent `useBorder`
+     * UNIQUEMENT via ce sac de getters, sans jamais appeler le composable
+     * en direct. Une cle manquante ici est donc une prop inerte sur tous
+     * ces composants — sans erreur, sans avertissement, et avec un
+     * type-check vert.
+     * @description
+     * Epingle par
+     * `packages/tests/TU/components/Card/OrigamCard.border-logical-side.spec.ts`,
+     * qui mesure a travers un composant MONTE et non a travers le
+     * composable : c'est le seul niveau ou cette omission est observable.
+     * Verifie en A/B — getters retires, 14 des 16 tests de ce spec
+     * tombent, alors que les 40 tests du spec de composable restent verts.
+     *
+     * @description
+     * ⛔ SI TU AJOUTES UNE PROP A `IBorderProps`, AJOUTE SON GETTER ICI.
+     * Cette liste est curee a la main et rien ne la derive de l'interface
+     * — c'est la cause racine des trois instances. La surface complete est
+     * enumeree une seule fois dans `BORDER_PROP_KEYS`
+     * (`consts/Commons/border.const.ts`) : diffe ce sac contre elle.
+     ********************************************************/
     const { borderClasses, borderStyles }       = useBorder(
         reactive({
             get border () { return border.value },
-            get borderColor () { return props.borderColor },
+            get borderColor () { return borderColor.value },
             get borderStyle () { return props.borderStyle },
             get borderBlock () { return props.borderBlock },
             get borderInline () { return props.borderInline },
+            get borderBlockStart () { return props.borderBlockStart },
+            get borderBlockEnd () { return props.borderBlockEnd },
+            get borderInlineStart () { return props.borderInlineStart },
+            get borderInlineEnd () { return props.borderInlineEnd },
             get borderTop () { return props.borderTop },
             get borderRight () { return props.borderRight },
             get borderBottom () { return props.borderBottom },
@@ -294,6 +403,10 @@ export function useStateEffect (
             get borderRightColor () { return props.borderRightColor },
             get borderBottomColor () { return props.borderBottomColor },
             get borderLeftColor () { return props.borderLeftColor },
+            get borderBlockStartColor () { return props.borderBlockStartColor },
+            get borderBlockEndColor () { return props.borderBlockEndColor },
+            get borderInlineStartColor () { return props.borderInlineStartColor },
+            get borderInlineEndColor () { return props.borderInlineEndColor },
         }) as IBorderProps,
     )
     // Rounded goes through the props-object overload (not the bare Ref) for
@@ -306,7 +419,11 @@ export function useStateEffect (
     // exact same "curated getter list was never updated" bug (border per-side
     // → borderBlock/borderInline → here); the shorthand stays state-aware via
     // the reactive getter, the corners read straight from the base props
-    // (they are not state-swappable).
+    // (they are not state-swappable). The four LOGICAL corners
+    // (`roundedStartStart` & co, issue #1013) are forwarded alongside the
+    // physical ones for the same reason, and would have been the FOURTH
+    // instance had they been left out — see the count warning on the
+    // padding bag below, which applies verbatim here.
     const { roundedClasses, roundedStyles }     = useRounded(
         reactive({
             get rounded () { return rounded.value },
@@ -314,6 +431,10 @@ export function useStateEffect (
             get roundedTopRight () { return props.roundedTopRight },
             get roundedBottomLeft () { return props.roundedBottomLeft },
             get roundedBottomRight () { return props.roundedBottomRight },
+            get roundedStartStart () { return props.roundedStartStart },
+            get roundedStartEnd () { return props.roundedStartEnd },
+            get roundedEndStart () { return props.roundedEndStart },
+            get roundedEndEnd () { return props.roundedEndEnd },
         }) as IRoundedProps,
     )
     const { elevationClasses, elevationStyles } = useElevation(
@@ -328,13 +449,39 @@ export function useStateEffect (
     // hover/active swaps. Wrap with a `reactive` getter so the read goes
     // through the ref every time, preserving the dependency chain.
     //
-    // The directional props (`paddingTop` / `paddingBlock` / … and their
-    // margin mirrors) are NOT state-swappable — there is no `hoverState
-    // .paddingTop` — so they read straight from the base props. They must
-    // still be forwarded explicitly: a getter bag only exposes the keys it
-    // names, so omitting them here would silently drop all 12 for every
-    // component routed through `useStateEffect`, exactly as happened to
-    // `borderBlock` / `borderInline` above.
+    /*********************************************************
+     * Forwarding the directional padding / margin props
+     *
+     * @description
+     * They are NOT state-swappable — there is no `hoverState.paddingTop` —
+     * so they read straight from the base props. They must still be
+     * forwarded EXPLICITLY: a getter bag only exposes the keys it NAMES,
+     * so omitting one silently drops it for every component routed through
+     * `useStateEffect`, exactly as happened to `borderBlock` /
+     * `borderInline` above.
+     *
+     * @description
+     * ⛔ THE COUNT IS LOAD-BEARING, AND THIS NOTE HAS BEEN WRONG BEFORE.
+     * It read "all 12" (6 padding + 6 margin) until issue #1013 added the
+     * four logical-per-side props to each interface. It is now 20 — ten
+     * per axis. Add a directional prop to `IPaddingProps` or
+     * `IMarginProps`, and ADD ITS GETTER HERE IN THE SAME COMMIT.
+     *
+     * @description
+     * Nothing type-checks this: the bag is cast `as IPaddingProps`, so a
+     * missing key is not a compile error. Measured on the #1013 delivery —
+     * with the four `padding*Start|End` getters deleted,
+     * `pnpm -F origam type-check` still exits 0 while the props emit
+     * nothing on 30 components.
+     *
+     * @description
+     * The defence is
+     * `packages/tests/TU/composables/Commons/state-effect-directional-forwarding.spec.ts`,
+     * which derives its expectations from the MAPS rather than from a
+     * hand-typed list — so it reddens by itself on the next omission and
+     * names the offending prop, instead of documenting the bug after the
+     * fact.
+     ********************************************************/
     const { paddingClasses, paddingStyles }     = usePadding(
         reactive({
             get padding () { return padding.value },
@@ -344,6 +491,10 @@ export function useStateEffect (
             get paddingLeft () { return props.paddingLeft },
             get paddingBlock () { return props.paddingBlock },
             get paddingInline () { return props.paddingInline },
+            get paddingInlineStart () { return props.paddingInlineStart },
+            get paddingInlineEnd () { return props.paddingInlineEnd },
+            get paddingBlockStart () { return props.paddingBlockStart },
+            get paddingBlockEnd () { return props.paddingBlockEnd },
         }) as IPaddingProps,
     )
     const { marginClasses, marginStyles }       = useMargin(
@@ -355,6 +506,10 @@ export function useStateEffect (
             get marginLeft () { return props.marginLeft },
             get marginBlock () { return props.marginBlock },
             get marginInline () { return props.marginInline },
+            get marginInlineStart () { return props.marginInlineStart },
+            get marginInlineEnd () { return props.marginInlineEnd },
+            get marginBlockStart () { return props.marginBlockStart },
+            get marginBlockEnd () { return props.marginBlockEnd },
         }) as IMarginProps,
     )
 
@@ -370,6 +525,24 @@ export function useStateEffect (
     })
     const gapClasses = computed<string[]>(() => [])
 
+    /*********************************************************
+     * Opacity axis
+     *
+     * @description
+     * Delegates to `useOpacity` through the same `reactive` getter pattern
+     * padding / margin use.
+     *
+     * @description
+     * A plain literal (`{ opacity: opacity.value }`) would capture the
+     * value once at call time and never re-run on a hover/active swap —
+     * precisely the state change this axis exists for.
+     ********************************************************/
+    const { opacityClasses, opacityStyles } = useOpacity(
+        reactive({
+            get opacity () { return opacity.value },
+        }) as IOpacityProps,
+    )
+
     return {
         // Resolved scalar refs (so consumers can read the effective value)
         color,
@@ -380,6 +553,8 @@ export function useStateEffect (
         padding,
         margin,
         gap,
+        opacity,
+        borderColor,
 
         // Per-axis classes + styles (state-aware)
         colorClasses,
@@ -396,5 +571,7 @@ export function useStateEffect (
         marginStyles,
         gapClasses,
         gapStyles,
+        opacityClasses,
+        opacityStyles,
     }
 }

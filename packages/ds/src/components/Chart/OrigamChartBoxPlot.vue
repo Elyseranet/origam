@@ -3,7 +3,7 @@
 			:id="id"
 			class="origam-chart-box-plot"
 			:class="rootClasses"
-			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, headerTypographyStyles]"
+			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, borderStyles, headerTypographyStyles]"
 			:aria-label="ariaLabel"
 			data-cy="origam-chart-box-plot"
 	>
@@ -37,11 +37,12 @@
 					ref="svgRef"
 					class="origam-chart-box-plot__svg origam-chart__svg"
 					:class="svgClasses"
-					:viewBox="`0 0 ${ SVG_WIDTH } ${ SVG_HEIGHT }`"
-					role="img"
+					:viewBox="`0 0 ${ svgWidth } ${ svgHeight }`"
+					:role="CHART_SVG_ROLE"
 					:aria-label="svgAriaLabel"
 					preserveAspectRatio="xMidYMid meet"
 					data-cy="origam-chart-box-plot-svg"
+					@keydown="onChartKeydown"
 					@mousemove="onSvgMouseMove"
 					@mouseleave="onSvgMouseLeave"
 			>
@@ -119,7 +120,8 @@
 							class="origam-chart__box"
 							:class="{ 'origam-chart__box--active': hoveredIndex === box.index }"
 							:data-cy="`origam-chart-box-group-${ box.index }`"
-							tabindex="0"
+							tabindex="-1"
+							data-chart-point
 							role="button"
 							:aria-label="boxAriaLabel(box)"
 							@click="onBoxActivate(box, $event)"
@@ -253,6 +255,7 @@
 		lang="ts"
 		setup
 >
+	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,
 		ref,
@@ -263,13 +266,16 @@
 	import OrigamChartTooltip from './OrigamChartTooltip.vue'
 
 	import { useChartHeaderTypography } from '../../composables/Chart/chart-header-typography.composable'
+	import { useChartSize } from '../../composables/Chart/chart-size.composable'
 	import { useChartAnimationStyle } from '../../composables/Chart/chart-animation.composable'
+	import { useChartRoving } from '../../composables/Chart/chart-roving.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useElevation } from '../../composables/Commons/elevation.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
+	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
 	import type {
@@ -284,7 +290,7 @@
 	import type { IChartPoint } from '../../interfaces/Chart/chart-point.interface'
 	import type { IChartSeries } from '../../interfaces/Chart/chart-series.interface'
 
-	import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
+	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 	import { computeQuartiles, isRawDatum } from '../../utils/Chart/box-plot.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
@@ -342,21 +348,22 @@
 	const { marginClasses, marginStyles } = useMargin(props)
 	const { paddingClasses, paddingStyles } = usePadding(props)
 	const { roundedClasses, roundedStyles } = useRounded(props)
+	const { borderClasses, borderStyles } = useBorder(props)
 	const { headerTypographyStyles } = useChartHeaderTypography(props)
 	const chartAnimationStyle = useChartAnimationStyle(props)
 
 	/*********************************************************
 	 * Static SVG box — fixed coordinate space, CSS scales it.
 	 ********************************************************/
-	const SVG_WIDTH = 600
-	const SVG_HEIGHT = 400
+	const { resizeRef: svgRef, width: svgWidth, height: svgHeight } = useChartSize(CHART_SIZE_FALLBACK.boxPlot)
+	const { onKeydown: onChartKeydown } = useChartRoving(svgRef)
 	const PADDING = { top: 20, right: 20, bottom: 40, left: 52 }
 
 	const PLOT = {
 		get left () { return PADDING.left },
-		get right () { return SVG_WIDTH - PADDING.right },
+		get right () { return svgWidth.value - PADDING.right },
 		get top () { return PADDING.top },
-		get bottom () { return SVG_HEIGHT - PADDING.bottom }
+		get bottom () { return svgHeight.value - PADDING.bottom }
 	}
 
 	/*********************************************************
@@ -375,7 +382,7 @@
 
 	const resolveColor = (raw: TIntent | string | undefined): string => {
 		if (!raw) return 'currentColor'
-		if (/^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw)) {
+		if (isChartRawColor(raw)) {
 			return raw
 		}
 		if (isIntent(raw)) {
@@ -581,7 +588,6 @@
 	/*********************************************************
 	 * Hover / tooltip
 	 ********************************************************/
-	const svgRef = ref<SVGSVGElement | null>(null)
 	const mousePos = ref<{ x: number, y: number }>({ x: 0, y: 0 })
 	const hoveredIndex = ref<number | null>(null)
 
@@ -633,6 +639,7 @@
 		marginClasses.value,
 		paddingClasses.value,
 		roundedClasses.value,
+		borderClasses.value,
 		props.class
 	])
 
@@ -670,7 +677,7 @@ return [ out, props.style as StyleValue ]
 
 	const boxAriaLabel = (box: IChartBoxPlotBox): string => {
 		const { min, q1, median, q3, max } = box.rawStats
-		return `${ box.category }: min=${ min } Q1=${ q1 } median=${ median } Q3=${ q3 } max=${ max }`
+		return t('origam.chart.box_plot.box_aria_label', box.category, min, q1, median, q3, max)
 	}
 
 	/*********************************************************
@@ -820,19 +827,19 @@ return [ out, props.style as StyleValue ]
 		}
 
 		.origam-chart__grid-line {
-			stroke: var(--origam-chart__grid---stroke-color, var(--origam-color__border---subtle, #e5e7eb));
+			stroke: var(--origam-chart__grid---color, var(--origam-color__border---subtle, #e5e7eb));
 			stroke-width: 1;
 			stroke-dasharray: 4 4;
 		}
 
 		.origam-chart__axis-line {
-			stroke: var(--origam-chart__axis---stroke-color, var(--origam-color__border---default, #d1d5db));
+			stroke: var(--origam-chart__axis---color, var(--origam-color__border---default, #d1d5db));
 			stroke-width: 1;
 		}
 
 		.origam-chart__axis-label {
 			font-size: var(--origam-chart__axis-label---font-size, 0.6875rem);
-			fill: var(--origam-chart__axis-label---fill, var(--origam-color__text---secondary, #6b7280));
+			fill: var(--origam-chart__axis-label---color, var(--origam-color__text---secondary, #6b7280));
 		}
 
 		.origam-chart__box-rect {

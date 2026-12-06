@@ -45,7 +45,7 @@
 								<origam-btn
 										:aria-expanded="isExpanded(item)"
 										:aria-label="isExpanded(item) ? t('origam.data_table_row.collapse_row') : t('origam.data_table_row.expand_row')"
-										:icon="isExpanded(item) ? MDI_ICONS.CHEVRON_UP : MDI_ICONS.CHEVRON_DOWN"
+										:icon="isExpanded(item) ? 'mdi:mdi-chevron-up' : 'mdi:mdi-chevron-down'"
 										:size="SIZES.SMALL"
 										@click="handleBtnClick"
 								/>
@@ -100,13 +100,11 @@
 	import { useSort } from '../../composables/DataTable/sort.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 	import { SIZES } from '../../enums/Commons/size.enum'
 
 	import type { IDataTableHeaderCellColumnSlot, IDataTableItemKey } from '../../interfaces/DataTable/items.interface'
-	import type { IDataTableRowProps } from '../../interfaces/DataTable/data-table-row.interface'
+	import type { IDataTableRowProps, IDataTableRowEmits, IDataTableRowSlots } from '../../interfaces/DataTable/data-table-row.interface'
 
-	import type { IDataTableRowEmits, IDataTableRowSlots } from '../../interfaces/DataTable/data-table-row.interface'
 
 	import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
 	import { getObjectValueByPath } from '../../utils/Commons/commons.util'
@@ -266,7 +264,7 @@
 		return [
 			'origam-data-table-row',
 			{
-				'origam-data-table-row--clickable': !!(Object.prototype.hasOwnProperty.call(vm.vnode.props, 'onClick') || Object.prototype.hasOwnProperty.call(vm.vnode.props, 'onContextmenu') || Object.prototype.hasOwnProperty.call(vm.vnode.props, 'onDblclick'))
+				'origam-data-table-row--clickable': !!(Object.hasOwn(vm.vnode.props as object, 'onClick') || Object.hasOwn(vm.vnode.props as object, 'onContextmenu') || Object.hasOwn(vm.vnode.props as object, 'onDblclick'))
 			},
 			displayClasses.value,
 			props.class
@@ -346,7 +344,12 @@
 				column-gap: 4px;
 				display: grid;
 				grid-template-columns: repeat(2, 1fr);
-				min-height: var(--origam-data-table-row--mobile__column-min-height, var(--origam-data-table-row--mobile__column, var(--origam-data-table__row---mobile-column-min-height, 52px)));
+				// C2 (#597) — l'echelon intermediaire
+				// `var(--origam-data-table-row--mobile__column, …)` a ete RETIRE :
+				// le premier echelon est declare dans les feuilles (52px), donc il
+				// resout toujours et l'intermediaire etait inatteignable. Mesure
+				// avant/apres : `min-height` = 52px de part et d'autre.
+				min-height: var(--origam-data-table-row--mobile__column-min-height, var(--origam-data-table__row---mobile-column-min-height, 52px));
 
 				&:not(:last-child) {
 					border-bottom: 0;

@@ -1,8 +1,10 @@
-import { type App, getCurrentInstance, inject, ref, shallowRef } from 'vue'
+import { type App, type ComponentInternalInstance, getCurrentInstance, inject, ref, type Ref, shallowRef } from 'vue'
 
 import { ORIGAM_DEFAULTS_KEY } from '../../consts/Commons/defaults.const'
+import { VARIANT_PROP_KEY } from '../../consts/Commons/variant-preset.const'
 import type { IDefault } from '../../interfaces/DefaultsProvider/defaults-provider.interface'
-import { camelize } from '../../utils/Commons/commons.util'
+import type { TVariantPresetRegistry, TVariantPresetTable } from '../../types/Commons/variant-preset.type'
+import { camelize, mergeDeep } from '../../utils/Commons/commons.util'
 import { warnUnsupportedProp } from '../../utils/Commons/color.util'
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
 
@@ -456,6 +458,49 @@ export function themedPropKeysUnion (themes: IDefault[]): Map<string, Set<string
 }
 
 /*********************************************************
+ * resolveVariantPresetRegistry
+ *
+ * @description
+ * ADR-005 D4 — collapse les tables de presets que le DS livre avec celles
+ * que les themes enregistres redefinissent, en un seul registre.
+ *
+ * @description
+ * Un theme retune ce que `outlined` VEUT DIRE en changeant des valeurs de
+ * PROPS, et ne descend aux `vars` / `cssVars` que pour ce que les props
+ * n'expriment pas. C'est ce qui reconcilie les variants avec la regle
+ * PROPS-D'ABORD : le seul API du DS qui la violait structurellement.
+ *
+ * @description
+ * `variants` est un FRERE de `components`, pas une cle imbriquee dedans.
+ * `components` est type `IDefault` (composant -> map de props) ; y nicher
+ * un niveau de variant rendrait `{ 'origam-btn': { outlined: … } }`
+ * ambigu avec un prop qui s'appellerait litteralement `outlined`.
+ *
+ * @description
+ * Fusion par `mergeDeep`, celui-la meme que `provideDefaults` utilise —
+ * le theme gagne, prop par prop. Consequence a connaitre : un preset
+ * d'ETAT (`active: { … }`, autorise par Q3) est donc FUSIONNE et non
+ * remplace, comme l'est deja un bloc `components` de theme. Une marque qui
+ * veut effacer une cle d'etat la repose explicitement.
+ *
+ * @description
+ * Pure — aucun acces Vue/DOM — donc appelee une fois, synchronement, a
+ * l'installation par `createOrigam()`, comme `themedPropKeysUnion`.
+ ********************************************************/
+export function resolveVariantPresetRegistry (
+    shipped: TVariantPresetRegistry,
+    themeVariants: Array<TVariantPresetRegistry>
+): TVariantPresetRegistry {
+    let out: Record<string, unknown> = { ...shipped }
+
+    for (const variants of themeVariants) {
+        out = mergeDeep(out, variants as Record<string, unknown>)
+    }
+
+    return out as TVariantPresetRegistry
+}
+
+/*********************************************************
  * passedPropValue
  *
  * @description
@@ -484,6 +529,369 @@ function passedPropValue (vnodeProps: Record<string, unknown> | null, key: strin
 }
 
 /*********************************************************
+ * collectTargetKeys
+ *
+ * @description
+ * Two key sources, ONE mechanism.
+ *
+ * `themedKeysUnion` is static: the keys any REGISTERED THEME names,
+ * computed once at install time. It cannot see the OTHER writer of
+ * the very same defaults map — `provideDefaults`, which a group
+ * component fills at runtime from its own props (e.g.
+ * `OrigamSelectionControlGroup` → `{'origam-selection-control':
+ * {type, disabled, name, …}}`).
+ *
+ * @description
+ * Both write the same map and the getter below already reads both
+ * indistinguishably — so a cascaded prop reached the template only
+ * when a theme HAPPENED to name the same key. Verified consequence
+ * before this widening: `<origam-selection-control-group
+ * type="checkbox">` rendered `<input>` with NO `type` attribute at
+ * all, `disabled` painted the child without disabling it, and `name`
+ * never reached the radios that need it to be mutually exclusive —
+ * while `density`, which the origam theme happens to name for
+ * `origam-selection-control`, arrived fine. That split is an
+ * artefact of the gate, not a designed behaviour.
+ *
+ * @description
+ * Reading the provider's key set here costs one property lookup on
+ * a plain object per instance. It is NOT a walk of the component's
+ * prop surface: only the handful of keys an ancestor actually
+ * names are patched — see "Cost" above, the same argument applies.
+ *
+ * @description
+ * Returns `null` for the per-instance early-out: an instance that neither
+ * a theme nor an ancestor provider names is out after a Map lookup and one
+ * property lookup. Extracted from the hook body (Sonar #771: cognitive
+ * complexity 16 > 15) — same reads, same order, same early-out condition.
+ *
+ * @description
+ * ⛔ TROISIEME SOURCE DEPUIS ADR-005 D1 : la table de presets de variant.
+ * Elle DOIT elargir l'early-out, et c'est le seul point ou l'ADR etait
+ * muette. `createOrigam()` n'enregistre que les themes qu'on lui passe,
+ * donc sans theme `themedKeysUnion` est vide et `defaults.value` vaut
+ * `{}` : les quatre conditions ci-dessous etaient fausses, la fonction
+ * rendait `null`, et AUCUN slot n'etait patche. Or D1 exige que le DS
+ * livre un `outlined` fonctionnel SANS theme installe. Un composant
+ * portant une table de presets ne doit donc jamais atteindre cet
+ * early-out — sinon le preset est un no-op parfaitement silencieux.
+ * Non-regression : `variant-preset-resolver.spec.ts`, « sans aucun
+ * theme ».
+ ********************************************************/
+/*********************************************************
+ * addSetKeys / addObjectKeys / addPresetKeys
+ *
+ * @description
+ * Trois verses de l'union des cles, extraits de `collectTargetKeys` pour sa
+ * complexite cognitive. Le gate SonarQube du depot est BLOQUANT sur
+ * « securite ou criticite », et l'ajout du rang preset avait porte cette
+ * fonction a 18, au-dessus des 15 autorises — la double boucle imbriquee
+ * des presets coutant le plus cher, une imbrication comptant double.
+ *
+ * @description
+ * ⛔ Piege a eviter pour qui relira ce fichier : la premiere tentative a
+ * refactore le GETTER de `patchThemedPropSlot`, parce que c'est la que le
+ * rang preset avait ete ajoute. Le rapport pointait la ligne 581, soit
+ * `collectTargetKeys`. Les deux avaient grossi ; une seule etait signalee.
+ * Lire le NUMERO DE LIGNE du rapport, pas l'endroit ou l'on croit avoir
+ * ecrit le code.
+ ********************************************************/
+function addSetKeys (source: Set<string> | undefined, target: Set<string>): void {
+    if (!source) return
+
+    for (const key of source) target.add(key)
+}
+
+function addObjectKeys (source: Record<string, unknown> | undefined, target: Set<string>): void {
+    if (!source) return
+
+    for (const key in source) target.add(key)
+}
+
+/*********************************************************
+ * addPresetKeys
+ *
+ * @description
+ * ⛔ L'UNION PORTE SUR TOUS LES VARIANTS, jamais sur le seul variant actif
+ * — exactement l'argument de `themedPropKeysUnion` pour les themes
+ * enregistres. Le slot doit deja etre patche AVANT un basculement a
+ * l'execution : `beforeCreate` ne se rejoue pas, donc une cle que seule la
+ * valeur d'arrivee nomme ne serait jamais interceptee et le prop resterait
+ * fige sur sa valeur de depart.
+ * Non-regression : `variant-preset-resolver.spec.ts`, « basculement ».
+ ********************************************************/
+function addPresetKeys (presetTable: TVariantPresetTable | undefined, target: Set<string>): void {
+    if (!presetTable) return
+
+    for (const variantValue in presetTable) {
+        for (const key in presetTable[variantValue]) target.add(key)
+    }
+}
+
+function collectTargetKeys (
+    themedKeysUnion: Map<string, Set<string>>,
+    defaults: Ref<IDefault>,
+    name: string,
+    presetTable: TVariantPresetTable | undefined
+): Set<string> | null {
+    const ownKeys = themedKeysUnion.get(name)
+    const globalKeys = themedKeysUnion.get('global')
+
+    const providerOwnKeys = defaults.value?.[name]
+    const providerGlobalKeys = defaults.value?.global
+
+    if (!ownKeys?.size && !globalKeys?.size && !providerOwnKeys && !providerGlobalKeys && !presetTable) return null
+
+    const targetKeys = ownKeys ? new Set(ownKeys) : new Set<string>()
+
+    addSetKeys(globalKeys, targetKeys)
+    addObjectKeys(providerOwnKeys, targetKeys)
+    addObjectKeys(providerGlobalKeys, targetKeys)
+
+    /*********************************************************
+     * presetTable
+     *
+     * @description
+     * ⛔ L'UNION PORTE SUR TOUS LES VARIANTS, jamais sur le seul variant
+     * actif — exactement l'argument de `themedPropKeysUnion` pour les
+     * themes enregistres. Le slot doit deja etre patche AVANT un
+     * basculement a l'execution : `beforeCreate` ne se rejoue pas, donc
+     * une cle que seule la valeur d'arrivee nomme ne serait jamais
+     * interceptee et le prop resterait fige sur sa valeur de depart.
+     * Non-regression : `variant-preset-resolver.spec.ts`, « basculement ».
+     ********************************************************/
+    addPresetKeys(presetTable, targetKeys)
+
+    return targetKeys
+}
+
+/*********************************************************
+ * readVariantPreset
+ *
+ * @description
+ * Rend la valeur que le preset du variant ACTIF donne a `key`, ou
+ * `undefined` s'il n'en donne aucune. Extrait du getter de
+ * `patchThemedPropSlot` pour la complexite cognitive : le gate SonarQube
+ * du depot est bloquant sur « securite ou criticite », et l'ajout du rang
+ * preset avait porte ce getter de 15 a 18, au-dessus du seuil.
+ *
+ * @description
+ * ⛔ CETTE FONCTION DOIT RESTER APPELEE DEPUIS LE GETTER, de facon
+ * synchrone. La lecture de `rawProps[VARIANT_PROP_KEY]` passe par le proxy
+ * `shallowReactive` : c'est elle qui ABONNE l'effet appelant a la cle
+ * `variant`, et donc ce qui fait qu'un changement de variant re-resout les
+ * props qui en dependent, sans watcher explicite. La deplacer hors de
+ * l'execution synchrone du getter — dans un `computed` pose a
+ * l'installation, par exemple — romprait cet abonnement en silence, et le
+ * prop resterait fige sur le variant de depart.
+ *
+ * @description
+ * `key !== VARIANT_PROP_KEY` est la garde anti-recursion : sans elle, le
+ * getter de `variant` lirait `variant` pour se resoudre lui-meme. Voir
+ * `VARIANT_PROP_KEY` dans `consts/Commons/variant-preset.const.ts`.
+ * Non-regression : `variant-preset-resolver.spec.ts`, « table
+ * pathologique ».
+ ********************************************************/
+function readVariantPreset (
+    presetTable: TVariantPresetTable | undefined,
+    rawProps: Record<string, unknown>,
+    key: string
+): unknown {
+    if (!presetTable || key === VARIANT_PROP_KEY) return undefined
+
+    const activeVariant = rawProps[VARIANT_PROP_KEY]
+
+    if (typeof activeVariant !== 'string') return undefined
+
+    return presetTable[activeVariant]?.[key]
+}
+
+/*********************************************************
+ * patchThemedPropSlot
+ *
+ * @description
+ * Installs the accessor for ONE key on `instance.props`. Extracted from the
+ * hook body (Sonar #771) — the getter and the setter stay in the SAME
+ * closure, which is load-bearing: they share `wasPassed` (a `let` the setter
+ * re-snapshots) and `fallbackValue` per key. Splitting them apart would
+ * break the contract both halves are documented against.
+ ********************************************************/
+function patchThemedPropSlot (
+    instance: ComponentInternalInstance,
+    defaults: Ref<IDefault>,
+    name: string,
+    key: string,
+    presetTable: TVariantPresetTable | undefined
+): void {
+    const rawProps = instance.props as Record<string, unknown>
+
+    /*********************************************************
+     * fallbackValue
+     *
+     * @description
+     * Mirror of what Vue itself resolved (explicit value, or the
+     * component's own `withDefaults()`). Kept LIVE by the setter
+     * below — see "Why the setter matters" above.
+     *
+     * A `shallowRef`, NOT a plain closure variable: this is the
+     * ONLY reactive dependency the getter can offer for the two
+     * branches that read non-reactive sources. See "Why this is a
+     * shallowRef" above before changing it back.
+     ********************************************************/
+    const fallbackValue = shallowRef(rawProps[key])
+
+    /*********************************************************
+     * passedValue
+     *
+     * @description
+     * SNAPSHOT of what the parent explicitly bound for this key,
+     * NOT a live read of `instance.vnode.props`. `undefined` means
+     * "not passed" (a present-but-`undefined` binding included —
+     * manifestation 1's fix). Refreshed by the setter, i.e. at the
+     * exact moment Vue pushes a new resolution into this slot.
+     *
+     * ⛔ A LIVE read here silently kills Vue's OWN `trigger` for
+     * this key — see "Why the passed value is a snapshot" above.
+     * Do not "simplify" this back into the getter.
+     ********************************************************/
+    let wasPassed = passedPropValue(instance.vnode.props as Record<string, unknown> | null, key) !== undefined
+
+    Object.defineProperty(rawProps, key, {
+        configurable: true,
+        enumerable: true,
+        get () {
+            /*********************************************************
+             * fallback
+             *
+             * @description
+             * Read FIRST and UNCONDITIONALLY, before any branch can
+             * return early. This read is what subscribes the calling
+             * effect — and it is the whole point of the shallowRef.
+             * Vue writes this slot (`setFullProps` → `props[key] =
+             * value`) on every parent re-render that changes an
+             * explicit value, and again when a parent STOPS passing
+             * a prop and Vue re-resolves the default. Without this
+             * line, the branches below read sources Vue never
+             * tracks, and nothing invalidates a `computed` built on
+             * this prop.
+             ********************************************************/
+            const fallback = fallbackValue.value
+
+            /*********************************************************
+             * passe par le parent -> la valeur de VUE, pas la brute
+             *
+             * @description
+             * ⛔ On rend `fallback`, jamais l'instantane brut. Les
+             * deux nomment la meme intention du parent, mais
+             * `fallback` est ce que VUE a RESOLU — casting inclus —
+             * la ou l'instantane est le contenu litteral de
+             * `vnode.props`, avant toute normalisation.
+             *
+             * @description
+             * L'ecart n'est pas theorique : un ATTRIBUT BOOLEEN NU
+             * (`<origam-card flat>`) compile en `flat: ''`. Vue
+             * transforme cette chaine vide en `true` parce que le
+             * prop est declare `type: Boolean` ; l'instantane, lui,
+             * reste `''` — falsy. Rendre la brute revenait donc a
+             * DEFAIRE le casting de Vue, et seulement pour les props
+             * qu'un thème nomme : `<origam-card flat>` ne peignait
+             * pas, alors que `<origam-card hover>` — meme forme,
+             * prop non nommee par un thème, donc non interceptee —
+             * peignait. Mesure et non-regression : issue #644,
+             * `theme-props-boolean-attr-644.spec.ts`.
+             *
+             * @description
+             * L'instantane garde son role — dire SI le parent a
+             * passe la cle — et il doit rester un instantane, pour
+             * la raison detaillee plus haut (« Why the passed value
+             * is a SNAPSHOT »). Seule la VALEUR rendue change.
+             ********************************************************/
+            if (wasPassed) return fallback
+
+            const componentDefaults = defaults.value?.[name]
+            if (componentDefaults && componentDefaults[key] !== undefined) {
+                return componentDefaults[key]
+            }
+
+            const globalDefaults = defaults.value?.global
+            if (globalDefaults && globalDefaults[key] !== undefined) {
+                return globalDefaults[key]
+            }
+
+            /*********************************************************
+             * preset de variant — LE RANG LE PLUS FAIBLE
+             *
+             * @description
+             * ADR-005, arbitrage Q2 du 2026-08-12, qui a INVERSE la
+             * proposition de D2. Ordre du plus fort au plus faible :
+             * prop du site d'appel > defaut de theme > PRESET >
+             * `withDefaults`. Le preset s'insere donc ici : apres les
+             * deux branches de theme ci-dessus, avant le `fallback` qui
+             * porte la valeur de `withDefaults`.
+             *
+             * @description
+             * Raison du mainteneur, verbatim : « rien n'oblige
+             * l'utilisateur a garder le bgColor en ghost, il peut le
+             * transformer en primary ». Un variant est une COMMODITE, pas
+             * une identite que le DS defend ; ce qu'il doit garantir
+             * appartient a un token ou a une prop, jamais a un preset.
+             *
+             * @description
+             * ⛔ POURQUOI IL N'Y A AUCUNE LOGIQUE DE FUSION ICI. La
+             * directive d'implementation de l'ADR est explicite : « si
+             * l'implementation finit par ecrire une nouvelle logique de
+             * merge pour les presets, elle a pris un mauvais virage ». Un
+             * preset est la MEME chose qu'une config de theme, un rang
+             * plus bas — donc une branche de plus dans le meme getter, et
+             * rien d'autre.
+             *
+             * @description
+             * ⛔ ET POURQUOI IL N'Y A QU'UN SEUL MIXIN. Deux
+             * `Object.defineProperty` sur la meme cle se REMPLACENT en
+             * silence : le second accesseur gagne et le rang que portait
+             * le premier disparait sans erreur ni avertissement. Un
+             * second mixin pour les presets perdrait donc soit le theme,
+             * soit le preset, selon l'ordre d'installation. Le canal
+             * preset vit dans ce getter-ci ou nulle part.
+             *
+             * @description
+             * La lecture de `props.variant` passe par le proxy
+             * `shallowReactive`, ce qui abonne l'effet appelant a la cle
+             * `variant` : un changement de variant re-resout donc les
+             * props qui en dependent, sans watcher explicite.
+             *
+             * @description
+             * `key !== VARIANT_PROP_KEY` est la garde anti-recursion —
+             * voir `VARIANT_PROP_KEY` dans
+             * `consts/Commons/variant-preset.const.ts`.
+             ********************************************************/
+            const fromPreset = readVariantPreset(presetTable, rawProps, key)
+
+            if (fromPreset !== undefined) return fromPreset
+
+            return fallback
+        },
+        set (value: unknown) {
+            /*********************************************************
+             * passedValue
+             *
+             * @description
+             * ORDER MATTERS. `instance.vnode` is ALREADY the new
+             * vnode when Vue writes this slot (`updateComponentPreRender`
+             * assigns `instance.vnode = nextVNode` BEFORE calling
+             * `updateProps`), so this is the correct moment — and
+             * the only one — to re-snapshot. It must land BEFORE
+             * the ref write, because that write is what fires
+             * `flush: 'sync'` watchers synchronously; they would
+             * otherwise read a stale snapshot.
+             ********************************************************/
+            wasPassed = passedPropValue(instance.vnode.props as Record<string, unknown> | null, key) !== undefined
+            fallbackValue.value = value
+        }
+    })
+}
+
+/*********************************************************
  * installThemePropsResolver
  *
  * @description
@@ -508,7 +916,11 @@ function passedPropValue (vnodeProps: Record<string, unknown> | null, key: strin
  * carries the cost argument: an instance that neither a theme nor an ancestor
  * provider names returns after a Map lookup and one property lookup.
  ********************************************************/
-export function installThemePropsResolver (app: App, themedKeysUnion: Map<string, Set<string>>): void {
+export function installThemePropsResolver (
+    app: App,
+    themedKeysUnion: Map<string, Set<string>>,
+    variantPresets: TVariantPresetRegistry = {}
+): void {
     app.mixin({
         beforeCreate () {
             /*********************************************************
@@ -540,50 +952,12 @@ export function installThemePropsResolver (app: App, themedKeysUnion: Map<string
              ********************************************************/
             const defaults = inject(ORIGAM_DEFAULTS_KEY, ref<IDefault>({}))
 
-            const ownKeys = themedKeysUnion.get(name)
-            const globalKeys = themedKeysUnion.get('global')
+            const presetTable = variantPresets[name]
 
-            /*********************************************************
-             * providerOwnKeys
-             *
-             * @description
-             * Two key sources, ONE mechanism.
-             *
-             * `themedKeysUnion` is static: the keys any REGISTERED THEME names,
-             * computed once at install time. It cannot see the OTHER writer of
-             * the very same defaults map — `provideDefaults`, which a group
-             * component fills at runtime from its own props (e.g.
-             * `OrigamSelectionControlGroup` → `{'origam-selection-control':
-             * {type, disabled, name, …}}`).
-             *
-             * Both write the same map and the getter below already reads both
-             * indistinguishably — so a cascaded prop reached the template only
-             * when a theme HAPPENED to name the same key. Verified consequence
-             * before this widening: `<origam-selection-control-group
-             * type="checkbox">` rendered `<input>` with NO `type` attribute at
-             * all, `disabled` painted the child without disabling it, and `name`
-             * never reached the radios that need it to be mutually exclusive —
-             * while `density`, which the origam theme happens to name for
-             * `origam-selection-control`, arrived fine. That split is an
-             * artefact of the gate, not a designed behaviour.
-             *
-             * Reading the provider's key set here costs one property lookup on
-             * a plain object per instance. It is NOT a walk of the component's
-             * prop surface: only the handful of keys an ancestor actually
-             * names are patched — see "Cost" above, the same argument applies.
-             ********************************************************/
-            const providerOwnKeys = defaults.value?.[name]
-            const providerGlobalKeys = defaults.value?.global
-
-            if (!ownKeys?.size && !globalKeys?.size && !providerOwnKeys && !providerGlobalKeys) return
+            const targetKeys = collectTargetKeys(themedKeysUnion, defaults, name, presetTable)
+            if (!targetKeys) return
 
             const rawProps = instance.props as Record<string, unknown>
-            const targetKeys = ownKeys ? new Set(ownKeys) : new Set<string>()
-            if (globalKeys) for (const key of globalKeys) targetKeys.add(key)
-            if (providerOwnKeys) for (const key in providerOwnKeys) targetKeys.add(key)
-            if (providerGlobalKeys) for (const key in providerGlobalKeys) targetKeys.add(key)
-
-
 
             for (const key of targetKeys) {
                 /*********************************************************
@@ -602,94 +976,21 @@ export function installThemePropsResolver (app: App, themedKeysUnion: Map<string
                  * went unnoticed because it was silent.
                  ********************************************************/
                 if (!(key in rawProps)) {
-                    warnUnsupportedProp(name, key, `theme names this prop but <${name}> does not declare it`)
+                    /*********************************************************
+                     * if
+                     *
+                     * @description
+                     * #1227: a `global` key is partial by nature (it applies
+                     * where declared) — only a key named for THIS component is
+                     * a mistake worth a warning.
+                     ********************************************************/
+                    if (themedKeysUnion.get(name)?.has(key) || key in (defaults.value?.[name] ?? {})) {
+                        warnUnsupportedProp(name, key, `theme names this prop but <${name}> does not declare it`)
+                    }
                     continue
                 }
 
-                /*********************************************************
-                 * fallbackValue
-                 *
-                 * @description
-                 * Mirror of what Vue itself resolved (explicit value, or the
-                 * component's own `withDefaults()`). Kept LIVE by the setter
-                 * below — see "Why the setter matters" above.
-                 *
-                 * A `shallowRef`, NOT a plain closure variable: this is the
-                 * ONLY reactive dependency the getter can offer for the two
-                 * branches that read non-reactive sources. See "Why this is a
-                 * shallowRef" above before changing it back.
-                 ********************************************************/
-                const fallbackValue = shallowRef(rawProps[key])
-
-                /*********************************************************
-                 * passedValue
-                 *
-                 * @description
-                 * SNAPSHOT of what the parent explicitly bound for this key,
-                 * NOT a live read of `instance.vnode.props`. `undefined` means
-                 * "not passed" (a present-but-`undefined` binding included —
-                 * manifestation 1's fix). Refreshed by the setter, i.e. at the
-                 * exact moment Vue pushes a new resolution into this slot.
-                 *
-                 * ⛔ A LIVE read here silently kills Vue's OWN `trigger` for
-                 * this key — see "Why the passed value is a snapshot" above.
-                 * Do not "simplify" this back into the getter.
-                 ********************************************************/
-                let passedValue = passedPropValue(instance.vnode.props as Record<string, unknown> | null, key)
-
-                Object.defineProperty(rawProps, key, {
-                    configurable: true,
-                    enumerable: true,
-                    get () {
-                        /*********************************************************
-                         * fallback
-                         *
-                         * @description
-                         * Read FIRST and UNCONDITIONALLY, before any branch can
-                         * return early. This read is what subscribes the calling
-                         * effect — and it is the whole point of the shallowRef.
-                         * Vue writes this slot (`setFullProps` → `props[key] =
-                         * value`) on every parent re-render that changes an
-                         * explicit value, and again when a parent STOPS passing
-                         * a prop and Vue re-resolves the default. Without this
-                         * line, the branches below read sources Vue never
-                         * tracks, and nothing invalidates a `computed` built on
-                         * this prop.
-                         ********************************************************/
-                        const fallback = fallbackValue.value
-
-                        if (passedValue !== undefined) return passedValue
-
-                        const componentDefaults = defaults.value?.[name]
-                        if (componentDefaults && componentDefaults[key] !== undefined) {
-                            return componentDefaults[key]
-                        }
-
-                        const globalDefaults = defaults.value?.global
-                        if (globalDefaults && globalDefaults[key] !== undefined) {
-                            return globalDefaults[key]
-                        }
-
-                        return fallback
-                    },
-                    set (value: unknown) {
-                        /*********************************************************
-                         * passedValue
-                         *
-                         * @description
-                         * ORDER MATTERS. `instance.vnode` is ALREADY the new
-                         * vnode when Vue writes this slot (`updateComponentPreRender`
-                         * assigns `instance.vnode = nextVNode` BEFORE calling
-                         * `updateProps`), so this is the correct moment — and
-                         * the only one — to re-snapshot. It must land BEFORE
-                         * the ref write, because that write is what fires
-                         * `flush: 'sync'` watchers synchronously; they would
-                         * otherwise read a stale snapshot.
-                         ********************************************************/
-                        passedValue = passedPropValue(instance.vnode.props as Record<string, unknown> | null, key)
-                        fallbackValue.value = value
-                    }
-                })
+                patchThemedPropSlot(instance, defaults, name, key, presetTable)
             }
         }
     })

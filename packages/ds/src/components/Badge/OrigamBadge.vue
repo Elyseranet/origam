@@ -29,8 +29,7 @@
 								<span
 										key="prepend"
 										class="origam-badge__prepend"
-										:role="isPrependClickable ? 'button' : undefined"
-										:tabindex="isPrependClickable ? 0 : undefined"
+										v-bind="prependCommandAttrs"
 										@click="handleClickPrepend"
 										@keydown="handleKeydownPrepend"
 								>
@@ -63,8 +62,7 @@
 								<span
 										key="append"
 										class="origam-badge__append"
-										:role="isAppendClickable ? 'button' : undefined"
-										:tabindex="isAppendClickable ? 0 : undefined"
+										v-bind="appendCommandAttrs"
 										@click="handleClickAppend"
 										@keydown="handleKeydownAppend"
 								>
@@ -109,15 +107,14 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTypography } from '../../composables/Commons/typography.composable'
 
-	import type { IBadgeProps } from '../../interfaces/Badge/badge.interface'
-	import type { IBadgeEmits, IBadgeSlots } from '../../interfaces/Badge/badge.interface'
+	import type { IBadgeProps, IBadgeEmits, IBadgeSlots } from '../../interfaces/Badge/badge.interface'
 	import type { TTransitionProps } from '../../types/Transition/transition.type'
 
 	import vContrast from '../../directives/Contrast/contrast.directive'
 
 	import { omit, pick } from '../../utils/Commons/commons.util'
 
-	import { computed, ComputedRef, StyleValue, useAttrs } from 'vue'
+	import { computed, ref, StyleValue, useAttrs } from 'vue'
 
 	/*********************************************************
 	 * Global
@@ -154,16 +151,25 @@
 	 * Hover, active state, color and location resolution.
 	 ********************************************************/
 	const {classes: hoverClasses, isOn: isHover, config: hoverState, unset: handleMouseleave, set: handleMouseenter} = useStateFlag(props, {state: 'hover'})
-	const {classes: activeClasses, isOn: isActive, config: activeState} = useStateFlag(props, {state: 'active', source: 'modelValue'})
+	/*********************************************************
+	 * @description
+	 * `modelValue` is the VISIBILITY (v-show): it keeps its `--active` marker class but must not feed the colour effect (#1307).
+	 ********************************************************/
+	const {classes: activeClasses} = useStateFlag(props, {state: 'active', source: 'modelValue'})
 	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 	// The badge pill (`__badge` span) is the visual surface; classes go
 	// there, not on the wrapper root.
 
 	/*********************************************************
 	 * Color
+	 *
+	 * @description
+	 * #1744 — `statusForcesIntent` is off (like Alert, #1654): `status` no longer
+	 * paints an inline intent over `--origam-badge--{status}---background-color`
+	 * / `---color`, and an explicit `bgColor` / `color` wins.
 	 ********************************************************/
 
-	const { colorClasses, colorStyles, borderClasses, borderStyles, roundedClasses, roundedStyles, elevationClasses, elevationStyles } = useStateEffect(props, isHover, isActive as unknown as ComputedRef<boolean>, hoverState, activeState)
+	const { colorClasses, colorStyles, borderClasses, borderStyles, roundedClasses, roundedStyles, elevationClasses, elevationStyles } = useStateEffect(props, isHover, ref(false), hoverState, undefined, undefined, undefined, false)
 
 	/*********************************************************
 	 * Composables
@@ -180,21 +186,22 @@
 		onClickAppend: handleClickAppend,
 		onKeydownPrepend: handleKeydownPrepend,
 		onKeydownAppend: handleKeydownAppend,
-		isPrependClickable,
-		isAppendClickable,
+		prependCommandAttrs,
+		appendCommandAttrs,
 		hasAppend,
 		hasPrepend
 	} = useAdjacent(props, prependIcon, appendIcon)
+	const sideOffset = (side: string): number => {
+		if (['top', 'bottom'].includes(side)) return +(props.offsetY ?? 0)
+		if (['left', 'right'].includes(side)) return +(props.offsetX ?? 0)
+		return 0
+	}
 	const {locationStyles} = useLocation(props, true, side => {
 		const base = props.floating
 				? (props.dot ? 2 : 4)
 				: (props.dot ? 8 : 12)
 
-		return base + (
-				['top', 'bottom'].includes(side) ? +(props.offsetY ?? 0)
-						: ['left', 'right'].includes(side) ? +(props.offsetX ?? 0)
-								: 0
-		)
+		return base + sideOffset(side)
 	})
 
 	/*********************************************************
@@ -277,8 +284,8 @@
 				'origam-badge--floating': props.floating,
 				'origam-badge--inline': props.inline
 			},
-			activeClasses.value,
 			hoverClasses.value,
+			activeClasses.value,
 			statusClasses.value,
 			props.class
 		]

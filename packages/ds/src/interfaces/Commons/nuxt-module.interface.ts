@@ -1,4 +1,9 @@
+import type { ILocaleOptions } from './locale.interface'
 import type { IOrigamTheme } from './theme.interface'
+
+import type { TNuxtIconOptions } from '../../types/Icon/icon.type'
+
+import type { TMode, TTheme } from '../../types/Commons/theme.type'
 
 /**
  * Options passed by a consumer in `nuxt.config.ts` under the `origam` key.
@@ -10,7 +15,7 @@ import type { IOrigamTheme } from './theme.interface'
  * a name×mode scoped `--origam-*` block. The theme-invariant `primitive` +
  * `utilities` sheets are still loaded as CSS. Two orthogonal axes are resolved
  * SSR-side to avoid FOUC: the brand `theme` (cookie) and the color `mode`
- * (cookie + `Sec-CH-Prefers-Color-Scheme` hint).
+ * (cookie, else the system `prefers-color-scheme` via `@media`).
  *
  * ADR-004 (Implemented): the DS ships exactly ONE neutral identity (the origam
  * baseline). Brand themes live in the consuming app (e.g. the marketing
@@ -26,6 +31,32 @@ export interface IOrigamNuxtModuleOptions {
      * When omitted, `createOrigam` installs the DS built-in baseline (neutral identity).
      */
     themes?: IOrigamTheme[]
+
+    /*********************************************************
+     * locale
+     *
+     * @description
+     * Locale of Origam's built-in strings (aria-labels, button labels, …), forwarded to `createOrigam({ locale })` by BOTH plugins (client and server) so the SSR markup and the hydration render agree.
+     * @description
+     * Must stay serialisable — it travels through `runtimeConfig`. `messages` is MERGED over the built-in `en` / `fr` catalogues: a site can supply a complete `ja`, or override a few `fr` keys. Origam does NOT follow `<html lang>`.
+     * @description
+     * The key list to translate is `origam/assets/locales/en.json`.
+     *
+     * @example
+     * origam: { locale: { locale: 'ja', fallbackLocale: 'en', messages: { ja } } }
+     ********************************************************/
+    locale?: ILocaleOptions
+
+    /*********************************************************
+     * icons
+     *
+     * @description
+     * `defaultSet` and `aliases` of `createOrigam({ icons })`, forwarded by BOTH plugins. Serialisable subset only (it travels through `runtimeConfig`): aliases are strings or path arrays, never components. `sets` (render functions) is NOT relayed — keep a manual plugin for custom icon sets.
+     *
+     * @example
+     * origam: { icons: { aliases: { info: 'mdi-information-outline' } } }
+     ********************************************************/
+    icons?: TNuxtIconOptions
 
     /**
      * Theme (brand) applied when no cookie is set. Use `'auto'` to render no
@@ -44,9 +75,9 @@ export interface IOrigamNuxtModuleOptions {
     modes?: string[]
 
     /**
-     * Color mode applied when no cookie is set and no usable
-     * `Sec-CH-Prefers-Color-Scheme` hint is sent. Use `'auto'` to let the
-     * server fall back to the client hint (or `'light'` if absent).
+     * Color mode applied when no cookie is set. `'light'` / `'dark'` pins it.
+     * `'auto'` leaves it to the system: the server inlines both modes, the dark
+     * one under `@media (prefers-color-scheme: dark)` (#1103).
      *
      * @default 'auto'
      */
@@ -92,6 +123,28 @@ export interface IOrigamNuxtModuleOptions {
      */
     includeUtilities?: boolean
 
+    /*********************************************************
+     * lite (#1384)
+     *
+     * @description
+     * Build the app with `createOrigamCore` instead of `createOrigam`: no `import *` of the components and directives, no MDI stylesheet. Themes, PROPS-FIRST, locale, display and SSR styles are unchanged; components come from Nuxt's on-demand auto-import, so only the ones a template uses are bundled.
+     * @description
+     * Icons become opt-in: add `@mdi/font/css/materialdesignicons.css` to `css` yourself, or pass SVG icons.
+     *
+     * @default false
+     ********************************************************/
+    lite?: boolean
+
+    /*********************************************************
+     * include (#1384)
+     *
+     * @description
+     * Only meaningful with `lite` and `autoImport`: names of the components Nuxt may auto-import (`['OrigamBtn', 'OrigamTitle']`). When omitted, every component stays available on demand. An unknown name fails the build.
+     *
+     * @default undefined
+     ********************************************************/
+    include?: string[]
+
     /**
      * Prefix applied to auto-imported components. Origam ships components
      * already prefixed `Origam*` so the default is an empty prefix — set
@@ -121,4 +174,20 @@ export interface IOrigamNuxtRuntimeConfig {
     cookieName: string
     modeCookieName: string
     cookieMaxAge: number
+    locale?: ILocaleOptions
+    icons?: TNuxtIconOptions
+}
+
+/*********************************************************
+ * IOrigamNuxtProvide
+ *
+ * @description
+ * Shape of what the Nuxt plugins `provide` under `nuxtApp.$origam`.
+ * @description
+ * `mode` is `'auto'` when the colour mode is NOT pinned (#1103), otherwise the
+ * pinned concrete mode.
+ ********************************************************/
+export interface IOrigamNuxtProvide {
+    theme: TTheme
+    mode: TMode
 }

@@ -6,11 +6,16 @@
 			:style="dataTableStyles"
 			v-bind="tableProps"
 			:aria-rowcount="itemsLength"
+			:aria-busy="isSkeletonLoading || undefined"
 	>
 		<template
-				v-if="slots.top"
+				v-if="slots.top || isSkeletonLoading"
 				#top
 		>
+			<output
+					v-if="isSkeletonLoading"
+					class="origam-data-table__announcement"
+			>{{ skeletonAnnouncement }}</output>
 			<slot name="top"/>
 		</template>
 
@@ -146,6 +151,7 @@
 	import { provideSelection } from '../../composables/DataTable/select.composable'
 	import { useDataTableItems } from '../../composables/DataTable/items.composable'
 	import { useFilter } from '../../composables/Commons/filters.composable'
+	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useGroupedItems } from '../../composables/DataTable/groupedItems.composable'
 	import { useOptions } from '../../composables/DataTable/options.composable'
 	import { usePaginatedItems } from '../../composables/DataTable/paginatedItems.composable'
@@ -160,15 +166,16 @@
 		pickDataTableRowsSlotNames
 	} from '../../utils/DataTable/slot-name.util'
 
+	import { splitSkeletonOverrides } from '../../utils/Skeleton/skeleton.util'
+
 	import { DENSITY } from '../../enums/Commons/density.enum'
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
+	import { LOADER_KIND } from '../../enums/Commons/loader.enum'
 
 	import type { IDataTableGroup, IDataTableGroupableItem } from '../../interfaces/DataTable/group.interface'
-	import type { IDataTableProps } from '../../interfaces/DataTable/data-table.interface'
+	import type { IDataTableProps, IDataTableEmits, IDataTableSlots } from '../../interfaces/DataTable/data-table.interface'
 	import type { IDataTableSelectableItem } from '../../interfaces/DataTable/select.interface'
 	import type { IDataTableSortItem } from '../../interfaces/DataTable/sort.interface'
 
-	import type { IDataTableEmits, IDataTableSlots } from '../../interfaces/DataTable/data-table.interface'
 
 	import type { TOrigamDataTableFooter } from '../../types/DataTable/data-table-footer.type'
 	import type { TOrigamDataTableHeaders } from '../../types/DataTable/data-table-headers.type'
@@ -202,8 +209,8 @@
 		// got NO visual feedback when clicking a sortable header. Match
 		// Vuetify's `v-data-table` defaults: a unicode-sort triangle
 		// (`mdi-arrow-up`) that flips to `mdi-arrow-down` for DESC.
-		sortAscIcon: MDI_ICONS.ARROW_UP,
-		sortDescIcon: MDI_ICONS.ARROW_DOWN
+		sortAscIcon: 'mdi:mdi-arrow-up',
+		sortDescIcon: 'mdi:mdi-arrow-down'
 	})
 
 	const emit = defineEmits<IDataTableEmits>()
@@ -337,6 +344,42 @@
 		return origamDataTableHeadersRef.value?.filterProps(props)
 	})
 
+	/*********************************************************
+	 * Skeleton announcement
+	 *
+	 * @description
+	 * While the rows are placeholders the table makes ONE announcement: a single visually hidden `<output>` (implicit `role="status"`) in the `top` slot of `<OrigamTable>`.
+	 * @description
+	 * That slot sits NEXT TO the `<table>`, where an `<output>` is valid HTML: inside the `<table>` only `<caption>` / `<tbody>`… are allowed and a `<tr>` cannot hold a live region.
+	 * @description
+	 * `<caption>` belongs to the consumer (`caption` prop), so it is not borrowed.
+	 * @description
+	 * The rows and cells are `aria-hidden` (`<OrigamDataTableRows>`) and the table root carries `aria-busy`.
+	 ********************************************************/
+	const {t} = useLocale()
+
+	/*********************************************************
+	 * Skeleton state
+	 *
+	 * @description
+	 * Only the explicit `{ type: 'skeleton', ... }` form selects the skeleton, so the bag is read straight from `loading`.
+	 * @description
+	 * Handing `props` to `useLoader` made vue-tsc (marketing ratchet) reject the props object against `ILoaderProps`.
+	 ********************************************************/
+	const skeletonConfig = computed(() => {
+		const loading = props.loading
+
+		return typeof loading === 'object' && loading !== null && loading.type === LOADER_KIND.SKELETON ? loading : null
+	})
+
+	const isSkeletonLoading = computed(() => skeletonConfig.value !== null)
+
+	const skeletonAnnouncement = computed(() => {
+		const {group} = splitSkeletonOverrides(skeletonConfig.value, props.loadingText ?? 'origam.data_iterator.loading_text')
+
+		return t(group.label ?? '')
+	})
+
 	const dataTableRowsProps = computed(() => {
 		return origamDataTableRowsRef.value?.filterProps(props, ['class', 'style', 'id', 'items'])
 	})
@@ -414,6 +457,12 @@
 		lang="scss"
 		scoped
 >
+	@use '../../assets/scss/helpers' as ds;
+
+	.origam-data-table__announcement {
+		@include ds.ds-visually-hidden;
+	}
+
 	.origam-data-table {
 		width: var(--origam-data-table---width, 100%);
 		background-color: var(--origam-data-table---background-color, var(--origam-color__surface---default));
@@ -426,8 +475,25 @@
 		}
 
 		&--loading {
-			&:deep(.origam-data-table-cell) {
-				opacity: var(--origam-data-table--loading---opacity, var(--origam-data-table__loading---opacity, 0.5));
+			/*********************************************************
+			 * #818 — le voile de chargement epargne les EN-TETES
+			 *
+			 * @description
+			 * Un libelle de colonne n'est pas la donnee en cours de
+			 * rafraichissement : c'est la structure du tableau, elle
+			 * reste lisible pendant le chargement. Le voile s'applique
+			 * donc au corps, pas a l'en-tete.
+			 *
+			 * @description
+			 * Mesure axe-core (Chromium, theme origam clair) : l'en-tete
+			 * peint `--origam-color__action--primary---fgSubtle`
+			 * (#6d28d9) ; a 0.5 sur blanc il composite en #b694ec, soit
+			 * 2.38:1 — tres sous les 4.5:1 de l'AA. Remonter l'opacite ne
+			 * sauve pas la regle : il faudrait >= 0.82 pour repasser AA,
+			 * et un voile a 0.82 n'est plus un voile.
+			 ********************************************************/
+			&:deep(.origam-data-table-cell:not(.origam-data-table-header-cell)) {
+				opacity: var(--origam-data-table--loading---opacity, 0.5);
 			}
 		}
 	}

@@ -8,7 +8,10 @@
 			@reset="handleReset"
 			@submit="handleSubmit"
 	>
-		<div class="origam-form__content">
+		<div
+				class="origam-form__content"
+				:style="contentStyles"
+		>
 			<slot
 					name="default"
 					v-bind="form"
@@ -26,7 +29,6 @@
 			>
 				<origam-messages
 						:id="messagesId"
-						:active="hasMessages"
 						:messages="messages"
 				>
 					<template
@@ -61,6 +63,7 @@
 	import { computed, nextTick, ref, StyleValue, useSlots } from 'vue'
 	import OrigamMessages from '../Messages/OrigamMessages.vue'
 
+	import { useContent } from '../../composables/Commons/content.composable'
 	import { useForm } from '../../composables/Form/form.composable'
 	import { useMessage } from '../../composables/Commons/message.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
@@ -68,9 +71,8 @@
 	import { useTypography } from '../../composables/Commons/typography.composable'
 	import { useValidation } from '../../composables/Commons/validation.composable'
 
-	import type { IFormProps, IFormSlots, ISubmitEventPromise } from '../../interfaces/Form/form.interface'
+	import type { IFormProps, IFormSlots, ISubmitEventPromise, IFormEmits } from '../../interfaces/Form/form.interface'
 
-	import type { IFormEmits } from '../../interfaces/Form/form.interface'
 
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
@@ -89,6 +91,7 @@
 
 
 	const {filterProps} = useProps<IFormProps>(props)
+	const {contentStyles} = useContent(props)
 
 	/*********************************************************
 	 * Reset & Submit
@@ -248,6 +251,12 @@
 	.origam-form {
 		$this: &;
 
+		&__content {
+			display: var(--origam-form__content---display, block);
+			flex-direction: var(--origam-form__content---flex-direction, row);
+			gap: var(--origam-form__content---gap, 0);
+		}
+
 		&__actions {
 			margin-top: var(--origam-form__actions---margin-top, 16px);
 			display: var(--origam-form__actions---display, flex);
@@ -278,9 +287,7 @@
 					opacity: var(--origam-form--error---icon-opacity, 1);
 					color: var(--origam-form--error---messages-color, var(--origam-color__feedback--danger---fgSubtle));
 				}
-			}
 
-			#{$this}__details {
 				> .origam-icon {
 					opacity: var(--origam-form--error---icon-opacity, 1);
 					color: var(--origam-form--error---icon-color, var(--origam-color__feedback--danger---fgSubtle));

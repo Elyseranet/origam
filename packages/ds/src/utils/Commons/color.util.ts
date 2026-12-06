@@ -1,8 +1,9 @@
-import { BCO, BLK_CLMP, BLK_THRS, CIELAB_FORWARD_TRANSFORM, CIELAB_REVERSE_TRANSFORM, COLOR_ACTIVE_MIX_PCT, COLOR_DELTA_Y_MIN, COLOR_HOVER_MIX_PCT, COLOR_INTENTS, COLOR_MAPPERS, COLOR_UTILITY_INTENTS, CSS_COLOR_REGEX, CSS_NAMED_COLORS, GCO, LO_CLIP, LO_CON_FACTOR, LO_CON_OFFSET, LO_CON_THRESH, MAIN_TRC, NORM_BG, NORM_TXT, RCO, REV_BG, REV_TXT, SCALE_B_O_W, SCALE_W_O_B, SRGB_FORWARD_MATRIX, SRGB_FORWARD_TRANSFORM, SRGB_REVERSE_MATRIX, SRGB_REVERSE_TRANSFORM } from '../../consts/Commons/color.const'
+import { BCO, BLK_CLMP, BLK_THRS, CIELAB_FORWARD_TRANSFORM, CIELAB_REVERSE_TRANSFORM, COLOR_ACTIVE_MIX_PCT, COLOR_DELTA_Y_MIN, COLOR_HOVER_MIX_PCT, COLOR_INTENTS, COLOR_MAPPERS, COLOR_UTILITY_INTENTS, CSS_COLOR_REGEX, CSS_NAMED_COLORS, GCO, LO_CLIP, LO_CON_FACTOR, LO_CON_OFFSET, LO_CON_THRESH, MAIN_TRC, NORM_BG, NORM_TXT, RCO, REV_BG, REV_TXT, SCALE_B_O_W, SCALE_W_O_B, SRGB_FORWARD_MATRIX, SRGB_FORWARD_TRANSFORM, SRGB_REVERSE_MATRIX, SRGB_REVERSE_TRANSFORM, TONAL_TOKENS } from '../../consts/Commons/color.const'
 
 import { BG_FG_ROLE } from '../../enums/Commons/color.enum'
 
 import type { TBgFgRole, TColor, TColorType, THex, THSLA, THSVA, TLAB, TRGBA, TXYZ } from '../../types/Commons/color.type'
+import type { ITonalTokens } from '../../interfaces/Commons/tonal.interface'
 import type { TIntent } from '../../types/Commons/intent.type'
 
 // Direct imports from sibling util files (NOT the barrel) to avoid a
@@ -14,6 +15,8 @@ import type { TIntent } from '../../types/Commons/intent.type'
 // the cycle entirely by importing from the source files directly.
 import { chunk, clamp, has, int, padEnd } from './commons.util'
 import { consoleWarn } from './console.util'
+
+const UNSAFE_CSS_VALUE = /[;{}\\<>@]|\/\*|\b(?:url|image|image-set|src|expression)\s*\(/i
 
 /*********************************************************
  * isCssColor
@@ -39,12 +42,31 @@ import { consoleWarn } from './console.util'
  * `useElevation`'s equivalent custom-value detector
  * (`CUSTOM_BOX_SHADOW_REGEX`) already listed `color-mix` — this brings
  * `isCssColor` in line with it.
+ *
+ * @description
+ * #1674 — the value is interpolated into `prop: ${color}`, so anything that can
+ * end the declaration (`;`), escape the block (`{ }` `\` `<` `>`), open a
+ * comment or fetch a resource (`url(`…) is refused.
  ********************************************************/
 export function isCssColor (color?: string | null | false): boolean {
-    return !!color && (
-        /^(#|var\(--|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix|color)\()/i.test(color) ||
+    return !!color && !UNSAFE_CSS_VALUE.test(color) && (
+        /^(#|var\(--|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix|light-dark|color)\()/i.test(color) ||
         CSS_NAMED_COLORS.has(color.toLowerCase())
     )
+}
+
+/*********************************************************
+ * isChartRawColor
+ *
+ * @description
+ * #1766 — a chart colour that is already a usable CSS value (hex, `rgb()`,
+ * `color-mix()`, `oklch()`, `light-dark()`, `var()`, `currentColor`,
+ * `transparent`, a gradient) and must NOT be treated as a DS intent name.
+ * Shared by the chart families that used to each carry a copy of the same
+ * regex, which refused `color-mix()` and fell back to `currentColor`.
+ ********************************************************/
+export function isChartRawColor (raw: string): boolean {
+    return /^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw) || isCssColor(raw)
 }
 
 /*********************************************************
@@ -74,6 +96,39 @@ export function isParsableColor (color: string): boolean {
 }
 
 /*********************************************************
+ * isCompleteCssColor
+ *
+ * @description
+ * Is complete css color — a strictER sibling of `isCssColor`, meant to
+ * gate a COMMIT (a user's typed keystroke reaching the model), not a
+ * style-consumption path.
+ *
+ * @description
+ * `isCssColor`'s hex branch deliberately only checks the `#` prefix
+ * (`/^#/`) — a value that fails to paint at the CSS-consumption layer is
+ * harmless, so `#f`, `#ff`, `#fffff` (5 digits) all pass it today. That
+ * tolerance is wrong for a commit gate: a user mid-typing `#ff00aa`
+ * passes through `#f`, `#ff`, `#ff0`… and only a SYNTACTICALLY COMPLETE
+ * hex (3, 4, 6 or 8 digits) should actually reach `modelValue` — #859
+ * (`OrigamColorPickerField` / `OrigamDatePickerField` direct-typing
+ * wiring). Every other category (functional notation, named colors,
+ * `var()`) reuses `isCssColor` unchanged — its check is already exact
+ * there.
+ *
+ * @param color …
+ * @returns …
+ ********************************************************/
+export function isCompleteCssColor (color: string): boolean {
+    if (!color) return false
+
+    if (color.startsWith('#')) {
+        return /^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(color)
+    }
+
+    return isCssColor(color)
+}
+
+/*********************************************************
  * parseColor
  *
  * @description
@@ -94,45 +149,78 @@ export function parseColor (color: TColorType): TRGBA {
             g: (color & 0xFF00) >> 8,
             b: (color & 0xFF)
         }
-    } else if (typeof color === 'string' && CSS_COLOR_REGEX.test(color)) {
-        const {groups} = color.match(CSS_COLOR_REGEX)!
-        const {fn, values} = groups as { fn: keyof typeof COLOR_MAPPERS, values: string }
-        const realValues = values.split(/,\s*/)
-            .map(v => {
-                if (v.endsWith('%') && ['hsl', 'hsla', 'hsv', 'hsva'].includes(fn)) {
-                    return parseFloat(v) / 100
-                } else {
-                    return parseFloat(v)
-                }
-            }) as [number, number, number, number?]
-
-        return COLOR_MAPPERS[fn](...realValues)
     } else if (typeof color === 'string') {
-        let hex = color.startsWith('#') ? color.slice(1) : color
+        const cssColor = CSS_COLOR_REGEX.exec(color)
 
-        if ([3, 4].includes(hex.length)) {
-            hex = hex.split('').map(char => char + char).join('')
-        } else if (![6, 8].includes(hex.length)) {
-            consoleWarn(`'${color}' is not a valid hex(a) color`)
-        }
-
-        const integer = int(hex, 16)
-        if (isNaN(integer) || integer < 0 || integer > 0xFFFFFFFF) {
-            consoleWarn(`'${color}' is not a valid hex(a) color`)
-        }
-
-        return HexToRGB(hex as THex)
+        return cssColor ? parseCssFunctionColor(cssColor.groups!) : parseHexColor(color)
     } else if (typeof color === 'object') {
-        if (has(color, ['r', 'g', 'b'])) {
-            return color
-        } else if (has(color, ['h', 's', 'l'])) {
-            return HSVtoRGB(HSLtoHSV(color))
-        } else if (has(color, ['h', 's', 'v'])) {
-            return HSVtoRGB(color)
-        }
+        const rgba = parseColorObject(color)
+
+        if (rgba) return rgba
     }
 
     throw new TypeError(`Invalid color: ${color == null ? color : (String(color) || (color as any).constructor.name)}\nExpected #hex, #hexa, rgb(), rgba(), hsl(), hsla(), object or number`)
+}
+
+/*********************************************************
+ * parseCssFunctionColor
+ *
+ * @description
+ * `rgb()` / `rgba()` / `hsl()` / `hsla()` string, from the named groups of `CSS_COLOR_REGEX`.
+ ********************************************************/
+function parseCssFunctionColor (groups: Record<string, string>): TRGBA {
+    const {fn, values} = groups as { fn: keyof typeof COLOR_MAPPERS, values: string }
+    const realValues = values.split(/,\s*/)
+        .map(v => {
+            if (v.endsWith('%') && ['hsl', 'hsla', 'hsv', 'hsva'].includes(fn)) {
+                return parseFloat(v) / 100
+            } else {
+                return parseFloat(v)
+            }
+        }) as [number, number, number, number?]
+
+    return COLOR_MAPPERS[fn](...realValues)
+}
+
+/*********************************************************
+ * parseHexColor
+ *
+ * @description
+ * `#hex` / `#hexa` string (the leading `#` is optional).
+ ********************************************************/
+function parseHexColor (color: string): TRGBA {
+    let hex = color.startsWith('#') ? color.slice(1) : color
+
+    if ([3, 4].includes(hex.length)) {
+        hex = hex.split('').map(char => char + char).join('')
+    } else if (![6, 8].includes(hex.length)) {
+        consoleWarn(`'${color}' is not a valid hex(a) color`)
+    }
+
+    const integer = int(hex, 16)
+    if (isNaN(integer) || integer < 0 || integer > 0xFFFFFFFF) {
+        consoleWarn(`'${color}' is not a valid hex(a) color`)
+    }
+
+    return HexToRGB(hex as THex)
+}
+
+/*********************************************************
+ * parseColorObject
+ *
+ * @description
+ * `{r,g,b}` / `{h,s,l}` / `{h,s,v}` object, or `undefined` when it is none of them.
+ ********************************************************/
+function parseColorObject (color: object): TRGBA | undefined {
+    if (has(color, ['r', 'g', 'b'])) {
+        return color as TRGBA
+    } else if (has(color, ['h', 's', 'l'])) {
+        return HSVtoRGB(HSLtoHSV(color as THSLA))
+    } else if (has(color, ['h', 's', 'v'])) {
+        return HSVtoRGB(color as THSVA)
+    }
+
+    return undefined
 }
 
 /*********************************************************
@@ -673,20 +761,18 @@ export function APCAcontrast (text: TRGBA, background: TRGBA) {
         // and also a low clip for very low contrasts (lint trap #2)
         // much of this is for very low contrasts, less than 10
         // therefore for most reversing needs, only LO_CON_OFFSET is important
-        outputContrast =
-            (SAPC < LO_CLIP) ? 0.0
-                : (SAPC < LO_CON_THRESH) ? SAPC - SAPC * LO_CON_FACTOR * LO_CON_OFFSET
-                    : SAPC - LO_CON_OFFSET
+        if (SAPC < LO_CLIP) outputContrast = 0.0
+        else if (SAPC < LO_CON_THRESH) outputContrast = SAPC - SAPC * LO_CON_FACTOR * LO_CON_OFFSET
+        else outputContrast = SAPC - LO_CON_OFFSET
     } else {
         // For reverse polarity, light text on dark
         // WoB should always return negative value.
 
         const SAPC = ((Ybg ** REV_BG) - (Ytxt ** REV_TXT)) * SCALE_W_O_B
 
-        outputContrast =
-            (SAPC > -LO_CLIP) ? 0.0
-                : (SAPC > -LO_CON_THRESH) ? SAPC - SAPC * LO_CON_FACTOR * LO_CON_OFFSET
-                    : SAPC + LO_CON_OFFSET
+        if (SAPC > -LO_CLIP) outputContrast = 0.0
+        else if (SAPC > -LO_CON_THRESH) outputContrast = SAPC - SAPC * LO_CON_FACTOR * LO_CON_OFFSET
+        else outputContrast = SAPC + LO_CON_OFFSET
     }
 
     return outputContrast * 100
@@ -762,13 +848,16 @@ export function intentTokenBase (intent: TIntent): string {
  *   • `default`  → `var(--…-bg)`
  *   • `hover`    → `var(--…-bgHover, color-mix(in srgb, var(--…-bg), black 20%))`
  *   • `active`   → `var(--…-bgActive, color-mix(in srgb, var(--…-bg), black 30%))`
- *   • `disabled` → `var(--…-bgDisabled)`
+ *
+ * @description
+ * There is no `disabled` rung — disabled is an opacity veil, not a token
+ * swap. See `BG_FG_ROLE` (#823) for why emitting one would erase the
+ * surface rather than repaint it.
  ********************************************************/
 export function intentBgExpr (intent: TIntent, role: TBgFgRole): string {
     const base = intentTokenBase(intent)
     const baseVar = `var(--origam-color__${base}---bg)`
     if (role === 'default') return baseVar
-    if (role === 'disabled') return `var(--origam-color__${base}---bgDisabled)`
     const pct = role === 'hover' ? COLOR_HOVER_MIX_PCT : COLOR_ACTIVE_MIX_PCT
     const slot = role === 'hover' ? 'bgHover' : 'bgActive'
     return `var(--origam-color__${base}---${slot}, color-mix(in srgb, ${baseVar}, black ${pct}%))`
@@ -778,14 +867,14 @@ export function intentBgExpr (intent: TIntent, role: TBgFgRole): string {
  * intentFgExpr
  *
  * @description
- * Foreground stays the same hue across hover / active by design — we
- * darken the surface around the text, the text itself keeps the
- * WCAG-paired contrast token.
+ * Foreground stays the same hue across every role by design — we darken
+ * the surface around the text, the text itself keeps the WCAG-paired
+ * contrast token. `role` is therefore accepted for signature symmetry with
+ * `intentBgExpr` and does not branch (there is no `disabled` rung — #823).
  ********************************************************/
-export function intentFgExpr (intent: TIntent, role: TBgFgRole): string {
+export function intentFgExpr (intent: TIntent, _role: TBgFgRole): string {
     const base = intentTokenBase(intent)
-    const slot = role === 'disabled' ? 'fgDisabled' : 'fg'
-    return `var(--origam-color__${base}---${slot})`
+    return `var(--origam-color__${base}---fg)`
 }
 
 /*********************************************************
@@ -813,7 +902,6 @@ export function tokenStylesForIntent (intent: TIntent, role: TBgFgRole = BG_FG_R
  ********************************************************/
 export function rawBgExprWithState (raw: string, role: TBgFgRole): string {
     if (role === 'default') return raw
-    if (role === 'disabled') return raw // veil/opacity handles disabled
     const pct = role === 'hover' ? COLOR_HOVER_MIX_PCT : COLOR_ACTIVE_MIX_PCT
     return `color-mix(in srgb, ${raw}, black ${pct}%)`
 }
@@ -853,6 +941,17 @@ export function tokenForegroundForIntent (intent: TIntent): string {
     return `var(--origam-color__action--${intent}---fgSubtle)`
 }
 
+/*********************************************************
+ * tonalTokensForIntent
+ *
+ * @description
+ * #1744 — the tonal tokens of an intent (`TONAL_TOKENS`), or `null` for an
+ * intent with no `bgSubtle` rung (`secondary`, `neutral`, `ghost`).
+ ********************************************************/
+export function tonalTokensForIntent (intent: TIntent): ITonalTokens | null {
+    return TONAL_TOKENS[intent] ?? null
+}
+
 // ── Legacy raw-color deprecation warning ────────────────────────────────────
 // Tracks once-per-(prop, value) so the noisy warning doesn't spam the console.
 // Module-scope state is acceptable here because the cache is purely
@@ -867,12 +966,21 @@ const _warnedColorKeys = new Set<string>()
  * Warn (once per prop / value) that the consumer passed a raw CSS color
  * to a prop where the design system expects a `TIntent`. Raw color
  * support is deprecated and will be removed in v3.0.0.
+ *
+ * @description
+ * Dev-only (`import.meta.env.DEV`, same gate as `warnUnsupportedProp`), so
+ * the message is tree-shaken from production bundles. `var(--x)` and
+ * `color-mix(...)` are NOT raw colors: they are the migration path the DS
+ * recommends (token reference / derived from tokens) and are rendered
+ * through the custom-value channel without any warning.
  ********************************************************/
 export function warnLegacyColor (
     kind: 'color' | 'bgColor',
     value: string,
 ): void {
+    if (!import.meta.env?.DEV) return
     if (typeof console === 'undefined') return
+    if (/^\s*(?:var|color-mix)\(/i.test(value)) return
     const key = `${kind}::${value}`
     if (_warnedColorKeys.has(key)) return
     _warnedColorKeys.add(key)
@@ -959,42 +1067,3 @@ export function warnUnsupportedProp (
 }
 
 
-const _warnedDeprecatedEmitKeys = new Set<string>()
-
-/*********************************************************
- * warnDeprecatedEmit
- *
- * @description
- * Warn (once per component / emit, dev builds only) that the consumer
- * attached a listener to an emit scheduled for removal. The emit KEEPS
- * FIRING until the removal version — this announces the break instead of
- * shipping it. `replacement` should name what to do instead, not merely
- * say the emit is going away. Same once-per-key cache as the three
- * warnings above, but for a public EMIT rather than a prop.
- *
- * @description
- * First use case: `click:prepend` / `click:append` on `<OrigamBtn>` (#443).
- * Those two were reachable by MOUSE ONLY — the emit is bound to a
- * descendant span, while keyboard activation synthesises its click on the
- * button root. The `role="button"` + tab-stop remedy `useAdjacent` applies
- * on the other ten consumers is ILLEGAL here: Btn's root is a
- * `<button>`/`<a>`, whose content model forbids both an interactive
- * descendant and any descendant carrying `tabindex`. A control that already
- * owns one action cannot host a second — two actions are two buttons
- * (`origam-btn-group`).
- ********************************************************/
-export function warnDeprecatedEmit (
-    component: string,
-    emit: string,
-    replacement: string,
-    removalVersion = 'v3.0.0',
-): void {
-    if (typeof console === 'undefined') return
-    if (!import.meta.env?.DEV) return
-    const key = `${component}::${emit}`
-    if (_warnedDeprecatedEmitKeys.has(key)) return
-    _warnedDeprecatedEmitKeys.add(key)
-    console.warn(
-        `[origam] <${component}> emit "${emit}" is deprecated and will be removed in ${removalVersion}. ${replacement}`
-    )
-}

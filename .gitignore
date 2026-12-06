@@ -10,15 +10,24 @@ lerna-debug.log*
 # Node modules
 node_modules
 
+# Cache de compilation Node ecrit par le postinstall de marketing
+# (`nuxt prepare`). Genere par CHAQUE `pnpm install`, jamais versionne, et
+# jusqu'ici non ignore : 1448 fichiers non suivis dans un worktree frais,
+# soit autant de candidats a un `git add -A` distrait. Mesure le 2026-09-16.
+packages/marketing/node-compile-cache/
+
+# Sonde memoire deposee par `marketing-ssr-leak.mjs --install-probe` (#248) et
+# retiree par `--remove-probe`. Elle doit SURVIVRE au demarrage du serveur de
+# dev (Nitro scanne `server/api/` au boot), donc elle n'est pas supprimee en fin
+# de charge : cet ignore est ce qui l'empeche d'atterrir dans un commit. C'est
+# une route de diagnostic qui n'a rien a faire dans l'arbre ni en production.
+packages/marketing/src/server/api/__mem.get.ts
+
 # Dist
 dist
 dist-ssr
 
 # Vitepress
-docs/.vitepress/dist
-docs/.vitepress/cache
-packages/docs/.vitepress/dist
-packages/docs/.vitepress/cache
 
 # Local files
 *.local
@@ -50,6 +59,7 @@ packages/tests/a11y/.report-marketing
 packages/tests/a11y/.results-marketing
 packages/tests/vrt/.report
 packages/tests/vrt/.results
+packages/tests/e2e-playground/.results
 
 # VRT baselines are ONLY trustworthy when captured in the pinned Linux
 # container documented in packages/tests/vrt/VRT.md. Playwright's default
@@ -105,11 +115,7 @@ yarn.lock
 
 # Test coverage output (generated; consumed by SonarQube in CI)
 coverage/
-# design-sync (artefacts régénérés — la config/notes/scripts dans .design-sync/ SONT committés)
 ds-bundle/
-.design-sync/.cache/
-.design-sync/learnings/
-.design-sync/node_modules
 
 # Copie generee au packaging (prepack) — la source est le CHANGELOG.md racine
 packages/ds/CHANGELOG.md
@@ -121,3 +127,23 @@ packages/ds/CHANGELOG.md
 
 # Fichiers d environnement — jamais suivis (cf. politique globale)
 .env
+
+# Dumps du navigateur MCP produits par les agents (arbres a11y, snapshots de page).
+# 177 fichiers / 5,8 Mo avaient ete committes par accident depuis le 2026-09-04.
+.playwright-mcp/
+
+# Captures d'agents a la racine — 4 d'entre elles ont ete committees par
+# accident le 2026-09-23 dans 22834f69d, un commit qui parlait d'operateurs
+# `void`. Une capture ne se relit pas dans une revue : elle passe.
+/*.png
+
+# Dossiers d outils / agents locaux
+.impeccable/
+graphify-out/
+docs/
+founder
+.idead
+.claude/
+.codex/
+.superpowers/
+

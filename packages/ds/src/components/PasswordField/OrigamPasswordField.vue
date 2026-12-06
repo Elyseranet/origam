@@ -29,13 +29,12 @@
 						:disabled="isDisabled"
 						:error="isValid === false"
 						:focused="isFocused"
-						:role="role"
 						v-bind="{...fieldProps}"
 						@click="handleControlClick"
 						@mousedown="handleControlMousedown"
 						@click:clear="handleClear"
-						@click:prepend-inner="handleClickPrependInner"
-						@click:append-inner="handleClickAppendInner"
+						@click:prepend-inner="prependInnerRelay"
+						@click:append-inner="appendInnerRelay"
 				>
 					<template
 							v-if="slots.loader"
@@ -72,7 +71,7 @@
 						<slot name="prefix"/>
 					</template>
 
-					<template #default="{class: fieldSlotClass, ref, ...fieldSlotProps}">
+					<template #default="{class: fieldSlotClass, ref, isActive: fieldIsActive, isFocused: fieldIsFocused, ...fieldSlotProps}">
 						<div
 								:class="fieldSlotClass"
 								data-no-activator=""
@@ -104,7 +103,7 @@
 												<div class="origam-password-field__validate">
 													<origam-icon
 															:color="isChecked(info.key) ? 'success' : 'accent'"
-															:icon="isChecked(info.key) ? MDI_ICONS.CHECK_CIRCLE_OUTLINE : MDI_ICONS.CLOSE_CIRCLE_OUTLINE"
+															:icon="isChecked(info.key) ? 'mdi:mdi-check-circle-outline' : 'mdi:mdi-close-circle-outline'"
 													/>
 												</div>
 												<div
@@ -120,16 +119,17 @@
 							</origam-menu>
 							<slot
 									name="default"
-									v-bind="{ref, ...fieldSlotProps}"
+									v-bind="{ref, isActive: fieldIsActive, isFocused: fieldIsFocused, ...fieldSlotProps}"
 							/>
 							<input
 									ref="inputRef"
-									v-intersect="intersect"
+									v-intersect.once="intersect"
 									:autofocus="autofocus"
 									:disabled="isDisabled"
 									:name="name"
 									:placeholder="placeholder"
 									:readonly="isReadonly"
+									:role="role"
 									:size="1"
 									:type="currentType"
 									:value="model"
@@ -249,9 +249,9 @@
 							>
 								<origam-icon
 										class="origam-password-field__requirement-icon"
-										:icon="isRuleSatisfied(rule) ? MDI_ICONS.CHECK_CIRCLE_OUTLINE : MDI_ICONS.CLOSE_CIRCLE_OUTLINE"
+										:icon="isRuleSatisfied(rule) ? 'mdi:mdi-check-circle-outline' : 'mdi:mdi-close-circle-outline'"
 								/>
-								<span class="origam-password-field__requirement-label">{{ rule.label }}</span>
+								<span class="origam-password-field__requirement-label">{{ ruleLabel(rule) }}</span>
 							</li>
 						</ul>
 						<div
@@ -266,8 +266,8 @@
 											isRuleSatisfied(rule) ? 'origam-password-field__requirement-chip--satisfied' : 'origam-password-field__requirement-chip--pending'
 										]"
 									:bg-color="isRuleSatisfied(rule) ? 'success' : undefined"
-									:prepend-icon="isRuleSatisfied(rule) ? MDI_ICONS.CHECK_CIRCLE_OUTLINE : MDI_ICONS.CLOSE_CIRCLE_OUTLINE"
-									:text="rule.label"
+									:prepend-icon="isRuleSatisfied(rule) ? 'mdi:mdi-check-circle-outline' : 'mdi:mdi-close-circle-outline'"
+									:text="ruleLabel(rule)"
 									:data-requirement-id="rule.id"
 									:data-satisfied="isRuleSatisfied(rule) ? 'true' : 'false'"
 							/>
@@ -318,21 +318,19 @@
 	import { useAdjacentInner } from '../../composables/Commons/adjacentInner.composable'
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { BORDER_PROP_KEYS } from '../../consts/Commons/border.const'
-	import { DEFAULT_PASSWORD_REQUIREMENTS, REQUIREMENT_MIN_LENGTH, REQUIREMENT_NUMBER, REQUIREMENT_SPECIAL, REQUIREMENT_TINY, REQUIREMENT_UPPERCASE } from '../../consts/PasswordField/password-field.const'
+	import { DEFAULT_MIN_LENGTH, DEFAULT_PASSWORD_REQUIREMENTS, REQUIREMENT_MIN_LENGTH, REQUIREMENT_NUMBER, REQUIREMENT_SPECIAL, REQUIREMENT_TINY, REQUIREMENT_UPPERCASE } from '../../consts/PasswordField/password-field.const'
 	import vIntersect from '../../directives/Intersect/intersect.directive'
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 	import { TEXT_FIELD_TYPE } from '../../enums/TextField/text-field.enum'
-	import type { IPasswordFieldProps, IPasswordFieldSlots } from '../../interfaces/PasswordField/password-field.interface'
+	import type { IPasswordFieldProps, IPasswordFieldSlots, IPasswordFieldEmits } from '../../interfaces/PasswordField/password-field.interface'
 	import type { IPasswordRequirement } from '../../interfaces/PasswordField/password-requirement.interface'
 
-	import type { IPasswordFieldEmits } from '../../interfaces/PasswordField/password-field.interface'
 	import type { TOrigamField } from '../../types/Field/field.type'
 	import type { TOrigamInput } from '../../types/Input/input.type'
 	import type { TOrigamMenu } from '../../types/Menu/menu.type'
@@ -352,10 +350,9 @@
 	 *     so consumers don't have to repeat the regex in their `rules`.
 	 ********************************************************/
 	const props = withDefaults(defineProps<IPasswordFieldProps>(), {
-		minLength: 8,
 		eager: true,
-		offIcon: MDI_ICONS.EYE_OFF,
-		onIcon: MDI_ICONS.EYE_OUTLINE,
+		offIcon: 'mdi:mdi-eye-off',
+		onIcon: 'mdi:mdi-eye-outline',
 		menuProps: () => ({
 			closeDelay: 250,
 			closeOnContentClick: true,
@@ -394,8 +391,8 @@
 	 ********************************************************/
 
 	const {
-		onClickPrependInner: handleClickPrependInner,
-		onClickAppendInner: handleClickAppendInner
+		appendInnerRelay,
+		prependInnerRelay
 	} = useAdjacentInner(props)
 
 	/*********************************************************
@@ -412,12 +409,12 @@
 	 * `autofocus` is set. Avoids stealing focus from off-screen forms.
 	 ********************************************************/
 	const handleIntersect = (isIntersecting: boolean, entries: IntersectionObserverEntry[]) => {
-		if (!props.autofocus || !isIntersecting) return
+		if (!props.autofocus || !isIntersecting) { return }
 
 		;(entries[0].target as HTMLInputElement)?.focus?.()
 	}
 	const intersect = computed(() => {
-		return [{handler: handleIntersect}, null, ['once']]
+		return {handler: handleIntersect}
 	})
 
 	/*********************************************************
@@ -517,7 +514,7 @@
 	 ********************************************************/
 	const infos = computed(() => {
 		const localeInfos: { [key: string]: any } = {
-			minLength: REQUIREMENT_MIN_LENGTH(props.minLength)
+			minLength: REQUIREMENT_MIN_LENGTH(props.minLength ?? DEFAULT_MIN_LENGTH)
 		}
 
 		if (props.needTiny) localeInfos.tiny = REQUIREMENT_TINY
@@ -597,6 +594,10 @@
 		return !!props.strengthBar || hasInlineRequirements.value
 	})
 
+	const ruleLabel = (rule: IPasswordRequirement): string => {
+		return rule.labelKey ? t(rule.labelKey, rule.labelParams) : rule.label
+	}
+
 	const isRuleSatisfied = (rule: IPasswordRequirement): boolean => {
 		const v = (model.value ?? '').toString()
 		try {
@@ -651,12 +652,23 @@
 	const enrichedRules = computed(() => {
 		const base = Array.isArray(props.rules) ? [...props.rules] : []
 
+		/*********************************************************
+		 * #1334 — the length rule is opt-in: explicit `minLength`, `requirements`
+		 * or `strengthBar`. An empty value is left to the caller's `rules` / `required`.
+		 ********************************************************/
+		const lengthEnforced = props.minLength != null || props.requirements === true || !!props.strengthBar
+
 		Object.keys(infos.value).forEach((key) => {
+			if (key === 'minLength' && !lengthEnforced) return
+
 			const info = infos.value[key]
 
 			base.push((value: any) => {
-				return info.reg.test(value || '') ||
-						t('origam.validation.must_contains', {value: info.message})
+				if (!value || info.reg.test(value)) return true
+
+				if (key === 'minLength' && props.minLengthMessage) return props.minLengthMessage
+
+				return t('origam.validation.must_contains', {value: t(info.messageKey, {count: info.count})})
 			})
 		})
 
@@ -666,7 +678,13 @@
 	/*********************************************************
 	 * Props passed down
 	 ********************************************************/
-	const [rootAttrs, inputAttrs] = filterInputAttrs(attrs)
+	/*********************************************************
+	 * #1110 — computed, not a setup snapshot: attrs set after mount
+	 * (aria-invalid…) must reach the <input>.
+	 ********************************************************/
+	const filteredAttrs = computed(() => filterInputAttrs(attrs))
+	const rootAttrs = computed(() => filteredAttrs.value[0])
+	const inputAttrs = computed(() => filteredAttrs.value[1])
 	/*********************************************************
 	 * inputProps
 	 *
@@ -687,10 +705,10 @@
 		 * Withheld from the INPUT (no notch, its top edge crosses the floating
 		 * label) and handed to the FIELD's notched outline instead.
 		 ********************************************************/
-		return origamInputRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'focused', ...BORDER_PROP_KEYS])
+		return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'elevation', ...BORDER_PROP_KEYS])
 	})
 	const fieldProps = computed(() => {
-		return origamFieldRef.value?.filterProps(props, ['class', 'id', 'active', 'dirty', 'disabled', 'focused', 'error', 'style'])
+		return filterPropsOf(OrigamField, props, ['class', 'id', 'active', 'dirty', 'disabled', 'focused', 'error', 'style'])
 	})
 	const resolvedMenuProps = computed(() => {
 		return {

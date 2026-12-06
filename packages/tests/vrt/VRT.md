@@ -1,8 +1,7 @@
 # Visual regression testing (VRT) — mode d'emploi
 
 Filet de non-régression **visuelle** et **déterministe**, établi en réponse
-à ADR-005 (`packages/docs/internal/adr-005-variant-as-props-preset.md`,
-branche `docs/adr-005-variant-props-preset`) : la migration `variant` (CSS →
+à ADR-005 (`adr/adr-005-variant-as-props-preset.md`) : la migration `variant` (CSS →
 préconfiguration de props) peut faire cesser silencieusement un variant de
 peindre — aucun test de type ne voit ça, et sur 175 specs e2e une seule
 appelait `toHaveScreenshot` (`e2e/icons.spec.ts:522`, sans image de
@@ -69,7 +68,7 @@ Pourquoi pas une simple tolérance de pixels sur un run natif macOS/Linux ?
 Testé implicitement en écrivant cette suite : la police `Inter` posée par
 le design system (`--origam-font__family---sans: Inter, 'Helvetica Neue',
 Arial, sans-serif`) n'est **pas** embarquée en `@font-face` — aucun fichier
-`.woff`/`.woff2` dans `packages/ds` ni `packages/stories`. Le navigateur
+`.woff`/`.woff2` dans `packages/ds`. Le navigateur
 retombe donc sur la police système, qui diffère entre macOS (Helvetica
 Neue / San Francisco) et Ubuntu (Liberation Sans / DejaVu Sans selon
 fontconfig) : les glyphes n'ont ni la même chasse ni le même antialiasing.
@@ -91,8 +90,8 @@ puisse jamais atterrir dans un commit.
 - `toHaveScreenshot(..., { animations: 'disabled', caret: 'hide' })` —
   gèle les animations/transitions CSS à leur état final avant la capture
   (déjà le défaut Playwright, explicité ici pour la lisibilité).
-- Le Variant story ciblé (`Prop — variant (VRT matrix)`,
-  `OrigamBtn.story.vue`) est **statique** : pas de `HstSelect`, pas
+- La scène ciblée (la matrice des 7 `variant`, servie par l'hôte du banc
+  `?bench=quiet`, #1727) est **statique** : rien n'est piloté après le montage, pas
   d'icône (`prependIcon`/`appendIcon`), pas de `loading`, pas de contenu
   aléatoire. Chaque bouton porte un `data-cy` fixe.
 - `document.fonts.ready` est attendu avant toute capture — même en
@@ -101,17 +100,11 @@ puisse jamais atterrir dans un commit.
 - `retries: 0` dans `playwright.vrt.config.ts` — voir plus bas, ce n'est
   pas un oubli.
 
-### 3. Le double-montage Histoire
+### 3. Pas de course entre deux arbres
 
-Voir `packages/tests/e2e/KNOWN_LIMITATIONS.md` pour le détail : chaque
-story s'exécute deux fois (document Histoire principal + iframe sandbox),
-pontées par un `postMessage` asynchrone. Conséquence directe pour cette
-suite : **on ne capture jamais un état atteint par interaction rapide**
-(frappe, clic, drag) — uniquement le rendu au repos d'un Variant statique,
-navigué directement par `variantId` (pas de clic sur un contrôle). C'est
-précisément le type de capture pour lequel la limitation documentée ne
-s'applique pas : il n'y a pas de course entre deux arbres réactifs
-puisqu'il n'y a pas de mutation d'état après le montage initial.
+La suite ne capture que le rendu au repos d'une scène statique du banc du
+playground : aucune mutation d'état après le montage initial, donc aucune
+interaction rapide (frappe, clic, drag) à synchroniser.
 
 ### 4. Le poids des images
 
@@ -125,28 +118,6 @@ puisqu'il n'y a pas de mutation d'état après le montage initial.
   automatiquement. Le diff du/des `.png` doit être revu (ouvrir l'image,
   confirmer que le changement est le changement *voulu*) avant d'être
   commité — au même titre qu'un changement de code.
-
-## Un détail qui a failli casser la suite existante
-
-`OrigamBtn.story.vue` compte 15 `<Variant>` avant ce lot ; `e2e/btn.spec.ts`
-(GREEN_SPECS, actuellement vert en CI) navigue vers plusieurs d'entre elles
-par **index numérique** (`variantUrl(5)` → `Events - click`, `variantUrl(14)`
-→ `Default`, etc. — recette documentée en tête de ce fichier). Une première
-version de ce lot insérait la nouvelle Variant `Prop — variant (VRT matrix)`
-au milieu du fichier (juste après `Prop — color & bgColor`), ce qui décalait
-de +1 l'index de tout ce qui suit — cassant silencieusement 10 tests
-`btn.spec.ts` (ils auraient continué à "passer" mais en pointant vers la
-mauvaise Variant, un faux-positif pire qu'un échec franc). Repéré avant
-commit en grep-comptant les `<Variant` avant/après l'édit, pas par un run
-qui aurait échoué bruyamment. **La nouvelle Variant est donc ajoutée en
-DERNIÈRE position** (index 15, après le Playground `Default`) — ce qui
-déroge à l'ordre canonique documenté dans `CLAUDE.md` (§ *Story file
-structure*, qui veut `Default` en dernier) mais préserve la stabilité des
-15 index existants, contrainte plus dure ici qu'une convention d'ordre. Si
-`btn.spec.ts` est un jour réécrit pour naviguer par titre plutôt que par
-index (la doc en tête du fichier appelle déjà l'utilisation de `getByText`
-comme filet côté clic manuel), cette Variant peut être déplacée à sa place
-canonique (juste après `Prop — color & bgColor`) sans risque.
 
 ## Lancer la suite
 
@@ -171,8 +142,8 @@ Nécessite Docker Desktop (ou équivalent) démarré. Le script
    macOS de l'hôte ; un volume nommé (`origam-vrt-pnpm-store`) cache le
    store pnpm entre deux runs pour ne pas re-télécharger le registre à
    chaque fois ;
-3. build les tokens + le Histoire statique (mêmes commandes que le job CI
-   `test-e2e`) ;
+3. build l'hôte statique du banc, `pnpm -F @origam/playground run build:bench` (même
+   commande que le job CI `vrt`) ;
 4. lance `playwright test --config=playwright.vrt.config.ts`.
 
 ### En CI
@@ -198,7 +169,7 @@ padding/ombre si).
    en échec, l'image attendue, l'image obtenue, et le diff pixel-à-pixel
    en surimpression.
 2. Si le changement est un **bug** (régression involontaire) : corriger le
-   composant/la story, relancer `pnpm test:vrt:docker` jusqu'au vert. Ne
+   composant, relancer `pnpm test:vrt:docker` jusqu'au vert. Ne
    PAS mettre à jour la baseline pour faire passer un bug.
 3. Si le changement est **voulu** (nouvelle valeur de design assumée) :
    voir la section suivante.
@@ -223,7 +194,7 @@ rappel que **la sensibilité de détection dépend du contraste réel entre
 l'état correct et l'état régressé**, pas seulement de l'existence d'une
 capture. Si une régression future sur `tonal` doit rester détectable à coup
 sûr, envisager un fond de page à contraste connu (gris moyen) plutôt que le
-blanc par défaut d'Histoire — non fait ici pour ne pas complexifier le
+blanc par défaut de l'hôte du banc — non fait ici pour ne pas complexifier le
 premier lot, à reconsidérer si un futur échec silencieux sur `tonal` est
 constaté.
 

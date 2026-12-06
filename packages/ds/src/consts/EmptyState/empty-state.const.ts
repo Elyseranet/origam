@@ -1,8 +1,6 @@
-import { EMPTY_STATE_PRESET, MDI_ICONS } from '../../enums'
-
-import type { TIntent } from '../../types/Commons/intent.type'
-import type { TEmptyStateAlign, TEmptyStatePreset, TEmptyStateSize } from '../../types/EmptyState/empty-state.type'
-import type { TIcon } from '../../types/Icon/icon.type'
+import { EMPTY_STATE_PRESET } from '../../enums/EmptyState/empty-state.enum'
+import type { IEmptyStatePresetConfig } from "../../interfaces"
+import type { TEmptyStateAlign, TEmptyStatePreset, TEmptyStateSize } from '../../types'
 
 /**
  * Closed list of valid `preset` values for `<OrigamEmptyState>`.
@@ -28,39 +26,25 @@ export const EMPTY_STATE_ALIGNS: ReadonlyArray<TEmptyStateAlign> = [
     'left'
 ]
 
-/**
- * Per-preset bundle: default icon + semantic intent.
- *
- * Consumers can override either side at the prop level (`icon` and
- * `iconColor`) without leaving the preset — the preset is the
- * "starting point", not a lock. The map is intentionally a plain
- * object so brand consumers can extend it through a defaults provider
- * in the future without touching the type.
- */
-export interface IEmptyStatePresetConfig {
-    icon: TIcon
-    intent: TIntent
-}
-
 export const EMPTY_STATE_PRESET_CONFIG: Record<TEmptyStatePreset, IEmptyStatePresetConfig> = {
     [EMPTY_STATE_PRESET.NO_DATA]: {
-        icon: MDI_ICONS.DATABASE_OFF_OUTLINE,
+        icon: 'mdi:mdi-database-off-outline',
         intent: 'neutral'
     },
     [EMPTY_STATE_PRESET.NO_RESULTS]: {
-        icon: MDI_ICONS.MAGNIFY_CLOSE,
+        icon: 'mdi:mdi-magnify-close',
         intent: 'neutral'
     },
     [EMPTY_STATE_PRESET.ERROR]: {
-        icon: MDI_ICONS.ALERT_CIRCLE_OUTLINE,
+        icon: 'mdi:mdi-alert-circle-outline',
         intent: 'danger'
     },
     [EMPTY_STATE_PRESET.OFFLINE]: {
-        icon: MDI_ICONS.WIFI_OFF,
+        icon: 'mdi:mdi-wifi-off',
         intent: 'warning'
     },
     [EMPTY_STATE_PRESET.LOCKED]: {
-        icon: MDI_ICONS.LOCK_OUTLINE,
+        icon: 'mdi:mdi-lock-outline',
         intent: 'secondary'
     }
 }

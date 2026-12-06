@@ -115,9 +115,8 @@
 	import { LIST_ITEM_ROLE } from '../../enums/List/list-item.enum'
 	import { OPEN_STRATEGY, SELECT_STRATEGY } from '../../enums/Commons/nested.enum'
 
-	import type { IListProps } from '../../interfaces/List/list.interface'
+	import type { IListProps, IListEmits, IListSlots } from '../../interfaces/List/list.interface'
 
-	import type { IListEmits, IListSlots } from '../../interfaces/List/list.interface'
 
 	import type { TFocusLocation } from '../../types/Commons/commons.type'
 
@@ -377,10 +376,19 @@
 		scoped
 >
 	.origam-list {
-		padding-block-start: var(--origam-list---padding-block-start, 8px);
-		padding-block-end: var(--origam-list---padding-block-end, 8px);
-		padding-inline-start: var(--origam-list---padding-inline-start, 0);
-		padding-inline-end: var(--origam-list---padding-inline-end, 0);
+		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
+		// `:where(.origam-list[data-v-hash])` = (0,0,0), so the
+		// scale-driven utility class (`.origam--p-6` from `padding="6"`)
+		// wins the cascade. Without it the scoped compiler pushes this
+		// rule to (0,2,0), beats the utility's (0,1,0), and the scale
+		// form of `padding` goes silently inert. Only the DEFAULT is
+		// lowered — modifier / state rules keep their (0,2,0).
+		:where(&) {
+			padding-block-start: var(--origam-list---padding-block-start, 8px);
+			padding-block-end: var(--origam-list---padding-block-end, 8px);
+			padding-inline-start: var(--origam-list---padding-inline-start, 0);
+			padding-inline-end: var(--origam-list---padding-inline-end, 0);
+		}
 
 		position: var(--origam-list---position, relative);
 		overflow: var(--origam-list---overflow, auto);
@@ -409,9 +417,109 @@
 		}
 
 		&--nav {
-			--origam-list---padding-inline: 8px;
+			// ⛔ #934 — this used to declare `--origam-list---padding-inline`,
+			// a name NOTHING reads. A custom property is not a shorthand: it
+			// expands to nothing, so `padding-inline-start/end` above kept
+			// resolving to the sheet's `--origam-space---0`. Measured on the
+			// marketing appbar menu across all 8 identities: list inline
+			// padding `0px/0px`, so the rows ran edge-to-edge inside the menu
+			// and their hover surface was clipped by the menu's own corner
+			// radius. The two longhands are the names the base rule reads.
+			--origam-list---padding-inline-start: var(--origam-space---1, 4px);
+			--origam-list---padding-inline-end: var(--origam-space---1, 4px);
+
+			// ⛔ L'AXE VERTICAL DOIT ETRE DECLARE ICI AUSSI, et pas seulement dans
+			// la feuille. Mesure du 2026-09-30, menu nav de la barre marketing sur
+			// les 8 identites : `--origam-list---padding-block-start/end` valait
+			// `0` sur SEPT d'entre elles, et `var(--origam-space---2)` sur la seule
+			// `origam`. La feuille (`light.css:1716`) donne bien 8px, mais la
+			// matrice de theme runtime emet `0` pour chaque marque, et `origam`
+			// n'y echappe que parce qu'elle porte encore le reset genere
+			// (`origam-reset.generated.ts`, cf. #609) qui le re-declare.
+			//
+			// Une declaration SUR L'ELEMENT bat celle de `:root` : la poser ici
+			// neutralise l'ecart entre identites sans toucher aux 7 themes. Le
+			// rendu passait de 5-7px en vertical contre 13-27px en inline — un
+			// facteur 4 sur cartoon et glass — a des gouttieres du meme ordre.
+			--origam-list---padding-block-start: var(--origam-space---1, 4px);
+			--origam-list---padding-block-end: var(--origam-space---1, 4px);
+
 			--origam-list-subheader---font-size: var(--origam-list__subheader---nav-font-size, 0.75rem);
-			--origam-list---indent-padding: var(--origam-list---indent-padding-nav, -8px);
+
+			// ⛔ INDENT A ZERO EN MODE NAV — il rendait les items ASYMETRIQUES.
+			// `OrigamListItem` calcule
+			// `padding-inline-start: calc(base + indent + density)` mais
+			// `padding-inline-end: calc(base + density)` : l'indent ne s'applique
+			// QU'AU COTE START. Avec -8px, un item de menu recevait donc 8px de
+			// moins a gauche qu'a droite. Mesure : du bord du menu au texte,
+			// `origam` 12px a gauche contre 20px a droite, `apple` 14/18,
+			// `ecom`/`editorial`/`geek` 13/17 — cinq identites sur huit
+			// desequilibrees.
+			//
+			// L'indent sert a decaler les niveaux IMBRIQUES ; un menu de
+			// navigation est plat, il n'a rien a indenter. Les listes imbriquees
+			// gardent `--origam-list---indent-padding` intact hors mode nav.
+			--origam-list---indent-padding: 0px;
+
+			// ⛔ HAUTEUR DE RANGEE RESSERREE — 48px -> 36px, decision de
+			// l'utilisateur (2026-09-30), et elle a un COUT qu'il a accepte en
+			// connaissance de cause.
+			//
+			// `OrigamListItem` calcule
+			// `min-height: max(calc(base + densite), 1.5rem)`. Avec la base de
+			// feuille a 56px et la densite compacte a -8px, une rangee de menu
+			// faisait 48px : les libelles restaient a 50px les uns des autres
+			// alors que les gouttieres venaient d'etre resserrees a 8-11px. C'est
+			// la hauteur de rangee, PAS une gouttiere, qui portait le reste du
+			// desequilibre signale.
+			//
+			// ⚠️ 36px passe SOUS la cible tactile de 44x44 recommandee par WCAG
+			// 2.5.5. Le compromis est assume pour un menu de navigation d'en-tete,
+			// dense et pointe a la souris. ⛔ NE PAS propager cette valeur aux
+			// listes hors mode `nav` : une liste de contenu garde 48px, et c'est
+			// pour cela que la declaration vit dans `&--nav` et nulle part
+			// ailleurs. La base ajoute la densite, donc on vise 44 pour obtenir 36
+			// en densite compacte.
+			--origam-list-item---min-height: var(--origam-list--nav---item-min-height, 44px);
+
+			// Le `min-height` seul ne suffit pas : mesure, la rangee rendait 40px
+			// et non 36, parce que le CONTENU la depassait — texte plus les 8px de
+			// padding haut et bas de l'item. On resserre donc aussi ce padding en
+			// mode nav, sinon la hauteur demandee reste theorique.
+			:deep(.origam-list-item) {
+				--origam-list-item---padding-block-start: var(--origam-list--nav---item-padding-block, 6px);
+				--origam-list-item---padding-block-end: var(--origam-list--nav---item-padding-block, 6px);
+			}
+
+			// ⛔ L'ECART ENTRE PASTILLES ETAIT NUL — le desequilibre signale.
+			// Mesure du 2026-09-30 sur le menu « Features » (10 items), 8
+			// identites : la pastille d'un item est en retrait de 12 a 15px a
+			// gauche ET a droite, mais l'ecart VERTICAL entre deux pastilles
+			// valait `0` sur SEPT identites sur huit (geek : 5px). Les rangees se
+			// touchent donc bord a bord pendant que les cotes respirent — un
+			// rapport infini, pas seulement desequilibre.
+			//
+			// La liste est un conteneur BLOC : pas de `gap` disponible sans la
+			// passer en flex, ce qui toucherait les ~200 consommateurs de
+			// `origam-list`. La marge entre freres adjacents obtient le meme
+			// resultat sans changer le mode de disposition, et ne s'applique qu'au
+			// mode nav.
+			// ⛔ `:deep()` EST OBLIGATOIRE ICI, et une regle scopee nue ne marche
+			// PAS. Mesure : l'item porte `data-v-5f5f508b` (OrigamListItem) et le
+			// scope de l'appelant, mais PAS `data-v-05b52ddf` (OrigamList) — les
+			// items arrivent par le SLOT, donc ils appartiennent au scope de celui
+			// qui les ecrit, pas a celui de la liste qui les recoit. Une regle
+			// scopee nue compile en `… .origam-list-item[data-v-05b52ddf]` et ne
+			// matche jamais : le premier essai a rendu un ecart de 0px, identique
+			// a l'etat d'avant. `:deep()` pose l'attribut sur l'ANCETRE, qui lui
+			// le porte.
+			// #1249 — a link row sits in `.origam-list-item-wrapper`, so adjacency is read on the wrapper too.
+			:deep(.origam-list-item + .origam-list-item),
+			:deep(.origam-list-item-wrapper + .origam-list-item-wrapper > .origam-list-item),
+			:deep(.origam-list-item-wrapper + .origam-list-item),
+			:deep(.origam-list-item + .origam-list-item-wrapper > .origam-list-item) {
+				margin-block-start: var(--origam-list--nav---item-gap, 2px);
+			}
 		}
 
 		&--rounded {
@@ -448,10 +556,6 @@
 
 		&--slim {
 			--origam-list-group---prepend-width: var(--origam-list---slim-prepend-width, 28px);
-		}
-
-		&--density-default {
-			--origam-list---density: 0px;
 		}
 
 		&--density-compact {

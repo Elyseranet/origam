@@ -77,7 +77,7 @@
   import OrigamLabel from '../Label/OrigamLabel.vue'
 
   import { useDensity } from '../../composables/Commons/density.composable'
-  import { useProps } from '../../composables/Commons/props.composable'
+  import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
   import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
   import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
   import { useStyle } from '../../composables/Commons/style.composable'
@@ -85,9 +85,8 @@
 
   import vRipple from '../../directives/Ripple/ripple.directive'
 
-  import type { ISelectionControlProps, ISelectionControlSlots } from '../../interfaces/SelectionControl/selection-control.interface'
+  import type { ISelectionControlProps, ISelectionControlSlots, ISelectionControlEmits } from '../../interfaces/SelectionControl/selection-control.interface'
 
-  import type { ISelectionControlEmits } from '../../interfaces/SelectionControl/selection-control.interface'
 
   import { deepEqual, matchesSelector, wrapInArray } from '../../utils/Commons/commons.util'
   import { filterInputAttrs } from '../../utils/Input/input.util'
@@ -163,7 +162,9 @@
   const modelValue = useVModel(props, 'modelValue')
 
   const trueValue = computed(() => {
-    return props.trueValue !== undefined ? props.trueValue : props.value !== undefined ? props.value : true
+    if (props.trueValue !== undefined) return props.trueValue
+    if (props.value !== undefined) return props.value
+    return true
   })
   const falseValue = computed(() => {
     return props.falseValue !== undefined ? props.falseValue : false
@@ -269,7 +270,7 @@
    ********************************************************/
 
   const labelProps = computed(() => {
-    return origamLabelRef.value?.filterProps(props, [ 'text', 'color', 'bgColor', 'border', 'elevation', 'class', 'style', 'id', 'for' ])
+    return filterPropsOf(OrigamLabel, props, [ 'text', 'color', 'bgColor', 'border', 'elevation', 'class', 'style', 'id', 'for' ])
   })
 
   const handleFocus = (e: FocusEvent) => {
@@ -306,11 +307,7 @@
   } = useStateEffect(props, isHover, undefined, hoverState, undefined, toRef(props, 'disabled'))
 
   const rippleProp = computed(() => {
-    if (props.ripple) {
-      return [ !props.disabled && !props.readonly, null, [ 'center', 'circle' ] ]
-    }
-
-    return [ false, null, [ 'center', 'circle' ] ]
+    return !!props.ripple && !props.disabled && !props.readonly && {center: true, circle: true}
   })
 
   /*********************************************************

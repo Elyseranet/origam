@@ -1,3 +1,6 @@
+import type { IReferenceRow } from '~/interfaces/reference-row.interface'
+import type { ICatalogImportable } from './catalog-import.interface'
+
 /**
  * Composable catalog entry — one row in the flat composable list displayed on /composables.
  * Grouped by domain (Commons, Theme, CssSupport, …) on the index page.
@@ -23,34 +26,6 @@ export interface IComposableEntry {
 }
 
 /**
- * One documented parameter for a composable (input or return value member).
- */
-export interface IComposableParam {
-    /** Parameter / return key name */
-    name: string
-    /** TypeScript type as a display string */
-    type: string
-    /** true = required parameter */
-    required?: boolean
-    /** Default value as plain text, e.g. "'auto'" or "ref(false)" */
-    defaultValue?: string
-    descriptionKey: string
-    descriptionFallback: string
-}
-
-/**
- * One return value member exposed by the composable.
- */
-export interface IComposableReturn {
-    /** Key name as returned, e.g. "colorClasses", "isActive" */
-    name: string
-    /** TypeScript type as a display string */
-    type: string
-    descriptionKey: string
-    descriptionFallback: string
-}
-
-/**
  * A runnable code snippet shown in the Examples section.
  */
 export interface IComposableExample {
@@ -64,7 +39,7 @@ export interface IComposableExample {
  * Full documentation object for one composable.
  * Consumed by /composables/[slug].vue.
  */
-export interface IComposableDoc {
+export interface IComposableDoc extends ICatalogImportable {
     /** Must match the catalog entry slug exactly */
     slug: string
     /** Composable function name, e.g. "useColor" */
@@ -85,12 +60,14 @@ export interface IComposableDoc {
      * Parameters accepted by the composable.
      * Maps to the real function parameters (destructured or named).
      */
-    params: IComposableParam[]
+    params: IReferenceRow[]
     /**
      * Return value members.
      * Maps to the real return object keys.
      */
-    returns: IComposableReturn[]
+    returns: IReferenceRow[]
+    /** Repo-relative path of the source file, as extracted from the DS — absent for a composable whose file no longer exists. */
+    sourceFile?: string
     /** 2-3 runnable usage examples */
     examples: IComposableExample[]
     /**

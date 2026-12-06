@@ -8,6 +8,12 @@ export const materialLightTheme: IOrigamTheme = {
             card: '28px',
             btn: '999px',
             pill: '999px',
+            // `xs` = M3 `md.sys.shape.corner.extra-small` = 4dp, vérifié dans la
+            // source de tokens Material (material-web
+            // `tokens/versions/v0_192/_md-sys-shape.scss` : `'corner-extra-small':
+            // … 4px`). Le rung manquait, donc `rounded="xs"` retombait sur le
+            // primitif DS (2px). C'est le rung que porte le MENU déroulant.
+            xs: '4px',
             sm: '12px',
             md: '16px',
             lg: '28px'
@@ -128,7 +134,7 @@ export const materialLightTheme: IOrigamTheme = {
         'origam-btn-group': { variant: 'elevated', rounded: 'lg', elevation: 1 },
         'origam-btn-toggle': { variant: 'tonal', rounded: 'lg', elevation: 1 },
         'origam-card': { rounded: 'lg', flat: false, border: false, elevation: 1 },
-        'origam-chip': { variant: 'tonal', rounded: 'lg', pill: true, border: false },
+        'origam-chip': { rounded: 'lg', pill: true, border: false },
         'origam-alert': { rounded: 'lg', elevation: 1 },
         // CHAMPS OUTLINED (correction utilisateur) — vérifié IFieldProps / ITextFieldProps
         // etc. acceptent `variant: 'outlined'` (TFieldVariant). `origam-select` était déjà
@@ -144,7 +150,24 @@ export const materialLightTheme: IOrigamTheme = {
         'origam-file-field': { rounded: 'lg' },
         'origam-color-picker-field': { rounded: 'lg' },
         'origam-code': { rounded: 'lg', elevation: 1 },
-        'origam-menu': { rounded: 'lg', elevation: 2 },
+        // ⛔ Menu déroulant ≠ tiroir de navigation. M3 donne au CONTENEUR de menu
+        // `md.sys.shape.corner.extra-small` (4dp) — pas `corner-extra-large`
+        // (28dp), qui est la forme du TIROIR et de ses destinations. Vérifié dans
+        // les sources Material : `material-web/tokens/versions/v0_192/
+        // _md-comp-menu.scss` → `'container-shape': … 'corner-extra-small'`, et
+        // `_md-sys-shape.scss` → `corner-extra-small: 4px`.
+        //
+        // `rounded: 'lg'` (= 28px ici) posait donc le traitement de TIROIR sur un
+        // MENU — 28px sur une ligne de 48px de haut, soit une pilule, exactement
+        // ce que le propriétaire a signalé comme « beaucoup trop fort ».
+        //
+        // ⚠️ Ce n'était PAS un rognage : mesuré, l'item ne déborde jamais de
+        // `.origam-menu__content` (`scrollWidth === clientWidth`, bord droit à
+        // 351.5 pour un conteneur à 363.5) et forcer `overflow: visible` ne
+        // change pas un pixel. Deux arcs de MÊME rayon (28px) laissaient un
+        // croissant blanc très fin au coin bas-droit, ce qui se lit comme une
+        // coupe à l'échelle 1×.
+        'origam-menu': { rounded: 'xs', elevation: 2 },
         'origam-table': { rounded: 'lg', border: false, elevation: 1 },
         // Avatar tonal container — vérifié IAvatarProps extends IColorProps,
         // IBgColorProps. bgSubtle/fgSubtle du token action.primary égalent déjà
@@ -249,8 +272,67 @@ export const materialLightTheme: IOrigamTheme = {
         // besoin. Couleurs actives via les vars dédiées
         // `--origam-pagination__item--is-active---*` (hooks propres, indépendants du
         // `--origam-btn---background-color-active` global — voir note bottom-nav).
-        'origam-list': { nav: true, rounded: 'lg' },
-        'origam-list-item': { rounded: 'lg' },
+        // ⛔ Même arbitrage que `origam-menu` ci-dessus, côté items. M3 donne aux
+        // items de liste `md.sys.shape.corner.none` (0) — vérifié dans
+        // `material-web/tokens/versions/v0_192/_md-comp-list.scss` :
+        // `'list-item-container-shape': … 'corner-none'`. Les 28px en pilule
+        // appartiennent à la DESTINATION DE TIROIR (`ShapeAppearance.Material3.
+        // Corner.Full` sur `itemShapeAppearance`, material-components-android
+        // `navigation/res/values/styles.xml`), et le site n'a aucun tiroir : les
+        // seuls `origam-list` du marketing vivent dans un `origam-menu`.
+        //
+        // ⚠️ Ces deux clés sont des DÉFAUTS GLOBAUX : le jour où le site gagne un
+        // vrai tiroir de navigation, il devra redemander la pilule explicitement
+        // (`rounded="full"` sur ses items), le DS n'ayant pas de canal « item de
+        // menu » vs « item de tiroir ». Noté dans #944.
+        // `paddingInline: 0` — PROP, pas cssVar, et c'est obligatoire : sur un
+        // `origam-list nav`, `OrigamList.vue:420-421` RE-DECLARE
+        // `--origam-list---padding-inline-start/end: var(--origam-space---2, 8px)`
+        // sur l'element lui-meme, depuis sa regle scopee. Une cssVar de theme,
+        // posee sur `[data-theme="material"]` a la racine, est HERITEE — elle ne
+        // peut pas battre une declaration locale sur l'element. La prop, elle,
+        // sort en style inline et gagne. (Meme mecanique que `paddingInline: 12`
+        // sur l'item juste en dessous.)
+        //
+        // Pourquoi 0 : mesure du budget d'encart, thème material, menu ouvert sur
+        // `[data-cy="nav-section-introduction"]`, identite et mode relus dans le
+        // meme `evaluate` :
+        //     haut   = contenu 4px + liste 0px + item 8px  = 12px
+        //     gauche = contenu 4px + liste 8px + item 12px = 24px
+        // Le libelle etait donc a 24px du bord du panneau a gauche contre 12px en
+        // haut — un rapport de 2, visible a l'oeil, signale par le proprietaire.
+        // Liste a 0 : la gauche tombe a 16px contre 12px en haut. C'est aussi ce
+        // que fait M3, dont le conteneur de menu n'a AUCUN padding horizontal
+        // (`md.comp.menu.container`, padding vertical 8px seulement) et confie la
+        // gouttiere du libelle a l'item (12px). La surbrillance devient encartee
+        // de 4px au lieu de 12px, soit quasi pleine largeur, ce que M3 fait aussi.
+        //
+        // ⛔ `glass` et `cartoon` portent la MEME valeur (8px) et NE SONT PAS
+        // alignes — decision du proprietaire, 2026-09-25, apres avoir vu les
+        // rendus. Ce n'est pas un oubli : chez eux la surbrillance est une
+        // PILULE qui flotte dans le panneau, et l'encart de 13px fait partie de
+        // l'identite ; ici c'est un rectangle M3, et un rectangle encarte se lit
+        // comme un defaut. Meme chiffre, deux intentions. Ne pas « harmoniser ».
+        'origam-list': { nav: true, rounded: 'none' },
+        // `paddingInline: 12` — PROP, pas cssVar : la gouttière interne du label
+        // valait 0px à gauche, mesurée. Le DS calcule
+        // `padding-inline-start: calc(base + indent + density)` et, sur un
+        // `origam-list nav` en densité compacte, `--origam-list---indent-padding`
+        // vaut -8px ET `--origam-list---density` -8px → `calc(12px - 8px - 8px)`
+        // = -4px, clampé à 0 (la fin ne reçoit que la densité → 4px). Le libellé
+        // touchait donc le bord gauche de la surbrillance ; la pilule de 28px le
+        // masquait, le rectangle M3 ne le masque plus. Défaut DS préexistant sur
+        // les 8 identités, ticket séparé — ici on repose la valeur par la prop,
+        // qui court-circuite le `calc()`.
+        // `xs` (= 4px ici) et non `none` : M3 donne `corner-none` à un item de
+        // liste parce que sa surbrillance est PLEINE LARGEUR ; la nôtre est
+        // encartée (12px de gouttière de chaque côté, cf. `.appbar-menu
+        // .origam-menu__content` + le padding de `origam-list`). Un rectangle à
+        // angles vifs flottant dans un conteneur arrondi n'est une forme M3 ni
+        // d'un côté ni de l'autre — on aligne donc l'item sur le rung du
+        // conteneur, `corner-extra-small`. Les deux rendus sont dans la PR ;
+        // arbitrage ouvert côté propriétaire.
+        'origam-list-item': { rounded: 'xs', paddingInline: 12 },
         // Title — ITitleProps extends ITypographyProps. `fontWeight:'regular'` (400,
         // valeur réelle de TFontWeight). `fontFamily` NON réglé ici : le thème fixe déjà
         // `--origam-title---font-family` / `--origam-font-family---heading` à Roboto via
@@ -411,6 +493,12 @@ export const materialDarkTheme: IOrigamTheme = {
             card: '28px',
             btn: '999px',
             pill: '999px',
+            // `xs` = M3 `md.sys.shape.corner.extra-small` = 4dp, vérifié dans la
+            // source de tokens Material (material-web
+            // `tokens/versions/v0_192/_md-sys-shape.scss` : `'corner-extra-small':
+            // … 4px`). Le rung manquait, donc `rounded="xs"` retombait sur le
+            // primitif DS (2px). C'est le rung que porte le MENU déroulant.
+            xs: '4px',
             sm: '12px',
             md: '16px',
             lg: '28px'
@@ -469,7 +557,27 @@ export const materialDarkTheme: IOrigamTheme = {
                 success: {
                     bg: '#81c784',
                     bgSubtle: 'rgba(110, 231, 183, 0.14)',
-                    fg: '#1b5e20',
+                    // ⛔ CORRECTIF CONTRASTE (Refs #871) : #1b5e20 (green-900)
+                    // sur #81c784 (green-300) = 3.91:1, echec WCAG AA.
+                    // #0d3b10 sur le meme fond = 6.32:1.
+                    //
+                    // ⚠️ Ce couple n'etait PAS dans les 7 de #871 : la sonde
+                    // de `dark-contrast.audit.mjs` ne rend qu'UNE intention
+                    // par famille de composant, donc elle ne peint jamais
+                    // `feedback.success`. Trouve par la spec statique
+                    // `TU/marketing/brand-palette-contrast.spec.ts`, qui lit
+                    // les couples dans l'objet de theme au lieu d'attendre
+                    // qu'un composant les affiche.
+                    //
+                    // On FONCE L'ENCRE plutot que d'eclaircir le conteneur :
+                    // c'est l'encre qui etait l'intruse. Les trois autres
+                    // intentions sombres tiennent 5.79 / 7.70 / 7.71 avec des
+                    // encres bespoke tres profondes (#3e0012, #3e2723,
+                    // #381e72 — aucune n'est une valeur de palette Material
+                    // non plus) ; success etait la seule a se contenter du
+                    // green-900 de la rampe. #0d3b10 la ramene dans la bande
+                    // de ses freres, et le conteneur green-300 ne bouge pas.
+                    fg: '#0d3b10',
                     fgSubtle: '#c5e1a5',
                     border: '#c5e1a5'
                 },

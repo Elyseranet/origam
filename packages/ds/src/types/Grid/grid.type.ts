@@ -53,4 +53,12 @@ export type TGridPlaceContent = TJustify | Extract<TAlign, 'stretch'>
  * literals — same naming convention, unrelated CSS property (gap, not
  * radius).
  */
-export type TGridGapSize = Exclude<TRoundedToken, 'none' | 'full'>
+export type TGridGapSize = Exclude<TRoundedToken, 'none' | '2xl' | 'full'>
+
+/*********************************************************
+ * TGridGap
+ *
+ * @description
+ * A gap: a size token, any CSS length string, or a number of pixels.
+ ********************************************************/
+export type TGridGap = TGridGapSize | string | number

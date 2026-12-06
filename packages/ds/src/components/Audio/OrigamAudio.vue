@@ -275,7 +275,6 @@
 
 	import { UNSEEDED } from '../../consts/Commons/vmodel.const'
 
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 
 	import type {
 		IAudioEmits,
@@ -289,6 +288,7 @@
 	import type { TAudioLoopMode } from '../../types/Audio/audio.type'
 
 	import { formatMediaTime } from '../../utils/Media/format-time.util'
+	import { warnAsyncRejection } from '../../utils/Commons/console.util'
 
 	/*********************************************************
 	 * Global
@@ -351,8 +351,8 @@
 	 * literal references (CLAUDE.md "no logic in templates" rule).
 	 ********************************************************/
 	const ICONS = {
-		LOADING: MDI_ICONS.LOADING,
-		ALERT: MDI_ICONS.ALERT_CIRCLE,
+		LOADING: 'mdi:mdi-loading',
+		ALERT: 'mdi:mdi-alert-circle',
 	}
 
 	/*********************************************************
@@ -568,10 +568,11 @@
 	// `withDefaults` resolves `loopMode` to `'none'` by default, so we
 	// only fall through to the legacy `loop` flag when `loopMode` was
 	// left at its default — never overriding an explicit non-'none' value.
-	const seedLoopMode = (): TAudioLoopMode =>
-		props.loopMode && props.loopMode !== 'none'
-			? props.loopMode
-			: (props.loop ? 'one' : 'none')
+	const seedLoopMode = (): TAudioLoopMode => {
+		if (props.loopMode && props.loopMode !== 'none') return props.loopMode
+
+		return props.loop ? 'one' : 'none'
+	}
 	watch(() => props.loopMode, (next) => {
 		if (next && next !== internalLoopMode.value) internalLoopMode.value = next
 	})
@@ -748,8 +749,13 @@
 	 * and stays suppressed under `prefers-reduced-motion` (a11y) since
 	 * `resolvedAutoplay` already accounts for it.
 	 ********************************************************/
+	const onAsyncRejection = (err: unknown): void => warnAsyncRejection('OrigamAudio', err)
+	const playSafely = (): void => {
+		methods.play().catch(onAsyncRejection)
+	}
+
 	watch(resolvedAutoplay, (on) => {
-		if (on) void methods.play()
+		if (on) playSafely()
 	})
 
 	/*********************************************************
@@ -958,7 +964,7 @@
 
 		if (resolvedShuffle.value) {
 			setActiveTrack(pickRandomIndex())
-			void nextTick(() => { void methods.play() })
+			nextTick(playSafely).catch(onAsyncRejection)
 			return
 		}
 
@@ -966,10 +972,10 @@
 		const target = cur + 1
 		if (target < total) {
 			setActiveTrack(target)
-			void nextTick(() => { void methods.play() })
+			nextTick(playSafely).catch(onAsyncRejection)
 		} else if (resolvedLoopMode.value === 'all') {
 			setActiveTrack(0)
-			void nextTick(() => { void methods.play() })
+			nextTick(playSafely).catch(onAsyncRejection)
 		}
 	}
 
@@ -1067,7 +1073,7 @@
 		'OrigamAudio',
 		'waveformColor',
 		'the waveform paints from `currentColor`; this prop reaches no declaration.',
-		() => props.waveformColor !== undefined
+		() => props.waveformColor !== 'currentColor'
 	)
 	const hasColorProp = computed(() => !!props.color)
 	const hasBgColorProp = computed(() => !!props.bgColor)
@@ -1177,7 +1183,19 @@
 		display: flex;
 		flex-direction: column;
 		position: var(--origam-audio---position, static);
-		padding: var(--origam-audio---padding, 16px);
+		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
+		// `:where(.origam-audio[data-v-hash])` = (0,0,0), so the
+		// scale-driven utility class (`.origam--p-6` from `padding="6"`)
+		// wins the cascade. Without it the scoped compiler pushes this
+		// rule to (0,2,0) and beats the utility's (0,1,0).
+		// Only the DEFAULT is lowered: `&--compact` below still declares
+		// `padding` at (0,2,0) and therefore still wins whenever the
+		// compact variant is active — which is the point of #950's
+		// decision (modifiers must never lose to a utility class).
+		:where(&) {
+			padding: var(--origam-audio---padding, 16px);
+		}
+
 		border-radius: var(--origam-audio---border-radius, var(--origam-radius---lg, 12px));
 		color: var(--origam-audio---color, var(--origam-color__text---primary));
 		background-color: var(--origam-audio---background-color, var(--origam-color__surface---raised));
@@ -1236,6 +1254,27 @@
 			}
 		}
 
+		/*
+		 * ⛔ #594 — SEPT tokens `--origam-audio*` que les feuilles declarent et
+		 * que ce SCSS ne lit pas. Ils restent en baseline
+		 * `token-var-channels-dormant.json` :
+		 *
+		 *   · `__cover---border-radius` (radius---md = 8px) — la pochette est un
+		 *     DISQUE : `border-radius: 50%` ci-dessous, sillons concentriques et
+		 *     trou de broche compris. Cabler par le nom transformerait le vinyle
+		 *     en carre arrondi. Exemple type du « ne jamais cabler un orphelin
+		 *     sur la foi de son nom » ;
+		 *   · `__artist---color`, `__album---color`, `__duration---color`
+		 *     (text---secondary) — les trois elements existent, mais leur
+		 *     couleur vient de `.origam-audio__meta`, en
+		 *     `color-mix(in srgb, currentColor 60%, transparent)`. La valeur
+		 *     declaree est une AUTRE couleur ;
+		 *   · `__body---gap` (space---3), `__compact---body-gap` (space---2) —
+		 *     aucune classe `.origam-audio__body` dans le template ;
+		 *   · `__transport---btn-icon-size` (20px) — la taille livree pour les
+		 *     boutons de la rangee est 16px (`__btn---icon-size`, cable), et le
+		 *     bloc `&__transport` est de toute facon un selecteur mort.
+		 */
 		&__cover {
 			margin: 0;
 			display: flex;
@@ -1437,6 +1476,27 @@
 			color: var(--origam-audio__waveform---color, color-mix(in srgb, currentColor 50%, transparent));
 		}
 
+		/*
+		 * ⛔ #594 — SELECTEURS MORTS, mesure du 2026-09-27. Ni
+		 * `.origam-audio__transport`, ni `__nav-btn`, ni `__play-btn`, ni
+		 * `__time`, ni `__spacer`, ni `__volume`, ni `__cast`, ni `__config`
+		 * n existent dans le template : la barre de transport a ete remplacee
+		 * par `OrigamMediaController` (`.origam-audio__controller`, ligne 65),
+		 * et ces blocs sont restes. Verifie sur les 45 variants de la story
+		 * dans Chromium — `document.querySelector` renvoie `null` partout.
+		 *
+		 * Consequence pour la campagne C2 : les tokens que ces regles lisent
+		 * (`__transport---min-height`, les quatre `__nav-btn---*`,
+		 * `__play-btn---color`, `__play-btn---icon-size`, `__time---color`)
+		 * sont LAISSES non declares a dessein. Les declarer ne deplacerait
+		 * aucun pixel — precisement parce que rien ne matche — mais graverait
+		 * dans le canal public des noms qu un theme pourrait regler sans
+		 * jamais rien voir changer. Ils restent en baseline
+		 * `token-var-channels.json` jusqu a ce que ces blocs soient soit
+		 * supprimes, soit recables sur le controleur (cf. #578).
+		 *
+		 * Meme cas une trentaine de lignes plus bas pour `&__playlist-artist`.
+		 */
 		&__transport {
 			display: flex;
 			align-items: center;
@@ -1529,8 +1589,22 @@
 			align-items: center;
 			gap: var(--origam-audio--error---gap, 6px);
 			padding: var(--origam-audio--error---padding, 8px 12px);
-			background-color: var(--origam-audio--error---background-color, var(--origam-color__status--error--bg, transparent));
-			color: var(--origam-audio--error---color, var(--origam-color__status--error---color, inherit));
+			/*
+			 * #594 — EFFONDREMENT de deux replis fantomes. Les deux lignes
+			 * lisaient `var(RUNG1, var(--origam-color__status--error---*, T))`.
+			 * Mesure : la famille `--origam-color__status--*` n est declaree
+			 * NULLE PART (zero occurrence en partie gauche dans
+			 * `assets/css/tokens/*` ni `assets/scss/tokens/*`) — c est une
+			 * grammaire fantome, et `--error--bg` y ecrivait meme `--bg` au
+			 * lieu de `---bg`. Les deux RUNG1 sont eux declares light ET dark
+			 * (`--origam-color__feedback--danger---bgSubtle` / `---fgSubtle`),
+			 * donc l echelon fantome etait INATTEIGNABLE par construction : il
+			 * ne peignait rien et ne pouvait rien peindre. Retire du site de
+			 * lecture — zero pixel deplace, deux canaux morts en moins, et pas
+			 * un nom faux grave dans le canal public.
+			 */
+			background-color: var(--origam-audio--error---background-color, transparent);
+			color: var(--origam-audio--error---color, inherit);
 			border-radius: var(--origam-audio--error---border-radius, var(--origam-radius---sm, 4px));
 			font-size: var(--origam-audio--error---font-size, 0.875rem);
 			grid-column: 1 / -1;
@@ -1669,6 +1743,14 @@
 			}
 		}
 
+		/*
+		 * ⛔ #594 — SELECTEUR MORT : aucune `.origam-audio__playlist-artist`
+		 * dans le template (la ligne de playlist rend un `OrigamListItem`,
+		 * dont le sous-titre porte `.origam-list-item__subtitle`, cable juste
+		 * au-dessus). `--origam-audio__playlist-artist---color` reste donc non
+		 * declare, pour la meme raison que le bloc `&__transport` : un canal
+		 * qui ne peint rien ne doit pas entrer dans la feuille publique.
+		 */
 		&__playlist-artist {
 			color: var(--origam-audio__playlist-artist---color, var(--origam-color__text---secondary));
 			font-size: 12px;

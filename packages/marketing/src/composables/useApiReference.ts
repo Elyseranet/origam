@@ -1,11 +1,11 @@
 /**
  * useApiReference — composable SSR-friendly pour les pages API Reference.
  *
- * Remplace les import.meta.glob('~/consts/<famille>/*.const.ts', {eager:true})
+ * Remplace les import.meta.glob('~/consts/<catégorie>/*.const.ts', {eager:true})
  * et les imports de const catalogue par des appels à l'API Nitro.
  *
  * Trois fonctions exportées :
- *  - useReferenceCatalog  → liste légère d'une famille (index pages)
+ *  - useReferenceCatalog  → liste légère d'une catégorie (index pages)
  *  - useReferenceDoc      → objet doc complet d'une entrée (slug pages)
  *  - useReferenceCategories → groupes d'affichage (remplace *_CATEGORIES)
  *
@@ -24,6 +24,9 @@
 import type { Ref, ComputedRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import type { ICatalogNeighbours } from '~/interfaces/catalog-neighbours.interface'
+import type { ICatalogCategoryTile } from '~/interfaces/catalog-tile.interface'
+import { referenceService } from '~/services/reference.service'
 import type { TReferenceKind } from '~/types/api-reference.type'
 
 export type { TReferenceKind } from '~/types/api-reference.type'
@@ -34,21 +37,39 @@ export type { TReferenceKind } from '~/types/api-reference.type'
  * Réutilise le cache Nuxt (même clé → un seul aller-réseau par page SSR).
  * Retourne un Ref<T[]> peuplé côté serveur.
  *
- * @param kind     - L'une des 8 familles DOC_KINDS.
+ * @param kind     - L'une des 8 catégories DOC_KINDS.
  * @param category - Filtre optionnel category/domain (transmis en query param).
  */
-export function useReferenceCatalog<T>(kind: TReferenceKind, category?: string) {
+export function useReferenceCatalog<T>(
+    kind: TReferenceKind,
+    category?: string,
+    options: { lazy?: boolean } = {},
+) {
     const { locale } = useI18n()
 
-    return useFetch<T[]>(`/api/reference/${kind}`, {
-        // `key` is a getter (not a plain string) and `locale` is passed as the
-        // Ref itself in `query` so both re-evaluate when the user switches
+    return useAsyncData<T[]>(
+        // `key` is a getter (not a plain string) and the locale is read inside
+        // the fetcher and watched, so both re-evaluate when the user switches
         // language client-side — a static key/query would keep serving the
         // first-rendered locale's payload forever.
-        key: () => `catalog:${kind}:${category ?? ''}:${locale.value}`,
-        query: { category, locale },
-        default: () => [] as T[],
-    })
+        // `lazy` : clé STATIQUE. Une clé réactive relance la requête dès que la locale
+        // change (Nuxt 4), même avec `immediate: false` et `watch: false` — la palette
+        // ⌘K téléchargerait alors les 8 catégories sans avoir jamais été ouverte.
+        // C'est l'appelant qui rafraîchit (`execute()`) quand il a des données à tenir à jour.
+        options.lazy
+            ? `catalog:${kind}:${category ?? ''}:lazy`
+            : () => `catalog:${kind}:${category ?? ''}:${locale.value}`,
+        () => referenceService.getCatalog<T>(kind, { category, locale: locale.value }),
+        {
+            default: () => [] as T[],
+            watch: [locale],
+            // `lazy` : ni SSR ni appel au montage — l'appelant déclenche `execute()`
+            // (palette ⌘K : le catalogue n'est payé qu'à la première ouverture).
+            // `watch: false` : un changement de locale ne re-télécharge rien tant
+            // que l'appelant n'a pas lui-même demandé les données.
+            ...(options.lazy ? { immediate: false, server: false, watch: false as const } : {}),
+        }
+    )
 }
 
 /**
@@ -62,7 +83,7 @@ export function useReferenceCatalog<T>(kind: TReferenceKind, category?: string) 
  * le pipeline SSR de Nuxt — un throw à l'intérieur du handler useAsyncData
  * est absorbé par useAsyncData et ne remonte pas au serveur.
  *
- * @param kind - L'une des 8 familles DOC_KINDS.
+ * @param kind - L'une des 8 catégories DOC_KINDS.
  * @param slug - Slug réactif (Ref / ComputedRef) ou string statique.
  */
 export async function useReferenceDoc<T>(
@@ -76,9 +97,7 @@ export async function useReferenceDoc<T>(
         () => slugRef.value ? `doc:${kind}:${slugRef.value}:${locale.value}` : `doc:${kind}:__skip`,
         async () => {
             if (!slugRef.value) return null
-            return await $fetch<T>(`/api/reference/${kind}/${slugRef.value}`, {
-                query: { locale: locale.value },
-            })
+            return await referenceService.getDoc<T>(kind, slugRef.value, { locale: locale.value })
         },
         {
             watch: [slugRef, locale],
@@ -91,12 +110,38 @@ export async function useReferenceDoc<T>(
             (result.error.value as any)?.statusCode ??
             (result.error.value as any)?.status ??
             0
+
+        /*
+         * ⛔ 404 : on NE LEVE PAS. On rend `null`, et la page affiche son
+         * propre etat « introuvable » — #855.
+         *
+         * Avant, toute erreur levait un `createError({ fatal: true })`. Les
+         * HUIT pages de detail (`components`, `types`, `enums`, `interfaces`,
+         * `consts`, `composables`, `utils`, `directives`) portent pourtant
+         * chacune un bloc `v-if="!catalogEntry"` avec son `data-cy`
+         * (`component-not-found`, `type-not-found`, …) — et ce bloc etait
+         * STRUCTURELLEMENT MORT : le composable levait avant que la page
+         * puisse rendre quoi que ce soit.
+         *
+         * Mesure avant : `/components/<slug-inconnu>` et
+         * `/types/<slug-inconnu>` rendaient tous deux **HTTP 500**, jamais
+         * l'etat de repli. Les specs qui l'attendent
+         * (`types.spec.ts:209`, `components.spec.ts:360`) echouaient donc
+         * sur un chemin que le produit ne pouvait pas emprunter.
+         *
+         * Les autres statuts continuent de lever : un 500 ou un 503 (base
+         * absente) n'est pas « cette entree n'existe pas », c'est une panne,
+         * et la masquer derriere un joli « introuvable » mentirait au
+         * visiteur comme au developpeur.
+         */
+        if (status === 404) {
+            return result
+        }
+
         throw createError({
-            statusCode: status === 404 ? 404 : 500,
+            statusCode: 500,
             fatal: true,
-            statusMessage: status === 404
-                ? `${kind} '${slugRef.value}' not found`
-                : `Failed to load ${kind} '${slugRef.value}'`,
+            statusMessage: `Failed to load ${kind} '${slugRef.value}'`,
         })
     }
 
@@ -113,12 +158,52 @@ export async function useReferenceDoc<T>(
  * (ex. "Layout"), jamais un couple *_key/*_fallback traduit — cf. le
  * commentaire de server/api/reference/categories/[kind].get.ts.
  *
- * @param kind - L'une des 8 familles DOC_KINDS.
+ * @param kind - L'une des 8 catégories DOC_KINDS.
  */
 export function useReferenceCategories(kind: TReferenceKind) {
     return useAsyncData<string[]>(
         `categories:${kind}`,
-        () => $fetch<string[]>(`/api/reference/categories/${kind}`),
+        () => referenceService.getCategories(kind),
         { default: () => [] },
+    )
+}
+
+/**
+ * Fetches the category tiles of one entity family (#1680): label key, aquarelle icon, curated order
+ * and count, read in `doc_category`. `key` is the value to compare to `entry.category`.
+ *
+ * Ne transmet PAS `?locale=` : la réponse porte des clés i18n, que l'appelant traduit.
+ */
+export function useReferenceCategoryTiles(kind: TReferenceKind) {
+    return useAsyncData<ICatalogCategoryTile[]>(
+        `category-tiles:${kind}`,
+        () => referenceService.getCategoryTiles(kind),
+        { default: () => [] },
+    )
+}
+
+/**
+ * Fetches the navigation of a detail page (#1032): previous / next entry in
+ * the category's INDEX order, and the entries of the other categories related to
+ * this one (stored relations only).
+ *
+ * Non bloquant : une erreur laisse `data` à `null` et les blocs de navigation
+ * ne se rendent pas — la fiche, elle, reste lisible. La clé est partagée par
+ * tous les blocs de la page : un seul aller-réseau.
+ *
+ * Ne transmet PAS `?locale=` : noms et slugs sont des identifiants de code.
+ */
+export function useCatalogNeighbours(
+    kind: TReferenceKind,
+    slug: Ref<string | null | undefined> | ComputedRef<string | null | undefined>,
+) {
+    return useAsyncData<ICatalogNeighbours | null>(
+        () => `neighbours:${kind}:${slug.value ?? '__skip'}`,
+        async () => {
+            if (!slug.value) return null
+
+            return await referenceService.getNeighbours(kind, slug.value)
+        },
+        { watch: [slug], default: () => null },
     )
 }

@@ -1,5 +1,6 @@
 import { PropType } from 'vue'
 import type { TEventProp } from '../../types/Commons/commons.type'
+import type { TComponentModule } from '../../types/Commons/component-module.type'
 
 export const IN_BROWSER = typeof window !== 'undefined' && typeof document !== 'undefined'
 
@@ -66,3 +67,42 @@ export const NAME_ATTR_TAGS: ReadonlySet<string> = new Set([
     'select',
     'textarea'
 ])
+
+/*********************************************************
+ * INTERNAL_COMPONENTS (#1249)
+ *
+ * @description
+ * Components that exist as `.vue` files but are NOT part of the public catalogue: never exported,
+ * never documented, never in the playground. The ONE list read by every tool that enumerates
+ * `components/**\/*.vue` as the public surface (guards, doc sync extractor, playground catalogue).
+ * `scripts/guards/lib/components.mjs` reads this array literal as text: keep it a plain array of
+ * string literals.
+ ********************************************************/
+export const INTERNAL_COMPONENTS = [
+    'OrigamListItemWrapper',
+    'OrigamListGroupActivator',
+    'OrigamVirtualScrollItem',
+    'OrigamDataTableGroupHeaderRow',
+    'OrigamDataTableHeadersCellMobile',
+    'OrigamListChildren'
+] as const
+
+/*********************************************************
+ * BASE_COMPONENTS (#1716)
+ *
+ * @description
+ * Foundation bricks other families build on, keyed by the module each one is the BASE of (ADR-006
+ * taxonomy). Classification only: no file moves before the 3.0.0 split (#1708). Not a global
+ * "commons": each brick belongs to its target module. Re-derived by
+ * `TU/origam/base-components-1716.spec.ts`, which fails if this drifts.
+ ********************************************************/
+export const BASE_COMPONENTS: Record<TComponentModule, readonly string[]> = {
+    core: [],
+    nav: [],
+    overlay: ['Overlay'],
+    feedback: [],
+    form: ['Input', 'Field', 'Picker', 'SelectionControl', 'Label', 'Messages', 'Counter'],
+    data: [],
+    media: [],
+    chart: []
+}

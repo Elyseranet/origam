@@ -1,10 +1,12 @@
 import { SUPPORTS_INTERSECTION } from '../../consts/Commons/commons.const'
 import type { IIntersectDirectiveBinding, IIntersectHtmlElement } from '../../interfaces/Commons/intersect.interface'
-import { unmountIntersect } from '../../utils/Commons/intersect.util'
+import { unmountIntersect, warnIntersectTupleBinding } from '../../utils/Commons/intersect.util'
 
 export const Intersect = {
     mounted (el: IIntersectHtmlElement, binding: IIntersectDirectiveBinding) {
         if (!SUPPORTS_INTERSECTION) return
+
+        warnIntersectTupleBinding(el, binding.value)
 
         /*********************************************************
          * ⛔ `handler` et `modifiers` sont relus a CHAQUE intersection,
@@ -38,9 +40,10 @@ export const Intersect = {
             : {options: {threshold: 0.1}}
 
         const observer = new IntersectionObserver((
-            entries: Array<IntersectionObserverEntry> = [],
+            initialEntries: Array<IntersectionObserverEntry> | undefined,
             observer: IntersectionObserver
         ) => {
+            const entries = initialEntries ?? []
             const _observe = el._observe?.[binding.instance!.$.uid]
             if (!_observe) return // Just in case, should never fire
 

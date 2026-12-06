@@ -7,6 +7,7 @@ import type { IChartSeries } from './chart-series.interface'
 
 import type { TChartMapMode } from '../../types/Chart/chart-map.type'
 import type { TIntent } from '../../types/Commons/intent.type'
+import type { TAnyString } from '../../types/Commons/commons.type'
 
 /**
  * A single choropleth data point keyed by ISO-3166-1 alpha-2 code.
@@ -31,7 +32,7 @@ export interface IChartMapRouteDatum {
     /** Optional flow weight — drives the stroke width via `Math.log(value + 1) * 1.5`. */
     value?: number
     /** Overrides `lineColor` for this route specifically. */
-    color?: TIntent | string
+    color?: TIntent | TAnyString
 }
 
 /**
@@ -100,20 +101,32 @@ export interface IChartMapProps extends IChartBaseProps {
     colorRange?: [TIntent | string, TIntent | string]
     /**
      * Fill colour for countries that have no value in the dataset.
-     * Default `'rgba(0,0,0,0.08)'`.
+     * Supports intent names and raw CSS strings, resolved the same way as
+     * `borderColor` / `lineColor` (#411 — was applied to `fill` verbatim,
+     * an intent keyword is invalid CSS there and the browser dropped the
+     * declaration, making dataless countries disappear under a theme).
+     * Default stays the literal `'rgba(0,0,0,0.08)'` — no intent token
+     * reproduces it: the literal is a semi-transparent SCRIM composited
+     * over whatever `bgColor` the chart itself renders on top of (so it
+     * self-adjusts to light/dark and to a custom `bgColor`), whereas an
+     * intent resolves to a fixed OPAQUE colour unrelated to the chart's
+     * own background. Swapping the default would trade an adaptive
+     * behaviour for a fixed one, not just move a pixel.
      */
-    defaultCountryFill?: string
+    defaultCountryFill?: TIntent | TAnyString
     /**
      * Stroke colour applied to all country path outlines.
-     * Default `'rgba(0,0,0,0.2)'`.
+     * Supports intent names and raw CSS strings, resolved the same way as
+     * `lineColor` (#411 — was a hardcoded literal the theme could not reach).
+     * Default `'neutral'`.
      */
-    borderColor?: string
+    borderColor?: TIntent | TAnyString
     /**
      * Default stroke colour for flight-route arcs.
      * Overridden per route via `IChartMapRouteDatum.color`.
      * Default `'primary'`.
      */
-    lineColor?: TIntent | string
+    lineColor?: TIntent | TAnyString
     /**
      * Radius in SVG pixels of the endpoint circles on each route.
      * Default `4`.

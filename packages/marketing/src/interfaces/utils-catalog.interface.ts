@@ -1,3 +1,6 @@
+import type { IReferenceRow } from '~/interfaces/reference-row.interface'
+import type { ICatalogImportable } from './catalog-import.interface'
+
 /**
  * Util catalog entry — one row in the flat helper list displayed on /utils.
  * Grouped by category (Commons, Bracket, …) on the index page.
@@ -25,32 +28,6 @@ export interface IUtilEntry {
 }
 
 /**
- * One documented parameter for a util function.
- */
-export interface IUtilParam {
-    /** Parameter key name */
-    name: string
-    /** TypeScript type as a display string */
-    type: string
-    /** true = required parameter */
-    required?: boolean
-    /** Default value as plain text, e.g. "'px'" or "{}" */
-    defaultValue?: string
-    descriptionKey: string
-    descriptionFallback: string
-}
-
-/**
- * The return value of a util function.
- */
-export interface IUtilReturn {
-    /** TypeScript return type as a display string */
-    type: string
-    descriptionKey: string
-    descriptionFallback: string
-}
-
-/**
  * A runnable code snippet shown in the Examples section.
  */
 export interface IUtilExample {
@@ -64,7 +41,7 @@ export interface IUtilExample {
  * Full documentation object for one util.
  * Consumed by /utils/[slug].vue.
  */
-export interface IUtilDoc {
+export interface IUtilDoc extends ICatalogImportable {
     /** Must match the catalog entry slug exactly */
     slug: string
     /** Util function name, e.g. "convertToUnit" */
@@ -85,12 +62,13 @@ export interface IUtilDoc {
      * Parameters accepted by the util.
      * Maps to the real function parameters.
      */
-    params: IUtilParam[]
+    params: IReferenceRow[]
     /**
-     * Return value description.
+     * Return value description — a single row (a function has one return
+     * type), never an array, unlike every other table on these pages.
      * Maps to the real function return type.
      */
-    returns: IUtilReturn
+    returns: IReferenceRow
     /**
      * Source path relative to repo root, e.g.
      * "packages/ds/src/utils/Commons/commons.util.ts"

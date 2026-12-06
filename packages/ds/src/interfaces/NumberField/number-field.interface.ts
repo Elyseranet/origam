@@ -11,10 +11,10 @@ import type {
     IInputProps,
     IInputSlots
 } from '../Input/input.interface'
-import type { IVariantProps } from '../Commons/variant.interface'
+import type { IInputVariantProps } from '../Commons/variant.interface'
 import type { TIcon } from '../../types/Icon/icon.type'
 
-export interface INumberFieldProps extends IFieldProps, IInputProps, IVariantProps {
+export interface INumberFieldProps extends IFieldProps, IInputProps, IInputVariantProps {
     autofocus?: boolean
     placeholder?: string
     persistentPlaceholder?: boolean
@@ -33,6 +33,14 @@ export interface INumberFieldProps extends IFieldProps, IInputProps, IVariantPro
     holdRepeat?: number
     split?: boolean
     hideControls?: boolean
+    /*********************************************************
+     * clamp
+     *
+     * @description
+     * Bounds the value to `min`/`max` on blur and on write (default `true`).
+     * `false` keeps an out-of-range value so validation can reject it.
+     ********************************************************/
+    clamp?: boolean
     compact?: boolean
     /*********************************************************
      * decrementAriaLabel / incrementAriaLabel

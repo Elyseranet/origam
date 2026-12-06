@@ -6,7 +6,7 @@
  * `audit-unconsumed-props.mjs`. For every property name declared anywhere
  * under `src/interfaces/`, it greps the whole of `packages/ds/src` for that
  * identifier and reports the names whose ONLY occurrences are inside
- * `src/interfaces/` (and, optionally, docs/stories/tests).
+ * `src/interfaces/` (and, optionally, stories/tests).
  *
  * A name with zero occurrences outside the interfaces is dead for the whole
  * catalogue — no component, no composable, no SCSS, no template can be
@@ -84,9 +84,9 @@ const IFACE_DIR = join(SRC, 'interfaces')
 const libFiles = walk(SRC).filter((f) => !f.startsWith(IFACE_DIR) && /\.(ts|vue|scss|css)$/.test(f))
 const libCorpus = libFiles.map((f) => ({ f, txt: read(f) }))
 
-/* consumer-side corpus: stories, docs, tests, marketing — a name used there
+/* consumer-side corpus: tests, marketing — a name used there
    but nowhere in src is still dead, but it proves the API was advertised. */
-const consumerDirs = ['stories', 'docs', 'tests', 'marketing'].map((d) => join(ROOT, 'packages', d)).filter((d) => {
+const consumerDirs = ['tests', 'marketing'].map((d) => join(ROOT, 'packages', d)).filter((d) => {
     try { return statSync(d).isDirectory() } catch { return false }
 })
 const consumerFiles = consumerDirs.flatMap((d) => walk(d))

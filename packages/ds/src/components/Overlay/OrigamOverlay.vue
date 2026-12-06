@@ -32,7 +32,7 @@
 					<div
 							v-show="isActive"
 							ref="contentEl"
-							v-click-outside="{ handler: handleClickOutside, closeConditional, include: () => [activatorEl] }"
+							v-click-outside="{ handler: handleClickOutside, closeConditional, include: () => activatorEl ? [activatorEl] : [] }"
 							:class="overlayContentClasses"
 							:style="overlayContentStyles"
 							v-bind="{ ...contentEvents, ...contentProps }"
@@ -85,9 +85,8 @@
 	import { LOCATION_STRATEGIES } from '../../enums/Commons/location.enum'
 	import { SCROLL_STRATEGIES } from '../../enums/Commons/scroll.enum'
 
-	import type { IOverlayProps } from '../../interfaces/Overlay/overlay.interface'
+	import type { IOverlayProps, IOverlayEmits, IOverlaySlots } from '../../interfaces/Overlay/overlay.interface'
 
-	import type { IOverlayEmits, IOverlaySlots } from '../../interfaces/Overlay/overlay.interface'
 
 	import type { TOrigamOverlayScrim } from '../../types/Overlay/overlay-scrim.type'
 	import type { TTransitionProps } from '../../types/Transition/transition.type'
@@ -95,6 +94,31 @@
 	import { animate } from '../../utils/Commons/animation.util'
 	import { convertToUnit } from '../../utils/Commons/commons.util'
 	import { getScrollParent } from '../../utils/Commons/scroll.util'
+
+	/*********************************************************
+	 * inheritAttrs — #853
+	 *
+	 * @description
+	 * The template's actual root is a FRAGMENT: the `activator` slot
+	 * (line 2) sits as a sibling of the `<template v-if="isMounted &&
+	 * hasContent">` block that wraps the `<Teleport>`. With a multi-root
+	 * template, Vue's automatic single-root attrs fallthrough cannot
+	 * apply, and — since `$attrs` is already explicitly forwarded onto
+	 * the teleported `<div>` below (`v-bind="{ ...scopeId, ...$attrs }"`)
+	 * — the automatic attempt is redundant, not missing. Without this
+	 * flag, Vue still runs its dev-only fallthrough check on every
+	 * render, finds the "fragment root" case, and logs a "Extraneous
+	 * non-props attributes" warning whose component trace serializes
+	 * every ancestor's props — including Vue Router's `RouteProvider`,
+	 * whose `vnode` prop is the entire page's reactive vnode graph
+	 * (~4.4 MB per occurrence, dominated by repeated "[Circular]").
+	 * `OrigamOverlay` backs every floating/teleported component (Menu,
+	 * Dialog, Tooltip, Snackbar, Picker, …), so this single flag removes
+	 * the warning at its only source rather than in each consumer.
+	 * Same defect family as #818 (a single missing `inheritAttrs` caused
+	 * 12 `aria-allowed-attr` violations).
+	 ********************************************************/
+	defineOptions({ inheritAttrs: false })
 
 	/*********************************************************
 	 * Global
@@ -184,7 +208,7 @@
 	const {teleportTarget} = useTeleport(computed(() => props.attach || props.contained))
 	const {hasContent, onAfterLeave} = useLazy(props, isActive)
 	const disableGlobalStack = computed(() => !!props.disableGlobalStack)
-	const {globalTop, localTop, stackStyles} = useStack(isActive, toRef(props, 'zIndex'), disableGlobalStack)
+	const {globalTop, snapshotTop, wasTopAt, localTop, stackStyles} = useStack(isActive, toRef(props, 'zIndex'), disableGlobalStack)
 	const {
 		activatorEl,
 		activatorRef,
@@ -286,7 +310,7 @@
 	const handleKeydown = (e: KeyboardEvent) => {
 		emits('keydown', e)
 
-		if (e.key === KEYBOARD_VALUES.ESC && globalTop.value) {
+		if (e.key === KEYBOARD_VALUES.ESC && wasTopAt(e)) {
 			if (!props.persistent) {
 				isActive.value = false
 				if (contentEl.value?.contains(document.activeElement)) {
@@ -299,8 +323,10 @@
 	if (IN_BROWSER) {
 		watch(isActive, val => {
 			if (val) {
+				window.addEventListener('keydown', snapshotTop, true)
 				window.addEventListener('keydown', handleKeydown)
 			} else {
+				window.removeEventListener('keydown', snapshotTop, true)
 				window.removeEventListener('keydown', handleKeydown)
 			}
 		}, {immediate: true})
@@ -309,6 +335,7 @@
 	onBeforeUnmount(() => {
 		if (!IN_BROWSER) return
 
+		window.removeEventListener('keydown', snapshotTop, true)
 		window.removeEventListener('keydown', handleKeydown)
 	})
 
@@ -321,14 +348,15 @@
 	 ********************************************************/
 	const router = useRouter()
 	useToggleScope(() => props.closeOnBack, () => {
-		useBackButton(router, (next) => {
+		useBackButton(router, () => {
 			if (globalTop.value && isActive.value) {
-				next(false)
 				if (!props.persistent) isActive.value = false
 				else animateClick()
-			} else {
-				next()
+
+				return false
 			}
+
+			return undefined
 		})
 	})
 

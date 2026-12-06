@@ -67,15 +67,14 @@
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
 
-	import type { ICheckboxProps, ICheckboxSlots } from '../../interfaces/Checkbox/checkbox.interface'
+	import type { ICheckboxProps, ICheckboxSlots, ICheckboxEmits } from '../../interfaces/Checkbox/checkbox.interface'
 
-	import type { ICheckboxEmits } from '../../interfaces/Checkbox/checkbox.interface'
 
 	import type { TOrigamCheckboxBtn } from '../../types/Checkbox/checkbox-btn.type'
 	import type { TOrigamInput } from '../../types/Input/input.type'
@@ -135,7 +134,7 @@
 	 ********************************************************/
 
 	const inputProps = computed(() => {
-		return origamInputRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'id', 'focused'])
+		return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'id', 'focused'])
 	})
 	/*********************************************************
 	 * checkboxBtnProps
@@ -161,7 +160,7 @@
 
 		if (!wasPropPassed('multiple')) excludes.push('multiple')
 
-		return origamCheckboxBtnRef.value?.filterProps(props, excludes)
+		return filterPropsOf(OrigamCheckboxBtn, props, excludes)
 	})
 
 	/*********************************************************

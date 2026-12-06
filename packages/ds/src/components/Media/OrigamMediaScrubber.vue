@@ -76,9 +76,8 @@
 
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
 
-	import type { IMediaScrubberProps, IMediaScrubberSlots } from '../../interfaces/Media/media-scrubber.interface'
+	import type { IMediaScrubberProps, IMediaScrubberSlots, IMediaScrubberEmits } from '../../interfaces/Media/media-scrubber.interface'
 
-	import type { IMediaScrubberEmits } from '../../interfaces/Media/media-scrubber.interface'
 
 	/*********************************************************
 	 * Global
@@ -311,21 +310,24 @@
 		return range.value * 0.05
 	}
 
+	function keyTarget (key: string, isVertical: boolean, step: number): number | null {
+		switch (key) {
+			case 'ArrowRight': return isVertical ? null : resolvedValue.value + step
+			case 'ArrowLeft': return isVertical ? null : resolvedValue.value - step
+			case 'ArrowUp': return isVertical ? resolvedValue.value + step : null
+			case 'ArrowDown': return isVertical ? resolvedValue.value - step : null
+			case 'PageUp': return resolvedValue.value + range.value * 0.1
+			case 'PageDown': return resolvedValue.value - range.value * 0.1
+			case 'Home': return resolvedMin.value
+			case 'End': return resolvedMax.value
+			default: return null
+		}
+	}
+
 	function onKeyDown (event: KeyboardEvent): void {
 		if (props.disabled) return
-		const isVertical = props.orientation === DIRECTION.VERTICAL
-		const step = keyStep()
-		let next: number | null = null
-
-		if (event.key === 'ArrowRight' && !isVertical) next = resolvedValue.value + step
-		else if (event.key === 'ArrowLeft' && !isVertical) next = resolvedValue.value - step
-		else if (event.key === 'ArrowUp' && isVertical) next = resolvedValue.value + step
-		else if (event.key === 'ArrowDown' && isVertical) next = resolvedValue.value - step
-		else if (event.key === 'PageUp') next = resolvedValue.value + range.value * 0.1
-		else if (event.key === 'PageDown') next = resolvedValue.value - range.value * 0.1
-		else if (event.key === 'Home') next = resolvedMin.value
-		else if (event.key === 'End') next = resolvedMax.value
-		else return
+		const next = keyTarget(event.key, props.orientation === DIRECTION.VERTICAL, keyStep())
+		if (next === null) return
 
 		event.preventDefault()
 		const snapped = props.step && props.step > 0
@@ -567,7 +569,17 @@
 		color: var(--origam-media-scrubber__tooltip---color, #ffffff);
 		font-size: 11px;
 		font-weight: 600;
-		font-family: var(--origam-font---family, system-ui, sans-serif);
+		/*
+		 * #595 — REFERENCE CORRIGEE : lisait `var(--origam-font---family, …)`,
+		 * un nom que AUCUNE feuille ne declare (zero occurrence en partie
+		 * gauche dans `assets/`). Ce composant retombait donc toujours sur
+		 * `system-ui` et ignorait la police du DS. Le barreau reel est
+		 * `--origam-font__family---sans` (primitive.css) = `Inter, 'Helvetica
+		 * Neue', Arial, sans-serif`. ⚠️ Change le rendu, volontairement. Le
+		 * repli `system-ui, sans-serif` reste en ceinture de securite si la
+		 * feuille de primitives n est pas chargee.
+		 */
+		font-family: var(--origam-font__family---sans, system-ui, sans-serif);
 		border-radius: 3px;
 		white-space: nowrap;
 		pointer-events: none;

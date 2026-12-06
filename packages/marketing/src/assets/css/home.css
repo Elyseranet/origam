@@ -1,0 +1,93 @@
+/*
+ * home.css — foundations partagées de la home (#1554, T2).
+ *
+ * Les sections Home* consomment ces variables et ces classes ; elles ne
+ * redéclarent ni largeur, ni gouttière, ni écart de section, ni taille de titre.
+ * Échelle typographique et largeur de la maquette v12 (#1594, décision du
+ * propriétaire : la maquette fait foi, contre l'échelle ×1,8 de #1554). Écart de section : l'image de la maquette
+ * (≈ 48 px entre deux contenus), pas les 96 px du kit JSON.
+ */
+:root {
+  /* Maquette v12 : contenu 1200 px au total (gouttière comprise), gouttière max(20px, 4vw). */
+  --home-gutter: max(20px, 4vw);
+  --home-container-max: calc(1200px - 2 * var(--home-gutter));
+  /* Padding vertical d'UNE section : deux sections voisines laissent 2 × 24 = 48 px. */
+  --home-section-gap: var(--origam-space---6, 1.5rem);
+
+  /* Échelle typographique de la maquette v12 (corps Sora 15 px / 1,6). */
+  --home-fs-h1: clamp(2.4rem, 4.6vw, 3.7rem);
+  --home-fs-h1-sentence: var(--home-fs-h1);
+  --home-fs-h2: clamp(1.8rem, 3.4vw, 2.6rem);
+  --home-fs-h2-cta: clamp(1.9rem, 3.6vw, 2.9rem);
+  --home-fs-h3: 1.125rem;
+  --home-fs-sub: 1.25rem;
+  --home-fs-lead: 1rem;
+  --home-fs-body: 0.9375rem;
+  --home-fs-small: 0.875rem;
+  --home-fs-eyebrow: 0.8125rem;
+  --home-fw-title: 700;
+  --home-lh-body: 1.6;
+  --home-lh-title: 1.1;
+  --home-ls-title: -0.03em;
+}
+
+/* Les sections de la home partagent la gouttière et la largeur de la maquette. */
+.home {
+  --site-gutter: var(--home-gutter);
+  --origam-title---font-weight: var(--home-fw-title);
+  --origam-title---letter-spacing: var(--home-ls-title);
+  --origam-title---line-height: var(--home-lh-title);
+
+  font-size: var(--home-fs-body);
+  line-height: var(--home-lh-body);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+/* Titres équilibrés comme la maquette. */
+.home :is(h1, h2) {
+  text-wrap: balance;
+}
+
+/* Un seul bord gauche pour toutes les sections : 1200 px au total, gouttière comprise. */
+.home-container {
+  --origam-container---padding-inline-start: var(--site-gutter);
+  --origam-container---padding-inline-end: var(--site-gutter);
+
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--home-container-max) + 2 * var(--site-gutter));
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+
+/* Le conteneur Origam redéclare sa largeur (0,2,0, par breakpoint) : sous `.home`, le conteneur de page garde celle de la maquette (fiches du catalogue, #1586). */
+.home .origam-container.home-container {
+  --origam-container---width: 100%;
+  --origam-container---max-width: calc(var(--home-container-max) + 2 * var(--site-gutter));
+}
+
+.home-section {
+  padding-block: var(--home-section-gap);
+}
+
+/* À poser sur un origam-text / origam-title : la marque dorée est décorative (CSS seul). */
+.home-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--home-fs-eyebrow);
+  font-weight: var(--origam-font__weight---semibold, 600);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--origam-color__text---primary);
+}
+
+.home-eyebrow::before {
+  content: '';
+  flex: none;
+  inline-size: 18px;
+  block-size: 24px;
+  background: image-set(url('/brand/enso/shared/gold-tick-60.avif') 1x, url('/brand/enso/shared/gold-tick-120.avif') 2x) center / contain no-repeat;
+  transform: rotate(28deg);
+}

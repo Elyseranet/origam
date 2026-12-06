@@ -22,6 +22,11 @@
  */
 
 import { expect, test, type Page } from '@playwright/test'
+import { requireMarketingDb } from './_support/require-marketing-db'
+import { waitForHydration } from './_support/hydration'
+
+// #835 — voir marketing-theme-builder.spec.ts pour le contexte complet.
+requireMarketingDb()
 
 const VIEWPORTS = [
     { width: 2560, height: 1400, label: '2560x1400' },
@@ -51,23 +56,21 @@ async function boxMetrics (page: Page, selector: string): Promise<IBoxMetrics | 
 
 async function gotoTheming (page: Page): Promise<void> {
     await page.goto('/theming')
-    await page.waitForLoadState('networkidle')
+    await waitForHydration(page)
 }
 
 test.describe('Theme Builder · viewport-height clipping', () => {
     for (const viewport of VIEWPORTS) {
-        test(`no clipped content at ${viewport.label} — nav, panel and generated code fully reachable`, async ({ page }) => {
+        test(`no clipped content at ${viewport.label} — nav, panel and topbar actions fully reachable`, async ({ page }) => {
             await page.setViewportSize({ width: viewport.width, height: viewport.height })
             await gotoTheming(page)
 
             const nav = page.locator('[data-cy="theming-nav"]')
             const panel = page.locator('[data-cy="theming-controls-panel"]')
-            const output = page.locator('[data-cy="theming-output"]')
-            const generatedCode = page.locator('[data-cy="theming-generated-code"]')
+            const generatedCode = page.locator('[data-cy="theming-view-code"]')
 
             await expect(nav).toBeVisible()
             await expect(panel).toBeVisible()
-            await expect(output).toBeVisible()
             await expect(generatedCode).toBeVisible()
 
             const navFooter = page.locator('.tb-nav__footer')
@@ -86,7 +89,7 @@ test.describe('Theme Builder · viewport-height clipping', () => {
             await generatedCode.scrollIntoViewIfNeeded()
             await expect(generatedCode).toBeInViewport()
 
-            for (const selector of ['.tb-nav__scroll', '.tb-panel__scroll', '.theming__output-code', '.theming']) {
+            for (const selector of ['.tb-nav__scroll', '.tb-panel__scroll', '.theming']) {
                 const metrics = await boxMetrics(page, selector)
                 if (!metrics) continue
                 expect(

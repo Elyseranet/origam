@@ -25,7 +25,7 @@
 					:aria-label="label"
 			>
 				<origam-btn
-						:icon="MDI_ICONS.MINUS"
+						:icon="'mdi:mdi-minus'"
 						:disabled="!canDecrease"
 						size="small"
 						data-cy="numberfield-compact-decrement"
@@ -52,7 +52,7 @@
 						@keydown="handleKeydown"
 				/>
 				<origam-btn
-						:icon="MDI_ICONS.PLUS"
+						:icon="'mdi:mdi-plus'"
 						:disabled="!canIncrease"
 						size="small"
 						data-cy="numberfield-compact-increment"
@@ -85,8 +85,8 @@
 			@click:clear="handleClear"
 			@click:prepend="handleClickPrepend"
 			@click:append="handleClickAppend"
-			@click:prepend-inner="handleClickPrependInner"
-			@click:append-inner="handleClickAppendInner"
+			@click:prepend-inner="prependInnerRelay"
+			@click:append-inner="appendInnerRelay"
 	>
 		<template
 				v-if="slots.prepend"
@@ -112,9 +112,12 @@
 			<slot name="loader"/>
 		</template>
 
-		<template #prependInner>
+		<template
+				v-if="hasPrependControls || slots.prependInner"
+				#prependInner
+		>
 			<div
-					v-if="!hideControls"
+					v-if="hasPrependControls"
 					class="origam-number-field__control"
 			>
 				<template v-if="split">
@@ -285,7 +288,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, getCurrentInstance, nextTick, onMounted, ref, shallowRef, StyleValue, useSlots, watch, watchEffect } from "vue"
+	import { computed, getCurrentInstance, nextTick, ref, shallowRef, StyleValue, useSlots, watch, watchEffect } from "vue"
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 	import OrigamDivider from '../Divider/OrigamDivider.vue'
 	import OrigamInput from '../Input/OrigamInput.vue'
@@ -296,19 +299,17 @@
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useHold } from '../../composables/NumberField/hold.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { UNSEEDED } from '../../consts/Commons/vmodel.const'
 
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 	import { TEXT_FIELD_TYPE } from '../../enums/TextField/text-field.enum'
 
-	import type { INumberFieldProps, INumberFieldSlots } from '../../interfaces/NumberField/number-field.interface'
+	import type { INumberFieldProps, INumberFieldSlots, INumberFieldEmits } from '../../interfaces/NumberField/number-field.interface'
 
-	import type { INumberFieldEmits } from '../../interfaces/NumberField/number-field.interface'
 
 	import type { TOrigamInput } from '../../types/Input/input.type'
 	import type { TOrigamTextField } from '../../types/TextField/text-field.type'
@@ -328,14 +329,15 @@
 		max: Number.MAX_SAFE_INTEGER,
 		step: 1,
 		precision: 0,
-		incrementIcon: MDI_ICONS.PLUS,
-		decrementIcon: MDI_ICONS.MINUS,
+		incrementIcon: 'mdi:mdi-plus',
+		decrementIcon: 'mdi:mdi-minus',
 		holdDelay: 500,
 		holdRepeat: 50,
 		border: true,
 		rounded: true,
 		centerAffix: true,
 		split: false,
+		clamp: true,
 		compact: false,
 		type: TEXT_FIELD_TYPE.NUMBER,
 		decrementAriaLabel: 'origam.number_field.aria_label.decrement',
@@ -399,7 +401,7 @@
 			val => val ?? null,
 			val => val == null
 					? val ?? null
-					: clamp(Number(val), props.min, props.max))
+					: props.clamp ? clamp(Number(val), props.min, props.max) : Number(val))
 
 	/*********************************************************
 	 * effectiveValidationValue (#696)
@@ -441,8 +443,8 @@
 	 ********************************************************/
 
 	const {
-		onClickPrependInner: handleClickPrependInner,
-		onClickAppendInner: handleClickAppendInner
+		appendInnerRelay,
+		prependInnerRelay
 	} = useAdjacentInner(props)
 
 	/*********************************************************
@@ -540,7 +542,7 @@
 			if (val === null || val === '') {
 				model.value = null
 				_inputText.value = null
-			} else if (!isNaN(Number(val)) && Number(val) <= props.max && Number(val) >= props.min) {
+			} else if (!isNaN(Number(val)) && (!props.clamp || (Number(val) <= props.max && Number(val) >= props.min))) {
 				model.value = Number(val)
 				_inputText.value = val
 			}
@@ -566,10 +568,6 @@
 	})
 
 	watch(() => props.precision, () => formatInputValue())
-
-	onMounted(() => {
-		clampModel()
-	})
 
 	/*********************************************************
 	 * Spinbutton role (non-compact input)
@@ -629,11 +627,9 @@
 				inputText.value = correctPrecision(model.value + props.step, inferredPrecision)
 				emits('increment', model.value)
 			}
-		} else {
-			if (canDecrease.value) {
-				inputText.value = correctPrecision(model.value - props.step, inferredPrecision)
-				emits('decrement', model.value)
-			}
+		} else if (canDecrease.value) {
+			inputText.value = correctPrecision(model.value - props.step, inferredPrecision)
+			emits('decrement', model.value)
 		}
 	}
 
@@ -744,7 +740,7 @@
 	}
 
 	const clampModel = () => {
-		if (controlsDisabled.value) return
+		if (controlsDisabled.value || !props.clamp) return
 
 		const actualText = _inputText.value ?? origamTextFieldRef.value?.value ?? null
 
@@ -814,8 +810,17 @@
 	 ********************************************************/
 
 	const textFieldProps = computed(() => {
-		return origamTextFieldRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'validationValue'])
+		return filterPropsOf(OrigamTextField, props, ['modelValue', 'class', 'style', 'validationValue'])
 	})
+
+	/*********************************************************
+	 * hasPrependControls
+	 *
+	 * @description
+	 * #1449 — the prepend-inner controls only exist in `split` mode
+	 * (otherwise they live in appendInner).
+	 ********************************************************/
+	const hasPrependControls = computed(() => props.split && !props.hideControls)
 
 	const hasAppendInner = computed(() => {
 		return slots.appendInner || !props.hideControls
@@ -866,8 +871,7 @@
 			if (val === '') {
 				model.value = null
 			} else if (!isNaN(Number(val))) {
-				const clamped = clamp(Number(val), props.min, props.max)
-				model.value = clamped
+				model.value = props.clamp ? clamp(Number(val), props.min, props.max) : Number(val)
 			}
 		}
 	})
@@ -933,7 +937,11 @@
 		}
 
 		:deep(.origam-field--appended) {
-			--origam-field---padding-end: 0;
+			// #800 — l'unite est obligatoire (`0` nu = `<number>`, jete toute
+			// declaration `max()` / `calc()` qui le lit). Sans effet de rendu ici
+			// (mesure Chromium) : `--padding-end` n'est pas un terme du plancher,
+			// il est passe tel quel comme seconde valeur de `padding-inline`.
+			--origam-field---padding-end: 0px;
 		}
 
 		&__control {
@@ -961,7 +969,9 @@
 			}
 
 			:deep(.origam-field--prepended) {
-				--origam-field---padding-start: 0;
+				// #800 — idem : l'unite est obligatoire. Sans effet de rendu, la
+				// cible etant `--prepended`, qui n'applique pas le plancher.
+				--origam-field---padding-start: 0px;
 			}
 		}
 
