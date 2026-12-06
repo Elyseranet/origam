@@ -32,7 +32,7 @@ export default defineConfig(({ mode }) => ({
     },
     /*
      * #1727 — the static host the e2e `bench` project serves (`vite build` +
-     * `vite preview`), as `E2E_STATIC=1` serves the built Histoire. `main.ts`
+     * `vite preview`). `main.ts`
      * awaits at top level, hence `esnext`. Output (`dist/`) stays inside this package
      * and is gitignored.
      *

@@ -36,8 +36,8 @@ export default defineConfig({
             }
         },
         vue(),
-        // Walk up to the repo root tsconfig.json so the @origam / @stories
-        // path aliases resolve consistently with the rest of the build.
+        // Walk up to the repo root tsconfig.json so the @origam
+        // path alias resolve consistently with the rest of the build.
         tsconfigPaths({
             projects: [resolve(REPO_ROOT, 'tsconfig.json')]
         })
@@ -164,7 +164,6 @@ export default defineConfig({
             include: [`${resolve(REPO_ROOT, 'packages/ds/src')}/**/*.{ts,vue}`],
             exclude: [
                 '**/*.d.ts',
-                '**/*.story.vue',
                 `${resolve(REPO_ROOT, 'packages/ds/src')}/index.ts`,
                 `${resolve(REPO_ROOT, 'packages/ds/src')}/**/index.ts`,
                 `${resolve(REPO_ROOT, 'packages/ds/src')}/interfaces/**`,

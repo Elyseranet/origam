@@ -6,7 +6,7 @@
  * Body keys are in **camelCase** (matching the *Doc shape returned by the
  * public GET /api/reference/:kind/:slug) — no client-side conversion needed:
  *   category, icon, descriptionKey, descriptionFallback,
- *   noteKey, noteFallback, storyUrl
+ *   noteKey, noteFallback
  *
  * [SRC] fields (kind, slug, name, definition, signature, tag, value,
  * sourceFile, packageNote, kindExtra, domain, parentSlug, …) are

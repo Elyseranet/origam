@@ -25,8 +25,6 @@
     "test:e2e": "playwright test",
     "test:e2e:audit": "node e2e/_support/run-guards.mjs",
     "test:e2e:audit:self": "node e2e/_support/run-guards.mjs --self-test",
-    "test:e2e:audit:titles": "node e2e/_support/audit-variant-titles.mjs",
-    "test:e2e:audit:pins": "node e2e/_support/audit-variant-pins.mjs",
     "test:e2e:playground": "playwright test -c playwright.playground.config.ts --project=chromium",
     "test:e2e:bench": "playwright test -c playwright.playground.config.ts --project=bench",
     "test:e2e:audit:coverage": "node e2e/_support/audit-spec-coverage.mjs",
@@ -50,7 +48,6 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
-    "@histoire/shared": "^1.0.0-beta.1",
     "@playwright/test": "^1.65.1",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vitest/coverage-v8": "5.1.0",

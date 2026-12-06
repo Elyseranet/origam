@@ -22,8 +22,8 @@ import { BENCH_PARAM } from '../consts/Commons/scene-param.const'
  * is resolved BEFORE mounting, so the registry can be seeded with the
  * definitions it names. See README, "Pilotage externe".
  *
- * #1727 — `?bench=1` reproduces the frame Histoire gave every story
- * (`packages/stories/histoire.setup.ts`): the DS's own `origamTheme` (its
+ * #1727 — `?bench=1` reproduces the frame Histoire (deleted) gave every
+ * story: the DS's own `origamTheme` (its
  * `components` block sets e.g. Btn's `size: 'small'`, which the e2e specs
  * assert), `data-theme="light"`, and the MDI icon font. Without the same
  * frame a migrated spec would measure a different render.
@@ -31,7 +31,7 @@ import { BENCH_PARAM } from '../consts/Commons/scene-param.const'
 const params = new URLSearchParams(window.location.search)
 const bench = params.has(BENCH_PARAM)
 
-// #1727 — before any `await`, as `histoire.setup.ts` did before the page's DOMContentLoaded: a spec that
+// #1727 — before any `await`, as Histoire's setup did before the page's DOMContentLoaded: a spec that
 // pins `data-theme` from its own DOMContentLoaded handler must run AFTER this write, never before it.
 if (bench) document.documentElement.setAttribute('data-theme', 'light')
 const knownNames = new Set(CATALOG_COMPONENT_NAMES)

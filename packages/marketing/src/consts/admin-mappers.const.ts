@@ -15,7 +15,6 @@ export const ENTRY_EDIT_MAP: ReadonlyMap<string, string> = new Map([
     ['descriptionFallback', 'description_fallback'],
     ['noteKey', 'note_key'],
     ['noteFallback', 'note_fallback'],
-    ['storyUrl', 'story_url'],
 ])
 
 /**
@@ -32,7 +31,7 @@ export const ENTRY_SRC_CAMEL = new Set([
     'created_at', 'updated_at', 'edited_by_user', 'editorial_locked_at', 'orphaned_at',
     // snake_case short names that coincide with DB column names not in ENTRY_EDIT_MAP
     'description_key', 'description_fallback',
-    'note_key', 'note_fallback', 'story_url',
+    'note_key', 'note_fallback',
 ])
 
 /** [ÉDIT] fields allowed on a doc_example POST or PATCH. */

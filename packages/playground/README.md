@@ -3,8 +3,9 @@
 Private package (`private: true`, `0.x` independent, never published — the
 monorepo's only npm publish remains `packages/ds`).
 
-It will eventually replace `packages/stories` (Histoire). **Nothing has been
-removed** from Histoire. Lots A–D (#1141–#1144) ship the embeddable component:
+It replaces `packages/stories` (Histoire), deleted in #1727: the component
+test bench (below) is the only place a component is exercised in a browser.
+Lots A–D (#1141–#1144) ship the embeddable component:
 inspector, editable controls, Code panel, events log, scene tree and snippets.
 
 ## What it will be
@@ -372,16 +373,16 @@ animation), the scene is reported ready rather than failed.
 E2E_PLAYGROUND_PORT=<free port> pnpm -F @origam/tests test:e2e:playground   # includes playground-external-scene.spec.ts
 ```
 
-## Banc de test — replacing Histoire (#1727)
+## Banc de test (#1727)
 
 `?bench=1` (with `?scene=` or `?component=`) renders **the scene alone**, in
-the frame Histoire's sandbox gave every story (`packages/stories/histoire.setup.ts`):
+the frame Histoire's sandbox used to give every story:
 `createOrigam({ themes: origamTheme })`, `data-theme="light"`, the MDI icon
 font, and an `<origam-app :full-height="false">` wrapper. No topbar, no
 inspector: a component spec measures the component, and an axe scan sees only
 it. Readiness, errors and `data-playground-instance` work as above.
 
-| Histoire feature | Bench equivalent |
+| What Histoire did (deleted) | Bench equivalent |
 |---|---|
 | `?variantId=<story>-<n>` | the Variant written as a scene (`?scene=`) |
 | `frameLocator('iframe[src*="__sandbox"]')` | none: the component is in the top document |

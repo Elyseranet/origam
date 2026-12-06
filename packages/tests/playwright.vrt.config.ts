@@ -6,8 +6,8 @@ import { scratchDirPatterns } from './scratch-dirs.const'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..', '..')
 
-/** Same knob as `playwright.config.ts` — the manifest guard reads it too. */
-const HISTOIRE_PORT = process.env.E2E_HISTOIRE_PORT ?? '6006'
+/** Same knob as `playwright.playground.config.ts`. */
+const PLAYGROUND_PORT = process.env.E2E_PLAYGROUND_PORT ?? '5183'
 
 /*
  * Standalone Playwright config for `pnpm -F @origam/tests test:vrt`.
@@ -46,11 +46,6 @@ export default defineConfig({
     testIgnore: scratchDirPatterns('./vrt'),
     outputDir: './vrt/.results',
 
-    // Same `reuseExistingServer` exposure as the e2e config, and worse here:
-    // a stale server would produce visually plausible screenshots against the
-    // wrong Variants, silently poisoning the baselines. See e2e-global-setup.ts.
-    globalSetup: './e2e-global-setup.ts',
-
     fullyParallel: false,
 
     forbidOnly: !!process.env.CI,
@@ -64,7 +59,7 @@ export default defineConfig({
     ],
 
     use: {
-        baseURL: `http://localhost:${HISTOIRE_PORT}`,
+        baseURL: `http://localhost:${PLAYGROUND_PORT}`,
         trace: 'retain-on-failure',
         screenshot: 'only-on-failure',
         video: 'off'
@@ -78,13 +73,16 @@ export default defineConfig({
     ],
 
     webServer: {
-        // The VRT suite only ever runs against the prebuilt static Histoire
-        // (never `histoire dev`) — HMR / cold Vite compiles are exactly the
-        // kind of non-determinism this suite must not depend on.
-        command: `pnpm -F @origam/stories exec histoire preview -p ${HISTOIRE_PORT}`,
+        // The VRT suite only ever runs against the prebuilt bench host
+        // (`pnpm -F @origam/playground run build:bench`, never the dev server) —
+        // HMR / cold Vite compiles are exactly the kind of non-determinism this
+        // suite must not depend on. `reuseExistingServer: false`: a stale server
+        // would produce visually plausible screenshots of ANOTHER build and
+        // silently poison the baselines (`--strictPort` makes a busy port fail).
+        command: `pnpm -F @origam/playground preview --port ${PLAYGROUND_PORT} --strictPort`,
         cwd: REPO_ROOT,
-        url: `http://localhost:${HISTOIRE_PORT}/stories/`,
-        reuseExistingServer: !process.env.CI,
+        url: `http://localhost:${PLAYGROUND_PORT}/`,
+        reuseExistingServer: false,
         timeout: 120_000
     }
 })

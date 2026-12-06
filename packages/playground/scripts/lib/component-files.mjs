@@ -23,8 +23,8 @@ export const COMPONENTS_DIR = path.join(REPO_ROOT, 'packages/ds/src/components')
 
 /**
  * Every tracked, non-story component SFC under `packages/ds/src/components`,
- * absolute and sorted. Stories are excluded: they are `packages/stories`
- * fixtures, not part of the published catalogue.
+ * absolute and sorted. `*.story.vue` files are excluded: they are
+ * not part of the published catalogue.
  */
 export function listComponentFiles () {
     const stdout = execFileSync(

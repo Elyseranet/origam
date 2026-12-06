@@ -75,7 +75,6 @@
             "field_icon": "Icône",
             "field_description_key": "Clé de description (i18n)",
             "field_description_fallback": "Description (fallback)",
-            "field_story_url": "URL de la story",
             "field_note_key": "Clé de note (i18n)",
             "field_note_fallback": "Note (fallback)",
             "field_slug": "Slug",
@@ -918,7 +917,6 @@
                 "title": "{name} · composants"
             },
             "external_links_label": "Ressources externes",
-            "story_link": "Voir la story",
             "doc_link": "Documentation complète",
             "not_found": {
                 "title": "Composant introuvable",
@@ -1042,7 +1040,6 @@
                 "props_count": "{count} props",
                 "family_count": "{count} dans la famille",
                 "source_label": "Source",
-                "story_label": "Story",
                 "docs_label": "Docs",
                 "import_label": "Copier l'import",
                 "import_copied": "Copié !",
@@ -3453,7 +3450,6 @@
             "category": "Directive",
             "external_links_label": "Ressources externes",
             "hero": {
-                "story_label": "Story",
                 "source_label": "Source",
                 "signature_copy_label": "Copier la signature de la directive"
             },
@@ -3875,7 +3871,6 @@
         "third_party": {
             "title": "Aucun tiers",
             "body": "Rien, sur les pages de ce site, n’est chargé depuis le serveur d’une autre entreprise. Les polices de caractères — Sora, Inter, Fraunces et JetBrains Mono — sont servies par ce site lui-même, depuis son propre dossier /fonts. Elles étaient auparavant demandées à Google Fonts, ce qui révélait votre adresse IP et votre navigateur à Google sur chaque page ; cette requête n’existe plus. Les dix-neuf pages publiques ont été chargées une à une avec le journal réseau ouvert, et aucune n’a contacté d’autre hôte que celui-ci.",
-            "embeds": "Les stories de composants et la documentation de référence sont des projets séparés, conservés dans le dépôt source. Ce site ne les publie plus et n’y renvoie plus : rien ici n’ouvre une page qui n’a pas été mesurée.",
             "links": "Les autres adresses externes de ce site — le dépôt GitHub, la page de don, Discord — sont de simples liens. Rien ne leur est demandé tant que vous ne cliquez pas."
         },
         "method": {

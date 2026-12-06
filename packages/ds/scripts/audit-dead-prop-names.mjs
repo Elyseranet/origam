@@ -84,9 +84,9 @@ const IFACE_DIR = join(SRC, 'interfaces')
 const libFiles = walk(SRC).filter((f) => !f.startsWith(IFACE_DIR) && /\.(ts|vue|scss|css)$/.test(f))
 const libCorpus = libFiles.map((f) => ({ f, txt: read(f) }))
 
-/* consumer-side corpus: stories, tests, marketing — a name used there
+/* consumer-side corpus: tests, marketing — a name used there
    but nowhere in src is still dead, but it proves the API was advertised. */
-const consumerDirs = ['stories', 'tests', 'marketing'].map((d) => join(ROOT, 'packages', d)).filter((d) => {
+const consumerDirs = ['tests', 'marketing'].map((d) => join(ROOT, 'packages', d)).filter((d) => {
     try { return statSync(d).isDirectory() } catch { return false }
 })
 const consumerFiles = consumerDirs.flatMap((d) => walk(d))

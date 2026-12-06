@@ -150,11 +150,11 @@ export function isConfigWiredInCi ({ ciYaml, scripts, scriptName, configFile }) 
  *
  * @returns Un message d'erreur, ou null si le balayage est exploitable.
  */
-export function blindnessCheck ({ allSpecs, histoireGated, marketingGated, playgroundOnDisk = [], playgroundListed = null, benchOnDisk = [], benchListed = null }) {
+export function blindnessCheck ({ allSpecs, defaultGated, marketingGated, playgroundOnDisk = [], playgroundListed = null, benchOnDisk = [], benchListed = null }) {
     if (!allSpecs.length) {
         return 'ZERO fichier de spec lu sur le disque. Un balayage vide n\'est pas un succes : le garde n\'a rien mesure.'
     }
-    if (!histoireGated.size) {
+    if (!defaultGated.size) {
         return 'Playwright --list (E2E_GREEN_ONLY=1) n\'a rendu AUCUN fichier. '
             + 'Soit GREEN_SPECS est vide — la CI n\'execute alors plus une seule spec — '
             + 'soit l\'extraction du rapport JSON est cassee. Dans les deux cas le verdict ne vaut rien.'

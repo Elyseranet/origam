@@ -140,22 +140,22 @@ push('le classement travaille sur des CHEMINS, pas des basenames', () => {
 /* ─── Non-vacuite : un balayage vide DOIT etre bloquant ─── */
 
 push('⛔ ZERO fichier lu sur le disque → BLOQUANT, jamais un PASS', () => {
-    const msg = blindnessCheck({ allSpecs: [], histoireGated: new Set(['a']), marketingGated: new Set(['b']) })
+    const msg = blindnessCheck({ allSpecs: [], defaultGated: new Set(['a']), marketingGated: new Set(['b']) })
     if (!msg) throw new Error('un balayage vide a ete accepte — c\'est exactement le defaut a empecher')
 })
 
-push('⛔ liste blanche Histoire vide → BLOQUANT (la CI n\'executerait plus rien)', () => {
-    const msg = blindnessCheck({ allSpecs: ['a.spec.ts'], histoireGated: new Set(), marketingGated: new Set(['b']) })
+push('⛔ liste blanche (config par defaut) vide → BLOQUANT (la CI n\'executerait plus rien)', () => {
+    const msg = blindnessCheck({ allSpecs: ['a.spec.ts'], defaultGated: new Set(), marketingGated: new Set(['b']) })
     if (!msg) throw new Error('une liste blanche vide a ete acceptee')
 })
 
 push('⛔ liste blanche marketing vide → BLOQUANT', () => {
-    const msg = blindnessCheck({ allSpecs: ['a.spec.ts'], histoireGated: new Set(['a.spec.ts']), marketingGated: new Set() })
+    const msg = blindnessCheck({ allSpecs: ['a.spec.ts'], defaultGated: new Set(['a.spec.ts']), marketingGated: new Set() })
     if (!msg) throw new Error('une liste blanche marketing vide a ete acceptee')
 })
 
 push('balayage plein → aucun message de cecite', () => {
-    const msg = blindnessCheck({ allSpecs: ['a.spec.ts'], histoireGated: new Set(['a.spec.ts']), marketingGated: new Set(['b.spec.ts']) })
+    const msg = blindnessCheck({ allSpecs: ['a.spec.ts'], defaultGated: new Set(['a.spec.ts']), marketingGated: new Set(['b.spec.ts']) })
     if (msg) throw new Error(`faux positif de cecite : ${msg}`)
 })
 
@@ -197,7 +197,7 @@ push('⛔ le script ne vise pas la config → NON branche', () => {
 
 push('⛔ specs playground sur le disque mais --list vide → BLOQUANT', () => {
     const msg = blindnessCheck({
-        allSpecs: ['a.spec.ts'], histoireGated: new Set(['a.spec.ts']), marketingGated: new Set(['b.spec.ts']),
+        allSpecs: ['a.spec.ts'], defaultGated: new Set(['a.spec.ts']), marketingGated: new Set(['b.spec.ts']),
         playgroundOnDisk: ['e2e-playground/x.spec.ts'], playgroundListed: new Set()
     })
     if (!msg) throw new Error('un --list playground vide a ete accepte')
@@ -205,7 +205,7 @@ push('⛔ specs playground sur le disque mais --list vide → BLOQUANT', () => {
 
 push('⛔ specs du banc sur le disque mais --list vide → BLOQUANT (#1727)', () => {
     const msg = blindnessCheck({
-        allSpecs: ['a.spec.ts'], histoireGated: new Set(['a.spec.ts']), marketingGated: new Set(['b.spec.ts']),
+        allSpecs: ['a.spec.ts'], defaultGated: new Set(['a.spec.ts']), marketingGated: new Set(['b.spec.ts']),
         benchOnDisk: ['e2e-bench/x.spec.ts'], benchListed: new Set()
     })
     if (!msg) throw new Error('un --list bench vide a ete accepte')

@@ -4,7 +4,6 @@
     "home-benefits.spec.ts",
     "home-hero.spec.ts",
     "home-playground.spec.ts",
-    "inline-edit.spec.ts",
     "installation.spec.ts",
     "marketing-nav-locale.spec.ts",
     "marketing-theme-builder.spec.ts",

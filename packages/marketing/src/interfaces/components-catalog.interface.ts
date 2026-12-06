@@ -115,8 +115,6 @@ export interface IComponentDoc extends ICatalogImportable {
      * If this is a sub-component, the parent slug for the breadcrumb.
      */
     parentSlug?: string
-    /** Link to the Histoire story, if it exists */
-    storyUrl?: string
 
     /**
      * NEW SECTIONS (Phase 2 enrichment)

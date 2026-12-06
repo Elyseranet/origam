@@ -151,7 +151,7 @@ function run () {
         ((f.endsWith('.ts') || f.endsWith('.mts')) && !f.endsWith('.d.ts') && !f.endsWith('.spec.ts')
             && !f.includes(`${path.sep}assets${path.sep}`)
             && !f.endsWith(path.join('types', 'tokens.type.ts')))
-        || (f.endsWith('.vue') && !f.endsWith('.story.vue'))
+        || (f.endsWith('.vue'))
     ))
 
     const interpreter = createInterpreter({ readSource, resolveSpecifier })

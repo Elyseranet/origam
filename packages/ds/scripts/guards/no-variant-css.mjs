@@ -154,7 +154,7 @@ function scanStyleContent (rawContent, fileContent, blockOffsetInFile, relFile, 
 }
 
 function run () {
-    const vueFiles = walkFiles(SRC_DIR, f => f.endsWith('.vue') && !f.endsWith('.story.vue'))
+    const vueFiles = walkFiles(SRC_DIR, f => f.endsWith('.vue'))
     const scssFiles = walkFiles(SRC_DIR, f => f.endsWith('.scss'))
     const violations = new Map()
 

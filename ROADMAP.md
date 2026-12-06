@@ -223,7 +223,7 @@
 | Action | Priorité | Effort |
 |---|---|---|
 | ✅ Déployer VitePress — **fait**, servi sur `origam.dev.elysera.net/docs` (HTTP 200) | P0 | S |
-| ✅ Déployer Histoire — **fait**, servi sur `origam.dev.elysera.net/stories` (HTTP 200) | P0 | S |
+| ✅ Déployer Histoire — **fait**, servi sur `origam.dev.elysera.net/stories` (HTTP 200) — *supprimé le 2026-12-05 avec `packages/stories`, #1727* | P0 | S |
 | ⬜ Basculer les deux sous le domaine du projet (`origam.dev` ne résout pas) | P0 | S |
 | Badge "downloads/week" npm sur le README | P1 | XS |
 | Post de lancement dev.to ("Theming a Vue 3 DS through component props, not CSS") | P1 | M |
@@ -344,6 +344,11 @@ ou pro) où origam est utilisée — un seul suffit à casser le "zéro référe
 
 ### ✅ CI E2E — le job ne s'annule plus **(corrigé)**
 
+> **Mis à jour le 2026-12-05 (#1727).** Histoire est supprimé : le job `test-e2e` ne construit
+> plus rien, ne shard plus et ne lance que les 6 specs sans serveur de `GREEN_SPECS` ; les specs de
+> composants tournent sur le banc du playground (`e2e-bench/`, job `playground`). Le texte
+> ci-dessous décrit l'état du 2026-09-15.
+
 Le job `E2E tests (Playwright / Chromium)` dépassait systématiquement son
 `timeout-minutes: 30` parce que le `webServer` Playwright lançait Histoire en
 mode Vite **dev** : chaque story payait une compilation à froid.
@@ -384,6 +389,10 @@ matrice réelle, ou renoncer explicitement et s'en tenir au `engines.node >= 22`
 du contrat consommateur.
 
 ### ✅ Déploiement Histoire + VitePress **(livré, hors GitHub Pages)**
+
+> **Supprimé le 2026-12-05 (#1727).** `packages/docs` (lot 1) et `packages/stories` (lot 4) sont
+> supprimés, avec `docker.yml`, `docker/` et les images `origam-docs` / `origam-stories`. Le texte
+> ci-dessous est l'état mesuré du 2026-09-15.
 
 Mesuré par HTTP le 2026-09-15 :
 - <http://origam.dev.elysera.net/docs> → **200**, VitePress v1.6.4.

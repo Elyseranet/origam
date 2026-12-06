@@ -12,8 +12,6 @@ dist
 .env.*
 !env.example
 
-# Built embeds (Histoire stories) served at /stories
-public/stories
 wireframe/
 
 graphify-out/

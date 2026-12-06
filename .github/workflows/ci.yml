@@ -85,12 +85,9 @@ jobs:
       # the same failure shape they exist to catch: a check that reports clean
       # because nobody asked it anything.
       #
-      # They are static (no browser, no Histoire server, no build) and cover
-      # the two halves of the suite with zero overlap: one resolves the
-      # `<Variant title>` a spec clicks, the other the positional
-      # `?variantId=<slug>-N` a spec navigates to. Running only one leaves
-      # half the suite unguarded, which is why the runner aggregates exit
-      # codes instead of chaining with `&&`.
+      # They are static (no browser, no server, no build): `spec-coverage` checks
+      # that every e2e spec is run by a CI job or recorded as not being so. The
+      # runner aggregates exit codes instead of chaining with `&&`.
       - name: Run e2e audit guards
         run: pnpm -F @origam/tests run test:e2e:audit
 
@@ -105,9 +102,8 @@ jobs:
     runs-on: ubuntu-latest
     # Deliberately its OWN job, not a step of `architecture-guards` above.
     # That job's two families audit `packages/ds/src` (guards) and the
-    # Histoire stories/docs surface (e2e audit) — neither has ever looked at
-    # `packages/marketing/src/server/db`, which is not a component, a story, or
-    # a doc page. Bolting a third, unrelated concern onto that job would
+    # e2e suite (e2e audit) — neither has ever looked at
+    # `packages/marketing/src/server/db`, which is not a component or a spec. Bolting a third, unrelated concern onto that job would
     # repeat the exact "confused the two families" mistake #831 flagged
     # happening on this same day. See scripts/guard-migrations.mjs's header
     # for the full placement rationale.
@@ -231,7 +227,7 @@ jobs:
 
       # E2E against the standalone playground host (#1143). Same browser
       # cache recipe as `test-e2e`. The config boots its own Vite dev server
-      # (`webServer`, `--strictPort`) — no Histoire build, no DS build.
+      # (`webServer`, `--strictPort`) — no DS build.
       # ⛔ `spec-coverage` counts `e2e-playground/` as gated ONLY while this
       # step calls `test:e2e:playground` — rename one, rename both.
       - name: Resolve Playwright version
@@ -258,10 +254,8 @@ jobs:
       - name: Playwright (e2e-playground, chromium)
         run: pnpm -F @origam/tests run test:e2e:playground
 
-      # #1727 — component test bench: specs migrated from Histoire
-      # (`e2e-bench/`), served by the BUILT host exactly as `E2E_STATIC=1`
-      # serves the built Histoire in `test-e2e`. Runs beside the Histoire
-      # suite, which nothing removes until the migration is done.
+      # #1727 — component test bench (`e2e-bench/`), served by the BUILT host
+      # (`E2E_STATIC=1` -> `vite preview`).
       # `build:bench` (--mode bench) is what bundles the bench's test components
       # (`e2e-bench/_fixtures`); the plain `build` carries none of them.
       - name: Build playground host (static, bench mode)
@@ -395,48 +389,10 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  build-embeds:
-    name: Build embeds (stories)
-    runs-on: ubuntu-latest
-    # The Histoire stories build (209 stories, large vendor chunk) needs more
-    # heap than the workflow-level 4096 MB default.
-    env:
-      NODE_OPTIONS: --max-old-space-size=6144
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build embeds (Histoire stories)
-        run: pnpm run build:embeds
-
-      - name: Assert embeds output exists
-        run: |
-          test -f packages/marketing/public/stories/index.html \
-            || { echo "::error::stories embed missing — public/stories/index.html not built"; exit 1; }
-
-      - name: Upload marketing embeds
-        uses: actions/upload-artifact@v7
-        with:
-          name: marketing-embeds
-          path: |
-            packages/marketing/public/stories
-          retention-days: 7
-          if-no-files-found: error
-
   build-marketing:
     name: Build marketing (Nuxt)
     runs-on: ubuntu-latest
-    # No GHA/docker.yml job builds the marketing image (it only ships
-    # stories, and only on `main`/tags) — Coolify was the only thing building
+    # No GHA job builds the marketing image — Coolify was the only thing building
     # it on every `develop` push, and its failures never surfaced on GitHub.
     # This job is the guard: it runs the same `nuxt build` Coolify's Docker
     # image runs, on a full checkout, so a broken marketing build goes red
@@ -446,12 +402,8 @@ jobs:
     # nothing here ever ran `pnpm -F @origam/marketing build`.
     #
     # Deliberately narrow: builds the lib (marketing imports `origam`) then
-    # the Nuxt app directly, skipping `build:embeds` (Histoire,
-    # ~70s+ on its own, already covered by `build-embeds` above). The embeds
-    # are static assets copied into `public/`; nothing in `nuxt.config.ts` or
-    # the build pipeline reads them at build time, so omitting them doesn't
-    # lose any coverage — confirmed by reproducing the original incident
-    # (renaming packages/tests/{TU,e2e}/tsconfig.json) with embeds skipped
+    # the Nuxt app directly. Reproduces the original incident
+    # (renaming packages/tests/{TU,e2e}/tsconfig.json)
     # and still seeing `nuxt build` fail with the same
     # `[TSCONFIG_ERROR] ... Tsconfig not found`.
     env:
@@ -547,25 +499,12 @@ jobs:
   test-e2e:
     name: E2E tests (Playwright / Chromium)
     runs-on: ubuntu-latest
-    # The GREEN_SPECS suite exceeds a single runner's 45-min budget even at
-    # workers=100%. Shard it across parallel jobs (Playwright `--shard=i/N`);
-    # each job runs ~1/N of the tests, so wall-clock drops well under the
-    # timeout. fail-fast:false so one shard's failure doesn't cancel the others.
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4]
-    timeout-minutes: 30
-    # E2E_GREEN_ONLY: run only the specs migrated to the unified-story format
-    #   (GREEN_SPECS in playwright.config.ts); grows wave by wave.
-    # E2E_STATIC: serve the PREBUILT static Histoire (built below) via
-    #   `histoire preview` instead of `histoire dev`. No per-story Vite
-    #   cold-compile → deterministic + parallel-safe, so the job stops timing
-    #   out. NODE_OPTIONS bumps heap for the Histoire build.
+    # The server-less specs of `packages/tests/e2e` (GREEN_SPECS in
+    # playwright.config.ts): pages written to disk, no webServer, no build.
+    # The component specs run in the `playground` job (e2e-bench, #1727).
+    timeout-minutes: 15
     env:
       E2E_GREEN_ONLY: '1'
-      E2E_STATIC: '1'
-      NODE_OPTIONS: --max-old-space-size=6144
     steps:
       - uses: actions/checkout@v7
 
@@ -600,17 +539,14 @@ jobs:
         if: steps.pw-cache.outputs.cache-hit == 'true'
         run: pnpm -F @origam/tests exec playwright install-deps chromium
 
-      - name: Build static Histoire (served by the e2e webServer)
-        run: pnpm -F @origam/stories build
-
       - name: Run Playwright (chromium)
-        run: pnpm -F @origam/tests exec playwright test --project=chromium --shard=${{ matrix.shard }}/4
+        run: pnpm -F @origam/tests exec playwright test --project=chromium
 
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report-shard-${{ matrix.shard }}
+          name: playwright-report
           path: |
             packages/tests/e2e/.report
             packages/tests/e2e/.results
@@ -635,7 +571,7 @@ jobs:
     #   this config (MARKETING_GREEN_SPECS in playwright.marketing.config.ts)
     #   — same GREEN_ONLY pattern as `test-e2e` above, kept in its own job
     #   because this config boots the Nuxt marketing dev server (:3000),
-    #   not Histoire (:6006), and `playwright.config.ts` cannot target both.
+    #   and `playwright.config.ts` has no server at all.
     # Was previously in NO CI job at all — `nav-link-availability.spec.ts`
     # existed but nothing ever invoked `playwright.marketing.config.ts` on
     # a merge, so a real SSR regression (nav/footer rendering empty — see
@@ -756,24 +692,13 @@ jobs:
   test-a11y-components:
     name: A11y tests — components (axe-core / Chromium)
     runs-on: ubuntu-latest
-    # Sharded in 2 like `test-e2e` (Playwright `--shard=i/N`) - #1274: the
-    # single job took 18-22 min for a 30 min timeout and was cancelled under
-    # runner load. Timeout kept per shard.
+    # Sharded in 2 (Playwright `--shard=i/N`) - #1274: the single job took 18-22 min for a 30 min
+    # timeout and was cancelled under runner load. Timeout kept per shard.
     strategy:
       fail-fast: false
       matrix:
         shard: [1, 2]
-    # ⛔ 20 -> 30 min — #818. Le balayage est passe de 36 a 218 stories
-    # (+7 Variants d'intention non-primary) : 226 tests au lieu de 37. Mesure
-    # reelle sur ce worktree (histoire preview statique, port isole) : 17.9
-    # min pour la suite seule sous charge machine EXTREME (load average
-    # 30-115, cf. commentaire de root CLAUDE.md sur les serveurs zombies
-    # #875) ; les segments mesures sous charge plus normale tournent a
-    # 3.5-4s/test, soit ~14-16 min projetes pour la suite seule. Le job
-    # ajoute checkout + install + build Histoire par-dessus. 30 min donne la
-    # meme marge relative que le job e2e shard (30 min pour ~15.7 min
-    # mesures, cf. root CLAUDE.md "Running the full e2e suite") plutot que
-    # de laisser 20 min courir a moins de 2 min de marge sur un chiffre reel.
+    # ⛔ 20 -> 30 min — #818: the sweep covers 218 components (226 tests), 3.5-4 s/test.
     timeout-minutes: 30
     # ⛔ POURQUOI CE JOB EXISTE — #765.
     #
@@ -792,7 +717,7 @@ jobs:
     #
     # CONTROLE POSITIF, mesure avant d'ajouter ce job (obligatoire — un job
     # vert sur une suite muette est pire qu'aucun job). Deux temoins injectes
-    # dans la premiere Variant de `OrigamBtn.story.vue`, catalogue rebati
+    # dans la premiere scene de `OrigamBtn`, host rebati
     # entre chaque etape :
     #   `<button class="origam-a11y-witness-critical" />`   -> button-name
     #       (critical)  -> BLOQUANT  -> job ROUGE (exit 1)
@@ -804,9 +729,7 @@ jobs:
     # laisse passer aujourd'hui. Le seuil reste inchange ici : c'est un
     # arbitrage mainteneur, pose avec les chiffres dans #765.
     env:
-      # Sert le catalogue Histoire PREBATI (`histoire preview`) au lieu de
-      # payer une compilation Vite a froid par story — meme levier, meme
-      # raison que `test-e2e` ci-dessus.
+      # Serves the PREBUILT static playground host (`vite preview`) instead of a Vite dev server.
       E2E_STATIC: '1'
       NODE_OPTIONS: --max-old-space-size=6144
     steps:
@@ -846,8 +769,7 @@ jobs:
       # Plain `run:`, no pipe: `pnpm build | tail` returns `tail`'s exit code
       # and a broken build would then run green. Same rationale as the
       # marketing jobs above.
-      # #1727 — the component sweep runs on the playground bench (`e2e-bench/a11y-components.spec.ts`),
-      # no longer on Histoire.
+      # The component sweep runs on the playground bench (`e2e-bench/a11y-components.spec.ts`).
       - name: Build playground host (static, bench mode)
         run: pnpm -F @origam/playground run build:bench
 
@@ -870,14 +792,14 @@ jobs:
     timeout-minutes: 15
     # Sweeps real marketing pages (landmarks, skip link, no-JS nav) — the
     # existing `a11y/components.spec.ts` only ever scans a component inside
-    # a Histoire story iframe and explicitly ignores `region` /
+    # a component iframe and explicitly ignores `region` /
     # `landmark-one-main` / `page-has-heading-one` as iframe noise.
     #
     # Ce job a longtemps ete le SEUL job a11y de la CI — la suite composants
     # n'etait invoquee par aucun workflow. Elle l'est depuis
     # `test-a11y-components` ci-dessus (#765). Les deux restent distinctes :
     # l'une mesure des PAGES completes, l'autre des composants montes dans
-    # une iframe de story.
+    # une iframe.
     #
     # Base ephemere, meme recette que `test-e2e-marketing` (#953) : sans elle,
     # une fiche `/components/<slug>` repond 500 (« Failed to load component »)
@@ -992,8 +914,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build static Histoire (served by the vrt webServer)
-        run: pnpm -F @origam/stories build
+      - name: Build playground host (static, bench mode)
+        run: pnpm -F @origam/playground run build:bench
 
       - name: Run VRT suite (chromium, in-container)
         run: pnpm -F @origam/tests exec playwright test --config=playwright.vrt.config.ts

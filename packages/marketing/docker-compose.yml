@@ -6,7 +6,7 @@
 #             data from the DS source. Exits 0 when the DB is ready. Built from
 #             the lightweight `tools` stage (no nuxt build).
 #   app     — the Nuxt 4 / Nitro SSR server (built from the `runtime` stage),
-#             serving the site + embedded /stories on port 3000.
+#             serving the site on port 3000.
 #
 # Build context is the monorepo root (../..) because the Dockerfile needs the
 # full pnpm workspace. Connection settings come from .env (see .env.example);

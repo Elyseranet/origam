@@ -16,11 +16,10 @@
  *   This repo already runs two "Architecture guards (DS)" jobs:
  *     - `pnpm -F origam guards` — audits `packages/ds/src` (the published
  *       Vue component library): props, emits, tokens, file layout.
- *     - `pnpm -F @origam/tests test:e2e:audit` — audits the Histoire
- *       stories/docs surface (variant drift, spec coverage) against the
- *       component catalogue.
+ *     - `pnpm -F @origam/tests test:e2e:audit` — audits the e2e
+ *       suite (spec coverage: every spec is run by a CI job or recorded as not being so).
  *   Neither one has ever looked at `packages/marketing/src/server/db` — that
- *   tree is not a component, not a story, not a doc page. Bolting this
+ *   tree is not a component and not a spec. Bolting this
  *   check onto either family would be exactly the "confused the two
  *   families" mistake #831's own ticket warns happened today. This guard
  *   is therefore its OWN thing: a script local to `@origam/marketing`

@@ -56,6 +56,11 @@ fixed, not a way to close a ticket.
 
 ### GHSA-vfj7-8cjw-p6xm (`braces`), GHSA-hp3w-g68c-fv3c (`sprintf-js`)
 
+> **GHSA-hp3w-g68c-fv3c (`sprintf-js`) : LEVÉE le 2026-12-05** (#1727). La seule chaîne qui y menait
+> (`@origam/stories > histoire > gray-matter > js-yaml@3 > argparse@1`) est supprimée avec
+> `packages/stories` ; `sprintf-js` n'est plus dans `pnpm-lock.yaml`. Entrée retirée de
+> `ignoreGhsas`. La ligne du tableau ci-dessous est conservée pour l'historique.
+>
 > **GHSA-86w9-cpqp-85rv (`node-forge`) : LEVÉE le 2026-11-01** (#1301). `node-forge` 1.4.1 est publié
 > et corrige l'avis (`vulnerable_versions: <=1.4.0`, vérifié via l'API npm bulk advisories) ;
 > l'override `node-forge@1: ^1.4.2` résout 1.4.2. Entrée retirée de `ignoreGhsas`. Les lignes
