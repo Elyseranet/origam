@@ -851,12 +851,15 @@ test.describe('Card - active state (#1765)', () => {
         await expect(page.locator('.origam-card').first()).toBeVisible({ timeout: 12000 })
         const before = await bg(page)
 
+        // `active` toggles: one click per target, each measured on its own
         await page.locator('[data-cy="body"]').click()
+        await page.waitForTimeout(400)
+        expect(await bg(page), 'click on the card body').toBe(before)
+
         await page.locator('[data-cy="inner-btn"]').click()
         await page.mouse.move(0, 0)
         await page.waitForTimeout(400)
-
-        expect(await bg(page)).toBe(before)
+        expect(await bg(page), 'click on the child button').toBe(before)
     })
 
     test('a clickable card activates on its own click, not on its child button', async ({ page }) => {

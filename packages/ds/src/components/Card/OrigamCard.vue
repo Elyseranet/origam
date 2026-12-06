@@ -401,8 +401,14 @@
 	// Combined click handler — drives both `isActive` (so `activeColor`
 	// / `activeBgColor` resolve via `useStateEffect`) and the link
 	// navigation when the Card is interactive (`link` prop / clickable).
-	// #1765 — only a clickable card has an active state, and a click handled by an interactive
-	// child (expansion panel header, button…) is not a click on the card.
+
+	/*********************************************************
+	 * isChildClick (#1765)
+	 *
+	 * @description
+	 * Only a clickable card has an active state, and a click handled by an interactive
+	 * child (expansion panel header, button…) is not a click on the card.
+	 ********************************************************/
 	const isChildClick = (event: MouseEvent) => {
 		const hit = (event.target as Element | null)?.closest?.(CARD_INTERACTIVE_CHILD_SELECTOR)
 
