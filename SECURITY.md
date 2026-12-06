@@ -37,7 +37,7 @@ fixed, not a way to close a ticket.
 ### GHSA-fc5q-39xc-vjpf (`picomatch`)
 
 - **Granted**: 2026-11-17, by the maintainer (Arnaud Prioul), explicitly
-- **Review date**: 2027-01-06 (re-checked 2026-12-06: `npm view picomatch versions` ends at 4.0.7, the advisory still reads `first_patched_version: null`, `<= 4.0.7`; lockfile resolves 2.3.2 / 4.0.5 / 4.0.7. Renewal pending maintainer approval)
+- **Review date**: 2027-01-06 (re-checked 2026-12-06: `npm view picomatch versions` ends at 4.0.7, the advisory still reads `first_patched_version: null`, `<= 4.0.7`; lockfile resolves 2.3.2 / 4.0.5 / 4.0.7. Renewal approved by the maintainer on 2026-12-06)
 - **Remediation ticket**: #1370 (found while closing #1366, PR #1369)
 - **Why a waiver**: no patched version is published (`patched_versions: <0.0.0`).
   Re-checked with `npm view picomatch versions` on 2026-11-17: 4.0.7 is the
@@ -73,7 +73,7 @@ fixed, not a way to close a ticket.
 > ci-dessous qui la mentionnent sont conservées pour l'historique.
 
 - **Granted**: 2026-10-13, by the maintainer (Arnaud Prioul), explicitly
-- **Review date**: 2027-01-06 (re-checked 2026-12-06: `npm view braces versions` ends at 3.0.3, advisory `first_patched_version: null`, `<= 3.0.3`; still reached through `nitropack 2.14.0 > globby > fast-glob > micromatch 4.0.8 > braces 3.0.3`, nothing else in the tree. Renewal pending maintainer approval)
+- **Review date**: 2027-01-06 (re-checked 2026-12-06: `npm view braces versions` ends at 3.0.3, advisory `first_patched_version: null`, `<= 3.0.3`; still reached through `nitropack 2.14.0 > globby > fast-glob > micromatch 4.0.8 > braces 3.0.3`, nothing else in the tree. Renewal approved by the maintainer on 2026-12-06)
 - **Remediation ticket**: #1070 (parent audit ticket: #1065, PR #1068)
 - **Why a waiver**: no patched version is published for any of the three
   (`patched_versions: <0.0.0`). Re-checked with `npm view` on 2026-10-13:
