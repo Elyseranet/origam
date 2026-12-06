@@ -40,6 +40,7 @@
 	 ********************************************************/
 	const props = withDefaults(defineProps<IOverlayScrimProps>(), {
 		tag: 'div',
+		scrim: true,
 		transition: () => ({component: OrigamFade}) as unknown as TTransitionProps
 	})
 

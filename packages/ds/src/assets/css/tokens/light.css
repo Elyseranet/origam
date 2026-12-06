@@ -936,7 +936,7 @@
   --origam-drawer__bottom---border-top-width: var(--origam-border__width---thin);
   --origam-drawer__left---border-right-width: var(--origam-border__width---thin);
   --origam-drawer__right---border-left-width: var(--origam-border__width---thin);
-  --origam-drawer__scrim---background: var(--origam-color__overlay---scrim);
+  --origam-drawer__scrim---background: var(--origam-color---black);
   --origam-drawer__scrim---opacity: 0.2;
   --origam-drawer__scrim---position: absolute;
   --origam-drawer__scrim---position-top: var(--origam-space---0);
@@ -1404,7 +1404,7 @@
   --origam-overlay---z-index: var(--origam-zIndex---overlay);
   --origam-overlay---transition-duration: var(--origam-motion__duration---medium);
   --origam-overlay---transition-easing: var(--origam-motion__easing---standard);
-  --origam-overlay__scrim---background-color: var(--origam-color__overlay---scrim);
+  --origam-overlay__scrim---background-color: var(--origam-color---black);
   --origam-overlay__scrim---opacity: var(--origam-opacity---32);
   --origam-overlay__scrim---pointer-events: auto;
   --origam-overlay__scrim---border-radius: inherit;
@@ -1419,7 +1419,7 @@
   --origam-overlay__content---contain: layout;
   --origam-overlay__absolute---position: absolute;
   --origam-overlay__contained---scrim-position: absolute;
-  --origam-overlay-scrim---background-color: var(--origam-color__overlay---scrim);
+  --origam-overlay-scrim---background-color: var(--origam-color---black);
   --origam-overlay-scrim---backdrop-filter: none;
   --origam-overlay-scrim---opacity: var(--origam-opacity---32);
   --origam-overlay-scrim---pointer-events: auto;

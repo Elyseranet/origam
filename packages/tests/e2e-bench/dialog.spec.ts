@@ -661,3 +661,17 @@ test('contentGap="24px" spaces two blocks of the dialog content by 24px', async 
     expect(m.rowGap).toBe('24px')
     expect(m.space).toBeCloseTo(24, 0)
 })
+
+// #1538 — `size` drives the dialog WIDTH only; it must not shrink the content typography.
+test.describe('OrigamDialog — size does not drive typography', () => {
+    test('size="small" keeps the size class but no origam--text-sm', async ({ page }) => {
+        await openFixture(page, VARIANTS[18], { size: 'small' })
+        await page.getByText('Open playground').click()
+        const dialog = page.locator('.origam-dialog.origam-overlay--active')
+        await expect(dialog).toBeVisible()
+        await expect(dialog).toHaveClass(/origam-dialog--size-small/)
+        await expect(dialog).not.toHaveClass(/origam--text-sm/)
+        const px = await page.getByText('Playground content.').evaluate((el) => getComputedStyle(el).fontSize)
+        expect(px).not.toBe('12px')
+    })
+})
