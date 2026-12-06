@@ -1,4 +1,4 @@
-import { LEGAL_DEFAULTS, LEGAL_HOST_FIELDS, LEGAL_PUBLISHER_FIELDS } from '../consts/legal.const'
+import { LEGAL_DEFAULTS, LEGAL_HOST_FIELDS, LEGAL_PLACEHOLDER_VALUES, LEGAL_PUBLISHER_FIELDS } from '../consts/legal.const'
 import type { ILegalConfig, ILegalRow } from '../interfaces/legal.interface'
 import { useT } from './useT'
 
@@ -16,7 +16,9 @@ export function useLegal () {
 
     const toRows = (fields: ReadonlyArray<keyof ILegalConfig>): ILegalRow[] => fields
         .map((key) => {
-            const value = String(legal[key] ?? '').trim()
+            const raw = String(legal[key] ?? '').trim()
+            // A placeholder concatenated with itself ("A_COMPLETERA_COMPLETER") is still a placeholder.
+            const value = LEGAL_PLACEHOLDER_VALUES.some(p => raw.toUpperCase().replaceAll(p, '') === '' && raw !== '') ? '' : raw
 
             return {
                 key,
