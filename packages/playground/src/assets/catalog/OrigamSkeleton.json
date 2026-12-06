@@ -19,6 +19,7 @@
         "pill"
       ],
       "control": "select",
+      "description": "*******************************************************\nvariant",
       "source": "types"
     },
     {

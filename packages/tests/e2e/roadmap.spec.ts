@@ -142,8 +142,9 @@ test.describe('roadmap — DS-first', () => {
         // Plus de <details> : chaque chantier est lisible sans rien ouvrir.
         await expect(page.locator('[data-cy="roadmap-phases"] details')).toHaveCount(0)
         const items = page.locator('.roadmap-horizon__item')
-        await expect(items).toHaveCount(14)
-        for (let i = 0; i < 14; i++) await expect(items.nth(i)).toBeVisible()
+        // #1560 — 3 chantiers livrés (playground, theme builder, figure) retirés : 11.
+        await expect(items).toHaveCount(11)
+        for (let i = 0; i < 11; i++) await expect(items.nth(i)).toBeVisible()
     })
 
     test('la frise est horizontale à 1440 px, verticale à 390 px', async ({ page }) => {

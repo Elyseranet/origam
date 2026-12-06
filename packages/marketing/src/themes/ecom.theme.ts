@@ -50,7 +50,8 @@ export const ecomLightTheme: IOrigamTheme = {
                     bg: 'transparent',
                     bgHover: 'rgba(225, 29, 72, 0.06)',
                     bgDisabled: 'transparent',
-                    fg: '#e11d48',
+                    // #819 — l'encre du texte `ghost` suit `primary.fgSubtle` (#be123c, 5.93:1 sur la creme) : #e11d48 mesurait 4.43:1 (AA 4.5:1).
+                    fg: 'var(--origam-color__action--primary---fgSubtle)',
                     fgDisabled: '#a3a3a3'
                 }
             },
@@ -314,7 +315,8 @@ export const ecomLightTheme: IOrigamTheme = {
         // Valeur light ici ; ecomDarkTheme surcharge la couleur (rgba avec la
         // teinte rose dark #f43f5e).
         '--origam-field---focus-ring-width': '3px',
-        '--origam-field---focus-ring-color': 'rgba(225, 29, 72, 0.18)',
+        // #970 — anneau opaque dans la teinte de marque (border.focus) : le glow a 0.18 d'alpha mesurait 1.32:1 (< 3:1, WCAG 1.4.11).
+        '--origam-field---focus-ring-color': 'var(--origam-color__border---focus)',
         '--origam-field---focus-ring-offset': '0px',
         // Erreur : `--origam-field--error---border-color` défaut =
         // var(--origam-color__feedback--danger---border) = #dc2626 (light) /
@@ -677,7 +679,7 @@ export const ecomDarkTheme: IOrigamTheme = {
 
         // ── Field focus (Refs #36) — teinte rose dark (#f43f5e), même
         // mécanisme/limitation qu'en light (cf. commentaire ecomLightTheme).
-        '--origam-field---focus-ring-color': 'rgba(244, 63, 94, 0.18)',
+        '--origam-field---focus-ring-color': 'var(--origam-color__border---focus)',
 
         // ── Overlay scrim (Refs #36) — valeur DIFFÉRENTE du light
         // (rgba(0,0,0,.62) vs rgba(26,15,10,.55), spec explicite), pas juste

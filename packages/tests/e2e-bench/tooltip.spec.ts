@@ -247,3 +247,16 @@ test.describe('OrigamTooltip', () => {
         })
     })
 })
+
+// #1785 — a closed tooltip must not expose role="tooltip" (axe aria-tooltip-name).
+test.describe('OrigamTooltip — role only while open', () => {
+    test('no role when closed, role="tooltip" while open', async ({ page }) => {
+        await openFixture(page, VARIANTS[5])
+        const root = page.locator('.origam-tooltip').first()
+        await expect(root).toBeAttached()
+        await expect(root).not.toHaveAttribute('role', /.+/)
+        await page.locator('.origam-btn').first().hover()
+        await expect(page.locator('.origam-tooltip__content')).toBeVisible({ timeout: 5000 })
+        await expect(root).toHaveAttribute('role', 'tooltip')
+    })
+})

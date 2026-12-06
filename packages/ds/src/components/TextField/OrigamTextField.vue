@@ -606,8 +606,12 @@
 		 * FIELD below. The input is the OUTER box and carries no notch, so a
 		 * border painted here runs straight through the floating label; the
 		 * field's `__outline--notch` leg opens around it instead.
+		 *
+		 * `elevation` is withheld for the same reason (#335): the input also
+		 * spans the messages row, so a shadow painted on it is taller than
+		 * the field's own and shows as a second crescent at the right cap.
 		 ********************************************************/
-		return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', ...BORDER_PROP_KEYS])
+		return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'elevation', ...BORDER_PROP_KEYS])
 	})
 	const fieldProps = computed(() => {
 		return filterPropsOf(OrigamField, props, ['class', 'id', 'active', 'dirty', 'disabled', 'focused', 'error', 'style'])
@@ -658,6 +662,8 @@
 
 		input {
 			color: inherit;
+			// #1614 — form controls do not inherit the font by default (UA: Arial 13.33px)
+			font: inherit;
 			opacity: var(--origam-text-field__input---opacity, 0);
 			flex: 1;
 			transition: var(--origam-text-field__input---transition-duration, 0.15s) opacity var(--origam-text-field__input---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));

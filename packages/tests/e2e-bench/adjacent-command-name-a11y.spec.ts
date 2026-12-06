@@ -112,15 +112,6 @@ const wrapInParent = (target: ITarget): IPlaygroundInstance => {
     return subject
 }
 
-/**
- * ⛔ Measured defect, NOT waived: `OrigamCard` declares `prependAriaLabel` / `appendAriaLabel` (IAdjacentProps)
- * but does not forward them to its `<origam-card-header>` (`OrigamCard.vue`, the header call carries icon, avatar, title,
- * subtitle, density — no label). The zone is therefore nameless, `useAdjacent` withholds `role="button"` ("the role AND
- * the name together, or neither", #747), and the Card never exposes a command: the Histoire sweep passed on it VACUOUSLY.
- * `test.fail` makes the day it is fixed loud (unexpected pass) instead of silent.
- */
-const NAMELESS_ZONE_DEFECT = new Set<string>(['OrigamCard'])
-
 /** Rules owned by the host page, not by any component under test. */
 const IGNORED_RULES = new Set<string>([
     'frame-title',
@@ -193,9 +184,7 @@ test.describe('adjacent zones — accessible name (#747 / #653 / #660)', () => {
     })
 
     for (const target of TARGETS) {
-        const runner = NAMELESS_ZONE_DEFECT.has(target.name) ? test.fail : test
-
-        runner(`${target.name} — no unnamed ARIA command in the adjacent zones (${target.zones.join(', ')})`, async ({ page }) => {
+        test(`${target.name} — no unnamed ARIA command in the adjacent zones (${target.zones.join(', ')})`, async ({ page }) => {
             await openBench(page, wrapInParent(target))
             await expect(page.locator('[data-playground-instance]'), `${target.name}: nothing rendered — no a11y verdict on an empty page (#573)`).not.toHaveCount(0)
             // entry transitions and the async mount: axe on a half-mounted tree is a documented false negative

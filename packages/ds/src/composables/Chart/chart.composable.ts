@@ -89,7 +89,7 @@ import {
     CHART_Y_TICK_COUNT
 } from '../../consts/Chart/chart.const'
 
-import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
+import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 // Every literal this engine used to inline lives in `src/consts/Chart/chart.const.ts`.
 
@@ -112,7 +112,7 @@ import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
 const resolveColor = (raw: TIntent | string | undefined): string => {
     if (!raw) return CHART_COLOR_FALLBACK
     // Raw CSS values — hex, rgb, hsl, named keywords, gradients, var().
-    if (/^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw)) {
+    if (isChartRawColor(raw)) {
         return raw
     }
     // DS intent → route through the canonical helper so feedback

@@ -13,10 +13,9 @@
         {{ t('home.playground.title', 'A few lines, real components.') }}
       </h2>
 
-      <!-- shortcut: rounded="2xl" n'émet aucune classe (DS #1567), à remplacer quand #1567 sera corrigé -->
       <origam-sheet
         tag="div"
-        rounded="var(--origam-radius---2xl)"
+        rounded="2xl"
         bg-color="var(--origam-color__surface---sunken)"
         class="home-playground__block"
       >
@@ -55,10 +54,9 @@
           </origam-code>
         </origam-theme-provider>
 
-        <!-- shortcut: rounded="2xl" n'émet aucune classe (DS #1567), à remplacer quand #1567 sera corrigé -->
         <origam-sheet
           tag="div"
-          rounded="var(--origam-radius---2xl)"
+          rounded="2xl"
           elevation="sm"
           bg-color="var(--origam-color__surface---raised)"
           class="home-playground__variants"

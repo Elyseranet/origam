@@ -66,7 +66,7 @@ import { mergers } from './merge.mjs'
 import { serialize } from './serialize.mjs'
 import { readExistingDoc } from './read-existing.mjs'
 import { mapDoc } from './doc-to-rows.ts'
-import { ingestFull, ingestSrc, orphanMissingEntries, deleteInternalComponentEntries, settleCatalogueLinks } from './db-upsert.ts'
+import { adoptRenamedSlug, ingestFull, ingestSrc, orphanMissingEntries, deleteInternalComponentEntries, settleCatalogueLinks } from './db-upsert.ts'
 import { getDb, closeDb, sourceCommit } from './db.ts'
 import { backfillKeys, backfillSvgKeys } from './key-backfill.ts'
 import { DB_ENV, DOC_KIND_DIRS, DOC_KINDS, DOC_META_KEYS, DOC_SAMPLE } from '../src/consts/db.const.ts'
@@ -213,6 +213,7 @@ async function runResync (manager) {
 
         const c = blank()
         for (const src of symbols) {
+            if (policy.adoptRenamed) src.slug = await adoptRenamedSlug(manager, kind, src, seen)
             // util: extract exposes `returnType`; normalise to the _DOC `returns` shape.
             // A composable already carries a NAMED `returns[]` — leave it alone.
             const doc = kind === 'util' ? { ...src, returns: { type: src.returnType } } : src

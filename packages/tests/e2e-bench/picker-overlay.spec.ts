@@ -510,12 +510,8 @@ test.describe('OrigamOverlayScrim', () => {
     // story rendered a "clicks=N" counter (data-cy="scrim-emit-counter") —
     // the migrated story wires straight to logEvent(), observable via
     // Histoire's native Events tab instead.
-    // ⛔ RED BEFORE THE MIGRATION TOO (measured on the built Histoire, same assertion: `not.toBeVisible` fails). The story
-    // mounts `<origam-overlay-scrim :active>` with no `scrim` prop; a Boolean prop that is absent is `false` (Vue casting), and
-    // `scrim === false` paints `--transparent` = `pointer-events: none`, so the click never reaches the scrim. Kept faithful
-    // under `test.fail()` — green while that holds, RED the day the DS (or the story) changes it — #1727 reports it.
+    // #1806 — `scrim` defaults to true on OrigamOverlayScrim, so a scrim mounted with no prop paints and takes clicks.
     test('Emits — click closes the scrim and fires the click event', async ({ page }) => {
-        test.fail()
         await gotoVariant(page, STORIES.scrim, 'Events - click')
         const sb = sandbox(page)
         await sb.getByText('Show scrim', { exact: true }).click()
@@ -526,5 +522,23 @@ test.describe('OrigamOverlayScrim', () => {
         await expect(scrim).not.toBeVisible({ timeout: 4000 })
 
         await expect(sb.locator('[data-cy="scrim-click-count"]')).toHaveText('click count = 1')
+    })
+})
+
+// #1537 / #1806 — the scrim paints dark in the LIGHT theme, with no `scrim` prop passed.
+test.describe('OrigamOverlayScrim — default + light theme', () => {
+    test('no scrim prop: opaque-dark background and clickable, in the light theme', async ({ page }) => {
+        await openBench(page, instance('OrigamOverlayScrim', { active: true }, { id: 'c' }))
+        const scrim = page.locator('.origam-scrim').first()
+        await expect(scrim).toBeVisible()
+        await expect(scrim).not.toHaveClass(/origam-scrim--transparent/)
+        await expect(scrim).toHaveCSS('background-color', 'rgb(0, 0, 0)')
+        await expect(scrim).toHaveCSS('pointer-events', 'auto')
+    })
+    test('scrim=false stays transparent and click-through', async ({ page }) => {
+        await openBench(page, instance('OrigamOverlayScrim', { active: true, scrim: false }, { id: 'c' }))
+        const scrim = page.locator('.origam-scrim').first()
+        await expect(scrim).toHaveClass(/origam-scrim--transparent/)
+        await expect(scrim).toHaveCSS('pointer-events', 'none')
     })
 })

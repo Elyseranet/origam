@@ -12,7 +12,7 @@
 			absolute
 			disable-global-stack
 			persistent
-			role="tooltip"
+			:role="isActive ? 'tooltip' : undefined"
 			v-bind="{...overlayProps, ...scopeId}"
 	>
 		<template #activator="{props}">

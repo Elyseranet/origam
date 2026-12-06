@@ -14,15 +14,19 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { BUILD_STATS } from '~/consts/build-stats.const'
 import { useT } from '~/composables/useT'
 
 const { t } = useT()
 
+// Mesuré dans le dépôt au build (#1545) : jamais écrit en dur.
+const families = BUILD_STATS.componentFamilies
+
 useSeoMeta({
     title: () => t('components.meta.title', 'Components'),
-    description: () => t('components.meta.description', 'Browse 218 accessible, token-driven Vue 3 components grouped by category. Click any component to see its API, props, emits, slots and live examples.'),
+    description: () => t('components.meta.description', `Browse ${ families } accessible, token-driven Vue 3 component families grouped by category. Click any component to see its API, props, emits, slots and live examples.`, { count: families }),
     ogTitle: () => t('components.meta.title', 'Components'),
-    ogDescription: () => t('components.meta.description', 'Browse 218 accessible, token-driven Vue 3 components grouped by category.')
+    ogDescription: () => t('components.meta.description', `Browse ${ families } accessible, token-driven Vue 3 component families grouped by category.`, { count: families })
 })
 
 /*********************************************************

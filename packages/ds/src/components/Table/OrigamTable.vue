@@ -10,13 +10,22 @@
 		<slot name="top"/>
 
 		<div
+				:ref="setWrapper"
+				:aria-label="scrollAriaLabel"
+				:aria-labelledby="scrollAriaLabelledby"
 				:class="tableWrapperClasses"
+				:role="scrollRole"
 				:style="tableWrapperStyles"
+				:tabindex="isOverflowing ? 0 : undefined"
 		>
 			<slot name="wrapper">
-				<table :aria-rowcount="ariaRowcount || undefined">
+				<table
+						:ref="setTable"
+						:aria-rowcount="ariaRowcount || undefined"
+				>
 					<caption
 							v-if="caption"
+							:id="captionId"
 							:class="['origam-table__caption', {'origam-table__caption--visible': captionVisible}]"
 							:style="captionTypographyStyles"
 					>{{ caption }}</caption>
@@ -33,10 +42,11 @@
 		lang="ts"
 		setup
 >
-	import { computed, StyleValue, useSlots } from 'vue'
+	import { computed, shallowRef, StyleValue, useSlots } from 'vue'
 	import { useDensity } from '../../composables/Commons/density.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
+	import { useResizeObserver } from '../../composables/Commons/resizeObserver.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
 	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -144,6 +154,43 @@
 	})
 	const {id, css, load, isLoaded, unload} = useStyle(tableStyles, () => props.id)
 
+	/*********************************************************
+	 * Keyboard scrolling (#1549)
+	 *
+	 * @description
+	 * Firefox and Safari do not make a scroll container keyboard-focusable
+	 * (WCAG 2.1.1). Only when the content really overflows — an idle tab stop
+	 * is a defect of its own — the wrapper gets `tabindex="0"`, and a name
+	 * (`scrollableLabel`, else the `caption`) with `role="region"`: a region
+	 * without a name is not a valid landmark, so without one it stays a bare tab stop.
+	 * Overflow is read from the layout (ResizeObserver on the wrapper AND on the
+	 * table), CSS cannot express it.
+	 ********************************************************/
+	const isOverflowing = shallowRef(false)
+	const wrapperEl = shallowRef<HTMLElement | null>(null)
+
+	const measure = () => {
+		const el = wrapperEl.value
+
+		isOverflowing.value = !!el && (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight)
+	}
+
+	const {resizeRef: wrapperRef} = useResizeObserver(measure)
+	const {resizeRef: tableRef} = useResizeObserver(measure)
+
+	const setWrapper = (el: unknown) => {
+		wrapperEl.value = (el as HTMLElement | null) ?? null
+		wrapperRef.value = wrapperEl.value
+	}
+	const setTable = (el: unknown) => {
+		tableRef.value = (el as HTMLElement | null) ?? null
+	}
+
+	const captionId = computed(() => `${id.value}-caption`)
+	const scrollAriaLabel = computed(() => (isOverflowing.value && props.scrollableLabel) || undefined)
+	const scrollAriaLabelledby = computed(() => (isOverflowing.value && !props.scrollableLabel && props.caption ? captionId.value : undefined))
+	const scrollRole = computed(() => (scrollAriaLabel.value || scrollAriaLabelledby.value ? 'region' : undefined))
+
 
 	/*********************************************************
 	 * Expose
@@ -200,6 +247,11 @@
 
 		&__wrapper {
 			overflow-x: auto;
+
+			&:focus-visible {
+				outline: var(--origam-border__width---2, 2px) solid var(--origam-color__border---focus, currentColor);
+				outline-offset: calc(var(--origam-border__width---2, 2px) * -1);
+			}
 
 			table {
 				border-collapse: var(--origam-table---border-collapse, collapse);

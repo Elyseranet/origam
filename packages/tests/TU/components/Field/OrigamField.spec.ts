@@ -173,9 +173,9 @@ function mountFieldWithScopedInput (props: Record<string, unknown> = {}) {
 }
 
 describe('OrigamField — required prop, asterisk (regression guard)', () => {
-    it('does NOT render the asterisk synchronously right after mount (the known one-tick delta)', () => {
+    it('renders the asterisk synchronously at mount (#1239: no more one-tick delta)', () => {
         const wrapper = mountField({ required: true })
-        expect(wrapper.find('sup').exists()).toBe(false)
+        expect(wrapper.find('sup').exists()).toBe(true)
     })
 
     it('renders the asterisk after the ref-forwarding render tick settles', async () => {

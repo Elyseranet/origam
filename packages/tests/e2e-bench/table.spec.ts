@@ -181,3 +181,40 @@ test.describe('OrigamTable row separator side (#1262)', () => {
         })).toEqual({ top: '1px', bottom: '0px' })
     })
 })
+
+// #1549 — the scroll container is keyboard-focusable only when the content overflows.
+test.describe('OrigamTable keyboard scrolling (#1549)', () => {
+    test.setTimeout(45000)
+
+    const wide = (props: Record<string, unknown>) => n('OrigamTable', props, [
+        h('tbody', {}, [h('tr', {}, Array.from({ length: 8 }, (_, i) => h('td', { style: 'min-width: 200px' }, `Cell ${i}`)))])
+    ], { id: 'tbl' })
+    const attrs = (page: import('@playwright/test').Page) => page.locator('.origam-table__wrapper').first().evaluate((el) => ({
+        tabindex: el.getAttribute('tabindex'), role: el.getAttribute('role'), label: el.getAttribute('aria-label'), labelledby: el.getAttribute('aria-labelledby'),
+        scrolls: el.scrollWidth > el.clientWidth
+    }))
+
+    test('overflowing: tabindex + named region; fits: no tab stop', async ({ page }) => {
+        await page.setViewportSize({ width: 600, height: 500 })
+        await openBench(page, wide({ scrollableLabel: 'Providers comparison', style: 'width: 400px' }))
+        await expect(page.locator('.origam-table__wrapper').first()).toBeVisible({ timeout: 12000 })
+        await expect.poll(() => attrs(page)).toMatchObject({ scrolls: true, tabindex: '0', role: 'region', label: 'Providers comparison' })
+
+        await openBench(page, n('OrigamTable', { scrollableLabel: 'Small' }, [h('tbody', {}, [h('tr', {}, [h('td', {}, 'one')])])]))
+        await expect(page.locator('.origam-table__wrapper').first()).toBeVisible({ timeout: 12000 })
+        expect(await attrs(page)).toMatchObject({ scrolls: false, tabindex: null, role: null, label: null })
+    })
+
+    test('overflowing without a label falls back to the caption, and is keyboard scrollable', async ({ page }) => {
+        await page.setViewportSize({ width: 600, height: 500 })
+        await openBench(page, wide({ caption: 'Wide table', style: 'width: 400px' }))
+        await expect(page.locator('.origam-table__wrapper').first()).toBeVisible({ timeout: 12000 })
+        await expect.poll(() => attrs(page)).toMatchObject({ tabindex: '0', role: 'region' })
+        expect((await attrs(page)).labelledby).toMatch(/-caption$/)
+        await expect(page.locator('.origam-table__caption')).toHaveAttribute('id', /-caption$/)
+
+        await page.locator('.origam-table__wrapper').focus()
+        await page.keyboard.press('ArrowRight')
+        await expect.poll(() => page.locator('.origam-table__wrapper').evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
+    })
+})

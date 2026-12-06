@@ -24,10 +24,10 @@
         @focus="handleFocus"
         @update:model-value="handleChange"
       >
-        <template #default="{bgColor: scBgColor}">
+        <template #default="{bgColor: scBgColor, color: scColor}">
           <origam-switch-track
             ref="origamSwitchTrackRef"
-            :bg-color="scBgColor"
+            :bg-color="resolveTrackColor(scBgColor, scColor)"
             :disabled="isDisabled"
             :error="isValid === false"
             :inset="inset"
@@ -135,7 +135,7 @@
 
   import { useFocus } from '../../composables/Commons/focus.composable'
   import { useLoader } from '../../composables/Commons/loader.composable'
-  import { useProps } from '../../composables/Commons/props.composable'
+  import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
   import { useRounded } from '../../composables/Commons/rounded.composable'
   import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
   import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
@@ -156,6 +156,7 @@
 
   import { filterInputAttrs } from '../../utils/Input/input.util'
   import { getUid } from '../../utils/Commons/getCurrentInstance.util'
+  import { intentTokenBase, isIntent } from '../../utils/Commons/color.util'
 
   /*********************************************************
    * Global
@@ -191,6 +192,24 @@
 
   const indeterminate = useVModel(props, 'indeterminate')
   const model = useVModel(props, 'modelValue')
+
+  /*********************************************************
+   * Track fill (#925 / #1661)
+   *
+   * @description
+   * `color` colore le RAIL a l'etat coche. Un `bgColor` explicite reste prioritaire. Une intention
+   * se resout sur `---fgSubtle` (la teinte pensee pour contraster avec la SURFACE, >= 4.5:1) et non
+   * sur `---bg` : le `bg` de certaines marques est un voile ou un pastel (cartoon, glass) qui ne tient
+   * pas 3:1 contre la page. `neutral` / `secondary` / `ghost` n'ont pas de `fgSubtle` : leur `---fg`.
+   ********************************************************/
+  const resolveTrackColor = (scBgColor?: unknown, scColor?: unknown) => {
+    if (scBgColor) return scBgColor as string
+    if (!model.value || !scColor) return undefined
+    if (!isIntent(scColor as string)) return scColor as string
+    const intent = scColor as Parameters<typeof intentTokenBase>[0]
+    const slot = ['neutral', 'secondary', 'ghost'].includes(intent) ? 'fg' : 'fgSubtle'
+    return `var(--origam-color__${intentTokenBase(intent)}---${slot}, var(--origam-switch__track---background-color))`
+  }
 
   /*********************************************************
    * Effect
@@ -261,10 +280,10 @@
    ********************************************************/
 
   const inputProps = computed(() => {
-    return origamInputRef.value?.filterProps(props, [ 'modelValue', 'class', 'focused', 'id', 'style', 'color', 'bgColor' ])
+    return filterPropsOf(OrigamInput, props, [ 'modelValue', 'class', 'focused', 'id', 'style', 'color', 'bgColor' ])
   })
   const controlProps = computed(() => {
-    return origamSelectionControlRef.value?.filterProps(props, [ 'modelValue', 'type', 'disabled', 'readonly', 'class', 'style', 'id' ])
+    return filterPropsOf(OrigamSelectionControl, props, [ 'modelValue', 'type', 'disabled', 'readonly', 'class', 'style', 'id' ])
   })
 
   // Props-first (lot 4 theming fix) — `border`/`rounded`/`elevation` are
@@ -276,7 +295,7 @@
   // `modelValue`) is excluded here so this generic forward can never
   // clobber those computed (`isDisabled`/`isReadonly`) values.
   const trackProps = computed(() => {
-    return origamSwitchTrackRef.value?.filterProps(props, [ 'modelValue', 'disabled', 'readonly', 'error', 'inset', 'isValid', 'bgColor', 'color', 'class', 'style', 'id' ])
+    return filterPropsOf(OrigamSwitchTrack, props, [ 'modelValue', 'disabled', 'readonly', 'error', 'inset', 'isValid', 'bgColor', 'color', 'class', 'style', 'id' ])
   })
 
   /*********************************************************
@@ -509,49 +528,11 @@
     }
 
     /*
-     * Le canal couleur vit sur `.origam-selection-control__input`, PAS sur le
-     * wrapper. Ces règles ciblaient le wrapper et ne matchaient donc jamais :
-     * le pouce restait blanc quelle que soit la prop `color` (#512).
-     *
-     * C'est la régression décrite dans le CLAUDE.md — le contrat de style
-     * inline cassé lors de l'extraction d'`OrigamSwitchTrack` — revenue par le
-     * même mécanisme : le canal a bougé, le sélecteur est resté.
-     *
-     * `:has()` est la SEULE des trois pistes envisagées qui fonctionne ici, et
-     * c'est la structure du DOM qui l'impose, pas une préférence :
-     *
-     *     .origam-selection-control__wrapper
-     *       ├─ <slot default>  → OrigamSwitchTrack → &__thumb
-     *       └─ .origam-selection-control__input   ← porte la couleur
-     *
-     *   · sélecteur frère (`~` / `+`) : impossible — `&__thumb` PRÉCÈDE
-     *     `__input`, et CSS n'a pas de combinateur « frère précédent » ;
-     *   · custom property sur un ancêtre commun : impossible sans toucher
-     *     `OrigamSelectionControl` — la couleur est posée sur `__input`, un
-     *     ENFANT du wrapper, et les custom properties héritent vers le bas
-     *     seulement. La publier plus haut changerait le composant partagé par
-     *     Checkbox, Radio et Switch, au lieu de rester contenu ici ;
-     *   · `:has()` sur le wrapper, ancêtre commun réel : fonctionne, et le
-     *     motif est déjà employé dans le DS (OrigamCard, OrigamNumberField).
-     *
-     * Les conditions sont conservées à l'identique — sept intentions plus la
-     * porte de secours en style inline pour les couleurs personnalisées. Seule
-     * la cible du test change.
+     * #925 / #1661 — `color` colore le RAIL a l'etat coche (via `bgColor` sur le track, voir le
+     * template) ; le pouce reste TOUJOURS clair. Avant : le pouce prenait `currentColor` (la teinte
+     * de l'intention) sur un rail neutre, soit 1.14:1 (WCAG 1.4.11) sur 12 des 16 configurations.
+     * Les anciennes regles `:has(.origam--color-*)` qui peignaient le pouce ont ete supprimees.
      */
-    .origam-selection-control__wrapper:has(.origam-selection-control__input.origam--color-primary) &__thumb,
-    .origam-selection-control__wrapper:has(.origam-selection-control__input.origam--color-secondary) &__thumb,
-    .origam-selection-control__wrapper:has(.origam-selection-control__input.origam--color-success) &__thumb,
-    .origam-selection-control__wrapper:has(.origam-selection-control__input.origam--color-warning) &__thumb,
-    .origam-selection-control__wrapper:has(.origam-selection-control__input.origam--color-danger) &__thumb,
-    .origam-selection-control__wrapper:has(.origam-selection-control__input.origam--color-info) &__thumb,
-    .origam-selection-control__wrapper:has(.origam-selection-control__input.origam--color-neutral) &__thumb {
-      background-color: currentColor;
-    }
-
-    .origam-selection-control__wrapper:has(.origam-selection-control__input[style*="color:"]) &__thumb {
-      background-color: currentColor;
-    }
-
     /*
      * ⛔ #595 — DOUZE tokens `--origam-switch__*` que les feuilles declarent
      * et que ce SCSS ne lit PAS. Mesure du 2026-09-27 : dans les douze cas la
@@ -559,9 +540,7 @@
      * implementee, et la cabler DEPLACERAIT le rendu. Ils restent donc en
      * baseline `token-var-channels-dormant.json`, ici est la raison :
      *
-     *   · `__thumb---background-color-checked` (surface---default) — le pouce
-     *     coche est peint `currentColor` par les regles `:has()` ci-dessus, pas
-     *     par un token : la valeur declaree est une AUTRE couleur ;
+     *   · (#925 : `__thumb---background-color-checked` est desormais LU, voir la regle `--dirty`) ;
      *   · `__thumb---background-color-disabled` (surface---overlay),
      *     `__thumb---box-shadow` (shadow---sm) — aucune declaration
      *     correspondante n existe sur le pouce (ni fond desactive, ni ombre) :
@@ -603,6 +582,12 @@
       @media (forced-colors: active) {
         background-color: buttontext;
       }
+    }
+
+    // #925 — pouce COCHE : lit son jeton (`surface---default`, dormant jusque-la). Il suit donc le mode : clair
+    // sur rail sombre, sombre sur rail clair — ce que `__thumb---background-color` (fige par les marques) ne fait pas.
+    .origam-selection-control--dirty #{$this}__thumb {
+      background-color: var(--origam-switch__thumb---background-color-checked, var(--origam-switch__thumb---background-color, rgb(255, 255, 255)));
     }
 
     &#{$this}--inset {

@@ -11,6 +11,7 @@ import { nuxtLocaleOptions } from '../utils/Commons/nuxt-locale.util'
 
 import { isModePinned, knownBrand } from '../utils/Commons/apply-theme.util'
 
+import type { TShikiModule } from '../types/Code/code.type'
 import type { TMode, TTheme } from '../types/Commons/theme.type'
 
 import { defineNuxtPlugin, useCookie, useRuntimeConfig } from '#app'
@@ -61,7 +62,8 @@ export default defineNuxtPlugin({
         // defers `display.update()` to `app:suspense:resolve` (post-hydration),
         // flipping to real viewport metrics only once the DOM is stable.
         const themes = config.themes ?? []
-        const origam = createOrigam({ themes, ssr: true, ...nuxtLocaleOptions(config), ...nuxtIconsOptions(config) })
+        const code = { highlighter: () => import('#origam-shiki') as unknown as Promise<TShikiModule> }
+        const origam = createOrigam({ themes, ssr: true, code, ...nuxtLocaleOptions(config), ...nuxtIconsOptions(config) })
         nuxtApp.vueApp.use(origam)
 
         // `useTheme()` owns the DOM contract: its internal watchers apply

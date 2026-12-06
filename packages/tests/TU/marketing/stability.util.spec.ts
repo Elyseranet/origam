@@ -8,6 +8,7 @@ const entry = (version: string, type: IChangelogVersion['type'], text = 'note'):
     type,
     summaryKey: 's',
     summaryFallback: 's',
+    breaking: type === 'minor' && /BREAKING|rupture/i.test(text),
     highlights: [{ type: 'changed', textKey: 'k', textFallback: text }]
 })
 

@@ -5,7 +5,7 @@
 // skip note: `useGroupItem` throws when called outside a setup function
 // (getCurrentInstance check). This is tested with a try/catch instead of .skip.
 
-import { defineComponent, h, InjectionKey } from 'vue'
+import { defineComponent, h, InjectionKey, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
@@ -311,5 +311,40 @@ describe('useGroupItem — throws without parent group (required=true)', () => {
 
         mount(Solo)
         expect(result).toBeNull()
+    })
+})
+
+// ---------------------------------------------------------------------------
+// useGroup — mandatory with late-registering items (#1808)
+// ---------------------------------------------------------------------------
+
+describe('useGroup — mandatory, item registered after the group mounted (#1808)', () => {
+    it('selects the first item when it registers after mount', async () => {
+        const key = makeKey()
+        let groupState!: GroupState
+        const show = ref(false)
+
+        const Item = defineComponent({
+            emits: ['group:selected'],
+            setup () {
+                useGroupItem({} as IGroupItemProps, key)
+                return () => h('div', 'late-item')
+            }
+        })
+        const Group = defineComponent({
+            setup () {
+                groupState = useGroup({ mandatory: true } as IGroupProps, key)
+                return () => h('div', show.value ? [h(Item)] : [])
+            }
+        })
+
+        mount(Group)
+        expect(groupState.selected.value).toEqual([])
+
+        show.value = true
+        await nextTick()
+
+        expect(groupState.items.value).toHaveLength(1)
+        expect(groupState.selected.value).toEqual([groupState.items.value[0].id])
     })
 })

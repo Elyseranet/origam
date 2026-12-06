@@ -83,9 +83,11 @@
 						>
 							<template v-if="item.title">
 								<origam-data-title
+										:append-aria-label="appendAriaLabel"
 										:append-avatar="appendAvatar"
 										:append-icon="appendIcon"
 										:density="density"
+										:prepend-aria-label="prependAriaLabel"
 										:prepend-avatar="prependAvatar"
 										:prepend-icon="prependIcon"
 										class="origam-data-list__title"

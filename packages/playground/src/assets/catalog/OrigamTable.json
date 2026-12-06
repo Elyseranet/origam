@@ -45,6 +45,17 @@
       "source": "types"
     },
     {
+      "name": "scrollableLabel",
+      "label": "scrollableLabel",
+      "tsType": "string | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "description": "*******************************************************\nscrollableLabel",
+      "source": "types"
+    },
+    {
       "name": "ariaRowcount",
       "label": "ariaRowcount",
       "tsType": "number | undefined",

@@ -56,3 +56,23 @@ export const DATA_QUALITY_BADGE_BG_COLOR_REPLACEMENT = '\\1 bg-color="'
 /** The Alert « Dismissable » demo set `color` (paints the text) where it means a status (#1655). */
 export const ALERT_DEMO_TITLE_MARKER_BEFORE = '"color": "primary", "title": "Dismissable"'
 export const ALERT_DEMO_TITLE_MARKER_AFTER = '"status": "info", "title": "Dismissable"'
+
+/**
+ * FixCatalogueContentGaps (#1772 #1816 #1746) — the values the data migration writes. Frozen like the rest of this file.
+ */
+/** [curated slug kept, extracted twin removed]: the file was renamed, the curated row kept the old slug (#1772). */
+export const CATALOGUE_RENAMED_COMPOSABLES: ReadonlyArray<readonly [string, string]> = [
+    ['use-textarea-rich', 'use-textarea-field-rich'],
+    ['use-parallax-transform', 'use-transform']
+]
+/** `slide-group` had neither category nor description, so it fell out of the index (#1816). */
+export const CATALOGUE_SLIDE_GROUP_SLUG = 'slide-group'
+export const CATALOGUE_SLIDE_GROUP_CATEGORY = 'Layout & Structure'
+export const CATALOGUE_SLIDE_GROUP_DESCRIPTION = 'Scrollable container for a row or column of items, with previous and next controls, optional centering of the active item, and single, multiple or mandatory selection of its items.'
+/** The Snackbar page had no preview: one variant per status (#1746). */
+export const CATALOGUE_SNACKBAR_PREVIEW_VARIANTS = [
+    { label: 'success', props: { text: 'Profile updated.', status: 'success' } },
+    { label: 'info', props: { text: 'New version available.', status: 'info' } },
+    { label: 'warning', props: { text: 'Session expires soon.', status: 'warning' } },
+    { label: 'error', props: { text: 'An error occurred.', status: 'error' } }
+]

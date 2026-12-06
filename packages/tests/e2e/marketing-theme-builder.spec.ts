@@ -180,12 +180,12 @@ test.describe('Theme Builder · structure (UI validée)', () => {
         await expect.poll(() => sceneBtn.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 0, 0)')
         expect(before).not.toBe('rgb(255, 0, 0)')
 
-        const light = parseExportedArray(await generatedCode(page)).find(e => e.mode === 'light') as { vars?: { color?: { action?: { primary?: { bg?: string } } } } }
+        const light = parseExportedArray(await generatedCode(page)).find(e => !e.mode) as { vars?: { color?: { action?: { primary?: { bg?: string } } } } }
         expect(light.vars?.color?.action?.primary?.bg).toBe('#ff0000')
 
         const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-cy="theming-export-json"]').click()])
         const json = JSON.parse(readFileSync(await download.path(), 'utf8')) as Array<{ mode: string, vars?: { color?: { action?: { primary?: { bg?: string } } } } }>
-        expect(json.find(e => e.mode === 'light')?.vars?.color?.action?.primary?.bg).toBe('#ff0000')
+        expect(json.find(e => !e.mode)?.vars?.color?.action?.primary?.bg).toBe('#ff0000')
     })
 
     test('§6.2 — chaque jeton : chemin en titre, signification dessous, variable CSS en infobulle', async ({ page }) => {
@@ -223,7 +223,7 @@ test.describe('Theme Builder · structure (UI validée)', () => {
         await field.press('Tab')
 
         const arr = parseExportedArray(await generatedCode(page))
-        const light = arr.find(e => e.mode === 'light') as { vars?: { rounded?: Record<string, string> }, cssVars?: Record<string, string> }
+        const light = arr.find(e => !e.mode) as { vars?: { rounded?: Record<string, string> }, cssVars?: Record<string, string> }
         expect(light.vars?.rounded?.md).toBe('3px')
         expect(Object.keys(light.cssVars ?? {})).not.toContain('--origam-radius---md')
     })
@@ -457,7 +457,7 @@ test.describe('Theme Builder · import / seed', () => {
         await page.waitForTimeout(400)
 
         const arr = parseExportedArray(await generatedCode(page))
-        const lightVars = (arr.find(e => e.mode === 'light')?.cssVars ?? {}) as Record<string, string>
+        const lightVars = (arr.find(e => !e.mode)?.cssVars ?? {}) as Record<string, string>
         const darkVars = (arr.find(e => e.mode === 'dark')?.cssVars ?? {}) as Record<string, string>
         expect(lightVars['--origam-btn---background-color']).toBe('#001122')
         expect(darkVars['--origam-btn---background-color']).toBe('#334455')
@@ -495,7 +495,7 @@ test.describe('Theme Builder · import / seed', () => {
         await page.waitForTimeout(400)
 
         const arr = parseExportedArray(await generatedCode(page))
-        const lightVars = (arr.find(e => e.mode === 'light')?.cssVars ?? {}) as Record<string, string>
+        const lightVars = (arr.find(e => !e.mode)?.cssVars ?? {}) as Record<string, string>
         const darkVars = (arr.find(e => e.mode === 'dark')?.cssVars ?? {}) as Record<string, string>
         expect(Object.keys(lightVars).length, 'seed n\'a injecté aucun token dans le mode light').toBeGreaterThan(10)
         expect(Object.keys(darkVars).length, 'seed n\'a injecté aucun token dans le mode dark').toBeGreaterThan(10)

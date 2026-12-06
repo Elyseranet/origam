@@ -50,9 +50,23 @@ const UNSAFE_CSS_VALUE = /[;{}\\<>@]|\/\*|\b(?:url|image|image-set|src|expressio
  ********************************************************/
 export function isCssColor (color?: string | null | false): boolean {
     return !!color && !UNSAFE_CSS_VALUE.test(color) && (
-        /^(#|var\(--|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix|color)\()/i.test(color) ||
+        /^(#|var\(--|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix|light-dark|color)\()/i.test(color) ||
         CSS_NAMED_COLORS.has(color.toLowerCase())
     )
+}
+
+/*********************************************************
+ * isChartRawColor
+ *
+ * @description
+ * #1766 — a chart colour that is already a usable CSS value (hex, `rgb()`,
+ * `color-mix()`, `oklch()`, `light-dark()`, `var()`, `currentColor`,
+ * `transparent`, a gradient) and must NOT be treated as a DS intent name.
+ * Shared by the chart families that used to each carry a copy of the same
+ * regex, which refused `color-mix()` and fell back to `currentColor`.
+ ********************************************************/
+export function isChartRawColor (raw: string): boolean {
+    return /^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw) || isCssColor(raw)
 }
 
 /*********************************************************

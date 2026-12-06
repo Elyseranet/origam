@@ -17,6 +17,15 @@ export interface ITableProps extends ICommonsComponentProps, IBorderProps, IRoun
     fixedFooter?: boolean
     caption?: string
     captionVisible?: boolean
+    /*********************************************************
+     * scrollableLabel
+     *
+     * @description
+     * Accessible name of the scroll container. When the content overflows, the container
+     * becomes keyboard-focusable (`tabindex="0"`, WCAG 2.1.1) and, if named, a `region`.
+     * Falls back to the `caption`; with neither, the container is focusable but unnamed.
+     ********************************************************/
+    scrollableLabel?: string
     ariaRowcount?: number
 }
 

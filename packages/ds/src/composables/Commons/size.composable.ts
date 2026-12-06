@@ -62,8 +62,12 @@ const LEGACY_SIZE_TO_UTILITY: Readonly<Record<string, string>> = {
  * dans `SIZES_ARRAY`, prend donc la branche inline et emet
  * `width: zzz` / `height: zzz` — deux declarations invalides, sans
  * avertissement. Meme absence de liste blanche que `useVariant`.
+ *
+ * @description
+ * `typography = false` (#1538) : un conteneur (Dialog) dont `size` ne pilote
+ * que la largeur n'emet pas `origam--text-*` — la typo reste celle du theme.
  ********************************************************/
-export function useSize (props: ISizeProps, name = getCurrentInstanceName()) {
+export function useSize (props: ISizeProps, name = getCurrentInstanceName(), typography = true) {
     const sizeClasses = computed(() => {
         const size = isRef(props) ? props.value : props.size
         const classes: string[] = []
@@ -74,7 +78,7 @@ export function useSize (props: ISizeProps, name = getCurrentInstanceName()) {
             // Classes-first companion: bridge the legacy enum onto the
             // typographic utility for components that opt in.
             const utilityRung = LEGACY_SIZE_TO_UTILITY[size as string]
-            if (utilityRung) {
+            if (typography && utilityRung) {
                 classes.push(`origam--text-${utilityRung}`)
             }
         }

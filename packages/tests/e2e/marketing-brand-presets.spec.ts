@@ -116,7 +116,7 @@ test.describe('Brand presets — seed de tokens (light + dark)', () => {
         expect(code).toContain('--origam-')
 
         const arr = parseExportedArray(code)
-        const lightEntry = arr.find(e => e.mode === 'light')
+        const lightEntry = arr.find(e => !e.mode)
         const darkEntry = arr.find(e => e.mode === 'dark')
 
         expect(lightEntry, 'entrée light absente').toBeTruthy()
@@ -153,7 +153,7 @@ test.describe('Brand presets — seed de tokens (light + dark)', () => {
         const code = await generatedCode(page)
         const arr = parseExportedArray(code)
 
-        const lightEntry = arr.find(e => e.mode === 'light')
+        const lightEntry = arr.find(e => !e.mode)
         const darkEntry = arr.find(e => e.mode === 'dark')
         const lightVars = allOverrides(lightEntry)
         const darkVars = allOverrides(darkEntry)
@@ -183,7 +183,7 @@ test.describe('Brand presets — seed de tokens (light + dark)', () => {
         const code = await generatedCode(page)
         const arr = parseExportedArray(code)
 
-        const lightEntry = arr.find(e => e.mode === 'light')
+        const lightEntry = arr.find(e => !e.mode)
         const darkEntry = arr.find(e => e.mode === 'dark')
         const lightVars = allOverrides(lightEntry)
         const darkVars = allOverrides(darkEntry)

@@ -336,6 +336,12 @@ const MARKETING_GREEN_SPECS = [
     // #1649 lot C — rendu thémé enso des familles Data Display et Data Visualization,
     // clair et sombre. Mesure d'admission : voir la PR (rouge sur le thème de develop, vert après).
     'marketing-enso-data-display-viz.spec.ts',
+    // #1786 — le lien « related » d'une fiche directive porte son nom visible, sans aria-label concurrent.
+    'marketing-directive-related-link-name.spec.ts',
+    // #1790 — la grille de pastilles de couleur du Theme Builder tient dans le rail (depend de la base).
+    'marketing-theming-color-grid-clip.spec.ts',
+    // #1827 — la demo glass de /why-origam garde un texte >= 4,5:1 en sombre.
+    'marketing-why-demo-glass-contrast.spec.ts',
 ]
 
 /*

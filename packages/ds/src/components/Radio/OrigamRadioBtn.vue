@@ -47,7 +47,7 @@
 	import { computed, ref, StyleValue, useSlots } from 'vue'
 	import OrigamSelectionControl from '../SelectionControl/OrigamSelectionControl.vue'
 
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -117,7 +117,7 @@
 	 * Props forwarded to SelectionControl via filterProps.
 	 ********************************************************/
 	const controlProps = computed(() => {
-		return origamSelectionControlRef.value?.filterProps(props, ['class', 'style', 'id', 'modelValue', 'falseIcon', 'trueIcon', 'type'])
+		return filterPropsOf(OrigamSelectionControl, props, ['class', 'style', 'id', 'modelValue', 'falseIcon', 'trueIcon', 'type'])
 	})
 
 	/*********************************************************

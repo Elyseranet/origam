@@ -4,9 +4,10 @@
 import { describe, expect, it } from 'vitest'
 
 import { CHANGELOG_VERSIONS } from '../../../marketing/src/consts/changelog-versions.const'
+import { BREAKING_TEXT_RE } from '../../../marketing/src/consts/changelog-generator.const'
 import { CHANGELOG_FILTER } from '../../../marketing/src/enums/changelog.enum'
 import type { IChangelogVersion } from '../../../marketing/src/interfaces/changelog.interface'
-import { filterChangelogMinors, groupChangelogByMinor, isBreakingRelease } from '../../../marketing/src/utils/changelog-timeline.util'
+import { filterChangelogMinors, groupChangelogByMinor } from '../../../marketing/src/utils/changelog-timeline.util'
 
 const entry = (version: string, texts: string[], summary = '1 fix. See the full changelog for detail.'): IChangelogVersion => ({
     version,
@@ -14,6 +15,7 @@ const entry = (version: string, texts: string[], summary = '1 fix. See the full 
     type: version.endsWith('.0') ? 'minor' : 'patch',
     summaryKey: `s.${ version }`,
     summaryFallback: summary,
+    breaking: version.endsWith('.0') && BREAKING_TEXT_RE.test(texts.join('\n')),
     highlights: texts.map((text, i) => ({ type: 'changed', textKey: `h.${ version }.${ i }`, textFallback: text }))
 })
 
@@ -46,10 +48,16 @@ describe('groupChangelogByMinor', () => {
     })
 })
 
-describe('isBreakingRelease', () => {
+describe('définition partagée d\'une rupture (#1803, #1821)', () => {
     it('« aucune rupture » n\'est pas une rupture', () => {
-        expect(isBreakingRelease(entry('2.17.1', ['Hotfix, aucune rupture d\'API']))).toBe(false)
-        expect(isBreakingRelease(entry('2.45.0', ['rupture assumée']))).toBe(true)
+        expect(BREAKING_TEXT_RE.test('Hotfix, aucune rupture d\'API')).toBe(false)
+        expect(BREAKING_TEXT_RE.test('rupture assumée')).toBe(true)
+    })
+
+    it('la 2.49.0, dont la rupture n\'est écrite que dans une sous-puce, est cassante ; un correctif jamais', () => {
+        const byVersion = new Map(CHANGELOG_VERSIONS.map(v => [v.version, v]))
+        expect(byVersion.get('2.49.0')?.breaking).toBe(true)
+        expect(CHANGELOG_VERSIONS.filter(v => v.type === 'patch' && v.breaking)).toEqual([])
     })
 })
 

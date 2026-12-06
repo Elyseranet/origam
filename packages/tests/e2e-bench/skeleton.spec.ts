@@ -447,4 +447,19 @@ test.describe('OrigamSkeleton', () => {
             expect(await el.evaluate((e) => getComputedStyle(e, '::after').animationName)).toBe('origam-skeleton-pulse')
         })
     })
+    // #1796 — a `rounded` (prop, or a theme through the props resolver) must not break the circle.
+    test('circular keeps its circle whatever `rounded` says (#1796)', async ({ page }) => {
+        await openBench(page, instance('OrigamSkeleton', { variant: 'circular', width: 48, rounded: 'lg', roundedTopLeft: 'none', animation: 'none' }))
+        const el = page.locator('.origam-skeleton')
+        await expect(el).toBeVisible({ timeout: READY })
+
+        const m = await el.evaluate((e) => {
+            const cs = getComputedStyle(e)
+            return { w: e.getBoundingClientRect().width, tl: parseFloat(cs.borderTopLeftRadius), br: parseFloat(cs.borderBottomRightRadius) }
+        })
+
+        expect(m.w).toBe(48)
+        expect(m.tl).toBeGreaterThanOrEqual(24)
+        expect(m.br).toBeGreaterThanOrEqual(24)
+    })
 })
