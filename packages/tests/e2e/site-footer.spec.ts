@@ -68,9 +68,7 @@ test.describe('SiteFooter — deux niveaux', () => {
         await expect(github).toHaveAttribute('href', /github\.com/)
         await expect(github).toHaveAttribute('target', '_blank')
         await expect(github).toHaveAttribute('rel', /noopener/)
-        const x = page.locator('[data-cy="footer-social-x"]')
-        await expect(x).toHaveAttribute('aria-label', 'X')
-        await expect(x).toHaveAttribute('target', '_blank')
+        await expect(page.locator('[data-cy="footer-social-x"]')).toHaveCount(0)
     })
 
     test('niveau 2 : pages légales, soutien et ligne de copyright', async ({ page }) => {

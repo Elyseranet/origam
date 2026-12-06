@@ -130,7 +130,6 @@ import {
     FOOTER_LEGAL,
     FOOTER_MARK_WIDTH,
     FOOTER_SOCIAL_GITHUB,
-    FOOTER_SOCIAL_X,
     FOOTER_SOCIAL_YOUTUBE,
     WIDE_COLUMN_MIN_ITEMS
 } from '~/consts/footer.const'
@@ -185,12 +184,11 @@ const legalStyle = {
  * Réseaux
  *
  * @description
- * GitHub et X viennent du dépôt ; YouTube n'apparaît que si son URL est posée
+ * GitHub vient du dépôt ; YouTube n'apparaît que si son URL est posée
  * (`NUXT_PUBLIC_YOUTUBE_URL`), jamais un lien fictif.
  ********************************************************/
 const socials = computed(() => [
     FOOTER_SOCIAL_GITHUB,
-    FOOTER_SOCIAL_X,
     ...(publicConfig.youtubeUrl ? [{ ...FOOTER_SOCIAL_YOUTUBE, href: publicConfig.youtubeUrl }] : [])
 ])
 
