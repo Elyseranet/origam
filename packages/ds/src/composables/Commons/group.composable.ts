@@ -62,8 +62,6 @@ export function useGroup (
             items.push(unwrapped)
         }
 
-        // #1808 — an item registering after the group mounted (v-if, async list,
-        // scene child) missed the `onMounted` pass below.
         if (isMounted) forceMandatoryValue()
     }
 
