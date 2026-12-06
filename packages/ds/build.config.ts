@@ -10,7 +10,10 @@ export default defineBuildConfig({
             builder: 'mkdist',
             input: './src',
             pattern: ['**/*.vue', '!**/*.story.vue'],
-            loaders: ['vue']
+            // #1133 / #1332 — vue-sfc-transformer emits an SFC's `.vue.d.ts` only through
+            // the `js` loader; with `vue` alone the dist shipped zero declarations and
+            // consumers' vue-tsc type-checked the stripped SFC sources instead.
+            loaders: ['vue', 'js']
         },
         {
             builder: 'mkdist',
