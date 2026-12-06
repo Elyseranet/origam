@@ -1,7 +1,7 @@
 import { computed, inject, Ref, unref } from 'vue'
 import { OrigamComponentIcon, OrigamSvgIcon } from '../../components/Icon/index'
 
-import { MDI, MDI_ALIASES } from '../../consts/Commons/mdi.const'
+import { MDI, MDI_CORE_ALIASES } from '../../consts/Commons/mdi-core.const'
 import { DEFAULT_SETS, ORIGAM_ICONS_KEY } from '../../consts/Icon/icon.const'
 
 import type { TIcon, TIconInstance, TIconOptions } from '../../types/Icon/icon.type'
@@ -86,22 +86,15 @@ export const useIcon = (props: Ref<TIcon | undefined>) => {
 }
 
 /*********************************************************
- * createIcons
- ********************************************************/
-/*********************************************************
- * createIcons
+ * createIconsCore (#1384)
  *
  * @description
- * Construit la configuration d'icones fournie a l'application par
- * `createOrigam()` : jeu par defaut, jeux disponibles et alias. Les options du
- * consommateur sont fusionnees en profondeur sur les valeurs du DS, donc
- * declarer un alias n'efface pas les autres.
- *
- * @description
- * Le jeu par defaut est `mdi`, et les alias MDI sont pre-charges — c'est ce
- * qui permet d'ecrire `icon="mdi-account"` sans configuration prealable.
+ * `createIcons` without the 7 000 `MDI_ICONS` aliases: the default set and
+ * the ~45 semantic aliases only. Used by `createOrigamCore`, so the enum is
+ * not bundled. `$ABACUS`-style aliases come back by passing
+ * `icons: {aliases: MDI_ICONS}`.
  ********************************************************/
-export function createIcons (options?: TIconOptions) {
+export function createIconsCore (options?: TIconOptions) {
     return mergeDeep({
         defaultSet: 'mdi',
         sets: {
@@ -109,7 +102,7 @@ export function createIcons (options?: TIconOptions) {
             mdi: MDI
         },
         aliases: {
-            ...MDI_ALIASES
+            ...MDI_CORE_ALIASES
         }
     }, options)
 }

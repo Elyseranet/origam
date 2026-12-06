@@ -30,8 +30,6 @@ export interface IAdminPatch {
     icon?: string | null
     descriptionKey?: string | null
     descriptionFallback?: string | null
-    storyUrl?: string | null
-    docUrl?: string | null
     noteKey?: string | null
     noteFallback?: string | null
 }
@@ -39,4 +37,9 @@ export interface IAdminPatch {
 export interface IAdminUpdateResult {
     ok: boolean
     error?: string
+}
+
+/** Corps de `POST /api/admin/login`. */
+export interface IAdminLoginBody {
+    password: string
 }

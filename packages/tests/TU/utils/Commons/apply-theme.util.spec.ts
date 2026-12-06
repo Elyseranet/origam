@@ -98,30 +98,34 @@ describe('origam theme — vars carries the semantic + scale surface (a real the
     it('light vars resolve the exact semantic colour names + values', () => {
         const vars = resolveThemeVars(origamLightTheme)
         // Surface / text / border (3-segment semantic paths).
-        expect(vars['--origam-color__surface---default']).toBe('#ffffff')
-        expect(vars['--origam-color__surface---raised']).toBe('#fafafa')
-        expect(vars['--origam-color__text---primary']).toBe('#0a0a0a')
+        // #1514 — identite du brand kit A1.
+        expect(vars['--origam-color__surface---default']).toBe('#f7f5ef')
+        expect(vars['--origam-color__surface---raised']).toBe('#fffaf7')
+        expect(vars['--origam-color__text---primary']).toBe('#1b1127')
         expect(vars['--origam-color__text---secondary']).toBe('#525252')
         expect(vars['--origam-color__text---onColor']).toBe('#ffffff')
-        expect(vars['--origam-color__border---focus']).toBe('#7c3aed')
+        expect(vars['--origam-color__border---focus']).toBe('#6a56f6')
         // Action (4-segment, camelCase state property preserved).
-        expect(vars['--origam-color__action--primary---bg']).toBe('#7c3aed')
-        expect(vars['--origam-color__action--primary---bgHover']).toBe('#6d28d9')
+        expect(vars['--origam-color__action--primary---bg']).toBe('#6a56f6')
+        expect(vars['--origam-color__action--primary---bgHover']).toBe('#614edd')
         expect(vars['--origam-color__action--primary---bgDisabled']).toBe('#e6e6e6')
         expect(vars['--origam-color__action--secondary---bgHover']).toBe('#e6e6e6')
         expect(vars['--origam-color__action--ghost---bg']).toBe('rgba(0, 0, 0, 0)')
         // Feedback (bg / fg / border / subtle).
-        expect(vars['--origam-color__feedback--success---bg']).toBe('#16a34a')
+        // #789 : `#16a34a` ne tenait que 3.30:1 avec le `fg` blanc du meme
+        // palier. Ramene a `green-700`, mesure a 5.02:1 en navigateur reel
+        // (packages/tests/e2e/token-intent-contrast.spec.ts).
+        expect(vars['--origam-color__feedback--success---bg']).toBe('#15803d')
         expect(vars['--origam-color__feedback--danger---bgSubtle']).toBe('rgba(220, 38, 38, 0.08)')
     })
 
     it('carries the scale tiers (radius / space / font / shadow / border / motion)', () => {
         const vars = resolveThemeVars(origamLightTheme)
-        expect(vars['--origam-radius---md']).toBe('8px')
+        expect(vars['--origam-radius---md']).toBe('10px')
         expect(vars['--origam-radius---full']).toBe('9999px')
         expect(vars['--origam-space---4']).toBe('16px')
         expect(vars['--origam-font__size---md']).toBe('0.875rem')
-        expect(vars['--origam-font__family---sans']).toBe("Inter, 'Helvetica Neue', Arial, sans-serif")
+        expect(vars['--origam-font__family---sans']).toBe("'Sora', Inter, ui-sans-serif, system-ui, sans-serif")
         expect(vars['--origam-font__weight---medium']).toBe(500)
         expect(vars['--origam-border__width---thin']).toBe('1px')
         expect(vars['--origam-motion__duration---fast']).toBe('100ms')
@@ -149,8 +153,9 @@ describe('themeSelector — name / mode scoping', () => {
     it('[data-theme] when name only', () => {
         expect(themeSelector({ name: 'brand-a' })).toBe(':root:root[data-theme="brand-a"], [data-theme="brand-a"]')
     })
-    it('[data-mode] when mode only', () => {
-        expect(themeSelector({ mode: 'dark' })).toBe('[data-mode="dark"]')
+    it('html-anchored [data-mode] when mode only (#1102)', () => {
+        expect(themeSelector({ mode: 'dark' })).toBe('html[data-mode="dark"]:not([data-theme="light"]), [data-mode="dark"]:not([data-theme]):not([data-theme="light"])')
+        expect(themeSelector({ mode: 'light' })).toBe('html[data-mode="light"], [data-mode="light"]:not([data-theme])')
     })
     it('compound when name + mode', () => {
         expect(themeSelector({ name: 'brand-a', mode: 'dark' })).toBe(':root:root[data-theme="brand-a"][data-mode="dark"], [data-theme="brand-a"][data-mode="dark"]')

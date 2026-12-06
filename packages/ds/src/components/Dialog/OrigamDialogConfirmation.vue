@@ -3,6 +3,8 @@
 			:id="id"
 			ref="origamDialogRef"
 			v-model="isActive"
+			:class="rootClasses"
+			:style="rootStyles"
 			v-bind="dialogProps"
 			@is-read="handleIsRead"
 	>
@@ -137,9 +139,8 @@
 
 	import { JUSTIFY } from '../../enums/Commons/justify.enum'
 
-	import type { IDialogConfirmationProps } from '../../interfaces/Dialog/dialog-confirmation.interface'
+	import type { IDialogConfirmationProps, IDialogConfirmationEmits, IDialogConfirmationSlots } from '../../interfaces/Dialog/dialog-confirmation.interface'
 
-	import type { IDialogConfirmationEmits, IDialogConfirmationSlots } from '../../interfaces/Dialog/dialog-confirmation.interface'
 
 	import type { TOrigamDialog } from '../../types/Dialog/dialog.type'
 
@@ -204,6 +205,10 @@
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
+
+	const rootClasses = computed(() => [ props.class ])
+
+	const rootStyles = computed(() => props.style)
 
 	const dialogProps = computed(() => {
 		return origamDialogRef.value?.filterProps(props, ['class', 'style', 'id', 'modelValue'])

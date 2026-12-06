@@ -8,18 +8,23 @@
 		<origam-btn-group>
 			<template #default>
 				<origam-btn
+						:append-icon="modeIcon"
+						:aria-expanded="isMonthsOpen"
+						:aria-label="monthLabel"
+						:class="monthClasses"
 						:disabled="disableMonth"
 						:text="text"
-						class="origam-date-picker-controls__month-btn"
 						rounded="0"
 						@click="handleClickMonth"
 				/>
 
 				<origam-btn
-						key="mode-btn"
+						:append-icon="modeIcon"
+						:aria-expanded="isYearsOpen"
+						:aria-label="yearLabel"
+						:class="yearClasses"
 						:disabled="disableYear"
-						:icon="modeIcon"
-						class="origam-date-picker-controls__mode-btn"
+						:text="yearText"
 						rounded="0"
 						@click="handleClickYear"
 				/>
@@ -35,6 +40,7 @@
 			<origam-btn-group>
 				<template #default>
 					<origam-btn
+							:aria-label="t('origam.date_picker_controls.prev')"
 							:disabled="disablePrev"
 							:icon="prevIcon"
 							:rounded="0"
@@ -42,6 +48,7 @@
 					/>
 
 					<origam-btn
+							:aria-label="t('origam.date_picker_controls.next')"
 							:disabled="disableNext"
 							:icon="nextIcon"
 							:rounded="0"
@@ -62,15 +69,14 @@
 	import OrigamSpacer from '../Grids/OrigamSpacer.vue'
 
 	import { useUnsupportedProp } from '../../composables/Commons/unsupportedProp.composable'
+	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { DATE_MODE } from '../../enums/DatePicker/date-picker.enum'
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 
-	import type { IDatePickerControlsProps } from '../../interfaces/DatePicker/date-picker-controls.interface'
+	import type { IDatePickerControlsProps, IDatePickerControlsEmits, IDatePickerControlsSlots } from '../../interfaces/DatePicker/date-picker-controls.interface'
 
-	import type { IDatePickerControlsEmits, IDatePickerControlsSlots } from '../../interfaces/DatePicker/date-picker-controls.interface'
 
 	import { computed, StyleValue } from "vue"
 
@@ -82,9 +88,9 @@
 	 ********************************************************/
 
 	const props = withDefaults(defineProps<IDatePickerControlsProps>(), {
-		nextIcon: MDI_ICONS.CHEVRON_RIGHT,
-		prevIcon: MDI_ICONS.CHEVRON_LEFT,
-		modeIcon: MDI_ICONS.MENU_DOWN_OUTLINE,
+		nextIcon: 'mdi:mdi-chevron-right',
+		prevIcon: 'mdi:mdi-chevron-left',
+		modeIcon: 'mdi:mdi-menu-down-outline',
 		viewMode: DATE_MODE.MONTH
 	})
 
@@ -97,18 +103,14 @@
 	 * type d'un consommateur pour une prop qui ne faisait deja rien — ni
 	 * cablees a un comportement invente. Elles avertissent une fois, en
 	 * dev, avec la raison exacte. Meme traitement que la famille Chart.
+	 * (`viewMode` n'en fait plus partie : il pilote `aria-expanded` et le
+	 * pivot du chevron des deux boutons mois / annee.)
 	 ********************************************************/
 	useUnsupportedProp(
 		'OrigamDatePickerControls',
 		'active',
 		'the controls row reflects the picker view state of its parent; it has no active state of its own.',
-		() => props.active !== undefined
-	)
-	useUnsupportedProp(
-		'OrigamDatePickerControls',
-		'viewMode',
-		'the displayed mode comes from the picker through `mode`, never from this prop.',
-		() => props.viewMode !== DATE_MODE.MONTH
+		() => props.active === true
 	)
 
 	const emits = defineEmits<IDatePickerControlsEmits>()
@@ -116,6 +118,8 @@
 	defineSlots<IDatePickerControlsSlots>()
 
 	const {filterProps} = useProps<IDatePickerControlsProps>(props)
+
+	const {t} = useLocale()
 
 	/*********************************************************
 	 * Disabled state
@@ -136,6 +140,30 @@
 	const disableNext = computed(() => {
 		return props.disabled || props.disabledNext
 	})
+
+	/*********************************************************
+	 * Open state & labels
+	 *
+	 * @description
+	 * `viewMode` (passed by the picker) tells which grid is open: the
+	 * matching button reflects it through `aria-expanded` and a modifier
+	 * class that flips its chevron in CSS.
+	 ********************************************************/
+
+	const isMonthsOpen = computed(() => props.viewMode === DATE_MODE.MONTHS)
+	const isYearsOpen = computed(() => props.viewMode === DATE_MODE.YEARS)
+
+	const monthClasses = computed(() => [
+		'origam-date-picker-controls__month-btn',
+		{'origam-date-picker-controls__month-btn--open': isMonthsOpen.value}
+	])
+	const yearClasses = computed(() => [
+		'origam-date-picker-controls__year-btn',
+		{'origam-date-picker-controls__year-btn--open': isYearsOpen.value}
+	])
+
+	const monthLabel = computed(() => t('origam.date_picker_controls.choose_month', props.text ?? ''))
+	const yearLabel = computed(() => t('origam.date_picker_controls.choose_year', props.yearText ?? ''))
 
 	/*********************************************************
 	 * Event handlers
@@ -212,16 +240,25 @@
 		padding-inline-end: 12px;
 
 
-		> :deep(.origam-btn) {
-			&:first-child {
-				text-transform: none;
-				font-weight: 400;
-				line-height: initial;
-				letter-spacing: initial;
+		&__month-btn,
+		&__year-btn {
+			text-transform: none;
+			font-weight: 400;
+			line-height: initial;
+			letter-spacing: initial;
+
+			:deep(.origam-btn__append) {
+				transition: transform 0.2s ease;
 			}
 
-			&:last-child {
-				margin-inline-start: 4px;
+			&--open :deep(.origam-btn__append) {
+				transform: rotate(180deg);
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				:deep(.origam-btn__append) {
+					transition: none;
+				}
 			}
 		}
 

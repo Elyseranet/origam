@@ -249,13 +249,11 @@
 	import { useTypography } from '../../composables/Commons/typography.composable'
 	import { useVideoPlayer } from '../../composables/Video/video-player.composable'
 
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 	import { VIDEO_TRACK_KIND } from '../../enums/Video/video.enum'
 
-	import type { IVideoProps } from '../../interfaces/Video/video.interface'
+	import type { IVideoProps, IVideoEmits, IVideoSlots } from '../../interfaces/Video/video.interface'
 	import type { IVideoSource } from '../../interfaces/Video/video-track.interface'
 
-	import type { IVideoEmits, IVideoSlots } from '../../interfaces/Video/video.interface'
 
 	import type { TQualityOption } from '../../types/Media/quality-option.type'
 
@@ -319,16 +317,16 @@
 	 * Icon refs — single source of truth for the toolbar glyphs.
 	 ********************************************************/
 	const ICONS = {
-		PLAY: MDI_ICONS.PLAY,
-		PAUSE: MDI_ICONS.PAUSE,
-		LOADING: MDI_ICONS.LOADING,
-		ALERT: MDI_ICONS.ALERT_CIRCLE,
-		CAPTIONS: MDI_ICONS.CLOSED_CAPTION,
-		PIP: MDI_ICONS.PICTURE_IN_PICTURE_BOTTOM_RIGHT,
-		FULLSCREEN: MDI_ICONS.FULLSCREEN,
-		FULLSCREEN_EXIT: MDI_ICONS.FULLSCREEN_EXIT,
-		CHEVRON_LEFT: MDI_ICONS.CHEVRON_LEFT,
-		CHEVRON_RIGHT: MDI_ICONS.CHEVRON_RIGHT
+		PLAY: 'mdi:mdi-play',
+		PAUSE: 'mdi:mdi-pause',
+		LOADING: 'mdi:mdi-loading',
+		ALERT: 'mdi:mdi-alert-circle',
+		CAPTIONS: 'mdi:mdi-closed-caption',
+		PIP: 'mdi:mdi-picture-in-picture-bottom-right',
+		FULLSCREEN: 'mdi:mdi-fullscreen',
+		FULLSCREEN_EXIT: 'mdi:mdi-fullscreen-exit',
+		CHEVRON_LEFT: 'mdi:mdi-chevron-left',
+		CHEVRON_RIGHT: 'mdi:mdi-chevron-right'
 	}
 
 	/*********************************************************
@@ -810,11 +808,21 @@
 			!state.error.value
 	})
 
-	const errorMessage = computed(() => {
+	/*********************************************************
+	 * Le message generique passe par `t()` : il resout
+	 * `origam.media.playback_error`, partage avec les autres surfaces
+	 * media (cf. OrigamAudio, #567). Un `MediaError` ne porte qu'un
+	 * `code` numerique, donc c'est cette branche qu'atteint une vraie
+	 * panne de decodage ; une `Error` JS levee par le composable garde
+	 * son propre `message`.
+	 ********************************************************/
+	const genericErrorMessage = computed<string>(() => t('origam.media.playback_error'))
+
+	const errorMessage = computed<string>(() => {
 		const err = state.error.value
-		if (!err) return 'Playback error'
+		if (!err) return genericErrorMessage.value
 		if ('message' in err && err.message) return err.message
-		return 'Playback error'
+		return genericErrorMessage.value
 	})
 
 	/*********************************************************
@@ -883,7 +891,7 @@
 		'OrigamVideo',
 		'showCenterControls',
 		'no centre overlay is rendered; the controls live in the bottom bar only.',
-		() => props.showCenterControls === true
+		() => props.showCenterControls !== true
 	)
 
 	const hasColorProp = computed(() => !!props.color)
@@ -1200,6 +1208,10 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
+		// Anchored at `top: 50%` with no static positioning transform — the
+		// y-axis `translateY(-50%)` is composed here with the scale so the
+		// enter/leave keyframes below can animate the same pair.
+		transform: translateY(-50%) scale(1);
 	}
 
 	@supports ((backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px))) {
@@ -1270,19 +1282,21 @@
 	.origam-video__skip-ripple-label {
 		font-size: 13px;
 		font-weight: 600;
-		font-family: var(--origam-font---family, system-ui, sans-serif);
+		/*
+		 * #595 — REFERENCE CORRIGEE : lisait `var(--origam-font---family, …)`,
+		 * un nom que AUCUNE feuille ne declare (zero occurrence en partie
+		 * gauche dans `assets/`). Ce composant retombait donc toujours sur
+		 * `system-ui` et ignorait la police du DS. Le barreau reel est
+		 * `--origam-font__family---sans` (primitive.css) = `Inter, 'Helvetica
+		 * Neue', Arial, sans-serif`. ⚠️ Change le rendu, volontairement. Le
+		 * repli `system-ui, sans-serif` reste en ceinture de securite si la
+		 * feuille de primitives n est pas chargee.
+		 */
+		font-family: var(--origam-font__family---sans, system-ui, sans-serif);
 		letter-spacing: 0.02em;
 		white-space: nowrap;
 		user-select: none;
 		line-height: 1.2;
-	}
-
-	// Note: disc anchored at `top: 50%` with no transform — the y-axis
-	// `translateY(-50%)` we'd normally add is moved INTO the enter/leave
-	// keyframes so we can compose it with the scale puff-in without
-	// fighting the static positioning transform.
-	.origam-video__skip-ripple {
-		transform: translateY(-50%) scale(1);
 	}
 
 	.origam-video-skip-ripple-enter-active,

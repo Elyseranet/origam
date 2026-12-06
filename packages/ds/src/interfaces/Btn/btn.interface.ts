@@ -1,6 +1,5 @@
 import type { IActiveProps } from '../Commons/active.interface'
 import type {
-    IAdjacentEmits,
     IAdjacentProps,
     IAdjacentSlots
 } from '../Commons/adjacent.interface'
@@ -20,9 +19,12 @@ import type {
     IGroupEmits,
     IGroupItemProps
 } from '../Commons/group.interface'
-import type { IHoverProps } from '../Commons/hover.interface'
+import type {
+    IHoverEmits,
+    IHoverProps
+} from '../Commons/hover.interface'
 import type { ILinkProps } from '../Commons/router.interface'
-import type { ILoaderProps } from '../Commons/loader.interface'
+import type { IControlLoaderProps } from '../Commons/loader.interface'
 import type { ILocationProps } from '../Commons/location.interface'
 import type { IMarginProps } from '../Commons/margin.interface'
 import type { IPaddingProps } from '../Commons/padding.interface'
@@ -31,7 +33,7 @@ import type { IRippleProps } from '../Commons/ripple.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ISizeProps } from '../Commons/size.interface'
 import type { ITypographyProps } from '../Commons/typography.interface'
-import type { IVariantProps } from '../Commons/variant.interface'
+import type { IActionVariantProps } from '../Commons/variant.interface'
 
 import type { TIcon } from '../../types/Icon/icon.type'
 import type {
@@ -43,7 +45,7 @@ import type {
  *  `icon` prop accepts `boolean | TIcon` (boolean = icon-only mode) which is
  *  wider than `IIconProps.icon?: TIcon`.  Pulling the two status props in
  *  directly avoids the TS2430 incompatible-extends error. */
-export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IBorderProps, IDensityProps, IDimensionProps, IElevationProps, IRoundedProps, ITagProps, ISizeProps, ILinkProps, IRippleProps, ILoaderProps, IPositionProps, ILocationProps, IGroupItemProps, IPaddingProps, IMarginProps, IAdjacentProps, IHoverProps, IActiveProps, IVariantProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
+export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IBorderProps, IDensityProps, IDimensionProps, IElevationProps, IRoundedProps, ITagProps, ISizeProps, ILinkProps, IRippleProps, IControlLoaderProps, IPositionProps, ILocationProps, IGroupItemProps, IPaddingProps, IMarginProps, IAdjacentProps, IHoverProps, IActiveProps, IActionVariantProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
     /** @deprecated Use `variant="flat"` instead. Kept for backward compat. */
     flat?: boolean,
     /** Pass `true` to activate icon-only mode; pass a `TIcon` value to set the icon. */
@@ -51,6 +53,7 @@ export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColor
     block?: boolean
     slim?: boolean
     stacked?: boolean
+    wrap?: boolean
     text?: string
     status?: TStatus
     statusIconPosition?: TStatusPosition
@@ -59,12 +62,12 @@ export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColor
 /**
  * Emit signatures for `<OrigamBtn>`.
  *
- * ⛔ DEPRECATED SURFACE (#443) — `click:prepend` / `click:append`, inherited
- * from {@link IAdjacentEmits}, are **deprecated and will be removed in
- * v3.0.0**. They still fire for now so no consumer breaks silently, and
- * `<OrigamBtn>` warns once per emit in dev builds.
+ * ⛔ REMOVED SURFACE (#443, #577) — `click:prepend` / `click:append` used to
+ * be inherited from `IAdjacentEmits`. They are GONE, not merely typed
+ * away: `<OrigamBtn>` no longer relays a click from the prepend/append zone
+ * at all (see `OrigamBtn.vue`, the spans carry no `@click` any more).
  *
- * They were never reachable by keyboard: the emit is bound to the
+ * They were never reachable by keyboard: the emit was bound to the
  * `origam-btn__prepend` / `origam-btn__append` `<span>`, while a keyboard
  * activation synthesises its click on the component ROOT, which never
  * reaches a descendant listener. The fix `useAdjacent` applies on the other
@@ -75,16 +78,20 @@ export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColor
  * Two actions are two buttons: compose them with `<origam-btn-group>`. The
  * `prepend` / `append` SLOTS are unaffected — see {@link IBtnSlots}.
  *
- * @deprecated The inherited `click:prepend` / `click:append` only. Drop
- * `IAdjacentEmits` from this interface in v3.0.0.
+ * ⛔ #1152 — `update:hover` used to leave UNDECLARED: `useStateFlag(props,
+ * {state: 'hover'})` writes through the `hover` v-model from `set()` /
+ * `unset()`, wired on `@mouseenter` / `@mouseleave`. Vue warned on EVERY
+ * hover of every button ("neither declared in the emits option"), and the
+ * `onUpdate:hover` handler stayed in `$attrs`. Pinned by
+ * `packages/tests/TU/origam/relay-emits-declaration.spec.ts`.
  */
-export interface IBtnEmits extends IAdjacentEmits, IGroupEmits {}
+export interface IBtnEmits extends IGroupEmits, IHoverEmits {}
 
 /** Slot signatures for `<OrigamBtn>`. */
 export interface IBtnSlots extends IAdjacentSlots {
     /** Overrides the whole loader/prepend/content/append layout. */
     wrapper?: () => any
-    /** Overrides the active loader (line/circular/skeleton), receives the
+    /** Overrides the active loader (line/circular), receives the
      *  forwarded `<OrigamProgress>` props. */
     loader?: (data: Record<string, unknown>) => any
     default?: () => any

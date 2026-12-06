@@ -58,7 +58,28 @@ export const cartoonLightTheme: IOrigamTheme = {
                 default: '#171717',
                 subtle: '#171717',
                 strong: '#000000',
-                focus: '#ff8fa3',
+                /*
+                 * ⛔ #924 — était `#ff8fa3`, le rose de `action.primary.bg`, qui
+                 * ne se détache d'aucune surface claire de cartoon : mesuré en
+                 * Chromium réel à 2,07:1 sur la page, 2,16 sur `raised`, 1,96 sur
+                 * `overlay`/`sunken` et 1,53 sur `feedback.danger.bgSubtle` —
+                 * sous le seuil de 3:1 de WCAG 2.1 SC 1.4.11 sur les QUATRE.
+                 * Le token est GLOBAL : 38 des 96 familles de composants peignent
+                 * leur anneau de focus avec (10 le lisent directement, 28 y
+                 * accèdent en composant Btn / Field / SelectionControl).
+                 *
+                 * La valeur n'est pas choisie à l'œil : c'est `action.primary
+                 * .fgSubtle` de cette même palette — la réponse que cartoon donne
+                 * déjà à « le rose, à une valeur qui se lit sur un fond clair ».
+                 * Elle place l'anneau à 4,30–6,06:1 sur ces quatre surfaces, dans
+                 * la bande des 7 autres identités (3,82–12,56), et reste
+                 * distincte du `#171717` de la bordure au repos.
+                 *
+                 * ⚠️ Le bloc SOMBRE (plus bas) garde `#ff8fa3` À DESSEIN : mesuré
+                 * conforme, 6,09–8,05:1. Corriger les deux par symétrie est
+                 * l'erreur qu'a faite #829.
+                 */
+                focus: '#c0174a',
                 'subtle-alpha': 'rgba(23, 23, 23, 0.60)',
                 ghost: 'rgba(23, 23, 23, 0.40)'
             },
@@ -123,7 +144,7 @@ export const cartoonLightTheme: IOrigamTheme = {
         // GAGNE sur la migration lossless #122-126 (qui avait posé
         // rounded:'lg' + pill:false, sans elevation). `pill:false` reste
         // conservé (pas couvert par l'arbitrage, pas de raison de l'enlever).
-        'origam-chip': { variant: 'outlined', rounded: 'md', border: true, pill: false, elevation: 1 },
+        'origam-chip': { rounded: 'md', border: true, pill: false, elevation: 1 },
         'origam-alert': { rounded: 'lg', border: true, elevation: 2 },
         'origam-field': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2 },
         'origam-text-field': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2 },
@@ -132,7 +153,14 @@ export const cartoonLightTheme: IOrigamTheme = {
         'origam-password-field': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2 },
         // menuProps ajouté (synthèse §3) — respiration du dropdown (nav:true)
         // + radius propre. Vérifié: ISelectProps.menuProps?: IMenuProps existe.
-        'origam-select': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2, menuProps: { rounded: 'md', nav: true } },
+        //
+        // ⛔ `menuProps.rounded: 'md' → 'sm'` (#946) — même décision qu'en glass :
+        // tous les menus du site se lisent pareil. `menuProps` est un binding
+        // explicite qui bat le défaut de thème `components['origam-menu']`, donc
+        // ce dropdown était resté à 14px pendant que les trois autres surfaces à
+        // menu passaient à 8px sous #944. Le CHAMP garde `rounded: 'lg'` : c'est
+        // un contrôle de formulaire, pas un menu.
+        'origam-select': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2, menuProps: { rounded: 'sm', nav: true } },
         'origam-date-picker-field': { rounded: 'lg', border: true, elevation: 2 },
         'origam-file-field': { rounded: 'lg', border: true, elevation: 2 },
         'origam-color-picker-field': { rounded: 'lg', border: true, elevation: 2 },
@@ -140,7 +168,19 @@ export const cartoonLightTheme: IOrigamTheme = {
         'origam-code': { rounded: 'lg', border: true, elevation: 2, copyable: true },
         // nav:true ajouté (synthèse §3, "respiration des items") — IMenuProps
         // forwarde vers le List interne. Vérifié: IListProps.nav existe.
-        'origam-menu': { rounded: 'lg', border: true, elevation: 4, nav: true },
+        // ⛔ `sm` et non `lg` (#944) — même décision qu'en glass, prise par le
+        // propriétaire devant la planche des 8 identités × 2 modes.
+        //
+        // La valeur vient du THÈME : cartoon déclare `sm`, `md`, `lg` (+ `card`,
+        // `btn`, `pill`) et ne déclare PAS `xs` — `rounded: 'xs'` retomberait
+        // sur le primitif DS à 2px, que cartoon n'a jamais choisi. `sm` = 8px
+        // dans les deux modes (contre 20px avant), et met le conteneur sur le
+        // même rung que l'item, comme `material`.
+        //
+        // ⚠️ Défaut de composant : tout `origam-menu` de l'app suit. Le menu de
+        // `origam-select` ne suit PAS — il porte son propre `menuProps` plus
+        // haut, un binding explicite qui bat le défaut de thème.
+        'origam-menu': { rounded: 'sm', border: true, elevation: 4, nav: true },
         // hover:true ajouté (synthèse §3) — ITableProps extends IHoverProps, vérifié.
         'origam-table': { rounded: 'lg', border: true, hover: true },
         // Arbitrage utilisateur (Refs #30, PR #254) — la synthèse design
@@ -171,7 +211,18 @@ export const cartoonLightTheme: IOrigamTheme = {
         // glyph-based shape they render can't honour these props without a
         // rendering-mechanism change (issue #241), AND they share the same
         // missing-`useDefaults()` gap as 11 other components (issue #242).
-        'origam-switch': { rounded: 'lg', border: true, elevation: 2 },
+        // #931 — `border: true` retiré. Posé par 3ac20d506 (2026-07-17) pour
+        // rapprocher le switch du design des champs, à une époque où le track
+        // valait `surface---disabled` (contraste 1,06:1, invisible) : la
+        // bordure le délimitait seule. Depuis #919 le track est à 3,06:1 et se
+        // délimite tout seul, et la bordure fait doublon.
+        // ⚠️ MESURÉ (Chromium, démo /why-origam, sélecteur cliqué) : la prop ne
+        // peignait PAS le track — elle peignait le wrapper racine
+        // `.origam-input.origam-switch` ET l'anneau
+        // `.origam-selection-control__input` autour du pouce, 1px chacun. Le
+        // track garde son propre 1px, qui vient du défaut DS (#727,
+        // `--origam-switch__track---border-width: thin`) et n'est pas touché ici.
+        'origam-switch': { rounded: 'lg', elevation: 2 },
         'origam-snackbar': { rounded: 'lg', border: true, elevation: 4 },
         // ── Composants NOUVEAUX (synthèse §3), aucun n'était présent avant ──
         // Badge : 'pill' n'est PAS une valeur `rounded` valide côté DS
@@ -200,8 +251,16 @@ export const cartoonLightTheme: IOrigamTheme = {
         // de chaque item passe par le token --origam-pagination---border-radius
         // déjà présent (pas de cssVars nécessaire, valeur par défaut correcte).
         'origam-pagination': { border: true, elevation: 2 },
+        // ⛔ Même consolidation qu'en glass (#294) : l'item portait le rung du
+        // conteneur (`lg` = 20px sur une ligne de 48px), pendant que le thème
+        // déclarait `--origam-list-item---border-radius: 9px` en cssVars — une
+        // déclaration qui ne peignait RIEN, le style inline émis par
+        // `useRounded` pour un rung utilitaire battant toute feuille. Mesuré :
+        // 20px rendus, jamais 9px. `sm` = 8px reprend la valeur visée, par la
+        // prop. La cssVar morte est supprimée plus bas.
+        // `paddingInline: 12` : gouttière du libellé mesurée à 0px, cf. glass.
         'origam-list': { rounded: 'lg', nav: true },
-        'origam-list-item': { rounded: 'lg' },
+        'origam-list-item': { rounded: 'sm', paddingInline: 12 },
         'origam-blockquote': { variant: 'default', rounded: 'lg', border: true, accentColor: 'primary' }
     },
     // Overrides bruts non exprimables en props (couleur + épaisseur de bordure,
@@ -280,11 +339,12 @@ export const cartoonLightTheme: IOrigamTheme = {
         // family was deleted from the DS — shiki v4.3.1 no longer exposes a
         // 'css-variables' theme to hang it on, so these two overrides had
         // been dead since that migration (nothing in OrigamCode.vue read
-        // them). See packages/docs/components/Code/OrigamCode.md "Why there
-        // is no per-token-type design token" for the full explanation.
+        // them).
 
         '--origam-field--error---border-color': '#ef4444',
-        '--origam-list-item---border-radius': '9px',
+        // ⛔ `--origam-list-item---border-radius: 9px` RETIRÉ (#294) — morte,
+        // battue par le `border-radius` inline que la prop `rounded` émet. La
+        // valeur vit désormais dans la prop (`rounded: 'sm'` = 8px).
         '--origam-table---header-cell-background-color': 'var(--origam-color__action--primary---bgSubtle)',
         '--origam-code---line-highlight-background-color': 'var(--origam-color__action--primary---bgSubtle)',
         '--origam-overlay-scrim---background-color': 'rgba(23, 23, 23, 0.6)',
@@ -452,7 +512,9 @@ export const cartoonDarkTheme: IOrigamTheme = {
         // ── Synthèse §4 (dark) — voir le bloc light pour le détail des gaps
         // DS non applicables et des couples déjà corrects sans override.
         '--origam-field--error---border-color': '#ef4444',
-        '--origam-list-item---border-radius': '9px',
+        // ⛔ `--origam-list-item---border-radius: 9px` RETIRÉ (#294) — morte,
+        // battue par le `border-radius` inline que la prop `rounded` émet. La
+        // valeur vit désormais dans la prop (`rounded: 'sm'` = 8px).
         '--origam-table---header-cell-background-color': 'var(--origam-color__action--primary---bgSubtle)',
         '--origam-code---line-highlight-background-color': 'var(--origam-color__action--primary---bgSubtle)',
         '--origam-overlay-scrim---background-color': 'rgba(23, 23, 23, 0.6)',

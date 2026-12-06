@@ -11,17 +11,76 @@
  * This file is now HAND-MAINTAINED SOURCE: edit it directly. There is no
  * regeneration step, and no "do not edit" rule any more. A design-token
  * pipeline may be reintroduced later, once the DS is stable.
+ *
+ * ── #789 — CONTRASTE : POURQUOI CES PALIERS-LÀ ─────────────────────────────
+ * `feedback--{success,warning,info}---bg` portent tous un `---fg` BLANC. Le
+ * couple doit donc tenir 4.5:1 (WCAG AA, texte). Mesuré en Chromium, alpha
+ * composité, avec témoins calculables à la main :
+ *
+ *     success   green-500 #4caf50  2.78  →  green-700 #15803d  5.02
+ *     warning   amber-600 #fb8c00  2.37  →  amber-700 #b45309  5.02
+ *     info      blue-500  #2196f3  3.12  →            #2563eb  5.17
+ *
+ * ⛔ Ne pas « re-éclaircir » ces trois paliers sans remesurer : sur cette
+ * palette, aucun palier plus clair ne tient AA avec du texte blanc. La
+ * mesure et ses témoins vivent dans
+ * `packages/tests/e2e/token-intent-contrast.spec.ts` — elle rougit ici.
+ *
+ * `info---bg` est le seul littéral du lot : `#2563eb` n'existe pas dans la
+ * palette primitive (son `blue---600` vaut `#1d4ed8`, soit le 700 de
+ * Tailwind). La valeur est celle de `origam.theme.ts`, ce qui ferme du même
+ * coup la divergence feuille ↔ thème que #793 suit.
+ *
+ * ── #871 — POURQUOI `[data-mode="light"]` DANS LA LISTE ────────────────────
+ * Les ~1 792 déclarations DÉRIVÉES de ce bloc — la forme
+ * `--origam-title---color: var(--origam-color__text---primary)` —
+ * ne se ré-évaluent QUE sur un élément que ce sélecteur matche. Sur tout autre
+ * élément, la valeur héritée est déjà SUBSTITUÉE — c'est la sémantique des
+ * custom properties, pas un bug : `--a: var(--b)` posé à `:root`, `--b`
+ * réécrit sur un enfant, et `--a` garde sur l'enfant la valeur calculée à la
+ * racine.
+ *
+ * Sans `[data-mode="light"]`, un sous-arbre `<OrigamThemeProvider mode="light">`
+ * à l'intérieur d'une page sombre gardait donc les 1 792 dérivés GELÉS sur les
+ * valeurs sombres de la racine. C'est le pendant clair du défaut mesuré en
+ * sombre par #871.
+ *
+ * ⛔ SPÉCIFICITÉ (0,1,0), VOLONTAIREMENT. Le bloc runtime d'une marque claire
+ * (`applyThemes()` sérialise `[data-theme="cartoon"]` sans `data-mode`) est
+ * lui aussi (0,1,0) et est injecté dans `<head>` APRÈS cette feuille : à
+ * égalité, l'ordre source tranche et la marque gagne. Monter ce sélecteur à
+ * (0,2,0) (p. ex. `[data-mode="light"]:not([data-theme="dark"])`) le ferait
+ * perdre, et cette feuille repeindrait par-dessus chaque marque claire.
+ *
+ * ── #871 — `system-bar` / `tooltip` : RIEN NE CHANGE ICI ──────────────────
+ * Ces deux composants peignent une surface SOMBRE dans les deux modes
+ * (`neutral---700` / `neutral---800`) et lisent `text---inverse`, qui vaut
+ * blanc EN CLAIR — correct, donc inchangé. C'est en SOMBRE que le même token
+ * vaut de l'encre et rend le texte illisible ; le correctif est donc dans
+ * `dark.css` seul. Voir son en-tête, y compris la piste écartée (passer les
+ * DEUX feuilles à `text---onColor`, qui a mesuré +2 violations en clair sur
+ * la marque `cartoon`).
  */
 :root,
-[data-theme="light"] {
-  --origam-color__surface---default: var(--origam-color__neutral---0);
-  --origam-color__surface---raised: var(--origam-color__neutral---0);
-  --origam-color__surface---overlay: var(--origam-color__neutral---100);
-  --origam-color__surface---sunken: var(--origam-color__neutral---50);
+[data-theme="light"],
+[data-mode="light"] {
+  --origam-color__surface---default: #f7f5ef;
+  --origam-color__surface---raised: #fffaf7;
+  --origam-color__surface---overlay: #f5edff;
+  --origam-color__surface---sunken: #e9e0ff;
   --origam-color__surface---disabled: var(--origam-color__neutral---200);
   --origam-color__surface---inverse: var(--origam-color__neutral---900);
-  --origam-color__text---primary: var(--origam-color__neutral---900);
+  /* #615 — cette ligne et `origamLightTheme.vars.color.text.primary`
+     (src/themes/origam.theme.ts) doivent porter la MEME valeur : le bloc
+     runtime injecte par `createOrigam()` gagne a la racine (meme specificite,
+     ordre source), et cette feuille gagne dans un sous-arbre
+     `[data-theme="light"]`. Deux valeurs = deux couleurs pour un meme theme.
+     #1514 — encre du brand kit A1 (#1b1127), 16.66:1 sur papier. */
+  --origam-color__text---primary: #1b1127;
   --origam-color__text---secondary: var(--origam-color__neutral---600);
+  /* #1514 — aligné sur `secondary` (précédent #1044 en sombre) : l'ancien
+     `neutral---500` mesure 4.35:1 sur le papier #f7f5ef, sous AA. */
+  --origam-color__text---tertiary: var(--origam-color__neutral---600);
   --origam-color__text---disabled: var(--origam-color__neutral---400);
   --origam-color__text---inverse: var(--origam-color__neutral---0);
   --origam-color__text---onColor: var(--origam-color__neutral---0);
@@ -46,28 +105,28 @@
   --origam-color__action--ghost---bg: rgba(0, 0, 0, 0);
   --origam-color__action--ghost---bgHover: var(--origam-color__neutral---100);
   --origam-color__action--ghost---bgDisabled: rgba(0, 0, 0, 0);
-  --origam-color__action--ghost---fg: var(--origam-color__primary---600);
+  --origam-color__action--ghost---fg: var(--origam-color__primary---700);
   --origam-color__action--ghost---fgDisabled: var(--origam-color__neutral---400);
-  --origam-color__feedback--success---bg: var(--origam-color__green---500);
+  --origam-color__feedback--success---bg: var(--origam-color__green---700);
   --origam-color__feedback--success---bgSubtle: var(--origam-color__green---50);
   --origam-color__feedback--success---fg: var(--origam-color__neutral---0);
-  --origam-color__feedback--success---fgSubtle: var(--origam-color__green---700);
-  --origam-color__feedback--success---border: var(--origam-color__green---500);
-  --origam-color__feedback--warning---bg: var(--origam-color__amber---600);
+  --origam-color__feedback--success---fgSubtle: var(--origam-color__green---800);
+  --origam-color__feedback--success---border: var(--origam-color__green---700);
+  --origam-color__feedback--warning---bg: var(--origam-color__amber---700);
   --origam-color__feedback--warning---bgSubtle: var(--origam-color__amber---50);
   --origam-color__feedback--warning---fg: var(--origam-color__neutral---0);
-  --origam-color__feedback--warning---fgSubtle: var(--origam-color__amber---700);
-  --origam-color__feedback--warning---border: var(--origam-color__amber---600);
+  --origam-color__feedback--warning---fgSubtle: var(--origam-color__amber---800);
+  --origam-color__feedback--warning---border: var(--origam-color__amber---700);
   --origam-color__feedback--danger---bg: var(--origam-color__red---600);
   --origam-color__feedback--danger---bgSubtle: var(--origam-color__red---50);
   --origam-color__feedback--danger---fg: var(--origam-color__neutral---0);
   --origam-color__feedback--danger---fgSubtle: var(--origam-color__red---700);
   --origam-color__feedback--danger---border: var(--origam-color__red---400);
-  --origam-color__feedback--info---bg: var(--origam-color__blue---500);
+  --origam-color__feedback--info---bg: #2563eb;
   --origam-color__feedback--info---bgSubtle: var(--origam-color__blue---50);
   --origam-color__feedback--info---fg: var(--origam-color__neutral---0);
   --origam-color__feedback--info---fgSubtle: var(--origam-color__blue---700);
-  --origam-color__feedback--info---border: var(--origam-color__blue---500);
+  --origam-color__feedback--info---border: #2563eb;
   --origam-color__overlay---scrim: var(--origam-color---white);
   --origam-gradient---sunset: linear-gradient(135deg, #ff7e5f, #feb47b);
   --origam-gradient---ocean: linear-gradient(135deg, #2193b0, #6dd5ed);
@@ -77,23 +136,74 @@
   --origam-bracket-match--final---background-color: var(--origam-color__surface---raised);
   --origam-bracket-match--final---border-color: var(--origam-color__action--primary---bg);
   --origam-bracket-match--final---box-shadow: 0 2px 8px color-mix(in srgb, var(--origam-color__action--primary---bg) 24%, transparent);
+  /* Bracket — #592. Each value is the literal (or token reference) the
+     component SCSS already fell back to, so nothing moves on screen; what was
+     a component-local default becomes a real, per-mode, typed token channel.
+     DELIBERATELY ABSENT — the per-side border longhands
+     (---border-{top,right,bottom,left}-{width,color}, ---border-{block,inline}-width,
+     the four corner radii) and ---bracket-connector---stroke-color{,-winner}:
+     each falls back to the general knob declared here, and declaring a rung
+     would freeze that cascade at its root value. Measured in Chromium: setting
+     only ---border-width moves all four sides. See the notes at the read sites. */
+  --origam-bracket---background-color: transparent;
+  --origam-bracket---color: currentColor;
+  --origam-bracket-connector---stroke-dasharray: none;
+  --origam-bracket-connector---stroke-linecap: butt;
+  --origam-bracket-double---section-gap: 40px;
+  --origam-bracket-double-label---color: var(--origam-color__text---primary);
+  --origam-bracket-double-label---font-size: 0.75rem;
+  --origam-bracket-double-label---font-weight: 700;
+  --origam-bracket-double-label---letter-spacing: 0.08em;
+  --origam-bracket-double-label---margin-block-end: 12px;
+  --origam-bracket-double-label---text-transform: uppercase;
+  --origam-bracket-match---background-color: var(--origam-color__surface---default);
+  --origam-bracket-match---border-color: var(--origam-color__border---subtle);
+  --origam-bracket-match---border-width: 1px;
+  --origam-bracket-match---box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --origam-bracket-match--hover---border-color: var(--origam-color__border---default);
+  --origam-bracket-round-robin---cell-background: var(--origam-color__surface---default);
+  --origam-bracket-round-robin---cell-size: 56px;
+  --origam-bracket-round-robin---header-color: var(--origam-color__text---secondary);
+  --origam-bracket-round---match-gap: 24px;
+  --origam-bracket-round-title---color: var(--origam-color__text---secondary);
+  --origam-bracket-competitor---background-color: transparent;
+  --origam-bracket-competitor---color: currentColor;
+  --origam-bracket-competitor--forfeit---color: var(--origam-color__text---secondary);
+  --origam-bracket-competitor--hover---background-color: rgba(0, 0, 0, 0.04);
+  --origam-bracket-competitor--loser---color: var(--origam-color__text---secondary);
+  --origam-bracket-competitor--pending---color: var(--origam-color__text---secondary);
+  --origam-bracket-competitor--pending---font-style: italic;
+  --origam-bracket-competitor--winner---background-color: rgba(25, 118, 210, 0.08);
+  --origam-bracket-competitor--winner---color: currentColor;
+  --origam-bracket-competitor--winner---font-weight: 600;
+  --origam-bracket-seed---color: var(--origam-color__text---secondary);
+  --origam-bracket-score---color: currentColor;
+  --origam-bracket-advantage---background-color: var(--origam-color__action--primary---bg);
+  --origam-bracket-advantage---border-radius: 9999px;
+  --origam-bracket-advantage---color: var(--origam-color__action--primary---fg);
+  --origam-bracket-advantage---font-size: 0.6875rem;
+  --origam-bracket-advantage---font-weight: 700;
+  --origam-bracket-advantage---padding-block: 1px;
+  --origam-bracket-advantage---padding-inline: 6px;
   --origam-btn---background-color: var(--origam-color__action--secondary---bg);
   --origam-btn---color: var(--origam-color__action--secondary---fg);
   --origam-btn---background-color-hover: var(--origam-color__action--secondary---bgHover);
   --origam-btn---background-color-disabled: var(--origam-color__action--primary---bgDisabled);
   --origam-btn---color-disabled: var(--origam-color__action--primary---fgDisabled);
-  --origam-btn---border-radius: var(--origam-radius---sm);
+  --origam-btn---border-radius: var(--origam-radius---lg); /* #1555 — rectangle arrondi 12 px (maquette du brand kit), par token et non par prop : voir origam.theme.ts et #1523 */
   --origam-btn---border-radius-icon: var(--origam-radius---full);
   --origam-btn---border-radius-rounded: var(--origam-radius---2xl);
   --origam-btn---border-width: var(--origam-border__width---0);
   --origam-btn---border-style: solid;
   --origam-btn---border-color: currentColor;
   --origam-btn---position: relative;
-  --origam-btn---density: 0;
+  --origam-btn---density: 0px;
   --origam-btn---width: auto;
   --origam-btn---min-width: 64px;
+  --origam-btn__content---justify-content: center;
+  --origam-btn__content---text-align: center;
   --origam-btn---max-width: 100%;
-  --origam-btn---height: 36px;
+  --origam-btn---height: var(--origam-btn---height-md, 36px);
   --origam-btn---max-height: 100%;
   --origam-btn---height-xs: 20px;
   --origam-btn---height-sm: 28px;
@@ -105,6 +215,7 @@
   --origam-btn---padding-md: var(--origam-space---4);
   --origam-btn---padding-lg: var(--origam-space---5);
   --origam-btn---padding-xl: var(--origam-space---6);
+  --origam-btn---padding-block: 0px;
   --origam-btn---font-size: var(--origam-font__size---md);
   --origam-btn---font-weight: var(--origam-font__weight---medium);
   --origam-btn---letter-spacing: var(--origam-font__letterSpacing---widest);
@@ -112,15 +223,21 @@
   --origam-btn---text-decoration: none;
   --origam-btn---text-indent: var(--origam-font__letterSpacing---widest);
   --origam-btn---opacity: 1;
-  --origam-btn---opacity-disabled: var(--origam-opacity---50);
   --origam-btn---opacity-plain: var(--origam-opacity---70);
   --origam-btn---overlay-opacity-hover: var(--origam-opacity---12);
+  --origam-btn---overlay-opacity-active: 0.2;
+  --origam-btn---overlay-opacity-active-hover: 0.28;
+  --origam-btn__progress---linear-height: 3px;
+  --origam-btn__progress---linear-position: 0px;
+  --origam-btn__progress---linear-position-top: auto;
   --origam-btn---box-shadow-elevated: var(--origam-shadow---md);
   --origam-btn---background-color-tonal: var(--origam-color__surface---overlay);
   --origam-btn---background-color-tonal-active: var(--origam-color__surface---raised);
+  --origam-btn---background-color-text-active: transparent;
   --origam-btn---box-shadow-tonal-active: var(--origam-shadow---xs);
   --origam-btn---border-width-outlined: var(--origam-border__width---thin);
   --origam-btn---border-width-ghost: var(--origam-border__width---thin);
+  --origam-btn---border-compensation: 0px;
   --origam-btn---backdrop-filter-ghost: blur(8px);
   --origam-btn---transition-duration: var(--origam-motion__duration---slow);
   --origam-btn---transition-easing: var(--origam-motion__easing---standard);
@@ -141,7 +258,7 @@
   --origam-btn-group---border-width: var(--origam-border__width---0);
   --origam-btn-group---border-style: solid;
   --origam-btn-group---border-color: var(--origam-color__border---subtle);
-  --origam-btn-group---border-radius: var(--origam-radius---sm);
+  --origam-btn-group---border-radius: var(--origam-radius---lg); /* #1555 — 12 px, comme --origam-btn---border-radius */
   --origam-card---display: block;
   --origam-card---overflow: hidden;
   --origam-card---overflow-wrap: break-word;
@@ -197,6 +314,24 @@
   --origam-card__overlay---transition-duration: var(--origam-motion__duration---medium);
   --origam-card__overlay---transition-timing-function: var(--origam-motion__easing---standard);
   --origam-card__underlay---position: absolute;
+  /* Card — #593. Each value is the literal the component SCSS already fell back
+     to, so nothing moves on screen. --origam-card--loading---min-{width,height}
+     replace the ungrammatical flat --origam-card---loading-min-* the SCSS used
+     to read ("--loading" is a state modifier, so the grammar is the
+     --state---property form, not a flat suffix).
+     --origam-card__loader---overlay-background stays undeclared on purpose —
+     see the comment at its read site in OrigamCard.vue. */
+  --origam-card--loading---min-width: 240px;
+  --origam-card--loading---min-height: 120px;
+  --origam-card__asset---aspect-ratio: 16 / 9;
+  --origam-card__content---display: block;
+  --origam-card__content---gap: 0;
+  --origam-card__content---flex-direction: row;
+  --origam-card__loader---min-height: 4px;
+  --origam-card__skeleton---padding: var(--origam-space---4);
+  --origam-card__loader---z-index: 3;
+  --origam-card__progress---linear-height: 4px;
+  --origam-card__progress---circular-margin: 24px auto;
   --origam-card__before---border-radius: inherit;
   --origam-card__before---bottom: var(--origam-space---0);
   --origam-card__before---content: "";
@@ -234,6 +369,9 @@
   --origam-chip---border-radius: var(--origam-radius---full);
   --origam-chip---border-radius-label: var(--origam-radius---sm);
   --origam-chip---font-weight: var(--origam-font__weight---regular);
+  --origam-chip---font-family: initial;
+  --origam-chip---letter-spacing: initial;
+  --origam-chip---text-transform: initial;
   --origam-chip---opacity-disabled: var(--origam-opacity---32);
   --origam-chip---density: 0px;
   --origam-chip---overlay-opacity: var(--origam-opacity---0);
@@ -288,9 +426,20 @@
   --origam-chip__close---max-width: 18px;
   --origam-chip__close---user-select: none;
   --origam-chip__close---flex: 0 1 auto;
+  --origam-chip__prepend---margin-inline-end: 6px;
+  --origam-chip__append---margin-inline-start: 6px;
   --origam-chip__filter---transition-property: transform, opacity;
   --origam-chip__filter---transition-duration: var(--origam-motion__duration---normal);
   --origam-chip__filter---transition-timing-function: var(--origam-motion__easing---standard);
+  /* #595 — canaux C2 ouverts : lus par OrigamChip, declares par personne. Valeurs = le repli deja rendu. Les hauteurs ne passent PAS par l echelle `space` : 38px et 44px n y ont aucun barreau. */
+  --origam-chip---height-xs: 20px;
+  --origam-chip---height-sm: 24px;
+  --origam-chip---height-md: 32px;
+  --origam-chip---height-lg: 38px;
+  --origam-chip---height-xl: 44px;
+  --origam-chip---border-radius-rounded: var(--origam-radius---xl);
+  --origam-chip__close---margin-inline-start: 6px;
+  --origam-chip__close---margin-inline-end: -4px;
   --origam-avatar---background-color: var(--origam-color__surface---overlay);
   --origam-avatar---color: var(--origam-color__text---secondary);
   --origam-avatar---border-color: currentColor;
@@ -569,7 +718,7 @@
   --origam-snackbar-item__title---font-weight: var(--origam-font__weight---semibold);
   --origam-snackbar-item__message---font-weight: var(--origam-font__weight---regular);
   --origam-snackbar-item__message---color: currentColor;
-  --origam-snackbar-item__message---opacity: 0.85;
+  --origam-snackbar-item__message---opacity: 1; /* #1514 — 0.85 faisait tomber le texte feedback sous AA sur le papier */
   --origam-snackbar-item__action---color: var(--origam-color__action--primary---fg);
   --origam-snackbar-item__action--hover---background-color: rgba(0, 0, 0, 0.04);
   --origam-snackbar-item__dismiss--hover---background-color: rgba(0, 0, 0, 0.04);
@@ -620,7 +769,7 @@
   --origam-toolbar---border-end-end-radius: var(--origam-radius---none);
   --origam-toolbar---max-width: 100%;
   --origam-toolbar---width: 100%;
-  --origam-toolbar---height: var(--origam-space---14);
+  --origam-toolbar---height: var(--origam-toolbar---height-default, var(--origam-space---14));
   --origam-toolbar---height-compact: var(--origam-space---10);
   --origam-toolbar---height-default: var(--origam-space---14);
   --origam-toolbar---height-prominent: var(--origam-space---20);
@@ -697,6 +846,18 @@
   --origam-toolbar__append---flex-basis: auto;
   --origam-toolbar__append---margin-inline-start: auto;
   --origam-toolbar__append---margin-inline-end: var(--origam-space---2);
+  /* Toolbar + AppBar — #596. Same rule: every value is the literal the SCSS
+     already fell back to, so nothing moves on screen.
+     --origam-toolbar---btn-background-color-{hover,active},
+     --origam-appbar---backdrop-filter and --origam-layout---position-{left,right}
+     stay UNDECLARED on purpose — see the comments at their read sites in
+     OrigamToolbar.vue. */
+  --origam-toolbar---padding-inline: var(--origam-space---4);
+  --origam-toolbar---btn-background-color: rgba(0, 0, 0, 0);
+  --origam-toolbar---btn-color: currentColor;
+  --origam-toolbar---btn-border-radius: var(--origam-radius---md);
+  --origam-toolbar__wrapper---gap: var(--origam-space---3);
+  --origam-toolbar__title---color: currentColor;
   --origam-app---background-color: var(--origam-color__surface---default);
   --origam-app---color: var(--origam-color__text---primary);
   --origam-app---min-height: 100vh;
@@ -775,7 +936,7 @@
   --origam-drawer__bottom---border-top-width: var(--origam-border__width---thin);
   --origam-drawer__left---border-right-width: var(--origam-border__width---thin);
   --origam-drawer__right---border-left-width: var(--origam-border__width---thin);
-  --origam-drawer__scrim---background: var(--origam-color__overlay---scrim);
+  --origam-drawer__scrim---background: var(--origam-color---black);
   --origam-drawer__scrim---opacity: 0.2;
   --origam-drawer__scrim---position: absolute;
   --origam-drawer__scrim---position-top: var(--origam-space---0);
@@ -884,11 +1045,12 @@
   --origam-confirm-wrapper---horizontal-gap: 1em;
   --origam-confirm-wrapper--error---color: var(--origam-color__feedback--danger---fgSubtle);
   --origam-field---padding-start: var(--origam-space---4);
+  --origam-field---corner-clearance: initial;
   --origam-field---padding-end: var(--origam-space---4);
   --origam-field---padding-top: var(--origam-space---2);
   --origam-field---padding-bottom: 6px;
   --origam-field---font-size: 16px;
-  --origam-field---letter-spacing: var(--origam-font__letterSpacing---wide);
+  --origam-field---letter-spacing: 0.009375em; /* #595 — PAS `letterSpacing---wide` (0.0094em) : `.origam-field` et `.origam-field__input` livrent 0.009375em en dur depuis toujours. Le barreau de l echelle en differe de 0.000025em, assez pour deplacer la piste de tous les champs. Valeur reellement livree, barreau assume hors echelle — meme arbitrage que `--origam-input__details---padding-top: 6px` (#595). */
   --origam-field---border-radius: var(--origam-radius---sm);
   --origam-field---border-color: var(--origam-color__border---default);
   --origam-field---border-width: var(--origam-border__width---thin);
@@ -897,16 +1059,23 @@
   --origam-field---border-opacity-outlined: 0.38;
   --origam-field---background-color: rgba(0, 0, 0, 0);
   --origam-field---color: var(--origam-color__text---primary);
+  --origam-field---placeholder-color: currentColor;
+  --origam-field---placeholder-opacity: 0.5;
   --origam-field---backdrop-filter: none;
   --origam-field---opacity-disabled: var(--origam-opacity---50);
   --origam-field---transition-duration: var(--origam-motion__duration---normal);
   --origam-field---transition-easing: var(--origam-motion__easing---standard);
   --origam-field--error---border-color: var(--origam-color__feedback--danger---border);
   --origam-field--error---color: var(--origam-color__feedback--danger---fgSubtle);
-  --origam-field---focus-ring-color: rgba(0, 0, 0, 0);
-  --origam-field---focus-ring-width: 0px;
+  --origam-field---focus-ring-color: var(--origam-color__border---focus); /* #970 — defaut visible (WCAG 2.4.7) ; etait transparent + 0px, soit AUCUN indicateur sur 5 identites sur 8 */
+  --origam-field---focus-ring-width: var(--origam-border__width---2);
   --origam-field---focus-ring-offset: 0px;
   --origam-field--variant-solo---box-shadow: var(--origam-shadow---sm);
+  /* #595 — canaux C2 ouverts : lus par OrigamField, declares par personne. Valeurs = le repli deja rendu. `16px` et `4px` coincident EXACTEMENT avec `radius---xl` et `space---1` (verifie sur primitive.css), donc routes par leurs barreaux ; `0.42` n a aucun barreau (l echelle opacity va 0/12/26/32/50/60/70/87/100), litteral assume ; le `color-mix` est recopie VERBATIM — `currentColor` doit rester substitue sur l element consommateur, pas ici. */
+  --origam-field---border-radius-rounded: var(--origam-radius---xl);
+  --origam-field--inline---padding-inline: var(--origam-space---1);
+  --origam-field--variant-filled---background-color: color-mix(in srgb, currentColor 12%, transparent);
+  --origam-field--variant-filled---border-opacity: 0.42;
   --origam-field---variant-outlined-background-color: rgba(0, 0, 0, 0);
   --origam-field__overlay---background-color: var(--origam-color__overlay---scrim);
   --origam-field__overlay---opacity: var(--origam-opacity---0);
@@ -920,8 +1089,8 @@
   --origam-field__input---padding-block-filled: 20px;
   --origam-field__input---padding-top: var(--origam-field__input---padding-block-md);
   --origam-field__input---padding-bottom: var(--origam-field__input---padding-block-md);
-  --origam-field__input---padding-start: 0;
-  --origam-field__input---padding-end: 0;
+  --origam-field__input---padding-start: 0px;
+  --origam-field__input---padding-end: 0px;
   --origam-field__input---opacity: 0.7;
   --origam-field__label---font-size: 0.75em;
   --origam-field__label---transition-duration: var(--origam-motion__duration---normal);
@@ -948,6 +1117,9 @@
   --origam-field__loader---height: 4px;
   --origam-form__actions---margin-top: var(--origam-space---4);
   --origam-form__actions---gap: var(--origam-space---2);
+  --origam-form__content---display: block;
+  --origam-form__content---gap: 0;
+  --origam-form__content---flex-direction: row;
   --origam-form__actions---display: flex;
   --origam-form__details---font-size: var(--origam-font__size---sm);
   --origam-form__details---font-weight: var(--origam-font__weight---regular);
@@ -1232,7 +1404,7 @@
   --origam-overlay---z-index: var(--origam-zIndex---overlay);
   --origam-overlay---transition-duration: var(--origam-motion__duration---medium);
   --origam-overlay---transition-easing: var(--origam-motion__easing---standard);
-  --origam-overlay__scrim---background-color: var(--origam-color__overlay---scrim);
+  --origam-overlay__scrim---background-color: var(--origam-color---black);
   --origam-overlay__scrim---opacity: var(--origam-opacity---32);
   --origam-overlay__scrim---pointer-events: auto;
   --origam-overlay__scrim---border-radius: inherit;
@@ -1247,7 +1419,7 @@
   --origam-overlay__content---contain: layout;
   --origam-overlay__absolute---position: absolute;
   --origam-overlay__contained---scrim-position: absolute;
-  --origam-overlay-scrim---background-color: var(--origam-color__overlay---scrim);
+  --origam-overlay-scrim---background-color: var(--origam-color---black);
   --origam-overlay-scrim---backdrop-filter: none;
   --origam-overlay-scrim---opacity: var(--origam-opacity---32);
   --origam-overlay-scrim---pointer-events: auto;
@@ -1420,6 +1592,12 @@
   --origam-pagination---input-width: var(--origam-space---10);
   --origam-pagination---input-padding-inline: var(--origam-space---2);
   --origam-pagination---label-gap: var(--origam-space---2);
+  /* Pagination — #596. rgba(0, 0, 0, 0) is the computed equivalent of the
+     `transparent` literal the SCSS already fell back to for the active item's
+     border, so nothing moves on screen. The three other --item--is-active
+     channels and --origam-pagination---color-hover stay UNDECLARED on purpose
+     — see the comments at their read sites in OrigamPagination.vue. */
+  --origam-pagination__item--is-active---border-color: rgba(0, 0, 0, 0);
   --origam-table---background-color: var(--origam-color__surface---default);
   --origam-table---color: var(--origam-color__text---primary);
   --origam-table---font-size: var(--origam-font__size---md);
@@ -1427,14 +1605,23 @@
   --origam-table__header-cell---background-color: var(--origam-color__surface---overlay);
   --origam-table__header-cell---color: var(--origam-color__text---primary);
   --origam-table__header-cell---font-weight: var(--origam-font__weight---semibold);
+  --origam-table__header-cell---letter-spacing: initial;
+  --origam-table__header-cell---text-transform: initial;
   --origam-table__header-cell---padding-block: var(--origam-space---3);
   --origam-table__header-cell---padding-inline: var(--origam-space---4);
   --origam-table__header-cell---border-bottom-color: var(--origam-color__border---default);
   --origam-table__header-cell---border-bottom-width: var(--origam-border__width---2);
+  /* #840 — derived from the SAME density-aware padding-block token, so it
+     never drifts out of sync with it: 2 * padding-block + border-bottom
+     + 18px (measured content-box line height of a single-line header
+     cell in Chromium, constant across the 3 density rungs). */
+  --origam-table__header-cell---height: calc((2 * var(--origam-table__header-cell---padding-block, 12px)) + var(--origam-table__header-cell---border-bottom-width, 2px) + 18px);
   --origam-table__cell---padding-block: var(--origam-space---3);
   --origam-table__cell---padding-inline: var(--origam-space---4);
   --origam-table__cell---border-color: var(--origam-color__border---subtle);
+  --origam-table__cell---border-bottom-width: var(--origam-table__cell---border-width);
   --origam-table__cell---border-width: var(--origam-border__width---thin);
+  --origam-table__cell---border-top-width: var(--origam-border__width---0);
   --origam-table__row---hover-background-color: var(--origam-color__surface---sunken);
   --origam-virtual-scroll---item-height: 48px;
   --origam-virtual-scroll---scroll-padding: var(--origam-space---0);
@@ -1451,6 +1638,7 @@
   --origam-breadcrumb---padding-block: var(--origam-space---2);
   --origam-breadcrumb---padding-inline: var(--origam-space---2);
   --origam-breadcrumb---font-size: var(--origam-font__size---md);
+  --origam-breadcrumb---line-height: 1.6;
   --origam-breadcrumb---background: rgba(0, 0, 0, 0);
   --origam-breadcrumb---color: var(--origam-color__text---primary);
   --origam-breadcrumb---border-color: currentColor;
@@ -1495,7 +1683,7 @@
   --origam-data-table---width: 100%;
   --origam-data-table---border-collapse: separate;
   --origam-data-table---border-spacing: 0;
-  --origam-data-table__loading---opacity: var(--origam-opacity---50);
+  --origam-data-table--loading---opacity: var(--origam-opacity---50);
   --origam-data-table__header---background-color: var(--origam-color__surface---raised);
   --origam-data-table__header---color: var(--origam-color__text---primary);
   --origam-data-table__header---sort-icon-color: var(--origam-color__text---primary);
@@ -1519,11 +1707,11 @@
   --origam-data-table__row---transition-easing: var(--origam-motion__easing---standard);
   --origam-data-table__row---column-title-font-weight: var(--origam-font__weight---medium);
   --origam-data-table__row---mobile-column-min-height: 52px;
-  --origam-data-table__cell---fixed-background-color: var(--origam-color__surface---raised);
-  --origam-data-table__cell---fixed-z-index: 1;
-  --origam-data-table__cell---last-fixed-border-right-color: var(--origam-color__border---subtle);
-  --origam-data-table__cell---last-fixed-border-right-width: var(--origam-border__width---thin);
   --origam-data-table__cell---last-fixed-border-right-style: solid;
+  --origam-data-table-cell--fixed---background: var(--origam-color__surface---raised);
+  --origam-data-table-cell--fixed---z-index: 1;
+  --origam-data-table-cell--last-fixed---border-right-color: var(--origam-color__border---subtle);
+  --origam-data-table-cell--last-fixed---border-right-width: var(--origam-border__width---thin);
   --origam-data-table__footer---background-color: var(--origam-color__surface---default);
   --origam-data-table__footer---color: var(--origam-color__text---primary);
   --origam-data-table__footer---padding-block: var(--origam-space---2);
@@ -1538,14 +1726,14 @@
   --origam-data-table__footer--info---padding-inline: var(--origam-space---4);
   --origam-data-table__footer--info---justify-content: flex-end;
   --origam-data-table__footer---pagination-margin-inline-start: var(--origam-space---4);
-  --origam-data-table---group-header-row-background-color: var(--origam-color__surface---overlay);
-  --origam-data-table---group-header-row-color: var(--origam-color__text---primary);
-  --origam-data-table---group-header-row-font-weight: var(--origam-font__weight---medium);
-  --origam-data-table---group-header-row-column-padding-inline-start-factor: var(--origam-space---4);
-  --origam-data-table__empty---color: var(--origam-color__text---secondary);
-  --origam-data-table__empty---text-align: center;
-  --origam-data-table---loading-row-color: var(--origam-color__text---secondary);
-  --origam-data-table__sortable---cursor: pointer;
+  --origam-data-table-group-header-row---background-color: var(--origam-color__surface---overlay);
+  --origam-data-table-group-header-row---color: var(--origam-color__text---primary);
+  --origam-data-table-group-header-row---font-weight: var(--origam-font__weight---medium);
+  --origam-data-table-group-header-row__column---padding-inline-start-factor: var(--origam-space---4);
+  --origam-data-table-rows--no-data---text-align: center;
+  --origam-data-table-rows--no-data---color: var(--origam-color__text---secondary);
+  --origam-data-table-rows--loading---color: var(--origam-color__text---secondary);
+  --origam-data-table-header-cell--sortable---cursor: pointer;
   --origam-data-table__sortable---icon-color: var(--origam-color__text---primary);
   --origam-data-table__sortable---icon-color-active: var(--origam-color__text---primary);
   --origam-list---background: var(--origam-color__surface---default);
@@ -1564,8 +1752,10 @@
   --origam-list---pointer-events: auto;
   --origam-list---user-select: auto;
   --origam-list---indent-padding: 0px;
+  --origam-list--nav---item-gap: 2px;
+  --origam-list--nav---item-min-height: 44px;
+  --origam-list--nav---item-padding-block: 6px;
   --origam-list---density: 0px;
-  --origam-list---indent-padding-nav: -8px;
   --origam-list---slim-prepend-width: 28px;
   --origam-list__overlay---background-color: var(--origam-color__overlay---scrim);
   --origam-list__overlay---border-radius: inherit;
@@ -1612,6 +1802,9 @@
   --origam-list-item---pointer-events: none;
   --origam-list-item---user-select: none;
   --origam-list-item---opacity: var(--origam-opacity---60);
+  --origam-list-item---overlay-opacity-active: 0.12;
+  --origam-list-item---overlay-opacity-hover: 0.08;
+  --origam-list-item---overlay-opacity-active-hover: 0.16;
   --origam-list-item---cursor: pointer;
   --origam-list__item---overlay-opacity: var(--origam-opacity---0);
   --origam-list__item---overlay-background-color: currentColor;
@@ -1724,6 +1917,7 @@
   --origam-expansion-panel__header---border-radius: inherit;
   --origam-expansion-panel__header---hover-overlay-opacity: var(--origam-opacity---0);
   --origam-expansion-panel__header---focus-overlay-opacity: var(--origam-opacity---12);
+  --origam-expansion-panel__header---overlay-opacity-hover: 0.04;
   --origam-expansion-panel__header__wrapper---padding-block: var(--origam-space---4);
   --origam-expansion-panel__header__wrapper---padding-inline: var(--origam-space---6);
   --origam-expansion-panel__header__wrapper---display: flex;
@@ -1755,13 +1949,13 @@
   --origam-expansion-panel__popout---max-width-active: calc(100% + 16px);
   --origam-expansion-panel__inset---max-width: 100%;
   --origam-expansion-panel__inset---max-width-active: calc(100% - 32px);
-  --origam-data-list---background-color: var(--origam-color__surface---default);
-  --origam-data-list---color: var(--origam-color__text---primary);
+  --origam-data-list---background-color: transparent;
+  --origam-data-list---color: inherit;
   --origam-data-list---border-radius: var(--origam-radius---none);
   --origam-data-list---padding: var(--origam-space---0);
   --origam-data-list---gap: var(--origam-space---0);
   --origam-data-list---display: block;
-  --origam-data-list---overflow: hidden;
+  --origam-data-list---overflow: visible;
   --origam-data-list__item---background-color: rgba(0, 0, 0, 0);
   --origam-data-list__item---padding: var(--origam-space---0);
   --origam-data-list__item---hover-background-color: var(--origam-color__surface---overlay);
@@ -1795,6 +1989,16 @@
   --origam-data-list__kv---value-line-height: var(--origam-font__lineHeight---normal);
   --origam-data-list__kv---gap-key-value: var(--origam-space---4);
   --origam-data-list__kv---value-inline-gap: var(--origam-space---2);
+  --origam-data-list__kv---row-columns: initial;
+  --origam-data-list__kv---row-gap: initial;
+  --origam-data-list__kv---row-padding-inline: initial;
+  --origam-data-list__kv---row-radius: initial;
+  --origam-data-list__kv---row-background: initial;
+  --origam-data-list__kv---row-border-width: initial;
+  --origam-data-list__kv---key-letter-spacing: initial;
+  --origam-data-list__kv---key-text-transform: initial;
+  --origam-data-list__kv---value-font-weight: initial;
+  --origam-data-list__kv---value-font-variant-numeric: initial;
   --origam-carousel---aspect-ratio: auto;
   --origam-carousel---position: relative;
   --origam-carousel---overflow: hidden;
@@ -1901,7 +2105,7 @@
   --origam-picker---z-index: var(--origam-zIndex---dropdown);
   --origam-picker---transition-duration: var(--origam-motion__duration---medium);
   --origam-picker---transition-timing-function: var(--origam-motion__easing---standard);
-  --origam-picker-title---color: var(--origam-color__text---secondary);
+  --origam-picker-title---color: currentColor;
   --origam-picker-title---font-size: 0.75rem;
   --origam-picker-title---font-weight: 400;
   --origam-picker-title---letter-spacing: 0.1667em;
@@ -1923,7 +2127,12 @@
   --origam-date-picker-month__weeks---font-size: 0.85rem;
   --origam-date-picker-month__weekday---font-size: 0.85rem;
   --origam-date-picker-month__day---font-size: 0.85rem;
-  --origam-code---background-color: var(--origam-color__surface---sunken);
+  /* #535 — was `surface---sunken`. Shiki's fixed per-token colours (see
+   * `code.const.ts`) cannot reach 4.5:1 against several brand `sunken`
+   * surfaces no matter how dark the theme goes; `surface---raised` is the
+   * lightest surface already defined by every theme (own palette, no new
+   * token) and clears AA with margin everywhere it was measured (#535 PR). */
+  --origam-code---background-color: var(--origam-color__surface---raised);
   --origam-code---color: var(--origam-color__text---primary);
   --origam-code---border-color: var(--origam-color__border---subtle);
   --origam-code---border-width: var(--origam-border__width---thin);
@@ -1992,7 +2201,8 @@
   --origam-switch__track---width: 44px;
   --origam-switch__track---height: 24px;
   --origam-switch__track---border-radius: var(--origam-radius---full);
-  --origam-switch__track---background-color: var(--origam-color__surface---disabled);
+  /* #919 — track-vs-page mesure 1.06-1.83:1 sur les 16 combos identite x mode (Playwright/Chromium) quand ce token vaut surface---disabled : la teinte est visuellement trop proche de la page dans les 8 identites. Derive de text---primary (garanti contraste contre la page par la lisibilite du texte) via color-mix ; comme le pouce par defaut vaut surface---default (= la page), il herite automatiquement du meme contraste contre ce nouveau track. Pire cas remesure apres correctif (cartoon|light) : 3.90:1. */
+  --origam-switch__track---background-color: color-mix(in srgb, var(--origam-color__text---primary) 60%, var(--origam-color__surface---default));
   --origam-switch__track---background-color-checked: var(--origam-color__action--primary---bg);
   --origam-switch__track---background-color-disabled: var(--origam-color__surface---disabled);
   --origam-switch__track---background-color-error: var(--origam-color__feedback--danger---bg);
@@ -2005,7 +2215,19 @@
   --origam-switch__thumb---background-color: var(--origam-color__surface---default);
   --origam-switch__thumb---background-color-checked: var(--origam-color__surface---default);
   --origam-switch__thumb---background-color-disabled: var(--origam-color__surface---overlay);
-  --origam-switch__thumb---background-color-error: var(--origam-color__feedback--danger---bg);
+  /* #919 point 5 (etats non mesures) — le pouce et le rail utilisaient le MEME
+     token (danger---bg) : pouce totalement invisible sur le rail en erreur,
+     ratio 1.00:1 mesure sur les 16 configs (Playwright/Chromium, `switch-error`
+     dans why-origam-contrast.audit.mjs). Le pouce revient a surface---default —
+     le MEME token que le pouce par defaut (non colore) — au lieu de copier la
+     couleur du rail. Note : `--origam-switch__thumb---color-error` (icone/texte
+     DANS le pouce, applique par le meme selecteur SCSS) reste danger---fg
+     (blanc) ; s'il n'y a pas d'icone (cas par defaut), cette valeur ne peint
+     rien de visible et ne cree aucun conflit. Avec un `icon` explicite EN PLUS
+     de `error`, l'icone blanche perdrait en lisibilite sur un pouce clair en
+     light — combinaison rare, non couverte ici, a traiter separement si elle
+     se presente. */
+  --origam-switch__thumb---background-color-error: var(--origam-color__surface---default);
   --origam-switch__thumb---color-error: var(--origam-color__feedback--danger---fg);
   --origam-switch__thumb---box-shadow: var(--origam-shadow---sm);
   --origam-switch__thumb---border-radius: var(--origam-radius---full);
@@ -2017,6 +2239,12 @@
   --origam-switch__label---font-size: var(--origam-font__size---md);
   --origam-switch__label---padding-inline: var(--origam-space---2);
   --origam-switch__input---opacity: 0;
+  /* #595 — canaux C2 ouverts : ces neuf noms etaient lus par OrigamSwitch / OrigamSwitchTrack et declares par personne. Chaque valeur est le repli deja rendu, recopie a l identique. */
+  --origam-switch__thumb---border-color: rgba(0, 0, 0, 0.18);
+  --origam-switch__thumb---color: currentColor;
+  --origam-switch__selection-control---min-height: 56px;
+  --origam-switch__track--inset---height: 32px;
+  --origam-switch__track--inset---width: 52px;
   --origam-switch---opacity-disabled: var(--origam-opacity---32);
   --origam-slider-field---padding-block: var(--origam-space---2);
   --origam-slider-field---transition-duration: var(--origam-motion__duration---fast);
@@ -2024,7 +2252,7 @@
   --origam-slider-field---border-radius: var(--origam-radius---full);
   --origam-slider-field---color-error: var(--origam-color__feedback--danger---fgSubtle);
   --origam-slider-field__track---height: 4px;
-  --origam-slider-field__track---background-color: var(--origam-color__surface---disabled);
+  --origam-slider-field__track---background-color: color-mix(in srgb, var(--origam-color__text---primary) 55%, var(--origam-color__surface---default)); /* #1758 — rail >= 3:1 contre la page (1.4.11), ancien surface---disabled : 1.14:1 clair / 1.61:1 sombre */
   --origam-slider-field__track---border-radius: var(--origam-radius---full);
   --origam-slider-field-track__fill---background-color: var(--origam-color__action--primary---bg);
   --origam-slider-field__thumb---size: 16px;
@@ -2039,11 +2267,24 @@
   --origam-slider-field__tick---size: 4px;
   --origam-slider-field__tick---background-color: var(--origam-color__text---disabled);
   --origam-slider-field__tick---background-color-active: var(--origam-color__action--primary---fg);
-  --origam-slider-field__tick---border-radius: var(--origam-radius---full);
+  --origam-slider-field__tick---border-radius: 2px; /* #595 — PAS `radius---full` (9999px) : `.origam-slider-field-track__tick` livre `border-radius: 2px` en dur. Valeur reellement livree. */
   --origam-slider-field__label---color: var(--origam-color__text---secondary);
   --origam-slider-field__label---font-size: var(--origam-font__size---sm);
   --origam-slider-field__label---padding: var(--origam-space---1);
   --origam-slider-field---opacity-disabled: var(--origam-opacity---32);
+  /* #595 — canaux C2 ouverts : lus par OrigamSliderField / OrigamSliderFieldTrack, declares par personne. Valeurs = le repli deja rendu ; les `var()` internes sont recopies VERBATIM pour ne pas fermer le canal `--origam-color__*--inverse---*`, encore non declare. */
+  --origam-slider-field-thumb__surface---border-color: rgba(0, 0, 0, 0.18);
+  --origam-slider-field__buffered---background-color: color-mix(in srgb, currentColor 40%, transparent);
+  --origam-slider-field__buffered---opacity: 0.5;
+  --origam-slider-field__buffered--bare---background-color: color-mix(in srgb, currentColor 40%, transparent);
+  --origam-slider-field__track---transition: 0.3s cubic-bezier(0.25, 0.8, 0.5, 1);
+  --origam-slider-field__hover-tooltip---background-color: var(--origam-color__surface---inverse);
+  --origam-slider-field__hover-tooltip---color: var(--origam-color__text---inverse);
+  --origam-slider-field--bare---accent-color: var(--origam-color__action--primary---bg);
+  --origam-slider-field--bare---thumb-size: 12px;
+  --origam-slider-field--bare---track-background-color: color-mix(in srgb, currentColor 25%, transparent);
+  --origam-slider-field--bare---track-thickness: 2px;
+  --origam-slider-field--bare---track-thickness-active: 4px;
   --origam-icon---color: currentColor;
   --origam-icon---transition-duration: var(--origam-motion__duration---fast);
   --origam-icon---transition-timing-function: var(--origam-motion__easing---standard);
@@ -2077,6 +2318,8 @@
   --origam-title---font-family: var(--origam-font__family---sans);
   --origam-title---font-weight: var(--origam-font__weight---semibold);
   --origam-title---letter-spacing: var(--origam-font__letterSpacing---tight);
+  --origam-title---text-transform: initial;
+  --origam-title---font-style: initial;
   --origam-title---line-height: var(--origam-font__lineHeight---tight);
   --origam-title---margin-block-start: var(--origam-space---0);
   --origam-title---margin-block-end: var(--origam-space---0);
@@ -2171,13 +2414,30 @@
   --origam-grid---gap: var(--origam-grid---gap-md);
   --origam-grid---gap-lg: var(--origam-space---6);
   --origam-grid---gap-xl: var(--origam-space---8);
-  --origam-skeleton---background-color: var(--origam-color__surface---overlay);
+  --origam-grid---template-columns: none;
+  --origam-grid---template-rows: none;
+  --origam-grid---template-areas: none;
+  --origam-grid---auto-flow: row;
+  --origam-grid---auto-columns: auto;
+  --origam-grid---auto-rows: auto;
+  --origam-grid---align-items: stretch;
+  --origam-grid---justify-items: stretch;
+  --origam-grid---align-content: normal;
+  --origam-grid---justify-content: normal;
+  --origam-skeleton---background-color: color-mix(in srgb, currentColor 10%, transparent);
+  --origam-skeleton---highlight-color: color-mix(in srgb, currentColor 5%, transparent);
   --origam-skeleton---border-radius: var(--origam-radius---sm);
   --origam-skeleton---border-radius-circular: var(--origam-radius---full);
-  --origam-skeleton---animation-duration: var(--origam-motion__duration---xslow);
-  --origam-skeleton---opacity-min: 0.4;
-  --origam-skeleton---opacity-max: 0.8;
-  --origam-skeleton---text-height: 1.2em;
+  --origam-skeleton---border-radius-pill: var(--origam-radius---full);
+  --origam-skeleton---animation-duration: var(--origam-motion__duration---loop);
+  --origam-skeleton---animation-iterations: 6;
+  --origam-skeleton---opacity-min: 0.55;
+  --origam-skeleton---opacity-max: 1;
+  --origam-skeleton---text-height: 0.7em;
+  --origam-skeleton---text-margin-block: 0.35em;
+  --origam-skeleton---circular-size: 36px;
+  --origam-skeleton---pill-height: 1.5em;
+  --origam-skeleton---pill-width: 4em;
   --origam-skeleton---gap: var(--origam-space---3);
   --origam-kbd---background-color: var(--origam-color__surface---overlay);
   --origam-kbd---color: var(--origam-color__text---primary);
@@ -2196,12 +2456,13 @@
   --origam-kbd---font-size-lg: var(--origam-font__size---lg);
   --origam-kbd---font-size-xl: var(--origam-font__size---xl);
   --origam-kbd__filled---background-color: var(--origam-color__surface---raised);
-  --origam-kbd__filled---border-width: var(--origam-border__width---thin);
   --origam-kbd--outlined---background-color: rgba(0, 0, 0, 0);
-  --origam-kbd--outlined---border-width: var(--origam-border__width---thin);
   --origam-kbd__tonal---background-color: var(--origam-color__surface---sunken);
-  --origam-kbd__tonal---border-width: var(--origam-border__width---0);
   --origam-kbd__separator---color: var(--origam-color__text---secondary);
+  --origam-figure__caption---color: var(--origam-color__text---secondary);
+  --origam-figure__caption---credit-color: var(--origam-color__text---tertiary);
+  --origam-figure__caption---font-size: var(--origam-font__size---sm);
+  --origam-figure__caption---padding-block: var(--origam-space---2);
   --origam-stepper---background-color: var(--origam-color__surface---default);
   --origam-stepper---color: var(--origam-color__text---primary);
   --origam-stepper---gap: var(--origam-space---4);
@@ -2227,6 +2488,11 @@
   --origam-stepper---connector-color: var(--origam-color__border---subtle);
   --origam-stepper---connector-color-done: var(--origam-color__action--primary---bg);
   --origam-stepper---connector-thickness: var(--origam-border__width---thin);
+  --origam-stepper---color-active: var(--origam-stepper---color);
+  --origam-stepper---color-done: var(--origam-stepper---color);
+  --origam-stepper-item__title---white-space: nowrap;
+  --origam-stepper-item__subtitle---white-space: nowrap;
+  --origam-stepper-item--vertical__subtitle---white-space: normal;
   --origam-timeline---background-color: var(--origam-color__surface---default);
   --origam-timeline---color: var(--origam-color__text---primary);
   --origam-timeline---gap: var(--origam-space---4);
@@ -2285,6 +2551,7 @@
   --origam-tabs__item---font-size: var(--origam-font__size---sm);
   --origam-tabs__item---font-weight: var(--origam-font__weight---medium);
   --origam-tabs__item---letter-spacing: var(--origam-font__letterSpacing---wide);
+  --origam-tabs__item---line-height: var(--origam-font__lineHeight---none);
   --origam-tabs__item---text-transform: none;
   --origam-tabs__item---border-radius: var(--origam-radius---none);
   --origam-tabs__item---border-width: var(--origam-border__width---0);
@@ -2292,6 +2559,32 @@
   --origam-tabs__item---transition-easing: var(--origam-motion__easing---standard);
   --origam-tabs__indicator---color: var(--origam-color__action--primary---bg);
   --origam-tabs__indicator---height: var(--origam-border__width---2);
+  /* Tabs — #596. Each value is exactly the literal (or token reference) the
+     component SCSS already fell back to, so nothing moves on screen: the
+     variant (--default / --pills / --underline) and item-state channels were
+     simply never declared, so every theme edit to them was a no-op.
+     --item--disabled---color and --item--hover---background-color keep their
+     legacy hardcoded rgba(0, 0, 0, …) — that is what the DS renders today in
+     BOTH themes, and swapping them for a semantic token would move the dark
+     rendering, which is a design decision and not a token-wiring one.
+     Declaring them here is what finally lets a theme fix that. */
+  --origam-tabs--default---border-block-end-width: var(--origam-border__width---thin);
+  --origam-tabs--default---border-block-end-color: var(--origam-color__border---subtle);
+  --origam-tabs--underline---border-block-end-width: var(--origam-border__width---thin);
+  --origam-tabs--underline---border-block-end-color: var(--origam-color__border---subtle);
+  --origam-tabs--pills---background-color: rgba(0, 0, 0, 0);
+  --origam-tabs--pills---gap: var(--origam-space---2);
+  --origam-tabs--pills---padding: var(--origam-space---1);
+  --origam-tabs__item--hover---color: currentColor;
+  --origam-tabs__item--hover---background-color: rgba(0, 0, 0, 0.04);
+  --origam-tabs__item--active---color: currentColor;
+  --origam-tabs__item--active---background-color: rgba(0, 0, 0, 0);
+  --origam-tabs__item--active---font-weight: var(--origam-font__weight---semibold);
+  --origam-tabs__item--disabled---color: rgba(0, 0, 0, 0.38);
+  --origam-tabs__item--disabled---background-color: rgba(0, 0, 0, 0);
+  --origam-tabs__item--focus---outline-color: currentColor;
+  --origam-tabs__item--pills--active---background-color: var(--origam-color__action--primary---bg);
+  --origam-tabs__item--pills--active---color: var(--origam-color__action--primary---fg);
   --origam-tab-panels__panel---padding-block: var(--origam-space---4);
   --origam-tab-panels__panel---padding-inline: var(--origam-space---0);
   --origam-tabs__panel---transition-duration: var(--origam-motion__duration---fast);
@@ -2365,6 +2658,7 @@
   --origam-blockquote---font-weight: var(--origam-font__weight---regular);
   --origam-blockquote---line-height: var(--origam-font__lineHeight---relaxed);
   --origam-blockquote---letter-spacing: var(--origam-font__letterSpacing---normal);
+  --origam-blockquote---text-transform: initial;
   --origam-blockquote---color: var(--origam-color__text---primary);
   --origam-blockquote__accent---color: var(--origam-color__action--primary---bg);
   --origam-blockquote__accent---width: 4px;
@@ -2385,18 +2679,10 @@
   --origam-blockquote--quoted---glyph-offset-top: -0.1em;
   --origam-blockquote--quoted---glyph-offset-left: -0.05em;
   --origam-blockquote--quoted---glyph-padding-extra: 1rem;
-  --origam-blockquote__elegant---font-family: var(--origam-font__family---serif);
-  --origam-blockquote__elegant---font-size: var(--origam-font__size---xl);
   --origam-blockquote__elegant---font-style: italic;
-  --origam-blockquote__elegant---line-height: var(--origam-font__lineHeight---loose);
   --origam-blockquote__elegant---padding-block: var(--origam-space---6);
-  --origam-blockquote__minimal---font-size: var(--origam-font__size---md);
   --origam-blockquote__minimal---font-style: italic;
   --origam-blockquote__minimal---padding-inline: var(--origam-space---3);
-  --origam-blockquote__pull---font-family: var(--origam-font__family---serif);
-  --origam-blockquote__pull---font-size: var(--origam-font__size---3xl);
-  --origam-blockquote__pull---font-weight: var(--origam-font__weight---medium);
-  --origam-blockquote__pull---line-height: var(--origam-font__lineHeight---snug);
   --origam-blockquote__pull---padding-block: var(--origam-space---6);
   --origam-blockquote__pull---rule-width: 2px;
   --origam-video---background-color: var(--origam-color---black);
@@ -2478,6 +2764,26 @@
   --origam-audio--error---padding: var(--origam-space---2) var(--origam-space---3);
   --origam-audio--error---gap: var(--origam-space---2);
   --origam-audio--error---icon-font-size: var(--origam-font__size---lg);
+  /* #594 — canaux C2 ouverts : lus par OrigamAudio depuis des selecteurs VIVANTS, declares par personne. Valeurs = le repli deja rendu. */
+  --origam-audio__header---margin-bottom: 12px;
+  --origam-audio__btn---size: 28px;
+  --origam-audio__btn---icon-size: 16px;
+  --origam-audio__meta-separator---content: "\00B7"; /* #594 — U+00B7 ECHAPPE, et il DOIT le rester. Ecrit en litteral, ce seul caractere non-ASCII faisait emettre a dart-sass un BOM en tete de main.css (`--style=compressed` pose un BOM la ou le mode etendu poserait `@charset`). Un BOM n est PAS retire a l interieur d un `<style>` : il se collait au premier selecteur, qui ne matchait alors plus rien — les 156 declarations primitives mortes, tous les tokens semantiques et derives a vide. Mesure le 2026-09-30 : 7 echecs sur derived-tokens-subtree.spec.ts. L echappement rend le MEME glyphe (verifie en Chromium) et garde la feuille compilee en ASCII pur. Regle : aucune valeur de token ne doit contenir de caractere non-ASCII — utiliser la forme \XXXX. */
+  --origam-audio__playlist---max-height: 220px;
+  --origam-audio__playlist---padding-top: 8px;
+  --origam-audio__playlist---margin-top: 12px;
+  --origam-audio__playlist---border-color: color-mix(in srgb, currentColor 8%, transparent);
+  /* Les deux lignes de meta de la playlist resolvaient `var(--origam-color__text---secondary)` par repli — exactement ce que `--origam-audio---secondary-color` declare deja. Les brancher dessus ouvre les deux canaux ET rend ce token atteignable, a valeur rendue identique. */
+  --origam-audio__playlist-subtitle---color: var(--origam-audio---secondary-color);
+  --origam-audio__playlist-duration---color: var(--origam-audio---secondary-color);
+  --origam-audio__playlist-item__prepend---margin-inline-end: 12px;
+  --origam-audio--compact---padding: 8px 12px;
+  --origam-audio--compact__header---gap: 12px;
+  --origam-audio--compact__btn---size: 24px;
+  --origam-audio--compact__btn---icon-size: 14px;
+  --origam-audio--compact__play-btn---size: 56px;
+  --origam-audio--compact__play-btn---icon-size: 40px;
+  --origam-audio--compact__progress---height: 3px;
   --origam-media-scrubber---color: var(--origam-color__action--primary---bg);
   --origam-media-scrubber---primary: var(--origam-color__action--primary---bg);
   --origam-media-scrubber---track-background-color: var(--origam-color__surface---overlay);
@@ -2537,6 +2843,8 @@
   --origam-text-mask---font-size-default: var(--origam-font__size---5xl);
   --origam-text-mask---font-weight-default: var(--origam-font__weight---bold);
   --origam-text-mask---line-height-default: var(--origam-font__lineHeight---tight);
+  --origam-text-mask---text-transform: initial;
+  --origam-text-mask---font-style: initial;
   --origam-text-mask__animation---duration-default: 3s;
   --origam-text-mask__animation---easing-default: var(--origam-motion__easing---standard);
   --origam-empty-state---padding-block: var(--origam-space---10);
@@ -2670,11 +2978,11 @@
   --origam-chart-range-selector__btn---font-size: var(--origam-font__size---sm);
   --origam-chart-range-selector__btn--hover---background-color: rgba(0, 0, 0, 0.06);
   --origam-chart-range-selector__btn--hover---color: #111827;
-  --origam-chart-range-selector__btn--active---background-color: #3b82f6;
+  --origam-chart-range-selector__btn--active---background-color: var(--origam-color__action--primary---bg);
   --origam-chart-range-selector__btn--active---border-color: rgba(0, 0, 0, 0);
-  --origam-chart-range-selector__btn--active---color: var(--origam-color---white);
-  --origam-chart-range-selector__btn--active--hover---background-color: #2563eb;
-  --origam-chart-range-selector__btn--active--hover---color: var(--origam-color---white);
+  --origam-chart-range-selector__btn--active---color: var(--origam-color__action--primary---fg);
+  --origam-chart-range-selector__btn--active--hover---background-color: var(--origam-color__action--primary---bgHover);
+  --origam-chart-range-selector__btn--active--hover---color: var(--origam-color__action--primary---fg);
   --origam-chart-sparkline__bar---border-radius: 1;
   --origam-chart-sparkline__marker-min---stroke: rgba(0, 0, 0, 0);
   --origam-chart-sparkline__marker-max---stroke: rgba(0, 0, 0, 0);
@@ -2700,6 +3008,98 @@
   --origam-chart-streamgraph__ribbon---opacity: 0.82;
   --origam-chart-streamgraph__axis-label---font-size: 0.6875rem;
   --origam-chart-streamgraph__axis-label---fill: #6b7280;
+  --origam-chart__annotation---font-size: 0.6875rem;
+  --origam-chart__annotation---font-weight: 600;
+  --origam-chart__annotation-callout---color: #ffffff;
+  --origam-chart__annotation-callout---font-size: 0.6875rem;
+  --origam-chart__annotation-callout---font-weight: 600;
+  --origam-chart__axis---stroke-width: 1;
+  --origam-chart__axis-line---color: var(--origam-color__border---subtle);
+  --origam-chart__body---min-width: 200px;
+  --origam-chart__box---fill-opacity: 0.25;
+  --origam-chart__box---stroke-width: 1.5;
+  --origam-chart__box-cap---stroke-width: 2;
+  --origam-chart__box-median---stroke-color: var(--origam-color__surface---default);
+  --origam-chart__box-median---stroke-width: 2;
+  --origam-chart__box-outlier---fill-opacity: 0.7;
+  --origam-chart__box-whisker---stroke-width: 1.5;
+  --origam-chart__breadcrumb---color: var(--origam-color__text---secondary);
+  --origam-chart__breadcrumb---font-size: 0.8125rem;
+  --origam-chart__breadcrumb---gap: 8px;
+  --origam-chart__breadcrumb-back---background-color: transparent;
+  --origam-chart__breadcrumb-back---border-color: var(--origam-color__border---default);
+  --origam-chart__breadcrumb-back---border-radius: 4px;
+  --origam-chart__breadcrumb-back---color: currentColor;
+  --origam-chart__breadcrumb-back---hover-background-color: rgba(0, 0, 0, 0.05);
+  --origam-chart__breadcrumb-current---color: currentColor;
+  --origam-chart__breadcrumb-current---font-weight: 600;
+  --origam-chart__breadcrumb-link---color: var(--origam-color__action--ghost---fg);
+  --origam-chart__bullet-range---opacity: 0.55;
+  --origam-chart__bullet-target---stroke-width: 3;
+  --origam-chart__gauge-label---color: var(--origam-color__text---primary);
+  --origam-chart__gauge-label---font-size: 1.5rem;
+  --origam-chart__gauge-label---font-weight: 700;
+  --origam-chart__gauge-track---color: var(--origam-color__border---subtle);
+  --origam-chart__heatmap---stroke-color: var(--origam-color__surface---default);
+  --origam-chart__heatmap---stroke-width: 0.5;
+  --origam-chart__heatmap-axis-label---color: var(--origam-color__text---secondary);
+  --origam-chart__heatmap-axis-label---font-size: 0.625rem;
+  --origam-chart__heatmap-label---color: #ffffff;
+  --origam-chart__heatmap-label---font-size: 0.5625rem;
+  --origam-chart__heatmap-label---font-weight: 600;
+  --origam-chart__heatmap-legend-label---color: var(--origam-color__text---secondary);
+  --origam-chart__heatmap-legend-label---font-size: 0.625rem;
+  --origam-chart__honeycomb---stroke-color: var(--origam-color__surface---default);
+  --origam-chart__honeycomb---stroke-width: 2;
+  --origam-chart__honeycomb-label---color: #ffffff;
+  --origam-chart__honeycomb-label---font-size: 0.625rem;
+  --origam-chart__honeycomb-label---font-weight: 600;
+  --origam-chart__legend---side-gap: 8px;
+  --origam-chart__map---stroke-width: 1;
+  --origam-chart__map-legend-label---color: var(--origam-color__text---secondary);
+  --origam-chart__map-legend-label---font-size: 0.625rem;
+  --origam-chart-pictorial__axis---color: var(--origam-color__text---secondary);
+  --origam-chart-pictorial__axis---font-size: 0.6875rem;
+  --origam-chart-pictorial__label---color: var(--origam-color__text---primary);
+  --origam-chart-pictorial__label---font-size: 0.6875rem;
+  --origam-chart-pictorial__label---font-weight: 600;
+  --origam-chart__plot-band-label---font-size: 0.6875rem;
+  --origam-chart__plot-band-label---font-weight: 600;
+  --origam-chart__plot-line-label---font-size: 0.6875rem;
+  --origam-chart__plot-line-label---font-weight: 600;
+  --origam-chart__polar-bar---stroke-color: var(--origam-color__surface---default);
+  --origam-chart__polar-bar---stroke-width: 1.5;
+  --origam-chart__polar-bar-label---color: var(--origam-color__text---primary);
+  --origam-chart__polar-bar-label---font-size: 0.6875rem;
+  --origam-chart__polar-bar-label---font-weight: 500;
+  --origam-chart__polar-bar-value-label---color: #ffffff;
+  --origam-chart__polar-bar-value-label---font-size: 0.625rem;
+  --origam-chart__polar-bar-value-label---font-weight: 600;
+  --origam-chart__pyramid---stroke-color: var(--origam-color__surface---default);
+  --origam-chart__pyramid---stroke-width: 2;
+  --origam-chart__pyramid-label---font-size: 0.75rem;
+  --origam-chart__pyramid-label---font-weight: 500;
+  --origam-chart__pyramid-label--inside---color: #ffffff;
+  --origam-chart__pyramid-label--outside---color: var(--origam-color__text---primary);
+  --origam-chart__sankey-label---color: var(--origam-color__text---primary);
+  --origam-chart__sankey-label---font-size: 0.6875rem;
+  --origam-chart__sankey-label---font-weight: 500;
+  --origam-chart__sunburst---stroke-color: var(--origam-color__surface---default);
+  --origam-chart__sunburst---stroke-width: 1.5;
+  --origam-chart__sunburst-label---color: #ffffff;
+  --origam-chart__sunburst-label---font-size: 0.625rem;
+  --origam-chart__sunburst-label---font-weight: 500;
+  --origam-chart__sunburst-label--leader---color: var(--origam-color__text---primary);
+  --origam-chart__sunburst-leader-line---color: var(--origam-color__text---secondary);
+  --origam-chart__sunburst-leader-line---width: 1;
+  --origam-chart__treemap---stroke-color: var(--origam-color__surface---default);
+  --origam-chart__treemap---stroke-width: 2;
+  --origam-chart__treemap-label---color: #ffffff;
+  --origam-chart__treemap-label---font-size: 0.6875rem;
+  --origam-chart__treemap-label---font-weight: 600;
+  --origam-chart__treemap-label--value---color: rgba(255, 255, 255, 0.85);
+  --origam-chart__treemap-label--value---font-size: 0.625rem;
+  --origam-chart__treemap-label--value---font-weight: 400;
   --origam-data-table-header-cell---color: var(--origam-color__text---primary);
   --origam-data-table-header-cell---background: var(--origam-color__surface---raised);
   --origam-data-table-header-cell__content---gap: var(--origam-space---1);

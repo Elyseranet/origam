@@ -1,18 +1,14 @@
+import type { TPropGroupId } from '@origam/playground/types'
+import { classifyPropGroup } from '@origam/playground/utils'
 import { computed } from 'vue'
 
 import { useT } from '~/composables/useT'
 import {
-    THEME_BUILDER_PREVIEW_ADAPTERS,
-    THEME_BUILDER_PREVIEWABLE_SLUGS
-} from '~/consts/theme-builder.const'
-import {
     THEME_BUILDER_CATEGORY_META,
-    THEME_BUILDER_COLOR_TYPE_HINTS,
     THEME_BUILDER_PROP_GROUPS,
-    THEME_BUILDER_SKIP_PROPS,
-    THEME_BUILDER_SKIP_TYPE_HINTS,
-    classifyPropGroup
+    THEME_BUILDER_SKIP_PROPS
 } from '~/consts/theme-builder-groups.const'
+import { isThemeBuilderColorType, isThemeBuilderSkippableType } from '~/utils/theme-builder-type.util'
 import { THEME_BUILDER_TOKENS } from '~/consts/theme-builder-tokens.const'
 import {
     THEME_BUILDER_BORDER_FOLD_PROPS,
@@ -21,9 +17,9 @@ import {
     THEME_BUILDER_ORPHAN_COLOR_PROPS
 } from '~/consts/theme-builder-controls.const'
 import type {
-    IComponentPlaygroundControl,
-    IComponentPropRow
+    IComponentPlaygroundControl
 } from '~/interfaces/components-catalog.interface'
+import type { IReferenceRow } from '~/interfaces/reference-row.interface'
 import type {
     IComponentThemeSurface,
     IThemeBuilderComponentEntry,
@@ -32,9 +28,9 @@ import type {
     IThemeBuilderPropGroup,
     IThemeBuilderPropGroupMeta,
     IThemeBuilderToken,
-    IThemeBuilderTokenGroup,
-    TThemeBuilderGroupId
+    IThemeBuilderTokenGroup
 } from '~/interfaces/theme-builder.interface'
+import { referenceService } from '~/services/reference.service'
 
 /**
  * useThemeBuilderCatalog — derives the FULL, data-driven catalog that powers the
@@ -50,19 +46,9 @@ import type {
  * have been removed; all component data now comes from the DB via the API.
  */
 
-/** A prop type label that references data / callbacks / objects is non-themable. */
-function isSkippableType (label: string): boolean {
-    return THEME_BUILDER_SKIP_TYPE_HINTS.some(hint => label.includes(hint))
-}
-
 /** A prop name that binds data / model / identity is non-themable. */
 function isSkippableProp (name: string): boolean {
     return (THEME_BUILDER_SKIP_PROPS as readonly string[]).includes(name)
-}
-
-/** Whether a prop type label denotes a colour value → swatch input. */
-function isColorType (label: string): boolean {
-    return THEME_BUILDER_COLOR_TYPE_HINTS.some(hint => label.includes(hint))
 }
 
 /**
@@ -123,22 +109,22 @@ function humanise (name: string): string {
  * Returns null when the prop is non-themable.
  */
 function buildControl (
-    row: IComponentPropRow,
+    row: IReferenceRow,
     t: (key: string, fallback?: string) => string,
     playground?: IComponentPlaygroundControl
 ): IThemeBuilderPropControl | null {
-    if (isSkippableProp(row.name)) return null
+    if (isSkippableProp(row.label)) return null
 
-    const group = classifyPropGroup(row.name)
-    const typeLabel = row.type.label
+    const group = classifyPropGroup(row.label)
+    const typeLabel = typeof row.type === 'string' ? row.type : (row.type?.label ?? '')
 
     if (playground) {
         return {
-            prop: row.name,
-            props: [row.name],
+            prop: row.label,
+            props: [row.label],
             kind: playground.kind === 'select' ? 'select' : playground.kind,
             group,
-            label: humanise(row.name),
+            label: humanise(row.label),
             options: playground.options,
             defaultValue: playground.defaultValue
         }
@@ -152,84 +138,84 @@ function buildControl (
      * and finite, so they get the same treatment as any other themable enum:
      * a `kind: 'select'` control.
      */
-    if (row.name === 'density') {
+    if (row.label === 'density') {
         return {
-            prop: row.name,
-            props: [row.name],
+            prop: row.label,
+            props: [row.label],
             kind: 'select',
             group,
-            label: humanise(row.name),
+            label: humanise(row.label),
             options: THEME_BUILDER_DENSITY_OPTIONS.map(o => ({ label: t(o.labelKey, o.labelFallback), value: o.value })),
-            defaultValue: parseDefault(row.defaultValue)
+            defaultValue: parseDefault(row.value ?? '')
         }
     }
 
     if (typeLabel === 'boolean') {
         return {
-            prop: row.name,
-            props: [row.name],
+            prop: row.label,
+            props: [row.label],
             kind: 'switch',
             group,
-            label: humanise(row.name),
-            defaultValue: parseDefault(row.defaultValue)
+            label: humanise(row.label),
+            defaultValue: parseDefault(row.value ?? '')
         }
     }
 
-    if (isColorType(typeLabel)) {
+    if (isThemeBuilderColorType(typeLabel)) {
         return {
-            prop: row.name,
-            props: [row.name],
+            prop: row.label,
+            props: [row.label],
             kind: 'color',
             group,
-            label: humanise(row.name),
-            defaultValue: parseDefault(row.defaultValue)
+            label: humanise(row.label),
+            defaultValue: parseDefault(row.value ?? '')
         }
     }
 
-    const unionOptions = parseUnionOptions(typeLabel) ?? realTypeOptions(row.type.values)
+    const unionOptions = parseUnionOptions(typeLabel) ?? realTypeOptions((typeof row.type === 'string' ? undefined : row.type?.values))
     if (unionOptions) {
         return {
-            prop: row.name,
-            props: [row.name],
+            prop: row.label,
+            props: [row.label],
             kind: 'select',
             group,
-            label: humanise(row.name),
+            label: humanise(row.label),
             options: unionOptions,
-            defaultValue: parseDefault(row.defaultValue)
+            defaultValue: parseDefault(row.value ?? '')
         }
     }
 
     if (typeLabel === 'number') {
         return {
-            prop: row.name,
-            props: [row.name],
+            prop: row.label,
+            props: [row.label],
             kind: 'number',
             group,
-            label: humanise(row.name),
-            defaultValue: parseDefault(row.defaultValue)
+            label: humanise(row.label),
+            defaultValue: parseDefault(row.value ?? '')
         }
     }
 
     if (typeLabel === 'string' || typeLabel.includes('TSize') || typeLabel.includes('number | string') || typeLabel.includes('string | number')) {
         return {
-            prop: row.name,
-            props: [row.name],
+            prop: row.label,
+            props: [row.label],
             kind: 'text',
             group,
-            label: humanise(row.name),
-            defaultValue: parseDefault(row.defaultValue)
+            label: humanise(row.label),
+            defaultValue: parseDefault(row.value ?? '')
         }
     }
 
-    if (isSkippableType(typeLabel)) return null
+    if (isThemeBuilderSkippableType(typeLabel)) return null
 
     return {
-        prop: row.name,
-        props: [row.name],
+        prop: row.label,
+        props: [row.label],
         kind: 'text',
         group,
-        label: humanise(row.name),
-        defaultValue: parseDefault(row.defaultValue)
+        label: humanise(row.label),
+        defaultValue: parseDefault(row.value ?? '')
     }
 }
 
@@ -324,7 +310,7 @@ function composePropGroups (flatControls: IThemeBuilderPropControl[]): IThemeBui
 
 /** Bucket controls into their groups, in the canonical group order. */
 function groupControls (controls: IThemeBuilderPropControl[]): IThemeBuilderPropGroup[] {
-    const byGroup = new Map<TThemeBuilderGroupId, IThemeBuilderPropControl[]>()
+    const byGroup = new Map<TPropGroupId, IThemeBuilderPropControl[]>()
     for (const ctrl of controls) {
         const bucket = byGroup.get(ctrl.group) ?? []
         bucket.push(ctrl)
@@ -339,7 +325,7 @@ function groupControls (controls: IThemeBuilderPropControl[]): IThemeBuilderProp
 }
 
 /** Infer a token's group from its CSS-var name (background-color → color, …). */
-function classifyToken (cssVar: string): TThemeBuilderGroupId {
+function classifyToken (cssVar: string): TPropGroupId {
     const tail = cssVar.split('---').pop() ?? cssVar
     if (tail.includes('color') || tail.includes('background') || tail.includes('fill')) return 'color'
     if (tail.includes('radius') || tail.includes('rounded')) return 'shape'
@@ -353,7 +339,7 @@ function classifyToken (cssVar: string): TThemeBuilderGroupId {
 
 /** Bucket CSS tokens into their groups, in the canonical group order. */
 function groupTokens (tokens: IThemeBuilderToken[]): IThemeBuilderTokenGroup[] {
-    const byGroup = new Map<TThemeBuilderGroupId, IThemeBuilderToken[]>()
+    const byGroup = new Map<TPropGroupId, IThemeBuilderToken[]>()
     for (const tok of tokens) {
         const id = classifyToken(tok.cssVar)
         const bucket = byGroup.get(id) ?? []
@@ -361,7 +347,7 @@ function groupTokens (tokens: IThemeBuilderToken[]): IThemeBuilderTokenGroup[] {
         byGroup.set(id, bucket)
     }
     const out: IThemeBuilderTokenGroup[] = []
-    const metaById = new Map<TThemeBuilderGroupId, IThemeBuilderPropGroupMeta>(
+    const metaById = new Map<TPropGroupId, IThemeBuilderPropGroupMeta>(
         THEME_BUILDER_PROP_GROUPS.map(m => [m.id, m])
     )
     for (const meta of THEME_BUILDER_PROP_GROUPS) {
@@ -378,15 +364,15 @@ function buildEntry (component: IComponentThemeSurface, t: (key: string, fallbac
 
     const controls: IThemeBuilderPropControl[] = []
     for (const raw of component.props ?? []) {
-        const row: IComponentPropRow = {
-            name: raw.name,
+        const row: IReferenceRow = {
+            label: raw.name,
             type: {
                 label: raw.type.label ?? '',
                 slug: raw.type.slug ?? '',
                 kind: (raw.type.kind ?? 'primitive') as 'primitive' | 'type' | 'enum',
                 values: raw.type.values ?? undefined,
             },
-            defaultValue: raw.defaultValue ?? '',
+            value: raw.defaultValue ?? '',
             descriptionKey: '',
             descriptionFallback: '',
             required: raw.required ?? false,
@@ -407,9 +393,7 @@ function buildEntry (component: IComponentThemeSurface, t: (key: string, fallbac
         propGroups: composePropGroups(controls),
         tokenGroups: groupTokens(tokens),
         controls,
-        tokens,
-        previewAdapter: THEME_BUILDER_PREVIEW_ADAPTERS[component.slug] ?? {},
-        previewable: (THEME_BUILDER_PREVIEWABLE_SLUGS as readonly string[]).includes(component.slug)
+        tokens
     }
 }
 
@@ -421,11 +405,11 @@ export function useThemeBuilderCatalog () {
     // which builds its own controls from `props[]`), so it goes through the
     // same locale transport + cache-key contract as every other
     // /api/reference/** consumer for forward compatibility.
-    const { data } = useFetch<IComponentThemeSurface[]>('/api/reference/component', {
-        key: () => `catalog:component:theme-surface:${locale.value}`,
-        query: { includePropSurface: '1', locale },
-        default: () => [] as IComponentThemeSurface[],
-    })
+    const { data } = useAsyncData<IComponentThemeSurface[]>(
+        () => `catalog:component:theme-surface:${locale.value}`,
+        () => referenceService.getCatalog<IComponentThemeSurface>('component', { includePropSurface: '1', locale: locale.value }),
+        { watch: [locale], default: () => [] as IComponentThemeSurface[] }
+    )
 
     /**
      * EVERY documented DS component becomes a playground entry — top-level
@@ -438,22 +422,18 @@ export function useThemeBuilderCatalog () {
      * independently — `origam-progress-linear`/`origam-progress-circular` are
      * used directly in real markup (not only via the `<origam-progress>`
      * dispatcher), same for `origam-btn-group`/`origam-btn-toggle`. The gap
-     * was already flagged as unintentional in this file's own history: the
-     * curated `THEME_BUILDER_PREVIEWABLE_SLUGS` list (theme-builder.const.ts)
-     * already carries `'progress-linear'`, and `THEME_BUILDER_TOKENS` seeds
-     * tokens for several other family slugs — both were dead code under the
-     * old filter since those slugs could never reach `entries`.
+     * was already flagged as unintentional in this file's own history:
+     * `THEME_BUILDER_TOKENS` seeds tokens for several family slugs that were
+     * dead code under the old filter, since they could never reach `entries`.
      *
      * Every `doc_entry` of kind `component` (in DB: 0 with a null/missing
      * `category`, verified) carries its own `category`, so no extra grouping
      * logic is needed here — the existing `nav` reducer below just gets more
-     * entries per bucket. A family member that isn't independently mountable
-     * still surfaces safely: `entry.previewable` (curated allowlist) stays
-     * `false` for anything not explicitly vetted, so `ThemeBuilderPreview`
-     * falls back to its existing "preview unavailable" message instead of
-     * mounting an unactivatable sub-part — the props/tokens stay editable
-     * and exportable either way, which is the actual requirement (#25):
-     * being configurable does not require a live render.
+     * entries per bucket. Every entry previews through the playground engine
+     * (#1145, #1056 — the former 23-slug allowlist is gone): a sub-part renders
+     * inside the family snippet that nests it, and one that cannot render at
+     * all shows its curated reason. The props/tokens stay editable and
+     * exportable either way (#25).
      */
     const entries = computed<IThemeBuilderComponentEntry[]>(() => {
         return (data.value ?? []).map(c => buildEntry(c, t))

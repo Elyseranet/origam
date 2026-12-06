@@ -3,7 +3,7 @@
 			:id="id"
 			class="origam-chart-sunburst"
 			:class="rootClasses"
-			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, headerTypographyStyles]"
+			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, borderStyles, headerTypographyStyles]"
 			:aria-label="ariaLabel"
 			data-cy="origam-chart-sunburst"
 	>
@@ -37,11 +37,12 @@
 					ref="svgRef"
 					class="origam-chart-sunburst__svg origam-chart__svg"
 					:class="svgClasses"
-					:viewBox="`0 0 ${ SVG_SIZE } ${ SVG_SIZE }`"
-					role="img"
+					:viewBox="`0 0 ${ svgWidth } ${ svgWidth }`"
+					:role="CHART_SVG_ROLE"
 					:aria-label="svgAriaLabel"
 					preserveAspectRatio="xMidYMid meet"
 					data-cy="origam-chart-sunburst-svg"
+					@keydown="onChartKeydown"
 					@mousemove="onSvgMouseMove"
 					@mouseleave="onSvgMouseLeave"
 			>
@@ -50,7 +51,7 @@
 
 				<g
 						class="origam-chart__series"
-						:transform="`translate(${ CENTER }, ${ CENTER })`"
+						:transform="`translate(${ svgWidth / 2 }, ${ svgWidth / 2 })`"
 						data-cy="origam-chart-sunburst-series"
 				>
 					<path
@@ -61,7 +62,8 @@
 							:d="node.d"
 							:style="{ fill: node.color }"
 							:data-cy="`origam-chart-sunburst-arc-${ node.id }`"
-							tabindex="0"
+							tabindex="-1"
+							data-chart-point
 							role="button"
 							:aria-label="nodeAriaLabel(node)"
 							@click="onNodeActivate(node, $event)"
@@ -165,6 +167,7 @@
 		lang="ts"
 		setup
 >
+	import { CHART_ASPECT_RATIO, CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,
 		ref,
@@ -188,16 +191,19 @@
 	} from '../../interfaces/Chart/chart-sunburst.interface'
 
 	import { useChartHeaderTypography } from '../../composables/Chart/chart-header-typography.composable'
+	import { useChartSize } from '../../composables/Chart/chart-size.composable'
 	import { useChartAnimationStyle } from '../../composables/Chart/chart-animation.composable'
+	import { useChartRoving } from '../../composables/Chart/chart-roving.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useElevation } from '../../composables/Commons/elevation.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
+	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
-	import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
+	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
 
@@ -220,7 +226,6 @@
 	})
 
 	const props = withDefaults(defineProps<IChartSunburstProps>(), {
-		height: 400,
 		title: undefined,
 		subtitle: undefined,
 		innerRadius: 0.15,
@@ -247,14 +252,16 @@
 	const { marginClasses, marginStyles } = useMargin(props)
 	const { paddingClasses, paddingStyles } = usePadding(props)
 	const { roundedClasses, roundedStyles } = useRounded(props)
+	const { borderClasses, borderStyles } = useBorder(props)
 	const { headerTypographyStyles } = useChartHeaderTypography(props)
 	const chartAnimationStyle = useChartAnimationStyle(props)
 
 	/*********************************************************
 	 * Static SVG box — square coordinate space; CSS scales it.
 	 ********************************************************/
-	const SVG_SIZE = 400
-	const CENTER = SVG_SIZE / 2
+	const { resizeRef: svgRef, width: svgWidth } = useChartSize(CHART_SIZE_FALLBACK.sunburst, { aspectRatio: CHART_ASPECT_RATIO.radial })
+	const { onKeydown: onChartKeydown } = useChartRoving(svgRef)
+	const center = computed(() => svgWidth.value / 2)
 	const MAX_DEPTH_CAP = 4
 
 	/**
@@ -291,7 +298,7 @@
 
 	const resolveColor = (raw: TIntent | string | undefined): string => {
 		if (!raw) return 'currentColor'
-		if (/^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw)) {
+		if (isChartRawColor(raw)) {
 			return raw
 		}
 		if (isIntent(raw)) {
@@ -314,6 +321,18 @@
 		const cappedDepth = Math.min(depth, MAX_DEPTH_CAP)
 		const pct = cappedDepth * 15
 		return `color-mix(in srgb, ${ parentColor } calc(100% - ${ pct }%), white)`
+	}
+
+	const nodeColorFor = (datum: IChartSunburstDatum, depth: number, parentColor: string): string => {
+		if (datum.color) return resolveColor(datum.color)
+
+		return depth === 0 ? parentColor : childColor(parentColor, depth)
+	}
+
+	const labelModeForSpan = (arcSpan: number): TChartSunburstLabelMode => {
+		if (arcSpan >= LABEL_ANGLE_INLINE) return 'inline'
+
+		return arcSpan >= LABEL_ANGLE_ROTATED ? 'rotated' : 'leader'
 	}
 
 	/*********************************************************
@@ -455,7 +474,7 @@
 		const maxDepth = Math.min(computeMaxDepth(rawData), MAX_DEPTH_CAP)
 		if (maxDepth === 0) return []
 
-		const totalR = CENTER - 4
+		const totalR = center.value - 4
 		const holeR = totalR * props.innerRadius
 		const ringWidth = (totalR - holeR) / maxDepth
 
@@ -485,21 +504,12 @@
 			const innerR = holeR + (depth) * (ringWidth + props.ringPadding)
 			const outerR = innerR + ringWidth
 
-			const nodeColor = datum.color
-				? resolveColor(datum.color)
-				: depth === 0
-					? parentColor
-					: childColor(parentColor, depth)
+			const nodeColor = nodeColorFor(datum, depth, parentColor)
 
 			const d = arcPath(innerR, outerR, parentStartAngle, parentEndAngle)
 
 			const arcSpan = parentEndAngle - parentStartAngle
-			const labelMode: TChartSunburstLabelMode =
-				arcSpan >= LABEL_ANGLE_INLINE
-					? 'inline'
-					: arcSpan >= LABEL_ANGLE_ROTATED
-						? 'rotated'
-						: 'leader'
+			const labelMode = labelModeForSpan(arcSpan)
 
 			result.push({
 				id: nodePath,
@@ -679,7 +689,6 @@
 	/*********************************************************
 	 * Hover / tooltip
 	 ********************************************************/
-	const svgRef = ref<SVGSVGElement | null>(null)
 	const mousePos = ref<{ x: number, y: number }>({ x: 0, y: 0 })
 	const hoveredId = ref<string | null>(null)
 
@@ -730,6 +739,7 @@
 		marginClasses.value,
 		paddingClasses.value,
 		roundedClasses.value,
+		borderClasses.value,
 		props.class
 	])
 

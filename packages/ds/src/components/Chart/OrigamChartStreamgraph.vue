@@ -3,7 +3,7 @@
 			:id="id"
 			class="origam-chart-streamgraph"
 			:class="rootClasses"
-			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, headerTypographyStyles]"
+			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, borderStyles, headerTypographyStyles]"
 			:aria-label="ariaLabel"
 			data-cy="origam-chart-streamgraph"
 	>
@@ -37,11 +37,12 @@
 					ref="svgRef"
 					class="origam-chart-streamgraph__svg origam-chart__svg"
 					:class="svgClasses"
-					:viewBox="`0 0 ${ SVG_WIDTH } ${ SVG_HEIGHT }`"
-					role="img"
+					:viewBox="`0 0 ${ svgWidth } ${ svgHeight }`"
+					:role="CHART_SVG_ROLE"
 					:aria-label="svgAriaLabel"
 					preserveAspectRatio="xMidYMid meet"
 					data-cy="origam-chart-streamgraph-svg"
+					@keydown="onChartKeydown"
 					@mousemove="onSvgMouseMove"
 					@mouseleave="onSvgMouseLeave"
 			>
@@ -103,7 +104,8 @@
 							:d="ribbon.d"
 							:style="{ fill: ribbon.color }"
 							:data-cy="`origam-chart-streamgraph-ribbon-${ ribbon.seriesIndex }`"
-							tabindex="0"
+							tabindex="-1"
+							data-chart-point
 							role="button"
 							:aria-label="ribbonAriaLabel(ribbon)"
 							@click="onRibbonActivate(ribbon, $event)"
@@ -180,6 +182,7 @@
 		lang="ts"
 		setup
 >
+	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,
 		ref,
@@ -190,13 +193,16 @@
 	import OrigamChartTooltip from './OrigamChartTooltip.vue'
 
 	import { useChartHeaderTypography } from '../../composables/Chart/chart-header-typography.composable'
+	import { useChartSize } from '../../composables/Chart/chart-size.composable'
 	import { useChartAnimationStyle } from '../../composables/Chart/chart-animation.composable'
+	import { useChartRoving } from '../../composables/Chart/chart-roving.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useElevation } from '../../composables/Commons/elevation.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
+	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
 	import type { IChartLegendItem } from '../../interfaces/Chart/chart.interface'
@@ -204,7 +210,7 @@
 	import type { IChartSeries } from '../../interfaces/Chart/chart-series.interface'
 	import type { IChartStreamgraphEmits, IChartStreamgraphProps, IChartStreamgraphRibbon, IChartStreamgraphSlots } from '../../interfaces/Chart/chart-streamgraph.interface'
 
-	import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
+	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
 
@@ -260,24 +266,25 @@
 	const { marginClasses, marginStyles } = useMargin(props)
 	const { paddingClasses, paddingStyles } = usePadding(props)
 	const { roundedClasses, roundedStyles } = useRounded(props)
+	const { borderClasses, borderStyles } = useBorder(props)
 	const { headerTypographyStyles } = useChartHeaderTypography(props)
 	const chartAnimationStyle = useChartAnimationStyle(props)
 
 	/*********************************************************
 	 * SVG coordinate space — fixed logical box; CSS scales it
 	 ********************************************************/
-	const SVG_WIDTH = 700
-	const SVG_HEIGHT = 420
+	const { resizeRef: svgRef, width: svgWidth, height: svgHeight } = useChartSize(CHART_SIZE_FALLBACK.streamgraph)
+	const { onKeydown: onChartKeydown } = useChartRoving(svgRef)
 	const PADDING = { top: 24, right: 24, bottom: 40, left: 40 }
 	const AXIS_LABEL_OFFSET = 6
 
 	const plot = computed(() => ({
 		left: PADDING.left,
-		right: SVG_WIDTH - PADDING.right,
+		right: svgWidth.value - PADDING.right,
 		top: PADDING.top,
-		bottom: SVG_HEIGHT - PADDING.bottom,
-		width: SVG_WIDTH - PADDING.left - PADDING.right,
-		height: SVG_HEIGHT - PADDING.top - PADDING.bottom
+		bottom: svgHeight.value - PADDING.bottom,
+		width: svgWidth.value - PADDING.left - PADDING.right,
+		height: svgHeight.value - PADDING.top - PADDING.bottom
 	}))
 
 	/*********************************************************
@@ -296,7 +303,7 @@
 
 	const resolveColor = (raw: TIntent | string | undefined): string => {
 		if (!raw) return 'currentColor'
-		if (/^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw)) {
+		if (isChartRawColor(raw)) {
 			return raw
 		}
 		if (isIntent(raw)) {
@@ -408,6 +415,8 @@
 	/*********************************************************
 	 * Y scale — map data values to SVG coordinates
 	 ********************************************************/
+	const shareOf = (value: number, total: number): number => total > 0 ? value / total : 0
+
 	const dataExtents = computed(() => {
 		const layers = numericValues.value
 		const n = columnCount.value
@@ -424,13 +433,12 @@
 			const total = layers.reduce((s, layer) => s + layer[i], 0)
 			let cumulative = 0
 			for (let j = 0; j < L; j++) {
-				const v = isExpand
-					? (total > 0 ? layers[j][i] / total : 0)
-					: layers[j][i]
+				const v = isExpand ? shareOf(layers[j][i], total) : layers[j][i]
+				const step = isExpand ? v * plot.value.height : v
 
 				const bot = offsets[i] + cumulative
-				const top = bot + (isExpand ? v * plot.value.height : v)
-				cumulative += isExpand ? v * plot.value.height : v
+				const top = bot + step
+				cumulative += step
 
 				yMin = Math.min(yMin, bot)
 				yMax = Math.max(yMax, top)
@@ -526,6 +534,15 @@
 	/*********************************************************
 	 * Ribbon geometry computation
 	 ********************************************************/
+	const stackedBelow = (layers: Array<Array<number>>, j: number, i: number, total: number, isExpand: boolean): number => {
+		let cumulative = 0
+		for (let k = 0; k < j; k++) {
+			cumulative += isExpand ? shareOf(layers[k][i], total) * plot.value.height : layers[k][i]
+		}
+
+		return cumulative
+	}
+
 	const ribbons = computed<Array<IChartStreamgraphRibbon>>(() => {
 		const layers = numericValues.value
 		const n = columnCount.value
@@ -545,19 +562,10 @@
 			for (let i = 0; i < n; i++) {
 				const total = layers.reduce((sum, layer) => sum + layer[i], 0)
 
-				let cumulative = 0
-				for (let k = 0; k < j; k++) {
-					if (isExpand) {
-						cumulative += total > 0 ? (layers[k][i] / total) * plot.value.height : 0
-					} else {
-						cumulative += layers[k][i]
-					}
-				}
+				const cumulative = stackedBelow(layers, j, i, total, isExpand)
 
 				const rawV = layers[j][i]
-				const v = isExpand
-					? (total > 0 ? (rawV / total) * plot.value.height : 0)
-					: rawV
+				const v = isExpand ? shareOf(rawV, total) * plot.value.height : rawV
 
 				const botData = offsets[i] + cumulative
 				const topData = botData + v
@@ -617,7 +625,9 @@
 		elevationClasses.value,
 		marginClasses.value,
 		paddingClasses.value,
-		roundedClasses.value
+		roundedClasses.value,
+		borderClasses.value,
+		props.class
 	])
 
 	const rootStyles = computed<StyleValue>(() => {
@@ -659,7 +669,6 @@ return [ out, props.style as StyleValue ]
 	/*********************************************************
 	 * Hover / tooltip
 	 ********************************************************/
-	const svgRef = ref<SVGSVGElement | null>(null)
 	const mousePos = ref<{ x: number; y: number }>({ x: 0, y: 0 })
 	const hoveredSeriesIndex = ref<number | null>(null)
 	const hoveredXIndex = ref<number | null>(null)
@@ -747,7 +756,7 @@ return [ out, props.style as StyleValue ]
 		const clientY = event.clientY - rect.top
 		mousePos.value = { x: clientX, y: clientY }
 
-		const svgScaleX = SVG_WIDTH / rect.width
+		const svgScaleX = svgWidth.value / rect.width
 		hoveredXIndex.value = nearestXIndex(clientX * svgScaleX)
 	}
 

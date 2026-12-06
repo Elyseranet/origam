@@ -5,7 +5,7 @@
  * 1. The <section> renders with aria-labelledby="themes-title".
  * 2. Eyebrow <p> contains the i18n value "THEMING".
  * 3. <h2> title is present and non-empty.
- * 4. Exactly 7 brand chips are rendered.
+ * 4. No brand chip is rendered any more (#1515).
  * 5. Exactly 4 preview tiles are rendered.
  * 6. Both tooling mentions (tokens.studio / Style Dictionary v4) are visible.
  * 7. No raw i18n key leakage.
@@ -21,7 +21,7 @@ import { expect, test } from '@playwright/test'
 test.describe('HomeThemes section', () => {
 
     test.beforeEach(async ({ page }) => {
-        await page.goto('/', { waitUntil: 'networkidle' })
+        await page.goto('/', { waitUntil: 'load' })
     })
 
     // ── 1. Section presence & labelling ───────────────────────────────────
@@ -56,34 +56,21 @@ test.describe('HomeThemes section', () => {
 
     test('h2 title contains expected text', async ({ page }) => {
         const h2 = page.locator('section.home-themes h2#themes-title')
-        await expect(h2).toContainText('One design system')
+        await expect(h2).toContainText('One theme object.')
+        await expect(h2).toContainText('One identity per brand.')
     })
 
-    // ── 4. Exactly 8 brand chips (Sobre inclus en v5-phase1) ──────────────
-
-    test('renders exactly 8 brand chips (Sobre + 7 variants)', async ({ page }) => {
-        const chips = page.locator('section.home-themes .home-themes__chips .origam-chip')
-        await expect(chips).toHaveCount(8)
+    test('la note dit qu\'un seul thème est livré par le paquet npm (#1543)', async ({ page }) => {
+        await expect(page.locator('[data-cy="themes-note"]')).toHaveText(
+            'The npm package ships the base origam theme. The others are examples, to open in the Theme Builder.'
+        )
     })
 
-    test('all 8 brand chip labels are visible', async ({ page }) => {
-        const section = page.locator('section.home-themes')
-        await expect(section).toContainText('Sobre')
-        await expect(section).toContainText('Glass')
-        await expect(section).toContainText('Geek')
-        await expect(section).toContainText('Cartoon')
-        await expect(section).toContainText('Editorial')
-        await expect(section).toContainText('Material')
-        await expect(section).toContainText('Ecom')
-        await expect(section).toContainText('Apple')
-    })
+    // ── 4. #1515 — plus de sélecteur de marque du site ──────────────────────
 
-    test('chips have data-cy attributes', async ({ page }) => {
-        const chipKeys = ['sobre', 'glass', 'geek', 'cartoon', 'editorial', 'material', 'ecom', 'apple']
-        for (const key of chipKeys) {
-            const chip = page.locator(`[data-cy="themes-chip-${key}"]`)
-            await expect(chip).toBeVisible()
-        }
+    test('ne rend plus de chips de marque : le site n\'a plus de sélecteur de thème (#1515)', async ({ page }) => {
+        await expect(page.locator('section.home-themes .home-themes__chips')).toHaveCount(0)
+        await expect(page.locator('[data-cy^="themes-chip-"]')).toHaveCount(0)
     })
 
     // ── 5. Exactly 4 preview tiles ─────────────────────────────────────────
@@ -93,16 +80,25 @@ test.describe('HomeThemes section', () => {
         await expect(tiles).toHaveCount(4)
     })
 
-    test('all 4 preview tile labels are visible (v5-phase1: brand-a/brand-b remplacent editorial/ecom)', async ({ page }) => {
+    // ⛔ Recalés sur `THEME_PREVIEW_TILES`
+    // (`packages/marketing/src/consts/themes-showcase.const.ts`), source de
+    // vérité de la vitrine.
+    //
+    // Ces deux tests attendaient `brand-a` / `brand-b` et les libellés
+    // `brand-a.json` / `brand-b.json`. La vitrine expose aujourd'hui
+    // `light` / `dark` / `cartoon` / `apple`, avec les libellés `light.json`,
+    // `dark.json`, `Cartoon`, `Apple` — vérifié dans le HTML servi et dans
+    // `en.json`. Le jeu de tuiles est une décision produit curatée : on
+    // continue de l'épingler, mais sur ce qui est réellement rendu.
+    test('les 4 libellés de tuile de prévisualisation sont visibles', async ({ page }) => {
         const section = page.locator('section.home-themes')
-        await expect(section).toContainText('light.json')
-        await expect(section).toContainText('dark.json')
-        await expect(section).toContainText('brand-a.json')
-        await expect(section).toContainText('brand-b.json')
+        for (const label of ['light.json', 'dark.json', 'Cartoon', 'Apple']) {
+            await expect(section).toContainText(label)
+        }
     })
 
     test('preview tiles have data-cy attributes', async ({ page }) => {
-        const tileKeys = ['light', 'dark', 'brand-a', 'brand-b']
+        const tileKeys = ['light', 'dark', 'cartoon', 'apple']
         for (const key of tileKeys) {
             const tile = page.locator(`[data-cy="themes-preview-${key}"]`)
             await expect(tile).toBeVisible()
@@ -125,39 +121,86 @@ test.describe('HomeThemes section', () => {
     //    hex — each tile's surface resolves from its own theme's
     //    `--origam-color__surface---default`. Assert ≥2 distinct surfaces.
 
+    // ⛔ Le critère « fonds de surface distincts » ne vaut PLUS pour ce jeu de
+    // tuiles, et le garder produisait un faux défaut.
+    //
+    // La vitrine exposait `light` / `dark` / `brand-a` / `brand-b`, ces deux
+    // derniers portant un override de surface explicite (#f5f0e8, #e8f5f0) —
+    // d'où l'attente de 3 fonds distincts. Elle expose aujourd'hui `light` /
+    // `dark` / `cartoon` / `apple`. Mesuré sur le HTML servi :
+    //
+    //   light   surface rgb(255,255,255)
+    //   dark    surface rgb(10,10,10)
+    //   cartoon surface rgb(255,255,255)   ← marque en mode clair : blanc, et c'est correct
+    //   apple   surface rgb(255,255,255)   ← idem
+    //
+    // Une marque en mode clair a légitimement une surface blanche : le fond
+    // n'est pas ce qui la distingue. Le theming, lui, EST bien vivant — il se
+    // voit ailleurs, mesuré sur le même rendu :
+    //
+    //   cartoon  bouton border-top-width 1px   (0px sur light)
+    //   apple    bouton background rgb(245,245,245)  (transparent sur light)
+    //
+    // On assert donc ce que « theming is live » veut dire ici : chaque tuile
+    // est montée sous SON propre `data-theme`, le couple clair/sombre se
+    // distingue bien par la surface, et les quatre tuiles ne rendent pas
+    // toutes la même signature visuelle.
     test('preview tiles render distinct theme surfaces (theming is live)', async ({ page }) => {
-        const surfaceBg = async (key: string) =>
-            page.locator(`[data-cy="themes-tile-surface-${key}"]`)
-                .evaluate(el => getComputedStyle(el).backgroundColor)
+        const signature = (key: string) =>
+            page.locator(`[data-cy="themes-tile-surface-${key}"]`).evaluate((el) => {
+                const surface = getComputedStyle(el)
+                const btn = el.querySelector('.origam-btn')
+                const button = btn ? getComputedStyle(btn) : null
+                return {
+                    providerTheme: el.closest('[data-theme]')?.getAttribute('data-theme') ?? null,
+                    surfaceBg: surface.backgroundColor,
+                    buttonBg: button?.backgroundColor ?? null,
+                    buttonBorderWidth: button?.borderTopWidth ?? null
+                }
+            })
 
-        const light = await surfaceBg('light')
-        const dark = await surfaceBg('dark')
-        // brand-a (editorial base + surface override #f5f0e8) and brand-b (ecom base + #e8f5f0)
-        const brandA = await surfaceBg('brand-a')
-        const brandB = await surfaceBg('brand-b')
+        const keys = ['light', 'dark', 'cartoon', 'apple']
+        const signatures = []
+        for (const key of keys) signatures.push(await signature(key))
 
-        expect(light).toBe('rgb(255, 255, 255)')
-        expect(dark).toBe('rgb(10, 10, 10)')
-        // brand tiles have custom surface overrides — they must differ from white
-        expect(brandA).not.toBe(light)
-        expect(brandB).not.toBe(light)
-        expect(new Set([light, dark, brandA, brandB]).size).toBeGreaterThanOrEqual(3)
+        // 1. Chaque tuile est bien montée sous son propre thème.
+        for (let i = 0; i < keys.length; i++) {
+            expect(
+                signatures[i].providerTheme,
+                `la tuile "${ keys[i] }" n'est pas montée sous un OrigamThemeProvider portant son thème`
+            ).toBe(keys[i])
+        }
+
+        // 2. Le couple clair/sombre se distingue par la surface, sur les
+        //    valeurs de token attendues.
+        // #1595 — maquette v12 : la tuile peint `surface---raised` de SON thème
+        // (papier relevé / encre relevée du brand kit A1), plus `surface---default`.
+        expect(signatures[0].surfaceBg).toBe('rgb(255, 250, 247)')
+        expect(signatures[1].surfaceBg).toBe('rgb(36, 27, 48)')
+
+        // 3. Les quatre tuiles ne rendent pas toutes la même chose.
+        const distinct = new Set(signatures.map(s => JSON.stringify([s.surfaceBg, s.buttonBg, s.buttonBorderWidth])))
+        expect(
+            distinct.size,
+            `les 4 tuiles devraient rendre au moins 3 signatures visuelles distinctes — obtenu ${ JSON.stringify(signatures) }`
+        ).toBeGreaterThanOrEqual(3)
     })
 
     // ── 6. Tooling mentions ────────────────────────────────────────────────
     // En v5-phase1 les tooling mentions sont des <span> dans un <p.home-themes__tooling>,
     // plus des OrigamChip pills avec data-cy. On assert le texte dans la section.
 
-    test('tokens.studio mention is visible in the tooling <p>', async ({ page }) => {
+    test('props-first theming mention is visible in the tooling <p>', async ({ page }) => {
         const tooling = page.locator('section.home-themes p.home-themes__tooling')
         await expect(tooling).toBeVisible()
-        await expect(tooling).toContainText('tokens.studio compatible')
+        await expect(tooling).toContainText('props first, whole catalogue')
     })
 
-    test('Style Dictionary v4 mention is visible in the tooling <p>', async ({ page }) => {
+    test('plain CSS/SCSS tokens mention is visible in the tooling <p> (pipeline Style Dictionary retiré)', async ({ page }) => {
         const tooling = page.locator('section.home-themes p.home-themes__tooling')
         await expect(tooling).toBeVisible()
-        await expect(tooling).toContainText('Style Dictionary v4')
+        await expect(tooling).toContainText('plain CSS/SCSS tokens, no build step')
+        await expect(tooling).not.toContainText('Style Dictionary')
     })
 
     // ── 7. Semantic structure ─────────────────────────────────────────────
@@ -184,81 +227,4 @@ test.describe('HomeThemes section', () => {
         const text = await section.textContent()
         expect(text).not.toContain('home.themes.')
     })
-})
-
-/**
- * Selected-chip contrast (#28) — the active theme chip (data-active="true")
- * pairs a solid brand-colour fill with its own text colour. `OrigamChip`
- * binds resting-state `color` as an INLINE style (useBothColor →
- * --origam-color__action--primary---fgSubtle), which always outranks any
- * external CSS rule regardless of specificity — so every theme's active-chip
- * text override needed `!important` to actually take effect. Verified via
- * WCAG contrast ratio (not just "is it white/dark") because the fix for
- * ecom/apple/sobre dark mode required darkening the fill itself, not just
- * swapping to white text (their brand accent is too light for white text
- * to reach 4.5:1 even once the inline-style override works).
- */
-test.describe('HomeThemes section · selected chip contrast (#28)', () => {
-    const COMBOS: Array<{ theme: string; mode: 'light' | 'dark' }> = [
-        { theme: 'sobre', mode: 'light' }, { theme: 'sobre', mode: 'dark' },
-        { theme: 'glass', mode: 'light' }, { theme: 'glass', mode: 'dark' },
-        { theme: 'cartoon', mode: 'light' }, { theme: 'cartoon', mode: 'dark' },
-        { theme: 'geek', mode: 'light' }, { theme: 'geek', mode: 'dark' },
-        { theme: 'ecom', mode: 'light' }, { theme: 'ecom', mode: 'dark' },
-        { theme: 'editorial', mode: 'light' }, { theme: 'editorial', mode: 'dark' },
-        { theme: 'apple', mode: 'light' }, { theme: 'apple', mode: 'dark' },
-        { theme: 'material', mode: 'light' }, { theme: 'material', mode: 'dark' }
-    ]
-
-    function relativeLuminance ({ r, g, b }: { r: number; g: number; b: number }): number {
-        const linearize = (c: number): number => {
-            const s = c / 255
-            return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4)
-        }
-        return 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b)
-    }
-
-    function parseRgb (value: string): { r: number; g: number; b: number } | null {
-        const m = value.match(/rgba?\(([^)]+)\)/)
-        if (!m) return null
-        const [r, g, b] = m[1].split(',').map(s => parseFloat(s.trim()))
-        return { r, g, b }
-    }
-
-    function contrastRatio (fg: string, bg: string): number | null {
-        const fgRgb = parseRgb(fg)
-        const bgRgb = parseRgb(bg)
-        if (!fgRgb || !bgRgb) return null
-        const l1 = relativeLuminance(fgRgb)
-        const l2 = relativeLuminance(bgRgb)
-        const [lighter, darker] = l1 > l2 ? [l1, l2] : [l2, l1]
-        return (lighter + 0.05) / (darker + 0.05)
-    }
-
-    for (const { theme, mode } of COMBOS) {
-        test(`selected "${theme}" chip text meets 4.5:1 against its fill — ${mode}`, async ({ page }) => {
-            await page.context().addCookies([
-                { name: 'origam-theme', value: theme, url: 'http://localhost:3000' },
-                { name: 'origam-mode', value: mode, url: 'http://localhost:3000' }
-            ])
-            await page.goto('/', { waitUntil: 'networkidle' })
-
-            const chip = page.locator(`[data-cy="themes-chip-${theme}"]`)
-            await expect(chip).toBeVisible()
-            await expect(chip).toHaveAttribute('data-active', 'true')
-
-            const styles = await chip.evaluate((el) => {
-                const cs = getComputedStyle(el)
-                return { color: cs.color, backgroundColor: cs.backgroundColor }
-            })
-
-            const ratio = contrastRatio(styles.color, styles.backgroundColor)
-            expect(ratio, `could not parse computed colours: ${JSON.stringify(styles)}`).not.toBeNull()
-            expect(
-                ratio!,
-                `selected chip text/fill contrast is ${ratio} under ${theme}/${mode} ` +
-                `(color=${styles.color}, background=${styles.backgroundColor}) — WCAG AA needs >= 4.5`
-            ).toBeGreaterThanOrEqual(4.5)
-        })
-    }
 })

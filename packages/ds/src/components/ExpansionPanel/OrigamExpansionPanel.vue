@@ -13,9 +13,11 @@
 
 		<template v-if="hasLoading">
 			<slot name="loader">
-				<div class="origam-expansion-panel__loader">
+				<div
+						v-if="loaderConfig.kind !== 'skeleton'"
+						class="origam-expansion-panel__loader"
+				>
 					<origam-progress
-							v-if="loaderConfig.kind !== 'skeleton'"
 							:active="true"
 							:indeterminate="loaderConfig.indeterminate"
 							:model-value="loaderConfig.modelValue"
@@ -116,10 +118,12 @@
 	import { useDensity } from '../../composables/Commons/density.composable'
 	import { useGroupItem } from '../../composables/Commons/groupItem.composable'
 	import { useLoader } from '../../composables/Commons/loader.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
 	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
+
+	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
 
 	import vContrast from '../../directives/Contrast/contrast.directive'
 
@@ -128,9 +132,8 @@
 	import { LOADER_KIND } from '../../enums/Commons/loader.enum'
 	import { PROGRESS_TYPE } from '../../enums/Progress/progress.enum'
 
-	import type { IExpansionPanelProps } from '../../interfaces/ExpansionPanel/expansion-panel.interface'
+	import type { IExpansionPanelProps, IExpansionPanelEmits, IExpansionPanelSlots } from '../../interfaces/ExpansionPanel/expansion-panel.interface'
 
-	import type { IExpansionPanelEmits, IExpansionPanelSlots } from '../../interfaces/ExpansionPanel/expansion-panel.interface'
 
 	import type { TOrigamExpansionPanelContent } from '../../types/ExpansionPanel/expansion-panel-content.type'
 	import type { TOrigamExpansionPanelHeader } from '../../types/ExpansionPanel/expansion-panel-header.type'
@@ -213,7 +216,7 @@
 	const contentId = ref<string>()
 
 	if (groupItem !== null) {
-		provide(ORIGAM_EXPANSION_PANEL_KEY, {...groupItem, headerId, contentId})
+		provide(ORIGAM_EXPANSION_PANEL_KEY, {...groupItem, headerId, contentId, uid: getUid()})
 	}
 
 	/*********************************************************
@@ -264,10 +267,10 @@
 	 ********************************************************/
 
 	const expansionPanelHeaderProps = computed(() => {
-		return origamExpansionPanelHeaderRef.value?.filterProps(props, ['class', 'id', 'style', 'tag'])
+		return filterPropsOf(OrigamExpansionPanelHeader, props, ['class', 'id', 'style', 'tag'])
 	})
 	const expansionPanelContentProps = computed(() => {
-		return origamExpansionPanelContentRef.value?.filterProps(props, ['class', 'id', 'style', 'tag'])
+		return filterPropsOf(OrigamExpansionPanelContent, props, ['class', 'id', 'style', 'tag'])
 	})
 
 	/*********************************************************

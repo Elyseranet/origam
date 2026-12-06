@@ -3,7 +3,7 @@
 			:id="id"
 			class="origam-chart-cartesian"
 			:class="rootClasses"
-			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, headerTypographyStyles]"
+			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, borderStyles, headerTypographyStyles]"
 			:aria-label="ariaLabel"
 			data-cy="origam-chart-cartesian"
 	>
@@ -48,7 +48,7 @@
 					variant="outlined"
 					:text="drilldownBackLabel"
 					:aria-label="drilldownBackLabel"
-					:style="{ '--origam-btn---min-height': '0', '--origam-btn---min-width': '0' }"
+					:style="{ '--origam-btn---min-width': '0' }"
 					data-cy="origam-chart-cartesian-breadcrumb-back"
 					@click="onDrillUp"
 			/>
@@ -80,14 +80,15 @@
 				data-cy="origam-chart-cartesian-body"
 		>
 			<svg
-					ref="svgRef"
+					:ref="setSvgRef"
 					class="origam-chart-cartesian__svg origam-chart__svg"
 					:class="svgClasses"
 					:viewBox="viewBox"
-					role="img"
+					:role="CHART_SVG_ROLE"
 					:aria-label="svgAriaLabel"
 					preserveAspectRatio="xMidYMid meet"
 					data-cy="origam-chart-cartesian-svg"
+					@keydown="onChartKeydown"
 					@mousemove="onSvgMouseMove"
 					@mouseleave="onSvgMouseLeave"
 					@mousedown="onSvgMouseDown"
@@ -186,7 +187,9 @@
 								:width="path.rect!.width"
 								:height="path.rect!.height"
 								:fill="path.color"
-								tabindex="0"
+								tabindex="-1"
+								data-chart-point
+								:data-chart-series="path.seriesIndex"
 								role="button"
 								:aria-label="pointAriaLabel(path)"
 								:data-cy="`origam-chart-bar-${ path.seriesIndex }-${ path.dataIndex }`"
@@ -203,7 +206,9 @@
 								:cy="path.circle!.cy"
 								:r="hoverMatches(path) ? path.circle!.r + 2 : path.circle!.r"
 								:fill="path.color"
-								tabindex="0"
+								tabindex="-1"
+								data-chart-point
+								:data-chart-series="path.seriesIndex"
 								role="button"
 								:aria-label="pointAriaLabel(path)"
 								:data-cy="`origam-chart-point-${ path.seriesIndex }-${ path.dataIndex }`"
@@ -290,12 +295,12 @@
 						v-if="zoomable && isZoomed"
 						class="origam-chart__zoom-reset"
 						data-cy="origam-chart-zoom-reset"
-						:transform="`translate(${ plot.x1 - 68 }, ${ plot.y0 })`"
+						:transform="`translate(${ plot.x1 - zoomResetWidth - CHART_ZOOM_RESET_GAP }, ${ plot.y0 })`"
 				>
 					<rect
 							x="0"
 							y="0"
-							width="64"
+							:width="zoomResetWidth"
 							height="20"
 							rx="4"
 							:style="{ fill: 'var(--origam-chart__zoom-reset---bg, rgba(59,130,246,0.9))', cursor: 'pointer' }"
@@ -308,13 +313,14 @@
 							@keydown.space.prevent="onZoomReset"
 					/>
 					<text
-							x="32"
+							ref="zoomResetTextRef"
+							:x="zoomResetWidth / 2"
 							y="13"
 							text-anchor="middle"
 							dominant-baseline="auto"
 							pointer-events="none"
 							:style="{ fill: '#ffffff', fontSize: '0.6875rem', fontWeight: '600' }"
-					>Reset zoom</text>
+					>{{ zoomResetAriaLabel }}</text>
 				</g>
 
 				<g
@@ -489,6 +495,7 @@
 >
 	import {
 		computed,
+		nextTick,
 		ref,
 		type StyleValue,
 		watch
@@ -496,23 +503,26 @@
 
 	import { useChartHeaderTypography } from '../../composables/Chart/chart-header-typography.composable'
 	import { useChartAnimationStyle } from '../../composables/Chart/chart-animation.composable'
+	import { useChartRoving } from '../../composables/Chart/chart-roving.composable'
+	import { useChartSize } from '../../composables/Chart/chart-size.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
-	import { useChart } from '../../composables/Chart/chart.composable'
+	import { useChart, computeAnnotationGeometry, computePlotBandGeometry, computePlotLineGeometry } from '../../composables/Chart/chart.composable'
 	import { useChartZoom } from '../../composables/Chart/chart-zoom.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useElevation } from '../../composables/Commons/elevation.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
+	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
-	import {
-		computeAnnotationGeometry,
-		computePlotBandGeometry,
-		computePlotLineGeometry
-	} from '../../composables/Chart/chart.composable'
 
-	import { CHART_RANGE_SELECTOR_DEFAULT_BUTTONS } from '../../consts/Chart/chart.const'
+	import { CHART_RANGE_SELECTOR_DEFAULT_BUTTONS, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
+	import {
+		CHART_ZOOM_RESET_GAP,
+		CHART_ZOOM_RESET_MIN_WIDTH,
+		CHART_ZOOM_RESET_PADDING_X
+	} from '../../consts/Chart/chart-cartesian.const'
 
 	import { OrigamBtn } from '../Btn'
 
@@ -631,6 +641,70 @@
 	const drilldownNavAriaLabel = computed(() => t(props.drilldown?.navAriaLabel ?? 'origam.chart.drilldown.aria_label'))
 	const zoomResetAriaLabel = computed(() => t(props.zoomResetLabel))
 
+	/*********************************************************
+	 * Largeur de la pilule « Reset zoom » — mesuree, pas devinee
+	 *
+	 * @description
+	 * La boite etait un `<rect width="64">` ECRIT EN DUR, dimensionne
+	 * pour l'anglais. Depuis que le texte visible suit la locale (#764),
+	 * toute langue plus verbeuse debordait. Mesure Chromium :
+	 *
+	 *     en « Reset zoom »             texte 56.75  → tenait
+	 *     fr « Réinitialiser le zoom »  texte 98.06  → +34.06 de debord
+	 *
+	 * @description
+	 * ⛔ SVG N'A PAS D'AUTO-LAYOUT : aucun mecanisme natif n'elargit un
+	 * `<rect>` au texte d'un `<text>` frere, contrairement au padding
+	 * d'une boite HTML. C'est le cas ou la plateforme ne fait PAS le
+	 * travail, donc on le lui demande explicitement — `getBBox()`, la
+	 * mesure typographique reelle du navigateur.
+	 *
+	 * @description
+	 * L'alternative — estimer depuis `label.length` — a ete ecartee sur
+	 * mesure, pas par principe : les deux chaines ci-dessus donnent
+	 * 5.68 et 4.67 unites par caractere. Un facteur unique se tromperait
+	 * deja de ~20 % sur ces deux-la, et davantage sur des glyphes larges
+	 * (`W` contre `i`), que le compte de caracteres ne distingue pas.
+	 *
+	 * @description
+	 * `getBBox` est absent en SSR et sous jsdom : la garde laisse alors
+	 * la pilule au plancher, qui est exactement le rendu d'avant.
+	 *
+	 * @description
+	 * Le `catch` couvre le second cas de repli : `getBBox()` LEVE sur un
+	 * noeud non rendu — onglet d'arriere-plan, `display: none`, sous-arbre
+	 * detache. Le plancher reste alors une largeur valide, donc l'echec de
+	 * mesure degrade le rendu sans jamais le casser.
+	 ********************************************************/
+	const zoomResetTextRef = ref<SVGTextElement | null>(null)
+	const zoomResetTextWidth = ref(0)
+
+	const zoomResetWidth = computed<number>(() => {
+		if (!zoomResetTextWidth.value) return CHART_ZOOM_RESET_MIN_WIDTH
+
+		return Math.max(
+			CHART_ZOOM_RESET_MIN_WIDTH,
+			zoomResetTextWidth.value + CHART_ZOOM_RESET_PADDING_X * 2
+		)
+	})
+
+	const measureZoomResetText = async (): Promise<void> => {
+		await nextTick()
+
+		const el = zoomResetTextRef.value
+		if (!el || typeof el.getBBox !== 'function') {
+			zoomResetTextWidth.value = 0
+
+			return
+		}
+
+		try {
+			zoomResetTextWidth.value = el.getBBox().width
+		} catch {
+			zoomResetTextWidth.value = 0
+		}
+	}
+
 	const resolveDrilldownLink = (link: IChartDrilldownLink): IChartDrilldownFrame | null => {
 		if (!props.drilldown) return null
 		const dataset = props.drilldown.datasets.find((d) => d.id === link.id)
@@ -676,6 +750,7 @@
 	const { marginClasses, marginStyles } = useMargin(props)
 	const { paddingClasses, paddingStyles } = usePadding(props)
 	const { roundedClasses, roundedStyles } = useRounded(props)
+	const { borderClasses, borderStyles } = useBorder(props)
 	const { headerTypographyStyles } = useChartHeaderTypography(props)
 	const chartAnimationStyle = useChartAnimationStyle(props)
 
@@ -685,12 +760,16 @@
 	 * shorter viewBox so they don't grow taller than their host
 	 * row when wrapped into a table cell.
 	 ********************************************************/
-	const SVG_WIDTH = 600
-	const SVG_HEIGHT = 360
+	const { resizeRef: svgSizeRef, width: svgWidth, height: svgHeight } = useChartSize({ width: 600, height: 360 })
 	const PADDING_DEFAULT = { top: 24, right: 24, bottom: 36, left: 48 }
 	const PADDING_WITH_SECONDARY_AXIS = { top: 24, right: 56, bottom: 36, left: 48 }
 
 	const svgRef = ref<SVGSVGElement | null>(null)
+	const { onKeydown: onChartKeydown } = useChartRoving(svgRef)
+	const setSvgRef = (el: unknown) => {
+		svgRef.value = el as SVGSVGElement | null
+		svgSizeRef.value = el as SVGSVGElement | null
+	}
 	const mousePos = ref<{ x: number, y: number }>({ x: 0, y: 0 })
 
 	const hasSecondaryAxis = computed(() =>
@@ -723,6 +802,28 @@
 		pxToCategoryIndex,
 		WHEEL_ZOOM_STEP
 	} = zoom
+
+	/*********************************************************
+	 * ⛔ Le `watch` vit ICI, et pas aupres de `measureZoomResetText`
+	 * qu'il appelle : `isZoomed` sort de la destructuration de
+	 * `useChartZoom` juste au-dessus, et il est `immediate`. Declare
+	 * plus haut, il lirait `isZoomed` avant son `const` — zone morte
+	 * temporelle, qui casse le montage du composant entier.
+	 ********************************************************/
+	watch(
+		[zoomResetAriaLabel, isZoomed, () => props.zoomable],
+		/*********************************************************
+		 * Promesse flottante, deliberement
+		 *
+		 * @description
+		 * La mesure se fait en `flush: 'post'` et rien n'attend la
+		 * promesse. Le `void` qui marquait cette intention est retire
+		 * (Sonar #771) : la valeur de retour reste ignoree a l'identique,
+		 * et le callback rend toujours `undefined`.
+		 ********************************************************/
+		() => { measureZoomResetText() },
+		{ flush: 'post', immediate: true }
+	)
 
 	const visibleCategories = computed<Array<string>>(() => {
 		if (!props.zoomable) return activeCategories.value
@@ -806,8 +907,8 @@
 		smoothing: () => props.smoothing,
 		yMin: () => props.yMin,
 		yMax: () => props.yMax,
-		width: () => SVG_WIDTH,
-		height: () => SVG_HEIGHT,
+		width: () => svgWidth.value,
+		height: () => svgHeight.value,
 		padding: () => chartPadding.value,
 		secondaryYAxis: () => props.secondaryYAxis
 	})
@@ -927,6 +1028,7 @@
 		marginClasses.value,
 		paddingClasses.value,
 		roundedClasses.value,
+		borderClasses.value,
 		props.class
 	])
 
@@ -999,6 +1101,24 @@ return [ out, props.style as StyleValue ]
 	const effectiveTypeOf = (path: IChartPath) =>
 		path.series.type ?? props.type
 
+	/*********************************************************
+	 * strokeStyleFor — `--origam-chart-path---length` n'est PAS un token
+	 *
+	 * @description
+	 * ⛔ Cette variable ne doit PAS etre declaree dans les feuilles de tokens
+	 * (#591). C'est une synthese locale : la longueur MESUREE de chaque
+	 * trace, ecrite en style inline par instance et relue par
+	 * `stroke-dasharray` / `stroke-dashoffset` dans le bloc `<style>` pour
+	 * l'animation de dessin.
+	 *
+	 * @description
+	 * Une declaration de feuille serait inerte (le style inline gagne) et
+	 * surtout mensongere : un theme qui la reglerait casserait l'animation
+	 * sur tous les traces a la fois. Le garde `token-var-channels` la compte
+	 * en « canal mort » a tort — son exclusion « synthese locale » ne regarde
+	 * que les LHS du `<style>`, pas celles ecrites depuis le `<script>`.
+	 * Laissee en baseline volontairement.
+	 ********************************************************/
 	const strokeStyleFor = (path: IChartPath): StyleValue => {
 		if (!props.animated) return {}
 		const length = path.pathLength ?? 0
@@ -1067,7 +1187,7 @@ return [ out, props.style as StyleValue ]
 	/*********************************************************
 	 * Zoom / pan interactions
 	 *
-	 * SVG has a fixed coordinate space (600 × 360). Mouse events
+	 * SVG viewBox follows the measured box (useChartSize). Mouse events
 	 * are in DOM pixels; we convert via `getBoundingClientRect()` +
 	 * the scale factor between DOM and SVG viewBox dimensions.
 	 ********************************************************/
@@ -1076,7 +1196,7 @@ return [ out, props.style as StyleValue ]
 		const svgEl = svgRef.value
 		if (!svgEl) return 0
 		const rect = svgEl.getBoundingClientRect()
-		const domRatio = SVG_WIDTH / Math.max(1, rect.width)
+		const domRatio = svgWidth.value / Math.max(1, rect.width)
 		const svgX = (clientX - rect.left) * domRatio
 		return pxToCategoryIndex(svgX, plot.value.x0, plot.value.x1)
 	}
@@ -1139,7 +1259,7 @@ return [ out, props.style as StyleValue ]
 		const svgEl = svgRef.value
 		if (!svgEl) return
 		const rect = svgEl.getBoundingClientRect()
-		const domRatio = SVG_WIDTH / Math.max(1, rect.width)
+		const domRatio = svgWidth.value / Math.max(1, rect.width)
 		const svgX = (event.clientX - rect.left) * domRatio
 		const { x0, x1 } = plot.value
 		const plotWidth = Math.max(1, x1 - x0)
@@ -1163,7 +1283,7 @@ return [ out, props.style as StyleValue ]
 		const svgEl = svgRef.value
 		if (!svgEl) return null
 		const rect = svgEl.getBoundingClientRect()
-		const domRatio = SVG_WIDTH / Math.max(1, rect.width)
+		const domRatio = svgWidth.value / Math.max(1, rect.width)
 		const startSvgX = (dragStartPx.value - rect.left) * domRatio
 		const endSvgX = (dragEndPx.value - rect.left) * domRatio
 		const { x0, x1, y0, y1 } = plot.value
@@ -1643,7 +1763,7 @@ return [ out, props.style as StyleValue ]
 		}
 
 		.origam-chart__annotation-callout-text {
-			fill: var(--origam-chart__annotation-callout---text-color, #ffffff);
+			fill: var(--origam-chart__annotation-callout---color, #ffffff);
 			font-size: var(--origam-chart__annotation-callout---font-size, 0.6875rem);
 			font-weight: var(--origam-chart__annotation-callout---font-weight, 600);
 			pointer-events: none;

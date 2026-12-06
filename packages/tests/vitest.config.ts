@@ -9,9 +9,35 @@ const REPO_ROOT = resolve(__dirname, '..', '..')
 
 export default defineConfig({
     plugins: [
+        /*
+         * #248 — rejoue, pour les specs, la substitution que Nitro fait au BUILD.
+         *
+         * `import.meta.dev` est un drapeau injecte a la COMPILATION par
+         * Nitro/Nuxt. Hors de leur build il vaut `undefined`, si bien qu'un
+         * garde `if (!import.meta.dev) return` prend toujours la branche « pas
+         * en dev » : un test du cablage mesurerait alors l'absence du drapeau,
+         * jamais le cablage.
+         *
+         * ⛔ `define: { 'import.meta.dev': 'true' }` NE MARCHE PAS ici, et c'est
+         * mesure, pas suppose : sous la transformation SSR de Vitest le `define`
+         * n'atteint pas les expressions `import.meta.*`, et `import.meta.dev`
+         * reste `undefined`. Cette transformation ciblee est la parade.
+         *
+         * Portee volontairement reduite a UN fichier : on ne veut pas forcer en
+         * branche dev un futur consommateur du meme drapeau sans le savoir.
+         */
+        {
+            name: 'origam:import-meta-dev-for-nitro-plugin-specs',
+            enforce: 'pre',
+            transform (code: string, id: string) {
+                if (!id.includes('server/plugins/01.vue-devtools-plugin-queue')) return null
+
+                return { code: code.replaceAll('import.meta.dev', 'true'), map: null }
+            }
+        },
         vue(),
-        // Walk up to the repo root tsconfig.json so the @origam / @stories /
-        // @docs path aliases resolve consistently with the rest of the build.
+        // Walk up to the repo root tsconfig.json so the @origam
+        // path alias resolve consistently with the rest of the build.
         tsconfigPaths({
             projects: [resolve(REPO_ROOT, 'tsconfig.json')]
         })
@@ -35,11 +61,20 @@ export default defineConfig({
             // the plain-TS barrel subpaths straight to source so these specs
             // don't require a full `pnpm -F origam build` just to resolve an
             // enum import.
+            // #1173 — `TU/playground/embedded-mode.spec.ts` mounts
+            // `Playground.vue`, which imports `useVModel` from
+            // `origam/composables`. Without this entry the import resolved
+            // to `dist/` — green on a machine that had built the DS, red in
+            // CI (measured: « Failed to resolve import "origam/composables" »,
+            // reproduced locally with `packages/ds/dist` moved aside).
+            'origam/composables': resolve(REPO_ROOT, 'packages/ds/src/composables/index.ts'),
             'origam/enums': resolve(REPO_ROOT, 'packages/ds/src/enums/index.ts'),
             'origam/utils': resolve(REPO_ROOT, 'packages/ds/src/utils/index.ts'),
             'origam/consts': resolve(REPO_ROOT, 'packages/ds/src/consts/index.ts'),
             'origam/types': resolve(REPO_ROOT, 'packages/ds/src/types/index.ts'),
-            'origam/interfaces': resolve(REPO_ROOT, 'packages/ds/src/interfaces/index.ts')
+            'origam/interfaces': resolve(REPO_ROOT, 'packages/ds/src/interfaces/index.ts'),
+            // #1686 — `useThemeBuilder.ts` imports `origam/themes` as a value.
+            'origam/themes': resolve(REPO_ROOT, 'packages/ds/src/themes/index.ts')
         }
     },
     test: {
@@ -129,7 +164,6 @@ export default defineConfig({
             include: [`${resolve(REPO_ROOT, 'packages/ds/src')}/**/*.{ts,vue}`],
             exclude: [
                 '**/*.d.ts',
-                '**/*.story.vue',
                 `${resolve(REPO_ROOT, 'packages/ds/src')}/index.ts`,
                 `${resolve(REPO_ROOT, 'packages/ds/src')}/**/index.ts`,
                 `${resolve(REPO_ROOT, 'packages/ds/src')}/interfaces/**`,

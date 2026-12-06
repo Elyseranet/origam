@@ -3,7 +3,7 @@
  * Guard 2 — the DS ships no CSS rule that targets a `--variant-*` class,
  * and no `!important` inside such a rule.
  *
- * SOURCE OF THE RULE: ADR-005 (packages/docs/internal/adr-005-variant-as-props-preset.md),
+ * SOURCE OF THE RULE: ADR-005 (adr/adr-005-variant-as-props-preset.md),
  * decision D3 — "The class survives; the DS ships no rule for it". The
  * `--variant-{value}` class (emitted by `useVariant()`) is kept as a pure
  * consumer override hook: the DS itself must never attach styling to it.
@@ -18,6 +18,41 @@
  * style, so no prop the consumer could set would ever paint over it — the
  * exact bug ADR-005 exists to fix. Re-introducing either half (a
  * variant-target selector, or `!important` inside one) reopens it.
+ *
+ * ⛔ WHAT EACH `!important` ACTUALLY WON AGAINST — MEASURED, NOT INFERRED
+ * -------------------------------------------------------------------
+ * If you are here because this guard blocked you from adding an
+ * `!important` back, this is the paragraph you want. Reproduced in
+ * Chromium (2026-09-30) with the DS's real specificities — utility class
+ * (0,1,0), Vue-scoped variant rule (0,2,0), inline declaration:
+ *
+ *   variant rule NORMAL      vs utility class  -> the VARIANT RULE wins
+ *   variant rule NORMAL      vs INLINE style   -> the INLINE STYLE wins
+ *   variant rule !important  vs INLINE style   -> the VARIANT RULE wins
+ *   variant rule !important  vs utility class  -> the VARIANT RULE wins
+ *
+ * So every `background-color: … !important` in a variant block existed
+ * for ONE purpose: to beat the INLINE declaration. It was never needed
+ * against a tokenised `bgColor` — the scoped rule already outranked that
+ * utility on specificity alone, with no `!important` at all.
+ *
+ * The three inline channels it was beating: a CUSTOM (non-tokenised)
+ * `bgColor` value; ANY value while hover/active/disabled is engaged
+ * (`useColorEffect` emits no utility class then — CLAUDE.md
+ * "Classes-first", rule 4); and `fgDecl`, which is always inline (#514).
+ *
+ * ⛔ AND WHY IT IS NOT NEEDED ANY MORE — the point that matters. Once the
+ * variant is a props PRESET resolved at the prop tier, the preset and the
+ * consumer's value are THE SAME CHANNEL: exactly one declaration ever
+ * reaches the DOM. The cascade battle does not need winning by other
+ * means — it no longer takes place. An `!important` reappearing here is
+ * therefore evidence that something went back to emitting CSS per
+ * variant, not that a cascade needed arbitrating.
+ *
+ * This is also, independently, why ADR-005 rejected its own alternative
+ * A1 ("keep the variant CSS, just drop the `!important`"): per the table
+ * above that would fix custom colours and leave tokenised ones broken by
+ * specificity. A1 was a half-fix, and the measurement says so.
  *
  * WHAT COUNTS AS "IN CURRENT SCOPE" TODAY (documented, not silent)
  * -------------------------------------------------------------------
@@ -119,7 +154,7 @@ function scanStyleContent (rawContent, fileContent, blockOffsetInFile, relFile, 
 }
 
 function run () {
-    const vueFiles = walkFiles(SRC_DIR, f => f.endsWith('.vue') && !f.endsWith('.story.vue'))
+    const vueFiles = walkFiles(SRC_DIR, f => f.endsWith('.vue'))
     const scssFiles = walkFiles(SRC_DIR, f => f.endsWith('.scss'))
     const violations = new Map()
 
@@ -156,7 +191,7 @@ function run () {
         baselinePath: BASELINE_PATH,
         currentIds: violations.keys(),
         detailsById: violations,
-        fixHint: 'Per ADR-005 D1-D3: express the variant as a props preset (consts/{Component}/{component}-variant.const.ts) instead of a CSS rule. The --variant-{value} class must remain a bare, unstyled override hook.'
+        fixHint: 'Per ADR-005 D1-D3: express the variant as a props preset instead of a CSS rule -- a TVariantPresets table in the EXISTING consts file of that component, consts/{Component}/{component}.const.ts (never a second consts file; owner decision 2026-10-01, frozen in the root CLAUDE.md section on variant presets). The --variant-{value} class must remain a bare, unstyled override hook.'
     })
     process.exit(exitCode || process.exitCode || 0)
 }

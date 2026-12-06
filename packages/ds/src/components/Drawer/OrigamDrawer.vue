@@ -1,7 +1,7 @@
 <template>
 	<teleport
-			:disabled="isLayoutOrphan"
-			:to="teleportDrawer"
+			:disabled="teleportDisabled"
+			:to="teleportTo"
 			defer
 	>
 		<origam-transition :transition="transition">
@@ -9,8 +9,11 @@
 					:is="tag"
 					v-if="isActive"
 					:id="id"
-					:ref="rootEl"
+					ref="rootEl"
 					:aria-label="drawerAriaLabel"
+					:aria-modal="isModal ? 'true' : undefined"
+					:role="isModal ? 'dialog' : undefined"
+					:tabindex="isModal ? -1 : undefined"
 					:class="drawerClasses"
 					:style="drawerStyles"
 					v-bind="{...scopeId, ...$attrs}"
@@ -64,6 +67,8 @@
 		isRef,
 		nextTick,
 		onBeforeMount,
+		onBeforeUnmount,
+		onServerPrefetch,
 		Ref,
 		ref,
 		shallowRef,
@@ -83,21 +88,50 @@
 	import { useRouter } from '../../composables/Commons/router.composable'
 	import { useScopeId } from '../../composables/Commons/scopeId.composable'
 	import { useSsrBoot } from '../../composables/Commons/ssrBoot.composable'
+	import { useStack } from '../../composables/Commons/stack.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
 	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
 	import { useSticky } from '../../composables/Commons/sticky.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
+	import { useTeleport } from '../../composables/Commons/teleport.composable'
+	import { useHydration } from '../../composables/Commons/hydration.composable'
 	import { useToggleScope } from '../../composables/Commons/toggleScope.composable'
 	import { useTouch } from '../../composables/Commons/touch.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
+	import { IN_BROWSER } from '../../consts/Commons/commons.const'
 	import { INLINE } from '../../enums/Commons/anchor.enum'
+	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 
-	import type { IDrawerProps } from '../../interfaces/Drawer/drawer.interface'
+	import type { IDrawerProps, IDrawerEmits, IDrawerSlots } from '../../interfaces/Drawer/drawer.interface'
 
-	import type { IDrawerEmits, IDrawerSlots } from '../../interfaces/Drawer/drawer.interface'
 
-	import { int } from '../../utils/Commons/commons.util'
+	import { focusableChildren, int } from '../../utils/Commons/commons.util'
+
+	/*********************************************************
+	 * inheritAttrs — #916 / #853
+	 *
+	 * @description
+	 * The single root is a `<teleport>`, and Vue treats the TELEPORT
+	 * shapeFlag exactly like a fragment for automatic attrs inheritance —
+	 * its own message says so ("renders fragment or text or teleport root
+	 * nodes"). It therefore logs "Extraneous non-props attributes", whose
+	 * component trace serialises every ancestor's props including Vue
+	 * Router's `RouteProvider` vnode (~4.4 MB per occurrence, #853).
+	 *
+	 * `$attrs` is ALREADY forwarded by hand onto the visible root below
+	 * (`v-bind="{...scopeId, ...$attrs}"` on the `<component :is="tag">`),
+	 * so this flag removes a redundant attempt, not a working one.
+	 *
+	 * ⛔ Reading `$attrs` in the template is NOT enough on its own, and that
+	 * is worth knowing: Vue suppresses the warning when `$attrs` was read
+	 * through the public proxy DURING THE RENDER THAT WOULD WARN
+	 * (`markAttrsAccessed()`). Here the read sits inside `v-if="isActive"`
+	 * under a `defer`red teleport, so on any render where the drawer is
+	 * closed the read never happens and the warning fires. Measured before
+	 * this flag: 2 occurrences on a single closed mount.
+	 ********************************************************/
+	defineOptions({ inheritAttrs: false })
 
 	/*********************************************************
 	 * Global
@@ -118,6 +152,12 @@
 		// doesn't silently force the heuristic off. See IDrawerProps doc.
 		push: null,
 		clipped: null,
+		// Same device, same reason — #attach-harmonisation. An UNSET
+		// `attach` must stay distinguishable from an explicit `false`:
+		// unset keeps the layout-wrapper / orphan-inline default below,
+		// `false` escapes it to `document.body` like the rest of the
+		// Overlay family. See IDrawerProps.attach doc.
+		attach: null,
 		// Default enter / leave animation: the drawer slides its FULL
 		// width in / out of view. The matching `origam-transition--drawer-*`
 		// keyframes live in OrigamDrawer.vue's global <style> block at
@@ -195,9 +235,9 @@
 	 * number and a CSS-length string (`parseInt(value, 10)`).
 	 ********************************************************/
 	const width = computed(() => {
-		return (props.rail && props.expandOnHover && isHovering.value)
-				? int(props.width)
-				: int(props.rail ? props.railWidth : props.width)
+		const isExpanded = props.rail && props.expandOnHover && isHovering.value
+
+		return int(props.rail && !isExpanded ? props.railWidth : props.width)
 	})
 	const location = computed(() => {
 		return props.location as 'left' | 'right' | 'bottom'
@@ -221,11 +261,82 @@
 		if (val) isActive.value = true
 	})
 
-	onBeforeMount(() => {
+	const initActive = () => {
 		if (props.modelValue != null || isTemporary.value) return
 
 		isActive.value = props.permanent as boolean
-	})
+	}
+	onBeforeMount(initActive)
+	/*********************************************************
+	 * SSR initial state — #1223
+	 *
+	 * @description
+	 * `onBeforeMount` never runs during SSR, so a `permanent` drawer rendered
+	 * inactive on the server but active on the client (mismatch).
+	 ********************************************************/
+	onServerPrefetch(initActive)
+
+	/*********************************************************
+	 * Modal behaviour — #1454
+	 *
+	 * @description
+	 * A `temporary` drawer with a scrim blocks the page behind it, so it is
+	 * modal: `role="dialog"` + `aria-modal`, focus trapped inside, Escape
+	 * closes it (top of the global stack only, same `useStack` as the
+	 * Overlay family), and focus returns to whatever held it before opening.
+	 ********************************************************/
+	const isModal = computed(() => isActive.value && isTemporary.value && !!props.scrim)
+	const {globalTop} = useStack(isModal, shallowRef(1000), shallowRef(false))
+	let returnFocusEl: HTMLElement | null = null
+
+	/*********************************************************
+	 * Tab wrap
+	 *
+	 * @description
+	 * Leaving the last focusable moves focus out of the document (no
+	 * `focusin` fires), so only a keydown guard can trap it.
+	 ********************************************************/
+	const handleModalKeydown = (e: KeyboardEvent) => {
+		if (!globalTop.value) return
+		if (e.key === KEYBOARD_VALUES.ESC) {
+			isActive.value = false
+			return
+		}
+		const el = rootEl.value
+		if (e.key !== KEYBOARD_VALUES.TAB || !el) return
+
+		const focusable = focusableChildren(el)
+		const first = focusable[0] ?? el
+		const last = focusable.at(-1) ?? el
+		const outside = !el.contains(document.activeElement) || document.activeElement === el
+
+		if (e.shiftKey && (document.activeElement === first || outside)) {
+			e.preventDefault()
+			last.focus()
+		} else if (!e.shiftKey && (document.activeElement === last || (outside && !focusable.length))) {
+			e.preventDefault()
+			first.focus()
+		}
+	}
+
+	if (IN_BROWSER) {
+		watch(isModal, async val => {
+			if (val) {
+				returnFocusEl = document.activeElement as HTMLElement | null
+				window.addEventListener('keydown', handleModalKeydown)
+				await nextTick()
+				rootEl.value?.focus({preventScroll: true})
+			} else {
+				window.removeEventListener('keydown', handleModalKeydown)
+				returnFocusEl?.focus({preventScroll: true})
+				returnFocusEl = null
+			}
+		}, {immediate: true})
+
+		onBeforeUnmount(() => {
+			window.removeEventListener('keydown', handleModalKeydown)
+		})
+	}
 
 	/*********************************************************
 	 * Drag
@@ -255,9 +366,8 @@
 		// width regardless of whether the drawer is currently visible.
 		if (!isPushing.value) return 0
 
-		const size = isTemporary.value ? 0
-				: props.rail && props.expandOnHover ? int(props.railWidth)
-						: width.value
+		const restingSize = props.rail && props.expandOnHover ? int(props.railWidth) : width.value
+		const size = isTemporary.value ? 0 : restingSize
 
 		return isDragging.value ? size * dragProgress.value : size
 	})
@@ -346,8 +456,46 @@
 	const resolvedLayoutId = computed<string>(() => isRef(layoutId) ? layoutId.value : layoutId)
 	const isLayoutOrphan = computed(() => resolvedLayoutId.value === 'origam-layout-orphan')
 	const teleportDrawer = computed(() => {
-		if (isLayoutOrphan.value) return undefined
 		return `#${resolvedLayoutId.value} .origam-layout__wrapper`
+	})
+
+	/*********************************************************
+	 * `attach` — #attach-harmonisation
+	 *
+	 * @description
+	 * `OrigamDrawer`'s OWN default target (the layout wrapper above, or
+	 * inline when orphaned) is NOT `document.body`, unlike the rest of
+	 * the Overlay family — so `attach` only overrides it when the
+	 * consumer EXPLICITLY sets it. `props.attach !== null` is that
+	 * signal (the `null` default, like `push` / `clipped`, survives
+	 * Vue's boolean-prop casting untouched). When overridden, resolution
+	 * goes through the same `useTeleport()` every other teleporting
+	 * component in the DS consumes — `?? false` only normalises the type
+	 * for the composable; the attach-ed branch below never calls it with
+	 * `null` because `hasExplicitAttach` already excludes that case.
+	 ********************************************************/
+	const hasExplicitAttach = computed(() => props.attach !== null)
+	const { teleportTarget: attachTarget } = useTeleport(computed(() => props.attach || false))
+
+	/*********************************************************
+	 * Hydration — #1223
+	 *
+	 * @description
+	 * The default branch teleported during SSR and the first client render
+	 * (hydration mismatch). Stay inline until hydrated so the client's first
+	 * render matches the server.
+	 *
+	 * @description
+	 * `to` must stay a string: Vue's SSR renders NOTHING for a Teleport
+	 * without a target, even when disabled.
+	 ********************************************************/
+	const isHydrated = useHydration()
+
+	const teleportDisabled = computed(() => {
+		return hasExplicitAttach.value ? !attachTarget.value : (isLayoutOrphan.value || !isHydrated.value)
+	})
+	const teleportTo = computed(() => {
+		return hasExplicitAttach.value ? attachTarget.value : teleportDrawer.value
 	})
 
 	const {isStuck, stickyStyles} = useSticky({rootEl, isSticky, layoutItemStyles})

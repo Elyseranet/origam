@@ -20,8 +20,7 @@
 		      v-if="hasPrepend"
 		      key="prepend"
 		      class="origam-expansion-panel-header__prepend"
-		      :role="isPrependClickable ? 'button' : undefined"
-		      :tabindex="isPrependClickable ? 0 : undefined"
+		      v-bind="prependCommandAttrs"
 		      @click="handleClickPrepend"
 		      @keydown="handleKeydownPrepend"
       >
@@ -65,8 +64,7 @@
 					v-if="hasAppend || !hideActions"
 					key="append"
 					class="origam-expansion-panel-header__append"
-					:role="isAppendClickable ? 'button' : undefined"
-					:tabindex="isAppendClickable ? 0 : undefined"
+					v-bind="appendCommandAttrs"
 					@click="handleClickAppend"
 					@keydown="handleKeydownAppend"
 			>
@@ -118,11 +116,9 @@
 	import vContrast from '../../directives/Contrast/contrast.directive'
 	import vRipple from '../../directives/Ripple/ripple.directive'
 
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 
-	import type { IExpansionPanelHeaderProps } from '../../interfaces/ExpansionPanel/expansion-panel-header.interface'
+	import type { IExpansionPanelHeaderProps, IExpansionPanelHeaderEmits, IExpansionPanelHeaderSlots } from '../../interfaces/ExpansionPanel/expansion-panel-header.interface'
 
-	import type { IExpansionPanelHeaderEmits, IExpansionPanelHeaderSlots } from '../../interfaces/ExpansionPanel/expansion-panel-header.interface'
 
 	/*********************************************************
 	 * Global
@@ -132,8 +128,8 @@
 	 ********************************************************/
 	const props = withDefaults(defineProps<IExpansionPanelHeaderProps>(), {
 		tag: 'button',
-		expandIcon: MDI_ICONS.CHEVRON_DOWN,
-		collapseIcon: MDI_ICONS.CHEVRON_UP
+		expandIcon: 'mdi:mdi-chevron-down',
+		collapseIcon: 'mdi:mdi-chevron-up'
 	})
 
 	defineEmits<IExpansionPanelHeaderEmits>()
@@ -167,7 +163,7 @@
 	 * `aria-labelledby` at the REAL id instead of guessing the
 	 * generated-fallback naming scheme (#519, #520).
 	 ********************************************************/
-	const headerDomId = computed(() => props.id || `expansion-panel-header-${expansionPanel.id}`)
+	const headerDomId = computed(() => props.id || `expansion-panel-header-${expansionPanel.uid}`)
 
 	watchEffect(() => {
 		expansionPanel.headerId.value = headerDomId.value
@@ -222,8 +218,8 @@
 	const {
 		hasAppend,
 		hasPrepend,
-		isPrependClickable,
-		isAppendClickable,
+		prependCommandAttrs,
+		appendCommandAttrs,
 		onClickPrepend: handleClickPrepend,
 		onClickAppend: handleClickAppend,
 		onKeydownPrepend: handleKeydownPrepend,
@@ -308,6 +304,9 @@
 	.origam-expansion-panel-header {
 		$this: &;
 
+		// Containing block of the absolute `__overlay`: without it the veil
+		// resolves against the panel and covers the content (#1704).
+		position: relative;
 		outline: var(--origam-expansion-panel__header---outline, none);
 		border-radius: var(--origam-expansion-panel__header---border-radius, inherit);
 		font-size: var(--origam-expansion-panel__header---font-size, 0.9375rem);
@@ -360,7 +359,7 @@
 
 		&:hover {
 			.origam-expansion-panel-header__overlay {
-				opacity: calc(0.04 * 1);
+				opacity: var(--origam-expansion-panel__header---overlay-opacity-hover, 0.04);
 			}
 		}
 

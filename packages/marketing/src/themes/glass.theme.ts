@@ -16,7 +16,30 @@ export const glassLightTheme: IOrigamTheme = {
             surface: {
                 default: '#e9ecff',
                 raised: 'rgba(255, 255, 255, 0.65)',
-                sunken: 'rgba(255, 255, 255, 0.85)',
+                // `sunken` must read as a WELL — darker than `default` in light
+                // mode. It was `rgba(255, 255, 255, 0.85)`, the SAME value as
+                // `overlay`, which rendered `rgb(252, 252, 255)` over a page at
+                // `rgb(233, 236, 255)`: lighter than the page, and even further
+                // from it than `raised`. Same defect as `geek` (#829).
+                //
+                // ⛔ "Frosted glass lightens what it covers" does NOT explain it,
+                // and the theme's own dark mode is what rules it out: there,
+                // `sunken` (white 4 %) is a SHALLOWER lift than `raised`
+                // (white 5 %) — it sits BETWEEN `default` and `raised`. In light
+                // it sat BEYOND `raised`. The identity contradicted itself
+                // across its two modes; it is not a deliberate idiom.
+                //
+                // The fix keeps the translucency the identity is built on (so
+                // `backdrop-filter` consumers still see through) and swaps the
+                // white for the palette's own ink at 3 %. Depth —
+                // contrast(default, sunken) — lands at 1.0598, which is what
+                // glass's OWN dark mode already uses (1.0591), and inside the
+                // repo band 1.0487 (material) .. 1.1001 (editorial).
+                sunken: 'rgba(26, 21, 56, 0.03)',
+                // `overlay` deliberately keeps the frosted white: it is a
+                // component-fill role (chip, menu, avatar, kbd), where "more
+                // opaque than a card" is the right glassmorphism reading. Only
+                // `sunken` was wrong, by having been paired with it.
                 overlay: 'rgba(255, 255, 255, 0.85)',
                 disabled: 'rgba(196, 181, 253, 0.20)'
             },
@@ -103,7 +126,7 @@ export const glassLightTheme: IOrigamTheme = {
                     border: '#2563eb'
                 }
             },
-            'btn-primary-text': '#1a1538',
+            'btn-primary-text': '#ffffff',
             'btn-secondary-bg': 'rgba(255, 255, 255, 0.22)',
             'btn-secondary-border': 'transparent',
             'btn-secondary-text': '#1a1538'
@@ -184,7 +207,10 @@ export const glassLightTheme: IOrigamTheme = {
         // ISwitchProps extends IColorProps (vérifié) — nécessaire pour obtenir
         // le "fill accent bombé" au ON exigé par la règle couple-actif §1.2 ;
         // sans lui le thumb/track ON restent sur la couleur neutre par défaut.
-        'origam-switch': { rounded: 'lg', border: true, elevation: 3, inset: true, color: 'primary' },
+        // #931 — `border: true` retiré (doublon depuis #919, cf. cartoon.theme.ts
+        // pour le détail mesuré). La prop peignait le wrapper racine et l'anneau
+        // du pouce, jamais le track : celui-ci garde le 1px du défaut DS (#727).
+        'origam-switch': { rounded: 'lg', elevation: 3, inset: true, color: 'primary' },
         'origam-slider-field': { rounded: true, color: 'primary', trackProps: { rounded: true } },
 
         // ── Form & Input — champs (SYNTHESE §3) ─────────────────────────
@@ -192,15 +218,45 @@ export const glassLightTheme: IOrigamTheme = {
         'origam-textarea-field': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2 },
         'origam-number-field': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2 },
         'origam-password-field': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2 },
+        // ⛔ `menuProps.rounded: 'sm'` (#946) — décision du propriétaire : TOUS
+        // les menus du site doivent se lire pareil, quel que soit ce qui les
+        // ouvre. Le champ, lui, garde `rounded: 'lg'` : c'est un contrôle de
+        // formulaire, pas un menu.
+        //
+        // `menuProps` est un binding EXPLICITE transmis à l'OrigamMenu interne
+        // (`OrigamSelect.vue` étale `menuProps` sur le menu) : il bat le défaut
+        // de thème `components['origam-menu']`. C'est pour ça que ce dropdown
+        // était resté à 22px (clair) / 30px (sombre) quand les trois autres
+        // surfaces à menu du site sont passées à 10/16px sous #944 — mesuré, et
+        // l'écart se voyait sur une même page.
         'origam-select': {
             variant: 'outlined', rounded: 'lg', border: true,
-            menuProps: { rounded: 'lg', elevation: 3, nav: true }
+            menuProps: { rounded: 'sm', elevation: 3, nav: true }
         },
 
         // ── Overlay & Surface (SYNTHESE §3) ─────────────────────────────
         'origam-card': { rounded: 'lg', border: true, elevation: 4 },
         'origam-sheet': { rounded: 'lg', border: true, elevation: 4 },
-        'origam-menu': { rounded: 'lg', border: true, elevation: 4, nav: true },
+        // ⛔ `sm` et non `lg` (#944) — décision du propriétaire sur pièce, après
+        // la planche des 8 identités × 2 modes.
+        //
+        // La valeur vient du THÈME, pas d'un choix à l'œil : glass déclare dans
+        // son `vars.rounded` les rungs `sm`, `md`, `lg` (+ `card`, `btn`,
+        // `pill`) et ne déclare PAS `xs` — `rounded: 'xs'` retomberait sur le
+        // primitif DS à 2px, une valeur que glass n'a jamais choisie. `sm` est
+        // donc le plus léger des rungs qui lui appartiennent : 10px en clair,
+        // 16px en sombre (contre 22px / 30px avant).
+        //
+        // Conteneur et item se retrouvent ainsi sur le MÊME rung, ce que
+        // `material` fait déjà (`corner-extra-small` des deux côtés) : on étend
+        // une règle existante au lieu d'en inventer une.
+        //
+        // ⚠️ Défaut de composant, donc TOUT `origam-menu` de l'app suit — y
+        // compris le déclencheur riche du Theme Builder. Constaté, pas supposé
+        // (mesures dans la PR). Le menu de `origam-select` ne suit PAS : il
+        // passe par `menuProps` plus haut, un binding explicite qui bat le
+        // défaut de thème.
+        'origam-menu': { rounded: 'sm', border: true, elevation: 4, nav: true },
         'origam-dialog': { rounded: 'lg', border: true, elevation: 5 },
         // origam-tooltip volontairement ABSENT d'ici : ITooltipProps n'a NI
         // `rounded`, NI `border`, NI `elevation` (confirmé — aucune de ces
@@ -217,8 +273,25 @@ export const glassLightTheme: IOrigamTheme = {
         // radius est 100% cssVar-driven (`--origam-pagination---border-radius`
         // / `-rounded`), câblé plus bas dans `cssVars`.
         'origam-pagination': { border: true, elevation: 2 },
+        // ⛔ #294 — consolidation prop vs cssVar, côté item. `rounded: 'lg'`
+        // donnait 22px (clair) / 30px (sombre) à une ligne de 48px de haut :
+        // une pilule, le même rung que le conteneur du menu. Le thème portait
+        // par ailleurs `--origam-list-item---border-radius: 11px` en cssVars —
+        // l'intention de l'auteur — et cette déclaration ne peignait RIEN :
+        // `useRounded` émet, pour un rung utilitaire, la classe ET un
+        // `border-radius` inline, lequel bat toute déclaration de feuille.
+        // Mesuré en Chromium : 22px/30px rendus, jamais 11px.
+        //
+        // On tranche donc dans le sens que #294 demande — UNE seule source, la
+        // prop — et on reprend la valeur visée : `sm` = 10px (clair) / 16px
+        // (sombre). La cssVar morte est supprimée plus bas.
+        //
+        // `paddingInline: 12` — la gouttière intérieure du libellé valait 0px à
+        // gauche (mesurée) : `calc(12px - 8px d'indent `nav` - 8px de densité
+        // compacte)` clampé à 0. #934 a corrigé la gouttière de la LISTE, pas
+        // celle de la LIGNE. La prop court-circuite le `calc()`.
         'origam-list': { rounded: 'lg', nav: true },
-        'origam-list-item': { rounded: 'lg' },
+        'origam-list-item': { rounded: 'sm', paddingInline: 12 },
 
         // ── Data Display (SYNTHESE §3) ───────────────────────────────────
         'origam-table': { rounded: 'lg', border: true, elevation: 3, hover: true },
@@ -239,6 +312,12 @@ export const glassLightTheme: IOrigamTheme = {
     // composant sont listés en commentaire "DS GAP" (non appliqués) plutôt que
     // simulés avec un nom de var qui ne serait lu par rien — voir la PR.
     cssVars: {
+        // #1515 — fond de page glass, repris de l'ancienne feuille `glass.css`
+        // (retirée avec le sélecteur de thème du site). Lu par le stage de
+        // `WhyOrigamThemeDemo`, un SOUS-ARBRE : ces vars n'atteignaient le stage
+        // que par héritage depuis `<html data-theme="glass">`, qui n'existe plus.
+        '--origam-glass---page-bg-color': '#e9ecff',
+        '--origam-page---background-image': 'radial-gradient(40% 50% at 12% 14%, rgba(167, 139, 250, 0.65), transparent 70%), radial-gradient(38% 46% at 90% 6%, rgba(94, 234, 212, 0.60), transparent 70%), radial-gradient(44% 52% at 78% 82%, rgba(244, 114, 182, 0.52), transparent 72%), radial-gradient(40% 48% at 18% 94%, rgba(125, 211, 252, 0.56), transparent 70%)',
         // Fix #285 (root cause) — `<origam-app>` (the page shell, rendered as
         // a full-page-height `<div class="origam-app">` directly inside
         // `<body>`) defaults to an OPAQUE `background-color`
@@ -262,7 +341,6 @@ export const glassLightTheme: IOrigamTheme = {
         '--origam-btn---box-shadow-elevated': 'inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 1px 0 1px rgba(255, 255, 255, 0.50), inset 0 -1px 1px rgba(124, 58, 237, 0.12), 0 10px 30px -12px rgba(60, 30, 120, 0.40)',
         '--origam-btn---box-shadow-ghost': 'none',
         '--origam-btn---backdrop-filter-ghost': 'blur(12px) saturate(1.8) brightness(1.05)',
-        '--origam-card---box-shadow': 'var(--origam-shadow---card-elevated)',
         '--origam-code---border-radius': '16px',
         // Niveau FORT (mission de suivi #29) : blur(3px) était quasi
         // imperceptible — hooks vérifiés (OrigamCard.vue/OrigamSheet.vue,
@@ -298,8 +376,11 @@ export const glassLightTheme: IOrigamTheme = {
         '--origam-list-item---padding-inline-end': '12px',
         // Respiration items (SYNTHESE §1.5/§4) — `nav:true` (posé en props sur
         // origam-menu/origam-list) applique déjà `margin-block-end:4px` via son
-        // propre modificateur ; seul le radius d'item reste à fixer ici.
-        '--origam-list-item---border-radius': '11px',
+        // propre modificateur.
+        // ⛔ `--origam-list-item---border-radius: 11px` RETIRÉ ici (#294) : la
+        // prop `rounded` du bloc `components` émet un `border-radius` inline
+        // qui battait cette déclaration — elle n'a jamais peint. La valeur vit
+        // désormais dans la prop (`rounded: 'sm'` = 10px en clair).
         // Tint hover/actif (SYNTHESE §4) — le "fill" de l'item est un overlay
         // `currentColor` dont seule l'opacité varie par état (.08 hover-link /
         // .12 actif / .16 actif+hover) ; on route sa COULEUR sur l'accent pour
@@ -394,7 +475,17 @@ export const glassLightTheme: IOrigamTheme = {
         // (glyphe mdi, sans effet), MAIS backdrop-filter n'est PAS soumis à cette
         // limitation : il floute la zone derrière l'élément (cercle 40x40,
         // border-radius:50%) indépendamment du glyphe dessiné dessus — appliqué.
-        '--origam-switch__track---background-color': 'rgba(255, 255, 255, 0.35)',
+        // #919 — le remplissage translucide (35 % blanc) composite a ~1.06:1 contre
+        // la page et ~1.11:1 contre le pouce blanc fixe (mesure Playwright/Chromium) :
+        // un track de switch quasi invisible. Meme derivation que le token DS
+        // (color-mix text---primary / surface---default), mais avec un dosage
+        // propre au theme (48 %, pas 60 %) car ICI le pouce est un blanc FIXE
+        // (pas surface---default qui suit le mode) : 60 % rapprocherait trop le
+        // track du pouce blanc. Verifie sur les deux contraintes simultanement
+        // (track vs page ET pouce vs track) pour light ET dark — 48 % est le
+        // point d'intersection des deux fenetres. Remesure : track-vs-page 3.06:1,
+        // pouce-vs-track 3.59:1 (light) ; 4.96:1 / 3.13:1 (dark).
+        '--origam-switch__track---background-color': 'color-mix(in srgb, var(--origam-color__text---primary) 48%, var(--origam-color__surface---default))',
         '--origam-switch__track---backdrop-filter': 'blur(20px) saturate(2.6)',
         '--origam-switch__thumb---background-color': '#ffffff',
         '--origam-switch__thumb---border-color': 'rgba(124, 58, 237, 0.35)',
@@ -592,6 +683,9 @@ export const glassDarkTheme: IOrigamTheme = {
         }
     },
     cssVars: {
+        // #1515 — fond de page glass sombre (voir le bloc clair).
+        '--origam-glass---page-bg-color': '#07060f',
+        '--origam-page---background-image': 'radial-gradient(40% 50% at 12% 14%, rgba(167, 139, 250, 0.75), transparent 70%), radial-gradient(38% 46% at 90% 6%, rgba(45, 212, 191, 0.65), transparent 70%), radial-gradient(44% 52% at 78% 82%, rgba(236, 72, 153, 0.62), transparent 72%), radial-gradient(40% 48% at 18% 94%, rgba(56, 189, 248, 0.58), transparent 70%), radial-gradient(50% 60% at 50% 50%, rgba(124, 58, 237, 0.30), transparent 80%)',
         // Fix #285 (root cause, dark) — see the light theme's `cssVars`
         // block above for the full explanation: `<origam-app>`'s opaque
         // default background-color occludes `<body>`'s page gradient for
@@ -605,7 +699,6 @@ export const glassDarkTheme: IOrigamTheme = {
         '--origam-btn---box-shadow-elevated': 'inset 0 1px 1px rgba(255, 255, 255, 0.60), inset 1.5px 0 1px rgba(255, 255, 255, 0.28), inset 0 -1px 1px rgba(0, 0, 0, 0.20), 0 8px 24px -6px rgba(167, 139, 250, 0.60)',
         '--origam-btn---box-shadow-ghost': 'none',
         '--origam-btn---backdrop-filter-ghost': 'blur(12px) saturate(1.6) brightness(1.02)',
-        '--origam-card---box-shadow': 'var(--origam-shadow---card-elevated)',
         '--origam-code---border-radius': '16px',
         '--origam-card---backdrop-filter': 'blur(28px) saturate(2.2)',
         '--origam-sheet---backdrop-filter': 'blur(28px) saturate(2.2)',
@@ -615,7 +708,8 @@ export const glassDarkTheme: IOrigamTheme = {
         // re-declared explicitly), extended to sheet whose DS default
         // (`{color.surface.default}` = opaque `#07060f`) was genuinely
         // opaque. See the light theme's cssVars block for the full note.
-        '--origam-card---background': 'rgba(255, 255, 255, 0.05)',
+        // #1827 — voile sombre teinté : un blanc à 5 % laissait le blob saturé (rose/bleu, accentué par saturate 2.2) sous le chip, le bouton et le libellé du champ (2,9 à 3,7:1 à 390 px).
+        '--origam-card---background': 'rgba(12, 10, 28, 0.28)',
         '--origam-sheet---background': 'rgba(255, 255, 255, 0.05)',
         '--origam-appbar---backdrop-filter': 'saturate(2) brightness(1.1) blur(26px)',
         '--origam-menu---backdrop-filter': 'blur(30px) saturate(2.3) brightness(1.05)',
@@ -630,7 +724,8 @@ export const glassDarkTheme: IOrigamTheme = {
         '--origam-list---padding-block-end': '0',
         '--origam-list-item---padding-inline-start': '12px',
         '--origam-list-item---padding-inline-end': '12px',
-        '--origam-list-item---border-radius': '11px',
+        // ⛔ `--origam-list-item---border-radius: 11px` RETIRÉ (#294) — morte,
+        // battue par le style inline de la prop `rounded`. Cf. bloc clair.
         // Dark = verre teinté sombre (SYNTHESE §1.3), pas blanc — l'overlay actif
         // reste sur l'accent clair `#a78bfa` (7.4:1 sur fond sombre, cf. §1.2 fill
         // accent bombé) plutôt que sur `#7c3aed` (trop sombre pour un tint dark).
@@ -673,7 +768,12 @@ export const glassDarkTheme: IOrigamTheme = {
         '--origam-progress-circular__underlay---opacity': '0.10',
         '--origam-progress-circular__overlay---color': '#a78bfa',
 
-        '--origam-switch__track---background-color': 'rgba(255, 255, 255, 0.10)',
+        // #919 — meme correctif que le light (voir la note plus haut) : 10 % blanc
+        // composite a ~1.23:1 contre la page et le pouce lavande fixe (#e4deff)
+        // n'atteignait le track qu'a ~12.6:1 par accident (track deja tres sombre).
+        // Meme dosage 48 % — verifie sur les deux contraintes : track-vs-page 4.96:1,
+        // pouce-vs-track 3.13:1.
+        '--origam-switch__track---background-color': 'color-mix(in srgb, var(--origam-color__text---primary) 48%, var(--origam-color__surface---default))',
         '--origam-switch__track---backdrop-filter': 'blur(20px) saturate(2.6)',
         '--origam-switch__thumb---background-color': '#e4deff',
         '--origam-switch__thumb---border-color': 'rgba(255, 255, 255, 0.20)',

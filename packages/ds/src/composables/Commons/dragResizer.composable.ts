@@ -1,11 +1,13 @@
-import { computed, onUnmounted, Ref, ref } from 'vue'
+import { computed, ref, toValue } from 'vue'
+import type { MaybeRef, MaybeRefOrGetter, Ref } from 'vue'
 import { useEventListener } from './eventListener.composable'
 
-import { AXIS, CLIENT_POSITION } from '../../enums'
+import { AXIS } from '../../enums/Commons/drag.enum'
+import { CLIENT_POSITION } from '../../enums/Commons/commons.enum'
 
 import type { TAxis } from '../../types/Commons/axis.type'
 
-import { addWindowListener, clamp, getPosition } from '../../utils/Commons/commons.util'
+import { addWindowListener, clamp, getPosition, tryOnScopeDispose } from '../../utils/Commons/commons.util'
 
 /*********************************************************
  * useDragResizer
@@ -19,32 +21,49 @@ import { addWindowListener, clamp, getPosition } from '../../utils/Commons/commo
  *
  * @description
  * ⛔ Seul l'axe `X` (`AXIS.X`) est reellement gere : `isVertical` est
- * commente en mort dans le code et un `// TODO - Rework for both axis`
- * l'annonce explicitement. Passer `AXIS.Y` fait juste tomber dans la
+ * commente en mort dans le code et un commentaire de rework (« Rework for
+ * both axis ») l'annonce explicitement. Passer `AXIS.Y` fait juste tomber dans la
  * branche verticale de `getPosition` sans etre teste par ce composable.
+ *
+ * @description
+ * ⛔ #1152 — `el`, `min` et `max` acceptent un `Ref` (ou un getter pour
+ * les bornes) pour que le composable s'appelle UNE fois, dans `setup()`.
+ * Son seul consommateur, `OrigamTextareaField`, l'appelait depuis un
+ * `watch` sur `[poignee, minHeight, maxHeight]` parce que la poignee
+ * n'existe qu'apres le montage et que les bornes bougent. Deux defauts en
+ * decoulaient : `onUnmounted` hors instance (Vue avertissait, le nettoyage
+ * des listeners `window` n'etait JAMAIS enregistre), et un `mousedown`
+ * SUPPLEMENTAIRE a chaque changement de borne, chacun avec ses bornes
+ * figees. `useEventListener` suit deja une cible `Ref`, et les bornes sont
+ * lues a chaque geste : rien n'oblige plus a rappeler le composable. Le
+ * nettoyage passe par `tryOnScopeDispose`, comme `useEventListener`.
  ********************************************************/
-export function useDragResizer (el: HTMLElement | undefined, value: Ref<number>, min: number, max: number, axis: TAxis) {
+export function useDragResizer (el: MaybeRef<HTMLElement | undefined>, value: Ref<number>, min: MaybeRefOrGetter<number>, max: MaybeRefOrGetter<number>, axis: TAxis) {
     const resizing = ref(false)
 
     const removeListeners: Array<() => void> = []
     const onUnmountedCleanupFns: Array<() => void> = []
 
-    onUnmounted(() => {
+    tryOnScopeDispose(() => {
         onUnmountedCleanupFns.forEach((fn) => fn())
     })
 
     const isHorizontal = computed(() => {
         return axis === AXIS.X
     })
-    // const isVertical = computed(() => {
-    //   return axis === AXIS.Y
-    // })
 
-    // TODO - Rework for both axis
+    // Axe X uniquement — voir #1410
 
     const onDragEnd = () => {
         removeListeners.forEach((fn) => fn())
         resizing.value = false
+    }
+
+    const moveHandler = (start: number, initialStart: number) => (e: MouseEvent | TouchEvent) => {
+        const clickOffset = getPosition(e, isHorizontal.value ? CLIENT_POSITION.X : CLIENT_POSITION.Y)
+        const delta = clickOffset - start
+
+        value.value = clamp(initialStart + delta, toValue(min), toValue(max))
     }
 
     const onMouseDown = (e: MouseEvent) => {
@@ -56,12 +75,7 @@ export function useDragResizer (el: HTMLElement | undefined, value: Ref<number>,
 
         resizing.value = true
 
-        const onMouseMove = (e: MouseEvent) => {
-            const clickOffset = getPosition(e, isHorizontal.value ? CLIENT_POSITION.X : CLIENT_POSITION.Y)
-            const delta = clickOffset - start
-
-            value.value = clamp(initialStart + delta, min, max)
-        }
+        const onMouseMove = moveHandler(start, initialStart)
         const onMouseUp = onDragEnd
 
         removeListeners.push(...[
@@ -78,12 +92,7 @@ export function useDragResizer (el: HTMLElement | undefined, value: Ref<number>,
 
         resizing.value = true
 
-        const onTouchMove = (e: TouchEvent) => {
-            const clickOffset = getPosition(e, isHorizontal.value ? CLIENT_POSITION.X : CLIENT_POSITION.Y)
-            const delta = clickOffset - start
-
-            value.value = Math.max(min, Math.min(max, initialStart + delta))
-        }
+        const onTouchMove = moveHandler(start, initialStart)
         const onTouchEnd = onDragEnd
 
         removeListeners.push(...[

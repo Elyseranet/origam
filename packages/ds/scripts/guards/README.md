@@ -14,7 +14,8 @@ below from getting worse. The existing debt is grandfathered in a baseline
 ## Run locally
 
 ```bash
-pnpm -F origam guards                      # all eight
+pnpm -F origam guards                      # the whole suite (recount it — never quote a number from a doc)
+pnpm -F origam guards:self                 # the guards' OWN detectors (see below)
 pnpm -F origam guards:declarations         # guard 1 only
 pnpm -F origam guards:variant-css          # guard 2 only
 pnpm -F origam guards:instance-types       # guard 3 only
@@ -23,6 +24,7 @@ pnpm -F origam guards:unconsumed-props     # guard 5 only
 pnpm -F origam guards:emits-completeness   # guard 7 only
 pnpm -F origam guards:no-usedefaults       # guard 8 only
 pnpm -F origam guards:token-var-channels   # guard 13 only
+pnpm -F origam guards:token-var-channels-marketing   # guard 30 only
 pnpm -F origam guards:dead-handlers        # guard 14 only
 pnpm -F origam guards:function-as-value    # guard 19 only
 pnpm -F origam guards:id-forwarding        # guard 15 only
@@ -32,7 +34,38 @@ pnpm -F origam guards:unemitted-declarations  # guard 18 only
 No build step required — every guard parses `.vue`/`.ts`/`.scss` source
 text directly. The full suite runs in under two seconds.
 
-## The fifteen guards
+### `guards:self` — and where a self-test must live (#964)
+
+A guard whose extractor has regressed goes **quiet**, and a silent detector
+and a clean repo produce the same green. So a green `guards` means nothing
+without `guards:self`, which runs the guards' own detectors.
+
+`run-all-selftests.mjs` **discovers** that list rather than holding one —
+a hand-maintained list is exactly how a detector ends up orphaned. It reads
+three levels, and a `*.selftest.mjs` must live in one of them:
+
+| level | what lives there |
+|---|---|
+| `scripts/guards/` | the self-test of a guard, next to the guard |
+| `scripts/guards/lib/` | the self-test of a scanner, next to the scanner |
+| `scripts/analysis/` | the self-test of a campaign scanner |
+
+⛔ **Until #964 only `lib/` was read**, so five self-tests at the `guards/`
+level were invoked by *nothing* — not the runner, not CI, not an npm script.
+Their only "references" were the `Run: node …` lines in their own headers.
+Among them was `token-var-channels`, the most-used guard in the repo. The
+recap printed "17/17 green" while ignoring five detectors, which is the false
+green one storey up: the casualty is the guarantee itself.
+
+Writing one somewhere else now **fails the runner before it executes
+anything** — `findOrphanSelftests` walks all of `scripts/` and refuses any
+self-test the discovery would miss. That check found a sixth orphan the ticket
+had not listed (`analysis/inspection-harness.selftest.mjs`); adding
+`analysis/` to the read levels is a deliberate scope decision, documented at
+`DISCOVERED_LEVELS` in `lib/selftest-discovery.mjs` and reversible by
+deleting that one entry.
+
+## The guards
 
 | # | Script | Rule | Baseline size |
 |---|---|---|---|
@@ -49,13 +82,23 @@ text directly. The full suite runs in under two seconds.
 | 11 | `comment-format.mjs` | No comment block is ADDED outside the repo's block format (per-file counts, total may only fall) | 6925 blocks |
 | 12 | `pnpm-tree-integrity.mjs` | No `node_modules/` entry is a physical copy — every package is a pnpm store link or a workspace link | 0 |
 | 13 | `token-var-channels.mjs` | Every `var(--origam-…)` a component reads is emitted by the token pipeline, or synthesised locally — and (secondary, non-fatal-by-default in spirit but still baselined) every emitted var is read by at least one component | 1275 dead / 1588 dormant |
-| 14 | `dead-handlers.mjs` | A `v-on` binding (`@click`, `@keydown`, …) must CALL the handler it names — not just reference it as an unused operand of `&&`/`||`/`?:`, or via a `withModifiers`/`withKeys` call whose return value is discarded | 6 |
-| 15 | `id-forwarding.mjs` | A bare `const {id, ...} = useStyle(xxxStyles)` (no `() => props.id` second argument) must not be the value an unshadowed `:id="id"` template binding resolves to — the generated stylesheet id silently wins over the consumer's prop | 0 |
+| 14 | `dead-handlers.mjs` | A `v-on` binding (`@click`, `@keydown`, …) must CALL the handler it names — not just reference it as an unused operand of `&&`/`\|\|`/`?:`, or via a `withModifiers`/`withKeys` call whose return value is discarded | 6 |
+| 15 | `id-forwarding.mjs` | **Two halves.** (a) SHADOWING: a bare `const {id, ...} = useStyle(xxxStyles)` (no `() => props.id` second argument) must not be the value an unshadowed `:id="id"` template binding resolves to — the generated stylesheet id silently wins over the consumer's prop. (b) REACH (#633): a component declaring an `id` prop must carry that id to SOME rendered node — root or descendant, directly or through a whole-props channel. A DERIVED value (`` `${id}-messages` ``) does not count, nor does a `<slot v-bind>` payload, nor a `useStyle()` id from a one-argument call. Pinned by 29 fixtures run BEFORE the sweep | 3 |
 | 16 | `t-fallback.mjs` | (undocumented in this table — see the script header) | — |
 | 17 | `composable-setup-reads.mjs` | (undocumented in this table — see the script header) | — |
 | 18 | `unemitted-declarations.mjs` | Every emit DECLARED by `IXxxEmits` — its full `extends` chain resolved — must actually be EMITTED (literally, or by a known relay composable): the inverse of guard 7 | 35 (21 components) |
 | 21 | `prop-shadowing.mjs` | A module-scope `const`/`let`/`function` bearing the name of a DECLARED prop (full `extends` chain resolved) shadows that prop in the template, which reads bare names. Only two provably-harmful shapes are raised: **A** the prop is read nowhere in the script (dead prop), **B** the bare name feeds a user-facing TEXT attribute (`aria-label`, `title`, `placeholder`, …) and the local does not carry the prop's value. 49 of the 66 raw shadowings in the catalogue are deliberate derivations and are deliberately NOT raised | 4 |
+| 22 | `class-fallthrough.mjs` | Declaring `class` as a prop REMOVES it from `$attrs`, so Vue's automatic attribute fallthrough stops and the component owes a MANUAL re-bind. Any component whose props interface declares `class` transitively must read it back — `props.class` (the conventional shape: last entry of `rootClasses`), `$props.class` / `v-bind="$props"` in the template, or a `filterProps(props, [...])` whose explicit exclusion array omits `'class'`. AST-based, so a mention in a comment or a string does not count. Covers `class` only, not `style` — see the lib header for the measured reason | 0 |
 | 19 | `function-as-value.mjs` | A name bound to a function LITERAL in a component's own `<script setup>` must not be used where the code consumes a VALUE — interpolated (`{{ fn }}`), used as a condition (`v-if="fn"`, operand of `&&`/`\|\|`/`!`/`?:`), or compared (`fn === x`, `deepEqual(x, fn)`): the mirror image of guard 14 | 0 |
+| 24 | `pnpm-script-exists.mjs` | Every `pnpm -F <paquet> <script>` in an EXECUTABLE surface (`.github/workflows/*.yml`, workspace `package.json` scripts, versioned `*.sh`) targets a package that exists and a script that exists in it. pnpm returns **`exit 0`** on a missing script as soon as a filter is present — measured on pnpm 9.15.0 — so `set -euo pipefail` cannot catch a dead call. That is how `vrt-docker.sh` kept calling `tokens:build` for 16 days after the script was deleted (#606). `pnpm run <script>`, unfiltered, correctly exits 1; only the filtered form — the one this repo's CLAUDE.md mandates everywhere — swallows it. Docs (`*.md`) are out of scope: a command quoted in prose may legitimately describe a past state | 0 |
+| 25 | `vrt-lockstep.mjs` | `packages/tests/vrt/vrt-docker.sh` and the `vrt` job of `.github/workflows/ci.yml` pin the same Playwright image (checked against the version `pnpm-lock.yaml` resolves, not the `^` range in `package.json`) and run the same ordered `pnpm` recipe. The script's own header already asserted this lockstep; nothing verified it. CI does not execute the script — it replays the steps inline — so only a local run exercises it, which is how a deleted `tokens:build` survived in it for over two weeks (#606). `pnpm config set …` is excluded as container plumbing; the exclusion list is one entry and pinned by the self-test | 0 |
+| 26 | `unitless-zero-in-calc.mjs` | A custom property set to a UNITLESS `0`, read as an ADDITIVE term of a `calc()`/`min()`/`max()`/`clamp()` that also carries a length or percentage literal. `0` is a `<number>`, `<length> + <number>` is illegal, and the browser discards the WHOLE declaration — not the offending term. With `var()` the failure lands at computed-value time, AFTER the declaration has won the cascade, so it ERASES the previous value instead of yielding to it (measured: `calc(36px + var(--x:0))` → `auto`, not the 7px witness underneath). Three occurrences before the guard (`OrigamRow`, `OrigamBtnGroup`, then #568's sweep found three more), none caught by a red test — jsdom's `getComputedStyle` never resolves `var()` and fabricates `16px`. Multiplicative operands are deliberately NOT raised: `calc(var(--depth, 0) * 16px)` REQUIRES a unitless number | 5 |
+| 27 | `token-twins.mjs` | Each token sheet `src/assets/css/tokens/{n}.css` is BYTE-IDENTICAL to its SCSS twin `src/assets/scss/tokens/_{n}.scss`, header comment included. The root `CLAUDE.md` has always stated the rule; nothing checked it. #794 is what that cost: `dark.css` carried a `@media (prefers-color-scheme: dark)` block of ~2730 declarations that `_dark.scss` did not, and `main.css` — the file the `./styles` export resolves to, i.e. the entry a consumer gets by default — is COMPILED FROM THE SCSS. The published bundle therefore had no automatic dark mode at all, while the CSS file, `main.scss`'s own header comment and the Multi-theme section of `CLAUDE.md` all three said otherwise. Measured in Chromium: OS dark, no `data-theme` → `rgb(255, 255, 255)`. Byte identity rather than "equivalent declarations" on purpose — the four pairs are already identical, a textual diff points at a line, and the rule becomes impossible to satisfy by halves. A looser comparison would have let exactly #794 through, since it is a divergence of STRUCTURE, not of values | 0 |
+
+| 28 | `ts-token-refs.mjs` | Every `var(--origam-…)` **assemblé en TypeScript** (fichiers `.ts`/`.mts` et blocs `<script>` des SFC) doit nommer un token qu'une feuille déclare, ou porter un repli. Guard 13 lit les blocs `<style>`, guard 26 lit les feuilles ; ni l'un ni l'autre n'évalue du TS — c'est par là que #813 est passé (`useElevation` émettait `var(--origam-shadow---2xl)`, aucune feuille ne le déclare, 27 gardes verts). Le nom n'est même pas grep-able : `var(${SHADOW_TOKEN_PREFIX}${rung})`. Le détecteur ÉNUMÈRE les environnements concrets (paramètres à type union de littéraux — `` type T = `${ENUM}` `` compris —, variables de boucle, rappels `.map`/`.find`, gardes `X.has(v)` / `X.includes(v)`), puis rejoue le gabarit **un chemin d'exécution à la fois** : une évaluation compositionnelle perdrait la corrélation entre `rung` et sa table de repli et fabriquerait des références qui n'arrivent jamais. Deux directions, deux baselines : canal mort (nom calculable, jamais déclaré) et nom non calculable sans repli | 20 + 6 |
+| 29 | `theme-channel-confiscation.mjs` | Un composant qui redéclare, **sur une règle toujours active**, un token que les feuilles déclarent déjà rend ce canal **inatteignable par tout `IOrigamTheme` de marque** (#607, #569). Une custom property est substituée sur l'élément QUI LA DÉCLARE, et l'héritage depuis `[data-theme="brand-x"]` perd contre n'importe quelle déclaration directe — la spécificité n'entre même pas en jeu. Deux formes : un `<style scoped>`, et un `<style>` NON scopé portant `:root` (injecté APRÈS les feuilles, donc gagnant par l'ordre source). C'est le défaut le plus silencieux de la campagne : **tous les indicateurs disent que ça marche** — `token-var-channels` vert dans les deux sens, type-check vert, aucun test rouge. Le détecteur ne lève que l'intersection de deux conditions : (a) la règle est posée sur CHAQUE instance — sélecteur sans condition, ou modificateur égal à la valeur par défaut de la prop dans `withDefaults` (`&--density-default` sur un composant qui déclare `density: DENSITY.DEFAULT`) ; (b) la valeur scopée résout EXACTEMENT celle de la feuille, chaîne de `var()` déroulée, ce qui rend le retrait sans effet visuel. Une règle portée par un modificateur que le consommateur doit demander (`&--rounded-large`) est la logique PROPS-FIRST et n'est PAS levée ; une règle toujours active dont la valeur DIFFÈRE est bien un canal mort mais la retirer change le rendu — c'est un arbitrage, pas un correctif, et le garde s'arrête là. Mesure navigateur A/B contre le commit parent sur `--origam-btn---density`, épinglé à `0px` par `.origam-btn--density-default` (classe posée sur CHAQUE bouton) : thème à `24px` → avant `0px`/28px, après `24px`/52px | 36 |
+| 30 | `token-var-channels-marketing.mjs` | Jumeau marketing du garde 13. Toute variable `var(--origam-…)` que **`packages/marketing`** lit doit être déclarée soit dans une feuille de tokens du DS, soit dans la couche marketing elle-même (`assets/css/**.css`, `assets/scss/*.scss`, un `<style>` de `.vue`, ou une clé d'objet `'--origam-x':` dans `themes/*.ts`). Le garde 13 ne balaie que `packages/ds/` — le site marketing, plus gros consommateur de tokens du dépôt et sa vitrine, était hors périmètre. C'est par là que #958 est passé : **841 lectures mortes sur 52 noms distincts**, dont 151 sur `--origam-font-family---mono` / `--origam-font-size---base`, deux noms qui n'existent nulle part (tiret simple là où la grammaire veut `__`, et un échelon `base` absent de l'échelle). Chaque lecture portait un repli littéral, donc la page était belle et le canal de thème mort. Le **verdict** est délégué à `analyseChannels` du garde 13 (aucun doublon) ; seule la COLLECTE diffère, sur trois points qui interdisaient d'élargir simplement le périmètre : l'ensemble émetteur est double (le marketing déclare légitimement ses propres `--origam-…`), la portée de ces déclarations est GLOBALE (`_shared.css` à `:root:root`) et non locale au fichier comme un `<style scoped>` du DS, et les consommateurs ne sont pas que des `.vue`. ⛔ La direction « dormant » n'est PAS reprise, délibérément : « ce token du DS n'est lu par personne » est un défaut dans une bibliothèque publiée et le cas NORMAL chez un consommateur. Deux sous-classes étiquetées : **44** lectures **sans repli** (la déclaration entière est jetée par le navigateur — rendu réellement cassé) et 248 avec repli (canal mort, rendu OK) | 292 |
+| 32 | `marketing-server-leak.mjs` | Aucun fichier **client** de `packages/marketing` (`src/pages`, `components`, `composables`, `layouts`, `middleware`, `plugins` hors `*.server.ts`, `services`, `app.vue`) n'atteint, **transitivement**, du code serveur : un fichier de `server/` ou `scripts/`, un fichier qui importe TypeORM / `pg` / `reflect-metadata` / `h3` / `nitropack` / `node:*` à l'exécution, ou un des onze anciens `server/utils` listés (`db`, `admin-auth`, `reference-cache`…). Depuis #1255 ces utils vivent à plat dans `src/utils` : plus aucun dossier ne dit « serveur », seul ce garde l'interdit. La chaîne complète (racine → … → fichier serveur) est imprimée, car le fautif est souvent une const partagée à deux sauts. Les `import type` sont ignorés (effacés à la compilation). Fichiers énumérés par l'index du dépôt (`listRepoFiles`). Pas de script npm dédié (le manifeste du DS est une surface publiée) : `node packages/ds/scripts/guards/marketing-server-leak.mjs` | 0 |
 
 ### Guard 13 — the token pipeline can break silently, and nothing else watches for it
 
@@ -125,6 +168,49 @@ ONE emitted declaration to the exact flattened form #435 measured, and
 asserts the guard flips from 0 violations to exactly 1, on exactly the
 mutated name. A selftest that only checks fixtures can pass while the
 detector itself is inert; the mutation cannot.
+
+### Guard 30 — le garde 13 posait la bonne question au mauvais périmètre
+
+Écrit pour #958. Le garde 13 vérifie depuis #435 que toute variable lue est
+déclarée quelque part — mais **seulement dans `packages/ds/`**. Le site
+marketing, qui est à la fois le plus gros consommateur de tokens du dépôt et
+la démonstration publique qu'on thème origam par ses canaux, n'était regardé
+par personne. Mesuré sur `develop` @ `198853216` : **841 lectures mortes, 52
+noms distincts**, là où le ticket en avait recensé 151 sur 2 noms.
+
+Le défaut est invisible par construction, et il l'est de deux façons
+différentes :
+
+- **avec repli** (`var(--x, 1rem)`) — le repli peint, *toujours*. La page est
+  belle, la valeur est juste, et seule la capacité à la thémer a disparu. Un
+  thème de marque qui règle sa police monospace ne change rien.
+- **sans repli** (`var(--x)`) — le navigateur jette la déclaration ENTIÈRE.
+  Le rendu est réellement cassé, sans erreur console ni test rouge. 44 des
+  292 canaux baselinés sont dans ce cas.
+
+⛔ **Le père de #958 est la grammaire, pas la distraction.** Les vrais noms
+séparent le bloc BEM par un DOUBLE TIRET BAS (`--origam-font__size---md`) ;
+le marketing écrivait un tiret simple. Les deux orthographes y coexistaient,
+la correcte minoritaire — 10 occurrences contre 87 — signature d'une faute de
+frappe propagée par copier-coller, pas d'une convention locale.
+
+⚠️ **L'échelon retenu n'est pas celui que le ticket proposait, et c'est une
+mesure qui l'a décidé.** Le ticket suggérait `--origam-font__size---md` pour
+remplacer `--origam-font-size---base`. Or `primitive.css:98` pose
+`--origam-font__size---md: 0.875rem`, tandis que le repli effectivement rendu
+par les 64 lectures était `1rem` — c'est-à-dire l'échelon **`lg`**
+(`primitive.css:99`). Substituer `md` aurait rétréci le texte de 12,5 % dans
+27 fichiers en croyant faire un renommage. Un renommage de token se vérifie
+en mesurant la valeur, jamais en lisant le nom.
+
+**Mutation-verified, dans les deux sens.** `lib/marketing-token-scan.selftest.mjs`
+part d'un arbre où tout résout proprement, puis mute le séparateur de bloc —
+d'abord côté DÉCLARATION, ensuite côté LECTURE (le cas réel de #958) — et exige
+que le verdict bascule de 0 à exactement 1 violation à chaque fois. Le
+parcours de l'arbre est également prouvé à l'exécution, sur un vrai
+répertoire temporaire portant un `node_modules` piégé : vérifier que
+`IGNORED_DIRS` contient les bons noms ne prouverait pas que le parcours le
+consulte encore.
 
 ### Guard 14 — a `v-on` that references a handler is not the same as one that calls it
 
@@ -249,9 +335,28 @@ real components' PRE-FIX source verbatim (Alert, Badge — id on a nested
 content pill rather than the root, Snackbar — id on a nested
 `<origam-overlay>`, Treeview) and asserts the guard catches each, alongside
 11 synthetic precision/recall cases covering the shadowing shapes above.
-Baseline is 0 — all 16 known occurrences were fixed in the same campaign
-that added this guard, so any future occurrence of this exact shape is an
-immediate new violation, not a pre-existing one to triage.
+All 16 known occurrences of the SHADOWING shape were fixed in the same
+campaign that added this guard, so any future occurrence of that exact shape
+is an immediate new violation, not a pre-existing one to triage.
+
+**Second half — REACH (#633).** The guard's original header declared "a real
+control with NO `:id` binding at all" out of scope for a static pass. That
+was true of the textual shape `:id="id"`, not of the fact: whether ANY
+channel carries the consumer id to a rendered node is decidable.
+`lib/id-reach.mjs` decides it, and `lib/id-reach.selftest.mjs` — 29 fixtures,
+run by the guard BEFORE it sweeps, exactly like `class-fallthrough` — pins
+both directions.
+
+⛔ **The three baseline entries are real defects, measured, not a
+whitewash.** The runtime companion `pnpm -F @origam/tests audit:id-forwarding`
+announces `lost 0`; **that zero is wrong**, because its `descendant` verdict
+is `html.includes(SENTINEL)` — a SUBSTRING test that any derivative
+satisfies. Replayed with an exact `getAttribute('id')` comparison the same
+sweep gives root 154 / descendant 33 / **lost 5**. The static half flags 3 of
+those 5 with 0 false positives; the two it misses are explained in the
+guard's header (one is a downstream consequence of `OrigamInput`, the other a
+documented ternary-condition limitation). The product fixes are deliberately
+NOT in this PR — tooling and product fixes have different blast radii.
 
 Guard 12 was written after issue #382, and its value is entirely in the
 class of failure it covers: one nothing else in this repo can see. A
@@ -311,7 +416,7 @@ those 81 paths is now dead. **This is unfixed debt, deliberately parked, not
 resolved**: the marketing site will render 81 broken "view source" links
 until the seed is regenerated without a token `source_file`. Baselining it
 here keeps the guard honest about *new* breakage while the fix — which lives
-in `packages/marketing/server/db/seed/component.json` and the `db-seed.sql`
+in `../../../marketing/src/assets/seed/component.json` and the `db-seed.sql`
 dump built from it — is owned by whoever next touches the marketing
 catalogue. Retire these 82 entries in the same change that regenerates the
 seed.

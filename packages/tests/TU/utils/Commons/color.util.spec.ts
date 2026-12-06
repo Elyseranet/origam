@@ -48,6 +48,10 @@ import {
     warnUnsupportedProp,
 } from '@origam/utils/Commons/color.util'
 
+import { BG_FG_ROLE } from '@origam/enums/Commons/color.enum'
+import { INTENT } from '@origam/enums/Commons/intent.enum'
+import type { TBgFgRole } from '@origam/types/Commons/color.type'
+
 // ─── isCssColor ──────────────────────────────────────────────────────────────
 
 describe('isCssColor', () => {
@@ -604,9 +608,17 @@ describe('intentBgExpr', () => {
         expect(expr).toBe('var(--origam-color__action--primary---bg)')
     })
 
-    it('returns bgDisabled token for role=disabled', () => {
-        const expr = intentBgExpr('primary', 'disabled')
-        expect(expr).toBe('var(--origam-color__action--primary---bgDisabled)')
+    // #823 — `BG_FG_ROLE.DISABLED` was removed. No reachable role may emit a
+    // `bgDisabled` / `fgDisabled` reference: the four `feedback` intents
+    // declare neither slot in any sheet, and a `var()` that fails at
+    // computed-value time ERASES the surface instead of yielding it.
+    it('never emits a Disabled slot on any reachable role', () => {
+        for (const intent of Object.values(INTENT)) {
+            for (const role of Object.values(BG_FG_ROLE)) {
+                expect(intentBgExpr(intent, role)).not.toContain('Disabled')
+                expect(intentFgExpr(intent, role)).not.toContain('Disabled')
+            }
+        }
     })
 
     it('contains color-mix with 20% black for role=hover', () => {
@@ -636,9 +648,10 @@ describe('intentFgExpr', () => {
         expect(expr).not.toContain('fgDisabled')
     })
 
-    it('returns fgDisabled token for disabled role', () => {
-        const expr = intentFgExpr('primary', 'disabled')
-        expect(expr).toContain('---fgDisabled)')
+    it('keeps the SAME fg token across every reachable role', () => {
+        const at = (role: TBgFgRole) => intentFgExpr('primary', role)
+        expect(at('hover')).toBe(at('default'))
+        expect(at('active')).toBe(at('default'))
     })
 })
 
@@ -664,9 +677,6 @@ describe('rawBgExprWithState', () => {
         expect(rawBgExprWithState('#ff0000', 'default')).toBe('#ff0000')
     })
 
-    it('returns the raw color unchanged for role=disabled', () => {
-        expect(rawBgExprWithState('#ff0000', 'disabled')).toBe('#ff0000')
-    })
 
     it('wraps in color-mix with 20% for role=hover', () => {
         const expr = rawBgExprWithState('#ff0000', 'hover')
@@ -712,7 +722,9 @@ describe('tokenForegroundForIntent', () => {
 // ─── warnLegacyColor ──────────────────────────────────────────────────────────
 
 describe('warnLegacyColor', () => {
+    afterEach(() => { vi.restoreAllMocks() })
     beforeEach(() => {
+        vi.restoreAllMocks()
         // Reset the module-level warn cache between tests so warnings fire again.
         // The cache is a private Set — access via re-import side-effect is not
         // possible, so we spy on console.warn and just verify it fires once.
@@ -730,6 +742,22 @@ describe('warnLegacyColor', () => {
         warnLegacyColor('bgColor', '#dedup-sentinel-xyz')
         warnLegacyColor('bgColor', '#dedup-sentinel-xyz')
         expect(console.warn).toHaveBeenCalledTimes(1)
+    })
+
+    it.each(['var(--brand)', 'var(--origam-color__surface---default, #fff)', 'color-mix(in srgb, red 50%, blue)'])(
+        'does not warn for %s (migration path, not a raw color)', (v) => {
+            warnLegacyColor('bgColor', v)
+            expect(console.warn).not.toHaveBeenCalled()
+        })
+
+    it('stays silent in production (DEV=false) even for a raw color', () => {
+        vi.stubEnv('DEV', false)
+        try {
+            warnLegacyColor('color', '#prod-silent-sentinel')
+            expect(console.warn).not.toHaveBeenCalled()
+        } finally {
+            vi.unstubAllEnvs()
+        }
     })
 })
 
@@ -811,5 +839,38 @@ describe('warnUnsupportedProp', () => {
         warnUnsupportedProp('TestChartC1', 'colorScheme', 'reason C')
         warnUnsupportedProp('TestChartC2', 'colorScheme', 'reason C')
         expect(console.warn).toHaveBeenCalledTimes(2)
+    })
+})
+
+// ─── #1674 — injection de déclarations ───────────────────────────────────────
+
+describe('isCssColor — #1674', () => {
+    it.each([
+        '#fff; position: fixed',
+        '#fff;position:fixed;inset:0',
+        '#fff; background-image: url(https://evil.example/x)',
+        'var(--x); color: red',
+        'red; top: 0',
+        'rgb(0,0,0) } body { x: y',
+        '#fff\\7d',
+        '#fff /* x */',
+        'var(--x, url(https://evil.example/x))',
+        '#fff</style><script>',
+        '#fff @import'
+    ])('rejects %s', (v) => {
+        expect(isCssColor(v)).toBe(false)
+    })
+
+    it.each([
+        '#fff',
+        'red',
+        'var(--x, #fff)',
+        'var(--origam-color__primary---500, rgb(0 0 0 / 50%))',
+        'color(srgb 1 0 0 / 0.5)',
+        'color-mix(in srgb, currentColor 8%, transparent)',
+        'rgb(from var(--x) r g b / .5)',
+        'oklch(0.5 0.1 200 / 40%)'
+    ])('accepts %s', (v) => {
+        expect(isCssColor(v)).toBe(true)
     })
 })

@@ -28,16 +28,55 @@
 		<slot name="wrapper">
 			<template v-if="hasLoading">
 				<slot name="loader">
-					<div class="origam-card__loader">
+					<origam-skeleton-group
+							v-if="isSkeleton"
+							class="origam-card__skeleton"
+							v-bind="skeletonOverrides.group"
+					>
 						<origam-skeleton
-								v-if="loaderConfig.kind === 'skeleton'"
-								variant="card"
-								:loading="true"
-								:label="loadingText"
-								v-bind="loaderConfig.overrides"
+								v-if="hasAsset"
+								variant="rectangular"
+								class="origam-card__skeleton-media"
+								v-bind="skeletonOverrides.block"
 						/>
+						<origam-skeleton
+								variant="text"
+								class="origam-card__skeleton-title"
+								v-bind="skeletonOverrides.block"
+						/>
+						<origam-skeleton
+								variant="text"
+								class="origam-card__skeleton-subtitle"
+								v-bind="skeletonOverrides.block"
+						/>
+						<origam-skeleton
+								variant="text"
+								class="origam-card__skeleton-line"
+								v-bind="skeletonOverrides.block"
+						/>
+						<origam-skeleton
+								variant="text"
+								class="origam-card__skeleton-line origam-card__skeleton-line--last"
+								v-bind="skeletonOverrides.block"
+						/>
+						<template v-if="hasFooter">
+							<origam-skeleton
+									variant="pill"
+									class="origam-card__skeleton-action"
+									v-bind="skeletonOverrides.block"
+							/>
+							<origam-skeleton
+									variant="pill"
+									class="origam-card__skeleton-action"
+									v-bind="skeletonOverrides.block"
+							/>
+						</template>
+					</origam-skeleton-group>
+					<div
+							v-else
+							class="origam-card__loader"
+					>
 						<origam-progress
-								v-else
 								:active="true"
 								:color="color"
 								:indeterminate="loaderConfig.indeterminate"
@@ -57,9 +96,11 @@
 					<slot name="header">
 						<origam-card-header
 								key="item"
+								:append-aria-label="appendAriaLabel"
 								:append-avatar="appendAvatar"
 								:append-icon="appendIcon"
 								:density="density"
+								:prepend-aria-label="prependAriaLabel"
 								:prepend-avatar="prependAvatar"
 								:prepend-icon="prependIcon"
 								:subtitle="subtitle"
@@ -123,7 +164,10 @@
 					</div>
 				</template>
 
-				<div class="origam-card__content">
+				<div
+						class="origam-card__content"
+						:style="contentStyles"
+				>
 					<template v-if="hasText">
 						<slot name="text">
 							<origam-card-text
@@ -155,8 +199,10 @@
 	import OrigamImg from '../Img/OrigamImg.vue'
 	import OrigamProgress from '../Progress/OrigamProgress.vue'
 	import OrigamSkeleton from '../Skeleton/OrigamSkeleton.vue'
+	import OrigamSkeletonGroup from '../Skeleton/OrigamSkeletonGroup.vue'
 
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
+	import { useContent } from '../../composables/Commons/content.composable'
 	import { useDensity } from '../../composables/Commons/density.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useLink } from '../../composables/Commons/link.composable'
@@ -171,14 +217,16 @@
 	import vContrast from '../../directives/Contrast/contrast.directive'
 	import vRipple from '../../directives/Ripple/ripple.directive'
 
+	import { CARD_INTERACTIVE_CHILD_SELECTOR } from '../../consts/Card/card.const'
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 	import { LOADER_KIND } from '../../enums/Commons/loader.enum'
 	import { PROGRESS_TYPE } from '../../enums/Progress/progress.enum'
 
-	import type { ICardProps } from '../../interfaces/Card/card.interface'
+	import { splitSkeletonOverrides } from '../../utils/Skeleton/skeleton.util'
 
-	import type { ICardEmits, ICardSlots } from '../../interfaces/Card/card.interface'
+	import type { ICardProps, ICardEmits, ICardSlots } from '../../interfaces/Card/card.interface'
+
 
 	import { computed, ref, StyleValue, toRef, useAttrs, useSlots } from 'vue'
 
@@ -258,6 +306,17 @@
 	// flow through here uniformly; previously these axes were each
 	// resolved by their own per-axis composable AND missed the state
 	// swap entirely.
+	/*********************************************************
+	 * paintedHover (#1765)
+	 *
+	 * @description
+	 * A card that is not clickable (no href/to/onClick/link) does not PAINT hover
+	 * (no darkening, no hover class); the listeners stay bound, so `update:hover`
+	 * is still emitted. An explicit `hover` prop (true or object) still opts in.
+	 ********************************************************/
+	const paintedHover = computed(() => isHover.value && (isClickable.value || !!props.hover))
+	const paintedHoverClasses = computed(() => (paintedHover.value ? hoverClasses.value : []))
+
 	const {
 		colorClasses, colorStyles,
 		borderClasses, borderStyles,
@@ -267,7 +326,7 @@
 		marginClasses, marginStyles,
 	} = useStateEffect(
 			props,
-			isHover,
+			paintedHover,
 			isActive as unknown as import('vue').ComputedRef<boolean>,
 			hoverState,
 			activeState,
@@ -353,8 +412,22 @@
 	// Combined click handler — drives both `isActive` (so `activeColor`
 	// / `activeBgColor` resolve via `useStateEffect`) and the link
 	// navigation when the Card is interactive (`link` prop / clickable).
+
+	/*********************************************************
+	 * isChildClick (#1765)
+	 *
+	 * @description
+	 * Only a clickable card has an active state, and a click handled by an interactive
+	 * child (expansion panel header, button…) is not a click on the card.
+	 ********************************************************/
+	const isChildClick = (event: MouseEvent) => {
+		const hit = (event.target as Element | null)?.closest?.(CARD_INTERACTIVE_CHILD_SELECTOR)
+
+		return !!hit && hit !== root.value && !!root.value?.contains(hit)
+	}
+
 	const handleClick = (event: MouseEvent) => {
-		onActive()
+		if (isClickable.value && !isChildClick(event)) onActive()
 		if (isClickable.value && link.navigate) {
 			link.navigate(event)
 		}
@@ -437,6 +510,21 @@
 
 	const slots = useSlots()
 
+	/*********************************************************
+	 * Skeleton silhouette
+	 *
+	 * @description
+	 * `loading="{ type: 'skeleton' }"` draws the card's own anatomy — media,
+	 * title, subtitle, two lines, actions — as light primitives inside ONE
+	 * `<OrigamSkeletonGroup>`: one announcement for the zone, one pulse
+	 * clock, no wrapper and no per-instance `<style>`. Only the parts the
+	 * card really has are drawn (media when there is an `image` / `#asset`,
+	 * actions when there is a `#footer`).
+	 ********************************************************/
+	const isSkeleton = computed(() => loaderConfig.value.isActive && loaderConfig.value.kind === LOADER_KIND.SKELETON)
+
+	const skeletonOverrides = computed(() => splitSkeletonOverrides(loaderConfig.value.overrides, props.loadingText))
+
 	const hasLoading = computed(() => {
 		// `loaderConfig` is a `ComputedRef<IResolvedLoader>` from
 		// `useLoader`. In `<script setup>` JS the ref must be unwrapped via
@@ -507,6 +595,14 @@
 			props.style
 		] as StyleValue
 	})
+	/*********************************************************
+	 * contentStyles
+	 *
+	 * @description
+	 * Instance-level `contentDisplay` rides INLINE on the wrapper itself, not as a custom property on the root.
+	 * A custom property would inherit into any Card nested in the slot and flatten its content too.
+	 ********************************************************/
+	const {contentStyles} = useContent(props)
 	const cardProgressClasses = computed(() => {
 		return [
 			'origam-card__progress',
@@ -526,7 +622,7 @@
 			colorClasses.value,
 			densityClasses.value,
 			elevationClasses.value,
-			hoverClasses.value,
+			paintedHoverClasses.value,
 			activeClasses.value,
 			loaderClasses.value,
 			positionClasses.value,
@@ -583,15 +679,26 @@
 		box-shadow: var(--origam-card---box-shadow);
 		color: var(--origam-card---color);
 
-		padding-block-start: calc(var(--origam-card---padding-block-start) + var(--origam-card---density));
-		padding-block-end: calc(var(--origam-card---padding-block-end) + var(--origam-card---density));
-		padding-inline-start: calc(var(--origam-card---padding-inline-start) + var(--origam-card---density));
-		padding-inline-end: calc(var(--origam-card---padding-inline-end) + var(--origam-card---density));
+		// ⛔ #950 — zero-specificity defaults. `:where(&)` compiles to
+		// `:where(.origam-card[data-v-hash])` = (0,0,0), so the
+		// scale-driven utility classes (`.origam--p-6`, `.origam--m-6`)
+		// win the cascade. Without it the scoped compiler pushes this rule
+		// to (0,2,0), beats the utility's (0,1,0), and the scale form of
+		// both props goes silently inert. Only the DEFAULT is lowered —
+		// modifier / state rules keep their (0,2,0) and still win.
+		// (`useRounded` already carried this lesson naming Card as the
+		// victim; #950 is where it finally reached the padding channel.)
+		:where(&) {
+			padding-block-start: calc(var(--origam-card---padding-block-start) + var(--origam-card---density));
+			padding-block-end: calc(var(--origam-card---padding-block-end) + var(--origam-card---density));
+			padding-inline-start: calc(var(--origam-card---padding-inline-start) + var(--origam-card---density));
+			padding-inline-end: calc(var(--origam-card---padding-inline-end) + var(--origam-card---density));
 
-		margin-block-start: var(--origam-card---margin-block-start);
-		margin-block-end: var(--origam-card---margin-block-end);
-		margin-inline-start: var(--origam-card---margin-inline-start);
-		margin-inline-end: var(--origam-card---margin-inline-end);
+			margin-block-start: var(--origam-card---margin-block-start);
+			margin-block-end: var(--origam-card---margin-block-end);
+			margin-inline-start: var(--origam-card---margin-inline-start);
+			margin-inline-end: var(--origam-card---margin-inline-end);
+		}
 
 		border-color: var(--origam-card---border-color);
 		border-style: var(--origam-card---border-style);
@@ -604,6 +711,12 @@
 		border-end-end-radius: var(--origam-card---border-end-end-radius, 0);
 		border-end-start-radius: var(--origam-card---border-end-start-radius, 0);
 
+		&__content {
+			display: var(--origam-card__content---display, block);
+			flex-direction: var(--origam-card__content---flex-direction, row);
+			gap: var(--origam-card__content---gap, 0);
+		}
+
 		&__asset {
 			aspect-ratio: var(--origam-card__asset---aspect-ratio, 16 / 9);
 			overflow: hidden;
@@ -612,23 +725,24 @@
 		&__overlay {
 			background-color: var(--origam-card__overlay---background-color, var(--origam-color__overlay---scrim));
 			border-radius: var(--origam-card__overlay---border-radius, inherit);
-			opacity: var(--origam-card__overlay---opacity, var(--origam-card---overlay-opacity, 0));
+			opacity: var(--origam-card__overlay---opacity, 0);
 			pointer-events: var(--origam-card__overlay---pointer-events, none);
 			position: var(--origam-card__overlay---position, absolute);
-			bottom: var(--origam-card__overlay---position-bottom, var(--origam-card---overlay-position-bottom, 0));
-			left: var(--origam-card__overlay---position-left, var(--origam-card---overlay-position-left, 0));
-			right: var(--origam-card__overlay---position-right, var(--origam-card---overlay-position-right, 0));
-			top: var(--origam-card__overlay---position-top, var(--origam-card---overlay-position-top, 0));
-			transition-property: var(--origam-card__overlay---transition-property, var(--origam-card---overlay-transition-property, opacity));
-			transition-duration: var(--origam-card__overlay---transition-duration, var(--origam-card---overlay-transition-duration, 0.2s));
-			transition-timing-function: var(--origam-card__overlay---transition-timing-function, var(--origam-card---overlay-transition-timing-function, ease-in-out));
+			bottom: var(--origam-card__overlay---position-bottom, 0);
+			left: var(--origam-card__overlay---position-left, 0);
+			right: var(--origam-card__overlay---position-right, 0);
+			top: var(--origam-card__overlay---position-top, 0);
+			transition-property: var(--origam-card__overlay---transition-property, opacity);
+			transition-duration: var(--origam-card__overlay---transition-duration, 0.2s);
+			transition-timing-function: var(--origam-card__overlay---transition-timing-function, ease-in-out);
 		}
 
 		&__underlay {
-			position: var(--origam-card__underlay---position, var(--origam-card---underlay-position, absolute));
+			position: var(--origam-card__underlay---position, absolute);
 		}
 
-		> * {
+		// Content only: the overlay owns its opacity (scrim, 0 at rest).
+		> *:not(#{$this}__overlay):not(#{$this}__underlay) {
 			opacity: var(--origam-card---opacity);
 		}
 
@@ -675,8 +789,8 @@
 		}
 
 		&--loading {
-			min-width: var(--origam-card---loading-min-width, 240px);
-			min-height: var(--origam-card---loading-min-height, 120px);
+			min-width: var(--origam-card--loading---min-width, 240px);
+			min-height: var(--origam-card--loading---min-height, 120px);
 		}
 
 		&__loader {
@@ -698,15 +812,39 @@
 			:deep(.origam-progress--circular) {
 				margin: var(--origam-card__progress---circular-margin, 24px auto);
 			}
+		}
 
-			:deep(.origam-skeleton-wrapper--card),
-			:deep(.origam-skeleton--rectangular),
-			:deep(.origam-skeleton--text) {
-				width: 100%;
+		// The silhouette is a grid of light primitives (no wrapper): two
+		// columns so the two actions sit side by side, every other part spans
+		// both. `>` keeps the selectors above the primitives' own scoped
+		// rules, whatever the order the sheets load in.
+		&__skeleton {
+			grid-template-columns: auto 1fr;
+			padding: var(--origam-card__skeleton---padding);
+
+			> * {
+				grid-column: 1 / -1;
 			}
 
-			:deep(.origam-skeleton-wrapper--card) {
-				min-height: var(--origam-card__loader---min-height-skeleton, 200px);
+			> .origam-card__skeleton-media {
+				height: auto;
+				aspect-ratio: var(--origam-card__asset---aspect-ratio, 16 / 9);
+			}
+
+			> .origam-card__skeleton-title {
+				width: 62%;
+			}
+
+			> .origam-card__skeleton-subtitle {
+				width: 38%;
+			}
+
+			> .origam-card__skeleton-line--last {
+				width: 84%;
+			}
+
+			> .origam-card__skeleton-action {
+				grid-column: auto;
 			}
 		}
 
@@ -716,6 +854,13 @@
 			z-index: var(--origam-card__loader---z-index, 3);
 			min-height: 0;
 			border-radius: inherit;
+			// ⛔ LEFT UNDECLARED ON PURPOSE (#593). Declaring this token in the token
+			// sheets would substitute the `color-mix()` at `:root`, where
+			// `--origam-card---background` holds the root default — freezing the
+			// scrim to that one colour. Undeclared, the fallback is evaluated on THIS
+			// element, so the mix follows whatever background the card actually
+			// carries. Wiring it would cost that and buy a channel that
+			// `--origam-card---background` already covers.
 			background-color: var(--origam-card__loader---overlay-background, color-mix(in srgb, var(--origam-card---background) 62%, transparent));
 
 			:deep(.origam-progress--circular) {
@@ -801,34 +946,34 @@
 			--origam-card---cursor: pointer;
 
 			&:before {
-				border-radius: var(--origam-card__before---border-radius, var(--origam-card---before-border-radius, inherit));
-				bottom: var(--origam-card__before---bottom, var(--origam-card---before-bottom, 0));
-				content: var(--origam-card__before---content, var(--origam-card---before-content, ""));
-				display: var(--origam-card__before---display, var(--origam-card---before-display, block));
-				left: var(--origam-card__before---left, var(--origam-card---before-left, 0));
-				pointer-events: var(--origam-card__before---pointer-events, var(--origam-card---before-pointer-events, none));
-				position: var(--origam-card__before---position, var(--origam-card---before-position, absolute));
-				right: var(--origam-card__before---right, var(--origam-card---before-right, 0));
-				top: var(--origam-card__before---top, var(--origam-card---before-top, 0));
-				transition: var(--origam-card__before---transition, var(--origam-card---before-transition, inherit));
-				opacity: var(--origam-card__before---opacity, var(--origam-card---before-opacity, 1));
-				z-index: var(--origam-card__before---z-index, var(--origam-card---before-z-index, -1));
+				border-radius: var(--origam-card__before---border-radius, inherit);
+				bottom: var(--origam-card__before---bottom, 0);
+				content: var(--origam-card__before---content, "");
+				display: var(--origam-card__before---display, block);
+				left: var(--origam-card__before---left, 0);
+				pointer-events: var(--origam-card__before---pointer-events, none);
+				position: var(--origam-card__before---position, absolute);
+				right: var(--origam-card__before---right, 0);
+				top: var(--origam-card__before---top, 0);
+				transition: var(--origam-card__before---transition, inherit);
+				opacity: var(--origam-card__before---opacity, 1);
+				z-index: var(--origam-card__before---z-index, -1);
 				box-shadow: var(--origam-card__before---box-shadow, var(--origam-card---before-box-shadow));
 			}
 
 			&:after {
-				border-radius: var(--origam-card__after---border-radius, var(--origam-card---after-border-radius, inherit));
-				bottom: var(--origam-card__after---bottom, var(--origam-card---after-bottom, 0));
-				content: var(--origam-card__after---content, var(--origam-card---after-content, ""));
-				display: var(--origam-card__after---display, var(--origam-card---after-display, block));
-				left: var(--origam-card__after---left, var(--origam-card---after-left, 0));
-				pointer-events: var(--origam-card__after---pointer-events, var(--origam-card---after-pointer-events, none));
-				position: var(--origam-card__after---position, var(--origam-card---after-position, absolute));
-				right: var(--origam-card__after---right, var(--origam-card---after-right, 0));
-				top: var(--origam-card__after---top, var(--origam-card---after-top, 0));
-				transition: var(--origam-card__after---transition, var(--origam-card---after-transition, inherit));
-				z-index: var(--origam-card__after---z-index, var(--origam-card---after-z-index, 1));
-				opacity: var(--origam-card__after---opacity, var(--origam-card---after-opacity, 0));
+				border-radius: var(--origam-card__after---border-radius, inherit);
+				bottom: var(--origam-card__after---bottom, 0);
+				content: var(--origam-card__after---content, "");
+				display: var(--origam-card__after---display, block);
+				left: var(--origam-card__after---left, 0);
+				pointer-events: var(--origam-card__after---pointer-events, none);
+				position: var(--origam-card__after---position, absolute);
+				right: var(--origam-card__after---right, 0);
+				top: var(--origam-card__after---top, 0);
+				transition: var(--origam-card__after---transition, inherit);
+				z-index: var(--origam-card__after---z-index, 1);
+				opacity: var(--origam-card__after---opacity, 0);
 				box-shadow: var(--origam-card__after---box-shadow, var(--origam-card---after-box-shadow));
 			}
 

@@ -1,14 +1,17 @@
 /**
- * why-origam — spec e2e (DS-first rebuild)
+ * why-origam — spec e2e (redesign #921+ — hero actions/identities, live theme
+ * demo, hairline strengths board, plain weaknesses list, 3-way CTA)
  *
  * Vérifie que la page /why-origam utilise bien les composants origam :
  * - Zéro balise HTML brute (h1-h6, ul, ol, li, table, thead, tbody, tr, th, td)
  * - Les titres sont rendus par OrigamTitle (élément portant la classe origam-title)
- * - Les strength cards sont rendues par OrigamCard (origam-card)
- * - La liste weaknesses est rendue par OrigamList + OrigamListItem
- * - Les avatars icon tiles sont rendus par OrigamAvatar (origam-avatar)
- * - Le tableau de comparaison est rendu par OrigamDataTable (origam-data-table)
+ * - Les 8 forces sont des cartes v4 d'une mosaïque (bande lavande), la première mise en avant
+ * - La liste "weaknesses" est une liste de lignes plates (pas de carte) avec icône OrigamIcon
+ * - Aucun tableau comparatif ni concurrent nommé (#1543, A6 et A8)
  * - Les icônes ✓/✗ du tableau ont une couleur intent success/error visible
+ * - La démo de theming (WhyOrigamThemeDemo) change les 6 composants et le
+ *   panneau de code quand on change d'identité
+ * - Le CTA final expose 3 liens (install, components, theming)
  * - Contraste a11y : 0 violation axe-core critical/serious sur la section
  *
  * Run (avec serveur sur 3001) :
@@ -19,20 +22,21 @@
 
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { waitForHydration } from './_support/hydration'
 
 const BASE = '/why-origam'
 
-test.describe('why-origam — DS-first rebuild', () => {
+test.describe('why-origam — redesign', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('la page se charge sans erreur JS console', async ({ page }) => {
         const errors: string[] = []
         page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
         await page.goto(BASE)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         const criticalErrors = errors.filter(e =>
             !e.includes('favicon') && !e.includes('DevTools')
         )
@@ -46,7 +50,7 @@ test.describe('why-origam — DS-first rebuild', () => {
     })
 
     test('les titres de section sont des OrigamTitle (h2)', async ({ page }) => {
-        const sectionTitles = page.locator('#why-strengths-title, #why-comparison-title, #why-weaknesses-title, #why-usecases-title, #why-cta-title')
+        const sectionTitles = page.locator('#why-demo-title, #why-strengths-title, #why-weaknesses-title, #why-usecases-title')
         const count = await sectionTitles.count()
         expect(count).toBeGreaterThanOrEqual(4)
         for (let i = 0; i < count; i++) {
@@ -54,77 +58,128 @@ test.describe('why-origam — DS-first rebuild', () => {
         }
     })
 
-    test('les strength cards sont des OrigamCard (.origam-card)', async ({ page }) => {
-        const cards = page.locator('.why-strengths__card')
-        const count = await cards.count()
-        expect(count).toBe(8)
-        for (let i = 0; i < count; i++) {
-            await expect(cards.nth(i)).toHaveClass(/origam-card/)
-        }
+    test('la barre d\'actions du hero pointe vers la démo et « Quand le choisir »', async ({ page }) => {
+        await expect(page.locator('[data-cy="why-hero-demo-link"]')).toHaveClass(/origam-btn/)
+        const useCases = page.locator('[data-cy="why-hero-usecases-link"]')
+        await expect(useCases).toHaveClass(/origam-btn/)
+        await expect(useCases).toHaveAttribute('href', '#why-usecases-title')
+        await expect(page.locator('#why-usecases-title')).toBeAttached()
     })
 
-    test('les avatars des strengths sont des OrigamAvatar (.origam-avatar)', async ({ page }) => {
-        const avatars = page.locator('.why-strengths__avatar')
-        const count = await avatars.count()
-        expect(count).toBe(8)
-        for (let i = 0; i < count; i++) {
-            await expect(avatars.nth(i)).toHaveClass(/origam-avatar/)
-        }
+    test('le sceau enso de la bande démo compte les 8 identités, la page n\'a plus de bande de pastilles', async ({ page }) => {
+        const seal = page.locator('[data-cy="why-demo-seal"]')
+        await expect(seal).toBeVisible()
+        await expect(seal.locator('.enso-seal__value')).toHaveText('8')
+        await expect(page.locator('.why-hero__identity')).toHaveCount(0)
     })
 
-    test('le tableau de comparaison est rendu par OrigamTable (.origam-table)', async ({ page }) => {
-        const table = page.locator('[data-cy="why-comparison-table"]')
-        await expect(table).toBeVisible()
-        await expect(table).toHaveClass(/origam-table/)
+    test('la mosaïque des forces : 8 cartes v4 dans une grille sans trou, le thème par props mis en avant', async ({ page }) => {
+        const tiles = page.locator('[data-cy="why-strengths-mosaic"] [data-cy^="why-strength-"]')
+        await expect(tiles).toHaveCount(8)
+        await expect(page.locator('.why-strengths__cell')).toHaveCount(8)
+
+        const theming = page.locator('[data-cy="why-strength-theming"]')
+        await expect(theming).toHaveClass(/origam-card/)
+        await expect(theming).toHaveAttribute('data-shape', 'horizontal')
+        await expect(page.locator('[data-cy="why-strength-charts"]')).toHaveAttribute('data-shape', 'vertical')
+
+        const fill = await page.evaluate(() => {
+            const box = document.querySelector('[data-cy="why-strengths-mosaic"]')!.getBoundingClientRect()
+            const area = [...document.querySelectorAll('.why-strengths__cell')].reduce((sum, cell) => {
+                const r = cell.getBoundingClientRect()
+                return sum + r.width * r.height
+            }, 0)
+            return area / (box.width * box.height)
+        })
+        expect(fill).toBeGreaterThan(0.93)
     })
 
-    test('les icônes ✓ dans le tableau ont une couleur success visible', async ({ page }) => {
-        await page.locator('[data-cy="why-comparison"]').scrollIntoViewIfNeeded()
-        await page.waitForTimeout(500)
-        const icons = page.locator('.why-comparison__cell-icon')
+    test('chaque carte porte son titre en h3 OrigamTitle, et le chiffre de la carte « catalogue » vient du build', async ({ page }) => {
+        const titles = page.locator('.catalog-tile__name')
+        await expect(titles).toHaveCount(8)
+        for (let i = 0; i < 8; i++) await expect(titles.nth(i)).toHaveClass(/origam-title/)
+        await expect(page.locator('[data-cy="why-strength-charts"] .enso-seal__value')).toHaveText(/^\d+$/)
+    })
+
+    test('la carte de démo porte la version courante du changelog, pas « 2.18 »', async ({ page }) => {
+        const card = page.locator('[data-cy="why-demo-stage"] .origam-card')
+        await expect(card).not.toContainText('2.18')
+        await expect(card).toContainText(/(Release|Version) \d+\.\d+\.\d+/)
+    })
+
+    test('aucun tableau comparatif ni concurrent nommé (#1543, A6 et A8)', async ({ page }) => {
+        await expect(page.locator('[data-cy="why-comparison"]')).toHaveCount(0)
+        await expect(page.locator('[data-cy="page-why-origam"] table')).toHaveCount(0)
+        await expect(page.locator('[data-cy="page-why-origam"]')).not.toContainText(
+            /Vuetify|PrimeVue|Quasar|Element Plus|Naive UI|Highcharts/
+        )
+    })
+
+    test('la section weaknesses est une liste plate de 3 lignes avec OrigamIcon', async ({ page }) => {
+        const list = page.locator('.why-weaknesses__list')
+        await expect(list).toBeVisible()
+
+        const rows = page.locator('.why-weaknesses__row')
+        await expect(rows).toHaveCount(3)
+
+        const icons = page.locator('.why-weaknesses__icon')
         const count = await icons.count()
-        expect(count).toBeGreaterThan(0)
-        const firstIcon = icons.first()
-        await expect(firstIcon).toBeVisible()
-        await expect(firstIcon).toHaveClass(/origam-icon/)
-    })
-
-    test('la section weaknesses utilise OrigamCard par item', async ({ page }) => {
-        const grid = page.locator('.why-weaknesses__grid')
-        await expect(grid).toBeVisible()
-        const items = page.locator('.why-weaknesses__item .why-weaknesses__card')
-        const count = await items.count()
         expect(count).toBe(3)
         for (let i = 0; i < count; i++) {
-            await expect(items.nth(i)).toHaveClass(/origam-card/)
+            await expect(icons.nth(i)).toHaveClass(/origam-icon/)
         }
     })
 
-    test('les avatars de weaknesses sont des OrigamAvatar (.origam-avatar)', async ({ page }) => {
-        const avatars = page.locator('.why-weaknesses__avatar')
-        const count = await avatars.count()
-        expect(count).toBe(3)
-        for (let i = 0; i < count; i++) {
-            await expect(avatars.nth(i)).toHaveClass(/origam-avatar/)
-        }
-    })
-
-    test('les colonnes use-cases sont des OrigamCard', async ({ page }) => {
+    test('les colonnes use-cases sont au nombre de 2 (fits / no-fits)', async ({ page }) => {
         const cols = page.locator('.why-usecases__col')
-        const count = await cols.count()
-        expect(count).toBe(2)
-        for (let i = 0; i < count; i++) {
-            await expect(cols.nth(i)).toHaveClass(/origam-card/)
-        }
+        await expect(cols).toHaveCount(2)
     })
 
-    test('les boutons CTA sont des OrigamBtn (.origam-btn)', async ({ page }) => {
-        const btns = page.locator('[data-cy="why-cta-install"], [data-cy="why-cta-components"]')
-        const count = await btns.count()
-        expect(count).toBe(2)
-        for (let i = 0; i < count; i++) {
-            await expect(btns.nth(i)).toHaveClass(/origam-btn/)
-        }
+    test.describe('démo de theming (WhyOrigamThemeDemo)', () => {
+        test('la démo est visible avec ses 6 composants sur scène', async ({ page }) => {
+            const demo = page.locator('[data-cy="why-demo"]')
+            await expect(demo).toBeVisible()
+
+            await expect(page.locator('[data-cy="why-demo-stage"] .origam-card')).toBeVisible()
+            await expect(page.locator('[data-cy="why-demo-card-primary"]')).toBeVisible()
+            await expect(page.locator('[data-cy="why-demo-card-secondary"]')).toBeVisible()
+            await expect(page.locator('[data-cy="why-demo-card-chip"]')).toBeVisible()
+            await expect(page.locator('[data-cy="why-demo-card-switch"]')).toBeVisible()
+            await expect(page.locator('[data-cy="why-demo-card-field"]')).toBeVisible()
+        })
+
+        test('changer d\'identité change le contenu du panneau de code', async ({ page }) => {
+            const code = page.locator('[data-cy="why-demo-code"]')
+            const before = await code.innerText()
+
+            await page.locator('[data-cy="why-demo-identity-cartoon"]').click()
+            await page.waitForTimeout(200)
+
+            const after = await code.innerText()
+            expect(after).not.toBe(before)
+            expect(after).toContain("'origam-")
+        })
+
+        test('changer de mode (light/dark) est reflété par aria-checked', async ({ page }) => {
+            const lightBtn = page.locator('[data-cy="why-demo-mode-light"]')
+            const darkBtn = page.locator('[data-cy="why-demo-mode-dark"]')
+
+            await expect(lightBtn).toHaveAttribute('aria-checked', 'true')
+            await darkBtn.click()
+            await expect(darkBtn).toHaveAttribute('aria-checked', 'true')
+            await expect(lightBtn).toHaveAttribute('aria-checked', 'false')
+        })
+
+        test('la navigation clavier (flèches) déplace la sélection du radiogroup identité', async ({ page }) => {
+            const origamBtn = page.locator('[data-cy="why-demo-identity-origam"]')
+            const appleBtn = page.locator('[data-cy="why-demo-identity-apple"]')
+
+            await origamBtn.focus()
+            await page.keyboard.press('ArrowRight')
+
+            await expect(appleBtn).toHaveAttribute('aria-checked', 'true')
+            await expect(appleBtn).toBeFocused()
+        })
     })
 
     test('audit a11y axe-core — 0 violation critical/serious', async ({ page }) => {

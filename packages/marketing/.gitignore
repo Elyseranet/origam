@@ -12,6 +12,11 @@ dist
 .env.*
 !env.example
 
-# Built embeds (Histoire stories + VitePress docs) served at /stories and /docs
-public/stories
-public/docs
+wireframe/
+
+graphify-out/
+
+# Chiffres du produit mesurés au build (#1545), générés par scripts/generate-build-stats.mjs
+src/consts/build-stats.const.ts
+# Noms exportés par les sous-chemins origam/* (§5.1), générés par scripts/generate-catalog-exports.mjs
+src/consts/catalog-exports.const.ts

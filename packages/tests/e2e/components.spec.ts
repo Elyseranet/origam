@@ -3,7 +3,7 @@
  *
  * Vérifie que /components et /components/{slug} fonctionnent correctement :
  * - /components charge sans erreur JS console
- * - /components affiche des OrigamCard cliquables vers /components/*
+ * - /components affiche des tuiles OrigamCard dont le nom est un lien vers /components/*
  * - /components/btn charge avec Props OrigamTable non vide
  * - /components/btn affiche la section composants liés (BtnGroup/BtnToggle)
  * - Zéro HTML brut interdit (pas de h1..h6, ul/li natifs au niveau page)
@@ -17,18 +17,19 @@
 
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { waitForHydration } from './_support/hydration'
 
 test.describe('/components — catalogue', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/components')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('la page se charge avec status 200 et sans erreur JS console', async ({ page }) => {
         const errors: string[] = []
         page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
         await page.goto('/components')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         const critical = errors.filter(e =>
             !e.includes('favicon') && !e.includes('DevTools') && !e.includes('404')
         )
@@ -43,47 +44,31 @@ test.describe('/components — catalogue', () => {
         await expect(heroTitle).toHaveClass(/origam-title/)
     })
 
-    test('le badge hero est un OrigamChip (.origam-chip)', async ({ page }) => {
-        const badge = page.locator('[data-cy="components-hero-badge"]')
-        await expect(badge).toBeVisible()
-        await expect(badge).toHaveClass(/origam-chip/)
+    test("l'eyebrow de l'en-tête est visible (section Fonctionnalités)", async ({ page }) => {
+        await expect(page.locator('[data-cy="components-hero-badge"]')).toBeVisible()
     })
 
-    test('les cards de composants sont des OrigamCard et ont un lien vers /components/*', async ({ page }) => {
-        const cardLinks = page.locator('[data-cy^="components-card-"]')
-        const count = await cardLinks.count()
+    test('les tuiles de composants sont des OrigamCard (article) dont le nom est un lien vers /components/*', async ({ page }) => {
+        const tiles = page.locator('article[data-cy^="components-card-"]')
+        const count = await tiles.count()
         expect(count).toBeGreaterThan(10)
 
-        const firstCardLink = cardLinks.first()
-        const firstCard = firstCardLink.locator('.origam-card').first()
-        await expect(firstCard).toHaveClass(/origam-card/)
+        const firstTile = tiles.first()
+        await expect(firstTile).toHaveClass(/origam-card/)
 
-        const href = await firstCardLink.evaluate((el) => (el as HTMLAnchorElement).href)
+        const href = await firstTile.locator('h3 a').evaluate((el) => (el as HTMLAnchorElement).href)
         expect(href).toMatch(/\/components\/[a-z]/)
     })
 
-    test('le catalogue est groupé par catégorie avec des OrigamTitle h3', async ({ page }) => {
-        const categoryTitles = page.locator('.components-category__title')
-        const count = await categoryTitles.count()
-        expect(count).toBeGreaterThanOrEqual(5)
-        for (let i = 0; i < count; i++) {
-            await expect(categoryTitles.nth(i)).toHaveClass(/origam-title/)
-        }
+    test('le catalogue n\'est pas regroupé : aucun titre de groupe, une seule mosaïque', async ({ page }) => {
+        await expect(page.locator('main h2')).toHaveCount(0)
+        await expect(page.locator('[data-cy="components-grid"]')).toHaveCount(1)
     })
 
-    test('la grid de composants est présente dans chaque catégorie', async ({ page }) => {
-        const grids = page.locator('.components-category__grid')
-        const count = await grids.count()
-        expect(count).toBeGreaterThanOrEqual(5)
-    })
-
-    test('les chips famille sont des OrigamChip sur les composants avec famille', async ({ page }) => {
-        const familyChips = page.locator('.components-catalog-card__family-chip')
-        const count = await familyChips.count()
-        expect(count).toBeGreaterThan(0)
-        for (let i = 0; i < Math.min(count, 5); i++) {
-            await expect(familyChips.nth(i)).toHaveClass(/origam-chip/)
-        }
+    test('la famille, quand elle existe, tient sur une ligne mono des cartes horizontales', async ({ page }) => {
+        const families = page.locator('article[data-cy^="components-card-"][data-shape="horizontal"] .catalog-tile__line', { hasText: /sub-component/ })
+        expect(await families.count()).toBeGreaterThan(0)
+        await expect(families.first()).toContainText(/sub-component/)
     })
 
     test('audit a11y axe-core /components — 0 violation critical/serious', async ({ page }) => {
@@ -110,7 +95,7 @@ test.describe('/components — catalogue', () => {
 test.describe('/components/btn — page détail', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/components/btn')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await page.waitForTimeout(500)
     })
 
@@ -118,7 +103,7 @@ test.describe('/components/btn — page détail', () => {
         const errors: string[] = []
         page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
         await page.goto('/components/btn')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await page.waitForTimeout(500)
         const critical = errors.filter(e =>
             !e.includes('favicon') && !e.includes('DevTools') && !e.includes('404')
@@ -151,6 +136,23 @@ test.describe('/components/btn — page détail', () => {
         const propRows = propList.locator('.prop-list__item')
         const count = await propRows.count()
         expect(count).toBeGreaterThan(5)
+    })
+
+    test('§4.2 — les props sont rangées par groupe, les non documentées repliées en une ligne', async ({ page }) => {
+        const groups = page.locator('[data-cy^="prop-group-"]')
+        expect(await groups.count()).toBeGreaterThanOrEqual(5)
+
+        // Le premier groupe est ouvert, les autres repliés : la page ne s'ouvre pas sur 107 lignes.
+        await expect(page.locator('[data-cy="prop-group-color"] .prop-list__item').first()).toBeVisible()
+        await expect(page.locator('[data-cy="prop-group-border"] .prop-list__item').first()).toBeHidden()
+
+        // `rounded*` : une prop documentée, les autres nommées dans un seul repli au lieu de « Not documented yet » répété.
+        const shape = page.locator('[data-cy="prop-group-shape"]')
+        await shape.getByRole('button').first().click()
+        await expect(shape.locator('[data-cy="prop-row-rounded"]')).toBeVisible()
+        await expect(shape.locator('.prop-list__undocumented')).toHaveCount(0)
+        await expect(shape.locator('[data-cy="prop-row-undocumented"]')).toBeVisible()
+        await expect(shape.locator('[data-cy="prop-row-roundedTopLeft"]')).toBeAttached()
     })
 
     test('la prop-list Emits est présente et non vide', async ({ page }) => {
@@ -192,21 +194,64 @@ test.describe('/components/btn — page détail', () => {
         const exposedList = page.locator('[data-cy="component-exposed-table"]')
         await expect(exposedList).toBeVisible()
 
-        const rows = exposedList.locator('.prop-list__item')
+        const rows = exposedList.locator('.exposed-list__item')
         const count = await rows.count()
         expect(count).toBeGreaterThanOrEqual(1)
+
+        // §4.4 — une seule liste : chaque membre montre son NOM et un badge de nature.
+        const names = await exposedList.locator('.exposed-list__name').allTextContents()
+        expect(names).toHaveLength(count)
+        for (const name of names) expect(name.trim()).not.toBe('')
+        await expect(exposedList.locator('.exposed-list__kind')).toHaveCount(count)
+
+        // Une méthode s'écrit avec ses paramètres ; la signature longue passe à la ligne, elle ne déborde pas.
+        await expect(exposedList.locator('[data-cy="exposed-row-filterProps"] .exposed-list__name')).toHaveText('filterProps(props, exclude?)')
+        await expect(exposedList.locator('[data-cy="exposed-row-filterProps"] .exposed-list__kind')).toHaveAttribute('data-kind', 'method')
+        expect(await exposedList.evaluate(list => list.scrollWidth <= list.clientWidth)).toBe(true)
     })
 
-    test('la prop-list CSS Variables est présente avec les vars --origam-btn', async ({ page }) => {
-        const cssVarsSection = page.locator('[data-cy="component-css-vars"]')
-        await expect(cssVarsSection).toBeVisible()
+    test('§4.3 — focus d’une zone de slot : la zone s’allume sur le schéma et dans la légende', async ({ page }) => {
+        const zone = page.locator('[data-cy="slot-zone-prepend"]')
+        await expect(zone).toBeVisible()
 
-        const cssVarsList = page.locator('[data-cy="component-css-vars-table"]')
-        await expect(cssVarsList).toBeVisible()
+        await zone.focus()
+        await expect(page.locator('[data-cy="component-slots-schema"] circle.is-zone-active').first()).toBeAttached()
+        await expect(page.locator('.component-anatomy__legend-item--active')).toHaveCount(1)
 
-        const rows = cssVarsList.locator('.prop-list__item')
-        const count = await rows.count()
-        expect(count).toBeGreaterThanOrEqual(5)
+        await zone.blur()
+        await expect(page.locator('.component-anatomy__legend-item--active')).toHaveCount(0)
+    })
+
+    test('§4.5 + §4.6 — une seule bande « Personnaliser » : jeton en titre, variable CSS en détail', async ({ page }) => {
+        // Les deux anciennes bandes n'existent plus.
+        await expect(page.locator('[data-cy="component-css-vars"], [data-cy="component-tokens"], [data-cy="component-style"]')).toHaveCount(0)
+
+        const band = page.locator('[data-cy="component-customize"]')
+        await expect(band).toBeVisible()
+
+        const list = page.locator('[data-cy="component-customize-list"]')
+        const rows = list.locator('.customize-list__item')
+        expect(await rows.count()).toBeGreaterThanOrEqual(5)
+
+        // Chaque ligne : un titre (chemin de jeton ou nom pointé) et la variable CSS dessous, jamais la variable en titre.
+        const titles = await list.locator('.customize-list__title').allTextContents()
+        for (const title of titles) expect(title.trim()).not.toMatch(/^--origam-/)
+        for (const cssVar of await list.locator('.customize-list__css-var code').allTextContents()) expect(cssVar.trim()).toMatch(/^--origam-btn/)
+
+        // Une variable dont le défaut est un jeton est titrée par son chemin ; l'aperçu applique la variable elle-même.
+        const background = list.locator('[data-cy="customize-row-btn---background-color"]')
+        await expect(background.locator('.customize-list__title')).toHaveText('color.action.secondary.bg')
+        const preview = background.locator('.customize-list__preview--color')
+        await expect(preview).toBeVisible()
+        expect(await preview.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)')
+
+        // Une seule syntaxe de défaut : le littéral n'apparaît que pour un défaut littéral.
+        await expect(list.locator('[data-cy="customize-row-btn---height"] .customize-list__default code')).toHaveText('36px')
+        await expect(background.locator('.customize-list__default code')).toHaveCount(0)
+
+        // Doublons : une variable n'apparaît qu'une fois, qu'elle vienne des variables ou des jetons.
+        const names = await list.locator('.customize-list__css-var code').allTextContents()
+        expect(new Set(names).size).toBe(names.length)
     })
 
     test('la section Accessibility est présente avec rôles ARIA et navigation clavier', async ({ page }) => {
@@ -218,44 +263,34 @@ test.describe('/components/btn — page détail', () => {
         expect(chipCount).toBeGreaterThanOrEqual(1)
     })
 
-    test('la section Design Tokens est présente avec le tableau DTCG', async ({ page }) => {
-        const tokensSection = page.locator('[data-cy="component-tokens"]')
-        await expect(tokensSection).toBeVisible()
-
-        const tokensTable = page.locator('[data-cy="component-tokens-table"]')
-        await expect(tokensTable).toBeVisible()
-
-        const rows = tokensTable.locator('tbody tr')
-        const count = await rows.count()
-        expect(count).toBeGreaterThanOrEqual(3)
-    })
-
-    test('le playground est présent et son bouton live répond aux changements de contrôle', async ({ page }) => {
+    /*
+     * #1145 — le playground de la fiche est le MOTEUR de `@origam/playground`
+     * (et non plus `ComponentLivePreview` + des contrôles maison) : on lit le
+     * rendu de l'instance et le panneau Code du moteur. Le détail (thème,
+     * sous-parties, overlays, Theme Builder) vit dans
+     * `marketing-playground-host.spec.ts`.
+     */
+    test('le playground est présent et une édition atteint le rendu et le code', async ({ page }) => {
         const playgroundSection = page.locator('[data-cy="component-playground"]')
         await expect(playgroundSection).toBeVisible()
 
-        const preview = page.locator('[data-cy="playground-preview"]')
-        await expect(preview).toBeVisible()
+        const engine = page.locator('[data-cy="component-playground-engine"]')
+        await expect(engine).toBeVisible({ timeout: 30_000 })
 
-        const generatedCode = page.locator('[data-cy="playground-generated-code"]')
-        await expect(generatedCode).toBeVisible()
-        await expect(generatedCode).toHaveClass(/origam-code/)
+        const instance = engine.locator('.pg-preview__stage [data-playground-instance]').first()
+        await expect(instance).toBeVisible()
+        await expect(instance).toHaveClass(/origam-btn/)
+        await expect(instance).not.toHaveClass(/origam-btn--variant-outlined/)
 
-        const liveBtn = page.locator('[data-cy="playground-live-btn"]')
-        await expect(liveBtn).toBeVisible()
-        await expect(liveBtn).toHaveClass(/origam-btn/)
+        await engine.locator('[data-cy="playground-dock-handle"]').click()
+        const code = engine.locator('[data-cy="playground-code"] code')
+        await expect(code).toContainText('<origam-btn')
+        const initialCodeText = await code.textContent()
 
-        const initialCodeText = await generatedCode.textContent()
-
-        const disabledCtrl = page.locator('[data-cy="playground-ctrl-disabled"]')
-        await expect(disabledCtrl).toBeVisible()
-        const switchEl = disabledCtrl.locator('.origam-switch input[type="checkbox"]')
-        if (await switchEl.count() > 0) {
-            await switchEl.check({ force: true })
-            await page.waitForTimeout(200)
-            const updatedCodeText = await generatedCode.textContent()
-            expect(updatedCodeText).not.toBe(initialCodeText)
-        }
+        await engine.locator('[data-cy="playground-control-input-variant"]').click()
+        await page.getByRole('option', { name: 'outlined', exact: true }).click()
+        await expect(instance).toHaveClass(/origam-btn--variant-outlined/)
+        await expect(code).not.toHaveText(initialCodeText ?? '')
     })
 
     test('la section Composants liés contient BtnGroup et BtnToggle', async ({ page }) => {
@@ -289,26 +324,28 @@ test.describe('/components/btn — page détail', () => {
         expect(count).toBeGreaterThanOrEqual(1)
     })
 
-    test('le lien breadcrumb "Components" renvoie vers /components', async ({ page }) => {
-        const breadcrumbLink = page.locator('[data-cy="component-breadcrumb-catalog"]')
-        await expect(breadcrumbLink).toBeVisible()
-        const href = await breadcrumbLink.getAttribute('href')
-        expect(href).toBe('/components')
+    test('le maillon "Components" du fil d\'Ariane est un menu de catégorie dont l\'entree courante renvoie vers /components', async ({ page }) => {
+        const trigger = page.locator('[data-cy="component-breadcrumb-catalog"]')
+        await expect(trigger).toBeVisible()
+        await trigger.click()
+        const current = page.locator('[data-cy="breadcrumb-category-component"]')
+        await expect(current).toBeVisible()
+        expect(await current.getAttribute('href')).toBe('/components')
     })
 
-    test('le ToC flottant liste les nouvelles sections enrichies', async ({ page }) => {
+    test('le sommaire liste les bandes de la fiche', async ({ page }) => {
         const toc = page.locator('[data-cy="component-toc"]')
         await expect(toc).toBeVisible()
 
-        const tocLinks = toc.locator('.component-toc__link')
+        const tocLinks = toc.locator('[data-cy="component-toc-link"]')
         const count = await tocLinks.count()
-        expect(count).toBeGreaterThanOrEqual(8)
+        expect(count).toBeGreaterThanOrEqual(7)
 
         const labels = await tocLinks.allTextContents()
         const normalized = labels.map(l => l.trim().toLowerCase())
-        expect(normalized.some(l => l.includes('anatomy') || l.includes('anatomie'))).toBeTruthy()
-        expect(normalized.some(l => l.includes('playground'))).toBeTruthy()
-        expect(normalized.some(l => l.includes('css'))).toBeTruthy()
+        for (const band of ['structure', 'api', 'customize', 'accessibility', 'try it', 'usage']) {
+            expect(normalized, band).toContain(band)
+        }
     })
 
     test('audit a11y axe-core /components/btn — 0 violation critical/serious', async ({ page }) => {
@@ -336,7 +373,7 @@ test.describe('/components/btn — page détail', () => {
 test.describe('/components/btn-group — page sous-composant', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/components/btn-group')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await page.waitForTimeout(500)
     })
 
@@ -359,8 +396,7 @@ test.describe('/components/btn-group — page sous-composant', () => {
 test.describe('/components/unknown-slug — fallback 404', () => {
     test('la page affiche le fallback not-found sans crash', async ({ page }) => {
         await page.goto('/components/this-slug-does-not-exist-xyz')
-        await page.waitForLoadState('networkidle')
-
+        await waitForHydration(page)
         const notFound = page.locator('[data-cy="component-not-found"]')
         await expect(notFound).toBeVisible()
 

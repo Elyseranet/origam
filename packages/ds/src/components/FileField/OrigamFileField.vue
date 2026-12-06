@@ -153,8 +153,8 @@
               @click="handleControlClick"
               @mousedown="handleControlMousedown"
               @click:clear="handleClear"
-              @click:prepend-inner="handleClickPrependInner"
-              @click:append-inner="handleClickAppendInner"
+              @click:prepend-inner="prependInnerRelay"
+              @click:append-inner="appendInnerRelay"
           >
             <template
                 v-if="slots.loader"
@@ -191,14 +191,14 @@
               <slot name="prefix"/>
             </template>
 
-            <template #default="{class: fieldSlotClass, ref, ...fieldSlotProps}">
+            <template #default="{class: fieldSlotClass, ref, isActive: fieldIsActive, isFocused: fieldIsFocused, ...fieldSlotProps}">
               <div
                   :class="fieldSlotClass"
                   data-no-activator=""
               >
                 <slot
                     name="default"
-                    v-bind="{ref, ...fieldSlotProps}"
+                    v-bind="{ref, isActive: fieldIsActive, isFocused: fieldIsFocused, ...fieldSlotProps}"
                 />
                 <input
                     ref="inputRef"
@@ -396,15 +396,13 @@
   import { useDensity } from '../../composables/Commons/density.composable'
   import { useFocus } from '../../composables/Commons/focus.composable'
   import { useLocale } from '../../composables/Commons/locale.composable'
-  import { useProps } from '../../composables/Commons/props.composable'
+  import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
   import { useStyle } from '../../composables/Commons/style.composable'
   import { useVModel } from '../../composables/Commons/vModel.composable'
   import { DENSITY } from '../../enums/Commons/density.enum'
   import { FILE_FIELD_DISPLAY } from '../../enums/FileField/file-field.enum'
-  import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
-  import type { IFileFieldProps, IFileFieldSlots } from '../../interfaces/FileField/file-field.interface'
+  import type { IFileFieldProps, IFileFieldSlots, IFileFieldEmits } from '../../interfaces/FileField/file-field.interface'
 
-	import type { IFileFieldEmits } from '../../interfaces/FileField/file-field.interface'
   import type { TOrigamField } from '../../types/Field/field.type'
   import type { TOrigamInput } from '../../types/Input/input.type'
   import { filterInputAttrs } from '../../utils/Input/input.util'
@@ -422,11 +420,11 @@
    * Slots for the component.
    ********************************************************/
   const props = withDefaults(defineProps<IFileFieldProps>(), {
-    prependInnerIcon: MDI_ICONS.PAPERCLIP,
-    dragndropIcon: MDI_ICONS.CLOUD_UPLOAD_OUTLINE,
-    fileIcon: MDI_ICONS.FILE,
-    removeIcon: MDI_ICONS.CLOSE,
-    downloadIcon: MDI_ICONS.DOWNLOAD,
+    prependInnerIcon: 'mdi:mdi-paperclip',
+    dragndropIcon: 'mdi:mdi-cloud-upload-outline',
+    fileIcon: 'mdi:mdi-file',
+    removeIcon: 'mdi:mdi-close',
+    downloadIcon: 'mdi:mdi-download',
     showSize: false,
     clearable: true,
     centerAffix: true,
@@ -477,6 +475,14 @@
     return Array.isArray(m) ? (m as Array<File>) : []
   })
 
+  /*********************************************************
+   * inheritAttrs: false — #1383
+   *
+   * @description
+   * `filterInputAttrs(attrs)` already redistributes every attr (root vs <input>); same as TextField (#818).
+   ********************************************************/
+  defineOptions({ inheritAttrs: false })
+
   const emits = defineEmits<IFileFieldEmits>()
 
   defineSlots<IFileFieldSlots>()
@@ -518,8 +524,8 @@
     onClickAppend: handleClickAppend
   } = useAdjacent(props, toRef(props, 'prependIcon'), toRef(props, 'appendIcon'))
   const {
-    onClickPrependInner: handleClickPrependInner,
-    onClickAppendInner: handleClickAppendInner
+		appendInnerRelay,
+		prependInnerRelay
   } = useAdjacentInner(props)
 
   /*********************************************************
@@ -856,10 +862,10 @@
      * Withheld from the INPUT (no notch, its top edge crosses the floating
      * label) and handed to the FIELD's notched outline instead.
      ********************************************************/
-    return origamInputRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'focused', ...BORDER_PROP_KEYS])
+    return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'elevation', ...BORDER_PROP_KEYS])
   })
   const fieldProps = computed(() => {
-    return origamFieldRef.value?.filterProps(props, ['class', 'style', 'id', 'active', 'dirty', 'disabled', 'focused', 'error'])
+    return filterPropsOf(OrigamField, props, ['class', 'style', 'id', 'active', 'dirty', 'disabled', 'focused', 'error'])
   })
 
   /*********************************************************
@@ -1024,6 +1030,17 @@
       position: relative;
       text-align: center;
       transition: border-color var(--origam-file-field---transition-duration, 200ms) ease, background-color var(--origam-file-field---transition-duration, 200ms) ease;
+
+      /*********************************************************
+       * Focus ring — #1383
+       *
+       * @description
+       * The real <input> is opacity:0 and owns the focus: paint the ring on the visible dropzone.
+       ********************************************************/
+      &:has(:focus-visible) {
+        outline: var(--origam-border__width---2, 2px) solid var(--origam-color__border---focus, currentColor);
+        outline-offset: var(--origam-space---1, 4px);
+      }
 
       &:hover {
         border-color: var(--origam-file-field__dropzone---color-hover, var(--origam-color__border---strong));

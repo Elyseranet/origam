@@ -1,4 +1,5 @@
 <template>
+	<origam-list-item-wrapper :role="wrapperRole">
 	<component
 			:is="link.tag.value"
 			:id="styleId"
@@ -7,9 +8,10 @@
 			:aria-selected="ariaSelected"
 			:class="listItemClasses"
 			:href="link.href.value"
-			:role="itemRole"
+			:role="anchorRole"
 			:style="listItemStyles"
 			:tabindex="listItemTabIndex"
+			v-bind="$attrs"
 			@click="handleClick"
 			@keydown="handleKeyDown"
 	>
@@ -28,8 +30,7 @@
 					v-if="hasPrepend"
 					key="prepend"
 					class="origam-list-item__prepend"
-					:role="isPrependZoneFocusable ? 'button' : undefined"
-					:tabindex="isPrependZoneFocusable ? 0 : undefined"
+					v-bind="prependCommandAttrs"
 					@click="handleClickPrepend"
 					@keydown="handleKeydownPrepend"
 			>
@@ -92,8 +93,7 @@
 					v-if="hasAppend"
 					key="append"
 					class="origam-list-item__append"
-					:role="isAppendZoneFocusable ? 'button' : undefined"
-					:tabindex="isAppendZoneFocusable ? 0 : undefined"
+					v-bind="appendCommandAttrs"
 					@click="handleClickAppend"
 					@keydown="handleKeydownAppend"
 			>
@@ -117,6 +117,7 @@
 			</div>
 		</slot>
 	</component>
+	</origam-list-item-wrapper>
 </template>
 
 <script
@@ -127,6 +128,8 @@
 	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
+	import OrigamListItemWrapper from './OrigamListItemWrapper.vue'
+	import { useAccessibleCommand } from '../../composables/Commons/accessibleCommand.composable'
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
 	import { useDensity } from '../../composables/Commons/density.composable'
@@ -146,9 +149,8 @@
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 	import { LIST_ITEM_ROLE } from '../../enums/List/list-item.enum'
 
-	import type { IListItemProps } from '../../interfaces/List/list-item.interface'
+	import type { IListItemProps, IListItemEmits, IListItemSlots } from '../../interfaces/List/list-item.interface'
 
-	import type { IListItemEmits, IListItemSlots } from '../../interfaces/List/list-item.interface'
 
 	import type { TListItemSlot } from '../../types/List/list-item.type'
 
@@ -157,6 +159,14 @@
 	/*********************************************************
 	 * Global
 	 ********************************************************/
+
+	/*********************************************************
+	 * inheritAttrs (#1249)
+	 *
+	 * @description
+	 * The root is `ListItemWrapper`, which forwards no attrs: they are bound to the interactive element.
+	 ********************************************************/
+	defineOptions({inheritAttrs: false})
 
 	const props = withDefaults(defineProps<IListItemProps>(), {tag: 'div'})
 
@@ -258,6 +268,30 @@
 	const isPrependZoneFocusable = computed(() => isPrependClickable.value && !link.isLink.value)
 	const isAppendZoneFocusable = computed(() => isAppendClickable.value && !link.isLink.value)
 
+	/*********************************************************
+	 * prependCommandAttrs / appendCommandAttrs — #747
+	 *
+	 * @description
+	 * Built locally rather than taken from `useAdjacent`, because the gate
+	 * is `isXxxZoneFocusable` (link-aware) and not raw clickability. The
+	 * hook's own pair is never read here, so its lazy warning never fires
+	 * twice for the same zone.
+	 ********************************************************/
+	const prependCommandAttrs = useAccessibleCommand({
+		component: 'OrigamListItem',
+		zone: 'prepend',
+		prop: 'prependAriaLabel',
+		active: isPrependZoneFocusable,
+		label: () => props.prependAriaLabel
+	})
+	const appendCommandAttrs = useAccessibleCommand({
+		component: 'OrigamListItem',
+		zone: 'append',
+		prop: 'appendAriaLabel',
+		active: isAppendZoneFocusable,
+		label: () => props.appendAriaLabel
+	})
+
 	const isActive = computed(() => {
 		return isActiveFlag.value || link.isActive?.value || isSelected.value
 	})
@@ -293,6 +327,27 @@
 	 * the template: no logic in the markup, and the role comparison has a
 	 * single home if the role set ever grows.
 	 ********************************************************/
+	/*********************************************************
+	 * wrapperRole / anchorRole (#1249)
+	 *
+	 * @description
+	 * An explicit `role` REPLACES the implicit one: `role="listitem"` on
+	 * the `<a>` made a link announce as a list item (WCAG 4.1.2). In list
+	 * mode a link row therefore renders `<div role="listitem"><a>`: the
+	 * role moves to a wrapper and the `<a>` keeps its implicit `link`
+	 * role. The `<a>` stays the whole visual row, so classes, styles,
+	 * ripple, tabindex and handlers stay on it. Selection mode (`option`)
+	 * and every non-link row keep the flat structure.
+	 ********************************************************/
+	const isListitemLink = computed(() => {
+		return link.isLink.value && itemRole.value === LIST_ITEM_ROLE.LISTITEM
+	})
+	const wrapperRole = computed(() => {
+		return isListitemLink.value ? itemRole.value : undefined
+	})
+	const anchorRole = computed(() => {
+		return isListitemLink.value ? undefined : itemRole.value
+	})
 	const isOption = computed(() => {
 		return itemRole.value === LIST_ITEM_ROLE.OPTION
 	})
@@ -301,9 +356,6 @@
 	})
 	const ariaDisabled = computed(() => {
 		return isOption.value ? props.disabled : undefined
-	})
-	const isLink = computed(() => {
-		return props.link && link.isLink.value
 	})
 	// `isClickable` drives cursor: pointer, the ripple, the keydown
 	// handler, the `--link` modifier class, the focusable tabindex, and
@@ -331,7 +383,9 @@
 		]
 	})
 	const listItemTabIndex = computed(() => {
-		return isClickable.value ? (list ? -2 : 0) : undefined
+		if (!isClickable.value) return undefined
+
+		return list ? -2 : 0
 	})
 
 	const setActiveLink = () => {
@@ -375,7 +429,7 @@
 	 * handleKeyDown (#439)
 	 *
 	 * @description
-	 * `@keydown="isClickable && !isLink && handleKeyDown"` used to compile
+	 * `@keydown="isClickable && !link.isLink && handleKeyDown"` used to compile
 	 * to `$event => (cond && _ctx.handleKeyDown)` — Vue's inline-statement
 	 * form for anything more complex than a bare member expression. The
 	 * expression EVALUATES `handleKeyDown` (a function reference) and
@@ -385,9 +439,12 @@
 	 * form Vue auto-invokes with `$event`) — the guard moves in here,
 	 * where wrapping it in `&&`/`?:` again can't silently undo the fix
 	 * (see issue #439 / #397).
+	 * @description
+	 * #1066 — a row with `href`/`to` is a real <a>: Enter is native. Intercepting it
+	 * (preventDefault) made vue-router's navigate() bail on `defaultPrevented`.
 	 ********************************************************/
 	const handleKeyDown = (e: KeyboardEvent) => {
-		if (!isClickable.value || isLink.value) return
+		if (!isClickable.value || link.isLink.value) return
 
 		if (e.key === KEYBOARD_VALUES.ENTER || e.key === ' ') {
 			e.preventDefault()
@@ -542,15 +599,24 @@
 		outline: var(--origam-list-item---outline, none);
 		position: var(--origam-list-item---position, relative);
 
-		padding-block-start: var(--origam-list-item---padding-block-start, 8px);
-		padding-block-end: var(--origam-list-item---padding-block-end, 8px);
-		padding-inline-start: calc(var(--origam-list-item---padding-inline-start, 16px) + var(--origam-list---indent-padding, 0px) + var(--origam-list---density, 0px));
-		padding-inline-end: calc(var(--origam-list-item---padding-inline-end, 16px) + var(--origam-list---density, 0px));
+		// ⛔ #950 — zero-specificity defaults. `:where(&)` compiles to
+		// `:where(.origam-list-item[data-v-hash])` = (0,0,0), so the
+		// scale-driven utility classes (`.origam--p-6`, `.origam--m-6`)
+		// win the cascade. Without it the scoped compiler pushes this rule
+		// to (0,2,0), beats the utility's (0,1,0), and the scale form of
+		// both props goes silently inert. Only the DEFAULT is lowered —
+		// `&--active`, `&:hover` and the rest keep their (0,2,0).
+		:where(&) {
+			padding-block-start: var(--origam-list-item---padding-block-start, 8px);
+			padding-block-end: var(--origam-list-item---padding-block-end, 8px);
+			padding-inline-start: calc(var(--origam-list-item---padding-inline-start, 16px) + var(--origam-list---indent-padding, 0px) + var(--origam-list---density, 0px));
+			padding-inline-end: calc(var(--origam-list-item---padding-inline-end, 16px) + var(--origam-list---density, 0px));
 
-		margin-block-start: var(--origam-list-item---margin-block-start, 0);
-		margin-block-end: var(--origam-list-item---margin-block-end, 0);
-		margin-inline-start: var(--origam-list-item---margin-inline-start, 0);
-		margin-inline-end: var(--origam-list-item---margin-inline-end, 0);
+			margin-block-start: var(--origam-list-item---margin-block-start, 0);
+			margin-block-end: var(--origam-list-item---margin-block-end, 0);
+			margin-inline-start: var(--origam-list-item---margin-inline-start, 0);
+			margin-inline-end: var(--origam-list-item---margin-inline-end, 0);
+		}
 
 		border-color: var(--origam-list-item---border-color, var(--origam-color__text---primary));
 		border-style: var(--origam-list-item---border-style, solid);
@@ -578,6 +644,55 @@
 		&--slim {
 			--origam-list-item---padding-inline-start: var(--origam-list-item--slim---padding-inline-start, 8px);
 			--origam-list-item---padding-inline-end: var(--origam-list-item--slim---padding-inline-end, 8px);
+		}
+
+		/*********************************************************
+		 * Densité — la LIGNE fait autorité, la liste ne pose qu'un défaut
+		 *
+		 * @description
+		 * Ces trois règles REDÉCLARENT `--origam-list---density`, la même
+		 * custom property que `.origam-list--density-*` pose sur la liste
+		 * (`OrigamList.vue:453-463`), avec les mêmes valeurs. Elles
+		 * n'ajoutent PAS un second terme au `calc()` de la règle de base.
+		 *
+		 * @description
+		 * ⛔ CETTE DISTINCTION EST TOUT LE TICKET (#571). Mesuré en
+		 * Chromium, liste en `compact` :
+		 *
+		 *   redéclaration (ici)          min-height = 48px  — inchangé
+		 *   second terme dans le calc()  min-height = 40px  — -8px compté DEUX FOIS
+		 *
+		 * Une redéclaration écrit la même valeur sur un élément plus
+		 * proche : le `calc()` la lit une fois. C'est ce qui rend ce
+		 * câblage gratuit en rendu à l'intérieur d'une liste, et c'est la
+		 * promesse sur laquelle l'arbitrage a été rendu.
+		 *
+		 * @description
+		 * Ce que ça répare : une ligne SANS liste ancêtre n'avait aucune
+		 * densité — la variable ne venait que de la liste, donc la prop
+		 * rendait 56px quelle que soit sa valeur. Mesuré avant/après :
+		 * `density="compact"` hors liste passe de 56px à 48px.
+		 *
+		 * @description
+		 * ⚠️ `withDefaults` ne pose AUCUNE densité par défaut et
+		 * `useDensity` n'émet rien sur `null`/`undefined` : une ligne à
+		 * laquelle personne ne passe `density` n'émet donc aucune de ces
+		 * classes, et la valeur de la liste la traverse intacte. C'est ce
+		 * qui préserve `<origam-list density="comfortable">`. Le thème
+		 * livré posait `density: 'compact'` sur CHAQUE ligne, ce qui aurait
+		 * fait gagner la ligne contre la liste sur tout le catalogue —
+		 * l'entrée a été retirée de `origam.theme.ts` dans le même lot.
+		 ********************************************************/
+		&--density-default {
+			--origam-list---density: 0px;
+		}
+
+		&--density-compact {
+			--origam-list---density: -8px;
+		}
+
+		&--density-comfortable {
+			--origam-list---density: 8px;
 		}
 
 		// Row-height scale, aligned rung for rung on the control-height scale
@@ -638,10 +753,6 @@
 			opacity: var(--origam-list-item---opacity, 0.6);
 		}
 
-		&--link {
-			cursor: var(--origam-list-item---cursor, pointer);
-		}
-
 		&--one-line {
 			#{$this}__subtitle {
 				-webkit-line-clamp: 1;
@@ -669,9 +780,18 @@
 		}
 
 		&--nav {
-			--origam-list-item---padding-inline: 8px;
+			// ⛔ #934 — same dead name as `.origam-list--nav` carried:
+			// `--origam-list-item---padding-inline` is read nowhere. The base
+			// rule reads the two longhands, inside a `calc()` that also folds
+			// in indent and density, so they go in here under the same names.
+			--origam-list-item---padding-inline-start: var(--origam-space---2, 8px);
+			--origam-list-item---padding-inline-end: var(--origam-space---2, 8px);
 
 			&:not(:only-child) {
+				--origam-list-item---margin-block-end: 4px;
+			}
+
+			.origam-list-item-wrapper:not(:only-child) > & {
 				--origam-list-item---margin-block-end: 4px;
 			}
 
@@ -691,10 +811,19 @@
 		}
 
 		&--link {
+			cursor: var(--origam-list-item---cursor, pointer);
+
+			// Focus ring (#1358) — same semantic token as Btn / FileField: a theme re-colours it
+			// via `--origam-color__border---focus`. Inset so the list's overflow can't clip it.
+			&:focus-visible {
+				outline: var(--origam-border__width---2, 2px) solid var(--origam-color__border---focus, currentColor);
+				outline-offset: calc(-1 * var(--origam-border__width---2, 2px));
+			}
+
 			&:hover,
 			&:focus-visible {
 				> #{$this}__overlay {
-					--origam-list-item__overlay---opacity: calc(0.08 * 1);
+					--origam-list-item__overlay---opacity: var(--origam-list-item---overlay-opacity-hover, 0.08);
 				}
 			}
 		}
@@ -702,18 +831,25 @@
 		&--active,
 		[aria-haspopup=menu][aria-expanded=true] {
 			> #{$this}__overlay {
-				--origam-list-item__overlay---opacity: calc(0.12 * 1);
+				--origam-list-item__overlay---opacity: var(--origam-list-item---overlay-opacity-active, 0.12);
 			}
 
 			&:hover,
 			&:focus-visible {
 				> #{$this}__overlay {
-					--origam-list-item__overlay---opacity: calc(0.16 * 1);
+					--origam-list-item__overlay---opacity: var(--origam-list-item---overlay-opacity-active-hover, 0.16);
 				}
 			}
 		}
 
 		&__overlay {
+			// ⛔ C2 (#597, deja tranche en PR #586) — `--origam-list-item__overlay
+			// ---background-color` et `---transition-timing-function` restent NON
+			// DECLARES, a dessein : leur second echelon
+			// (`--origam-list__item---overlay-*`) est, lui, declare et type
+			// (`TTokenName`). Declarer le premier echelon a `:root` le figerait et
+			// MASQUERAIT DEFINITIVEMENT ce crochet de theming public. La garde
+			// compare des noms, pas des chaines de repli : faux positif, pas dette.
 			background-color: var(--origam-list-item__overlay---background-color, var(--origam-list__item---overlay-background-color, currentColor));
 			border-radius: var(--origam-list-item__overlay---border-radius, inherit);
 			opacity: var(--origam-list-item__overlay---opacity, var(--origam-list__item---overlay-opacity, 0));

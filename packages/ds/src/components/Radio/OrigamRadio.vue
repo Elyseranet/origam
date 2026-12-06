@@ -52,9 +52,12 @@
 
 					<template
 							v-if="slots.label"
-							#label
+							#label="labelSlotProps"
 					>
-						<slot name="label"/>
+						<slot
+								name="label"
+								v-bind="labelSlotProps"
+						/>
 					</template>
 				</origam-radio-btn>
 			</slot>
@@ -118,9 +121,8 @@
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
 
-	import type { IRadioProps } from '../../interfaces/Radio/radio.interface'
+	import type { IRadioProps, IRadioEmits, IRadioSlots } from '../../interfaces/Radio/radio.interface'
 
-	import type { IRadioEmits, IRadioSlots } from '../../interfaces/Radio/radio.interface'
 
 	import type { TOrigamInput } from '../../types/Input/input.type'
 	import type { TOrigamRadioBtn } from '../../types/Radio/radio-btn.type'

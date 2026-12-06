@@ -30,7 +30,7 @@
  *     <h3>…</h3><ul>…</ul>
  *   </nav>
  *
- * Exactly the 15 `NAV_SECTIONS` links, in `NAV_SECTIONS` order, 3 `<h3>`
+ * Exactly the 16 `NAV_SECTIONS` links, in `NAV_SECTIONS` order, 3 `<h3>`
  * (one per section), 3 `<ul>`. Links are plain `<a href>` (not
  * `<nuxt-link>` — `/docs/` and `/stories/` are static builds copied into
  * `public/`, not Nuxt routes, so a router-link would 404 client-side);
@@ -43,15 +43,14 @@
  * trapped in a closed `<origam-menu>`). This spec locks that in as a
  * regression guard.
  *
- * `/stories/` and `/docs/` — SETTLED (2026-08-31): one container serves the
- * whole `origam.*` site, `/docs/` and `/stories/` are sub-paths (VitePress
- * `base: '/docs/'` / Histoire's own `base`, both built into
+ * `/stories/` — SETTLED (2026-08-31): one container serves the
+ * whole `origam.*` site, `/stories/` is a sub-path (Histoire's own `base`, built into
  * `packages/marketing/public/`, confirmed by `packages/marketing/Dockerfile`:
  * "One container = the whole origam.* site"). Their hrefs are stable and
- * asserted nommément, same as the other 13. This spec does NOT request
- * `/docs/` or `/stories/` themselves — those directories only exist after
+ * asserted nommément, same as the other 14. This spec does NOT request
+ * `/stories/` itself — that directory only exists after
  * `build:embeds` runs (gitignored, absent on a fresh checkout) and CI
- * already guards their presence (`test -f …/public/docs/index.html`).
+ * already guards its presence (`test -f …/public/stories/index.html`).
  * Asserting a fetch here would redden this spec for a reason that has
  * nothing to do with what it tests: internal maillage, not embed builds.
  */
@@ -70,12 +69,13 @@ const PAGES_WITH_BASELINE: IPageBaseline[] = [
     { path: '/support', baselineInternalLinks: 2 }
 ]
 
-// All 15 NAV_SECTIONS hrefs, in NAV_SECTIONS order (3 sections: introduction,
-// getting_started, features). Confirmed stable, slash-final included for
-// '/stories/' and '/docs/' — sourced from
-// packages/marketing/src/consts/nav.const.ts.
+// All 14 NAV_SECTIONS hrefs, in NAV_SECTIONS order (3 sections: introduction,
+// getting_started, features) — sourced from
+// packages/marketing/src/consts/nav.const.ts. Stories / Docs were removed
+// with packages/stories and packages/docs (both deleted in #1727).
 const STABLE_SITEMAP_HREFS = [
     '/why-origam',
+    '/stability',
     '/roadmap',
     '/changelog',
     '/installation',
@@ -87,9 +87,7 @@ const STABLE_SITEMAP_HREFS = [
     '/enums',
     '/interfaces',
     '/utils',
-    '/consts',
-    '/stories/',
-    '/docs/'
+    '/consts'
 ]
 
 // 3 sections → 3 <h3> + 3 <ul>.
@@ -218,7 +216,7 @@ test.describe('Nav & footer sitemap — presence in the HTML served, no JS', () 
         }
     })
 
-    test('the footer sitemap has exactly 15 links and 3 sections (NAV_SECTIONS size), no JS', async ({ request }) => {
+    test('the footer sitemap has exactly 14 links and 3 sections (NAV_SECTIONS size), no JS', async ({ request }) => {
         const res = await request.get('/')
         const html = await res.text()
 
@@ -270,6 +268,19 @@ test.describe('Nav & footer sitemap — presence in the HTML served, no JS', () 
                 `"${STABLE_SITEMAP_HREFS[i]}" should come after "${STABLE_SITEMAP_HREFS[i - 1]}" ` +
                 `(NAV_SECTIONS order) — positions: ${JSON.stringify(positions)}`
             ).toBeGreaterThan(positions[i - 1])
+        }
+    })
+
+    // #1596 — le pied de page sur deux niveaux : le plan du site reste dans le niveau 2 (contrat
+    // ci-dessus, inchange) et le reste du pied de page est lui aussi dans le HTML serveur.
+    test('the two-level footer is in the HTML served, no JS, with its stable links (#1596)', async ({ request }) => {
+        const html = await (await request.get('/')).text()
+
+        expect(html.includes('data-cy="footer-nav"'), 'the level-1 link row (#1616) must be gone').toBe(false)
+
+        const legal = extractTaggedBlocks(html, /<nav\b[^>]*data-cy="footer-legal"[^>]*>/, '</nav>').join('\n')
+        for (const href of ['/legal', '/privacy', '/contact', '/support']) {
+            expect(legal.includes(`href="${href}"`), `footer legal nav is missing <a href="${href}"> in the SSR HTML`).toBe(true)
         }
     })
 

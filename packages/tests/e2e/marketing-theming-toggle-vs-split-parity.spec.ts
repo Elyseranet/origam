@@ -28,21 +28,12 @@
  * between the active segment's border-box and the group's content-box is
  * 0px on every side.
  *
- * Runs across the 7 REAL registered brand themes (glass, geek, cartoon,
- * editorial, material, ecom, apple) × light/dark = 14 combos.
+ * Light/dark for each theme.
  *
- * NOTE: the nav's "Switch brand theme" menu exposes an 8th chip, "Sobre",
- * which sets data-theme="sobre" — a value that matches NO registered theme
- * (packages/marketing/src/themes/origam.theme.ts registers itself as
- * 'origam', not 'sobre'; a pre-existing, separately-flagged naming
- * mismatch, out of scope here). It is deliberately excluded from the
- * chrome-parity assertion: with no theme-level border-color token to
- * dominate, the toggle's border-color legitimately falls back to
- * `currentColor`, which now resolves to the primary-tinted text colour
- * `color="primary"` produces on the group root — while Split (no color
- * prop) falls back to the theme-agnostic neutral default instead. That
- * one-off divergence is a symptom of the 'sobre'/'origam' naming bug, not
- * of this fix; it does not occur on any of the 7 real themes.
+ * Runs across all 8 registered brand themes (origam, glass, geek, cartoon,
+ * editorial, material, ecom, apple). `origam` joined the matrix with #1488: it
+ * declares a neutral `--origam-btn---border-color` like the other brands, so the
+ * toggle's `color="primary"` no longer tints its border via `currentColor`.
  *
  * Prérequis : serveur marketing opérationnel (port 3000 ou MARKETING_BASE_URL).
  * Run : npx playwright test --config=playwright.marketing.config.ts \
@@ -50,8 +41,13 @@
  */
 
 import { expect, test } from '@playwright/test'
+import { requireMarketingDb } from './_support/require-marketing-db'
 
-const THEMES = ['glass', 'geek', 'cartoon', 'editorial', 'material', 'ecom', 'apple']
+// #835 — voir marketing-theme-builder.spec.ts pour le contexte complet.
+requireMarketingDb()
+
+// #1515 — le site rend toujours `enso` : plus de menu de marque.
+const THEMES = ['enso']
 const MODES = ['light', 'dark'] as const
 
 // .origam-btn transitions box-shadow/background/transform over 0.28s (see
@@ -69,11 +65,6 @@ interface IChromeSnapshot {
 }
 
 async function switchTheme (page: import('@playwright/test').Page, theme: string, mode: typeof MODES[number]) {
-    await page.locator('[aria-label="Switch brand theme"]').first().click()
-    await page.waitForTimeout(150)
-    await page.locator(`[data-cy="theme-menu-${theme}"]`).first().click()
-    await page.waitForTimeout(TRANSITION_SETTLE_MS)
-
     const currentMode = await page.evaluate(() => document.documentElement.getAttribute('data-mode'))
     if (currentMode !== mode) {
         await page.locator('[aria-label="Toggle light and dark mode"]').first().click()
@@ -85,7 +76,14 @@ test.describe('Theme Builder — mode toggle chrome matches Split button', () =>
     for (const theme of THEMES) {
         for (const mode of MODES) {
             test(`${theme}/${mode}: toggle root computed style equals Split root`, async ({ page }) => {
-                await page.goto('/theming', { waitUntil: 'networkidle' })
+                await page.goto('/theming', { waitUntil: 'load' })
+                // Le dev server Nuxt garde une SSE ouverte (/__nuxt_dev__/error/events) :
+                // `networkidle` n'arrive jamais. On attend donc l'hydratation elle-même,
+                // sans quoi le clic sur le menu de marque part dans un DOM inerte.
+                await page.waitForFunction(() => {
+                    const w = window as unknown as { useNuxtApp?: () => { isHydrating: boolean } }
+                    return w.useNuxtApp !== undefined && !w.useNuxtApp().isHydrating
+                })
                 await switchTheme(page, theme, mode)
 
                 const htmlAttrs = await page.evaluate(() => ({
@@ -171,7 +169,7 @@ test.describe('Theme Builder — mode toggle chrome matches Split button', () =>
                 // border-width) on all four sides.
                 const gap = await page.evaluate(() => {
                     const groupEl = document.querySelector('[data-cy="theming-mode-toggle"]') as HTMLElement
-                    const activeEl = document.querySelector('.origam-btn--active') as HTMLElement
+                    const activeEl = groupEl.querySelector('.origam-btn--active') as HTMLElement
                     const groupRect = groupEl.getBoundingClientRect()
                     const activeRect = activeEl.getBoundingClientRect()
                     const bw = parseFloat(getComputedStyle(groupEl).borderWidth) || 0

@@ -8,6 +8,9 @@ import {
     THEME_BUILDER_STORAGE_KEY
 } from '~/consts/theme-builder.const'
 import { THEME_BUILDER_PRESETS } from '~/consts/theme-builder-presets.const'
+import { buildThemeVars, splitThemeOverrides, themeVarSections } from '~/utils/theme-builder-vars.util'
+import { origamDarkTheme, origamLightTheme } from 'origam/themes'
+import { themeVarsToVars } from 'origam/utils'
 import { THEME_BUILDER_UNSET_VALUE } from '~/consts/theme-builder-controls.const'
 import { useThemeBuilderCatalog } from '~/composables/useThemeBuilderCatalog'
 import type {
@@ -17,6 +20,7 @@ import type {
 } from '~/interfaces/theme-builder.interface'
 import type { IOrigamTheme } from 'origam/interfaces'
 import type { TMode } from 'origam/types'
+import type { TPropValue } from '@origam/playground/types'
 
 /**
  * useThemeBuilder — engine for the /theming visual theme builder.
@@ -169,15 +173,34 @@ export function useThemeBuilder () {
         state.defaults[key][prop] = value
     }
 
+    /*********************************************************
+     * Variables du thème (§6.2)
+     *
+     * @description
+     * Les feuilles de `vars` du thème origam (surfaces, textes, actions,
+     * arrondis…) s'éditent comme les jetons : la surcharge vit dans
+     * `state.cssVars[mode]` sous la variable dérivée, la preview l'applique
+     * déjà, et l'export la remet dans `vars` (splitThemeOverrides).
+     ********************************************************/
+    const themeVars = buildThemeVars(origamLightTheme.vars ?? {}, origamDarkTheme.vars ?? {})
+    const themeVarDefaults: Record<TEditMode, Map<string, string>> = {
+        light: new Map(themeVars.map(v => [v.cssVar, v.light])),
+        dark: new Map(themeVars.map(v => [v.cssVar, v.dark]))
+    }
+    const themeVarSectionList = themeVarSections(themeVars)
+
+    /** Default of a token in a given mode: the theme variable's own default first (it differs per mode), then the component token's. */
+    const defaultTokenFor = (mode: TEditMode, cssVar: string): string => themeVarDefaults[mode].get(cssVar) ?? defaultToken(cssVar)
+
     /** Current value of a token for a given mode (edited or default). */
     const tokenValue = (mode: TEditMode, cssVar: string): string => {
         const edited = state.cssVars[mode][cssVar]
-        return edited !== undefined ? edited : defaultToken(cssVar)
+        return edited !== undefined ? edited : defaultTokenFor(mode, cssVar)
     }
 
     /** Set a token value for a given mode, storing only when it differs from the theme default. */
     const setToken = (mode: TEditMode, cssVar: string, value: string): void => {
-        if (value === defaultToken(cssVar)) {
+        if (value === defaultTokenFor(mode, cssVar)) {
             delete state.cssVars[mode][cssVar]
             return
         }
@@ -202,28 +225,24 @@ export function useThemeBuilder () {
         clearStorage()
     }
 
-    /** Props passed to the live `<component :is>` for a given slug. */
-    const previewProps = (slug: string): Record<string, unknown> => {
+    /**
+     * Preview-only CALL-SITE props for a given slug — never serialised.
+     *
+     * Since lot E (#1145) the theme being built reaches the preview the way the
+     * exported theme reaches an app: its `components` block (`state.defaults`)
+     * wraps the pane in `<origam-defaults-provider>` (`ThemeBuilderPreview`).
+     * What remains here is the one showcase default: a component exposing a
+     * `variant` select renders `outlined`, so preset/token changes (borders,
+     * colours) are visible out of the box — unless the theme sets a variant.
+     */
+    const previewProps = (slug: string): Record<string, TPropValue> => {
         const entry = entries.value.find(e => e.slug === slug)
-        if (!entry) return {}
-        const out: Record<string, unknown> = { ...(entry.previewAdapter.previewProps ?? {}) }
-        for (const ctrl of entry.controls) {
-            const value = propValue(slug, ctrl.prop)
-            if (value === '' || value === false || value === undefined) continue
-            out[ctrl.prop] = value
-        }
-        // Preview-only default: any component exposing a `variant` prop renders
-        // with `outlined` so preset/token changes (borders, colours) are visible
-        // out of the box — unless the user explicitly picked another variant.
-        // Never serialised (previewProps only).
+        if (!entry || isPropEdited(slug, 'variant')) return {}
         const variantCtrl = entry.controls.find(
             c => c.prop === 'variant' && c.kind === 'select' && (c.options?.length ?? 0) > 0
         )
-        if (variantCtrl && !isPropEdited(slug, 'variant')) {
-            const outlined = variantCtrl.options?.find(o => o.value === 'outlined')
-            if (outlined) out.variant = outlined.value
-        }
-        return out
+        const outlined = variantCtrl?.options?.find(o => o.value === 'outlined')
+        return outlined ? { variant: outlined.value } : {}
     }
 
     /**
@@ -246,17 +265,25 @@ export function useThemeBuilder () {
         return out
     }
 
-    const slotText = (slug: string): string => {
-        const entry = entries.value.find(e => e.slug === slug)
-        return entry?.previewAdapter.slotText ?? ''
-    }
-
     /** Number of overridden props across all modes + both cssVars sets. */
     const editCount = computed(() => {
         const propCount = Object.values(state.defaults).reduce((n, m) => n + Object.keys(m).length, 0)
         const lightCount = Object.keys(state.cssVars.light).length
         const darkCount = Object.keys(state.cssVars.dark).length
         return propCount + lightCount + darkCount
+    })
+
+    /**
+     * Ce qui a changé, par nature (§6.1) : props, variables du thème, jetons de
+     * composant. Une variable éditée dans les deux modes ne compte qu'une fois.
+     */
+    const editBreakdown = computed(() => {
+        const props = Object.values(state.defaults).reduce((n, m) => n + Object.keys(m).length, 0)
+        const edited = new Set([...Object.keys(state.cssVars.light), ...Object.keys(state.cssVars.dark)])
+        const themeVarNames = new Set(themeVars.map(v => v.cssVar))
+        const vars = [...edited].filter(name => themeVarNames.has(name)).length
+
+        return { props, vars, tokens: edited.size - vars, total: props + edited.size }
     })
 
     /** Number of overridden tokens for a specific mode only (for tab badges). */
@@ -270,23 +297,25 @@ export function useThemeBuilder () {
      */
     const buildThemeEntry = (mode: TEditMode): IOrigamTheme => {
         const baseName = kebabName(state.name)
-        const theme: IOrigamTheme = {
-            name: `${baseName}-${mode}`,
-            mode,
-            label: `${state.label.trim() || state.name} (${mode})`
-        }
-        const cssEntries = Object.entries(state.cssVars[mode])
-        if (cssEntries.length) {
-            const cssVars: Record<string, string> = {}
-            cssEntries.forEach(([k, v]) => { cssVars[k] = v })
-            theme.cssVars = cssVars
-        }
+        // Modèle IOrigamTheme (#1769) : UNE marque. L'entrée light est la base SANS
+        // `mode` (valable dans les 2 modes : label, props, vars communes) ; l'entrée
+        // `mode: 'dark'` ne porte que ce qui change.
+        const theme: IOrigamTheme = mode === 'dark'
+            ? { name: baseName, mode }
+            : { name: baseName, label: state.label.trim() || state.name }
+        // PROPS-FIRST: components before cssVars. This key order is the ONLY ordering —
+        // generatedJson and generatedCode both derive from it (#1055).
         const defaultEntries = Object.entries(state.defaults)
-        if (defaultEntries.length) {
+        if (mode === 'light' && defaultEntries.length) {
             const component: Record<string, Record<string, unknown>> = {}
             defaultEntries.forEach(([compKey, props]) => { component[compKey] = { ...props } })
             theme.components = component
         }
+        // §6.1-b — les variables du thème repartent dans `vars` ; seuls les jetons
+        // de composant (sans place dans `vars`) restent dans l'échappatoire `cssVars`.
+        const { vars, cssVars } = splitThemeOverrides(state.cssVars[mode], themeVars)
+        if (vars) theme.vars = vars
+        if (cssVars) theme.cssVars = cssVars
         return theme
     }
 
@@ -301,49 +330,55 @@ export function useThemeBuilder () {
         buildThemeEntry('dark')
     ])
 
-    /** Serialise the diff-only state into a printable `[name].ts` module. */
-    const generatedCode = computed(() => {
+    /** Serialise the diff-only state into a printable `[name].ts` module, for the given modes. */
+    const codeFor = (modes: TEditMode[]): string => {
         const identifier = camelCaseName(state.name)
         const lines: string[] = []
         lines.push('import type { IOrigamTheme } from \'origam/interfaces\'')
         lines.push('')
         lines.push(`export const ${identifier}: IOrigamTheme[] = [`)
 
-        const modes: TEditMode[] = ['light', 'dark']
         modes.forEach((mode, mIdx) => {
             const entry = buildThemeEntry(mode)
             const trailingComma = mIdx < modes.length - 1 ? ',' : ''
 
             lines.push('    {')
             lines.push(`        name: ${JSON.stringify(entry.name)},`)
-            lines.push(`        mode: ${JSON.stringify(entry.mode)},`)
-            lines.push(`        label: ${JSON.stringify(entry.label)},`)
+            if (entry.mode) lines.push(`        mode: ${JSON.stringify(entry.mode)},`)
+            if (entry.label) lines.push(`        label: ${JSON.stringify(entry.label)},`)
 
-            const cssEntries = Object.entries(state.cssVars[mode])
-            const defaultEntries = Object.entries(state.defaults)
-
-            if (cssEntries.length) {
-                lines.push('        cssVars: {')
-                cssEntries.forEach(([k, v], i) => {
-                    const comma = i < cssEntries.length - 1 ? ',' : ''
-                    lines.push(`            ${JSON.stringify(k)}: ${JSON.stringify(v)}${comma}`)
-                })
-                lines.push(defaultEntries.length ? '        },' : '        }')
-            }
-
-            if (defaultEntries.length) {
-                lines.push('        components: {')
-                defaultEntries.forEach(([compKey, props], ci) => {
-                    lines.push(`            ${JSON.stringify(compKey)}: {`)
-                    const propEntries = Object.entries(props)
-                    propEntries.forEach(([p, value], pi) => {
-                        const comma = pi < propEntries.length - 1 ? ',' : ''
-                        lines.push(`                ${p}: ${serialiseValue(value)}${comma}`)
+            // Blocks follow the key order of `entry` (see buildThemeEntry) — no second ordering here.
+            const blocks: string[][] = []
+            for (const key of Object.keys(entry)) {
+                if (key === 'components' && entry.components) {
+                    const comps = Object.entries(entry.components)
+                    const block = ['        components: {']
+                    comps.forEach(([compKey, props], ci) => {
+                        block.push(`            ${JSON.stringify(compKey)}: {`)
+                        const propEntries = Object.entries(props as Record<string, unknown>)
+                        propEntries.forEach(([p, value], pi) => {
+                            block.push(`                ${p}: ${serialiseValue(value)}${pi < propEntries.length - 1 ? ',' : ''}`)
+                        })
+                        block.push(`            }${ci < comps.length - 1 ? ',' : ''}`)
                     })
-                    lines.push(`            }${ci < defaultEntries.length - 1 ? ',' : ''}`)
-                })
-                lines.push('        }')
+                    block.push('        }')
+                    blocks.push(block)
+                } else if (key === 'vars' && entry.vars) {
+                    const json = JSON.stringify(entry.vars, null, 4).split('\n')
+                    blocks.push([`        vars: ${json[0]}`, ...json.slice(1).map(line => `        ${line}`)])
+                } else if (key === 'cssVars' && entry.cssVars) {
+                    const vars = Object.entries(entry.cssVars)
+                    blocks.push([
+                        '        cssVars: {',
+                        ...vars.map(([k, v], i) => `            ${JSON.stringify(k)}: ${JSON.stringify(v)}${i < vars.length - 1 ? ',' : ''}`),
+                        '        }'
+                    ])
+                }
             }
+            blocks.forEach((block, i) => {
+                if (i < blocks.length - 1) block[block.length - 1] += ','
+                lines.push(...block)
+            })
 
             lines.push(`    }${trailingComma}`)
         })
@@ -351,7 +386,9 @@ export function useThemeBuilder () {
         lines.push(']')
         lines.push('')
         return lines.join('\n')
-    })
+    }
+
+    const generatedCode = computed(() => codeFor(['light', 'dark']))
 
     /** The same `IOrigamTheme[]` array serialised as pretty JSON. */
     const generatedJson = computed(() => `${JSON.stringify(themeObjects.value, null, 4)}\n`)
@@ -391,6 +428,12 @@ export function useThemeBuilder () {
             state.mode = theme.mode as TMode
         }
         const mode: TEditMode = theme.mode === 'dark' ? 'dark' : 'light'
+
+        if (theme.vars && typeof theme.vars === 'object') {
+            for (const [k, v] of Object.entries(themeVarsToVars(theme.vars))) {
+                if (typeof v === 'string' || typeof v === 'number') setToken(mode, k, String(v))
+            }
+        }
 
         if (theme.cssVars && typeof theme.cssVars === 'object') {
             for (const [k, v] of Object.entries(theme.cssVars)) {
@@ -466,6 +509,20 @@ export function useThemeBuilder () {
     }
 
     const presets: IThemeBuilderPreset[] = THEME_BUILDER_PRESETS
+
+    /**
+     * Preload from URL query (`?preset=<key>&mode=light|dark`). Zero-trust input:
+     * `preset` is accepted only if it names a registered preset, `mode` only if
+     * it is light|dark; anything else is ignored and the builder is left untouched.
+     */
+    const seedFromQuery = (preset: unknown, mode: unknown): void => {
+        if (typeof preset !== 'string' || !THEME_BUILDER_PRESETS.some(p => p.key === preset)) return
+        seedPreset(preset)
+        if (mode === 'dark') {
+            state.mode = 'dark'
+            state.activeMode = 'dark'
+        }
+    }
 
     /**
      * Load the persisted state from localStorage (client-only). Called from the
@@ -588,9 +645,12 @@ export function useThemeBuilder () {
         entries,
         nav,
         state,
+        themeVarSections: themeVarSectionList,
         editCount,
         editCountByMode,
         generatedCode,
+        codeFor,
+        editBreakdown,
         generatedJson,
         themeObjects,
         fileName,
@@ -602,7 +662,6 @@ export function useThemeBuilder () {
         setToken,
         previewProps,
         previewStyle,
-        slotText,
         isPropEdited,
         isTokenEdited,
         componentEditCount,
@@ -614,6 +673,7 @@ export function useThemeBuilder () {
         downloadJson,
         importTheme,
         seedPreset,
+        seedFromQuery,
         clearPreset,
         loadStorage,
         startAutoPersist

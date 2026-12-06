@@ -17,11 +17,12 @@
  */
 
 import { expect, test } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 test.describe('Composables catalogue — /composables', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/composables')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('returns 200 — page loads without error', async ({ page }) => {
@@ -49,14 +50,14 @@ test.describe('Composables catalogue — /composables', () => {
         await expect(input).toHaveValue('color')
     })
 
-    test('catalog grid is present with at least one domain group', async ({ page }) => {
+    test('the mosaic is present and the category band filters it', async ({ page }) => {
         await expect(page.locator('[data-cy="composables-grid"]')).toBeVisible()
-        const groups = page.locator('[data-cy^="composables-domain-"]')
-        await expect(groups.first()).toBeVisible()
-    })
-
-    test('commons domain group is present', async ({ page }) => {
-        await expect(page.locator('[data-cy="composables-domain-commons"]')).toBeVisible()
+        const band = page.locator('[data-cy^="composables-category-"]').first()
+        await expect(band).toBeVisible()
+        const total = await page.locator('article[data-cy^="composables-card-"]').count()
+        await band.click()
+        await expect(band).toHaveAttribute('aria-pressed', 'true')
+        expect(await page.locator('article[data-cy^="composables-card-"]').count()).toBeLessThan(total)
     })
 
     test('first composable card is clickable (use-color)', async ({ page }) => {
@@ -86,7 +87,7 @@ test.describe('Composable detail — /composables/use-color', () => {
 
     test.beforeEach(async ({ page }) => {
         await page.goto(`/composables/${FIRST_SLUG}`)
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
     })
 
     test('returns 200 and detail article is present', async ({ page }) => {
@@ -101,16 +102,19 @@ test.describe('Composable detail — /composables/use-color', () => {
         await expect(title).toContainText('useColor')
     })
 
-    test('breadcrumb back link points to /composables', async ({ page }) => {
-        const backLink = page.locator('[data-cy="composable-breadcrumb-catalog"]')
-        await expect(backLink).toBeVisible()
-        await expect(backLink).toHaveAttribute('href', '/composables')
+    test('breadcrumb category menu points back to /composables', async ({ page }) => {
+        const trigger = page.locator('[data-cy="composable-breadcrumb-catalog"]')
+        await expect(trigger).toBeVisible()
+        await trigger.click()
+        await expect(page.locator('[data-cy="breadcrumb-category-composable"]')).toHaveAttribute('href', '/composables')
     })
 
     test('import copy button is present and accessible', async ({ page }) => {
         const importBtn = page.locator(`[data-cy="composable-import-btn-${FIRST_SLUG}"]`)
         await expect(importBtn).toBeVisible()
-        await expect(importBtn).toHaveAttribute('aria-label')
+        await expect(page.locator(`[data-cy="composable-import-btn-${FIRST_SLUG}-copy"]`)).toBeVisible()
+        // §5.1 — la racine `origam` n'exporte aucun composable : sous-chemin canonique.
+        await expect(importBtn).toContainText("from 'origam/composables'")
     })
 
     test('table of contents is rendered', async ({ page }) => {
@@ -118,9 +122,9 @@ test.describe('Composable detail — /composables/use-color', () => {
         await expect(toc).toBeVisible()
     })
 
-    test('signature section is rendered with a code block', async ({ page }) => {
-        await expect(page.locator('[data-cy="composable-signature"]')).toBeVisible()
-        await expect(page.locator('[data-cy="composable-signature-code"]')).toBeVisible()
+    test('§5.2-B — plus de bande Signature : paramètres et valeur de retour suffisent', async ({ page }) => {
+        await expect(page.locator('[data-cy="composable-signature"]')).toHaveCount(0)
+        await expect(page.locator('#section-signature')).toHaveCount(0)
     })
 
     test('params section is rendered with at least one row', async ({ page }) => {
@@ -150,7 +154,7 @@ test.describe('Composable detail — /composables/use-color', () => {
 
     test('not-found page for unknown slug', async ({ page }) => {
         await page.goto('/composables/xxxxxxxxxxx-unknown')
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
         await expect(page.locator('[data-cy="composable-not-found"]')).toBeVisible()
         const backBtn = page.locator('[data-cy="composable-not-found-back"]')
         await expect(backBtn).toBeVisible()

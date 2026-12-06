@@ -5,7 +5,7 @@ import { ORIGAM_DISPLAY_KEY } from '../../consts/Commons/display.const'
 import type { IDisplayInstance, IDisplayOptions, IDisplayProps } from '../../interfaces/Commons/display.interface'
 import type { TSSROptions } from '../../types/Commons/display.type'
 
-import { getClientHeight, getClientWidth, getPlatform, parseDisplayOptions } from '../../utils/Commons/display.util'
+import { getBreakpointName, getClientHeight, getClientWidth, getPlatform, parseDisplayOptions } from '../../utils/Commons/display.util'
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
 
 /*********************************************************
@@ -87,6 +87,15 @@ export function createDisplay (options?: IDisplayOptions, ssr?: TSSROptions): ID
     }
 
 
+    /*********************************************************
+     * Breakpoints
+     *
+     * @description
+     * flush 'sync' : `update()` doit etre lisible immediatement. Avec le
+     * flush 'pre' par defaut, Vue 3.5.45 ne vide plus cet effet avant la
+     * premiere lecture et les flags de breakpoint restent perimes
+     * (display.composable.spec).
+     ********************************************************/
     watchEffect(() => {
         const xs = width.value < thresholds.sm
         const sm = width.value < thresholds.md && !xs
@@ -94,13 +103,7 @@ export function createDisplay (options?: IDisplayOptions, ssr?: TSSROptions): ID
         const lg = width.value < thresholds.xl && !(md || sm || xs)
         const xl = width.value < thresholds.xxl && !(lg || md || sm || xs)
         const xxl = width.value >= thresholds.xxl
-        const name =
-            xs ? 'xs'
-                : sm ? 'sm'
-                    : md ? 'md'
-                        : lg ? 'lg'
-                            : xl ? 'xl'
-                                : 'xxl'
+        const name = getBreakpointName({xs, sm, md, lg, xl})
         const breakpointValue = typeof mobileBreakpoint === 'number' ? mobileBreakpoint : thresholds[mobileBreakpoint]
         const mobile = width.value < breakpointValue
 
@@ -125,7 +128,7 @@ export function createDisplay (options?: IDisplayOptions, ssr?: TSSROptions): ID
         state.mobileBreakpoint = mobileBreakpoint
         state.platform = platform.value
         state.thresholds = thresholds
-    })
+    }, {flush: 'sync'})
 
     if (IN_BROWSER) {
         window.addEventListener('resize', updateSize, {passive: true})

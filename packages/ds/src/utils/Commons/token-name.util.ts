@@ -92,13 +92,50 @@ function markedComponentVarName (path: ReadonlyArray<string>): string {
     let name = `origam-${blockName}`
     const propParts: Array<string> = []
 
-    for (let i = 0; i < rest.length; i++) {
-        if (rest[i] === TOKEN_GROUP_CHILD && i + 1 < rest.length) { name += `__${rest[++i]}`; continue }
-        if (rest[i] === TOKEN_GROUP_STATE && i + 1 < rest.length) { name += `--${rest[++i]}`; continue }
-        propParts.push(rest[i])
+    let i = 0
+    while (i < rest.length) {
+        const part = rest[i++]
+        const hasNext = i < rest.length
+        if (part === TOKEN_GROUP_CHILD && hasNext) { name += `__${rest[i++]}`; continue }
+        if (part === TOKEN_GROUP_STATE && hasNext) { name += `--${rest[i++]}`; continue }
+        propParts.push(part)
     }
 
     return propParts.length === 0 ? name : `${name}---${propParts.join('-')}`
+}
+
+/*********************************************************
+ * componentTokenVarName
+ *
+ * @description
+ * CSS variable name (WITHOUT the leading `--`) of a token coming from a component source.
+ ********************************************************/
+function componentTokenVarName (path: ReadonlyArray<string>): string {
+    if (path.includes(TOKEN_GROUP_CHILD) || path.includes(TOKEN_GROUP_STATE)) {
+        return markedComponentVarName(path)
+    }
+
+    const [blockName, ...rest] = path
+
+    if (rest.length === 0) {
+        return `origam-${blockName}`
+    }
+
+    if (rest.length > 1 && TOKEN_INTENT_STATES.has(rest[0])) {
+        const [state, ...propParts] = rest
+        return `origam-${blockName}--${state}---${propParts.join('-')}`
+    }
+
+    if (rest.length > 1 && isBemChildKey(rest[0])) {
+        const [child, ...propParts] = rest
+        if (propParts.length > 1 && TOKEN_INTENT_STATES.has(propParts[0])) {
+            const [state, ...innerProp] = propParts
+            return `origam-${blockName}__${child}--${state}---${innerProp.join('-')}`
+        }
+        return `origam-${blockName}__${child}---${propParts.join('-')}`
+    }
+
+    return `origam-${blockName}---${rest.join('-')}`
 }
 
 /**
@@ -107,33 +144,7 @@ function markedComponentVarName (path: ReadonlyArray<string>): string {
  * `tokens/component/*.json` source; `false` for primitive / semantic tokens.
  */
 export function tokenPathToCssVarName (path: ReadonlyArray<string>, isComponent: boolean): string {
-    if (isComponent) {
-        if (path.includes(TOKEN_GROUP_CHILD) || path.includes(TOKEN_GROUP_STATE)) {
-            return markedComponentVarName(path)
-        }
-
-        const [blockName, ...rest] = path
-
-        if (rest.length === 0) {
-            return `origam-${blockName}`
-        }
-
-        if (rest.length > 1 && TOKEN_INTENT_STATES.has(rest[0])) {
-            const [state, ...propParts] = rest
-            return `origam-${blockName}--${state}---${propParts.join('-')}`
-        }
-
-        if (rest.length > 1 && isBemChildKey(rest[0])) {
-            const [child, ...propParts] = rest
-            if (propParts.length > 1 && TOKEN_INTENT_STATES.has(propParts[0])) {
-                const [state, ...innerProp] = propParts
-                return `origam-${blockName}__${child}--${state}---${innerProp.join('-')}`
-            }
-            return `origam-${blockName}__${child}---${propParts.join('-')}`
-        }
-
-        return `origam-${blockName}---${rest.join('-')}`
-    }
+    if (isComponent) return componentTokenVarName(path)
 
     if (path.length === 2) {
         return `origam-${path[0]}---${path[1]}`

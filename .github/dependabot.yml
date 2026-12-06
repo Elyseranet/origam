@@ -17,6 +17,11 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    ignore:
+      # TS 7 major stays ignored: we stay on ^6 (#1377, #1137); PR #1646 broke the whole toolchain.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
     groups:
       vue:
         patterns:
@@ -33,7 +38,6 @@ updates:
           - "vite-*"
           - "vitest"
           - "@vitest/*"
-          - "vitepress"
           - "@playwright/test"
           - "playwright"
           - "cypress"
@@ -62,7 +66,6 @@ updates:
           - "vite*"
           - "vitest*"
           - "@vitest/*"
-          - "vitepress"
           - "@playwright/*"
           - "playwright"
           - "cypress"

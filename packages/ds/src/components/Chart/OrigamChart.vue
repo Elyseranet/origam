@@ -433,13 +433,9 @@
 	import { CHART_TYPE } from '../../enums/Chart/chart.enum'
 
 	import type { IChartPoint } from '../../interfaces/Chart/chart-point.interface'
-	import type { IChartProps } from '../../interfaces/Chart/chart.interface'
+	import type { IChartProps, IChartEmits, IChartSlots } from '../../interfaces/Chart/chart.interface'
 	import type { IChartSeries } from '../../interfaces/Chart/chart-series.interface'
 
-	import type {
-		IChartEmits,
-		IChartSlots
-	} from '../../interfaces/Chart/chart.interface'
 
 	import type { TChartCartesianKind } from '../../types/Chart/chart-cartesian.type'
 	import type { TChartPolarKind } from '../../types/Chart/chart-polar.type'
@@ -585,6 +581,27 @@
 
 		bgColor: props.bgColor,
 		elevation: props.elevation,
+		border: props.border,
+		borderTop: props.borderTop,
+		borderRight: props.borderRight,
+		borderBottom: props.borderBottom,
+		borderLeft: props.borderLeft,
+		borderBlock: props.borderBlock,
+		borderInline: props.borderInline,
+		borderInlineStart: props.borderInlineStart,
+		borderInlineEnd: props.borderInlineEnd,
+		borderBlockStart: props.borderBlockStart,
+		borderBlockEnd: props.borderBlockEnd,
+		borderColor: props.borderColor,
+		borderStyle: props.borderStyle,
+		borderTopColor: props.borderTopColor,
+		borderRightColor: props.borderRightColor,
+		borderBottomColor: props.borderBottomColor,
+		borderLeftColor: props.borderLeftColor,
+		borderInlineStartColor: props.borderInlineStartColor,
+		borderInlineEndColor: props.borderInlineEndColor,
+		borderBlockStartColor: props.borderBlockStartColor,
+		borderBlockEndColor: props.borderBlockEndColor,
 
 		padding: props.padding,
 		paddingTop: props.paddingTop,
@@ -593,6 +610,10 @@
 		paddingLeft: props.paddingLeft,
 		paddingBlock: props.paddingBlock,
 		paddingInline: props.paddingInline,
+		paddingInlineStart: props.paddingInlineStart,
+		paddingInlineEnd: props.paddingInlineEnd,
+		paddingBlockStart: props.paddingBlockStart,
+		paddingBlockEnd: props.paddingBlockEnd,
 
 		margin: props.margin,
 		marginTop: props.marginTop,
@@ -601,12 +622,20 @@
 		marginLeft: props.marginLeft,
 		marginBlock: props.marginBlock,
 		marginInline: props.marginInline,
+		marginInlineStart: props.marginInlineStart,
+		marginInlineEnd: props.marginInlineEnd,
+		marginBlockStart: props.marginBlockStart,
+		marginBlockEnd: props.marginBlockEnd,
 
 		rounded: props.rounded,
 		roundedTopLeft: props.roundedTopLeft,
 		roundedTopRight: props.roundedTopRight,
 		roundedBottomLeft: props.roundedBottomLeft,
-		roundedBottomRight: props.roundedBottomRight
+		roundedBottomRight: props.roundedBottomRight,
+		roundedStartStart: props.roundedStartStart,
+		roundedStartEnd: props.roundedStartEnd,
+		roundedEndStart: props.roundedEndStart,
+		roundedEndEnd: props.roundedEndEnd
 	}))
 
 	const cartesianProps = computed(() => ({

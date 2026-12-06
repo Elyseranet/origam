@@ -32,8 +32,8 @@
 					@click="handleControlClick"
 					@mousedown="handleControlMousedown"
 					@click:clear="handleClear"
-					@click:prepend-inner="handleClickPrependInner"
-					@click:append-inner="handleClickAppendInner"
+					@click:prepend-inner="prependInnerRelay"
+					@click:append-inner="appendInnerRelay"
 			>
 				<template
 						v-if="slots.loader"
@@ -70,14 +70,14 @@
 					<slot name="prefix"/>
 				</template>
 
-				<template #default="{class: fieldSlotClass, ref, ...fieldSlotProps}">
+				<template #default="{class: fieldSlotClass, ref, isActive: fieldIsActive, isFocused: fieldIsFocused, ...fieldSlotProps}">
 					<div
 							:class="fieldSlotClass"
 							data-no-activator=""
 					>
 						<slot
 								name="default"
-								v-bind="{ref, ...fieldSlotProps}"
+								v-bind="{ref, isActive: fieldIsActive, isFocused: fieldIsFocused, ...fieldSlotProps}"
 						/>
 						<template v-if="isRichMode">
 							<slot
@@ -131,7 +131,7 @@
 						<textarea
 								v-else
 								ref="textareaRef"
-								v-intersect="intersect"
+								v-intersect.once="intersect"
 								:autofocus="autofocus"
 								:disabled="isDisabled"
 								:name="name"
@@ -274,7 +274,7 @@
 	import { useDragResizer } from '../../composables/Commons/dragResizer.composable'
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTextareaRich } from '../../composables/TextareaField/textarea-field-rich.composable'
 	import { useTheme } from '../../composables/Commons/theme.composable'
@@ -288,13 +288,11 @@
 
 	import { AXIS } from '../../enums/Commons/drag.enum'
 	import { DENSITY } from '../../enums/Commons/density.enum'
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 	import { TEXTAREA_MODE, TEXTAREA_OUTPUT } from '../../enums/TextareaField/textarea-field.enum'
 	import { TEXTAREA_TOOLBAR_POSITION } from '../../enums/TextareaField/textarea-field-rich-toolbar.enum'
 
-	import type { ITextareaFieldProps, ITextareaFieldSlots } from '../../interfaces/TextareaField/textarea-field.interface'
+	import type { ITextareaFieldProps, ITextareaFieldSlots, ITextareaFieldEmits } from '../../interfaces/TextareaField/textarea-field.interface'
 
-	import type { ITextareaFieldEmits } from '../../interfaces/TextareaField/textarea-field.interface'
 
 	import type { TOrigamField } from '../../types/Field/field.type'
 	import type { TOrigamInput } from '../../types/Input/input.type'
@@ -312,7 +310,7 @@
 
 	const props = withDefaults(defineProps<ITextareaFieldProps>(), {
 		density: DENSITY.DEFAULT,
-		clearIcon: MDI_ICONS.CLOSE_CIRCLE_OUTLINE,
+		clearIcon: 'mdi:mdi-close-circle-outline',
 		rounded: true,
 		rows: 3,
 		mode: TEXTAREA_MODE.PLAIN,
@@ -435,8 +433,8 @@
 	 ********************************************************/
 
 	const {
-		onClickAppendInner: handleClickAppendInner,
-		onClickPrependInner: handleClickPrependInner
+		appendInnerRelay,
+		prependInnerRelay
 	} = useAdjacentInner(props)
 
 	/*********************************************************
@@ -455,9 +453,7 @@
 	 *
 	 ********************************************************/
 	const intersect = computed(() => {
-		return [{
-			handler: handleIntersect
-		}, null, ['once']]
+		return {handler: handleIntersect}
 	})
 
 	/*********************************************************
@@ -657,11 +653,17 @@
 	watch(minHeight, () => {
 		controlHeight.value = minHeight.value
 	})
-	watch([verticalDragger, minHeight, maxHeight], () => {
-		if (!verticalDragger.value) return
-
-		useDragResizer(verticalDragger.value, controlHeight, minHeight.value, maxHeight.value, AXIS.Y)
-	})
+	/*********************************************************
+	 * Resize grip
+	 *
+	 * @description
+	 * #1152 — called ONCE, in setup, never from a watch on the grip or the bounds.
+	 * @description
+	 * From a watch, `onUnmounted` ran outside any instance: Vue warned, the window cleanup was never registered.
+	 * @description
+	 * Each bound change also stacked one more mousedown listener; the composable now follows the ref and reads the bounds per gesture.
+	 ********************************************************/
+	useDragResizer(verticalDragger, controlHeight, minHeight, maxHeight, AXIS.Y)
 	watch(controlHeight, (newHeight) => {
 		nextTick(() => {
 			if (!textareaRef.value) return
@@ -769,10 +771,10 @@
 		 * Withheld from the INPUT (no notch, its top edge crosses the floating
 		 * label) and handed to the FIELD's notched outline instead.
 		 ********************************************************/
-		return origamInputRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'focused', 'centerAffix', ...BORDER_PROP_KEYS])
+		return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'centerAffix', 'elevation', ...BORDER_PROP_KEYS])
 	})
 	const fieldProps = computed(() => {
-		return origamFieldRef.value?.filterProps(props, ['class', 'id', 'style', 'active', 'dirty', 'disabled', 'focused', 'error', 'centerAffix'])
+		return filterPropsOf(OrigamField, props, ['class', 'id', 'style', 'active', 'dirty', 'disabled', 'focused', 'error', 'centerAffix'])
 	})
 
 	/*********************************************************
@@ -893,6 +895,8 @@
 		}
 
 		:deep(textarea) {
+			// UA `fieldtext` is black: inherit the field colour like `.origam-field__input` (#1150)
+			color: inherit;
 			opacity: var(--origam-textarea-field__textarea---opacity, 0);
 			flex: 1;
 			min-width: 0;

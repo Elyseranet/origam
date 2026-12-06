@@ -1,116 +1,35 @@
 import { defineConfig, devices } from '@playwright/test'
-import { resolve, dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { MARKETING_SPEC_PATTERNS } from './e2e/_support/marketing-specs.const'
 import { scratchDirPatterns } from './scratch-dirs.const'
 
-const __dirname = dirname(fileURLToPath(import.meta.url))
-const REPO_ROOT = resolve(__dirname, '..', '..')
-
 /**
- * Specs already migrated to the unified-story format and verified green.
- * CI runs ONLY these (set `E2E_GREEN_ONLY=1`) so the e2e job stays green while
- * the remaining specs are repaired wave by wave — add each spec here as it
- * goes green. A local run with no env var still executes the whole suite.
+ * Specs the CI `test-e2e` job runs (`E2E_GREEN_ONLY=1`). They read pages written to disk
+ * (`file://`, attributes set before the parse), so they need no server and escape the three
+ * measurement traps of this repo: a shared port, an iframe that does not recalculate, and jsdom
+ * not resolving `var()`. A spec absent from this list and from `MARKETING_GREEN_SPECS` /
+ * `e2e-bench/` is recorded by the `spec-coverage` baseline as not running anywhere.
  */
 const GREEN_SPECS = [
-    'btn.spec.ts',
-    'chip.spec.ts',
-    'card.spec.ts',
-    'avatar.spec.ts',
-    'alert.spec.ts',
-    'badge.spec.ts',
-    'checkbox.spec.ts',
-    'switch.spec.ts',
-    'tooltip.spec.ts',
-    // wave 2
-    'divider.spec.ts',
-    'kbd.spec.ts',
-    'title.spec.ts',
-    'breadcrumb.spec.ts',
-    'text-field.spec.ts',
-    'radio.spec.ts',
-    'slider-field.spec.ts',
-    'tabs.spec.ts',
-    'label.spec.ts',
-    // wave 3
-    'select.spec.ts',
-    'number-field.spec.ts',
-    'password-field.spec.ts',
-    'rating-field.spec.ts',
-    'otp-input-field.spec.ts',
-    'textarea-field.spec.ts',
-    'list.spec.ts',
-    'menu.spec.ts',
-    'expansion-panel.spec.ts',
-    // wave 4
-    'dialog.spec.ts',
-    'drawer.spec.ts',
-    'snackbar.spec.ts',
-    'stepper.spec.ts',
-    'timeline.spec.ts',
-    'treeview.spec.ts',
-    'clipboard.spec.ts',
-    'code.spec.ts',
-    'empty-state.spec.ts',
-    // wave 5
-    'blockquote.spec.ts',
-    'skeleton.spec.ts',
-    'qr-code.spec.ts',
-    'watermark.spec.ts',
-    'masonry.spec.ts',
-    'grid.spec.ts',
-    'progress.spec.ts',
-    'carousel.spec.ts',
-    'counter.spec.ts',
-    // wave 6 — specs réconciliées (drift variant-title résolu, commit 8bbe9ca4).
-    // Flakiness cold-start mitigée en CI (workers=1, retries=1) ; durcissement +
-    // ajout des specs -debug et des 12 specs complexes suivis dans le ticket DS #9.
-    'app.spec.ts',
-    'toolbar.spec.ts',
-    'pagination.spec.ts',
-    'parallax.spec.ts',
-    'table.spec.ts',
-    'timeline-debug.spec.ts',
-    'color-picker.spec.ts',
-    'color-picker-field.spec.ts',
-    'theme-provider.spec.ts',
-    'textarea-richtext.spec.ts',
-    'defaults-provider.spec.ts',
-    'field-height.spec.ts',
-    // wave 7 — contrôles de story pour les 16 props directionnelles câblées
-    // en 249ac7d1. Vérifiée verte sur chromium + firefox + webkit.
-    'directional-story-controls.spec.ts'
+    'theme-focus-ring-contrast.spec.ts',
+    'elevation-rungs.spec.ts',
+    'derived-tokens-subtree.spec.ts',
+    'unnamed-theme-specificity.spec.ts',
+    'contrast-directive.spec.ts',
+    'contrast-directive-settle.spec.ts',
 ]
 
 /**
- * Playwright configuration for origam.
+ * Playwright configuration for the SERVER-LESS component specs of origam.
  *
- * The unit tests stay in Vitest (`pnpm -F @origam/tests test:unit`); Playwright
- * owns the end-to-end + visual-regression layer.
- *
- * Histoire is started as a webServer so e2e specs can mount any component
- * by navigating to its story URL. This avoids spinning up a parallel
- * Vite dev server for each component under test.
+ * The unit tests stay in Vitest (`pnpm -F @origam/tests test:unit`). The component specs that
+ * need a mounted component run against the playground bench (`playwright.playground.config.ts`,
+ * `e2e-bench/`, #1727); the marketing ones against the Nuxt server
+ * (`playwright.marketing.config.ts`). What is left here reads pages written to disk (`file://`),
+ * so there is no `webServer` and no `baseURL`.
  */
-/**
- * Port the Histoire server is expected on. Read once here so the `webServer`
- * command, the `webServer.url` probe, `use.baseURL` and the manifest guard
- * all agree — the preview command used to hardcode `-p 6006` while every
- * other knob honoured the env var.
- */
-const HISTOIRE_PORT = process.env.E2E_HISTOIRE_PORT ?? '6006'
-
 export default defineConfig({
     testDir: './e2e',
     outputDir: './e2e/.results',
-
-    // Aborts the whole run when the process answering HISTOIRE_PORT serves a
-    // story catalogue that isn't this worktree's — the failure mode
-    // `reuseExistingServer` opens up. Removing it centrally covers all 175
-    // specs without touching a single `page.goto(variantUrl(…))` call site.
-    // See e2e-global-setup.ts for the full rationale.
-    globalSetup: './e2e-global-setup.ts',
 
     // CI gates on the migrated subset; locally the full suite still runs.
     testMatch: process.env.E2E_GREEN_ONLY === '1' ? GREEN_SPECS : undefined,
@@ -118,29 +37,21 @@ export default defineConfig({
     // Marketing-only specs target the Nuxt dev server (:3000) via
     // playwright.marketing.config.ts and its own `MARKETING_BASE_URL`. They
     // live in the same `./e2e` directory, so a full local run of THIS config
-    // (no `E2E_GREEN_ONLY`) would otherwise pick them up too and point them
-    // at Histoire's baseURL, where their DOM never exists — every test in
-    // the file then times out identically on chromium/firefox/webkit,
-    // masquerading as a cross-engine product defect. See
-    // e2e/_support/marketing-specs.const.ts for the full rationale.
+    // (no `E2E_GREEN_ONLY`) would otherwise pick them up too and point them at
+    // no server at all. See e2e/_support/marketing-specs.const.ts.
     testIgnore: [...MARKETING_SPEC_PATTERNS, ...scratchDirPatterns('./e2e')],
 
-    // One spec per file; specs inside a file run sequentially (consistent
-    // visual-regression baselines), but separate files parallelise.
+    // One spec per file; specs inside a file run sequentially, but separate files parallelise.
     fullyParallel: true,
 
-    // Forbid `test.only` in CI so a focused spec doesn't silently mask the
-    // rest of the suite.
+    // Forbid `test.only` in CI so a focused spec doesn't silently mask the rest of the suite.
     forbidOnly: !!process.env.CI,
 
-    // Retry once in CI to absorb flakes from animations / network blips —
-    // never retry locally so the dev sees the failure as it happened.
+    // Retry once in CI to absorb flakes — never retry locally so the dev sees the failure as it happened.
     retries: process.env.CI ? 1 : 0,
 
-    // CI serves the prebuilt static Histoire (E2E_STATIC), so there is no
-    // per-story Vite cold-compile contention — run parallel to fit the time
-    // budget. Single worker only when CI hits the live dev server.
-    workers: process.env.CI ? (process.env.E2E_STATIC === '1' ? '100%' : 1) : undefined,
+    // No server to contend for: run parallel in CI.
+    workers: process.env.CI ? '100%' : undefined,
 
     reporter: [
         ['html', { outputFolder: 'e2e/.report', open: 'never' }],
@@ -148,11 +59,6 @@ export default defineConfig({
     ],
 
     use: {
-        // Histoire serves under /stories/ (vite.base = '/stories/' in histoire.config.js).
-        // Story URLs must include the full prefix: page.goto('/stories/story/STORY_ID...')
-        // Note: Playwright resolves absolute paths (starting with /) against the baseURL
-        // host only, NOT the full baseURL path. Keep baseURL at origin level.
-        baseURL: `http://localhost:${HISTOIRE_PORT}`,
         trace: 'on-first-retry',
         screenshot: 'only-on-failure',
         video: 'retain-on-failure'
@@ -171,24 +77,5 @@ export default defineConfig({
             name: 'webkit',
             use: { ...devices['Desktop Safari'] }
         }
-    ],
-
-    webServer: {
-        // E2E_STATIC=1 (CI): serve the PREBUILT static Histoire via
-        // `histoire preview` (the job runs `build:stories` first). No per-story
-        // Vite cold-compile → fast + deterministic, which is what lets the job
-        // fit its timeout and run parallel workers. Same /stories/story/... URLs.
-        // Default (local): the live `histoire dev` server, reused if running.
-        command: process.env.E2E_STATIC === '1'
-            ? `pnpm -F @origam/stories exec histoire preview -p ${HISTOIRE_PORT}`
-            // No `--` separator: pnpm forwards it literally to the script
-            // (`histoire dev "--" "--port" "6106"`), sade ignores the unknown
-            // positional, and the server silently binds the default 6006
-            // instead — verified.
-            : `pnpm -F @origam/stories dev --port ${HISTOIRE_PORT}`,
-        cwd: REPO_ROOT,
-        url: `http://localhost:${HISTOIRE_PORT}/stories/`,
-        reuseExistingServer: !process.env.CI,
-        timeout: 120_000
-    }
+    ]
 })

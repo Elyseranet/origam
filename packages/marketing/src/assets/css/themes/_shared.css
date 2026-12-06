@@ -15,6 +15,13 @@
     --origam-card---cursor: inherit;
 
     /* ── Typography — display scale ─────────────────────────────────────── */
+    /* ⛔ Ces 3 noms (hero / section / cta) sont marketing-only, pas des tokens
+       DS — n'existent dans AUCUNE feuille DS. Piège récurrent (RowList.vue,
+       #1034) : le DS épelle son échelle `--origam-font__size---{xs|sm|md|…}`
+       (double tiret bas BEM), et un copier-coller depuis les 3 lignes
+       ci-dessous produit un nom `--origam-font-size---*` qui n'existe nulle
+       part côté DS. Si tu veux un échelon DS (xs/sm/md/lg/xl/2xl…), épelle
+       `font__size`, pas `font-size`. */
     --origam-font-size---hero: 5.25rem;
     --origam-font-size---section: 3rem;
     --origam-font-size---cta: 4rem;
@@ -30,12 +37,25 @@
     --origam-font-weight---extrabold: 800;
 
     /* ── Heading font-family (overridden per brand) ──────────────────────── */
-    --origam-font-family---heading: Inter, 'Helvetica Neue', Arial, sans-serif;
+    --origam-font-family---heading: Sora, Inter, 'Helvetica Neue', Arial, sans-serif;
 
     /* ── Radii ───────────────────────────────────────────────────────────── */
     --origam-radius---card: 10px;
     --origam-radius---btn: 10px;
     --origam-radius---pill: 9999px;
+
+    /* ── Home enso (#1592) : violet profond du crépuscule du CTA et du pied de page.
+       Marketing-only, identiques dans les deux modes ; `---ink` est l'encre du
+       niveau 2 du pied de page (redéclarée en sombre plus bas). */
+    --origam-color__brand-deep---start: #3d1a7f;
+    --origam-color__brand-deep---end: #2a1063;
+    --origam-color__brand-deep---ink: #1b1127;
+
+    /* ── Home enso (#1594) : encre des sources en monospace (maquette v12 `--muted`). */
+    --origam-color__text---source: #4a4157;
+
+    /* ── Header height — 72px, source unique (layouts/default.vue `:height="72"`, #1554 T10) ── */
+    --marketing-header-height: 4.5rem;
 
     /* ── Spaces (marketing-specific scale beyond DS primitives) ─────────── */
     --origam-space---24: 6rem;
@@ -47,7 +67,7 @@
     /* ── Button display tokens (theme-overridable) ───────────────────────── */
     --origam-gradient---btn-primary: none;
     --origam-shadow---btn-primary: rgba(255, 255, 255, 0.20) 0px 1px 0px 0px inset, rgba(124, 58, 237, 0.50) 0px 8px 24px -8px;
-    --origam-color---btn-primary-text: var(--origam-color__text---ink, #0a0a0a);
+    --origam-color---btn-primary-text: var(--origam-color__text---primary, #0a0a0a);
     --origam-gradient---btn-secondary: none;
     --origam-color---btn-secondary-bg: transparent;
     --origam-color---btn-secondary-border: transparent;
@@ -55,51 +75,122 @@
     --origam-shadow---btn-secondary: none;
 
     /* ── Display-text gradients (peints via background-clip:text) ──────────
-       Défaut SOBRE = encre solide (dégradé dégénéré) pour que le titre du
+       Défaut ORIGAM (ex-sobre) = encre solide (dégradé dégénéré) pour que le titre du
        hero et les valeurs KPI restent VISIBLES sur le thème par défaut.
        Les thèmes de marque (material/glass/geek/…) les surchargent. */
-    --origam-gradient---hero-title: linear-gradient(var(--origam-color__text---ink, #0a0a0a), var(--origam-color__text---ink, #0a0a0a));
-    --origam-gradient---kpi-value: linear-gradient(var(--origam-color__text---ink, #0a0a0a), var(--origam-color__text---ink, #0a0a0a));
-
-    /*
-     * OrigamBtn / OrigamBtnGroup border-radius live-link.
-     *
-     * Style Dictionary bakes component tokens to literals at build time (e.g.
-     * --origam-btn---border-radius: 4px), so per-theme overrides of the semantic
-     * --origam-radius---btn variable are NOT automatically reflected in the
-     * component token. Re-pointing them here with specificity 0,2,0 means:
-     *   - themes that declare --origam-radius---btn (cartoon 14px, apple 12px,
-     *     glass 999px, geek 4px / 8px, ecom 6px, material 999px …) at 0,3,0
-     *     automatically propagate that value into the button and group border-radius
-     *     without any per-theme duplication of these component tokens.
-     *   - OrigamBtnGroup---border-radius follows btn via the chain:
-     *       --origam-btn-group---border-radius: var(--origam-btn---border-radius)
-     *     declared in OrigamBtnGroup.vue global <style>.
-     */
-    --origam-btn---border-radius: var(--origam-radius---btn, 4px);
-    --origam-btn-group---border-radius: var(--origam-btn---border-radius, var(--origam-radius---btn, 4px));
+    /* Halos / grille du hero et glow du CTA : aucun par défaut (identité origam).
+       Lus SANS repli par les pages du site ; avant #1515 seules les feuilles de
+       marque (retirées) les déclaraient. */
+    --origam-gradient---hero-glow: none;
+    --origam-gradient---hero-grid: none;
+    --origam-gradient---cta-glow-top: none;
+    --origam-gradient---hero-title: linear-gradient(var(--origam-color__text---primary, #0a0a0a), var(--origam-color__text---primary, #0a0a0a));
+    --origam-gradient---kpi-value: linear-gradient(var(--origam-color__text---primary, #0a0a0a), var(--origam-color__text---primary, #0a0a0a));
 
     /* ── OrigamCode — follow the active theme ────────────────────────────────
-       Style Dictionary bakes component tokens to literals at build time, so the
-       DS code surface keeps the base value (#fafafa) and ignores runtime theme
-       overrides of the semantic surfaces. Re-point the code tokens (base +
-       compact, used by the hero install pill) at the live semantic vars so the
-       code chrome follows each theme instead of staying grey. */
-    --origam-code---background-color: var(--origam-color__surface---sunken);
+       Re-point the code tokens (base + compact, used by the hero install
+       pill) at the live semantic vars so the code chrome follows each theme
+       instead of a single hardcoded grey.
+       #535 — background was `surface---sunken`: Shiki's fixed per-token
+       colours (packages/ds/src/consts/Code/code.const.ts) fail WCAG AA
+       against several brands' `sunken` tone. `surface---raised` is the
+       lightest surface every theme already defines and clears AA with
+       margin (measured worst case 4.77:1 light / 6.77:1 dark, #535 PR). */
+    --origam-code---background-color: var(--origam-color__surface---raised);
     --origam-code---color: var(--origam-color__text---primary);
     --origam-code---border-color: var(--origam-color__border---subtle);
     --origam-code__compact---background-color: var(--origam-color__surface---overlay);
     --origam-code__compact---color: var(--origam-color__text---secondary);
 }
 
-/* Hero install pill — the DS compact OrigamCode ships no inner padding/gap,
-   so "$ npm install origam [copy]" sits flush against the pill edges. Give it
-   breathing room + spacing between prompt / code / copy. Applies to every
-   theme (the cramping is theme-independent). */
-[data-cy="hero-install-command"] {
-    --origam-code__compact---padding-block: 0.75rem;
-    --origam-code__compact---padding-inline: 1.125rem;
-    --origam-code__compact---gap: 0.5rem;
-    padding: 0.75rem 1.125rem !important;
-    column-gap: 0.5rem;
+/*
+ * Cartes du catalogue (#1680, v4). Cinq pastels, un par famille de catégories, et la planche qui porte l'aquarelle.
+ * La planche reste CLAIRE en sombre : les aquarelles sont peintes pour un fond clair, comme un tirage encadré.
+ * `-dot` est la pastille de la carte ; `-border` en dérive, donc il suit la pastille.
+ */
+:root:root {
+    --origam-color__pastel--sakura---bg: #fbe4ee;
+    --origam-color__pastel--lavande---bg: #ece4ff;
+    --origam-color__pastel--ciel---bg: #e1ecfb;
+    --origam-color__pastel--abricot---bg: #fde8d4;
+    --origam-color__pastel--matcha---bg: #e3f0dc;
+    --origam-color__pastel--sakura---dot: #d9779f;
+    --origam-color__pastel--lavande---dot: #8d7be0;
+    --origam-color__pastel--ciel---dot: #6f9bd8;
+    --origam-color__pastel--abricot---dot: #e09a5c;
+    --origam-color__pastel--matcha---dot: #7fae6a;
+    --origam-color__pastel--sakura---border: color-mix(in srgb, var(--origam-color__pastel--sakura---dot) 45%, transparent);
+    --origam-color__pastel--lavande---border: color-mix(in srgb, var(--origam-color__pastel--lavande---dot) 45%, transparent);
+    --origam-color__pastel--ciel---border: color-mix(in srgb, var(--origam-color__pastel--ciel---dot) 45%, transparent);
+    --origam-color__pastel--abricot---border: color-mix(in srgb, var(--origam-color__pastel--abricot---dot) 45%, transparent);
+    --origam-color__pastel--matcha---border: color-mix(in srgb, var(--origam-color__pastel--matcha---dot) 45%, transparent);
+    --origam-color__plate---a: #fffdf8;
+    --origam-color__plate---b: #f4ece1;
+    --origam-color__plate---c: #ebe0f2;
+    --catalog-tile__sakura---opacity: 0.95;
+    /* Cartes du catalogue (#1680) : rayon, bordure et tags de la maquette v4 (`v4.css` : 14 px, `--line`, `.tagb`). */
+    --catalog-tile---radius: 14px;
+    --catalog-tile__border---color: rgba(27, 17, 39, 0.1);
+    --catalog-tile__tag---color: #5440d2;
+    --catalog-tile__tag---background-color: rgba(106, 86, 246, 0.09);
+    /* Tuiles d'air du catalogue (#1680) : opacité de chaque couche des 6 textures. */
+    --catalog-air__petal---opacity: 0.85;
+    --catalog-air__petal-drift---opacity: 0.8;
+    --catalog-air__brush-soft---opacity: 0.22;
+    --catalog-air__brush-faint---opacity: 0.12;
+    --catalog-air__circle---opacity: 0.38;
+    --catalog-air__ridge---opacity: 0.7;
+    --catalog-air__sun---opacity: 0.75;
+    --catalog-air__sunset---opacity: 0.85;
+    --catalog-air__washi---opacity: 0.35;
+}
+
+/* Encre du pied de page et pastels des cartes en sombre : plus profonde que `surface---default` (#1b1127). */
+:root:root[data-mode='dark'] {
+    --origam-color__pastel--sakura---bg: #3a2230;
+    --origam-color__pastel--lavande---bg: #2f2545;
+    --origam-color__pastel--ciel---bg: #1f2a3d;
+    --origam-color__pastel--abricot---bg: #35261a;
+    --origam-color__pastel--matcha---bg: #202d1d;
+    --origam-color__plate---a: #f3ebf7;
+    --origam-color__plate---b: #e2d6ec;
+    --origam-color__plate---c: #cdbfdc;
+    --catalog-tile__sakura---opacity: 0.8;
+    --catalog-air__washi---opacity: 0.25;
+    --catalog-tile__border---color: rgba(255, 255, 255, 0.12);
+    --catalog-tile__tag---color: #a89cfa;
+    --catalog-tile__tag---background-color: rgba(146, 132, 248, 0.14);
+    --origam-color__brand-deep---ink: #0e0915;
+    --origam-color__text---source: #c3b8d6;
+}
+
+/*
+ * Séries des graphiques (#1649). Huit jetons tirés des pastilles pastel ci-dessus, mêlées à l'encre du mode
+ * (`text.primary`) : même teinte par rang en clair et en sombre, seul le dosage d'encre change.
+ * `heat-start` / `heat-end` bornent la rampe séquentielle de la heatmap (lavande seule).
+ * `color-mix()` est refusé par `resolveColor` quand il est posé directement dans la prop (#1766) : d'où les jetons nommés.
+ */
+:root:root {
+    --origam-color__chart---1: var(--origam-color__pastel--lavande---dot);
+    --origam-color__chart---2: color-mix(in srgb, var(--origam-color__pastel--sakura---dot), var(--origam-color__text---primary) 25%);
+    --origam-color__chart---3: color-mix(in srgb, var(--origam-color__pastel--abricot---dot), var(--origam-color__text---primary) 20%);
+    --origam-color__chart---4: color-mix(in srgb, var(--origam-color__pastel--ciel---dot), var(--origam-color__text---primary) 50%);
+    --origam-color__chart---5: color-mix(in srgb, var(--origam-color__pastel--matcha---dot), var(--origam-color__text---primary) 50%);
+    --origam-color__chart---6: color-mix(in srgb, var(--origam-color__pastel--lavande---dot), var(--origam-color__text---primary) 20%);
+    --origam-color__chart---7: color-mix(in srgb, var(--origam-color__pastel--abricot---dot), var(--origam-color__text---primary) 35%);
+    --origam-color__chart---8: color-mix(in srgb, var(--origam-color__pastel--sakura---dot), var(--origam-color__text---primary) 5%);
+    --origam-color__chart---heat-start: var(--origam-color__pastel--lavande---bg);
+    --origam-color__chart---heat-end: color-mix(in srgb, var(--origam-color__pastel--lavande---dot), var(--origam-color__text---primary) 50%);
+}
+
+:root:root[data-mode='dark'] {
+    --origam-color__chart---1: color-mix(in srgb, var(--origam-color__pastel--lavande---dot), var(--origam-color__text---primary) 25%);
+    --origam-color__chart---2: color-mix(in srgb, var(--origam-color__pastel--sakura---dot), var(--origam-color__text---primary) 60%);
+    --origam-color__chart---3: var(--origam-color__pastel--abricot---dot);
+    --origam-color__chart---4: color-mix(in srgb, var(--origam-color__pastel--ciel---dot), var(--origam-color__text---primary) 40%);
+    --origam-color__chart---5: color-mix(in srgb, var(--origam-color__pastel--matcha---dot), var(--origam-color__text---primary) 60%);
+    --origam-color__chart---6: var(--origam-color__pastel--lavande---dot);
+    --origam-color__chart---7: color-mix(in srgb, var(--origam-color__pastel--abricot---dot), var(--origam-color__text---primary) 35%);
+    --origam-color__chart---8: var(--origam-color__pastel--sakura---dot);
+    --origam-color__chart---heat-end: color-mix(in srgb, var(--origam-color__pastel--lavande---dot), var(--origam-color__text---primary) 60%);
 }

@@ -1,163 +1,96 @@
-import type { CSSProperties } from 'vue'
-import type { IStrength, IComparison, IUseCase, IWeakness } from '~/interfaces/why-origam.interface'
-
-/**
- * Hero section: gradient badge, same styling as HomeHero badge.
- */
-export const WHY_HERO_BADGE_VARS: CSSProperties = {
-    '--origam-chip---background-color': 'transparent'
-} as CSSProperties
-
-/**
- * Comparison table: alternating row tint.
- */
-export const WHY_TABLE_ACCENT_VARS: CSSProperties = {
-    '--origam-card---background': 'var(--origam-color__surface---raised, #fafafa)'
-} as CSSProperties
-
-/**
- * Strength icon tile background — same pattern as HomeFeatures.
- */
-export const WHY_STRENGTH_ICON_TILE_VARS: CSSProperties = {
-    '--origam-sheet---background': 'var(--origam-color__action--primary---bgSubtle, rgba(124, 58, 237, 0.1))'
-} as CSSProperties
-
-export const WHY_STRENGTH_ICON_TILE_RADIUS = 'var(--origam-radius---card, 10px)'
-
-export const WHY_STRENGTH_ICON_VARS: CSSProperties = {
-    '--origam-icon---color': 'var(--origam-color__action--primary---fgSubtle, #6d28d9)'
-} as CSSProperties
-
-/**
- * Weakness icon tile — amber/warning tint.
- */
-export const WHY_WEAKNESS_ICON_TILE_VARS: CSSProperties = {
-    '--origam-sheet---background': 'var(--origam-color__feedback--warning---bgSubtle, rgba(245, 158, 11, 0.1))'
-} as CSSProperties
-
-export const WHY_WEAKNESS_ICON_VARS: CSSProperties = {
-    '--origam-icon---color': 'var(--origam-color__feedback--warning---fg, #b45309)'
-} as CSSProperties
+import { BUILD_STATS } from '~/consts/build-stats.const'
+import { WHY_DEMO_THEMES } from '~/consts/why-origam-demo.const'
+import type { IStrength, IUseCase, IWeakness } from '~/interfaces/why-origam.interface'
 
 /**
  * Strengths list (S2).
  */
 export const WHY_STRENGTHS: IStrength[] = [
     {
-        icon: 'mdi-vuejs',
+        id: 'theming',
+        eyebrowKey: 'why_origam.strengths.theming.eyebrow',
+        eyebrowFallback: 'Theme',
+        shape: 'wide',
+        pastel: 'lavande',
+        highlight: true,
+        plateKey: 'why_origam.strengths.theming.plate',
+        plateFallback: 'props',
+        titleKey: 'why_origam.strengths.theming.title',
+        descriptionKey: 'why_origam.strengths.theming.description',
+        descriptionParams: { count: WHY_DEMO_THEMES.length - 1 }
+    },
+    {
+        id: 'charts',
+        eyebrowKey: 'why_origam.strengths.charts.eyebrow',
+        eyebrowFallback: 'Catalogue',
+        shape: 'tall',
+        pastel: 'ciel',
+        plateValue: BUILD_STATS.componentFamilies,
+        titleKey: 'why_origam.strengths.charts.title',
+        titleParams: { families: BUILD_STATS.componentFamilies, charts: BUILD_STATS.chartTypes },
+        descriptionKey: 'why_origam.strengths.charts.description'
+    },
+    {
+        id: 'vue3',
+        eyebrowKey: 'why_origam.strengths.vue3.eyebrow',
+        eyebrowFallback: 'Vue 3',
+        shape: 'small',
+        pastel: 'matcha',
         titleKey: 'why_origam.strengths.vue3.title',
         descriptionKey: 'why_origam.strengths.vue3.description'
     },
     {
-        icon: 'mdi-palette-outline',
-        titleKey: 'why_origam.strengths.tokens.title',
-        descriptionKey: 'why_origam.strengths.tokens.description'
-    },
-    {
-        icon: 'mdi-chart-line',
-        titleKey: 'why_origam.strengths.charts.title',
-        descriptionKey: 'why_origam.strengths.charts.description'
-    },
-    {
-        icon: 'mdi-human',
-        titleKey: 'why_origam.strengths.a11y.title',
-        descriptionKey: 'why_origam.strengths.a11y.description'
-    },
-    {
-        icon: 'mdi-language-css3',
-        titleKey: 'why_origam.strengths.css.title',
-        descriptionKey: 'why_origam.strengths.css.description'
-    },
-    {
-        icon: 'mdi-package-variant-closed',
-        titleKey: 'why_origam.strengths.treeshake.title',
-        descriptionKey: 'why_origam.strengths.treeshake.description'
-    },
-    {
-        icon: 'mdi-puzzle-outline',
+        id: 'composables',
+        eyebrowKey: 'why_origam.strengths.composables.eyebrow',
+        eyebrowFallback: 'Logic',
+        shape: 'wide',
+        pastel: 'abricot',
+        plateValue: BUILD_STATS.composables,
         titleKey: 'why_origam.strengths.composables.title',
         descriptionKey: 'why_origam.strengths.composables.description'
     },
     {
-        icon: 'mdi-scale-balance',
+        id: 'css',
+        eyebrowKey: 'why_origam.strengths.css.eyebrow',
+        eyebrowFallback: 'CSS',
+        shape: 'small',
+        pastel: 'abricot',
+        titleKey: 'why_origam.strengths.css.title',
+        descriptionKey: 'why_origam.strengths.css.description'
+    },
+    {
+        id: 'a11y',
+        eyebrowKey: 'why_origam.strengths.a11y.eyebrow',
+        eyebrowFallback: 'Accessibility',
+        shape: 'wide',
+        pastel: 'sakura',
+        plateValue: BUILD_STATS.a11ySweptStories,
+        titleKey: 'why_origam.strengths.a11y.title',
+        titleParams: { count: BUILD_STATS.a11ySweptStories },
+        descriptionKey: 'why_origam.strengths.a11y.description'
+    },
+    {
+        id: 'treeshake',
+        eyebrowKey: 'why_origam.strengths.treeshake.eyebrow',
+        eyebrowFallback: 'Bundle',
+        shape: 'small',
+        pastel: 'matcha',
+        titleKey: 'why_origam.strengths.treeshake.title',
+        descriptionKey: 'why_origam.strengths.treeshake.description'
+    },
+    {
+        id: 'mit',
+        eyebrowKey: 'why_origam.strengths.mit.eyebrow',
+        eyebrowFallback: 'License',
+        shape: 'small',
+        pastel: 'lavande',
         titleKey: 'why_origam.strengths.mit.title',
         descriptionKey: 'why_origam.strengths.mit.description'
     }
 ]
 
 /**
- * Comparison data (S3). Facts only — no invented metrics on competitors.
- * "Vue native" means the lib is built for Vue 3 (Composition API, script setup).
- * "Design tokens" means DTCG-compliant token system.
- * "A11y tested" means the lib ships automated a11y tests per component.
- * "CSS-first" means the lib documents CSS-modern techniques as primary approach.
- * "Tree-shakable" = the lib publishes an ESM build; all listed libs do.
- * "Charts included" = charting primitives shipped in the same package.
- */
-export const WHY_COMPARISONS: IComparison[] = [
-    {
-        nameKey: 'why_origam.comparison.origam',
-        vueNative: true,
-        designTokens: true,
-        a11yTested: true,
-        cssFist: true,
-        treeShakable: true,
-        chartsIncluded: true
-    },
-    {
-        nameKey: 'why_origam.comparison.vuetify',
-        vueNative: true,
-        designTokens: false,
-        a11yTested: true,
-        cssFist: false,
-        treeShakable: true,
-        chartsIncluded: false,
-        noteKey: 'why_origam.comparison.vuetify_note'
-    },
-    {
-        nameKey: 'why_origam.comparison.prime_vue',
-        vueNative: true,
-        designTokens: true,
-        a11yTested: true,
-        cssFist: false,
-        treeShakable: true,
-        chartsIncluded: false,
-        noteKey: 'why_origam.comparison.prime_vue_note'
-    },
-    {
-        nameKey: 'why_origam.comparison.quasar',
-        vueNative: true,
-        designTokens: false,
-        a11yTested: false,
-        cssFist: false,
-        treeShakable: false,
-        chartsIncluded: false,
-        noteKey: 'why_origam.comparison.quasar_note'
-    },
-    {
-        nameKey: 'why_origam.comparison.element_plus',
-        vueNative: true,
-        designTokens: false,
-        a11yTested: false,
-        cssFist: false,
-        treeShakable: true,
-        chartsIncluded: false,
-        noteKey: 'why_origam.comparison.element_plus_note'
-    },
-    {
-        nameKey: 'why_origam.comparison.naive_ui',
-        vueNative: true,
-        designTokens: false,
-        a11yTested: false,
-        cssFist: false,
-        treeShakable: true,
-        chartsIncluded: false,
-        noteKey: 'why_origam.comparison.naive_ui_note'
-    }
-]
-
-/**
- * Weaknesses / honesty section (S4).
+ * Weaknesses section (S4): what is missing.
  */
 export const WHY_WEAKNESSES: IWeakness[] = [
     {
@@ -189,12 +122,6 @@ export const WHY_USE_CASES: IUseCase[] = [
     },
     {
         icon: 'mdi-check-circle-outline',
-        titleKey: 'why_origam.use_cases.token_team.title',
-        descriptionKey: 'why_origam.use_cases.token_team.description',
-        fits: true
-    },
-    {
-        icon: 'mdi-check-circle-outline',
         titleKey: 'why_origam.use_cases.saas_product.title',
         descriptionKey: 'why_origam.use_cases.saas_product.description',
         fits: true
@@ -203,6 +130,7 @@ export const WHY_USE_CASES: IUseCase[] = [
         icon: 'mdi-check-circle-outline',
         titleKey: 'why_origam.use_cases.dataviz.title',
         descriptionKey: 'why_origam.use_cases.dataviz.description',
+        descriptionParams: { count: BUILD_STATS.chartTypes },
         fits: true
     },
     {
@@ -217,16 +145,4 @@ export const WHY_USE_CASES: IUseCase[] = [
         descriptionKey: 'why_origam.use_cases.ecosystem.description',
         fits: false
     }
-]
-
-/**
- * Comparison table columns definition (for i18n header keys only).
- */
-export const WHY_COMPARISON_COLUMNS: string[] = [
-    'why_origam.comparison.col_vue_native',
-    'why_origam.comparison.col_design_tokens',
-    'why_origam.comparison.col_a11y_tested',
-    'why_origam.comparison.col_css_first',
-    'why_origam.comparison.col_tree_shakable',
-    'why_origam.comparison.col_charts'
 ]

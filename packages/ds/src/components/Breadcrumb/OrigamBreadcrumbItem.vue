@@ -5,7 +5,7 @@
 			v-contrast
 			:aria-current="isActive ? 'page' : undefined"
 			:class="breadcrumbItemClasses"
-			:href="link.href"
+			:href="link.href.value"
 			:style="breadcrumbItemStyles"
 			@click="link.navigate"
 			@mouseenter="handleMouseenter"
@@ -15,8 +15,7 @@
       <span
 		      key="prepend"
 		      class="origam-breadcrumb-item__prepend"
-		      :role="isPrependZoneFocusable ? 'button' : undefined"
-		      :tabindex="isPrependZoneFocusable ? 0 : undefined"
+		      v-bind="prependCommandAttrs"
 		      @click="handleClickPrepend"
 		      @keydown="handleKeydownPrepend"
       >
@@ -45,8 +44,7 @@
       <span
 		      key="append"
 		      class="origam-breadcrumb-item__append"
-		      :role="isAppendZoneFocusable ? 'button' : undefined"
-		      :tabindex="isAppendZoneFocusable ? 0 : undefined"
+		      v-bind="appendCommandAttrs"
 		      @click="handleClickAppend"
 		      @keydown="handleKeydownAppend"
       >
@@ -78,6 +76,7 @@
 
 	import vContrast from '../../directives/Contrast/contrast.directive'
 
+	import { useAccessibleCommand } from '../../composables/Commons/accessibleCommand.composable'
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
 	import { useDensity } from '../../composables/Commons/density.composable'
 	import { useLink } from '../../composables/Commons/link.composable'
@@ -88,9 +87,8 @@
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
 
-	import type { IBreadcrumbItemProps } from '../../interfaces/Breadcrumb/breadcrumb-item.interface'
+	import type { IBreadcrumbItemProps, IBreadcrumbItemEmits, IBreadcrumbItemSlots } from '../../interfaces/Breadcrumb/breadcrumb-item.interface'
 
-	import type { IBreadcrumbItemEmits, IBreadcrumbItemSlots } from '../../interfaces/Breadcrumb/breadcrumb-item.interface'
 
 	import { computed, ComputedRef, StyleValue, toRef, useAttrs } from 'vue'
 
@@ -178,6 +176,30 @@
 	 ********************************************************/
 	const isPrependZoneFocusable = computed(() => isPrependClickable.value && !link.isLink?.value)
 	const isAppendZoneFocusable = computed(() => isAppendClickable.value && !link.isLink?.value)
+
+	/*********************************************************
+	 * prependCommandAttrs / appendCommandAttrs — #747
+	 *
+	 * @description
+	 * Built locally rather than taken from `useAdjacent`, because the gate
+	 * is `isXxxZoneFocusable` (link-aware) and not raw clickability. The
+	 * hook's own pair is never read here, so its lazy warning never fires
+	 * twice for the same zone.
+	 ********************************************************/
+	const prependCommandAttrs = useAccessibleCommand({
+		component: 'OrigamBreadcrumbItem',
+		zone: 'prepend',
+		prop: 'prependAriaLabel',
+		active: isPrependZoneFocusable,
+		label: () => props.prependAriaLabel
+	})
+	const appendCommandAttrs = useAccessibleCommand({
+		component: 'OrigamBreadcrumbItem',
+		zone: 'append',
+		prop: 'appendAriaLabel',
+		active: isAppendZoneFocusable,
+		label: () => props.appendAriaLabel
+	})
 
 	/*********************************************************
 	 * Class & Style
@@ -273,19 +295,32 @@
 		border-width: var(--origam-breadcrumb-item---border-width);
 		border-radius: var(--origam-breadcrumb-item---border-radius);
 
-		padding-block-start: calc(var(--origam-breadcrumb-item---padding-block-start) - var(--origam-breadcrumb-item---density));
-		padding-block-end: calc(var(--origam-breadcrumb-item---padding-block-end) - var(--origam-breadcrumb-item---density));
-		padding-inline-start: calc(var(--origam-breadcrumb-item---padding-inline-start) - var(--origam-breadcrumb-item---density));
-		padding-inline-end: calc(var(--origam-breadcrumb-item---padding-inline-end) - var(--origam-breadcrumb-item---density));
+		// ⛔ #950 — zero-specificity defaults. `:where(&)` compiles to
+		// `:where(.origam-breadcrumb-item[data-v-hash])` = (0,0,0), so the
+		// scale-driven utility classes (`.origam--p-6`, `.origam--m-6`)
+		// win the cascade. Without it the scoped compiler pushes this rule
+		// to (0,2,0), beats the utility's (0,1,0), and the scale form of
+		// both props goes silently inert. Only the DEFAULT is lowered —
+		// `&--disabled`, `&--active` and the rest keep their (0,2,0).
+		:where(&) {
+			padding-block-start: calc(var(--origam-breadcrumb-item---padding-block-start) - var(--origam-breadcrumb-item---density));
+			padding-block-end: calc(var(--origam-breadcrumb-item---padding-block-end) - var(--origam-breadcrumb-item---density));
+			padding-inline-start: calc(var(--origam-breadcrumb-item---padding-inline-start) - var(--origam-breadcrumb-item---density));
+			padding-inline-end: calc(var(--origam-breadcrumb-item---padding-inline-end) - var(--origam-breadcrumb-item---density));
 
-		margin-block-start: var(--origam-breadcrumb-item---margin-block-start);
-		margin-block-end: var(--origam-breadcrumb-item---margin-block-end);
-		margin-inline-start: var(--origam-breadcrumb-item---margin-inline-start);
-		margin-inline-end: var(--origam-breadcrumb-item---margin-inline-end);
+			margin-block-start: var(--origam-breadcrumb-item---margin-block-start);
+			margin-block-end: var(--origam-breadcrumb-item---margin-block-end);
+			margin-inline-start: var(--origam-breadcrumb-item---margin-inline-start);
+			margin-inline-end: var(--origam-breadcrumb-item---margin-inline-end);
+		}
 
 		&--disabled {
 			--origam-breadcrumb-item---opacity: var(--origam-breadcrumb-item---opacity-disabled, 0.5);
 			pointer-events: none;
+		}
+
+		&[aria-current='page'] {
+			--origam-breadcrumb-item---opacity: var(--origam-opacity---100);
 		}
 
 		&--density-comfortable {

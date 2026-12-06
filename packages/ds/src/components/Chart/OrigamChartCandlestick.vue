@@ -3,7 +3,7 @@
 			:id="id"
 			class="origam-chart-candlestick"
 			:class="rootClasses"
-			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, headerTypographyStyles]"
+			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, borderStyles, headerTypographyStyles]"
 			:aria-label="ariaLabel"
 			data-cy="origam-chart-candlestick"
 	>
@@ -37,11 +37,12 @@
 					ref="svgRef"
 					class="origam-chart-candlestick__svg origam-chart__svg"
 					:class="svgClasses"
-					:viewBox="`0 0 ${ SVG_WIDTH } ${ SVG_HEIGHT }`"
-					role="img"
+					:viewBox="`0 0 ${ svgWidth } ${ svgHeight }`"
+					:role="CHART_SVG_ROLE"
 					:aria-label="svgAriaLabel"
 					preserveAspectRatio="xMidYMid meet"
 					data-cy="origam-chart-candlestick-svg"
+					@keydown="onChartKeydown"
 					@mousemove="onSvgMouseMove"
 					@mouseleave="onSvgMouseLeave"
 			>
@@ -59,7 +60,7 @@
 							class="origam-chart-candlestick__grid-line"
 							:x1="PADDING.left"
 							:y1="tick.position"
-							:x2="SVG_WIDTH - PADDING.right"
+							:x2="svgWidth - PADDING.right"
 							:y2="tick.position"
 							data-cy="origam-chart-candlestick-grid-line"
 					/>
@@ -85,7 +86,7 @@
 							:key="`x-label-${ i }`"
 							class="origam-chart-candlestick__axis-label origam-chart-candlestick__axis-label--x"
 							:x="candle.cx"
-							:y="SVG_HEIGHT - PADDING.bottom + 14"
+							:y="svgHeight - PADDING.bottom + 14"
 							text-anchor="middle"
 							dominant-baseline="auto"
 					>{{ formatXLabel(candle.datum.date, i) }}</text>
@@ -104,7 +105,8 @@
 								'origam-chart-candlestick__candle--bearish': !candle.isBullish,
 								'origam-chart-candlestick__candle--active': hoveredIndex === candle.index
 							}"
-							tabindex="0"
+							tabindex="-1"
+							data-chart-point
 							role="button"
 							:aria-label="candleAriaLabel(candle)"
 							:data-cy="`origam-chart-candlestick-candle-${ candle.index }`"
@@ -192,6 +194,7 @@
 		lang="ts"
 		setup
 >
+	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,
 		ref,
@@ -202,7 +205,9 @@
 	import OrigamChartTooltip from './OrigamChartTooltip.vue'
 
 	import { useChartHeaderTypography } from '../../composables/Chart/chart-header-typography.composable'
+	import { useChartSize } from '../../composables/Chart/chart-size.composable'
 	import { useChartAnimationStyle } from '../../composables/Chart/chart-animation.composable'
+	import { useChartRoving } from '../../composables/Chart/chart-roving.composable'
 	import { useUnsupportedProp } from '../../composables/Commons/unsupportedProp.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
@@ -210,6 +215,7 @@
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
+	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
 	import type { IChartCandlestickCandle, IChartCandlestickEmits, IChartCandlestickDatum, IChartCandlestickProps, IChartCandlestickSlots } from '../../interfaces/Chart/chart-candlestick.interface'
@@ -217,7 +223,7 @@
 	import type { IChartPoint } from '../../interfaces/Chart/chart-point.interface'
 	import type { IChartSeries } from '../../interfaces/Chart/chart-series.interface'
 
-	import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
+	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
 
@@ -275,14 +281,15 @@
 	const { marginClasses, marginStyles } = useMargin(props)
 	const { paddingClasses, paddingStyles } = usePadding(props)
 	const { roundedClasses, roundedStyles } = useRounded(props)
+	const { borderClasses, borderStyles } = useBorder(props)
 	const { headerTypographyStyles } = useChartHeaderTypography(props)
 	const chartAnimationStyle = useChartAnimationStyle(props)
 
 	/*********************************************************
 	 * Static SVG box — fixed coordinate space, CSS scales it.
 	 ********************************************************/
-	const SVG_WIDTH = 600
-	const SVG_HEIGHT = 400
+	const { resizeRef: svgRef, width: svgWidth, height: svgHeight } = useChartSize(CHART_SIZE_FALLBACK.candlestick)
+	const { onKeydown: onChartKeydown } = useChartRoving(svgRef)
 	const PADDING = { top: 20, right: 20, bottom: 36, left: 56 }
 	const Y_TICK_COUNT = 5
 	const Y_PAD_FRACTION = 0.05
@@ -293,7 +300,7 @@
 	 ********************************************************/
 	const resolveColor = (raw: TIntent | string | undefined): string => {
 		if (!raw) return 'currentColor'
-		if (/^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw)) {
+		if (isChartRawColor(raw)) {
 			return raw
 		}
 		if (isIntent(raw)) {
@@ -365,13 +372,13 @@
 	})
 
 	const plotTop = PADDING.top
-	const plotBottom = SVG_HEIGHT - PADDING.bottom
-	const plotHeight = plotBottom - plotTop
+	const plotBottom = computed(() => svgHeight.value - PADDING.bottom)
+	const plotHeight = computed(() => plotBottom.value - plotTop)
 
 	const yToSvg = (value: number): number => {
 		const { min, max } = yDomain.value
 		const range = max - min || 1
-		return plotBottom - ((value - min) / range) * plotHeight
+		return plotBottom.value - ((value - min) / range) * plotHeight.value
 	}
 
 	/*********************************************************
@@ -400,7 +407,7 @@
 		if (!count) return []
 
 		const plotLeft = PADDING.left
-		const plotRight = SVG_WIDTH - PADDING.right
+		const plotRight = svgWidth.value - PADDING.right
 		const plotWidth = plotRight - plotLeft
 		const slotW = plotWidth / count
 		const candleHalfW = (slotW * props.candleWidth) / 2
@@ -467,7 +474,6 @@
 	/*********************************************************
 	 * Hover / tooltip
 	 ********************************************************/
-	const svgRef = ref<SVGSVGElement | null>(null)
 	const mousePos = ref<{ x: number, y: number }>({ x: 0, y: 0 })
 	const hoveredIndex = ref<number | null>(null)
 
@@ -538,6 +544,7 @@
 		marginClasses.value,
 		paddingClasses.value,
 		roundedClasses.value,
+		borderClasses.value,
 		props.class
 	])
 
@@ -575,8 +582,11 @@ return [ out, props.style as StyleValue ]
 
 	const candleAriaLabel = (candle: IChartCandlestickCandle): string => {
 		const d = candle.datum
-		const direction = candle.isBullish ? 'bullish' : 'bearish'
-		return `${ d.date }: ${ direction }, open ${ d.open }, high ${ d.high }, low ${ d.low }, close ${ d.close }`
+		const direction = candle.isBullish
+			? t('origam.chart.candlestick.direction_bullish')
+			: t('origam.chart.candlestick.direction_bearish')
+
+		return t('origam.chart.candlestick.candle_aria_label', d.date, direction, d.open, d.high, d.low, d.close)
 	}
 
 	/*********************************************************
@@ -724,14 +734,14 @@ return [ out, props.style as StyleValue ]
 		}
 
 		&__grid-line {
-			stroke: var(--origam-chart__grid---stroke-color, var(--origam-color__border---subtle, #e5e7eb));
+			stroke: var(--origam-chart__grid---color, var(--origam-color__border---subtle, #e5e7eb));
 			stroke-width: var(--origam-chart__grid---stroke-width, 1);
 			fill: none;
 		}
 
 		&__axis-label {
 			font-size: var(--origam-chart__axis-label---font-size, 0.6875rem);
-			fill: var(--origam-chart__axis-label---fill, var(--origam-color__text---secondary, #6b7280));
+			fill: var(--origam-chart__axis-label---color, var(--origam-color__text---secondary, #6b7280));
 			user-select: none;
 			pointer-events: none;
 		}

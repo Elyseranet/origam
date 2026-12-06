@@ -24,6 +24,7 @@ export function useGroup (
     injectKey: InjectionKey<IGroupProvide>
 ) {
     let isUnmounted = false
+    let isMounted = false
     const items = reactive<Array<IGroupItem>>([])
     const selected = useVModel(
         props,
@@ -60,12 +61,14 @@ export function useGroup (
         } else {
             items.push(unwrapped)
         }
+
+        if (isMounted) forceMandatoryValue()
     }
 
     const unregister = (id: number) => {
         if (isUnmounted) return
 
-        // TODO: re-evaluate this line's importance in the future
+        // Voir #1411 — re-evaluate this line's importance in the future
         // should we only modify the model if mandatory is set.
         // selected.value = selected.value.filter(v => v !== id)
 
@@ -84,6 +87,7 @@ export function useGroup (
     }
 
     onMounted(() => {
+        isMounted = true
         forceMandatoryValue()
     })
 
@@ -91,71 +95,111 @@ export function useGroup (
         isUnmounted = true
     })
 
+    const selectMultiple = (id: number, value?: boolean) => {
+        const internalValue = selected.value.slice()
+        const index = internalValue.findIndex((v) => v === id)
+        const isSelected = ~index
+        const newValue = value ?? !isSelected
+
+        // We can't remove value if group is
+        // mandatory, value already exists,
+        // and it is the only value
+        if (
+            isSelected &&
+            props.mandatory &&
+            internalValue.length <= 1
+        ) return
+
+        // We can't add value if it would
+        // cause max limit to be exceeded
+        if (
+            !isSelected &&
+            props.max != null &&
+            internalValue.length + 1 > props.max
+        ) return
+
+        if (index < 0 && newValue) internalValue.push(id)
+        else if (index >= 0 && !newValue) internalValue.splice(index, 1)
+
+        selected.value = internalValue
+    }
+
+    const selectSingle = (id: number, value?: boolean) => {
+        const isSelected = selected.value.includes(id)
+        if (props.mandatory && isSelected) return
+
+        const shouldSelect = value ?? !isSelected
+        selected.value = shouldSelect ? [id] : []
+    }
+
     const select = (id: number, value?: boolean) => {
         const item = items.find(item => item.id === id)
         if (value && item?.disabled) return
 
-        if (props.multiple) {
-            const internalValue = selected.value.slice()
-            const index = internalValue.findIndex((v) => v === id)
-            const isSelected = ~index
-            const newValue = value !== undefined ? value : !isSelected
-
-            // We can't remove value if group is
-            // mandatory, value already exists,
-            // and it is the only value
-            if (
-                isSelected &&
-                props.mandatory &&
-                internalValue.length <= 1
-            ) return
-
-            // We can't add value if it would
-            // cause max limit to be exceeded
-            if (
-                !isSelected &&
-                props.max != null &&
-                internalValue.length + 1 > props.max
-            ) return
-
-            if (index < 0 && newValue) internalValue.push(id)
-            else if (index >= 0 && !newValue) internalValue.splice(index, 1)
-
-            selected.value = internalValue
-        } else {
-            const isSelected = selected.value.includes(id)
-            if (props.mandatory && isSelected) return
-
-            selected.value = (value !== undefined ? value : !isSelected) ? [id] : []
-        }
+        if (props.multiple) selectMultiple(id, value)
+        else selectSingle(id, value)
     }
 
-    const step = (offset: number) => {
+    /*********************************************************
+     * step / next / prev
+     *
+     * @description
+     * ⛔ RENVOIE L'ID RETENU (#786). Un appelant qui a besoin de
+     * savoir ou la selection vient d'atterrir ne peut PAS relire
+     * `selected.value` juste apres : quand le modele est CONTROLE
+     * (le consommateur a pose un `v-model`), le getter de
+     * `useVModel` renvoie `props[prop]` — donc encore l'ANCIEN id,
+     * jusqu'au tour de rendu ou le parent a repercute l'emit.
+     *
+     * @description
+     * Mesure jsdom avant correctif, `<OrigamTabs>` sous v-model,
+     * 3 onglets, focus de depart sur l'onglet 0 :
+     *
+     *   ArrowRight  aria-selected -> 1   document.activeElement -> 0
+     *   ArrowRight  aria-selected -> 2   document.activeElement -> 1
+     *   ArrowLeft   aria-selected -> 1   document.activeElement -> 2
+     *
+     * Le focus suivait avec UN CRAN DE RETARD — il refocalisait
+     * l'onglet qu'on venait de quitter. Sans `v-model` (modele non
+     * controle) le getter passe par `internalValue()` et la relecture
+     * est immediate : le defaut n'existait QUE en modele controle.
+     * `Home` / `End` y echappaient deja parce que
+     * `focusFirstNonDisabled` porte l'id au lieu de le relire.
+     *
+     * @description
+     * `undefined` signifie « aucun deplacement » : groupe vide, ou
+     * seul candidat desactive. L'appelant ne doit alors rien focaliser.
+     ********************************************************/
+    const step = (offset: number): number | undefined => {
         // getting an offset from selected value obviously won't work with multiple values
         if (props.multiple) consoleWarn('This method is not supported when using "multiple" prop')
 
         if (!selected.value.length) {
             const item = items.find(item => !item.disabled)
 
-            if (item) {
-                selected.value = [item.id]
-            }
-        } else {
-            const currentId = selected.value[0]
-            const currentIndex = items.findIndex(i => i.id === currentId)
+            if (!item) return undefined
 
-            let newIndex = (currentIndex + offset) % items.length
-            let newItem = items[newIndex]
+            selected.value = [item.id]
 
-            while (newItem.disabled && newIndex !== currentIndex) {
-                newIndex = (newIndex + offset) % items.length
-                newItem = items[newIndex]
-            }
-
-            if (newItem.disabled) return
-
-            selected.value = [items[newIndex].id]
+            return item.id
         }
+
+        const currentId = selected.value[0]
+        const currentIndex = items.findIndex(i => i.id === currentId)
+
+        let newIndex = (currentIndex + offset) % items.length
+        let newItem = items[newIndex]
+
+        while (newItem.disabled && newIndex !== currentIndex) {
+            newIndex = (newIndex + offset) % items.length
+            newItem = items[newIndex]
+        }
+
+        if (newItem.disabled) return undefined
+
+        selected.value = [items[newIndex].id]
+
+        return items[newIndex].id
     }
 
     const state: IGroupProvide = {

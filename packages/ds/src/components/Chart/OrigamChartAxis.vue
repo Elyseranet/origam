@@ -17,6 +17,7 @@
 
 	<g
 			v-if="showAxis"
+			ref="axisRef"
 			class="origam-chart__axis"
 			data-cy="origam-chart-axis"
 	>
@@ -46,9 +47,11 @@
 			{{ formatY(tick.value as number) }}
 		</text>
 		<text
-				v-for="(tick, i) in ticks.x"
+				v-for="{ tick, i, shown } in xTicks"
 				:key="`xl-${ i }`"
 				class="origam-chart__axis-label origam-chart__axis-label--x"
+				:visibility="shown ? undefined : 'hidden'"
+				:aria-hidden="shown ? undefined : 'true'"
 				:x="tick.position"
 				:y="plot.y1 + 16"
 				text-anchor="middle"
@@ -87,6 +90,9 @@
 		lang="ts"
 		setup
 >
+	import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue'
+
+	import { decimateAxisTicks, measureWidestAxisLabel } from '../../utils/Chart/chart-axis-label.util'
 	import type { IChartAxisEmits, IChartAxisProps, IChartAxisSlots } from '../../interfaces/Chart/chart-axis.interface'
 
 	/*********************************************************
@@ -109,8 +115,31 @@
 	 *
 	 * No JS interaction, no DOM measurement, SSR-safe.
 	 ********************************************************/
+	/*********************************************************
+	 * inheritAttrs — #916 / #853
+	 *
+	 * @description
+	 * The template root is a FRAGMENT: three PEER `<g>` groups (grid,
+	 * primary axis, secondary axis), each with its own `v-if`. Vue cannot
+	 * merge fallthrough attributes onto a fragment, so it logs "Extraneous
+	 * non-props attributes" — and that warning's component trace serialises
+	 * every ancestor's props, including Vue Router's `RouteProvider` whose
+	 * `vnode` prop is the whole page's reactive graph (~4.4 MB per
+	 * occurrence, #853).
+	 *
+	 * ⛔ NOTHING is forwarded, deliberately. There is no single root here:
+	 * the three groups are peers, each already carrying its own `class` and
+	 * `data-cy`, and picking one (or all three) would be arbitrary. Measured
+	 * on `develop` before this flag: a consumer's `class` / `data-cy` /
+	 * `aria-label` landed on NONE of them — a fragment root never receives
+	 * fallthrough. The flag therefore changes nothing observable; it only
+	 * stops Vue from re-testing, and re-reporting, an impossibility on every
+	 * render. Adding a `v-bind="$attrs"` would be a NEW feature, not the
+	 * restoration of a lost one.
+	 ********************************************************/
 	defineOptions({
-		name: 'OrigamChartAxis'
+		name: 'OrigamChartAxis',
+		inheritAttrs: false
 	})
 
 	/*********************************************************
@@ -138,6 +167,31 @@
 		if (props.xAxisFormat) return props.xAxisFormat(value)
 		return String(value)
 	}
+
+	/*********************************************************
+	 * Décimation (#1325)
+	 *
+	 * @description
+	 * Une étiquette sur N, N d'après la largeur de la plus longue et le plus
+	 * petit écart entre graduations. Largeur MESURÉE (getComputedTextLength)
+	 * après montage ; avant cela et en SSR, ESTIMÉE (caractères × constante),
+	 * donc markup initial identique serveur/client. Les étiquettes écartées
+	 * restent dans le DOM en `visibility: hidden` : elles doivent rester
+	 * mesurables, sinon N dépendrait de lui-même. La re-mesure suit le
+	 * changement de `ticks`, que `useChartSize` fait varier avec la largeur.
+	 ********************************************************/
+	const axisRef = shallowRef(null)
+	const measuredWidest = ref(measureWidestAxisLabel(null))
+
+	const measure = async () => {
+		await nextTick()
+		measuredWidest.value = measureWidestAxisLabel(axisRef.value)
+	}
+
+	onMounted(measure)
+	watch(() => [props.ticks.x, props.xAxisFormat], measure)
+
+	const xTicks = computed(() => decimateAxisTicks(props.ticks.x, formatX, measuredWidest.value))
 
 	const formatY = (value: number): string => {
 		if (props.yAxisFormat) return props.yAxisFormat(value)
@@ -176,6 +230,16 @@
 		stroke-width: var(--origam-chart__axis---stroke-width, 1);
 	}
 
+	/*
+	 * ⛔ `--origam-chart__axis-label---font-size` reste NON DECLARE dans les
+	 * feuilles (#591), volontairement : les huit lectures de la famille Chart
+	 * ne s'accordent pas sur leur repli — 0.75rem ici, dans Bullet (echelle
+	 * principale), Cartesian, Gauge et Radar ; 0.6875rem dans BoxPlot,
+	 * Candlestick et la seconde echelle de Bullet. Une declaration unique
+	 * changerait donc le rendu de l'un des deux camps. Trancher demande un
+	 * choix de design (valeur commune, ou second token pour l'echelle
+	 * secondaire) : remonte a l'utilisateur, pas cable en silence.
+	 */
 	.origam-chart__axis-label {
 		fill: var(--origam-chart__axis-label---color, var(--origam-color__text---secondary, #6b7280));
 		font-size: var(--origam-chart__axis-label---font-size, 0.75rem);

@@ -61,8 +61,23 @@ jobs:
       # how the baseline mechanism works. No build prerequisite: the guards
       # parse .vue/.ts/.scss source text directly (~1s total), so this job
       # adds negligible wall-clock to the pipeline.
+      #
+      # ⛔ ONE guard reaches OUTSIDE packages/ds/src: guard 30,
+      # `token-var-channels-marketing`, scans packages/marketing's own
+      # sources (#958). The site is the biggest token consumer in the repo
+      # and was audited by nothing — 841 dead reads on 52 names. It still
+      # needs no build: it reads source text like every other guard.
       - name: Run architecture guards
         run: pnpm -F origam guards
+
+      # Pins the DS guards' own detectors, for the same reason the e2e audit
+      # self-tests are pinned below: a guard whose extractor has regressed
+      # goes QUIET, and a silent detector and a clean repo produce the same
+      # green. The 13 self-tests existed and were run by nothing — measured
+      # 2026-09-16, #574. The list is discovered, not written, so a new
+      # self-test is covered without anyone having to remember.
+      - name: Run architecture guard self-tests
+        run: pnpm -F origam guards:self
 
       # The e2e audit guards, added 2026-08-17. They were repaired and wired
       # into `pretest:e2e` that day, and then measured to be in NO workflow at
@@ -70,12 +85,9 @@ jobs:
       # the same failure shape they exist to catch: a check that reports clean
       # because nobody asked it anything.
       #
-      # They are static (no browser, no Histoire server, no build) and cover
-      # the two halves of the suite with zero overlap: one resolves the
-      # `<Variant title>` a spec clicks, the other the positional
-      # `?variantId=<slug>-N` a spec navigates to. Running only one leaves
-      # half the suite unguarded, which is why the runner aggregates exit
-      # codes instead of chaining with `&&`.
+      # They are static (no browser, no server, no build): `spec-coverage` checks
+      # that every e2e spec is run by a CI job or recorded as not being so. The
+      # runner aggregates exit codes instead of chaining with `&&`.
       - name: Run e2e audit guards
         run: pnpm -F @origam/tests run test:e2e:audit
 
@@ -84,6 +96,65 @@ jobs:
       # broken specs pass as "no drift".
       - name: Run e2e audit self-tests
         run: pnpm -F @origam/tests run test:e2e:audit:self
+
+  migrations-guard:
+    name: Migration guard (marketing)
+    runs-on: ubuntu-latest
+    # Deliberately its OWN job, not a step of `architecture-guards` above.
+    # That job's two families audit `packages/ds/src` (guards) and the
+    # e2e suite (e2e audit) — neither has ever looked at
+    # `packages/marketing/src/server/db`, which is not a component or a spec. Bolting a third, unrelated concern onto that job would
+    # repeat the exact "confused the two families" mistake #831 flagged
+    # happening on this same day. See scripts/guard-migrations.mjs's header
+    # for the full placement rationale.
+    #
+    # Purely static (parses migration source with the TypeScript compiler
+    # API, no DB, no build) — refuses ANY DROP CONSTRAINT / DROP INDEX a
+    # migration's up() contains unless a developer explicitly authorized it
+    # with an inline `// origam-allow-destructive: <reason>` directive.
+    # #831: `db:migrate:make` currently proposes to drop 10 FKs, 4 CHECKs
+    # and 2 functional unique indexes — none expressible via TypeORM
+    # decorators — because the entities never declare them. This is the
+    # only protection that covers all 16 cases, since 2 of them cannot be
+    # fixed by declaring anything on an entity.
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run migration guard self-test (detector mutation-check)
+        run: pnpm -F @origam/marketing guard:migrations:self
+
+      - name: Run migration guard
+        run: pnpm -F @origam/marketing guard:migrations
+
+      # #960 — the catalogue may not document a token the design system does
+      # not declare, nor name the Style Dictionary / Tokens Studio pipeline
+      # deleted on 2026-08-31. `src/assets/seed/*.json` is a committed artefact
+      # that NOTHING regenerates from the DS (`kind_extra` is absent from
+      # RESYNC_POLICY), so it drifted for a month across three passes that each
+      # touched the very lines concerned. Static, no DB, no build.
+      - name: Run seed-tokens guard self-test (detector mutation-check)
+        run: pnpm -F @origam/marketing guard:seed-tokens:self
+
+      - name: Run seed-tokens guard
+        run: pnpm -F @origam/marketing guard:seed-tokens
+
+      # #1029 / #1353 / #1703 — kind_extra vs the component API, dangling links,
+      # and db-seed.sql stamped with the hash of the fixtures next to it.
+      - name: Run seed-sync guard self-test (detector mutation-check)
+        run: pnpm -F @origam/marketing guard:seed-sync:self
+
+      - name: Run seed-sync guard
+        run: pnpm -F @origam/marketing guard:seed-sync
 
   type-check:
     name: Type-check (vue-tsc)
@@ -111,6 +182,132 @@ jobs:
       # engine is fixed, forcing us to re-enable the flag. See the script header.
       - name: noUnusedLocals re-enable canary
         run: pnpm -F origam run type-check:canary
+
+  playground:
+    name: Playground (vue-tsc + Vitest)
+    runs-on: ubuntu-latest
+    # `packages/playground` (#1141). Its `type-check` resolves `origam` to DS
+    # SOURCE through `tsconfig.json` `paths`, so it needs no `pnpm -F origam
+    # build` first — and must not get one: a built `packages/ds/dist/` is
+    # exactly what used to make this check report 2 399 errors that were not
+    # the playground's (see `packages/playground/src/shims.d.ts`).
+    #
+    # The `TU/playground` specs are ALSO collected by `test-unit` below
+    # (`include: ['TU/**/*.spec.ts']`); running them here gives the package a
+    # named verdict of its own, at a cost of ~3 s.
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: vue-tsc --noEmit (playground)
+        run: pnpm -F @origam/playground run type-check
+
+      - name: Vitest (TU/playground)
+        run: pnpm -F @origam/tests run test:playground
+
+      # #1145 — the catalogue under `packages/playground/src/assets/catalog/`
+      # is a COMMITTED artefact (219 definitions) that marketing renders from.
+      # Re-extract it from the DS source and fail on any drift: a prop added,
+      # renamed or retyped in the DS without `meta:catalog` turns this red.
+      - name: Catalogue drift (meta:catalog:check)
+        run: |
+          pnpm -F @origam/playground run meta:runtime
+          pnpm -F @origam/playground run meta:unions
+          pnpm -F @origam/playground run meta:aliases
+          pnpm -F @origam/playground run meta:catalog:check
+
+      # E2E against the standalone playground host (#1143). Same browser
+      # cache recipe as `test-e2e`. The config boots its own Vite dev server
+      # (`webServer`, `--strictPort`) — no DS build.
+      # ⛔ `spec-coverage` counts `e2e-playground/` as gated ONLY while this
+      # step calls `test:e2e:playground` — rename one, rename both.
+      - name: Resolve Playwright version
+        id: pw
+        run: |
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
+
+      - name: Install Playwright Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: pnpm -F @origam/tests exec playwright install --with-deps chromium
+
+      - name: Install Playwright OS deps only
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: pnpm -F @origam/tests exec playwright install-deps chromium
+
+      - name: Playwright (e2e-playground, chromium)
+        run: pnpm -F @origam/tests run test:e2e:playground
+
+      # #1727 — component test bench (`e2e-bench/`), served by the BUILT host
+      # (`E2E_STATIC=1` -> `vite preview`).
+      # `build:bench` (--mode bench) is what bundles the bench's test components
+      # (`e2e-bench/_fixtures`); the plain `build` carries none of them.
+      - name: Build playground host (static, bench mode)
+        run: pnpm -F @origam/playground run build:bench
+
+      - name: Playwright (e2e-bench, static playground)
+        run: pnpm -F @origam/tests run test:e2e:bench
+        env:
+          E2E_STATIC: '1'
+
+      - name: Upload Playwright report (playground)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-playground
+          path: packages/tests/e2e-playground/.results
+          retention-days: 7
+          if-no-files-found: ignore
+
+  marketing-typecheck-ratchet:
+    name: Type-check ratchet (marketing, vue-tsc)
+    runs-on: ubuntu-latest
+    # `packages/marketing` declares its own `typecheck` script (`nuxt
+    # typecheck`) and, until now, nothing in CI ever called it — the
+    # `type-check` job above only runs `pnpm -F origam run type-check`, i.e.
+    # the DS alone (see its own comment: "the DS must stay at ZERO vue-tsc
+    # errors"). The marketing site had accumulated a large, silent type-debt
+    # (measured 2026-10-07, this commit's parent: 3332 errors) with no CI
+    # signal. Fixing it all is a separate, large piece of work — this job is
+    # a RATCHET: it fails the moment the count goes ABOVE the committed
+    # floor (scripts/guard-typecheck-ratchet-floor.json) and says nothing
+    # when it stays at or under it. See scripts/guard-typecheck-ratchet.mjs's
+    # header for the full rationale and how to lower the floor.
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run typecheck-ratchet guard self-test (detector check)
+        run: node packages/marketing/scripts/guard-typecheck-ratchet.selftest.mjs
+
+      # No DS build needed: `origam` is type-checked against the sources (#1193).
+      - name: Run typecheck-ratchet guard
+        run: node packages/marketing/scripts/guard-typecheck-ratchet.mjs
 
   test-unit:
     name: Unit tests (Vitest, Node ${{ matrix.node }})
@@ -183,6 +380,12 @@ jobs:
           test -d packages/ds/dist/src || { echo "::error::packages/ds/dist/src missing after build"; exit 1; }
           test -f packages/ds/dist/src/origam.js \
             || { echo "::error::packages/ds/dist/src/origam.js missing — entry not emitted"; exit 1; }
+          # #1133 / #1332 — every shipped SFC needs its declaration, or consumers' vue-tsc
+          # type-checks the stripped .vue sources (2 423 errors, slots typed as {}).
+          vue=$(find packages/ds/dist/src -name '*.vue' | wc -l)
+          dts=$(find packages/ds/dist/src -name '*.vue.d.ts' | wc -l)
+          [ "$vue" -gt 0 ] && [ "$vue" -eq "$dts" ] \
+            || { echo "::error::dist ships $vue .vue but $dts .vue.d.ts"; exit 1; }
 
       - name: Upload library dist
         uses: actions/upload-artifact@v7
@@ -192,51 +395,10 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  build-embeds:
-    name: Build embeds (stories + docs)
-    runs-on: ubuntu-latest
-    # The Histoire stories build (209 stories, large vendor chunk) needs more
-    # heap than the workflow-level 4096 MB default.
-    env:
-      NODE_OPTIONS: --max-old-space-size=6144
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build embeds (Histoire stories + VitePress docs)
-        run: pnpm run build:embeds
-
-      - name: Assert embeds output exists
-        run: |
-          test -f packages/marketing/public/stories/index.html \
-            || { echo "::error::stories embed missing — public/stories/index.html not built"; exit 1; }
-          test -f packages/marketing/public/docs/index.html \
-            || { echo "::error::docs embed missing — public/docs/index.html not built"; exit 1; }
-
-      - name: Upload marketing embeds
-        uses: actions/upload-artifact@v7
-        with:
-          name: marketing-embeds
-          path: |
-            packages/marketing/public/stories
-            packages/marketing/public/docs
-          retention-days: 7
-          if-no-files-found: error
-
   build-marketing:
     name: Build marketing (Nuxt)
     runs-on: ubuntu-latest
-    # No GHA/docker.yml job builds the marketing image (it only ships docs +
-    # stories, and only on `main`/tags) — Coolify was the only thing building
+    # No GHA job builds the marketing image — Coolify was the only thing building
     # it on every `develop` push, and its failures never surfaced on GitHub.
     # This job is the guard: it runs the same `nuxt build` Coolify's Docker
     # image runs, on a full checkout, so a broken marketing build goes red
@@ -246,12 +408,8 @@ jobs:
     # nothing here ever ran `pnpm -F @origam/marketing build`.
     #
     # Deliberately narrow: builds the lib (marketing imports `origam`) then
-    # the Nuxt app directly, skipping `build:embeds` (Histoire + VitePress,
-    # ~70s+ on its own, already covered by `build-embeds` above). The embeds
-    # are static assets copied into `public/`; nothing in `nuxt.config.ts` or
-    # the build pipeline reads them at build time, so omitting them doesn't
-    # lose any coverage — confirmed by reproducing the original incident
-    # (renaming packages/tests/{TU,e2e}/tsconfig.json) with embeds skipped
+    # the Nuxt app directly. Reproduces the original incident
+    # (renaming packages/tests/{TU,e2e}/tsconfig.json)
     # and still seeing `nuxt build` fail with the same
     # `[TSCONFIG_ERROR] ... Tsconfig not found`.
     env:
@@ -307,28 +465,52 @@ jobs:
       - name: i18n check (marketing)
         run: pnpm -F @origam/marketing i18n:check
 
+  changelog-check:
+    name: Changelog drift check (marketing)
+    runs-on: ubuntu-latest
+    # `CHANGELOG_VERSIONS` (packages/marketing/src/consts/changelog-versions.const.ts)
+    # is GENERATED from the repository's own /CHANGELOG.md — that is what makes
+    # the /changelog page structurally unable to drift away from the real
+    # release history (#740). The detector for that drift,
+    # `changelog:generate:check`, existed since then but was wired to NOTHING:
+    # no workflow, no hook. It sat RED for eight published versions while
+    # /changelog stopped at 2.18.0 and npm served 2.18.8 (#913) — the third
+    # unwired drift detector found that day, after `presets:generate:check`
+    # (#267) and the `theming-feedback-tokens` Tier 1.
+    #
+    # Its own job rather than a step of `i18n-check` above: that job gates the
+    # marketing TRANSLATION surface (key definitions, EN/FR parity, hardcoded
+    # strings), this one gates a generated constant against a repository-root
+    # document. Different source, different failure, different owner.
+    #
+    # Purely static and dependency-free: the generator imports only
+    # node:fs / node:path / node:url — no DB, no build, no network. It can
+    # therefore always run here, unlike checks that need `requireMarketingDb()`.
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Assert CHANGELOG_VERSIONS matches CHANGELOG.md
+        run: pnpm -F @origam/marketing changelog:generate:check
+
   test-e2e:
     name: E2E tests (Playwright / Chromium)
     runs-on: ubuntu-latest
-    # The GREEN_SPECS suite exceeds a single runner's 45-min budget even at
-    # workers=100%. Shard it across parallel jobs (Playwright `--shard=i/N`);
-    # each job runs ~1/N of the tests, so wall-clock drops well under the
-    # timeout. fail-fast:false so one shard's failure doesn't cancel the others.
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4]
-    timeout-minutes: 30
-    # E2E_GREEN_ONLY: run only the specs migrated to the unified-story format
-    #   (GREEN_SPECS in playwright.config.ts); grows wave by wave.
-    # E2E_STATIC: serve the PREBUILT static Histoire (built below) via
-    #   `histoire preview` instead of `histoire dev`. No per-story Vite
-    #   cold-compile → deterministic + parallel-safe, so the job stops timing
-    #   out. NODE_OPTIONS bumps heap for the Histoire build.
+    # The server-less specs of `packages/tests/e2e` (GREEN_SPECS in
+    # playwright.config.ts): pages written to disk, no webServer, no build.
+    # The component specs run in the `playground` job (e2e-bench, #1727).
+    timeout-minutes: 15
     env:
       E2E_GREEN_ONLY: '1'
-      E2E_STATIC: '1'
-      NODE_OPTIONS: --max-old-space-size=6144
     steps:
       - uses: actions/checkout@v7
 
@@ -345,7 +527,7 @@ jobs:
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
@@ -363,17 +545,14 @@ jobs:
         if: steps.pw-cache.outputs.cache-hit == 'true'
         run: pnpm -F @origam/tests exec playwright install-deps chromium
 
-      - name: Build static Histoire (served by the e2e webServer)
-        run: pnpm -F @origam/stories build
-
       - name: Run Playwright (chromium)
-        run: pnpm -F @origam/tests exec playwright test --project=chromium --shard=${{ matrix.shard }}/4
+        run: pnpm -F @origam/tests exec playwright test --project=chromium
 
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report-shard-${{ matrix.shard }}
+          name: playwright-report
           path: |
             packages/tests/e2e/.report
             packages/tests/e2e/.results
@@ -383,18 +562,64 @@ jobs:
   test-e2e-marketing:
     name: E2E tests — marketing nav/footer (Playwright / Chromium)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Sharded in 8 (Playwright `--shard=i/N`). #1260 went 1 -> 2 when the
+    # single job hit its 25 min timeout; #1628 went 2 -> 4; 4 -> 8 on
+    # 2026-12-04 when shard 3 (~20 min of tests + ~2.5 min setup) was cancelled
+    # at 25 min as specs were added. Measured on run 47292667514: tests
+    # 8.3 / 10.2 / 19.7 / 9.6 min. marketing-catalog-index.spec.ts (~15 min
+    # alone) runs in `parallel` mode so Playwright can spread it over shards.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    timeout-minutes: 25
     # MARKETING_GREEN_ONLY: run only the specs verified green + stable on
     #   this config (MARKETING_GREEN_SPECS in playwright.marketing.config.ts)
     #   — same GREEN_ONLY pattern as `test-e2e` above, kept in its own job
     #   because this config boots the Nuxt marketing dev server (:3000),
-    #   not Histoire (:6006), and `playwright.config.ts` cannot target both.
+    #   and `playwright.config.ts` has no server at all.
     # Was previously in NO CI job at all — `nav-link-availability.spec.ts`
     # existed but nothing ever invoked `playwright.marketing.config.ts` on
     # a merge, so a real SSR regression (nav/footer rendering empty — see
     # `marketing-nav-ssr.spec.ts`) could ship without a single red check.
+    #
+    # ⛔ Base de donnees ephemere — #953.
+    #
+    # Sans elle, `/api/reference/*` repond 503 et TOUTE page lisant le
+    # catalogue rend du VIDE en CI, sans qu'aucun check ne rougisse :
+    # `useReferenceCatalog` declare `default: () => []`, donc « 0 famille sur
+    # 0 categorie » passe pour un succes. `/components` — 218 composants, la
+    # vitrine du DS — pouvait se vider entierement sans une seule ligne rouge.
+    #
+    # Les trois etapes ci-dessous sont copiees de `docs-fixtures.yml`, ou
+    # elles tournent deja : service postgres:16, `db:migrate`, `docs:seed`
+    # depuis les fixtures commitees (`src/assets/seed/*.json`, 218 entrees
+    # pour les composants).
+    #
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: origam
+          POSTGRES_PASSWORD: origam
+          POSTGRES_DB: origam_docs
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U origam -d origam_docs"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
     env:
       MARKETING_GREEN_ONLY: '1'
+      MARKETING_SERVE_BUILD: '1'
+      NUXT_DB_HOST: localhost
+      NUXT_DB_PORT: '5432'
+      NUXT_DB_NAME: origam_docs
+      NUXT_DB_USER: origam
+      NUXT_DB_PASSWORD: origam
+      DATABASE_URL: postgres://origam:origam@localhost:5432/origam_docs
     steps:
       - uses: actions/checkout@v7
 
@@ -408,10 +633,19 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # #953 — sans ces deux etapes, le catalogue est vide et les pages qui le
+      # lisent rendent du vide en silence. `docs:seed` charge les fixtures
+      # commitees, il n'extrait rien : il ne peut donc pas diverger des sources.
+      - name: Apply migrations
+        run: pnpm -F @origam/marketing db:migrate
+
+      - name: Seed DB from committed fixtures
+        run: pnpm -F @origam/marketing docs:seed
+
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
@@ -438,29 +672,72 @@ jobs:
       - name: Build library (marketing imports `origam`)
         run: pnpm -F origam build
 
+      # #1639 — les specs tournent contre le build de production servi, pas
+      # `nuxt dev` (hydratation tardive, suite lente et instable). Un build par
+      # shard : un artefact partage ne ferait pas gagner de temps pour un build
+      # d'~1,5 min (mesure dans la PR).
+      - name: Build marketing (Nuxt, served by Playwright)
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: pnpm -F @origam/marketing build
+
       - name: Run Playwright (marketing nav/footer, chromium)
-        run: pnpm -F @origam/tests exec playwright test --config=playwright.marketing.config.ts --project=chromium
+        run: pnpm -F @origam/tests exec playwright test --config=playwright.marketing.config.ts --project=chromium --shard=${{ matrix.shard }}/8
 
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report-marketing
+          name: playwright-report-marketing-shard-${{ matrix.shard }}
           path: |
             packages/tests/e2e/.report-marketing
             packages/tests/e2e/.results-marketing
           retention-days: 7
           if-no-files-found: ignore
 
-  test-a11y-marketing:
-    name: A11y tests — marketing pages (axe-core / Chromium)
+  test-a11y-components:
+    name: A11y tests — components (axe-core / Chromium)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    # Sweeps real marketing pages (landmarks, skip link, no-JS nav) — the
-    # existing `a11y/components.spec.ts` only ever scans a component inside
-    # a Histoire story iframe and explicitly ignores `region` /
-    # `landmark-one-main` / `page-has-heading-one` as iframe noise. Neither
-    # that suite nor this one ran in CI before this job existed.
+    # Sharded in 2 (Playwright `--shard=i/N`) - #1274: the single job took 18-22 min for a 30 min
+    # timeout and was cancelled under runner load. Timeout kept per shard.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    # ⛔ 20 -> 30 min — #818: the sweep covers 218 components (226 tests), 3.5-4 s/test.
+    timeout-minutes: 30
+    # ⛔ POURQUOI CE JOB EXISTE — #765.
+    #
+    # `packages/tests/e2e-bench/a11y-components.spec.ts` (ex `a11y/components.spec.ts`, #1727)
+    # balaie les Variants du catalogue avec axe-core, et le script `test:a11y` l'expose depuis mai
+    # 2026. AUCUN workflow ne l'a jamais invoque : le seul job a11y etait
+    # `test-a11y-marketing` ci-dessous, qui lance la config MARKETING. La
+    # porte pre-livraison du CLAUDE.md portait donc sur une suite que la CI
+    # n'executait pas.
+    #
+    # #763 venait de reparer cette meme suite (ses URL chargeaient une page
+    # d'erreur depuis ~16 mois, cf. #573/#575, et `assertStoryRendered()`
+    # refuse desormais de rendre un verdict sur une page vide). Une suite
+    # reparee que rien n'execute ne protege toujours de rien : c'est la
+    # seconde moitie du meme defaut.
+    #
+    # CONTROLE POSITIF, mesure avant d'ajouter ce job (obligatoire — un job
+    # vert sur une suite muette est pire qu'aucun job). Deux temoins injectes
+    # dans la premiere scene de `OrigamBtn`, host rebati
+    # entre chaque etape :
+    #   `<button class="origam-a11y-witness-critical" />`   -> button-name
+    #       (critical)  -> BLOQUANT  -> job ROUGE (exit 1)
+    #   `<div role="button" class="…-serious" />`           -> aria-command-name
+    #       (serious)   -> rapporte mais NON bloquant -> job VERT
+    # Temoins retires + rebuild -> 36 passed / 1 skipped, exit 0.
+    #
+    # Le second temoin dit exactement ce que `IMPACT_FAIL_LEVEL = ['critical']`
+    # laisse passer aujourd'hui. Le seuil reste inchange ici : c'est un
+    # arbitrage mainteneur, pose avec les chiffres dans #765.
+    env:
+      # Serves the PREBUILT static playground host (`vite preview`) instead of a Vite dev server.
+      E2E_STATIC: '1'
+      NODE_OPTIONS: --max-old-space-size=6144
     steps:
       - uses: actions/checkout@v7
 
@@ -477,7 +754,107 @@ jobs:
       - name: Resolve Playwright version
         id: pw
         run: |
-          version=$(node -p "require('./packages/tests/package.json').devDependencies['@playwright/test'].replace(/[^\d.]/g,'')")
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
+
+      - name: Install Playwright Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: pnpm -F @origam/tests exec playwright install --with-deps chromium
+
+      - name: Install Playwright OS deps only
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: pnpm -F @origam/tests exec playwright install-deps chromium
+
+      # Plain `run:`, no pipe: `pnpm build | tail` returns `tail`'s exit code
+      # and a broken build would then run green. Same rationale as the
+      # marketing jobs above.
+      # The component sweep runs on the playground bench (`e2e-bench/a11y-components.spec.ts`).
+      - name: Build playground host (static, bench mode)
+        run: pnpm -F @origam/playground run build:bench
+
+      - name: Run Playwright (components a11y, chromium)
+        run: pnpm -F @origam/tests run test:a11y --shard=${{ matrix.shard }}/2
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-a11y-components-shard-${{ matrix.shard }}
+          path: |
+            packages/tests/e2e-playground/.results
+          retention-days: 7
+          if-no-files-found: ignore
+
+  test-a11y-marketing:
+    name: A11y tests — marketing pages (axe-core / Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Sweeps real marketing pages (landmarks, skip link, no-JS nav) — the
+    # existing `a11y/components.spec.ts` only ever scans a component inside
+    # a component iframe and explicitly ignores `region` /
+    # `landmark-one-main` / `page-has-heading-one` as iframe noise.
+    #
+    # Ce job a longtemps ete le SEUL job a11y de la CI — la suite composants
+    # n'etait invoquee par aucun workflow. Elle l'est depuis
+    # `test-a11y-components` ci-dessus (#765). Les deux restent distinctes :
+    # l'une mesure des PAGES completes, l'autre des composants montes dans
+    # une iframe.
+    #
+    # Base ephemere, meme recette que `test-e2e-marketing` (#953) : sans elle,
+    # une fiche `/components/<slug>` repond 500 (« Failed to load component »)
+    # et la spec des fiches (#1684) ne peut pas trouver la navigation.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: origam
+          POSTGRES_PASSWORD: origam
+          POSTGRES_DB: origam_docs
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U origam -d origam_docs"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      NUXT_DB_HOST: localhost
+      NUXT_DB_PORT: '5432'
+      NUXT_DB_NAME: origam_docs
+      NUXT_DB_USER: origam
+      NUXT_DB_PASSWORD: origam
+      DATABASE_URL: postgres://origam:origam@localhost:5432/origam_docs
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply migrations
+        run: pnpm -F @origam/marketing db:migrate
+
+      - name: Seed DB from committed fixtures
+        run: pnpm -F @origam/marketing docs:seed
+
+      - name: Resolve Playwright version
+        id: pw
+        run: |
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
@@ -527,7 +904,7 @@ jobs:
     # bump there without bumping this tag re-introduces the exact drift
     # this job exists to eliminate.
     container:
-      image: mcr.microsoft.com/playwright:v1.59.1-jammy
+      image: mcr.microsoft.com/playwright:v1.65.2-jammy
     env:
       E2E_STATIC: '1'
     steps:
@@ -543,8 +920,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build static Histoire (served by the vrt webServer)
-        run: pnpm -F @origam/stories build
+      - name: Build playground host (static, bench mode)
+        run: pnpm -F @origam/playground run build:bench
 
       - name: Run VRT suite (chromium, in-container)
         run: pnpm -F @origam/tests exec playwright test --config=playwright.vrt.config.ts

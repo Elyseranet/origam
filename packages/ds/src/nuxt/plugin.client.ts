@@ -1,11 +1,17 @@
-import { watch } from 'vue'
+import { ref, watch } from 'vue'
 
 import { useTheme } from '../composables/Commons/theme.composable'
 
 import type { IOrigamNuxtRuntimeConfig } from '../interfaces/Commons/nuxt-module.interface'
 
-import { createOrigam } from '../origam'
+import { createOrigamForNuxt as createOrigam } from '#origam-create'
 
+import { nuxtIconsOptions } from '../utils/Commons/nuxt-icons.util'
+import { nuxtLocaleOptions } from '../utils/Commons/nuxt-locale.util'
+
+import { isModePinned, knownBrand } from '../utils/Commons/apply-theme.util'
+
+import type { TShikiModule } from '../types/Code/code.type'
 import type { TMode, TTheme } from '../types/Commons/theme.type'
 
 import { defineNuxtPlugin, useCookie, useRuntimeConfig } from '#app'
@@ -28,6 +34,8 @@ export default defineNuxtPlugin({
             path: '/'
         })
 
+        const modePinned = isModePinned(modeCookie.value, config.defaultMode)
+
         const themeFromDom = (typeof document !== 'undefined' && document.documentElement.dataset.theme) || null
 
         // The brand axis keeps its intent (`auto` removes the attribute, the DS
@@ -37,7 +45,7 @@ export default defineNuxtPlugin({
         // matrix has no mode-less fallback. So we drive `mode` from the stored
         // intent (cookie / configured default) and write the *resolved* value
         // to the DOM via the `resolvedMode` watcher below.
-        const initialTheme = (themeFromDom ?? themeCookie.value ?? config.defaultTheme) as TTheme
+        const initialTheme = (knownBrand(themeFromDom, config.themes) ?? knownBrand(themeCookie.value, config.themes) ?? config.defaultTheme) as TTheme
         const initialMode = (modeCookie.value ?? config.defaultMode) as TMode
 
         // Install the configured theme OBJECTS (ADR-004 — no preset-name
@@ -54,7 +62,8 @@ export default defineNuxtPlugin({
         // defers `display.update()` to `app:suspense:resolve` (post-hydration),
         // flipping to real viewport metrics only once the DOM is stable.
         const themes = config.themes ?? []
-        const origam = createOrigam({ themes, ssr: true })
+        const code = { highlighter: () => import('#origam-shiki') as unknown as Promise<TShikiModule> }
+        const origam = createOrigam({ themes, ssr: true, code, ...nuxtLocaleOptions(config), ...nuxtIconsOptions(config) })
         nuxtApp.vueApp.use(origam)
 
         // `useTheme()` owns the DOM contract: its internal watchers apply
@@ -73,12 +82,29 @@ export default defineNuxtPlugin({
         // components re-run. `immediate: true` syncs the client to the live
         // intent right after install (the server seeded the SSR paint). `auto`
         // brand maps to '' (the DS `:root` default — no brand component map).
+        /*********************************************************
+         * Hydration-safe defaults (#1103)
+         *
+         * @description
+         * `modePinned` is read BEFORE `setMode` / the cookie watcher can touch the cookie.
+         * @description
+         * Mode NOT pinned: the server cannot know the system mode, so it seeded the
+         * props for LIGHT (its tokens come from `@media`). The hydration render must
+         * use the same, hence `hydrated` starts false and flips on `app:mounted`,
+         * switching the props to the real system mode.
+         ********************************************************/
+        const hydrated = ref(modePinned)
+        if (!modePinned) {
+            nuxtApp.hook('app:mounted', () => {
+                hydrated.value = true
+            })
+        }
         watch(
-            [themeApi.theme, themeApi.resolvedMode],
-            ([brand, mode]) => {
+            [themeApi.theme, themeApi.resolvedMode, hydrated],
+            ([brand, mode, isHydrated]) => {
                 origam._defaultsRef.value = origam._activeDefaultsFor(
                     brand === 'auto' ? '' : brand,
-                    mode
+                    isHydrated ? mode : 'light'
                 )
             },
             { immediate: true }

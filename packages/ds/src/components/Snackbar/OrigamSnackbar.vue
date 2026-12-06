@@ -95,8 +95,7 @@
   import OrigamSnack from '../Transition/OrigamSnack.vue'
   import OrigamSnackbarItem from './OrigamSnackbarItem.vue'
 
-  import { useBothColor } from '../../composables/Commons/bothColor.composable'
-  import { useLayout } from '../../composables/Commons/layout.composable'
+  import { useLayoutMain } from '../../composables/Commons/layout.composable'
   import { usePosition } from '../../composables/Commons/position.composable'
   import { useProps } from '../../composables/Commons/props.composable'
   import { useScopeId } from '../../composables/Commons/scopeId.composable'
@@ -164,7 +163,7 @@
    * Icon / Status
    ********************************************************/
 
-  const { icon, statusClasses, statusIntent } = useStatus(props)
+  const { icon, statusClasses } = useStatus(props)
 
   const origamOverlayRef = ref<TOrigamOverlay>()
   const isHovering = shallowRef(false)
@@ -175,7 +174,7 @@
   const timerKey = shallowRef(0)
 
   useToggleScope(() => !!hasLayout, () => {
-    const layout = useLayout()
+    const layout = useLayoutMain()
 
     watchEffect(() => {
       mainStyles.value = layout.mainStyles.value
@@ -261,17 +260,21 @@
    * Color & state effects
    ********************************************************/
 
-  const statusBgColor = computed(() => statusIntent.value ?? props.bgColor)
-  const statusColor = computed(() => statusIntent.value ? undefined : props.color)
-  const { colorClasses, colorStyles } = useBothColor(statusBgColor, statusColor)
-
+  /*********************************************************
+   * @description
+   * #1744 — `statusForcesIntent` is off (like Alert, #1654): `status` stops
+   * painting an inline intent over the status tokens
+   * `--origam-snackbar--{status}---bg/fg/border`, and an explicit `bgColor` /
+   * `color` wins. The status surface comes from the wrapper's status class.
+   ********************************************************/
   const {
+    colorClasses, colorStyles,
     roundedClasses, roundedStyles,
     borderClasses, borderStyles,
     paddingClasses, paddingStyles,
     marginClasses, marginStyles,
     elevationClasses
-  } = useStateEffect(props)
+  } = useStateEffect(props, undefined, undefined, undefined, undefined, undefined, undefined, false)
 
   /*********************************************************
    * Forwarded props
@@ -285,6 +288,7 @@
     return mergeProps({
       class: [
         'origam-snackbar__wrapper',
+        statusClasses.value,
         colorClasses.value
       ],
       style: [
@@ -416,6 +420,9 @@
       max-width: unset;
       border-radius: 0;
       box-shadow: none;
+      // The wrapper owns the surface and the text colour (status, tonal, bgColor).
+      background-color: transparent;
+      color: inherit;
     }
 
     &__timer {
@@ -458,37 +465,19 @@
       }
     }
 
-    @each $status in (success, info, warning, danger) {
-      &--#{$status} {
-        color: var(--origam-color__feedback--#{$status}---fgSubtle);
-        background: transparent;
+    // #1744 — the wrapper owns the status surface. It carries the status class
+    // (`origam-snackbar--{status}`), and reads the status tokens, which a theme
+    // can redeclare; an explicit `bgColor` / `color` / `tonal` is inline and wins.
+    @each $status, $token in (success: success, info: info, warning: warning, error: danger) {
+      :deep(#{$this}__wrapper#{$this}--#{$status}) {
+        background-color: var(--origam-snackbar--#{$token}---bg, var(--origam-color__feedback--#{$token}---bg));
+        border-color: var(--origam-snackbar--#{$token}---border, var(--origam-color__feedback--#{$token}---border));
+        color: var(--origam-snackbar--#{$token}---fg, var(--origam-color__feedback--#{$token}---fg));
 
-        :deep(#{$this}__wrapper) {
-          background-color: var(--origam-color__feedback--#{$status}---bgSubtle);
-          border-color: var(--origam-snackbar--#{$status}---border, var(--origam-color__feedback--#{$status}---border));
-          color: var(--origam-color__feedback--#{$status}---fgSubtle);
-        }
-
-        :deep(#{$this}__timer-bar) {
-          background-color: var(--origam-color__feedback--#{$status}---border);
+        #{$this}__timer-bar {
+          background-color: var(--origam-snackbar--#{$token}---border, var(--origam-color__feedback--#{$token}---border));
           opacity: var(--origam-snackbar__timer-bar---opacity-status, 0.7);
         }
-      }
-    }
-
-    &--error {
-      color: var(--origam-color__feedback--danger---fgSubtle);
-      background: transparent;
-
-      :deep(#{$this}__wrapper) {
-        background-color: var(--origam-color__feedback--danger---bgSubtle);
-        border-color: var(--origam-color__feedback--danger---border);
-        color: var(--origam-color__feedback--danger---fgSubtle);
-      }
-
-      :deep(#{$this}__timer-bar) {
-        background-color: var(--origam-color__feedback--danger---border);
-        opacity: var(--origam-snackbar__timer-bar---opacity-status, 0.7);
       }
     }
 

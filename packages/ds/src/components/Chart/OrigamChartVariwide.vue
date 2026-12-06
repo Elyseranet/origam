@@ -3,7 +3,7 @@
 			:id="id"
 			class="origam-chart-variwide"
 			:class="rootClasses"
-			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, headerTypographyStyles]"
+			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, borderStyles, headerTypographyStyles]"
 			:aria-label="ariaLabel"
 			data-cy="origam-chart-variwide"
 	>
@@ -37,11 +37,12 @@
 					ref="svgRef"
 					class="origam-chart-variwide__svg origam-chart__svg"
 					:class="svgClasses"
-					:viewBox="`0 0 ${ SVG_WIDTH } ${ SVG_HEIGHT }`"
-					role="img"
+					:viewBox="`0 0 ${ svgWidth } ${ svgHeight }`"
+					:role="CHART_SVG_ROLE"
 					:aria-label="svgAriaLabel"
 					preserveAspectRatio="xMidYMid meet"
 					data-cy="origam-chart-variwide-svg"
+					@keydown="onChartKeydown"
 					@mousemove="onSvgMouseMove"
 					@mouseleave="onSvgMouseLeave"
 			>
@@ -153,7 +154,8 @@
 							rx="2"
 							ry="2"
 							:style="{ fill: col.color }"
-							tabindex="0"
+							tabindex="-1"
+							data-chart-point
 							role="button"
 							:aria-label="columnAriaLabel(col)"
 							:data-cy="`origam-chart-variwide-bar-${ col.index }`"
@@ -236,6 +238,7 @@
 		lang="ts"
 		setup
 >
+	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,
 		ref,
@@ -246,13 +249,16 @@
 	import OrigamChartTooltip from './OrigamChartTooltip.vue'
 
 	import { useChartHeaderTypography } from '../../composables/Chart/chart-header-typography.composable'
+	import { useChartSize } from '../../composables/Chart/chart-size.composable'
 	import { useChartAnimationStyle } from '../../composables/Chart/chart-animation.composable'
+	import { useChartRoving } from '../../composables/Chart/chart-roving.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useElevation } from '../../composables/Commons/elevation.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
+	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
 	import type { IChartLegendItem } from '../../interfaces/Chart/chart.interface'
@@ -260,7 +266,7 @@
 	import type { IChartSeries } from '../../interfaces/Chart/chart-series.interface'
 	import type { IChartVariwideColumn, IChartVariwideDatum, IChartVariwideEmits, IChartVariwideProps, IChartVariwideSlots } from '../../interfaces/Chart/chart-variwide.interface'
 
-	import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
+	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
 
@@ -316,6 +322,7 @@
 	const { marginClasses, marginStyles } = useMargin(props)
 	const { paddingClasses, paddingStyles } = usePadding(props)
 	const { roundedClasses, roundedStyles } = useRounded(props)
+	const { borderClasses, borderStyles } = useBorder(props)
 	const { headerTypographyStyles } = useChartHeaderTypography(props)
 	const chartAnimationStyle = useChartAnimationStyle(props)
 
@@ -323,8 +330,8 @@
 	 * Static SVG box — fixed 600 × 400 coordinate space;
 	 * CSS scales it to the container.
 	 ********************************************************/
-	const SVG_WIDTH = 600
-	const SVG_HEIGHT = 400
+	const { resizeRef: svgRef, width: svgWidth, height: svgHeight } = useChartSize(CHART_SIZE_FALLBACK.variwide)
+	const { onKeydown: onChartKeydown } = useChartRoving(svgRef)
 	const TICK_SIZE = 4
 
 	const PLOT = {
@@ -334,8 +341,8 @@
 		left: 48
 	}
 
-	const plotWidth = SVG_WIDTH - PLOT.left - PLOT.right
-	const plotHeight = SVG_HEIGHT - PLOT.top - PLOT.bottom
+	const plotWidth = computed(() => svgWidth.value - PLOT.left - PLOT.right)
+	const plotHeight = computed(() => svgHeight.value - PLOT.top - PLOT.bottom)
 
 	/*********************************************************
 	 * Default colour palette
@@ -353,7 +360,7 @@
 
 	const resolveColor = (raw: TIntent | string | undefined): string => {
 		if (!raw) return 'currentColor'
-		if (/^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw)) {
+		if (isChartRawColor(raw)) {
 			return raw
 		}
 		if (isIntent(raw)) {
@@ -421,7 +428,7 @@
 		const { min, max } = yDomain.value
 		const range = max - min || 1
 		const fraction = (value - min) / range
-		return PLOT.top + plotHeight * (1 - fraction)
+		return PLOT.top + plotHeight.value * (1 - fraction)
 	}
 
 	/*********************************************************
@@ -448,7 +455,7 @@
 		if (!items.length) return []
 
 		const totalW = items.reduce((acc, d) => acc + (Number.isFinite(d.width) && d.width > 0 ? d.width : 1), 0)
-		const usableW = plotWidth - props.barGap * Math.max(0, items.length - 1)
+		const usableW = plotWidth.value - props.barGap * Math.max(0, items.length - 1)
 
 		const baseline = scaleY(0)
 
@@ -520,7 +527,6 @@
 	/*********************************************************
 	 * Hover / tooltip
 	 ********************************************************/
-	const svgRef = ref<SVGSVGElement | null>(null)
 	const mousePos = ref<{ x: number, y: number }>({ x: 0, y: 0 })
 	const hoveredIndex = ref<number | null>(null)
 
@@ -585,6 +591,7 @@
 		marginClasses.value,
 		paddingClasses.value,
 		roundedClasses.value,
+		borderClasses.value,
 		props.class
 	])
 

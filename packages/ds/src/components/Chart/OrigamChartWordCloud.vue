@@ -3,7 +3,7 @@
 			:id="id"
 			class="origam-chart-word-cloud"
 			:class="rootClasses"
-			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, headerTypographyStyles]"
+			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, borderStyles, headerTypographyStyles]"
 			:aria-label="ariaLabel"
 			data-cy="origam-chart-word-cloud"
 	>
@@ -37,11 +37,12 @@
 					ref="svgRef"
 					class="origam-chart-word-cloud__svg origam-chart__svg"
 					:class="svgClasses"
-					:viewBox="`0 0 ${ SVG_WIDTH } ${ SVG_HEIGHT }`"
-					role="img"
+					:viewBox="`0 0 ${ svgWidth } ${ svgHeight }`"
+					:role="CHART_SVG_ROLE"
 					:aria-label="svgAriaLabel"
 					preserveAspectRatio="xMidYMid meet"
 					data-cy="origam-chart-word-cloud-svg"
+					@keydown="onChartKeydown"
 					@mousemove="onSvgMouseMove"
 					@mouseleave="onSvgMouseLeave"
 			>
@@ -67,7 +68,8 @@
 							dominant-baseline="central"
 							:transform="`translate(${ word.x }, ${ word.y }) rotate(${ word.angle })`"
 							:data-cy="`origam-chart-word-cloud-word-${ word.index }`"
-							tabindex="0"
+							tabindex="-1"
+							data-chart-point
 							role="button"
 							:aria-label="`${ word.text }: ${ formatValue(word.value) }`"
 							@click="onWordActivate(word, $event)"
@@ -134,6 +136,7 @@
 		lang="ts"
 		setup
 >
+	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,
 		ref,
@@ -155,7 +158,9 @@
 	} from '../../interfaces/Chart/chart-word-cloud.interface'
 
 	import { useUnsupportedProp } from '../../composables/Commons/unsupportedProp.composable'
+	import { useChartSize } from '../../composables/Chart/chart-size.composable'
 	import { useChartAnimationStyle } from '../../composables/Chart/chart-animation.composable'
+	import { useChartRoving } from '../../composables/Chart/chart-roving.composable'
 	import { useChartHeaderTypography } from '../../composables/Chart/chart-header-typography.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
@@ -163,9 +168,10 @@
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
+	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
-	import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
+	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TChartWordCloudRawDatum } from '../../types/Chart/chart-word-cloud.type'
 	import type { TIntent } from '../../types/Commons/intent.type'
@@ -217,6 +223,7 @@
 	const { marginClasses, marginStyles } = useMargin(props)
 	const { paddingClasses, paddingStyles } = usePadding(props)
 	const { roundedClasses, roundedStyles } = useRounded(props)
+	const { borderClasses, borderStyles } = useBorder(props)
 
 	/*********************************************************
 	 * Props heritees sans effet ici (#426)
@@ -265,10 +272,20 @@
 	 * Static SVG box — fixed 800 × 500 coordinate space;
 	 * CSS scales it.
 	 ********************************************************/
-	const SVG_WIDTH = 800
-	const SVG_HEIGHT = 500
-	const CENTER_X = SVG_WIDTH / 2
-	const CENTER_Y = SVG_HEIGHT / 2
+	const { resizeRef: svgRef, width: svgWidth, height: svgHeight } = useChartSize(CHART_SIZE_FALLBACK.wordCloud)
+	const { onKeydown: onChartKeydown } = useChartRoving(svgRef)
+	/*********************************************************
+	 * Echelle des polices — `minFontSize` / `maxFontSize` sont
+	 * exprimees pour le canevas de reference (800 x 500) : on les ramene
+	 * a la boite mesuree, sans quoi un nuage dans une boite plus petite
+	 * perdrait des mots faute de place.
+	 ********************************************************/
+	const fontScale = computed(() => Math.min(
+		svgWidth.value / CHART_SIZE_FALLBACK.wordCloud.width,
+		svgHeight.value / CHART_SIZE_FALLBACK.wordCloud.height
+	))
+	const centerX = computed(() => svgWidth.value / 2)
+	const centerY = computed(() => svgHeight.value / 2)
 
 	const SPIRAL_STEP = 0.15
 	const SPIRAL_A = 4
@@ -291,7 +308,7 @@
 
 	const resolveColor = (raw: TIntent | string | undefined): string => {
 		if (!raw) return 'currentColor'
-		if (/^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw)) {
+		if (isChartRawColor(raw)) {
 			return raw
 		}
 		if (isIntent(raw)) {
@@ -335,11 +352,42 @@
 	 * AABB overlap test
 	 ********************************************************/
 	const overlaps = (
-		ax: number, ay: number, aw: number, ah: number,
-		bx: number, by: number, bw: number, bh: number
+		a: Pick<IChartWordCloudWord, 'x' | 'y' | 'width' | 'height'>,
+		b: Pick<IChartWordCloudWord, 'x' | 'y' | 'width' | 'height'>
 	): boolean => {
-		return Math.abs(ax - bx) < (aw + bw) / 2 + 2
-			&& Math.abs(ay - by) < (ah + bh) / 2 + 2
+		return Math.abs(a.x - b.x) < (a.width + b.width) / 2 + 2
+			&& Math.abs(a.y - b.y) < (a.height + b.height) / 2 + 2
+	}
+
+	/*********************************************************
+	 * Spiral slot search — first collision-free, in-bounds point on the
+	 * Archimedean spiral for a word box; `null` when none within
+	 * MAX_SPIRAL_ITERATIONS. The first word sits at the centre.
+	 ********************************************************/
+	const findSpiralSlot = (
+		placed: Array<IChartWordCloudWord>,
+		wordW: number,
+		wordH: number
+	): { x: number, y: number } | null => {
+		if (placed.length === 0) return { x: centerX.value, y: centerY.value }
+
+		let theta = 0
+		for (let iter = 0; iter < MAX_SPIRAL_ITERATIONS; iter++) {
+			const r = SPIRAL_A * theta
+			const cx = centerX.value + r * Math.cos(theta)
+			const cy = centerY.value + r * Math.sin(theta)
+
+			const outOfBounds = cx < wordW / 2 || cx > svgWidth.value - wordW / 2
+				|| cy < wordH / 2 || cy > svgHeight.value - wordH / 2
+
+			if (!outOfBounds && !placed.some((p) => overlaps({ x: cx, y: cy, width: wordW, height: wordH }, p))) {
+				return { x: cx, y: cy }
+			}
+
+			theta += SPIRAL_STEP
+		}
+
+		return null
 	}
 
 	/*********************************************************
@@ -361,7 +409,7 @@
 		const placed: Array<IChartWordCloudWord> = []
 
 		sorted.forEach((datum, idx) => {
-			const fontSize = props.minFontSize + (datum.value / maxVal) * (props.maxFontSize - props.minFontSize)
+			const fontSize = (props.minFontSize + (datum.value / maxVal) * (props.maxFontSize - props.minFontSize)) * fontScale.value
 			const angle = angleFor(idx)
 			const isVertical = angle !== 0 && Math.abs(angle) === 90
 
@@ -372,45 +420,11 @@
 
 			const color = colorFor(idx)
 
-			let cx = CENTER_X
-			let cy = CENTER_Y
-			let placed_ = false
+			const slot = findSpiralSlot(placed, wordW, wordH)
 
-			if (placed.length === 0) {
-				placed_ = true
-			} else {
-				let theta = 0
-				for (let iter = 0; iter < MAX_SPIRAL_ITERATIONS; iter++) {
-					const r = SPIRAL_A * theta
-					cx = CENTER_X + r * Math.cos(theta)
-					cy = CENTER_Y + r * Math.sin(theta)
-
-					if (cx < wordW / 2 || cx > SVG_WIDTH - wordW / 2
-						|| cy < wordH / 2 || cy > SVG_HEIGHT - wordH / 2) {
-						theta += SPIRAL_STEP
-						continue
-					}
-
-					let collision = false
-					for (const p of placed) {
-						if (overlaps(cx, cy, wordW, wordH, p.x, p.y, p.width, p.height)) {
-							collision = true
-							break
-						}
-					}
-
-					if (!collision) {
-						placed_ = true
-						break
-					}
-
-					theta += SPIRAL_STEP
-				}
-
-				if (!placed_) {
-					console.warn(`[OrigamChartWordCloud] Could not place word "${datum.text}" within ${MAX_SPIRAL_ITERATIONS} iterations — skipped.`)
-					return
-				}
+			if (!slot) {
+				console.warn(`[OrigamChartWordCloud] Could not place word "${datum.text}" within ${MAX_SPIRAL_ITERATIONS} iterations — skipped.`)
+				return
 			}
 
 			const word: IChartWordCloudWord = {
@@ -418,8 +432,8 @@
 				value: datum.value,
 				color,
 				fontSize,
-				x: cx,
-				y: cy,
+				x: slot.x,
+				y: slot.y,
 				angle,
 				index: idx,
 				width: wordW,
@@ -455,7 +469,6 @@
 	/*********************************************************
 	 * Hover / tooltip
 	 ********************************************************/
-	const svgRef = ref<SVGSVGElement | null>(null)
 	const mousePos = ref<{ x: number, y: number }>({ x: 0, y: 0 })
 	const hoveredIndex = ref<number | null>(null)
 
@@ -508,6 +521,7 @@
 		marginClasses.value,
 		paddingClasses.value,
 		roundedClasses.value,
+		borderClasses.value,
 		props.class
 	])
 

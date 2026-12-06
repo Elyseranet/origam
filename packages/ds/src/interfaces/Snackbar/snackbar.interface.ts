@@ -1,4 +1,5 @@
 import type { IActiveProps } from '../Commons/active.interface'
+import type { ITonalProps } from '../Commons/tonal.interface'
 import type {
     IBgColorProps,
     IColorProps
@@ -20,7 +21,7 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { IStatusProps } from '../Commons/status.interface'
 import type { ITransitionComponentProps } from '../Commons/transition-component.interface'
 
-export interface ISnackbarProps extends ICommonsComponentProps, ITagProps, IStatusProps, IColorProps, IBgColorProps, IOverlayProps, IPositionProps, ILocationProps, IRoundedProps, IBorderProps, IPaddingProps, IMarginProps, IElevationProps, ITransitionComponentProps, IActiveProps, IHoverProps {
+export interface ISnackbarProps extends ICommonsComponentProps, ITagProps, IStatusProps, IColorProps, IBgColorProps, IOverlayProps, IPositionProps, ILocationProps, IRoundedProps, IBorderProps, IPaddingProps, IMarginProps, IElevationProps, ITransitionComponentProps, IActiveProps, IHoverProps, ITonalProps {
     multiLine?: boolean
     text?: string
     timer?: boolean | string

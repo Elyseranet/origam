@@ -28,9 +28,14 @@
  */
 
 import { expect, test, type Page } from '@playwright/test'
+import { requireMarketingDb } from './_support/require-marketing-db'
+import { waitForHydration } from './_support/hydration'
+
+// #835 — voir marketing-theme-builder.spec.ts pour le contexte complet.
+requireMarketingDb()
 
 // Les 8 marques marketing (celles qui posent un `[data-theme]` au document).
-const BRANDS = ['cartoon', 'glass', 'geek', 'editorial', 'material', 'ecom', 'apple', 'sobre'] as const
+const BRANDS = ['cartoon', 'glass', 'geek', 'editorial', 'material', 'ecom', 'apple', 'origam'] as const
 const MODES = ['light', 'dark'] as const
 
 // Vars COMPOSANT que les marques surchargent — leur valeur résolue doit rester
@@ -79,7 +84,7 @@ async function setDocumentBrand (page: Page, brand: string, mode: string): Promi
 /** Ouvre /theming et bascule en vue split (les 2 panes light + dark existent). */
 async function openThemingSplit (page: Page): Promise<void> {
     await page.goto('/theming')
-    await page.waitForLoadState('networkidle')
+    await waitForHydration(page)
     await page.click('[data-cy="theming-split-btn"]')
     await page.waitForSelector('[data-cy="theming-canvas-dark"]', { timeout: 10000 })
 }

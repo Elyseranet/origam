@@ -2,7 +2,7 @@ name: docs-fixtures
 
 # Regenerate the marketing API-Reference fixtures whenever the design-system
 # source changes, and open a PR to `develop`. The fixtures
-# (server/db/seed/*.json + server/assets/db-seed.sql) are the seed applied AT
+# (src/assets/seed/*.json + src/assets/sql/db-seed.sql) are the seed applied AT
 # DEPLOY TIME by the Nitro bootstrap plugin (server/plugins/00.db-bootstrap.ts):
 # once the PR is merged and develop deploys, the boot-time sync applies the new /
 # changed components to the live API-Reference automatically, WITHOUT touching
@@ -10,11 +10,17 @@ name: docs-fixtures
 #
 # Trigger: a push to `develop` that touches packages/ds/** (or a manual run).
 #
-# PUSH PATH: auto-PR only. `develop` is a PROTECTED branch and we keep the
-# protection intact — no direct push, no bypass secret. The fixtures land via a
-# peter-evans/create-pull-request PR (default GITHUB_TOKEN) that the user merges
-# by hand (1 click). No `[skip ci]` needed: a PR does not auto-merge, and PRs
-# opened with GITHUB_TOKEN do not re-trigger workflows, so there is no loop.
+# PUSH PATH: auto-PR, then auto-merge once CI is green. `develop` is protected
+# and stays so — no direct push, no bypass. The PR is opened with the
+# DOCS_FIXTURES_TOKEN secret (a PAT / GitHub App token), NOT GITHUB_TOKEN: a PR
+# opened by GITHUB_TOKEN gets its CI runs parked at `action_required` (bot
+# author, needs manual approval) so it never shows a status and never merges —
+# that is how #1030 sat unmerged. `gh pr merge --auto` then merges it as soon
+# as the required checks pass. Until the secret exists the token falls back to
+# GITHUB_TOKEN, so the job keeps working (PR just stays without CI). Needs: repo setting "Allow auto-merge" ON and
+# required status checks on `develop` (auto-merge is refused without them).
+# Loop-free: the merge touches packages/marketing only, and this workflow
+# triggers on packages/ds/**.
 
 on:
   push:
@@ -88,12 +94,53 @@ jobs:
       - name: Apply migrations
         run: pnpm -F @origam/marketing db:migrate
 
+      # #960 — re-derive kind_extra.tokens from the hand-maintained token
+      # sheets BEFORE the DB is loaded, so the correction flows through the
+      # whole chain: committed JSON -> docs:seed -> DB -> docs:dump (JSON) and
+      # docs:dump:sql (SQL). Both artefacts are dumped from the DB, so this is
+      # the only position that reaches both. Verified on a fresh Postgres, the
+      # shape this job uses: seed -> dump returns the corrected content
+      # byte-for-byte, 0 entries drifted.
+      #
+      # `kind_extra` is absent from RESYNC_POLICY.components, so docs:sync
+      # never refreshes it; without this step the block stays frozen on
+      # whatever it was last dumped with — which is how it went on naming the
+      # Style Dictionary / Tokens Studio pipeline for a month after its
+      # deletion. Idempotent: a run over already-derived data writes nothing.
+      #
+      # ⚠️ This job's Postgres is a fresh service container, which matters:
+      # `upsertEntry` writes every column on INSERT but only the [SRC] ones on
+      # a row whose `edited_by_user` lock is set, and `kind_extra` is an [ÉDIT]
+      # column. Against an ALREADY-POPULATED DB the one locked component
+      # (`btn`) keeps its stale block — measured, and it is silent: the run
+      # stays green and only `btn` comes back in the old notation.
+      #
+      # WHAT TO DO IF YOU SEE IT. Symptom: after this job, `guard:seed-tokens`
+      # reports notation findings on `component/btn` alone, or a `docs:dump`
+      # diff reverts only that entry. It means the DB was not empty. Fix:
+      #
+      #   1. drop and recreate the database, then re-run from `db:migrate`;
+      #      the INSERT path then applies every column, `btn` included.
+      #   2. if you cannot recreate it, clear the lock for that one row
+      #      (`UPDATE doc_entry SET edited_by_user = false WHERE kind =
+      #      'component' AND slug = 'btn'`), re-run `docs:seed`, and let the
+      #      fixture's own `edited_by_user: true` restore it — `syncFixtures`
+      #      re-asserts the flag after ingesting.
+      #
+      # ⛔ Do NOT "fix" it by editing `component.json` by hand: the next dump
+      # from the same database reverts it again. The database is the
+      # intermediate both artefacts are dumped from, so the correction has to
+      # reach the database.
+      - name: Re-derive token excerpts from the sheets
+        run: pnpm -F @origam/marketing docs:tokens
+
       # CRITICAL: seed the ephemeral DB from the committed fixtures BEFORE the
-      # sync. The curated kinds (component catalog, composables, directives,
-      # types) are NOT source-extracted — without this step the DB only holds
-      # what docs:sync extracts (enums/interfaces/consts/utils) and docs:dump
-      # then exports fixtures with the curated kinds EMPTIED (a destructive
-      # auto-PR — this actually happened: PR #186 wiped component.json).
+      # sync. docs:sync re-extracts all 8 families, but each one only claims the
+      # columns of its RESYNC_POLICY (src/consts/doc-sync.const.ts): editorial
+      # columns, curated composable/component content and the like come from
+      # the fixtures only. Without this step docs:dump would export fixtures
+      # with those curated parts EMPTIED (a destructive auto-PR — this actually
+      # happened: PR #186 wiped component.json).
       - name: Seed DB from committed fixtures
         run: pnpm -F @origam/marketing docs:seed
 
@@ -107,7 +154,7 @@ jobs:
           summary=$(grep -E 'summary —' /tmp/docs-sync.log | tail -1 || echo 'see workflow logs')
           echo "summary=$summary" >> "$GITHUB_OUTPUT"
 
-      # Snapshot the full store to server/db/seed/*.json (all 8 kinds).
+      # Snapshot the full store to src/assets/seed/*.json (all 8 kinds).
       - name: Dump JSON fixtures
         run: pnpm -F @origam/marketing docs:dump
 
@@ -116,7 +163,7 @@ jobs:
       - name: Generate playgrounds
         run: pnpm -F @origam/marketing docs:playgrounds
 
-      # Regenerate server/assets/db-seed.sql UNCONDITIONALLY from the final DB
+      # Regenerate src/assets/sql/db-seed.sql UNCONDITIONALLY from the final DB
       # state (pg_dump, filtered clean — no \restrict / set_config('search_path'
       # / CREATE EXTENSION). Before #191 this only happened inside
       # docs:playgrounds when NEW playgrounds were generated, so drift-only
@@ -128,10 +175,11 @@ jobs:
       # Open / refresh a PR to develop. create-pull-request no-ops when there is
       # no diff, so it is the single change gate.
       - name: Open PR with regenerated fixtures
+        id: cpr
         uses: peter-evans/create-pull-request@v8
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: chore/regenerate-fixtures
+          token: ${{ secrets.DOCS_FIXTURES_TOKEN || secrets.GITHUB_TOKEN }}
+          branch: fix/regenerate-fixtures
           base: develop
           commit-message: 'chore(docs): regenerate API-reference fixtures'
           title: 'chore(docs): regenerate API-reference fixtures'
@@ -142,15 +190,21 @@ jobs:
             **Re-sync drift:** ${{ steps.sync.outputs.summary }}
 
             Files:
-            - `packages/marketing/server/db/seed/*.json`
-            - `packages/marketing/server/assets/db-seed.sql`
+            - `packages/marketing/src/assets/seed/*.json`
+            - `packages/marketing/src/assets/sql/db-seed.sql`
 
             On merge → deploy → the Nitro bootstrap sync
             (`server/plugins/00.db-bootstrap.ts`) applies these to the live
             API-Reference. Editorial `/admin` edits are lock-preserved.
 
-            Merge by hand when the diff looks right.
+            Auto-merges (squash) once the required checks are green.
           add-paths: |
-            packages/marketing/server/db/seed
-            packages/marketing/server/assets/db-seed.sql
+            packages/marketing/src/assets/seed
+            packages/marketing/src/assets/sql/db-seed.sql
           delete-branch: true
+
+      - name: Enable auto-merge
+        if: steps.cpr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_FIXTURES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: gh pr merge "${{ steps.cpr.outputs.pull-request-number }}" --auto --squash

@@ -1,0 +1,4 @@
+{
+"OrigamListItem::4": {"roots":[{"id":"OrigamList-2","componentName":"OrigamList","props":{},"children":{"default":[{"id":"OrigamListItem-1","componentName":"OrigamListItem","props":{"link":true,"title":"Click me","prependIcon":"mdi:mdi-cursor-default-click"}}]}}],"approximations":[]},
+"OrigamExpansionPanelHeader::0": {"roots":[{"id":"OrigamExpansionPanels-3","componentName":"OrigamExpansionPanels","props":{},"children":{"default":[{"id":"OrigamExpansionPanel-2","componentName":"OrigamExpansionPanel","props":{"content":"Body content"},"children":{"header":[{"id":"OrigamExpansionPanelHeader-1","componentName":"OrigamExpansionPanelHeader","props":{"title":"Section heading"}}]}}]}}],"approximations":[]}
+}

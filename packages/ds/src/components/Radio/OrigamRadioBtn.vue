@@ -30,9 +30,12 @@
 
 		<template
 				v-if="slots.label"
-				#label
+				#label="labelSlotProps"
 		>
-			<slot name="label"/>
+			<slot
+					name="label"
+					v-bind="labelSlotProps"
+			/>
 		</template>
 	</origam-selection-control>
 </template>
@@ -44,16 +47,14 @@
 	import { computed, ref, StyleValue, useSlots } from 'vue'
 	import OrigamSelectionControl from '../SelectionControl/OrigamSelectionControl.vue'
 
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
-	import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 
-	import type { IRadioBtnProps } from '../../interfaces/Radio/radio-btn.interface'
+	import type { IRadioBtnProps, IRadioBtnEmits, IRadioBtnSlots } from '../../interfaces/Radio/radio-btn.interface'
 
-	import type { IRadioBtnEmits, IRadioBtnSlots } from '../../interfaces/Radio/radio-btn.interface'
 
 	import type { TOrigamSelectionControl } from '../../types/SelectionControl/selection-control.type'
 
@@ -65,8 +66,8 @@
 	 ********************************************************/
 	const props = withDefaults(defineProps<IRadioBtnProps>(), {
 		density: DENSITY.DEFAULT,
-		trueIcon: MDI_ICONS.RADIOBOX_MARKED,
-		falseIcon: MDI_ICONS.RADIOBOX_BLANK
+		trueIcon: 'mdi:mdi-radiobox-marked',
+		falseIcon: 'mdi:mdi-radiobox-blank'
 	})
 
 	const emits = defineEmits<IRadioBtnEmits>()
@@ -116,7 +117,7 @@
 	 * Props forwarded to SelectionControl via filterProps.
 	 ********************************************************/
 	const controlProps = computed(() => {
-		return origamSelectionControlRef.value?.filterProps(props, ['class', 'style', 'id', 'modelValue', 'falseIcon', 'trueIcon', 'type'])
+		return filterPropsOf(OrigamSelectionControl, props, ['class', 'style', 'id', 'modelValue', 'falseIcon', 'trueIcon', 'type'])
 	})
 
 	/*********************************************************

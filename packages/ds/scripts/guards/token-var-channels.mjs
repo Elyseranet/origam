@@ -401,7 +401,7 @@ function run () {
     }
 
     // ---- read set: every var(--origam-*) inside every .vue <style> block ----
-    const vueFiles = walkFiles(SRC_DIR, (f) => f.endsWith('.vue') && !f.endsWith('.story.vue'))
+    const vueFiles = walkFiles(SRC_DIR, (f) => f.endsWith('.vue'))
     const vueStyles = new Map()
     // `<script>` / `<script setup>` blocks of the same SFCs — script, not style,
     // so they feed the DORMANT direction only, exactly like a standalone `.ts`.
@@ -455,6 +455,17 @@ function run () {
     // dead-channel verdict, but the graph walk needs their names up front.
     for (const content of vueStyles.values()) {
         for (const read of findVarReads(content)) directReads.add(read.name)
+    }
+
+    // The global utility sheet is a reader too (#1073): `.origam--skeleton*`
+    // reads the skeleton tokens from `origam-utilities.css` so any element can
+    // paint itself as a placeholder, with no `.vue` involved. It sits under
+    // `assets/` (the emitting side) so the walks above skip it; without this
+    // line every token it consumes would be reported dormant. Comments are
+    // stripped first — the sheet's header names tokens it does not read.
+    const utilitiesSheet = sheetSources.get(path.relative(REPO_ROOT, path.join(TOKENS_CSS_DIR, 'origam-utilities.css')))
+    if (utilitiesSheet) {
+        for (const read of findVarReads(stripComments(utilitiesSheet))) directReads.add(read.name)
     }
 
     // Finally, follow the token graph: a primitive consumed by a LIVE semantic

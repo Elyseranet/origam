@@ -39,5 +39,6 @@ export enum ROUNDED_TOKEN {
     MD = 'md',
     LG = 'lg',
     XL = 'xl',
+    XL2 = '2xl',
     FULL = 'full'
 }

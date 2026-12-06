@@ -3,7 +3,7 @@
 			:id="id"
 			class="origam-chart-polar-bar"
 			:class="rootClasses"
-			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, headerTypographyStyles]"
+			:style="[rootStyles, dimensionStyles, marginStyles, paddingStyles, backgroundColorStyles, elevationStyles, roundedStyles, borderStyles, headerTypographyStyles]"
 			:aria-label="ariaLabel"
 			data-cy="origam-chart-polar-bar"
 	>
@@ -37,11 +37,12 @@
 					ref="svgRef"
 					class="origam-chart-polar-bar__svg origam-chart__svg"
 					:class="svgClasses"
-					:viewBox="`0 0 ${ SVG_SIZE } ${ SVG_SIZE }`"
-					role="img"
+					:viewBox="`0 0 ${ svgWidth } ${ svgWidth }`"
+					:role="CHART_SVG_ROLE"
 					:aria-label="svgAriaLabel"
 					preserveAspectRatio="xMidYMid meet"
 					data-cy="origam-chart-polar-bar-svg"
+					@keydown="onChartKeydown"
 					@mousemove="onSvgMouseMove"
 					@mouseleave="onSvgMouseLeave"
 			>
@@ -50,7 +51,7 @@
 
 				<g
 						class="origam-chart__series"
-						:transform="`translate(${ CENTER }, ${ CENTER })`"
+						:transform="`translate(${ svgWidth / 2 }, ${ svgWidth / 2 })`"
 						data-cy="origam-chart-polar-bar-series"
 				>
 					<path
@@ -61,7 +62,8 @@
 							:d="wedge.d"
 							:style="{ fill: wedge.color }"
 							:data-cy="`origam-chart-polar-bar-wedge-${ wedge.index }`"
-							tabindex="0"
+							tabindex="-1"
+							data-chart-point
 							role="button"
 							:aria-label="wedgeAriaLabel(wedge)"
 							@click="onWedgeActivate(wedge, $event)"
@@ -157,6 +159,7 @@
 		lang="ts"
 		setup
 >
+	import { CHART_ASPECT_RATIO, CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,
 		ref,
@@ -168,13 +171,16 @@
 
 	import { useUnsupportedProp } from '../../composables/Commons/unsupportedProp.composable'
 	import { useChartHeaderTypography } from '../../composables/Chart/chart-header-typography.composable'
+	import { useChartSize } from '../../composables/Chart/chart-size.composable'
 	import { useChartAnimationStyle } from '../../composables/Chart/chart-animation.composable'
+	import { useChartRoving } from '../../composables/Chart/chart-roving.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useElevation } from '../../composables/Commons/elevation.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
+	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
 	import type { IChartLegendItem } from '../../interfaces/Chart/chart.interface'
@@ -188,7 +194,7 @@
 		IChartPolarBarWedge
 	} from '../../interfaces/Chart/chart-polar-bar.interface'
 
-	import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
+	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
 
@@ -214,7 +220,6 @@
 
 	const props = withDefaults(defineProps<IChartPolarBarProps>(), {
 		categories: () => [],
-		height: 400,
 		title: undefined,
 		subtitle: undefined,
 		innerRadius: 0.1,
@@ -245,6 +250,7 @@
 	const { marginClasses, marginStyles } = useMargin(props)
 	const { paddingClasses, paddingStyles } = usePadding(props)
 	const { roundedClasses, roundedStyles } = useRounded(props)
+	const { borderClasses, borderStyles } = useBorder(props)
 	const { headerTypographyStyles } = useChartHeaderTypography(props)
 
 	/*********************************************************
@@ -270,8 +276,9 @@
 	 * is translated to the centre so all geometry uses origin-centred
 	 * polar coordinates.
 	 ********************************************************/
-	const SVG_SIZE = 400
-	const CENTER = SVG_SIZE / 2
+	const { resizeRef: svgRef, width: svgWidth } = useChartSize(CHART_SIZE_FALLBACK.polarBar, { aspectRatio: CHART_ASPECT_RATIO.radial })
+	const { onKeydown: onChartKeydown } = useChartRoving(svgRef)
+	const center = computed(() => svgWidth.value / 2)
 
 	/** Radial clearance between outermost wedge and the SVG edge for labels. */
 	const LABEL_RADIAL_OFFSET = 14
@@ -294,7 +301,7 @@
 
 	const resolveColor = (raw: TIntent | string | undefined): string => {
 		if (!raw) return 'currentColor'
-		if (/^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw)) {
+		if (isChartRawColor(raw)) {
 			return raw
 		}
 		if (isIntent(raw)) {
@@ -383,7 +390,7 @@
 			? props.maxValue
 			: Math.max(...values.filter((v) => Number.isFinite(v) && v >= 0), 1e-9)
 
-		const totalR = CENTER - LABEL_RADIAL_OFFSET - 20
+		const totalR = center.value - LABEL_RADIAL_OFFSET - 20
 		const innerR = totalR * Math.max(0, Math.min(0.99, props.innerRadius))
 
 		const totalAngularSpace = 2 * Math.PI - count * props.gap
@@ -418,8 +425,9 @@
 			const labelY = labelR * Math.sin(midAngle)
 
 			const cosM = Math.cos(midAngle)
-			const labelAnchor: 'start' | 'middle' | 'end' =
-				cosM > 0.1 ? 'start' : cosM < -0.1 ? 'end' : 'middle'
+			let labelAnchor: 'start' | 'middle' | 'end' = 'middle'
+			if (cosM > 0.1) labelAnchor = 'start'
+			else if (cosM < -0.1) labelAnchor = 'end'
 
 			const pct = total > 0 ? (safeVal / total) * 100 : 0
 			const percentage = `${ pct.toFixed(1) }%`
@@ -477,7 +485,6 @@
 	/*********************************************************
 	 * Hover / tooltip
 	 ********************************************************/
-	const svgRef = ref<SVGSVGElement | null>(null)
 	const mousePos = ref<{ x: number, y: number }>({ x: 0, y: 0 })
 	const hoveredIndex = ref<number | null>(null)
 
@@ -528,6 +535,7 @@
 		marginClasses.value,
 		paddingClasses.value,
 		roundedClasses.value,
+		borderClasses.value,
 		props.class
 	])
 

@@ -1,0 +1,5 @@
+{
+"OrigamTitle::0": {"roots":[{"id":"OrigamTitle-1","componentName":"OrigamTitle","props":{"tag":"h1","text":"OrigamTitle"}}],"approximations":[]},
+"OrigamTitle::1": {"roots":[{"id":"OrigamTitle-2","componentName":"OrigamTitle","props":{"tag":"h2"},"slotContent":"Welcome","children":{"default":[{"id":"em-1","componentName":"html:em","props":{},"slotContent":"back"}]}}],"approximations":[]},
+"OrigamTitle::2": {"roots":[{"id":"OrigamTitle-1","componentName":"OrigamTitle","props":{"tag":"h1","text":"OrigamTitle"}}],"approximations":[]}
+}

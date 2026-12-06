@@ -23,22 +23,40 @@
 /* import below the component layer.                         */
 
 /* ── Foreground color (intent) ───────────────────────────────── */
-.origam--color-primary { color: var(--origam-color__action--primary---fg); }
+/*                                                                */
+/* The intent's own colour, AS TEXT, on a neutral surface. These  */
+/* MUST mirror `tokenForegroundForIntent()`                       */
+/* (utils/Commons/color.util.ts) — that helper is what the inline */
+/* `color:` declaration uses for the very same `color="{intent}"` */
+/* prop, and an inline declaration outranks this class. Reading   */
+/* `---fg` here made the two channels disagree on 5 of 7 intents: */
+/* `---fg` is the on-intent foreground (white), legible only ON   */
+/* the saturated `---bg`, so a standalone `.origam--color-primary` */
+/* painted white-on-white. Pair it with `.origam--bg-*` below     */
+/* when you want the on-intent foreground instead. See #818.      */
+.origam--color-primary { color: var(--origam-color__action--primary---fgSubtle); }
 .origam--color-secondary { color: var(--origam-color__action--secondary---fg); }
-.origam--color-success { color: var(--origam-color__feedback--success---fg); }
-.origam--color-warning { color: var(--origam-color__feedback--warning---fg); }
-.origam--color-danger { color: var(--origam-color__feedback--danger---fg); }
-.origam--color-info { color: var(--origam-color__feedback--info---fg); }
+.origam--color-success { color: var(--origam-color__feedback--success---fgSubtle); }
+.origam--color-warning { color: var(--origam-color__feedback--warning---fgSubtle); }
+.origam--color-danger { color: var(--origam-color__feedback--danger---fgSubtle); }
+.origam--color-info { color: var(--origam-color__feedback--info---fgSubtle); }
 .origam--color-neutral { color: var(--origam-color__text---primary); }
 
 /* ── Background color (intent) ───────────────────────────────── */
-.origam--bg-primary { background-color: var(--origam-color__action--primary---bg); }
-.origam--bg-secondary { background-color: var(--origam-color__action--secondary---bg); }
-.origam--bg-success { background-color: var(--origam-color__feedback--success---bg); }
-.origam--bg-warning { background-color: var(--origam-color__feedback--warning---bg); }
-.origam--bg-danger { background-color: var(--origam-color__feedback--danger---bg); }
-.origam--bg-info { background-color: var(--origam-color__feedback--info---bg); }
-.origam--bg-neutral { background-color: var(--origam-color__surface---default); }
+/*                                                                */
+/* Each intent surface carries its PAIRED on-intent foreground,   */
+/* the same auto-pairing `useColor()` already performs on the     */
+/* inline channel ("lets `bgColor=primary` alone auto-pair the    */
+/* right text colour"). Without it, `.origam--bg-primary` on bare */
+/* markup inherited the page's dark ink onto a saturated surface. */
+/* Every pair below is >= 4.5:1 in the light token set. See #818. */
+.origam--bg-primary { background-color: var(--origam-color__action--primary---bg); color: var(--origam-color__action--primary---fg); }
+.origam--bg-secondary { background-color: var(--origam-color__action--secondary---bg); color: var(--origam-color__action--secondary---fg); }
+.origam--bg-success { background-color: var(--origam-color__feedback--success---bg); color: var(--origam-color__feedback--success---fg); }
+.origam--bg-warning { background-color: var(--origam-color__feedback--warning---bg); color: var(--origam-color__feedback--warning---fg); }
+.origam--bg-danger { background-color: var(--origam-color__feedback--danger---bg); color: var(--origam-color__feedback--danger---fg); }
+.origam--bg-info { background-color: var(--origam-color__feedback--info---bg); color: var(--origam-color__feedback--info---fg); }
+.origam--bg-neutral { background-color: var(--origam-color__surface---default); color: var(--origam-color__text---primary); }
 
 /* ── Elevation (box-shadow) ───────────────────────────────── */
 .origam--shadow-none { box-shadow: var(--origam-shadow---none); }
@@ -55,6 +73,7 @@
 .origam--rounded-md { border-radius: var(--origam-radius---md); }
 .origam--rounded-lg { border-radius: var(--origam-radius---lg); }
 .origam--rounded-xl { border-radius: var(--origam-radius---xl); }
+.origam--rounded-2xl { border-radius: var(--origam-radius---2xl); }
 .origam--rounded-full { border-radius: var(--origam-radius---full); }
 
 /* ── Border width (paired with solid style) ───────────────────────────────── */
@@ -105,3 +124,117 @@
 .origam--text-lg { font-size: var(--origam-font__size---lg); }
 .origam--text-xl { font-size: var(--origam-font__size---xl); }
 .origam--text-2xl { font-size: var(--origam-font__size---2xl); }
+
+/* --- Opacity --------------------------------------------- */
+/*                                                            */
+/* Emitted by `useOpacity` when the value lands on a rung of   */
+/* the primitive ladder. `useOpacity` ALSO emits the matching  */
+/* inline `opacity:` declaration (strategy A). That is not     */
+/* redundancy: a scoped component rule is (0,2,0) and beats    */
+/* this (0,1,0) class whatever the load order, and OrigamBtn   */
+/* already declares `opacity` in its own SCSS. See #514.       */
+.origam--opacity-0 { opacity: var(--origam-opacity---0); }
+.origam--opacity-12 { opacity: var(--origam-opacity---12); }
+.origam--opacity-26 { opacity: var(--origam-opacity---26); }
+.origam--opacity-32 { opacity: var(--origam-opacity---32); }
+.origam--opacity-50 { opacity: var(--origam-opacity---50); }
+.origam--opacity-60 { opacity: var(--origam-opacity---60); }
+.origam--opacity-70 { opacity: var(--origam-opacity---70); }
+.origam--opacity-87 { opacity: var(--origam-opacity---87); }
+.origam--opacity-100 { opacity: var(--origam-opacity---100); }
+
+/* --- Backdrop blur --------------------------------------- */
+/*                                                            */
+/* Emitted by `useBackdrop`. The -webkit- twin is required:    */
+/* Safari still ships backdrop-filter prefixed only. Rung      */
+/* values follow the measured distribution of blur() literals  */
+/* in this repo, not a tidy doubling, hence sm = 6px.          */
+.origam--backdrop-blur-xs { backdrop-filter: blur(var(--origam-blur---xs)); -webkit-backdrop-filter: blur(var(--origam-blur---xs)); }
+.origam--backdrop-blur-sm { backdrop-filter: blur(var(--origam-blur---sm)); -webkit-backdrop-filter: blur(var(--origam-blur---sm)); }
+.origam--backdrop-blur-md { backdrop-filter: blur(var(--origam-blur---md)); -webkit-backdrop-filter: blur(var(--origam-blur---md)); }
+.origam--backdrop-blur-lg { backdrop-filter: blur(var(--origam-blur---lg)); -webkit-backdrop-filter: blur(var(--origam-blur---lg)); }
+.origam--backdrop-blur-xl { backdrop-filter: blur(var(--origam-blur---xl)); -webkit-backdrop-filter: blur(var(--origam-blur---xl)); }
+
+/* --- Skeleton (host placeholder state) ------------------- */
+/*                                                            */
+/* The shared mechanism that lets ANY element paint ITSELF as  */
+/* a loading placeholder — no node is added, no component is   */
+/* mounted. Put `.origam--skeleton` on the element; its         */
+/* geometry (size, radius) stays whatever the element already   */
+/* has, so the placeholder keeps the real silhouette.           */
+/*                                                            */
+/*   fill      ::after    colour = --origam-skeleton---background-color */
+/*   shimmer   ::before   only with `.origam--skeleton-wave`    */
+/*   content   hidden: glyphs via text-fill, children via       */
+/*             visibility — the layout box is untouched         */
+/*                                                            */
+/* ⛔ CONSTRAINTS, read before using it on a new host:          */
+/*  - a pseudo-element is not rendered on replaced elements:    */
+/*    `<input>`, `<textarea>`, `<select>`, images: can NOT be    */
+/*    a host (measured: the ::after never paints on <input>,    */
+/*    <textarea> or <select>, although getComputedStyle still   */
+/*    reports it).                                              */
+/*    Put the class on the wrapper that draws the field.        */
+/*  - the host's own ::before / ::after are taken over.         */
+/*  - the host becomes `position: relative` when it is static   */
+/*    (a component's own scoped `position` still wins).         */
+/*  - it is purely visual: the host still has to carry          */
+/*    `aria-busy="true"` (and `aria-disabled` on a control).    */
+/*                                                            */
+/* The fill is currentColor mixed with transparent, so it       */
+/* follows themes, modes and surfaces with no extra token.      */
+/* Motion: pulse by default, capped by                          */
+/* --origam-skeleton---animation-iterations (WCAG 2.2.2),       */
+/* and switched off under prefers-reduced-motion.               */
+.origam--skeleton {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  pointer-events: none;
+  user-select: none;
+}
+.origam--skeleton > * { visibility: hidden; }
+.origam--skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--origam-skeleton---background-color);
+  animation: origam-skeleton-pulse var(--origam-skeleton---animation-duration) ease-in-out var(--origam-skeleton---animation-iterations);
+}
+.origam--skeleton-none::after { animation: none; }
+.origam--skeleton-wave { overflow: hidden; }
+.origam--skeleton-wave::after { animation: none; }
+.origam--skeleton-wave::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(105deg, transparent 35%, var(--origam-skeleton---highlight-color) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: origam-skeleton-wave var(--origam-skeleton---animation-duration) ease-in-out var(--origam-skeleton---animation-iterations);
+}
+
+/* A group is ONE animation clock: the container pulses, its    */
+/* blocks do not, so blocks mounted at different moments still  */
+/* breathe together.                                            */
+.origam--skeleton-group-pulse {
+  animation: origam-skeleton-pulse var(--origam-skeleton---animation-duration) ease-in-out var(--origam-skeleton---animation-iterations);
+}
+.origam--skeleton-group-pulse .origam--skeleton::after { animation: none; }
+
+@keyframes origam-skeleton-pulse {
+  0%, 100% { opacity: var(--origam-skeleton---opacity-max); }
+  50% { opacity: var(--origam-skeleton---opacity-min); }
+}
+@keyframes origam-skeleton-wave {
+  to { transform: translateX(100%); }
+}
+
+/* Last on purpose: same specificity as the rules above, so      */
+/* source order makes this one win (#1074).                      */
+@media (prefers-reduced-motion: reduce) {
+  .origam--skeleton::after,
+  .origam--skeleton::before,
+  .origam--skeleton-group-pulse { animation: none; }
+}

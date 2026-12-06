@@ -23,8 +23,8 @@ export function updateRipple (el: IRippleHtmlElement, binding: IRippleDirectiveB
 
     el._ripple = el._ripple ?? {}
     el._ripple.enabled = enabled
-    el._ripple.centered = modifiers.center
-    el._ripple.circle = modifiers.circle
+    el._ripple.centered = modifiers.center || (isObject(value) && value.center)
+    el._ripple.circle = modifiers.circle || (isObject(value) && value.circle)
     if (isObject(value) && value.class) {
         el._ripple.class = value.class
     }
@@ -145,12 +145,12 @@ export function rippleShow (e: TRippleEvent) {
     if (isTouchEvent(e)) {
         element._ripple.touched = true
         element._ripple.isTouch = true
-    } else {
+    } else if (element._ripple.isTouch) {
         // It's possible for touch events to fire
         // as mouse events on Android/iOS, this
         // will skip the event call if it has
         // already been registered as touch
-        if (element._ripple.isTouch) return
+        return
     }
 
     value.center = element._ripple.centered || isKeyboardEvent(e)
@@ -210,11 +210,42 @@ export function rippleHide (e: Event) {
         return
     }
 
-    window.setTimeout(() => {
+    /*********************************************************
+     * Le seul des trois setTimeout du fichier dont le handle
+     * n'etait capture NULLE PART (#779)
+     *
+     * @description
+     * Les deux autres atterrissent dans `_ripple.showTimer`, celui-ci
+     * n'allait nulle part : ni `rippleCancelShow`, ni le hook
+     * `unmounted` de la directive ne pouvaient l'atteindre. Il rejoint
+     * donc `_ripple.timers`, le registre que #753 a pose et que
+     * `unmounted` purge deja — pas un second mecanisme.
+     *
+     * @description
+     * Le comportement ne bouge pas : la continuation testait deja
+     * `element._ripple`, et `unmounted` fait `delete el._ripple`, donc
+     * apres demontage elle ne faisait plus rien. Ce que le garde retire,
+     * c'est la tache elle-meme et la reference a l'element qu'elle
+     * retenait.
+     *
+     * @description
+     * `setTimeout` nu, pas `window.setTimeout` comme ses deux voisins :
+     * le registre est type `ReturnType<typeof setTimeout>` (ce que fait
+     * `ripple.const.ts`), et la forme `window.` rend un `number` que ce
+     * type refuse.
+     ********************************************************/
+    const store = element._ripple
+    const resetTouched = setTimeout(() => {
+        store.timers?.delete(resetTouched)
+
         if (element._ripple) {
             element._ripple.touched = false
         }
     })
+
+    store.timers ??= new Set<ReturnType<typeof setTimeout>>()
+    store.timers.add(resetTouched)
+
     RIPPLES.hide(element)
 }
 
