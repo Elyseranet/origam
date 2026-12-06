@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
-import { addComponent, addComponentsDir, addImports, addPlugin, createResolver, defineNuxtModule } from '@nuxt/kit'
+import { addComponent, addComponentsDir, addImports, addPlugin, createResolver, defineNuxtModule, tryResolveModule } from '@nuxt/kit'
 // `NuxtModule` is imported from `@nuxt/schema`, not `@nuxt/kit`: kit uses the
 // type internally but does not re-export it. It is needed to ANNOTATE the
 // default export below — without the annotation TypeScript infers a type it
@@ -187,7 +187,7 @@ const origamNuxtModule: NuxtModule<IOrigamNuxtModuleOptions, IOrigamNuxtModuleOp
         }
     },
     defaults: SCALAR_DEFAULTS,
-    setup (options, nuxt) {
+    async setup (options, nuxt) {
         const resolver = createResolver(import.meta.url)
 
         // Array options use OVERRIDE semantics (see DEFAULT_THEMES note): the
@@ -222,6 +222,16 @@ const origamNuxtModule: NuxtModule<IOrigamNuxtModuleOptions, IOrigamNuxtModuleOp
         const lite = options.lite ?? DEFAULTS.lite
         nuxt.options.alias = nuxt.options.alias || {}
         nuxt.options.alias['#origam-create'] = resolver.resolve(lite ? './create.core' : './create.full')
+
+        /*********************************************************
+         * `#origam-shiki` (#1580)
+         *
+         * @description
+         * `useCode()`'s default `import(/* @vite-ignore *\/ 'shiki')` leaves a BARE specifier in the browser bundle, which the browser cannot resolve. The client plugin hands `useCode()` an explicit loader instead, so the APP's bundler resolves `shiki`. The alias keeps `shiki` an optional peer: it points at the installed package when the app resolves it, at an empty stub otherwise.
+         ********************************************************/
+        nuxt.options.alias['#origam-shiki'] = (await tryResolveModule('shiki', nuxt.options.rootDir))
+            ? 'shiki'
+            : resolver.resolve('./shiki-absent')
 
         addPlugin({
             src: resolver.resolve('./plugin.server'),
