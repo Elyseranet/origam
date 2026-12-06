@@ -1,8 +1,8 @@
 {
   "kind": "composable",
-  "exportedAt": "2026-12-04T21:54:44.178Z",
-  "sourceCommit": "ff2a3bdbf",
-  "entryCount": 146,
+  "exportedAt": "2026-12-06T12:08:22.869Z",
+  "sourceCommit": "86d3d29c7",
+  "entryCount": 144,
   "entries": [
     {
       "entry": {
@@ -8774,7 +8774,7 @@
         "signature": "function useParallaxTransform(\n  props: IParallaxElementProps\n): {\n  strength: ComputedRef<number>\n  transformStyles: (x: number, y: number) => string | undefined\n}",
         "tag": null,
         "value": null,
-        "source_file": null,
+        "source_file": "packages/ds/src/composables/Parallax/transform.composable.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": "useParallaxTransform is a pure computation helper — it has no side effects and does not touch the DOM. OrigamParallax owns the mousemove listener and passes the normalised coordinates down to each layer via this composable.",
@@ -12483,53 +12483,6 @@
     {
       "entry": {
         "kind": "composable",
-        "slug": "use-textarea-field-rich",
-        "name": "useTextareaRich",
-        "category": "TextareaField",
-        "domain": "TextareaField",
-        "icon": null,
-        "description_key": null,
-        "description_fallback": null,
-        "definition": null,
-        "signature": "function useTextareaRich(options: IUseTextareaRichOptions): { hostRef: Ref<HTMLElement, HTMLElement>; active: { bold: boolean; italic: boolean; underline: boolean; code: boolean; link: boolean; listBullet: boolean; listOrdered: boolean; heading: 0 | ... 2 more ... | 3; }; ... 5 more ...; onPaste: (event: ClipboardEvent) => void; }",
-        "tag": null,
-        "value": null,
-        "source_file": "packages/ds/src/composables/TextareaField/textarea-field-rich.composable.ts",
-        "package_note": null,
-        "note_key": null,
-        "note_fallback": null,
-        "parent_slug": null,
-        "kind_extra": null,
-        "svg_title_key": null,
-        "svg_title_fallback": null,
-        "svg_desc_key": null,
-        "svg_desc_fallback": null,
-        "edited_by_user": false
-      },
-      "props": [],
-      "values": [],
-      "params": [
-        {
-          "name": "options",
-          "type": "IUseTextareaRichOptions",
-          "required": true,
-          "default_value": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ],
-      "returns": [],
-      "emits": [],
-      "slots": [],
-      "examples": [],
-      "directiveArgs": [],
-      "directiveModifiers": [],
-      "relations": []
-    },
-    {
-      "entry": {
-        "kind": "composable",
         "slug": "use-textarea-rich",
         "name": "useTextareaRich",
         "category": null,
@@ -12541,7 +12494,7 @@
         "signature": "function useTextareaRich(\n  options: IUseTextareaRichOptions\n): {\n  hostRef: Ref<HTMLElement | undefined>\n  active: ITextareaRichActiveState\n  format: (command: TTextareaToolbarCommand, value?: string) => void\n  isFormatActive: (command: TTextareaToolbarCommand) => boolean\n  setValue: (html: string) => void\n  onInput: () => void\n  onKeydown: (event: KeyboardEvent) => void\n  onPaste: (event: ClipboardEvent) => void\n}",
         "tag": null,
         "value": null,
-        "source_file": null,
+        "source_file": "packages/ds/src/composables/TextareaField/textarea-field-rich.composable.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": "useTextareaRich uses document.execCommand, which is marked deprecated by spec but remains the only first-party contenteditable API without a 100 KB library. Limitations: no IME-safe undo stack, no granular collaborative cursor. Every value emitted through onUpdate is sanitised by sanitizeHtml to strip <script> tags and javascript: hrefs.",
@@ -13166,53 +13119,6 @@
           "description_fallback": null
         }
       ]
-    },
-    {
-      "entry": {
-        "kind": "composable",
-        "slug": "use-transform",
-        "name": "useParallaxTransform",
-        "category": "Parallax",
-        "domain": "Parallax",
-        "icon": null,
-        "description_key": null,
-        "description_fallback": null,
-        "definition": null,
-        "signature": "function useParallaxTransform(props: IParallaxElementProps): { transformStyles: (x: number, y: number) => any; strength: ComputedRef<number>; customMovement: (x: number, y: number) => { x: number; y: number; }; }",
-        "tag": null,
-        "value": null,
-        "source_file": "packages/ds/src/composables/Parallax/transform.composable.ts",
-        "package_note": null,
-        "note_key": null,
-        "note_fallback": null,
-        "parent_slug": null,
-        "kind_extra": null,
-        "svg_title_key": null,
-        "svg_title_fallback": null,
-        "svg_desc_key": null,
-        "svg_desc_fallback": null,
-        "edited_by_user": false
-      },
-      "props": [],
-      "values": [],
-      "params": [
-        {
-          "name": "props",
-          "type": "IParallaxElementProps",
-          "required": true,
-          "default_value": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ],
-      "returns": [],
-      "emits": [],
-      "slots": [],
-      "examples": [],
-      "directiveArgs": [],
-      "directiveModifiers": [],
-      "relations": []
     },
     {
       "entry": {

@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-04T21:54:44.135Z",
-  "sourceCommit": "ff2a3bdbf",
+  "exportedAt": "2026-12-06T12:08:22.771Z",
+  "sourceCommit": "86d3d29c7",
   "entryCount": 216,
   "entries": [
     {
@@ -188452,11 +188452,11 @@
         "kind": "component",
         "slug": "slide-group",
         "name": "SlideGroup",
-        "category": null,
+        "category": "Layout & Structure",
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Scrollable container for a row or column of items, with previous and next controls, optional centering of the active item, and single, multiple or mandatory selection of its items.",
         "definition": null,
         "signature": null,
         "tag": "origam-slide-group",
@@ -188465,7 +188465,7 @@
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
-        "parent_slug": "slide",
+        "parent_slug": null,
         "kind_extra": {
           "playground": {
             "controls": [
@@ -193116,7 +193116,37 @@
               }
             ],
             "defaultSlotContent": "Content"
-          }
+          },
+          "previewVariants": [
+            {
+              "label": "success",
+              "props": {
+                "text": "Profile updated.",
+                "status": "success"
+              }
+            },
+            {
+              "label": "info",
+              "props": {
+                "text": "New version available.",
+                "status": "info"
+              }
+            },
+            {
+              "label": "warning",
+              "props": {
+                "text": "Session expires soon.",
+                "status": "warning"
+              }
+            },
+            {
+              "label": "error",
+              "props": {
+                "text": "An error occurred.",
+                "status": "error"
+              }
+            }
+          ]
         },
         "svg_title_key": null,
         "svg_title_fallback": null,

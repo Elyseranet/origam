@@ -85,6 +85,8 @@ export const RESYNC_POLICY = {
         collections: ['params'],
         relations: false,
         orphanEntries: false,
+        // A renamed file must not add an empty twin beside its curated row (#1772).
+        adoptRenamed: true,
         kindExtra: NO_KIND_EXTRA,
     },
     directives: {
