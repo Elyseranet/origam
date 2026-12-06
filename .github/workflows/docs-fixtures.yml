@@ -179,7 +179,7 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.DOCS_FIXTURES_TOKEN || secrets.GITHUB_TOKEN }}
-          branch: chore/regenerate-fixtures
+          branch: fix/regenerate-fixtures
           base: develop
           commit-message: 'chore(docs): regenerate API-reference fixtures'
           title: 'chore(docs): regenerate API-reference fixtures'
