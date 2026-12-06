@@ -8,7 +8,6 @@
       <origam-tooltip
         :model-value="copied"
         :text="copiedLabel"
-        :aria-label="copiedLabel"
         location="top"
       >
         <template #activator="{ props: tooltipProps }">
