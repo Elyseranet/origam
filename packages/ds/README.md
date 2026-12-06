@@ -72,6 +72,22 @@ Token stylesheets are exposed as dedicated entries: `origam/styles`
 (granular), plus typed sub-exports (`origam/components`,
 `origam/composables`, `origam/enums`, `origam/types`, …).
 
+## Syntax highlighting (`OrigamCode`)
+
+`shiki` is an optional peer dependency. The Nuxt module wires it up for you.
+Outside Nuxt, install `shiki` and hand `createOrigam` a loader your bundler
+can resolve — the default bare `import('shiki')` is left untouched by the
+bundler and fails in the browser (without `shiki`, code renders plain):
+
+```ts
+import { createOrigam } from 'origam'
+import type { TShikiModule } from 'origam/types'
+
+const origam = createOrigam({
+  code: { highlighter: () => import('shiki') as unknown as Promise<TShikiModule> }
+})
+```
+
 ## Links
 
 - [Documentation & theme builder](https://origam.dev) *(coming soon)*
