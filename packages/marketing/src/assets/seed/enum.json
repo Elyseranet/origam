@@ -1,7 +1,7 @@
 {
   "kind": "enum",
-  "exportedAt": "2026-12-06T12:08:23.072Z",
-  "sourceCommit": "86d3d29c7",
+  "exportedAt": "2026-12-06T15:16:12.672Z",
+  "sourceCommit": "b76b91d99",
   "entryCount": 142,
   "entries": [
     {
@@ -52340,7 +52340,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export enum ROUNDED_TOKEN {\n    NONE = 'none',\n    XS = 'xs',\n    SM = 'sm',\n    MD = 'md',\n    LG = 'lg',\n    XL = 'xl',\n    FULL = 'full'\n}",
+        "definition": "export enum ROUNDED_TOKEN {\n    NONE = 'none',\n    XS = 'xs',\n    SM = 'sm',\n    MD = 'md',\n    LG = 'lg',\n    XL = 'xl',\n    XL2 = '2xl',\n    FULL = 'full'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -52395,8 +52395,14 @@
           "description_fallback": null
         },
         {
-          "value": "ROUNDED_TOKEN.FULL",
+          "value": "ROUNDED_TOKEN.XL2",
           "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "ROUNDED_TOKEN.FULL",
+          "position": 7,
           "description_key": null,
           "description_fallback": null
         }

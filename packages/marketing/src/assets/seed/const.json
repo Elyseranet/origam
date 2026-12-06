@@ -1,8 +1,8 @@
 {
   "kind": "const",
-  "exportedAt": "2026-12-06T12:08:22.931Z",
-  "sourceCommit": "86d3d29c7",
-  "entryCount": 458,
+  "exportedAt": "2026-12-06T15:16:12.600Z",
+  "sourceCommit": "b76b91d99",
+  "entryCount": 459,
   "entries": [
     {
       "entry": {
@@ -3728,6 +3728,43 @@
         "tag": null,
         "value": "60000",
         "source_file": "packages/ds/src/consts/Calendar/calendar.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "card-interactive-child-selector",
+        "name": "CARD_INTERACTIVE_CHILD_SELECTOR",
+        "category": "Card",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const CARD_INTERACTIVE_CHILD_SELECTOR = 'a[href], button, input, select, textarea, summary, label, [role=\"button\"], [role=\"link\"], [tabindex]:not([tabindex=\"-1\"])'",
+        "signature": null,
+        "tag": null,
+        "value": "'a[href], button, input, select, textarea, summary, label, [role=\"button\"], [role=\"link\"], [tabindex]:not([tabindex=\"-1\"])'",
+        "source_file": "packages/ds/src/consts/Card/card.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -27349,7 +27386,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export const UTILITY_RADIUS_FALLBACK: Readonly<Record<string, string>> = {\n    none: '0',\n    xs:   '2px',\n    sm:   '4px',\n    md:   '8px',\n    lg:   '12px',\n    xl:   '16px',\n    full: '9999px'\n}",
+        "definition": "export const UTILITY_RADIUS_FALLBACK: Readonly<Record<string, string>> = {\n    none: '0',\n    xs:   '2px',\n    sm:   '4px',\n    md:   '8px',\n    lg:   '12px',\n    xl:   '16px',\n    '2xl': '24px',\n    full: '9999px'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -27404,8 +27441,14 @@
           "description_fallback": null
         },
         {
-          "value": "full: '9999px'",
+          "value": "'2xl': '24px'",
           "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "full: '9999px'",
+          "position": 7,
           "description_key": null,
           "description_fallback": null
         }

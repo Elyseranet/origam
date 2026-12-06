@@ -1,7 +1,7 @@
 {
   "kind": "interface",
-  "exportedAt": "2026-12-06T12:08:23.170Z",
-  "sourceCommit": "86d3d29c7",
+  "exportedAt": "2026-12-06T15:16:12.751Z",
+  "sourceCommit": "b76b91d99",
   "entryCount": 1015,
   "entries": [
     {
@@ -92650,7 +92650,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_skeleton_props.description",
         "description_fallback": "Props contract for <OrigamSkeleton> — a loading-state placeholder with configurable shape (variant, width, height, rounded), color, and animation (pulse).",
-        "definition": "export interface ISkeletonProps extends ICommonsComponentProps, IColorProps, IBgColorProps, ISizeProps, IRoundedProps, IDimensionProps {\n    variant?: TSkeletonVariant\n    loading?: boolean\n    /*********************************************************\n     * animation\n     *\n     * @description\n     * How the placeholder moves: `pulse` (default — an opacity breath),\n     * `wave` (a shimmer sweeping across) or `none`. Left unset, a block\n     * follows the `<OrigamSkeletonGroup>` it sits in, and falls back to\n     * `pulse` outside any group.\n     *\n     * @description\n     * Every animation stops after a finite number of loops\n     * (`--origam-skeleton---animation-iterations`, ~10 s) and is switched\n     * off under `prefers-reduced-motion: reduce` (WCAG 2.2.2).\n     ********************************************************/\n    animation?: TSkeletonAnimation\n    /*********************************************************\n     * label\n     *\n     * @description\n     * Accessible label announced on a STANDALONE placeholder\n     * (`role=\"status\"` + `aria-label`). Carries a LOCALE KEY, not final\n     * text — it is resolved through the DS `t()` mechanism, so it follows\n     * the active locale out of the box. Defaults to `'origam.loading'`, the\n     * shared key also used by Progress / Video / Audio / Switch for this\n     * same announcement.\n     * @description\n     * A raw string that matches no key is returned unchanged, so\n     * `label=\"Loading your invoices\"` still works for consumers who prefer\n     * to translate on their side.\n     * @description\n     * Ignored inside an `<OrigamSkeletonGroup>`: the group owns the one\n     * announcement and its blocks are `aria-hidden`.\n     ********************************************************/\n    label?: string\n}",
+        "definition": "export interface ISkeletonProps extends ICommonsComponentProps, IColorProps, IBgColorProps, ISizeProps, IRoundedProps, IDimensionProps {\n    /*********************************************************\n     * variant\n     *\n     * @description\n     * Shape of the placeholder. `circular` is structural: it always renders a circle\n     * and ignores `rounded` and the per-corner radius props, whether set on the\n     * element or by a theme (#1796).\n     ********************************************************/\n    variant?: TSkeletonVariant\n    loading?: boolean\n    /*********************************************************\n     * animation\n     *\n     * @description\n     * How the placeholder moves: `pulse` (default — an opacity breath),\n     * `wave` (a shimmer sweeping across) or `none`. Left unset, a block\n     * follows the `<OrigamSkeletonGroup>` it sits in, and falls back to\n     * `pulse` outside any group.\n     *\n     * @description\n     * Every animation stops after a finite number of loops\n     * (`--origam-skeleton---animation-iterations`, ~10 s) and is switched\n     * off under `prefers-reduced-motion: reduce` (WCAG 2.2.2).\n     ********************************************************/\n    animation?: TSkeletonAnimation\n    /*********************************************************\n     * label\n     *\n     * @description\n     * Accessible label announced on a STANDALONE placeholder\n     * (`role=\"status\"` + `aria-label`). Carries a LOCALE KEY, not final\n     * text — it is resolved through the DS `t()` mechanism, so it follows\n     * the active locale out of the box. Defaults to `'origam.loading'`, the\n     * shared key also used by Progress / Video / Audio / Switch for this\n     * same announcement.\n     * @description\n     * A raw string that matches no key is returned unchanged, so\n     * `label=\"Loading your invoices\"` still works for consumers who prefer\n     * to translate on their side.\n     * @description\n     * Ignored inside an `<OrigamSkeletonGroup>`: the group owns the one\n     * announcement and its blocks are `aria-hidden`.\n     ********************************************************/\n    label?: string\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -98882,7 +98882,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_table_props.description",
         "description_fallback": "Props for <OrigamTable> — a styled semantic <table> wrapper. Supports border, rounded, elevation, padding, margin, hover, dimension and density contracts, plus fixed header/footer, caption and ARIA row count.",
-        "definition": "export interface ITableProps extends ICommonsComponentProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IHoverProps, IDimensionProps, IDensityProps, ITagProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {\n    fixedHeader?: boolean\n    fixedFooter?: boolean\n    caption?: string\n    captionVisible?: boolean\n    ariaRowcount?: number\n}",
+        "definition": "export interface ITableProps extends ICommonsComponentProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IHoverProps, IDimensionProps, IDensityProps, ITagProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {\n    fixedHeader?: boolean\n    fixedFooter?: boolean\n    caption?: string\n    captionVisible?: boolean\n    /*********************************************************\n     * scrollableLabel\n     *\n     * @description\n     * Accessible name of the scroll container. When the content overflows, the container\n     * becomes keyboard-focusable (`tabindex=\"0\"`, WCAG 2.1.1) and, if named, a `region`.\n     * Falls back to the `caption`; with neither, the container is focusable but unnamed.\n     ********************************************************/\n    scrollableLabel?: string\n    ariaRowcount?: number\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -98948,13 +98948,25 @@
           "description_fallback": "When false (default) the caption is visually hidden but accessible. Set to true to render it visibly."
         },
         {
+          "name": "scrollableLabel",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 4,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "ariaRowcount",
           "type_label": "number",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 4,
+          "position": 5,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Populates the aria-rowcount attribute — required when not all rows are in the DOM (virtual/paginated tables)."
