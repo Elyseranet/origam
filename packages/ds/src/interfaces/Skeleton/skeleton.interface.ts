@@ -10,6 +10,14 @@ import type { TSkeletonAnimation, TSkeletonVariant } from '../../types/Skeleton/
 import type { ISkeletonGroupProps } from './skeleton-group.interface'
 
 export interface ISkeletonProps extends ICommonsComponentProps, IColorProps, IBgColorProps, ISizeProps, IRoundedProps, IDimensionProps {
+    /*********************************************************
+     * variant
+     *
+     * @description
+     * Shape of the placeholder. `circular` is structural: it always renders a circle
+     * and ignores `rounded` and the per-corner radius props, whether set on the
+     * element or by a theme (#1796).
+     ********************************************************/
     variant?: TSkeletonVariant
     loading?: boolean
     /*********************************************************

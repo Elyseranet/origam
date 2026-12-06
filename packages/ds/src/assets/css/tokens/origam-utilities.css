@@ -73,6 +73,7 @@
 .origam--rounded-md { border-radius: var(--origam-radius---md); }
 .origam--rounded-lg { border-radius: var(--origam-radius---lg); }
 .origam--rounded-xl { border-radius: var(--origam-radius---xl); }
+.origam--rounded-2xl { border-radius: var(--origam-radius---2xl); }
 .origam--rounded-full { border-radius: var(--origam-radius---full); }
 
 /* ── Border width (paired with solid style) ───────────────────────────────── */

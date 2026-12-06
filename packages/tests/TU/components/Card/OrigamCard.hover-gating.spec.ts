@@ -36,8 +36,15 @@ async function hoverCard (props: Record<string, unknown>) {
 }
 
 describe('OrigamCard — hover listener gating (isHoverable)', () => {
-    it('a normal card (not flat, not disabled), under the real origam theme, still reacts to a real mouse hover', async () => {
+    // #1765 — a card that is not clickable paints no hover, but still reports it.
+    it('a normal non-clickable card, under the real origam theme, emits update:hover but paints no hover', async () => {
         const wrapper = await hoverCard({})
+        expect(wrapper.emitted('update:hover')?.[0]).toEqual([true])
+        expect(wrapper.classes()).not.toContain('origam-card--hover')
+    })
+
+    it('a clickable card (link) still paints hover on a real mouse hover', async () => {
+        const wrapper = await hoverCard({ link: true })
         expect(wrapper.classes()).toContain('origam-card--hover')
     })
 
@@ -51,8 +58,8 @@ describe('OrigamCard — hover listener gating (isHoverable)', () => {
         expect(wrapper.classes()).not.toContain('origam-card--hover')
     })
 
-    it('mouseleave on a normal card removes the class again', async () => {
-        const wrapper = await hoverCard({})
+    it('mouseleave on a clickable card removes the class again', async () => {
+        const wrapper = await hoverCard({ link: true })
         expect(wrapper.classes()).toContain('origam-card--hover')
         await wrapper.trigger('mouseleave')
         expect(wrapper.classes()).not.toContain('origam-card--hover')
