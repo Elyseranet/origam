@@ -296,7 +296,7 @@
 	 ********************************************************/
 
 	const {icon, statusClasses} = useStatus(props)
-	const {sizeClasses} = useSize(props, 'origam-dialog')
+	const {sizeClasses} = useSize(props, 'origam-dialog', false)
 
 	const hasPrepend = computed(() => {
 		return !!(slots['header-prepend'] || icon.value)
