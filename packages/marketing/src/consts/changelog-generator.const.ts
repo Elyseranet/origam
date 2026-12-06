@@ -65,5 +65,13 @@ export const SKIP_PREFIXES = ['migrating from']
 /** A `### ⚠️ BREAKING — …` section. Its title is the highlight. */
 export const BREAKING_RE = /^\s*(?:⚠️|:warning:)\s*BREAKING\b/i
 
+/**
+ * LA définition d'une rupture, partagée (#1803, #1821) : le générateur la applique au corps entier d'une
+ * version (titres et puces) et pose `breaking` ; /changelog et /stability ne font que lire ce drapeau.
+ * « aucune rupture » / « no breaking » / « sans rupture » disent le contraire, d'où les négations exclues.
+ * Une section `### Removed` seule n'est pas une rupture : rien n'indique qu'elle touche la surface publiée.
+ */
+export const BREAKING_TEXT_RE = /(?<!aucune\s)(?<!aucun\s)(?<!no\s)(?<!sans\s)(?:BREAKING|rupture)/i
+
 /** `## [2.17.1] - 2026-09-14` / `## [2.12.1] — 2026-07-31` / `## [Unreleased]` */
 export const VERSION_RE = /^##\s+\[([^\]]+)\]\s*(?:[-–—]\s*(\d{4}-\d{2}-\d{2}))?\s*$/

@@ -71,7 +71,7 @@ test.describe('/stability — anatomie du numéro et frise', () => {
             await expect(item.locator('.stability-timeline__version')).toHaveText(line)
 
             const notes = generated.split(`version: '${ release.version }'`)[1]!.split("version: '")[0]!
-            const breaking = /BREAKING|rupture/i.test(notes)
+            const breaking = /breaking: true/.test(notes)
             await expect(item.locator('[data-cy="stability-timeline-breaking"]')).toHaveCount(breaking ? 1 : 0)
         }
     })

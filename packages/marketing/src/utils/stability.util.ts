@@ -1,4 +1,3 @@
-import { STABILITY_BREAKING_PATTERN } from '~/consts/stability.const'
 import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 import type { IStabilityMinor, IStabilityParagraph, IStabilitySection, IStabilityVersionParts } from '~/interfaces/stability.interface'
 
@@ -19,7 +18,7 @@ export function splitVersion (version: string): IStabilityVersionParts | null {
 
 /**
  * Les `count` dernières mineures (`x.y.0`), de la plus récente à la plus ancienne : leur date, le nombre de
- * correctifs publiés sur la même ligne `x.y`, si une de leurs notes annonce une rupture, et la première note.
+ * correctifs publiés sur la même ligne `x.y`, si la version est une rupture (drapeau posé par le générateur), et la première note.
  */
 export function stabilityTimeline (versions: readonly IChangelogVersion[], count: number): IStabilityMinor[] {
     return versions
@@ -32,7 +31,7 @@ export function stabilityTimeline (versions: readonly IChangelogVersion[], count
                 line,
                 date: entry.date,
                 patchCount: versions.filter(other => other.type === 'patch' && other.version.startsWith(`${ line }.`)).length,
-                breaking: entry.highlights.some(highlight => STABILITY_BREAKING_PATTERN.test(highlight.textFallback)),
+                breaking: entry.breaking,
                 highlight: entry.highlights[0] ?? null
             }
         })

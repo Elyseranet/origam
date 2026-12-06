@@ -36,11 +36,5 @@ export const CHANGELOG_HIGHLIGHT_ICON = {
     deprecated: 'mdi-alert-circle-outline'
 } as const
 
-/**
- * A highlight that announces a break. « aucune rupture » / « no breaking »
- * state the opposite, so the negations are excluded before the match.
- */
-export const CHANGELOG_BREAKING_RE = /(?<!aucune\s)(?<!no\s)(?:BREAKING|rupture)/i
-
 /** Summary the generator writes when nobody wrote one: not a release note. */
 export const CHANGELOG_GENERATED_SUMMARY_RE = /See the full changelog for detail\.?$/

@@ -30,6 +30,8 @@ export interface IChangelogVersion {
     version: string
     date: string | null
     type: TChangelogVersionType
+    /** Posé par le générateur (BREAKING_TEXT_RE sur le corps de la version) : jamais recalculé par les pages. */
+    breaking: boolean
     summaryKey: string
     /** See IChangelogHighlight.textFallback. */
     summaryFallback: string

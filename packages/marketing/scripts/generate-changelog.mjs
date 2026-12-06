@@ -67,6 +67,12 @@
  *            represented, and capped at MAX_HIGHLIGHTS. The page links to
  *            the full changelog on GitHub for the rest.
  *
+ * BREAKING FLAG (#1803, #1821)
+ *   `breaking` = the version is not a patch AND its whole body (lead, section
+ *   titles, bullets) matches BREAKING_TEXT_RE (changelog-generator.const.ts),
+ *   negations ("aucune rupture") excluded. A `### Removed` section alone does
+ *   not count. /changelog and /stability only READ the flag.
+ *
  * USAGE
  *   node scripts/generate-changelog.mjs [--check] [--verbose]
  *   pnpm -F @origam/marketing changelog:generate
@@ -124,7 +130,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { MAX_HIGHLIGHTS, MAX_TEXT, MIN_TEXT, MAX_SUMMARY, MIN_SUMMARY, SECTION_TYPE, SKIP_SECTIONS, SKIP_PREFIXES, BREAKING_RE, VERSION_RE } from '../src/consts/changelog-generator.const.ts'
+import { MAX_HIGHLIGHTS, MAX_TEXT, MIN_TEXT, MAX_SUMMARY, MIN_SUMMARY, SECTION_TYPE, SKIP_SECTIONS, SKIP_PREFIXES, BREAKING_RE, BREAKING_TEXT_RE, VERSION_RE } from '../src/consts/changelog-generator.const.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(__dirname, '..', '..', '..')
@@ -411,6 +417,10 @@ function buildEntries (blocks, curated) {
     blocks.forEach((block, i) => {
         const older = blocks.slice(i + 1).find(b => parseSemver(b.version))
         const type = releaseType(block.version, older ? older.version : null)
+        // Un correctif ne casse jamais (/stability) ; une mineure casse dès que son corps le dit, prose comprise.
+        const breaking = type !== 'patch' && BREAKING_TEXT_RE.test(
+            [block.lead, ...block.sections.flatMap(s => [s.title, ...s.bullets])].join('\n')
+        )
 
         const buckets = []
         for (const section of block.sections) {
@@ -452,7 +462,7 @@ function buildEntries (blocks, curated) {
                 added: ['addition', 'additions'],
                 changed: ['change', 'changes'],
                 fixed: ['fix', 'fixes'],
-                deprecated: ['breaking change', 'breaking changes']
+                deprecated: ['breaking or removed item', 'breaking or removed items']
             }
             const parts = ['added', 'changed', 'fixed', 'deprecated']
                 .filter(t => totals.get(t))
@@ -485,6 +495,7 @@ function buildEntries (blocks, curated) {
                 version: block.version,
                 date: block.date,
                 type,
+                breaking,
                 keyBase: keyBase(block.version),
                 summary: cur.summaryFallback,
                 summaryKey: cur.summaryKey,
@@ -502,6 +513,7 @@ function buildEntries (blocks, curated) {
             version: block.version,
             date: block.date,
             type,
+            breaking,
             keyBase: keyBase(block.version),
             summary,
             summaryKey: `changelog.versions.${keyBase(block.version)}.summary`,
@@ -558,6 +570,7 @@ function render (entries) {
         version: ${q(e.version)},
         date: ${e.date ? q(e.date) : 'null'},
         type: ${q(e.type)},
+        breaking: ${e.breaking},
         summaryKey: ${q(e.summaryKey)},
         summaryFallback: ${q(e.summary)},
         highlights: [
