@@ -24,6 +24,7 @@ export function useGroup (
     injectKey: InjectionKey<IGroupProvide>
 ) {
     let isUnmounted = false
+    let isMounted = false
     const items = reactive<Array<IGroupItem>>([])
     const selected = useVModel(
         props,
@@ -60,6 +61,8 @@ export function useGroup (
         } else {
             items.push(unwrapped)
         }
+
+        if (isMounted) forceMandatoryValue()
     }
 
     const unregister = (id: number) => {
@@ -84,6 +87,7 @@ export function useGroup (
     }
 
     onMounted(() => {
+        isMounted = true
         forceMandatoryValue()
     })
 

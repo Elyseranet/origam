@@ -62,7 +62,7 @@
 	import OrigamToolbar from '../Toolbar/OrigamToolbar.vue'
 
 	import { useLayoutItem } from '../../composables/Commons/layoutItem.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useScroll } from '../../composables/Commons/scroll.composable'
 	import { useSsrBoot } from '../../composables/Commons/ssrBoot.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -116,7 +116,7 @@
 	 ********************************************************/
 
 	const toolbarProps = computed(() => {
-		return origamToolbarRef.value?.filterProps(props, ['class', 'style', 'collapse', 'flat', 'floating', 'active', 'width', 'minWidth', 'maxWidth'])
+		return filterPropsOf(OrigamToolbar, props, ['class', 'style', 'collapse', 'flat', 'floating', 'active', 'width', 'minWidth', 'maxWidth'])
 	})
 
 	const hasImage = computed(() => {

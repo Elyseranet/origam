@@ -223,7 +223,7 @@
 	import type { IChartPoint } from '../../interfaces/Chart/chart-point.interface'
 	import type { IChartSeries } from '../../interfaces/Chart/chart-series.interface'
 
-	import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
+	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
 
@@ -300,7 +300,7 @@
 	 ********************************************************/
 	const resolveColor = (raw: TIntent | string | undefined): string => {
 		if (!raw) return 'currentColor'
-		if (/^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw)) {
+		if (isChartRawColor(raw)) {
 			return raw
 		}
 		if (isIntent(raw)) {

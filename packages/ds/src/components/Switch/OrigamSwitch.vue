@@ -135,7 +135,7 @@
 
   import { useFocus } from '../../composables/Commons/focus.composable'
   import { useLoader } from '../../composables/Commons/loader.composable'
-  import { useProps } from '../../composables/Commons/props.composable'
+  import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
   import { useRounded } from '../../composables/Commons/rounded.composable'
   import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
   import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
@@ -261,10 +261,10 @@
    ********************************************************/
 
   const inputProps = computed(() => {
-    return origamInputRef.value?.filterProps(props, [ 'modelValue', 'class', 'focused', 'id', 'style', 'color', 'bgColor' ])
+    return filterPropsOf(OrigamInput, props, [ 'modelValue', 'class', 'focused', 'id', 'style', 'color', 'bgColor' ])
   })
   const controlProps = computed(() => {
-    return origamSelectionControlRef.value?.filterProps(props, [ 'modelValue', 'type', 'disabled', 'readonly', 'class', 'style', 'id' ])
+    return filterPropsOf(OrigamSelectionControl, props, [ 'modelValue', 'type', 'disabled', 'readonly', 'class', 'style', 'id' ])
   })
 
   // Props-first (lot 4 theming fix) — `border`/`rounded`/`elevation` are
@@ -276,7 +276,7 @@
   // `modelValue`) is excluded here so this generic forward can never
   // clobber those computed (`isDisabled`/`isReadonly`) values.
   const trackProps = computed(() => {
-    return origamSwitchTrackRef.value?.filterProps(props, [ 'modelValue', 'disabled', 'readonly', 'error', 'inset', 'isValid', 'bgColor', 'color', 'class', 'style', 'id' ])
+    return filterPropsOf(OrigamSwitchTrack, props, [ 'modelValue', 'disabled', 'readonly', 'error', 'inset', 'isValid', 'bgColor', 'color', 'class', 'style', 'id' ])
   })
 
   /*********************************************************

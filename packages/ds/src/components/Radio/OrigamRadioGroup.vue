@@ -75,7 +75,7 @@
 	import OrigamSelectionControlGroup from '../SelectionControl/OrigamSelectionControlGroup.vue'
 
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -187,10 +187,10 @@
 	 ********************************************************/
 	const [rootAttrs, controlAttrs] = filterInputAttrs(attrs)
 	const inputProps = computed(() => {
-		return origamInputRef.value?.filterProps(props, ['modelValue', 'id', 'focused', 'style', 'class'])
+		return filterPropsOf(OrigamInput, props, ['modelValue', 'id', 'focused', 'style', 'class'])
 	})
 	const controlProps = computed(() => {
-		return origamSelectionControlGroupRef.value?.filterProps(props, ['modelValue', 'id', 'style', 'class', 'readonly', 'disabled', 'type', 'multiple', 'items'])
+		return filterPropsOf(OrigamSelectionControlGroup, props, ['modelValue', 'id', 'style', 'class', 'readonly', 'disabled', 'type', 'multiple', 'items'])
 	})
 	// Radios inherit the group's visual props through the
 	// `<origam-defaults-provider :defaults="radioDefaults">` wrapper. Reading

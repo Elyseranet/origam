@@ -35,7 +35,7 @@
 	import OrigamBtnGroup from './OrigamBtnGroup.vue'
 
 	import { useGroup } from '../../composables/Commons/group.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { ORIGAM_BTN_TOGGLE_KEY } from '../../consts/Btn/btn-toggle.const'
@@ -78,7 +78,7 @@
 	 ********************************************************/
 
 	const btnGroupProps = computed(() => {
-		return origamBtnGroupRef.value?.filterProps(props)
+		return filterPropsOf(OrigamBtnGroup, props)
 	})
 
 	/*********************************************************

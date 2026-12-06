@@ -67,7 +67,7 @@
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -134,7 +134,7 @@
 	 ********************************************************/
 
 	const inputProps = computed(() => {
-		return origamInputRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'id', 'focused'])
+		return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'id', 'focused'])
 	})
 	/*********************************************************
 	 * checkboxBtnProps
@@ -160,7 +160,7 @@
 
 		if (!wasPropPassed('multiple')) excludes.push('multiple')
 
-		return origamCheckboxBtnRef.value?.filterProps(props, excludes)
+		return filterPropsOf(OrigamCheckboxBtn, props, excludes)
 	})
 
 	/*********************************************************
