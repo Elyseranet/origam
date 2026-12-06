@@ -8,7 +8,6 @@
     border
     :border-color="borderColor"
     :bg-color="backgroundColor"
-    flat
     :data-cy="dataCy"
     :data-tile="`${tile.cols}x${tile.rows}`"
     :data-shape="shape"
@@ -177,10 +176,7 @@ const tileClasses = computed(() => [
 ])
 
 const backgroundColor = 'var(--origam-color__surface---raised)'
-// Sans `flat`, OrigamCard assombrit son fond de 20 % au survol (`color-mix(…, black 20%)`) : c'est le voile gris de la carte entière.
-// `flat` coupe cet état de survol (mesuré : le fond reste rgb(255,250,247)). La prop `hover` pouvait fixer le fond, mais un objet de survol par
-// carte coûtait ~1 s de rendu sur les 1 010 cartes de /interfaces. La bordure passe par une variable que le CSS rebascule au survol ET
-// au focus clavier d'un enfant (que l'état de souris de `hover` ne couvre pas) : même rendu pour les deux.
+// La bordure passe par une variable que le CSS rebascule au survol ET au focus clavier d'un enfant.
 const borderColor = 'var(--catalog-tile---border)'
 
 /*********************************************************

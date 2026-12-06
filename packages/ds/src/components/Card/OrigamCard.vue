@@ -306,6 +306,17 @@
 	// flow through here uniformly; previously these axes were each
 	// resolved by their own per-axis composable AND missed the state
 	// swap entirely.
+	/*********************************************************
+	 * paintedHover (#1765)
+	 *
+	 * @description
+	 * A card that is not clickable (no href/to/onClick/link) does not PAINT hover
+	 * (no darkening, no hover class); the listeners stay bound, so `update:hover`
+	 * is still emitted. An explicit `hover` prop (true or object) still opts in.
+	 ********************************************************/
+	const paintedHover = computed(() => isHover.value && (isClickable.value || !!props.hover))
+	const paintedHoverClasses = computed(() => (paintedHover.value ? hoverClasses.value : []))
+
 	const {
 		colorClasses, colorStyles,
 		borderClasses, borderStyles,
@@ -315,7 +326,7 @@
 		marginClasses, marginStyles,
 	} = useStateEffect(
 			props,
-			isHover,
+			paintedHover,
 			isActive as unknown as import('vue').ComputedRef<boolean>,
 			hoverState,
 			activeState,
@@ -611,7 +622,7 @@
 			colorClasses.value,
 			densityClasses.value,
 			elevationClasses.value,
-			hoverClasses.value,
+			paintedHoverClasses.value,
 			activeClasses.value,
 			loaderClasses.value,
 			positionClasses.value,

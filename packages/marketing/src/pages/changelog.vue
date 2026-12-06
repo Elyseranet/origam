@@ -168,8 +168,6 @@
               rounded="lg"
               bg-color="var(--changelog-surface)"
               border-color="var(--changelog-border)"
-              :hover="restingCard"
-              :active="restingCard"
               class="changelog-minor__card"
             >
               <template #default>
@@ -343,12 +341,6 @@ const minors = groupChangelogByMinor(CHANGELOG_VERSIONS)
 const firstBreakingKey = minors.find(minor => minor.breaking)?.key
 
 const sakuraVars = ensoArtVars(ENSO_SAKURA_CORNER, 120)
-
-/*
- * OrigamCard bascule son état « actif » à chaque clic reçu et assombrit son fond : la carte
- * contient un panneau cliquable, donc ses états hover/actif repeignent le fond de repos.
- */
-const restingCard = { bgColor: 'var(--changelog-surface)' }
 
 const listTitleLine1 = computed(() =>
     t('changelog.list.title_line1', `${ minors.length } minor versions,`, { minors: minors.length })
