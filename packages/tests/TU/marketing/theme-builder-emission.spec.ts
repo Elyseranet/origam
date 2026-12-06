@@ -143,11 +143,27 @@ describe('§6.1 — résumé par nature et code d\'un seul mode', () => {
         const tb = useThemeBuilder()
         tb.setToken('light', '--origam-color__action--primary---bg', '#ff0000')
 
-        expect(tb.codeFor(['light'])).toContain('mode: "light"')
-        expect(tb.codeFor(['light'])).not.toContain('mode: "dark"')
-        expect(tb.codeFor(['dark'])).not.toContain('mode: "light"')
-        expect(tb.generatedCode.value).toContain('mode: "light"')
+        expect(tb.codeFor(['light'])).not.toContain('mode:')
+        expect(tb.codeFor(['dark'])).toContain('mode: "dark"')
+        expect(tb.codeFor(['dark'])).not.toContain('#ff0000')
         expect(tb.generatedCode.value).toContain('mode: "dark"')
         expect(tb.codeFor(['light'])).toContain('#ff0000')
+    })
+})
+
+describe('#1769 — une seule marque : base sans mode + objet dark', () => {
+    it('les deux entrées partagent le name ; seul l\'objet dark porte un mode et pas de components', () => {
+        const tb = useThemeBuilder()
+        tb.state.name = 'Ma Marque'
+        tb.setProp('btn', 'rounded', 'lg')
+        tb.state.cssVars.dark['--origam-color__primary---default'] = '#112233'
+        const [base, dark] = tb.themeObjects.value
+        expect(base.name).toBe('ma-marque')
+        expect(dark.name).toBe('ma-marque')
+        expect(base.mode).toBeUndefined()
+        expect(base.components).toEqual({ 'origam-btn': { rounded: 'lg' } })
+        expect(dark.mode).toBe('dark')
+        expect(dark.components).toBeUndefined()
+        expect(tb.generatedCode.value).not.toMatch(/ma-marque-(light|dark)/)
     })
 })

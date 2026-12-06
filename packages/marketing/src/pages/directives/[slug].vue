@@ -235,7 +235,6 @@
               <nuxt-link
                 :to="item.kind === 'directive' ? `/directives/${item.slug}` : `/components/${item.slug}`"
                 class="directive-related__link"
-                :aria-label="`${item.name} — ${t(item.descriptionKey, item.descriptionFallback)}`"
                 :data-cy="`directive-related-card-${item.slug}`"
               >
                 <origam-card

@@ -297,15 +297,16 @@ export function useThemeBuilder () {
      */
     const buildThemeEntry = (mode: TEditMode): IOrigamTheme => {
         const baseName = kebabName(state.name)
-        const theme: IOrigamTheme = {
-            name: `${baseName}-${mode}`,
-            mode,
-            label: `${state.label.trim() || state.name} (${mode})`
-        }
+        // Modèle IOrigamTheme (#1769) : UNE marque. L'entrée light est la base SANS
+        // `mode` (valable dans les 2 modes : label, props, vars communes) ; l'entrée
+        // `mode: 'dark'` ne porte que ce qui change.
+        const theme: IOrigamTheme = mode === 'dark'
+            ? { name: baseName, mode }
+            : { name: baseName, label: state.label.trim() || state.name }
         // PROPS-FIRST: components before cssVars. This key order is the ONLY ordering —
         // generatedJson and generatedCode both derive from it (#1055).
         const defaultEntries = Object.entries(state.defaults)
-        if (defaultEntries.length) {
+        if (mode === 'light' && defaultEntries.length) {
             const component: Record<string, Record<string, unknown>> = {}
             defaultEntries.forEach(([compKey, props]) => { component[compKey] = { ...props } })
             theme.components = component
@@ -343,8 +344,8 @@ export function useThemeBuilder () {
 
             lines.push('    {')
             lines.push(`        name: ${JSON.stringify(entry.name)},`)
-            lines.push(`        mode: ${JSON.stringify(entry.mode)},`)
-            lines.push(`        label: ${JSON.stringify(entry.label)},`)
+            if (entry.mode) lines.push(`        mode: ${JSON.stringify(entry.mode)},`)
+            if (entry.label) lines.push(`        label: ${JSON.stringify(entry.label)},`)
 
             // Blocks follow the key order of `entry` (see buildThemeEntry) — no second ordering here.
             const blocks: string[][] = []

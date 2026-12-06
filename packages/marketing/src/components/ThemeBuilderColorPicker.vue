@@ -181,7 +181,8 @@ const selectedIntent = computed(() => state.value.mode === 'intent' ? state.valu
 
     &__grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        // Colonnes auto : le rail est étroit, 4 colonnes fixes rognaient « Success » (#1790).
+        grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr));
         gap: var(--origam-space---2);
     }
 

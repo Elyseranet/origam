@@ -862,7 +862,7 @@
      * Withheld from the INPUT (no notch, its top edge crosses the floating
      * label) and handed to the FIELD's notched outline instead.
      ********************************************************/
-    return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', ...BORDER_PROP_KEYS])
+    return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'elevation', ...BORDER_PROP_KEYS])
   })
   const fieldProps = computed(() => {
     return filterPropsOf(OrigamField, props, ['class', 'style', 'id', 'active', 'dirty', 'disabled', 'focused', 'error'])

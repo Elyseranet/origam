@@ -542,4 +542,16 @@ test.describe('OrigamTextField', () => {
             await expect(field).toHaveClass(/origam-field--dirty/)
         })
     })
+    // #335 — `elevation` must be painted by the FIELD only. The input wrapper also spans the
+    // messages row: a shadow on it is taller than the field's and shows as a second crescent.
+    test.describe('elevation (#335)', () => {
+        test('shadow lives on .origam-field, never on the outer .origam-input', async ({ page }) => {
+            const sandbox = await openBench(page, instance('OrigamTextField', { label: 'Label', elevation: 'md' }))
+            const field = sandbox.locator('.origam-text-field .origam-field').first()
+            await expect(field).toBeVisible({ timeout: 12000 })
+            const shadow = (sel: string) => sandbox.locator(sel).first().evaluate(el => getComputedStyle(el).boxShadow)
+            expect(await shadow('.origam-text-field .origam-field')).not.toBe('none')
+            expect(await shadow('.origam-text-field.origam-input')).toBe('none')
+        })
+    })
 })
