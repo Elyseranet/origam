@@ -76,7 +76,9 @@ export function usePassedProps<T extends object> (
                 break
             }
         }
-        // #1660 — a value resolved by the theme / provider counts as passed.
+        /*********************************************************
+         * #1660 — a value resolved by the theme / provider counts as passed.
+         ********************************************************/
         return THEME_RESOLVED_KEYS.get(vm)?.get(key as string)?.() ?? false
     }
 }

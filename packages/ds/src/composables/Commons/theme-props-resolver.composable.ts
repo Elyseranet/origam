@@ -757,7 +757,9 @@ function patchThemedPropSlot (
      ********************************************************/
     let wasPassed = passedPropValue(instance.vnode.props as Record<string, unknown> | null, key) !== undefined
 
-    // #1660 — lets `usePassedProps` ask "does this key come from the theme?".
+    /*********************************************************
+     * #1660 — lets `usePassedProps` ask "does this key come from the theme?".
+     ********************************************************/
     let themedKeys = THEME_RESOLVED_KEYS.get(instance)
     if (!themedKeys) THEME_RESOLVED_KEYS.set(instance, themedKeys = new Map())
     themedKeys.set(key, () => !wasPassed && (
