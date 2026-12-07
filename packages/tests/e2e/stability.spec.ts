@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const repo = resolve(here, '..', '..', '..')
@@ -33,7 +34,8 @@ const minors = releases.filter(release => release.version.endsWith('.0')).slice(
 
 test.describe('/stability — anatomie du numéro et frise', () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto('/stability', { waitUntil: 'networkidle' })
+        await page.goto('/stability')
+        await waitForHydration(page)
     })
 
     test('le numéro courant est celui du changelog, en grand, avec trois légendes', async ({ page }) => {

@@ -13,6 +13,7 @@
  */
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 const BASE_URL = process.env.MARKETING_BASE_URL ?? 'http://localhost:3000'
 const MODES = ['light', 'dark'] as const
@@ -21,7 +22,7 @@ const HEADER_RULES = ['aria-required-children', 'label-content-name-mismatch']
 
 async function openPage (page: Page, path: string, mode: (typeof MODES)[number]) {
     await page.goto(`${ BASE_URL }${ path }`, { waitUntil: 'load' })
-    await page.waitForLoadState('networkidle').catch(() => undefined)
+    await waitForHydration(page)
     await page.locator('[data-cy="nav-mode-toggle"]').waitFor({ state: 'visible' })
     expect(await page.evaluate(() => document.documentElement.dataset.mode)).toBe(mode)
 }

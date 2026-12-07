@@ -6,6 +6,7 @@
  */
 
 import { expect, test } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 const BASE = process.env.MARKETING_BASE_URL ?? 'http://localhost:3000'
 
@@ -16,7 +17,8 @@ for (const mode of MODES) {
         test.beforeEach(async ({ page }) => {
             await page.emulateMedia({ colorScheme: mode })
             await page.setViewportSize({ width: 1440, height: 900 })
-            await page.goto(BASE, { waitUntil: 'networkidle' })
+            await page.goto(BASE)
+            await waitForHydration(page)
             await page.evaluate(m => document.documentElement.setAttribute('data-mode', m), mode)
         })
 

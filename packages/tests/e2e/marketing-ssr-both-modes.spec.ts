@@ -17,6 +17,7 @@
  */
 
 import { expect, test, type Browser } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 type TScheme = 'light' | 'dark'
 
@@ -60,8 +61,8 @@ async function paint (browser: Browser, baseURL: string, opts: {
     page.on('console', m => {
         if (/hydrat|mismatch/i.test(m.text())) hydrationWarnings.push(m.text().slice(0, 200))
     })
-    await page.goto(baseURL + '/', { waitUntil: opts.js ? 'networkidle' : 'load' })
-    if (opts.js) await page.waitForTimeout(1500)
+    await page.goto(baseURL + '/', { waitUntil: 'load' })
+    if (opts.js) await waitForHydration(page)
     const result = await page.evaluate(readPaint)
     await ctx.close()
     return { paint: result, hydrationWarnings }

@@ -446,10 +446,7 @@ test.describe('OrigamCalendar — day-cell hover', () => {
 
         const before = await cell.evaluate(el => getComputedStyle(el).backgroundColor)
         await cell.hover()
-        await page.waitForTimeout(300)
-        const after = await cell.evaluate(el => getComputedStyle(el).backgroundColor)
-
-        expect(after).not.toBe(before)
+        await expect.poll(() => cell.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe(before)
     })
 
     test('hovering a disabled day cell keeps the base background-color', async ({ page }) => {

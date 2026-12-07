@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { readSettledStyle } from './_support/settled-style'
 import { instance, openBench, setProps } from './_support/bench'
 
 /**
@@ -115,9 +116,7 @@ test.describe('OrigamTextMask — background source', () => {
         await expect(el).toBeVisible({ timeout: 8000 })
 
         await setProps(page, 'mask', { background: 'gradient-sunset' })
-        await page.waitForTimeout(300)
-
-        const bg = await el.evaluate((node) => getComputedStyle(node).backgroundImage)
+        const bg = await readSettledStyle(() => el.evaluate((node) => getComputedStyle(node).backgroundImage))
         // The preset resolves to var(--origam-gradient---sunset); the
         // browser inlines the variable's value at compute time, so we
         // expect a gradient function call OR the variable itself (when
@@ -133,9 +132,7 @@ test.describe('OrigamTextMask — background source', () => {
         await expect(el).toBeVisible({ timeout: 8000 })
 
         await setProps(page, 'mask', { background: 'linear-gradient(90deg, #ff0080, #00ffcc)' })
-        await page.waitForTimeout(300)
-
-        const bg = await el.evaluate((node) => getComputedStyle(node).backgroundImage)
+        const bg = await readSettledStyle(() => el.evaluate((node) => getComputedStyle(node).backgroundImage))
         expect(bg).toContain('linear-gradient')
         expect(
             bg.includes('rgb(255, 0, 128)') || bg.includes('#ff0080')
@@ -154,9 +151,7 @@ test.describe('OrigamTextMask — animation', () => {
         await expect(el).toBeVisible({ timeout: 8000 })
 
         await setProps(page, 'mask', { animated: true })
-        await page.waitForTimeout(300)
-
-        const animName = await el.evaluate((node) => getComputedStyle(node).animationName)
+        const animName = await readSettledStyle(() => el.evaluate((node) => getComputedStyle(node).animationName))
         expect(animName).not.toBe('none')
         expect(animName).toContain('pan')
     })
@@ -168,15 +163,13 @@ test.describe('OrigamTextMask — animation', () => {
         await expect(el).toBeVisible({ timeout: 8000 })
 
         await setProps(page, 'mask', { animated: true })
-        await page.waitForTimeout(300)
 
         const names: string[] = []
-        names.push(await el.evaluate((node) => getComputedStyle(node).animationName)) // 'pan' (init value)
+        names.push(await readSettledStyle(() => el.evaluate((node) => getComputedStyle(node).animationName))) // 'pan' (init value)
 
         for (const label of ['Rotate', 'Pulse', 'Zoom']) {
             await setProps(page, 'mask', { animationType: label.toLowerCase() })
-            await page.waitForTimeout(300)
-            names.push(await el.evaluate((node) => getComputedStyle(node).animationName))
+            names.push(await readSettledStyle(() => el.evaluate((node) => getComputedStyle(node).animationName)))
         }
 
         // All four must be different.
@@ -195,9 +188,7 @@ test.describe('OrigamTextMask — animation', () => {
         await expect(el).toBeVisible({ timeout: 8000 })
 
         await setProps(page, 'mask', { animated: true })
-        await page.waitForTimeout(300)
-
-        const animName = await el.evaluate((node) => getComputedStyle(node).animationName)
+        const animName = await readSettledStyle(() => el.evaluate((node) => getComputedStyle(node).animationName))
         // The @media block sets `animation: none !important;` → name reports
         // `none` on Blink/WebKit. Firefox sometimes leaves the name and only
         // pauses the playback — accept either contract.

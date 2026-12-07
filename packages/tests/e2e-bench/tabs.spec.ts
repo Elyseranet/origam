@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { readSettledStyle } from './_support/settled-style'
 import { hst, openFixture } from './_support/fixture'
 
 
@@ -659,9 +660,8 @@ test.describe('OrigamTabs pills — color sur l\'onglet actif (#1253)', () => {
     test.setTimeout(60000)
 
     const activeBg = async (page: Page) => {
-        await page.waitForTimeout(700)
-        return page.locator('.origam-tab--active').first()
-            .evaluate(el => getComputedStyle(el).backgroundColor)
+        return readSettledStyle(() => page.locator('.origam-tab--active').first()
+            .evaluate(el => getComputedStyle(el).backgroundColor))
     }
 
     test('sans color le rendu reste primary ; success et danger donnent chacun un fond distinct', async ({ page }) => {
@@ -682,9 +682,8 @@ test.describe('OrigamTab — line-height thémable (#1252)', () => {
     test.setTimeout(60000)
 
     const measure = async (page: Page) => {
-        await page.waitForTimeout(700)
-        return page.locator('.origam-tab').first()
-            .evaluate(el => { const cs = getComputedStyle(el); return { lh: parseFloat(cs.lineHeight), fs: parseFloat(cs.fontSize) } })
+        return readSettledStyle(() => page.locator('.origam-tab').first()
+            .evaluate(el => { const cs = getComputedStyle(el); return { lh: parseFloat(cs.lineHeight), fs: parseFloat(cs.fontSize) } }))
     }
 
     const open = async (page: Page) => {

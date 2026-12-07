@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { readSettledStyle } from './_support/settled-style'
 import { openBench } from './_support/bench'
 import { loadScenes } from './_support/scenes'
 
@@ -191,9 +192,7 @@ test.describe('OrigamParallaxElement', () => {
                 await new Promise(r => setTimeout(r, 100))
             }
         })
-        await page.waitForTimeout(400)
-
-        const transform = await el.evaluate((el) => getComputedStyle(el).transform)
+        const transform = await readSettledStyle(() => el.evaluate((el) => getComputedStyle(el).transform))
         console.log('[parallax-el-strength] transform:', transform)
         // transform must be matrix(...) != none
         expect(transform).not.toBe('none')
