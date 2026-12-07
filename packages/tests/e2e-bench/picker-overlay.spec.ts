@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { readSettledStyle } from './_support/settled-style'
 import { instance, openBench, setProps } from './_support/bench'
 
 type TInstance = ReturnType<typeof instance>
@@ -220,9 +221,8 @@ test.describe('OrigamPicker', () => {
         await expect(picker).toBeVisible({ timeout: 5000 })
 
         await setProps(page, 'c', { elevation: 16 })
-        await page.waitForTimeout(300)
         await expect(picker).toHaveClass(/origam--shadow-lg/)
-        const shadow = await picker.evaluate((el) => getComputedStyle(el).boxShadow)
+        const shadow = await readSettledStyle(() => picker.evaluate((el) => getComputedStyle(el).boxShadow))
         expect(shadow).not.toBe('none')
     })
 
@@ -500,8 +500,7 @@ test.describe('OrigamOverlayScrim', () => {
         await expect(scrim).toBeVisible({ timeout: 4000 })
 
         await setProps(page, 'c', { scrim: 'primary' })
-        await page.waitForTimeout(300)
-        const bg = await scrim.evaluate((el) => getComputedStyle(el).backgroundColor)
+        const bg = await readSettledStyle(() => scrim.evaluate((el) => getComputedStyle(el).backgroundColor))
         expect(bg).toMatch(/rgb/)
         expect(bg).not.toBe('rgba(0, 0, 0, 0)')
     })

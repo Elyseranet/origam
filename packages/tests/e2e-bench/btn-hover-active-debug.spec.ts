@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { readSettledStyle } from './_support/settled-style'
 import { openBench, setProps } from './_support/bench'
 import { BTN_COLORS } from './_support/btn-scenes'
 
@@ -60,8 +61,7 @@ test('DEBUG btn — hover and active produce DIFFERENT bg colors for primary int
 
     // Hover: trigger mouseenter on the btn.
     await btn.hover({ force: true })
-    await page.waitForTimeout(450)
-    const hovered = await btn.evaluate((el: HTMLElement) => getComputedStyle(el).backgroundColor)
+    const hovered = await readSettledStyle(() => btn.evaluate((el: HTMLElement) => getComputedStyle(el).backgroundColor))
 
     // Active: leave the btn, then switch the `active` state on (the prop the Btn reads for its active surface).
     // The Histoire version dispatched a synthetic `mousedown` while still hovering: the Btn listens to no
@@ -71,8 +71,7 @@ test('DEBUG btn — hover and active produce DIFFERENT bg colors for primary int
     // then `rgb(97, 78, 221)`; equal in a full run — the spec flaked with the machine's load).
     await page.mouse.move(0, 0)
     await setProps(page, 'c-flat', { active: true })
-    await page.waitForTimeout(450)
-    const active = await btn.evaluate((el: HTMLElement) => getComputedStyle(el).backgroundColor)
+    const active = await readSettledStyle(() => btn.evaluate((el: HTMLElement) => getComputedStyle(el).backgroundColor))
 
     console.log('=== btn bg progression ===')
     console.log(JSON.stringify({ rest, hovered, active }, null, 2))

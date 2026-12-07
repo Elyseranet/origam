@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { readSettledStyle } from './_support/settled-style'
 import { openBench } from './_support/bench'
 import { loadScenes } from './_support/scenes'
 
@@ -183,8 +184,7 @@ test.describe('OrigamChip — rounded rungs', () => {
         await chip.evaluate(node => {
             node.classList.add('origam-chip--rounded')
         })
-        await page.waitForTimeout(60)
-        const boolRadius = await chip.evaluate(node => parseFloat(getComputedStyle(node).borderTopLeftRadius))
+        const boolRadius = await readSettledStyle(() => chip.evaluate(node => parseFloat(getComputedStyle(node).borderTopLeftRadius)))
         expect(boolRadius, `BUG origam-chip --rounded (bool) expected 4px got ${boolRadius}px`).toBe(4)
 
         // rung x-small → 2px
@@ -434,8 +434,7 @@ test.describe('OrigamChip — size rungs', () => {
                 )
                 el.classList.add(`origam-chip--size-${sz}`)
             }, s)
-            await page.waitForTimeout(60)
-            heights[s] = (await chip.boundingBox())!.height
+            heights[s] = await readSettledStyle(async () => (await chip.boundingBox())!.height)
         }
         expect(heights['x-small']).toBeLessThan(heights['small'])
         expect(heights['small']).toBeLessThan(heights['default'])
@@ -461,8 +460,7 @@ test.describe('OrigamAlert — density', () => {
                 el.classList.remove('origam-alert--density-compact', 'origam-alert--density-default', 'origam-alert--density-comfortable')
                 el.classList.add(`origam-alert--density-${density}`)
             }, d)
-            await page.waitForTimeout(80)
-            heights[d] = (await alert.boundingBox())!.height
+            heights[d] = await readSettledStyle(async () => (await alert.boundingBox())!.height)
         }
         expect(heights['comfortable']).toBeGreaterThan(heights['compact'])
     })
@@ -488,8 +486,7 @@ test.describe('OrigamBtnGroup — density', () => {
                 el.classList.remove('origam-btn-group--density-compact', 'origam-btn-group--density-default', 'origam-btn-group--density-comfortable')
                 el.classList.add(`origam-btn-group--density-${density}`)
             }, d)
-            await page.waitForTimeout(80)
-            heights[d] = (await group.boundingBox())!.height
+            heights[d] = await readSettledStyle(async () => (await group.boundingBox())!.height)
         }
         expect(heights['comfortable']).toBeGreaterThan(heights['compact'])
     })
@@ -512,8 +509,7 @@ test.describe('OrigamSheet — elevation', () => {
         await sheet.evaluate(node => {
             node.style.boxShadow = 'var(--origam-shadow---none, none)'
         })
-        await page.waitForTimeout(60)
-        const shadow0 = await sheet.evaluate(node => getComputedStyle(node).boxShadow)
+        const shadow0 = await readSettledStyle(() => sheet.evaluate(node => getComputedStyle(node).boxShadow))
         // --origam-shadow---none should be 'none' or 0-opacity
         const noShadow = shadow0 === 'none' || shadow0.includes('rgba(0, 0, 0, 0)')
         expect(noShadow, `elevation-0 produced non-zero shadow: "${shadow0}"`).toBe(true)
@@ -522,8 +518,7 @@ test.describe('OrigamSheet — elevation', () => {
         await sheet.evaluate(node => {
             node.style.boxShadow = 'var(--origam-shadow---md)'
         })
-        await page.waitForTimeout(60)
-        const shadowMd = await sheet.evaluate(node => getComputedStyle(node).boxShadow)
+        const shadowMd = await readSettledStyle(() => sheet.evaluate(node => getComputedStyle(node).boxShadow))
         expect(shadowMd, `elevation-4 produced no shadow (got '${shadowMd}')`).not.toBe('none')
     })
 })
@@ -552,14 +547,12 @@ test.describe('OrigamSheet — border', () => {
         await sheet.evaluate(node => {
             node.classList.remove('origam-sheet--border')
         })
-        await page.waitForTimeout(60)
-        const bw0 = await sheet.evaluate(node => parseFloat(getComputedStyle(node).borderTopWidth))
+        const bw0 = await readSettledStyle(() => sheet.evaluate(node => parseFloat(getComputedStyle(node).borderTopWidth)))
         expect(bw0, `BUG: no-border class produced non-zero border: ${bw0}px`).toBe(0)
 
         // Add --border → expect ~1px
         await sheet.evaluate(node => node.classList.add('origam-sheet--border'))
-        await page.waitForTimeout(60)
-        const bw1 = await sheet.evaluate(node => parseFloat(getComputedStyle(node).borderTopWidth))
+        const bw1 = await readSettledStyle(() => sheet.evaluate(node => parseFloat(getComputedStyle(node).borderTopWidth)))
         expect(bw1, `BUG: --border class produced 0px border`).toBeGreaterThan(0)
     })
 })

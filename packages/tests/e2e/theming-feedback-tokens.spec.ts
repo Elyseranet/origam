@@ -21,6 +21,7 @@
  */
 
 import { test, expect } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 import { requireMarketingDb } from './_support/require-marketing-db'
 
 
@@ -34,7 +35,8 @@ test.describe('Tier 2 — Runtime: preset canvas inline CSS vars', () => {
     requireMarketingDb()
 
     test('apple preset: canvas receives --origam-color__feedback--success---bg = #28cd41', async ({ page }) => {
-        await page.goto('/theming', { waitUntil: 'networkidle' })
+        await page.goto('/theming')
+        await waitForHydration(page)
 
         // The <client-only> wrapper renders the canvas only after JS hydration.
         // If the Vite dev server has stale optimized deps (504), hydration fails

@@ -16,6 +16,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const repo = resolve(here, '..', '..', '..')
@@ -32,21 +33,24 @@ const LOCALES = [
 for (const l of LOCALES) {
     test.describe(`contenu Introduction — ${l.code}`, () => {
         test('/why-origam : chiffre calculé, ni « honnête » dans les titres ni dans l\'eyebrow', async ({ page }) => {
-            await page.goto(`${l.prefix}/why-origam`, { waitUntil: 'networkidle' })
+            await page.goto(`${l.prefix}/why-origam`)
+            await waitForHydration(page)
             await expect(page.locator('main')).toContainText(l.families)
             const headings = await page.locator('main h1, main h2, main h3, main .home-eyebrow, [data-cy="why-hero-badge"]').allInnerTexts()
             for (const text of headings) expect(text).not.toMatch(l.honest)
         })
 
         test('/roadmap : plus de « en production », « honnête » absent du titre', async ({ page }) => {
-            await page.goto(`${l.prefix}/roadmap`, { waitUntil: 'networkidle' })
+            await page.goto(`${l.prefix}/roadmap`)
+            await waitForHydration(page)
             await expect(page.locator('main')).not.toContainText(l.production)
             const headings = await page.locator('main h1, main h2').allInnerTexts()
             for (const text of headings) expect(text).not.toMatch(l.honest)
         })
 
         test('/stability : nombre de versions calculé depuis le changelog', async ({ page }) => {
-            await page.goto(`${l.prefix}/stability`, { waitUntil: 'networkidle' })
+            await page.goto(`${l.prefix}/stability`)
+            await waitForHydration(page)
             await expect(page.locator('main')).toContainText(l.versions)
             await expect(page.locator('main')).not.toContainText('143')
         })
@@ -54,7 +58,8 @@ for (const l of LOCALES) {
 }
 
 test('/stability (en) : engagement patch, épinglage, mainteneur', async ({ page }) => {
-    await page.goto('/stability', { waitUntil: 'networkidle' })
+    await page.goto('/stability')
+    await waitForHydration(page)
     const main = page.locator('main')
     await expect(main).toContainText('A patch never contains a breaking change')
     await expect(main).toContainText('pin the exact version')
@@ -62,7 +67,8 @@ test('/stability (en) : engagement patch, épinglage, mainteneur', async ({ page
 })
 
 test('/stability (fr) : engagement patch, épinglage, mainteneur', async ({ page }) => {
-    await page.goto('/fr/stability', { waitUntil: 'networkidle' })
+    await page.goto('/fr/stability')
+    await waitForHydration(page)
     const main = page.locator('main')
     await expect(main).toContainText('ne contient jamais de rupture')
     await expect(main).toContainText('épinglez la version exacte')

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { readSettledStyle } from './_support/settled-style'
 import type { Page } from '@playwright/test'
 import { openBench, setProps } from './_support/bench'
 import { h, n } from './_support/data-layout-scene'
@@ -844,8 +845,8 @@ test.describe('Card - active state (#1765)', () => {
     test.setTimeout(45000)
 
     test('a non-flat non-clickable card does not darken on hover; a clickable one still does', async ({ page }) => {
-        const paint = (p: Page) => p.locator('.origam-card').first().evaluate((el) => getComputedStyle(el).backgroundColor)
-        const hoverBody = async (p: Page) => { await p.locator('[data-cy="body"]').hover(); await p.waitForTimeout(500) }
+        const paint = (p: Page) => readSettledStyle(() => p.locator('.origam-card').first().evaluate((el) => getComputedStyle(el).backgroundColor))
+        const hoverBody = async (p: Page) => { await p.locator('[data-cy="body"]').hover() }
         const body = [h('div', { 'data-cy': 'body', style: 'padding: 24px' }, 'Body')]
 
         await openBench(page, card({ bgColor: 'primary' }, body))

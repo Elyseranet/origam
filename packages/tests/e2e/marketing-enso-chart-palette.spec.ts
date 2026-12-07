@@ -104,7 +104,7 @@ for (const mode of ['light', 'dark'] as const) {
       await page.locator('[data-cy="playground-control-input-type"]').click()
       await page.getByRole('option', { name: 'bar', exact: true }).first().click()
       await expect(page.locator('[data-cy="component-playground"] .origam-chart-cartesian--bar')).toBeVisible()
-      await page.waitForTimeout(2500)
+      await expect.poll(() => paintedColors(page, '[data-cy="component-playground"]')).toEqual(expect.arrayContaining(SERIES[mode].slice(0, 2)))
       const bars = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-cy="component-playground"] svg rect')].map(e => getComputedStyle(e).fill))])
       const painted = await paintedColors(page, '[data-cy="component-playground"]')
       expect(bars.length).toBeGreaterThan(0)

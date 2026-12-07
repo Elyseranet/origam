@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { readSettledStyle } from './_support/settled-style'
 import { instance, openBench, setProps } from './_support/bench'
 
 /**
@@ -38,12 +39,10 @@ test.describe('OrigamMessages — elevation (#550)', () => {
         await expect(root).toBeVisible({ timeout: 8000 })
 
         await setProps(page, 'OrigamMessages', { elevation: 'md' })
-        await page.waitForTimeout(400)
-        const md = await root.evaluate(el => getComputedStyle(el).boxShadow)
+        const md = await readSettledStyle(() => root.evaluate(el => getComputedStyle(el).boxShadow))
 
         await setProps(page, 'OrigamMessages', { elevation: 'xl' })
-        await page.waitForTimeout(400)
-        const xl = await root.evaluate(el => getComputedStyle(el).boxShadow)
+        const xl = await readSettledStyle(() => root.evaluate(el => getComputedStyle(el).boxShadow))
 
         expect(md).not.toBe('none')
         expect(xl).not.toBe('none')

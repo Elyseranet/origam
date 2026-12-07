@@ -6,6 +6,7 @@
  * modes lisent leur variante de papier.
  */
 import { expect, test } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 const BASE_URL = process.env.MARKETING_BASE_URL ?? 'http://localhost:3000'
 
@@ -20,7 +21,8 @@ for (const mode of ['light', 'dark'] as const) {
     })
 
     test('le header est opaque, papier / encre, sans flou, même après défilement', async ({ page }) => {
-      await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' })
+      await page.goto(`${BASE_URL}/`)
+      await waitForHydration(page)
       await page.evaluate(() => window.scrollTo(0, 900))
 
       const header = await page.locator('header').first().evaluate((el) => {
@@ -34,7 +36,8 @@ for (const mode of ['light', 'dark'] as const) {
     })
 
     test('le trait de pinceau du header est décoratif', async ({ page }) => {
-      await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' })
+      await page.goto(`${BASE_URL}/`)
+      await waitForHydration(page)
 
       const art = page.locator('[data-cy="appbar-brush"]')
       await expect(art).toHaveAttribute('aria-hidden', 'true')
@@ -42,7 +45,8 @@ for (const mode of ['light', 'dark'] as const) {
     })
 
     test('la marque enso du pied de page est décorative, le pinceau sec du niveau 2 est un masque du kit', async ({ page }) => {
-      await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' })
+      await page.goto(`${BASE_URL}/`)
+      await waitForHydration(page)
 
       const mark = page.locator('.site-footer__mark')
       await expect(mark).toHaveAttribute('aria-hidden', 'true')
@@ -53,7 +57,8 @@ for (const mode of ['light', 'dark'] as const) {
     })
 
     test('le lien actif est souligné au pinceau', async ({ page }) => {
-      await page.goto(`${BASE_URL}/roadmap`, { waitUntil: 'networkidle' })
+      await page.goto(`${BASE_URL}/roadmap`)
+      await waitForHydration(page)
 
       const underline = await page.locator('.primary-nav__link--active').first().evaluate((el) => {
         const cs = getComputedStyle(el, '::after')
