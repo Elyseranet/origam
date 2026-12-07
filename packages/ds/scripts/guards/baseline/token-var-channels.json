@@ -99,6 +99,7 @@
     "packages/ds/src/components/CommandPalette/OrigamCommandPalette.vue::--origam-color__action--neutral---bgSubtle",
     "packages/ds/src/components/CommandPalette/OrigamCommandPalette.vue::--origam-color__surface---elevated",
     "packages/ds/src/components/DataTable/OrigamDataTableGroupHeaderRow.vue::--origam-data-table-group-header-row--depth",
+    "packages/ds/src/components/Dialog/OrigamDialog.vue::--origam-dialog---box-shadow",
     "packages/ds/src/components/Divider/OrigamDivider.vue::--origam-divider---border-right-width",
     "packages/ds/src/components/Divider/OrigamDivider.vue::--origam-divider---border-top-width",
     "packages/ds/src/components/Divider/OrigamDivider.vue::--origam-divider---max-height",

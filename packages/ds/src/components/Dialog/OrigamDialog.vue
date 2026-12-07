@@ -195,7 +195,8 @@
 		// regardless of theme/consumer intent. Anchoring the default
 		// here lines up the resolved prop with OrigamOverlay's (see #279).
 		scrim: true,
-		closeLabel: 'origam.close'
+		closeLabel: 'origam.close',
+		elevation: 'xl'
 	})
 
 	const emits = defineEmits<IDialogEmits>()
@@ -427,7 +428,8 @@
 			max-width: var(--origam-dialog---max-width, calc(100vw - 48px));
 			margin: 24px;
 			border-radius: var(--origam-dialog---border-radius, 12px);
-			box-shadow: var(--origam-dialog---box-shadow);
+			// #1753 — jeton NON declare : l'ombre vit sur la carte (`elevation`). Une marque peut y ajouter un halo ; par defaut, aucune.
+			box-shadow: var(--origam-dialog---box-shadow, none);
 
 			// #563 — la boite qui porte le PLAFOND doit porter le DEFILEMENT.
 			//

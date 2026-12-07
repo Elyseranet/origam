@@ -1,3 +1,4 @@
+import type { TColor } from '../../types/Commons/color.type'
 import type {
     IBgColorProps,
     IColorProps
@@ -40,6 +41,7 @@ export interface ICalendarComponentProps
         IDimensionProps,
         IPaddingProps,
         IMarginProps {
+    bodyBgColor?: TColor
     /** Active view mode. v-model:view. */
     view?: TCalendarView
     /** Anchor date. v-model:currentDate. */

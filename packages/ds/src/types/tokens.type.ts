@@ -1429,7 +1429,6 @@ export type TTokenName =
   | '--origam-date-picker__header---padding-inline'
   | '--origam-dialog---background'
   | '--origam-dialog---border-radius'
-  | '--origam-dialog---box-shadow'
   | '--origam-dialog---color'
   | '--origam-dialog---max-height'
   | '--origam-dialog---max-width'
