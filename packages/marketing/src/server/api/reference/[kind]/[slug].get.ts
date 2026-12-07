@@ -69,6 +69,8 @@ export default defineCachedEventHandler(
             .getRepository(DocEntry)
             .createQueryBuilder('e')
             .where('e.kind = :kind AND e.slug = :slug', { kind, slug })
+            // A hidden entry (`orphaned_at`, e.g. merged by a migration) is not served: 404, like the catalogue and neighbours.
+            .andWhere('e.orphaned_at IS NULL')
             .getOne()
 
         if (!entry) {

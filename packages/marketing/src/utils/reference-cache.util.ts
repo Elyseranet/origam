@@ -44,7 +44,7 @@ export function referenceDocCacheKey ({ kind, slug, limit, locale }: IReferenceD
 /** Clé de `reference-catalog`. */
 export function referenceCatalogCacheKey (p: IReferenceCatalogCacheKeyParts): string {
     const ps = p.includePropSurface ? ':props' : ''
-    return `${REFERENCE_CACHE_FORMAT_VERSION}:catalog:${p.kind}${ps}:${p.category ?? ''}:${p.limit ?? ''}:${p.orphaned ?? ''}:${p.locale}`
+    return `${REFERENCE_CACHE_FORMAT_VERSION}:catalog:${p.kind}${ps}:${p.category ?? ''}:${p.limit ?? ''}:${p.locale}`
 }
 
 /** Clé de `reference-categories`. */
