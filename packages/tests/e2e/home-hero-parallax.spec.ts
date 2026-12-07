@@ -8,6 +8,7 @@
  */
 
 import { expect, test, type Page } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 const BASE = process.env.MARKETING_BASE_URL ?? 'http://localhost:3000'
 
@@ -41,7 +42,8 @@ test.describe('Hero enso — parallaxe', () => {
     test('pointeur : chaque plan bouge en x ET en y, à l\'amplitude de la spec', async ({ browser }) => {
         const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
         const page = await ctx.newPage()
-        await page.goto(BASE, { waitUntil: 'networkidle' })
+        await page.goto(BASE)
+        await waitForHydration(page)
         await point(page, 0.25, 0.25)
         const a = await read(page)
         await point(page, 0.75, 0.75)
@@ -58,7 +60,8 @@ test.describe('Hero enso — parallaxe', () => {
         test(`repos : aucun décalage au chargement, fenêtre de ${height} px de haut`, async ({ browser }) => {
             const ctx = await browser.newContext({ viewport: { width: 1440, height } })
             const page = await ctx.newPage()
-            await page.goto(BASE, { waitUntil: 'networkidle' })
+            await page.goto(BASE)
+            await waitForHydration(page)
             await page.waitForTimeout(600)
             for (const [key, m] of Object.entries(await read(page))) {
                 expect(m.sy, `${key} au repos`).toBeCloseTo(0, 1)
@@ -70,7 +73,8 @@ test.describe('Hero enso — parallaxe', () => {
     test('défilement : chaque plan descend à sa vitesse, sans bouger en x', async ({ browser }) => {
         const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
         const page = await ctx.newPage()
-        await page.goto(BASE, { waitUntil: 'networkidle' })
+        await page.goto(BASE)
+        await waitForHydration(page)
         await page.waitForTimeout(500)
         const before = await read(page)
         await page.evaluate(() => window.scrollTo(0, 400))
@@ -87,7 +91,8 @@ test.describe('Hero enso — parallaxe', () => {
     test('tactile : le pointeur ne fait rien, le défilement oui', async ({ browser }) => {
         const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
         const page = await ctx.newPage()
-        await page.goto(BASE, { waitUntil: 'networkidle' })
+        await page.goto(BASE)
+        await waitForHydration(page)
         await page.evaluate(() => document.querySelector('#hero')!.dispatchEvent(new MouseEvent('mousemove', { clientX: 50, clientY: 50, bubbles: true })))
         await page.waitForTimeout(600)
         const still = await read(page)
@@ -105,7 +110,8 @@ test.describe('Hero enso — parallaxe', () => {
     test('prefers-reduced-motion : tout reste figé, pointeur et défilement', async ({ browser }) => {
         const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
         const page = await ctx.newPage()
-        await page.goto(BASE, { waitUntil: 'networkidle' })
+        await page.goto(BASE)
+        await waitForHydration(page)
         await point(page, 0.1, 0.1)
         await page.evaluate(() => window.scrollTo(0, 400))
         await page.waitForTimeout(500)
@@ -120,7 +126,8 @@ test.describe('Hero enso — parallaxe', () => {
         const page = await ctx.newPage()
         const bad: string[] = []
         page.on('console', (m) => { if (/hydrat|mismatch/i.test(m.text())) bad.push(m.text()) })
-        await page.goto(BASE, { waitUntil: 'networkidle' })
+        await page.goto(BASE)
+        await waitForHydration(page)
         expect(bad).toEqual([])
         await ctx.close()
     })
@@ -130,7 +137,8 @@ test.describe('Hero enso — parallaxe', () => {
         const page = await ctx.newPage()
         const bad: string[] = []
         page.on('console', (m) => { if (/hydrat|mismatch/i.test(m.text())) bad.push(m.text()) })
-        await page.goto(BASE, { waitUntil: 'networkidle' })
+        await page.goto(BASE)
+        await waitForHydration(page)
         expect(bad).toEqual([])
         await ctx.close()
     })

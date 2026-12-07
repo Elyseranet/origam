@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { readSettledStyle } from './_support/settled-style'
 import { hst, openFixture } from './_support/fixture'
 
 const VARIANTS: Record<string, string> = {
@@ -44,12 +45,10 @@ test.describe('OrigamTabs — bgColor (#550)', () => {
         await expect(tablist).toBeVisible({ timeout: 8000 })
 
         await hst(page, 'bgColor', 'primary')
-        await page.waitForTimeout(400)
-        const primary = await tablist.evaluate(el => getComputedStyle(el).backgroundColor)
+        const primary = await readSettledStyle(() => tablist.evaluate(el => getComputedStyle(el).backgroundColor))
 
         await hst(page, 'bgColor', 'success')
-        await page.waitForTimeout(400)
-        const success = await tablist.evaluate(el => getComputedStyle(el).backgroundColor)
+        const success = await readSettledStyle(() => tablist.evaluate(el => getComputedStyle(el).backgroundColor))
 
         expect(primary).not.toBe('rgba(0, 0, 0, 0)')
         expect(success).not.toBe('rgba(0, 0, 0, 0)')
@@ -69,9 +68,6 @@ test.describe('OrigamTabs — bgColor (#550)', () => {
         const before = await tablist.evaluate(el => getComputedStyle(el).color)
 
         await hst(page, 'bgColor', 'primary')
-        await page.waitForTimeout(400)
-
-        const after = await tablist.evaluate(el => getComputedStyle(el).color)
-        expect(after).not.toBe(before)
+        await expect.poll(() => tablist.evaluate(el => getComputedStyle(el).color)).not.toBe(before)
     })
 })

@@ -48,6 +48,8 @@ import { FixAlertDismissableDemo1786100000001 } from './migrations/1786100000001
 import { DropDocEntryDocUrl1796300000001 } from './migrations/1796300000001-DropDocEntryDocUrl'
 import { DropDocEntryStoryUrl1796400000001 } from './migrations/1796400000001-DropDocEntryStoryUrl'
 import { FixCatalogueContentGaps1796500000001 } from './migrations/1796500000001-FixCatalogueContentGaps'
+import { SettleComponentKindExtra1796600000001 } from './migrations/1796600000001-SettleComponentKindExtra'
+import { MergeStateFlagCatalogue1796700000001 } from './migrations/1796700000001-MergeStateFlagCatalogue'
 
 /** Build the DataSource options from the environment (throws if unconfigured). */
 export function buildDataSourceOptions (env: NodeJS.ProcessEnv = process.env): DataSourceOptions {
@@ -55,7 +57,7 @@ export function buildDataSourceOptions (env: NodeJS.ProcessEnv = process.env): D
         type: 'postgres',
         ...resolveConnection(env),
         entities: ENTITIES,
-        migrations: [InitDocReference1719600000001, AddDocMeta1782000000001, AddDocEntrySvgKeys1785400000001, FixDocReferenceDataQuality1786000000001, FixAlertDismissableDemo1786100000001, DropDocEntryDocUrl1796300000001, DropDocEntryStoryUrl1796400000001, FixCatalogueContentGaps1796500000001],
+        migrations: [InitDocReference1719600000001, AddDocMeta1782000000001, AddDocEntrySvgKeys1785400000001, FixDocReferenceDataQuality1786000000001, FixAlertDismissableDemo1786100000001, DropDocEntryDocUrl1796300000001, DropDocEntryStoryUrl1796400000001, FixCatalogueContentGaps1796500000001, SettleComponentKindExtra1796600000001, MergeStateFlagCatalogue1796700000001],
         migrationsTableName: MIGRATIONS_TABLE,
         namingStrategy: new SnakeNamingStrategy(),
         synchronize: false,

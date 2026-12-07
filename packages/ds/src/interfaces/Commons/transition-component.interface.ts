@@ -1,3 +1,4 @@
+import type { ITransitionProps } from '../Transition/transition.interface'
 import type { TTransitionProps } from '../../types/Transition/transition.type'
 
 /*********************************************************
@@ -50,3 +51,13 @@ export interface ITransitionComponentProps {
 export interface ITransitionHostProps extends ITransitionComponentProps {
     disabled?: boolean
 }
+
+/*********************************************************
+ * ITransitionDispatcherProps
+ *
+ * @description
+ * `<OrigamTransition>`'s own surface: the host props plus the `name` and `mode` it hands to the transition it
+ * wraps (#1778). Kept apart from `ITransitionHostProps`, which `OrigamOverlayScrim` also extends and which would
+ * then declare two props it never reads.
+ ********************************************************/
+export interface ITransitionDispatcherProps extends ITransitionHostProps, Pick<ITransitionProps, 'name' | 'mode'> {}

@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
+import { openBench } from './_support/bench'
+import { n } from './_support/data-layout-scene'
 import { openFixture } from './_support/fixture'
 
 const VARIANTS: Record<number, string> = { 2: 'PaginationEventsUpdateModelValue', 3: 'PaginationEventsFirst', 4: 'PaginationEventsPrev', 5: 'PaginationEventsNext', 6: 'PaginationEventsLast', 11: 'PaginationSlotsItem', 13: 'PaginationLengthAndTotalVisible', 14: 'PaginationFirstLastPageButtons', 15: 'PaginationColorDefaultVsPrimary', 16: 'PaginationPropDisabled', 17: 'PaginationCompact', 18: 'PaginationCompactShowFirstLastPage', 19: 'PaginationWithInfo', 22: 'PaginationDefault' }
@@ -320,5 +322,48 @@ test.describe('OrigamPagination', () => {
         const root = sandbox.locator('[data-cy="pagination-with-info"]')
         await expect(root).toBeVisible({ timeout: 12000 })
         await expect(root).toHaveClass(/origam-pagination--with-info/)
+    })
+})
+
+/**
+ * #1658 — `activeColor` / `activeBgColor` paint the CURRENT page only; `color` / `bgColor`
+ * keep their uniform contract. Computed styles in a real browser (jsdom does not resolve var()).
+ */
+const BTN = '.origam-pagination__item .origam-btn'
+const paint = (page: Page) => page.locator(BTN).evaluateAll((els) =>
+    els.map((el) => { const cs = getComputedStyle(el); return { bg: cs.backgroundColor, fg: cs.color } }))
+const PAGES = { length: 5, modelValue: 2 }
+const render = async (page: Page, root: Parameters<typeof openBench>[1]) => {
+    await openBench(page, root)
+    await expect(page.locator(BTN).first()).toBeVisible()
+    return paint(page)
+}
+
+test.describe('OrigamPagination — activeColor / activeBgColor (#1658)', () => {
+    test('la page active prend la couleur, les autres pages ne changent pas', async ({ page }) => {
+        const before = await render(page, n('OrigamPagination', PAGES))
+        const after = await render(page, n('OrigamPagination', { ...PAGES, activeBgColor: 'danger' }))
+        expect(after.length).toBe(5)
+        after.forEach((p, i) => {
+            if (i === 1) expect(p.bg, 'page active').not.toBe(before[i].bg)
+            else expect(p, `page ${i + 1} inchangée`).toEqual(before[i])
+        })
+    })
+
+    test('activeColor seul teinte la page active', async ({ page }) => {
+        const before = await render(page, n('OrigamPagination', PAGES))
+        const after = await render(page, n('OrigamPagination', { ...PAGES, activeColor: 'success' }))
+        expect(after[1].bg).not.toBe(before[1].bg)
+        expect(after[0]).toEqual(before[0])
+    })
+
+    test('une prop écrite sur l\'instance bat le thème', async ({ page }) => {
+        const themed = (props: Record<string, unknown>) => n('OrigamDefaultsProvider',
+            { defaults: { 'origam-pagination': { activeBgColor: 'danger' } } }, [n('OrigamPagination', { ...PAGES, ...props })])
+        const fromTheme = (await render(page, themed({})))[1].bg
+        const explicit = (await render(page, themed({ activeBgColor: 'success' })))[1].bg
+        const viaProp = (await render(page, n('OrigamPagination', { ...PAGES, activeBgColor: 'danger' })))[1].bg
+        expect(fromTheme, 'le thème peint la page active comme la prop').toBe(viaProp)
+        expect(explicit).not.toBe(fromTheme)
     })
 })

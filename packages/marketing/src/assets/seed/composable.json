@@ -2,7 +2,7 @@
   "kind": "composable",
   "exportedAt": "2026-12-06T12:08:22.869Z",
   "sourceCommit": "86d3d29c7",
-  "entryCount": 144,
+  "entryCount": 142,
   "entries": [
     {
       "entry": {
@@ -205,7 +205,7 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-hover",
+          "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
           "position": 1,
@@ -219,141 +219,6 @@
           "to_name": null,
           "prop_name": null,
           "position": 2,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
-    },
-    {
-      "entry": {
-        "kind": "composable",
-        "slug": "use-active",
-        "name": "useActive",
-        "category": null,
-        "domain": "Commons",
-        "icon": "mdi-cursor-default-click",
-        "description_key": "",
-        "description_fallback": "Tracks the active (pressed / selected) state of a host element with full v-model integration. Accepts boolean, forced-on (true) and IActiveState config objects with style overrides. The `prop` argument lets callers bind non-`active` keys (e.g. `modelValue`).",
-        "definition": null,
-        "signature": "function useActive(\n  props: IActiveProps & Record<string, any>,\n  prop?: string,\n  name?: string\n): {\n  isActive: ComputedRef<boolean>\n  activeState: ComputedRef<IActiveState | undefined>\n  activeClasses: ComputedRef<string[]>\n  onActive: () => void\n}",
-        "tag": null,
-        "value": null,
-        "source_file": null,
-        "package_note": null,
-        "note_key": null,
-        "note_fallback": null,
-        "parent_slug": null,
-        "kind_extra": {
-          "consumedInterfaces": [
-            "IActiveProps",
-            "IActiveState"
-          ]
-        },
-        "svg_title_key": null,
-        "svg_title_fallback": null,
-        "svg_desc_key": null,
-        "svg_desc_fallback": null,
-        "edited_by_user": false
-      },
-      "props": [],
-      "values": [],
-      "params": [
-        {
-          "name": "props",
-          "type": "IActiveProps & Record<string, any>",
-          "required": true,
-          "default_value": null,
-          "position": 0,
-          "description_key": "",
-          "description_fallback": "Component props. Reads `props[prop]` (default: `props.active`)."
-        },
-        {
-          "name": "prop",
-          "type": "string",
-          "required": false,
-          "default_value": "'active'",
-          "position": 1,
-          "description_key": "",
-          "description_fallback": "The prop key to read for the active value. Use \"modelValue\" for components with a v-model binding."
-        },
-        {
-          "name": "name",
-          "type": "string",
-          "required": false,
-          "default_value": "getCurrentInstanceName()",
-          "position": 2,
-          "description_key": "",
-          "description_fallback": "Component name prefix for the `{name}--active` class."
-        }
-      ],
-      "returns": [
-        {
-          "name": "isActive",
-          "type": "ComputedRef<boolean>",
-          "position": 0,
-          "description_key": "",
-          "description_fallback": "Derived active state. True when forced, when the boolean prop is true, or when the internal toggle is on."
-        },
-        {
-          "name": "activeState",
-          "type": "ComputedRef<IActiveState | undefined>",
-          "position": 1,
-          "description_key": "",
-          "description_fallback": "The IActiveState config object when the consumer passed one, undefined otherwise. Consumed by useStateEffect."
-        },
-        {
-          "name": "activeClasses",
-          "type": "ComputedRef<string[]>",
-          "position": 2,
-          "description_key": "",
-          "description_fallback": "Includes `{name}--active` when isActive is true, plus the optional `activeClass` prop value."
-        },
-        {
-          "name": "onActive",
-          "type": "() => void",
-          "position": 3,
-          "description_key": "",
-          "description_fallback": "Toggle function. Flips the v-model for boolean props, or the internal toggle for IActiveState config objects."
-        }
-      ],
-      "emits": [],
-      "slots": [],
-      "examples": [
-        {
-          "position": 0,
-          "title_key": "",
-          "title_fallback": "Toggle button with v-model",
-          "code": "<script setup lang=\"ts\">\nimport { useActive } from 'origam'\n\nconst props = defineProps<{ modelValue?: boolean }>()\nconst emit = defineEmits(['update:modelValue'])\n\nconst { isActive, activeClasses, onActive } = useActive(props, 'modelValue')\n</script>\n\n<template>\n  <button\n    :class=\"['my-btn', activeClasses]\"\n    :aria-pressed=\"isActive\"\n    @click=\"onActive\"\n  >\n    {{ isActive ? 'On' : 'Off' }}\n  </button>\n</template>",
-          "lang": "vue"
-        },
-        {
-          "position": 1,
-          "title_key": "",
-          "title_fallback": "Forced active with style override",
-          "code": "<!-- Always active, success surface override -->\n<origam-btn :active=\"{ enabled: true, bgColor: 'success' }\">\n  Always selected\n</origam-btn>",
-          "lang": "vue"
-        }
-      ],
-      "directiveArgs": [],
-      "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
-          "to_slug": "use-hover",
-          "to_name": null,
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
-          "to_slug": "use-color-effect",
-          "to_name": null,
-          "prop_name": null,
-          "position": 1,
           "description_key": null,
           "description_fallback": null
         }
@@ -2612,17 +2477,7 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-hover",
-          "to_name": null,
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
-          "to_slug": "use-active",
+          "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
           "position": 2,
@@ -3478,7 +3333,7 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-hover",
+          "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
           "position": 0,
@@ -4158,7 +4013,7 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-hover",
+          "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
           "position": 1,
@@ -4263,7 +4118,7 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-active",
+          "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
           "position": 0,
@@ -4403,7 +4258,7 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-active",
+          "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
           "position": 1,
@@ -4519,17 +4374,7 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-hover",
-          "to_name": null,
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
-          "to_slug": "use-active",
+          "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
           "position": 1,
@@ -4703,7 +4548,7 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-active",
+          "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
           "position": 2,
@@ -4973,7 +4818,7 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-active",
+          "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
           "position": 0,
@@ -5542,139 +5387,6 @@
           "rel_type": "related",
           "to_kind": "composable",
           "to_slug": "use-touch",
-          "to_name": null,
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
-    },
-    {
-      "entry": {
-        "kind": "composable",
-        "slug": "use-hover",
-        "name": "useHover",
-        "category": null,
-        "domain": "Commons",
-        "icon": "mdi-cursor-pointer",
-        "description_key": "",
-        "description_fallback": "Tracks whether the host element is hovered via mouseenter/mouseleave events. Supports forced-on (hover=true) and IHoverState config objects for per-axis style overrides. Pairs with useColorEffect for theme-aware hover surfaces.",
-        "definition": null,
-        "signature": "function useHover(\n  props: IHoverProps,\n  name?: string\n): {\n  isHover: ComputedRef<boolean>\n  hoverState: ComputedRef<IHoverState | undefined>\n  hoverClasses: ComputedRef<string[]>\n  onMouseenter: () => void\n  onMouseleave: () => void\n}",
-        "tag": null,
-        "value": null,
-        "source_file": null,
-        "package_note": null,
-        "note_key": null,
-        "note_fallback": null,
-        "parent_slug": null,
-        "kind_extra": {
-          "consumedInterfaces": [
-            "IHoverProps",
-            "IHoverState"
-          ]
-        },
-        "svg_title_key": null,
-        "svg_title_fallback": null,
-        "svg_desc_key": null,
-        "svg_desc_fallback": null,
-        "edited_by_user": false
-      },
-      "props": [],
-      "values": [],
-      "params": [
-        {
-          "name": "props",
-          "type": "IHoverProps",
-          "required": true,
-          "default_value": null,
-          "position": 0,
-          "description_key": "",
-          "description_fallback": "Component props. Reads `props.hover` — accepts undefined/false (event-driven), true (forced on), or an IHoverState config object."
-        },
-        {
-          "name": "name",
-          "type": "string",
-          "required": false,
-          "default_value": "getCurrentInstanceName()",
-          "position": 1,
-          "description_key": "",
-          "description_fallback": "Component name prefix for the `{name}--hovered` class."
-        }
-      ],
-      "returns": [
-        {
-          "name": "isHover",
-          "type": "ComputedRef<boolean>",
-          "position": 0,
-          "description_key": "",
-          "description_fallback": "True when the element is hovered (event-driven) or when forced via `hover=true` / `{ enabled: true }`."
-        },
-        {
-          "name": "hoverState",
-          "type": "ComputedRef<IHoverState | undefined>",
-          "position": 1,
-          "description_key": "",
-          "description_fallback": "The IHoverState config object when the consumer passed one, undefined otherwise. Consumed by useStateEffect."
-        },
-        {
-          "name": "hoverClasses",
-          "type": "ComputedRef<string[]>",
-          "position": 2,
-          "description_key": "",
-          "description_fallback": "Includes `{name}--hovered` when isHover is true."
-        },
-        {
-          "name": "onMouseenter",
-          "type": "() => void",
-          "position": 3,
-          "description_key": "",
-          "description_fallback": "Bind to `@mouseenter` on the root element to activate event-driven hover tracking."
-        },
-        {
-          "name": "onMouseleave",
-          "type": "() => void",
-          "position": 4,
-          "description_key": "",
-          "description_fallback": "Bind to `@mouseleave` on the root element to deactivate hover tracking."
-        }
-      ],
-      "emits": [],
-      "slots": [],
-      "examples": [
-        {
-          "position": 0,
-          "title_key": "",
-          "title_fallback": "Component with hover color effect",
-          "code": "<script setup lang=\"ts\">\nimport { useHover, useColorEffect } from 'origam'\n\nconst props = defineProps<{\n  color?: string\n  bgColor?: string\n}>()\n\nconst { isHover, hoverClasses, onMouseenter, onMouseleave } = useHover(props)\nconst { colorStyles } = useColorEffect(props, isHover)\n</script>\n\n<template>\n  <div\n    :class=\"hoverClasses\"\n    :style=\"colorStyles\"\n    @mouseenter=\"onMouseenter\"\n    @mouseleave=\"onMouseleave\"\n  >\n    Hover me\n  </div>\n</template>",
-          "lang": "vue"
-        },
-        {
-          "position": 1,
-          "title_key": "",
-          "title_fallback": "Forced hover (story / test)",
-          "code": "<!-- Always rendered in hover state — useful for stories -->\n<origam-card :hover=\"true\" bg-color=\"primary\" />\n\n<!-- Style override on hover -->\n<origam-btn :hover=\"{ bgColor: 'success' }\">Hover = success</origam-btn>",
-          "lang": "vue"
-        }
-      ],
-      "directiveArgs": [],
-      "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
-          "to_slug": "use-active",
-          "to_name": null,
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
-          "to_slug": "use-color-effect",
           "to_name": null,
           "prop_name": null,
           "position": 1,
@@ -6907,7 +6619,7 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-active",
+          "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
           "position": 1,
@@ -7921,7 +7633,7 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-active",
+          "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
           "position": 1,
@@ -8922,7 +8634,7 @@
         "signature": "function computeStrength(\n  value: string | null | undefined\n): IPasswordStrength\n\n// IPasswordStrength shape:\n// { score: TPasswordStrengthScore; level: TPasswordStrengthLevel }\n// TPasswordStrengthScore = 0 | 1 | 2 | 3 | 4\n// TPasswordStrengthLevel = 'weak' | 'fair' | 'good' | 'strong'",
         "tag": null,
         "value": null,
-        "source_file": null,
+        "source_file": "packages/ds/src/composables/PasswordField/passwordStrength.composable.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -11785,17 +11497,7 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-hover",
-          "to_name": null,
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
-          "to_slug": "use-active",
+          "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
           "position": 1,
@@ -11872,8 +11574,8 @@
         "category": "Commons",
         "domain": "Commons",
         "icon": null,
-        "description_key": null,
-        "description_fallback": null,
+        "description_key": "",
+        "description_fallback": "Tracks one boolean UI state of a host element, `hover` or `active`, with v-model integration. It replaces the former `useHover` and `useActive`: the state is picked with `options.state`, and the prop it reads with `options.source` (default: the state name, use `'modelValue'` for components bound with v-model). The prop accepts a boolean (written through the v-model), `true` (forced on) or an `IStateEffectConfig` object (`enabled: true` forces it on, the other keys are style overrides read by `useStateEffect`).",
         "definition": null,
         "signature": "function useStateFlag(props: object, options: IStateFlagOptions<S>): IStateFlagReturn",
         "tag": null,
@@ -11883,7 +11585,15 @@
         "note_key": null,
         "note_fallback": null,
         "parent_slug": null,
-        "kind_extra": null,
+        "kind_extra": {
+          "consumedInterfaces": [
+            "IStateFlagOptions",
+            "IStateFlagReturn",
+            "IActiveProps",
+            "IHoverProps",
+            "IStateEffectConfig"
+          ]
+        },
         "svg_title_key": null,
         "svg_title_fallback": null,
         "svg_desc_key": null,
@@ -11899,8 +11609,8 @@
           "required": true,
           "default_value": null,
           "position": 0,
-          "description_key": null,
-          "description_fallback": null
+          "description_key": "",
+          "description_fallback": "Component props. Reads `props[source]`: undefined or a boolean (event-driven, written through the v-model), `true` (forced on) or an `IStateEffectConfig` object."
         },
         {
           "name": "options",
@@ -11908,17 +11618,103 @@
           "required": true,
           "default_value": null,
           "position": 1,
+          "description_key": "",
+          "description_fallback": "`{ state, source?, name? }`. `state` (`'hover'` or `'active'`) drives the class suffix and the default `source`; `source` is the prop actually read (e.g. `'modelValue'`); `name` is the component name used in the emitted class (default: `getCurrentInstanceName()`)."
+        }
+      ],
+      "returns": [
+        {
+          "name": "isOn",
+          "type": "ComputedRef<boolean>",
+          "position": 0,
+          "description_key": "",
+          "description_fallback": "Whether the state is engaged: forced, a true boolean prop, or the internal toggle."
+        },
+        {
+          "name": "config",
+          "type": "ComputedRef<IStateEffectConfig | undefined>",
+          "position": 1,
+          "description_key": "",
+          "description_fallback": "The `IStateEffectConfig` object when the consumer passed one, undefined otherwise. Consumed by `useStateEffect`."
+        },
+        {
+          "name": "classes",
+          "type": "ComputedRef<string[]>",
+          "position": 2,
+          "description_key": "",
+          "description_fallback": "Includes `{name}--{state}` while the state is engaged, plus the optional `hoverClass` / `activeClass` prop value."
+        },
+        {
+          "name": "set",
+          "type": "() => void",
+          "position": 3,
+          "description_key": "",
+          "description_fallback": "Engages the state. Bind it to `@mouseenter` for a hover state. Writes through the v-model for a boolean or undefined prop."
+        },
+        {
+          "name": "unset",
+          "type": "() => void",
+          "position": 4,
+          "description_key": "",
+          "description_fallback": "Disengages the state. Bind it to `@mouseleave` for a hover state. Writes through the v-model for a boolean or undefined prop."
+        },
+        {
+          "name": "toggle",
+          "type": "(force?: boolean | null) => void",
+          "position": 5,
+          "description_key": "",
+          "description_fallback": "Flips the state, or sets it to `force` when a boolean is passed. Flips the v-model for a boolean or undefined prop, the internal toggle otherwise."
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "position": 0,
+          "title_key": "",
+          "title_fallback": "Toggle button with v-model",
+          "code": "<script setup lang=\"ts\">\nimport { useStateFlag } from 'origam'\n\nconst props = defineProps<{ modelValue?: boolean }>()\nconst emit = defineEmits(['update:modelValue'])\n\nconst { isOn, classes, toggle } = useStateFlag(props, { state: 'active', source: 'modelValue' })\n</script>\n\n<template>\n  <button\n    :class=\"['my-btn', classes]\"\n    :aria-pressed=\"isOn\"\n    @click=\"toggle()\"\n  >\n    <slot />\n  </button>\n</template>",
+          "lang": "vue"
+        },
+        {
+          "position": 1,
+          "title_key": "",
+          "title_fallback": "Hover tracking",
+          "code": "<script setup lang=\"ts\">\nimport { useStateFlag } from 'origam'\n\nconst props = defineProps<{ hover?: boolean }>()\n\nconst { isOn, classes, set, unset } = useStateFlag(props, { state: 'hover' })\n</script>\n\n<template>\n  <div\n    :class=\"classes\"\n    :data-hovered=\"isOn\"\n    @mouseenter=\"set\"\n    @mouseleave=\"unset\"\n  >\n    <slot />\n  </div>\n</template>",
+          "lang": "vue"
+        },
+        {
+          "position": 2,
+          "title_key": "",
+          "title_fallback": "Forced state with style override",
+          "code": "<!-- Always active, success surface override -->\n<origam-btn :active=\"{ enabled: true, bgColor: 'success' }\">\n  Always selected\n</origam-btn>\n\n<!-- Always rendered in hover state, useful for stories -->\n<origam-card :hover=\"true\" bg-color=\"primary\" />",
+          "lang": "vue"
+        }
+      ],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": [
+        {
+          "rel_type": "related",
+          "to_kind": "composable",
+          "to_slug": "use-state-effect",
+          "to_name": null,
+          "prop_name": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "related",
+          "to_kind": "composable",
+          "to_slug": "use-color-effect",
+          "to_name": null,
+          "prop_name": null,
+          "position": 1,
           "description_key": null,
           "description_fallback": null
         }
-      ],
-      "returns": [],
-      "emits": [],
-      "slots": [],
-      "examples": [],
-      "directiveArgs": [],
-      "directiveModifiers": [],
-      "relations": []
+      ]
     },
     {
       "entry": {

@@ -38,7 +38,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { describeDefault, deriveControlKind, describeTypes, toKebabTag } from './lib/definition.mjs'
+import { describeDefault, deriveControlKind, describeTypes, stripCommentBanner, toKebabTag } from './lib/definition.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const RUNTIME_JSON = path.join(HERE, '../.metadata/runtime.json')
@@ -83,14 +83,16 @@ function buildProp (name, entry, typesEntry, aliases) {
 
 function buildEvent (name, typesEvent) {
     const event = { name, label: name, payloadType: typesEvent?.type ?? null }
-    if (typesEvent?.description) event.description = typesEvent.description
+    const eventDescription = stripCommentBanner(typesEvent?.description)
+    if (eventDescription) event.description = eventDescription
     event.source = typesEvent ? SOURCE_VALUE.TYPES : SOURCE_VALUE.RUNTIME
     return event
 }
 
 function buildSlot (slot) {
     const out = { name: slot.name, label: slot.name, slotPropsType: slot.type ?? null }
-    if (slot.description) out.description = slot.description
+    const slotDescription = stripCommentBanner(slot.description)
+    if (slotDescription) out.description = slotDescription
     out.source = SOURCE_VALUE.TYPES
     return out
 }

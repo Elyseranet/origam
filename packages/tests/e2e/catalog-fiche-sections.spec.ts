@@ -240,10 +240,19 @@ test.describe('lien Source (#1617)', () => {
     }
 
     // #1633 — un composable dont le fichier n'existe plus n'a pas de chemin connu : pas de lien, plutôt qu'un lien mort.
+    // La fiche est cherchée dans les données servies, jamais figée : `use-active`, qui servait ici, a été masquée par #1772.
     test('composable sans fichier source connu : pas de lien Source', async ({ page }) => {
-        const doc = await (await page.request.get('/api/reference/composable/use-active')).json()
-        expect(doc.sourceFile).toBeFalsy()
-        await open(page, 'composables', 'use-active')
+        const rows: { slug: string }[] = await (await page.request.get('/api/reference/composable')).json()
+        let slug: string | undefined
+        for (const row of rows) {
+            const doc = await (await page.request.get(`/api/reference/composable/${ row.slug }`)).json()
+            if (!doc.sourceFile) {
+                slug = row.slug
+                break
+            }
+        }
+        test.skip(!slug, `aucun des ${ rows.length } composables servis n'a de sourceFile vide : le chemin #1633 n'est plus exercé par les données`)
+        await open(page, 'composables', slug!)
         await expect(page.locator('[data-cy="composable-source-link"]')).toHaveCount(0)
     })
 
@@ -251,5 +260,24 @@ test.describe('lien Source (#1617)', () => {
         await open(page, 'composables', 'use-color-effect')
         const href = await page.locator('[data-cy="composable-source-link"]').getAttribute('href')
         expect(href).toContain('/composables/Commons/colorEffect.composable.ts')
+    })
+})
+
+// #1772 — mesuré sur le build servi : l'API répond 404 et la page rend son état « introuvable » en HTTP 200 (#855).
+test.describe('#1772 — use-active et use-hover fusionnés dans use-state-flag', () => {
+    for (const merged of ['use-active', 'use-hover']) {
+        test(`/composables/${ merged } n'est plus servie`, async ({ page }) => {
+            expect((await page.request.get(`/api/reference/composable/${ merged }`)).status()).toBe(404)
+            const res = await page.goto(`/composables/${ merged }`, { waitUntil: 'load' })
+            expect(res?.status()).toBe(200)
+            await expect(page.locator('[data-cy="composable-not-found"]')).toBeVisible()
+            await expect(page.locator('[data-cy="catalog-fiche"]')).toHaveCount(0)
+        })
+    }
+
+    test('/composables/use-state-flag affiche sa fiche', async ({ page }) => {
+        await open(page, 'composables', 'use-state-flag')
+        await expect(page.locator('[data-cy="composable-not-found"]')).toHaveCount(0)
+        await expect(page.locator('[data-cy="catalog-fiche"]')).toBeVisible()
     })
 })

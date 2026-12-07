@@ -50,7 +50,8 @@ async function applyTheme (page: Page, theme: string, mode: string): Promise<voi
         { name: THEME_COOKIE, value: theme, url: 'http://localhost:3000' },
         { name: MODE_COOKIE,  value: mode,  url: 'http://localhost:3000' }
     ])
-    await page.reload({ waitUntil: 'networkidle' })
+    await page.reload()
+    await waitForHydration(page)
 }
 
 async function getBodyBg (page: Page): Promise<string> {

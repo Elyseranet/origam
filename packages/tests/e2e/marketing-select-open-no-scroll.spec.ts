@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 
+import { readSettledStyle } from './_support/settled-style'
 import { requireMarketingDb } from './_support/require-marketing-db'
 
 /**
@@ -26,7 +27,7 @@ test.describe('OrigamSelect — ouverture sans defilement (#1693)', () => {
         // positionnement instantane : on mesure ensuite avec le scroll-behavior reel du site
         await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto' })
         await select.evaluate(e => e.scrollIntoView({ block: 'center' }))
-        await page.waitForTimeout(800)
+        await readSettledStyle(() => page.evaluate(() => scrollY))
         await page.evaluate(() => { document.documentElement.style.scrollBehavior = '' })
         expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('smooth')
         return select

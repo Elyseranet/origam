@@ -48,11 +48,16 @@
  ********************************************************/
 
 import { readFileSync, readdirSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 import { parse as parseSFC } from 'vue/compiler-sfc'
 import { stripComments } from './scss-scan.mjs'
 import { findVarReads, findVarDeclarations } from './css-var-scan.mjs'
 import { listRepoFiles } from './git-files.mjs'
+import { tokenPathToCssVarName } from '../../token-name.mjs'
+
+const require_ = createRequire(import.meta.url)
+const ts = require_('typescript')
 
 /*********************************************************
  * Répertoires qu'on ne descend jamais — CEINTURE, plus bretelles
@@ -91,6 +96,44 @@ const SCANNED_EXT = /\.(vue|css|scss|ts|mts)$/
  * cibles serait accusée à tort.
  ********************************************************/
 const TS_DECLARATION = /['"`](--origam-[A-Za-z0-9_-]+)['"`]\s*:/g
+
+/*********************************************************
+ * themeVarDecls — les cles `vars.*` d'un theme sont des DECLARATIONS (#1825)
+ *
+ * @description
+ * `vars: { color: { border: { 'subtle-alpha': '…' } } }` n'ecrit aucun
+ * `--origam-…` litteral, mais origam l'emet au runtime sous
+ * `--origam-color__border---subtle-alpha`. (Le ticket parlait de `colors.*` :
+ * la cle reelle des themes est `vars.color`.) Le nom est derive par la
+ * grammaire du DS (`token-name.mjs`, jumeau de `token-name.util.ts`), jamais
+ * reecrite ici : chemin = cles depuis le groupe (`color`, `rounded`, …)
+ * jusqu'aux feuilles non-objet.
+ ********************************************************/
+export function themeVarDecls (raw) {
+    const names = new Set()
+    const source = ts.createSourceFile('theme.ts', raw, ts.ScriptTarget.Latest, true)
+    const keyOf = (name) => (ts.isIdentifier(name) || ts.isStringLiteral(name) ? name.text : null)
+
+    function walk (obj, trail) {
+        for (const prop of obj.properties) {
+            const key = ts.isPropertyAssignment(prop) ? keyOf(prop.name) : null
+            if (key === null) continue
+            if (ts.isObjectLiteralExpression(prop.initializer)) walk(prop.initializer, [ ...trail, key ])
+            else names.add(`--${tokenPathToCssVarName([ ...trail, key ], false)}`)
+        }
+    }
+
+    function visit (node) {
+        if (ts.isPropertyAssignment(node) && keyOf(node.name) === 'vars' && ts.isObjectLiteralExpression(node.initializer)) {
+            walk(node.initializer, [])
+            return
+        }
+        ts.forEachChild(node, visit)
+    }
+    visit(source)
+
+    return names
+}
 
 /*********************************************************
  * walkSources — énumère les fichiers scannables d'un arbre, PAR L'INDEX GIT
@@ -165,6 +208,7 @@ export function collectSources (sources) {
 
         for (const decl of findVarDeclarations(style)) localDeclarations.add(decl.name)
         for (const match of script.matchAll(TS_DECLARATION)) localDeclarations.add(match[1])
+        if (relPath.endsWith('.theme.ts')) for (const name of themeVarDecls(script)) localDeclarations.add(name)
 
         const merged = `${style}\n${script}`
         if (findVarReads(merged).length) consumerTexts.set(relPath, merged)

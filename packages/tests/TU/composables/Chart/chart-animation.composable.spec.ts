@@ -84,9 +84,10 @@ describe('useChartAnimationStyle — #505 three-level priority', () => {
 
     it('un thème qui fixe EXACTEMENT le défaut statique (600) reste indiscernable du cas "rien" — pas de régression visuelle possible', () => {
         const wrapper = mount(FakeChartHost, {global: {plugins: [themedWith(CHART_ANIMATION_DURATION_DEFAULT)]}})
-        // Pas d'inline — mais la valeur rendue par le fallback CSS (600ms) est
-        // de toute façon identique à celle du thème : aucune différence visible.
-        expect(wrapper.attributes('style')).toBeUndefined()
+        // Depuis #1660, `usePassedProps` compte une valeur résolue par le thème
+        // comme passée : elle est donc inlinée, avec la valeur du fallback CSS
+        // (600ms). Aucune différence visible avec le cas "rien".
+        expect(wrapper.element.style.getPropertyValue('--origam-chart---animation-duration')).toBe(`${ CHART_ANIMATION_DURATION_DEFAULT }ms`)
         wrapper.unmount()
     })
 })

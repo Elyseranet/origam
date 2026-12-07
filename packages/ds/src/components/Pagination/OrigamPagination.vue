@@ -465,6 +465,7 @@
 					props: {
 						ref,
 						...sharedBtnColorProps.value,
+						...(isActive ? activeBtnColorProps.value : {}),
 						ellipsis: false,
 						// `icon: true` keeps the btn in icon-mode so its
 						// width clamps to its height — a 36×36 square at
@@ -517,6 +518,24 @@
 	 * documenté comme tel. Filet : `OrigamPagination.spec.ts`, dont le dernier
 	 * cas refuse tout `aria-label` commençant par `origam.` sur la barre.
 	 ********************************************************/
+	/*********************************************************
+	 * Couleur de la page active (#1658)
+	 *
+	 * @description
+	 * `activeColor` / `activeBgColor` ne teintent que la page courante, par
+	 * les mêmes props couleur du bouton interne. Vide : rien n'est ajouté,
+	 * le contrat uniforme de `color` / `bgColor` reste intact.
+	 ********************************************************/
+	const activeBtnColorProps = computed(() => {
+		const bgColor = props.activeBgColor || props.activeColor
+		if (!bgColor) return {}
+
+		return {
+			variant: VARIANT.FLAT,
+			color: props.activeColor || sharedBtnColorProps.value.color,
+			bgColor
+		}
+	})
 	const controls = computed(() => {
 		const prevDisabled = !!props.disabled || page.value <= start.value
 		const nextDisabled = !!props.disabled || page.value >= start.value + length.value - 1

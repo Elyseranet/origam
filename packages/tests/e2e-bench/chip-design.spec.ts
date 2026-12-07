@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { readSettledStyle } from './_support/settled-style'
 import { openBench } from './_support/bench'
 import { n } from './_support/data-layout-scene'
 
@@ -84,8 +85,7 @@ test('OrigamChip size scale: x-small < small < default < large < x-large in heig
             )
             el.classList.add(`origam-chip--size-${s}`)
         }, size)
-        await page.waitForTimeout(80)
-        heights[size] = (await chip.boundingBox())!.height
+        heights[size] = await readSettledStyle(async () => (await chip.boundingBox())!.height)
     }
 
     expect(heights['x-small']).toBeLessThan(heights['small'])

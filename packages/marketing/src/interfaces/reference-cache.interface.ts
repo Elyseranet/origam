@@ -16,7 +16,6 @@ export interface IReferenceCatalogCacheKeyParts {
     includePropSurface: boolean
     category?: unknown
     limit?: unknown
-    orphaned?: unknown
     locale: TLocaleCode
 }
 

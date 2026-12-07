@@ -146,15 +146,10 @@ describe('Ce que chaque preset EMET reellement', () => {
         expect(styles).toContain('padding-block: 0px')
     })
 
-    it('minimal — porte le token MORT de #1014 telle quelle, sans le corriger', () => {
-        // `--origam-blockquote--minimal---accent-width` n'est declare par
-        // aucune feuille (grammaire divergente, double tiret). La fidelite
-        // est le travail : le preset porte la chaine verbatim et `minimal`
-        // tombe sur son repli `2px`, exactement comme avant la conversion.
-        // Corriger le nom ici ferait passer le filet de 2px a autre chose
-        // sans que personne ne l'ait demande. -> #1014.
+    it('minimal — lit le jeton declare __minimal---accent-width (#1014)', () => {
+        // Grammaire `__` (enfant BEM), declare a 2px dans les feuilles : une marque peut le retoucher.
         expect(styleOf({ variant: 'minimal' }))
-                .toContain('border-inline-start-width: var(--origam-blockquote--minimal---accent-width, 2px)')
+                .toContain('border-inline-start-width: var(--origam-blockquote__minimal---accent-width, 2px)')
     })
 
     it('pull — DEUX filets par une seule prop d\'axe, et le centrage', () => {

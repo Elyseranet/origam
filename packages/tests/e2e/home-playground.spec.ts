@@ -15,6 +15,7 @@
  */
 
 import { expect, test } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 const BASE = process.env.MARKETING_BASE_URL ?? 'http://localhost:3000'
 
@@ -130,7 +131,9 @@ test.describe('HomePlayground section', () => {
             }
         })
 
-        await page.goto(BASE, { waitUntil: 'networkidle' })
+        await page.goto(BASE)
+
+        await waitForHydration(page)
 
         const hydrationErrors = errors.filter(e =>
             e.toLowerCase().includes('hydration') ||

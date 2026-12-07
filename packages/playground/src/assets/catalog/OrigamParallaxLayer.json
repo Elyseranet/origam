@@ -48,7 +48,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "*******************************************************\nmouseX / mouseY",
+      "description": "mouseX / mouseY",
       "source": "types"
     },
     {

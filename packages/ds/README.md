@@ -81,10 +81,9 @@ bundler and fails in the browser (without `shiki`, code renders plain):
 
 ```ts
 import { createOrigam } from 'origam'
-import type { TShikiModule } from 'origam/types'
 
 const origam = createOrigam({
-  code: { highlighter: () => import('shiki') as unknown as Promise<TShikiModule> }
+  code: { highlighter: () => import('shiki') }
 })
 ```
 

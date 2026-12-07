@@ -10,7 +10,6 @@
  * Query params:
  *   ?category=<string>        filter by category/domain (all if omitted)
  *   ?limit=<number>           cap the number of entries returned (all if omitted)
- *   ?orphaned=1               include orphaned entries (excluded by default)
  *   ?includePropSurface=1     (component only) include props[] + playground in each entry.
  *                             Each prop's `type.values` is populated with the REAL
  *                             literal values of the referenced `type`/`enum` doc entry
@@ -74,7 +73,6 @@ export default defineCachedEventHandler(
             : undefined
         const limitRaw = typeof query.limit === 'string' ? parseInt(query.limit, 10) : undefined
         const limit = limitRaw && Number.isFinite(limitRaw) && limitRaw > 0 ? limitRaw : undefined
-        const includeOrphaned = query.orphaned === '1'
         const includePropSurface = query.includePropSurface === '1' && kind === 'component'
 
         const db = await useDb()
@@ -83,11 +81,9 @@ export default defineCachedEventHandler(
         let qb = entryRepo
             .createQueryBuilder('e')
             .where('e.kind = :kind', { kind })
+            .andWhere('e.orphaned_at IS NULL')
             .orderBy('e.name', 'ASC')
 
-        if (!includeOrphaned) {
-            qb = qb.andWhere('e.orphaned_at IS NULL')
-        }
         // La catégorie des composables et des listes API est dérivée (`resolveEntryCategory`) : on la filtre après coup.
         if (categoryFilter && !CATALOG_DERIVED_CATEGORY_KINDS.includes(kind)) {
             qb = qb.andWhere('e.category = :cat', { cat: categoryFilter })
@@ -134,7 +130,6 @@ export default defineCachedEventHandler(
                 includePropSurface: q.includePropSurface === '1',
                 category: q.category,
                 limit: q.limit,
-                orphaned: q.orphaned,
                 locale: resolveLocale(q.locale),
             })
         },

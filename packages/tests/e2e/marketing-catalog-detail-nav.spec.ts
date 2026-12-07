@@ -24,6 +24,7 @@
 
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 const KINDS = ['component', 'composable', 'directive', 'enum', 'interface', 'type', 'util', 'const'] as const
 
@@ -147,7 +148,8 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
 
     test.describe('page /components/btn', () => {
         test('l’encart porte les liens justes, et ils mènent à la fiche', async ({ page }) => {
-            await page.goto('/components/btn', { waitUntil: 'networkidle' })
+            await page.goto('/components/btn')
+            await waitForHydration(page)
 
             const link = page.locator('[data-cy="catalog-related-link-interface-i-btn-props"]')
 
@@ -161,7 +163,8 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
         })
 
         test('précédent / suivant suivent l’index et se répondent', async ({ page }) => {
-            await page.goto('/components/btn', { waitUntil: 'networkidle' })
+            await page.goto('/components/btn')
+            await waitForHydration(page)
 
             const next = page.locator('[data-cy="catalog-next"]')
             const prev = page.locator('[data-cy="catalog-prev"]')
@@ -176,7 +179,8 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
         })
 
         test('sous-composant : frères, et fil d’Ariane à trois maillons', async ({ page }) => {
-            await page.goto('/components/bracket-match', { waitUntil: 'networkidle' })
+            await page.goto('/components/bracket-match')
+            await waitForHydration(page)
 
             await expect(page.locator('[data-cy="catalog-prev"]')).toHaveAttribute('href', '/components/bracket-round')
             await expect(page.locator('[data-cy="catalog-next"]')).toHaveAttribute('href', '/components/bracket-competitor')
@@ -185,7 +189,8 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
     })
 
     test('OrigamBreadcrumbItem : le href RENDU est une chaîne de chemin, jamais « [object Object] »', async ({ page }) => {
-        await page.goto('/components/bracket-match', { waitUntil: 'networkidle' })
+        await page.goto('/components/bracket-match')
+        await waitForHydration(page)
 
         const rendered = await page.locator('.catalog-breadcrumb a[href]').evaluateAll(els => els.map(el => el.getAttribute('href')))
 
@@ -198,7 +203,8 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
     })
 
     test('fiche sans voisin ni relation : aucun bloc vide', async ({ page }) => {
-        await page.goto('/utils/date', { waitUntil: 'networkidle' })
+        await page.goto('/utils/date')
+        await waitForHydration(page)
 
         await expect(page.locator('[data-cy="catalog-related"]')).toHaveCount(0)
         await expect(page.locator('[data-cy="catalog-prev-next"]')).toBeVisible()
@@ -206,7 +212,8 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
 
     test.describe('menu de catégorie du fil d’Ariane', () => {
         test('se pilote au clavier et mène à une autre catégorie', async ({ page }) => {
-            await page.goto('/components/btn', { waitUntil: 'networkidle' })
+            await page.goto('/components/btn')
+            await waitForHydration(page)
 
             const trigger = page.locator('[data-cy="component-breadcrumb-catalog"]')
 
@@ -247,7 +254,8 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
 
         for (const path of ['/components/btn', '/interfaces/i-btn-props']) {
             test(`${path} : sélecteur de catégorie et ← / → en texte, sans défilement horizontal`, async ({ page }) => {
-                await page.goto(path, { waitUntil: 'networkidle' })
+                await page.goto(path)
+                await waitForHydration(page)
 
                 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
 
@@ -285,7 +293,8 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
     test.describe('accessibilité (axe, périmètre des blocs ajoutés)', () => {
         for (const path of ['/components/btn', '/interfaces/i-btn-props', '/components/bracket-match']) {
             test(`${path} : 0 violation`, async ({ page }) => {
-                await page.goto(path, { waitUntil: 'networkidle' })
+                await page.goto(path)
+                await waitForHydration(page)
                 await page.locator('[data-cy="catalog-prev-next"]').scrollIntoViewIfNeeded()
 
                 const results = await new AxeBuilder({ page })
@@ -316,7 +325,8 @@ test.describe('En-tête et navigation des pages de feature (#1700)', () => {
     })
 
     test('fiche : le nav dit « dans les composants », jamais « famille », et chaque cellule est UN lien', async ({ page }) => {
-        await page.goto('/components/btn', { waitUntil: 'networkidle' })
+        await page.goto('/components/btn')
+        await waitForHydration(page)
 
         const nav = page.locator('[data-cy="catalog-prev-next"]')
         const label = await nav.getAttribute('aria-label')
@@ -341,7 +351,8 @@ test.describe('En-tête et navigation des pages de feature (#1700)', () => {
     })
 
     test('fiche : <link rel="prev|next"> dans le head, les mêmes que les liens de la page', async ({ page }) => {
-        await page.goto('/components/btn', { waitUntil: 'networkidle' })
+        await page.goto('/components/btn')
+        await waitForHydration(page)
 
         const heads = await page.evaluate(() => ['prev', 'next'].map(rel => document.head.querySelector(`link[rel="${rel}"]`)?.getAttribute('href') ?? null))
 
@@ -351,21 +362,25 @@ test.describe('En-tête et navigation des pages de feature (#1700)', () => {
     })
 
     test('liste : voisin = catégorie suivante dans l’ordre du catalogue, pas de précédent pour la première', async ({ page }) => {
-        await page.goto('/components', { waitUntil: 'networkidle' })
+        await page.goto('/components')
+        await waitForHydration(page)
 
         await expect(page.locator('[data-cy="catalog-prev-next"]')).toHaveAttribute('aria-label', /features/i)
         await expect(page.locator('[data-cy="catalog-prev"]')).toHaveCount(0)
         await expect(page.locator('[data-cy="catalog-next"]')).toHaveAttribute('href', '/composables')
         await expect(page.locator('[data-cy="catalog-next"]')).toHaveAttribute('rel', 'next')
 
-        await page.goto('/utils', { waitUntil: 'networkidle' })
+        await page.goto('/utils')
+
+        await waitForHydration(page)
         await expect(page.locator('[data-cy="catalog-next"]')).toHaveCount(0)
         await expect(page.locator('[data-cy="catalog-prev"]')).toHaveAttribute('href', '/consts')
     })
 
     test('le même fil d’Ariane sur la liste et sur la fiche', async ({ page }) => {
         const crumbs = async (path: string, kind: string) => {
-            await page.goto(path, { waitUntil: 'networkidle' })
+            await page.goto(path)
+            await waitForHydration(page)
 
             const text = await page.locator(`[data-cy="${kind}-breadcrumb"]`).innerText()
 
@@ -377,7 +392,8 @@ test.describe('En-tête et navigation des pages de feature (#1700)', () => {
     })
 
     test('focus clavier visible de 2 px et transition de survol coupée sous prefers-reduced-motion', async ({ page }) => {
-        await page.goto('/components/btn', { waitUntil: 'networkidle' })
+        await page.goto('/components/btn')
+        await waitForHydration(page)
 
         const next = page.locator('[data-cy="catalog-next"]')
 
@@ -394,7 +410,8 @@ test.describe('En-tête et navigation des pages de feature (#1700)', () => {
     })
 
     test('fiche : tags du site, bouton Source et import dans le bloc de code sombre à bouton Copier doré', async ({ page }) => {
-        await page.goto('/components/btn', { waitUntil: 'networkidle' })
+        await page.goto('/components/btn')
+        await waitForHydration(page)
 
         await expect(page.locator('[data-cy="component-tag-category"]')).toContainText('Form & Input')
         await expect(page.locator('[data-cy="component-tag-status"]')).toContainText(/stable/i)
@@ -418,7 +435,8 @@ test.describe('En-tête et navigation des pages de feature (#1700)', () => {
         await page.setViewportSize({ width: 390, height: 844 })
 
         for (const path of ['/components', '/components/btn']) {
-            await page.goto(path, { waitUntil: 'networkidle' })
+            await page.goto(path)
+            await waitForHydration(page)
             expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
 
             const nav = page.locator('[data-cy="catalog-prev-next"]')

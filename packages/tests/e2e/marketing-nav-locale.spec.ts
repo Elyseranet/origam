@@ -25,6 +25,7 @@
  * élément. Chaque test ci-dessous échoue sur cet état.
  */
 import { expect, test, type Page } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 const MENUS = [
     'nav-section-introduction',
@@ -48,7 +49,8 @@ interface INavAnchor {
  * `nav-link-availability.spec.ts`.
  */
 async function gotoHydrated (page: Page, path: string): Promise<void> {
-    await page.goto(path, { waitUntil: 'networkidle' })
+    await page.goto(path)
+    await waitForHydration(page)
     await page.locator('.primary-nav').waitFor({ state: 'visible', timeout: 15_000 })
 }
 

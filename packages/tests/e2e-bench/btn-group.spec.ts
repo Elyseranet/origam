@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { readSettledStyle } from './_support/settled-style'
 import { instance, openBench, setProps } from './_support/bench'
 import { GROUP_DEFAULT, GROUP_DESIGN, GROUP_FUNCTIONAL } from './_support/btn-scenes'
 
@@ -128,9 +129,7 @@ test.describe('OrigamBtnGroup — rounded', () => {
         const unset = await group.evaluate(el => getComputedStyle(el).borderRadius)
 
         await setProps(page, 'group', { rounded: true })
-        await page.waitForTimeout(400)
-
-        const radius = await group.evaluate(el => getComputedStyle(el).borderRadius)
+        const radius = await readSettledStyle(() => group.evaluate(el => getComputedStyle(el).borderRadius))
         // Either the rounded variant token or any non-zero radius is fine —
         // the contract is "this prop produces a visual effect".
         expect(radius).not.toBe('0px')

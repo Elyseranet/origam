@@ -39,7 +39,7 @@ import { describe, expect, it } from 'vitest'
 import {
     createProgram, extractFile, listSourceFiles, toSlug,
 } from '../../../marketing/scripts/extract.mjs'
-import { DOMAINS, SLUG_STYLE, TS_DOMAINS } from '../../../marketing/src/consts/doc-extract.const'
+import { COMPOSABLE_FILES_WITHOUT_USE_EXPORT, DOMAINS, SLUG_STYLE, TS_DOMAINS } from '../../../marketing/src/consts/doc-extract.const'
 import { extractComponents } from '../../../marketing/scripts/extract-vue.mjs'
 import { DOC_KINDS } from '../../../marketing/src/consts/db.const'
 
@@ -222,7 +222,13 @@ describe('directive / composable / type — the three identity conventions', () 
         // `composables/` also exports `createDate`, `provideDefaults`,
         // `_resetCssSupportCache`, `resetCodeHighlighterForTesting`… Announcing
         // a test hook as public API is the failure mode here.
-        for (const c of extract('composables')) expect(c.name).toMatch(/^use[A-Z]/)
+        // Seule exception : les fichiers listes dans COMPOSABLE_FILES_WITHOUT_USE_EXPORT (#1772).
+        const listed = COMPOSABLE_FILES_WITHOUT_USE_EXPORT.map(f => `packages/ds/src/composables/${f}`)
+        for (const c of extract('composables')) {
+            if (listed.includes(c.sourceFile)) continue
+            expect(c.name).toMatch(/^use[A-Z]/)
+        }
+        expect(extract('composables').filter(c => listed.includes(c.sourceFile)).map(c => c.slug)).toEqual(['use-password-strength'])
     })
 
     it('type — values are the checker expansion, not the terms the author typed', () => {

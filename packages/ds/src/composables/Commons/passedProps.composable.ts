@@ -1,5 +1,20 @@
+import type { ComponentInternalInstance } from 'vue'
+
 import { camelize } from '../../utils/Commons/commons.util'
 import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
+
+/*********************************************************
+ * THEME_RESOLVED_KEYS
+ *
+ * @description
+ * Per instance: for each prop key the theme resolver has patched, a
+ * predicate that is true while the value comes from a theme / provider
+ * default (ADR-005 ranks 2 and 3). Filled by `patchThemedPropSlot`, read
+ * by `usePassedProps` so a group's themed value is forwarded to its
+ * children exactly like one written in the template (#1660). A prop
+ * written at the call site is never reported here — it wins anyway.
+ ********************************************************/
+export const THEME_RESOLVED_KEYS = new WeakMap<ComponentInternalInstance, Map<string, () => boolean>>()
 
 /*********************************************************
  * usePassedProps
@@ -56,8 +71,14 @@ export function usePassedProps<T extends object> (
             // `withDefaults()` already behaves (an `undefined` prop falls back
             // to the default). Distinct from the `?? {}` guard above, which is
             // about a key ABSENT from `vnode.props` entirely.
-            if (k === key || camelize(k) === key) return vnodeProps[k] !== undefined
+            if (k === key || camelize(k) === key) {
+                if (vnodeProps[k] !== undefined) return true
+                break
+            }
         }
-        return false
+        /*********************************************************
+         * #1660 — a value resolved by the theme / provider counts as passed.
+         ********************************************************/
+        return THEME_RESOLVED_KEYS.get(vm)?.get(key as string)?.() ?? false
     }
 }

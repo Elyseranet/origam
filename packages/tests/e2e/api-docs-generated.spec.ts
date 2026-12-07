@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { waitForHydration } from './_support/hydration'
 
 /**
  * Verifies the API Reference detail pages render the generated `_DOC` data:
@@ -22,7 +23,8 @@ const CASES: { path: string; title: string; expectText: string }[] = [
 
 for (const c of CASES) {
     test(`renders ${c.path}`, async ({ page }) => {
-        await page.goto(c.path, { waitUntil: 'networkidle' })
+        await page.goto(c.path)
+        await waitForHydration(page)
         await expect(page.locator('h1').first()).toContainText(c.title)
         await expect(page.getByText('Documentation coming soon')).toHaveCount(0)
         await expect(page.locator('body')).toContainText(c.expectText)
@@ -32,7 +34,8 @@ for (const c of CASES) {
 }
 
 test('audio-variant definition keeps member @deprecated JSDoc', async ({ page }) => {
-    await page.goto('/enums/audio-variant', { waitUntil: 'networkidle' })
+    await page.goto('/enums/audio-variant')
+    await waitForHydration(page)
     const def = page.locator('[data-cy="enum-definition-code"]')
     await expect(def).toContainText('@deprecated')
     await expect(def).toContainText('Use `EXPANDED`')

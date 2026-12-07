@@ -124,7 +124,7 @@ test.describe('Wireframe page — /wireframe', () => {
             await page.setViewportSize({ width, height })
             await page.goto(ROUTE)
             await page.evaluate(m => document.documentElement.setAttribute('data-mode', m), mode)
-            await page.waitForLoadState('networkidle')
+            await waitForHydration(page)
 
             for (const id of LAYOUT_IDS) {
                 const preview = page.locator(`[data-cy="wireframe-preview-${id}"]`)
@@ -162,7 +162,7 @@ test.describe('Wireframe page — /wireframe', () => {
     test('390 px : une colonne, aucun débordement horizontal, aperçus visibles', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 })
         await page.reload()
-        await page.waitForLoadState('networkidle')
+        await waitForHydration(page)
 
         await expect(page.locator('[data-cy="wireframe-grid"]')).toHaveAttribute('data-columns', '1')
 
