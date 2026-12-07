@@ -89,7 +89,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, ref, shallowRef, StyleValue, toRef, useSlots } from 'vue'
+	import { computed, onBeforeUnmount, onMounted, ref, shallowRef, StyleValue, toRef, useSlots } from 'vue'
 	import OrigamDefaultsProvider from '../DefaultsProvider/OrigamDefaultsProvider.vue'
 	import OrigamListChildren from './OrigamListChildren.vue'
 
@@ -122,7 +122,7 @@
 
 	import type { TListItemRole } from '../../types/List/list-item.type'
 
-	import { deepEqual, focusChild, omitUndefined } from '../../utils/Commons/commons.util'
+	import { deepEqual, focusableChildren, focusChild, omitUndefined } from '../../utils/Commons/commons.util'
 
 	/*********************************************************
 	 * Global
@@ -238,7 +238,30 @@
 			props.lines ? `origam-list--${props.lines}-line` : undefined
 		]
 	})
+	/*********************************************************
+	 * Tabstop de la racine (#1601)
+	 *
+	 * @description
+	 * La racine n'est un tabstop que pour déléguer le focus à un item
+	 * interactif (roving focus). Une liste statique n'en a aucun : un arrêt
+	 * clavier sur elle ne fait rien. Items rendus plus tard (slot lazy) ou
+	 * dont le `tabindex` change : le MutationObserver resynchronise.
+	 ********************************************************/
+	const hasFocusableItems = shallowRef(false)
+	const syncFocusableItems = () => {
+		hasFocusableItems.value = !!contentRef.value && focusableChildren(contentRef.value).length > 0
+	}
+	let itemsObserver: MutationObserver | undefined
+	onMounted(() => {
+		syncFocusableItems()
+		if (!contentRef.value) return
+		itemsObserver = new MutationObserver(syncFocusableItems)
+		itemsObserver.observe(contentRef.value, {childList: true, subtree: true, attributes: true, attributeFilter: ['tabindex', 'disabled']})
+	})
+	onBeforeUnmount(() => itemsObserver?.disconnect())
 	const tabIndex = computed(() => {
+		if (!hasFocusableItems.value) return undefined
+
 		return (props.disabled || isFocused.value) ? -1 : 0
 	})
 

@@ -16,6 +16,7 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ISizeProps } from '../Commons/size.interface'
 import type { ITypographyProps } from '../Commons/typography.interface'
 
+import type { TColor } from '../../types/Commons/color.type'
 import type { TIcon } from '../../types/Icon/icon.type'
 
 /**
@@ -30,6 +31,16 @@ import type { TIcon } from '../../types/Icon/icon.type'
  * this component itself exposes.
  */
 export interface IPaginationProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IBorderProps, IRoundedProps, IPaddingProps, IMarginProps, IElevationProps, ISizeProps, IDensityProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {
+    /*********************************************************
+     * Colors the CURRENT page only (text / icon). `color` keeps painting
+     * every button of the row; this one overrides it on the active page.
+     ********************************************************/
+    activeColor?: TColor
+    /*********************************************************
+     * Surface of the CURRENT page only. Falls back to `activeColor` when
+     * only that one is set, like `bgColor` falls back to `color`.
+     ********************************************************/
+    activeBgColor?: TColor
     start?: number
     modelValue?: number
     disabled?: boolean

@@ -56,7 +56,6 @@
           ref="origamLabelRef"
           :for="id"
           :text="label"
-          :color="color"
           v-bind="labelProps"
           @click="handleClickLabel"
         />
