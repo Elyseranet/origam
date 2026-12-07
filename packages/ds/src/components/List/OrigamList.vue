@@ -89,7 +89,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, ref, shallowRef, StyleValue, toRef, useSlots } from 'vue'
+	import { computed, onMounted, onUpdated, ref, shallowRef, StyleValue, toRef, useSlots } from 'vue'
 	import OrigamDefaultsProvider from '../DefaultsProvider/OrigamDefaultsProvider.vue'
 	import OrigamListChildren from './OrigamListChildren.vue'
 
@@ -122,7 +122,7 @@
 
 	import type { TListItemRole } from '../../types/List/list-item.type'
 
-	import { deepEqual, focusChild, omitUndefined } from '../../utils/Commons/commons.util'
+	import { deepEqual, focusableChildren, focusChild, omitUndefined } from '../../utils/Commons/commons.util'
 
 	/*********************************************************
 	 * Global
@@ -238,7 +238,17 @@
 			props.lines ? `origam-list--${props.lines}-line` : undefined
 		]
 	})
+	// #1601 — the root is a tabstop only to delegate focus to an interactive
+	// item (roving focus). A static list has none: a stop there does nothing.
+	const hasFocusableItems = shallowRef(false)
+	const syncFocusableItems = () => {
+		hasFocusableItems.value = !!contentRef.value && focusableChildren(contentRef.value).length > 0
+	}
+	onMounted(syncFocusableItems)
+	onUpdated(syncFocusableItems)
 	const tabIndex = computed(() => {
+		if (!hasFocusableItems.value) return undefined
+
 		return (props.disabled || isFocused.value) ? -1 : 0
 	})
 

@@ -4,6 +4,7 @@ import { ORIGAM_DEFAULTS_KEY } from '../../consts/Commons/defaults.const'
 import { VARIANT_PROP_KEY } from '../../consts/Commons/variant-preset.const'
 import type { IDefault } from '../../interfaces/DefaultsProvider/defaults-provider.interface'
 import type { TVariantPresetRegistry, TVariantPresetTable } from '../../types/Commons/variant-preset.type'
+import { THEME_RESOLVED_KEYS } from './passedProps.composable'
 import { camelize, mergeDeep } from '../../utils/Commons/commons.util'
 import { warnUnsupportedProp } from '../../utils/Commons/color.util'
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
@@ -755,6 +756,13 @@ function patchThemedPropSlot (
      * Do not "simplify" this back into the getter.
      ********************************************************/
     let wasPassed = passedPropValue(instance.vnode.props as Record<string, unknown> | null, key) !== undefined
+
+    // #1660 — lets `usePassedProps` ask "does this key come from the theme?".
+    let themedKeys = THEME_RESOLVED_KEYS.get(instance)
+    if (!themedKeys) THEME_RESOLVED_KEYS.set(instance, themedKeys = new Map())
+    themedKeys.set(key, () => !wasPassed && (
+        defaults.value?.[name]?.[key] !== undefined || defaults.value?.global?.[key] !== undefined
+    ))
 
     Object.defineProperty(rawProps, key, {
         configurable: true,
