@@ -76,3 +76,70 @@ export const CATALOGUE_SNACKBAR_PREVIEW_VARIANTS = [
     { label: 'warning', props: { text: 'Session expires soon.', status: 'warning' } },
     { label: 'error', props: { text: 'An error occurred.', status: 'error' } }
 ]
+
+/**
+ * MergeStateFlagCatalogue (#1772) — `use-active` and `use-hover` were merged into `useStateFlag`: their curated
+ * content moves onto `use-state-flag`, the two pages are hidden, and the relations that named them follow.
+ */
+export const STATE_FLAG_MERGED_SLUGS: ReadonlyArray<string> = ["use-active", "use-hover"]
+export const STATE_FLAG_SLUG = "use-state-flag"
+export const STATE_FLAG_NAME = "useStateFlag"
+export const STATE_FLAG_DESCRIPTION = "Tracks one boolean UI state of a host element, `hover` or `active`, with v-model integration. It replaces the former `useHover` and `useActive`: the state is picked with `options.state`, and the prop it reads with `options.source` (default: the state name, use `'modelValue'` for components bound with v-model). The prop accepts a boolean (written through the v-model), `true` (forced on) or an `IStateEffectConfig` object (`enabled: true` forces it on, the other keys are style overrides read by `useStateEffect`)."
+export const STATE_FLAG_KIND_EXTRA = {"consumedInterfaces": ["IStateFlagOptions", "IStateFlagReturn", "IActiveProps", "IHoverProps", "IStateEffectConfig"]}
+export const STATE_FLAG_PARAM_DESCRIPTIONS: Readonly<Record<string, string>> = {
+    "props": "Component props. Reads `props[source]`: undefined or a boolean (event-driven, written through the v-model), `true` (forced on) or an `IStateEffectConfig` object.",
+    "options": "`{ state, source?, name? }`. `state` (`'hover'` or `'active'`) drives the class suffix and the default `source`; `source` is the prop actually read (e.g. `'modelValue'`); `name` is the component name used in the emitted class (default: `getCurrentInstanceName()`)."
+}
+export const STATE_FLAG_RETURNS: ReadonlyArray<{ name: string, type: string, description: string }> = [
+    {
+        "name": "isOn",
+        "type": "ComputedRef<boolean>",
+        "description": "Whether the state is engaged: forced, a true boolean prop, or the internal toggle."
+    },
+    {
+        "name": "config",
+        "type": "ComputedRef<IStateEffectConfig | undefined>",
+        "description": "The `IStateEffectConfig` object when the consumer passed one, undefined otherwise. Consumed by `useStateEffect`."
+    },
+    {
+        "name": "classes",
+        "type": "ComputedRef<string[]>",
+        "description": "Includes `{name}--{state}` while the state is engaged, plus the optional `hoverClass` / `activeClass` prop value."
+    },
+    {
+        "name": "set",
+        "type": "() => void",
+        "description": "Engages the state. Bind it to `@mouseenter` for a hover state. Writes through the v-model for a boolean or undefined prop."
+    },
+    {
+        "name": "unset",
+        "type": "() => void",
+        "description": "Disengages the state. Bind it to `@mouseleave` for a hover state. Writes through the v-model for a boolean or undefined prop."
+    },
+    {
+        "name": "toggle",
+        "type": "(force?: boolean | null) => void",
+        "description": "Flips the state, or sets it to `force` when a boolean is passed. Flips the v-model for a boolean or undefined prop, the internal toggle otherwise."
+    }
+]
+export const STATE_FLAG_EXAMPLES: ReadonlyArray<{ title: string, code: string, lang: string }> = [
+    {
+        "title": "Toggle button with v-model",
+        "code": "<script setup lang=\"ts\">\nimport { useStateFlag } from 'origam'\n\nconst props = defineProps<{ modelValue?: boolean }>()\nconst emit = defineEmits(['update:modelValue'])\n\nconst { isOn, classes, toggle } = useStateFlag(props, { state: 'active', source: 'modelValue' })\n</script>\n\n<template>\n  <button\n    :class=\"['my-btn', classes]\"\n    :aria-pressed=\"isOn\"\n    @click=\"toggle()\"\n  >\n    <slot />\n  </button>\n</template>",
+        "lang": "vue"
+    },
+    {
+        "title": "Hover tracking",
+        "code": "<script setup lang=\"ts\">\nimport { useStateFlag } from 'origam'\n\nconst props = defineProps<{ hover?: boolean }>()\n\nconst { isOn, classes, set, unset } = useStateFlag(props, { state: 'hover' })\n</script>\n\n<template>\n  <div\n    :class=\"classes\"\n    :data-hovered=\"isOn\"\n    @mouseenter=\"set\"\n    @mouseleave=\"unset\"\n  >\n    <slot />\n  </div>\n</template>",
+        "lang": "vue"
+    },
+    {
+        "title": "Forced state with style override",
+        "code": "<!-- Always active, success surface override -->\n<origam-btn :active=\"{ enabled: true, bgColor: 'success' }\">\n  Always selected\n</origam-btn>\n\n<!-- Always rendered in hover state, useful for stories -->\n<origam-card :hover=\"true\" bg-color=\"primary\" />",
+        "lang": "vue"
+    }
+]
+export const STATE_FLAG_RELATED_SLUGS: ReadonlyArray<string> = ["use-state-effect", "use-color-effect"]
+/** `passwordStrength.composable.ts` exports `computeStrength`, no `use…`: its curated row had no `source_file` (#1772). */
+export const PASSWORD_STRENGTH_SLUG = "use-password-strength"
+export const PASSWORD_STRENGTH_SOURCE_FILE = "packages/ds/src/composables/PasswordField/passwordStrength.composable.ts"

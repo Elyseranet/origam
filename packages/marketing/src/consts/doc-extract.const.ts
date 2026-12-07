@@ -51,3 +51,10 @@ export const NO_PAYLOAD = 'void'
 
 /** A slot that takes no slot-props is labelled `—` — the curated convention. */
 export const NO_SLOT_PROPS = '—'
+
+/**
+ * Composable files catalogued although they export no `use…` function (#1772): the first exported function
+ * stands for the file. An explicit list, because the other files in that case export internals
+ * (`themedPropKeysUnion`, `createIcons`) that must not become public pages without an editorial decision.
+ */
+export const COMPOSABLE_FILES_WITHOUT_USE_EXPORT: ReadonlyArray<string> = ['PasswordField/passwordStrength.composable.ts']
