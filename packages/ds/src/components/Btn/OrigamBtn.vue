@@ -1044,7 +1044,7 @@
 		//     imposerait une seule valeur aux deux branches : c'est un choix de
 		//     design a arbitrer, pas une correction mecanique.
 		//
-		// Les jumeaux `--origam-btn--ghost---{background-color,color,
+		// Les jumeaux `--origam-btn--ghost---{background-color,
 		// background-color-hover}` existent bien dans les feuilles, mais ils ne
 		// portent PAS un voile relatif : `--origam-color__action--ghost---bg` vaut
 		// `rgba(0, 0, 0, 0)` (mesure, light.css:108) et `---bgHover` un neutre
@@ -1055,6 +1055,10 @@
 		// #1758 — voile au repos 12 -> 10 % : a 12 %, le texte `primary` (primary---700) retombait a 4.48:1 sur son
 		// propre voile (< 4.5:1) ; a 10 %, 4.61:1. Le survol (18 %) reste a 4.11:1, hors du perimetre du ticket.
 		&--variant-ghost {
+			// #1098 — canal de theme du texte ghost seul. NON declare (meme raison que les 5 jetons
+			// ci-dessus : le repli suit la couleur reelle du bouton, intention comprise) ; sans theme,
+			// le rendu est celui de la regle de base.
+			color: var(--origam-btn--ghost---color, var(--origam-btn---color, rgba(30, 30, 30, 0.87)));
 			--origam-btn---border-compensation: var(--origam-btn---border-width-ghost, var(--origam-border__width---thin));
 			background-color: var(
 				--origam-btn---background-color-ghost,

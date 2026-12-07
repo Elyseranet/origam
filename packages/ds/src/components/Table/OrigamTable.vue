@@ -95,6 +95,7 @@
 	const {dimensionStyles} = useDimension(props)
 	const {isOn: isHover, config: hoverState, classes: hoverClasses, set: onMouseenter, unset: onMouseleave} = useStateFlag(props, {state: 'hover'})
 	const {
+		colorClasses, colorStyles,
 		borderClasses, borderStyles,
 		roundedClasses, roundedStyles,
 		elevationClasses,
@@ -112,6 +113,7 @@
 
 	const tableStyles = computed(() => {
 		return [
+			colorStyles.value,
 			borderStyles.value,
 			roundedStyles.value,
 			paddingStyles.value,
@@ -132,6 +134,7 @@
 			},
 			densityClasses.value,
 			hoverClasses.value,
+			colorClasses.value,
 			borderClasses.value,
 			roundedClasses.value,
 			elevationClasses.value,

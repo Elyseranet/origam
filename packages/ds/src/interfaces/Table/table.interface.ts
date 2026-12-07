@@ -1,4 +1,5 @@
 import type { IBorderProps } from '../Commons/border.interface'
+import type { IBgColorProps } from '../Commons/color.interface'
 import type {
     ICommonsComponentProps,
     ITagProps
@@ -12,7 +13,7 @@ import type { IPaddingProps } from '../Commons/padding.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ITypographyProps } from '../Commons/typography.interface'
 
-export interface ITableProps extends ICommonsComponentProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IHoverProps, IDimensionProps, IDensityProps, ITagProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {
+export interface ITableProps extends ICommonsComponentProps, IBgColorProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IHoverProps, IDimensionProps, IDensityProps, ITagProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {
     fixedHeader?: boolean
     fixedFooter?: boolean
     caption?: string

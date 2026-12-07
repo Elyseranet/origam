@@ -12,7 +12,7 @@ import { createHighlighter } from 'shiki'
 import { createHighlighterCore } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 
-import type { TShikiHighlighter } from './code.type'
+import type { TShikiHighlighter, TShikiHighlighterLoader } from './code.type'
 
 export async function fullBundle (): Promise<TShikiHighlighter> {
     return await createHighlighter({ themes: ['github-light'], langs: ['ts'] })
@@ -25,6 +25,11 @@ export async function fineGrainedCore (): Promise<TShikiHighlighter> {
         engine: createJavaScriptRegexEngine()
     })
 }
+
+/*********************************************************
+ * #1826 — the real `import('shiki')` is a valid loader, no cast.
+ ********************************************************/
+export const loader: TShikiHighlighterLoader = () => import('shiki')
 
 // @ts-expect-error — an object without `codeToHtml` is not a highlighter.
 export const rejected: TShikiHighlighter = {}

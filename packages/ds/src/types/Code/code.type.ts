@@ -49,6 +49,11 @@ export type TShikiHighlighter = {
  * TShikiModule / TShikiHighlighterLoader
  *
  * @description
+ * `themes` / `langs` are MUTABLE arrays on purpose (#1826): shiki types them
+ * so, and a `ReadonlyArray` parameter is not assignable to its parameter
+ * (contravariance), which forced a cast on `import('shiki')`.
+ *
+ * @description
  * `TShikiModule` is the slice of a shiki-COMPATIBLE MODULE that `useCode()`
  * needs to build a highlighter — i.e. what `import('shiki')` (the DS's own
  * default) or an app-supplied alternative must resolve to. Deliberately
@@ -69,8 +74,8 @@ export type TShikiHighlighter = {
  ********************************************************/
 export type TShikiModule = {
     createHighlighter: (opts: {
-        themes: ReadonlyArray<string>
-        langs: ReadonlyArray<string>
+        themes: string[]
+        langs: string[]
     }) => Promise<TShikiHighlighter>
 }
 
