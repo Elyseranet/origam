@@ -20,7 +20,7 @@
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import url from 'node:url'
-import { DOMAINS, TS_DOMAINS, FN_KINDS, SLUG_STYLE } from '../src/consts/doc-extract.const.ts'
+import { COMPOSABLE_FILES_WITHOUT_USE_EXPORT, DOMAINS, TS_DOMAINS, FN_KINDS, SLUG_STYLE } from '../src/consts/doc-extract.const.ts'
 
 const require = createRequire(import.meta.url)
 /** @type {import('typescript')} */
@@ -431,20 +431,23 @@ export function extractFile (domainKey, file, program, checker) {
  * `use-parallax-transform`, `use-textarea-rich` and `use-waveform`.
  *
  * The primary export is the `use…` function named after the file when there is
- * one, otherwise the first `use…` export in source order. A file that exports
- * no `use…` function is not a composable and yields nothing — that is what
- * keeps the 39 helper exports of this directory (`createDate`, `provideDefaults`,
- * `_resetCssSupportCache`, `resetCodeHighlighterForTesting`, …) out of a
- * catalogue that would otherwise announce test hooks as public API.
+ * one, otherwise the first `use…` export in source order. A file that exports no
+ * `use…` function is not a composable and yields nothing — unless it is listed in
+ * `COMPOSABLE_FILES_WITHOUT_USE_EXPORT` (#1772), where its first export stands for it.
+ * That keeps the helper exports of this directory (`createDate`, `provideDefaults`,
+ * `_resetCssSupportCache`, …) out of a catalogue that would announce test hooks as public API.
  ********************************************************/
-function composableOfFile (file, results) {
+export function composableOfFile (file, results) {
     // `use-audio-player.composable.ts` already carries the prefix: without this strip
     // the slug came out `use-use-audio-player`, a twin of the curated `use-audio-player` (#1694).
     const base = path.basename(file, '.composable.ts').replace(/^use-/, '')
     const slug = `use-${toSlug(base, 'standard')}`
     const expected = `use${base.charAt(0).toUpperCase()}${base.slice(1)}`.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
     const candidates = results.filter(r => /^use[A-Z]/.test(r.name))
-    const primary = candidates.find(r => r.name === expected) ?? candidates[0]
+    // A listed file with no `use…` export (#1772: `passwordStrength` exports `computeStrength`) is represented by
+    // its first exported function, so its curated row gets a `source_file`.
+    const listed = COMPOSABLE_FILES_WITHOUT_USE_EXPORT.some(f => file.endsWith(`/${f}`))
+    const primary = candidates.find(r => r.name === expected) ?? candidates[0] ?? (listed ? results[0] : undefined)
     if (!primary) return null
     return { ...primary, slug }
 }
