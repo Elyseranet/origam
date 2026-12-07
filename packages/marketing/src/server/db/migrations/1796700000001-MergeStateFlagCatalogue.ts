@@ -41,6 +41,8 @@ export class MergeStateFlagCatalogue1796700000001 implements MigrationInterface 
         const entry = DB_TABLES.DOC_ENTRY
         const relation = DB_TABLES.DOC_RELATION
         const target = `(SELECT id FROM ${entry} WHERE kind = 'composable' AND slug = $1)`
+        // INSERT … SELECT FROM the entry: no row on an empty database (CI migrates before seeding), never a NULL entry_id.
+        const owner = `e.kind = 'composable' AND e.slug = $1`
 
         // 1. Port the content onto use-state-flag, only where it is still empty.
         await q.query(
@@ -58,25 +60,25 @@ export class MergeStateFlagCatalogue1796700000001 implements MigrationInterface 
         for (const [position, ret] of STATE_FLAG_RETURNS.entries()) {
             await q.query(
                 `INSERT INTO ${DB_TABLES.DOC_RETURN} (entry_id, name, type, description_key, description_fallback, position)
-                 SELECT ${target}, $2::text, $3::text, '', $4::text, $5::int
-                 WHERE NOT EXISTS (SELECT 1 FROM ${DB_TABLES.DOC_RETURN} WHERE entry_id = ${target} AND name = $2)`,
+                 SELECT e.id, $2::text, $3::text, '', $4::text, $5::int FROM ${entry} AS e
+                 WHERE ${owner} AND NOT EXISTS (SELECT 1 FROM ${DB_TABLES.DOC_RETURN} WHERE entry_id = e.id AND name = $2)`,
                 [STATE_FLAG_SLUG, ret.name, ret.type, ret.description, position]
             )
         }
         for (const [position, example] of STATE_FLAG_EXAMPLES.entries()) {
             await q.query(
                 `INSERT INTO ${DB_TABLES.DOC_EXAMPLE} (entry_id, title_key, title_fallback, code, lang, position)
-                 SELECT ${target}, '', $2::text, $3::text, $4::text, $5::int
-                 WHERE NOT EXISTS (SELECT 1 FROM ${DB_TABLES.DOC_EXAMPLE} WHERE entry_id = ${target} AND position = $5::int)`,
+                 SELECT e.id, '', $2::text, $3::text, $4::text, $5::int FROM ${entry} AS e
+                 WHERE ${owner} AND NOT EXISTS (SELECT 1 FROM ${DB_TABLES.DOC_EXAMPLE} WHERE entry_id = e.id AND position = $5::int)`,
                 [STATE_FLAG_SLUG, example.title, example.code, example.lang, position]
             )
         }
         for (const [position, slug] of STATE_FLAG_RELATED_SLUGS.entries()) {
             await q.query(
                 `INSERT INTO ${relation} (entry_id, rel_type, to_kind, to_slug, position)
-                 SELECT ${target}, 'related', 'composable', $2::text, $3::int
-                 WHERE NOT EXISTS (SELECT 1 FROM ${relation}
-                                   WHERE entry_id = ${target} AND rel_type = 'related' AND to_kind = 'composable' AND to_slug = $2)`,
+                 SELECT e.id, 'related', 'composable', $2::text, $3::int FROM ${entry} AS e
+                 WHERE ${owner} AND NOT EXISTS (SELECT 1 FROM ${relation}
+                                   WHERE entry_id = e.id AND rel_type = 'related' AND to_kind = 'composable' AND to_slug = $2)`,
                 [STATE_FLAG_SLUG, slug, position]
             )
         }
