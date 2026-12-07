@@ -8,7 +8,7 @@
  *    keeps its curated text;
  *  - `exposed`: Skeleton listed five members (`css`, `id`, `isLoaded`, `load`, `unload`) its `.vue` does not expose
  *    (it only exposes `filterProps`). They are removed;
- *  - `playground.controls`: 19 controls drive a prop that no component declares any more (icons' `disabled`, the
+ *  - `playground.controls`: 20 controls drive a prop that no component declares any more (icons' `disabled`, the
  *    `hover*` / `flat` props removed from the DS, `mobile` — a `useDisplay` value, not a prop…). They are removed.
  *
  * Every statement is conditional on the faulty value: idempotent, and a no-op on a database that is clean.

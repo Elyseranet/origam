@@ -215956,13 +215956,6 @@
                 "labelKey": "components.transition.playground.disabled",
                 "defaultValue": false,
                 "labelFallback": "Disabled"
-              },
-              {
-                "kind": "switch",
-                "prop": "group",
-                "labelKey": "components.transition.playground.group",
-                "defaultValue": false,
-                "labelFallback": "Group mode"
               }
             ]
           },
@@ -215998,6 +215991,30 @@
           "default_value": null,
           "description_key": null,
           "description_fallback": null
+        },
+        {
+          "name": "name",
+          "type_label": "string",
+          "type_slug": "",
+          "type_kind": "primitive",
+          "optional": false,
+          "required": false,
+          "position": 2,
+          "default_value": null,
+          "description_key": "components.transition.props.name.description",
+          "description_fallback": "Vue transition name class prefix, applied to the wrapped transition. Overrides the name derived from `transition`."
+        },
+        {
+          "name": "mode",
+          "type_label": "TTransitionMode",
+          "type_slug": "transition-mode",
+          "type_kind": "type",
+          "optional": false,
+          "required": false,
+          "position": 3,
+          "default_value": null,
+          "description_key": "components.transition.props.mode.description",
+          "description_fallback": "Vue transition mode: \"in-out\" (new enters then old leaves) or \"out-in\" (old leaves then new enters)."
         }
       ],
       "values": [],

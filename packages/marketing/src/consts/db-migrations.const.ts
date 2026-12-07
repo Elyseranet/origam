@@ -184,5 +184,6 @@ export const CATALOGUE_STALE_CONTROLS: Readonly<Record<string, readonly string[]
     'otp-input-field': ['persistentPlaceholder'],
     'skeleton': ['pulse'],
     'svg-icon': ['disabled'],
-    'switch': ['flat']
+    'switch': ['flat'],
+    'transition': ['group']
 }
