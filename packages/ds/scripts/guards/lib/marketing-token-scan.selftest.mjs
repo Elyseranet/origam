@@ -44,7 +44,7 @@ import path from 'node:path'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
-import { collectSources, readRuntimeLayoutVars, splitSource, walkSources, IGNORED_DIRS } from './marketing-token-scan.mjs'
+import { collectSources, themeVarDecls, readRuntimeLayoutVars, splitSource, walkSources, IGNORED_DIRS } from './marketing-token-scan.mjs'
 import { analyseChannels } from '../token-var-channels.mjs'
 
 let failures = 0
@@ -369,6 +369,29 @@ console.log('\nMUTATION — un séparateur de bloc écrit `-` au lieu de `__` do
     rmSync(dir, { recursive: true, force: true })
     if (got === '--origam-layout---position-left,--origam-layout---position-top') ok('readRuntimeLayoutVars ne reprend que les noms de LAYOUT_POSITION_VARS')
     else fail(`readRuntimeLayoutVars — obtenu [${got}]`)
+}
+
+{
+    // #1825 — une cle `vars.color.<groupe>['<nom>']` d'un theme declare `--origam-color__<groupe>---<nom>`.
+    const theme = "export const T = { vars: { color: { border: { 'subtle-alpha': 'red' }, action: { primary: { bg: '#fff' } } } } }"
+    const { consumerTexts, localDeclarations } = collectSources(new Map([
+        [ 'themes/x.theme.ts', theme ],
+        [ 'pages/a.vue', '<style>.a { color: var(--origam-color__border---subtle-alpha, red); background: var(--origam-color__action--primary---bg, red); }</style>' ]
+    ]))
+    const got = [ ...themeVarDecls(theme) ].sort().join(',')
+    if (got === '--origam-color__action--primary---bg,--origam-color__border---subtle-alpha'
+        && analyseChannels({ vueStyles: consumerTexts, emittedVars: localDeclarations }).deadChannels.size === 0) {
+        ok('les cles vars.* d\'un theme sont des declarations (#1825)')
+    } else fail(`themeVarDecls — obtenu [${got}]`)
+
+    // Precision : `vars` hors `.theme.ts` ne declare rien, la lecture reste accusee.
+    const orphan = collectSources(new Map([
+        [ 'utils/x.ts', theme ],
+        [ 'pages/a.vue', '<style>.a { color: var(--origam-color__border---subtle-alpha, red); }</style>' ]
+    ]))
+    if (analyseChannels({ vueStyles: orphan.consumerTexts, emittedVars: orphan.localDeclarations }).deadChannels.size === 1) {
+        ok('un `vars` hors `.theme.ts` ne declare rien')
+    } else fail('un `vars` hors `.theme.ts` blanchit une lecture')
 }
 
 console.log('')

@@ -48,7 +48,7 @@
       "defaultValue": "origam.chart.range_selector.aria_label",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nariaLabel",
+      "description": "ariaLabel",
       "source": "types"
     }
   ],
