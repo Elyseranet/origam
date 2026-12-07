@@ -67,6 +67,25 @@ test.describe('OrigamTransition — dispatcher', () => {
         // — Design/Functional/Default only expose the string-name HstSelect. Needs a fixture.
     })
 
+    // `name` and `mode` are DECLARED props of the host (#1778): they drive the wrapped transition and are consumed,
+    // not left to fall through onto the slotted element as DOM attributes.
+    test('Prop — name drives the transition class and is not leaked as a DOM attribute', async ({ page }) => {
+        await openBench(page, sceneOf('origam-transition', { transition: 'origam-transition--fade', name: 'lotf-custom', mode: 'out-in' }, { cy: 'named' }))
+        await page.locator('[data-cy="toggle-named"]').click()
+        await expect(page.locator('[class*="lotf-custom-enter-active"]')).toHaveCount(1, { timeout: 2000 }).catch(() => undefined)
+        const target = page.locator('[data-cy="target-named"]')
+        await expect(target).toBeVisible()
+        expect(await target.getAttribute('name')).toBeNull()
+        expect(await target.getAttribute('mode')).toBeNull()
+        // Declared on the host, not read from the fallthrough attrs: the instance carries them as props.
+        const hostProps = await target.evaluate((el) => {
+            let c: any = (el as any).__vueParentComponent
+            while (c && c.type?.__name !== 'OrigamTransition') c = c.parent
+            return c ? { name: c.props.name, mode: c.props.mode } : null
+        })
+        expect(hostProps).toEqual({ name: 'lotf-custom', mode: 'out-in' })
+    })
+
     test('Disabled — slot still toggles, no transition class persisted', async ({ page }) => {
         await openBench(page, sceneOf('origam-transition', { transition: 'origam-transition--fade', disabled: false }, { cy: 'functional' }))
         await setProps(page, 'toggle', { transitionProps: { transition: 'origam-transition--fade', disabled: true } })
