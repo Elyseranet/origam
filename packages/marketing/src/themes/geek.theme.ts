@@ -193,32 +193,15 @@ export const geekLightTheme: IOrigamTheme = {
     //     #242/#249 qui sont mergées). Posé quand même (prêt à s'activer le
     //     jour où #241 est corrigé) — pending #241, voir la PR.
     components: {
-        // ⛔ PAS de `rounded` ici — retrait délibéré, décision propriétaire.
-        //
-        // Ce bloc portait `rounded: 'sm'`, qui ÉPINGLAIT le bouton sur
-        // l'échelon `sm` de l'échelle et écrasait tout le câblage de radius
-        // en-dessous. Mesuré : 2px avant la correction de l'échelle, 4px
-        // après — alors que l'identité réserve `btn: 8px` aux boutons, et que
-        // les cartes du même thème rendent 8px (et 12px pour `rounded="lg"`).
-        // Les boutons lisaient donc plus anguleux que tout ce qui les entoure.
-        //
-        // ⚠️ Ce bloc N'A PAS de champ `mode` (voir `geekLightTheme` plus haut),
-        // il est donc mode-AGNOSTIQUE : il gouverne le clair ET le sombre.
-        // `geekDarkTheme` n'a aucun bloc `components` — il héritait de
-        // celui-ci. L'épinglage valait donc pour les deux modes, ce qui
-        // explique que geek SOMBRE rendait lui aussi ses boutons sur `sm`
-        // (4px) et jamais sur son propre échelon `btn` (8px).
-        //
-        // Sans cette prop, le bouton retombe sur `--origam-btn---border-radius`, que la
-        // feuille du DS déclare à `--origam-radius---lg` (12px, #1555). Mesuré en navigateur
-        // (#1659) : geek rend 12px, clair et sombre. Le `btn: 8px` de `vars.rounded` n'atteint
-        // plus le bouton depuis le retrait du re-pointage de `_shared.css`, qui était sans effet.
-        //
-        // `variant` / `border` / `elevation` restent : seul `rounded` part.
-        'origam-btn': { variant: 'outlined', border: true, elevation: 2 },
-        // Pas de `rounded` : même raison que `origam-btn` ci-dessus — épinglé sur `sm` (4px), le groupe/toggle lisait plus anguleux que le Split (8px).
-        'origam-btn-group': { variant: 'outlined', border: true, elevation: 2 },
-        'origam-btn-toggle': { variant: 'outlined', border: true, elevation: 2 },
+        // `rounded: 'md'` : l'échelon `md` de geek VAUT 8px (`vars.rounded.md`, clair et sombre),
+        // soit le `btn: 8px` de l'identité. Canal props, donc suit l'échelle du thème.
+        // ⛔ Jamais `'sm'` : il épinglait le bouton sur 4px (retrait délibéré, décision propriétaire).
+        // Sans prop, le bouton retombait sur `--origam-btn---border-radius` = `--origam-radius---lg`
+        // du DS (12px, #1555) : mesuré 12px clair et sombre (#1659, #1788).
+        'origam-btn': { variant: 'outlined', rounded: 'md', border: true, elevation: 2 },
+        // `rounded: 'md'` (8px) : même valeur que `origam-btn`, le groupe/toggle suit le bouton.
+        'origam-btn-group': { variant: 'outlined', rounded: 'md', border: true, elevation: 2 },
+        'origam-btn-toggle': { variant: 'outlined', rounded: 'md', border: true, elevation: 2 },
 
         // ── Overlay & Surface (SYNTHESE §3) ──────────────────────────────
         'origam-card': { rounded: 'sm', border: true, flat: false, elevation: 2 },
