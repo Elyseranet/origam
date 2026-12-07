@@ -86,7 +86,7 @@ export function aliasNameOf (tsType) {
  */
 export function stripCommentBanner (description) {
     if (typeof description !== 'string') return description
-    return description.replace(/^\*+\r?\n/, '')
+    return description.replace(/^\*+\r?\n/, '').replace(/\r?\n\*+$/, '')
 }
 
 /*

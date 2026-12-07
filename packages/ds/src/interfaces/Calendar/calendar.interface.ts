@@ -41,10 +41,10 @@ export interface ICalendarComponentProps
         IDimensionProps,
         IPaddingProps,
         IMarginProps {
-    /**
+    /*********************************************************
      * Fill of the calendar BODY (root surface + day cells), distinct from `bgColor` which paints
      * the toolbar only (#1761). Same value space as `bgColor`: intent or CSS colour.
-     */
+     ********************************************************/
     bodyBgColor?: TColor
     /** Active view mode. v-model:view. */
     view?: TCalendarView

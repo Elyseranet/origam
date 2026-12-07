@@ -7,6 +7,10 @@ describe('stripCommentBanner (#1829)', () => {
         expect(stripCommentBanner('*******************************************************\nborderInlineStart\n\nLargeur logique')).toBe('borderInlineStart\n\nLargeur logique')
     })
 
+    it('drops the closing star-run banner line too', () => {
+        expect(stripCommentBanner('*****\nColors the CURRENT page only.\n*****')).toBe('Colors the CURRENT page only.')
+    })
+
     it('leaves a plain description untouched', () => {
         expect(stripCommentBanner('Bottom-right corner only.')).toBe('Bottom-right corner only.')
         expect(stripCommentBanner('a * b\n**bold**')).toBe('a * b\n**bold**')
