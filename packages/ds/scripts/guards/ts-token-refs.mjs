@@ -74,6 +74,7 @@ import { fileURLToPath } from 'node:url'
 import { createInterpreter } from './lib/ts-token-refs.mjs'
 import { runFixtures } from './lib/ts-token-refs.selftest.mjs'
 import { findVarDeclarations } from './lib/css-var-scan.mjs'
+import { constLocalDecls } from './lib/const-local-decls.mjs'
 import { report, writeBaseline } from './lib/baseline.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -173,9 +174,11 @@ function run () {
         scannedFiles++
         totalRefs += refs.length
 
+        const localDecls = constLocalDecls(file, SRC_DIR)
+
         for (const ref of refs) {
             if (ref.resolved) {
-                if (emitted.has(ref.name)) continue
+                if (emitted.has(ref.name) || localDecls.has(ref.name)) continue
                 const label = ref.hasFallback
                     ? 'avec repli — rendu correct aujourd\'hui via le repli, mais canal thème mort (jamais alimenté par une feuille)'
                     : 'SANS REPLI — la déclaration gagne la cascade puis devient `unset` au computed-value time : elle EFFACE'

@@ -337,7 +337,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nLogical per-side padding — rung 3 (issue #1013)",
+      "description": "Logical per-side padding — rung 3 (issue #1013)",
       "source": "types"
     },
     {
@@ -499,7 +499,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nLogical per-side margin — rung 3 (issue #1013)",
+      "description": "Logical per-side margin — rung 3 (issue #1013)",
       "source": "types"
     },
     {
@@ -631,7 +631,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nLogical per-corner radius — rung 2 (issue #1013)",
+      "description": "Logical per-corner radius — rung 2 (issue #1013)",
       "source": "types"
     },
     {

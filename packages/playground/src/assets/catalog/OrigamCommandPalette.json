@@ -52,7 +52,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nfilter (#1184)",
+      "description": "filter (#1184)",
       "source": "types"
     },
     {

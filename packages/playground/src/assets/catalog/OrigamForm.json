@@ -177,7 +177,7 @@
         "grid"
       ],
       "control": "select",
-      "description": "*******************************************************\ncontentDisplay",
+      "description": "contentDisplay",
       "source": "types"
     },
     {
@@ -191,7 +191,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\ncontentGap",
+      "description": "contentGap",
       "source": "types"
     },
     {

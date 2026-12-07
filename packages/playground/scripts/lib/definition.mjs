@@ -80,6 +80,16 @@ export function aliasNameOf (tsType) {
 }
 
 /*
+ * #1829 — the repo's comment banner (`/*****…` then ` * name`) reaches the
+ * extractor as a description whose first line is the star run. Drop that
+ * line only; the real JSDoc text that follows is kept.
+ */
+export function stripCommentBanner (description) {
+    if (typeof description !== 'string') return description
+    return description.replace(/^\*+\r?\n/, '')
+}
+
+/*
  * Source B for one prop: the printed type, the union members (from the
  * printed union, or from the alias pass when the printer kept a name), and
  * which stage established them (`METADATA_SOURCE` member name).
@@ -87,7 +97,7 @@ export function aliasNameOf (tsType) {
 export function describeTypes (typesEntry, aliases) {
     if (!typesEntry) return { tsType: null, options: undefined, description: undefined, source: 'RUNTIME' }
 
-    const description = typesEntry.description ?? undefined
+    const description = stripCommentBanner(typesEntry.description) ?? undefined
 
     if (Array.isArray(typesEntry.options) && typesEntry.options.length > 0) {
         return { tsType: typesEntry.tsType ?? null, options: typesEntry.options, description, source: 'TYPES' }

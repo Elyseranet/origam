@@ -18,7 +18,7 @@
         "none"
       ],
       "control": "select",
-      "description": "*******************************************************\nanimation",
+      "description": "animation",
       "source": "types"
     },
     {
@@ -30,7 +30,7 @@
       "defaultValue": "origam.loading",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nlabel",
+      "description": "label",
       "source": "types"
     },
     {

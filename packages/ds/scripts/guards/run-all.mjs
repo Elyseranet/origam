@@ -9,9 +9,9 @@
  * to read a failure, and how to retire a baseline entry once fixed.
  */
 
-import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { runGuard } from './lib/run-guard.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -87,18 +87,24 @@ if (!cwd.startsWith(AUDITED_ROOT)) {
     console.log('')
 }
 
-let failed = 0
+const violations = []
+const crashes = []
 const started = Date.now()
 
 for (const guard of GUARDS) {
-    try {
-        execFileSync('node', [path.join(__dirname, guard)], { stdio: 'inherit' })
-    } catch {
-        failed++
+    const { status, code, signal } = runGuard(path.join(__dirname, guard))
+
+    if (status === 'violation') violations.push(guard)
+    else if (status === 'crash') {
+        crashes.push(guard)
+        console.error(`\n⛔ PLANTAGE — ${guard} n'a pas pu s'executer (exit ${code}${signal ? `, signal ${signal}` : ''}). Ce n'est pas une violation : corrigez la garde elle-meme.`)
     }
 }
 
+const failed = violations.length + crashes.length
 const elapsedMs = Date.now() - started
 console.log(`\n${GUARDS.length - failed}/${GUARDS.length} guards passed in ${(elapsedMs / 1000).toFixed(1)}s.`)
+if (violations.length) console.log(`Violations : ${violations.join(', ')}`)
+if (crashes.length) console.log(`Plantages (chargement/execution) : ${crashes.join(', ')}`)
 
 process.exit(failed > 0 ? 1 : 0)

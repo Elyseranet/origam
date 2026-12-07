@@ -224,7 +224,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nLogical per-side padding — rung 3 (issue #1013)",
+      "description": "Logical per-side padding — rung 3 (issue #1013)",
       "source": "types"
     },
     {
@@ -386,7 +386,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nLogical per-side margin — rung 3 (issue #1013)",
+      "description": "Logical per-side margin — rung 3 (issue #1013)",
       "source": "types"
     },
     {
@@ -544,7 +544,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nborderInlineStart",
+      "description": "borderInlineStart",
       "source": "types"
     },
     {
@@ -559,7 +559,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nborderInlineEnd",
+      "description": "borderInlineEnd",
       "source": "types"
     },
     {
@@ -574,7 +574,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nborderBlockStart",
+      "description": "borderBlockStart",
       "source": "types"
     },
     {
@@ -589,7 +589,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nborderBlockEnd",
+      "description": "borderBlockEnd",
       "source": "types"
     },
     {
@@ -681,7 +681,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nborderInlineStartColor",
+      "description": "borderInlineStartColor",
       "source": "types"
     },
     {
@@ -696,7 +696,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nborderInlineEndColor",
+      "description": "borderInlineEndColor",
       "source": "types"
     },
     {
@@ -711,7 +711,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nborderBlockStartColor",
+      "description": "borderBlockStartColor",
       "source": "types"
     },
     {
@@ -726,7 +726,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nborderBlockEndColor",
+      "description": "borderBlockEndColor",
       "source": "types"
     },
     {
@@ -832,7 +832,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "*******************************************************\nfontStyle",
+      "description": "fontStyle",
       "source": "types"
     },
     {
@@ -849,7 +849,7 @@
         "capitalize"
       ],
       "control": "select",
-      "description": "*******************************************************\ntextTransform",
+      "description": "textTransform",
       "source": "types"
     }
   ],
