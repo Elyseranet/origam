@@ -190,7 +190,7 @@
 	 *     effect.
 	 ********************************************************/
 
-	const { colorClasses, colorStyles, borderClasses, borderStyles, roundedClasses, roundedStyles, elevationClasses, paddingClasses, paddingStyles, marginClasses, marginStyles } = useStateEffect(props, ref(false), ref(false))
+	const { colorClasses, colorStyles, borderClasses, borderStyles, roundedClasses, roundedStyles, elevationClasses, elevationStyles, paddingClasses, paddingStyles, marginClasses, marginStyles } = useStateEffect(props, ref(false), ref(false))
 
 	/*********************************************************
 	 * Layout
@@ -361,6 +361,7 @@
 				height: heightStyle.value
 			},
 			roundedStyles.value,
+			elevationStyles.value,
 			colorStyles.value,
 			borderStyles.value,
 			ssrBootStyles.value,

@@ -5,6 +5,21 @@
   "label": "Calendar",
   "props": [
     {
+      "name": "bodyBgColor",
+      "label": "bodyBgColor",
+      "tsType": "TColor",
+      "runtimeType": [
+        "String",
+        "Object",
+        "Boolean"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "description": "Fill of the calendar BODY (root surface + day cells), distinct from `bgColor` which paints\nthe toolbar only (#1761). Same value space as `bgColor`: intent or CSS colour.",
+      "source": "types"
+    },
+    {
       "name": "view",
       "label": "view",
       "tsType": "\"month\" | \"week\" | \"day\" | \"agenda\" | undefined",

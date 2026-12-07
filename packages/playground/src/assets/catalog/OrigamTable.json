@@ -105,6 +105,20 @@
       "source": "runtime"
     },
     {
+      "name": "bgColor",
+      "label": "bgColor",
+      "tsType": "TColor",
+      "runtimeType": [
+        "String",
+        "Object",
+        "Boolean"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
       "name": "border",
       "label": "border",
       "tsType": "string | number | boolean | TDirectionBoth[] | undefined",

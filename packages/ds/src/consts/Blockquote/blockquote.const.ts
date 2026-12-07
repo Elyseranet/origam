@@ -149,11 +149,8 @@ export const BLOCKQUOTE_DEFAULTS = {
  * valeur a repli imbrique ne matche pas DU TOUT et rien ne serait emis.
  *
  * @description
- * ⚠️ `--origam-blockquote--minimal---accent-width` n'est declare par AUCUNE
- * feuille — grammaire divergente, double tiret la ou le reste du composant
- * ecrit `__`. `minimal` tombe donc toujours sur son repli `2px`. Le preset
- * porte la chaine TELLE QUELLE : la fidelite est le travail, pas la
- * correction. C'est **#1014**, et il n'est PAS corrige ici.
+ * `--origam-blockquote__minimal---accent-width` (grammaire `__`, #1014) est declare
+ * dans les feuilles (2px) : une marque peut en retoucher la largeur du filet.
  *
  * @description
  * ⚠️ `quoteMark` et `align` sont les deux moities « famille B » de ce
@@ -185,8 +182,8 @@ export const BLOCKQUOTE_VARIANT_PRESETS: TVariantPresets<TBlockquoteVariant, IBl
         fontStyle: 'var(--origam-blockquote__minimal---font-style, italic)',
         paddingBlock: 0,
         paddingInline: 'var(--origam-blockquote__minimal---padding-inline, 12px)',
-        borderInlineStart: 'var(--origam-blockquote--minimal---accent-width, 2px) solid var(--origam-blockquote---resolved-accent-color, currentColor)',
-        paddingInlineStart: 'calc(var(--origam-blockquote__minimal---padding-inline, 12px) + var(--origam-blockquote--minimal---accent-width, 2px))'
+        borderInlineStart: 'var(--origam-blockquote__minimal---accent-width, 2px) solid var(--origam-blockquote---resolved-accent-color, currentColor)',
+        paddingInlineStart: 'calc(var(--origam-blockquote__minimal---padding-inline, 12px) + var(--origam-blockquote__minimal---accent-width, 2px))'
     },
     pull: {
         fontFamily: 'serif',

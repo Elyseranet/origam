@@ -988,6 +988,7 @@
         "String"
       ],
       "required": false,
+      "defaultValue": "xl",
       "hasFactoryDefault": false,
       "control": "text",
       "source": "types"

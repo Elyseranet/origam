@@ -106805,13 +106805,6 @@
                 "descriptionFallback": "Border radius applied to the dialog content wrapper. Reset to 0 in fullscreen mode."
               },
               {
-                "type": "shadow",
-                "value": "var(--origam-shadow---xl)",
-                "tokenPath": "--origam-dialog---box-shadow",
-                "descriptionKey": "components.dialog.tokens.box_shadow",
-                "descriptionFallback": "Elevation shadow for the dialog surface."
-              },
-              {
                 "type": "number",
                 "value": "var(--origam-zIndex---modal)",
                 "tokenPath": "--origam-dialog---z-index",

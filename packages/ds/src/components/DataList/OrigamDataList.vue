@@ -315,9 +315,23 @@
 	/*********************************************************
 	 * Class & Style
 	 ********************************************************/
+	/*********************************************************
+	 * borderColorDefault
+	 *
+	 * @description
+	 * #1761 — `border` nu (`true` / mot-cle / nombre) sans `borderColor` : `useBorder` pose `currentColor` (l'encre) en inline, remplace ici par le jeton subtil.
+	 * Un shorthand (`1px solid red`) garde sa couleur.
+	 ********************************************************/
+	const borderColorDefault = computed(() => {
+		const border = props.border
+		const bare = border === true || typeof border === 'number' || (typeof border === 'string' && border !== '' && !/\s/.test(border))
+		return bare && !props.borderColor ? ['border-color: var(--origam-data-list---border-color, var(--origam-color__border---subtle))'] : []
+	})
+
 	const dataListStyles = computed(() => {
 		return [
 			borderStyles.value,
+			borderColorDefault.value,
 			paddingStyles.value,
 			marginStyles.value,
 			colorStyles.value,

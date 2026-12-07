@@ -1153,6 +1153,13 @@
       vars['--origam-calendar__toolbar---background-color'] = bg as string
     }
 
+    const bodyBg = props.bodyBgColor as string | undefined
+    if (bodyBg && isIntent(bodyBg)) {
+      vars['--origam-calendar---background-color'] = tokenStylesForIntent(bodyBg as TIntent, 'default')['background-color']
+    } else if (bodyBg && typeof bodyBg === 'string' && isCssColor(bodyBg)) {
+      vars['--origam-calendar---background-color'] = bodyBg
+    }
+
     // 2. Toolbar foreground — contrasts the painted toolbar; falls back
     //    to the `color` accent when the toolbar isn't painted.
     let headerFg: string | undefined
