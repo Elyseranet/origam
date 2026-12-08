@@ -174,7 +174,8 @@ function pushEdgeDeclarations (
  * @description
  * WIDTH KEYWORDS AND DIRECTIONS ARE EMITTED INLINE (#391). 'none' | 'thin'
  * | 'thick' — and the legacy boolean `true`, which is 'thin' (#1653: it was
- * class-only, so `<origam-alert border>` painted 0) — and 'top' | 'right' | 'bottom' | 'left' resolve to a WIDTH, so
+ * class-only, so `<origam-alert border>` painted 0) and emits the WIDTH ONLY: an
+ * inline `border-color` outranks every component colour token (#1847) — and 'top' | 'right' | 'bottom' | 'left' resolve to a WIDTH, so
  * they take the same inline path the numeric `:border="4"` form already
  * took — which is precisely why the numeric case always worked while the
  * keywords did not. The global `.origam--border-{kw}` utility is still
@@ -249,8 +250,10 @@ export function useBorder (props: IBorderProps | Ref<boolean | number | string |
         const border = isRef(props) ? props.value : props.border
         const styles: Array<string> = []
 
-        if (isUtilityBorder(border) || border === true) {
-            styles.push(`border-width: ${BORDER_KEYWORD_WIDTH[border === true ? 'thin' : border]}`)
+        if (border === true) {
+            styles.push(`border-width: ${BORDER_KEYWORD_WIDTH.thin}`)
+        } else if (isUtilityBorder(border)) {
+            styles.push(`border-width: ${BORDER_KEYWORD_WIDTH[border]}`)
             styles.push('border-style: solid')
             styles.push('border-color: currentColor')
         } else if (isDirectionBorder(border)) {

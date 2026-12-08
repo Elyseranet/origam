@@ -41,6 +41,7 @@ This project follows [Semantic Versioning](https://semver.org).
 - Charts pareto, variwide, streamgraph et range-selector : jetons sémantiques en mode sombre (#1761).
 - `ICodeOptions.highlighter` accepte `() => import('shiki')` sans cast (#1826).
 - **Site marketing** : rayon de 8px des boutons du thème geek (#1788) ; fiches `use-active` et `use-hover` fusionnées dans `use-state-flag`, l'API de référence ne sert plus une entrée masquée (#1772) ; `kind_extra` des fiches composant soldé (#1778).
+- `border: true` (prop ou thème) ne pose plus de `border-color` en ligne, régression de 2.48.8 (#1653) : la couleur de bordure de `OrigamCard`, `OrigamBtn`, `OrigamTable` et `OrigamBtnGroup` revient au jeton du composant. La largeur `thin` reste posée en ligne (#1847).
 
 ## [2.50.1] - 2026-12-06
 

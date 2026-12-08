@@ -56,6 +56,13 @@ describe('useBorder — classes-first', () => {
         expect(cls).toContain('origam--border-thin')
     })
 
+    it('boolean true → inline thin width, no border-color (#1847: the component token owns the colour)', () => {
+        const { api } = mountWith(true)
+        const styles = api().borderStyles.value
+        expect(styles.some(d => /^border-width:/.test(d))).toBe(true)
+        expect(styles.some(d => /border-color/.test(d))).toBe(false)
+    })
+
     it('direction keyword "top" → no utility class, component-local direction class', () => {
         const { api } = mountWith('top')
         const cls = api().borderClasses.value
