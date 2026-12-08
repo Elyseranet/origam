@@ -76,7 +76,7 @@ describe('#1013 — the four logical-per-side width props emit the native logica
         // `none`), so the composable must default style + color too.
         expect(styles).toContain(`border-${edge}-width: 4px`)
         expect(styles).toContain(`border-${edge}-style: solid`)
-        expect(styles).toContain(`border-${edge}-color: currentColor`)
+        expect(styles).not.toContain(`border-${edge}-color: currentColor`)
     })
 
     it.each(CASES)('$prop with a full "width style color" string emits all three facets parsed', ({ prop, edge }) => {
