@@ -6,6 +6,17 @@ import { MARKETING_SPEC_PATTERNS } from './e2e/_support/marketing-specs.const'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..', '..')
 
+/**
+ * ⛔ Playwright shards CONTIGUOUS ranges of test groups, balanced by test COUNT, not by
+ * duration. `marketing-catalog-index.spec.ts` (171 tests x ~5.6 s = ~16 min) therefore landed
+ * whole on 1-2 shards (653 s on shard 6, run 48137932155) while its neighbours ran in 5 min.
+ * CI runs the suite in two phases to scatter it: `MARKETING_HEAVY=skip` (everything else) then
+ * `MARKETING_HEAVY=only` (this file alone), each with the same `--shard=i/N`. Unset = both, as
+ * before (local runs).
+ */
+const HEAVY_SPEC = 'marketing-catalog-index.spec.ts'
+const HEAVY = process.env.MARKETING_HEAVY
+
 const MARKETING_BASE_URL = process.env.MARKETING_BASE_URL ?? 'http://localhost:3000'
 
 /**
@@ -362,7 +373,10 @@ const MARKETING_GREEN_SPECS = [
  */
 export default defineConfig({
     testDir: './e2e',
-    testMatch: process.env.MARKETING_GREEN_ONLY === '1' ? MARKETING_GREEN_SPECS : MARKETING_SPEC_PATTERNS,
+    testMatch: HEAVY === 'only'
+        ? [HEAVY_SPEC]
+        : process.env.MARKETING_GREEN_ONLY === '1' ? MARKETING_GREEN_SPECS : MARKETING_SPEC_PATTERNS,
+    testIgnore: HEAVY === 'skip' ? [HEAVY_SPEC] : undefined,
     outputDir: './e2e/.results-marketing',
 
     fullyParallel: false,

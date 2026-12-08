@@ -40,7 +40,8 @@ export default defineConfig({
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 1 : 0,
-    reporter: process.env.CI ? 'github' : 'list',
+    // `list` next to `github`: per-test durations in the job log, needed to rebalance the shards.
+    reporter: process.env.CI ? [['github'], ['list']] : 'list',
     use: {
         baseURL: `http://localhost:${PLAYGROUND_PORT}`,
         trace: 'retain-on-failure'

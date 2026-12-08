@@ -254,23 +254,111 @@ jobs:
       - name: Playwright (e2e-playground, chromium)
         run: pnpm -F @origam/tests run test:e2e:playground
 
-      # #1727 — component test bench (`e2e-bench/`), served by the BUILT host
-      # (`E2E_STATIC=1` -> `vite preview`).
-      # `build:bench` (--mode bench) is what bundles the bench's test components
-      # (`e2e-bench/_fixtures`); the plain `build` carries none of them.
-      - name: Build playground host (static, bench mode)
-        run: pnpm -F @origam/playground run build:bench
-
-      - name: Playwright (e2e-bench, static playground)
-        run: pnpm -F @origam/tests run test:e2e:bench
-        env:
-          E2E_STATIC: '1'
+      # The component bench (`e2e-bench/`) moved to the `playground-bench-build` +
+      # `playground-bench` jobs below (sharded) — it was 2249 s of this job's 2576 s.
 
       - name: Upload Playwright report (playground)
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report-playground
+          path: packages/tests/e2e-playground/.results
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # #1727 — component test bench (`e2e-bench/`), served by the BUILT host
+  # (`E2E_STATIC=1` -> `vite preview`). `build:bench` (--mode bench) is what
+  # bundles the bench's test components (`e2e-bench/_fixtures`); the plain
+  # `build` carries none of them. Built ONCE here and handed to the shards as
+  # an artifact, so the 8 shards do not each pay for a vite build.
+  playground-bench-build:
+    name: E2E bench — build (static playground)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build playground host (static, bench mode)
+        run: pnpm -F @origam/playground run build:bench
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: playground-bench-dist
+          path: packages/playground/dist
+          retention-days: 1
+          if-no-files-found: error
+
+  playground-bench:
+    name: E2E bench — component specs (Playwright / Chromium)
+    runs-on: ubuntu-latest
+    needs: playground-bench-build
+    # Sharded in 8 (Playwright `--shard=i/N`). Before: ONE runner, 2249 s of
+    # tests (run 48152226556). `fullyParallel: true` in the config makes every
+    # test its own group, so a big spec does not pin a shard. `vite preview`
+    # serves the downloaded `dist/` (`vite.host.config.ts` `outDir: 'dist'`).
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: playground-bench-dist
+          path: packages/playground/dist
+
+      - name: Resolve Playwright version
+        id: pw
+        run: |
+          version=$(cd packages/tests && node -p "require('@playwright/test/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
+
+      - name: Install Playwright Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: pnpm -F @origam/tests exec playwright install --with-deps chromium
+
+      - name: Install Playwright OS deps only
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: pnpm -F @origam/tests exec playwright install-deps chromium
+
+      - name: Playwright (e2e-bench, static playground)
+        run: pnpm -F @origam/tests run test:e2e:bench --shard=${{ matrix.shard }}/8
+        env:
+          E2E_STATIC: '1'
+
+      - name: Upload Playwright report (bench)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-bench-shard-${{ matrix.shard }}
           path: packages/tests/e2e-playground/.results
           retention-days: 7
           if-no-files-found: ignore
@@ -681,8 +769,18 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=8192
         run: pnpm -F @origam/marketing build
 
+      # Two phases, same shard index — see HEAVY_SPEC in playwright.marketing.config.ts.
+      # Separate `--output` / HTML folders: a second run wipes the first one's outputDir.
       - name: Run Playwright (marketing nav/footer, chromium)
         run: pnpm -F @origam/tests exec playwright test --config=playwright.marketing.config.ts --project=chromium --shard=${{ matrix.shard }}/8
+        env:
+          MARKETING_HEAVY: skip
+
+      - name: Run Playwright (marketing catalog index, chromium)
+        run: pnpm -F @origam/tests exec playwright test --config=playwright.marketing.config.ts --project=chromium --shard=${{ matrix.shard }}/8 --output=e2e/.results-marketing-heavy
+        env:
+          MARKETING_HEAVY: only
+          PLAYWRIGHT_HTML_REPORT: e2e/.report-marketing-heavy
 
       - name: Upload Playwright report
         if: always()
@@ -692,6 +790,8 @@ jobs:
           path: |
             packages/tests/e2e/.report-marketing
             packages/tests/e2e/.results-marketing
+            packages/tests/e2e/.report-marketing-heavy
+            packages/tests/e2e/.results-marketing-heavy
           retention-days: 7
           if-no-files-found: ignore
 
