@@ -371,6 +371,7 @@
   import {
     getForeground,
     isCssColor,
+    surfaceBackgroundFor,
     isIntent,
     parseColor,
     tokenForegroundForIntent,
@@ -1147,18 +1148,11 @@
 
     // 1. Toolbar paint — the HEADER only. Never the root, so no view
     //    (month / week / day / agenda) ever tints its body.
-    if (bgIntent) {
-      vars['--origam-calendar__toolbar---background-color'] = tokenStylesForIntent(bg as TIntent, 'default')['background-color']
-    } else if (bgCss) {
-      vars['--origam-calendar__toolbar---background-color'] = bg as string
-    }
+    const toolbarBg = surfaceBackgroundFor(bg)
+    if (toolbarBg) vars['--origam-calendar__toolbar---background-color'] = toolbarBg
 
-    const bodyBg = props.bodyBgColor as string | undefined
-    if (bodyBg && isIntent(bodyBg)) {
-      vars['--origam-calendar---background-color'] = tokenStylesForIntent(bodyBg as TIntent, 'default')['background-color']
-    } else if (bodyBg && typeof bodyBg === 'string' && isCssColor(bodyBg)) {
-      vars['--origam-calendar---background-color'] = bodyBg
-    }
+    const bodyBg = surfaceBackgroundFor(props.bodyBgColor as string | undefined)
+    if (bodyBg) vars['--origam-calendar---background-color'] = bodyBg
 
     // 2. Toolbar foreground — contrasts the painted toolbar; falls back
     //    to the `color` accent when the toolbar isn't painted.

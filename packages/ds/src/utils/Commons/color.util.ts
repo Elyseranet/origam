@@ -907,6 +907,19 @@ export function rawBgExprWithState (raw: string, role: TBgFgRole): string {
 }
 
 /*********************************************************
+ * surfaceBackgroundFor
+ *
+ * @description
+ * Resolve the background a colour prop paints on a surface: the intent's
+ * default background token, the raw CSS colour, or `undefined`.
+ ********************************************************/
+export function surfaceBackgroundFor (value?: string | null): string | undefined {
+    if (!value) return undefined
+    if (isIntent(value as TIntent)) return tokenStylesForIntent(value as TIntent, BG_FG_ROLE.DEFAULT)['background-color']
+    return isCssColor(value) ? value : undefined
+}
+
+/*********************************************************
  * tokenForegroundForIntent
  *
  * @description
