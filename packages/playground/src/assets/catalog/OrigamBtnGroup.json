@@ -934,20 +934,11 @@
     {
       "name": "variant",
       "label": "variant",
-      "tsType": "\"text\" | \"flat\" | \"elevated\" | \"tonal\" | \"outlined\" | \"plain\" | \"ghost\" | undefined",
+      "tsType": "\"text\" | \"tonal\" | \"flat\" | TAnyString | \"elevated\" | \"outlined\" | \"plain\" | \"ghost\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
-      "options": [
-        "text",
-        "flat",
-        "elevated",
-        "tonal",
-        "outlined",
-        "plain",
-        "ghost"
-      ],
-      "control": "select",
+      "control": "text",
       "source": "types"
     },
     {

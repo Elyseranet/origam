@@ -3,6 +3,7 @@ import type {
     IBgColorProps,
     IColorProps
 } from '../Commons/color.interface'
+import type { TAnyString } from '../../types/Commons/commons.type'
 import type { IBorderProps } from '../Commons/border.interface'
 import type {
     ICommonsComponentProps,
@@ -60,7 +61,7 @@ export interface IBlockquoteProps extends ICommonsComponentProps, ITagProps, ICo
      *
      * @default 'default'
      */
-    variant?: TBlockquoteVariant
+    variant?: TBlockquoteVariant | TAnyString
     /**
      * Author of the citation. Rendered after the body as `— Author`.
      * When `source` is also set, the two are joined with a comma.

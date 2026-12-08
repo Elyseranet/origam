@@ -1320,7 +1320,7 @@
 	 ********************************************************/
 
 	const textFieldProps = computed(() => {
-		return filterPropsOf(OrigamTextField, props, ['class', 'id', 'style', 'counterValue', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused'])
+		return filterPropsOf(OrigamTextField, props, ['class', 'id', 'style', 'counterValue', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused', 'autocomplete', 'multiple'])
 	})
 
 	// The dropdown rows must sit on the same height rung as the control, so the

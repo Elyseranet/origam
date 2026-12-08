@@ -23,6 +23,8 @@ This project follows [Semantic Versioning](https://semver.org).
 - `OrigamTextField` : prop typée `inputMode` (`none | text | decimal | numeric | tel | search | email | url`), relayée à l'`<input>`. Le type la refusait alors que l'attribut passait au runtime ; `inputmode="numeric"` n'était plus accepté par vue-tsc depuis la publication des `.vue.d.ts` en 2.50.1 (#1850).
 - `OrigamTextField` : prop typée `pattern` (string), relayée à l'`<input>` ; `vue-tsc` la refusait alors que l'attribut passait au runtime (#1850).
 - `OrigamTextField` : props typées `maxlength`, `minlength` (nombre ou chaîne) et `spellcheck` (booléen, sans valeur par défaut : le navigateur décide), relayées à l'`<input>` (#1850). `maxlength` est lu depuis la prop et non plus depuis `$attrs` pour le maximum du compteur : même comportement.
+- `OrigamTextField` : props typées `autocomplete` (chaîne native), `autocapitalize`, `enterkeyhint`, `min`, `max`, `step`, `list`, `multiple`, `accept`, relayées à l'`<input>` (#1857). `OrigamSelect` exclut `autocomplete` de l'héritage et garde son booléen combobox (il n'est pas relayé comme `autocomplete="true"`). `size` reste volontairement non déclaré : il entre en collision avec la prop `size` du DS. `OrigamPasswordField` relaie les attributs pertinents à son `<input>` et n'hérite pas de `min`/`max`/`step`/`list`/`multiple`/`accept`.
+- `variant` d'`OrigamBtn`, `OrigamBtnGroup`, `OrigamBtnToggle`, `OrigamKbd` et `OrigamBlockquote` accepte désormais, en plus des variants intégrés (autocomplétion conservée), un nom de preset déclaré par un thème (`theme.variants`). vue-tsc refusait ces noms depuis la publication des `.vue.d.ts` en 2.50.1 (#1849).
 
 ---
 

@@ -810,7 +810,7 @@
 	 ********************************************************/
 
 	const textFieldProps = computed(() => {
-		return filterPropsOf(OrigamTextField, props, ['modelValue', 'class', 'style', 'validationValue'])
+		return filterPropsOf(OrigamTextField, props, ['modelValue', 'class', 'style', 'validationValue', 'min', 'max', 'step'])
 	})
 
 	/*********************************************************

@@ -7,19 +7,12 @@
     {
       "name": "variant",
       "label": "variant",
-      "tsType": "\"default\" | \"elegant\" | \"quoted\" | \"minimal\" | \"pull\" | undefined",
+      "tsType": "\"default\" | TAnyString | \"minimal\" | \"elegant\" | \"quoted\" | \"pull\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "default",
       "hasFactoryDefault": false,
-      "options": [
-        "default",
-        "elegant",
-        "quoted",
-        "minimal",
-        "pull"
-      ],
-      "control": "select",
+      "control": "text",
       "description": "Visual variant. See `TBlockquoteVariant` for the per-variant\ntypographic contract.",
       "source": "types"
     },
