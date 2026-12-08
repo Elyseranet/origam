@@ -147,6 +147,42 @@
       "source": "types"
     },
     {
+      "name": "maxlength",
+      "label": "maxlength",
+      "tsType": "string | number | undefined",
+      "runtimeType": [
+        "Number",
+        "String"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "minlength",
+      "label": "minlength",
+      "tsType": "string | number | undefined",
+      "runtimeType": [
+        "Number",
+        "String"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "spellcheck",
+      "label": "spellcheck",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
+    },
+    {
       "name": "modelModifiers",
       "label": "modelModifiers",
       "tsType": "string | boolean | undefined",

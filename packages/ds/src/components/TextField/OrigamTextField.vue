@@ -93,6 +93,9 @@
 									:role="role"
 									:inputmode="inputMode"
 									:pattern="pattern"
+									:maxlength="maxlength"
+									:minlength="minlength"
+									:spellcheck="spellcheck"
 									:size="1"
 									:type="resolvedInputType"
 									:value="displayValue"
@@ -253,6 +256,7 @@
 
 	const props = withDefaults(defineProps<ITextFieldProps>(), {
 		type: TEXT_FIELD_TYPE.TEXT,
+		spellcheck: undefined,
 		centerAffix: true,
 		direction: DIRECTION.HORIZONTAL,
 		density: DENSITY.DEFAULT,
@@ -312,7 +316,7 @@
 		return (model.value ?? '').toString().length
 	})
 	const max = computed(() => {
-		if (attrs.maxlength) return attrs.maxlength as unknown as undefined
+		if (props.maxlength) return props.maxlength as unknown as undefined
 
 		if (!props.counter || (typeof props.counter !== 'number' && typeof props.counter !== 'string')) {
 			return undefined

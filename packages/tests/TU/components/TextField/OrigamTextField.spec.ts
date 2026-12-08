@@ -287,3 +287,30 @@ describe('OrigamTextField — pattern prop (#1850)', () => {
         expect(mountTextField().find('input').attributes('pattern')).toBeUndefined()
     })
 })
+
+describe('OrigamTextField — maxlength / minlength / spellcheck props (#1850)', () => {
+    it('are typed props of ITextFieldProps', () => {
+        expectTypeOf<ITextFieldProps['maxlength']>().toEqualTypeOf<number | string | undefined>()
+        expectTypeOf<ITextFieldProps['minlength']>().toEqualTypeOf<number | string | undefined>()
+        expectTypeOf<ITextFieldProps['spellcheck']>().toEqualTypeOf<boolean | undefined>()
+    })
+
+    it('render the native attributes on the input', () => {
+        const input = mountTextField({ props: { maxlength: 6, minlength: '2', spellcheck: false } }).find('input')
+        expect(input.attributes('maxlength')).toBe('6')
+        expect(input.attributes('minlength')).toBe('2')
+        expect(input.attributes('spellcheck')).toBe('false')
+    })
+
+    it('render none of them when the props are absent (spellcheck keeps the browser default)', () => {
+        const input = mountTextField().find('input')
+        expect(input.attributes('maxlength')).toBeUndefined()
+        expect(input.attributes('minlength')).toBeUndefined()
+        expect(input.attributes('spellcheck')).toBeUndefined()
+    })
+
+    it('maxlength still drives the counter maximum', () => {
+        const wrapper = mountTextField({ props: { maxlength: 8, counter: true, modelValue: 'abc' } })
+        expect(wrapper.find('[data-cy="origam-counter"]').text()).toBe('3/8')
+    })
+})

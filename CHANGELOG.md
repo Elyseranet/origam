@@ -22,6 +22,7 @@ This project follows [Semantic Versioning](https://semver.org).
 
 - `OrigamTextField` : prop typée `inputMode` (`none | text | decimal | numeric | tel | search | email | url`), relayée à l'`<input>`. Le type la refusait alors que l'attribut passait au runtime ; `inputmode="numeric"` n'était plus accepté par vue-tsc depuis la publication des `.vue.d.ts` en 2.50.1 (#1850).
 - `OrigamTextField` : prop typée `pattern` (string), relayée à l'`<input>` ; `vue-tsc` la refusait alors que l'attribut passait au runtime (#1850).
+- `OrigamTextField` : props typées `maxlength`, `minlength` (nombre ou chaîne) et `spellcheck` (booléen, sans valeur par défaut : le navigateur décide), relayées à l'`<input>` (#1850). `maxlength` est lu depuis la prop et non plus depuis `$attrs` pour le maximum du compteur : même comportement.
 
 ---
 
