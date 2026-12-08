@@ -67,7 +67,7 @@
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -160,7 +160,7 @@
 
 		if (!wasPropPassed('multiple')) excludes.push('multiple')
 
-		return filterPropsOf(OrigamCheckboxBtn, props, excludes)
+		return pickPassed(filterPropsOf(OrigamCheckboxBtn, props, excludes), wasPropPassed)
 	})
 
 	/*********************************************************

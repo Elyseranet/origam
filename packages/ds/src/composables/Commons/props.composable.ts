@@ -93,3 +93,19 @@ export function filterPropsOf (
     const declared = (component as { props?: unknown }).props
     return pickDeclared(properties, Array.isArray(declared) ? declared : Object.keys(declared ?? {}), excludes)
 }
+
+/*********************************************************
+ * pickPassed — #1848 / #1854
+ *
+ * Keeps, among relayed props, only those the consumer (or the theme) set on
+ * the relaying component. Vue resolves every unset boolean-typed prop to
+ * `false` and `withDefaults` fills the rest, so relaying `filterPropsOf`'s
+ * raw output makes the receiving group believe they were passed and impose
+ * them on its children, over the children's themed values.
+ ********************************************************/
+export function pickPassed (
+    relayed: Record<string, unknown>,
+    wasPropPassed: (key: string) => boolean
+): Record<string, unknown> {
+    return Object.fromEntries(Object.entries(relayed).filter(([key]) => wasPropPassed(key)))
+}
