@@ -16,6 +16,12 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **Typage des variants déclarés par un thème** : `IOrigamVariantRegistry`, interface vide et augmentable, exportée par `origam/interfaces`. Un projet y déclare, par balise, les noms de presets de son `theme.variants` (`declare module 'origam/interfaces' { interface IOrigamVariantRegistry { 'origam-btn': 'primary' | 'danger' } }`) ; la prop `variant` de `OrigamBtn`, `OrigamBtnGroup`, `OrigamField` et `OrigamConfirmWrapper` accepte alors ces noms en plus des valeurs natives. Sans augmentation, rien ne change : l'union reste fermée et un nom inconnu reste refusé par vue-tsc (#1849).
+
 ## [2.50.2] - 2026-12-07
 
 ### Changed — rendus et comportements modifiés (à lire avant de monter de version)

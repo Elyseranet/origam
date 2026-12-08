@@ -31,7 +31,7 @@ import type { IInputVariantProps } from '../Commons/variant.interface'
  */
 export interface IConfirmWrapperProps extends ICommonsComponentProps,
     IAdjacentProps, IDirectionProps, IColorProps, IDensityProps,
-    IRoundedProps, IElevationProps, IInputVariantProps, IFocusProps {
+    IRoundedProps, IElevationProps, IInputVariantProps<'origam-confirm-wrapper'>, IFocusProps {
     modelValue?: any
     confirm?: any
     field?: string

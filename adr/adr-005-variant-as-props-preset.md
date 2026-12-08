@@ -639,6 +639,35 @@ questions this ADR does not answer: name collisions with DS variants, typing of
 an open-ended set against `TVariant`, and how the Theme Builder would author
 one. Worth its own ADR once the pilot lands.
 
+#### Typing of consumer-authored names (#1849)
+
+Since 2.50.1 ships the `.vue.d.ts`, the closed `TVariant` union made vue-tsc
+reject every preset name a theme declares under `variants`. The typing answer
+is an **augmentable registry**, not an open `string`:
+
+```ts
+declare module 'origam/interfaces' {
+    interface IOrigamVariantRegistry {
+        'origam-btn': 'primary' | 'secondary' | 'danger'
+    }
+}
+```
+
+- One key per component tag (the same key as `IOrigamTheme.variants`), the
+  value is the union of names declared for that tag. Empty by default: no
+  augmentation, no change.
+- The `variant` prop is `TVariantName<tag, native values>` — native values
+  plus the registry entry for that tag. An unknown name stays refused, and a
+  name declared for `origam-btn` does not leak to `origam-btn-group`.
+- Wired on `OrigamBtn`, `OrigamBtnGroup` (`IActionVariantProps<tag>`), and
+  `OrigamField`, `OrigamConfirmWrapper` (`IInputVariantProps<tag>`).
+  `OrigamNumberField` and `OrigamOtpInputField` inherit `variant` from
+  `IFieldProps`, so they read the `origam-field` entry.
+- `IOrigamTheme.variants` itself stays `Record<string, …>`: the registry is
+  the type-level declaration, the theme is the runtime one, and the consumer
+  keeps both in step (for instance by deriving the union from the theme with
+  `keyof`).
+
 ---
 
 ## Related
