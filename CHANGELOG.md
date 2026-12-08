@@ -40,6 +40,7 @@ This project follows [Semantic Versioning](https://semver.org).
 - `OrigamBottomNav` : `elevation` s'applique (#1753).
 - Charts pareto, variwide, streamgraph et range-selector : jetons sémantiques en mode sombre (#1761).
 - `ICodeOptions.highlighter` accepte `() => import('shiki')` sans cast (#1826).
+- `OrigamBtnToggle` : le segment actif retrouve son fond et sa couleur d'état actif (régression de 2.50.1, #1239). Les défauts du toggle (`active`, `hover`, `density`…) ne sont plus relayés aux boutons comme s'ils venaient du consommateur (#1848).
 - **Site marketing** : rayon de 8px des boutons du thème geek (#1788) ; fiches `use-active` et `use-hover` fusionnées dans `use-state-flag`, l'API de référence ne sert plus une entrée masquée (#1772) ; `kind_extra` des fiches composant soldé (#1778).
 
 ## [2.50.1] - 2026-12-06

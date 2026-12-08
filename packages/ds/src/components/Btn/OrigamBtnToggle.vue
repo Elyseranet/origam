@@ -35,10 +35,11 @@
 	import OrigamBtnGroup from './OrigamBtnGroup.vue'
 
 	import { useGroup } from '../../composables/Commons/group.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { DEFAULT_RELAY_EXCLUDES, filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
-	import { ORIGAM_BTN_TOGGLE_KEY } from '../../consts/Btn/btn-toggle.const'
+	import { BTN_TOGGLE_PASSED_ONLY_KEYS, ORIGAM_BTN_TOGGLE_KEY } from '../../consts/Btn/btn-toggle.const'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
 
@@ -77,8 +78,18 @@
 	 * Forwarded props
 	 ********************************************************/
 
+	/*********************************************************
+	 * Passed-only relay
+	 *
+	 * @description
+	 * The toggle's own defaults and Vue's boolean `false` coercion (`hover`, `active`…) are not consumer input: relayed as bound props, the group reads them as passed and clobbers its buttons' state/theme defaults (#1848).
+	 ********************************************************/
+	const wasPropPassed = usePassedProps(props)
 	const btnGroupProps = computed(() => {
-		return filterPropsOf(OrigamBtnGroup, props)
+		return filterPropsOf(OrigamBtnGroup, props, [
+			...DEFAULT_RELAY_EXCLUDES,
+			...BTN_TOGGLE_PASSED_ONLY_KEYS.filter(key => !wasPropPassed(key))
+		])
 	})
 
 	/*********************************************************

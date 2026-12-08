@@ -23,7 +23,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         type: 'patch',
         breaking: false,
         summaryKey: 'changelog.versions.v2502.summary',
-        summaryFallback: '4 additions, 1 change and 6 fixes. See the full changelog for detail.',
+        summaryFallback: '4 additions, 1 change and 7 fixes. See the full changelog for detail.',
         highlights: [
             { type: 'changed', textKey: 'changelog.versions.v2502.h1', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
             { type: 'added', textKey: 'changelog.versions.v2502.h2', textFallback: 'OrigamPagination : activeColor et activeBgColor teintent la page active seule (#1658).' },

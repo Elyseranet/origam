@@ -55,13 +55,13 @@ import { ExtractPropTypes } from "vue"
 export function useProps<T extends object> (props: T): IFilterPropsOptions<T> {
     const filterProps = <U extends Partial<ExtractPropTypes<T>>> (
         properties: U,
-        excludes: string[] = defaultExcludes
+        excludes: string[] = DEFAULT_RELAY_EXCLUDES
     ) => pickDeclared(properties, Object.keys(props), excludes) as Partial<U>
 
     return {filterProps, props}
 }
 
-const defaultExcludes = ['class', 'style', 'id']
+export const DEFAULT_RELAY_EXCLUDES = ['class', 'style', 'id']
 
 function pickDeclared (properties: object, declared: string[], excludes: string[]) {
     const propKeys = declared.filter(key => !excludes.includes(key)) as never[]
@@ -88,7 +88,7 @@ function pickDeclared (properties: object, declared: string[], excludes: string[
 export function filterPropsOf (
     component: object,
     properties: object,
-    excludes: string[] = defaultExcludes
+    excludes: string[] = DEFAULT_RELAY_EXCLUDES
 ): Record<string, unknown> {
     const declared = (component as { props?: unknown }).props
     return pickDeclared(properties, Array.isArray(declared) ? declared : Object.keys(declared ?? {}), excludes)
