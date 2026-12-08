@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.2',
+        date: '2026-12-07',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2502.summary',
+        summaryFallback: '4 additions, 1 change and 6 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'changed', textKey: 'changelog.versions.v2502.h1', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'added', textKey: 'changelog.versions.v2502.h2', textFallback: 'OrigamPagination : activeColor et activeBgColor teintent la page active seule (#1658).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2502.h3', textFallback: 'OrigamList : le tabstop de la racine n\'est posé que si la liste porte une action (#1601).' },
+            { type: 'added', textKey: 'changelog.versions.v2502.h4', textFallback: 'OrigamCalendar : bodyBgColor peint le corps ; bgColor ne peint toujours que la barre d\'outils (#1761).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2502.h5', textFallback: 'OrigamDataList : bordure border---subtle (#1761).' },
+            { type: 'added', textKey: 'changelog.versions.v2502.h6', textFallback: 'OrigamTable / OrigamDataTable : bgColor peint la surface (#1761).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.1',
         date: '2026-12-06',
         type: 'patch',

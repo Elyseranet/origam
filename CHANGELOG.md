@@ -16,6 +16,32 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.2] - 2026-12-07
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- `OrigamCheckbox`, `OrigamRadio`, `OrigamSwitch` (via `OrigamSelectionControl`) : `color` ne teinte plus le libellé, seul le contrôle est coloré (#1657).
+- `OrigamDialog` : une seule ombre. La carte porte `elevation` `xl` par défaut ; l'ombre du conteneur et le jeton `--origam-dialog---box-shadow` sont retirés (#1753).
+- Groupes (`OrigamExpansionPanels` et autres) : une prop posée par le thème sur un groupe est désormais propagée aux enfants (#1660).
+- `OrigamBtn` variante `ghost` : `--origam-btn--ghost---color` n'est plus déclaré dans les feuilles. Il reste lu avec un repli, la couleur se règle par la prop `color` (#1098).
+- `OrigamBlockquote` variante `minimal` : le jeton du filet est renommé `--origam-blockquote__minimal---accent-width` ; l'ancien nom n'était déclaré par aucune feuille (#1014).
+
+### Added
+
+- `OrigamPagination` : `activeColor` et `activeBgColor` teintent la page active seule (#1658).
+- `OrigamCalendar` : `bodyBgColor` peint le corps ; `bgColor` ne peint toujours que la barre d'outils (#1761).
+- `OrigamTable` / `OrigamDataTable` : `bgColor` peint la surface (#1761).
+- `OrigamTransition` : déclare `name` et `mode` (#1778).
+
+### Fixed
+
+- `OrigamList` : le tabstop de la racine n'est posé que si la liste porte une action (#1601).
+- `OrigamDataList` : bordure `border---subtle` (#1761).
+- `OrigamBottomNav` : `elevation` s'applique (#1753).
+- Charts pareto, variwide, streamgraph et range-selector : jetons sémantiques en mode sombre (#1761).
+- `ICodeOptions.highlighter` accepte `() => import('shiki')` sans cast (#1826).
+- **Site marketing** : rayon de 8px des boutons du thème geek (#1788) ; fiches `use-active` et `use-hover` fusionnées dans `use-state-flag`, l'API de référence ne sert plus une entrée masquée (#1772) ; `kind_extra` des fiches composant soldé (#1778).
+
 ## [2.50.1] - 2026-12-06
 
 ### Changed — comportements par défaut modifiés (à lire avant de monter de version)
