@@ -16,6 +16,14 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- `OrigamTextField` : prop typée `inputMode` (`none | text | decimal | numeric | tel | search | email | url`), relayée à l'`<input>`. Le type la refusait alors que l'attribut passait au runtime ; `inputmode="numeric"` n'était plus accepté par vue-tsc depuis la publication des `.vue.d.ts` en 2.50.1 (#1850).
+
+---
+
 ## [2.50.2] - 2026-12-07
 
 ### Changed — rendus et comportements modifiés (à lire avant de monter de version)

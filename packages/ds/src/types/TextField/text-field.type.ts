@@ -6,6 +6,8 @@ import type { TAnyString } from '../Commons/commons.type'
 
 export type TTextFieldType = `${TEXT_FIELD_TYPE}`
 
+export type TTextFieldInputMode = 'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url'
+
 export type TOrigamTextField = InstanceType<typeof OrigamTextField>
 
 

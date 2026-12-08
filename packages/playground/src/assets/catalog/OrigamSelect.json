@@ -394,6 +394,26 @@
       "source": "types"
     },
     {
+      "name": "inputMode",
+      "label": "inputMode",
+      "tsType": "TTextFieldInputMode | undefined",
+      "runtimeType": null,
+      "required": false,
+      "hasFactoryDefault": false,
+      "options": [
+        "none",
+        "text",
+        "email",
+        "search",
+        "tel",
+        "url",
+        "decimal",
+        "numeric"
+      ],
+      "control": "select",
+      "source": "alias"
+    },
+    {
       "name": "modelModifiers",
       "label": "modelModifiers",
       "tsType": "string | boolean | undefined",

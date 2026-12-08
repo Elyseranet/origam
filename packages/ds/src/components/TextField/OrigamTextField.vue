@@ -91,6 +91,7 @@
 									:required="required || undefined"
 									:aria-required="required ? 'true' : undefined"
 									:role="role"
+									:inputmode="inputMode"
 									:size="1"
 									:type="resolvedInputType"
 									:value="displayValue"

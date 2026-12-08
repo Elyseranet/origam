@@ -22,6 +22,7 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 
 import type {
     TMask,
+    TTextFieldInputMode,
     TTextFieldType
 } from '../../types/TextField/text-field.type'
 
@@ -34,6 +35,7 @@ export interface ITextFieldProps extends ICommonsComponentProps, IColorProps, ID
     persistentCounter?: boolean
     role?: string
     type?: TTextFieldType
+    inputMode?: TTextFieldInputMode
     modelModifiers?: string | boolean
     /**
      * Mask spec — built-in preset key (`'phone:fr'`, …), a
