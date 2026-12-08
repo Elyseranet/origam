@@ -224,7 +224,7 @@
       "name": "inputMode",
       "label": "inputMode",
       "tsType": "TTextFieldInputMode | undefined",
-      "runtimeType": null,
+      "runtimeType": "String",
       "required": false,
       "hasFactoryDefault": false,
       "options": [
@@ -239,6 +239,16 @@
       ],
       "control": "select",
       "source": "alias"
+    },
+    {
+      "name": "pattern",
+      "label": "pattern",
+      "tsType": "string | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
     },
     {
       "name": "modelModifiers",

@@ -92,6 +92,7 @@
 									:aria-required="required ? 'true' : undefined"
 									:role="role"
 									:inputmode="inputMode"
+									:pattern="pattern"
 									:size="1"
 									:type="resolvedInputType"
 									:value="displayValue"

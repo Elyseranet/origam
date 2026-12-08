@@ -272,3 +272,18 @@ describe('OrigamTextField — inputMode prop (#1850)', () => {
         expect(wrapper.find('input').attributes('inputmode')).toBeUndefined()
     })
 })
+
+describe('OrigamTextField — pattern prop (#1850)', () => {
+    it('is a typed string prop of ITextFieldProps', () => {
+        expectTypeOf<ITextFieldProps['pattern']>().toEqualTypeOf<string | undefined>()
+    })
+
+    it('renders the pattern attribute on the native input', () => {
+        const wrapper = mountTextField({ props: { pattern: '[0-9]{6}' } })
+        expect(wrapper.find('input').attributes('pattern')).toBe('[0-9]{6}')
+    })
+
+    it('renders no pattern attribute when the prop is absent', () => {
+        expect(mountTextField().find('input').attributes('pattern')).toBeUndefined()
+    })
+})

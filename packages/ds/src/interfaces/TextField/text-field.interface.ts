@@ -36,6 +36,7 @@ export interface ITextFieldProps extends ICommonsComponentProps, IColorProps, ID
     role?: string
     type?: TTextFieldType
     inputMode?: TTextFieldInputMode
+    pattern?: string
     modelModifiers?: string | boolean
     /**
      * Mask spec — built-in preset key (`'phone:fr'`, …), a
