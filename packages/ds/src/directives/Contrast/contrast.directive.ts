@@ -1,6 +1,6 @@
 import type { Directive, DirectiveBinding } from 'vue'
 
-import type { IContrastOptions, IContrastScheduled } from '../../interfaces/Commons/commons.interface'
+import type { IContrastBatch, IContrastOptions, IContrastScheduled } from '../../interfaces/Commons/commons.interface'
 
 /**
  * Module-level contrast config, set once by `createOrigam({ contrast })`.
@@ -207,39 +207,59 @@ function mustAbstain (style: CSSStyleDeclaration, parts: TRgba | null): boolean 
 }
 
 /*********************************************************
- * compositeLayers
+ * styleOf
  *
  * @description
- * Alpha-composite the collected layers over their opaque base, white when the
- * walk ended on a translucent layer.
+ * `getComputedStyle` handle of a node, shared across a flush (#1638): the
+ * handle is live, so one call per node answers every later read of the frame
+ * instead of one call per element x ancestor.
  ********************************************************/
-function compositeLayers (layers: TRgba[]): string {
-    const deepest = layers[layers.length - 1]
-    let acc: TRgba = deepest.a >= 1 ? layers.pop()! : { r: 255, g: 255, b: 255, a: 1 }
-
-    for (let i = layers.length - 1; i >= 0; i -= 1) {
-        acc = over(layers[i], acc)
+function styleOf (node: Element, batch?: IContrastBatch): CSSStyleDeclaration {
+    let style = batch?.styles.get(node)
+    if (!style) {
+        style = getComputedStyle(node)
+        batch?.styles.set(node, style)
     }
-
-    return `rgb(${Math.round(acc.r)}, ${Math.round(acc.g)}, ${Math.round(acc.b)})`
+    return style
 }
 
-function resolvePaintedBackground (el: HTMLElement): string | null {
-    const layers: TRgba[] = []
-    let node: HTMLElement | null = el
+/*********************************************************
+ * paintedBackgroundOf
+ *
+ * @description
+ * Unrounded opaque background a node's text sits on: the node's own layer
+ * composited over what its parent resolves to. Same sequential `over` as the
+ * layer-by-layer walk it replaces, so the result is identical; the parent's
+ * answer is memoised per flush, which is what stops the cost growing with
+ * element count (#1638). `false` = abstain, `null` = nothing painted.
+ ********************************************************/
+function paintedBackgroundOf (node: HTMLElement | null, batch?: IContrastBatch): TRgba | null | false {
+    if (!node) return null
 
-    while (node) {
-        const style = getComputedStyle(node)
-        const parts = rgbaParts(toRgb(style.backgroundColor))
-        if (mustAbstain(style, parts)) return null
-        if (parts && parts.a > 0) {
-            layers.push(parts)
-            if (parts.a >= 1) break
-        }
-        node = node.parentElement
+    const memo = batch?.backgrounds.get(node)
+    if (memo !== undefined) return memo
+
+    const style = styleOf(node, batch)
+    const parts = rgbaParts(toRgb(style.backgroundColor))
+    let result: TRgba | null | false
+
+    if (mustAbstain(style, parts)) result = false
+    else if (!parts || parts.a <= 0) result = paintedBackgroundOf(node.parentElement, batch)
+    else if (parts.a >= 1) result = parts
+    else {
+        const below = paintedBackgroundOf(node.parentElement, batch)
+        result = below === false ? false : over(parts, below ?? { r: 255, g: 255, b: 255, a: 1 })
     }
 
-    return layers.length ? compositeLayers(layers) : null
+    batch?.backgrounds.set(node, result)
+    return result
+}
+
+function resolvePaintedBackground (el: HTMLElement, batch?: IContrastBatch): string | null {
+    const acc = paintedBackgroundOf(el, batch)
+    if (!acc) return null
+
+    return `rgb(${Math.round(acc.r)}, ${Math.round(acc.g)}, ${Math.round(acc.b)})`
 }
 
 function channelsOf (rgb: string | null): [number, number, number] | null {
@@ -274,11 +294,24 @@ function wcagRatio (a: [number, number, number], b: [number, number, number]): n
 const WHITE: [number, number, number] = [255, 255, 255]
 const BLACK: [number, number, number] = [0, 0, 0]
 
-function enforceContrast (el: HTMLElement, enabled: boolean): void {
+/*********************************************************
+ * write
+ *
+ * @description
+ * Inside a flush the DOM writes wait until every element has been measured
+ * (#1638): a write between two measures dirties style, and the next read then
+ * pays a recalculation per element. Outside a flush it applies at once.
+ ********************************************************/
+function write (apply: () => void, batch?: IContrastBatch): void {
+    if (batch) batch.writes.push(apply)
+    else apply()
+}
+
+function enforceContrast (el: HTMLElement, enabled: boolean, batch?: IContrastBatch): void {
     // The directive's own per-binding override flag prevents the `updated`
     // hook from re-processing the colour we just forced.
     const wasFixed = el.dataset.origamContrastFixed === 'true'
-    delete el.dataset.origamContrastFixed
+    write(() => { delete el.dataset.origamContrastFixed }, batch)
 
     if (!enabled || typeof window === 'undefined') {
         /*********************************************************
@@ -287,7 +320,7 @@ function enforceContrast (el: HTMLElement, enabled: boolean): void {
          * @description
          * A Btn that becomes disabled opts out: drop the colour we forced.
          ********************************************************/
-        if (wasFixed) el.style.removeProperty('color')
+        if (wasFixed) write(() => el.style.removeProperty('color'), batch)
         return
     }
 
@@ -303,10 +336,10 @@ function enforceContrast (el: HTMLElement, enabled: boolean): void {
     // our `!important`), so by the time this runs in rAF the element already
     // reflects the real, current colour — we just re-measure and re-fix.
 
-    const bg = channelsOf(resolvePaintedBackground(el))
+    const bg = channelsOf(resolvePaintedBackground(el, batch))
     if (!bg) return
 
-    const fg = channelsOf(toRgb(getComputedStyle(el).color))
+    const fg = channelsOf(toRgb(styleOf(el, batch).color))
     if (!fg) return
 
     const ratio = wcagRatio(fg, bg)
@@ -315,8 +348,10 @@ function enforceContrast (el: HTMLElement, enabled: boolean): void {
     // Force the black / white that maximises the WCAG ratio against the
     // surface — white only wins on dark fills, black wins on light ones.
     const better = wcagRatio(WHITE, bg) >= wcagRatio(BLACK, bg) ? '#fff' : '#000'
-    el.style.setProperty('color', better, 'important')
-    el.dataset.origamContrastFixed = 'true'
+    write(() => {
+        el.style.setProperty('color', better, 'important')
+        el.dataset.origamContrastFixed = 'true'
+    }, batch)
 
 
     /*********************************************************
@@ -402,10 +437,42 @@ function declaredTransitionMs (el: HTMLElement): number {
     return longest
 }
 
-function runningColorTransitions (el: HTMLElement): Animation[] {
+/*********************************************************
+ * colorTransitionsByTarget
+ *
+ * @description
+ * ONE `document.getAnimations()` per flush instead of one `getAnimations()` per
+ * element x ancestor (#1638). Built after the first style recalculation of the
+ * flush, which starts the pending transitions; the flush's writes come last, so
+ * none of them can start one mid-flush.
+ ********************************************************/
+function colorTransitionsByTarget (batch: IContrastBatch): Map<Element, Animation[]> {
+    if (batch.transitions) return batch.transitions
+
+    const byTarget = new Map<Element, Animation[]>()
+
+    for (const animation of document.getAnimations()) {
+        const property = (animation as Animation & { transitionProperty?: string }).transitionProperty
+        const target = (animation.effect as KeyframeEffect | null)?.target
+        if (!target || !property || !COLOR_TRANSITION_PROPERTIES.has(property) || animation.playState === 'finished') continue
+
+        byTarget.set(target, [...(byTarget.get(target) ?? []), animation])
+    }
+
+    batch.transitions = byTarget
+    return byTarget
+}
+
+function runningColorTransitions (el: HTMLElement, batch?: IContrastBatch): Animation[] {
     const found: Animation[] = []
+    const byTarget = batch ? colorTransitionsByTarget(batch) : null
 
     for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+        if (byTarget) {
+            found.push(...(byTarget.get(node) ?? []))
+            continue
+        }
+
         for (const animation of node.getAnimations()) {
             const property = (animation as Animation & { transitionProperty?: string }).transitionProperty
             if (property && COLOR_TRANSITION_PROPERTIES.has(property) && animation.playState !== 'finished') {
@@ -427,17 +494,17 @@ function runningColorTransitions (el: HTMLElement): Animation[] {
  * (and checked by the caller) rather than discarded: an empty value means the
  * element is detached or not rendered, so there is nothing to measure.
  ********************************************************/
-function forceStyleRecalc (el: HTMLElement): string {
-    return getComputedStyle(el).color
+function forceStyleRecalc (el: HTMLElement, batch?: IContrastBatch): string {
+    return styleOf(el, batch).color
 }
 
-function settleThenEnforce (el: HTMLElement, enabled: boolean, pending: IContrastScheduled, pass = 0): void {
+function settleThenEnforce (el: HTMLElement, enabled: boolean, pending: IContrastScheduled, pass = 0, batch?: IContrastBatch): void {
     if (pending.cancelled) return
 
-    if (!forceStyleRecalc(el)) return
+    if (!forceStyleRecalc(el, batch)) return
 
     if (typeof el.getAnimations === 'function') {
-        const running = pass < MAX_SETTLE_PASSES ? runningColorTransitions(el) : []
+        const running = pass < MAX_SETTLE_PASSES ? runningColorTransitions(el, batch) : []
 
         if (running.length) {
             Promise.allSettled(running.map((animation) => animation.finished))
@@ -445,7 +512,7 @@ function settleThenEnforce (el: HTMLElement, enabled: boolean, pending: IContras
             return
         }
 
-        enforceContrast(el, enabled)
+        enforceContrast(el, enabled, batch)
         return
     }
 
@@ -456,7 +523,7 @@ function settleThenEnforce (el: HTMLElement, enabled: boolean, pending: IContras
         return
     }
 
-    enforceContrast(el, enabled)
+    enforceContrast(el, enabled, batch)
 }
 
 /*********************************************************
@@ -466,6 +533,8 @@ function settleThenEnforce (el: HTMLElement, enabled: boolean, pending: IContras
  * Cancel whatever `schedule()` previously queued for `el`, if anything.
  * Called both before scheduling a new one (so `updated` never accumulates
  * work) and from `unmounted` (so nothing survives the component's death).
+ * The frame is shared by the whole flush (see `schedule`): the element's entry
+ * leaves the queue, and the frame is cancelled only with its last element.
  ********************************************************/
 function cancelScheduled (el: HTMLElement): void {
     const pending = el._contrastTimers
@@ -473,14 +542,46 @@ function cancelScheduled (el: HTMLElement): void {
 
     pending.cancelled = true
 
-    if (pending.raf !== undefined && typeof cancelAnimationFrame !== 'undefined') {
-        cancelAnimationFrame(pending.raf)
-    }
     if (pending.timeout !== undefined && typeof clearTimeout !== 'undefined') {
         clearTimeout(pending.timeout)
     }
 
+    if (queue.delete(el) && !queue.size && frame !== undefined && typeof cancelAnimationFrame !== 'undefined') {
+        cancelAnimationFrame(frame)
+        frame = undefined
+    }
+
     delete el._contrastTimers
+}
+
+/*********************************************************
+ * schedule — ONE animation frame for every element mounted in it (#1638)
+ *
+ * @description
+ * An element used to request its own frame and measure alone, so a page of
+ * 1 000 cards paid 1 000 times for the same ancestors' styles. Elements now
+ * queue into one frame whose flush shares an `IContrastBatch`: each node's
+ * computed style is read once and each painted background resolved once, so the
+ * cost follows the number of DISTINCT nodes touched, not elements x depth.
+ * Measures run in queue order (mount order) and their DOM writes are applied
+ * together afterwards: a child still measures before its parent's fix lands,
+ * and no read pays for a write dirtying style in between.
+ ********************************************************/
+const queue = new Map<HTMLElement, { enabled: boolean, pending: IContrastScheduled }>()
+let frame: number | undefined
+
+function flushQueue (): void {
+    const work = [...queue]
+    const batch: IContrastBatch = { styles: new Map(), backgrounds: new Map(), writes: [] }
+
+    queue.clear()
+    frame = undefined
+
+    for (const [el, { enabled, pending }] of work) {
+        settleThenEnforce(el, enabled, pending, 0, batch)
+    }
+
+    for (const apply of batch.writes) apply()
 }
 
 function schedule (el: HTMLElement, enabled: boolean): void {
@@ -489,7 +590,8 @@ function schedule (el: HTMLElement, enabled: boolean): void {
     const pending: IContrastScheduled = {}
 
     if (typeof requestAnimationFrame !== 'undefined') {
-        pending.raf = requestAnimationFrame(() => settleThenEnforce(el, enabled, pending))
+        queue.set(el, { enabled, pending })
+        frame ??= requestAnimationFrame(flushQueue)
     }
 
     el._contrastTimers = pending

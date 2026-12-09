@@ -24,17 +24,37 @@ import { TSSROptions } from '../../types/Commons/display.type'
  * IContrastScheduled
  *
  * @description
- * What `v-contrast` has queued for one element: the animation frame that
- * starts the measure, the fallback timer (browsers without `getAnimations`,
- * derived from the declared transition) and a flag that cancels a measure
- * already waiting on a transition. Stored on the element as `_contrastTimers`.
+ * What `v-contrast` has queued for one element: the fallback timer (browsers
+ * without `getAnimations`, derived from the declared transition) and a flag
+ * that cancels a measure already queued or waiting on a transition. Stored on
+ * the element as `_contrastTimers`.
  ********************************************************/
 export interface IContrastScheduled {
-    raf?: number
-
     timeout?: number
 
     cancelled?: boolean
+}
+
+/*********************************************************
+ * IContrastBatch
+ *
+ * @description
+ * What ONE animation-frame flush of `v-contrast` shares between its elements
+ * (#1638): the computed-style handle of each node, and the painted background
+ * already resolved for each node (`false` = abstain, `null` = nothing painted).
+ * Dropped at the end of the flush, so it never outlives the frame it measured.
+ * `writes` are the DOM writes of the flush, applied once every element has been
+ * measured; `transitions` is the colour transitions running per target, built on
+ * first use.
+ ********************************************************/
+export interface IContrastBatch {
+    styles: Map<Element, CSSStyleDeclaration>
+
+    backgrounds: Map<Element, { r: number, g: number, b: number, a: number } | null | false>
+
+    writes: Array<() => void>
+
+    transitions?: Map<Element, Animation[]>
 }
 
 export interface IContrastOptions {
