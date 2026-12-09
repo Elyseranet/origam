@@ -53,6 +53,7 @@
 	import { useTypography } from '../../composables/Commons/typography.composable'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
+	import { surfaceBackgroundFor } from '../../utils/Commons/color.util'
 
 	import type {
 		ITableEmits,
@@ -111,6 +112,11 @@
 	const { typographyStyles: captionTypographyStyles } = useTypography(props, 'table__caption')
 	const { typographyStyles: headerCellTypographyStyles } = useTypography(props, 'table__header-cell')
 
+	const headerSurfaceStyles = computed(() => {
+		const bg = surfaceBackgroundFor(props.headerBgColor as string | undefined)
+		return bg ? { '--origam-table__header-cell---background-color': bg } : {}
+	})
+
 	const tableStyles = computed(() => {
 		return [
 			colorStyles.value,
@@ -120,6 +126,7 @@
 			marginStyles.value,
 			tableTypographyStyles.value,
 			headerCellTypographyStyles.value,
+			headerSurfaceStyles.value,
 			props.style
 		] as StyleValue
 	})
