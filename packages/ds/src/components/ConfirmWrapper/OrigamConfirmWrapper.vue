@@ -40,7 +40,6 @@
 		          v-bind="{props: labelProps}"
           >
             <origam-label
-		            ref="origamLabelRef"
 		            tag="label"
 		            v-bind="labelProps"
             />
@@ -149,7 +148,6 @@
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
 	import type { IConfirmWrapperProps, IConfirmWrapperSlots, IConfirmWrapperEmits } from '../../interfaces/ConfirmWrapper/confirm-wrapper.interface'
 
-	import type { TOrigamLabel } from '../../types/Label/label.type'
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
 	import { wrapInArray } from '../../utils/Commons/commons.util'
@@ -216,8 +214,7 @@
 	/*********************************************************
 	 * Header
 	 ********************************************************/
-	const origamLabelRef = ref<TOrigamLabel>()
-
+	
 	const hasTitle = computed(() => {
 		return props.label || slots.title
 	})

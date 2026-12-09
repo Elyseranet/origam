@@ -1,7 +1,6 @@
 <template>
 	<origam-input
 			:id="id"
-			ref="origamInputRef"
 			v-model="model"
 			:aria-labelledby="groupLabelledBy"
 			:aria-readonly="readonly || undefined"
@@ -37,7 +36,6 @@
 
 				<div class="origam-rating-field__empty">
 					<origam-rating-field-item
-							ref="origamRatingFieldItemRef"
 							:index="-1"
 							:length="length"
 							:show-star="false"
@@ -167,7 +165,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, nextTick, ref, shallowRef, StyleValue, useAttrs, useSlots } from 'vue'
+	import { computed, nextTick, shallowRef, StyleValue, useAttrs, useSlots } from 'vue'
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 	import OrigamInput from '../Input/OrigamInput.vue'
 	import OrigamLabel from '../Label/OrigamLabel.vue'
@@ -194,8 +192,6 @@
 	import type { IRatingFieldProps, IRatingFieldEmits, IRatingFieldSlots } from '../../interfaces/RatingField/rating-field.interface'
 
 
-	import type { TOrigamInput } from '../../types/Input/input.type'
-	import type { TOrigamRatingFieldItem } from '../../types/RatingField/rating-field-item.type'
 
 	import { clamp, createRange } from '../../utils/Commons/commons.util'
 	import { filterInputAttrs } from '../../utils/Input/input.util'
@@ -228,9 +224,7 @@
 	 * @description
 	 * Refs to sub-components for forward-prop delegation.
 	 ********************************************************/
-	const origamInputRef = ref<TOrigamInput>()
-	const origamRatingFieldItemRef = ref<TOrigamRatingFieldItem>()
-
+		
 	/*********************************************************
 	 * Value & model
 	 *

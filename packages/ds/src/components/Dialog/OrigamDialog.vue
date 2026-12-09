@@ -22,7 +22,6 @@
 					v-bind="{isActive}"
 			>
 				<origam-card
-						ref="origamCardRef"
 						:aria-labelledby="dialogTitleId"
 						:title-id="dialogTitleId"
 						aria-modal="true"
@@ -155,7 +154,6 @@
 	import vIntersect from '../../directives/Intersect/intersect.directive'
 	import type { IDialogProps, IDialogEmits, IDialogSlots } from '../../interfaces/Dialog/dialog.interface'
 
-	import type { TOrigamCard } from '../../types/Card/card.type'
 	import type { TOrigamOverlay } from '../../types/Overlay/overlay.type'
 	import type { TTransitionProps } from '../../types/Transition/transition.type'
 	import { focusableChildren } from '../../utils/Commons/commons.util'
@@ -223,8 +221,7 @@
 	const dialogTitleId = computed(() => `origam-dialog-title-${uid}`)
 
 	const origamOverlayRef = ref<TOrigamOverlay>()
-	const origamCardRef = ref<TOrigamCard>()
-
+	
 	/*********************************************************
 	 * Focus trap
 	 *

@@ -1,7 +1,6 @@
 <template>
 	<origam-dialog
 			:id="id"
-			ref="origamDialogRef"
 			v-model="isActive"
 			:class="rootClasses"
 			:style="rootStyles"
@@ -144,7 +143,6 @@
 	import type { IDialogConfirmationProps, IDialogConfirmationEmits, IDialogConfirmationSlots } from '../../interfaces/Dialog/dialog-confirmation.interface'
 
 
-	import type { TOrigamDialog } from '../../types/Dialog/dialog.type'
 
 	/*********************************************************
 	 * Global
@@ -191,8 +189,7 @@
 
 	const {filterProps} = useProps<IDialogConfirmationProps>(props)
 
-	const origamDialogRef = ref<TOrigamDialog>()
-
+	
 	const slots = useSlots()
 
 	/*********************************************************

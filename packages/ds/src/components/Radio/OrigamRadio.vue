@@ -1,7 +1,6 @@
 <template>
 	<origam-input
 			:id="id"
-			ref="origamInputRef"
 			v-model="model"
 			:class="radioClasses"
 			:focused="isFocused"
@@ -22,7 +21,6 @@
 			>
 				<origam-radio-btn
 						:id="id"
-						ref="origamRadioBtnRef"
 						v-model="model"
 						:aria-describedby="messagesId"
 						:disabled="isDisabled"
@@ -106,7 +104,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, ref, StyleValue, useAttrs, useSlots } from 'vue'
+	import { computed, StyleValue, useAttrs, useSlots } from 'vue'
 	import OrigamInput from '../Input/OrigamInput.vue'
 	import OrigamRadioBtn from './OrigamRadioBtn.vue'
 
@@ -125,8 +123,6 @@
 	import type { IRadioProps, IRadioEmits, IRadioSlots } from '../../interfaces/Radio/radio.interface'
 
 
-	import type { TOrigamInput } from '../../types/Input/input.type'
-	import type { TOrigamRadioBtn } from '../../types/Radio/radio-btn.type'
 
 	import { filterInputAttrs } from '../../utils/Input/input.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
@@ -159,9 +155,7 @@
 	 * Refs to the inner Input and RadioBtn sub-components for
 	 * forward-prop delegation.
 	 ********************************************************/
-	const origamInputRef = ref<TOrigamInput>()
-	const origamRadioBtnRef = ref<TOrigamRadioBtn>()
-
+		
 	/*********************************************************
 	 * Value & focus
 	 *

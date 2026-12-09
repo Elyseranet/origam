@@ -6,7 +6,6 @@
 		>
 			<origam-data-table-headers-cell-mobile
 					:id="id"
-					ref="origamDataTableHeadersCellMobileRef"
 					:class="dataTableHeadersClasses"
 					:columns="columns"
 					:style="dataTableHeadersStyles"
@@ -21,7 +20,6 @@
 		>
 			<origam-data-table-headers-cell
 					:id="id"
-					ref="origamDataTableHeadersCellRef"
 					:class="dataTableHeadersClasses"
 					:headers="headers"
 					:style="dataTableHeadersStyles"
@@ -85,12 +83,10 @@
 	import { PROGRESS_TYPE } from '../../enums/Progress/progress.enum'
 
 	import type { IDataTableHeadersEmits, IDataTableHeadersProps, IDataTableHeadersSlotProps, IDataTableHeadersSlots } from '../../interfaces/DataTable/data-table-headers.interface'
-	import type { TOrigamDataTableHeadersCell } from '../../types/DataTable/data-table-headers-cell.type'
-	import type { TOrigamDataTableHeadersCellMobile } from '../../types/DataTable/data-table.type'
 
 	import { pickDataTableHeaderColumnSlotNames } from '../../utils/DataTable/slot-name.util'
 
-	import { computed, ref, StyleValue, useSlots } from 'vue'
+	import { computed, StyleValue, useSlots } from 'vue'
 
 	/*********************************************************
 	 * Global
@@ -130,9 +126,7 @@
 
 	const slots = useSlots()
 
-	const origamDataTableHeadersCellRef = ref<TOrigamDataTableHeadersCell>()
-	const origamDataTableHeadersCellMobileRef = ref<TOrigamDataTableHeadersCellMobile>()
-
+		
 	/*********************************************************
 	 * Composables
 	 ********************************************************/

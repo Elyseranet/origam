@@ -15,7 +15,6 @@
 						v-bind="{props: ratingBtnProps, value}"
 				>
 					<origam-btn
-							ref="origamBtnRef"
 							v-bind="{...ratingBtnProps}"
 							@click="handleClick"
 							@mouseenter="handleMouseEnter"
@@ -44,7 +43,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, ref, StyleValue } from 'vue'
+	import { computed, StyleValue } from 'vue'
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
@@ -57,7 +56,6 @@
 	import type { IRatingFieldItemProps, IRatingFieldItemSlots, IRatingFieldItemEmits } from '../../interfaces/RatingField/rating-field-item.interface'
 
 
-	import type { TOrigamBtn } from '../../types/Btn/btn.type'
 
 	/*********************************************************
 	 * Global
@@ -88,8 +86,7 @@
 	 ********************************************************/
 	const {t} = useLocale()
 
-	const origamBtnRef = ref<TOrigamBtn>()
-
+	
 	/*********************************************************
 	 * Rating btn props
 	 *

@@ -27,7 +27,6 @@
 
 			<div class="origam-data-table-footer__pagination">
 				<origam-pagination
-						ref="origamPaginationRef"
 						v-model:model-value="currentPage"
 						:density="DENSITY.COMPACT"
 						:length="length"
@@ -60,9 +59,8 @@
 	import { ROW_GUTTER } from '../../enums/Grids/row.enum'
 
 	import type { IDataTableFooterEmits, IDataTableFooterProps, IDataTableFooterSlots } from '../../interfaces/DataTable/footer.interface'
-	import type { TOrigamPagination } from '../../types/Pagination/pagination.type'
 
-	import { computed, ref, StyleValue } from "vue"
+	import { computed, StyleValue } from "vue"
 
 	/*********************************************************
 	 * Global
@@ -92,8 +90,7 @@
 	const {filterProps} = useProps<IDataTableFooterProps>(props)
 	const {t} = useLocale()
 
-	const origamPaginationRef = ref<TOrigamPagination>()
-
+	
 	/*********************************************************
 	 * Composables
 	 ********************************************************/

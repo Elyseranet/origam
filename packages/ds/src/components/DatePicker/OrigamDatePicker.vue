@@ -1,7 +1,6 @@
 <template>
 	<origam-picker
 			:id="id"
-			ref="origamPickerRef"
 			:class="datePickerClasses"
 			:style="datePickerStyles"
 			:title="t(title)"
@@ -21,7 +20,6 @@
 			>
 				<origam-date-picker-header
 						key="header"
-						ref="origamDatePickerHeaderRef"
 						v-bind="{ ...datePickerHeaderProps, ...headerProps }"
 						@click="handleHeaderClick"
 				/>
@@ -30,7 +28,6 @@
 
 		<slot name="default">
 			<origam-date-picker-controls
-					ref="origamDatePickerControlsRef"
 					:text="controlsText"
 					:year-text="controlsYearText"
 					v-bind="{...datePickerControlsProps, ...disabledControlers}"
@@ -45,7 +42,6 @@
 				<template v-if="viewModeIsMonths">
 					<origam-date-picker-months
 							key="date-picker-months"
-							ref="origamDatePickerMonthsRef"
 							v-model:month="month"
 							:max="maxDate"
 							:min="minDate"
@@ -58,7 +54,6 @@
 				<template v-else-if="viewModeIsYears">
 					<origam-date-picker-years
 							key="date-picker-years"
-							ref="origamDatePickerYearsRef"
 							v-model:year="year"
 							:max="maxDate"
 							:min="minDate"
@@ -70,7 +65,6 @@
 				<template v-else>
 					<origam-date-picker-month
 							key="date-picker-month"
-							ref="origamDatePickerMonthRef"
 							v-model:date="model"
 							v-model:month="month"
 							v-model:year="year"
@@ -123,12 +117,6 @@
 	import type { IDatePickerProps, IDatePickerEmits, IDatePickerSlots } from '../../interfaces/DatePicker/date-picker.interface'
 
 
-	import type { TOrigamDatePickerControls } from '../../types/DatePicker/date-picker-controls.type'
-	import type { TOrigamDatePickerHeader } from '../../types/DatePicker/date-picker-header.type'
-	import type { TOrigamDatePickerMonth } from '../../types/DatePicker/date-picker-month.type'
-	import type { TOrigamDatePickerMonths } from '../../types/DatePicker/date-picker-months.type'
-	import type { TOrigamDatePickerYears } from '../../types/DatePicker/date-picker-years.type'
-	import type { TOrigamPicker } from '../../types/Picker/picker.type'
 
 	import { wrapInArray } from '../../utils/Commons/commons.util'
 
@@ -457,13 +445,7 @@
 	 * Filtered props passed down to child picker sub-components.
 	 ********************************************************/
 
-	const origamPickerRef = ref<TOrigamPicker>()
-	const origamDatePickerControlsRef = ref<TOrigamDatePickerControls>()
-	const origamDatePickerHeaderRef = ref<TOrigamDatePickerHeader>()
-	const origamDatePickerMonthRef = ref<TOrigamDatePickerMonth>()
-	const origamDatePickerMonthsRef = ref<TOrigamDatePickerMonths>()
-	const origamDatePickerYearsRef = ref<TOrigamDatePickerYears>()
-
+						
 	const wasPropPassed = usePassedProps(props)
 
 	/*********************************************************

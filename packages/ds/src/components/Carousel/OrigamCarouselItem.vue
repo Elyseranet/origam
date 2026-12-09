@@ -1,7 +1,6 @@
 <template>
 	<origam-window-item
 			:id="id"
-			ref="origamWindowItemRef"
 			:aria-roledescription="slideRoleDescription"
 			:class="carouselItemClasses"
 			:style="carouselItemStyles"
@@ -11,7 +10,6 @@
 		<template #default>
 			<slot name="default">
 				<origam-img
-						ref="origamImgRef"
 						v-bind="({...attrs , ...imgProps} as any)"
 				>
 					<template
@@ -56,10 +54,8 @@
 
 	import type { ICarouselItemEmits, ICarouselItemProps, ICarouselItemSlots } from '../../interfaces/Carousel/carousel-item.interface'
 
-	import type { TOrigamImg } from '../../types/Img/img.type'
-	import type { TOrigamWindowItem } from '../../types/Window/window-item.type'
 
-	import { computed, ref, StyleValue, useAttrs, useSlots } from 'vue'
+	import { computed, StyleValue, useAttrs, useSlots } from 'vue'
 
 	/*********************************************************
 	 * Global
@@ -81,9 +77,7 @@
 
 	const attrs = useAttrs()
 
-	const origamWindowItemRef = ref<TOrigamWindowItem>()
-	const origamImgRef = ref<TOrigamImg>()
-
+		
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/

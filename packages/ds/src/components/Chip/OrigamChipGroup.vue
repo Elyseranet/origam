@@ -1,7 +1,6 @@
 <template>
 	<origam-slide-group
 			:id="id"
-			ref="origamSlideGroupRef"
 			:class="chipGroupClasses"
 			:style="chipGroupStyles"
 			v-bind="{...slideGroupProps}"
@@ -38,11 +37,10 @@
 	import type { IChipGroupProps, IChipGroupEmits, IChipGroupSlots } from '../../interfaces/Chip/chip-group.interface'
 
 
-	import type { TOrigamSlideGroup } from '../../types/Slide/slide-group.type'
 
 	import { omitUndefined } from '../../utils/Commons/commons.util'
 
-	import { computed, ref, StyleValue } from "vue";
+	import { computed, StyleValue } from "vue";
 
 	/*********************************************************
 	 * Global
@@ -65,8 +63,7 @@
 
 	const {filterProps} = useProps<IChipGroupProps>(props)
 
-	const origamSlideGroupRef = ref<TOrigamSlideGroup>()
-
+	
 	/*********************************************************
 	 * Composables
 	 ********************************************************/

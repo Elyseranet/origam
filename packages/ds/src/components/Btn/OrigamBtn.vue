@@ -32,7 +32,6 @@
 				v-bind="progressProps"
 		>
 			<origam-progress
-					ref="origamProgressRef"
 					class="origam-btn__progress"
 					v-bind="progressProps"
 					tag="span"
@@ -70,7 +69,6 @@
 						v-bind="progressProps"
 				>
 					<origam-progress
-							ref="origamProgressRef"
 							class="origam-btn__progress"
 							v-bind="progressProps"
 							tag="span"
@@ -103,7 +101,6 @@
 						v-bind="progressProps"
 				>
 					<origam-progress
-							ref="origamProgressRef"
 							class="origam-btn__progress"
 							v-bind="progressProps"
 							tag="span"
@@ -144,7 +141,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, ref, StyleValue, toRef, useAttrs, useSlots, watchEffect } from 'vue'
+	import { computed, StyleValue, toRef, useAttrs, useSlots, watchEffect } from 'vue'
 	import type { ComputedRef, ExtractPropTypes } from 'vue'
 	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
@@ -187,7 +184,6 @@
 	import type { IStatusProps } from '../../interfaces/Commons/status.interface'
 
 
-	import type { TOrigamProgress } from '../../types/Progress/progress.type'
 
 	/*********************************************************
 	 * Global
@@ -212,8 +208,7 @@
 
 	const {filterProps} = useProps<IBtnProps>(props)
 
-	const origamProgressRef = ref<TOrigamProgress>()
-
+	
 	const group = useGroupItem(props, ORIGAM_BTN_TOGGLE_KEY, false)
 	const link = useLink(props, attrs)
 	const slots = useSlots()

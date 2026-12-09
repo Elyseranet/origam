@@ -1,7 +1,6 @@
 <template>
 	<origam-input
 			v-if="isFieldVariant"
-			ref="origamInputRef"
 			:class="sliderFieldClasses"
 			:focused="isFocused"
 			:style="sliderFieldStyles"
@@ -437,7 +436,6 @@
 	import type { ISliderFieldProps, ISliderFieldEmits, ISliderFieldSlots } from '../../interfaces/SliderField/slider-field.interface'
 
 
-	import type { TOrigamInput } from '../../types/Input/input.type'
 	import type { TTick } from '../../types/SliderField/slider-field.type'
 
 	import { clamp, convertToUnit, createRange, omit } from '../../utils/Commons/commons.util'
@@ -468,8 +466,7 @@
 
 	const {filterProps} = useProps<ISliderFieldProps>(props)
 
-	const origamInputRef = ref<TOrigamInput>()
-
+	
 	const slots = useSlots()
 
 	const {t} = useLocale()
