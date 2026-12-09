@@ -92,6 +92,24 @@ describe('OrigamEmptyState — fontWeight prop', () => {
     })
 })
 
+describe('OrigamEmptyState — optional icon and heading-level title (#1869)', () => {
+    it('renders the icon block by default', () => {
+        expect(mountEmptyState().find('.origam-empty-state__icon').exists()).toBe(true)
+    })
+
+    it('icon=false renders no icon block at all', () => {
+        expect(mountEmptyState({ icon: false }).find('.origam-empty-state__icon').exists()).toBe(false)
+    })
+
+    it('renders the title as a div by default', () => {
+        expect(mountEmptyState().find('.origam-empty-state__title').element.tagName).toBe('DIV')
+    })
+
+    it.each(['h2', 'h3', 'h4', 'h5', 'h6'])('titleTag="%s" renders a real heading', (tag) => {
+        expect(mountEmptyState({ titleTag: tag }).find('.origam-empty-state__title').element.tagName).toBe(tag.toUpperCase())
+    })
+})
+
 describe('OrigamEmptyState — lineHeight prop', () => {
     it('lineHeight="loose" sets the line-height var on both surfaces', () => {
         expect(titleStyle({ lineHeight: 'loose' })).toContain('--origam-empty-state__title---line-height: var(--origam-font__lineHeight---loose)')
