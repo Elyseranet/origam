@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { benchEvents, instance, openBench, setProps } from './_support/bench'
+import { measure, setMode, type TMode } from './_support/contrast'
 
 import { MDI_ICONS } from '../../ds/src/enums/Commons/mdi.enum'
 import { recordOverlayTransitionClasses } from '../e2e/_support/transition-recorder'
@@ -886,6 +887,67 @@ test.describe('OrigamSelect', () => {
                     getComputedStyle((el.querySelector('.origam-list-item__title') ?? el) as HTMLElement).fontSize)
 
                 expect(parseFloat(optionSize)).toBeCloseTo(parseFloat(fieldSize), 1)
+            })
+        }
+    })
+
+    // #1866 — the default outlined outline reaches WCAG 1.4.11 (3:1), and a theme can move it.
+    test.describe('Outlined outline contrast and themability (#1866)', () => {
+        const legRatio = (page: Page, root: string) => measure<number>(page, `(P) => {
+            const c = getComputedStyle(document.querySelector('${root} .origam-field__outline--start')).borderTopColor
+            return P.cr(P.over(P.rgba(c), P.surface), P.surface)
+        }`)
+
+        for (const mode of ['light', 'dark'] as TMode[]) {
+            test(`default outline is at least 3:1 - TextField and Select - ${mode}`, async ({ page }) => {
+                await openBench(page, [
+                    instance('OrigamTextField', { label: 'Text', variant: 'outlined' }, { id: 'tf' }),
+                    instance('OrigamSelect', { label: 'Select', variant: 'outlined', items: ['a'] }, { id: 'sel' })
+                ], true)
+                await setMode(page, mode)
+                expect(await legRatio(page, '.origam-text-field')).toBeGreaterThanOrEqual(3)
+                expect(await legRatio(page, '.origam-select')).toBeGreaterThanOrEqual(3)
+            })
+        }
+
+        for (const token of ['--origam-field---border-opacity', '--origam-field---border-opacity-outlined']) {
+            test(`a theme value on ${token} moves the outline`, async ({ page }) => {
+                await openBench(page, [
+                    instance('OrigamTextField', { label: 'Text', variant: 'outlined' }, { id: 'tf' }),
+                    instance('OrigamSelect', { label: 'Select', variant: 'outlined', items: ['a'] }, { id: 'sel' })
+                ], true)
+                await setMode(page, 'light')
+                const before = await legRatio(page, '.origam-select')
+                await page.evaluate((t) => document.documentElement.style.setProperty(t, '1'), token)
+                await page.waitForTimeout(400)
+                expect(await legRatio(page, '.origam-text-field')).toBeGreaterThan(before)
+                expect(await legRatio(page, '.origam-select')).toBeGreaterThan(before)
+            })
+        }
+    })
+
+    // #1866 — a Select outline must be painted exactly like a TextField's.
+    test.describe('Outline parity with TextField (#1866)', () => {
+        for (const mode of ['light', 'dark'] as TMode[]) {
+            test(`outlined select and text field paint the same outline - ${mode}`, async ({ page }) => {
+                await openBench(page, [
+                    instance('OrigamTextField', { label: 'Text', variant: 'outlined' }, { id: 'tf' }),
+                    instance('OrigamSelect', { label: 'Select', variant: 'outlined', items: ['a', 'b'] }, { id: 'sel' })
+                ], true)
+                await setMode(page, mode)
+                await page.evaluate(() => { document.documentElement.style.setProperty('--origam-field---border-color', '#ff0000'); document.documentElement.style.setProperty('--origam-field---border-opacity', '1') })
+                await page.waitForTimeout(400)
+
+                const read = (root: string) => measure<{ color: string, ratio: number }>(page, `(P) => {
+                    const leg = document.querySelector('${root} .origam-field__outline--start')
+                    const c = getComputedStyle(leg).borderTopColor
+                    return { color: c, ratio: P.cr(P.over(P.rgba(c), P.surface), P.surface) }
+                }`)
+                const tf = await read('.origam-text-field')
+                const sel = await read('.origam-select')
+
+                expect(sel.color).toBe(tf.color)
+                expect(sel.ratio).toBe(tf.ratio)
             })
         }
     })

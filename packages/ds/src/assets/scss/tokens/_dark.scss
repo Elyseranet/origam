@@ -1157,11 +1157,11 @@
   --origam-field---font-size: 16px;
   --origam-field---letter-spacing: 0.009375em; /* #595 — PAS `letterSpacing---wide` (0.0094em) : `.origam-field` et `.origam-field__input` livrent 0.009375em en dur depuis toujours. Le barreau de l echelle en differe de 0.000025em, assez pour deplacer la piste de tous les champs. Valeur reellement livree, barreau assume hors echelle — meme arbitrage que `--origam-input__details---padding-top: 6px` (#595). */
   --origam-field---border-radius: var(--origam-radius---sm);
-  --origam-field---border-color: var(--origam-color__border---default);
+  --origam-field---border-color: var(--origam-color__text---secondary);
   --origam-field---border-width: var(--origam-border__width---thin);
   --origam-field---border-width-outlined: var(--origam-border__width---thin);
-  --origam-field---border-opacity: 0.38;
-  --origam-field---border-opacity-outlined: 0.38;
+  --origam-field---border-opacity: 0.7;
+  --origam-field---border-opacity-outlined: var(--origam-field---border-opacity);
   --origam-field---background-color: rgba(0, 0, 0, 0);
   --origam-field---color: var(--origam-color__text---primary);
   --origam-field---placeholder-color: currentColor;
@@ -4220,11 +4220,11 @@
     --origam-field---font-size: 16px;
     --origam-field---letter-spacing: 0.009375em; /* #595 — PAS `letterSpacing---wide` (0.0094em) : `.origam-field` et `.origam-field__input` livrent 0.009375em en dur depuis toujours. Le barreau de l echelle en differe de 0.000025em, assez pour deplacer la piste de tous les champs. Valeur reellement livree, barreau assume hors echelle — meme arbitrage que `--origam-input__details---padding-top: 6px` (#595). */
     --origam-field---border-radius: var(--origam-radius---sm);
-    --origam-field---border-color: var(--origam-color__border---default);
+    --origam-field---border-color: var(--origam-color__text---secondary);
     --origam-field---border-width: var(--origam-border__width---thin);
     --origam-field---border-width-outlined: var(--origam-border__width---thin);
-    --origam-field---border-opacity: 0.38;
-    --origam-field---border-opacity-outlined: 0.38;
+    --origam-field---border-opacity: 0.7;
+    --origam-field---border-opacity-outlined: var(--origam-field---border-opacity);
     --origam-field---background-color: rgba(0, 0, 0, 0);
     --origam-field---color: var(--origam-color__text---primary);
     --origam-field---placeholder-color: currentColor;
