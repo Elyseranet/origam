@@ -278,7 +278,7 @@
 	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTextareaRich } from '../../composables/TextareaField/textarea-field-rich.composable'
-	import { useTheme } from '../../composables/Commons/theme.composable'
+	import { useThemeState } from '../../composables/Commons/theme.composable'
 	import { useTypography } from '../../composables/Commons/typography.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -646,7 +646,7 @@
 	// would never recompute the control height. Watching the theme refs closes
 	// that path with no extra machinery. Measured: the prop alone never fires
 	// on a swap; prop+theme fires with the correct value.
-	const { theme: activeTheme, mode: activeMode } = useTheme()
+	const { theme: activeTheme, mode: activeMode } = useThemeState()
 
 	watch([model, () => props.maxRows, () => props.density, () => props.rows, activeTheme, activeMode], () => {
 		calculateInputHeight()

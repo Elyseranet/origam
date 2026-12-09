@@ -124,7 +124,7 @@ export * from './NumberField/hold.composable'
 
 export * from './PasswordField/passwordStrength.composable'
 
-export * from './Commons/theme.composable'
+export { _resetThemeForTesting, applyModeSync, applyThemeSync, ensureSystemPreference, readPersistedMode, readPersistedTheme, useTheme } from './Commons/theme.composable'
 export * from './Commons/installed-themes.composable'
 
 export * from './TextareaField/textarea-field-rich.composable'
