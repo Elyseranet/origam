@@ -1,4 +1,4 @@
-import type { IOrigamTheme, IRenderThemeCssOptions } from '../../interfaces'
+import type { IOrigamTheme, IRenderThemeCssOptions } from '../../interfaces/Commons/theme.interface'
 import { themeToCss, themeToUnpinnedCss } from './apply-theme.util'
 
 /*********************************************************

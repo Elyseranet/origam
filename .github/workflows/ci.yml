@@ -45,6 +45,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # `baseline-growth` (#1023) diffs against the merge-base with origin/develop.
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v6
 

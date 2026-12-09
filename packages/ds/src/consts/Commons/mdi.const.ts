@@ -1,4 +1,4 @@
-import { MDI_ICONS } from '../../enums'
+import { MDI_ICONS } from '../../enums/Commons/mdi.enum'
 import type { IIconAliases } from '../../interfaces/Icon/icon.interface'
 
 import { MDI_CORE_ALIASES } from './mdi-core.const'
