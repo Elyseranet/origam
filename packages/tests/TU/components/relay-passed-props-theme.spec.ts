@@ -86,7 +86,6 @@ const CASES: TCase[] = [
     ['RatingField > Input', OrigamRatingField, OrigamInput, 'origam-input', 'hideDetails', true, false],
     ['RatingFieldItem > Btn', OrigamRatingFieldItem, OrigamBtn, 'origam-btn', 'color', 'primary', 'danger'],
     ['OtpInputField > Field', OrigamOtpInputField, OrigamField, 'origam-field', 'singleLine', true, false],
-    ['AppBar > Toolbar', OrigamAppBar, OrigamToolbar, 'origam-toolbar', 'bgColor', 'primary', 'danger'],
     ['Carousel > Window', OrigamCarousel, OrigamWindow, 'origam-window', 'touch', true, false],
     ['ColorPicker > Picker', OrigamColorPicker, OrigamPicker, 'origam-picker', 'swipeable', true, false],
     ['DatePicker > Picker', OrigamDatePicker, OrigamPicker, 'origam-picker', 'swipeable', true, false],
@@ -121,6 +120,22 @@ describe.each(CASES)('relay keeps the child theme (#1862) — %s', (_label, pare
     it(`${key} written on the parent still wins over the child theme`, async () => {
         const wrapper = await mountWith(parent, tag, key, themed, { ...parentProps, [key]: explicit })
         expect(wrapper.findAllComponents(child)[0].props(key)).toEqual(explicit)
+        wrapper.unmount()
+    })
+})
+
+/* AppBar is the deliberate exception (owner decision, 2026-12-09): a theme on
+   `origam-toolbar` styles standalone toolbars, never the one inside an app bar. */
+describe('AppBar keeps its toolbar out of the toolbar theme (#1862)', () => {
+    it('a themed origam-toolbar bgColor does not reach the AppBar toolbar', async () => {
+        const wrapper = await mountWith(OrigamAppBar, 'origam-toolbar', 'bgColor', 'primary', {})
+        expect(wrapper.findComponent(OrigamToolbar).props('bgColor')).not.toEqual('primary')
+        wrapper.unmount()
+    })
+
+    it('bgColor written on the AppBar still reaches its toolbar', async () => {
+        const wrapper = await mountWith(OrigamAppBar, 'origam-toolbar', 'bgColor', 'primary', { bgColor: 'danger' })
+        expect(wrapper.findComponent(OrigamToolbar).props('bgColor')).toEqual('danger')
         wrapper.unmount()
     })
 })

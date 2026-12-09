@@ -62,8 +62,7 @@
 	import OrigamToolbar from '../Toolbar/OrigamToolbar.vue'
 
 	import { useLayoutItem } from '../../composables/Commons/layoutItem.composable'
-	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useScroll } from '../../composables/Commons/scroll.composable'
 	import { useSsrBoot } from '../../composables/Commons/ssrBoot.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -112,14 +111,20 @@
 
 	const origamToolbarRef = ref<TOrigamToolbar>()
 
-	const wasPropPassed = usePassedProps(props)
-
 	/*********************************************************
 	 * Forwarded props
+	 *
+	 * @description
+	 * AppBar relays its own resolved props, defaults included, on
+	 * purpose: unlike the other composites (#1862), a theme set on
+	 * `origam-toolbar` must NOT reach the toolbar inside an app bar.
+	 * An app bar is themed through `origam-app-bar` only (owner
+	 * decision, 2026-12-09 — a toolbar theme turned the enso header
+	 * into a raised card).
 	 ********************************************************/
 
 	const toolbarProps = computed(() => {
-		return pickPassed(filterPropsOf(OrigamToolbar, props, ['class', 'style', 'collapse', 'flat', 'floating', 'active', 'width', 'minWidth', 'maxWidth']), wasPropPassed, OrigamToolbar)
+		return filterPropsOf(OrigamToolbar, props, ['class', 'style', 'collapse', 'flat', 'floating', 'active', 'width', 'minWidth', 'maxWidth'])
 	})
 
 	const hasImage = computed(() => {
