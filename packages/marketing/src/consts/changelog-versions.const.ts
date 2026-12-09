@@ -18,6 +18,19 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.4',
+        date: '2026-12-09',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2504.summary',
+        summaryFallback: '1 change and 1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2504.h1', textFallback: 'Composants composites (30, dont OrigamTextField, OrigamSelect, OrigamNumberField, OrigamPasswordField, OrigamFileField, OrigamSwitch, OrigamMenu…' },
+            { type: 'changed', textKey: 'changelog.versions.v2504.h2', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.3',
         date: '2026-12-09',
         type: 'patch',
