@@ -188,7 +188,8 @@
 	import { useDate } from '../../composables/Commons/date.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePopupDialogAria } from '../../composables/Commons/popup-dialog-aria.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useTeleportTypography } from '../../composables/Commons/teleport-typography.composable'
 	import { useTextColor } from '../../composables/Commons/textColor.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
@@ -555,11 +556,13 @@
 		e.stopPropagation()
 	}
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
 	const textFieldProps = computed(() => {
-		return filterPropsOf(OrigamTextField, props, ['class', 'id', 'style', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused', 'multiple'])
+		return pickPassed(filterPropsOf(OrigamTextField, props, ['class', 'id', 'style', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused', 'multiple']), wasPropPassed, OrigamTextField)
 	})
 
 	const datePickerProps = computed(() => {
@@ -572,12 +575,12 @@
 		// Cast: props is IDatePickerFieldProps (superset). filterProps on the child
 		// ref expects T=IDatePickerProps. The cast is safe — all IDatePickerProps
 		// keys are present in IDatePickerFieldProps.
-		return origamDatePickerRef.value?.filterProps(
+		return pickPassed(origamDatePickerRef.value?.filterProps(
 			props as unknown as IDatePickerProps,
 			['class', 'id', 'style', 'modelValue',
 			'rounded', 'border', 'borderColor', 'borderStyle',
 			'density', 'direction']
-		)
+		) ?? {}, wasPropPassed, OrigamDatePicker)
 	})
 
 	/*********************************************************

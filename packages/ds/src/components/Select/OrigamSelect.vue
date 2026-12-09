@@ -316,7 +316,8 @@
 	import { useFilter } from '../../composables/Commons/filters.composable'
 	import { useItems } from '../../composables/Commons/items.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useScrolling } from '../../composables/Commons/scrolling.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTeleportTypography } from '../../composables/Commons/teleport-typography.composable'
@@ -1315,12 +1316,14 @@
 		return !props.hideNoData || displayItems.value.length || slots.prependItem || slots.appendItem || slots.noData
 	})
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
 
 	const textFieldProps = computed(() => {
-		return filterPropsOf(OrigamTextField, props, ['class', 'id', 'style', 'counterValue', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused', 'autocomplete', 'multiple'])
+		return pickPassed(filterPropsOf(OrigamTextField, props, ['class', 'id', 'style', 'counterValue', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused', 'autocomplete', 'multiple']), wasPropPassed, OrigamTextField)
 	})
 
 	// The dropdown rows must sit on the same height rung as the control, so the

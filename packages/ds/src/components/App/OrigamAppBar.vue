@@ -113,6 +113,14 @@
 
 	/*********************************************************
 	 * Forwarded props
+	 *
+	 * @description
+	 * AppBar relays its own resolved props, defaults included, on
+	 * purpose: unlike the other composites (#1862), a theme set on
+	 * `origam-toolbar` must NOT reach the toolbar inside an app bar.
+	 * An app bar is themed through `origam-app-bar` only (owner
+	 * decision, 2026-12-09 — a toolbar theme turned the enso header
+	 * into a raised card).
 	 ********************************************************/
 
 	const toolbarProps = computed(() => {

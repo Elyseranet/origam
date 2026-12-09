@@ -176,7 +176,8 @@
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useLoader } from '../../composables/Commons/loader.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useRtl } from '../../composables/Commons/rtl.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
@@ -391,12 +392,14 @@
 		return !props.singleLine && !!(props.label || slots.label)
 	})
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
 
 	const labelProps = computed(() => {
-		const defaultLabelProps = filterPropsOf(OrigamLabel, props, ['text', 'class', 'style', 'id'])
+		const defaultLabelProps = pickPassed(filterPropsOf(OrigamLabel, props, ['text', 'class', 'style', 'id']), wasPropPassed, OrigamLabel)
 
 		return {
 			class: ['origam-field__label'],
@@ -432,7 +435,7 @@
 		return !props.singleLine && !!(props.label || slots.floatingLabel)
 	})
 	const floatingLabelProps = computed(() => {
-		const defaultFloatingLabelProps = filterPropsOf(OrigamLabel, props, ['text', 'class', 'style', 'id'])
+		const defaultFloatingLabelProps = pickPassed(filterPropsOf(OrigamLabel, props, ['text', 'class', 'style', 'id']), wasPropPassed, OrigamLabel)
 
 		return {
 			class: ['origam-field__label', 'origam-field__label--floating'],

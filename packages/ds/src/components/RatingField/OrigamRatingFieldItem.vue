@@ -48,7 +48,8 @@
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { VARIANT } from '../../enums/Commons/variant.enum'
@@ -115,6 +116,8 @@
 		return props.id || `${props.name}-${String(props.value).replace('.', '-')}`
 	})
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
@@ -122,7 +125,7 @@
 	const ratingBtnProps = computed(() => {
 		const isFullIcon = props.isHovering ? props.isHovered : props.isFilled
 		const icon = isFullIcon ? props.fullIcon : props.emptyIcon
-		const btnProps = origamBtnRef.value?.filterProps(props, ['class', 'style', 'id', 'bgColor'])
+		const btnProps = pickPassed(origamBtnRef.value?.filterProps(props, ['class', 'style', 'id', 'bgColor']) ?? {}, wasPropPassed, OrigamBtn)
 
 		return {variant: VARIANT.TEXT, ...btnProps, icon}
 	})

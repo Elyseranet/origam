@@ -135,7 +135,8 @@
 
   import { useFocus } from '../../composables/Commons/focus.composable'
   import { useLoader } from '../../composables/Commons/loader.composable'
-  import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+  import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+  import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
   import { useRounded } from '../../composables/Commons/rounded.composable'
   import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
   import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
@@ -275,15 +276,17 @@
 
   const [ rootAttrs, controlAttrs ] = filterInputAttrs(attrs)
 
+  const wasPropPassed = usePassedProps(props)
+
   /*********************************************************
    * Forwarded props
    ********************************************************/
 
   const inputProps = computed(() => {
-    return filterPropsOf(OrigamInput, props, [ 'modelValue', 'class', 'focused', 'id', 'style', 'color', 'bgColor' ])
+    return pickPassed(filterPropsOf(OrigamInput, props, [ 'modelValue', 'class', 'focused', 'id', 'style', 'color', 'bgColor' ]), wasPropPassed, OrigamInput)
   })
   const controlProps = computed(() => {
-    return filterPropsOf(OrigamSelectionControl, props, [ 'modelValue', 'type', 'disabled', 'readonly', 'class', 'style', 'id' ])
+    return pickPassed(filterPropsOf(OrigamSelectionControl, props, [ 'modelValue', 'type', 'disabled', 'readonly', 'class', 'style', 'id' ]), wasPropPassed, OrigamSelectionControl)
   })
 
   // Props-first (lot 4 theming fix) — `border`/`rounded`/`elevation` are
@@ -295,7 +298,7 @@
   // `modelValue`) is excluded here so this generic forward can never
   // clobber those computed (`isDisabled`/`isReadonly`) values.
   const trackProps = computed(() => {
-    return filterPropsOf(OrigamSwitchTrack, props, [ 'modelValue', 'disabled', 'readonly', 'error', 'inset', 'isValid', 'bgColor', 'color', 'class', 'style', 'id' ])
+    return pickPassed(filterPropsOf(OrigamSwitchTrack, props, [ 'modelValue', 'disabled', 'readonly', 'error', 'inset', 'isValid', 'bgColor', 'color', 'class', 'style', 'id' ]), wasPropPassed, OrigamSwitchTrack)
   })
 
   /*********************************************************

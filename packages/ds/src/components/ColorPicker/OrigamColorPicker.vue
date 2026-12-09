@@ -97,7 +97,9 @@
 	import OrigamColorPickerSwatches from './OrigamColorPickerSwatches.vue'
 	import OrigamPicker from '../Picker/OrigamPicker.vue'
 
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useRtl } from '../../composables/Commons/rtl.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -216,24 +218,26 @@
 	const origamColorPickerEditRef = ref<TOrigamColorPickerEdit>()
 	const origamColorPickerSwatchesRef = ref<TOrigamColorPickerSwatches>()
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
 
 	const pickerProps = computed(() => {
-		return origamPickerRef.value?.filterProps(props)
+		return pickPassed(origamPickerRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamPicker)
 	})
 	const colorPickerCanvasProps = computed(() => {
-		return origamColorPickerCanvasRef.value?.filterProps(props, ['class', 'style', 'id', 'height', 'colorHsv'])
+		return pickPassed(origamColorPickerCanvasRef.value?.filterProps(props, ['class', 'style', 'id', 'height', 'colorHsv']) ?? {}, wasPropPassed, OrigamColorPickerCanvas)
 	})
 	const colorPickerPreviewProps = computed(() => {
-		return origamColorPickerPreviewRef.value?.filterProps(props, ['class', 'style', 'id', 'colorHsv'])
+		return pickPassed(origamColorPickerPreviewRef.value?.filterProps(props, ['class', 'style', 'id', 'colorHsv']) ?? {}, wasPropPassed, OrigamColorPickerPreview)
 	})
 	const colorPickerEditProps = computed(() => {
-		return origamColorPickerEditRef.value?.filterProps(props, ['class', 'style', 'id', 'colorHsv'])
+		return pickPassed(origamColorPickerEditRef.value?.filterProps(props, ['class', 'style', 'id', 'colorHsv']) ?? {}, wasPropPassed, OrigamColorPickerEdit)
 	})
 	const colorPickerSwatchesProps = computed(() => {
-		return origamColorPickerSwatchesRef.value?.filterProps(props, ['class', 'style', 'id', 'maxHeight', 'colorHsv'])
+		return pickPassed(origamColorPickerSwatchesRef.value?.filterProps(props, ['class', 'style', 'id', 'maxHeight', 'colorHsv']) ?? {}, wasPropPassed, OrigamColorPickerSwatches)
 	})
 
 	onBeforeMount(() => {

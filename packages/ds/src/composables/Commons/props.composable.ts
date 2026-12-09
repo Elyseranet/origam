@@ -105,7 +105,30 @@ export function filterPropsOf (
  ********************************************************/
 export function pickPassed (
     relayed: Record<string, unknown>,
-    wasPropPassed: (key: string) => boolean
+    wasPropPassed: (key: string) => boolean,
+    child?: object
 ): Record<string, unknown> {
-    return Object.fromEntries(Object.entries(relayed).filter(([key]) => wasPropPassed(key)))
+    return Object.fromEntries(Object.entries(relayed).filter(([key, value]) =>
+        wasPropPassed(key) || (child !== undefined && !isChildDefault(child, key, value))
+    ))
+}
+
+/*********************************************************
+ * isChildDefault — #1862
+ *
+ * True when `value` is exactly what `child` would resolve on its own for
+ * `key` (its declared default, `false` for an unset boolean). Passing
+ * `child` to `pickPassed` keeps a parent default that DIFFERS from the
+ * child's — a composite that deliberately declares another default
+ * (Menu's `location`, Dialog's `transition`…) still imposes it — and drops
+ * the ones that merely echo the child's, which is what hid its theme.
+ ********************************************************/
+function isChildDefault (child: object, key: string, value: unknown): boolean {
+    const declared = (child as { props?: Record<string, { type?: unknown, default?: unknown }> }).props?.[key]
+    if (declared === undefined) return false
+    const types = [declared.type].flat()
+    const raw = declared.default
+    const resolved = typeof raw === 'function' && !types.includes(Function) ? (raw as () => unknown)() : raw
+    const childDefault = resolved === undefined && types.includes(Boolean) ? false : resolved
+    return Object.is(value, childDefault) || (typeof value === 'object' && JSON.stringify(value) === JSON.stringify(childDefault))
 }

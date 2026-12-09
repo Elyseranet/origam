@@ -25,7 +25,8 @@
 	import OrigamProgressLinear from './OrigamProgressLinear.vue'
 
 	import { useProgress } from '../../composables/Progress/progress.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
@@ -113,8 +114,10 @@
 	 * Forwarded props
 	 ********************************************************/
 
+	const wasPropPassed = usePassedProps(props)
+
 	const progressProps = computed(() => {
-		return (origamProgressRef.value as any)?.filterProps(props)
+		return pickPassed((origamProgressRef.value as any)?.filterProps(props) ?? {}, wasPropPassed, progressComponent.value)
 	})
 
 	/*********************************************************

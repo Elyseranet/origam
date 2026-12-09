@@ -161,7 +161,8 @@
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useTypography } from '../../composables/Commons/typography.composable'
 	import { useValidation } from '../../composables/Commons/validation.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
@@ -368,8 +369,10 @@
 
 	const [rootAttrs, inputAttrs] = filterInputAttrs(attrs)
 
+	const wasPropPassed = usePassedProps(props)
+
 	const fieldProps = (index: number) => {
-		return origamFieldRef.value?.[index]?.filterProps(props, ['class', 'style', 'id', 'label'])
+		return pickPassed(origamFieldRef.value?.[index]?.filterProps(props, ['class', 'style', 'id', 'label']) ?? {}, wasPropPassed, OrigamField)
 	}
 
 	/*********************************************************

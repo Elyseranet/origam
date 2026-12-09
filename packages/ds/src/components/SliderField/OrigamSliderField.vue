@@ -421,7 +421,8 @@
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 	import { useRtl } from '../../composables/Commons/rtl.composable'
 	import { useSteps } from '../../composables/SliderField/slider-field.composable'
@@ -922,6 +923,8 @@
 	})
 	const {roundedClasses, roundedStyles} = useRounded(resolvedRounded)
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Native input styling
 	 *
@@ -952,7 +955,7 @@
 	 * OrigamTextField (ce365b10).
 	 ********************************************************/
 	const inputProps = computed(() => {
-		return origamInputRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'focused', 'centerAffix', 'color', 'bgColor'])
+		return pickPassed(origamInputRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'focused', 'centerAffix', 'color', 'bgColor']) ?? {}, wasPropPassed, OrigamInput)
 	})
 	const trackProps = computed(() => {
 		return omit(props.trackProps ?? {}, ['class', 'start', 'stop', 'color', 'bgColor', 'disabled', 'error', 'isVertical', 'indexFromEnd', 'showTicks', 'tickSize', 'ticks', 'min', 'max'])

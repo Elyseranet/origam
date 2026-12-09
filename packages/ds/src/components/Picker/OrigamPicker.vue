@@ -53,7 +53,8 @@
 	import OrigamSheet from '../Sheet/OrigamSheet.vue'
 
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import type { IPickerEmits, IPickerProps, IPickerSlots } from '../../interfaces/Picker/picker.interface'
@@ -103,12 +104,14 @@
 	 ********************************************************/
 	const origamSheetRef = ref<TOrigamSheet>()
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
 
 	const sheetProps = computed(() => {
-		return origamSheetRef.value?.filterProps(props, ['class', 'style'])
+		return pickPassed(origamSheetRef.value?.filterProps(props, ['class', 'style']) ?? {}, wasPropPassed, OrigamSheet)
 	})
 
 	/*********************************************************

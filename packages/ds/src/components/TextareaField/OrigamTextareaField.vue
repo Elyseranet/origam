@@ -274,7 +274,8 @@
 	import { useDragResizer } from '../../composables/Commons/dragResizer.composable'
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTextareaRich } from '../../composables/TextareaField/textarea-field-rich.composable'
 	import { useTheme } from '../../composables/Commons/theme.composable'
@@ -747,6 +748,8 @@
 	 ********************************************************/
 	const [rootAttrs, inputAttrs] = filterInputAttrs(attrs)
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
@@ -771,10 +774,10 @@
 		 * Withheld from the INPUT (no notch, its top edge crosses the floating
 		 * label) and handed to the FIELD's notched outline instead.
 		 ********************************************************/
-		return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'centerAffix', 'elevation', ...BORDER_PROP_KEYS])
+		return pickPassed(filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'centerAffix', 'elevation', ...BORDER_PROP_KEYS]), wasPropPassed, OrigamInput)
 	})
 	const fieldProps = computed(() => {
-		return filterPropsOf(OrigamField, props, ['class', 'id', 'style', 'active', 'dirty', 'disabled', 'focused', 'error', 'centerAffix'])
+		return pickPassed(filterPropsOf(OrigamField, props, ['class', 'id', 'style', 'active', 'dirty', 'disabled', 'focused', 'error', 'centerAffix']), wasPropPassed, OrigamField)
 	})
 
 	/*********************************************************
