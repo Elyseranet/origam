@@ -298,6 +298,39 @@ test.describe('OrigamEmptyState', () => {
     // DEFAULT (playground) — same init as Design
     // ------------------------------------------------------------------ //
 
+    test.describe('Optional icon and heading-level title (#1869)', () => {
+        const open = async (page: Page, props: Record<string, unknown>) => {
+            await openBench(page, instance('OrigamEmptyState', { title: TITLE, description: DESCRIPTION, ...props }, { id: 'empty' }))
+            await expect(root(page)).toBeVisible()
+        }
+
+        test('icon=false renders no icon box and the stack starts at the title', async ({ page }) => {
+            await open(page, { icon: false })
+            await expect(page.locator('.origam-empty-state__icon')).toHaveCount(0)
+            const m = await root(page).evaluate(e => ({
+                top: e.querySelector('.origam-empty-state__title')!.getBoundingClientRect().top - e.getBoundingClientRect().top,
+                padding: parseFloat(getComputedStyle(e).paddingTop)
+            }))
+            expect(m.top).toBeCloseTo(m.padding, 0)
+        })
+
+        test('titleTag renders a real heading with the default style unchanged', async ({ page }) => {
+            const read = () => page.locator('.origam-empty-state__title').first().evaluate(e => {
+                const c = getComputedStyle(e)
+                return { tag: e.tagName, size: c.fontSize, weight: c.fontWeight, margin: c.marginTop + '/' + c.marginBottom, lh: c.lineHeight, color: c.color }
+            })
+            await open(page, {})
+            const before = await read()
+            expect(before.tag).toBe('DIV')
+            for (const tag of ['h2', 'h3', 'h6']) {
+                await open(page, { titleTag: tag })
+                const after = await read()
+                expect(after.tag).toBe(tag.toUpperCase())
+                expect({ ...after, tag: 'DIV' }).toEqual(before)
+            }
+        })
+    })
+
     test.describe('Default (playground)', () => {
         test('playground: component mounts with origam-empty-state root class', async ({ page }) => {
             await openDesign(page)
