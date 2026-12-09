@@ -9,6 +9,7 @@ import type { ITransitionComponentProps } from '../Commons/transition-component.
 
 import type {
     TCrossOrigin,
+    TFetchPriority,
     TReferrerPolicy
 } from '../../types/Img/img.type'
 
@@ -22,6 +23,7 @@ export interface IImgProps extends IColorProps, IBgColorProps, IResponsiveProps,
     sizes?: string
     src?: string | ISrcObject
     crossorigin?: TCrossOrigin
+    fetchpriority?: TFetchPriority
     referrerpolicy?: TReferrerPolicy
     srcset?: string
     position?: string

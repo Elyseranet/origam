@@ -79,3 +79,31 @@ describe('OrigamResponsive tag (#1182)', () => {
         expect(html.match(/<div\b/g)?.length).toBe(2)
     })
 })
+
+describe('OrigamImg server HTML (#1861, #1864)', () => {
+    it('#1864 — renders fetchpriority on the main <img> and not on the root', async () => {
+        const html = await render(() => h(OrigamImg, { src: '/a.png', alt: 'A', eager: true, fetchpriority: 'high' }))
+        const img = /<img\b[^>]*>/.exec(html)?.[0] ?? ''
+
+        expect(img, html).toContain('fetchpriority="high"')
+        expect(html.match(/fetchpriority/g)?.length).toBe(1)
+    })
+
+    it('#1864 — no fetchpriority attribute when the prop is absent', async () => {
+        const html = await render(() => h(OrigamImg, { src: '/a.png', alt: 'A' }))
+
+        expect(html).not.toContain('fetchpriority')
+    })
+
+    it('#1861 — without aspect-ratio the served root is flagged intrinsic (picture stays in flow)', async () => {
+        const html = await render(() => h(OrigamImg, { src: '/a.png', alt: 'A' }))
+
+        expect(/^<div\b[^>]*>/.exec(html)?.[0]).toMatch(/origam-img--booting[^"]*origam-img--intrinsic|origam-img--intrinsic[^"]*origam-img--booting/)
+    })
+
+    it('#1861 — with an explicit aspect-ratio the root is not intrinsic', async () => {
+        const html = await render(() => h(OrigamImg, { src: '/a.png', alt: 'A', aspectRatio: 2 }))
+
+        expect(html).not.toContain('origam-img--intrinsic')
+    })
+})

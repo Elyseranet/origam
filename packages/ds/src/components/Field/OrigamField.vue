@@ -342,6 +342,11 @@
 	 * destructures via `#default="{class, ref, ...fieldSlotProps}"` and
 	 * spreads onto its real `<input>` — wiring `aria-required` here fixes
 	 * all of them at once instead of duplicating it in each consumer.
+	 *
+	 * @description
+	 * #1867 — `aria-invalid` follows the same channel, but the key is only
+	 * present in error: an absent key lets a consumer's own `:aria-invalid`
+	 * (TextField mask) stand instead of being overridden by `undefined`.
 	 ********************************************************/
 	const slotProps = computed(() => {
 		return {
@@ -349,6 +354,7 @@
 			id: id.value,
 			'aria-describedby': messagesId.value,
 			'aria-required': props.required || undefined,
+			...(props.error ? { 'aria-invalid': true } : {}),
 			isActive: isActive.value,
 			isFocused: isFocused.value,
 			ref: controlRef.value,

@@ -20,3 +20,9 @@ export enum IMG_STATE {
     LOADED = 'loaded',
     ERROR = 'error'
 }
+
+export enum FETCH_PRIORITY {
+    HIGH = 'high',
+    LOW = 'low',
+    AUTO = 'auto'
+}

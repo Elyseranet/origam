@@ -1,8 +1,8 @@
 {
   "kind": "util",
-  "exportedAt": "2026-12-06T12:08:23.309Z",
-  "sourceCommit": "86d3d29c7",
-  "entryCount": 411,
+  "exportedAt": "2026-12-09T15:59:34.073Z",
+  "sourceCommit": "68befd074",
+  "entryCount": 413,
   "entries": [
     {
       "entry": {
@@ -17529,6 +17529,61 @@
     {
       "entry": {
         "kind": "util",
+        "slug": "is-chart-raw-color",
+        "name": "isChartRawColor",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function isChartRawColor(raw: string): boolean",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/color.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "raw",
+          "type": "string",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "boolean",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
         "slug": "is-complete-css-color",
         "name": "isCompleteCssColor",
         "category": "Commons",
@@ -30608,6 +30663,61 @@
         {
           "name": null,
           "type": "{ incomingSum: Map<string, number>, outgoingSum: Map<string, number> }",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "surface-background-for",
+        "name": "surfaceBackgroundFor",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function surfaceBackgroundFor(value?: string | null): string | undefined",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/color.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "string | undefined",
           "position": 0,
           "description_key": null,
           "description_fallback": null

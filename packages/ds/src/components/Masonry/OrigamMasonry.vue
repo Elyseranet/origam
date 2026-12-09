@@ -72,7 +72,7 @@
 	import { usePadding } from '../../composables/Commons/padding.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
-	import { useTheme } from '../../composables/Commons/theme.composable'
+	import { useThemeState } from '../../composables/Commons/theme.composable'
 
 	import { GRID_GAP_SIZE_VAR } from '../../consts/Grid/grid.const'
 
@@ -259,7 +259,7 @@
 	// would never re-run it. Watching the theme refs closes that path with no
 	// extra machinery. Measured: prop alone never fires on a swap; prop+theme
 	// fires with the correct value.
-	const { theme, mode } = useTheme()
+	const { theme, mode } = useThemeState()
 
 	/*********************************************************
 	 * Gap re-resolution

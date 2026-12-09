@@ -64,6 +64,7 @@
 						<input
 								ref="inputRef"
 								:aria-label="t('origam.input.otp', i + 1)"
+								:aria-invalid="isValid === false || undefined"
 								:autofocus="i === 0 && autofocus"
 								:disabled="disabled"
 								:inputmode="type === 'number' ? 'numeric' : 'text'"

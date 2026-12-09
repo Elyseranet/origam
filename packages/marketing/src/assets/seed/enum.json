@@ -1,8 +1,8 @@
 {
   "kind": "enum",
-  "exportedAt": "2026-12-06T12:08:23.072Z",
-  "sourceCommit": "86d3d29c7",
-  "entryCount": 142,
+  "exportedAt": "2026-12-09T15:59:33.969Z",
+  "sourceCommit": "68befd074",
+  "entryCount": 143,
   "entries": [
     {
       "entry": {
@@ -4386,6 +4386,62 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "enum",
+        "slug": "fetch-priority",
+        "name": "FETCH_PRIORITY",
+        "category": "Img",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export enum FETCH_PRIORITY {\n    HIGH = 'high',\n    LOW = 'low',\n    AUTO = 'auto'\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/enums/Img/img.enum.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "FETCH_PRIORITY.HIGH",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "FETCH_PRIORITY.LOW",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "FETCH_PRIORITY.AUTO",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
@@ -52340,7 +52396,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export enum ROUNDED_TOKEN {\n    NONE = 'none',\n    XS = 'xs',\n    SM = 'sm',\n    MD = 'md',\n    LG = 'lg',\n    XL = 'xl',\n    FULL = 'full'\n}",
+        "definition": "export enum ROUNDED_TOKEN {\n    NONE = 'none',\n    XS = 'xs',\n    SM = 'sm',\n    MD = 'md',\n    LG = 'lg',\n    XL = 'xl',\n    XL2 = '2xl',\n    FULL = 'full'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -52395,8 +52451,14 @@
           "description_fallback": null
         },
         {
-          "value": "ROUNDED_TOKEN.FULL",
+          "value": "ROUNDED_TOKEN.XL2",
           "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "ROUNDED_TOKEN.FULL",
+          "position": 7,
           "description_key": null,
           "description_fallback": null
         }

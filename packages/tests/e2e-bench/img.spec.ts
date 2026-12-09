@@ -501,3 +501,68 @@ test.describe('OrigamImg — Default (playground, index 15)', () => {
         await expect(sandbox.locator('.origam-img img').first()).toHaveCount(1, { timeout: 15000 })
     })
 })
+
+// #1861 / #1864 — before hydration / without JavaScript.
+const LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 126"><rect width="610" height="126" fill="red"/></svg>'
+
+test.describe('OrigamImg — sans JavaScript (#1861)', () => {
+    test.setTimeout(30000)
+
+    test('sans aspect-ratio, la boite garde la hauteur intrinseque de l\'image avec JS desactive', async ({ browser, baseURL }) => {
+        const withJs = await browser.newPage({ baseURL })
+
+        await withJs.route('**/logo.svg', (route) => route.fulfill({ status: 200, contentType: 'image/svg+xml', body: LOGO_SVG }))
+        await openBench(withJs, img({ src: '/logo.svg', alt: 'Logo', eager: true, style: 'width: 300px;' }))
+        await expect(withJs.locator('.origam-img img')).toHaveCount(1, { timeout: 15000 })
+
+        // The page as the server serves it: same compiled CSS, same markup, `--booting`, and no ratio
+        // (the viewport-ratio fallback of useAspectRatio is client-only, so it is stripped from the head rules too).
+        const served = await withJs.evaluate(() => {
+            const root = document.querySelector('.origam-img') as HTMLElement
+            const clone = root.cloneNode(true) as HTMLElement
+
+            clone.classList.add('origam-img--booting')
+            clone.style.removeProperty('aspect-ratio')
+            clone.querySelectorAll('img').forEach((el) => el.removeAttribute('style'))
+
+            return { head: document.head.innerHTML.replace(/<script[\s\S]*?<\/script>/g, '').replace(/aspect-ratio:[^;}]*;?/g, ''), body: clone.outerHTML }
+        })
+        await withJs.close()
+
+        const context = await browser.newContext({ javaScriptEnabled: false, baseURL })
+        const page = await context.newPage()
+
+        await page.route('**/logo.svg', (route) => route.fulfill({ status: 200, contentType: 'image/svg+xml', body: LOGO_SVG }))
+        await page.route('**/__nojs__', (route) => route.fulfill({
+            status: 200,
+            contentType: 'text/html',
+            body: `<!doctype html><html data-theme="light"><head>${served.head}</head><body>${served.body}</body></html>`
+        }))
+        await page.goto('/__nojs__')
+        await expect.poll(() => page.evaluate(() => (document.querySelector('img') as HTMLImageElement).complete)).toBe(true)
+
+        const box = await page.evaluate(() => (document.querySelector('.origam-img') as HTMLElement).getBoundingClientRect().toJSON())
+
+        expect(box.width).toBeCloseTo(300, 0)
+        expect(box.height).toBeCloseTo(300 * 126 / 610, 0)
+        await context.close()
+    })
+})
+
+test.describe('OrigamImg — fetchpriority (#1864)', () => {
+    test.setTimeout(30000)
+
+    test('fetchpriority arrive sur l\'<img>, pas sur la racine, et suit setProps', async ({ page }) => {
+        await page.route('**/logo.svg', (route) => route.fulfill({ status: 200, contentType: 'image/svg+xml', body: LOGO_SVG }))
+        await openBench(page, img({ src: '/logo.svg', alt: 'Logo', eager: true, fetchpriority: 'high', aspectRatio: 2 }))
+
+        const root = page.locator('.origam-img').first()
+        const picture = root.locator('img').first()
+
+        await expect(picture).toHaveAttribute('fetchpriority', 'high')
+        await expect(root).not.toHaveAttribute('fetchpriority', /.*/)
+
+        await setProps(page, 'img', { fetchpriority: 'low' })
+        await expect(picture).toHaveAttribute('fetchpriority', 'low')
+    })
+})

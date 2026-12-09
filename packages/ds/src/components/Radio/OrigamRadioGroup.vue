@@ -39,6 +39,7 @@
 							:disabled="isDisabled"
 							:items="items"
 							:multiple="false"
+							:name="groupName"
 							:readonly="isReadonly"
 							v-bind="{ ...controlProps , ...controlAttrs}"
 					>
@@ -126,6 +127,14 @@
 	const id = computed(() => {
 		return props.id || `radio-group-${uid}`
 	})
+
+	/*********************************************************
+	 * Nom partage des radios (#1870)
+	 *
+	 * @description
+	 * Sans `name` commun les radios ne forment pas UN groupe natif (Tab s'arrete sur chacune). L'id du groupe sert de defaut, un `name` explicite gagne.
+	 ********************************************************/
+	const groupName = computed(() => props.name || id.value)
 
 	/*********************************************************
 	 * Value

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
 import { instance, openBench } from './_support/bench'
 import { MDI_ICONS } from '../../ds/src/enums/Commons/mdi.enum'
 
@@ -570,6 +571,42 @@ test.describe('OrigamRadio', () => {
             const display = sandbox.locator('div').filter({ hasText: 'value =' }).first()
             await expect(display).toContainText('value =')
         })
+    })
+})
+
+// #1870 — sans `name`, les radios ne forment pas un groupe pour le navigateur.
+test.describe('OrigamRadioGroup shared name (#1870)', () => {
+    const radioNames = (page: Page) =>
+        page.locator('input[type="radio"]').evaluateAll(els => els.map(e => (e as HTMLInputElement).name))
+
+    test('radios share a generated non-empty name when the group has none', async ({ page }) => {
+        await openBench(page, RGROUP({ modelValue: 'bravo' }))
+        await expect(page.locator('input[type="radio"]')).toHaveCount(3)
+        const names = await radioNames(page)
+        expect(names[0]).not.toBe('')
+        expect(new Set(names).size).toBe(1)
+    })
+
+    test('an explicit name still wins', async ({ page }) => {
+        await openBench(page, RGROUP({ modelValue: 'bravo', name: 'pick' }))
+        await expect(page.locator('input[type="radio"]')).toHaveCount(3)
+        expect(await radioNames(page)).toEqual(['pick', 'pick', 'pick'])
+    })
+
+    test('Tab stops once, on the checked radio', async ({ page }) => {
+        await openBench(page, RGROUP({ modelValue: 'bravo' }))
+        await expect(page.locator('input[type="radio"]')).toHaveCount(3)
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+        const stops: string[] = []
+        // Two presses only: a third would wrap around the document back onto the radio.
+        for (let i = 0; i < 2; i++) {
+            await page.keyboard.press('Tab')
+            stops.push(await page.evaluate(() => {
+                const a = document.activeElement as HTMLInputElement | null
+                return a?.type === 'radio' ? `radio:${a.checked}` : 'other'
+            }))
+        }
+        expect(stops).toEqual(['radio:true', 'other'])
     })
 })
 
