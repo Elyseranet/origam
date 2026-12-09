@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.5',
+        date: '2026-12-09',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2505.summary',
+        summaryFallback: '1 addition, 1 change and 5 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v2505.h1', textFallback: 'OrigamImg : prop fetchpriority (high / low / auto), rendue sur l\'<img> principal, rendu serveur compris (#1864).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2505.h2', textFallback: 'OrigamDrawer (modal) : Échap dans un select ouvert à l\'intérieur ne ferme plus que le menu ; un second Échap ferme le tiroir.' },
+            { type: 'changed', textKey: 'changelog.versions.v2505.h3', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2505.h4', textFallback: 'OrigamImg : sans aspect-ratio, l\'image garde sa taille naturelle avant l\'hydratation et sans JavaScript, au lieu d\'un conteneur de 0 px (#1861).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2505.h5', textFallback: 'Champs de saisie (OrigamTextField, OrigamTextareaField, OrigamPasswordField, OrigamNumberField, OrigamSelect, OrigamFileField, OrigamOtpInputField)…' },
+            { type: 'fixed', textKey: 'changelog.versions.v2505.h6', textFallback: 'OrigamTextareaField, OrigamMasonry : ne réécrivent plus data-theme ni data-mode sur <html> au montage ; une page qui pilote son thème le garde…' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.4',
         date: '2026-12-09',
         type: 'patch',

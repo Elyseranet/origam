@@ -72,6 +72,23 @@ Token stylesheets are exposed as dedicated entries: `origam/styles`
 (granular), plus typed sub-exports (`origam/components`,
 `origam/composables`, `origam/enums`, `origam/types`, …).
 
+### Token sheets in server rendering
+
+Load the token sheets as **stylesheets**, never inlined into the HTML. Each
+sheet weighs about 200 KiB (≈30 KiB gzipped): inlined, it is resent with every
+page and never cached. The Nuxt module already serves them as one hashed,
+long-cached `.css` file.
+
+Wiring `origam/core` + `origam/ssr` yourself, keep the same shape — let the
+bundler emit the file and link it, rather than `?inline` + a `<style>` tag:
+
+```ts
+// Vite: a hashed, cacheable URL for the dark sheet, linked only in dark mode
+import darkTokensHref from 'origam/tokens/css/dark-pinned?url'
+
+useHead({ link: [{ rel: 'stylesheet', href: darkTokensHref }] })
+```
+
 ## Syntax highlighting (`OrigamCode`)
 
 `shiki` is an optional peer dependency. The Nuxt module wires it up for you.

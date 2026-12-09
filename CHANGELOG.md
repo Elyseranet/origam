@@ -16,6 +16,29 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.5] - 2026-12-09
+
+### Added
+
+- `OrigamImg` : prop `fetchpriority` (`high` / `low` / `auto`), rendue sur l'`<img>` principal, rendu serveur compris (#1864).
+
+### Fixed
+
+- `OrigamDrawer` (modal) : Échap dans un select ouvert à l'intérieur ne ferme plus que le menu ; un second Échap ferme le tiroir. Le tiroir lisait le haut de la pile d'overlays après le départ du menu (#1859).
+- `OrigamImg` : sans `aspect-ratio`, l'image garde sa taille naturelle avant l'hydratation et sans JavaScript, au lieu d'un conteneur de 0 px (#1861).
+- Champs de saisie (`OrigamTextField`, `OrigamTextareaField`, `OrigamPasswordField`, `OrigamNumberField`, `OrigamSelect`, `OrigamFileField`, `OrigamOtpInputField`) : le contrôle natif porte `aria-invalid="true"` dès que le champ est en erreur (`error`, `error-messages`, règle en échec) (#1867).
+- `OrigamTextareaField`, `OrigamMasonry` : ne réécrivent plus `data-theme` ni `data-mode` sur `<html>` au montage ; une page qui pilote son thème le garde (#1868).
+- `OrigamRadioGroup` : les radios partagent un `name` généré par défaut, donc un seul arrêt de Tab sur le groupe ; un `name` explicite gagne toujours (#1870).
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- Champs `outlined` : le contour passe de 1,07:1 à 3,46:1 de contraste en clair et de 1,22:1 à 4,11:1 en sombre (WCAG 1.4.11). `--origam-field---border-color` lit désormais `--origam-color__text---secondary` et `--origam-field---border-opacity` vaut 0,7 ; ce jeton atteint enfin les champs outlined, un thème peut donc le régler. Les variantes `underlined` et `filled` lisent la même couleur : leur bord est aussi plus marqué (#1866).
+- `OrigamRadioGroup` sans `name` : les radios sont maintenant envoyées dans un formulaire sous le nom généré (#1870).
+
+### Documentation
+
+- README : charger les feuilles de jetons comme feuilles de style, jamais inline, en rendu serveur (#1865).
+
 ## [2.50.4] - 2026-12-09
 
 ### Fixed
