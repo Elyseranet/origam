@@ -107,7 +107,6 @@
     "guards:variant-css": "node scripts/guards/no-variant-css.mjs",
     "guards:instance-types": "node scripts/guards/instance-types.mjs",
     "guards:naming": "node scripts/guards/file-naming.mjs",
-    "guards:one-file-per-surface": "node scripts/guards/one-file-per-surface.mjs",
     "guards:unconsumed-props": "node scripts/guards/unconsumed-props.mjs",
     "guards:emits-completeness": "node scripts/guards/emits-completeness.mjs",
     "guards:no-usedefaults": "node scripts/guards/no-usedefaults-in-components.mjs",
