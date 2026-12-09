@@ -111,6 +111,7 @@
 
 	import type { ICodeEmits, ICodeProps, ICodeSlots } from '../../interfaces/Code/code.interface'
 
+	import { surfaceBackgroundFor } from '../../utils/Commons/color.util'
 	import { parseHighlightLines } from '../../utils/Code/parse-highlight-lines.util'
 	import { trimBlankLines } from '../../utils/Code/trim-blank-lines.util'
 	import { warnAsyncRejection } from '../../utils/Commons/console.util'
@@ -447,12 +448,18 @@
 		props.class
 	])
 
+	const headerSurfaceStyles = computed(() => {
+		const bg = surfaceBackgroundFor(props.headerBgColor as string | undefined)
+		return bg ? { '--origam-code__header---background-color': bg } : {}
+	})
+
 	const codeStyles = computed(() => [
 		props.flat ? {} : borderStyles.value,
 		props.flat ? {} : roundedStyles.value,
 		paddingStyles.value,
 		props.flat ? {} : marginStyles.value,
 		colorStyles.value,
+		headerSurfaceStyles.value,
 		dimensionStyles.value,
 		typographyStyles.value,
 		props.style

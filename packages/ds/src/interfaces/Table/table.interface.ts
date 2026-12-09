@@ -1,3 +1,4 @@
+import type { TColor } from '../../types/Commons/color.type'
 import type { IBorderProps } from '../Commons/border.interface'
 import type { IBgColorProps } from '../Commons/color.interface'
 import type {
@@ -14,6 +15,11 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ITypographyProps } from '../Commons/typography.interface'
 
 export interface ITableProps extends ICommonsComponentProps, IBgColorProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IHoverProps, IDimensionProps, IDensityProps, ITagProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {
+    /*********************************************************
+     * Surface of the HEADER band only (#1656). Unset: the component token keeps painting.
+     * Same value space as `bgColor`: intent or CSS colour (see Calendar `bodyBgColor`).
+     ********************************************************/
+    headerBgColor?: TColor
     fixedHeader?: boolean
     fixedFooter?: boolean
     caption?: string

@@ -5,6 +5,21 @@
   "label": "Table",
   "props": [
     {
+      "name": "headerBgColor",
+      "label": "headerBgColor",
+      "tsType": "TColor",
+      "runtimeType": [
+        "String",
+        "Object",
+        "Boolean"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "description": "Surface of the HEADER band only (#1656). Unset: the component token keeps painting.\nSame value space as `bgColor`: intent or CSS colour (see Calendar `bodyBgColor`).",
+      "source": "types"
+    },
+    {
       "name": "fixedHeader",
       "label": "fixedHeader",
       "tsType": "boolean | undefined",

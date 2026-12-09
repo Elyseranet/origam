@@ -1,3 +1,4 @@
+import type { TColor } from '../../types/Commons/color.type'
 import type {
     IBgColorProps,
     IColorProps
@@ -26,6 +27,11 @@ import type { TCodeLangOpen, TShikiHighlighterLoader } from '../../types/Code/co
  * (plain-text, no line numbers, copy button visible).
  */
 export interface ICodeProps extends ICommonsComponentProps, ITagProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IDimensionProps, IColorProps, IBgColorProps, Pick<ITypographyProps, 'fontFamily' | 'fontSize' | 'lineHeight'> {
+    /*********************************************************
+     * Surface of the HEADER band only (#1656). Unset: the component token keeps painting.
+     * Same value space as `bgColor`: intent or CSS colour (see Calendar `bodyBgColor`).
+     ********************************************************/
+    headerBgColor?: TColor
     /**
      * The code to highlight. When omitted, the default slot is used as the
      * source — useful for multi-line snippets that are nicer to read in
