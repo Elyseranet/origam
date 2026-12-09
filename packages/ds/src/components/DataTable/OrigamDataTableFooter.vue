@@ -27,7 +27,6 @@
 
 			<div class="origam-data-table-footer__pagination">
 				<origam-pagination
-						ref="origamPaginationRef"
 						v-model:model-value="currentPage"
 						:density="DENSITY.COMPACT"
 						:length="length"
@@ -53,16 +52,15 @@
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePagination } from '../../composables/DataTable/pagination.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { ROW_GUTTER } from '../../enums/Grids/row.enum'
 
 	import type { IDataTableFooterEmits, IDataTableFooterProps, IDataTableFooterSlots } from '../../interfaces/DataTable/footer.interface'
-	import type { TOrigamPagination } from '../../types/Pagination/pagination.type'
 
-	import { computed, ref, StyleValue } from "vue"
+	import { computed, StyleValue } from "vue"
 
 	/*********************************************************
 	 * Global
@@ -92,8 +90,7 @@
 	const {filterProps} = useProps<IDataTableFooterProps>(props)
 	const {t} = useLocale()
 
-	const origamPaginationRef = ref<TOrigamPagination>()
-
+	
 	/*********************************************************
 	 * Composables
 	 ********************************************************/
@@ -160,7 +157,7 @@
 	 ********************************************************/
 	const paginationProps = computed(() => {
 		return {
-			...origamPaginationRef.value?.filterProps(props, ['class', 'style', 'id', 'totalVisible', 'modelValue', 'length', 'rounded', 'showFirstLastPage', 'density']),
+			...filterPropsOf(OrigamPagination, props, ['class', 'style', 'id', 'totalVisible', 'modelValue', 'length', 'rounded', 'showFirstLastPage', 'density']),
 			firstAriaLabel: t(props.firstPageLabel),
 			previousAriaLabel: t(props.prevPageLabel),
 			nextAriaLabel: t(props.nextPageLabel),

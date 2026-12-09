@@ -1,7 +1,6 @@
 <template>
 	<origam-input
 			:id="id"
-			ref="origamInputRef"
 			v-model="model"
 			:aria-labelledby="groupLabelledBy"
 			:aria-readonly="readonly || undefined"
@@ -37,7 +36,6 @@
 
 				<div class="origam-rating-field__empty">
 					<origam-rating-field-item
-							ref="origamRatingFieldItemRef"
 							:index="-1"
 							:length="length"
 							:show-star="false"
@@ -167,7 +165,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, nextTick, ref, shallowRef, StyleValue, useAttrs, useSlots } from 'vue'
+	import { computed, nextTick, shallowRef, StyleValue, useAttrs, useSlots } from 'vue'
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 	import OrigamInput from '../Input/OrigamInput.vue'
 	import OrigamLabel from '../Label/OrigamLabel.vue'
@@ -175,7 +173,7 @@
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -194,8 +192,6 @@
 	import type { IRatingFieldProps, IRatingFieldEmits, IRatingFieldSlots } from '../../interfaces/RatingField/rating-field.interface'
 
 
-	import type { TOrigamInput } from '../../types/Input/input.type'
-	import type { TOrigamRatingFieldItem } from '../../types/RatingField/rating-field-item.type'
 
 	import { clamp, createRange } from '../../utils/Commons/commons.util'
 	import { filterInputAttrs } from '../../utils/Input/input.util'
@@ -228,9 +224,7 @@
 	 * @description
 	 * Refs to sub-components for forward-prop delegation.
 	 ********************************************************/
-	const origamInputRef = ref<TOrigamInput>()
-	const origamRatingFieldItemRef = ref<TOrigamRatingFieldItem>()
-
+		
 	/*********************************************************
 	 * Value & model
 	 *
@@ -333,7 +327,7 @@
 			const isFilled = normalizedValue.value >= value
 			const isHovered = hoverIndex.value >= value
 			const isHovering = props.hover && hoverIndex.value > -1
-			const ratingFieldItemProps = pickPassed(origamRatingFieldItemRef.value?.filterProps(props, ['class', 'style', 'id', 'name']) ?? {}, wasPropPassed, OrigamRatingFieldItem)
+			const ratingFieldItemProps = pickPassed(filterPropsOf(OrigamRatingFieldItem, props, ['class', 'style', 'id', 'name']), wasPropPassed, OrigamRatingFieldItem)
 
 			return {isFilled, isHovered, isHovering, name: name.value, ...ratingFieldItemProps}
 		})
@@ -471,7 +465,7 @@
 	const [rootAttrs, _controlAttrs] = filterInputAttrs(attrs)
 
 	const inputProps = computed(() => {
-		return pickPassed(origamInputRef.value?.filterProps(props, ['class', 'style', 'modelValue', 'id', 'focused']) ?? {}, wasPropPassed, OrigamInput)
+		return pickPassed(filterPropsOf(OrigamInput, props, ['class', 'style', 'modelValue', 'id', 'focused']), wasPropPassed, OrigamInput)
 	})
 
 	/*********************************************************

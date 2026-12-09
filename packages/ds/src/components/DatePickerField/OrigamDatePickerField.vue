@@ -575,12 +575,12 @@
 		// Cast: props is IDatePickerFieldProps (superset). filterProps on the child
 		// ref expects T=IDatePickerProps. The cast is safe — all IDatePickerProps
 		// keys are present in IDatePickerFieldProps.
-		return pickPassed(origamDatePickerRef.value?.filterProps(
+		return pickPassed(filterPropsOf(OrigamDatePicker,
 			props as unknown as IDatePickerProps,
 			['class', 'id', 'style', 'modelValue',
 			'rounded', 'border', 'borderColor', 'borderStyle',
 			'density', 'direction']
-		) ?? {}, wasPropPassed, OrigamDatePicker)
+		), wasPropPassed, OrigamDatePicker)
 	})
 
 	/*********************************************************

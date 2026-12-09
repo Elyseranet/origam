@@ -15,7 +15,6 @@
 						v-bind="{props: ratingBtnProps, value}"
 				>
 					<origam-btn
-							ref="origamBtnRef"
 							v-bind="{...ratingBtnProps}"
 							@click="handleClick"
 							@mouseenter="handleMouseEnter"
@@ -44,12 +43,12 @@
 		lang="ts"
 		setup
 >
-	import { computed, ref, StyleValue } from 'vue'
+	import { computed, StyleValue } from 'vue'
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { VARIANT } from '../../enums/Commons/variant.enum'
@@ -57,7 +56,6 @@
 	import type { IRatingFieldItemProps, IRatingFieldItemSlots, IRatingFieldItemEmits } from '../../interfaces/RatingField/rating-field-item.interface'
 
 
-	import type { TOrigamBtn } from '../../types/Btn/btn.type'
 
 	/*********************************************************
 	 * Global
@@ -88,8 +86,7 @@
 	 ********************************************************/
 	const {t} = useLocale()
 
-	const origamBtnRef = ref<TOrigamBtn>()
-
+	
 	/*********************************************************
 	 * Rating btn props
 	 *
@@ -125,7 +122,7 @@
 	const ratingBtnProps = computed(() => {
 		const isFullIcon = props.isHovering ? props.isHovered : props.isFilled
 		const icon = isFullIcon ? props.fullIcon : props.emptyIcon
-		const btnProps = pickPassed(origamBtnRef.value?.filterProps(props, ['class', 'style', 'id', 'bgColor']) ?? {}, wasPropPassed, OrigamBtn)
+		const btnProps = pickPassed(filterPropsOf(OrigamBtn, props, ['class', 'style', 'id', 'bgColor']), wasPropPassed, OrigamBtn)
 
 		return {variant: VARIANT.TEXT, ...btnProps, icon}
 	})

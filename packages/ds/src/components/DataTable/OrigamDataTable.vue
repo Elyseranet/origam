@@ -1,7 +1,6 @@
 <template>
 	<origam-table
 			:id="id"
-			ref="origamTableRef"
 			:class="dataTableClasses"
 			:style="dataTableStyles"
 			v-bind="tableProps"
@@ -32,7 +31,6 @@
 				<template v-if="!hideDefaultHeader">
 					<thead key="thead">
 					<origam-data-table-headers
-							ref="origamDataTableHeadersRef"
 							v-bind="dataTableHeadersProps"
 					>
 						<template
@@ -92,7 +90,6 @@
 							v-bind="slotProps"
 					>
 						<origam-data-table-rows
-								ref="origamDataTableRowsRef"
 								:items="paginatedItems"
 								v-bind="dataTableRowsBindProps"
 								@expand="emit('expand', $event)"
@@ -125,7 +122,6 @@
 					<origam-divider/>
 
 					<origam-data-table-footer
-							ref="origamDataTableFooterRef"
 							v-bind="dataTableFooterProps"
 					>
 					</origam-data-table-footer>
@@ -156,7 +152,7 @@
 	import { useOptions } from '../../composables/DataTable/options.composable'
 	import { usePaginatedItems } from '../../composables/DataTable/paginatedItems.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useSortedItems } from '../../composables/DataTable/sortedItems.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
@@ -178,12 +174,8 @@
 	import type { IDataTableSortItem } from '../../interfaces/DataTable/sort.interface'
 
 
-	import type { TOrigamDataTableFooter } from '../../types/DataTable/data-table-footer.type'
-	import type { TOrigamDataTableHeaders } from '../../types/DataTable/data-table-headers.type'
-	import type { TOrigamDataTableRows } from '../../types/DataTable/data-table-rows.type'
-	import type { TOrigamTable } from '../../types/Table/table.type'
 
-	import { computed, provide, Ref, ref, StyleValue, toRef, useAttrs, useSlots } from 'vue'
+	import { computed, provide, Ref, StyleValue, toRef, useAttrs, useSlots } from 'vue'
 
 	/*********************************************************
 	 * Global
@@ -222,11 +214,7 @@
 
 	const attrs = useAttrs()
 
-	const origamTableRef = ref<TOrigamTable>()
-	const origamDataTableHeadersRef = ref<TOrigamDataTableHeaders>()
-	const origamDataTableRowsRef = ref<TOrigamDataTableRows>()
-	const origamDataTableFooterRef = ref<TOrigamDataTableFooter>()
-
+				
 	const {groupBy} = createGroupBy(props)
 	const {sortBy, multiSort, mustSort} = createSort(props)
 	const {page, itemsPerPage} = createPagination(props)
@@ -314,7 +302,7 @@
 	 ********************************************************/
 
 	const tableProps = computed(() => {
-		return pickPassed(origamTableRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamTable)
+		return pickPassed(filterPropsOf(OrigamTable, props), wasPropPassed, OrigamTable)
 	})
 
 	const slotProps = computed(() => {
@@ -344,7 +332,7 @@
 	})
 
 	const dataTableHeadersProps = computed(() => {
-		return pickPassed(origamDataTableHeadersRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamDataTableHeaders)
+		return pickPassed(filterPropsOf(OrigamDataTableHeaders, props), wasPropPassed, OrigamDataTableHeaders)
 	})
 
 	/*********************************************************
@@ -384,7 +372,7 @@
 	})
 
 	const dataTableRowsProps = computed(() => {
-		return origamDataTableRowsRef.value?.filterProps(props, ['class', 'style', 'id', 'items'])
+		return filterPropsOf(OrigamDataTableRows, props, ['class', 'style', 'id', 'items'])
 	})
 
 	// Merges fallthrough attrs with the filtered rows props.
@@ -396,7 +384,7 @@
 	})
 
 	const dataTableFooterProps = computed(() => {
-		return pickPassed(origamDataTableFooterRef.value?.filterProps(props, ['class', 'style', 'id']) ?? {}, wasPropPassed, OrigamDataTableFooter)
+		return pickPassed(filterPropsOf(OrigamDataTableFooter, props, ['class', 'style', 'id']), wasPropPassed, OrigamDataTableFooter)
 	})
 
 	/*********************************************************

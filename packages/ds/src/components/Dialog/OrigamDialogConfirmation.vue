@@ -1,7 +1,6 @@
 <template>
 	<origam-dialog
 			:id="id"
-			ref="origamDialogRef"
 			v-model="isActive"
 			:class="rootClasses"
 			:style="rootStyles"
@@ -136,7 +135,7 @@
 
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
 	import { JUSTIFY } from '../../enums/Commons/justify.enum'
@@ -144,7 +143,6 @@
 	import type { IDialogConfirmationProps, IDialogConfirmationEmits, IDialogConfirmationSlots } from '../../interfaces/Dialog/dialog-confirmation.interface'
 
 
-	import type { TOrigamDialog } from '../../types/Dialog/dialog.type'
 
 	/*********************************************************
 	 * Global
@@ -191,8 +189,7 @@
 
 	const {filterProps} = useProps<IDialogConfirmationProps>(props)
 
-	const origamDialogRef = ref<TOrigamDialog>()
-
+	
 	const slots = useSlots()
 
 	/*********************************************************
@@ -215,7 +212,7 @@
 	const rootStyles = computed(() => props.style)
 
 	const dialogProps = computed(() => {
-		return pickPassed(origamDialogRef.value?.filterProps(props, ['class', 'style', 'id', 'modelValue']) ?? {}, wasPropPassed, OrigamDialog)
+		return pickPassed(filterPropsOf(OrigamDialog, props, ['class', 'style', 'id', 'modelValue']), wasPropPassed, OrigamDialog)
 	})
 
 	/*********************************************************

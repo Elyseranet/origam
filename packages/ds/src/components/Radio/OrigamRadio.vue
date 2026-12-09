@@ -1,7 +1,6 @@
 <template>
 	<origam-input
 			:id="id"
-			ref="origamInputRef"
 			v-model="model"
 			:class="radioClasses"
 			:focused="isFocused"
@@ -22,7 +21,6 @@
 			>
 				<origam-radio-btn
 						:id="id"
-						ref="origamRadioBtnRef"
 						v-model="model"
 						:aria-describedby="messagesId"
 						:disabled="isDisabled"
@@ -106,7 +104,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, ref, StyleValue, useAttrs, useSlots } from 'vue'
+	import { computed, StyleValue, useAttrs, useSlots } from 'vue'
 	import OrigamInput from '../Input/OrigamInput.vue'
 	import OrigamRadioBtn from './OrigamRadioBtn.vue'
 
@@ -114,7 +112,7 @@
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
 	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -125,8 +123,6 @@
 	import type { IRadioProps, IRadioEmits, IRadioSlots } from '../../interfaces/Radio/radio.interface'
 
 
-	import type { TOrigamInput } from '../../types/Input/input.type'
-	import type { TOrigamRadioBtn } from '../../types/Radio/radio-btn.type'
 
 	import { filterInputAttrs } from '../../utils/Input/input.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
@@ -159,9 +155,7 @@
 	 * Refs to the inner Input and RadioBtn sub-components for
 	 * forward-prop delegation.
 	 ********************************************************/
-	const origamInputRef = ref<TOrigamInput>()
-	const origamRadioBtnRef = ref<TOrigamRadioBtn>()
-
+		
 	/*********************************************************
 	 * Value & focus
 	 *
@@ -201,10 +195,10 @@
 	const [rootAttrs, controlAttrs] = filterInputAttrs(attrs)
 
 	const inputProps = computed(() => {
-		return origamInputRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'id', 'focused'])
+		return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'id', 'focused'])
 	})
 	const radioBtnProps = computed(() => {
-		return pickPassed(origamRadioBtnRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'id', 'disabled', 'readonly', 'error']) ?? {}, wasPropPassed)
+		return pickPassed(filterPropsOf(OrigamRadioBtn, props, ['modelValue', 'class', 'style', 'id', 'disabled', 'readonly', 'error']), wasPropPassed)
 	})
 
 	/*********************************************************

@@ -113,7 +113,7 @@
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -331,7 +331,7 @@
 	 ********************************************************/
 
 	const windowProps = computed(() => {
-		return pickPassed(origamWindowRef.value?.filterProps(props, ['modelValue']) ?? {}, wasPropPassed, OrigamWindow)
+		return pickPassed(filterPropsOf(OrigamWindow, props, ['modelValue']), wasPropPassed, OrigamWindow)
 	})
 
 	const controlProps = (item: {

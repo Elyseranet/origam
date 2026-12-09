@@ -47,7 +47,7 @@
 
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useScopeId } from '../../composables/Commons/scopeId.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTypography } from '../../composables/Commons/typography.composable'
@@ -154,7 +154,7 @@
 	 ********************************************************/
 
 	const overlayProps = computed(() => {
-		return pickPassed(origamOverlayRef.value?.filterProps(props, ['activatorProps', 'class', 'style', 'modelValue', 'location', 'origin', 'transition', 'disableGlobalStack', 'absolute', 'persistent', 'id']) ?? {}, wasPropPassed, OrigamOverlay)
+		return pickPassed(filterPropsOf(OrigamOverlay, props, ['activatorProps', 'class', 'style', 'modelValue', 'location', 'origin', 'transition', 'disableGlobalStack', 'absolute', 'persistent', 'id']), wasPropPassed, OrigamOverlay)
 	})
 
 	/*********************************************************
