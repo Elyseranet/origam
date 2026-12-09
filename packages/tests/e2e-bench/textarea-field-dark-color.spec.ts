@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test'
 import { instance, openBench } from './_support/bench'
+import { setMode } from './_support/contrast'
 
 /**
  * #1150 — le <textarea> doit suivre la couleur du champ (clair ET sombre),
- * comme l'<input> de OrigamTextField. Le mode est injecte avant le chargement
- * (addInitScript), jamais mute apres rendu.
+ * comme l'<input> de OrigamTextField. Le mode est pose par l'hote du banc
+ * (`setMode`), jamais par un composant (#1868).
  */
 // scene = Variant 2 (Functional) of `OrigamTextareaField.story.vue`
 const SCENE = instance('OrigamTextareaField', { label: 'Label', rows: 3 })
@@ -21,20 +22,11 @@ const contrast = (a: number[], b: number[]) => {
 
 for (const mode of ['dark', 'light'] as const) {
     test(`#1150 textarea text contrast >= 4.5 (${mode})`, async ({ page }) => {
-        await page.addInitScript((m) => {
-            // the bench host pins data-theme/data-mode itself: re-assert ours.
-            try { localStorage.setItem('origam-mode', m) } catch { /* noop */ }
-            const apply = () => {
-                const root = document.documentElement
-                if (root.getAttribute('data-mode') !== m) root.setAttribute('data-mode', m)
-                if (m === 'dark' && root.hasAttribute('data-theme')) root.removeAttribute('data-theme')
-            }
-            apply()
-            setInterval(apply, 5)
-        }, mode)
         const sb = await openBench(page, SCENE)
         const ta = sb.locator('.origam-textarea-field textarea').first()
         await expect(ta).toBeAttached({ timeout: 15000 })
+        // #1868: no component writes <html> any more; the host sets the mode (shared helper).
+        await setMode(page, mode)
         const m = await ta.evaluate((el) => {
             let bg = 'rgb(255, 255, 255)'
             let n: Element | null = el
@@ -47,6 +39,7 @@ for (const mode of ['dark', 'light'] as const) {
         })
         console.log(JSON.stringify(m))
         expect(m.mode).toBe(mode)
+        expect(m.theme).toBe(mode)
         expect(contrast(rgb(m.color), rgb(m.bg))).toBeGreaterThanOrEqual(4.5)
     })
 }
