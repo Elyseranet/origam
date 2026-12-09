@@ -16,6 +16,16 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.6] - 2026-12-09
+
+### Added
+
+- `OrigamEmptyState` : `icon: false` ne rend aucun bloc icône, et la prop `titleTag` (`div` par défaut, ou `h2`..`h6`) rend le titre en vrai titre, avec le même style que le `div` par défaut (#1869).
+
+### Fixed
+
+- `OrigamImg` : sans `aspect-ratio`, l'image garde sa taille naturelle après le chargement du JavaScript, au lieu de prendre la proportion de la fenêtre et de changer de hauteur. Un `OrigamResponsive` utilisé seul garde son comportement (#1873).
+
 ## [2.50.5] - 2026-12-09
 
 ### Added

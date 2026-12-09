@@ -18,6 +18,19 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.6',
+        date: '2026-12-09',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2506.summary',
+        summaryFallback: '1 addition and 1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v2506.h1', textFallback: 'OrigamEmptyState : icon: false ne rend aucun bloc icône, et la prop titleTag (div par défaut, ou h2..h6) rend le titre en vrai titre, avec le même…' },
+            { type: 'fixed', textKey: 'changelog.versions.v2506.h2', textFallback: 'OrigamImg : sans aspect-ratio, l\'image garde sa taille naturelle après le chargement du JavaScript, au lieu de prendre la proportion de la fenêtre et…' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.5',
         date: '2026-12-09',
         type: 'patch',
