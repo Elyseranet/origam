@@ -47,7 +47,8 @@
 	import { computed, ref, StyleValue, useSlots } from 'vue'
 	import OrigamSelectionControl from '../SelectionControl/OrigamSelectionControl.vue'
 
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -75,6 +76,8 @@
 	defineSlots<IRadioBtnSlots>()
 
 	const {filterProps} = useProps<IRadioBtnProps>(props)
+
+	const wasPropPassed = usePassedProps(props)
 
 	/*********************************************************
 	 * DOM refs
@@ -117,7 +120,7 @@
 	 * Props forwarded to SelectionControl via filterProps.
 	 ********************************************************/
 	const controlProps = computed(() => {
-		return filterPropsOf(OrigamSelectionControl, props, ['class', 'style', 'id', 'modelValue', 'falseIcon', 'trueIcon', 'type'])
+		return pickPassed(filterPropsOf(OrigamSelectionControl, props, ['class', 'style', 'id', 'modelValue', 'falseIcon', 'trueIcon', 'type']), wasPropPassed)
 	})
 
 	/*********************************************************

@@ -47,7 +47,7 @@
 	import OrigamSelectionControl from '../SelectionControl/OrigamSelectionControl.vue'
 
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -144,7 +144,7 @@
 
 		if (!wasPropPassed('multiple')) excludes.push('multiple')
 
-		return filterPropsOf(OrigamSelectionControl, props, excludes)
+		return pickPassed(filterPropsOf(OrigamSelectionControl, props, excludes), wasPropPassed)
 	})
 
 	/*********************************************************
