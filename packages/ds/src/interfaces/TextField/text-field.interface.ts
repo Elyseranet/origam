@@ -22,6 +22,9 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 
 import type {
     TMask,
+    TTextFieldAutocapitalize,
+    TTextFieldEnterKeyHint,
+    TTextFieldInputMode,
     TTextFieldType
 } from '../../types/TextField/text-field.type'
 
@@ -34,6 +37,27 @@ export interface ITextFieldProps extends ICommonsComponentProps, IColorProps, ID
     persistentCounter?: boolean
     role?: string
     type?: TTextFieldType
+    inputMode?: TTextFieldInputMode
+    pattern?: string
+    maxlength?: number | string
+    minlength?: number | string
+    spellcheck?: boolean
+    /*********************************************************
+     * Native `<input>` attributes (#1857) — relayed as-is to the input.
+     * `autocomplete` is the NATIVE string (`'off'`, `'email'`, …):
+     * `ISelectProps` keeps its own boolean (combobox mode) and omits this one.
+     * `size` (the HTML character-width attribute) is deliberately absent:
+     * it collides with the DS `size` rung.
+     ********************************************************/
+    autocomplete?: string
+    autocapitalize?: TTextFieldAutocapitalize
+    enterkeyhint?: TTextFieldEnterKeyHint
+    min?: number | string
+    max?: number | string
+    step?: number | string
+    list?: string
+    multiple?: boolean
+    accept?: string
     modelModifiers?: string | boolean
     /**
      * Mask spec — built-in preset key (`'phone:fr'`, …), a

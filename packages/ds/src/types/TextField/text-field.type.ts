@@ -6,6 +6,19 @@ import type { TAnyString } from '../Commons/commons.type'
 
 export type TTextFieldType = `${TEXT_FIELD_TYPE}`
 
+export type TTextFieldInputMode = 'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url'
+
+/*********************************************************
+ * TTextFieldAutocapitalize / TTextFieldEnterKeyHint
+ *
+ * @description
+ * Valeurs HTML des attributs `autocapitalize` et `enterkeyhint`, relayes
+ * tels quels a l'`<input>` natif (#1857).
+ ********************************************************/
+export type TTextFieldAutocapitalize = 'off' | 'none' | 'on' | 'sentences' | 'words' | 'characters'
+
+export type TTextFieldEnterKeyHint = 'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send'
+
 export type TOrigamTextField = InstanceType<typeof OrigamTextField>
 
 

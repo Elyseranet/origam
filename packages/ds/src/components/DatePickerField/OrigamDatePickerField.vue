@@ -559,7 +559,7 @@
 	 * Forwarded props
 	 ********************************************************/
 	const textFieldProps = computed(() => {
-		return filterPropsOf(OrigamTextField, props, ['class', 'id', 'style', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused'])
+		return filterPropsOf(OrigamTextField, props, ['class', 'id', 'style', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused', 'multiple'])
 	})
 
 	const datePickerProps = computed(() => {

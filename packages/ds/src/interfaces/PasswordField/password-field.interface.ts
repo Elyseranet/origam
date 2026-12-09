@@ -30,7 +30,14 @@ import type { TPasswordStrengthLevel } from '../../types/PasswordField/password-
  * Extends `ITextFieldProps` so anything you can pass to TextField
  * (counter, placeholder, persistentPlaceholder, etc.) flows through.
  */
-export interface IPasswordFieldProps extends ITextFieldProps {
+/*********************************************************
+ * IPasswordFieldProps
+ *
+ * @description
+ * `min` / `max` / `step` / `list` / `multiple` / `accept` n'ont aucun sens sur
+ * un `<input type="password">` : ils sont omis, donc non declares (#1857).
+ ********************************************************/
+export interface IPasswordFieldProps extends Omit<ITextFieldProps, 'min' | 'max' | 'step' | 'list' | 'multiple' | 'accept'> {
     /** Icon shown when the password is HIDDEN (toggle reveals). */
     onIcon?: TIcon
     /** Icon shown when the password is VISIBLE (toggle hides). */

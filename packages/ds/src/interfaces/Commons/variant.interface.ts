@@ -1,3 +1,4 @@
+import type { TAnyString } from '../../types/Commons/commons.type'
 import type {
     TVariant,
     TVariantInput
@@ -18,7 +19,7 @@ import type {
  * only names the vocabulary it actually renders.
  ********************************************************/
 export interface IActionVariantProps {
-    variant?: TVariant
+    variant?: TVariant | TAnyString
 }
 
 /*********************************************************

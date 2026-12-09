@@ -11,11 +11,13 @@
 //     component's `origamInputRef.value?.filterProps(...)` call doesn't throw.
 
 import { mount, type VueWrapper } from '@vue/test-utils'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 
 import OrigamTextField from '@origam/components/TextField/OrigamTextField.vue'
+import type { ITextFieldProps } from '@origam/interfaces'
 import { createOrigam } from '@origam/origam'
+import type { TTextFieldInputMode } from '@origam/types'
 
 // ---------------------------------------------------------------------------
 // Global jsdom stubs re-applied before each test (vi.clearAllMocks wipes them)
@@ -251,5 +253,64 @@ describe('OrigamTextField — mask (basic wiring)', () => {
         const input = wrapper.find('input')
         await input.setValue('12-34')
         expect(wrapper.emitted('update:modelValue')).toBeTruthy()
+    })
+})
+
+describe('OrigamTextField — inputMode prop (#1850)', () => {
+    it('is a typed prop of ITextFieldProps', () => {
+        expectTypeOf<ITextFieldProps['inputMode']>().toEqualTypeOf<TTextFieldInputMode | undefined>()
+        expectTypeOf<TTextFieldInputMode>().toEqualTypeOf<'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url'>()
+    })
+
+    it('renders the inputmode attribute on the native input', () => {
+        const wrapper = mountTextField({ props: { inputMode: 'numeric' } })
+        expect(wrapper.find('input').attributes('inputmode')).toBe('numeric')
+    })
+
+    it('renders no inputmode attribute when the prop is absent', () => {
+        const wrapper = mountTextField()
+        expect(wrapper.find('input').attributes('inputmode')).toBeUndefined()
+    })
+})
+
+describe('OrigamTextField — pattern prop (#1850)', () => {
+    it('is a typed string prop of ITextFieldProps', () => {
+        expectTypeOf<ITextFieldProps['pattern']>().toEqualTypeOf<string | undefined>()
+    })
+
+    it('renders the pattern attribute on the native input', () => {
+        const wrapper = mountTextField({ props: { pattern: '[0-9]{6}' } })
+        expect(wrapper.find('input').attributes('pattern')).toBe('[0-9]{6}')
+    })
+
+    it('renders no pattern attribute when the prop is absent', () => {
+        expect(mountTextField().find('input').attributes('pattern')).toBeUndefined()
+    })
+})
+
+describe('OrigamTextField — maxlength / minlength / spellcheck props (#1850)', () => {
+    it('are typed props of ITextFieldProps', () => {
+        expectTypeOf<ITextFieldProps['maxlength']>().toEqualTypeOf<number | string | undefined>()
+        expectTypeOf<ITextFieldProps['minlength']>().toEqualTypeOf<number | string | undefined>()
+        expectTypeOf<ITextFieldProps['spellcheck']>().toEqualTypeOf<boolean | undefined>()
+    })
+
+    it('render the native attributes on the input', () => {
+        const input = mountTextField({ props: { maxlength: 6, minlength: '2', spellcheck: false } }).find('input')
+        expect(input.attributes('maxlength')).toBe('6')
+        expect(input.attributes('minlength')).toBe('2')
+        expect(input.attributes('spellcheck')).toBe('false')
+    })
+
+    it('render none of them when the props are absent (spellcheck keeps the browser default)', () => {
+        const input = mountTextField().find('input')
+        expect(input.attributes('maxlength')).toBeUndefined()
+        expect(input.attributes('minlength')).toBeUndefined()
+        expect(input.attributes('spellcheck')).toBeUndefined()
+    })
+
+    it('maxlength still drives the counter maximum', () => {
+        const wrapper = mountTextField({ props: { maxlength: 8, counter: true, modelValue: 'abc' } })
+        expect(wrapper.find('[data-cy="origam-counter"]').text()).toBe('3/8')
     })
 })
