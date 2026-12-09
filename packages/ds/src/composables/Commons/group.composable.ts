@@ -71,16 +71,16 @@ export function useGroup (
     const unregister = (id: number) => {
         if (isUnmounted) return
 
-        // Voir #1411 — re-evaluate this line's importance in the future
-        // should we only modify the model if mandatory is set.
-        // selected.value = selected.value.filter(v => v !== id)
-
-        forceMandatoryValue()
-
         instances.delete(id)
 
         const index = items.findIndex(item => item.id === id)
         items.splice(index, 1)
+
+        // Only a mandatory group must always hold a selection: drop the removed id, then pick another item (#1411).
+        if (props.mandatory) {
+            selected.value = selected.value.filter(v => v !== id)
+            forceMandatoryValue()
+        }
     }
 
     // If mandatory and nothing is selected, then select first non-disabled item

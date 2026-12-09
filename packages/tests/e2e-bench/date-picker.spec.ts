@@ -170,4 +170,30 @@ test.describe('OrigamDatePicker', () => {
         await expect(arrows.first()).toBeEnabled()
         await expect(arrows.nth(1)).toBeEnabled()
     })
+
+    // #1407 — real keyboard modifiers: ctrl/cmd + shift + click adds a range, shift alone replaces the selection.
+    for (const modifier of [ 'Control', 'Meta' ]) {
+        test(`Multiple — ${ modifier } + Shift + click adds a range to the picked dates (#1407)`, async ({ page }) => {
+            await openVariant(page, 'Prop — multiple')
+            const picker = page.locator('[data-cy="date-picker-multiple"]').first()
+            await expect(picker).toBeVisible({ timeout: 10000 })
+
+            const day = (n: number) => picker.locator('.origam-date-picker-month__day:not(.origam-date-picker-month__day--adjacent) .origam-date-picker-month__day-btn', { hasText: new RegExp(`^${ n }$`) }).first()
+            const selected = picker.locator('.origam-date-picker-month__day--selected')
+
+            await day(3).click()
+            await expect(selected).toHaveCount(1)
+
+            await page.keyboard.down(modifier)
+            await page.keyboard.down('Shift')
+            await day(6).click()
+            await page.keyboard.up('Shift')
+            await page.keyboard.up(modifier)
+            await expect(selected).toHaveCount(4)
+
+            await day(10).click({ modifiers: [ 'Shift' ] })
+            await expect(selected).toHaveCount(5)
+        })
+    }
 })
+

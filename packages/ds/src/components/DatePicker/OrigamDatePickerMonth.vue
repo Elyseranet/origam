@@ -270,11 +270,25 @@
 			model.value = value
 		}
 	}
-	const handleClick = (event: MouseEvent, value: unknown) => {
-		// #1407 : règles à ajouter pour ctrl | cmd + shift & multiple
-		// Add another range or reduce the range targeted
+	const handleMultipleRangeClick = (value: unknown) => {
+		const end = adapter.startOfDay(value)
+		const anchor = model.value.length ? adapter.startOfDay(model.value[model.value.length - 1]) : end
+		const [from, to] = adapter.isBefore(end, anchor) ? [end, anchor] : [anchor, end]
+		const days = adapter.getDiff(to, from, 'days') as number
+		const added = []
 
-		if (event.shiftKey && (props.multiple || props.range)) {
+		for (let i = 0; i <= days; i++) {
+			const day = adapter.addDays(from, i)
+
+			if (!model.value.some((selection) => adapter.isSameDay(selection, day))) added.push(day)
+		}
+
+		model.value = [...model.value, ...added]
+	}
+	const handleClick = (event: MouseEvent, value: unknown) => {
+		if (event.shiftKey && props.multiple && (event.ctrlKey || event.metaKey)) {
+			handleMultipleRangeClick(value)
+		} else if (event.shiftKey && (props.multiple || props.range)) {
 			handleRangeClick(value)
 		} else if (props.multiple && (event.ctrlKey || event.metaKey)) {
 			handleMultipleClick(value)
