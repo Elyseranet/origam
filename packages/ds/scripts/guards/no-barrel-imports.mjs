@@ -21,7 +21,7 @@ const REPO_ROOT = path.resolve(DS_ROOT, '../..')
 
 export function findViolations () {
     const files = listRepoFiles(SRC, REPO_ROOT).filter(f => /\.(ts|vue)$/.test(f) && !f.endsWith('.d.ts'))
-    const barrelDirs = new Set(files.filter(f => path.basename(f) === 'index.ts').map(f => path.dirname(f)).filter(d => path.dirname(d) === SRC))
+    const barrelDirs = new Set(files.filter(f => path.basename(f) === 'index.ts').map(f => path.dirname(f)))
     const violations = []
     for (const file of files) {
         for (const spec of findBarrelSpecifiers(readFileSync(file, 'utf8'), file, SRC, barrelDirs)) {

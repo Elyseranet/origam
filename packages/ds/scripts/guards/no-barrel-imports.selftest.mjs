@@ -5,7 +5,7 @@
 import { findBarrelSpecifiers } from './lib/barrel-imports.mjs'
 
 const SRC = '/r/src'
-const BARRELS = new Set(['/r/src/enums', '/r/src/nuxt'])
+const BARRELS = new Set(['/r/src/enums', '/r/src/nuxt', '/r/src/components/Btn', '/r/src/assets/locales'])
 const run = (code, file = '/r/src/consts/Commons/a.const.ts') => findBarrelSpecifiers(code, file, SRC, BARRELS)
 
 const MUST_FLAG = [
@@ -13,6 +13,9 @@ const MUST_FLAG = [
     ['type import', `import type { A } from '../../enums'`],
     ['re-export', `export type { A } from '../../enums'`],
     ['multi-line import', `import {\n  A,\n  B\n} from '../../enums'`],
+    ['family barrel, sibling', `import { OrigamBtn } from '../Btn'`, '/r/src/components/Chart/OrigamChart.vue'],
+    ['family barrel, via components/', `import { OrigamBtn } from '../../components/Btn'`, '/r/src/consts/Icon/icon.const.ts'],
+    ['namespace import of a JSON barrel', `import * as m from '../../assets/locales'`],
     ['double-quoted specifier', `import type { A } from "../../enums"`],
     ['trailing slash', `import { A } from '../../enums/'`],
     ['@/ alias', `import { A } from '@/enums'`],
@@ -26,6 +29,7 @@ const MUST_NOT_FLAG = [
     ['block comment', `/* import { A } from '@/enums' */`],
     ['barrel re-exporting DOWN', `export * from './Commons'`, '/r/src/enums/index.ts'],
     ['type-only namespace import (keyof typeof)', `import type * as C from "../../enums"`],
+    ['family file import', `import OrigamBtn from '../Btn/OrigamBtn.vue'`, '/r/src/components/Chart/OrigamChart.vue'],
     ['src-root entry file', `import { A } from './enums'`, '/r/src/origam.ts'],
     ['dir without index.ts', `import { A } from '../../utils'`]
 ]

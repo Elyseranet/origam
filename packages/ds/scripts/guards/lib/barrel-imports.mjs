@@ -8,9 +8,10 @@
  * passe de acyclique a 138 fichiers pris dans un cycle, et un binding capture
  * au niveau module vaut `undefined` selon l'ordre d'entree.
  *
- * PERIMETRE : les barrels de COUCHE (enfants directs de `src/` portant un `index.ts` :
- * interfaces, types, enums, consts, utils, composables, components, classes, directives...),
- * ceux du tableau de #366. Les barrels de famille (`components/Btn/index.ts`) ne sont pas couverts.
+ * PERIMETRE : TOUT dossier de `src/` portant un `index.ts` — barrels de couche
+ * (`enums/`), de famille (`components/Btn/`), de ressources (`assets/locales/`).
+ * Seules les entrees publiques a la racine de `src/` sont exemptees (decision du
+ * mainteneur sur #366).
  *
  * Detection par RESOLUTION (le specifier designe-t-il un dossier a `index.ts` ?),
  * pas par liste de noms de barrels : un nouveau dossier `index.ts` est couvert

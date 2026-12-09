@@ -49,8 +49,8 @@
 >
 	import { computed, type StyleValue, toRef } from 'vue'
 
-	import { OrigamIcon } from '../Icon'
-	import { OrigamTooltip } from '../Tooltip'
+	import OrigamIcon from '../Icon/OrigamIcon.vue'
+	import OrigamTooltip from '../Tooltip/OrigamTooltip.vue'
 
 	import OrigamMediaScrubber from './OrigamMediaScrubber.vue'
 

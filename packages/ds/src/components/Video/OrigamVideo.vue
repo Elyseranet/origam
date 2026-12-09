@@ -231,10 +231,10 @@
 		watch
 	} from 'vue'
 
-	import { OrigamBtn } from '../Btn'
-	import { OrigamIcon } from '../Icon'
-	import { OrigamMediaController } from '../Media'
-	import { OrigamResponsive } from '../Responsive'
+	import OrigamBtn from '../Btn/OrigamBtn.vue'
+	import OrigamIcon from '../Icon/OrigamIcon.vue'
+	import OrigamMediaController from '../Media/OrigamMediaController.vue'
+	import OrigamResponsive from '../Responsive/OrigamResponsive.vue'
 
 	import { shouldSuppressAutoplay } from '../../composables/Media/use-media-player.composable'
 	import { useUnsupportedProp } from '../../composables/Commons/unsupportedProp.composable'
