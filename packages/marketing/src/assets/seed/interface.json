@@ -1,7 +1,7 @@
 {
   "kind": "interface",
-  "exportedAt": "2026-12-09T15:59:34.010Z",
-  "sourceCommit": "68befd074",
+  "exportedAt": "2026-12-09T19:26:13.565Z",
+  "sourceCommit": "1a76ebfed",
   "entryCount": 1016,
   "entries": [
     {
@@ -54103,7 +54103,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_empty_state_props.description",
         "description_fallback": "Props for OrigamEmptyState — the placeholder shown when a list, table or collection has nothing to display. Five built-in visual presets (no-data, no-results, error, offline, locked) bundle icon and intent; both can be overridden.",
-        "definition": "export interface IEmptyStateProps extends ICommonsComponentProps, ITagProps, Pick<ITypographyProps, 'fontFamily' | 'fontSize' | 'fontWeight' | 'lineHeight'> {\n    /**\n     * Visual preset. Bundles a default icon and intent — see\n     * `EMPTY_STATE_PRESET_CONFIG`. The preset is the starting point;\n     * `icon` and `iconColor` win when both are passed.\n     *\n     * @default 'no-data'\n     */\n    preset?: TEmptyStatePreset\n    /**\n     * Primary heading. Rendered as a `<h2>`-equivalent element with\n     * the chosen `size`. Override entirely via the `#title` slot when\n     * richer markup is needed (a link, an icon-prefix, …).\n     */\n    title?: string\n    /**\n     * Optional sub-heading rendered below the title. Multiple lines\n     * supported; the SCSS layer clamps the readable width via the\n     * `--origam-empty-state---max-width` token.\n     */\n    description?: string\n    /**\n     * Override the preset icon. Accepts the same `TIcon` shape as\n     * `<OrigamIcon>`: a MDI / iconify string, an array of SVG path\n     * tuples, or a Vue `Component`. Use the `#icon` slot for full\n     * SVG / `<img>` illustrations.\n     */\n    icon?: TIcon\n    /**\n     * Override the preset's icon color (the semantic intent that maps\n     * to `--origam-color__action--{intent}---bg` /\n     * `--origam-color__feedback--{intent}---bg`).\n     */\n    iconColor?: TIntent\n    /**\n     * Vertical density. Drives icon size, title / description font\n     * sizes, padding and gap.\n     *\n     * @default 'md'\n     */\n    size?: TEmptyStateSize\n    /**\n     * Horizontal alignment of the icon / title / description / actions\n     * stack.\n     *\n     * @default 'center'\n     */\n    align?: TEmptyStateAlign\n}",
+        "definition": "export interface IEmptyStateProps extends ICommonsComponentProps, ITagProps, Pick<ITypographyProps, 'fontFamily' | 'fontSize' | 'fontWeight' | 'lineHeight'> {\n    /**\n     * Visual preset. Bundles a default icon and intent — see\n     * `EMPTY_STATE_PRESET_CONFIG`. The preset is the starting point;\n     * `icon` and `iconColor` win when both are passed.\n     *\n     * @default 'no-data'\n     */\n    preset?: TEmptyStatePreset\n    /**\n     * Primary heading. Rendered as a `<h2>`-equivalent element with\n     * the chosen `size`. Override entirely via the `#title` slot when\n     * richer markup is needed (a link, an icon-prefix, …).\n     */\n    title?: string\n    /**\n     * Optional sub-heading rendered below the title. Multiple lines\n     * supported; the SCSS layer clamps the readable width via the\n     * `--origam-empty-state---max-width` token.\n     */\n    description?: string\n    /**\n     * Override the preset icon. Accepts the same `TIcon` shape as\n     * `<OrigamIcon>`: a MDI / iconify string, an array of SVG path\n     * tuples, or a Vue `Component`. Use the `#icon` slot for full\n     * SVG / `<img>` illustrations. Pass `false` to render no icon block\n     * at all (same convention as the Snackbar `icon`); a filled `#icon`\n     * slot still wins.\n     */\n    icon?: TIcon | false\n    /*********************************************************\n     * titleTag\n     *\n     * @description\n     * Element rendered for the title. `div` (default) keeps the\n     * historical markup; `h2`..`h6` render a real heading with the\n     * same look.\n     ********************************************************/\n    titleTag?: TEmptyStateTitleTag\n    /**\n     * Override the preset's icon color (the semantic intent that maps\n     * to `--origam-color__action--{intent}---bg` /\n     * `--origam-color__feedback--{intent}---bg`).\n     */\n    iconColor?: TIntent\n    /**\n     * Vertical density. Drives icon size, title / description font\n     * sizes, padding and gap.\n     *\n     * @default 'md'\n     */\n    size?: TEmptyStateSize\n    /**\n     * Horizontal alignment of the icon / title / description / actions\n     * stack.\n     *\n     * @default 'center'\n     */\n    align?: TEmptyStateAlign\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -54158,7 +54158,7 @@
         },
         {
           "name": "icon",
-          "type_label": "TIcon",
+          "type_label": "TIcon | false",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
@@ -54169,13 +54169,25 @@
           "description_fallback": "Override the preset icon. Accepts an MDI/iconify string, SVG path tuples or a Vue Component."
         },
         {
+          "name": "titleTag",
+          "type_label": "TEmptyStateTitleTag",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 4,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "iconColor",
           "type_label": "TIntent",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 4,
+          "position": 5,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Override the preset icon color intent (primary, success, danger, warning, info …)."
@@ -54187,7 +54199,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 5,
+          "position": 6,
           "default_value": "'md'",
           "description_key": null,
           "description_fallback": "Vertical density — drives icon size, font sizes, padding and gap."
@@ -54199,7 +54211,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 6,
+          "position": 7,
           "default_value": "'center'",
           "description_key": null,
           "description_fallback": "Horizontal alignment of the icon / title / description / actions stack."

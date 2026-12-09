@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-09T15:59:33.849Z",
-  "sourceCommit": "68befd074",
+  "exportedAt": "2026-12-09T19:26:13.415Z",
+  "sourceCommit": "1a76ebfed",
   "entryCount": 216,
   "entries": [
     {
@@ -113947,7 +113947,7 @@
         },
         {
           "name": "icon",
-          "type_label": "TIcon",
+          "type_label": "TIcon | false",
           "type_slug": "icon",
           "type_kind": "type",
           "optional": false,
@@ -113958,13 +113958,25 @@
           "description_fallback": "Override the preset icon. Accepts an MDI string, a SVG path array, or a Vue component. Use the #icon slot for full SVG illustrations."
         },
         {
+          "name": "titleTag",
+          "type_label": "TEmptyStateTitleTag",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 4,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "iconColor",
           "type_label": "TIntent",
           "type_slug": "intent",
           "type_kind": "type",
           "optional": false,
           "required": false,
-          "position": 4,
+          "position": 5,
           "default_value": "undefined",
           "description_key": "components.empty_state.props.icon_color.description",
           "description_fallback": "Override the preset intent colour for the icon. Accepts semantic intent values (primary, success, danger…)."
@@ -113976,7 +113988,7 @@
           "type_kind": "type",
           "optional": false,
           "required": false,
-          "position": 5,
+          "position": 6,
           "default_value": "'md'",
           "description_key": "components.empty_state.props.size.description",
           "description_fallback": "Vertical density. Values: 'sm' | 'md' | 'lg'. Drives icon size, font sizes, padding and gap."
@@ -113988,7 +114000,7 @@
           "type_kind": "type",
           "optional": false,
           "required": false,
-          "position": 6,
+          "position": 7,
           "default_value": "'center'",
           "description_key": "components.empty_state.props.align.description",
           "description_fallback": "Horizontal alignment of the icon / title / description / actions stack. Values: 'center' | 'left'."
@@ -114000,7 +114012,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 7,
+          "position": 8,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -114012,7 +114024,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 8,
+          "position": 9,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -114024,7 +114036,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 9,
+          "position": 10,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -114036,7 +114048,7 @@
           "type_kind": "primitive",
           "optional": false,
           "required": false,
-          "position": 10,
+          "position": 11,
           "default_value": "'div'",
           "description_key": "components.empty_state.props.tag.description",
           "description_fallback": "HTML element rendered at the root."
@@ -114048,7 +114060,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 11,
+          "position": 12,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -114060,7 +114072,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 12,
+          "position": 13,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -114072,7 +114084,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 13,
+          "position": 14,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -114084,7 +114096,7 @@
           "type_kind": null,
           "optional": false,
           "required": false,
-          "position": 14,
+          "position": 15,
           "default_value": null,
           "description_key": null,
           "description_fallback": null

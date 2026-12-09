@@ -1,8 +1,8 @@
 {
   "kind": "type",
-  "exportedAt": "2026-12-09T15:59:34.047Z",
-  "sourceCommit": "68befd074",
-  "entryCount": 526,
+  "exportedAt": "2026-12-09T19:26:13.601Z",
+  "sourceCommit": "1a76ebfed",
+  "entryCount": 527,
   "entries": [
     {
       "entry": {
@@ -7556,6 +7556,82 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "type",
+        "slug": "empty-state-title-tag",
+        "name": "TEmptyStateTitleTag",
+        "category": "EmptyState",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export type TEmptyStateTitleTag = 'div' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/types/EmptyState/empty-state.type.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": {
+          "typeKind": "type"
+        },
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "div",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "h2",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "h3",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "h4",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "h5",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "h6",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
