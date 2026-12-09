@@ -548,3 +548,21 @@ test.describe('OrigamImg — sans JavaScript (#1861)', () => {
         await context.close()
     })
 })
+
+test.describe('OrigamImg — fetchpriority (#1864)', () => {
+    test.setTimeout(30000)
+
+    test('fetchpriority arrive sur l\'<img>, pas sur la racine, et suit setProps', async ({ page }) => {
+        await page.route('**/logo.svg', (route) => route.fulfill({ status: 200, contentType: 'image/svg+xml', body: LOGO_SVG }))
+        await openBench(page, img({ src: '/logo.svg', alt: 'Logo', eager: true, fetchpriority: 'high', aspectRatio: 2 }))
+
+        const root = page.locator('.origam-img').first()
+        const picture = root.locator('img').first()
+
+        await expect(picture).toHaveAttribute('fetchpriority', 'high')
+        await expect(root).not.toHaveAttribute('fetchpriority', /.*/)
+
+        await setProps(page, 'img', { fetchpriority: 'low' })
+        await expect(picture).toHaveAttribute('fetchpriority', 'low')
+    })
+})

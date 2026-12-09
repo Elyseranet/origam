@@ -20,6 +20,7 @@
 						:class="imgPictureClasses"
 						:crossorigin="crossorigin"
 						:draggable="draggable"
+						:fetchpriority="fetchpriority"
 						:loading="nativeLoading"
 						:referrerpolicy="referrerpolicy"
 						:sizes="sizes"
