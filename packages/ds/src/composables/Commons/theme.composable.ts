@@ -161,6 +161,45 @@ function applyModeToDocument (resolvedMode: TModeResolved) {
 }
 
 /*********************************************************
+ * useThemeState
+ *
+ * @description
+ * Lecture SEULE du singleton theme/mode : les refs et leurs formes resolues,
+ * SANS le moindre watcher ecrivant sur `<html>` ni `localStorage`. C'est ce
+ * qu'un composant utilise pour reagir a un changement de marque/mode (#1868) :
+ * `useTheme()` installe des watchers `immediate` qui reecrivent `data-theme`
+ * / `data-mode` sur le document, ce qu'un site hote qui les pilote lui-meme
+ * ne doit pas subir du simple fait de monter un champ.
+ ********************************************************/
+export function useThemeState () {
+    const state = themeSingleton()
+    if (state.theme === null) {
+        state.theme = ref<TTheme>(readPersisted())
+    }
+    if (state.mode === null) {
+        state.mode = ref<TMode>(readPersistedModeValue())
+    }
+    const theme = state.theme
+    const mode = state.mode
+
+    const systemPrefersDark = ensureSystemPreference()
+
+    const resolved = computed<TThemeResolved>(() => {
+        if (theme.value === 'auto') return systemPrefersDark.value ? 'dark' : 'light'
+        // Treat any non-light/dark value as opaque (custom theme like brand-x);
+        // assume "light-like" for resolved fallback.
+        return theme.value === 'dark' ? 'dark' : 'light'
+    })
+
+    const resolvedMode = computed<TModeResolved>(() => {
+        if (mode.value === 'auto') return systemPrefersDark.value ? 'dark' : 'light'
+        return mode.value
+    })
+
+    return { theme, mode, resolved, resolvedMode }
+}
+
+/*********************************************************
  * useTheme
  *
  * @description
@@ -190,30 +229,7 @@ function applyModeToDocument (resolvedMode: TModeResolved) {
  * (~76 Mo retenus par rendu de /enums, OOM en quelques requetes).
  ********************************************************/
 export function useTheme () {
-    const state = themeSingleton()
-    if (state.theme === null) {
-        state.theme = ref<TTheme>(readPersisted())
-    }
-    if (state.mode === null) {
-        state.mode = ref<TMode>(readPersistedModeValue())
-    }
-    const theme = state.theme
-    const mode = state.mode
-
-    const systemPrefersDark = ensureSystemPreference()
-
-    const resolved = computed<TThemeResolved>(() => {
-        if (theme.value === 'auto') return systemPrefersDark.value ? 'dark' : 'light'
-        // Treat any non-light/dark value as opaque (custom theme like brand-x);
-        // assume "light-like" for resolved fallback.
-        return theme.value === 'dark' ? 'dark' : 'light'
-    })
-
-    const resolvedMode = computed<TModeResolved>(() => {
-        if (mode.value === 'auto') return systemPrefersDark.value ? 'dark' : 'light'
-        return mode.value
-    })
-
+    const { theme, mode, resolved, resolvedMode } = useThemeState()
     if (typeof window !== 'undefined') {
         watch(theme, (next) => {
             applyToDocument(next)
