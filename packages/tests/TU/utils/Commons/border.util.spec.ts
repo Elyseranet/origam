@@ -99,15 +99,15 @@ describe('parseBorderPositionValue', () => {
         expect(parseBorderPositionValue('2px')).toEqual({
             width: '2px',
             style: 'solid',
-            color: 'currentColor',
+            color: '',
         })
     })
 
-    it('defaults color to "currentColor" when omitted', () => {
+    it('leaves color empty when omitted (#1847)', () => {
         expect(parseBorderPositionValue('2px dashed')).toEqual({
             width: '2px',
             style: 'dashed',
-            color: 'currentColor',
+            color: '',
         })
     })
 

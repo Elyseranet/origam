@@ -105,7 +105,7 @@ describe('useBorder — standalone borderColor / borderStyle props', () => {
         const styles = api().borderStyles.value
         // A numeric width carries its own solid / currentColor defaults so it
         // actually renders; the unset borderColor / borderStyle add nothing.
-        expect(styles).toEqual(['border-width: 2px', 'border-style: solid', 'border-color: currentColor'])
+        expect(styles).toEqual(['border-width: 2px', 'border-style: solid'])
     })
 
     it('Ref overload carries only the border value — borderColor / borderStyle are not read', () => {
@@ -122,7 +122,7 @@ describe('useBorder — standalone borderColor / borderStyle props', () => {
 
         mount(Host)
         const styles = api.borderStyles.value
-        expect(styles).toEqual(['border-width: 2px', 'border-style: solid', 'border-color: currentColor'])
+        expect(styles).toEqual(['border-width: 2px', 'border-style: solid'])
     })
 })
 
@@ -132,7 +132,7 @@ describe('useBorder — per-side props (issue #215)', () => {
         const styles = api().borderStyles.value
         expect(styles).toContain('border-top-width: 4px')
         expect(styles).toContain('border-top-style: solid')
-        expect(styles).toContain('border-top-color: currentColor')
+        expect(styles).not.toContain('border-top-color: currentColor')
     })
 
     it('boolean borderRight true falls back to the "thin" design-token width', () => {
@@ -196,7 +196,7 @@ describe('useBorder — per-side props (issue #215)', () => {
         const styles = api().borderStyles.value
         const topColorDeclarations = styles.filter(d => d.startsWith('border-top-color'))
         // Only the default `currentColor` from the numeric borderTop remains.
-        expect(topColorDeclarations).toEqual(['border-top-color: currentColor'])
+        expect(topColorDeclarations).toEqual([])
     })
 })
 
@@ -206,7 +206,7 @@ describe('useBorder — logical-axis props borderBlock / borderInline (half-impl
         const styles = api().borderStyles.value
         expect(styles).toContain('border-block-width: 4px')
         expect(styles).toContain('border-block-style: solid')
-        expect(styles).toContain('border-block-color: currentColor')
+        expect(styles).not.toContain('border-block-color: currentColor')
     })
 
     it('boolean borderInline true falls back to the "thin" design-token width', () => {
@@ -214,7 +214,7 @@ describe('useBorder — logical-axis props borderBlock / borderInline (half-impl
         const styles = api().borderStyles.value
         expect(styles).toContain('border-inline-width: var(--origam-border__width---thin)')
         expect(styles).toContain('border-inline-style: solid')
-        expect(styles).toContain('border-inline-color: currentColor')
+        expect(styles).not.toContain('border-inline-color: currentColor')
     })
 
     it('free-form string borderInline parses width/style/color for that axis only', () => {
