@@ -15,7 +15,8 @@
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useWindowTransition } from '../../composables/Transition/windowTransition.composable'
 
-	import type { ITransitionEmits, ITransitionWindowProps, ITransitionSlots } from '../../interfaces/Transition/transition.interface'
+	import type { ITransitionEmits, ITransitionSlots } from '../../interfaces/Transition/transition.interface'
+	import type { ITransitionWindowProps } from '../../interfaces/Transition/transition-window.interface'
 
 	/*********************************************************
 	 * Global

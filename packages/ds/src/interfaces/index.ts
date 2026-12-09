@@ -29,6 +29,7 @@ export * from './Btn/btn.interface'
 export * from './Btn/btn-group.interface'
 export * from './Btn/btn-toggle.interface'
 export * from './ItemGroup/item-group.interface'
+export * from './ItemGroup/item-group-item.interface'
 
 export * from './Card/card.interface'
 export * from './Card/card-header.interface'
@@ -207,6 +208,9 @@ export * from './Audio/audio-player.interface'
 export * from './Audio/audio-waveform.interface'
 
 export * from './Icon/icon.interface'
+export * from './Icon/class-icon.interface'
+export * from './Icon/ligature-icon.interface'
+export * from './Icon/svg-icon.interface'
 
 export * from './Img/img.interface'
 
@@ -228,6 +232,7 @@ export * from './Lazy/lazy.interface'
 export * from './List/list.interface'
 export * from './List/list-children.interface'
 export * from './List/list-group.interface'
+export * from './List/list-group-activator.interface'
 export * from './List/list-item.interface'
 export * from './List/list-subheader.interface'
 
@@ -327,6 +332,8 @@ export * from './Toolbar/toolbar.interface'
 export * from './Tooltip/tooltip.interface'
 
 export * from './Transition/transition.interface'
+export * from './Transition/transition-no-origin.interface'
+export * from './Transition/transition-window.interface'
 export * from './Transition/translate-scale.interface'
 export * from './Transition/expand.interface'
 

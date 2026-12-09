@@ -58,33 +58,6 @@ export interface IIconComponentSlots {
     default?: () => any
 }
 
-/*********************************************************
- * IClassIconSlots
- *
- * @description
- * `<OrigamClassIcon>` renders a self-closing `<component>` — no `<slot>`
- * in its template.
- ********************************************************/
-export interface IClassIconSlots {}
-
-/*********************************************************
- * ILigatureIconSlots
- *
- * @description
- * `<OrigamLigatureIcon>` renders `{{ icon }}` as text content — no
- * `<slot>` in its template.
- ********************************************************/
-export interface ILigatureIconSlots {}
-
-/*********************************************************
- * ISvgIconSlots
- *
- * @description
- * `<OrigamSvgIcon>` always renders its inline `<svg>` — no `<slot>` in
- * its template.
- ********************************************************/
-export interface ISvgIconSlots {}
-
 export interface IIconAliases {
     [name: string]: TIcon
 }

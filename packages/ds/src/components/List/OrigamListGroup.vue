@@ -76,7 +76,8 @@
 
 	import { LIST_ITEM_ROLE } from '../../enums/List/list-item.enum'
 
-	import type { IListActivatorProps, IListGroupProps, IListGroupEmits, IListGroupSlots } from '../../interfaces/List/list-group.interface'
+	import type { IListGroupProps, IListGroupEmits, IListGroupSlots } from '../../interfaces/List/list-group.interface'
+	import type { IListActivatorProps } from '../../interfaces/List/list-group-activator.interface'
 
 
 	/*********************************************************

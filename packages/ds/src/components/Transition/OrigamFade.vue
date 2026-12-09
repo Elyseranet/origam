@@ -15,7 +15,8 @@
 	import { useCssTransition } from '../../composables/Transition/cssTransition.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 
-	import type { ITransitionEmits, ITransitionNoOriginProps, ITransitionSlots } from '../../interfaces/Transition/transition.interface'
+	import type { ITransitionEmits, ITransitionSlots } from '../../interfaces/Transition/transition.interface'
+	import type { ITransitionNoOriginProps } from '../../interfaces/Transition/transition-no-origin.interface'
 
 	/*********************************************************
 	 * Global
