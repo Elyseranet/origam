@@ -172,7 +172,6 @@
 		resolvedIcon,
 		resolvedIntent,
 		hasDefaultSlot,
-		hasIcon,
 		hasTitle,
 		hasDescription,
 		hasActions
