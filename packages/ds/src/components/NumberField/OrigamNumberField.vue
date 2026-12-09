@@ -18,7 +18,7 @@
 			:class="compactInputWrapperClasses"
 			:style="numberFieldStyles"
 	>
-		<template #default>
+		<template #default="{isValid}">
 			<div
 					:class="compactClasses"
 					role="group"
@@ -45,6 +45,7 @@
 						:aria-valuemax="max"
 						:aria-valuetext="compactInputText || undefined"
 						:aria-required="required ? 'true' : undefined"
+						:aria-invalid="isValid === false || undefined"
 						data-cy="numberfield-compact-input"
 						@blur="handleBlur"
 						@focus="handleFocus"

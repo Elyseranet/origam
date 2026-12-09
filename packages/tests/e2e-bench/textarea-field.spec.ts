@@ -467,6 +467,17 @@ test.describe('OrigamTextareaField', () => {
             await expect(sandbox.locator('[data-cy="textarea-slot-message"]')).toBeVisible({ timeout: 12000 })
             await expect(sandbox.locator('[data-cy="textarea-slot-message"]')).toContainText('Error')
         })
+
+        test('error=true sets aria-invalid="true" on the native textarea (#1867)', async ({ page }) => {
+            const sandbox = await openBench(page, TEXTAREA[25])
+            await expect(sandbox.locator('[data-cy="textarea-slot-message"] textarea')).toHaveAttribute('aria-invalid', 'true', { timeout: 12000 })
+        })
+
+        test('no error: no aria-invalid on the native textarea (#1867)', async ({ page }) => {
+            const sandbox = await openBench(page, TEXTAREA[0])
+            await expect(sandbox.locator('.origam-field textarea').first()).toBeVisible({ timeout: 12000 })
+            await expect(sandbox.locator('.origam-field textarea').first()).not.toHaveAttribute('aria-invalid', /.*/)
+        })
     })
 
     test.describe('Slots - Messages', () => {
