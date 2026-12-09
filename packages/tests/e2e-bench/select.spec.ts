@@ -891,6 +891,41 @@ test.describe('OrigamSelect', () => {
         }
     })
 
+    // #1866 — the default outlined outline reaches WCAG 1.4.11 (3:1), and a theme can move it.
+    test.describe('Outlined outline contrast and themability (#1866)', () => {
+        const legRatio = (page: Page, root: string) => measure<number>(page, `(P) => {
+            const c = getComputedStyle(document.querySelector('${root} .origam-field__outline--start')).borderTopColor
+            return P.cr(P.over(P.rgba(c), P.surface), P.surface)
+        }`)
+
+        for (const mode of ['light', 'dark'] as TMode[]) {
+            test(`default outline is at least 3:1 - TextField and Select - ${mode}`, async ({ page }) => {
+                await openBench(page, [
+                    instance('OrigamTextField', { label: 'Text', variant: 'outlined' }, { id: 'tf' }),
+                    instance('OrigamSelect', { label: 'Select', variant: 'outlined', items: ['a'] }, { id: 'sel' })
+                ], true)
+                await setMode(page, mode)
+                expect(await legRatio(page, '.origam-text-field')).toBeGreaterThanOrEqual(3)
+                expect(await legRatio(page, '.origam-select')).toBeGreaterThanOrEqual(3)
+            })
+        }
+
+        for (const token of ['--origam-field---border-opacity', '--origam-field---border-opacity-outlined']) {
+            test(`a theme value on ${token} moves the outline`, async ({ page }) => {
+                await openBench(page, [
+                    instance('OrigamTextField', { label: 'Text', variant: 'outlined' }, { id: 'tf' }),
+                    instance('OrigamSelect', { label: 'Select', variant: 'outlined', items: ['a'] }, { id: 'sel' })
+                ], true)
+                await setMode(page, 'light')
+                const before = await legRatio(page, '.origam-select')
+                await page.evaluate((t) => document.documentElement.style.setProperty(t, '1'), token)
+                await page.waitForTimeout(400)
+                expect(await legRatio(page, '.origam-text-field')).toBeGreaterThan(before)
+                expect(await legRatio(page, '.origam-select')).toBeGreaterThan(before)
+            })
+        }
+    })
+
     // #1866 — a Select outline must be painted exactly like a TextField's.
     test.describe('Outline parity with TextField (#1866)', () => {
         for (const mode of ['light', 'dark'] as TMode[]) {
