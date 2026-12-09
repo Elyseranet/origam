@@ -1,8 +1,8 @@
 {
   "kind": "interface",
-  "exportedAt": "2026-12-09T19:26:13.565Z",
-  "sourceCommit": "1a76ebfed",
-  "entryCount": 1016,
+  "exportedAt": "2026-12-09T21:28:19.962Z",
+  "sourceCommit": "52488fc30",
+  "entryCount": 1017,
   "entries": [
     {
       "entry": {
@@ -34289,7 +34289,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_code_props.description",
         "description_fallback": "Props for OrigamCode — a shiki-powered code block with line numbers, line highlighting, copy button, compact pill mode and theme awareness.",
-        "definition": "export interface ICodeProps extends ICommonsComponentProps, ITagProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IDimensionProps, IColorProps, IBgColorProps, Pick<ITypographyProps, 'fontFamily' | 'fontSize' | 'lineHeight'> {\n    /**\n     * The code to highlight. When omitted, the default slot is used as the\n     * source — useful for multi-line snippets that are nicer to read in\n     * the template than as a JS string literal. When both are provided,\n     * the prop wins.\n     */\n    code?: string\n    /**\n     * Language grammar to apply. Autocompletes the 14 values of\n     * `SUPPORTED_LANGS` but accepts any string (#1180). Without a custom\n     * `code.highlighter`, a value outside `SUPPORTED_LANGS` and outside\n     * `createOrigam({ code: { langs } })` falls back to `plaintext` (one-shot\n     * console warning). With a custom `code.highlighter`, the value is handed\n     * to it as-is; if it cannot tokenise it, the block falls back to\n     * `plaintext` (dev-only warning).\n     */\n    lang?: TCodeLangOpen\n    /**\n     * Show a left gutter with line numbers. Pure CSS — uses a CSS counter\n     * incremented per `.origam-code__row`, no JS layout work.\n     */\n    lineNumbers?: boolean\n    /**\n     * Lines to highlight. Accepts either a pre-computed array of 1-based\n     * line numbers (`[2, 5, 6, 7]`) or a comma/range string (`'2,5-7'`)\n     * that the component parses via `parseHighlightLines()`. `null` /\n     * empty disables the feature.\n     */\n    highlightLines?: number[] | string | null\n    /**\n     * Show the copy-to-clipboard button in the top-right corner. Defaults\n     * to `true` — most code blocks benefit from it.\n     */\n    copyable?: boolean\n    /**\n     * Auto-format the code before highlighting. Reserved for v3 — prettier\n     * is intentionally NOT bundled at runtime to keep the tarball small.\n     * Currently a no-op; passing `true` warns once in dev and pre-formats\n     * via a best-effort whitespace trim only.\n     */\n    format?: boolean\n    /**\n     * Wrap long lines instead of scrolling horizontally. Off by default so\n     * the visual column matches the source file.\n     */\n    wrap?: boolean\n    /**\n     * Optional filename rendered in the header bar (e.g. `'App.vue'`).\n     * When provided AND `copyable` is true, the header also hosts the copy\n     * button; otherwise the copy button is absolutely positioned in the\n     * top-right corner of the code surface.\n     */\n    filename?: string\n    /**\n     * Render the block as a single-line **pill** instead of a multi-line\n     * surface — ideal for a copyable install command (`npm install origam`).\n     * In compact mode the header, filename and line-numbers are suppressed,\n     * vertical padding shrinks to one line, the surface keeps its themed\n     * tokens, and the copy control collapses to a small icon button anchored\n     * inline at the end of the row (not a floating text \"Copy\"). The `<figure>\n     * <pre><code>` semantics are preserved.\n     */\n    compact?: boolean\n    /**\n     * Decorative prompt prefix rendered BEFORE the code (e.g. `'$'` for a\n     * shell command). Purely visual: it is NOT part of the highlighted code\n     * and is NEVER included in the clipboard copy (only `code` is copied).\n     * Most useful paired with `compact` for an install-command pill.\n     */\n    prompt?: string\n    hideHeader?: boolean\n    flat?: boolean\n    scrollerAriaLabel?: string\n}",
+        "definition": "export interface ICodeProps extends ICommonsComponentProps, ITagProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IDimensionProps, IColorProps, IBgColorProps, Pick<ITypographyProps, 'fontFamily' | 'fontSize' | 'lineHeight'> {\n    /*********************************************************\n     * Surface of the HEADER band only (#1656). Unset: the component token keeps painting.\n     * Same value space as `bgColor`: intent or CSS colour (see Calendar `bodyBgColor`).\n     ********************************************************/\n    headerBgColor?: TColor\n    /**\n     * The code to highlight. When omitted, the default slot is used as the\n     * source — useful for multi-line snippets that are nicer to read in\n     * the template than as a JS string literal. When both are provided,\n     * the prop wins.\n     */\n    code?: string\n    /**\n     * Language grammar to apply. Autocompletes the 14 values of\n     * `SUPPORTED_LANGS` but accepts any string (#1180). Without a custom\n     * `code.highlighter`, a value outside `SUPPORTED_LANGS` and outside\n     * `createOrigam({ code: { langs } })` falls back to `plaintext` (one-shot\n     * console warning). With a custom `code.highlighter`, the value is handed\n     * to it as-is; if it cannot tokenise it, the block falls back to\n     * `plaintext` (dev-only warning).\n     */\n    lang?: TCodeLangOpen\n    /**\n     * Show a left gutter with line numbers. Pure CSS — uses a CSS counter\n     * incremented per `.origam-code__row`, no JS layout work.\n     */\n    lineNumbers?: boolean\n    /**\n     * Lines to highlight. Accepts either a pre-computed array of 1-based\n     * line numbers (`[2, 5, 6, 7]`) or a comma/range string (`'2,5-7'`)\n     * that the component parses via `parseHighlightLines()`. `null` /\n     * empty disables the feature.\n     */\n    highlightLines?: number[] | string | null\n    /**\n     * Show the copy-to-clipboard button in the top-right corner. Defaults\n     * to `true` — most code blocks benefit from it.\n     */\n    copyable?: boolean\n    /**\n     * Auto-format the code before highlighting. Reserved for v3 — prettier\n     * is intentionally NOT bundled at runtime to keep the tarball small.\n     * Currently a no-op; passing `true` warns once in dev and pre-formats\n     * via a best-effort whitespace trim only.\n     */\n    format?: boolean\n    /**\n     * Wrap long lines instead of scrolling horizontally. Off by default so\n     * the visual column matches the source file.\n     */\n    wrap?: boolean\n    /**\n     * Optional filename rendered in the header bar (e.g. `'App.vue'`).\n     * When provided AND `copyable` is true, the header also hosts the copy\n     * button; otherwise the copy button is absolutely positioned in the\n     * top-right corner of the code surface.\n     */\n    filename?: string\n    /**\n     * Render the block as a single-line **pill** instead of a multi-line\n     * surface — ideal for a copyable install command (`npm install origam`).\n     * In compact mode the header, filename and line-numbers are suppressed,\n     * vertical padding shrinks to one line, the surface keeps its themed\n     * tokens, and the copy control collapses to a small icon button anchored\n     * inline at the end of the row (not a floating text \"Copy\"). The `<figure>\n     * <pre><code>` semantics are preserved.\n     */\n    compact?: boolean\n    /**\n     * Decorative prompt prefix rendered BEFORE the code (e.g. `'$'` for a\n     * shell command). Purely visual: it is NOT part of the highlighted code\n     * and is NEVER included in the clipboard copy (only `code` is copied).\n     * Most useful paired with `compact` for an install-command pill.\n     */\n    prompt?: string\n    hideHeader?: boolean\n    flat?: boolean\n    scrollerAriaLabel?: string\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -34307,13 +34307,25 @@
       },
       "props": [
         {
+          "name": "headerBgColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 0,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "code",
           "type_label": "string",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 0,
+          "position": 1,
           "default_value": null,
           "description_key": null,
           "description_fallback": "The code to highlight. When omitted the default slot is used as the source. When both are provided the prop wins."
@@ -34325,7 +34337,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 1,
+          "position": 2,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Language grammar to apply (e.g. \"typescript\", \"vue\"). Unknown values fall back to \"plaintext\" with a one-shot console warning."
@@ -34337,7 +34349,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 2,
+          "position": 3,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Show a left gutter with line numbers. Pure CSS — uses a CSS counter incremented per .origam-code__row."
@@ -34349,7 +34361,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 3,
+          "position": 4,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Lines to highlight. Accepts a pre-computed array of 1-based line numbers or a comma/range string (\"2,5-7\"). null / empty disables the feature."
@@ -34361,7 +34373,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 4,
+          "position": 5,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Show the copy-to-clipboard button in the top-right corner. Defaults to true."
@@ -34373,7 +34385,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 5,
+          "position": 6,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Auto-format the code before highlighting. Reserved for v3 — currently a no-op that warns once in dev."
@@ -34385,7 +34397,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 6,
+          "position": 7,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Wrap long lines instead of scrolling horizontally. Off by default so the visual column matches the source file."
@@ -34397,7 +34409,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 7,
+          "position": 8,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Optional filename rendered in the header bar (e.g. \"App.vue\"). When provided and copyable is true, the header also hosts the copy button."
@@ -34409,7 +34421,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 8,
+          "position": 9,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Render the block as a single-line pill — ideal for a copyable install command. Suppresses header, filename and line-numbers."
@@ -34421,7 +34433,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 9,
+          "position": 10,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Decorative prompt prefix rendered before the code (e.g. \"$\" for a shell command). Purely visual — never included in the clipboard copy."
@@ -34433,7 +34445,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 10,
+          "position": 11,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -34445,7 +34457,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 11,
+          "position": 12,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -34457,7 +34469,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 12,
+          "position": 13,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -39436,6 +39448,92 @@
     {
       "entry": {
         "kind": "interface",
+        "slug": "i-contrast-batch",
+        "name": "IContrastBatch",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export interface IContrastBatch {\n    styles: Map<Element, CSSStyleDeclaration>\n\n    backgrounds: Map<Element, { r: number, g: number, b: number, a: number } | null | false>\n\n    writes: Array<() => void>\n\n    transitions?: Map<Element, Animation[]>\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/interfaces/Commons/commons.interface.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [
+        {
+          "name": "styles",
+          "type_label": "Map<Element, CSSStyleDeclaration>",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 0,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "backgrounds",
+          "type_label": "Map<Element, { r: number, g: number, b: number, a: number } | null | false>",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 1,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "writes",
+          "type_label": "Array<() => void>",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 2,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "transitions",
+          "type_label": "Map<Element, Animation[]>",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 3,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "interface",
         "slug": "i-contrast-options",
         "name": "IContrastOptions",
         "category": "Accessibility",
@@ -39513,7 +39611,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export interface IContrastScheduled {\n    raf?: number\n\n    timeout?: number\n\n    cancelled?: boolean\n}",
+        "definition": "export interface IContrastScheduled {\n    timeout?: number\n\n    cancelled?: boolean\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -39531,7 +39629,7 @@
       },
       "props": [
         {
-          "name": "raf",
+          "name": "timeout",
           "type_label": "number",
           "type_slug": null,
           "type_kind": null,
@@ -39543,25 +39641,13 @@
           "description_fallback": null
         },
         {
-          "name": "timeout",
-          "type_label": "number",
-          "type_slug": null,
-          "type_kind": null,
-          "optional": true,
-          "required": false,
-          "position": 1,
-          "default_value": null,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "name": "cancelled",
           "type_label": "boolean",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 2,
+          "position": 1,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -98942,7 +99028,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_table_props.description",
         "description_fallback": "Props for <OrigamTable> — a styled semantic <table> wrapper. Supports border, rounded, elevation, padding, margin, hover, dimension and density contracts, plus fixed header/footer, caption and ARIA row count.",
-        "definition": "export interface ITableProps extends ICommonsComponentProps, IBgColorProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IHoverProps, IDimensionProps, IDensityProps, ITagProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {\n    fixedHeader?: boolean\n    fixedFooter?: boolean\n    caption?: string\n    captionVisible?: boolean\n    /*********************************************************\n     * scrollableLabel\n     *\n     * @description\n     * Accessible name of the scroll container. When the content overflows, the container\n     * becomes keyboard-focusable (`tabindex=\"0\"`, WCAG 2.1.1) and, if named, a `region`.\n     * Falls back to the `caption`; with neither, the container is focusable but unnamed.\n     ********************************************************/\n    scrollableLabel?: string\n    ariaRowcount?: number\n}",
+        "definition": "export interface ITableProps extends ICommonsComponentProps, IBgColorProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IHoverProps, IDimensionProps, IDensityProps, ITagProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {\n    /*********************************************************\n     * Surface of the HEADER band only (#1656). Unset: the component token keeps painting.\n     * Same value space as `bgColor`: intent or CSS colour (see Calendar `bodyBgColor`).\n     ********************************************************/\n    headerBgColor?: TColor\n    fixedHeader?: boolean\n    fixedFooter?: boolean\n    caption?: string\n    captionVisible?: boolean\n    /*********************************************************\n     * scrollableLabel\n     *\n     * @description\n     * Accessible name of the scroll container. When the content overflows, the container\n     * becomes keyboard-focusable (`tabindex=\"0\"`, WCAG 2.1.1) and, if named, a `region`.\n     * Falls back to the `caption`; with neither, the container is focusable but unnamed.\n     ********************************************************/\n    scrollableLabel?: string\n    ariaRowcount?: number\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -98960,13 +99046,25 @@
       },
       "props": [
         {
+          "name": "headerBgColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 0,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "fixedHeader",
           "type_label": "boolean",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 0,
+          "position": 1,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Pins the <thead> to the top of the scroll area so it stays visible while scrolling."
@@ -98978,7 +99076,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 1,
+          "position": 2,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Pins the <tfoot> to the bottom of the scroll area."
@@ -98990,7 +99088,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 2,
+          "position": 3,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Text content for the <caption> element (accessibility + SEO)."
@@ -99002,7 +99100,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 3,
+          "position": 4,
           "default_value": null,
           "description_key": null,
           "description_fallback": "When false (default) the caption is visually hidden but accessible. Set to true to render it visibly."
@@ -99014,7 +99112,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 4,
+          "position": 5,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -99026,7 +99124,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 5,
+          "position": 6,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Populates the aria-rowcount attribute — required when not all rows are in the DOM (virtual/paginated tables)."
