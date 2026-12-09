@@ -88,10 +88,11 @@ describe('OrigamImg SSR hydration (#1192)', { timeout: 60000 }, () => {
         vi.restoreAllMocks()
     })
 
-    it('hydrating: no style mismatch, the viewport ratio only lands after mount', async () => {
+    it('hydrating: no style mismatch, and no viewport ratio ever lands (#1873)', async () => {
         const html = await serverHtml({ src: SRC, alt: 'A', width: 120 })
 
-        expect(html).not.toMatch(/aspect-ratio/)
+        // #1873 — without a ratio the server pins `aspect-ratio: auto`, so the client agrees from the first render.
+        expect(html).toMatch(/aspect-ratio:\s*auto/)
 
         host.innerHTML = html
 
@@ -109,7 +110,7 @@ describe('OrigamImg SSR hydration (#1192)', { timeout: 60000 }, () => {
         await nextTick()
         await nextTick()
 
-        expect((host.firstElementChild as HTMLElement).style.aspectRatio).not.toBe('')
+        expect((host.firstElementChild as HTMLElement).style.aspectRatio).toBe('auto')
 
         app.unmount()
     })
