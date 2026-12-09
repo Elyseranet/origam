@@ -509,7 +509,6 @@
 	:root {
 		--origam-btn-group---density: 0px;
 
-		--origam-btn-group---border-radius: var(--origam-btn---border-radius, 4px);
 		--origam-btn-group---border-width: var(--origam-btn---border-width, 0);
 		--origam-btn-group---border-style: var(--origam-btn---border-style, solid);
 		--origam-btn-group---border-color: var(--origam-btn---border-color, currentColor);
