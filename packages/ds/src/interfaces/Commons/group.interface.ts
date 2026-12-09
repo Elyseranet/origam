@@ -44,7 +44,6 @@ export interface IGroupProvide {
     }>>
     disabled: Ref<boolean | undefined>
     getItemIndex: (value: unknown) => number
-    /** Root element of a registered item; undefined when unmounted or when the item has no single element root. */
     getItemElement: (id: number) => HTMLElement | undefined
 }
 

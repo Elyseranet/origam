@@ -26,7 +26,6 @@ export function useGroup (
     let isUnmounted = false
     let isMounted = false
     const items = reactive<Array<IGroupItem>>([])
-    // Non-reactive: read on demand (scroll-into-view), never rendered.
     const instances = new Map<number, ComponentInternalInstance>()
     const selected = useVModel(
         props,
