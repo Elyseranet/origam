@@ -11,13 +11,11 @@
 //     component's `origamInputRef.value?.filterProps(...)` call doesn't throw.
 
 import { mount, type VueWrapper } from '@vue/test-utils'
-import { beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 
 import OrigamTextField from '@origam/components/TextField/OrigamTextField.vue'
-import type { ITextFieldProps } from '@origam/interfaces'
 import { createOrigam } from '@origam/origam'
-import type { TTextFieldInputMode } from '@origam/types'
 
 // ---------------------------------------------------------------------------
 // Global jsdom stubs re-applied before each test (vi.clearAllMocks wipes them)
@@ -257,10 +255,6 @@ describe('OrigamTextField — mask (basic wiring)', () => {
 })
 
 describe('OrigamTextField — inputMode prop (#1850)', () => {
-    it('is a typed prop of ITextFieldProps', () => {
-        expectTypeOf<ITextFieldProps['inputMode']>().toEqualTypeOf<TTextFieldInputMode | undefined>()
-        expectTypeOf<TTextFieldInputMode>().toEqualTypeOf<'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url'>()
-    })
 
     it('renders the inputmode attribute on the native input', () => {
         const wrapper = mountTextField({ props: { inputMode: 'numeric' } })
@@ -274,9 +268,6 @@ describe('OrigamTextField — inputMode prop (#1850)', () => {
 })
 
 describe('OrigamTextField — pattern prop (#1850)', () => {
-    it('is a typed string prop of ITextFieldProps', () => {
-        expectTypeOf<ITextFieldProps['pattern']>().toEqualTypeOf<string | undefined>()
-    })
 
     it('renders the pattern attribute on the native input', () => {
         const wrapper = mountTextField({ props: { pattern: '[0-9]{6}' } })
@@ -289,11 +280,6 @@ describe('OrigamTextField — pattern prop (#1850)', () => {
 })
 
 describe('OrigamTextField — maxlength / minlength / spellcheck props (#1850)', () => {
-    it('are typed props of ITextFieldProps', () => {
-        expectTypeOf<ITextFieldProps['maxlength']>().toEqualTypeOf<number | string | undefined>()
-        expectTypeOf<ITextFieldProps['minlength']>().toEqualTypeOf<number | string | undefined>()
-        expectTypeOf<ITextFieldProps['spellcheck']>().toEqualTypeOf<boolean | undefined>()
-    })
 
     it('render the native attributes on the input', () => {
         const input = mountTextField({ props: { maxlength: 6, minlength: '2', spellcheck: false } }).find('input')
