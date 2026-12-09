@@ -112,6 +112,22 @@ describe('useDragResizer — vertical axis (AXIS.Y)', () => {
         // delta = 300 - 200 = 100, value = 200 + 100 = 300
         expect(value.value).toBe(300)
     })
+
+    it('ignores the horizontal movement of the pointer (#1410)', () => {
+        const { value, el } = mountDragResizer({ initialValue: 200, min: 50, max: 500, axis: AXIS.Y })
+
+        el().dispatchEvent(new MouseEvent('mousedown', { clientX: 0, clientY: 200 }))
+        window.dispatchEvent(new MouseEvent('mousemove', { clientX: 120, clientY: 200 }))
+        expect(value.value).toBe(200)
+    })
+
+    it('X axis ignores the vertical movement of the pointer (#1410)', () => {
+        const { value, el } = mountDragResizer({ initialValue: 200, min: 50, max: 500, axis: AXIS.X })
+
+        el().dispatchEvent(new MouseEvent('mousedown', { clientX: 200, clientY: 0 }))
+        window.dispatchEvent(new MouseEvent('mousemove', { clientX: 200, clientY: 120 }))
+        expect(value.value).toBe(200)
+    })
 })
 
 describe('useDragResizer — touch events', () => {
