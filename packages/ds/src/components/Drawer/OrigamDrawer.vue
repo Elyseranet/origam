@@ -286,7 +286,7 @@
 	 * Overlay family), and focus returns to whatever held it before opening.
 	 ********************************************************/
 	const isModal = computed(() => isActive.value && isTemporary.value && !!props.scrim)
-	const {globalTop} = useStack(isModal, shallowRef(1000), shallowRef(false))
+	const {snapshotTop, wasTopAt} = useStack(isModal, shallowRef(1000), shallowRef(false))
 	let returnFocusEl: HTMLElement | null = null
 
 	/*********************************************************
@@ -297,7 +297,7 @@
 	 * `focusin` fires), so only a keydown guard can trap it.
 	 ********************************************************/
 	const handleModalKeydown = (e: KeyboardEvent) => {
-		if (!globalTop.value) return
+		if (!wasTopAt(e)) return
 		if (e.key === KEYBOARD_VALUES.ESC) {
 			isActive.value = false
 			return
@@ -323,10 +323,12 @@
 		watch(isModal, async val => {
 			if (val) {
 				returnFocusEl = document.activeElement as HTMLElement | null
+				window.addEventListener('keydown', snapshotTop, true)
 				window.addEventListener('keydown', handleModalKeydown)
 				await nextTick()
 				rootEl.value?.focus({preventScroll: true})
 			} else {
+				window.removeEventListener('keydown', snapshotTop, true)
 				window.removeEventListener('keydown', handleModalKeydown)
 				returnFocusEl?.focus({preventScroll: true})
 				returnFocusEl = null
@@ -334,6 +336,7 @@
 		}, {immediate: true})
 
 		onBeforeUnmount(() => {
+			window.removeEventListener('keydown', snapshotTop, true)
 			window.removeEventListener('keydown', handleModalKeydown)
 		})
 	}
