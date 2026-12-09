@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { openBench } from './_support/bench'
 import { btn, GROUP_DEFAULT } from './_support/btn-scenes'
 
@@ -40,3 +40,38 @@ test('btn (standalone) radius is untouched', async ({ page }) => {
     await openBench(page, btn({ text: 'B' }))
     expect(await page.locator('.origam-btn').first().evaluate(e => getComputedStyle(e).borderTopLeftRadius)).toBe('12px')
 })
+
+/**
+ * #1875 (suite) — the group's border width / style / colour follow the button's
+ * tokens too, in light and dark. Same double declaration as the radius.
+ */
+const BORDER_THEME = ':root:root[data-theme="probe"][data-mode] { --origam-btn---border-width: 3px; --origam-btn---border-color: rgb(255, 0, 128); }'
+const BORDERED = { ...GROUP_DEFAULT, props: { ...GROUP_DEFAULT.props, border: true } }
+const readBorder = (page: Page, mode: string, themed: boolean) => page.evaluate(([m, t]) => {
+    if (t) document.documentElement.setAttribute('data-theme', 'probe')
+    document.documentElement.setAttribute('data-mode', m as string)
+    const g = getComputedStyle(document.querySelector('.origam-btn-group')!)
+    return { w: g.borderTopWidth, st: g.borderTopStyle, c: g.borderTopColor }
+}, [mode, themed] as const)
+
+for (const mode of ['light', 'dark']) {
+    test(`group border follows the themed button border (${mode})`, async ({ page }) => {
+        await page.addInitScript(css => {
+            document.addEventListener('DOMContentLoaded', () => {
+                const s = document.createElement('style')
+                s.textContent = css
+                document.head.appendChild(s)
+            })
+        }, BORDER_THEME)
+        // No `border` prop here: it pins the width to `thin` on purpose and would mask the token.
+        await openBench(page, GROUP_DEFAULT)
+        expect(await readBorder(page, mode, true)).toMatchObject({ w: '3px', c: 'rgb(255, 0, 128)' })
+    })
+
+    test(`no theme: group default border is reported (${mode})`, async ({ page }) => {
+        await openBench(page, BORDERED)
+        const group = await readBorder(page, mode, false)
+        console.log(`DEFAULT ${mode}`, JSON.stringify(group))
+        expect(group.st).toBe('solid')
+    })
+}

@@ -509,9 +509,6 @@
 	:root {
 		--origam-btn-group---density: 0px;
 
-		--origam-btn-group---border-width: var(--origam-btn---border-width, 0);
-		--origam-btn-group---border-style: var(--origam-btn---border-style, solid);
-		--origam-btn-group---border-color: var(--origam-btn---border-color, currentColor);
 		/* Base surface fallback for the `flat`/`elevated`/unset variants
 		 * (the ones that DON'T override background via their own
 		 * `--variant-*` rule above) — mirrors `OrigamBtn`'s own base

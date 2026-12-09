@@ -254,9 +254,9 @@
   --origam-btn--danger---color: var(--origam-color__feedback--danger---fg);
   --origam-btn--info---background-color: var(--origam-color__feedback--info---bg);
   --origam-btn--info---color: var(--origam-color__feedback--info---fg);
-  --origam-btn-group---border-width: var(--origam-border__width---0);
-  --origam-btn-group---border-style: solid;
-  --origam-btn-group---border-color: var(--origam-color__border---subtle);
+  --origam-btn-group---border-width: var(--origam-btn---border-width, 0);
+  --origam-btn-group---border-style: var(--origam-btn---border-style, solid);
+  --origam-btn-group---border-color: var(--origam-btn---border-color, currentColor);
   --origam-btn-group---border-radius: var(--origam-btn---border-radius); /* #1555 #1875 — le rayon du bouton, une seule déclaration */
   --origam-card---display: block;
   --origam-card---overflow: hidden;
