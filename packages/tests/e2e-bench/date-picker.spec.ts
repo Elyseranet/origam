@@ -172,7 +172,8 @@ test.describe('OrigamDatePicker', () => {
     })
 
     // #1407 — real keyboard modifiers: ctrl/cmd + shift + click adds a range, shift alone replaces the selection.
-    for (const modifier of [ 'Control', 'Meta' ]) {
+    // The platform's own modifier only: on macOS a ctrl+click is a secondary click, never a selection click (the unit spec covers both keys).
+    for (const modifier of [ process.platform === 'darwin' ? 'Meta' : 'Control' ]) {
         test(`Multiple — ${ modifier } + Shift + click adds a range to the picked dates (#1407)`, async ({ page }) => {
             await openVariant(page, 'Prop — multiple')
             const picker = page.locator('[data-cy="date-picker-multiple"]').first()
