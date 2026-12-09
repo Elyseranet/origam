@@ -174,7 +174,8 @@
 	import OrigamRatingFieldItem from './OrigamRatingFieldItem.vue'
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -332,7 +333,7 @@
 			const isFilled = normalizedValue.value >= value
 			const isHovered = hoverIndex.value >= value
 			const isHovering = props.hover && hoverIndex.value > -1
-			const ratingFieldItemProps = origamRatingFieldItemRef.value?.filterProps(props, ['class', 'style', 'id', 'name'])
+			const ratingFieldItemProps = pickPassed(origamRatingFieldItemRef.value?.filterProps(props, ['class', 'style', 'id', 'name']) ?? {}, wasPropPassed, OrigamRatingFieldItem)
 
 			return {isFilled, isHovered, isHovering, name: name.value, ...ratingFieldItemProps}
 		})
@@ -458,6 +459,8 @@
 		return props.itemLabelPosition === BLOCK.BOTTOM
 	})
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 *
@@ -468,7 +471,7 @@
 	const [rootAttrs, _controlAttrs] = filterInputAttrs(attrs)
 
 	const inputProps = computed(() => {
-		return origamInputRef.value?.filterProps(props, ['class', 'style', 'modelValue', 'id', 'focused'])
+		return pickPassed(origamInputRef.value?.filterProps(props, ['class', 'style', 'modelValue', 'id', 'focused']) ?? {}, wasPropPassed, OrigamInput)
 	})
 
 	/*********************************************************

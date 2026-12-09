@@ -134,7 +134,9 @@
 	import OrigamDialog from './OrigamDialog.vue'
 	import OrigamRow from '../Grids/OrigamRow.vue'
 
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
 	import { JUSTIFY } from '../../enums/Commons/justify.enum'
@@ -202,6 +204,8 @@
 	const isActive = useVModel(props, 'modelValue')
 	const validatable = ref(false)
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
@@ -211,7 +215,7 @@
 	const rootStyles = computed(() => props.style)
 
 	const dialogProps = computed(() => {
-		return origamDialogRef.value?.filterProps(props, ['class', 'style', 'id', 'modelValue'])
+		return pickPassed(origamDialogRef.value?.filterProps(props, ['class', 'style', 'id', 'modelValue']) ?? {}, wasPropPassed, OrigamDialog)
 	})
 
 	/*********************************************************

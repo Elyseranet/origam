@@ -155,7 +155,8 @@
 	import { useGroupedItems } from '../../composables/DataTable/groupedItems.composable'
 	import { useOptions } from '../../composables/DataTable/options.composable'
 	import { usePaginatedItems } from '../../composables/DataTable/paginatedItems.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useSortedItems } from '../../composables/DataTable/sortedItems.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
@@ -306,12 +307,14 @@
 		search
 	})
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
 
 	const tableProps = computed(() => {
-		return origamTableRef.value?.filterProps(props)
+		return pickPassed(origamTableRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamTable)
 	})
 
 	const slotProps = computed(() => {
@@ -341,7 +344,7 @@
 	})
 
 	const dataTableHeadersProps = computed(() => {
-		return origamDataTableHeadersRef.value?.filterProps(props)
+		return pickPassed(origamDataTableHeadersRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamDataTableHeaders)
 	})
 
 	/*********************************************************
@@ -393,7 +396,7 @@
 	})
 
 	const dataTableFooterProps = computed(() => {
-		return origamDataTableFooterRef.value?.filterProps(props, ['class', 'style', 'id'])
+		return pickPassed(origamDataTableFooterRef.value?.filterProps(props, ['class', 'style', 'id']) ?? {}, wasPropPassed, OrigamDataTableFooter)
 	})
 
 	/*********************************************************

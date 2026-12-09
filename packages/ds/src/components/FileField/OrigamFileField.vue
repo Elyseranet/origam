@@ -396,7 +396,8 @@
   import { useDensity } from '../../composables/Commons/density.composable'
   import { useFocus } from '../../composables/Commons/focus.composable'
   import { useLocale } from '../../composables/Commons/locale.composable'
-  import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+  import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+  import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
   import { useStyle } from '../../composables/Commons/style.composable'
   import { useVModel } from '../../composables/Commons/vModel.composable'
   import { DENSITY } from '../../enums/Commons/density.enum'
@@ -838,6 +839,8 @@
    ********************************************************/
   const [rootAttrs, inputAttrs] = filterInputAttrs(attrs)
 
+  const wasPropPassed = usePassedProps(props)
+
   /*********************************************************
    * Forwarded props
    ********************************************************/
@@ -862,10 +865,10 @@
      * Withheld from the INPUT (no notch, its top edge crosses the floating
      * label) and handed to the FIELD's notched outline instead.
      ********************************************************/
-    return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'elevation', ...BORDER_PROP_KEYS])
+    return pickPassed(filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'elevation', ...BORDER_PROP_KEYS]), wasPropPassed, OrigamInput)
   })
   const fieldProps = computed(() => {
-    return filterPropsOf(OrigamField, props, ['class', 'style', 'id', 'active', 'dirty', 'disabled', 'focused', 'error'])
+    return pickPassed(filterPropsOf(OrigamField, props, ['class', 'style', 'id', 'active', 'dirty', 'disabled', 'focused', 'error']), wasPropPassed, OrigamField)
   })
 
   /*********************************************************

@@ -695,6 +695,8 @@
 	const filteredAttrs = computed(() => filterInputAttrs(attrs))
 	const rootAttrs = computed(() => filteredAttrs.value[0])
 	const inputAttrs = computed(() => filteredAttrs.value[1])
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * inputProps
 	 *
@@ -707,8 +709,6 @@
 	 * `getElementById` and a `<label for>` pointing nowhere — same fix as
 	 * OrigamTextField (ce365b10).
 	 ********************************************************/
-	const wasPropPassed = usePassedProps(props)
-
 	const inputProps = computed(() => {
 		/*********************************************************
 		 * Border withheld — #726

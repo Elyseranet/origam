@@ -29,7 +29,8 @@
 >
 	import OrigamMenu from '../Menu/OrigamMenu.vue'
 	import OrigamTranslateScale from '../Transition/OrigamTranslateScale.vue'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { INLINE } from '../../enums/Commons/anchor.enum'
@@ -90,12 +91,14 @@
 	 * Filtered props passed down to the inner menu component.
 	 ********************************************************/
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
 
 	const menuProps = computed(() => {
-		return origamMenuRef.value?.filterProps(props, ['class', 'id', 'style', 'modelValue', 'activator', 'target', 'openOnClick', 'openOnContextMenu'])
+		return pickPassed(origamMenuRef.value?.filterProps(props, ['class', 'id', 'style', 'modelValue', 'activator', 'target', 'openOnClick', 'openOnContextMenu']) ?? {}, wasPropPassed, OrigamMenu)
 	})
 
 	/*********************************************************

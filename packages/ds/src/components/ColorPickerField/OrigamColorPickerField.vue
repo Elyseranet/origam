@@ -141,7 +141,8 @@
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePopupDialogAria } from '../../composables/Commons/popup-dialog-aria.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useTeleportTypography } from '../../composables/Commons/teleport-typography.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -494,12 +495,14 @@
 	 * Filtered props passed down to inner components.
 	 ********************************************************/
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
 
 	const textFieldProps = computed(() => {
-		return filterPropsOf(OrigamTextField, props, ['class', 'id', 'style', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused'])
+		return pickPassed(filterPropsOf(OrigamTextField, props, ['class', 'id', 'style', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused']), wasPropPassed, OrigamTextField)
 	})
 
 	const colorPickerProps = computed(() => {
@@ -514,11 +517,11 @@
 		// white gap at every corner of the popup, reported by the
 		// user as "le border ne devrait pas exister et surtout s'il
 		// existe devrait prendre vraiment les bord de la popup".
-		return origamColorPickerRef.value?.filterProps(props, [
+		return pickPassed(origamColorPickerRef.value?.filterProps(props, [
 			'class', 'id', 'style', 'modelValue',
 			'rounded', 'border', 'borderColor', 'borderStyle',
 			'density', 'direction',
-		])
+		]) ?? {}, wasPropPassed, OrigamColorPicker)
 	})
 
 	const isDirty = computed(() => {

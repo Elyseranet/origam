@@ -27,9 +27,35 @@ import OrigamOverlay from '@origam/components/Overlay/OrigamOverlay.vue'
 import OrigamCard from '@origam/components/Card/OrigamCard.vue'
 import OrigamSelectionControl from '@origam/components/SelectionControl/OrigamSelectionControl.vue'
 import OrigamSlideGroup from '@origam/components/Slide/OrigamSlideGroup.vue'
+import OrigamContextualMenu from '@origam/components/ContextualMenu/OrigamContextualMenu.vue'
+import OrigamDialogConfirmation from '@origam/components/Dialog/OrigamDialogConfirmation.vue'
+import OrigamFileField from '@origam/components/FileField/OrigamFileField.vue'
+import OrigamColorPickerField from '@origam/components/ColorPickerField/OrigamColorPickerField.vue'
+import OrigamDatePickerField from '@origam/components/DatePickerField/OrigamDatePickerField.vue'
+import OrigamSliderField from '@origam/components/SliderField/OrigamSliderField.vue'
+import OrigamRatingField from '@origam/components/RatingField/OrigamRatingField.vue'
+import OrigamRatingFieldItem from '@origam/components/RatingField/OrigamRatingFieldItem.vue'
+import OrigamOtpInputField from '@origam/components/OtpInputField/OrigamOtpInputField.vue'
+import OrigamAppBar from '@origam/components/App/OrigamAppBar.vue'
+import OrigamToolbar from '@origam/components/Toolbar/OrigamToolbar.vue'
+import OrigamCarousel from '@origam/components/Carousel/OrigamCarousel.vue'
+import OrigamWindow from '@origam/components/Window/OrigamWindow.vue'
+import OrigamColorPicker from '@origam/components/ColorPicker/OrigamColorPicker.vue'
+import OrigamDatePicker from '@origam/components/DatePicker/OrigamDatePicker.vue'
+import OrigamPicker from '@origam/components/Picker/OrigamPicker.vue'
+import OrigamSheet from '@origam/components/Sheet/OrigamSheet.vue'
+import OrigamProgressCmp from '@origam/components/Progress/OrigamProgress.vue'
+import OrigamProgressLinear from '@origam/components/Progress/OrigamProgressLinear.vue'
+import OrigamLabel from '@origam/components/Label/OrigamLabel.vue'
+import OrigamDataTable from '@origam/components/DataTable/OrigamDataTable.vue'
+import OrigamTable from '@origam/components/Table/OrigamTable.vue'
+import OrigamDataTableHeaders from '@origam/components/DataTable/OrigamDataTableHeaders.vue'
+import OrigamDataTableFooter from '@origam/components/DataTable/OrigamDataTableFooter.vue'
 import type { IOrigamTheme } from '@origam/interfaces'
 
 type TCase = [string, any, any, string, string, unknown, unknown, Record<string, unknown>?]
+
+const DT = { items: [{ a: 1 }], headers: [{ key: 'a', title: 'A' }] }
 
 /* label, parent, child, child tag, key, themed value, explicit value, parent props */
 const CASES: TCase[] = [
@@ -50,6 +76,27 @@ const CASES: TCase[] = [
     ['Snackbar > Overlay', OrigamSnackbar, OrigamOverlay, 'origam-overlay', 'absolute', true, false, { modelValue: true }],
     ['Switch > Input', OrigamSwitch, OrigamInput, 'origam-input', 'hideDetails', true, false],
     ['Switch > SelectionControl', OrigamSwitch, OrigamSelectionControl, 'origam-selection-control', 'ripple', true, false],
+    ['ContextualMenu > Menu', OrigamContextualMenu, OrigamMenu, 'origam-menu', 'persistent', true, false],
+    ['DialogConfirmation > Dialog', OrigamDialogConfirmation, OrigamDialog, 'origam-dialog', 'persistent', true, false],
+    ['FileField > Input', OrigamFileField, OrigamInput, 'origam-input', 'hideDetails', true, false],
+    ['FileField > Field', OrigamFileField, OrigamField, 'origam-field', 'singleLine', true, false],
+    ['ColorPickerField > TextField', OrigamColorPickerField, OrigamTextField, 'origam-text-field', 'persistentCounter', true, false],
+    ['DatePickerField > TextField', OrigamDatePickerField, OrigamTextField, 'origam-text-field', 'persistentCounter', true, false],
+    ['SliderField > Input', OrigamSliderField, OrigamInput, 'origam-input', 'hideDetails', true, false],
+    ['RatingField > Input', OrigamRatingField, OrigamInput, 'origam-input', 'hideDetails', true, false],
+    ['RatingFieldItem > Btn', OrigamRatingFieldItem, OrigamBtn, 'origam-btn', 'color', 'primary', 'danger'],
+    ['OtpInputField > Field', OrigamOtpInputField, OrigamField, 'origam-field', 'singleLine', true, false],
+    ['AppBar > Toolbar', OrigamAppBar, OrigamToolbar, 'origam-toolbar', 'bgColor', 'primary', 'danger'],
+    ['Carousel > Window', OrigamCarousel, OrigamWindow, 'origam-window', 'touch', true, false],
+    ['ColorPicker > Picker', OrigamColorPicker, OrigamPicker, 'origam-picker', 'swipeable', true, false],
+    ['DatePicker > Picker', OrigamDatePicker, OrigamPicker, 'origam-picker', 'swipeable', true, false],
+    ['Picker > Sheet', OrigamPicker, OrigamSheet, 'origam-sheet', 'swipeable', true, false],
+    ['Progress > Linear', OrigamProgressCmp, OrigamProgressLinear, 'origam-progress-linear', 'striped', true, false],
+    ['Field > Label', OrigamField, OrigamLabel, 'origam-label', 'required', true, false, { label: 'x' }],
+    ['SelectionControl > Label', OrigamSelectionControl, OrigamLabel, 'origam-label', 'required', true, false, { label: 'x' }],
+    ['DataTable > Table', OrigamDataTable, OrigamTable, 'origam-table', 'fixedHeader', true, false, DT],
+    ['DataTable > Headers', OrigamDataTable, OrigamDataTableHeaders, 'origam-data-table-headers', 'sticky', true, false, DT],
+    ['DataTable > Footer', OrigamDataTable, OrigamDataTableFooter, 'origam-data-table-footer', 'color', 'primary', 'danger', DT],
     ['ChipGroup > SlideGroup', OrigamChipGroup, OrigamSlideGroup, 'origam-slide-group', 'showArrows', true, false]
 ]
 
