@@ -36,6 +36,9 @@ const MARKETING_GREEN_SPECS = [
 
     'nav-link-availability.spec.ts',
 
+    // #889 — Theme Builder (structure, export, catalogue complet) : 81/81 sous --repeat-each=3, build de production servi, chromium, port isole.
+    'marketing-theme-builder.spec.ts',
+
     // #1693 — ouvrir un OrigamSelect a la souris ne fait pas defiler la page (fiche /components/btn).
     'marketing-select-open-no-scroll.spec.ts',
 
