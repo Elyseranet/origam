@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { benchEvents, instance, openBench, setProps } from './_support/bench'
+import { measure, setMode, type TMode } from './_support/contrast'
 
 import { MDI_ICONS } from '../../ds/src/enums/Commons/mdi.enum'
 import { recordOverlayTransitionClasses } from '../e2e/_support/transition-recorder'
@@ -886,6 +887,32 @@ test.describe('OrigamSelect', () => {
                     getComputedStyle((el.querySelector('.origam-list-item__title') ?? el) as HTMLElement).fontSize)
 
                 expect(parseFloat(optionSize)).toBeCloseTo(parseFloat(fieldSize), 1)
+            })
+        }
+    })
+
+    // #1866 — a Select outline must be painted exactly like a TextField's.
+    test.describe('Outline parity with TextField (#1866)', () => {
+        for (const mode of ['light', 'dark'] as TMode[]) {
+            test(`outlined select and text field paint the same outline - ${mode}`, async ({ page }) => {
+                await openBench(page, [
+                    instance('OrigamTextField', { label: 'Text', variant: 'outlined' }, { id: 'tf' }),
+                    instance('OrigamSelect', { label: 'Select', variant: 'outlined', items: ['a', 'b'] }, { id: 'sel' })
+                ], true)
+                await setMode(page, mode)
+                await page.evaluate(() => { document.documentElement.style.setProperty('--origam-field---border-color', '#ff0000'); document.documentElement.style.setProperty('--origam-field---border-opacity', '1') })
+                await page.waitForTimeout(400)
+
+                const read = (root: string) => measure<{ color: string, ratio: number }>(page, `(P) => {
+                    const leg = document.querySelector('${root} .origam-field__outline--start')
+                    const c = getComputedStyle(leg).borderTopColor
+                    return { color: c, ratio: P.cr(P.over(P.rgba(c), P.surface), P.surface) }
+                }`)
+                const tf = await read('.origam-text-field')
+                const sel = await read('.origam-select')
+
+                expect(sel.color).toBe(tf.color)
+                expect(sel.ratio).toBe(tf.ratio)
             })
         }
     })
