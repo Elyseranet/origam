@@ -26,6 +26,8 @@ export function useGroup (
     let isUnmounted = false
     let isMounted = false
     const items = reactive<Array<IGroupItem>>([])
+    // Non-reactive: read on demand (scroll-into-view), never rendered.
+    const instances = new Map<number, ComponentInternalInstance>()
     const selected = useVModel(
         props,
         'modelValue',
@@ -47,6 +49,8 @@ export function useGroup (
     const register = (item: IGroupItem, vm: ComponentInternalInstance) => {
         // Is there a better way to fix this typing?
         const unwrapped = item as unknown as UnwrapRef<IGroupItem>
+
+        instances.set(unwrapped.id, vm)
 
         const key = Symbol.for(`${injectKey.description}:id`)
         const children = findChildrenWithProvide(key, groupVm?.vnode)
@@ -73,6 +77,8 @@ export function useGroup (
         // selected.value = selected.value.filter(v => v !== id)
 
         forceMandatoryValue()
+
+        instances.delete(id)
 
         const index = items.findIndex(item => item.id === id)
         items.splice(index, 1)
@@ -213,7 +219,12 @@ export function useGroup (
         isSelected: (id: number) => selected.value.includes(id),
         selectedClass: computed(() => props.selectedClass),
         items: computed(() => items),
-        getItemIndex: (value: unknown) => getItemIndex(items, value)
+        getItemIndex: (value: unknown) => getItemIndex(items, value),
+        getItemElement: (id: number) => {
+            const el = instances.get(id)?.proxy?.$el as Node | undefined
+
+            return el?.nodeType === 1 ? el as HTMLElement : undefined
+        }
     }
 
     provide(injectKey, state)
