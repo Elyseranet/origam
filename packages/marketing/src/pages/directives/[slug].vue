@@ -121,7 +121,7 @@
             :code="displayDoc.signatureCode"
             :lang="displayDoc.signatureLang"
             copyable
-            :line-numbers="true"
+            line-numbers
             rounded="lg"
             class="directive-signature__code"
             :data-cy="`directive-signature-${slug}`"
@@ -201,7 +201,7 @@
                 :code="example.code"
                 :lang="example.lang"
                 copyable
-                :line-numbers="true"
+                line-numbers
                 rounded="lg"
                 class="directive-examples__code"
               />

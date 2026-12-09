@@ -37,7 +37,7 @@
         :code="code"
         lang="ts"
         copyable
-        :line-numbers="true"
+        line-numbers
       />
     </details>
   </div>
