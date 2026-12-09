@@ -1,7 +1,7 @@
 {
   "kind": "composable",
-  "exportedAt": "2026-12-06T12:08:22.869Z",
-  "sourceCommit": "86d3d29c7",
+  "exportedAt": "2026-12-09T15:59:33.889Z",
+  "sourceCommit": "68befd074",
   "entryCount": 142,
   "entries": [
     {
@@ -10534,6 +10534,15 @@
           "position": 1,
           "description_key": "",
           "description_fallback": "Component name prefix for the `{name}--size-{value}` class."
+        },
+        {
+          "name": "typography",
+          "type": "boolean",
+          "required": false,
+          "default_value": "true",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
         }
       ],
       "returns": [

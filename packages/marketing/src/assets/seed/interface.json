@@ -1,8 +1,8 @@
 {
   "kind": "interface",
-  "exportedAt": "2026-12-06T12:08:23.170Z",
-  "sourceCommit": "86d3d29c7",
-  "entryCount": 1015,
+  "exportedAt": "2026-12-09T15:59:34.010Z",
+  "sourceCommit": "68befd074",
+  "entryCount": 1016,
   "entries": [
     {
       "entry": {
@@ -64,7 +64,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export interface IActionVariantProps {\n    variant?: TVariant\n}",
+        "definition": "export interface IActionVariantProps {\n    variant?: TVariant | TAnyString\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -83,7 +83,7 @@
       "props": [
         {
           "name": "variant",
-          "type_label": "TVariant",
+          "type_label": "TVariant | TAnyString",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
@@ -5227,7 +5227,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_blockquote_props.description",
         "description_fallback": "Full props contract for <OrigamBlockquote> — typographic citation component built on <blockquote>. Exposes five visual variants, author/source attribution, locale-aware decorative quote marks, horizontal alignment, and the full design surface (color, border, spacing, elevation, rounded).",
-        "definition": "export interface IBlockquoteProps extends ICommonsComponentProps, ITagProps, IColorProps, IAccentColorProps, IBgColorProps, IRoundedProps, IElevationProps, IBorderProps, IPaddingProps, IMarginProps, ITypographyProps {\n    /**\n     * Visual variant. See `TBlockquoteVariant` for the per-variant\n     * typographic contract.\n     *\n     * @default 'default'\n     */\n    variant?: TBlockquoteVariant\n    /**\n     * Author of the citation. Rendered after the body as `— Author`.\n     * When `source` is also set, the two are joined with a comma.\n     * Can be overridden via the `#author` slot for custom rendering\n     * (e.g. wrap in a link to a bio page).\n     */\n    author?: string\n    /**\n     * Source of the citation (book, publication, URL label, …).\n     * Rendered after `author` as `, Source`. Can be overridden via\n     * the `#source` slot. When `cite` is also set on the prop, the\n     * source label is wrapped in a `<cite>` element pointing at the\n     * URL.\n     */\n    source?: string\n    /**\n     * URL the citation references. Maps 1:1 to the HTML `cite`\n     * attribute on the rendered `<blockquote>` (or `<q>`). Pass a\n     * fully-qualified URL — the browser exposes it to assistive tech\n     * and to user-agent inspectors but does not render it visually.\n     */\n    cite?: string\n    /**\n     * Locale hint that determines which decorative quote glyphs render\n     * for `variant=\"quoted\"`. See `TBlockquoteLang`.\n     *\n     * @default 'auto'\n     */\n    lang?: TBlockquoteLang\n    /**\n     * Horizontal alignment of the citation body and attribution.\n     *\n     * ## ADR-005 D7 — exemption « famille B », documentée ICI et non\n     * implicitement\n     *\n     * `'center'` sur `pull` n'est plus calculé par le composant : c'est\n     * `BLOCKQUOTE_VARIANT_PRESETS.pull.align`, résolu au rang PRESET de la\n     * chaîne. La sémantique est identique à celle du `computed`\n     * `effectiveAlign` qu'il remplace — un `align` écrit au site d'appel\n     * gagne, parce que le rang 1 du résolveur (`if (wasPassed) return\n     * fallback`) précède le rang preset.\n     *\n     * ⚠️ **Rupture, assumée.** Le centrage de `pull` dépend désormais du\n     * résolveur, que seul `createOrigam()` installe. Un consommateur qui\n     * importe le composant sans installer le plugin obtient `'left'` (la\n     * valeur `withDefaults`, qui n'existe que comme plancher sans variant).\n     * Avant la conversion, le `computed` centrait sans plugin.\n     *\n     * @default 'left' — plancher `withDefaults`, que le preset de `pull` bat\n     */\n    align?: TBlockquoteAlign\n    /*********************************************************\n     * quoteMark\n     *\n     * @description\n     * Monte le glyphe d'ouverture decoratif en filigrane de fond\n     * (`<span class=\"origam-blockquote__mark--bg\">`), avec la paire de\n     * guillemets que `lang` selectionne.\n     *\n     * @description\n     * ⛔ ADR-005 D7 — EXEMPTION « FAMILLE B », DOCUMENTEE ICI ET NON\n     * IMPLICITEMENT. Ce prop existe parce que `quoted` ne se reduit PAS a\n     * des props de peinture : il MONTE UN ELEMENT. D7 interdit de laisser\n     * cet effet accroche au variant et exige que l'exemption soit ecrite\n     * sur la prop — c'est ce paragraphe.\n     *\n     * @description\n     * Le glyphe est donc pilote par `quoteMark`, et\n     * `BLOCKQUOTE_VARIANT_PRESETS.quoted` le pose a `true`. Deux\n     * consequences voulues : `quoted` reste le raccourci qu'il a toujours\n     * ete, et le glyphe devient atteignable sur N'IMPORTE QUEL variant\n     * (`<origam-blockquote variant=\"pull\" quote-mark>`), ce que le modele\n     * SCSS rendait impossible.\n     *\n     * @description\n     * Les deux regles d'empilement que `quoted` portait (`position:\n     * relative; z-index: 1` sur `__body` et `__attribution`, pour que le\n     * texte passe devant le glyphe) suivent desormais la PRESENCE DU\n     * GLYPHE et non le variant : ce sont des selecteurs de voisinage\n     * (`__mark--bg + __body`, `__mark--bg ~ __attribution`), donc ils se\n     * declenchent exactement quand il y a quelque chose a surmonter, et\n     * laissent zero ecart de style calcule sur les quatre autres variants.\n     *\n     * @description\n     * ⚠️ Le sur-remplissage haut qui laisse de la place au glyphe\n     * (`paddingTop`) reste porte par le preset de `quoted`, pas par ce\n     * prop. `quote-mark` sur un autre variant rend donc le glyphe sans ce\n     * supplement — passer `padding-top` soi-meme le retablit.\n     *\n     * @default false\n     ********************************************************/\n    quoteMark?: boolean\n}",
+        "definition": "export interface IBlockquoteProps extends ICommonsComponentProps, ITagProps, IColorProps, IAccentColorProps, IBgColorProps, IRoundedProps, IElevationProps, IBorderProps, IPaddingProps, IMarginProps, ITypographyProps {\n    /**\n     * Visual variant. See `TBlockquoteVariant` for the per-variant\n     * typographic contract.\n     *\n     * @default 'default'\n     */\n    variant?: TBlockquoteVariant | TAnyString\n    /**\n     * Author of the citation. Rendered after the body as `— Author`.\n     * When `source` is also set, the two are joined with a comma.\n     * Can be overridden via the `#author` slot for custom rendering\n     * (e.g. wrap in a link to a bio page).\n     */\n    author?: string\n    /**\n     * Source of the citation (book, publication, URL label, …).\n     * Rendered after `author` as `, Source`. Can be overridden via\n     * the `#source` slot. When `cite` is also set on the prop, the\n     * source label is wrapped in a `<cite>` element pointing at the\n     * URL.\n     */\n    source?: string\n    /**\n     * URL the citation references. Maps 1:1 to the HTML `cite`\n     * attribute on the rendered `<blockquote>` (or `<q>`). Pass a\n     * fully-qualified URL — the browser exposes it to assistive tech\n     * and to user-agent inspectors but does not render it visually.\n     */\n    cite?: string\n    /**\n     * Locale hint that determines which decorative quote glyphs render\n     * for `variant=\"quoted\"`. See `TBlockquoteLang`.\n     *\n     * @default 'auto'\n     */\n    lang?: TBlockquoteLang\n    /**\n     * Horizontal alignment of the citation body and attribution.\n     *\n     * ## ADR-005 D7 — exemption « famille B », documentée ICI et non\n     * implicitement\n     *\n     * `'center'` sur `pull` n'est plus calculé par le composant : c'est\n     * `BLOCKQUOTE_VARIANT_PRESETS.pull.align`, résolu au rang PRESET de la\n     * chaîne. La sémantique est identique à celle du `computed`\n     * `effectiveAlign` qu'il remplace — un `align` écrit au site d'appel\n     * gagne, parce que le rang 1 du résolveur (`if (wasPassed) return\n     * fallback`) précède le rang preset.\n     *\n     * ⚠️ **Rupture, assumée.** Le centrage de `pull` dépend désormais du\n     * résolveur, que seul `createOrigam()` installe. Un consommateur qui\n     * importe le composant sans installer le plugin obtient `'left'` (la\n     * valeur `withDefaults`, qui n'existe que comme plancher sans variant).\n     * Avant la conversion, le `computed` centrait sans plugin.\n     *\n     * @default 'left' — plancher `withDefaults`, que le preset de `pull` bat\n     */\n    align?: TBlockquoteAlign\n    /*********************************************************\n     * quoteMark\n     *\n     * @description\n     * Monte le glyphe d'ouverture decoratif en filigrane de fond\n     * (`<span class=\"origam-blockquote__mark--bg\">`), avec la paire de\n     * guillemets que `lang` selectionne.\n     *\n     * @description\n     * ⛔ ADR-005 D7 — EXEMPTION « FAMILLE B », DOCUMENTEE ICI ET NON\n     * IMPLICITEMENT. Ce prop existe parce que `quoted` ne se reduit PAS a\n     * des props de peinture : il MONTE UN ELEMENT. D7 interdit de laisser\n     * cet effet accroche au variant et exige que l'exemption soit ecrite\n     * sur la prop — c'est ce paragraphe.\n     *\n     * @description\n     * Le glyphe est donc pilote par `quoteMark`, et\n     * `BLOCKQUOTE_VARIANT_PRESETS.quoted` le pose a `true`. Deux\n     * consequences voulues : `quoted` reste le raccourci qu'il a toujours\n     * ete, et le glyphe devient atteignable sur N'IMPORTE QUEL variant\n     * (`<origam-blockquote variant=\"pull\" quote-mark>`), ce que le modele\n     * SCSS rendait impossible.\n     *\n     * @description\n     * Les deux regles d'empilement que `quoted` portait (`position:\n     * relative; z-index: 1` sur `__body` et `__attribution`, pour que le\n     * texte passe devant le glyphe) suivent desormais la PRESENCE DU\n     * GLYPHE et non le variant : ce sont des selecteurs de voisinage\n     * (`__mark--bg + __body`, `__mark--bg ~ __attribution`), donc ils se\n     * declenchent exactement quand il y a quelque chose a surmonter, et\n     * laissent zero ecart de style calcule sur les quatre autres variants.\n     *\n     * @description\n     * ⚠️ Le sur-remplissage haut qui laisse de la place au glyphe\n     * (`paddingTop`) reste porte par le preset de `quoted`, pas par ce\n     * prop. `quote-mark` sur un autre variant rend donc le glyphe sans ce\n     * supplement — passer `padding-top` soi-meme le retablit.\n     *\n     * @default false\n     ********************************************************/\n    quoteMark?: boolean\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -5246,7 +5246,7 @@
       "props": [
         {
           "name": "variant",
-          "type_label": "TBlockquoteVariant",
+          "type_label": "TBlockquoteVariant | TAnyString",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
@@ -11390,7 +11390,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_calendar_component_props.description",
         "description_fallback": "Props for <OrigamCalendar> — a full-featured calendar with month/week/day/agenda views, event management, drag-select, recurring event expansion, locale support, and the full origam cross-cutting surface.",
-        "definition": "export interface ICalendarComponentProps\n    extends ICommonsComponentProps,\n        IColorProps,\n        IBgColorProps,\n        IRoundedProps,\n        IElevationProps,\n        IBorderProps,\n        IDensityProps,\n        IDimensionProps,\n        IPaddingProps,\n        IMarginProps {\n    /** Active view mode. v-model:view. */\n    view?: TCalendarView\n    /** Anchor date. v-model:currentDate. */\n    currentDate?: Date | string\n    /** Event list. Recurring events are expanded internally. */\n    events?: Array<IEvent>\n    /**\n     * First weekday rendered as the leftmost column. `1` (Monday) for\n     * EU/ISO, `0` (Sunday) for US. Default `1`.\n     */\n    firstDayOfWeek?: 0 | 1 | 2 | 3 | 4 | 5 | 6\n    /** Clock format for time labels. Default `'24h'`. */\n    timeFormat?: TCalendarTimeFormat\n    /** BCP 47 locale tag — drives weekday / month names. */\n    locale?: string\n    /** Enable drag-select on the grid. Default `true`. */\n    selectable?: boolean\n    /**\n     * Which property of `IEvent` to read for colouring. Default\n     * `'category'`. Setting to `'color'` makes the calendar use the\n     * direct override exclusively.\n     */\n    eventColorKey?: 'category' | 'color' | string\n    /**\n     * Map category string → intent / CSS colour. Skip the prop to\n     * fall back to the neutral surface for all categories.\n     */\n    categoryColors?: Record<string, TIntent | string>\n    /** Tint Saturday + Sunday in month / week views. Default `true`. */\n    weekendHighlight?: boolean\n    /**\n     * Render a leading ISO week-number column. Useful for project /\n     * billing calendars. Default `false`.\n     */\n    showWeekNumbers?: boolean\n    /** First hour rendered in week / day views. Default `0`. */\n    dayStartHour?: number\n    /** Last hour rendered in week / day views. Default `24`. */\n    dayEndHour?: number\n    /**\n     * Minutes per row in the timeline. `30` for half-hour granularity\n     * (default), `15` for fine-grained drag-create, `60` for compact.\n     */\n    slotDuration?: number\n    /** Lower navigation bound. The toolbar disables `<` past this. */\n    minDate?: Date | string\n    /** Upper navigation bound. The toolbar disables `>` past this. */\n    maxDate?: Date | string\n    /**\n     * Cells to grey out. Accepts an array (Dates or ISO strings) or a\n     * predicate when the disabling rule is too dynamic to enumerate.\n     */\n    disabledDates?: Array<Date | string> | ((d: Date) => boolean)\n}",
+        "definition": "export interface ICalendarComponentProps\n    extends ICommonsComponentProps,\n        IColorProps,\n        IBgColorProps,\n        IRoundedProps,\n        IElevationProps,\n        IBorderProps,\n        IDensityProps,\n        IDimensionProps,\n        IPaddingProps,\n        IMarginProps {\n    /*********************************************************\n     * Fill of the calendar BODY (root surface + day cells), distinct from `bgColor` which paints\n     * the toolbar only (#1761). Same value space as `bgColor`: intent or CSS colour.\n     ********************************************************/\n    bodyBgColor?: TColor\n    /** Active view mode. v-model:view. */\n    view?: TCalendarView\n    /** Anchor date. v-model:currentDate. */\n    currentDate?: Date | string\n    /** Event list. Recurring events are expanded internally. */\n    events?: Array<IEvent>\n    /**\n     * First weekday rendered as the leftmost column. `1` (Monday) for\n     * EU/ISO, `0` (Sunday) for US. Default `1`.\n     */\n    firstDayOfWeek?: 0 | 1 | 2 | 3 | 4 | 5 | 6\n    /** Clock format for time labels. Default `'24h'`. */\n    timeFormat?: TCalendarTimeFormat\n    /** BCP 47 locale tag — drives weekday / month names. */\n    locale?: string\n    /** Enable drag-select on the grid. Default `true`. */\n    selectable?: boolean\n    /**\n     * Which property of `IEvent` to read for colouring. Default\n     * `'category'`. Setting to `'color'` makes the calendar use the\n     * direct override exclusively.\n     */\n    eventColorKey?: 'category' | 'color' | string\n    /**\n     * Map category string → intent / CSS colour. Skip the prop to\n     * fall back to the neutral surface for all categories.\n     */\n    categoryColors?: Record<string, TIntent | string>\n    /** Tint Saturday + Sunday in month / week views. Default `true`. */\n    weekendHighlight?: boolean\n    /**\n     * Render a leading ISO week-number column. Useful for project /\n     * billing calendars. Default `false`.\n     */\n    showWeekNumbers?: boolean\n    /** First hour rendered in week / day views. Default `0`. */\n    dayStartHour?: number\n    /** Last hour rendered in week / day views. Default `24`. */\n    dayEndHour?: number\n    /**\n     * Minutes per row in the timeline. `30` for half-hour granularity\n     * (default), `15` for fine-grained drag-create, `60` for compact.\n     */\n    slotDuration?: number\n    /** Lower navigation bound. The toolbar disables `<` past this. */\n    minDate?: Date | string\n    /** Upper navigation bound. The toolbar disables `>` past this. */\n    maxDate?: Date | string\n    /**\n     * Cells to grey out. Accepts an array (Dates or ISO strings) or a\n     * predicate when the disabling rule is too dynamic to enumerate.\n     */\n    disabledDates?: Array<Date | string> | ((d: Date) => boolean)\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -11408,13 +11408,25 @@
       },
       "props": [
         {
+          "name": "bodyBgColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 0,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "view",
           "type_label": "TCalendarView",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 0,
+          "position": 1,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Active view mode. Two-way binding via v-model:view."
@@ -11426,7 +11438,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 1,
+          "position": 2,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Anchor date. Two-way binding via v-model:currentDate."
@@ -11438,7 +11450,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 2,
+          "position": 3,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Event list. Recurring events are expanded internally."
@@ -11450,7 +11462,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 3,
+          "position": 4,
           "default_value": "1",
           "description_key": null,
           "description_fallback": "First weekday rendered as the leftmost column. 1 (Monday) for EU/ISO, 0 (Sunday) for US."
@@ -11462,7 +11474,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 4,
+          "position": 5,
           "default_value": "'24h'",
           "description_key": null,
           "description_fallback": "Clock format for time labels."
@@ -11474,7 +11486,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 5,
+          "position": 6,
           "default_value": null,
           "description_key": null,
           "description_fallback": "BCP 47 locale tag — drives weekday and month names."
@@ -11486,7 +11498,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 6,
+          "position": 7,
           "default_value": "true",
           "description_key": null,
           "description_fallback": "Enable drag-select on the grid."
@@ -11498,7 +11510,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 7,
+          "position": 8,
           "default_value": "'category'",
           "description_key": null,
           "description_fallback": "Which property of IEvent to read for colouring."
@@ -11510,7 +11522,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 8,
+          "position": 9,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Map category string → intent / CSS colour."
@@ -11522,7 +11534,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 9,
+          "position": 10,
           "default_value": "true",
           "description_key": null,
           "description_fallback": "Tint Saturday + Sunday in month/week views."
@@ -11534,7 +11546,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 10,
+          "position": 11,
           "default_value": "false",
           "description_key": null,
           "description_fallback": "Render a leading ISO week-number column."
@@ -11546,7 +11558,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 11,
+          "position": 12,
           "default_value": "0",
           "description_key": null,
           "description_fallback": "First hour rendered in week/day views."
@@ -11558,7 +11570,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 12,
+          "position": 13,
           "default_value": "24",
           "description_key": null,
           "description_fallback": "Last hour rendered in week/day views."
@@ -11570,7 +11582,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 13,
+          "position": 14,
           "default_value": "30",
           "description_key": null,
           "description_fallback": "Minutes per row in the timeline. 30 for half-hour granularity, 15 for fine-grained drag-create, 60 for compact."
@@ -11582,7 +11594,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 14,
+          "position": 15,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Lower navigation bound. The toolbar disables < past this."
@@ -11594,7 +11606,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 15,
+          "position": 16,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Upper navigation bound. The toolbar disables > past this."
@@ -11606,7 +11618,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 16,
+          "position": 17,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Cells to grey out. Accepts an array (Dates or ISO strings) or a predicate."
@@ -63447,7 +63459,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_img_props.description",
         "description_fallback": "Props contract for OrigamImg — covers source, lazy loading, responsive sizes, gradient overlays, cross-origin policy, and transition configuration.",
-        "definition": "export interface IImgProps extends IColorProps, IBgColorProps, IResponsiveProps, ITransitionComponentProps, ILazyProps {\n    alt?: string\n    cover?: boolean,\n    draggable?: boolean\n    gradient?: string\n    lazySrc?: string\n    options?: IIntersectionObserverInit\n    sizes?: string\n    src?: string | ISrcObject\n    crossorigin?: TCrossOrigin\n    referrerpolicy?: TReferrerPolicy\n    srcset?: string\n    position?: string\n}",
+        "definition": "export interface IImgProps extends IColorProps, IBgColorProps, IResponsiveProps, ITransitionComponentProps, ILazyProps {\n    alt?: string\n    cover?: boolean,\n    draggable?: boolean\n    gradient?: string\n    lazySrc?: string\n    options?: IIntersectionObserverInit\n    sizes?: string\n    src?: string | ISrcObject\n    crossorigin?: TCrossOrigin\n    fetchpriority?: TFetchPriority\n    referrerpolicy?: TReferrerPolicy\n    srcset?: string\n    position?: string\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -63573,13 +63585,25 @@
           "description_fallback": "CORS setting for the image request (anonymous or use-credentials)."
         },
         {
+          "name": "fetchpriority",
+          "type_label": "TFetchPriority",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 9,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "referrerpolicy",
           "type_label": "TReferrerPolicy",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 9,
+          "position": 10,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Referrer policy sent with the image request."
@@ -63591,7 +63615,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 10,
+          "position": 11,
           "default_value": null,
           "description_key": null,
           "description_fallback": "HTML srcset attribute for responsive image selection."
@@ -63603,7 +63627,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 11,
+          "position": 12,
           "default_value": null,
           "description_key": null,
           "description_fallback": "CSS object-position value (e.g. \"top center\")."
@@ -67468,7 +67492,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_kbd_props.description",
         "description_fallback": "Props for <OrigamKbd> — renders keyboard shortcuts as styled <kbd> elements. Supports single key labels, composed shortcut combinations, and visual variants.",
-        "definition": "export interface IKbdProps extends ICommonsComponentProps, IColorProps, IBgColorProps, ISizeProps, IBorderProps, IElevationProps, IRoundedProps, Pick<ITypographyProps, 'fontFamily' | 'fontSize' | 'fontWeight'> {\n    /** Single key label (e.g. \"⌘\", \"Ctrl\", \"A\"). Overridden by the default slot. */\n    text?: string\n    /** Composed shortcut rendered as individual nested `<kbd>` elements (e.g. ['Ctrl', 'Shift', 'Z']). */\n    combination?: string[]\n    /** Character shown between each key in a combination. Defaults to '+'. */\n    separator?: string\n    /** Visual variant. Defaults to 'outlined'. */\n    variant?: TKbdVariant\n}",
+        "definition": "export interface IKbdProps extends ICommonsComponentProps, IColorProps, IBgColorProps, ISizeProps, IBorderProps, IElevationProps, IRoundedProps, Pick<ITypographyProps, 'fontFamily' | 'fontSize' | 'fontWeight'> {\n    /** Single key label (e.g. \"⌘\", \"Ctrl\", \"A\"). Overridden by the default slot. */\n    text?: string\n    /** Composed shortcut rendered as individual nested `<kbd>` elements (e.g. ['Ctrl', 'Shift', 'Z']). */\n    combination?: string[]\n    /** Character shown between each key in a combination. Defaults to '+'. */\n    separator?: string\n    /** Visual variant. Defaults to 'outlined'. */\n    variant?: TKbdVariant | TAnyString\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -67523,7 +67547,7 @@
         },
         {
           "name": "variant",
-          "type_label": "TKbdVariant",
+          "type_label": "TKbdVariant | TAnyString",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
@@ -79704,7 +79728,7 @@
         "icon": null,
         "description_key": "",
         "description_fallback": "",
-        "definition": "export interface IPaginationProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IBorderProps, IRoundedProps, IPaddingProps, IMarginProps, IElevationProps, ISizeProps, IDensityProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {\n    start?: number\n    modelValue?: number\n    disabled?: boolean\n    length?: number | string\n    totalVisible?: number | string\n    firstIcon?: TIcon\n    prevIcon?: TIcon\n    nextIcon?: TIcon\n    lastIcon?: TIcon\n    ariaLabel?: string\n    pageAriaLabel?: string\n    currentPageAriaLabel?: string\n    firstAriaLabel?: string\n    previousAriaLabel?: string\n    nextAriaLabel?: string\n    lastAriaLabel?: string\n    ellipsis?: string\n    showFirstLastPage?: boolean\n    compact?: boolean\n    pageText?: string\n    ofText?: string\n    /**\n     * Toggle the \"with info\" mode — pagination then renders a left-side\n     * range label `Showing {start}-{end} of {total}` next to the standard\n     * list of page buttons. Requires `total` (and optionally `perPage`)\n     * to compute meaningful start/end indices.\n     */\n    withInfo?: boolean\n    /**\n     * Total number of *items* (NOT pages). Drives the `withInfo` label —\n     * \"Showing 21-40 of {total}\". When omitted while `withInfo` is true,\n     * falls back to `length * perPage`.\n     */\n    total?: number | string\n    /**\n     * Number of items rendered on a single page. Used together with\n     * `total` to compute the Showing N-M range. Defaults to 10 when\n     * `withInfo` is enabled.\n     */\n    perPage?: number | string\n    /** i18n key for the `withInfo` label. Receives `{0}=start`, `{1}=end`, `{2}=total`. */\n    infoText?: string\n    /**\n     * Label rendered next to the prev chevron in `withInfo` mode.\n     * Default falls back to the `origam.pagination.previous` i18n key\n     * (`\"Previous\"` in English). Useful for setting a translated label\n     * inline without touching the locale catalogue.\n     */\n    previousText?: string\n    /**\n     * Label rendered next to the next chevron in `withInfo` mode.\n     * Default falls back to the `origam.pagination.next` i18n key\n     * (`\"Next\"` in English).\n     */\n    nextText?: string\n    /**\n     * aria-label for the compact mode page number `<input>`. Falls back to\n     * the `origam.pagination.aria_label.page_number` i18n key.\n     *\n     * @default 'origam.pagination.aria_label.page_number'\n     */\n    pageNumberAriaLabel?: string\n}",
+        "definition": "export interface IPaginationProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IBorderProps, IRoundedProps, IPaddingProps, IMarginProps, IElevationProps, ISizeProps, IDensityProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {\n    /*********************************************************\n     * Colors the CURRENT page only (text / icon). `color` keeps painting\n     * every button of the row; this one overrides it on the active page.\n     ********************************************************/\n    activeColor?: TColor\n    /*********************************************************\n     * Surface of the CURRENT page only. Falls back to `activeColor` when\n     * only that one is set, like `bgColor` falls back to `color`.\n     ********************************************************/\n    activeBgColor?: TColor\n    start?: number\n    modelValue?: number\n    disabled?: boolean\n    length?: number | string\n    totalVisible?: number | string\n    firstIcon?: TIcon\n    prevIcon?: TIcon\n    nextIcon?: TIcon\n    lastIcon?: TIcon\n    ariaLabel?: string\n    pageAriaLabel?: string\n    currentPageAriaLabel?: string\n    firstAriaLabel?: string\n    previousAriaLabel?: string\n    nextAriaLabel?: string\n    lastAriaLabel?: string\n    ellipsis?: string\n    showFirstLastPage?: boolean\n    compact?: boolean\n    pageText?: string\n    ofText?: string\n    /**\n     * Toggle the \"with info\" mode — pagination then renders a left-side\n     * range label `Showing {start}-{end} of {total}` next to the standard\n     * list of page buttons. Requires `total` (and optionally `perPage`)\n     * to compute meaningful start/end indices.\n     */\n    withInfo?: boolean\n    /**\n     * Total number of *items* (NOT pages). Drives the `withInfo` label —\n     * \"Showing 21-40 of {total}\". When omitted while `withInfo` is true,\n     * falls back to `length * perPage`.\n     */\n    total?: number | string\n    /**\n     * Number of items rendered on a single page. Used together with\n     * `total` to compute the Showing N-M range. Defaults to 10 when\n     * `withInfo` is enabled.\n     */\n    perPage?: number | string\n    /** i18n key for the `withInfo` label. Receives `{0}=start`, `{1}=end`, `{2}=total`. */\n    infoText?: string\n    /**\n     * Label rendered next to the prev chevron in `withInfo` mode.\n     * Default falls back to the `origam.pagination.previous` i18n key\n     * (`\"Previous\"` in English). Useful for setting a translated label\n     * inline without touching the locale catalogue.\n     */\n    previousText?: string\n    /**\n     * Label rendered next to the next chevron in `withInfo` mode.\n     * Default falls back to the `origam.pagination.next` i18n key\n     * (`\"Next\"` in English).\n     */\n    nextText?: string\n    /**\n     * aria-label for the compact mode page number `<input>`. Falls back to\n     * the `origam.pagination.aria_label.page_number` i18n key.\n     *\n     * @default 'origam.pagination.aria_label.page_number'\n     */\n    pageNumberAriaLabel?: string\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -79722,13 +79746,37 @@
       },
       "props": [
         {
+          "name": "activeColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 0,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "activeBgColor",
+          "type_label": "TColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 1,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "start",
           "type_label": "number",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 0,
+          "position": 2,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79740,7 +79788,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 1,
+          "position": 3,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79752,7 +79800,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 2,
+          "position": 4,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79764,7 +79812,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 3,
+          "position": 5,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79776,7 +79824,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 4,
+          "position": 6,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79788,7 +79836,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 5,
+          "position": 7,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79800,7 +79848,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 6,
+          "position": 8,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79812,7 +79860,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 7,
+          "position": 9,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79824,7 +79872,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 8,
+          "position": 10,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79836,7 +79884,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 9,
+          "position": 11,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79848,7 +79896,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 10,
+          "position": 12,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79860,7 +79908,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 11,
+          "position": 13,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79872,7 +79920,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 12,
+          "position": 14,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79884,7 +79932,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 13,
+          "position": 15,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79896,7 +79944,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 14,
+          "position": 16,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79908,7 +79956,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 15,
+          "position": 17,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79920,7 +79968,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 16,
+          "position": 18,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79932,7 +79980,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 17,
+          "position": 19,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79944,7 +79992,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 18,
+          "position": 20,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79956,7 +80004,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 19,
+          "position": 21,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79968,7 +80016,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 20,
+          "position": 22,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -79980,7 +80028,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 21,
+          "position": 23,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Toggle the \"with info\" mode — pagination then renders a left-side\nrange label `Showing {start}-{end} of {total}` next to the standard\nlist of page buttons. Requires `total` (and optionally `perPage`)\nto compute meaningful start/end indices."
@@ -79992,7 +80040,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 22,
+          "position": 24,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Total number of *items* (NOT pages). Drives the `withInfo` label —\n\"Showing 21-40 of {total}\". When omitted while `withInfo` is true,\nfalls back to `length * perPage`."
@@ -80004,7 +80052,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 23,
+          "position": 25,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Number of items rendered on a single page. Used together with\n`total` to compute the Showing N-M range. Defaults to 10 when\n`withInfo` is enabled."
@@ -80016,7 +80064,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 24,
+          "position": 26,
           "default_value": null,
           "description_key": null,
           "description_fallback": "i18n key for the `withInfo` label. Receives `{0}=start`, `{1}=end`, `{2}=total`."
@@ -80028,7 +80076,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 25,
+          "position": 27,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Label rendered next to the prev chevron in `withInfo` mode.\nDefault falls back to the `origam.pagination.previous` i18n key\n(`\"Prev\"` in English). Useful for setting a translated label\ninline without touching the locale catalogue."
@@ -80040,7 +80088,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 26,
+          "position": 28,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Label rendered next to the next chevron in `withInfo` mode.\nDefault falls back to the `origam.pagination.next` i18n key\n(`\"Next\"` in English)."
@@ -80052,7 +80100,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 27,
+          "position": 29,
           "default_value": null,
           "description_key": null,
           "description_fallback": "aria-label for the compact mode page number `<input>`. Falls back to\nthe `origam.pagination.ariaLabel.pageNumber` i18n key."
@@ -82151,7 +82199,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_password_field_props.description",
         "description_fallback": "Props contract for <OrigamPasswordField>. Extends ITextFieldProps with show/hide toggle icons, strength bar, configurable requirements checklist and a minimal mode that strips all adornments.",
-        "definition": "export interface IPasswordFieldProps extends ITextFieldProps {\n    /** Icon shown when the password is HIDDEN (toggle reveals). */\n    onIcon?: TIcon\n    /** Icon shown when the password is VISIBLE (toggle hides). */\n    offIcon?: TIcon\n    /** Native maxlength attribute mirrored into the requirements popup. */\n    maxlength?: number\n    /**\n     * Master switch for the strength-requirements popup. When false, the\n     * field behaves exactly like a TextField with type=\"password\".\n     */\n    requirements?: boolean\n    /**\n     * Keep the requirements popup open even when the field is not focused.\n     * Useful for forms that want the requirements always visible.\n     */\n    persistentRequirements?: boolean\n    /** Minimum length. Enforced only when set explicitly, or with `requirements` / `strengthBar` (default 8 there). */\n    minLength?: number\n    /*********************************************************\n     * Replaces the default (translated) message of the length rule for this field.\n     ********************************************************/\n    minLengthMessage?: string\n    /** Require at least one lowercase letter. */\n    needTiny?: boolean\n    /** Require at least one uppercase letter. */\n    needUppercase?: boolean\n    /** Require at least one digit. */\n    needNumber?: boolean\n    /** Require at least one non-alphanumeric character. */\n    needSpecial?: boolean\n    /** Forwarded to the internal `<OrigamMenu>` (location, delays, etc.). */\n    menuProps?: IMenuProps\n    /** Reserved — toggle the requirements menu programmatically. */\n    menu?: boolean\n    /**\n     * Renders a 4-segment strength bar under the input. Each segment fills\n     * as the password gets stronger (weak → fair → good → strong) using\n     * `--origam-password-field__strength---bg-{level}` semantic tokens.\n     */\n    strengthBar?: boolean\n    /**\n     * Inline requirements checklist (the modern, layout-aware API).\n     * Pass an array of `IPasswordRequirement` predicates to render a\n     * checklist under the input. When `requirements === true` and\n     * `requirementRules` is undefined, the component falls back to\n     * `DEFAULT_PASSWORD_REQUIREMENTS` (≥8 chars, ≥1 uppercase, ≥1\n     * number, ≥1 special).\n     *\n     * Distinct from `rules` (inherited from `IValidationProps`) which\n     * is the form-level validation rule array — those still flow through\n     * to the underlying `<origam-input>`.\n     */\n    requirementRules?: IPasswordRequirement[]\n    /**\n     * Layout for the requirements checklist:\n     *   - `list` (default) — vertical `<ul>` of `<li>` rows\n     *   - `tiles` — wrap of `<OrigamChip>` pills\n     */\n    requirementsLayout?: 'list' | 'tiles'\n    /**\n     * Strip every decoration (toggle eye, strength bar, requirements\n     * checklist). Useful for confirm-password sub-fields where the\n     * adornments would only add noise.\n     */\n    minimal?: boolean\n}",
+        "definition": "export interface IPasswordFieldProps extends Omit<ITextFieldProps, 'min' | 'max' | 'step' | 'list' | 'multiple' | 'accept'> {\n    /** Icon shown when the password is HIDDEN (toggle reveals). */\n    onIcon?: TIcon\n    /** Icon shown when the password is VISIBLE (toggle hides). */\n    offIcon?: TIcon\n    /** Native maxlength attribute mirrored into the requirements popup. */\n    maxlength?: number\n    /**\n     * Master switch for the strength-requirements popup. When false, the\n     * field behaves exactly like a TextField with type=\"password\".\n     */\n    requirements?: boolean\n    /**\n     * Keep the requirements popup open even when the field is not focused.\n     * Useful for forms that want the requirements always visible.\n     */\n    persistentRequirements?: boolean\n    /** Minimum length. Enforced only when set explicitly, or with `requirements` / `strengthBar` (default 8 there). */\n    minLength?: number\n    /*********************************************************\n     * Replaces the default (translated) message of the length rule for this field.\n     ********************************************************/\n    minLengthMessage?: string\n    /** Require at least one lowercase letter. */\n    needTiny?: boolean\n    /** Require at least one uppercase letter. */\n    needUppercase?: boolean\n    /** Require at least one digit. */\n    needNumber?: boolean\n    /** Require at least one non-alphanumeric character. */\n    needSpecial?: boolean\n    /** Forwarded to the internal `<OrigamMenu>` (location, delays, etc.). */\n    menuProps?: IMenuProps\n    /** Reserved — toggle the requirements menu programmatically. */\n    menu?: boolean\n    /**\n     * Renders a 4-segment strength bar under the input. Each segment fills\n     * as the password gets stronger (weak → fair → good → strong) using\n     * `--origam-password-field__strength---bg-{level}` semantic tokens.\n     */\n    strengthBar?: boolean\n    /**\n     * Inline requirements checklist (the modern, layout-aware API).\n     * Pass an array of `IPasswordRequirement` predicates to render a\n     * checklist under the input. When `requirements === true` and\n     * `requirementRules` is undefined, the component falls back to\n     * `DEFAULT_PASSWORD_REQUIREMENTS` (≥8 chars, ≥1 uppercase, ≥1\n     * number, ≥1 special).\n     *\n     * Distinct from `rules` (inherited from `IValidationProps`) which\n     * is the form-level validation rule array — those still flow through\n     * to the underlying `<origam-input>`.\n     */\n    requirementRules?: IPasswordRequirement[]\n    /**\n     * Layout for the requirements checklist:\n     *   - `list` (default) — vertical `<ul>` of `<li>` rows\n     *   - `tiles` — wrap of `<OrigamChip>` pills\n     */\n    requirementsLayout?: 'list' | 'tiles'\n    /**\n     * Strip every decoration (toggle eye, strength bar, requirements\n     * checklist). Useful for confirm-password sub-fields where the\n     * adornments would only add noise.\n     */\n    minimal?: boolean\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -90930,7 +90978,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_select_props.description",
         "description_fallback": "Full prop surface for <OrigamSelect>. Aggregates the text-field base, density, adjacent slots, field chrome, input contract, spacing, border, rounded, elevation, item list configuration, transitions, filters, and lazy loading, then adds select-specific behaviour: chips, multiple selection, menu control, autocomplete, and search.",
-        "definition": "export interface ISelectProps extends ICommonsComponentProps, IColorProps, IBgColorProps, ITextFieldProps, IDensityProps, IAdjacentProps, IAdjacentInnerProps, IFieldProps, IInputProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IItemProps, ITransitionComponentProps, IFiltersProps, ILazyProps {\n    chips?: boolean\n    closableChips?: boolean\n    hideNoData?: boolean\n    hideSelected?: boolean\n    listProps?: IListProps\n    itemType?: string\n    menu?: boolean\n    menuIcon?: TIcon\n    menuProps?: IMenuProps\n    chipProps?: IChipProps\n    multiple?: boolean\n    noDataText?: string\n    openOnClear?: boolean\n\n    autocomplete?: boolean\n    autoSelectFirst?: boolean | string\n    clearOnSelect?: boolean\n    divider?: string\n    search?: string\n    closeText?: string\n    openText?: string\n}",
+        "definition": "export interface ISelectProps extends ICommonsComponentProps, IColorProps, IBgColorProps, Omit<ITextFieldProps, 'autocomplete'>, IDensityProps, IAdjacentProps, IAdjacentInnerProps, IFieldProps, IInputProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IItemProps, ITransitionComponentProps, IFiltersProps, ILazyProps {\n    chips?: boolean\n    closableChips?: boolean\n    hideNoData?: boolean\n    hideSelected?: boolean\n    listProps?: IListProps\n    itemType?: string\n    menu?: boolean\n    menuIcon?: TIcon\n    menuProps?: IMenuProps\n    chipProps?: IChipProps\n    multiple?: boolean\n    noDataText?: string\n    openOnClear?: boolean\n\n    autocomplete?: boolean\n    autoSelectFirst?: boolean | string\n    clearOnSelect?: boolean\n    divider?: string\n    search?: string\n    closeText?: string\n    openText?: string\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -92650,7 +92698,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_skeleton_props.description",
         "description_fallback": "Props contract for <OrigamSkeleton> — a loading-state placeholder with configurable shape (variant, width, height, rounded), color, and animation (pulse).",
-        "definition": "export interface ISkeletonProps extends ICommonsComponentProps, IColorProps, IBgColorProps, ISizeProps, IRoundedProps, IDimensionProps {\n    variant?: TSkeletonVariant\n    loading?: boolean\n    /*********************************************************\n     * animation\n     *\n     * @description\n     * How the placeholder moves: `pulse` (default — an opacity breath),\n     * `wave` (a shimmer sweeping across) or `none`. Left unset, a block\n     * follows the `<OrigamSkeletonGroup>` it sits in, and falls back to\n     * `pulse` outside any group.\n     *\n     * @description\n     * Every animation stops after a finite number of loops\n     * (`--origam-skeleton---animation-iterations`, ~10 s) and is switched\n     * off under `prefers-reduced-motion: reduce` (WCAG 2.2.2).\n     ********************************************************/\n    animation?: TSkeletonAnimation\n    /*********************************************************\n     * label\n     *\n     * @description\n     * Accessible label announced on a STANDALONE placeholder\n     * (`role=\"status\"` + `aria-label`). Carries a LOCALE KEY, not final\n     * text — it is resolved through the DS `t()` mechanism, so it follows\n     * the active locale out of the box. Defaults to `'origam.loading'`, the\n     * shared key also used by Progress / Video / Audio / Switch for this\n     * same announcement.\n     * @description\n     * A raw string that matches no key is returned unchanged, so\n     * `label=\"Loading your invoices\"` still works for consumers who prefer\n     * to translate on their side.\n     * @description\n     * Ignored inside an `<OrigamSkeletonGroup>`: the group owns the one\n     * announcement and its blocks are `aria-hidden`.\n     ********************************************************/\n    label?: string\n}",
+        "definition": "export interface ISkeletonProps extends ICommonsComponentProps, IColorProps, IBgColorProps, ISizeProps, IRoundedProps, IDimensionProps {\n    /*********************************************************\n     * variant\n     *\n     * @description\n     * Shape of the placeholder. `circular` is structural: it always renders a circle\n     * and ignores `rounded` and the per-corner radius props, whether set on the\n     * element or by a theme (#1796).\n     ********************************************************/\n    variant?: TSkeletonVariant\n    loading?: boolean\n    /*********************************************************\n     * animation\n     *\n     * @description\n     * How the placeholder moves: `pulse` (default — an opacity breath),\n     * `wave` (a shimmer sweeping across) or `none`. Left unset, a block\n     * follows the `<OrigamSkeletonGroup>` it sits in, and falls back to\n     * `pulse` outside any group.\n     *\n     * @description\n     * Every animation stops after a finite number of loops\n     * (`--origam-skeleton---animation-iterations`, ~10 s) and is switched\n     * off under `prefers-reduced-motion: reduce` (WCAG 2.2.2).\n     ********************************************************/\n    animation?: TSkeletonAnimation\n    /*********************************************************\n     * label\n     *\n     * @description\n     * Accessible label announced on a STANDALONE placeholder\n     * (`role=\"status\"` + `aria-label`). Carries a LOCALE KEY, not final\n     * text — it is resolved through the DS `t()` mechanism, so it follows\n     * the active locale out of the box. Defaults to `'origam.loading'`, the\n     * shared key also used by Progress / Video / Audio / Switch for this\n     * same announcement.\n     * @description\n     * A raw string that matches no key is returned unchanged, so\n     * `label=\"Loading your invoices\"` still works for consumers who prefer\n     * to translate on their side.\n     * @description\n     * Ignored inside an `<OrigamSkeletonGroup>`: the group owns the one\n     * announcement and its blocks are `aria-hidden`.\n     ********************************************************/\n    label?: string\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -98882,7 +98930,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_table_props.description",
         "description_fallback": "Props for <OrigamTable> — a styled semantic <table> wrapper. Supports border, rounded, elevation, padding, margin, hover, dimension and density contracts, plus fixed header/footer, caption and ARIA row count.",
-        "definition": "export interface ITableProps extends ICommonsComponentProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IHoverProps, IDimensionProps, IDensityProps, ITagProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {\n    fixedHeader?: boolean\n    fixedFooter?: boolean\n    caption?: string\n    captionVisible?: boolean\n    ariaRowcount?: number\n}",
+        "definition": "export interface ITableProps extends ICommonsComponentProps, IBgColorProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IHoverProps, IDimensionProps, IDensityProps, ITagProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {\n    fixedHeader?: boolean\n    fixedFooter?: boolean\n    caption?: string\n    captionVisible?: boolean\n    /*********************************************************\n     * scrollableLabel\n     *\n     * @description\n     * Accessible name of the scroll container. When the content overflows, the container\n     * becomes keyboard-focusable (`tabindex=\"0\"`, WCAG 2.1.1) and, if named, a `region`.\n     * Falls back to the `caption`; with neither, the container is focusable but unnamed.\n     ********************************************************/\n    scrollableLabel?: string\n    ariaRowcount?: number\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -98948,13 +98996,25 @@
           "description_fallback": "When false (default) the caption is visually hidden but accessible. Set to true to render it visibly."
         },
         {
+          "name": "scrollableLabel",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 4,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "ariaRowcount",
           "type_label": "number",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 4,
+          "position": 5,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Populates the aria-rowcount attribute — required when not all rows are in the DOM (virtual/paginated tables)."
@@ -99000,8 +99060,8 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
-          "to_slug": "i-border-props",
-          "to_name": "IBorderProps",
+          "to_slug": "i-bg-color-props",
+          "to_name": "IBgColorProps",
           "prop_name": null,
           "position": 1,
           "description_key": null,
@@ -99020,10 +99080,20 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
+          "to_slug": "i-border-props",
+          "to_name": "IBorderProps",
+          "prop_name": null,
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "extends",
+          "to_kind": "interface",
           "to_slug": "i-rounded-props",
           "to_name": "IRoundedProps",
           "prop_name": null,
-          "position": 2,
+          "position": 3,
           "description_key": null,
           "description_fallback": null
         },
@@ -99033,7 +99103,7 @@
           "to_slug": "i-elevation-props",
           "to_name": "IElevationProps",
           "prop_name": null,
-          "position": 3,
+          "position": 4,
           "description_key": null,
           "description_fallback": null
         },
@@ -99043,7 +99113,7 @@
           "to_slug": "i-padding-props",
           "to_name": "IPaddingProps",
           "prop_name": null,
-          "position": 4,
+          "position": 5,
           "description_key": null,
           "description_fallback": null
         },
@@ -99053,7 +99123,7 @@
           "to_slug": "i-margin-props",
           "to_name": "IMarginProps",
           "prop_name": null,
-          "position": 5,
+          "position": 6,
           "description_key": null,
           "description_fallback": null
         },
@@ -99063,7 +99133,7 @@
           "to_slug": "i-hover-props",
           "to_name": "IHoverProps",
           "prop_name": null,
-          "position": 6,
+          "position": 7,
           "description_key": null,
           "description_fallback": null
         },
@@ -99073,7 +99143,7 @@
           "to_slug": "i-dimension-props",
           "to_name": "IDimensionProps",
           "prop_name": null,
-          "position": 7,
+          "position": 8,
           "description_key": null,
           "description_fallback": null
         },
@@ -99083,7 +99153,7 @@
           "to_slug": "i-density-props",
           "to_name": "IDensityProps",
           "prop_name": null,
-          "position": 8,
+          "position": 9,
           "description_key": null,
           "description_fallback": null
         },
@@ -99093,7 +99163,7 @@
           "to_slug": "i-tag-props",
           "to_name": "ITagProps",
           "prop_name": null,
-          "position": 9,
+          "position": 10,
           "description_key": null,
           "description_fallback": null
         },
@@ -99103,7 +99173,7 @@
           "to_slug": "i-typography-props",
           "to_name": "ITypographyProps",
           "prop_name": null,
-          "position": 10,
+          "position": 11,
           "description_key": null,
           "description_fallback": null
         }
@@ -101725,7 +101795,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_text_field_props.description",
         "description_fallback": "Full prop surface for <OrigamTextField> — extends field, input, color, density, padding/margin, border, rounded and elevation contracts, with autofocus, counter, placeholder, input type and mask support.",
-        "definition": "export interface ITextFieldProps extends ICommonsComponentProps, IColorProps, IDensityProps, IFieldProps, IInputProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps {\n    autofocus?: boolean\n    counter?: boolean | number | string\n    counterValue?: number | ((e: any) => number)\n    placeholder?: string\n    persistentPlaceholder?: boolean\n    persistentCounter?: boolean\n    role?: string\n    type?: TTextFieldType\n    modelModifiers?: string | boolean\n    /**\n     * Mask spec — built-in preset key (`'phone:fr'`, …), a\n     * raw pattern (`'(##) ###-####'`) or a full options object.\n     * When set, `v-model` exposes the UNMASKED value; the DOM\n     * input displays the formatted (masked) string.\n     */\n    mask?: TMask\n}",
+        "definition": "export interface ITextFieldProps extends ICommonsComponentProps, IColorProps, IDensityProps, IFieldProps, IInputProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps {\n    autofocus?: boolean\n    counter?: boolean | number | string\n    counterValue?: number | ((e: any) => number)\n    placeholder?: string\n    persistentPlaceholder?: boolean\n    persistentCounter?: boolean\n    role?: string\n    type?: TTextFieldType\n    inputMode?: TTextFieldInputMode\n    pattern?: string\n    maxlength?: number | string\n    minlength?: number | string\n    spellcheck?: boolean\n    /*********************************************************\n     * Native `<input>` attributes (#1857) — relayed as-is to the input.\n     * `autocomplete` is the NATIVE string (`'off'`, `'email'`, …):\n     * `ISelectProps` keeps its own boolean (combobox mode) and omits this one.\n     * `size` (the HTML character-width attribute) is deliberately absent:\n     * it collides with the DS `size` rung.\n     ********************************************************/\n    autocomplete?: string\n    autocapitalize?: TTextFieldAutocapitalize\n    enterkeyhint?: TTextFieldEnterKeyHint\n    min?: number | string\n    max?: number | string\n    step?: number | string\n    list?: string\n    multiple?: boolean\n    accept?: string\n    modelModifiers?: string | boolean\n    /**\n     * Mask spec — built-in preset key (`'phone:fr'`, …), a\n     * raw pattern (`'(##) ###-####'`) or a full options object.\n     * When set, `v-model` exposes the UNMASKED value; the DOM\n     * input displays the formatted (masked) string.\n     */\n    mask?: TMask\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -101839,13 +101909,181 @@
           "description_fallback": "HTML input type. Defaults to 'text'."
         },
         {
+          "name": "inputMode",
+          "type_label": "TTextFieldInputMode",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 8,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "pattern",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 9,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "maxlength",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 10,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "minlength",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 11,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "spellcheck",
+          "type_label": "boolean",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 12,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "autocomplete",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 13,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "autocapitalize",
+          "type_label": "TTextFieldAutocapitalize",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 14,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "enterkeyhint",
+          "type_label": "TTextFieldEnterKeyHint",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 15,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "min",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 16,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "max",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 17,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "step",
+          "type_label": "number | string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 18,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "list",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 19,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "multiple",
+          "type_label": "boolean",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 20,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "accept",
+          "type_label": "string",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 21,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "modelModifiers",
           "type_label": "string | boolean",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 8,
+          "position": 22,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Vue model modifiers applied to the v-model binding."
@@ -101857,7 +102095,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 9,
+          "position": 23,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Input mask — built-in preset ('phone:fr'), raw pattern or options object. v-model receives the unmasked value."
@@ -105290,6 +105528,64 @@
           "to_name": "Menu",
           "prop_name": null,
           "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ]
+    },
+    {
+      "entry": {
+        "kind": "interface",
+        "slug": "i-transition-dispatcher-props",
+        "name": "ITransitionDispatcherProps",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export interface ITransitionDispatcherProps extends ITransitionHostProps, Pick<ITransitionProps, 'name' | 'mode'> {}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/interfaces/Commons/transition-component.interface.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": [
+        {
+          "rel_type": "extends",
+          "to_kind": "interface",
+          "to_slug": "i-transition-host-props",
+          "to_name": "ITransitionHostProps",
+          "prop_name": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "extends",
+          "to_kind": "interface",
+          "to_slug": "i-transition-props",
+          "to_name": "ITransitionProps",
+          "prop_name": null,
+          "position": 1,
           "description_key": null,
           "description_fallback": null
         }

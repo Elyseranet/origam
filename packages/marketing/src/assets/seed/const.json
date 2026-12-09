@@ -1,8 +1,8 @@
 {
   "kind": "const",
-  "exportedAt": "2026-12-06T12:08:22.931Z",
-  "sourceCommit": "86d3d29c7",
-  "entryCount": 458,
+  "exportedAt": "2026-12-09T15:59:33.913Z",
+  "sourceCommit": "68befd074",
+  "entryCount": 459,
   "entries": [
     {
       "entry": {
@@ -1572,7 +1572,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export const BLOCKQUOTE_VARIANT_PRESETS: TVariantPresets<TBlockquoteVariant, IBlockquoteProps> = {\n    default: {\n        borderInlineStart: 'var(--origam-blockquote__accent---width, 4px) solid var(--origam-blockquote---resolved-accent-color, currentColor)',\n        paddingInlineStart: 'calc(var(--origam-blockquote---padding-inline, 24px) + var(--origam-blockquote__accent---width, 4px))'\n    },\n    elegant: {\n        fontFamily: 'serif',\n        fontSize: 'xl',\n        fontStyle: 'var(--origam-blockquote__elegant---font-style, italic)',\n        lineHeight: 'loose',\n        paddingBlock: 'var(--origam-blockquote__elegant---padding-block, 24px)',\n        borderInlineStart: 'var(--origam-blockquote__accent---width, 4px) solid var(--origam-blockquote---resolved-accent-color, currentColor)',\n        paddingInlineStart: 'calc(var(--origam-blockquote---padding-inline, 24px) + var(--origam-blockquote__accent---width, 4px))'\n    },\n    quoted: {\n        quoteMark: true,\n        paddingTop: 'calc(var(--origam-blockquote---padding-block, 16px) + var(--origam-blockquote--quoted---glyph-padding-extra, 1rem))'\n    },\n    minimal: {\n        fontSize: 'md',\n        fontStyle: 'var(--origam-blockquote__minimal---font-style, italic)',\n        paddingBlock: 0,\n        paddingInline: 'var(--origam-blockquote__minimal---padding-inline, 12px)',\n        borderInlineStart: 'var(--origam-blockquote--minimal---accent-width, 2px) solid var(--origam-blockquote---resolved-accent-color, currentColor)',\n        paddingInlineStart: 'calc(var(--origam-blockquote__minimal---padding-inline, 12px) + var(--origam-blockquote--minimal---accent-width, 2px))'\n    },\n    pull: {\n        fontFamily: 'serif',\n        fontSize: '3xl',\n        fontWeight: 'medium',\n        lineHeight: 'snug',\n        align: 'center',\n        paddingBlock: 'var(--origam-blockquote__pull---padding-block, 24px)',\n        borderBlock: 'var(--origam-blockquote__pull---rule-width, 2px) solid var(--origam-blockquote---resolved-accent-color, currentColor)'\n    }\n}",
+        "definition": "export const BLOCKQUOTE_VARIANT_PRESETS: TVariantPresets<TBlockquoteVariant, IBlockquoteProps> = {\n    default: {\n        borderInlineStart: 'var(--origam-blockquote__accent---width, 4px) solid var(--origam-blockquote---resolved-accent-color, currentColor)',\n        paddingInlineStart: 'calc(var(--origam-blockquote---padding-inline, 24px) + var(--origam-blockquote__accent---width, 4px))'\n    },\n    elegant: {\n        fontFamily: 'serif',\n        fontSize: 'xl',\n        fontStyle: 'var(--origam-blockquote__elegant---font-style, italic)',\n        lineHeight: 'loose',\n        paddingBlock: 'var(--origam-blockquote__elegant---padding-block, 24px)',\n        borderInlineStart: 'var(--origam-blockquote__accent---width, 4px) solid var(--origam-blockquote---resolved-accent-color, currentColor)',\n        paddingInlineStart: 'calc(var(--origam-blockquote---padding-inline, 24px) + var(--origam-blockquote__accent---width, 4px))'\n    },\n    quoted: {\n        quoteMark: true,\n        paddingTop: 'calc(var(--origam-blockquote---padding-block, 16px) + var(--origam-blockquote--quoted---glyph-padding-extra, 1rem))'\n    },\n    minimal: {\n        fontSize: 'md',\n        fontStyle: 'var(--origam-blockquote__minimal---font-style, italic)',\n        paddingBlock: 0,\n        paddingInline: 'var(--origam-blockquote__minimal---padding-inline, 12px)',\n        borderInlineStart: 'var(--origam-blockquote__minimal---accent-width, 2px) solid var(--origam-blockquote---resolved-accent-color, currentColor)',\n        paddingInlineStart: 'calc(var(--origam-blockquote__minimal---padding-inline, 12px) + var(--origam-blockquote__minimal---accent-width, 2px))'\n    },\n    pull: {\n        fontFamily: 'serif',\n        fontSize: '3xl',\n        fontWeight: 'medium',\n        lineHeight: 'snug',\n        align: 'center',\n        paddingBlock: 'var(--origam-blockquote__pull---padding-block, 24px)',\n        borderBlock: 'var(--origam-blockquote__pull---rule-width, 2px) solid var(--origam-blockquote---resolved-accent-color, currentColor)'\n    }\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -1609,7 +1609,7 @@
           "description_fallback": null
         },
         {
-          "value": "minimal: { fontSize: 'md', fontStyle: 'var(--origam-blockquote__minimal---font-style, italic)', paddingBlock: 0, paddingInline: 'var(--origam-blockquote__minimal---padding-inline, 12px)', borderInlineStart: 'var(--origam-blockquote--minimal---accent-width, 2px) solid var(--origam-blockquote---resolved-accent-color, currentColor)', paddingInlineStart: 'calc(var(--origam-blockquote__minimal---padding-inline, 12px) + var(--origam-blockquote--minimal---accent-width, 2px))' }",
+          "value": "minimal: { fontSize: 'md', fontStyle: 'var(--origam-blockquote__minimal---font-style, italic)', paddingBlock: 0, paddingInline: 'var(--origam-blockquote__minimal---padding-inline, 12px)', borderInlineStart: 'var(--origam-blockquote__minimal---accent-width, 2px) solid var(--origam-blockquote---resolved-accent-color, currentColor)', paddingInlineStart: 'calc(var(--origam-blockquote__minimal---padding-inline, 12px) + var(--origam-blockquote__minimal---accent-width, 2px))' }",
           "position": 3,
           "description_key": null,
           "description_fallback": null
@@ -3728,6 +3728,43 @@
         "tag": null,
         "value": "60000",
         "source_file": "packages/ds/src/consts/Calendar/calendar.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "card-interactive-child-selector",
+        "name": "CARD_INTERACTIVE_CHILD_SELECTOR",
+        "category": "Card",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const CARD_INTERACTIVE_CHILD_SELECTOR = 'a[href], button, input, select, textarea, summary, label, [role=\"button\"], [role=\"link\"], [tabindex]:not([tabindex=\"-1\"])'",
+        "signature": null,
+        "tag": null,
+        "value": "'a[href], button, input, select, textarea, summary, label, [role=\"button\"], [role=\"link\"], [tabindex]:not([tabindex=\"-1\"])'",
+        "source_file": "packages/ds/src/consts/Card/card.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -27349,7 +27386,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export const UTILITY_RADIUS_FALLBACK: Readonly<Record<string, string>> = {\n    none: '0',\n    xs:   '2px',\n    sm:   '4px',\n    md:   '8px',\n    lg:   '12px',\n    xl:   '16px',\n    full: '9999px'\n}",
+        "definition": "export const UTILITY_RADIUS_FALLBACK: Readonly<Record<string, string>> = {\n    none: '0',\n    xs:   '2px',\n    sm:   '4px',\n    md:   '8px',\n    lg:   '12px',\n    xl:   '16px',\n    '2xl': '24px',\n    full: '9999px'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -27404,8 +27441,14 @@
           "description_fallback": null
         },
         {
-          "value": "full: '9999px'",
+          "value": "'2xl': '24px'",
           "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "full: '9999px'",
+          "position": 7,
           "description_key": null,
           "description_fallback": null
         }
