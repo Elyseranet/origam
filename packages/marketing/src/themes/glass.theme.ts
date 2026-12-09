@@ -359,7 +359,7 @@ export const glassLightTheme: IOrigamTheme = {
         // "raised glass surface" components in this design).
         '--origam-card---background': 'rgba(255, 255, 255, 0.65)',
         '--origam-sheet---background': 'rgba(255, 255, 255, 0.65)',
-        '--origam-appbar---backdrop-filter': 'saturate(2) brightness(1.1) blur(26px)',
+        '--origam-toolbar---backdrop-filter': 'saturate(2) brightness(1.1) blur(26px)',
         // Hook vérifié (OrigamMenu.vue) ; valeur FORT unique donnée pour les 2
         // modes (contrairement à card/sheet qui ont des recettes séparées).
         '--origam-menu---backdrop-filter': 'blur(30px) saturate(2.6) brightness(1.08)',
@@ -711,7 +711,7 @@ export const glassDarkTheme: IOrigamTheme = {
         // #1827 — voile sombre teinté : un blanc à 5 % laissait le blob saturé (rose/bleu, accentué par saturate 2.2) sous le chip, le bouton et le libellé du champ (2,9 à 3,7:1 à 390 px).
         '--origam-card---background': 'rgba(12, 10, 28, 0.28)',
         '--origam-sheet---background': 'rgba(255, 255, 255, 0.05)',
-        '--origam-appbar---backdrop-filter': 'saturate(2) brightness(1.1) blur(26px)',
+        '--origam-toolbar---backdrop-filter': 'saturate(2) brightness(1.1) blur(26px)',
         '--origam-menu---backdrop-filter': 'blur(30px) saturate(2.3) brightness(1.05)',
         '--origam-appbar---bg': 'rgba(255, 255, 255, 0.06)',
         '--origam-menu---background': 'rgba(30, 25, 58, 0.50)',

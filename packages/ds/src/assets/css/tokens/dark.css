@@ -889,6 +889,7 @@
   --origam-toolbar---background: var(--origam-color__surface---default);
   --origam-toolbar---color: var(--origam-color__text---primary);
   --origam-toolbar---box-shadow: var(--origam-shadow---sm);
+  --origam-toolbar---backdrop-filter: none;
   --origam-toolbar---border-variant-border-width: var(--origam-border__width---thin);
   --origam-toolbar---border-variant-box-shadow: var(--origam-shadow---none);
   --origam-toolbar__rounded---border-radius: var(--origam-radius---sm);
@@ -953,8 +954,8 @@
   --origam-toolbar__append---margin-inline-end: var(--origam-space---2);
   /* Toolbar + AppBar — #596. Same rule: every value is the literal the SCSS
      already fell back to, so nothing moves on screen.
-     --origam-toolbar---btn-background-color-{hover,active},
-     --origam-appbar---backdrop-filter and --origam-layout---position-{left,right}
+     --origam-toolbar---btn-background-color-{hover,active}
+     and --origam-layout---position-{left,right}
      stay UNDECLARED on purpose — see the comments at their read sites in
      OrigamToolbar.vue. */
   --origam-toolbar---padding-inline: var(--origam-space---4);
@@ -2877,7 +2878,6 @@
   --origam-audio--compact__play-btn---icon-size: 40px;
   --origam-audio--compact__progress---height: 3px;
   --origam-media-scrubber---color: var(--origam-color__action--primary---bg);
-  --origam-media-scrubber---primary: var(--origam-color__action--primary---bg);
   --origam-media-scrubber---track-background-color: var(--origam-color__surface---overlay);
   --origam-media-scrubber---track-size: 4px;
   --origam-media-scrubber---track-size-active: 6px;
@@ -3952,6 +3952,7 @@
     --origam-toolbar---background: var(--origam-color__surface---default);
     --origam-toolbar---color: var(--origam-color__text---primary);
     --origam-toolbar---box-shadow: var(--origam-shadow---sm);
+    --origam-toolbar---backdrop-filter: none;
     --origam-toolbar---border-variant-border-width: var(--origam-border__width---thin);
     --origam-toolbar---border-variant-box-shadow: var(--origam-shadow---none);
     --origam-toolbar__rounded---border-radius: var(--origam-radius---sm);
@@ -4016,8 +4017,8 @@
     --origam-toolbar__append---margin-inline-end: var(--origam-space---2);
     /* Toolbar + AppBar — #596. Same rule: every value is the literal the SCSS
        already fell back to, so nothing moves on screen.
-       --origam-toolbar---btn-background-color-{hover,active},
-       --origam-appbar---backdrop-filter and --origam-layout---position-{left,right}
+       --origam-toolbar---btn-background-color-{hover,active}
+       and --origam-layout---position-{left,right}
        stay UNDECLARED on purpose — see the comments at their read sites in
        OrigamToolbar.vue. */
     --origam-toolbar---padding-inline: var(--origam-space---4);
@@ -5939,7 +5940,6 @@
     --origam-audio--compact__play-btn---icon-size: 40px;
     --origam-audio--compact__progress---height: 3px;
     --origam-media-scrubber---color: var(--origam-color__action--primary---bg);
-    --origam-media-scrubber---primary: var(--origam-color__action--primary---bg);
     --origam-media-scrubber---track-background-color: var(--origam-color__surface---overlay);
     --origam-media-scrubber---track-size: 4px;
     --origam-media-scrubber---track-size-active: 6px;
