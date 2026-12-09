@@ -54,7 +54,7 @@
 
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import type { IPickerEmits, IPickerProps, IPickerSlots } from '../../interfaces/Picker/picker.interface'
@@ -111,7 +111,7 @@
 	 ********************************************************/
 
 	const sheetProps = computed(() => {
-		return pickPassed(origamSheetRef.value?.filterProps(props, ['class', 'style']) ?? {}, wasPropPassed, OrigamSheet)
+		return pickPassed(filterPropsOf(OrigamSheet, props, ['class', 'style']), wasPropPassed, OrigamSheet)
 	})
 
 	/*********************************************************

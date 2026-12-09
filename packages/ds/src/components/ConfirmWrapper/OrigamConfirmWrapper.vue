@@ -40,7 +40,6 @@
 		          v-bind="{props: labelProps}"
           >
             <origam-label
-		            ref="origamLabelRef"
 		            tag="label"
 		            v-bind="labelProps"
             />
@@ -142,14 +141,13 @@
 
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
 	import type { IConfirmWrapperProps, IConfirmWrapperSlots, IConfirmWrapperEmits } from '../../interfaces/ConfirmWrapper/confirm-wrapper.interface'
 
-	import type { TOrigamLabel } from '../../types/Label/label.type'
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
 	import { wrapInArray } from '../../utils/Commons/commons.util'
@@ -216,8 +214,7 @@
 	/*********************************************************
 	 * Header
 	 ********************************************************/
-	const origamLabelRef = ref<TOrigamLabel>()
-
+	
 	const hasTitle = computed(() => {
 		return props.label || slots.title
 	})
@@ -230,7 +227,7 @@
 	 ********************************************************/
 
 	const labelProps = computed(() => {
-		return origamLabelRef.value?.filterProps(props, ['class', 'style', 'id', 'tag'])
+		return filterPropsOf(OrigamLabel, props, ['class', 'style', 'id', 'tag'])
 	})
 
 	/*********************************************************

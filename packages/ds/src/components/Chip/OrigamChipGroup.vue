@@ -1,7 +1,6 @@
 <template>
 	<origam-slide-group
 			:id="id"
-			ref="origamSlideGroupRef"
 			:class="chipGroupClasses"
 			:style="chipGroupStyles"
 			v-bind="{...slideGroupProps}"
@@ -27,7 +26,7 @@
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
@@ -38,11 +37,10 @@
 	import type { IChipGroupProps, IChipGroupEmits, IChipGroupSlots } from '../../interfaces/Chip/chip-group.interface'
 
 
-	import type { TOrigamSlideGroup } from '../../types/Slide/slide-group.type'
 
 	import { omitUndefined } from '../../utils/Commons/commons.util'
 
-	import { computed, ref, StyleValue } from "vue";
+	import { computed, StyleValue } from "vue";
 
 	/*********************************************************
 	 * Global
@@ -65,8 +63,7 @@
 
 	const {filterProps} = useProps<IChipGroupProps>(props)
 
-	const origamSlideGroupRef = ref<TOrigamSlideGroup>()
-
+	
 	/*********************************************************
 	 * Composables
 	 ********************************************************/
@@ -126,7 +123,7 @@
 	 ********************************************************/
 
 	const slideGroupProps = computed(() => {
-		return pickPassed(origamSlideGroupRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamSlideGroup)
+		return pickPassed(filterPropsOf(OrigamSlideGroup, props), wasPropPassed, OrigamSlideGroup)
 	})
 
 	/*********************************************************

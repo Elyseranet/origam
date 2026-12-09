@@ -32,7 +32,6 @@
 				v-bind="progressProps"
 		>
 			<origam-progress
-					ref="origamProgressRef"
 					class="origam-btn__progress"
 					v-bind="progressProps"
 					tag="span"
@@ -70,7 +69,6 @@
 						v-bind="progressProps"
 				>
 					<origam-progress
-							ref="origamProgressRef"
 							class="origam-btn__progress"
 							v-bind="progressProps"
 							tag="span"
@@ -103,7 +101,6 @@
 						v-bind="progressProps"
 				>
 					<origam-progress
-							ref="origamProgressRef"
 							class="origam-btn__progress"
 							v-bind="progressProps"
 							tag="span"
@@ -144,7 +141,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, ref, StyleValue, toRef, useAttrs, useSlots, watchEffect } from 'vue'
+	import { computed, StyleValue, toRef, useAttrs, useSlots, watchEffect } from 'vue'
 	import type { ComputedRef, ExtractPropTypes } from 'vue'
 	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
@@ -159,7 +156,7 @@
 	import { useLocation } from '../../composables/Commons/location.composable'
 	import { usePosition } from '../../composables/Commons/position.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useSelectLink } from '../../composables/Commons/selectLink.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
@@ -187,7 +184,6 @@
 	import type { IStatusProps } from '../../interfaces/Commons/status.interface'
 
 
-	import type { TOrigamProgress } from '../../types/Progress/progress.type'
 
 	/*********************************************************
 	 * Global
@@ -212,8 +208,7 @@
 
 	const {filterProps} = useProps<IBtnProps>(props)
 
-	const origamProgressRef = ref<TOrigamProgress>()
-
+	
 	const group = useGroupItem(props, ORIGAM_BTN_TOGGLE_KEY, false)
 	const link = useLink(props, attrs)
 	const slots = useSlots()
@@ -480,7 +475,7 @@
 					indeterminate: cfg.indeterminate,
 					modelValue: cfg.modelValue,
 					type: loaderKind.value === 'line' ? PROGRESS_TYPE.LINEAR : PROGRESS_TYPE.CIRCULAR,
-				...pickPassed(origamProgressRef.value?.filterProps(props as Partial<ExtractPropTypes<IProgressProps>>, ['class', 'style', 'id', 'tag', 'size', 'type']) ?? {}, wasPropPassed, OrigamProgress),
+				...pickPassed(filterPropsOf(OrigamProgress, props as Partial<ExtractPropTypes<IProgressProps>>, ['class', 'style', 'id', 'tag', 'size', 'type']), wasPropPassed, OrigamProgress),
 				...cfg.overrides
 		}
 	})

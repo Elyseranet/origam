@@ -22,7 +22,6 @@
 					v-bind="{isActive}"
 			>
 				<origam-card
-						ref="origamCardRef"
 						:aria-labelledby="dialogTitleId"
 						:title-id="dialogTitleId"
 						aria-modal="true"
@@ -145,7 +144,7 @@
 	import OrigamTranslateScale from '../Transition/OrigamTranslateScale.vue'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useScopeId } from '../../composables/Commons/scopeId.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
 	import { useStatus } from '../../composables/Commons/status.composable'
@@ -155,7 +154,6 @@
 	import vIntersect from '../../directives/Intersect/intersect.directive'
 	import type { IDialogProps, IDialogEmits, IDialogSlots } from '../../interfaces/Dialog/dialog.interface'
 
-	import type { TOrigamCard } from '../../types/Card/card.type'
 	import type { TOrigamOverlay } from '../../types/Overlay/overlay.type'
 	import type { TTransitionProps } from '../../types/Transition/transition.type'
 	import { focusableChildren } from '../../utils/Commons/commons.util'
@@ -223,8 +221,7 @@
 	const dialogTitleId = computed(() => `origam-dialog-title-${uid}`)
 
 	const origamOverlayRef = ref<TOrigamOverlay>()
-	const origamCardRef = ref<TOrigamCard>()
-
+	
 	/*********************************************************
 	 * Focus trap
 	 *
@@ -328,10 +325,10 @@
 	 ********************************************************/
 
 	const overlayProps = computed(() => {
-		return pickPassed(origamOverlayRef.value?.filterProps(props, ['activatorProps', 'class', 'style', 'modelValue']) ?? {}, wasPropPassed, OrigamOverlay)
+		return pickPassed(filterPropsOf(OrigamOverlay, props, ['activatorProps', 'class', 'style', 'modelValue']), wasPropPassed, OrigamOverlay)
 	})
 	const cardProps = computed(() => {
-		return pickPassed(origamCardRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamCard)
+		return pickPassed(filterPropsOf(OrigamCard, props), wasPropPassed, OrigamCard)
 	})
 
 	/*********************************************************

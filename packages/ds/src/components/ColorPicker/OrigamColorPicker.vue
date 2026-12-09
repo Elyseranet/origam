@@ -1,7 +1,6 @@
 <template>
 	<origam-picker
 			:id="id"
-			ref="origamPickerRef"
 			:class="colorPickerClasses"
 			:style="colorPickerStyles"
 			v-bind="{...pickerProps}"
@@ -26,7 +25,6 @@
 			<template v-if="!hideCanvas">
 				<origam-color-picker-canvas
 						key="canvas"
-						ref="origamColorPickerCanvasRef"
 						:color-hsv="currentColor"
 						:height="canvasHeight"
 						:width="canvasWidth"
@@ -43,7 +41,6 @@
 					<template v-if="!hideSliders">
 						<origam-color-picker-preview
 								key="preview"
-								ref="origamColorPickerPreviewRef"
 								:color-hsv="currentColor"
 								:hide-alpha="!mode.endsWith('a')"
 								v-bind="{...colorPickerPreviewProps}"
@@ -54,7 +51,6 @@
 					<template v-if="!hideInputs">
 						<origam-color-picker-edit
 								key="edit"
-								ref="origamColorPickerEditRef"
 								:color-hsv="currentColor"
 								:mode="mode"
 								:modes="modes"
@@ -68,7 +64,6 @@
 				<template v-if="showSwatches">
 					<origam-color-picker-swatches
 							key="swatches"
-							ref="origamColorPickerSwatchesRef"
 							:color-hsv="currentColor"
 							:max-height="swatchesMaxHeight"
 							v-bind="{...colorPickerSwatchesProps}"
@@ -99,7 +94,7 @@
 
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useRtl } from '../../composables/Commons/rtl.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -111,11 +106,6 @@
 
 	import type { TColorModes } from '../../types/ColorPicker/color-picker.type'
 	import type { THSVA } from '../../types/Commons/color.type'
-	import type { TOrigamColorPickerCanvas } from '../../types/ColorPicker/color-picker-canvas.type'
-	import type { TOrigamColorPickerEdit } from '../../types/ColorPicker/color-picker-edit.type'
-	import type { TOrigamColorPickerPreview } from '../../types/ColorPicker/color-picker-preview.type'
-	import type { TOrigamColorPickerSwatches } from '../../types/ColorPicker/color-picker-swatches.type'
-	import type { TOrigamPicker } from '../../types/Picker/picker.type'
 
 	import { consoleWarn } from '../../utils/Commons/console.util'
 	import { extractColor } from '../../utils/ColorPicker/color-picker.util'
@@ -212,12 +202,7 @@
 		mode.value = m
 	}
 
-	const origamPickerRef = ref<TOrigamPicker>()
-	const origamColorPickerCanvasRef = ref<TOrigamColorPickerCanvas>()
-	const origamColorPickerPreviewRef = ref<TOrigamColorPickerPreview>()
-	const origamColorPickerEditRef = ref<TOrigamColorPickerEdit>()
-	const origamColorPickerSwatchesRef = ref<TOrigamColorPickerSwatches>()
-
+					
 	const wasPropPassed = usePassedProps(props)
 
 	/*********************************************************
@@ -225,19 +210,19 @@
 	 ********************************************************/
 
 	const pickerProps = computed(() => {
-		return pickPassed(origamPickerRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamPicker)
+		return pickPassed(filterPropsOf(OrigamPicker, props), wasPropPassed, OrigamPicker)
 	})
 	const colorPickerCanvasProps = computed(() => {
-		return pickPassed(origamColorPickerCanvasRef.value?.filterProps(props, ['class', 'style', 'id', 'height', 'colorHsv']) ?? {}, wasPropPassed, OrigamColorPickerCanvas)
+		return pickPassed(filterPropsOf(OrigamColorPickerCanvas, props, ['class', 'style', 'id', 'height', 'colorHsv']), wasPropPassed, OrigamColorPickerCanvas)
 	})
 	const colorPickerPreviewProps = computed(() => {
-		return pickPassed(origamColorPickerPreviewRef.value?.filterProps(props, ['class', 'style', 'id', 'colorHsv']) ?? {}, wasPropPassed, OrigamColorPickerPreview)
+		return pickPassed(filterPropsOf(OrigamColorPickerPreview, props, ['class', 'style', 'id', 'colorHsv']), wasPropPassed, OrigamColorPickerPreview)
 	})
 	const colorPickerEditProps = computed(() => {
-		return pickPassed(origamColorPickerEditRef.value?.filterProps(props, ['class', 'style', 'id', 'colorHsv']) ?? {}, wasPropPassed, OrigamColorPickerEdit)
+		return pickPassed(filterPropsOf(OrigamColorPickerEdit, props, ['class', 'style', 'id', 'colorHsv']), wasPropPassed, OrigamColorPickerEdit)
 	})
 	const colorPickerSwatchesProps = computed(() => {
-		return pickPassed(origamColorPickerSwatchesRef.value?.filterProps(props, ['class', 'style', 'id', 'maxHeight', 'colorHsv']) ?? {}, wasPropPassed, OrigamColorPickerSwatches)
+		return pickPassed(filterPropsOf(OrigamColorPickerSwatches, props, ['class', 'style', 'id', 'maxHeight', 'colorHsv']), wasPropPassed, OrigamColorPickerSwatches)
 	})
 
 	onBeforeMount(() => {

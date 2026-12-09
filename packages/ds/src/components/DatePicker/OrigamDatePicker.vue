@@ -1,7 +1,6 @@
 <template>
 	<origam-picker
 			:id="id"
-			ref="origamPickerRef"
 			:class="datePickerClasses"
 			:style="datePickerStyles"
 			:title="t(title)"
@@ -21,7 +20,6 @@
 			>
 				<origam-date-picker-header
 						key="header"
-						ref="origamDatePickerHeaderRef"
 						v-bind="{ ...datePickerHeaderProps, ...headerProps }"
 						@click="handleHeaderClick"
 				/>
@@ -30,7 +28,6 @@
 
 		<slot name="default">
 			<origam-date-picker-controls
-					ref="origamDatePickerControlsRef"
 					:text="controlsText"
 					:year-text="controlsYearText"
 					v-bind="{...datePickerControlsProps, ...disabledControlers}"
@@ -45,7 +42,6 @@
 				<template v-if="viewModeIsMonths">
 					<origam-date-picker-months
 							key="date-picker-months"
-							ref="origamDatePickerMonthsRef"
 							v-model:month="month"
 							:max="maxDate"
 							:min="minDate"
@@ -58,7 +54,6 @@
 				<template v-else-if="viewModeIsYears">
 					<origam-date-picker-years
 							key="date-picker-years"
-							ref="origamDatePickerYearsRef"
 							v-model:year="year"
 							:max="maxDate"
 							:min="minDate"
@@ -70,7 +65,6 @@
 				<template v-else>
 					<origam-date-picker-month
 							key="date-picker-month"
-							ref="origamDatePickerMonthRef"
 							v-model:date="model"
 							v-model:month="month"
 							v-model:year="year"
@@ -110,7 +104,7 @@
 	import { useDate } from '../../composables/Commons/date.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
@@ -123,12 +117,6 @@
 	import type { IDatePickerProps, IDatePickerEmits, IDatePickerSlots } from '../../interfaces/DatePicker/date-picker.interface'
 
 
-	import type { TOrigamDatePickerControls } from '../../types/DatePicker/date-picker-controls.type'
-	import type { TOrigamDatePickerHeader } from '../../types/DatePicker/date-picker-header.type'
-	import type { TOrigamDatePickerMonth } from '../../types/DatePicker/date-picker-month.type'
-	import type { TOrigamDatePickerMonths } from '../../types/DatePicker/date-picker-months.type'
-	import type { TOrigamDatePickerYears } from '../../types/DatePicker/date-picker-years.type'
-	import type { TOrigamPicker } from '../../types/Picker/picker.type'
 
 	import { wrapInArray } from '../../utils/Commons/commons.util'
 
@@ -457,13 +445,7 @@
 	 * Filtered props passed down to child picker sub-components.
 	 ********************************************************/
 
-	const origamPickerRef = ref<TOrigamPicker>()
-	const origamDatePickerControlsRef = ref<TOrigamDatePickerControls>()
-	const origamDatePickerHeaderRef = ref<TOrigamDatePickerHeader>()
-	const origamDatePickerMonthRef = ref<TOrigamDatePickerMonth>()
-	const origamDatePickerMonthsRef = ref<TOrigamDatePickerMonths>()
-	const origamDatePickerYearsRef = ref<TOrigamDatePickerYears>()
-
+						
 	const wasPropPassed = usePassedProps(props)
 
 	/*********************************************************
@@ -471,7 +453,7 @@
 	 ********************************************************/
 
 	const pickerProps = computed(() => {
-		return pickPassed(origamPickerRef.value?.filterProps(props, ['class', 'style', 'title', 'id']) ?? {}, wasPropPassed, OrigamPicker)
+		return pickPassed(filterPropsOf(OrigamPicker, props, ['class', 'style', 'title', 'id']), wasPropPassed, OrigamPicker)
 	})
 	const datePickerControlsProps = computed(() => {
 		// Cast: `props` is IDatePickerProps ⊃ IDatePickerControlsProps.
@@ -479,22 +461,22 @@
 		// its <U extends Partial<ExtractPropTypes<T>>> constraint rejects the wider
 		// type. The cast is safe — every key of IDatePickerControlsProps is present
 		// in IDatePickerProps.
-		return pickPassed(origamDatePickerControlsRef.value?.filterProps(
+		return pickPassed(filterPropsOf(OrigamDatePickerControls,
 			props as unknown as IDatePickerControlsProps,
 			['class', 'style', 'id', 'text', 'yearText', 'viewMode', 'disabled']
-		) ?? {}, wasPropPassed, OrigamDatePickerControls)
+		), wasPropPassed, OrigamDatePickerControls)
 	})
 	const datePickerHeaderProps = computed(() => {
-		return pickPassed(origamDatePickerHeaderRef.value?.filterProps(props, ['class', 'style', 'header', 'id']) ?? {}, wasPropPassed, OrigamDatePickerHeader)
+		return pickPassed(filterPropsOf(OrigamDatePickerHeader, props, ['class', 'style', 'header', 'id']), wasPropPassed, OrigamDatePickerHeader)
 	})
 	const datePickerMonthProps = computed(() => {
-		return pickPassed(origamDatePickerMonthRef.value?.filterProps(props, ['class', 'style', 'id', 'date', 'min', 'max', 'year', 'month']) ?? {}, wasPropPassed, OrigamDatePickerMonth)
+		return pickPassed(filterPropsOf(OrigamDatePickerMonth, props, ['class', 'style', 'id', 'date', 'min', 'max', 'year', 'month']), wasPropPassed, OrigamDatePickerMonth)
 	})
 	const datePickerMonthsProps = computed(() => {
-		return pickPassed(origamDatePickerMonthsRef.value?.filterProps(props, ['class', 'style', 'id', 'month', 'min', 'max', 'year']) ?? {}, wasPropPassed, OrigamDatePickerMonths)
+		return pickPassed(filterPropsOf(OrigamDatePickerMonths, props, ['class', 'style', 'id', 'month', 'min', 'max', 'year']), wasPropPassed, OrigamDatePickerMonths)
 	})
 	const datePickerYearsProps = computed(() => {
-		return pickPassed(origamDatePickerYearsRef.value?.filterProps(props, ['class', 'style', 'id', 'year', 'min', 'max']) ?? {}, wasPropPassed, OrigamDatePickerYears)
+		return pickPassed(filterPropsOf(OrigamDatePickerYears, props, ['class', 'style', 'id', 'year', 'min', 'max']), wasPropPassed, OrigamDatePickerYears)
 	})
 
 	const headerProps = computed(() => {

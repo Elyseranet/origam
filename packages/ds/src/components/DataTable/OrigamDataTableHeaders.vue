@@ -6,7 +6,6 @@
 		>
 			<origam-data-table-headers-cell-mobile
 					:id="id"
-					ref="origamDataTableHeadersCellMobileRef"
 					:class="dataTableHeadersClasses"
 					:columns="columns"
 					:style="dataTableHeadersStyles"
@@ -21,7 +20,6 @@
 		>
 			<origam-data-table-headers-cell
 					:id="id"
-					ref="origamDataTableHeadersCellRef"
 					:class="dataTableHeadersClasses"
 					:headers="headers"
 					:style="dataTableHeadersStyles"
@@ -76,7 +74,7 @@
 	import { useHeaders } from '../../composables/DataTable/headers.composable'
 	import { useHeadersCell } from '../../composables/DataTable/headersCell.composable'
 	import { useLoader } from '../../composables/Commons/loader.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useSelection } from '../../composables/DataTable/select.composable'
 	import { useSort } from '../../composables/DataTable/sort.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -85,12 +83,10 @@
 	import { PROGRESS_TYPE } from '../../enums/Progress/progress.enum'
 
 	import type { IDataTableHeadersEmits, IDataTableHeadersProps, IDataTableHeadersSlotProps, IDataTableHeadersSlots } from '../../interfaces/DataTable/data-table-headers.interface'
-	import type { TOrigamDataTableHeadersCell } from '../../types/DataTable/data-table-headers-cell.type'
-	import type { TOrigamDataTableHeadersCellMobile } from '../../types/DataTable/data-table.type'
 
 	import { pickDataTableHeaderColumnSlotNames } from '../../utils/DataTable/slot-name.util'
 
-	import { computed, ref, StyleValue, useSlots } from 'vue'
+	import { computed, StyleValue, useSlots } from 'vue'
 
 	/*********************************************************
 	 * Global
@@ -130,9 +126,7 @@
 
 	const slots = useSlots()
 
-	const origamDataTableHeadersCellRef = ref<TOrigamDataTableHeadersCell>()
-	const origamDataTableHeadersCellMobileRef = ref<TOrigamDataTableHeadersCellMobile>()
-
+		
 	/*********************************************************
 	 * Composables
 	 ********************************************************/
@@ -169,10 +163,10 @@
 	 ********************************************************/
 
 	const dataTableHeadersCellProps = computed(() => {
-		return origamDataTableHeadersCellRef.value?.filterProps(props)
+		return filterPropsOf(OrigamDataTableHeadersCell, props)
 	})
 	const dataTableHeadersCellMobileProps = computed(() => {
-		return origamDataTableHeadersCellMobileRef.value?.filterProps(props)
+		return filterPropsOf(OrigamDataTableHeadersCellMobile, props)
 	})
 
 	/*********************************************************

@@ -1,7 +1,6 @@
 <template>
 	<origam-input
 			v-if="isFieldVariant"
-			ref="origamInputRef"
 			:class="sliderFieldClasses"
 			:focused="isFocused"
 			:style="sliderFieldStyles"
@@ -422,7 +421,7 @@
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 	import { useRtl } from '../../composables/Commons/rtl.composable'
 	import { useSteps } from '../../composables/SliderField/slider-field.composable'
@@ -437,7 +436,6 @@
 	import type { ISliderFieldProps, ISliderFieldEmits, ISliderFieldSlots } from '../../interfaces/SliderField/slider-field.interface'
 
 
-	import type { TOrigamInput } from '../../types/Input/input.type'
 	import type { TTick } from '../../types/SliderField/slider-field.type'
 
 	import { clamp, convertToUnit, createRange, omit } from '../../utils/Commons/commons.util'
@@ -468,8 +466,7 @@
 
 	const {filterProps} = useProps<ISliderFieldProps>(props)
 
-	const origamInputRef = ref<TOrigamInput>()
-
+	
 	const slots = useSlots()
 
 	const {t} = useLocale()
@@ -955,7 +952,7 @@
 	 * OrigamTextField (ce365b10).
 	 ********************************************************/
 	const inputProps = computed(() => {
-		return pickPassed(origamInputRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'focused', 'centerAffix', 'color', 'bgColor']) ?? {}, wasPropPassed, OrigamInput)
+		return pickPassed(filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'centerAffix', 'color', 'bgColor']), wasPropPassed, OrigamInput)
 	})
 	const trackProps = computed(() => {
 		return omit(props.trackProps ?? {}, ['class', 'start', 'stop', 'color', 'bgColor', 'disabled', 'error', 'isVertical', 'indexFromEnd', 'showTicks', 'tickSize', 'ticks', 'min', 'max'])
