@@ -53,7 +53,7 @@
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePagination } from '../../composables/DataTable/pagination.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
@@ -160,7 +160,7 @@
 	 ********************************************************/
 	const paginationProps = computed(() => {
 		return {
-			...origamPaginationRef.value?.filterProps(props, ['class', 'style', 'id', 'totalVisible', 'modelValue', 'length', 'rounded', 'showFirstLastPage', 'density']),
+			...filterPropsOf(OrigamPagination, props, ['class', 'style', 'id', 'totalVisible', 'modelValue', 'length', 'rounded', 'showFirstLastPage', 'density']),
 			firstAriaLabel: t(props.firstPageLabel),
 			previousAriaLabel: t(props.prevPageLabel),
 			nextAriaLabel: t(props.nextPageLabel),

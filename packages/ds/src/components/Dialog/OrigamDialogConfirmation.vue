@@ -136,7 +136,7 @@
 
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
 	import { JUSTIFY } from '../../enums/Commons/justify.enum'
@@ -215,7 +215,7 @@
 	const rootStyles = computed(() => props.style)
 
 	const dialogProps = computed(() => {
-		return pickPassed(origamDialogRef.value?.filterProps(props, ['class', 'style', 'id', 'modelValue']) ?? {}, wasPropPassed, OrigamDialog)
+		return pickPassed(filterPropsOf(OrigamDialog, props, ['class', 'style', 'id', 'modelValue']), wasPropPassed, OrigamDialog)
 	})
 
 	/*********************************************************

@@ -142,7 +142,7 @@
 
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { DENSITY } from '../../enums/Commons/density.enum'
@@ -230,7 +230,7 @@
 	 ********************************************************/
 
 	const labelProps = computed(() => {
-		return origamLabelRef.value?.filterProps(props, ['class', 'style', 'id', 'tag'])
+		return filterPropsOf(OrigamLabel, props, ['class', 'style', 'id', 'tag'])
 	})
 
 	/*********************************************************

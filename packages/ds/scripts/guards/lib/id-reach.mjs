@@ -465,8 +465,8 @@ export function analyseIdReach (source, declaresId, filename = 'component.vue') 
         }
     }
 
-    /* 4 — filterProps whose exclusion list keeps `id` */
-    for (const m of scriptWithStrings.matchAll(/\bfilterProps\s*\(\s*props\b\s*(?:,\s*\[([^\]]*)\])?/g)) {
+    /* 4 — filterProps / filterPropsOf(Child, props, …) whose exclusion list keeps `id` */
+    for (const m of scriptWithStrings.matchAll(/\bfilterProps(?:Of\s*\(\s*\w+\s*,|\s*\()\s*props\b\s*(?:,\s*\[([^\]]*)\])?/g)) {
         const excl = m[1] === undefined
             ? FILTER_PROPS_DEFAULT_EXCLUDES
             : [...m[1].matchAll(/['"]([^'"]+)['"]/g)].map((x) => x[1])

@@ -145,7 +145,7 @@
 	import OrigamTranslateScale from '../Transition/OrigamTranslateScale.vue'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useScopeId } from '../../composables/Commons/scopeId.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
 	import { useStatus } from '../../composables/Commons/status.composable'
@@ -328,10 +328,10 @@
 	 ********************************************************/
 
 	const overlayProps = computed(() => {
-		return pickPassed(origamOverlayRef.value?.filterProps(props, ['activatorProps', 'class', 'style', 'modelValue']) ?? {}, wasPropPassed, OrigamOverlay)
+		return pickPassed(filterPropsOf(OrigamOverlay, props, ['activatorProps', 'class', 'style', 'modelValue']), wasPropPassed, OrigamOverlay)
 	})
 	const cardProps = computed(() => {
-		return pickPassed(origamCardRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamCard)
+		return pickPassed(filterPropsOf(OrigamCard, props), wasPropPassed, OrigamCard)
 	})
 
 	/*********************************************************

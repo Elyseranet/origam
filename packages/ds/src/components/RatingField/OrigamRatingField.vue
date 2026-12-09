@@ -175,7 +175,7 @@
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -333,7 +333,7 @@
 			const isFilled = normalizedValue.value >= value
 			const isHovered = hoverIndex.value >= value
 			const isHovering = props.hover && hoverIndex.value > -1
-			const ratingFieldItemProps = pickPassed(origamRatingFieldItemRef.value?.filterProps(props, ['class', 'style', 'id', 'name']) ?? {}, wasPropPassed, OrigamRatingFieldItem)
+			const ratingFieldItemProps = pickPassed(filterPropsOf(OrigamRatingFieldItem, props, ['class', 'style', 'id', 'name']), wasPropPassed, OrigamRatingFieldItem)
 
 			return {isFilled, isHovered, isHovering, name: name.value, ...ratingFieldItemProps}
 		})
@@ -471,7 +471,7 @@
 	const [rootAttrs, _controlAttrs] = filterInputAttrs(attrs)
 
 	const inputProps = computed(() => {
-		return pickPassed(origamInputRef.value?.filterProps(props, ['class', 'style', 'modelValue', 'id', 'focused']) ?? {}, wasPropPassed, OrigamInput)
+		return pickPassed(filterPropsOf(OrigamInput, props, ['class', 'style', 'modelValue', 'id', 'focused']), wasPropPassed, OrigamInput)
 	})
 
 	/*********************************************************

@@ -159,7 +159,7 @@
 	import { useLocation } from '../../composables/Commons/location.composable'
 	import { usePosition } from '../../composables/Commons/position.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useSelectLink } from '../../composables/Commons/selectLink.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
@@ -480,7 +480,7 @@
 					indeterminate: cfg.indeterminate,
 					modelValue: cfg.modelValue,
 					type: loaderKind.value === 'line' ? PROGRESS_TYPE.LINEAR : PROGRESS_TYPE.CIRCULAR,
-				...pickPassed(origamProgressRef.value?.filterProps(props as Partial<ExtractPropTypes<IProgressProps>>, ['class', 'style', 'id', 'tag', 'size', 'type']) ?? {}, wasPropPassed, OrigamProgress),
+				...pickPassed(filterPropsOf(OrigamProgress, props as Partial<ExtractPropTypes<IProgressProps>>, ['class', 'style', 'id', 'tag', 'size', 'type']), wasPropPassed, OrigamProgress),
 				...cfg.overrides
 		}
 	})

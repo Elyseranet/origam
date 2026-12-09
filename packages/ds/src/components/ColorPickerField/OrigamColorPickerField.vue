@@ -517,11 +517,11 @@
 		// white gap at every corner of the popup, reported by the
 		// user as "le border ne devrait pas exister et surtout s'il
 		// existe devrait prendre vraiment les bord de la popup".
-		return pickPassed(origamColorPickerRef.value?.filterProps(props, [
+		return pickPassed(filterPropsOf(OrigamColorPicker, props, [
 			'class', 'id', 'style', 'modelValue',
 			'rounded', 'border', 'borderColor', 'borderStyle',
 			'density', 'direction',
-		]) ?? {}, wasPropPassed, OrigamColorPicker)
+		]), wasPropPassed, OrigamColorPicker)
 	})
 
 	const isDirty = computed(() => {

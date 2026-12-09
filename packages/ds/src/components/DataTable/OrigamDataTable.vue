@@ -156,7 +156,7 @@
 	import { useOptions } from '../../composables/DataTable/options.composable'
 	import { usePaginatedItems } from '../../composables/DataTable/paginatedItems.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useSortedItems } from '../../composables/DataTable/sortedItems.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
@@ -314,7 +314,7 @@
 	 ********************************************************/
 
 	const tableProps = computed(() => {
-		return pickPassed(origamTableRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamTable)
+		return pickPassed(filterPropsOf(OrigamTable, props), wasPropPassed, OrigamTable)
 	})
 
 	const slotProps = computed(() => {
@@ -344,7 +344,7 @@
 	})
 
 	const dataTableHeadersProps = computed(() => {
-		return pickPassed(origamDataTableHeadersRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamDataTableHeaders)
+		return pickPassed(filterPropsOf(OrigamDataTableHeaders, props), wasPropPassed, OrigamDataTableHeaders)
 	})
 
 	/*********************************************************
@@ -384,7 +384,7 @@
 	})
 
 	const dataTableRowsProps = computed(() => {
-		return origamDataTableRowsRef.value?.filterProps(props, ['class', 'style', 'id', 'items'])
+		return filterPropsOf(OrigamDataTableRows, props, ['class', 'style', 'id', 'items'])
 	})
 
 	// Merges fallthrough attrs with the filtered rows props.
@@ -396,7 +396,7 @@
 	})
 
 	const dataTableFooterProps = computed(() => {
-		return pickPassed(origamDataTableFooterRef.value?.filterProps(props, ['class', 'style', 'id']) ?? {}, wasPropPassed, OrigamDataTableFooter)
+		return pickPassed(filterPropsOf(OrigamDataTableFooter, props, ['class', 'style', 'id']), wasPropPassed, OrigamDataTableFooter)
 	})
 
 	/*********************************************************

@@ -27,7 +27,7 @@
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
@@ -126,7 +126,7 @@
 	 ********************************************************/
 
 	const slideGroupProps = computed(() => {
-		return pickPassed(origamSlideGroupRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamSlideGroup)
+		return pickPassed(filterPropsOf(OrigamSlideGroup, props), wasPropPassed, OrigamSlideGroup)
 	})
 
 	/*********************************************************

@@ -49,7 +49,7 @@
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { VARIANT } from '../../enums/Commons/variant.enum'
@@ -125,7 +125,7 @@
 	const ratingBtnProps = computed(() => {
 		const isFullIcon = props.isHovering ? props.isHovered : props.isFilled
 		const icon = isFullIcon ? props.fullIcon : props.emptyIcon
-		const btnProps = pickPassed(origamBtnRef.value?.filterProps(props, ['class', 'style', 'id', 'bgColor']) ?? {}, wasPropPassed, OrigamBtn)
+		const btnProps = pickPassed(filterPropsOf(OrigamBtn, props, ['class', 'style', 'id', 'bgColor']), wasPropPassed, OrigamBtn)
 
 		return {variant: VARIANT.TEXT, ...btnProps, icon}
 	})

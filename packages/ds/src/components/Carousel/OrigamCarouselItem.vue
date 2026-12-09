@@ -49,7 +49,7 @@
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { omitUndefined } from '../../utils/Commons/commons.util'
@@ -89,7 +89,7 @@
 	 ********************************************************/
 
 	const windowItemProps = computed(() => {
-		return origamWindowItemRef.value?.filterProps(props)
+		return filterPropsOf(OrigamWindowItem, props)
 	})
 
 	/*********************************************************
@@ -116,7 +116,7 @@
 	 ********************************************************/
 	const wasPropPassed = usePassedProps(props)
 	const imgProps = computed(() => {
-		const base = origamImgRef.value?.filterProps(props) ?? {}
+		const base = filterPropsOf(OrigamImg, props)
 		const {rounded: _rounded, border: _border, bgColor: _bgColor, color: _color, ...rest} = base as Record<string, unknown>
 
 		return {

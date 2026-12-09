@@ -114,7 +114,7 @@
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
 	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -201,10 +201,10 @@
 	const [rootAttrs, controlAttrs] = filterInputAttrs(attrs)
 
 	const inputProps = computed(() => {
-		return origamInputRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'id', 'focused'])
+		return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'id', 'focused'])
 	})
 	const radioBtnProps = computed(() => {
-		return pickPassed(origamRadioBtnRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'id', 'disabled', 'readonly', 'error']) ?? {}, wasPropPassed)
+		return pickPassed(filterPropsOf(OrigamRadioBtn, props, ['modelValue', 'class', 'style', 'id', 'disabled', 'readonly', 'error']), wasPropPassed)
 	})
 
 	/*********************************************************

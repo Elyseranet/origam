@@ -76,7 +76,7 @@
 	import { useHeaders } from '../../composables/DataTable/headers.composable'
 	import { useHeadersCell } from '../../composables/DataTable/headersCell.composable'
 	import { useLoader } from '../../composables/Commons/loader.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
 	import { useSelection } from '../../composables/DataTable/select.composable'
 	import { useSort } from '../../composables/DataTable/sort.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -169,10 +169,10 @@
 	 ********************************************************/
 
 	const dataTableHeadersCellProps = computed(() => {
-		return origamDataTableHeadersCellRef.value?.filterProps(props)
+		return filterPropsOf(OrigamDataTableHeadersCell, props)
 	})
 	const dataTableHeadersCellMobileProps = computed(() => {
-		return origamDataTableHeadersCellMobileRef.value?.filterProps(props)
+		return filterPropsOf(OrigamDataTableHeadersCellMobile, props)
 	})
 
 	/*********************************************************

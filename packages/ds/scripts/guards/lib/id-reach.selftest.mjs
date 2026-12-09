@@ -62,6 +62,10 @@ const MUST_FLAG = [
         `<origam-label v-bind="labelProps"></origam-label>`,
         `const labelProps = computed(() => ref.value?.filterProps(props, ['class', 'style', 'id', 'tag']))`
     )],
+    ['filterPropsOf(Child, props, […]) EXCLUDING id, and nothing else carries it (#1239)', wrap(
+        `<origam-label v-bind="labelProps"></origam-label>`,
+        `const labelProps = computed(() => filterPropsOf(OrigamLabel, props, ['class', 'style', 'id', 'tag']))`
+    )],
     ['bare filterProps(props) — the default exclusion list already drops id', wrap(
         `<origam-label v-bind="labelProps"></origam-label>`,
         `const labelProps = computed(() => ref.value?.filterProps(props))`
@@ -152,6 +156,10 @@ const MUST_NOT_FLAG = [
     ['v-bind="$attrs"', wrap(
         `<div v-bind="$attrs"></div>`,
         `const props = defineProps<IXxxProps>()`
+    )],
+    ['filterPropsOf(Child, props, …) whose exclusion list KEEPS id (#1239)', wrap(
+        `<origam-input v-bind="inputProps"></origam-input>`,
+        `const inputProps = computed(() => filterPropsOf(OrigamInput, props, ['class', 'style']))`
     )],
     ['filterProps whose exclusion list KEEPS id', wrap(
         `<origam-input v-bind="inputProps"></origam-input>`,
