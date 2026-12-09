@@ -70,9 +70,8 @@ describe('#1013 — logical-per-side border props survive useStateEffect and rea
 
         expect(el.style.getPropertyValue(`border-${edge}-width`)).toBe('4px')
         expect(el.style.getPropertyValue(`border-${edge}-style`)).toBe('solid')
-        // jsdom's CSSOM lowercases the `currentColor` identifier on
-        // read-back, the same normalisation browsers apply.
-        expect(el.style.getPropertyValue(`border-${edge}-color`)).toBe('currentcolor')
+        /* #1847 #1853 — no colour inline when none is passed: the component token paints it. */
+        expect(el.style.getPropertyValue(`border-${edge}-color`)).toBe('')
     })
 
     it.each(WIDTH_CASES)('$prop accepts a full "width style color" string through the same path', ({ prop, edge }) => {
