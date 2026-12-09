@@ -48,3 +48,15 @@ export type TEmptyStateAlign = Exclude<TTextAlign, 'right'>
  * same naming convention, unrelated CSS property.
  */
 export type TEmptyStateSize = Extract<TRoundedToken, 'sm' | 'md' | 'lg'>
+
+/*********************************************************
+ * TEmptyStateTitleTag
+ *
+ * @description
+ * Element rendered for the title of `<OrigamEmptyState>`.
+ * `div` is the default and keeps the historical (non-heading) markup.
+ * `h2`..`h6` render a real heading, so the empty state keeps its place
+ * in the document outline. `h1` is left out on purpose: a shared
+ * component must not claim the page's single `h1`.
+ ********************************************************/
+export type TEmptyStateTitleTag = 'div' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'

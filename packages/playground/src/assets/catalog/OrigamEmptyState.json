@@ -48,13 +48,37 @@
     {
       "name": "icon",
       "label": "icon",
-      "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "tsType": "false | TIcon | undefined",
+      "runtimeType": [
+        "String",
+        "Array",
+        "Boolean"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Override the preset icon. Accepts the same `TIcon` shape as\n`<OrigamIcon>`: a MDI / iconify string, an array of SVG path\ntuples, or a Vue `Component`. Use the `#icon` slot for full\nSVG / `<img>` illustrations.",
+      "description": "Override the preset icon. Accepts the same `TIcon` shape as\n`<OrigamIcon>`: a MDI / iconify string, an array of SVG path\ntuples, or a Vue `Component`. Use the `#icon` slot for full\nSVG / `<img>` illustrations. Pass `false` to render no icon block\nat all (same convention as the Snackbar `icon`); a filled `#icon`\nslot still wins.",
       "source": "types"
+    },
+    {
+      "name": "titleTag",
+      "label": "titleTag",
+      "tsType": "TEmptyStateTitleTag | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "defaultValue": "div",
+      "hasFactoryDefault": false,
+      "options": [
+        "div",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6"
+      ],
+      "control": "select",
+      "description": "titleTag",
+      "source": "alias"
     },
     {
       "name": "iconColor",

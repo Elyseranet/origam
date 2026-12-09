@@ -194,6 +194,15 @@
 					aspectRatio: Number(props.aspectRatio || 0)
 				}
 	})
+	/*********************************************************
+	 * hasExplicitRatio
+	 *
+	 * @description
+	 * #1873 — raw presence, not `Number(...)`: '16/9' is NaN there but is a ratio.
+	 * Without one the box keeps the image's natural size (`aspect-ratio: auto`
+	 * in imgStyles + `--intrinsic`), instead of the viewport ratio OrigamResponsive derives.
+	 ********************************************************/
+	const hasExplicitRatio = computed(() => !!(props.aspectRatio || (typeof props.src === 'object' && props.src?.aspectRatio)))
 	const aspectRatio = computed(() => {
 		return normalisedSrc.value.aspectRatio || naturalWidth.value! / naturalHeight.value! || 0
 	})
@@ -493,6 +502,7 @@
 	const imgStyles = computed(() => {
 		return [
 			{'width': convertToUnit(props.width === 'auto' ? naturalWidth.value : props.width)},
+			hasExplicitRatio.value ? undefined : {'aspect-ratio': 'auto'},
 			colorStyles.value,
 			roundedStyles.value,
 			borderStyles.value,
@@ -505,7 +515,7 @@
 		return [
 			'origam-img',
 			{'origam-img--booting': !isBooted.value},
-			{'origam-img--intrinsic': !normalisedSrc.value.aspectRatio},
+			{'origam-img--intrinsic': !hasExplicitRatio.value},
 			colorClasses.value,
 			roundedClasses.value,
 			borderClasses.value,
@@ -591,9 +601,9 @@
 			border-radius: var(--origam-radius---2xl, 24px);
 		}
 
-		// #1861 — no ratio given: the box is sized by the image itself, so before
-		// (or without) JS the picture stays in flow instead of an absolute 0px hole.
-		&--booting#{&}--intrinsic &__picture {
+		// #1861 / #1873 — no ratio given: the box is sized by the image itself, before,
+		// without and after JS, so the picture stays in flow instead of an absolute 0px hole.
+		&--intrinsic &__picture {
 			position: static;
 			width: 100%;
 			height: auto;

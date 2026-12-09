@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { deflateSync } from 'node:zlib'
 import { benchEvents, openBench, setProps } from './_support/bench'
 import { h, n } from './_support/data-layout-scene'
 
@@ -546,6 +547,62 @@ test.describe('OrigamImg — sans JavaScript (#1861)', () => {
         expect(box.width).toBeCloseTo(300, 0)
         expect(box.height).toBeCloseTo(300 * 126 / 610, 0)
         await context.close()
+    })
+})
+
+// #1873 — once JS has booted, no ratio must still mean the natural size (no viewport-derived ratio).
+const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0 })
+const chunk = (type: string, data: Buffer) => {
+    const body = Buffer.concat([Buffer.from(type), data])
+    let crc = 0xffffffff
+    for (const byte of body) crc = crcTable[(crc ^ byte) & 0xff]! ^ (crc >>> 8)
+    const out = Buffer.alloc(body.length + 8)
+    out.writeUInt32BE(data.length, 0)
+    body.copy(out, 4)
+    out.writeUInt32BE((crc ^ 0xffffffff) >>> 0, body.length + 4)
+    return out
+}
+const pngOf = (w: number, h: number) => {
+    const ihdr = Buffer.alloc(13)
+    ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 2
+    const row = Buffer.concat([Buffer.from([0]), Buffer.alloc(w * 3, 200)])
+    return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(Buffer.concat(Array(h).fill(row)))), chunk('IEND', Buffer.alloc(0))])
+}
+
+test.describe('OrigamImg — taille naturelle apres le boot (#1873)', () => {
+    test.setTimeout(30000)
+
+    const cases: Array<[string, string, Record<string, unknown>, number]> = [
+        ['SVG', '/logo.svg', { style: 'width: 300px;' }, 300 * 126 / 610],
+        ['PNG raster', '/photo.png', { style: 'width: 300px;' }, 150],
+        ['src objet sans aspectRatio', '/logo.svg', { style: 'width: 300px;', objectSrc: true }, 300 * 126 / 610]
+    ]
+
+    for (const [label, url, extra, expected] of cases) {
+        test(`${label} : la hauteur du conteneur reste la hauteur naturelle apres le boot`, async ({ page }) => {
+            await page.setViewportSize({ width: 1280, height: 500 })
+            await page.route('**/logo.svg', (route) => route.fulfill({ status: 200, contentType: 'image/svg+xml', body: LOGO_SVG }))
+            await page.route('**/photo.png', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: pngOf(600, 300) }))
+
+            const { objectSrc, ...rest } = extra
+            await openBench(page, img({ src: objectSrc ? { src: url } : url, alt: 'Logo', eager: true, ...rest }))
+            await expect(page.locator('.origam-img img')).toHaveCount(1, { timeout: 15000 })
+            await expect.poll(() => page.evaluate(() => (document.querySelector('.origam-img img') as HTMLImageElement).complete)).toBe(true)
+            await expect(page.locator('.origam-img')).not.toHaveClass(/origam-img--booting/, { timeout: 15000 })
+
+            const box = await page.locator('.origam-img').first().boundingBox()
+
+            expect(box!.width).toBeCloseTo(300, 0)
+            expect(box!.height).toBeCloseTo(expected, 0)
+            await expect(page.locator('.origam-img').first()).toHaveCSS('aspect-ratio', 'auto')
+        })
+    }
+
+    test('un ratio en fraction (16/9) reste applique', async ({ page }) => {
+        await page.route('**/logo.svg', (route) => route.fulfill({ status: 200, contentType: 'image/svg+xml', body: LOGO_SVG }))
+        await openBench(page, img({ src: '/logo.svg', alt: 'Logo', eager: true, aspectRatio: '16/9', style: 'width: 320px;' }))
+        await expect(page.locator('.origam-img img')).toHaveCount(1, { timeout: 15000 })
+        await expect.poll(async () => (await page.locator('.origam-img').first().boundingBox())!.height).toBeCloseTo(180, 0)
     })
 })
 

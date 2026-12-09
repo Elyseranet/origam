@@ -11,24 +11,26 @@
 
 		<template v-else>
 			<div
+					v-if="hasIcon"
 					class="origam-empty-state__icon"
 					aria-hidden="true"
 			>
 				<slot name="icon">
 					<origam-icon
-							:icon="resolvedIcon"
+							:icon="resolvedIcon || undefined"
 							class="origam-empty-state__icon-glyph"
 					/>
 				</slot>
 			</div>
 
-			<div
+			<component
+					:is="titleTag"
 					v-if="hasTitle"
 					class="origam-empty-state__title"
 					:style="titleTypographyStyles"
 			>
 				<slot name="title">{{ title }}</slot>
-			</div>
+			</component>
 
 			<div
 					v-if="hasDescription"
@@ -85,6 +87,8 @@
 	 ********************************************************/
 	const props = withDefaults(defineProps<IEmptyStateProps>(), {
 		tag: 'div',
+		titleTag: 'div',
+		icon: undefined,
 		preset: 'no-data',
 		size: 'md',
 		align: 'center'
@@ -105,7 +109,7 @@
 	 ********************************************************/
 	const presetConfig = computed(() => EMPTY_STATE_PRESET_CONFIG[props.preset!])
 
-	const resolvedIcon = computed(() => props.icon ?? presetConfig.value.icon)
+	const resolvedIcon = computed(() => props.icon === false ? false : (props.icon ?? presetConfig.value.icon))
 
 	const resolvedIntent = computed(() => props.iconColor ?? presetConfig.value.intent)
 
@@ -119,6 +123,7 @@
 	 * description + actions).
 	 ********************************************************/
 	const hasDefaultSlot = computed(() => Boolean(slots.default))
+	const hasIcon = computed(() => Boolean(slots.icon) || resolvedIcon.value !== false)
 	const hasTitle = computed(() => Boolean(slots.title) || (props.title?.length ?? 0) > 0)
 	const hasDescription = computed(() => Boolean(slots.description) || (props.description?.length ?? 0) > 0)
 	const hasActions = computed(() => Boolean(slots.actions))

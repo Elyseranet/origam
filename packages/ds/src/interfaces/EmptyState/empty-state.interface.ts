@@ -7,7 +7,8 @@ import type { ITypographyProps } from '../Commons/typography.interface'
 import type {
     TEmptyStateAlign,
     TEmptyStatePreset,
-    TEmptyStateSize
+    TEmptyStateSize,
+    TEmptyStateTitleTag
 } from '../../types/EmptyState/empty-state.type'
 import type { TIcon } from '../../types/Icon/icon.type'
 import type { TIntent } from '../../types/Commons/intent.type'
@@ -69,9 +70,20 @@ export interface IEmptyStateProps extends ICommonsComponentProps, ITagProps, Pic
      * Override the preset icon. Accepts the same `TIcon` shape as
      * `<OrigamIcon>`: a MDI / iconify string, an array of SVG path
      * tuples, or a Vue `Component`. Use the `#icon` slot for full
-     * SVG / `<img>` illustrations.
+     * SVG / `<img>` illustrations. Pass `false` to render no icon block
+     * at all (same convention as the Snackbar `icon`); a filled `#icon`
+     * slot still wins.
      */
-    icon?: TIcon
+    icon?: TIcon | false
+    /*********************************************************
+     * titleTag
+     *
+     * @description
+     * Element rendered for the title. `div` (default) keeps the
+     * historical markup; `h2`..`h6` render a real heading with the
+     * same look.
+     ********************************************************/
+    titleTag?: TEmptyStateTitleTag
     /**
      * Override the preset's icon color (the semantic intent that maps
      * to `--origam-color__action--{intent}---bg` /
