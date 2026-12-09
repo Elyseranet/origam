@@ -158,7 +158,8 @@
 	import { useLoader } from '../../composables/Commons/loader.composable'
 	import { useLocation } from '../../composables/Commons/location.composable'
 	import { usePosition } from '../../composables/Commons/position.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useSelectLink } from '../../composables/Commons/selectLink.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
@@ -457,6 +458,8 @@
 	 ********************************************************/
 	const ariaBusy = computed(() => (isLoading.value ? 'true' : undefined))
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
@@ -477,7 +480,7 @@
 					indeterminate: cfg.indeterminate,
 					modelValue: cfg.modelValue,
 					type: loaderKind.value === 'line' ? PROGRESS_TYPE.LINEAR : PROGRESS_TYPE.CIRCULAR,
-				...origamProgressRef.value?.filterProps(props as Partial<ExtractPropTypes<IProgressProps>>, ['class', 'style', 'id', 'tag', 'size', 'type']),
+				...pickPassed(origamProgressRef.value?.filterProps(props as Partial<ExtractPropTypes<IProgressProps>>, ['class', 'style', 'id', 'tag', 'size', 'type']) ?? {}, wasPropPassed, OrigamProgress),
 				...cfg.overrides
 		}
 	})

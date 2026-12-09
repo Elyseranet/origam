@@ -210,7 +210,8 @@
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMask } from '../../composables/Commons/mask.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -604,6 +605,8 @@
 	const rootAttrs = computed(() => filteredAttrs.value[0])
 	const inputAttrs = computed(() => filteredAttrs.value[1])
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
@@ -627,10 +630,10 @@
 		 * spans the messages row, so a shadow painted on it is taller than
 		 * the field's own and shows as a second crescent at the right cap.
 		 ********************************************************/
-		return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'elevation', ...BORDER_PROP_KEYS])
+		return pickPassed(filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'elevation', ...BORDER_PROP_KEYS]), wasPropPassed, OrigamInput)
 	})
 	const fieldProps = computed(() => {
-		return filterPropsOf(OrigamField, props, ['class', 'id', 'active', 'dirty', 'disabled', 'focused', 'error', 'style'])
+		return pickPassed(filterPropsOf(OrigamField, props, ['class', 'id', 'active', 'dirty', 'disabled', 'focused', 'error', 'style']), wasPropPassed, OrigamField)
 	})
 
 	/*********************************************************

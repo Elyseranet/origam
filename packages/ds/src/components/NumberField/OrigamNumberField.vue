@@ -299,7 +299,8 @@
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useHold } from '../../composables/NumberField/hold.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
@@ -796,6 +797,8 @@
 		clampModel()
 	}
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props & slot guards
 	 *
@@ -810,7 +813,7 @@
 	 ********************************************************/
 
 	const textFieldProps = computed(() => {
-		return filterPropsOf(OrigamTextField, props, ['modelValue', 'class', 'style', 'validationValue', 'min', 'max', 'step'])
+		return pickPassed(filterPropsOf(OrigamTextField, props, ['modelValue', 'class', 'style', 'validationValue', 'min', 'max', 'step']), wasPropPassed, OrigamTextField)
 	})
 
 	/*********************************************************

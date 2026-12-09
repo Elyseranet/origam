@@ -326,7 +326,8 @@
 	import { useAdjacentInner } from '../../composables/Commons/adjacentInner.composable'
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { BORDER_PROP_KEYS } from '../../consts/Commons/border.const'
@@ -706,6 +707,8 @@
 	 * `getElementById` and a `<label for>` pointing nowhere — same fix as
 	 * OrigamTextField (ce365b10).
 	 ********************************************************/
+	const wasPropPassed = usePassedProps(props)
+
 	const inputProps = computed(() => {
 		/*********************************************************
 		 * Border withheld — #726
@@ -714,10 +717,10 @@
 		 * Withheld from the INPUT (no notch, its top edge crosses the floating
 		 * label) and handed to the FIELD's notched outline instead.
 		 ********************************************************/
-		return filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'elevation', ...BORDER_PROP_KEYS])
+		return pickPassed(filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'elevation', ...BORDER_PROP_KEYS]), wasPropPassed, OrigamInput)
 	})
 	const fieldProps = computed(() => {
-		return filterPropsOf(OrigamField, props, ['class', 'id', 'active', 'dirty', 'disabled', 'focused', 'error', 'style'])
+		return pickPassed(filterPropsOf(OrigamField, props, ['class', 'id', 'active', 'dirty', 'disabled', 'focused', 'error', 'style']), wasPropPassed, OrigamField)
 	})
 	const resolvedMenuProps = computed(() => {
 		return {

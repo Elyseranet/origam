@@ -97,7 +97,8 @@
 
   import { useLayoutMain } from '../../composables/Commons/layout.composable'
   import { usePosition } from '../../composables/Commons/position.composable'
-  import { useProps } from '../../composables/Commons/props.composable'
+  import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+  import { pickPassed, useProps } from '../../composables/Commons/props.composable'
   import { useScopeId } from '../../composables/Commons/scopeId.composable'
   import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
   import { useStatus } from '../../composables/Commons/status.composable'
@@ -276,12 +277,14 @@
     elevationClasses
   } = useStateEffect(props, undefined, undefined, undefined, undefined, undefined, undefined, false)
 
+  const wasPropPassed = usePassedProps(props)
+
   /*********************************************************
    * Forwarded props
    ********************************************************/
 
   const overlayProps = computed(() => {
-    return origamOverlayRef.value?.filterProps(props, [ 'class', 'style', 'id', 'contentProps', 'modelValue', 'disableGlobalStack', 'noClickAnimation', 'persistent', 'scrim', 'scrollStrategy' ])
+    return pickPassed(origamOverlayRef.value?.filterProps(props, [ 'class', 'style', 'id', 'contentProps', 'modelValue', 'disableGlobalStack', 'noClickAnimation', 'persistent', 'scrim', 'scrollStrategy' ]) ?? {}, wasPropPassed, OrigamOverlay)
   })
 
   const contentProps = computed(() => {

@@ -88,7 +88,8 @@
 	import OrigamTranslateScale from '../Transition/OrigamTranslateScale.vue'
 
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useScopeId } from '../../composables/Commons/scopeId.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -416,12 +417,14 @@
 		}, props.activatorProps)
 	})
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
 
 	const overlayProps = computed(() => {
-		return origamOverlayRef.value?.filterProps(props, ['activatorProps', 'id', 'class', 'style', 'role', 'modelValue', 'absolute', 'activator', 'target', 'openOnClick', 'openOnContextMenu'])
+		return pickPassed(origamOverlayRef.value?.filterProps(props, ['activatorProps', 'id', 'class', 'style', 'role', 'modelValue', 'absolute', 'activator', 'target', 'openOnClick', 'openOnContextMenu']) ?? {}, wasPropPassed, OrigamOverlay)
 	})
 
 	/**

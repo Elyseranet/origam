@@ -144,7 +144,8 @@
 	import OrigamOverlay from '../Overlay/OrigamOverlay.vue'
 	import OrigamTranslateScale from '../Transition/OrigamTranslateScale.vue'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useScopeId } from '../../composables/Commons/scopeId.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
 	import { useStatus } from '../../composables/Commons/status.composable'
@@ -320,15 +321,17 @@
 		}, props.activatorProps)
 	})
 
+	const wasPropPassed = usePassedProps(props)
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
 
 	const overlayProps = computed(() => {
-		return origamOverlayRef.value?.filterProps(props, ['activatorProps', 'class', 'style', 'modelValue'])
+		return pickPassed(origamOverlayRef.value?.filterProps(props, ['activatorProps', 'class', 'style', 'modelValue']) ?? {}, wasPropPassed, OrigamOverlay)
 	})
 	const cardProps = computed(() => {
-		return origamCardRef.value?.filterProps(props)
+		return pickPassed(origamCardRef.value?.filterProps(props) ?? {}, wasPropPassed, OrigamCard)
 	})
 
 	/*********************************************************
