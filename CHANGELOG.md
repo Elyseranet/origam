@@ -26,9 +26,6 @@ This project follows [Semantic Versioning](https://semver.org).
 
 - `OrigamBtnGroup` : le rayon suit le bouton en clair comme en sombre. `--origam-btn-group---border-radius` n'est plus déclaré qu'une fois, en `var(--origam-btn---border-radius)` (#1875).
 - Rendu serveur : 23 composants relaient leurs props par composant (`filterPropsOf`) au lieu d'une ref de template, qui vaut `undefined` au rendu serveur. `OrigamCarousel`, `OrigamColorPicker`, `OrigamDataTable`, `OrigamDatePicker`, `OrigamPicker`, `OrigamRadio` et `OrigamRatingField` rendaient au serveur d'autres classes et attributs (`id`, `density`, `variant`, bord, arrondi) qu'après l'hydratation (#1239).
-
-### Performance
-
 - `v-contrast` : un seul passage par frame, avec cache par nœud et écritures après les lectures. Sur 1 001 cartes, 7 503 → 2 002 appels à `getComputedStyle` et environ 30 % de temps en moins (CPU ×4). Le contraste rendu est identique (#1638).
 
 ### Changed — rendus et comportements modifiés (à lire avant de monter de version)

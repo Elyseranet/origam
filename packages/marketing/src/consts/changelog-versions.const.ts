@@ -18,6 +18,22 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.7',
+        date: '2026-12-09',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2507.summary',
+        summaryFallback: '1 addition, 1 change and 3 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v2507.h1', textFallback: 'OrigamCode, OrigamTable, OrigamDataTable : prop headerBgColor, thémable, pour la surface d\'en-tête (le bandeau lavande).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2507.h2', textFallback: 'OrigamBtnGroup : le rayon suit le bouton en clair comme en sombre. --origam-btn-group---border-radius n\'est plus déclaré qu\'une fois, en…' },
+            { type: 'changed', textKey: 'changelog.versions.v2507.h3', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2507.h4', textFallback: 'Rendu serveur : 23 composants relaient leurs props par composant (filterPropsOf) au lieu d\'une ref de template, qui vaut undefined au rendu serveur.' },
+            { type: 'fixed', textKey: 'changelog.versions.v2507.h5', textFallback: 'v-contrast : un seul passage par frame, avec cache par nœud et écritures après les lectures.' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.6',
         date: '2026-12-09',
         type: 'patch',
