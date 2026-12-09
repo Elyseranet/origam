@@ -2,7 +2,8 @@
  * TStateName
  *
  * @description
- * The closed set of state identities `useStateFlag` knows how to drive.
+ * The closed set of state identities `useStateFlag` knows how to drive:
+ * hover, active and focus (`useFocus` was folded in, #542).
  * Closed on purpose — passing anything else is now a `TS2322` compile
  * error instead of a silently-ignored string, which is the whole point
  * of unifying `useHover` / `useActive` behind a single `state` key
@@ -26,4 +27,4 @@
  * hover.interface.ts/active.interface.ts, exactly like every other
  * `*Props` interface in this codebase.
  ********************************************************/
-export type TStateName = 'hover' | 'active'
+export type TStateName = 'hover' | 'active' | 'focus'

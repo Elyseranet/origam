@@ -84,7 +84,7 @@ export interface IOtpInputFieldProps extends Omit<IFieldProps, 'fontFamily' | 'f
  * @description
  * `update:modelValue` (`ICommonsComponentEmits`) — genuinely alive:
  * `useVModel(props, 'modelValue', …)` (own call, line ~232). `update:focused`
- * (`IFocusEmits`) — genuinely alive: `useFocus(props)` (own call, line
+ * (`IFocusEmits`) — genuinely alive: `useStateFlag(props, {state: 'focus', source: 'focused'})` (own call, line
  * ~222).
  * @description
  * `click:appendInner` / `click:prependInner` / `click:clear`

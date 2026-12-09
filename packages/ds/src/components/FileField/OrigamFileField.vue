@@ -394,7 +394,7 @@
   import { useAdjacentInner } from '../../composables/Commons/adjacentInner.composable'
   import { useBothColor } from '../../composables/Commons/bothColor.composable'
   import { useDensity } from '../../composables/Commons/density.composable'
-  import { useFocus } from '../../composables/Commons/focus.composable'
+  import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
   import { useLocale } from '../../composables/Commons/locale.composable'
   import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
   import { useStyle } from '../../composables/Commons/style.composable'
@@ -549,7 +549,7 @@
    * Effect
    ********************************************************/
 
-  const { isFocused, onFocus, onBlur: handleBlur } = useFocus(props)
+  const { isOn: isFocused, set: onFocus, unset: handleBlur } = useStateFlag(props, {state: 'focus', source: 'focused'})
 
   /*********************************************************
    * isActive

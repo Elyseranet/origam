@@ -419,7 +419,7 @@
 	import { OrigamAudioWaveform } from '../Audio'
 
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
-	import { useFocus } from '../../composables/Commons/focus.composable'
+	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
@@ -766,7 +766,7 @@
 	 * of the two range thumbs received the most recent input —
 	 * used by the visual thumb proxy + the e2e/ a11y story.
 	 ********************************************************/
-	const {isFocused, onFocus, onBlur} = useFocus(props)
+	const {isOn: isFocused, set: onFocus, unset: onBlur} = useStateFlag(props, {state: 'focus', source: 'focused'})
 	const {rtlClasses} = useRtl()
 
 	const lastInteracted = ref<'start' | 'stop'>('stop')

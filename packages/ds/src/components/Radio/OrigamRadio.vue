@@ -110,7 +110,6 @@
 	import OrigamInput from '../Input/OrigamInput.vue'
 	import OrigamRadioBtn from './OrigamRadioBtn.vue'
 
-	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
@@ -174,7 +173,7 @@
 	 ********************************************************/
 
 	const model = useVModel(props, 'modelValue')
-	const {isFocused, onFocus: handleFocus, onBlur: handleBlur} = useFocus(props)
+	const {isOn: isFocused, set: handleFocus, unset: handleBlur} = useStateFlag(props, {state: 'focus', source: 'focused'})
 	const attrs = useAttrs()
 	const slots = useSlots()
 

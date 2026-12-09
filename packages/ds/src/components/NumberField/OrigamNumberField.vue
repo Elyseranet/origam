@@ -296,7 +296,7 @@
 
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
 	import { useAdjacentInner } from '../../composables/Commons/adjacentInner.composable'
-	import { useFocus } from '../../composables/Commons/focus.composable'
+	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
 	import { useHold } from '../../composables/NumberField/hold.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
@@ -436,7 +436,7 @@
 	 * Effect
 	 ********************************************************/
 
-	const {isFocused, onFocus, onBlur} = useFocus(props)
+	const {isOn: isFocused, set: onFocus, unset: onBlur} = useStateFlag(props, {state: 'focus', source: 'focused'})
 
 	/*********************************************************
 	 * Composables

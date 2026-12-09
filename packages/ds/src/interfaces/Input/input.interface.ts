@@ -43,11 +43,11 @@ export interface IInputProps extends ICommonsComponentProps, IDensityProps, IPad
  * ⛔ Does NOT extend `IFocusEmits` (`update:focused`). `<OrigamInput>`
  * reads a `focused` value purely to decide whether to show `hint` (line
  * `props.hint && (props.persistentHint || props.focused)`) — it never
- * calls `useFocus`, `useVModel(props, 'focused')`, or any `emit(...)`, so
+ * calls `useStateFlag('focus')`, `useVModel(props, 'focused')`, or any `emit(...)`, so
  * `update:focused` was declared and never fired (issue: guard
  * `unemitted-declarations`, `Input:update:focused`). The wrappers that
  * actually own focus (TextField, NumberField, PasswordField,
- * TextareaField, FileField, OtpInputField, Select) each call `useFocus`
+ * TextareaField, FileField, OtpInputField, Select) each call `useStateFlag('focus')`
  * or `useStateFlag`/`useVModel` at THEIR OWN level and declare
  * `update:focused` there directly — they don't depend on this interface
  * for it.

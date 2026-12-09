@@ -159,7 +159,7 @@
 	import { OrigamMessages } from "../../components/Messages"
 
 	import { useDimension } from '../../composables/Commons/dimension.composable'
-	import { useFocus } from '../../composables/Commons/focus.composable'
+	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useTypography } from '../../composables/Commons/typography.composable'
@@ -256,7 +256,7 @@
 	 * Effect
 	 ********************************************************/
 
-	const { isFocused, onFocus: focus, onBlur: blur } = useFocus(props)
+	const { isOn: isFocused, set: focus, unset: blur } = useStateFlag(props, {state: 'focus', source: 'focused'})
 
 	/*********************************************************
 	 * Value & model

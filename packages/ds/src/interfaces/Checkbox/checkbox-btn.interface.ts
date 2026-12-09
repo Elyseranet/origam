@@ -24,7 +24,7 @@ export interface ICheckboxBtnProps extends ICommonsComponentProps, ISelectionCon
  * @description
  * ⛔ `IFocusEmits` a ete RETIRE de cette liste (classeur L54, critere C5). Il
  * declarait `update:focused`, que ce composant ne peut PAS emettre : il n'a
- * aucune gestion du focus — ni handler `focus`/`blur`, ni appel a `useFocus` —
+ * aucune gestion du focus — ni handler `focus`/`blur`, ni appel a `useStateFlag('focus')` —
  * et `focused` n'est meme pas une de ses props. L'evenement etait donc une
  * surface morte : declare, jamais emis, impossible a declencher.
  *
@@ -35,7 +35,7 @@ export interface ICheckboxBtnProps extends ICommonsComponentProps, ISelectionCon
  * d'etre absorbe par une declaration mensongere.
  *
  * @description
- * `<OrigamCheckbox>`, lui, appelle bien `useFocus(props)` — dont le
+ * `<OrigamCheckbox>`, lui, appelle bien `useStateFlag(props, {state: 'focus', source: 'focused'})` — dont le
  * `useVModel(props, 'focused')` emet reellement `update:focused`. C'est LUI
  * qui porte legitimement cet evenement, et il le garde.
  ********************************************************/

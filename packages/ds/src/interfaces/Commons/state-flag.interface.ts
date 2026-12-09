@@ -20,8 +20,8 @@ import type { IStateEffectConfig } from './state-effect.interface'
  * @description
  * `state` — identity: drives the class suffix AND the default `source`
  * prop key.
- * `source` — prop actually read off `props`. Defaults to `state` (e.g.
- * `'active'`). Set to `'modelValue'` for Alert/BottomNav/Badge.
+ * `source` — prop actually read off `props`. Defaults to `state`;
+ * the `focus` axis passes `source: 'focused'` (the prop is `focused`, not `focus`). Set to `'modelValue'` for Alert/BottomNav/Badge.
  * `name` — component name used in the emitted class. Defaults to
  * `getCurrentInstanceName()`.
  ********************************************************/
@@ -35,7 +35,7 @@ export interface IStateFlagOptions<S extends TStateName> {
  * IStateFlagReturn
  *
  * @description
- * Return shape of `useStateFlag` — same surface for `hover` and `active`.
+ * Return shape of `useStateFlag` — same surface for `hover`, `active` and `focus`.
  * `isOn` — whether the state is currently engaged (pointer-driven,
  * toggled, or forced). `config` — the `IStateEffectConfig` object when the
  * consumer passed one, else `undefined`. `classes` — classes to apply on

@@ -173,7 +173,6 @@
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
 	import { useDensity } from '../../composables/Commons/density.composable'
-	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useLoader } from '../../composables/Commons/loader.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
@@ -487,7 +486,7 @@
 	 * @description
 	 * isActive is a ref that holds a boolean value indicating whether the field is active.
 	 ********************************************************/
-	const {focusClasses, isFocused, onFocus: handleFocus, onBlur: handleBlur} = useFocus(props)
+	const {classes: focusClasses, isOn: isFocused, set: handleFocus, unset: handleBlur} = useStateFlag(props, {state: 'focus', source: 'focused'})
 	const {isOn: active, config: activeState, toggle: handleActive} = useStateFlag(props, {state: 'active'})
 
 	const isActive = computed(() => {
