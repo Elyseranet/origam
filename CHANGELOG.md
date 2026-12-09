@@ -16,7 +16,18 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
-## [Unreleased]
+## [2.50.3] - 2026-12-09
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- `border` (tous les composants qui consomment `useBorder`, 69 au total) : une bordure posée sans couleur explicite (`border`, `thin`, `thick`, un nombre, une direction, `borderTop`…) ne pose plus `border-color: currentColor` en ligne. La couleur vient du jeton de bordure du composant, sinon du `currentColor` initial du CSS. Depuis 2.48.8, le style en ligne écrasait ces jetons. Un `borderColor` explicite ou une couleur dans le shorthand (`2px solid #00c800`) gagne toujours (#1847, #1853).
+
+### Fixed
+
+- `OrigamBtnToggle` : le segment actif retrouve son fond et sa couleur d'état actif. Régression de 2.50.1 (#1239) : le relais par `filterPropsOf` transmettait les `false` par défaut des props booléennes, que `OrigamBtnGroup` prenait pour des props passées et imposait aux boutons au-dessus du thème. Seules les props réellement posées sont relayées (#1848).
+- `OrigamRadioGroup`, `OrigamCheckboxGroup` : les props posées par le thème sur `origam-selection-control` atteignent désormais les contrôles d'un groupe (même cause, même correctif sur 7 sites de relais) (#1854).
+- `OrigamPasswordField` relaie à son `<input>` les attributs natifs typés sur `OrigamTextField` ; ils étaient avalés (#1850).
+
 
 ### Added
 

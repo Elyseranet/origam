@@ -64,6 +64,8 @@ function parseLiteralUnion (printed) {
 
     for (const part of parts) {
         if (part === 'undefined' || part === 'null') continue
+        /* #1849 — `TAnyString` opens a union to theme presets; the picker still lists the literals. */
+        if (part === 'TAnyString' || /^string\s*&/.test(part)) continue
 
         const quoted = /^(["'])(.*)\1$/.exec(part)
 

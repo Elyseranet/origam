@@ -1377,11 +1377,20 @@
     {
       "name": "variant",
       "label": "variant",
-      "tsType": "\"text\" | \"tonal\" | \"flat\" | TAnyString | \"elevated\" | \"outlined\" | \"plain\" | \"ghost\" | undefined",
+      "tsType": "\"text\" | \"flat\" | \"elevated\" | \"tonal\" | \"outlined\" | \"plain\" | \"ghost\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
-      "control": "text",
+      "options": [
+        "text",
+        "flat",
+        "elevated",
+        "tonal",
+        "outlined",
+        "plain",
+        "ghost"
+      ],
+      "control": "select",
       "source": "types"
     },
     {

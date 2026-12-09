@@ -41,12 +41,17 @@
     {
       "name": "variant",
       "label": "variant",
-      "tsType": "\"tonal\" | TAnyString | \"outlined\" | \"filled\" | undefined",
+      "tsType": "\"filled\" | \"outlined\" | \"tonal\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "outlined",
       "hasFactoryDefault": false,
-      "control": "text",
+      "options": [
+        "filled",
+        "outlined",
+        "tonal"
+      ],
+      "control": "select",
       "description": "Visual variant. Defaults to 'outlined'.",
       "source": "types"
     },

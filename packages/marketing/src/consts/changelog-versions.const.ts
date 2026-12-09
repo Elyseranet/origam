@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.3',
+        date: '2026-12-09',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2503.summary',
+        summaryFallback: '5 additions, 1 change and 3 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'changed', textKey: 'changelog.versions.v2503.h1', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'fixed', textKey: 'changelog.versions.v2503.h2', textFallback: 'OrigamBtnToggle : le segment actif retrouve son fond et sa couleur d\'état actif.' },
+            { type: 'added', textKey: 'changelog.versions.v2503.h3', textFallback: 'OrigamTextField : prop typée inputMode (none | text | decimal | numeric | tel | search | email | url), relayée à l\'<input>.' },
+            { type: 'fixed', textKey: 'changelog.versions.v2503.h4', textFallback: 'OrigamRadioGroup, OrigamCheckboxGroup : les props posées par le thème sur origam-selection-control atteignent désormais les contrôles d\'un groupe…' },
+            { type: 'added', textKey: 'changelog.versions.v2503.h5', textFallback: 'OrigamTextField : prop typée pattern (string), relayée à l\'<input> ; vue-tsc la refusait alors que l\'attribut passait au runtime (#1850).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2503.h6', textFallback: 'OrigamPasswordField relaie à son <input> les attributs natifs typés sur OrigamTextField ; ils étaient avalés (#1850).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.2',
         date: '2026-12-07',
         type: 'patch',
