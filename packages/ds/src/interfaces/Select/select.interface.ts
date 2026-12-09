@@ -37,7 +37,7 @@ import type { ITransitionComponentProps } from '../Commons/transition-component.
 
 import type { TIcon } from '../../types/Icon/icon.type'
 
-export interface ISelectProps extends ICommonsComponentProps, IColorProps, IBgColorProps, ITextFieldProps, IDensityProps, IAdjacentProps, IAdjacentInnerProps, IFieldProps, IInputProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IItemProps, ITransitionComponentProps, IFiltersProps, ILazyProps {
+export interface ISelectProps extends ICommonsComponentProps, IColorProps, IBgColorProps, Omit<ITextFieldProps, 'autocomplete'>, IDensityProps, IAdjacentProps, IAdjacentInnerProps, IFieldProps, IInputProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IItemProps, ITransitionComponentProps, IFiltersProps, ILazyProps {
     chips?: boolean
     closableChips?: boolean
     hideNoData?: boolean

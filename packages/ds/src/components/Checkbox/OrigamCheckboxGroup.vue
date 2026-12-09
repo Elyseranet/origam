@@ -76,7 +76,7 @@
 	import OrigamSelectionControlGroup from '../SelectionControl/OrigamSelectionControlGroup.vue'
 
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
@@ -198,7 +198,7 @@
 		return filterPropsOf(OrigamInput, props, ['modelValue', 'id', 'focused', 'style', 'class'])
 	})
 	const controlProps = computed(() => {
-		return filterPropsOf(OrigamSelectionControlGroup, props, ['modelValue', 'id', 'style', 'class', 'readonly', 'disabled', 'type', 'multiple', 'items'])
+		return pickPassed(filterPropsOf(OrigamSelectionControlGroup, props, ['modelValue', 'id', 'style', 'class', 'readonly', 'disabled', 'type', 'multiple', 'items']), wasPropPassed)
 	})
 
 	/*********************************************************

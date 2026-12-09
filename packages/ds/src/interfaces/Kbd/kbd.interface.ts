@@ -9,6 +9,7 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ISizeProps } from '../Commons/size.interface'
 import type { ITypographyProps } from '../Commons/typography.interface'
 
+import type { TAnyString } from '../../types/Commons/commons.type'
 import type { TKbdVariant } from '../../types/Kbd/kbd.type'
 
 export interface IKbdProps extends ICommonsComponentProps, IColorProps, IBgColorProps, ISizeProps, IBorderProps, IElevationProps, IRoundedProps, Pick<ITypographyProps, 'fontFamily' | 'fontSize' | 'fontWeight'> {
@@ -19,7 +20,7 @@ export interface IKbdProps extends ICommonsComponentProps, IColorProps, IBgColor
     /** Character shown between each key in a combination. Defaults to '+'. */
     separator?: string
     /** Visual variant. Defaults to 'outlined'. */
-    variant?: TKbdVariant
+    variant?: TKbdVariant | TAnyString
 }
 
 export interface IKbdEmits {}

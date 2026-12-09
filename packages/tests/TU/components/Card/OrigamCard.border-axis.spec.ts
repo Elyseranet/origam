@@ -37,9 +37,8 @@ describe('OrigamCard — borderBlock / borderInline actually paint the root elem
 
         expect(el.style.getPropertyValue('border-block-width')).toBe('4px')
         expect(el.style.getPropertyValue('border-block-style')).toBe('solid')
-        // jsdom's CSSOM lowercases the `currentColor` keyword token on
-        // read-back (same normalization browsers apply to CSS identifiers)
-        expect(el.style.getPropertyValue('border-block-color')).toBe('currentcolor')
+        /* #1847 #1853 — no colour inline when none is passed: the component token paints it. */
+        expect(el.style.getPropertyValue('border-block-color')).toBe('')
 
         const computed = getComputedStyle(el)
         expect(computed.borderBlockWidth).toBe('4px')

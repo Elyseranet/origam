@@ -91,6 +91,20 @@
 									:required="required || undefined"
 									:aria-required="required ? 'true' : undefined"
 									:role="role"
+									:inputmode="inputMode"
+									:pattern="pattern"
+									:maxlength="maxlength"
+									:minlength="minlength"
+									:spellcheck="spellcheck"
+									:autocomplete="autocomplete"
+									:autocapitalize="autocapitalize"
+									:enterkeyhint="enterkeyhint"
+									:min="min"
+									:max="max"
+									:step="step"
+									:list="list"
+									:multiple="multiple"
+									:accept="accept"
 									:size="1"
 									:type="resolvedInputType"
 									:value="displayValue"
@@ -146,7 +160,7 @@
 				<origam-counter
 						:active="persistentCounter || isFocused"
 						:disabled="disabled"
-						:max="max"
+						:max="counterMax"
 						:value="counterValue"
 				>
 					<template
@@ -251,6 +265,8 @@
 
 	const props = withDefaults(defineProps<ITextFieldProps>(), {
 		type: TEXT_FIELD_TYPE.TEXT,
+		spellcheck: undefined,
+		multiple: undefined,
 		centerAffix: true,
 		direction: DIRECTION.HORIZONTAL,
 		density: DENSITY.DEFAULT,
@@ -309,8 +325,8 @@
 
 		return (model.value ?? '').toString().length
 	})
-	const max = computed(() => {
-		if (attrs.maxlength) return attrs.maxlength as unknown as undefined
+	const counterMax = computed(() => {
+		if (props.maxlength) return props.maxlength as unknown as undefined
 
 		if (!props.counter || (typeof props.counter !== 'number' && typeof props.counter !== 'string')) {
 			return undefined

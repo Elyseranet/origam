@@ -1190,11 +1190,18 @@
     {
       "name": "scrollBehavior",
       "label": "scrollBehavior",
-      "tsType": "\"collapse\" | \"active\" | \"hide\" | \"inverted\" | \"elevate\" | TAnyString | undefined",
+      "tsType": "\"hide\" | \"inverted\" | \"collapse\" | \"elevate\" | \"active\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
-      "control": "text",
+      "options": [
+        "hide",
+        "inverted",
+        "collapse",
+        "elevate",
+        "active"
+      ],
+      "control": "select",
       "description": "Space-separated list of scroll behaviours, e.g. `\"hide inverted\"` or\n`\"elevate active\"`. `inverted` is a MODIFIER that flips the trigger of\n`hide` / `collapse` / `elevate` and does nothing on its own. The\n`TAnyString` member keeps single-token autocomplete while allowing\nmulti-token combinations.",
       "source": "types"
     },

@@ -49,9 +49,10 @@ export function formatBorderStylesVar (values: Array<string>, type: string) {
  * describes exactly ONE side, so each facet resolves to a single token.
  *
  * Mirrors the global string-parsing defaults in `useBorder`: an omitted
- * style defaults to `solid`, an omitted color defaults to `currentColor`
- * (a bare width alone would otherwise paint nothing — `border-style`
- * defaults to `none` per the CSS spec). Unlike the global path, an
+ * style defaults to `solid`, an omitted color stays empty (#1847/#1853: the
+ * component token, else the CSS initial `currentColor`, paints it; a bare
+ * width alone would otherwise paint nothing — `border-style` defaults to
+ * `none` per the CSS spec). Unlike the global path, an
  * entirely unparsable / empty value returns `null` instead of emitting
  * blank declarations — the caller skips emission rather than pushing
  * `border-top-width: ` onto the style array.
@@ -62,12 +63,11 @@ export function parseBorderPositionValue (value: string): { width: string, style
 
     const width = String(match.width ?? '').trim()
     let style = String(match.style ?? '').trim()
-    let color = String(match.color ?? '').trim()
+    const color = String(match.color ?? '').trim()
 
     if (isEmpty(width) && isEmpty(style) && isEmpty(color)) return null
 
     if (isEmpty(style)) style = 'solid'
-    if (isEmpty(color)) color = 'currentColor'
 
     return {width, style, color}
 }

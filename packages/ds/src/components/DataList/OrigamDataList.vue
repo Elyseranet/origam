@@ -315,23 +315,9 @@
 	/*********************************************************
 	 * Class & Style
 	 ********************************************************/
-	/*********************************************************
-	 * borderColorDefault
-	 *
-	 * @description
-	 * #1761 — `border` nu (`true` / mot-cle / nombre) sans `borderColor` : `useBorder` pose `currentColor` (l'encre) en inline, remplace ici par le jeton subtil.
-	 * Un shorthand (`1px solid red`) garde sa couleur.
-	 ********************************************************/
-	const borderColorDefault = computed(() => {
-		const border = props.border
-		const bare = border === true || typeof border === 'number' || (typeof border === 'string' && border !== '' && !/\s/.test(border))
-		return bare && !props.borderColor ? ['border-color: var(--origam-data-list---border-color, var(--origam-color__border---subtle))'] : []
-	})
-
 	const dataListStyles = computed(() => {
 		return [
 			borderStyles.value,
-			borderColorDefault.value,
 			paddingStyles.value,
 			marginStyles.value,
 			colorStyles.value,
@@ -391,6 +377,8 @@
 		background-color: var(--origam-data-list---background-color, transparent);
 		color: var(--origam-data-list---color, inherit);
 		border-radius: var(--origam-data-list---border-radius, 0);
+		// #1761/#1847 — useBorder no longer inlines a colour: the token paints, an explicit `borderColor` (inline) still wins.
+		border-color: var(--origam-data-list---border-color, var(--origam-color__border---subtle));
 		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
 		// `:where(.origam-data-list[data-v-hash])` = (0,0,0), so the
 		// scale-driven utility class (`.origam--p-6` from `padding="6"`)

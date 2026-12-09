@@ -82,7 +82,8 @@ function isDirectionBorder (value: unknown): value is TDirectionBoth {
  * @description
  * LA POLITIQUE D'EMISSION, en trois branches exclusives sur la largeur :
  * @description
- * • NOMBRE NU — emet aussi `solid` + `currentColor`, car une largeur
+ * • NOMBRE NU — emet aussi `solid`, JAMAIS de couleur en ligne (#1847, #1853 :
+ *   le jeton du composant peint, a defaut le `currentColor` initial CSS), car une largeur
  *   seule ne peint RIEN (`border-style` vaut `none` par defaut). Meme
  *   defaut que le chemin global numerique.
  * @description
@@ -110,11 +111,9 @@ function pushEdgeDeclarations (
     if (typeof edgeValue === 'number') {
         styles.push(`border-${edge}-width: ${convertToUnit(edgeValue)}`)
         styles.push(`border-${edge}-style: solid`)
-        styles.push(`border-${edge}-color: currentColor`)
     } else if (edgeValue === true) {
         styles.push(`border-${edge}-width: var(--origam-border__width---thin)`)
         styles.push(`border-${edge}-style: solid`)
-        styles.push(`border-${edge}-color: currentColor`)
     } else if (typeof edgeValue === 'string' && edgeValue !== '') {
         const parsed = parseBorderPositionValue(edgeValue)
         if (parsed) styles.push(...formatBorderPositionStylesVar(edge, parsed))
@@ -252,13 +251,11 @@ export function useBorder (props: IBorderProps | Ref<boolean | number | string |
         if (isUtilityBorder(border) || border === true) {
             styles.push(`border-width: ${BORDER_KEYWORD_WIDTH[border === true ? 'thin' : border]}`)
             styles.push('border-style: solid')
-            styles.push('border-color: currentColor')
         } else if (isDirectionBorder(border)) {
             DIRECTION_ARRAY.forEach((side) => {
                 styles.push(`border-${side}-width: ${side === border ? BORDER_KEYWORD_WIDTH.thin : BORDER_KEYWORD_WIDTH.none}`)
             })
             styles.push('border-style: solid')
-            styles.push('border-color: currentColor')
         } else if (typeof border === 'string' && border !== '') {
             const match = BORDER_REGEX.exec(border)?.groups
             if (match) {
@@ -269,7 +266,7 @@ export function useBorder (props: IBorderProps | Ref<boolean | number | string |
 
                     if (key === 'style' && isEmpty(match[key])) values = ['solid']
 
-                    if (key === 'color' && isEmpty(match[key])) values = ['currentColor']
+                    if (key === 'color' && isEmpty(match[key])) return
 
                     styles.push(...formatBorderStylesVar(values, key))
                 })
@@ -282,7 +279,6 @@ export function useBorder (props: IBorderProps | Ref<boolean | number | string |
             // props below still override these (pushed after).
             styles.push(`border-width: ${convertToUnit(border)}`)
             styles.push('border-style: solid')
-            styles.push('border-color: currentColor')
         }
 
         // Additive surface for the standalone `borderColor` / `borderStyle`
@@ -314,13 +310,11 @@ export function useBorder (props: IBorderProps | Ref<boolean | number | string |
                     // `none`), so default to solid/currentColor.
                     styles.push(`border-${axis}-width: ${convertToUnit(axisValue)}`)
                     styles.push(`border-${axis}-style: solid`)
-                    styles.push(`border-${axis}-color: currentColor`)
                 } else if (axisValue === true) {
                     // Legacy boolean opt-in — same 'thin' design-token width
                     // as the physical per-side boolean form.
                     styles.push(`border-${axis}-width: var(--origam-border__width---thin)`)
                     styles.push(`border-${axis}-style: solid`)
-                    styles.push(`border-${axis}-color: currentColor`)
                 } else if (typeof axisValue === 'string' && axisValue !== '') {
                     const parsed = parseBorderPositionValue(axisValue)
                     if (parsed) styles.push(...formatBorderPositionStylesVar(axis, parsed))

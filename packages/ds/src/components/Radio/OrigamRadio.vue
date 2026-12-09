@@ -113,7 +113,8 @@
 	import { useFocus } from '../../composables/Commons/focus.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
-	import { useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
 	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -148,6 +149,8 @@
 	const {isOn: isHover, config: hoverState} = useStateFlag(props, {state: 'hover'})
 	useStateEffect(props, isHover, undefined, hoverState, undefined)
 	const {filterProps} = useProps<IRadioProps>(props)
+
+	const wasPropPassed = usePassedProps(props)
 
 	/*********************************************************
 	 * DOM refs
@@ -201,7 +204,7 @@
 		return origamInputRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'id', 'focused'])
 	})
 	const radioBtnProps = computed(() => {
-		return origamRadioBtnRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'id', 'disabled', 'readonly', 'error'])
+		return pickPassed(origamRadioBtnRef.value?.filterProps(props, ['modelValue', 'class', 'style', 'id', 'disabled', 'readonly', 'error']) ?? {}, wasPropPassed)
 	})
 
 	/*********************************************************

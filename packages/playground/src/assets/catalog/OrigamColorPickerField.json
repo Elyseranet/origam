@@ -180,6 +180,189 @@
       "source": "types"
     },
     {
+      "name": "inputMode",
+      "label": "inputMode",
+      "tsType": "TTextFieldInputMode | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "hasFactoryDefault": false,
+      "options": [
+        "none",
+        "text",
+        "email",
+        "search",
+        "tel",
+        "url",
+        "decimal",
+        "numeric"
+      ],
+      "control": "select",
+      "source": "alias"
+    },
+    {
+      "name": "pattern",
+      "label": "pattern",
+      "tsType": "string | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "maxlength",
+      "label": "maxlength",
+      "tsType": "string | number | undefined",
+      "runtimeType": [
+        "Number",
+        "String"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "minlength",
+      "label": "minlength",
+      "tsType": "string | number | undefined",
+      "runtimeType": [
+        "Number",
+        "String"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "spellcheck",
+      "label": "spellcheck",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
+    },
+    {
+      "name": "autocomplete",
+      "label": "autocomplete",
+      "tsType": "string | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "description": "Native `<input>` attributes (#1857) — relayed as-is to the input.\n`autocomplete` is the NATIVE string (`'off'`, `'email'`, …):\n`ISelectProps` keeps its own boolean (combobox mode) and omits this one.\n`size` (the HTML character-width attribute) is deliberately absent:\nit collides with the DS `size` rung.",
+      "source": "types"
+    },
+    {
+      "name": "autocapitalize",
+      "label": "autocapitalize",
+      "tsType": "TTextFieldAutocapitalize | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "hasFactoryDefault": false,
+      "options": [
+        "none",
+        "off",
+        "on",
+        "sentences",
+        "words",
+        "characters"
+      ],
+      "control": "select",
+      "source": "alias"
+    },
+    {
+      "name": "enterkeyhint",
+      "label": "enterkeyhint",
+      "tsType": "TTextFieldEnterKeyHint | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "hasFactoryDefault": false,
+      "options": [
+        "search",
+        "enter",
+        "done",
+        "go",
+        "next",
+        "previous",
+        "send"
+      ],
+      "control": "select",
+      "source": "alias"
+    },
+    {
+      "name": "min",
+      "label": "min",
+      "tsType": "string | number | undefined",
+      "runtimeType": [
+        "Number",
+        "String"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "max",
+      "label": "max",
+      "tsType": "string | number | undefined",
+      "runtimeType": [
+        "Number",
+        "String"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "step",
+      "label": "step",
+      "tsType": "string | number | undefined",
+      "runtimeType": [
+        "Number",
+        "String"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "list",
+      "label": "list",
+      "tsType": "string | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "multiple",
+      "label": "multiple",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
+    },
+    {
+      "name": "accept",
+      "label": "accept",
+      "tsType": "string | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
       "name": "modelModifiers",
       "label": "modelModifiers",
       "tsType": "string | boolean | undefined",

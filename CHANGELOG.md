@@ -16,6 +16,29 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.3] - 2026-12-09
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- `border` (tous les composants qui consomment `useBorder`, 69 au total) : une bordure posée sans couleur explicite (`border`, `thin`, `thick`, un nombre, une direction, `borderTop`…) ne pose plus `border-color: currentColor` en ligne. La couleur vient du jeton de bordure du composant, sinon du `currentColor` initial du CSS. Depuis 2.48.8, le style en ligne écrasait ces jetons. Un `borderColor` explicite ou une couleur dans le shorthand (`2px solid #00c800`) gagne toujours (#1847, #1853).
+
+### Fixed
+
+- `OrigamBtnToggle` : le segment actif retrouve son fond et sa couleur d'état actif. Régression de 2.50.1 (#1239) : le relais par `filterPropsOf` transmettait les `false` par défaut des props booléennes, que `OrigamBtnGroup` prenait pour des props passées et imposait aux boutons au-dessus du thème. Seules les props réellement posées sont relayées (#1848).
+- `OrigamRadioGroup`, `OrigamCheckboxGroup` : les props posées par le thème sur `origam-selection-control` atteignent désormais les contrôles d'un groupe (même cause, même correctif sur 7 sites de relais) (#1854).
+- `OrigamPasswordField` relaie à son `<input>` les attributs natifs typés sur `OrigamTextField` ; ils étaient avalés (#1850).
+
+
+### Added
+
+- `OrigamTextField` : prop typée `inputMode` (`none | text | decimal | numeric | tel | search | email | url`), relayée à l'`<input>`. Le type la refusait alors que l'attribut passait au runtime ; `inputmode="numeric"` n'était plus accepté par vue-tsc depuis la publication des `.vue.d.ts` en 2.50.1 (#1850).
+- `OrigamTextField` : prop typée `pattern` (string), relayée à l'`<input>` ; `vue-tsc` la refusait alors que l'attribut passait au runtime (#1850).
+- `OrigamTextField` : props typées `maxlength`, `minlength` (nombre ou chaîne) et `spellcheck` (booléen, sans valeur par défaut : le navigateur décide), relayées à l'`<input>` (#1850). `maxlength` est lu depuis la prop et non plus depuis `$attrs` pour le maximum du compteur : même comportement.
+- `OrigamTextField` : props typées `autocomplete` (chaîne native), `autocapitalize`, `enterkeyhint`, `min`, `max`, `step`, `list`, `multiple`, `accept`, relayées à l'`<input>` (#1857). `OrigamSelect` exclut `autocomplete` de l'héritage et garde son booléen combobox (il n'est pas relayé comme `autocomplete="true"`). `size` reste volontairement non déclaré : il entre en collision avec la prop `size` du DS. `OrigamPasswordField` relaie les attributs pertinents à son `<input>` et n'hérite pas de `min`/`max`/`step`/`list`/`multiple`/`accept`.
+- `variant` d'`OrigamBtn`, `OrigamBtnGroup`, `OrigamBtnToggle`, `OrigamKbd` et `OrigamBlockquote` accepte désormais, en plus des variants intégrés (autocomplétion conservée), un nom de preset déclaré par un thème (`theme.variants`). vue-tsc refusait ces noms depuis la publication des `.vue.d.ts` en 2.50.1 (#1849).
+
+---
+
 ## [2.50.2] - 2026-12-07
 
 ### Changed — rendus et comportements modifiés (à lire avant de monter de version)

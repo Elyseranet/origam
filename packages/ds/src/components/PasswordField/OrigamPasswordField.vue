@@ -130,6 +130,14 @@
 									:placeholder="placeholder"
 									:readonly="isReadonly"
 									:role="role"
+									:inputmode="inputMode"
+									:pattern="pattern"
+									:maxlength="maxlength"
+									:minlength="minlength"
+									:spellcheck="spellcheck"
+									:autocomplete="autocomplete"
+									:autocapitalize="autocapitalize"
+									:enterkeyhint="enterkeyhint"
 									:size="1"
 									:type="currentType"
 									:value="model"
@@ -351,6 +359,7 @@
 	 ********************************************************/
 	const props = withDefaults(defineProps<IPasswordFieldProps>(), {
 		eager: true,
+		spellcheck: undefined,
 		offIcon: 'mdi:mdi-eye-off',
 		onIcon: 'mdi:mdi-eye-outline',
 		menuProps: () => ({
