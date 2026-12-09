@@ -16,6 +16,16 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.4] - 2026-12-09
+
+### Fixed
+
+- Composants composites (30, dont `OrigamTextField`, `OrigamSelect`, `OrigamNumberField`, `OrigamPasswordField`, `OrigamFileField`, `OrigamSwitch`, `OrigamMenu`, `OrigamDialog`, `OrigamTooltip`, `OrigamSnackbar`, `OrigamDataTable`, `OrigamCarousel`, `OrigamPicker`, `OrigamProgress`, `OrigamRatingField`) : un thème posé sur un composant enfant (`origam-input`, `origam-field`, `origam-overlay`, `origam-label`…) l'atteint désormais. Le relais par `filterPropsOf` / `filterProps` transmettait les défauts du parent (`false` des booléens, `withDefaults`), que l'enfant prenait pour des valeurs saisies. `pickPassed` ne relaie plus que les props réellement posées, ou un défaut du parent qui diffère de celui de l'enfant. Une valeur écrite sur le parent gagne toujours (#1862).
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- Un thème qui style un composant enfant voit ce style apparaître aussi à l'intérieur des composites qui l'utilisent. Seule exception : `OrigamAppBar` garde sa Toolbar interne hors du thème `origam-toolbar` ; une app bar se thème via `origam-app-bar` (#1862).
+
 ## [2.50.3] - 2026-12-09
 
 ### Changed — rendus et comportements modifiés (à lire avant de monter de version)
