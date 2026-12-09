@@ -20,6 +20,7 @@
 						:class="imgPictureClasses"
 						:crossorigin="crossorigin"
 						:draggable="draggable"
+						:fetchpriority="fetchpriority"
 						:loading="nativeLoading"
 						:referrerpolicy="referrerpolicy"
 						:sizes="sizes"
@@ -504,6 +505,7 @@
 		return [
 			'origam-img',
 			{'origam-img--booting': !isBooted.value},
+			{'origam-img--intrinsic': !normalisedSrc.value.aspectRatio},
 			colorClasses.value,
 			roundedClasses.value,
 			borderClasses.value,
@@ -587,6 +589,14 @@
 
 		&--rounded-x-large {
 			border-radius: var(--origam-radius---2xl, 24px);
+		}
+
+		// #1861 — no ratio given: the box is sized by the image itself, so before
+		// (or without) JS the picture stays in flow instead of an absolute 0px hole.
+		&--booting#{&}--intrinsic &__picture {
+			position: static;
+			width: 100%;
+			height: auto;
 		}
 
 		&__picture {

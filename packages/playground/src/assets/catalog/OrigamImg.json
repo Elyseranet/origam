@@ -103,6 +103,21 @@
       "source": "alias"
     },
     {
+      "name": "fetchpriority",
+      "label": "fetchpriority",
+      "tsType": "\"high\" | \"low\" | \"auto\" | undefined",
+      "runtimeType": null,
+      "required": false,
+      "hasFactoryDefault": false,
+      "options": [
+        "high",
+        "low",
+        "auto"
+      ],
+      "control": "select",
+      "source": "types"
+    },
+    {
       "name": "referrerpolicy",
       "label": "referrerpolicy",
       "tsType": "\"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\" | undefined",
