@@ -26,7 +26,7 @@
 
 	import { useProgress } from '../../composables/Progress/progress.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
-	import { pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
@@ -117,7 +117,13 @@
 	const wasPropPassed = usePassedProps(props)
 
 	const progressProps = computed(() => {
-		return pickPassed((origamProgressRef.value as any)?.filterProps(props) ?? {}, wasPropPassed, progressComponent.value)
+		/*********************************************************
+		 * Literal child names: the unconsumed-props guard resolves the relay from them.
+		 * Static definition, not the template ref: the ref is empty on the server (#1880).
+		 ********************************************************/
+		return isCircular.value
+			? pickPassed(filterPropsOf(OrigamProgressCircular, props), wasPropPassed, OrigamProgressCircular)
+			: pickPassed(filterPropsOf(OrigamProgressLinear, props), wasPropPassed, OrigamProgressLinear)
 	})
 
 	/*********************************************************
