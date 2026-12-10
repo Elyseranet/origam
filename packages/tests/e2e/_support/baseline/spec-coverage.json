@@ -6,7 +6,6 @@
     "home-playground.spec.ts",
     "installation.spec.ts",
     "marketing-nav-locale.spec.ts",
-    "marketing-theme-builder.spec.ts",
     "marketing-theming-isolation.spec.ts",
     "marketing-theming-theme-bg-and-triggers.spec.ts",
     "marketing-theming-toggle-vs-split-parity.spec.ts",
