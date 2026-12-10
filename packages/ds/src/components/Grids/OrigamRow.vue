@@ -303,10 +303,6 @@
 
 		--origam-row---box-sizing: border-box;
 
-		--origam-row---padding-block-start: 0;
-		--origam-row---padding-block-end: 0;
-		--origam-row---padding-inline-start: 0;
-		--origam-row---padding-inline-end: 0;
 
 		--origam-row---density: 0px;
 
