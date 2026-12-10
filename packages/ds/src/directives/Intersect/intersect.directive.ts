@@ -2,6 +2,45 @@ import { SUPPORTS_INTERSECTION } from '../../consts/Commons/commons.const'
 import type { IIntersectDirectiveBinding, IIntersectHtmlElement } from '../../interfaces/Commons/intersect.interface'
 import { unmountIntersect, warnIntersectTupleBinding } from '../../utils/Commons/intersect.util'
 
+/*********************************************************
+ * sharedObserver — un seul IntersectionObserver par jeu d'options (#1725)
+ *
+ * @description
+ * Un observer par element coutait N observers pour N images. Les elements
+ * partageant les memes `options` partagent l'observer ; chaque element garde
+ * son callback dans un WeakMap, et ne recoit que ses propres entrees.
+ * @description
+ * Un `root` (element) n'est pas serialisable en cle : cet element garde son
+ * propre observer. `ctor` invalide le cache si IntersectionObserver est remplace
+ * (polyfill, doublure de test).
+ *
+ * @description
+ * shortcut: l'observer d'un jeu d'options n'est jamais deconnecte (une poignee
+ * de jeux distincts au plus) ; a revoir si `options` devient dynamique.
+ ********************************************************/
+const pools = new Map<string, { ctor: typeof IntersectionObserver, observer: IntersectionObserver, callbacks: WeakMap<Element, (entries: Array<IntersectionObserverEntry>, observer: IntersectionObserver) => void> }>()
+
+function sharedObserver (options: IntersectionObserverInit, el: Element, callback: (entries: Array<IntersectionObserverEntry>, observer: IntersectionObserver) => void) {
+    if (options.root) return new IntersectionObserver(callback, options)
+
+    const key = JSON.stringify(options)
+    let pool = pools.get(key)
+
+    if (!pool || pool.ctor !== IntersectionObserver) {
+        const callbacks = new WeakMap<Element, (entries: Array<IntersectionObserverEntry>, observer: IntersectionObserver) => void>()
+        const observer = new IntersectionObserver((entries, obs) => {
+            for (const entry of entries) callbacks.get(entry.target)?.([entry], obs)
+        }, options)
+
+        pool = { ctor: IntersectionObserver, observer, callbacks }
+        pools.set(key, pool)
+    }
+
+    pool.callbacks.set(el, callback)
+
+    return pool.observer
+}
+
 export const Intersect = {
     mounted (el: IIntersectHtmlElement, binding: IIntersectDirectiveBinding) {
         if (!SUPPORTS_INTERSECTION) return
@@ -39,7 +78,7 @@ export const Intersect = {
             ? value
             : {options: {threshold: 0.1}}
 
-        const observer = new IntersectionObserver((
+        const observer = sharedObserver(options, el, (
             initialEntries: Array<IntersectionObserverEntry> | undefined,
             observer: IntersectionObserver
         ) => {
@@ -67,7 +106,7 @@ export const Intersect = {
 
             if (isIntersecting && modifiers.once) unmountIntersect(el, binding)
             else _observe.init = true
-        }, options)
+        })
 
         el._observe = Object(el._observe)
         el._observe![binding.instance!.$.uid] = {init: false, observer, binding}
