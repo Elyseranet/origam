@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.9',
+        date: '2026-12-10',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2509.summary',
+        summaryFallback: '1 change, 3 fixes and 3 breaking or removed items. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2509.h1', textFallback: 'OrigamSlideGroup défile vers l\'élément réel de l\'item sélectionné, plus children[index] (#1408).' },
+            { type: 'changed', textKey: 'changelog.versions.v2509.h2', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'deprecated', textKey: 'changelog.versions.v2509.h3', textFallback: 'useFocus : fondu dans useStateFlag (state: \'focus\').' },
+            { type: 'fixed', textKey: 'changelog.versions.v2509.h4', textFallback: 'Overlays : connectedLocationStrategy n\'appelle plus updateLocation sur deux frames (#1409).' },
+            { type: 'deprecated', textKey: 'changelog.versions.v2509.h5', textFallback: 'Jetons : la famille --origam-bottom-bar---* (alias), --origam-media-scrubber---primary (utiliser ---color)…' },
+            { type: 'fixed', textKey: 'changelog.versions.v2509.h6', textFallback: 'OrigamDataTable trie selon la locale active (#1407).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.8',
         date: '2026-12-10',
         type: 'patch',

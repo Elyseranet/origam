@@ -16,6 +16,26 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.9] - 2026-12-10
+
+### Fixed
+
+- `OrigamSlideGroup` défile vers l'élément réel de l'item sélectionné, plus `children[index]` (#1408).
+- Overlays : `connectedLocationStrategy` n'appelle plus `updateLocation` sur deux frames (#1409).
+- `OrigamDataTable` trie selon la locale active (#1407).
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- Groupes (`OrigamTabs`, `OrigamBtnToggle`, `OrigamItemGroup`…) : un groupe `mandatory` sélectionne un autre élément quand celui qui était choisi disparaît (#1411).
+- `OrigamDatePicker` en `multiple` : ctrl/cmd + shift + clic ajoute une plage aux dates déjà choisies ; shift seul remplace toujours la sélection par une plage (#1407).
+- `useStateEffect` gère désormais le dégradé, comme `useColorEffect` ; la résolution de couleur est partagée (#541).
+
+### Removed
+
+- `useFocus` : fondu dans `useStateFlag` (`state: 'focus'`). La classe `--focused` ne change pas (#542).
+- Jetons : la famille `--origam-bottom-bar---*` (alias), `--origam-media-scrubber---primary` (utiliser `---color`), `--origam-toolbar__title---margin-inline-start`. `--origam-appbar---backdrop-filter` devient `--origam-toolbar---backdrop-filter` (#598, #607).
+- Chemins profonds : les interfaces d'Icon, ItemGroup, ListGroup et Transition sont réparties dans un fichier par surface ; les noms et les exports du barrel ne changent pas (#364).
+
 ## [2.50.8] - 2026-12-10
 
 ### Added
