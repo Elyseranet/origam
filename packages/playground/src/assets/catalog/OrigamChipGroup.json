@@ -5,16 +5,6 @@
   "label": "ChipGroup",
   "props": [
     {
-      "name": "column",
-      "label": "column",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
       "name": "filter",
       "label": "filter",
       "tsType": "boolean | undefined",
@@ -989,6 +979,16 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "wrap",
+      "label": "wrap",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
       "source": "types"
     },
     {

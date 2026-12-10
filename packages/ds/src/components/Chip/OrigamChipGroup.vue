@@ -145,9 +145,6 @@
 	const chipGroupClasses = computed(() => {
 		return [
 			'origam-chip-group',
-			{
-				'origam-chip-group--column': props.column
-			},
 			marginClasses.value,
 			paddingClasses.value,
 			borderClasses.value,

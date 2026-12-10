@@ -22,7 +22,6 @@ import type {
 } from '../Commons/state-effect.interface'
 
 export interface IChipGroupProps extends ICommonsComponentProps, ITagProps, IGroupProps, IColorProps, IBgColorProps, IMarginProps, IPaddingProps, IBorderProps, IRoundedProps, ISlideGroupProps {
-    column?: boolean
     filter?: boolean
     valueComparator?: (a: any, b: any) => boolean
     active?: IActiveState
