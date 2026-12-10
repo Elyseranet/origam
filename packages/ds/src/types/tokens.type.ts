@@ -2556,6 +2556,7 @@ export type TTokenName =
   | '--origam-selection-control__icon---opacity-active'
   | '--origam-selection-control__input---backdrop-filter'
   | '--origam-selection-control__input---border-radius'
+  | '--origam-selection-control__input---opacity-disabled'
   | '--origam-selection-control__input---overlay-background-color'
   | '--origam-selection-control__input---overlay-opacity-focus'
   | '--origam-selection-control__input---overlay-opacity-hover'

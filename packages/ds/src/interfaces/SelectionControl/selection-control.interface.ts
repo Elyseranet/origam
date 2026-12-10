@@ -12,6 +12,7 @@ import type { IElevationProps } from '../Commons/elevation.interface'
 import type { IHoverProps } from '../Commons/hover.interface'
 import type { IRippleProps } from "../Commons/ripple.interface";
 import type { IRoundedProps } from '../Commons/rounded.interface'
+import type { ITypographyProps } from '../Commons/typography.interface'
 import type { TColor } from '../../types/Commons/color.type'
 import type { TIcon } from '../../types/Icon/icon.type'
 
@@ -26,7 +27,7 @@ import type { TIcon } from '../../types/Icon/icon.type'
  * forward these values down automatically through `filterProps` without
  * any additional wiring.
  */
-export interface ISelectionControlProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IHoverProps, IDensityProps, IBorderProps, IRoundedProps, IElevationProps, IRippleProps {
+export interface ISelectionControlProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IHoverProps, IDensityProps, IBorderProps, IRoundedProps, IElevationProps, IRippleProps, Pick<ITypographyProps, 'fontWeight'> {
     label?: string
     trueValue?: any
     falseValue?: any
