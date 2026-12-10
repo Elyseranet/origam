@@ -15,10 +15,15 @@ import {
 } from './color.util'
 import { isGradient, resolveGradient } from './gradient.util'
 
-// #541 — l'UNIQUE algorithme de resolution couleur (fond + premier plan +
-// degrades + auto-contraste). `useColorEffect` et `useStateEffect` l'appellent
-// tous les deux ; avant, chacun en portait une copie (celle de stateEffect
-// sans les degrades). Fonctions pures : jamais de `ref`, jamais de props.
+/*********************************************************
+ * color-effect
+ *
+ * @description
+ * #541 — l'UNIQUE algorithme de resolution couleur (fond + premier plan +
+ * degrades + auto-contraste). `useColorEffect` et `useStateEffect` l'appellent
+ * tous les deux ; avant, chacun en portait une copie (celle de stateEffect
+ * sans les degrades). Fonctions pures : jamais de `ref`, jamais de props.
+ ********************************************************/
 
 /*********************************************************
  * resolveBackground

@@ -4,15 +4,19 @@ import type {
 } from '../Commons/commons.interface'
 import type { IGroupItemProps } from '../Commons/group.interface'
 
-/**
+/*********************************************************
+ * IItemGroupItemProps
+ *
+ * @description
  * Props for `<OrigamItemGroupItem>` — a single registered item inside the group.
  * Named `IItemGroupItemProps` to avoid collision with the existing
  * `IItemProps` in `Commons/item.interface.ts` (the data-normalisation
  * mixin shared by List/Select/Menu — unrelated to this component
  * despite the name overlap).
  *
+ * @description
  * `tag` shadowed locally — see the note on `IItemGroupProps`.
- */
+ ********************************************************/
 export interface IItemGroupItemProps extends ICommonsComponentProps, ITagProps, IGroupItemProps {
 }
 
@@ -31,8 +35,13 @@ export interface IItemGroupItemEmits {
     (e: 'group:selected', value: { value: boolean }): void
 }
 
-/** Scope forwarded to `<OrigamItemGroupItem>`'s `default` slot — the resolved
- *  selection state from the enclosing `<OrigamItemGroup>`. */
+/*********************************************************
+ * IItemGroupItemSlotProps
+ *
+ * @description
+ * Scope forwarded to `<OrigamItemGroupItem>`'s `default` slot — the resolved
+ * selection state from the enclosing `<OrigamItemGroup>`.
+ ********************************************************/
 export interface IItemGroupItemSlotProps {
     isSelected: boolean
     selectedClass: Array<string | undefined> | false
@@ -42,7 +51,12 @@ export interface IItemGroupItemSlotProps {
     disabled: boolean | undefined
 }
 
-/** Slot signatures for `<OrigamItemGroupItem>`. */
+/*********************************************************
+ * IItemGroupItemSlots
+ *
+ * @description
+ * Slot signatures for `<OrigamItemGroupItem>`.
+ ********************************************************/
 export interface IItemGroupItemSlots {
     default?: (data: IItemGroupItemSlotProps) => any
 }

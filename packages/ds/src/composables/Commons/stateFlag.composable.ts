@@ -140,8 +140,10 @@ export function useStateFlag<S extends TStateName> (
              * `IActiveProps.activeClass` already declare these two exact
              * members. `stateEffect.composable.ts` casts the same way for
              * `status`. `any` would have silently accepted a typo here.
+             *
+             * @description
+             * `focus` has no `*Class` prop (useFocus never had one).
              ********************************************************/
-            // `focus` has no `*Class` prop (useFocus never had one).
             let extraClass: string | undefined
             if (state === 'hover') extraClass = (props as IHoverProps).hoverClass
             else if (state === 'active') extraClass = (props as IActiveProps).activeClass

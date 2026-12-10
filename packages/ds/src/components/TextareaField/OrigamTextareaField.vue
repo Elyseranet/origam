@@ -278,7 +278,7 @@
 	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTextareaRich } from '../../composables/TextareaField/textarea-field-rich.composable'
-	import { useThemeState } from '../../composables/Commons/theme.composable'
+	import { useThemeState } from '../../composables/Commons/themeState.composable'
 	import { useTypography } from '../../composables/Commons/typography.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 

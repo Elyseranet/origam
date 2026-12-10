@@ -17,7 +17,12 @@ export interface IListActivatorProps extends ICommonsComponentProps, ITagProps {
  ********************************************************/
 export interface IListActivatorEmits {}
 
-/** Slot signatures for `<OrigamListGroupActivator>`. */
+/*********************************************************
+ * IListActivatorSlots
+ *
+ * @description
+ * Slot signatures for `<OrigamListGroupActivator>`.
+ ********************************************************/
 export interface IListActivatorSlots {
     default?: () => any
 }
