@@ -1,8 +1,8 @@
 {
   "kind": "const",
-  "exportedAt": "2026-12-10T09:27:54.536Z",
-  "sourceCommit": "7190ea843",
-  "entryCount": 459,
+  "exportedAt": "2026-12-10T10:00:32.170Z",
+  "sourceCommit": "3aebf55f8",
+  "entryCount": 460,
   "entries": [
     {
       "entry": {
@@ -26525,6 +26525,62 @@
       },
       "props": [],
       "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "state-flag-class-suffix",
+        "name": "STATE_FLAG_CLASS_SUFFIX",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const STATE_FLAG_CLASS_SUFFIX: Record<TStateName, string> = {\n    hover: 'hover',\n    active: 'active',\n    focus: 'focused'\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Commons/state-flag.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "hover: 'hover'",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "active: 'active'",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "focus: 'focused'",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
       "params": [],
       "returns": [],
       "emits": [],

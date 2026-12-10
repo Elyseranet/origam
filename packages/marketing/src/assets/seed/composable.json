@@ -1,7 +1,7 @@
 {
   "kind": "composable",
-  "exportedAt": "2026-12-10T09:27:54.501Z",
-  "sourceCommit": "7190ea843",
+  "exportedAt": "2026-12-10T10:00:32.134Z",
+  "sourceCommit": "3aebf55f8",
   "entryCount": 142,
   "entries": [
     {
@@ -11111,7 +11111,7 @@
         },
         {
           "name": "options",
-          "type": "{\n        transform?: (item: T) => Record<string, unknown>\n        sortFunctions?: Ref<Record<string, TDataTableCompareFunction> | undefined>\n        sortRawFunctions?: Ref<Record<string, TDataTableCompareFunction> | undefined>\n    }",
+          "type": "{\n        transform?: (item: T) => Record<string, unknown>\n        sortFunctions?: Ref<Record<string, TDataTableCompareFunction> | undefined>\n        sortRawFunctions?: Ref<Record<string, TDataTableCompareFunction> | undefined>\n        locale?: Ref<string | undefined>\n    }",
           "required": false,
           "default_value": null,
           "position": 3,
