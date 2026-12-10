@@ -205,7 +205,8 @@ test.describe('Theme Builder · structure (UI validée)', () => {
 
         await page.locator('[data-cy="theming-view-code"]').click()
         const block = page.locator('[data-cy="theming-generated-code"]')
-        await expect(block).toContainText('"light"')
+        // #1769 : le mode clair est l'entrée de base, sans `mode` ; seule l'entrée sombre porte `mode: "dark"`.
+        await expect(block).toContainText('name: "my-theme"')
         await expect(block).not.toContainText('"dark"')
         await page.locator('[data-cy="theming-code-mode-dark"]').click()
         await expect(block).toContainText('"dark"')
