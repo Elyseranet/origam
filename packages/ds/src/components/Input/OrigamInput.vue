@@ -102,7 +102,7 @@
 	import { computed, StyleValue, toRef, useSlots } from 'vue'
 	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
-	import { OrigamMessages } from '../../components/Messages'
+	import OrigamMessages from '../../components/Messages/OrigamMessages.vue'
 	import vContrast from '../../directives/Contrast/contrast.directive'
 
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'

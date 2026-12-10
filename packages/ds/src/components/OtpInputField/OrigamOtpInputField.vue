@@ -157,7 +157,7 @@
 	import OrigamField from '../Field/OrigamField.vue'
 	import OrigamOverlay from '../Overlay/OrigamOverlay.vue'
 	import OrigamProgress from '../Progress/OrigamProgress.vue'
-	import { OrigamMessages } from "../../components/Messages"
+	import OrigamMessages from '../../components/Messages/OrigamMessages.vue'
 
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'

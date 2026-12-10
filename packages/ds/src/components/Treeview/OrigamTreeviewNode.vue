@@ -107,7 +107,7 @@
   import { useStyle } from '../../composables/Commons/style.composable'
 
   import type { ITreeviewNodeEmits, ITreeviewNodeProps, ITreeviewNodeSlots } from '../../interfaces/Treeview/treeview-node.interface'
-  import { OrigamIcon } from "../Icon";
+  import OrigamIcon from '../Icon/OrigamIcon.vue'
 
   defineOptions({ name: 'OrigamTreeviewNode' })
 

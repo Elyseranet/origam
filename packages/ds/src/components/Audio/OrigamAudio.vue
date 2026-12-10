@@ -253,10 +253,11 @@
 		watch
 	} from 'vue'
 
-	import { OrigamIcon } from '../Icon'
-	import { OrigamList, OrigamListItem } from '../List'
-	import { OrigamMediaController } from '../Media'
-	import { OrigamSliderField } from '../SliderField'
+	import OrigamIcon from '../Icon/OrigamIcon.vue'
+	import OrigamList from '../List/OrigamList.vue'
+	import OrigamListItem from '../List/OrigamListItem.vue'
+	import OrigamMediaController from '../Media/OrigamMediaController.vue'
+	import OrigamSliderField from '../SliderField/OrigamSliderField.vue'
 
 	import { useUnsupportedProp } from '../../composables/Commons/unsupportedProp.composable'
 	import { useBorder } from '../../composables/Commons/border.composable'

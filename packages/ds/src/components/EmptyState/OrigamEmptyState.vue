@@ -60,7 +60,7 @@
 		useSlots
 	} from 'vue'
 
-	import { OrigamIcon } from '../Icon'
+	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
 	import { useTypography } from '../../composables/Commons/typography.composable'
 

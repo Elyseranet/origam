@@ -1,4 +1,4 @@
-import type { TSemanticLeaf } from "../../types";
+import type { TSemanticLeaf } from '../../types/Commons/semantic-tree.type'
 
 export interface ISemanticTree {
   [key: string]: TSemanticLeaf | ISemanticTree

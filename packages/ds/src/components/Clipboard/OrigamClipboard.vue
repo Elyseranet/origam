@@ -51,8 +51,8 @@
 		type StyleValue
 	} from 'vue'
 
-	import { OrigamBtn } from '../Btn'
-	import { OrigamTooltip } from '../Tooltip'
+	import OrigamBtn from '../Btn/OrigamBtn.vue'
+	import OrigamTooltip from '../Tooltip/OrigamTooltip.vue'
 
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'

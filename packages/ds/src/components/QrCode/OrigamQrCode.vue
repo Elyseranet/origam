@@ -56,8 +56,8 @@
 		watchEffect
 	} from 'vue'
 
-	import { OrigamAvatar } from '../Avatar'
-	import { OrigamIcon } from '../Icon'
+	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
+	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useBorder } from '../../composables/Commons/border.composable'

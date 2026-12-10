@@ -1,5 +1,6 @@
 import type { InjectionKey } from 'vue'
-import { OrigamClassIcon, OrigamSvgIcon } from '../../components/Icon'
+import OrigamClassIcon from '../../components/Icon/OrigamClassIcon.vue'
+import OrigamSvgIcon from '../../components/Icon/OrigamSvgIcon.vue'
 
 import type { IIconSet } from '../../interfaces/Icon/icon.interface'
 
