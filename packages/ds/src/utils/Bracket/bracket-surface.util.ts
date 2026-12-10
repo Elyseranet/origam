@@ -1,7 +1,7 @@
 import { convertToUnit } from '../Commons/commons.util'
 import { isCssColor, isIntent, tokenForegroundForIntent, tokenStylesForIntent } from '../Commons/color.util'
-import { BORDER_LOGICAL_AXIS_MAP, BORDER_POSITION_MAP } from '../../consts/Commons/border.const'
-import { ROUNDED_CORNER_MAP } from '../../consts/Commons/spacing.const'
+import { BORDER_LOGICAL_AXIS_MAP, BORDER_LOGICAL_SIDE_MAP, BORDER_POSITION_MAP } from '../../consts/Commons/border.const'
+import { ROUNDED_CORNER_MAP, ROUNDED_LOGICAL_CORNER_MAP } from '../../consts/Commons/spacing.const'
 
 import type { IBracketSurfaceInput } from '../../interfaces/Bracket/bracket-surface.interface'
 import type { TBracketBorder, TBracketColor, TBracketElevation, TBracketRounded } from '../../types/Bracket/bracket.type'
@@ -191,36 +191,18 @@ export function bracketSurfaceVars (input: IBracketSurfaceInput): Record<string,
         if (width) vars[`--origam-bracket-match---border-${axis}-width`] = width
     })
 
-    /*********************************************************
-     * LOGICAL PER-SIDE — BLOCK AXIS ONLY (#1013)
-     *
-     * @description
-     * `BORDER_LOGICAL_SIDE_MAP` is deliberately NOT iterated here: it
-     * carries all four logical edges, and this layer can only honour the
-     * two BLOCK ones. See `IBracketSurfaceInput` for the measurement —
-     * `block-start`/`block-end` are `top`/`bottom` invariantly in
-     * `horizontal-tb` (which this component's sheet already assumes for
-     * `borderBlock`), whereas `inline-start`/`inline-end` flip under RTL
-     * and no `var()` fallback chain can express that.
-     *
-     * @description
-     * The two inline edges are removed from Bracket's prop surface by
-     * `Omit<>` instead, so nothing is declared-but-ignored. Filtering the
-     * shared map here would silently DROP two declared props — the exact
-     * failure this ticket exists to remove — so the restriction lives in
-     * the TYPE, and this loop names its two edges explicitly.
-     ********************************************************/
-    const BLOCK_EDGES = [
-        {edge: 'block-start', widthProp: 'borderBlockStart', colorProp: 'borderBlockStartColor'},
-        {edge: 'block-end', widthProp: 'borderBlockEnd', colorProp: 'borderBlockEndColor'}
-    ] as const
-
-    BLOCK_EDGES.forEach(({edge, widthProp, colorProp}) => {
+    BORDER_LOGICAL_SIDE_MAP.forEach(({side, widthProp, colorProp}) => {
         const width = resolveBracketBorderWidth(input[widthProp])
-        if (width) vars[`--origam-bracket-match---border-${edge}-width`] = width
+        if (width) vars[`--origam-bracket-match---border-${side}-width`] = width
 
         const edgeColor = resolveBracketBorderColor(input[colorProp])
-        if (edgeColor) vars[`--origam-bracket-match---border-${edge}-color`] = edgeColor
+        if (edgeColor) vars[`--origam-bracket-match---border-${side}-color`] = edgeColor
+    })
+
+    ROUNDED_LOGICAL_CORNER_MAP.forEach(({corner, prop}) => {
+        const resolved = resolveBracketRadius(input[prop])
+
+        if (resolved) vars[`--origam-bracket-match---border-${corner}-radius`] = resolved
     })
 
     return vars

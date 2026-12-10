@@ -296,12 +296,12 @@ describe('OrigamBracketMatch — logical-per-side border, BLOCK axis only (#1013
         wrapper.unmount()
     })
 
-    it('⛔ the two INLINE edges emit nothing — Omit<>-ed, never declared-and-ignored', () => {
+    it('the two INLINE edges emit their vars (#1021, mapped by logical longhands in the SCSS)', () => {
         const wrapper = mountMatch({}, { borderInlineStart: 8, borderInlineEnd: 8 })
         const style = (wrapper.element as HTMLElement).getAttribute('style') ?? ''
 
-        expect(style).not.toContain('--origam-bracket-match---border-inline-start-width')
-        expect(style).not.toContain('--origam-bracket-match---border-inline-end-width')
+        expect(style).toContain('--origam-bracket-match---border-inline-start-width: 8px')
+        expect(style).toContain('--origam-bracket-match---border-inline-end-width: 8px')
         wrapper.unmount()
     })
 

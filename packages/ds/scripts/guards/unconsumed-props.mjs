@@ -225,7 +225,13 @@ const PROVEN_CONSUMED_INDIRECTLY = new Set([
     'OrigamBracket.rounded',
     'OrigamBracket.roundedTopLeft', 'OrigamBracket.roundedTopRight',
     'OrigamBracket.roundedBottomLeft', 'OrigamBracket.roundedBottomRight',
-    'OrigamBracket.elevation'
+    'OrigamBracket.elevation',
+    'OrigamBracket.borderBlockStart', 'OrigamBracket.borderBlockEnd',
+    'OrigamBracket.borderBlockStartColor', 'OrigamBracket.borderBlockEndColor',
+    'OrigamBracket.borderInlineStart', 'OrigamBracket.borderInlineEnd',
+    'OrigamBracket.borderInlineStartColor', 'OrigamBracket.borderInlineEndColor',
+    'OrigamBracket.roundedStartStart', 'OrigamBracket.roundedStartEnd',
+    'OrigamBracket.roundedEndStart', 'OrigamBracket.roundedEndEnd'
 ])
 
 const currentIds = new Set()

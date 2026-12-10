@@ -387,39 +387,44 @@
 		// A consumer then setting `---border-width: 3px` on a wrapper would move
 		// the shorthand and nothing else — the four sides would stay pinned at 1px.
 		border-block-width: var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px));
-		border-inline-width: var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px));
 
-		// #1013 — le rung `---border-block-{start,end}-*` s'insere ICI, entre
-		// le physique (plus specifique, gagne) et l'axe (moins specifique).
-		// L'ordre de la chaine de repli EST la table de precedence de
-		// `useBorder` : physique par cote > logique par cote > axe > global.
-		//
-		// ⛔ Seul l'axe de BLOC est servi. `block-start`/`block-end` valent
-		// invariablement `top`/`bottom` en `horizontal-tb`, hypothese que ces
-		// deux lignes faisaient DEJA pour `---border-block-width`. Les aretes
-		// INLINE basculent en RTL et aucune chaine `var()` ne peut l'exprimer
-		// (la substitution est aveugle au mode d'ecriture) : les 4 props
-		// inline sont retirees de la surface de Bracket par `Omit<>` plutot
-		// que declarees et ignorees. Voir `IBracketSurfaceInput`.
+		// #1021 — l'axe INLINE passe par les longhands LOGIQUES : le navigateur
+		// les mappe selon `dir`, ce qu'une chaine `var()` ne sait pas faire.
+		// Precedence (celle de `useBorder`) : physique par cote > logique par
+		// cote > axe > global. Le physique garde son sens PHYSIQUE : sous
+		// `:dir(rtl)` on echange simplement quel physique alimente start/end.
+		// Les aretes de bloc (top/bottom) sont invariantes en `horizontal-tb`.
 		border-top-width: var(--origam-bracket-match---border-top-width, var(--origam-bracket-match---border-block-start-width, var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px))));
-		border-right-width: var(--origam-bracket-match---border-right-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px)));
 		border-bottom-width: var(--origam-bracket-match---border-bottom-width, var(--origam-bracket-match---border-block-end-width, var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px))));
-		border-left-width: var(--origam-bracket-match---border-left-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px)));
+		border-inline-start-width: var(--origam-bracket-match---border-left-width, var(--origam-bracket-match---border-inline-start-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px))));
+		border-inline-end-width: var(--origam-bracket-match---border-right-width, var(--origam-bracket-match---border-inline-end-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px))));
 
 		border-top-color: var(--origam-bracket-match---border-top-color, var(--origam-bracket-match---border-block-start-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
-		border-right-color: var(--origam-bracket-match---border-right-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12))));
 		border-bottom-color: var(--origam-bracket-match---border-bottom-color, var(--origam-bracket-match---border-block-end-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
-		border-left-color: var(--origam-bracket-match---border-left-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12))));
+		border-inline-start-color: var(--origam-bracket-match---border-left-color, var(--origam-bracket-match---border-inline-start-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
+		border-inline-end-color: var(--origam-bracket-match---border-right-color, var(--origam-bracket-match---border-inline-end-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
 
-		border-top-left-radius: var(--origam-bracket-match---border-top-left-radius, var(--origam-bracket-match---border-radius, 6px));
-		border-top-right-radius: var(--origam-bracket-match---border-top-right-radius, var(--origam-bracket-match---border-radius, 6px));
-		border-bottom-left-radius: var(--origam-bracket-match---border-bottom-left-radius, var(--origam-bracket-match---border-radius, 6px));
-		border-bottom-right-radius: var(--origam-bracket-match---border-bottom-right-radius, var(--origam-bracket-match---border-radius, 6px));
+		border-start-start-radius: var(--origam-bracket-match---border-top-left-radius, var(--origam-bracket-match---border-start-start-radius, var(--origam-bracket-match---border-radius, 6px)));
+		border-start-end-radius: var(--origam-bracket-match---border-top-right-radius, var(--origam-bracket-match---border-start-end-radius, var(--origam-bracket-match---border-radius, 6px)));
+		border-end-start-radius: var(--origam-bracket-match---border-bottom-left-radius, var(--origam-bracket-match---border-end-start-radius, var(--origam-bracket-match---border-radius, 6px)));
+		border-end-end-radius: var(--origam-bracket-match---border-bottom-right-radius, var(--origam-bracket-match---border-end-end-radius, var(--origam-bracket-match---border-radius, 6px)));
+
 		box-shadow: var(--origam-bracket-match---box-shadow, 0 1px 2px rgba(0, 0, 0, 0.06));
 		overflow: hidden;
 		transition: background-color var(--origam-bracket-match---transition-duration, 120ms) ease,
 		border-color var(--origam-bracket-match---transition-duration, 120ms) ease,
 		box-shadow var(--origam-bracket-match---transition-duration, 120ms) ease;
+
+		&:dir(rtl) {
+			border-inline-start-width: var(--origam-bracket-match---border-right-width, var(--origam-bracket-match---border-inline-start-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px))));
+			border-inline-end-width: var(--origam-bracket-match---border-left-width, var(--origam-bracket-match---border-inline-end-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px))));
+			border-inline-start-color: var(--origam-bracket-match---border-right-color, var(--origam-bracket-match---border-inline-start-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
+			border-inline-end-color: var(--origam-bracket-match---border-left-color, var(--origam-bracket-match---border-inline-end-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
+			border-start-start-radius: var(--origam-bracket-match---border-top-right-radius, var(--origam-bracket-match---border-start-start-radius, var(--origam-bracket-match---border-radius, 6px)));
+			border-start-end-radius: var(--origam-bracket-match---border-top-left-radius, var(--origam-bracket-match---border-start-end-radius, var(--origam-bracket-match---border-radius, 6px)));
+			border-end-start-radius: var(--origam-bracket-match---border-bottom-right-radius, var(--origam-bracket-match---border-end-start-radius, var(--origam-bracket-match---border-radius, 6px)));
+			border-end-end-radius: var(--origam-bracket-match---border-bottom-left-radius, var(--origam-bracket-match---border-end-end-radius, var(--origam-bracket-match---border-radius, 6px)));
+		}
 
 		&__meta {
 			display: flex;
