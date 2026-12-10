@@ -1127,8 +1127,8 @@
 			&::-webkit-slider-thumb {
 				-webkit-appearance: none;
 				appearance: none;
-				width: var(--origam-slider-field__thumb---size, 20px);
-				height: var(--origam-slider-field__thumb---size, 20px);
+				width: var(--origam-slider-field__thumb---size, 16px);
+				height: var(--origam-slider-field__thumb---size, 16px);
 				background: transparent;
 				border: none;
 				cursor: grab;
@@ -1136,8 +1136,8 @@
 			}
 
 			&::-moz-range-thumb {
-				width: var(--origam-slider-field__thumb---size, 20px);
-				height: var(--origam-slider-field__thumb---size, 20px);
+				width: var(--origam-slider-field__thumb---size, 16px);
+				height: var(--origam-slider-field__thumb---size, 16px);
 				background: transparent;
 				border: none;
 				cursor: grab;
@@ -1164,8 +1164,8 @@
 		&__thumb {
 			position: absolute;
 			pointer-events: none;
-			width: var(--origam-slider-field__thumb---size, 20px);
-			height: var(--origam-slider-field__thumb---size, 20px);
+			width: var(--origam-slider-field__thumb---size, 16px);
+			height: var(--origam-slider-field__thumb---size, 16px);
 			transform: translate(-50%, -50%);
 			top: 50%;
 			transition: 0.15s 0.05s transform cubic-bezier(0, 0, 0.2, 1);
@@ -1349,7 +1349,7 @@
 			#{$this}__input {
 				inset-inline-start: 0;
 				width: 100%;
-				height: var(--origam-slider-field__thumb---size, 20px);
+				height: var(--origam-slider-field__thumb---size, 16px);
 			}
 		}
 
@@ -1418,7 +1418,7 @@
 			#{$this}__input {
 				writing-mode: vertical-lr;
 				direction: rtl;
-				width: var(--origam-slider-field__thumb---size, 20px);
+				width: var(--origam-slider-field__thumb---size, 16px);
 				height: 100%;
 				top: 0;
 			}
@@ -1690,8 +1690,8 @@
 		transition: 0.3s cubic-bezier(0.25, 0.8, 0.5, 1);
 
 		&__surface {
-			width: var(--origam-slider-field__thumb---size, 20px);
-			height: var(--origam-slider-field__thumb---size, 20px);
+			width: var(--origam-slider-field__thumb---size, 16px);
+			height: var(--origam-slider-field__thumb---size, 16px);
 			border: 1px solid var(--origam-slider-field-thumb__surface---border-color, rgba(0, 0, 0, 0.18));
 			border-radius: 50%;
 			user-select: none;

@@ -81,7 +81,7 @@ describe('OrigamSliderField — #505 thumb-size token wiring', () => {
 
     it('OrigamSliderField.vue reads --origam-slider-field__thumb---size (the exact name now emitted)', () => {
         const src = readFileSync(COMPONENT_FILE, 'utf-8')
-        expect(src).toContain('width: var(--origam-slider-field__thumb---size, 20px);')
+        expect(src).toContain('width: var(--origam-slider-field__thumb---size, 16px);')
     })
 
     it('no longer writes an unconditional JS inline override for thumb-size', () => {
