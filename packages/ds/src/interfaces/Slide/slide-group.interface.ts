@@ -20,6 +20,7 @@ export interface ISlideGroupProps extends ICommonsComponentProps, ITagProps, IDi
     nextIcon?: TIcon
     prevIcon?: TIcon
     showArrows?: boolean | string
+    wrap?: boolean
 }
 
 /** Emits fired by `<OrigamSlideGroup>` — v-model on the active slide. */

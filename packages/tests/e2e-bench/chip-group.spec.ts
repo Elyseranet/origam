@@ -11,7 +11,7 @@ import { n } from './_support/data-layout-scene'
  *   - multiple: clicking several chips selects each one
  *   - mandatory: deselecting the only active chip has no effect
  *   - filter: selected chip shows the filter icon
- *   - column: wrapper has --column modifier class
+ *   - wrap: chips flow onto new lines, no scroll, no arrows
  *   - color: forwarded to child chips
  *
  * Story realignment (canonical Design/Functional/Events/Slots structure):
@@ -20,8 +20,8 @@ import { n } from './_support/data-layout-scene'
  * selectors were entirely story-side fall-through that no longer exists.
  * All locators here are class-based (`.origam-chip-group`, `.origam-chip`)
  * or text-based (chip label). The old side-by-side "Prop — multiple /
- * mandatory / filter / column / color" fixture Variants are gone —
- * multiple/mandatory/filter/column are now HstCheckbox controls on the
+ * mandatory / filter / color" fixture Variants are gone —
+ * multiple/mandatory/filter are now HstCheckbox controls on the
  * "Functional"/"Design" Variants, driven via `toggleHstCheckbox`; color is
  * the "Design" Variant's Color HstSelect, forwarded to child chips via
  * `origam-defaults-provider` (verified in OrigamChipGroup.vue).
@@ -40,8 +40,8 @@ const chips = () => [
 ]
 
 const SCENES: Record<string, ReturnType<typeof n>> = {
-    Design: n('OrigamChipGroup', { color: 'primary', direction: 'horizontal', column: false }, chips(), { id: 'group' }),
-    Default: instance('test:ChipGroupModel', { color: 'primary', multiple: false, mandatory: false, filter: false, column: false, direction: 'horizontal' }, { id: 'group' }),
+    Design: n('OrigamChipGroup', { color: 'primary', direction: 'horizontal' }, chips(), { id: 'group' }),
+    Default: instance('test:ChipGroupModel', { color: 'primary', multiple: false, mandatory: false, filter: false, direction: 'horizontal' }, { id: 'group' }),
     Functional: instance('test:ChipGroupModel', { multiple: false, mandatory: false, filter: false, disabled: false }, { id: 'group' })
 }
 
@@ -154,19 +154,40 @@ test.describe('OrigamChipGroup — filter', () => {
     })
 })
 
-// ─── Column ─────────────────────────────────────────────────────────────────
+// ─── Wrap ───────────────────────────────────────────────────────────────────
 
-test.describe('OrigamChipGroup — column', () => {
-    test('column=true emits --column modifier class', async ({ page }) => {
-        await openVariant(page, 'Design')
-        const sandbox = sandboxOf(page)
-        await setProps(page, 'group', { column: true })
+test.describe('OrigamChipGroup — wrap', () => {
+    // Narrow host: the 3 chips cannot fit on one line.
+    const NARROW = n('OrigamChipGroup', { color: 'primary', style: 'width: 150px', showArrows: 'always' }, chips(), { id: 'group' })
 
-        const group = sandbox.locator('.origam-chip-group').first()
-        await expect(group).toBeVisible({ timeout: 8000 })
+    const measure = (page: Page) => page.evaluate(() => {
+        const q = (s: string) => document.querySelector(s) as HTMLElement
+        const tops = [...document.querySelectorAll('.origam-chip-group .origam-chip')]
+            .map(c => Math.round(c.getBoundingClientRect().top))
+        const container = q('.origam-chip-group .origam-slide-group__container')
+        return {
+            rows: new Set(tops).size,
+            scrollable: container.scrollWidth > container.clientWidth + 1,
+            arrows: document.querySelectorAll('.origam-chip-group .origam-slide-group__prev, .origam-chip-group .origam-slide-group__next').length
+        }
+    })
 
-        const cls = await group.evaluate(el => el.className)
-        expect(cls).toContain('origam-chip-group--column')
+    test('wrap=false keeps a single scrolling line', async ({ page }) => {
+        await openBench(page, NARROW)
+        await expect(page.locator('.origam-chip-group .origam-chip').first()).toBeVisible({ timeout: 8000 })
+        const m = await measure(page)
+        expect(m.rows).toBe(1)
+        expect(m.scrollable).toBe(true)
+    })
+
+    test('wrap=true wraps chips onto several rows, no scroll, no arrows', async ({ page }) => {
+        await openBench(page, NARROW)
+        await expect(page.locator('.origam-chip-group .origam-chip').first()).toBeVisible({ timeout: 8000 })
+        await setProps(page, 'group', { wrap: true })
+        await expect.poll(async () => {
+            const m = await measure(page)
+            return m.rows > 1 && !m.scrollable && m.arrows === 0
+        }).toBe(true)
     })
 })
 

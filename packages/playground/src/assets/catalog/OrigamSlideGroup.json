@@ -50,6 +50,16 @@
       "source": "types"
     },
     {
+      "name": "wrap",
+      "label": "wrap",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
+    },
+    {
       "name": "id",
       "label": "id",
       "tsType": "string | undefined",
