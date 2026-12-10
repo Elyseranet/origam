@@ -1,5 +1,5 @@
 import type { TFontFamily } from '../../types/Commons/font-family.type'
-import type { TFontSize } from '../../types/Commons/font-size.type'
+import type { TFontSizeValue } from '../../types/Commons/font-size.type'
 import type { TFontWeight } from '../../types/Commons/font-weight.type'
 import type { TLetterSpacing } from '../../types/Commons/letter-spacing.type'
 import type { TLineHeight } from '../../types/Commons/line-height.type'
@@ -40,10 +40,12 @@ export interface ITypographyProps {
     fontFamily?: TFontFamily
     /**
      * Font size token. Maps to `--origam-font__size---{fontSize}`
-     * (xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl).
+     * (xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl). Any other value is a
+     * free CSS length (`0.9375rem`) emitted verbatim — also settable from a
+     * theme's `components` block (#1104).
      * When unset, the component keeps its theme / density font-size.
      */
-    fontSize?: TFontSize
+    fontSize?: TFontSizeValue
     /**
      * Font weight token. Maps to `--origam-font__weight---{fontWeight}`
      * (regular 400 · medium 500 · semibold 600 · bold 700 · extrabold 800 · black 900).

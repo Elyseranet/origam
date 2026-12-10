@@ -88,6 +88,15 @@ describe('useTypography — fontStyle passthrough', () => {
     })
 })
 
+describe('useTypography — fontSize off the scale (#1104)', () => {
+    it('emits a free CSS length verbatim, a rung still goes through its token', () => {
+        expect(useTypography({ fontSize: '0.9375rem' }, 'btn').typographyStyles.value)
+            .toEqual({ '--origam-btn---font-size': '0.9375rem' })
+        expect(useTypography({ fontSize: 'lg' }, 'btn').typographyStyles.value)
+            .toEqual({ '--origam-btn---font-size': 'var(--origam-font__size---lg)' })
+    })
+})
+
 describe('useTypography — textTransform passthrough (#1101)', () => {
     it.each(['none', 'uppercase', 'lowercase', 'capitalize'] as const)('emits %j VERBATIM, never wrapped in a var()', (value) => {
         expect(useTypography({ textTransform: value }, 'chip').typographyStyles.value).toEqual({
