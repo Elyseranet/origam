@@ -1152,19 +1152,11 @@
     {
       "name": "fontWeight",
       "label": "fontWeight",
-      "tsType": "\"regular\" | \"medium\" | \"semibold\" | \"bold\" | \"extrabold\" | \"black\" | undefined",
+      "tsType": "TFontWeightValue | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
-      "options": [
-        "regular",
-        "medium",
-        "semibold",
-        "bold",
-        "extrabold",
-        "black"
-      ],
-      "control": "select",
+      "control": "text",
       "description": "Font weight token. Maps to `--origam-font__weight---{fontWeight}`\n(regular 400 · medium 500 · semibold 600 · bold 700 · extrabold 800 · black 900).\nWhen unset, the component keeps its theme font-weight.",
       "source": "types"
     }

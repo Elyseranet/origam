@@ -1209,37 +1209,22 @@
     {
       "name": "fontWeight",
       "label": "fontWeight",
-      "tsType": "\"regular\" | \"medium\" | \"semibold\" | \"bold\" | \"extrabold\" | \"black\" | undefined",
+      "tsType": "TFontWeightValue | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
-      "options": [
-        "regular",
-        "medium",
-        "semibold",
-        "bold",
-        "extrabold",
-        "black"
-      ],
-      "control": "select",
+      "control": "text",
       "description": "Font weight token. Maps to `--origam-font__weight---{fontWeight}`\n(regular 400 · medium 500 · semibold 600 · bold 700 · extrabold 800 · black 900).\nWhen unset, the component keeps its theme font-weight.",
       "source": "types"
     },
     {
       "name": "letterSpacing",
       "label": "letterSpacing",
-      "tsType": "\"tight\" | \"normal\" | \"wide\" | \"wider\" | \"widest\" | undefined",
+      "tsType": "TLetterSpacingValue | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
-      "options": [
-        "tight",
-        "normal",
-        "wide",
-        "wider",
-        "widest"
-      ],
-      "control": "select",
+      "control": "text",
       "description": "Letter-spacing token. Maps to `--origam-font__letterSpacing---{letterSpacing}`\n(tight -0.025em · normal 0em · wide 0.0094em · wider 0.0125em · widest 0.0893em).\nWhen unset, the component keeps its theme letter-spacing.",
       "source": "types"
     }
