@@ -248,11 +248,11 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: pnpm -F @origam/tests exec playwright install --with-deps chromium
+        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Install Playwright OS deps only
         if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: pnpm -F @origam/tests exec playwright install-deps chromium
+        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Playwright (e2e-playground, chromium)
         run: pnpm -F @origam/tests run test:e2e:playground
@@ -346,11 +346,11 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: pnpm -F @origam/tests exec playwright install --with-deps chromium
+        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Install Playwright OS deps only
         if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: pnpm -F @origam/tests exec playwright install-deps chromium
+        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Playwright (e2e-bench, static playground)
         run: pnpm -F @origam/tests run test:e2e:bench --shard=${{ matrix.shard }}/8
@@ -630,11 +630,11 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: pnpm -F @origam/tests exec playwright install --with-deps chromium
+        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Install Playwright OS deps only
         if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: pnpm -F @origam/tests exec playwright install-deps chromium
+        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Run Playwright (chromium)
         run: pnpm -F @origam/tests exec playwright test --project=chromium
@@ -748,11 +748,11 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: pnpm -F @origam/tests exec playwright install --with-deps chromium
+        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Install Playwright OS deps only
         if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: pnpm -F @origam/tests exec playwright install-deps chromium
+        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       # `nuxt dev` resolves `origam/nuxt` from packages/ds/dist at startup —
       # without this step the marketing webServer fails at boot. Captured as
@@ -869,11 +869,11 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: pnpm -F @origam/tests exec playwright install --with-deps chromium
+        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Install Playwright OS deps only
         if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: pnpm -F @origam/tests exec playwright install-deps chromium
+        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       # Plain `run:`, no pipe: `pnpm build | tail` returns `tail`'s exit code
       # and a broken build would then run green. Same rationale as the
@@ -969,11 +969,11 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: pnpm -F @origam/tests exec playwright install --with-deps chromium
+        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Install Playwright OS deps only
         if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: pnpm -F @origam/tests exec playwright install-deps chromium
+        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       # Same rationale as `test-e2e-marketing` above — plain `run:`, no pipe,
       # so a broken build fails this job instead of running green.
