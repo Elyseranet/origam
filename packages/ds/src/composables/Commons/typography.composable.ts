@@ -1,5 +1,6 @@
 import { computed } from 'vue'
 
+import { FONT_SIZE } from '../../enums/Commons/font-size.enum'
 import type { ITypographyProps } from '../../interfaces/Commons/typography.interface'
 
 /**
@@ -202,6 +203,11 @@ const TYPOGRAPHY_PASSTHROUGH_MAP = [
  * ecraserait TOUJOURS la variante (bug historique Chip/Kbd) ; la SCSS du
  * composant doit lire ce generique EN PREMIER, avec le token par taille
  * en repli.
+ *
+ * @description
+ * #1104 : `fontSize` accepte aussi une longueur CSS libre (`0.9375rem`) —
+ * seule une marche de l'echelle (`FONT_SIZE`) est une cle de token ; toute
+ * autre valeur sort verbatim.
  ********************************************************/
 export function useTypography (props: ITypographyProps, varPrefix: string) {
 
@@ -212,7 +218,8 @@ export function useTypography (props: ITypographyProps, varPrefix: string) {
             const value = props[propKey]
 
             if (value) {
-                styles[`--origam-${varPrefix}---${cssProp}`] = `var(--origam-${tokenGroup}---${value})`
+                const isFreeSize = propKey === 'fontSize' && !(Object.values(FONT_SIZE) as string[]).includes(String(value))
+                styles[`--origam-${varPrefix}---${cssProp}`] = isFreeSize ? String(value) : `var(--origam-${tokenGroup}---${value})`
             }
         }
 
