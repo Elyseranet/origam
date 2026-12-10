@@ -139,17 +139,11 @@ describe('OrigamBracket — rounded*/border* style the match cards via inherited
         wrapper.unmount()
     })
 
-    it('⛔ the two INLINE logical edges emit NOTHING — they are Omit<>-ed from the surface, not silently dropped', () => {
-        // Passing them is a type error for a TS consumer; this asserts the
-        // runtime consequence, which is that no var is emitted at all. If a
-        // future change re-adds them to the interface WITHOUT wiring the
-        // SCSS, this test still passes — so it is the `unconsumed-props`
-        // guard, not this test, that owns that regression. What this pins is
-        // that nothing half-wired leaks a var the sheet cannot read.
+    it('the two INLINE logical edges emit their vars (#1021, mapped by logical longhands in the SCSS)', () => {
         const wrapper = mountBracket({ borderInlineStart: 8, borderInlineEnd: 8 })
         const style = wrapper.find('.origam-bracket').attributes('style') ?? ''
-        expect(style).not.toContain('--origam-bracket-match---border-inline-start-width')
-        expect(style).not.toContain('--origam-bracket-match---border-inline-end-width')
+        expect(style).toContain('--origam-bracket-match---border-inline-start-width: 8px')
+        expect(style).toContain('--origam-bracket-match---border-inline-end-width: 8px')
         wrapper.unmount()
     })
 
