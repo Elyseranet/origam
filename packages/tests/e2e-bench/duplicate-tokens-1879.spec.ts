@@ -13,9 +13,11 @@ import { n } from './_support/data-layout-scene'
  *
  * Honest note: this spec passes on the parent commit too (zero visual change is
  * the point), it is a non-regression pin, not a red-then-green proof.
- * The tokens whose two declarations DIFFER (tab item font-size / letter-spacing /
- * color / transition-duration, indicator color, snackbar-group transition-duration)
- * are deliberately left declared twice, pending an owner decision, and not asserted.
+ * The 6 tokens whose two declarations DIFFERED (tab item font-size / letter-spacing /
+ * color / transition-duration, indicator color, snackbar-group transition-duration) were
+ * resolved by the owner: the SHEET value stays, the component line is gone. They are
+ * pinned per mode below; the rendered tab font-size (12px) and transition (0.1s) are the
+ * values measured on develop before the removal.
  */
 const PINNED: Record<string, string> = {
     '--origam-tabs__item---height': '48px',
@@ -49,7 +51,12 @@ const PINNED: Record<string, string> = {
     '--origam-snackbar-group---position-top': '16px',
     '--origam-snackbar-group---position-bottom': '16px',
     '--origam-snackbar-group---position-left': '16px',
-    '--origam-snackbar-group---position-right': '16px'
+    '--origam-snackbar-group---position-right': '16px',
+    '--origam-tabs__item---font-size': '0.75rem',
+    '--origam-tabs__item---letter-spacing': '0.0094em',
+    '--origam-tabs__item---transition-duration': '100ms',
+    '--origam-tabs__indicator---color': '#6a56f6',
+    '--origam-snackbar-group---transition-duration': '100ms'
 }
 
 for (const mode of ['light', 'dark']) {
@@ -66,14 +73,15 @@ for (const mode of ['light', 'dark']) {
         }, mode)
         await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--origam-tabs__item---color').trim()))
             .toBe(mode === 'dark' ? '#a3a3a3' : '#525252')
+        const pinned = { ...PINNED, '--origam-tabs__item---color': mode === 'dark' ? '#a3a3a3' : '#525252' }
         const read = await page.evaluate(tokens => {
             const style = getComputedStyle(document.documentElement)
             return Object.fromEntries(tokens.map(t => [t, style.getPropertyValue(t).trim()]))
-        }, Object.keys(PINNED))
-        expect(read).toEqual(PINNED)
+        }, Object.keys(pinned))
+        expect(read).toEqual(pinned)
 
         // the same values, as rendered on the elements
-        const tab = await page.locator('.origam-tab').nth(1).evaluate(e => { const c = getComputedStyle(e); return { h: c.height, fw: c.fontWeight, bg: c.backgroundColor } })
-        expect(tab).toEqual({ h: '48px', fw: '500', bg: 'rgba(0, 0, 0, 0)' })
+        const tab = await page.locator('.origam-tab').nth(1).evaluate(e => { const c = getComputedStyle(e); return { h: c.height, fw: c.fontWeight, bg: c.backgroundColor, fs: c.fontSize, td: c.transitionDuration } })
+        expect(tab).toEqual({ h: '48px', fw: '500', bg: 'rgba(0, 0, 0, 0)', fs: '12px', td: '0.1s' })
     })
 }

@@ -436,9 +436,3 @@
     }
   }
 </style>
-
-<style>
-  :root {
-    --origam-snackbar-group---transition-duration: 180ms;
-  }
-</style>

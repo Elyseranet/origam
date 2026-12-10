@@ -406,14 +406,3 @@
 		}
 	}
 </style>
-
-<style>
-	:root {
-		--origam-tabs__item---font-size: 0.875rem;
-		--origam-tabs__item---letter-spacing: 0.03125em;
-		--origam-tabs__item---color: currentColor;
-		--origam-tabs__item---transition-duration: 0.2s;
-
-		--origam-tabs__indicator---color: currentColor;
-	}
-</style>
