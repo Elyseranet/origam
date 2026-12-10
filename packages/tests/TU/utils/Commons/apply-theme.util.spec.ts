@@ -37,6 +37,16 @@ describe('semanticTreeToVars — authoring tree → flat var map (with root pref
         expect(vars['--origam-color__action--primary---bgHover']).toBe('#6d28d9')
     })
 
+    it('emits feedback bgHover / bgActive and action border from the theme tree (#1104)', () => {
+        const vars = semanticTreeToVars({
+            feedback: { danger: { bgHover: '#b91c1c', bgActive: '#991b1b' } },
+            action: { primary: { border: '#4c1d95' } }
+        }, ['color'])
+        expect(vars['--origam-color__feedback--danger---bgHover']).toBe('#b91c1c')
+        expect(vars['--origam-color__feedback--danger---bgActive']).toBe('#991b1b')
+        expect(vars['--origam-color__action--primary---border']).toBe('#4c1d95')
+    })
+
     it('passes a gradient value through verbatim (a gradient is an ordinary color)', () => {
         const vars = semanticTreeToVars({ surface: { default: 'linear-gradient(135deg, #a, #b)' } }, ['color'])
         expect(vars['--origam-color__surface---default']).toBe('linear-gradient(135deg, #a, #b)')

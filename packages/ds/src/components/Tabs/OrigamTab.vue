@@ -406,26 +406,3 @@
 		}
 	}
 </style>
-
-<style>
-	:root {
-		--origam-tabs__item---height: 48px;
-		--origam-tabs__item---padding-inline: 16px;
-		--origam-tabs__item---padding-block: 0;
-		--origam-tabs__item---gap: 8px;
-		--origam-tabs__item---font-size: 0.875rem;
-		--origam-tabs__item---font-weight: 500;
-		--origam-tabs__item---letter-spacing: 0.03125em;
-		--origam-tabs__item---line-height: 1;
-		--origam-tabs__item---text-transform: none;
-		--origam-tabs__item---color: currentColor;
-		--origam-tabs__item---background-color: transparent;
-		--origam-tabs__item---border-width: 0;
-		--origam-tabs__item---border-radius: 0;
-		--origam-tabs__item---transition-duration: 0.2s;
-		--origam-tabs__item---transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
-
-		--origam-tabs__indicator---color: currentColor;
-		--origam-tabs__indicator---height: 2px;
-	}
-</style>

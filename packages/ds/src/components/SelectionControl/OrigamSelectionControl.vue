@@ -413,8 +413,9 @@
     }
 
     &__input {
-      width: calc(40px + 1.5 * var(--origam-selection-control---density, 0px));
-      height: calc(40px + 1.5 * var(--origam-selection-control---density, 0px));
+      // same tokens as __wrapper: the box is one size, the wrapper only centres it
+      width: calc(var(--origam-selection-control__wrapper---width, 40px) + 1.5 * var(--origam-selection-control---density, 0px));
+      height: calc(var(--origam-selection-control__wrapper---height, 40px) + 1.5 * var(--origam-selection-control---density, 0px));
       align-items: center;
       display: flex;
       flex: none;
@@ -482,6 +483,12 @@
     &--disabled {
       opacity: var(--origam-selection-control---opacity-disabled, 0.5);
       pointer-events: none;
+
+      // 1 by default (no change). A theme sets the row token to 1 and this one
+      // to 0.5 to dim only the control and keep the label readable (#1126).
+      #{$this}__input {
+        opacity: var(--origam-selection-control__input---opacity-disabled, 1);
+      }
     }
 
     &--error {

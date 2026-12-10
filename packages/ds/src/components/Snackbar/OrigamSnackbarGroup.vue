@@ -436,15 +436,3 @@
     }
   }
 </style>
-
-<style>
-  :root {
-    --origam-snackbar-group---gap: 12px;
-    --origam-snackbar-group---max-width: 420px;
-    --origam-snackbar-group---position-top: 16px;
-    --origam-snackbar-group---position-bottom: 16px;
-    --origam-snackbar-group---position-left: 16px;
-    --origam-snackbar-group---position-right: 16px;
-    --origam-snackbar-group---transition-duration: 180ms;
-  }
-</style>

@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-09T21:28:19.716Z",
-  "sourceCommit": "52488fc30",
+  "exportedAt": "2026-12-10T09:27:54.445Z",
+  "sourceCommit": "7190ea843",
   "entryCount": 216,
   "entries": [
     {
@@ -1553,7 +1553,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -2745,7 +2745,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -5084,7 +5084,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -6714,7 +6714,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -9063,7 +9063,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -10504,7 +10504,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -13177,7 +13177,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -14685,7 +14685,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -16631,7 +16631,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -21962,7 +21962,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -29103,7 +29103,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -30244,7 +30244,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -36481,7 +36481,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -38057,7 +38057,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -38955,7 +38955,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -41111,7 +41111,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -42527,7 +42527,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -44007,7 +44007,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -45465,7 +45465,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -47299,7 +47299,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -48917,7 +48917,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -50425,7 +50425,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -51833,7 +51833,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -53282,7 +53282,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -54552,7 +54552,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -55693,7 +55693,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -56988,7 +56988,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -57581,7 +57581,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -59397,7 +59397,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -60017,7 +60017,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -61991,7 +61991,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -63206,7 +63206,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -63852,7 +63852,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -65994,7 +65994,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -67357,6 +67357,18 @@
           "default_value": null,
           "description_key": null,
           "description_fallback": null
+        },
+        {
+          "name": "fontWeight",
+          "type_label": "TFontWeight",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 58,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
         }
       ],
       "values": [],
@@ -68197,7 +68209,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -70650,7 +70662,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -74334,7 +74346,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -75799,7 +75811,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -79464,7 +79476,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -82256,7 +82268,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -84242,7 +84254,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -89106,7 +89118,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -91552,7 +91564,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -93106,7 +93118,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -101009,7 +101021,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -104040,7 +104052,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -114079,7 +114091,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -116294,7 +116306,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -118964,7 +118976,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -122440,7 +122452,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -125536,7 +125548,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -126734,7 +126746,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -127340,7 +127352,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -127931,7 +127943,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -132438,7 +132450,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -133138,7 +133150,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -134487,7 +134499,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -136031,7 +136043,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -137173,7 +137185,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -144480,7 +144492,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -145641,7 +145653,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -152361,7 +152373,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -153672,7 +153684,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -155341,7 +155353,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -156981,7 +156993,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -160610,7 +160622,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -164441,7 +164453,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -167356,7 +167368,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -167826,7 +167838,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -173537,7 +173549,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -174884,6 +174896,18 @@
           "default_value": "true",
           "description_key": "components.radio_btn.props.ripple.description",
           "description_fallback": "Enables the Material ripple effect on click."
+        },
+        {
+          "name": "fontWeight",
+          "type_label": "TFontWeight",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 56,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
         }
       ],
       "values": [],
@@ -175696,7 +175720,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -178168,7 +178192,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -183766,7 +183790,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -186525,6 +186549,18 @@
           "default_value": "true",
           "description_key": "components.selection_control.props.ripple.description",
           "description_fallback": "Enables Material ripple effect on the control input zone."
+        },
+        {
+          "name": "fontWeight",
+          "type_label": "TFontWeight",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 56,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
         }
       ],
       "values": [],
@@ -192277,7 +192313,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -196796,7 +196832,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -201274,7 +201310,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -203254,7 +203290,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -203911,7 +203947,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -205128,7 +205164,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -208139,7 +208175,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -210425,7 +210461,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -211555,7 +211591,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": "",
           "type_kind": "primitive",
           "optional": false,
@@ -214063,7 +214099,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -215560,7 +215596,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -216524,7 +216560,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,
@@ -220119,7 +220155,7 @@
         },
         {
           "name": "fontSize",
-          "type_label": "TFontSize",
+          "type_label": "TFontSizeValue",
           "type_slug": null,
           "type_kind": null,
           "optional": false,

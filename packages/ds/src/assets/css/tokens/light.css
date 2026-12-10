@@ -1193,6 +1193,7 @@
   --origam-selection-control__wrapper---width: 40px;
   --origam-selection-control__wrapper---height: 40px;
   --origam-selection-control__input---border-radius: var(--origam-radius---full);
+  --origam-selection-control__input---opacity-disabled: var(--origam-opacity---100);
   --origam-selection-control__input---overlay-opacity-hover: var(--origam-opacity---12);
   --origam-selection-control__input---overlay-opacity-focus: var(--origam-opacity---12);
   --origam-selection-control__input---overlay-background-color: currentColor;
