@@ -7,7 +7,6 @@
  *
  * What is pinned
  * --------------
- *   ILoaderProps   loadingText                       (never read anywhere)
  *   IPositionProps top / bottom / left / right       (computed, then dropped)
  *   IChipGroupProps.filter                           (never cascades)
  *   IBorderProps.borderColor                         (emits an intent verbatim)
@@ -108,10 +107,12 @@ describe('per-side / per-corner props — declared at runtime', () => {
     })
 })
 
-describe('DEFECT — loadingText is inert', () => {
-    it('loadingText is inert even with loading active', () => {
-        expect(surface({ loading: true, loadingText: 'aaa' }))
-            .toBe(surface({ loading: true, loadingText: 'bbb' }))
+describe('FIXED — loadingText reaches the loading progress (#1880)', () => {
+    // Was pinned inert: Progress relayed its child's props through a template ref, still empty
+    // at first render, so Card's `:label="loadingText"` never landed.
+    it('loadingText becomes the progress aria-label on first render', () => {
+        expect(surface({ loading: true, loadingText: 'aaa' })).toContain('aria-label="aaa"')
+        expect(surface({ loading: true, loadingText: 'bbb' })).toContain('aria-label="bbb"')
     })
 })
 
