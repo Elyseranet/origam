@@ -52,6 +52,8 @@ async function paint (browser: Browser, baseURL: string, opts: {
     js: boolean
     scheme: TScheme
     cookies?: Record<string, string>
+    /** Retarde les images (mesure #1887) : force le cas « image tardive » du CI. */
+    imageDelayMs?: number
 }): Promise<{ paint: IPaint, hydrationWarnings: string[] }> {
     const ctx = await browser.newContext({ javaScriptEnabled: opts.js, colorScheme: opts.scheme })
     const host = new URL(baseURL).hostname
@@ -61,8 +63,19 @@ async function paint (browser: Browser, baseURL: string, opts: {
     page.on('console', m => {
         if (/hydrat|mismatch/i.test(m.text())) hydrationWarnings.push(m.text().slice(0, 200))
     })
-    await page.goto(baseURL + '/', { waitUntil: 'load' })
-    if (opts.js) await waitForHydration(page)
+    if (opts.imageDelayMs) {
+        await page.route(/\.(png|jpe?g|webp|avif|gif|svg)(\?|$)/, async route => {
+            await new Promise(resolve => setTimeout(resolve, opts.imageDelayMs))
+            await route.continue().catch(() => {})
+        })
+    }
+    await page.goto(baseURL + '/', { waitUntil: opts.imageDelayMs ? 'domcontentloaded' : 'load' })
+    if (opts.js) {
+        await waitForHydration(page)
+        // #1887 — `origam-img--booting` est un etat transitoire (retire apres le chargement de l'image),
+        // pas un rendu : la signature n'est comparable qu'une fois tous les OrigamImg demarres.
+        await page.waitForFunction(() => !document.querySelector('.origam-img--booting'), undefined, { timeout: 15_000 })
+    }
     const result = await page.evaluate(readPaint)
     await ctx.close()
     return { paint: result, hydrationWarnings }
@@ -141,5 +154,12 @@ test.describe('SSR — les deux modes, sans flash (#1103)', () => {
         // …puis passées au mode système après hydratation (= rendu d'un mode sombre épinglé)
         expect(hydratedUnpinned.paint.classSignature).toBe(hydratedPinnedDark.paint.classSignature)
         expect(hydratedUnpinned.hydrationWarnings).toEqual([])
+    })
+
+    // #1887 — avec une image qui charge tard, la signature ne doit plus porter l'etat transitoire `--booting`.
+    test('aucune classe transitoire --booting dans la signature, meme si une image charge tard (#1887)', async ({ browser }) => {
+        const baseURL = test.info().project.use.baseURL!
+        const slow = await paint(browser, baseURL, { js: true, scheme: 'dark', imageDelayMs: 1500 })
+        expect(slow.paint.classSignature).not.toContain('origam-img--booting')
     })
 })
