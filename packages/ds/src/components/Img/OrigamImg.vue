@@ -2,7 +2,7 @@
 	<origam-responsive
 			:id="id"
 			v-intersect.once="intersect"
-			:aria-label="alt"
+			:aria-label="alt || undefined"
 			:class="imgClasses"
 			:role="alt ? 'img' : undefined"
 			:style="imgStyles"
