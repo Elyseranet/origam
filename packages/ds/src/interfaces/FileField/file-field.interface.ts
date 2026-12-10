@@ -76,7 +76,7 @@ export interface IFileFieldProps extends ICommonsComponentProps, IColorProps, ID
  * @description
  * ⛔ Extends `IFocusEmits` + `IAdjacentInnerEmits` directly rather than the
  * full `IFieldEmits` — `<OrigamFileField>` wraps `<origam-field>` directly
- * and calls its OWN `useFocus(props)` and its OWN `useAdjacent(props)` /
+ * and calls its OWN `useStateFlag(props, {state: 'focus', source: 'focused'})` and its OWN `useAdjacent(props)` /
  * `useAdjacentInner(props)`, so `update:focused` / `click:appendInner` /
  * `click:prependInner` are genuinely emitted at THIS level. `IActiveEmits`
  * (`update:active`) is deliberately excluded: this component passes its

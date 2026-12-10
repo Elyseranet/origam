@@ -124,10 +124,10 @@ describe('OrigamCheckboxGroup — cascade vers les enfants', () => {
 //
 // `ICheckboxBtnEmits` héritait de `IFocusEmits`, qui déclare
 // `update:focused`. Or `<OrigamCheckboxBtn>` n'a AUCUNE gestion du focus — ni
-// handler `focus`/`blur`, ni appel à `useFocus` — et `focused` n'est même pas
+// handler `focus`/`blur`, ni appel à `useStateFlag('focus')` — et `focused` n'est même pas
 // une de ses props. L'événement ne pouvait donc jamais partir.
 //
-// `<OrigamCheckbox>` est le cas inverse : il appelle `useFocus(props)`, dont
+// `<OrigamCheckbox>` est le cas inverse : il appelle `useStateFlag(props, {state: 'focus', source: 'focused'})`, dont
 // le `useVModel(props, 'focused')` émet réellement `update:focused`. Les deux
 // assertions ci-dessous épinglent cette asymétrie, qui est voulue.
 // ---------------------------------------------------------------------------

@@ -60,7 +60,7 @@ export interface INumberFieldProps extends IFieldProps, IInputProps, IInputVaria
  *
  * @description
  * ⛔ Extends `IFocusEmits` + `IAdjacentInnerEmits` directly rather than the
- * full `IFieldEmits` — `<OrigamNumberField>` calls its OWN `useFocus(props)`
+ * full `IFieldEmits` — `<OrigamNumberField>` calls its OWN `useStateFlag(props, {state: 'focus', source: 'focused'})`
  * and its OWN `useAdjacentInner(props)` / `useAdjacent(props)` (see the
  * component's "click:prepend / click:append relay" comment), so
  * `update:focused` / `click:appendInner` / `click:prependInner` are

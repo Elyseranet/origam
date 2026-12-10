@@ -9,6 +9,7 @@ import type { IHoverProps } from '../../interfaces/Commons/hover.interface'
 import type { IStateEffectConfig } from '../../interfaces/Commons/state-effect.interface'
 import type { TStateName } from '../../types/Commons/state-flag.type'
 
+import { STATE_FLAG_CLASS_SUFFIX } from '../../consts/Commons/state-flag.const'
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
 
 /*********************************************************
@@ -19,7 +20,9 @@ import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.u
  * their 49 lines were byte-identical once the domain word was normalised,
  * and their config types (`IHoverState` / `IActiveState`) were already both
  * aliases of `IStateEffectConfig`. This is the merge — one implementation,
- * driven by `options.state` (`'hover' | 'active'`).
+ * driven by `options.state` (`'hover' | 'active' | 'focus'`). `useFocus` was
+ * the third copy of the same pattern and is folded in too (#542): `focus`
+ * is called with `source: 'focused'` (the legacy prop) and emits `{name}--focused`.
  *
  * @description
  * `props.{state}` (or `props[source]` when `source` is set) accepts three
@@ -113,7 +116,7 @@ export function useStateFlag<S extends TStateName> (
         const list: Array<string> = []
 
         if (isOn.value) {
-            list.push(`${name}--${state}`)
+            list.push(`${name}--${STATE_FLAG_CLASS_SUFFIX[state]}`)
 
             /*********************************************************
              * extraClass
@@ -138,9 +141,10 @@ export function useStateFlag<S extends TStateName> (
              * members. `stateEffect.composable.ts` casts the same way for
              * `status`. `any` would have silently accepted a typo here.
              ********************************************************/
-            const extraClass = state === 'hover'
-                ? (props as IHoverProps).hoverClass
-                : (props as IActiveProps).activeClass
+            // `focus` has no `*Class` prop (useFocus never had one).
+            let extraClass: string | undefined
+            if (state === 'hover') extraClass = (props as IHoverProps).hoverClass
+            else if (state === 'active') extraClass = (props as IActiveProps).activeClass
 
             if (extraClass) list.push(extraClass)
         }

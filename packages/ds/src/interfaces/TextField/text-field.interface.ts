@@ -73,7 +73,7 @@ export interface ITextFieldProps extends ICommonsComponentProps, IColorProps, ID
  * events plus the click events on the control surface.
  *
  * ⛔ Extends `IFocusEmits` + `IAdjacentInnerEmits` DIRECTLY rather than the
- * full `IFieldEmits` — `<OrigamTextField>` calls its OWN `useFocus(props)`
+ * full `IFieldEmits` — `<OrigamTextField>` calls its OWN `useStateFlag(props, {state: 'focus', source: 'focused'})`
  * (line ~253) and its OWN `useAdjacentInner(props)`, so `update:focused` /
  * `click:appendInner` / `click:prependInner` / `click:clear` are genuinely
  * emitted at THIS level. `IFieldEmits` also carries `IActiveEmits`

@@ -207,7 +207,7 @@
 
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
 	import { useAdjacentInner } from '../../composables/Commons/adjacentInner.composable'
-	import { useFocus } from '../../composables/Commons/focus.composable'
+	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMask } from '../../composables/Commons/mask.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
@@ -288,7 +288,7 @@
 	 ********************************************************/
 
 	const model = useVModel(props, 'modelValue')
-	const {isFocused, onFocus, onBlur: handleBlur} = useFocus(props)
+	const {isOn: isFocused, set: onFocus, unset: handleBlur} = useStateFlag(props, {state: 'focus', source: 'focused'})
 
 	/*********************************************************
 	 * Composables
