@@ -1,8 +1,8 @@
-import type { TFontFamily } from '../../types/Commons/font-family.type'
+import type { TFontFamilyValue } from '../../types/Commons/font-family.type'
 import type { TFontSizeValue } from '../../types/Commons/font-size.type'
-import type { TFontWeight } from '../../types/Commons/font-weight.type'
-import type { TLetterSpacing } from '../../types/Commons/letter-spacing.type'
-import type { TLineHeight } from '../../types/Commons/line-height.type'
+import type { TFontWeightValue } from '../../types/Commons/font-weight.type'
+import type { TLetterSpacingValue } from '../../types/Commons/letter-spacing.type'
+import type { TLineHeightValue } from '../../types/Commons/line-height.type'
 import type { TTextTransform } from '../../types/Commons/text-transform.type'
 
 /**
@@ -37,7 +37,7 @@ export interface ITypographyProps {
      * (sans · mono · serif · display).
      * When unset, the component keeps its theme font-family.
      */
-    fontFamily?: TFontFamily
+    fontFamily?: TFontFamilyValue
     /**
      * Font size token. Maps to `--origam-font__size---{fontSize}`
      * (xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl). Any other value is a
@@ -51,19 +51,19 @@ export interface ITypographyProps {
      * (regular 400 · medium 500 · semibold 600 · bold 700 · extrabold 800 · black 900).
      * When unset, the component keeps its theme font-weight.
      */
-    fontWeight?: TFontWeight
+    fontWeight?: TFontWeightValue
     /**
      * Line-height token. Maps to `--origam-font__lineHeight---{lineHeight}`
      * (none 1 · tight 1.25 · snug 1.375 · normal 1.5 · relaxed 1.625 · loose 2).
      * When unset, the component keeps its theme line-height.
      */
-    lineHeight?: TLineHeight
+    lineHeight?: TLineHeightValue
     /**
      * Letter-spacing token. Maps to `--origam-font__letterSpacing---{letterSpacing}`
      * (tight -0.025em · normal 0em · wide 0.0094em · wider 0.0125em · widest 0.0893em).
      * When unset, the component keeps its theme letter-spacing.
      */
-    letterSpacing?: TLetterSpacing
+    letterSpacing?: TLetterSpacingValue
     /*********************************************************
      * fontStyle
      *

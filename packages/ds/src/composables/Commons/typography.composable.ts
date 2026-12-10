@@ -1,6 +1,10 @@
 import { computed } from 'vue'
 
+import { FONT_FAMILY } from '../../enums/Commons/font-family.enum'
 import { FONT_SIZE } from '../../enums/Commons/font-size.enum'
+import { FONT_WEIGHT } from '../../enums/Commons/font-weight.enum'
+import { LETTER_SPACING } from '../../enums/Commons/letter-spacing.enum'
+import { LINE_HEIGHT } from '../../enums/Commons/line-height.enum'
 import type { ITypographyProps } from '../../interfaces/Commons/typography.interface'
 
 /**
@@ -138,12 +142,12 @@ import type { ITypographyProps } from '../../interfaces/Commons/typography.inter
  *     font var); Charts (SVG <text>, separate track).
  */
 const TYPOGRAPHY_TOKEN_MAP = [
-    ['fontFamily', 'font-family', 'font__family'],
-    ['fontSize', 'font-size', 'font__size'],
-    ['fontWeight', 'font-weight', 'font__weight'],
-    ['lineHeight', 'line-height', 'font__lineHeight'],
-    ['letterSpacing', 'letter-spacing', 'font__letterSpacing']
-] as const satisfies ReadonlyArray<readonly [keyof ITypographyProps, string, string]>
+    ['fontFamily', 'font-family', 'font__family', FONT_FAMILY],
+    ['fontSize', 'font-size', 'font__size', FONT_SIZE],
+    ['fontWeight', 'font-weight', 'font__weight', FONT_WEIGHT],
+    ['lineHeight', 'line-height', 'font__lineHeight', LINE_HEIGHT],
+    ['letterSpacing', 'letter-spacing', 'font__letterSpacing', LETTER_SPACING]
+] as const satisfies ReadonlyArray<readonly [keyof ITypographyProps, string, string, Record<string, string>]>
 
 /*********************************************************
  * TYPOGRAPHY_PASSTHROUGH_MAP
@@ -205,21 +209,21 @@ const TYPOGRAPHY_PASSTHROUGH_MAP = [
  * en repli.
  *
  * @description
- * #1104 : `fontSize` accepte aussi une longueur CSS libre (`0.9375rem`) —
- * seule une marche de l'echelle (`FONT_SIZE`) est une cle de token ; toute
- * autre valeur sort verbatim.
+ * #1104 / #1018 : les cinq props de token acceptent aussi une valeur CSS
+ * libre (`0.9375rem`, `var(--x)`) — seule une marche de leur enum est une cle
+ * de token ; toute autre valeur sort verbatim.
  ********************************************************/
 export function useTypography (props: ITypographyProps, varPrefix: string) {
 
     const typographyStyles = computed(() => {
         const styles: Record<string, string> = {}
 
-        for (const [propKey, cssProp, tokenGroup] of TYPOGRAPHY_TOKEN_MAP) {
+        for (const [propKey, cssProp, tokenGroup, rungs] of TYPOGRAPHY_TOKEN_MAP) {
             const value = props[propKey]
 
             if (value) {
-                const isFreeSize = propKey === 'fontSize' && !(Object.values(FONT_SIZE) as string[]).includes(String(value))
-                styles[`--origam-${varPrefix}---${cssProp}`] = isFreeSize ? String(value) : `var(--origam-${tokenGroup}---${value})`
+                const isFree = !(Object.values(rungs) as string[]).includes(String(value))
+                styles[`--origam-${varPrefix}---${cssProp}`] = isFree ? String(value) : `var(--origam-${tokenGroup}---${value})`
             }
         }
 

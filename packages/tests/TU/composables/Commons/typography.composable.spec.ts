@@ -88,6 +88,17 @@ describe('useTypography — fontStyle passthrough', () => {
     })
 })
 
+describe('useTypography — free value verbatim on every token prop (#1018)', () => {
+    it.each([
+        ['fontFamily', 'font-family', 'mono'], ['fontSize', 'font-size', 'lg'], ['fontWeight', 'font-weight', 'bold'],
+        ['lineHeight', 'line-height', 'tight'], ['letterSpacing', 'letter-spacing', 'wide']
+    ] as const)('%s: var() verbatim, rung still wrapped', (prop, css, rung) => {
+        const custom = 'var(--origam-x---y, 1)'
+        expect(useTypography({ [prop]: custom }, 'btn').typographyStyles.value).toEqual({ [`--origam-btn---${css}`]: custom })
+        expect(useTypography({ [prop]: rung }, 'btn').typographyStyles.value![`--origam-btn---${css}`]).toMatch(/^var\(--origam-font__/)
+    })
+})
+
 describe('useTypography — fontSize off the scale (#1104)', () => {
     it('emits a free CSS length verbatim, a rung still goes through its token', () => {
         expect(useTypography({ fontSize: '0.9375rem' }, 'btn').typographyStyles.value)
