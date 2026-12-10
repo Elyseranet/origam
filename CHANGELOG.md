@@ -16,6 +16,23 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.8] - 2026-12-10
+
+### Added
+
+- `fontSize` (tout composant à typographie) accepte une longueur CSS libre en plus des crans de l'échelle : `fontSize: '0.9375rem'` est émis tel quel, un cran passe toujours par `--origam-font__size---{cran}`. Un thème peut la poser par son bloc `components` (#1104).
+- `OrigamCheckbox`, `OrigamRadio`, `OrigamSwitch` : prop `fontWeight` relayée au libellé ; la case lit les jetons `--origam-selection-control__wrapper---width / -height` au lieu d'un 40px en dur ; nouveau jeton `--origam-selection-control__input---opacity-disabled` (défaut 1) pour griser seulement la case et garder le libellé lisible. Rendu par défaut inchangé (#1126).
+
+### Fixed
+
+- `OrigamProgress` relaie ses props à la barre ou au cercle dès le rendu serveur (`filterPropsOf` au lieu d'une ref de template). `<origam-btn loading>` rendait une `<div>` au serveur puis une `<span>` au client ; `tag`, `indeterminate` et `label` n'arrivaient qu'après le montage (#1880).
+- Jetons de composant : une seule déclaration par jeton. 38 lignes `:root` en double sont retirées de `OrigamTab`, `OrigamTabPanels`, `OrigamCol`, `OrigamContainer`, `OrigamRow` et `OrigamSnackbarGroup` ; la valeur de la feuille, qui gagnait déjà, est la seule restante (#1879).
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- `OrigamCard` : `loadingText` atteint l'`aria-label` de la barre de chargement dès le premier rendu (conséquence de #1880).
+- Si votre CSS de composants se charge **après** les feuilles de jetons, les onglets peuvent passer de 14px à 12px, la couleur de l'indicateur et du texte suit les jetons de la feuille, et les transitions durent 100ms. C'est le rendu que la configuration standard affichait déjà (#1879).
+
 ## [2.50.7] - 2026-12-09
 
 ### Added

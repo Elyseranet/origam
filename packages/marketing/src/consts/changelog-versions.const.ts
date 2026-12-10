@@ -18,6 +18,22 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.8',
+        date: '2026-12-10',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2508.summary',
+        summaryFallback: '2 additions, 1 change and 2 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v2508.h1', textFallback: 'fontSize (tout composant à typographie) accepte une longueur CSS libre en plus des crans de l\'échelle : fontSize: \'0.9375rem\' est émis tel quel, un…' },
+            { type: 'fixed', textKey: 'changelog.versions.v2508.h2', textFallback: 'OrigamProgress relaie ses props à la barre ou au cercle dès le rendu serveur (filterPropsOf au lieu d\'une ref de template). <origam-btn loading>…' },
+            { type: 'changed', textKey: 'changelog.versions.v2508.h3', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'added', textKey: 'changelog.versions.v2508.h4', textFallback: 'OrigamCheckbox, OrigamRadio, OrigamSwitch : prop fontWeight relayée au libellé ; la case lit les jetons --origam-selection-control__wrapper---width /…' },
+            { type: 'fixed', textKey: 'changelog.versions.v2508.h5', textFallback: 'Jetons de composant : une seule déclaration par jeton. 38 lignes :root en double sont retirées de OrigamTab, OrigamTabPanels, OrigamCol…' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.7',
         date: '2026-12-09',
         type: 'patch',
