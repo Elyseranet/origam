@@ -1,4 +1,5 @@
 import { FONT_SIZE } from '../../enums/Commons/font-size.enum'
+import type { TAnyString } from './commons.type'
 
 /**
  * Font-size token keys (map to `--origam-font__size---{key}`):
@@ -14,7 +15,7 @@ export type TFontSize = `${FONT_SIZE}`
  * A scale rung (`TFontSize`) OR a free CSS length (`0.9375rem`, `15px`,
  * `var(--x)`) for a size off the scale (#1104). A rung resolves through
  * `var(--origam-font__size---{rung})`; anything else is emitted verbatim.
- * `& {}` keeps the rung autocompletion.
+ * `TAnyString` keeps the rung autocompletion without the empty-type
+ * intersection SonarQube flags as BUG/CRITICAL (#771).
  ********************************************************/
- 
-export type TFontSizeValue = TFontSize | (string & {})
+export type TFontSizeValue = TFontSize | TAnyString
