@@ -1,8 +1,8 @@
 {
   "kind": "type",
-  "exportedAt": "2026-12-10T12:16:43.148Z",
-  "sourceCommit": "d2aca71e6",
-  "entryCount": 528,
+  "exportedAt": "2026-12-10T21:58:35.330Z",
+  "sourceCommit": "5b9ec8e88",
+  "entryCount": 530,
   "entries": [
     {
       "entry": {
@@ -1746,45 +1746,6 @@
     {
       "entry": {
         "kind": "type",
-        "slug": "bracket-border-props",
-        "name": "TBracketBorderProps",
-        "category": "Bracket",
-        "domain": null,
-        "icon": null,
-        "description_key": null,
-        "description_fallback": null,
-        "definition": "export type TBracketBorderProps = Omit<IBorderProps,\n    'borderInlineStart' | 'borderInlineEnd' | 'borderInlineStartColor' | 'borderInlineEndColor'\n>",
-        "signature": null,
-        "tag": null,
-        "value": null,
-        "source_file": "packages/ds/src/types/Bracket/bracket.type.ts",
-        "package_note": null,
-        "note_key": null,
-        "note_fallback": null,
-        "parent_slug": null,
-        "kind_extra": {
-          "typeKind": "type"
-        },
-        "svg_title_key": null,
-        "svg_title_fallback": null,
-        "svg_desc_key": null,
-        "svg_desc_fallback": null,
-        "edited_by_user": false
-      },
-      "props": [],
-      "values": [],
-      "params": [],
-      "returns": [],
-      "emits": [],
-      "slots": [],
-      "examples": [],
-      "directiveArgs": [],
-      "directiveModifiers": [],
-      "relations": []
-    },
-    {
-      "entry": {
-        "kind": "type",
         "slug": "bracket-color",
         "name": "TBracketColor",
         "category": "Bracket",
@@ -2134,45 +2095,6 @@
           "description_fallback": null
         }
       ],
-      "params": [],
-      "returns": [],
-      "emits": [],
-      "slots": [],
-      "examples": [],
-      "directiveArgs": [],
-      "directiveModifiers": [],
-      "relations": []
-    },
-    {
-      "entry": {
-        "kind": "type",
-        "slug": "bracket-rounded-props",
-        "name": "TBracketRoundedProps",
-        "category": "Bracket",
-        "domain": null,
-        "icon": null,
-        "description_key": null,
-        "description_fallback": null,
-        "definition": "export type TBracketRoundedProps = Omit<IRoundedProps,\n    'roundedStartStart' | 'roundedStartEnd' | 'roundedEndStart' | 'roundedEndEnd'\n>",
-        "signature": null,
-        "tag": null,
-        "value": null,
-        "source_file": "packages/ds/src/types/Bracket/bracket.type.ts",
-        "package_note": null,
-        "note_key": null,
-        "note_fallback": null,
-        "parent_slug": null,
-        "kind_extra": {
-          "typeKind": "type"
-        },
-        "svg_title_key": null,
-        "svg_title_fallback": null,
-        "svg_desc_key": null,
-        "svg_desc_fallback": null,
-        "edited_by_user": false
-      },
-      "props": [],
-      "values": [],
       "params": [],
       "returns": [],
       "emits": [],
@@ -8634,6 +8556,76 @@
     {
       "entry": {
         "kind": "type",
+        "slug": "font-family-value",
+        "name": "TFontFamilyValue",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export type TFontFamilyValue = TFontFamily | (string & {})",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/types/Commons/font-family.type.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": {
+          "typeKind": "type"
+        },
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "string & {}",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "display",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "serif",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "sans",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "mono",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "type",
         "slug": "font-size",
         "name": "TFontSize",
         "category": "Commons",
@@ -8735,7 +8727,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export type TFontSizeValue = TFontSize | (string & {})",
+        "definition": "export type TFontSizeValue = TFontSize | TAnyString",
         "signature": null,
         "tag": null,
         "value": null,
@@ -8756,13 +8748,13 @@
       "props": [],
       "values": [
         {
-          "value": "string & {}",
+          "value": "md",
           "position": 0,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "md",
+          "value": "TAnyString",
           "position": 1,
           "description_key": null,
           "description_fallback": null
@@ -8888,6 +8880,88 @@
         {
           "value": "extrabold",
           "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "type",
+        "slug": "font-weight-value",
+        "name": "TFontWeightValue",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export type TFontWeightValue = TFontWeight | (string & {})",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/types/Commons/font-weight.type.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": {
+          "typeKind": "type"
+        },
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "string & {}",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "black",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "medium",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "bold",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "regular",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "semibold",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "extrabold",
+          "position": 6,
           "description_key": null,
           "description_fallback": null
         }
@@ -11067,6 +11141,82 @@
     {
       "entry": {
         "kind": "type",
+        "slug": "letter-spacing-value",
+        "name": "TLetterSpacingValue",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export type TLetterSpacingValue = TLetterSpacing | (string & {})",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/types/Commons/letter-spacing.type.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": {
+          "typeKind": "type"
+        },
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "string & {}",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "normal",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "tight",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "wide",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "wider",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "widest",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "type",
         "slug": "line-height",
         "name": "TLineHeight",
         "category": "Commons",
@@ -11127,6 +11277,88 @@
         {
           "value": "relaxed",
           "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "type",
+        "slug": "line-height-value",
+        "name": "TLineHeightValue",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export type TLineHeightValue = TLineHeight | (string & {})",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/types/Commons/line-height.type.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": {
+          "typeKind": "type"
+        },
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "string & {}",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "none",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "normal",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "loose",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "tight",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "snug",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "relaxed",
+          "position": 6,
           "description_key": null,
           "description_fallback": null
         }
