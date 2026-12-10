@@ -133,3 +133,29 @@ describe('OrigamDatePickerMonth — color prop', () => {
         expect(sheets.join('\n')).toContain('--origam-date-picker__day---color: var(--origam-color__action--primary---fgSubtle)')
     })
 })
+
+// ── ctrl/cmd + shift in `multiple` mode (#1407) ────────────────────────────
+describe('OrigamDatePickerMonth — multiple + ctrl/cmd + shift adds a range (#1407)', () => {
+    const emittedDays = (wrapper: ReturnType<typeof mountMonth>) =>
+        ((wrapper.emitted('update:date')?.at(-1)?.[0] ?? []) as Date[]).map(d => d.getDate()).sort((a, b) => a - b)
+
+    const dayBtn = (wrapper: ReturnType<typeof mountMonth>, n: number) =>
+        wrapper.findAll('.origam-date-picker-month__day-btn').find(b => b.text().trim() === String(n))!
+
+    it.each([ [ 'ctrlKey' ], [ 'metaKey' ] ])('%s + shift keeps the picked dates and adds the range', async (mod) => {
+        const wrapper = mountMonth({ multiple: true, date: [ new Date(2024, 5, 3), new Date(2024, 5, 20) ] })
+
+        await dayBtn(wrapper, 25).trigger('click', { shiftKey: true, [mod]: true })
+
+        expect(emittedDays(wrapper)).toEqual([ 3, 20, 21, 22, 23, 24, 25 ])
+    })
+
+    it('shift alone still replaces the model by one range (unchanged)', async () => {
+        const wrapper = mountMonth({ multiple: true, date: [ new Date(2024, 5, 3), new Date(2024, 5, 20) ] })
+
+        await dayBtn(wrapper, 25).trigger('click', { shiftKey: true })
+
+        expect(emittedDays(wrapper)).not.toContain(3)
+    })
+})
+

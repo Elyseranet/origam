@@ -56,6 +56,15 @@ export function groupItems<T extends IDataTableGroupableItem> (items: Array<T>, 
 }
 
 /**
+ * Type guard: is this entry a group (`type: 'group'`) rather than a plain item?
+ *
+ * @param item entry of a grouped list
+ */
+export function isDataTableGroup<T = any> (item: unknown): item is IDataTableGroup<T> {
+    return typeof item === 'object' && item !== null && (item as { type?: unknown }).type === 'group'
+}
+
+/**
  * Flatten items.
  *
  * @param items  …
@@ -66,8 +75,7 @@ export function flattenItems<T extends IDataTableGroupableItem> (items: Array<(T
     const flatItems: Array<(T | IDataTableGroup<T>)> = []
 
     for (const item of items) {
-        // #1407 : type guard dédié à prévoir
-        if ('type' in item && item.type === 'group') {
+        if (isDataTableGroup<T>(item)) {
             if (item.value != null) {
                 flatItems.push(item)
             }

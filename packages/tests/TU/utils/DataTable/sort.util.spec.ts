@@ -307,3 +307,18 @@ describe('sortItems', () => {
         })
     })
 })
+
+// #1407 — text comparison follows the active locale
+describe('sortItems — locale (#1407)', () => {
+    const t = { transform: (item: any) => item.raw as Record<string, any> }
+    const run = (locale?: string) =>
+        sortItems(['z', 'ä', 'a'].map(v => makeItem({ k: v })), [{ key: 'k' }], { ...t, locale }).map(i => i.raw.k)
+
+    it('sorts "ä" before "z" in German', () => {
+        expect(run('de')).toEqual(['a', 'ä', 'z'])
+    })
+    it('sorts "ä" after "z" in Swedish', () => {
+        expect(run('sv')).toEqual(['a', 'z', 'ä'])
+    })
+})
+

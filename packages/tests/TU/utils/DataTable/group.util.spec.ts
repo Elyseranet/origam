@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { flattenItems, groupItems, groupItemsByProperty } from '@origam/utils/DataTable/group.util'
+import { flattenItems, isDataTableGroup, groupItems, groupItemsByProperty } from '@origam/utils/DataTable/group.util'
 
 // Minimal IDataTableGroupableItem
 function makeGroupable (raw: Record<string, unknown>) {
@@ -195,3 +195,13 @@ describe('flattenItems', () => {
         expect(flattenItems([], new Set())).toEqual([])
     })
 })
+
+describe('isDataTableGroup (#1407)', () => {
+    it('accepts only objects tagged type: group', () => {
+        expect(isDataTableGroup({ type: 'group' })).toBe(true)
+        expect(isDataTableGroup(makeGroupable({ v: 1 }))).toBe(false)
+        expect(isDataTableGroup(null)).toBe(false)
+        expect(isDataTableGroup('group')).toBe(false)
+    })
+})
+
