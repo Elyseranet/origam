@@ -148,7 +148,7 @@ export const appleLightTheme: IOrigamTheme = {
     cssVars: {
         "--origam-font-family---heading": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif",
         "--origam-title---font-family": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif",
-        '--origam-appbar---backdrop-filter': 'saturate(180%) blur(20px)',
+        '--origam-toolbar---backdrop-filter': 'saturate(180%) blur(20px)',
         '--origam-menu---color': 'var(--origam-color__text---primary)',
         '--origam-menu---border-radius': '12px',
         '--origam-menu__content---padding': '6px',
@@ -370,7 +370,7 @@ export const appleDarkTheme: IOrigamTheme = {
     cssVars: {
         "--origam-font-family---heading": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif",
         "--origam-title---font-family": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif",
-        '--origam-appbar---backdrop-filter': 'saturate(180%) blur(20px)',
+        '--origam-toolbar---backdrop-filter': 'saturate(180%) blur(20px)',
         '--origam-menu---color': 'var(--origam-color__text---primary)',
         '--origam-menu---border-radius': '12px',
         '--origam-menu__content---padding': '6px',

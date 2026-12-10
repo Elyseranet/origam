@@ -299,30 +299,13 @@
 		border-end-start-radius: var(--origam-toolbar---border-end-start-radius, 0);
 
 		background: var(--origam-toolbar---background);
-		// ⛔ #596 — `--origam-appbar---backdrop-filter` STAYS UNDECLARED in the
-		// token sheets, and that is a NAMING decision left open on purpose,
-		// not an oversight. Measured: the DS's canonical AppBar family is
-		// spelt with a hyphen — `--origam-app-bar---*`, 11 tokens declared in
-		// all four sheets and listed in `TTokenName`, every one of them
-		// DORMANT because `OrigamAppBar.vue` contains no `var(--origam-…)` at
-		// all and delegates its whole surface to this component. This read
-		// uses a THIRD spelling, `--origam-appbar---`, which is also the
-		// namespace `packages/marketing` adopted locally (7 themes set
-		// `--origam-appbar---bg`, read by `marketing/src/layouts/default.vue`;
-		// 5 of them additionally set `--origam-appbar---backdrop-filter`, and
-		// it does reach this line today).
-		// Declaring `none` here would engrave a SECOND grammar for one
-		// component into the public token surface, three lines from the
-		// `--origam-app-bar---*` block. The two defensible renames —
-		// `--origam-app-bar---backdrop-filter` (matches the authoring intent
-		// and marketing's naming) or `--origam-toolbar---backdrop-filter`
-		// (matches the component that actually reads it, per the
-		// `--origam-{component}---{property}` rule) — both break the 5
-		// marketing themes unless they move in the same commit, i.e. a
-		// cross-package decision. Left in `baseline/token-var-channels.json`
-		// until that call is made.
-		backdrop-filter: var(--origam-appbar---backdrop-filter, none);
-		-webkit-backdrop-filter: var(--origam-appbar---backdrop-filter, none);
+		// #598 — the glass effect is read from the component that paints it:
+		// `--origam-toolbar---backdrop-filter`, declared `none` in the token sheets.
+		// It used to be read as `--origam-appbar---backdrop-filter`, a name only
+		// `packages/marketing` declared, so any other consumer got `none` with no
+		// way to theme it. `--origam-app-bar---*` is a separate, still unwired family.
+		backdrop-filter: var(--origam-toolbar---backdrop-filter, none);
+		-webkit-backdrop-filter: var(--origam-toolbar---backdrop-filter, none);
 		box-shadow: var(--origam-toolbar---box-shadow);
 		color: var(--origam-toolbar---color);
 
@@ -449,9 +432,6 @@
 				margin-inline-end: 10px;
 			}
 
-			> #{$this}__title {
-				--origam-toolbar__title---margin-inline-start: 16px;
-			}
 			// NOTE: the shorthand --origam-toolbar__{title,prepend,append}---margin-inline
 			// / ---padding-block / ---padding-inline vars used to be read directly by
 			// __title / __prepend / __append below. The pipeline only ever emits the

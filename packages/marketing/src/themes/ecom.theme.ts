@@ -244,7 +244,7 @@ export const ecomLightTheme: IOrigamTheme = {
     cssVars: {
         "--origam-font-family---heading": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
         "--origam-title---font-family": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-        '--origam-appbar---backdrop-filter': 'saturate(140%) blur(16px)',
+        '--origam-toolbar---backdrop-filter': 'saturate(140%) blur(16px)',
         '--origam-menu---background': 'var(--origam-color__surface---raised)',
         '--origam-menu---color': 'var(--origam-color__text---primary)',
         '--origam-menu---border-radius': '6px',
@@ -630,7 +630,7 @@ export const ecomDarkTheme: IOrigamTheme = {
     cssVars: {
         "--origam-font-family---heading": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
         "--origam-title---font-family": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-        '--origam-appbar---backdrop-filter': 'saturate(140%) blur(16px)',
+        '--origam-toolbar---backdrop-filter': 'saturate(140%) blur(16px)',
         '--origam-menu---background': 'var(--origam-color__surface---raised)',
         '--origam-menu---color': 'var(--origam-color__text---primary)',
         '--origam-menu---border-radius': '6px',

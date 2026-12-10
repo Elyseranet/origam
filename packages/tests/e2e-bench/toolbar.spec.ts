@@ -188,4 +188,29 @@ test.describe('OrigamToolbar', () => {
 		const w = await widths(sandbox, '[data-cy="toolbar-border-left"]')
 		expect(w).toEqual({ top: '0px', right: '0px', bottom: '0px', left: '1px' })
 	})
+
+	// #598 — the glass effect is read from `--origam-toolbar---backdrop-filter`
+	// (declared `none` in the sheets), no longer from `--origam-appbar---…`,
+	// a name only packages/marketing declared. Real browser: jsdom never resolves var().
+	test('Backdrop filter — the toolbar channel paints, the legacy appbar name does not', async ({ page }) => {
+		await openVariant(page, 'default')
+		const toolbar = page.locator('[data-cy="toolbar-basic"]')
+		await expect(toolbar).toBeVisible({ timeout: 20000 })
+
+		const measured = await toolbar.evaluate((el) => {
+			const read = () => ({ bf: getComputedStyle(el).backdropFilter, wbf: getComputedStyle(el).getPropertyValue('-webkit-backdrop-filter') })
+			const before = read()
+			el.style.setProperty('--origam-appbar---backdrop-filter', 'blur(7px)')
+			const legacy = read()
+			el.style.removeProperty('--origam-appbar---backdrop-filter')
+			el.style.setProperty('--origam-toolbar---backdrop-filter', 'blur(9px)')
+			const current = read()
+			return { before, legacy, current, token: getComputedStyle(document.documentElement).getPropertyValue('--origam-toolbar---backdrop-filter').trim() }
+		})
+
+		expect(measured.token, JSON.stringify(measured)).toBe('none')
+		expect(measured.before.bf, JSON.stringify(measured)).toBe('none')
+		expect(measured.legacy.bf, JSON.stringify(measured)).toBe('none')
+		expect(measured.current.bf, JSON.stringify(measured)).toBe('blur(9px)')
+	})
 })
