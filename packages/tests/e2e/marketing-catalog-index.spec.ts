@@ -53,7 +53,7 @@ for (const { route, grouped } of PAGES) {
             await openIndex(page, route, 'light')
 
             const header = page.locator('[data-cy="enso-page-header"]')
-            await expect(header).toHaveAttribute('data-family', 'catalog')
+            await expect(header).toHaveAttribute('data-category', 'catalog')
             await expect(page.locator('[data-cy="page-header-breadcrumb"] [aria-current="page"]')).toBeVisible()
             await expect(page.locator('[data-cy="page-header-eyebrow"]')).toBeVisible()
             await expect(page.locator('[data-cy="page-header-intro"]')).not.toBeEmpty()

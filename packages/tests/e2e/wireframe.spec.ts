@@ -57,7 +57,7 @@ test.describe('Wireframe page — /wireframe', () => {
     test('en-tête commun présent, famille catalogue, h1 relié', async ({ page }) => {
         const hero = page.locator('[data-cy="enso-page-header"]')
         await expect(hero).toBeVisible()
-        await expect(hero).toHaveAttribute('data-family', 'catalog')
+        await expect(hero).toHaveAttribute('data-category', 'catalog')
 
         const title = page.locator('#wireframe-title')
         await expect(title).toBeVisible()

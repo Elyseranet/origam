@@ -51,7 +51,7 @@ test.describe('/theming · identité enso (#1589)', () => {
             await openPage(page, mode)
 
             const header = page.locator('[data-cy="enso-page-header"]')
-            await expect(header).toHaveAttribute('data-family', 'tool')
+            await expect(header).toHaveAttribute('data-category', 'tool')
             await expect(page.locator('h1')).toHaveCount(1)
             await expect(page.locator('h1')).toHaveAttribute('id', 'theming-title')
             await expect(page.locator('[data-cy="page-header-title"]')).toHaveText('Theme Builder')
