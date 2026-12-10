@@ -22,8 +22,8 @@
 	>
 		<div
 				class="origam-media-scrubber__track"
-				:class="[colorClasses, roundedClasses]"
-				:style="[colorStyles, roundedStyles]"
+				:class="roundedClasses"
+				:style="roundedStyles"
 				aria-hidden="true"
 		>
 			<div
@@ -112,10 +112,10 @@
 	/*********************************************************
 	 * Composables — class-first contract: token values map to a
 	 * utility class, custom values fall through to inline style.
-	 * `useBackgroundColor` paints the progress bar (the dominant
-	 * surface — track + buffer stay neutral by design).
+	 * `useBackgroundColor` paints the progress bar and the thumb (track +
+	 * buffer stay neutral by design).
 	 ********************************************************/
-	const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(toRef(props, 'color'))
+	const { backgroundColorStyles } = useBackgroundColor(toRef(props, 'color'))
 	// The props-OBJECT overload, not `toRef(props, 'rounded')`: the `Ref`
 	// overload of `useRounded` carries a single scalar — the `rounded`
 	// shorthand — so `roundedTopLeft` / `roundedTopRight` /
@@ -125,8 +125,18 @@
 	// non-tokenised radius (a length, a `var()`, a `calc()`).
 	const { roundedClasses, roundedStyles } = useRounded(props)
 
-	const colorClasses = computed(() => backgroundColorClasses.value)
-	const colorStyles = computed(() => backgroundColorStyles.value)
+	/*********************************************************
+	 * Fill colour (#578)
+	 *
+	 * @description
+	 * `color` feeds the single fill channel `---color` (progress + thumb), inline on the root.
+	 * It outranks the controller's own default for that var; the var stays the public override.
+	 * shortcut: gradients (`background-image`) are not carried, only a plain colour.
+	 ********************************************************/
+	const fillStyles = computed<StyleValue>(() => {
+		const decl = backgroundColorStyles.value.find(d => d.startsWith('background-color:'))
+		return decl ? { '--origam-media-scrubber---color': decl.slice(decl.indexOf(':') + 1).trim() } : {}
+	})
 
 	/*********************************************************
 	 * Range bookkeeping — two DISTINCT quantities, deliberately not
@@ -381,7 +391,7 @@
 		props.class
 	])
 
-	const rootStyles = computed<StyleValue>(() => [props.style] as StyleValue)
+	const rootStyles = computed<StyleValue>(() => [fillStyles.value, props.style] as StyleValue)
 
 	/*********************************************************
 	 * Utility
