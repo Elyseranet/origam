@@ -85,11 +85,15 @@ describe('ref relays — SSR vs hydrated DOM (#1239)', () => {
 		expect(client).toEqual(expect.arrayContaining(server))
 	})
 
-	// Not a relay defect: with `loading`, the server paints a <div> progress without Btn's own props
-	// (tag="span", indeterminate…) and the client a <span> — measured identical before and after the
-	// relay fix. `it.fails` flips red the day it is fixed, so this line gets removed then.
-	it.fails('Btn loading: progress is the same on server and client (separate defect)', async () => {
+	// #1880: Progress relayed its child's props through a template ref, empty on the server.
+	it('Btn loading: progress is the same on server and client', async () => {
 		const { server, client } = await serverThenClient(() => h(C.OrigamBtn, { loading: true, rounded: 'full' }, () => 'x'))
+
+		expect(client).toEqual(expect.arrayContaining(server))
+	})
+
+	it.each([['indeterminate', { indeterminate: true }], ['size', { size: 'large' }]])('Btn loading (%s): progress is the same on server and client', async (_n, extra) => {
+		const { server, client } = await serverThenClient(() => h(C.OrigamBtn, { loading: true, ...extra }, () => 'x'))
 
 		expect(client).toEqual(expect.arrayContaining(server))
 	})
