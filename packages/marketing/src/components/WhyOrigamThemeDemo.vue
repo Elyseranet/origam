@@ -291,7 +291,7 @@
               :key="`${selectedTheme}-${selectedMode}`"
               lang="ts"
               :code="codeExtract"
-              :wrap="true"
+              wrap
               class="why-demo__code"
               data-cy="why-demo-code"
             />

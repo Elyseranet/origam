@@ -1,3 +1,4 @@
+import type { IListActivatorProps } from './list-group-activator.interface'
 import type { IActiveProps } from '../Commons/active.interface'
 import type { IAdjacentProps } from '../Commons/adjacent.interface'
 import type {
@@ -38,25 +39,6 @@ export interface IListGroupProps extends ITagProps, ICommonsComponentProps, ICol
     fluid?: boolean
     title?: string
     value?: any
-}
-
-export interface IListActivatorProps extends ICommonsComponentProps, ITagProps {
-
-}
-
-/*********************************************************
- * IListActivatorEmits
- *
- * @description
- * `<OrigamListGroupActivator>` emits nothing of its own — it's a
- * transparent chrome wrapper around the `default` slot; the actual
- * toggle click is handled/emitted by the parent `<OrigamListGroup>`.
- ********************************************************/
-export interface IListActivatorEmits {}
-
-/** Slot signatures for `<OrigamListGroupActivator>`. */
-export interface IListActivatorSlots {
-    default?: () => any
 }
 
 /** Emits fired by `<OrigamListGroup>` — click on the activator chrome

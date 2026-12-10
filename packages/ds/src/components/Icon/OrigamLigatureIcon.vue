@@ -26,7 +26,8 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { SIZES_ARRAY } from '../../consts/Commons/size.const'
 
-	import type { IIconComponentEmits, IIconComponentProps, ILigatureIconSlots } from '../../interfaces/Icon/icon.interface'
+	import type { IIconComponentEmits, IIconComponentProps } from '../../interfaces/Icon/icon.interface'
+	import type { ILigatureIconSlots } from '../../interfaces/Icon/ligature-icon.interface'
 	import type { TSize } from '../../types/Commons/size.type'
 
 	import { convertToUnit } from '../../utils/Commons/commons.util'

@@ -1484,6 +1484,33 @@ with **double-tiret** as the utility-root separator
    in v2.0 → v2.1 came from breaking exactly this rule when `OrigamSwitchTrack`
    was extracted.
 
+6. **`useBorder` is the exception: width keywords and directions are
+   INLINE, not class-driven (#391, #572).** Read from
+   `composables/Commons/border.composable.ts`:
+   - `border` = `'none' | 'thin' | 'thick'` (or the legacy boolean `true`,
+     which is `thin`) emits `border-width` (from `BORDER_KEYWORD_WIDTH`, the
+     same tokens the utility declares) **and** `border-style: solid` as inline
+     styles. The global `.origam--border-{kw}` utility class is still emitted
+     next to them, but it cannot be the mechanism: a utility is (0,1,0), a Vue
+     scoped rule is (0,2,0), and 10 of the 43 `useBorder` consumers paint from
+     such a rule (`border-width: var(--origam-{cmp}---border-width, …)`).
+   - A direction (`'top' | 'right' | 'bottom' | 'left'`) emits the four
+     physical widths inline (`thin` on the named side, `0` on the others) and
+     `border-style: solid`. It also emits the component-scoped class
+     `{name}--border-{direction}`, which is the ONLY component-scoped
+     `--border-*` class left: there is no `{name}--border-{kw}` for width
+     keywords any more.
+   - A number (`:border="4"`) or a free-form string (`"2px dashed red"`) is
+     inline too. Since #1847 `useBorder` never writes an inline
+     `border-color` unless the consumer passes `borderColor` (or a colour
+     inside the string): without one, the component token paints, else the
+     CSS initial `currentColor`.
+   - Limits that are measured, not fixed: the array form
+     (`:border="['top','bottom']"`) emits a class and no width, and
+     `BORDER_REGEX` rejects `calc()` and fractional widths (nothing emitted).
+   Do not look for, or reintroduce, a `{name}--border-{kw}` class: an emitted
+   class with no matching rule is exactly the "silently ignored prop" defect.
+
 ### Strategy A — classes AND styles in parallel
 
 Every refactored composable returns BOTH `*Classes` and `*Styles`. On the
