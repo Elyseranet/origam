@@ -25,6 +25,7 @@ export function useSortedItems<T extends IInternalItem> (
         transform?: (item: T) => Record<string, unknown>
         sortFunctions?: Ref<Record<string, TDataTableCompareFunction> | undefined>
         sortRawFunctions?: Ref<Record<string, TDataTableCompareFunction> | undefined>
+        locale?: Ref<string | undefined>
     }
 ) {
     const sortedItems = computed(() => {
@@ -36,7 +37,8 @@ export function useSortedItems<T extends IInternalItem> (
                 ...props.customKeySort,
                 ...options?.sortFunctions?.value
             },
-            sortRawFunctions: options?.sortRawFunctions?.value
+            sortRawFunctions: options?.sortRawFunctions?.value,
+            locale: options?.locale?.value
         })
     })
 

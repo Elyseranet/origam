@@ -8,7 +8,9 @@ import { useOpacity } from './opacity.composable'
 import { usePadding } from './padding.composable'
 import { useRounded } from './rounded.composable'
 
-import { getForeground, isCssColor, isIntent, isParsableColor, isUtilityIntent, parseColor, rawBgExprWithState, tokenForegroundForIntent, tokenStylesForIntent, tonalTokensForIntent, warnLegacyColor } from '../../utils/Commons/color.util'
+import { isIntent, tonalTokensForIntent } from '../../utils/Commons/color.util'
+import { isGradient } from '../../utils/Commons/gradient.util'
+import { resolveColorClasses, resolveColorStyles } from '../../utils/Commons/color-effect.util'
 
 import type { IBorderProps } from '../../interfaces/Commons/border.interface'
 import type { IMarginProps } from '../../interfaces/Commons/margin.interface'
@@ -40,8 +42,8 @@ import type { TStateEffectProps } from '../../types/Commons/state-effect.type'
 //   6. padding        — inner spacing (single scalar)
 //   7. margin         — outer spacing (single scalar)
 //   8. gap            — flex / grid gap (single scalar)
-// Color resolution keeps the existing `useColorEffect` semantics
-// verbatim (intent darkening at -20 % hover / -30 % active, same-intent
+// Color resolution is the single algorithm in `utils/Commons/color-effect.util`
+// (shared with `useColorEffect`, #541) (intent darkening at -20 % hover / -30 % active, same-intent
 // rule, color-clash auto-contrast). Only the WIRING changes: instead
 // of reading `props.hoverColor` / `props.hoverBgColor` / etc., we read
 // `hoverState.value?.color` / `hoverState.value?.bgColor` and the
@@ -107,46 +109,6 @@ function resolveBgRole (isHover: boolean, isActive: boolean, hoverHasOwnBg: bool
     if (isHover && !hoverHasOwnBg) return 'hover'
     if (isActive && !activeHasOwnBg) return 'active'
     return 'default'
-}
-
-/** Background declaration + the intent's fixed contrast fg (text never darkens with bg). */
-function resolveBackground (bgColor: TColor | undefined, bgRole: TBgFgRole): { bgDecl: string | null, bgIntentFg: string | null } {
-    if (bgColor && isIntent(bgColor)) {
-        const m = tokenStylesForIntent(bgColor, bgRole)
-        return {
-            bgDecl: `background-color: ${m['background-color']}`,
-            bgIntentFg: tokenStylesForIntent(bgColor, 'default').color
-        }
-    }
-    if (bgColor === 'transparent') {
-        return { bgDecl: `background-color: ${rawBgExprWithState('transparent', bgRole)}`, bgIntentFg: null }
-    }
-    if (bgColor && typeof bgColor === 'string' && isCssColor(bgColor)) {
-        warnLegacyColor('bgColor', bgColor)
-        return { bgDecl: `background-color: ${rawBgExprWithState(bgColor, bgRole)}`, bgIntentFg: null }
-    }
-    return { bgDecl: null, bgIntentFg: null }
-}
-
-function resolveForeground (color: TColor | undefined, bgColor: TColor | undefined, bgIntentFg: string | null): string | null {
-    if (color && isIntent(color)) {
-        // Color-clash auto-contrast: same intent on both axes →
-        // swap to bg's paired contrast token instead of intent's
-        // own hue (unreadable hue-on-hue otherwise).
-        const clash = bgIntentFg && bgColor && isIntent(bgColor) && color === bgColor
-        return `color: ${clash ? bgIntentFg : tokenForegroundForIntent(color)}`
-    }
-    if (color && typeof color === 'string' && isCssColor(color)) {
-        if (color !== 'transparent') warnLegacyColor('color', color)
-        return `color: ${color}`
-    }
-    if (color) return null
-    if (bgIntentFg) return `color: ${bgIntentFg}`
-    if (bgColor && typeof bgColor === 'string' && bgColor !== 'transparent' && isParsableColor(bgColor)) {
-        const parsed = parseColor(bgColor)
-        if (parsed.a == null || parsed.a === 1) return `color: ${getForeground(parsed)}`
-    }
-    return null
 }
 
 /*********************************************************
@@ -281,7 +243,7 @@ export function useStateEffect (
     // An explicit `borderColor` (prop or state override) wins over the tonal border.
     const borderColor = computed(() => restBorderColor.value ?? tonalTokens.value?.border)
 
-    // ── Color axis (preserved verbatim from useColorEffect) ──────────
+    // ── Color axis (shared resolver, #541) ──────────
     // Helper: same intent on the override slot is equivalent to no
     // override → bump to bgHover / bgActive rung (canonical -20 % / -30 %
     // darken). Matches the rule introduced in commit d62cc4e.
@@ -294,14 +256,7 @@ export function useStateEffect (
         // is no longer the resting `--origam-color__action--*---bg`.
         if (isHover.value || isActive.value || isDisabled.value || tonalTokens.value) return []
 
-        const classes: string[] = []
-        const bgVal = bgColor.value
-        const fgVal = color.value
-
-        if (bgVal && isUtilityIntent(bgVal)) classes.push(`origam--bg-${bgVal}`)
-        if (fgVal && isUtilityIntent(fgVal)) classes.push(`origam--color-${fgVal}`)
-
-        return classes
+        return resolveColorClasses(color.value, bgColor.value)
     })
 
     const colorStyles = computed<string[]>(() => {
@@ -319,18 +274,14 @@ export function useStateEffect (
         if (tonal) {
             // A CUSTOM `color` (hex, `var()`) keeps painting the text; an intent `color`
             // (a theme often pins one on the component) never overrides the tonal text.
-            const customFg = color.value && !isIntent(color.value) ? resolveForeground(color.value, undefined, null) : null
+            const customFg = color.value && !isIntent(color.value) && !isGradient(color.value)
+                ? resolveColorStyles(color.value, undefined, 'default')[0]
+                : null
             const fgDecl = customFg ?? `color: ${tonal.fg}`
             return [`background-color: ${tonal.bg}`, fgDecl]
         }
 
-        const { bgDecl, bgIntentFg } = resolveBackground(bgColor.value, bgRole)
-        const fgDecl = resolveForeground(color.value, bgColor.value, bgIntentFg)
-
-        const styles: string[] = []
-        if (bgDecl) styles.push(bgDecl)
-        if (fgDecl) styles.push(fgDecl)
-        return styles
+        return resolveColorStyles(color.value, bgColor.value, bgRole)
     })
 
     // ── Other axes — delegate to existing composables via Ref overloads

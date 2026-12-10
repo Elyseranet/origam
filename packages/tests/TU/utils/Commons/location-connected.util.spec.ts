@@ -2,7 +2,7 @@
 // comportement AVANT le refactor S3776 du lot #1398. Les valeurs sont
 // epinglees telles que mesurees sur le code d'origine.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { effectScope, ref } from 'vue'
+import { effectScope, nextTick, ref } from 'vue'
 import { connectedLocationStrategy } from '@origam/utils/Commons/location.util'
 
 const VIEWPORT = { w: 1000, h: 800 }
@@ -234,5 +234,32 @@ describe('connectedLocationStrategy.updateLocation (caracterisation)', () => {
     it.each(CASES)('%s', (name, opts) => {
         const { styles, result } = run(opts)
         expect({ styles, available: result && result.available }).toEqual(EXPECTED[name])
+    })
+})
+
+// #1409 — overflowing content is positioned by ONE updateLocation call (nextTick), not three.
+describe('connectedLocationStrategy — single call on overflow (#1409)', () => {
+    it('measures the target once for content taller than the viewport', async () => {
+        const target = document.createElement('div')
+        const content = document.createElement('div')
+        document.body.append(target, content)
+        const targetRect = vi.fn(() => rect(100, 100, 80, 30))
+        target.getBoundingClientRect = targetRect
+        content.getBoundingClientRect = () => rect(0, 0, 200, 1200)
+
+        const scope = effectScope()
+        scope.run(() => connectedLocationStrategy(
+            { target: ref(target), contentEl: ref(content), isActive: ref(true) } as never,
+            { location: 'bottom', origin: 'auto', viewportMargin: 0 } as never,
+            ref({}) as never
+        ))
+
+        await nextTick()
+        for (let i = 0; i < 4; i++) await new Promise(resolve => requestAnimationFrame(() => resolve(null)))
+
+        expect(targetRect).toHaveBeenCalledTimes(1)
+        scope.stop()
+        target.remove()
+        content.remove()
     })
 })

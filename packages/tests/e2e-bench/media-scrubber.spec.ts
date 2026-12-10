@@ -206,3 +206,30 @@ test.describe('OrigamMediaScrubber — disabled flag', () => {
         expect(after).toBe(before)
     })
 })
+
+// #607 / #598 — the fill colour has ONE channel, `--origam-media-scrubber---color`. The scoped block used to
+// re-declare `---primary` from it on the root element, a second public name that a theme could not reach.
+// Real browser: jsdom never resolves var().
+test.describe('OrigamMediaScrubber — colour channel', () => {
+    test('---color paints the progress bar and the thumb; the retired ---primary does not', async ({ page }) => {
+        await openBench(page, SCENES.Default)
+        const host = page.locator('[data-cy="media-scrubber-default-host"]').first()
+        await expect(host).toBeVisible({ timeout: 8000 })
+
+        const measured = await host.evaluate((el) => {
+            const fill = el.querySelector('.origam-media-scrubber__progress') as HTMLElement
+            const thumb = el.querySelector('.origam-media-scrubber__thumb') as HTMLElement
+            const read = () => ({ progress: getComputedStyle(fill).backgroundColor, thumb: getComputedStyle(thumb).backgroundColor })
+            el.style.setProperty('--origam-media-scrubber---primary', 'rgb(9, 99, 199)')
+            const legacy = read()
+            el.style.removeProperty('--origam-media-scrubber---primary')
+            el.style.setProperty('--origam-media-scrubber---color', 'rgb(5, 55, 105)')
+            return { legacy, current: read() }
+        })
+
+        expect(measured.legacy.progress, JSON.stringify(measured)).not.toBe('rgb(9, 99, 199)')
+        expect(measured.legacy.thumb, JSON.stringify(measured)).not.toBe('rgb(9, 99, 199)')
+        expect(measured.current.progress, JSON.stringify(measured)).toBe('rgb(5, 55, 105)')
+        expect(measured.current.thumb, JSON.stringify(measured)).toBe('rgb(5, 55, 105)')
+    })
+})

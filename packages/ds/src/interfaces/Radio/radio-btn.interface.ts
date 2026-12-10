@@ -17,7 +17,7 @@ export interface IRadioBtnProps extends ICommonsComponentProps, ISelectionContro
  * ⛔ `IFocusEmits` was REMOVED from this list (LOT 3, unemitted-declarations
  * guard). It declared `update:focused`, which this component cannot emit:
  * it has no focus handling at all — no `focus`/`blur` handler, no
- * `useFocus` call — and `focused` isn't even one of its props. The event
+ * `useStateFlag('focus')` call — and `focused` isn't even one of its props. The event
  * was dead surface: declared, never emitted, impossible to trigger.
  *
  * Same precedent as `ICheckboxBtnEmits` (`checkbox-btn.interface.ts`), same

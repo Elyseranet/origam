@@ -193,7 +193,7 @@
                 :code="example.code"
                 :lang="example.lang"
                 copyable
-                :line-numbers="true"
+                line-numbers
                 class="util-examples__code"
               />
             </div>

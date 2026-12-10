@@ -133,7 +133,6 @@
   import OrigamSwitchTrack from './OrigamSwitchTrack.vue'
   import OrigamTranslateScale from '../Transition/OrigamTranslateScale.vue'
 
-  import { useFocus } from '../../composables/Commons/focus.composable'
   import { useLoader } from '../../composables/Commons/loader.composable'
   import { usePassedProps } from '../../composables/Commons/passedProps.composable'
   import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
@@ -216,7 +215,7 @@
    * Effect
    ********************************************************/
 
-  const { isFocused, onFocus: handleFocus, onBlur: handleBlur } = useFocus(props)
+  const { isOn: isFocused, set: handleFocus, unset: handleBlur } = useStateFlag(props, {state: 'focus', source: 'focused'})
   const attrs = useAttrs()
   const slots = useSlots()
 

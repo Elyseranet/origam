@@ -416,10 +416,6 @@
 		touch-action: none;
 		outline: none;
 		user-select: none;
-		--origam-media-scrubber---primary: var(
-			--origam-media-scrubber---color,
-			var(--origam-color__action--primary---bg, #ef4444)
-		);
 		--origam-media-scrubber---track-bg: var(
 			--origam-media-scrubber---track-background-color,
 			rgba(255, 255, 255, 0.3)
@@ -510,7 +506,7 @@
 	}
 
 	.origam-media-scrubber__progress {
-		background: var(--origam-media-scrubber---primary);
+		background: var(--origam-media-scrubber---color, var(--origam-color__action--primary---bg, #ef4444));
 		z-index: 2;
 	}
 
@@ -519,7 +515,7 @@
 		width: var(--origam-media-scrubber---thumb-size);
 		height: var(--origam-media-scrubber---thumb-size);
 		border-radius: 50%;
-		background: var(--origam-media-scrubber---primary);
+		background: var(--origam-media-scrubber---color, var(--origam-color__action--primary---bg, #ef4444));
 		transition: transform 140ms ease;
 		pointer-events: none;
 		z-index: 3;

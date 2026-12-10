@@ -17,20 +17,9 @@ import { instance, openBench } from './_support/bench'
  *
  * Migre de Histoire vers le banc (#1727).
  *
- * NOTE — DS BUG (useStateEffect, gradient support):
- *   OrigamBtn uses `useStateEffect` for color resolution. Unlike
- *   `useColorEffect` and `useBothColor`, `useStateEffect.colorStyles`
- *   does NOT call `isGradient()` / `resolveGradient()` — gradient values
- *   on `bgColor` fall through all branches without emitting a
- *   `background-image` declaration. Tests 1–6 below are marked fixme
- *   until `useStateEffect` gains gradient support.
- *   See packages/ds/src/composables/Commons/stateEffect.composable.ts
- *   lines 192–236 — the `isGradient` guard present in `useColorEffect`
- *   (color.composable.ts lines 399–409) is missing from this composable.
- *
- *   Text-gradient tests (tests 7–8) are NOT affected because OrigamTitle
- *   and OrigamLabel use `useBothColor` which delegates to `useColor` —
- *   the composable that DOES handle gradients correctly.
+ * #541 — `useStateEffect` (OrigamBtn) now shares `resolveColorStyles` with
+ *   `useColorEffect`, so gradient `bgColor` values reach the DOM on Btn too. These
+ *   specs ran under `test.fail()` (DS bug) until then.
  *
  * NOTE — Style access pattern for OrigamBtn:
  *   OrigamBtn styles are injected by `useStyle` as a `<style>` rule in
@@ -93,19 +82,7 @@ async function getInjectedBgImage (locator: import('@playwright/test').Locator):
 
 // ─── Format 1 — raw CSS gradient string ─────────────────────────────────────
 
-// DS BUG (re-verified 2026-08-17 on develop @ e66dac68): useStateEffect (used by
-// OrigamBtn) ignores isGradient/resolveGradient — background-image is never emitted
-// for bgColor gradient strings. `grep -n "isGradient\|resolveGradient"
-// packages/ds/src/composables/Commons/stateEffect.composable.ts` returns ZERO lines,
-// against 10 in color.composable.ts. Measured DOM: background-image === "none".
-// Fix: add the isGradient guard in stateEffect.composable.ts colorStyles, mirroring
-// color.composable.ts useColorEffect lines 399-409.
-//
-// The 3 describes below were `test.describe.fixme` (6 tests never executed). They
-// now RUN under `test.fail`: green while the bug is present, RED the day it is
-// fixed — so the fix cannot land without this file being updated.
 test.describe('Color gradient — raw CSS string', () => {
-    test.beforeEach(() => { test.fail() })
     test('linear-gradient(135deg, #ff0080, #7928ca) renders verbatim', async ({ page }) => {
         await openVariant(page, STORY, 'Design')
         const sandbox = sandboxOf(page)
@@ -138,10 +115,7 @@ test.describe('Color gradient — raw CSS string', () => {
 
 // ─── Format 2 — IGradient object ────────────────────────────────────────────
 
-// DS BUG: useStateEffect (used by OrigamBtn) ignores isGradient/resolveGradient — background-image is never emitted for IGradient bgColor objects.
-// Fix: add the isGradient guard in stateEffect.composable.ts colorStyles, mirroring color.composable.ts useColorEffect lines 399-409.
 test.describe('Color gradient — IGradient object (intent stops)', () => {
-    test.beforeEach(() => { test.fail() })
     test('{ from: primary, to: success } emits intent CSS-var references', async ({ page }) => {
         await openVariant(page, STORY, 'Design')
         const sandbox = sandboxOf(page)
@@ -173,10 +147,7 @@ test.describe('Color gradient — IGradient object (intent stops)', () => {
 
 // ─── Format 3 — preset name ─────────────────────────────────────────────────
 
-// DS BUG: useStateEffect (used by OrigamBtn) ignores isGradient/resolveGradient — background-image is never emitted for gradient-{slug} bgColor preset strings.
-// Fix: add the isGradient guard in stateEffect.composable.ts colorStyles, mirroring color.composable.ts useColorEffect lines 399-409.
 test.describe('Color gradient — preset name', () => {
-    test.beforeEach(() => { test.fail() })
     test('bg-color="gradient-sunset" resolves to var(--origam-gradient---sunset)', async ({ page }) => {
         await openVariant(page, STORY, 'Design')
         const sandbox = sandboxOf(page)

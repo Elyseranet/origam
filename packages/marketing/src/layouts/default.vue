@@ -511,7 +511,7 @@
     // Papier washi OPAQUE (la couleur de surface sous la texture) : un fond
     // transparent laissait le contenu défiler visiblement dessous. #1571
     --origam-toolbar---background: var(--enso-art) 0 0 / var(--enso-paper---tile, 512px) repeat, var(--origam-color__surface---default);
-    --origam-appbar---backdrop-filter: none;
+    --origam-toolbar---backdrop-filter: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 

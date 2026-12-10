@@ -57,7 +57,7 @@ export interface IConfirmWrapperProps extends ICommonsComponentProps,
  * Does NOT extend `IFocusEmits`: the component reads the `focused` prop
  * (from `IFocusProps`, kept below) purely as an externally-driven display
  * hint — showing the hint text while a consumer says the field is focused
- * — but never tracks focus itself. There is no `useFocus(props)` call, no
+ * — but never tracks focus itself. There is no `useStateFlag(props, {state: 'focus', source: 'focused'})` call, no
  * focus/blur listener, nowhere `update:focused` could fire from.
  * Declaring it anyway would silently break the `@update:focused`
  * fallthrough for any consumer that tried to listen — same defect class

@@ -215,7 +215,7 @@
                 :code="example.code"
                 :lang="example.lang"
                 copyable
-                :line-numbers="true"
+                line-numbers
                 class="enum-examples__code"
               />
             </div>

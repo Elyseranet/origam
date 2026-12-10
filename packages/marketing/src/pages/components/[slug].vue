@@ -688,7 +688,7 @@
                 :code="example.code"
                 :lang="example.lang"
                 copyable
-                :line-numbers="true"
+                line-numbers
                 class="component-examples__code"
               />
             </div>

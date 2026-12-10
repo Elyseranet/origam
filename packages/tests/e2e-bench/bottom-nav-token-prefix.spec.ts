@@ -12,25 +12,20 @@ import { openFixture } from './_support/fixture'
  * et écrivait `--origam-bottom-nav---background` n'obtenait **rien**, sans
  * erreur ni avertissement.
  *
- * ## La réparation, et pourquoi elle ne casse personne
+ * ## La réparation, puis le retrait de l'alias (#598)
  *
- * Les tokens portent désormais le bon préfixe. L'ancien reste accepté une
- * version, non pas par un bloc d'alias — un token déclaré au `:root` empêche
- * tout `var()` d'atteindre son repli (CLAUDE.md, `@property`) — mais en
- * plaçant l'ancien nom EN TÊTE de la nouvelle déclaration :
- *
- *     --origam-bottom-nav---background: var(--origam-bottom-bar---background, <valeur>);
- *
- * L'ancien nom n'est déclaré nulle part, donc le repli est atteignable : si
- * personne ne le pose, la valeur réelle s'applique ; si un consommateur le
- * pose, il gagne. C'est exactement la sémantique attendue d'un alias de
- * dépréciation, et quatre thèmes de marque du site marketing (`apple`,
- * `ecom`, `editorial`, `material`) en dépendent aujourd'hui.
+ * Les tokens portent le bon préfixe. L'ancien `--origam-bottom-bar---*` a été
+ * accepté une version en tête de chaque `var()` de lecture
+ * (`var(--origam-bottom-bar---x, var(--origam-bottom-nav---x))`). #598 retire
+ * cet alias : plus aucun thème ni consommateur du dépôt ne le pose (vérifié
+ * par grep, 8 thèmes marketing compris), et il maintenait 31 entrées dans la
+ * baseline de `token-var-channels`. Un `--origam-bottom-bar---*` posé par un
+ * consommateur externe n'a donc plus d'effet.
  *
  * ## Ce qui est mesuré
  *
  * 1. Le nouveau préfixe peint réellement (c'était le défaut).
- * 2. L'ancien préfixe continue de gagner (c'est la promesse de l'alias).
+ * 2. L'ancien préfixe n'a plus d'effet : valeur absolue = celle d'avant.
  *
  * ⛔ Playwright et non Vitest : jsdom ne résout jamais un `var()`, et toute
  * cette mécanique EST une chaîne de `var()`.
@@ -43,7 +38,7 @@ test.describe('OrigamBottomNav — préfixe de tokens (#384)', () => {
         await page.locator('.origam-bottom-nav').first().waitFor({ state: 'visible' })
     })
 
-    test('le préfixe --origam-bottom-nav peint, et --origam-bottom-bar reste honoré', async ({ page }) => {
+    test('le préfixe --origam-bottom-nav peint, et --origam-bottom-bar est sans effet', async ({ page }) => {
         const nav = page.locator('.origam-bottom-nav').first()
 
         // ⛔ On mesure un CLONE, pas la barre de la story. La variante
@@ -81,9 +76,8 @@ test.describe('OrigamBottomNav — préfixe de tokens (#384)', () => {
             await settle()
             const viaNewPrefix = getComputedStyle(clone).backgroundColor
 
-            // 2. l'ancien préfixe, sur un état PROPRE — sinon on mesurerait
-            //    la couleur littérale posée en 1, qui ne référence plus
-            //    l'ancien nom et masquerait donc l'alias.
+            // 2. l'ancien préfixe, sur un état PROPRE : il ne doit plus rien
+            //    peindre.
             clone.style.removeProperty('--origam-bottom-nav---background')
             clone.style.setProperty('--origam-bottom-bar---background', 'rgb(9, 99, 199)')
             await settle()
@@ -96,6 +90,7 @@ test.describe('OrigamBottomNav — préfixe de tokens (#384)', () => {
 
         expect(measured.viaNewPrefix, JSON.stringify(measured)).toBe('rgb(5, 55, 105)')
         expect(measured.viaNewPrefix).not.toBe(measured.before)
-        expect(measured.viaLegacyPrefix, JSON.stringify(measured)).toBe('rgb(9, 99, 199)')
+        expect(measured.viaLegacyPrefix, JSON.stringify(measured)).toBe(measured.before)
+        expect(measured.viaLegacyPrefix).not.toBe('rgb(9, 99, 199)')
     })
 })

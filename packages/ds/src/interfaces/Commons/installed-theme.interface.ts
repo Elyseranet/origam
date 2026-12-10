@@ -1,4 +1,4 @@
-import type { TModeResolved } from "../../types";
+import type { TModeResolved } from '../../types/Commons/theme.type'
 
 /**
  * Summary of one installed brand theme, derived from the `IOrigamTheme[]`

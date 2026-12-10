@@ -256,10 +256,13 @@
 		sortBy
 	} as unknown as { groupBy: Ref<Array<IDataTableSortItem>>, sortBy: Ref<Array<IDataTableSortItem>> })
 
+	const {t, current: locale} = useLocale()
+
 	const {sortedItems} = useSortedItems(props, filteredItems, sortByWithGroups, {
 		transform: item => item.columns,
 		sortFunctions,
-		sortRawFunctions
+		sortRawFunctions,
+		locale
 	})
 	const {flatItems} = useGroupedItems(sortedItems, groupBy as unknown as Ref<Array<IDataTableSortItem>>, opened)
 	const itemsLength = computed(() => flatItems.value.length)
@@ -347,8 +350,6 @@
 	 * @description
 	 * The rows and cells are `aria-hidden` (`<OrigamDataTableRows>`) and the table root carries `aria-busy`.
 	 ********************************************************/
-	const {t} = useLocale()
-
 	/*********************************************************
 	 * Skeleton state
 	 *

@@ -415,10 +415,10 @@
 	import OrigamInput from '../Input/OrigamInput.vue'
 	import OrigamLabel from '../Label/OrigamLabel.vue'
 	import OrigamSliderFieldTrack from './OrigamSliderFieldTrack.vue'
-	import { OrigamAudioWaveform } from '../Audio'
+	import OrigamAudioWaveform from '../Audio/OrigamAudioWaveform.vue'
 
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
-	import { useFocus } from '../../composables/Commons/focus.composable'
+	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
@@ -764,7 +764,7 @@
 	 * of the two range thumbs received the most recent input —
 	 * used by the visual thumb proxy + the e2e/ a11y story.
 	 ********************************************************/
-	const {isFocused, onFocus, onBlur} = useFocus(props)
+	const {isOn: isFocused, set: onFocus, unset: onBlur} = useStateFlag(props, {state: 'focus', source: 'focused'})
 	const {rtlClasses} = useRtl()
 
 	const lastInteracted = ref<'start' | 'stop'>('stop')

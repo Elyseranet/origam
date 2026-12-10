@@ -167,8 +167,8 @@
 >
 	import { computed, type CSSProperties, onBeforeUnmount, ref, useSlots } from 'vue'
 
-	import { OrigamBtn } from '../Btn'
-	import { OrigamMenu } from '../Menu'
+	import OrigamBtn from '../Btn/OrigamBtn.vue'
+	import OrigamMenu from '../Menu/OrigamMenu.vue'
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'

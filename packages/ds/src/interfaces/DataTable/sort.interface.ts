@@ -28,4 +28,5 @@ export interface IDataTableSortItemsOptions<T extends IInternalItem = IInternalI
     transform?: (item: T) => Record<string, any>
     sortFunctions?: Record<string, TDataTableCompareFunction>
     sortRawFunctions?: Record<string, TDataTableCompareFunction>
+    locale?: string
 }

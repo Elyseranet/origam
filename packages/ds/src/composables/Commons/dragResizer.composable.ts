@@ -20,10 +20,11 @@ import { addWindowListener, clamp, getPosition, tryOnScopeDispose } from '../../
  * termine.
  *
  * @description
- * ⛔ Seul l'axe `X` (`AXIS.X`) est reellement gere : `isVertical` est
- * commente en mort dans le code et un commentaire de rework (« Rework for
- * both axis ») l'annonce explicitement. Passer `AXIS.Y` fait juste tomber dans la
- * branche verticale de `getPosition` sans etre teste par ce composable.
+ * Un axe PAR appel, choisi par `axis` : `AXIS.X` suit `clientX`, `AXIS.Y`
+ * suit `clientY` (`OrigamTextareaField` l'appelle en `AXIS.Y`). Un geste qui
+ * ferait varier DEUX valeurs a la fois (poignee d'angle) n'a aucun
+ * consommateur et n'est pas gere : deux appels, un par axe, sur la meme
+ * poignee, le feraient (#1410).
  *
  * @description
  * ⛔ #1152 — `el`, `min` et `max` acceptent un `Ref` (ou un getter pour
@@ -51,8 +52,6 @@ export function useDragResizer (el: MaybeRef<HTMLElement | undefined>, value: Re
     const isHorizontal = computed(() => {
         return axis === AXIS.X
     })
-
-    // Axe X uniquement — voir #1410
 
     const onDragEnd = () => {
         removeListeners.forEach((fn) => fn())

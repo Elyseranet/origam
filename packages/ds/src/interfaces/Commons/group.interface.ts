@@ -44,6 +44,7 @@ export interface IGroupProvide {
     }>>
     disabled: Ref<boolean | undefined>
     getItemIndex: (value: unknown) => number
+    getItemElement: (id: number) => HTMLElement | undefined
 }
 
 export interface IGroupItem {

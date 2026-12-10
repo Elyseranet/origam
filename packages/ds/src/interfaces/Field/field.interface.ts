@@ -73,7 +73,7 @@ export interface IFieldProps extends ICommonsComponentProps, IControlLoaderProps
  *
  * @description
  * Aggregate of every emit `<OrigamField>` itself actually relays: focus
- * (`useFocus`), the inner adjacent clicks (`useAdjacentInner` — real
+ * (`useStateFlag('focus')`), the inner adjacent clicks (`useAdjacentInner` — real
  * `vm.emit` calls, see `adjacentInner.composable.ts`), and the activation
  * lifecycle (`useStateFlag(props, {state: 'active'})` → `useVModel` →
  * `vm.emit('update:active', …)`, verified by mounting `<OrigamField>` and

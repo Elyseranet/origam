@@ -1,10 +1,13 @@
 import { computed, inject, provide, ref } from 'vue'
-import * as origamMessages from '../../assets/locales'
+import en from '../../assets/locales/en.json'
+import fr from '../../assets/locales/fr.json'
 import { ORIGAM_LOCALE_KEY } from '../../consts/Commons/locale.const'
 import type { ILocaleInstance, ILocaleMessages, ILocaleOptions, ILocaleProps, IRtlOptions, IRtlProps } from '../../interfaces/Commons/locale.interface'
 import { mergeDeep } from '../../utils/Commons/commons.util'
 import { createBuiltinAdapter } from '../../utils/Commons/locale.util'
 import { createRtl, provideRtl } from './rtl.composable'
+
+const origamMessages = { en, fr }
 
 /*********************************************************
  * createLocale

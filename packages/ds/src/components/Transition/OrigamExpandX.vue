@@ -23,7 +23,8 @@
 	import { TRANSITION_MODE } from '../../enums/Transition/transition.enum'
 
 	import type { IHTMLExpandElement } from '../../interfaces/Transition/expand.interface'
-	import type { ITransitionEmits, ITransitionNoOriginProps, ITransitionSlots } from '../../interfaces/Transition/transition.interface'
+	import type { ITransitionEmits, ITransitionSlots } from '../../interfaces/Transition/transition.interface'
+	import type { ITransitionNoOriginProps } from '../../interfaces/Transition/transition-no-origin.interface'
 
 	/*********************************************************
 	 * Global

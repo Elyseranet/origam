@@ -185,7 +185,7 @@
                 :code="example.code"
                 :lang="example.lang"
                 copyable
-                :line-numbers="true"
+                line-numbers
                 class="const-examples__code"
               />
             </div>

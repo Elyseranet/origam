@@ -187,7 +187,7 @@
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
-	import { OrigamBtn } from '../Btn'
+	import OrigamBtn from '../Btn/OrigamBtn.vue'
 
 	import OrigamChartLegend from './OrigamChartLegend.vue'
 	import OrigamChartTooltip from './OrigamChartTooltip.vue'

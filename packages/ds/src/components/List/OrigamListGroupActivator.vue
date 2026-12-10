@@ -18,7 +18,7 @@
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
-	import type { IListActivatorEmits, IListActivatorProps, IListActivatorSlots } from '../../interfaces/List/list-group.interface'
+	import type { IListActivatorEmits, IListActivatorProps, IListActivatorSlots } from '../../interfaces/List/list-group-activator.interface'
 
 	/*********************************************************
 	 * Global

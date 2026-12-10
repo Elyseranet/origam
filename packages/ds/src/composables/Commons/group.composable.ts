@@ -26,6 +26,7 @@ export function useGroup (
     let isUnmounted = false
     let isMounted = false
     const items = reactive<Array<IGroupItem>>([])
+    const instances = new Map<number, ComponentInternalInstance>()
     const selected = useVModel(
         props,
         'modelValue',
@@ -48,6 +49,8 @@ export function useGroup (
         // Is there a better way to fix this typing?
         const unwrapped = item as unknown as UnwrapRef<IGroupItem>
 
+        instances.set(unwrapped.id, vm)
+
         const key = Symbol.for(`${injectKey.description}:id`)
         const children = findChildrenWithProvide(key, groupVm?.vnode)
         const index = children.indexOf(vm)
@@ -68,14 +71,16 @@ export function useGroup (
     const unregister = (id: number) => {
         if (isUnmounted) return
 
-        // Voir #1411 — re-evaluate this line's importance in the future
-        // should we only modify the model if mandatory is set.
-        // selected.value = selected.value.filter(v => v !== id)
-
-        forceMandatoryValue()
+        instances.delete(id)
 
         const index = items.findIndex(item => item.id === id)
         items.splice(index, 1)
+
+        // Only a mandatory group must always hold a selection: drop the removed id, then pick another item (#1411).
+        if (props.mandatory) {
+            selected.value = selected.value.filter(v => v !== id)
+            forceMandatoryValue()
+        }
     }
 
     // If mandatory and nothing is selected, then select first non-disabled item
@@ -213,7 +218,12 @@ export function useGroup (
         isSelected: (id: number) => selected.value.includes(id),
         selectedClass: computed(() => props.selectedClass),
         items: computed(() => items),
-        getItemIndex: (value: unknown) => getItemIndex(items, value)
+        getItemIndex: (value: unknown) => getItemIndex(items, value),
+        getItemElement: (id: number) => {
+            const el = instances.get(id)?.proxy?.$el as Node | undefined
+
+            return el?.nodeType === 1 ? el as HTMLElement : undefined
+        }
     }
 
     provide(injectKey, state)

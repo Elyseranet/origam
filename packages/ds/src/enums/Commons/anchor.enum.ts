@@ -3,7 +3,10 @@ export enum BLOCK {
     BOTTOM = 'bottom',
 }
 
-// Rework tracked in #1412
+/**
+ * PHYSICAL inline edges (left / right), the horizontal twin of `BLOCK`. They do not flip in RTL:
+ * the writing-mode-relative pair is `START_END` below (#1412).
+ */
 export enum INLINE {
     LEFT = 'left',
     RIGHT = 'right'

@@ -51,7 +51,8 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { SIZES_ARRAY } from '../../consts/Commons/size.const'
 
-	import type { IIconComponentEmits, IIconComponentProps, ISvgIconSlots } from '../../interfaces/Icon/icon.interface'
+	import type { IIconComponentEmits, IIconComponentProps } from '../../interfaces/Icon/icon.interface'
+	import type { ISvgIconSlots } from '../../interfaces/Icon/svg-icon.interface'
 	import type { TSize } from '../../types/Commons/size.type'
 
 	import { convertToUnit } from '../../utils/Commons/commons.util'

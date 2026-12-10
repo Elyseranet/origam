@@ -1,8 +1,8 @@
 {
   "kind": "util",
-  "exportedAt": "2026-12-10T09:27:54.752Z",
-  "sourceCommit": "7190ea843",
-  "entryCount": 413,
+  "exportedAt": "2026-12-10T12:16:43.174Z",
+  "sourceCommit": "d2aca71e6",
+  "entryCount": 416,
   "entries": [
     {
       "entry": {
@@ -18000,6 +18000,61 @@
     {
       "entry": {
         "kind": "util",
+        "slug": "is-data-table-group",
+        "name": "isDataTableGroup",
+        "category": "DataTable",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function isDataTableGroup(item: unknown): item is IDataTableGroup<T>",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/DataTable/group.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "item",
+          "type": "unknown",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "item is IDataTableGroup<T>",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
         "slug": "is-data-table-header-column-slot",
         "name": "isDataTableHeaderColumnSlot",
         "category": "DataTable",
@@ -26737,6 +26792,143 @@
         {
           "name": null,
           "type": "ICodeGroupResolvedItem[]",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "resolve-color-classes",
+        "name": "resolveColorClasses",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function resolveColorClasses(color: TColor | undefined, bgColor: TColor | undefined): string[]",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/color-effect.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "color",
+          "type": "TColor | undefined",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "bgColor",
+          "type": "TColor | undefined",
+          "required": true,
+          "default_value": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "string[]",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "resolve-color-styles",
+        "name": "resolveColorStyles",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function resolveColorStyles(color: TColor | undefined, bgColor: TColor | undefined, bgRole: TBgFgRole): string[]",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/color-effect.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "color",
+          "type": "TColor | undefined",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "bgColor",
+          "type": "TColor | undefined",
+          "required": true,
+          "default_value": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "bgRole",
+          "type": "TBgFgRole",
+          "required": true,
+          "default_value": null,
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "string[]",
           "position": 0,
           "description_key": null,
           "description_fallback": null

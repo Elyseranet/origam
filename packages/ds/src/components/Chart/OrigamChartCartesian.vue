@@ -524,7 +524,7 @@
 		CHART_ZOOM_RESET_PADDING_X
 	} from '../../consts/Chart/chart-cartesian.const'
 
-	import { OrigamBtn } from '../Btn'
+	import OrigamBtn from '../Btn/OrigamBtn.vue'
 
 	import OrigamChartAxis from './OrigamChartAxis.vue'
 	import OrigamChartLegend from './OrigamChartLegend.vue'

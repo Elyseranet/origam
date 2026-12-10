@@ -279,23 +279,12 @@ export function connectedLocationStrategy (data: ILocationStrategyData, props: I
         () => updateLocation()
     )
 
+    // A single call is enough, even for overflowing content: a size change that follows the
+    // applied `max-height` is re-measured by the ResizeObserver above (#1409).
     nextTick(() => {
         if (disposed) return
 
-        const result = updateLocation()
-
-        // #1409: overflowing content should only require a single updateLocation call
-        // Icky hack to make sure the content is positioned consistently
-        if (!result) return
-        const {available, contentBox} = result
-        if (contentBox.height > available.y) {
-            scheduleFrame(() => {
-                updateLocation()
-                scheduleFrame(() => {
-                    updateLocation()
-                })
-            })
-        }
+        updateLocation()
     })
 
     return {updateLocation}

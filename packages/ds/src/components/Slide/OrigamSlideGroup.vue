@@ -203,10 +203,9 @@
 				}
 
 				if (firstSelectedIndex.value >= 0 && contentRef.value) {
-					// #1408 — Is this too naive? Should we store element references in group composable?
-					const selectedElement = contentRef.value.children[lastSelectedIndex.value] as HTMLElement
+					const selectedElement = group.getItemElement(group.items.value[lastSelectedIndex.value].id)
 
-					scrollToChildren(selectedElement, props.centerActive)
+					if (selectedElement) scrollToChildren(selectedElement, props.centerActive)
 				}
 			})
 		})

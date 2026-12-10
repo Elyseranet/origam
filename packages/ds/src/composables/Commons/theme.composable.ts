@@ -1,5 +1,4 @@
-import type { Ref } from 'vue'
-import { computed, readonly, ref, watch } from 'vue'
+import { readonly, watch } from 'vue'
 
 import {
     ORIGAM_MODE_ATTR as MODE_ATTR,
@@ -8,111 +7,12 @@ import {
     ORIGAM_THEME_STORAGE_KEY as STORAGE_KEY
 } from '../../consts/Commons/theme.const'
 
-import type { TMode, TModeResolved, TTheme, TThemeResolved } from '../../types/Commons/theme.type'
-import type { IOrigamThemeSingletonState } from '../../interfaces/Commons/theme.interface'
+import type { TMode, TModeResolved, TTheme } from '../../types/Commons/theme.type'
 
-/**
- * Module-level singletons — every call to `useTheme()` shares the same Refs
- * so components stay in sync without prop drilling. We store them lazily so
- * SSR doesn't touch `window`/`document` until mount.
- *
- * Two orthogonal axes:
- * - `theme` → brand identity, applied as `data-theme`.
- * - `mode`  → light/dark, applied as `data-mode`.
- *
- * `systemPrefersDark` is also a singleton, initialised once in the browser
- * (NOT tied to a component's `onMounted`) so `resolvedMode` is correct even
- * when `useTheme()` is first called from a Nuxt plugin — where no component
- * lifecycle exists to drive `onMounted`.
- *
- * ### Why `globalThis` on the client (#275)
- *
- * A plain module-level `let` is only a TRUE singleton if every consumer
- * resolves this file to the same physical module instance. That's not
- * guaranteed: a consuming app can alias the DS's Nuxt module to *source*
- * (for dev-mode convenience/HMR) while every other import of the DS resolves
- * to the *compiled* package export — two different files on disk, hence two
- * independent module instances, each with its OWN `_theme`/`_mode` ref.
- *
- * Symptom: `setTheme()` called from the instance the app's UI uses (e.g. the
- * header's theme switcher) never notifies the OTHER instance's watchers —
- * concretely, the Nuxt plugin's `[themeApi.theme, themeApi.resolvedMode]`
- * watcher that reassigns `_defaultsRef` (component default PROPS driven by
- * `theme.components`). Result: cssVars (plain CSS cascade, `data-theme`
- * attribute, nothing to do with this module) keep updating live, but any
- * prop resolved through `useDefaults()` freezes on the theme active at
- * initial load until a full page reload re-seeds both instances from the
- * same cookie.
- *
- * `globalThis` is the one true global object every module instance shares
- * within the same JS realm (the browser tab), so anchoring the singleton
- * there survives the duplication regardless of its exact cause.
- *
- * The SERVER intentionally keeps a plain module-level singleton instead:
- * anchoring per-request theme state on `globalThis` would leak it across
- * concurrent requests handled by the same Node process — the opposite of
- * SSR-safe. SSR has no live theme-switch UI to desync in the first place
- * (each request re-seeds from its own cookie), so the failure mode this fix
- * targets doesn't apply there.
- */
-const ORIGAM_THEME_SINGLETON_KEY = '__origamThemeSingleton__'
+import { ensureSystemPreference, readPersisted, readPersistedModeValue, themeSingleton, useThemeState } from './themeState.composable'
 
-const _serverSingleton: IOrigamThemeSingletonState = {
-    theme: null,
-    mode: null,
-    systemPrefersDark: null,
-    mediaInitDone: false
-}
+export { ensureSystemPreference } from './themeState.composable'
 
-function themeSingleton (): IOrigamThemeSingletonState {
-    if (typeof window === 'undefined') return _serverSingleton
-
-    const globalScope = globalThis as unknown as Record<string, IOrigamThemeSingletonState | undefined>
-    if (!globalScope[ORIGAM_THEME_SINGLETON_KEY]) {
-        globalScope[ORIGAM_THEME_SINGLETON_KEY] = {
-            theme: null,
-            mode: null,
-            systemPrefersDark: null,
-            mediaInitDone: false
-        }
-    }
-    return globalScope[ORIGAM_THEME_SINGLETON_KEY]
-}
-
-/**
- * One-time, lifecycle-independent init of the `prefers-color-scheme` watcher.
- * Safe to call from any context (plugin, component setup); the actual DOM
- * access is guarded and only runs once in the browser.
- */
-export function ensureSystemPreference (): Ref<boolean> {
-    const state = themeSingleton()
-    if (state.systemPrefersDark === null) {
-        state.systemPrefersDark = ref(false)
-    }
-    if (state.mediaInitDone || typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-        return state.systemPrefersDark
-    }
-    state.mediaInitDone = true
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    state.systemPrefersDark.value = mq.matches
-    mq.addEventListener?.('change', (e) => {
-        if (state.systemPrefersDark) state.systemPrefersDark.value = e.matches
-    })
-    return state.systemPrefersDark
-}
-
-/*********************************************************
- * Theme (brand) persistence
- ********************************************************/
-function readPersisted (): TTheme {
-    if (typeof window === 'undefined') return 'auto'
-    try {
-        const v = window.localStorage?.getItem(STORAGE_KEY)
-        if (v === 'auto' || v === 'light' || v === 'dark') return v
-        if (v && typeof v === 'string') return v
-    } catch { /* localStorage may throw in private mode */ }
-    return 'auto'
-}
 
 function writePersisted (theme: TTheme) {
     if (typeof window === 'undefined') return
@@ -133,14 +33,6 @@ function applyToDocument (theme: TTheme) {
 /*********************************************************
  * Mode (light/dark) persistence
  ********************************************************/
-function readPersistedModeValue (): TMode {
-    if (typeof window === 'undefined') return 'auto'
-    try {
-        const v = window.localStorage?.getItem(MODE_STORAGE_KEY)
-        if (v === 'auto' || v === 'light' || v === 'dark') return v
-    } catch { /* localStorage may throw in private mode */ }
-    return 'auto'
-}
 
 function writePersistedMode (mode: TMode) {
     if (typeof window === 'undefined') return
@@ -160,44 +52,6 @@ function applyModeToDocument (resolvedMode: TModeResolved) {
     document.documentElement.setAttribute(MODE_ATTR, resolvedMode)
 }
 
-/*********************************************************
- * useThemeState
- *
- * @description
- * Lecture SEULE du singleton theme/mode : les refs et leurs formes resolues,
- * SANS le moindre watcher ecrivant sur `<html>` ni `localStorage`. C'est ce
- * qu'un composant utilise pour reagir a un changement de marque/mode (#1868) :
- * `useTheme()` installe des watchers `immediate` qui reecrivent `data-theme`
- * / `data-mode` sur le document, ce qu'un site hote qui les pilote lui-meme
- * ne doit pas subir du simple fait de monter un champ.
- ********************************************************/
-export function useThemeState () {
-    const state = themeSingleton()
-    if (state.theme === null) {
-        state.theme = ref<TTheme>(readPersisted())
-    }
-    if (state.mode === null) {
-        state.mode = ref<TMode>(readPersistedModeValue())
-    }
-    const theme = state.theme
-    const mode = state.mode
-
-    const systemPrefersDark = ensureSystemPreference()
-
-    const resolved = computed<TThemeResolved>(() => {
-        if (theme.value === 'auto') return systemPrefersDark.value ? 'dark' : 'light'
-        // Treat any non-light/dark value as opaque (custom theme like brand-x);
-        // assume "light-like" for resolved fallback.
-        return theme.value === 'dark' ? 'dark' : 'light'
-    })
-
-    const resolvedMode = computed<TModeResolved>(() => {
-        if (mode.value === 'auto') return systemPrefersDark.value ? 'dark' : 'light'
-        return mode.value
-    })
-
-    return { theme, mode, resolved, resolvedMode }
-}
 
 /*********************************************************
  * useTheme

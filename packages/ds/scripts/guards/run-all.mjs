@@ -46,7 +46,10 @@ const GUARDS = [
     'theme-channel-confiscation.mjs',
     'inherit-attrs-fragment-root.mjs',
     'marketing-server-leak.mjs',
-    'main-css-fresh.mjs'
+    'main-css-fresh.mjs',
+    'one-file-per-surface.mjs',
+    'no-barrel-imports.mjs',
+    'baseline-growth.mjs'
 ]
 
 /*********************************************************

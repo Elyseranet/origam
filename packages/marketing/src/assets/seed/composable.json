@@ -1,7 +1,7 @@
 {
   "kind": "composable",
-  "exportedAt": "2026-12-10T09:27:54.501Z",
-  "sourceCommit": "7190ea843",
+  "exportedAt": "2026-12-10T12:16:42.998Z",
+  "sourceCommit": "d2aca71e6",
   "entryCount": 142,
   "entries": [
     {
@@ -209,16 +209,6 @@
           "to_name": null,
           "prop_name": null,
           "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
-          "to_slug": "use-focus",
-          "to_name": null,
-          "prop_name": null,
-          "position": 2,
           "description_key": null,
           "description_fallback": null
         }
@@ -4270,132 +4260,6 @@
     {
       "entry": {
         "kind": "composable",
-        "slug": "use-focus",
-        "name": "useFocus",
-        "category": null,
-        "domain": "Commons",
-        "icon": "mdi-target",
-        "description_key": "",
-        "description_fallback": "Tracks the focus state of a form control and emits the v-model:focused update. Returns focus/blur event handlers and a component-scoped CSS class that is active while the element is focused.",
-        "definition": null,
-        "signature": "function useFocus(\n  props: IFocusProps,\n  name?: string\n): {\n  isFocused: WritableComputedRef<boolean>\n  focusClasses: ComputedRef<Record<string, boolean>>\n  onFocus: () => void\n  onBlur: () => void\n}",
-        "tag": null,
-        "value": null,
-        "source_file": "packages/ds/src/composables/Commons/focus.composable.ts",
-        "package_note": null,
-        "note_key": null,
-        "note_fallback": null,
-        "parent_slug": null,
-        "kind_extra": {
-          "consumedInterfaces": [
-            "IFocusProps",
-            "IFocusEmits"
-          ]
-        },
-        "svg_title_key": null,
-        "svg_title_fallback": null,
-        "svg_desc_key": null,
-        "svg_desc_fallback": null,
-        "edited_by_user": false
-      },
-      "props": [],
-      "values": [],
-      "params": [
-        {
-          "name": "props",
-          "type": "IFocusProps",
-          "required": true,
-          "default_value": null,
-          "position": 0,
-          "description_key": "",
-          "description_fallback": "Component props containing the optional `focused` boolean. Drives the two-way binding via useVModel."
-        },
-        {
-          "name": "name",
-          "type": "string",
-          "required": false,
-          "default_value": "getCurrentInstanceName()",
-          "position": 1,
-          "description_key": "",
-          "description_fallback": "Component name used to generate the scoped focus class (e.g. \"origam-text-field--focused\"). Defaults to the current Vue instance name."
-        }
-      ],
-      "returns": [
-        {
-          "name": "isFocused",
-          "type": "WritableComputedRef<boolean>",
-          "position": 0,
-          "description_key": "",
-          "description_fallback": "Reactive two-way ref for the focused state. Writing true/false programmatically also fires the update:focused emit."
-        },
-        {
-          "name": "focusClasses",
-          "type": "ComputedRef<Record<string, boolean>>",
-          "position": 1,
-          "description_key": "",
-          "description_fallback": "Class map containing `{name}--focused: isFocused.value`. Bind on the component root to reflect focus state via CSS."
-        },
-        {
-          "name": "onFocus",
-          "type": "() => void",
-          "position": 2,
-          "description_key": "",
-          "description_fallback": "Handler to attach to the native focus event. Sets isFocused to true."
-        },
-        {
-          "name": "onBlur",
-          "type": "() => void",
-          "position": 3,
-          "description_key": "",
-          "description_fallback": "Handler to attach to the native blur event. Sets isFocused to false."
-        }
-      ],
-      "emits": [],
-      "slots": [],
-      "examples": [
-        {
-          "position": 0,
-          "title_key": "",
-          "title_fallback": "Input field with focus styling",
-          "code": "<script setup lang=\"ts\">\nimport { useFocus } from 'origam'\n\nconst props = defineProps<{ focused?: boolean }>()\nconst emit = defineEmits<{ (e: 'update:focused', value: boolean): void }>()\n\nconst { isFocused, focusClasses, onFocus, onBlur } = useFocus(props)\n</script>\n\n<template>\n  <div :class=\"['my-field', focusClasses]\">\n    <input @focus=\"onFocus\" @blur=\"onBlur\" />\n  </div>\n</template>",
-          "lang": "vue"
-        },
-        {
-          "position": 1,
-          "title_key": "",
-          "title_fallback": "Programmatic focus via v-model:focused",
-          "code": "<template>\n  <origam-text-field\n    v-model:focused=\"isActive\"\n    label=\"Email\"\n    type=\"email\"\n  />\n</template>\n\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nconst isActive = ref(false)\n</script>",
-          "lang": "vue"
-        }
-      ],
-      "directiveArgs": [],
-      "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
-          "to_slug": "use-state-flag",
-          "to_name": null,
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
-          "to_slug": "use-v-model",
-          "to_name": null,
-          "prop_name": null,
-          "position": 2,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
-    },
-    {
-      "entry": {
-        "kind": "composable",
         "slug": "use-form",
         "name": "useForm",
         "category": null,
@@ -4538,20 +4402,10 @@
         {
           "rel_type": "related",
           "to_kind": "composable",
-          "to_slug": "use-focus",
-          "to_name": null,
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
           "to_slug": "use-state-flag",
           "to_name": null,
           "prop_name": null,
-          "position": 2,
+          "position": 1,
           "description_key": null,
           "description_fallback": null
         }
@@ -7492,16 +7346,6 @@
           "position": 0,
           "description_key": null,
           "description_fallback": null
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
-          "to_slug": "use-focus",
-          "to_name": null,
-          "prop_name": null,
-          "position": 1,
-          "description_key": null,
-          "description_fallback": null
         }
       ]
     },
@@ -8707,16 +8551,6 @@
           "to_name": null,
           "prop_name": null,
           "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "related",
-          "to_kind": "composable",
-          "to_slug": "use-focus",
-          "to_name": null,
-          "prop_name": null,
-          "position": 1,
           "description_key": null,
           "description_fallback": null
         }
@@ -11111,7 +10945,7 @@
         },
         {
           "name": "options",
-          "type": "{\n        transform?: (item: T) => Record<string, unknown>\n        sortFunctions?: Ref<Record<string, TDataTableCompareFunction> | undefined>\n        sortRawFunctions?: Ref<Record<string, TDataTableCompareFunction> | undefined>\n    }",
+          "type": "{\n        transform?: (item: T) => Record<string, unknown>\n        sortFunctions?: Ref<Record<string, TDataTableCompareFunction> | undefined>\n        sortRawFunctions?: Ref<Record<string, TDataTableCompareFunction> | undefined>\n        locale?: Ref<string | undefined>\n    }",
           "required": false,
           "default_value": null,
           "position": 3,
@@ -12609,6 +12443,43 @@
           "lang": "vue"
         }
       ],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "composable",
+        "slug": "use-theme-state",
+        "name": "useThemeState",
+        "category": "Commons",
+        "domain": "Commons",
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function useThemeState(): { theme: Ref<TTheme, TTheme>; mode: Ref<\"auto\" | \"dark\" | \"light\", \"auto\" | \"dark\" | \"light\">; resolved: ComputedRef<TThemeResolved>; resolvedMode: ComputedRef<...>; }",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/composables/Commons/themeState.composable.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": []

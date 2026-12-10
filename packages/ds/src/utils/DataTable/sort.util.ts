@@ -28,7 +28,7 @@ function compareWithCustom<T extends IInternalItem> (
     return hasCustomResult ? null : undefined
 }
 
-function compareValues (valueA: any, valueB: any): number | undefined {
+function compareValues (valueA: any, valueB: any, locale?: string): number | undefined {
     // Dates should be compared numerically
     if (valueA instanceof Date && valueB instanceof Date) {
         return valueA.getTime() - valueB.getTime()
@@ -42,7 +42,7 @@ function compareValues (valueA: any, valueB: any): number | undefined {
     if (isEmpty(sortA)) return -1
     if (isEmpty(sortB)) return 1
     if (!isNaN(sortA) && !isNaN(sortB)) return Number(sortA) - Number(sortB)
-    return sortA.localeCompare(sortB) // #1407 : suivre la langue active
+    return sortA.localeCompare(sortB, locale)
 }
 
 function compareBySortItem<T extends IInternalItem> (
@@ -67,7 +67,7 @@ function compareBySortItem<T extends IInternalItem> (
     if (custom === null) return undefined
     if (custom !== undefined) return custom
 
-    return compareValues(first[1][sortKey], second[1][sortKey])
+    return compareValues(first[1][sortKey], second[1][sortKey], options?.locale)
 }
 
 /**
