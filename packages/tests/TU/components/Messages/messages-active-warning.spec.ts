@@ -40,7 +40,9 @@ describe('#1157 dev warnings', () => {
         ['Input', () => import('@origam/components/Input/OrigamInput.vue'), { messages: ['boom'] }],
         ['Form', () => import('@origam/components/Form/OrigamForm.vue'), { errorMessages: ['boom'] }],
         ['ConfirmWrapper', () => import('@origam/components/ConfirmWrapper/OrigamConfirmWrapper.vue'), { messages: ['boom'] }],
-        ['OtpInputField', () => import('@origam/components/OtpInputField/OrigamOtpInputField.vue'), { messages: ['boom'] }]
+        ['OtpInputField', () => import('@origam/components/OtpInputField/OrigamOtpInputField.vue'), { messages: ['boom'] }],
+        // #1126 — a Checkbox described by `hint` (persistent) must not log any [origam] warn
+        ['Checkbox', () => import('@origam/components/Checkbox/OrigamCheckbox.vue'), { label: 'x', hint: 'desc', persistentHint: true }]
     ]
 
     for (const [name, loader, props] of PARENTS) {
