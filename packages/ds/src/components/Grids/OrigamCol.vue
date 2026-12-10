@@ -281,10 +281,6 @@
 
 		--origam-col---box-sizing: border-box;
 
-		--origam-col---padding-block-start: 12px;
-		--origam-col---padding-block-end: 12px;
-		--origam-col---padding-inline-start: 12px;
-		--origam-col---padding-inline-end: 12px;
 
 		--origam-col---margin-block-start: 0;
 		--origam-col---margin-block-end: 0;

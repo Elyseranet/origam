@@ -192,13 +192,9 @@
 
 		--origam-container---padding-block-start: 16px;
 		--origam-container---padding-block-end: 16px;
-		--origam-container---padding-inline-start: 16px;
-		--origam-container---padding-inline-end: 16px;
 
 		--origam-container---margin-block-start: 0;
 		--origam-container---margin-block-end: 0;
-		--origam-container---margin-inline-end: auto;
-		--origam-container---margin-inline-start: auto;
 
 		--origam-container---align-items: auto;
 		--origam-container---display: block;

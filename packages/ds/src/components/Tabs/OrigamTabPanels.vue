@@ -199,10 +199,3 @@
 		}
 	}
 </style>
-
-<style>
-	:root {
-		--origam-tab-panels__panel---padding-block: 16px;
-		--origam-tab-panels__panel---padding-inline: 0;
-	}
-</style>
