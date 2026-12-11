@@ -101,6 +101,7 @@
 
 	import { AXIS } from '../../enums/Commons/drag.enum'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
+	import { SIZES } from '../../enums/Commons/size.enum'
 
 	import type { ITouchHandlers } from '../../interfaces/Commons/touch.interface'
 	import type { IWindowProps, IWindowEmits, IWindowSlots } from '../../interfaces/Window/window.interface'
@@ -304,6 +305,7 @@
 
 	const prevProps = computed(() => ({
 		icon: props.prevIcon,
+		size: SIZES.SMALL,
 		class: 'origam-window__prev',
 		onClick: group.prev,
 		'aria-label': t('origam.carousel.prev')
@@ -318,6 +320,7 @@
 
 	const nextProps = computed(() => ({
 		icon: props.nextIcon,
+		size: SIZES.SMALL,
 		class: 'origam-window__next',
 		onClick: group.next,
 		'aria-label': t('origam.carousel.next')

@@ -133,6 +133,7 @@
 								aria-hidden="true"
 								flat
 								rounded="var(--origam-number-field__control---border-radius, 0px)"
+								size="default"
 								height="100%"
 								tabindex="-1"
 								@click="handleIncrementClick"
@@ -208,6 +209,7 @@
 								aria-hidden="true"
 								flat
 								rounded="var(--origam-number-field__control---border-radius, 0px)"
+								size="default"
 								height="auto"
 								tabindex="-1"
 								@click="handleIncrementClick"
@@ -230,6 +232,7 @@
 							aria-hidden="true"
 							flat
 							rounded="var(--origam-number-field__control---border-radius, 0px)"
+							size="default"
 							height="auto"
 							tabindex="-1"
 							@click="handleDecrementClick"

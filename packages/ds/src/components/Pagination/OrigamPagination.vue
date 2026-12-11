@@ -424,7 +424,7 @@
 			// Size / density flow through to every nav btn so the whole row
 			// scales consistently — matches the PDF spec which shows the
 			// pagination at sm / default / lg sizes (no per-btn override).
-			size: props.size,
+			size: props.size ?? 'small',
 			density: props.density,
 			rounded: 'var(--origam-pagination---border-radius, 8px)',
 		}

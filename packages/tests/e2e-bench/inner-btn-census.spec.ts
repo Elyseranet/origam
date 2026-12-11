@@ -61,3 +61,15 @@ for (const name of RADIUS_OWNERS) {
         expect(themed.map(b => b.radius)).toEqual(bare.map(b => b.radius))
     })
 }
+
+/** Owner decision (#1523): inner buttons have a FIXED size, only `variant` follows the theme. */
+const SIZE_OWNERS = ['Pagination', 'DataTable', 'NumberField', 'Code', 'CodeGroup', 'Clipboard', 'Carousel', 'Window', 'ColorPicker']
+
+for (const name of SIZE_OWNERS) {
+    test(`${name} inner buttons keep their height under a themed origam-btn size`, async ({ page }) => {
+        const bare = await render(page, SCENES[name], {})
+        const themed = await render(page, SCENES[name], { 'origam-btn': { size: 'x-large' } })
+        expect(bare.length).toBeGreaterThan(0)
+        expect(themed.map(b => b.height)).toEqual(bare.map(b => b.height))
+    })
+}
