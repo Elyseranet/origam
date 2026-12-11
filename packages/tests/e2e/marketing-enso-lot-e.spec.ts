@@ -20,6 +20,7 @@ type TMode = typeof MODES[number]
 
 const RAISED = { light: 'rgb(255, 250, 247)', dark: 'rgb(36, 27, 48)' } as const
 const INK = { light: '#1b1127', dark: '#fafafa' } as const
+const INK_RGB = { light: 'rgb(27, 17, 39)', dark: 'rgb(250, 250, 250)' } as const
 
 async function openFiche (page: Page, slug: string, mode: TMode, ready: string): Promise<void> {
     test.setTimeout(120_000)
@@ -46,7 +47,8 @@ function read (page: Page, selector: string) {
             radius: c.borderTopLeftRadius,
             border: c.borderTopWidth,
             shadow: c.boxShadow,
-            bgImage: c.backgroundImage
+            bgImage: c.backgroundImage,
+            maskImage: c.maskImage
         }
     }, selector)
 }
@@ -124,10 +126,10 @@ test.describe('enso · lot E (#1649)', () => {
             const layer = await read(page, '.pg-preview__stage .origam-watermark__layer')
             expect(layer!.theme).toBe('enso')
             expect(layer!.mode).toBe(mode)
-            // url("data:image/svg+xml,…") : on lit le SVG décodé
-            const svg = decodeURIComponent(layer!.bgImage)
+            // #1842 : le glyphe est un mask-image (SVG data-URI, porte l'opacité) et l'encre le background-color
+            const svg = decodeURIComponent(layer!.maskImage)
             expect(svg).toContain('opacity="0.06"')
-            expect(svg.toLowerCase()).toContain(`fill="${ INK[mode] }"`)
+            expect(layer!.bg).toBe(INK_RGB[mode])
 
             // pire cas : le glyphe (encre à 6 %) sous le texte de la carte
             const { fg, bg } = await page.evaluate(([ink]) => {
