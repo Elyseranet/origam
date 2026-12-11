@@ -101,6 +101,23 @@ test.describe('OrigamOtpInputField', () => {
             await expect(root).toHaveAttribute('aria-label', 'Verification code')
         })
 
+        // #1907 — a screen reader never reaches <input type="hidden">: the consumer's aria-invalid /
+        // aria-describedby must sit on every digit input.
+        test('aria-invalid and aria-describedby reach every cell, not the hidden input (#1907)', async ({ page }) => {
+            const sandbox = await openBench(page, OTP({ length: 4, 'aria-invalid': 'true', 'aria-describedby': 'err-1907' }))
+            const root = sandbox.locator('.origam-otp-input-field').first()
+            await expect(root).toBeVisible({ timeout: 12000 })
+            const cells = root.locator('.origam-otp-input-field__field')
+            await expect(cells).toHaveCount(4)
+            for (let i = 0; i < 4; i++) {
+                await expect(cells.nth(i)).toHaveAttribute('aria-invalid', 'true')
+                await expect(cells.nth(i)).toHaveAttribute('aria-describedby', /err-1907/)
+            }
+            const hidden = root.locator('input[type=hidden]')
+            await expect(hidden).not.toHaveAttribute('aria-invalid', /.*/)
+            await expect(hidden).not.toHaveAttribute('aria-describedby', /.*/)
+        })
+
         test('each individual cell keeps its own per-index accessible name', async ({ page }) => {
             const sandbox = await openBench(page, V[0])
             const root = sandbox.locator('.origam-otp-input-field').first()
@@ -593,7 +610,7 @@ test.describe('OrigamOtpInputField', () => {
     // #1905 — fall-through attrs changed AFTER mount must reach the native control
     test('attrs set after mount reach the native control', async ({ page }) => {
         const sandbox = await openBench(page, instance('OrigamOtpInputField', {"id": "attrs-1905"}, { id: 'attrs-1905' }))
-        const el = sandbox.locator('input[type="hidden"]').first()
+        const el = sandbox.locator('input.origam-otp-input-field__field').first() // cells, not the hidden input (#1907)
         await expect(el).toBeAttached({ timeout: 12000 })
         await expect(el).not.toHaveAttribute('aria-invalid', /.*/)
         await setProps(page, 'attrs-1905', {"aria-invalid": "true", "aria-describedby": "err"})

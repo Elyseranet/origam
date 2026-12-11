@@ -28,8 +28,8 @@ const cases: Array<[string, unknown, Record<string, unknown>, string, Record<str
     ['Switch', OrigamSwitch, {}, 'input', ARIA],
     ['SelectionControl', OrigamSelectionControl, { type: 'checkbox' }, 'input', ARIA],
     ['FileField', OrigamFileField, {}, 'input[type="file"]', ARIA],
-    // OtpInputField spreads inputAttrs on its hidden <input> (the form-value carrier), not on the digit inputs
-    ['OtpInputField', OrigamOtpInputField, {}, 'input[type="hidden"]', ARIA],
+    // OtpInputField: aria attrs land on the digit inputs, not the hidden form-value carrier (#1907)
+    ['OtpInputField', OrigamOtpInputField, {}, 'input.origam-otp-input-field__field', ARIA],
     ['CheckboxGroup', OrigamCheckboxGroup, { items }, '[aria-invalid="true"]', { 'aria-invalid': 'true' }],
     ['RadioGroup', OrigamRadioGroup, { items }, '[aria-invalid="true"]', { 'aria-invalid': 'true' }],
     // Rating has no native control: filterInputAttrs only routes class/style/id/data-*/events to its root
