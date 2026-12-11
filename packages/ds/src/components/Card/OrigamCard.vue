@@ -1,12 +1,12 @@
 <template>
 	<component
-			:is="link.tag.value"
+			:is="rootTag"
 			:id="id"
 			ref="root"
 			v-ripple="isClickable && ripple"
 			v-contrast
 			:class="cardClasses"
-			:href="link.href.value"
+			:href="rootHref"
 			:role="cardRole"
 			:style="cardStyles"
 			:tabindex="cardTabindex"
@@ -129,6 +129,17 @@
 									#title
 							>
 								<slot name="header.title"/>
+							</template>
+
+							<template
+									v-else-if="isStretched"
+									#title
+							>
+								<a
+										class="origam-card__link"
+										:href="link.href.value"
+										@click="handleLinkClick"
+								>{{ title }}</a>
 							</template>
 
 							<template
@@ -349,6 +360,22 @@
 		hasPrepend
 	} = useAdjacent(props, toRef(props, 'prependIcon'), toRef(props, 'appendIcon'))
 
+	/*********************************************************
+	 * isStretched (#1735)
+	 *
+	 * @description
+	 * `stretchedLink` + `href`/`to`: the root stays a plain element (no `<a>`
+	 * wrapping interactive children) and the title link covers the card with
+	 * a `::after`. The card has no ripple/veil/role of its own: one focusable
+	 * link only.
+	 ********************************************************/
+	const isStretched = computed(() => !!props.stretchedLink && link.isLink.value)
+	const rootTag = computed(() => (isStretched.value ? props.tag ?? 'div' : link.tag.value))
+	const rootHref = computed(() => (isStretched.value ? undefined : link.href.value))
+	const handleLinkClick = (event: MouseEvent) => {
+		link.navigate?.(event)
+	}
+
 	// `isClickable` drives the ripple, the `__overlay` element, the
 	// `--link` modifier class and the click-to-navigate bridge. It must be
 	// true whenever the card is interactive for any reason — i.e. when
@@ -367,7 +394,7 @@
 	// an `<a>` but stayed visually and behaviourally inert. Same repair as
 	// `OrigamListItem` and `OrigamChip` before it.
 	const isClickable = computed(() => {
-		return !props.disabled && (props.link || link.isClickable.value)
+		return !props.disabled && !isStretched.value && (props.link || link.isClickable.value)
 	})
 
 	/*********************************************************
@@ -616,7 +643,8 @@
 				'origam-card--disabled': props.disabled,
 				'origam-card--flat': props.flat,
 				'origam-card--hover': props.hover && !(props.disabled || props.flat),
-				'origam-card--link': isClickable.value
+				'origam-card--link': isClickable.value,
+				'origam-card--stretched-link': isStretched.value
 			},
 			borderClasses.value,
 			colorClasses.value,
@@ -940,6 +968,43 @@
 
 		&--link {
 			--origam-card---cursor: pointer;
+		}
+
+		// #1735 — stretched link: the title link covers the card, interactive
+		// descendants sit above it, no veil (the card has no `__overlay` here).
+		&--stretched-link {
+			--origam-card---cursor: pointer;
+
+			// the header is `position: relative`: it would contain the link's `::after`
+			#{$this}__header {
+				--origam-card-header---position: static;
+			}
+
+			#{$this}__link {
+				color: inherit;
+				text-decoration: none;
+
+				&::after {
+					content: "";
+					inset: 0;
+					position: absolute;
+				}
+
+				&:focus-visible {
+					outline: none;
+
+					&::after {
+						border-radius: inherit;
+						outline: var(--origam-border__width---2, 2px) solid var(--origam-color__border---focus, currentColor);
+						outline-offset: calc(-1 * var(--origam-border__width---2, 2px));
+					}
+				}
+			}
+
+			:is(a[href], button, input, select, textarea, summary, label, [role="button"], [role="link"]):not(#{$this}__link) {
+				position: relative;
+				z-index: 1;
+			}
 		}
 
 		&--hover {

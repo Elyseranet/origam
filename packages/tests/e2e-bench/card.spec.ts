@@ -894,4 +894,45 @@ test.describe('Card - active state (#1765)', () => {
         await page.mouse.move(0, 0)
         await expect.poll(() => bg(page)).not.toBe(before)
     })
+
+    test.describe('stretchedLink (#1735)', () => {
+        const scene = [h('div', { 'data-cy': 'body', style: 'padding: 24px; height: 80px' }, 'Body'), BTN]
+        const open = async (page: Page, stretchedLink: boolean) => {
+            await openBench(page, card({ title: 'Titre', href: '#stretched', stretchedLink, flat: true, style: 'width: 320px' }, scene))
+            await expect(page.locator('.origam-card').first()).toBeVisible({ timeout: 12000 })
+        }
+
+        test('a click on the empty card area follows the link, a click on the inner button does not', async ({ page }) => {
+            await open(page, true)
+            expect(await page.locator('.origam-card').first().evaluate((el) => el.tagName), 'root is not an <a>').not.toBe('A')
+            expect(await page.locator('.origam-card a[href]').count(), 'one link').toBe(1)
+
+            await page.locator('[data-cy="inner-btn"]').click()
+            expect(await page.evaluate(() => location.hash), 'inner button').toBe('')
+
+            await page.locator('[data-cy="body"]').click({ force: true })
+            await expect.poll(() => page.evaluate(() => location.hash)).toBe('#stretched')
+        })
+
+        test('hover paints no veil over the card and the link shows a focus ring on the stretched area', async ({ page }) => {
+            await open(page, true)
+            const card0 = page.locator('.origam-card').first()
+            const rest = await card0.evaluate((el) => getComputedStyle(el).backgroundColor)
+            await page.locator('[data-cy="body"]').hover({ force: true })
+            await page.waitForTimeout(400)
+            expect(await page.locator('.origam-card__overlay').count(), 'no overlay element').toBe(0)
+            expect(await card0.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(rest)
+
+            await page.keyboard.press('Tab')
+            await expect(page.locator('.origam-card__link')).toBeFocused()
+            const ring = await page.locator('.origam-card__link').evaluate((el) => getComputedStyle(el, '::after').outlineStyle)
+            expect(ring, 'focus ring on the stretched area').toBe('solid')
+        })
+
+        test('without the prop the card is a plain <a> (control)', async ({ page }) => {
+            await open(page, false)
+            expect(await page.locator('.origam-card').first().evaluate((el) => el.tagName)).toBe('A')
+            expect(await page.locator('.origam-card__link').count()).toBe(0)
+        })
+    })
 })
