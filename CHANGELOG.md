@@ -16,6 +16,25 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.12] - 2026-12-11
+
+### Added
+
+- `OrigamBtn` : prop `overlay` (par défaut `true`). `overlay=false` coupe le voile d'état au survol, au focus clavier et à l'état actif. L'anneau de focus reste (#1736).
+
+### Fixed
+
+- `useStyle` écrit toutes ses règles dans une seule feuille `<style id="origam-style-shared">`, au lieu d'une balise par instance de composant. Sur une page de 1 000 tuiles, on passe d'environ 5 100 balises dans `<head>` à 257 après hydratation (#1904).
+- Champs : `aria-invalid` et `aria-describedby` posés après le montage sont enfin répercutés sur `OrigamTextareaField`, `OrigamCheckbox`, `OrigamRadio`, `OrigamSwitch`, `OrigamSelectionControl`, `OrigamFileField` et `OrigamOtpInputField` (#1892, #1905).
+- `OrigamOtpInputField` : ces deux attributs arrivent sur les cases de saisie, et non plus sur le champ caché qu'aucun lecteur d'écran ne parcourt (#1907).
+- `OrigamImg` : une image `cover` remplit de nouveau une boîte à hauteur explicite sans ratio (#1891).
+- Boutons internes : un thème `origam-btn` ne change plus leur rayon ni leur taille. Concerne Pagination (et le pied de DataTable), NumberField, Code, CodeGroup, Clipboard, Window, Carousel et ColorPicker. Le `variant` suit toujours le thème (#1523).
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- `useStyle` : les règles ne sont plus dans le `textContent` d'une balise par instance. Un code qui lisait ce texte obtient une chaîne vide ; il faut lire la feuille partagée (`sheet.cssRules`). Le rendu serveur émet toujours une balise par règle non vide ; le client les reprend au montage (#1904).
+- Boutons internes des composants ci-dessus : sans aucun thème, leur taille passe de `default` à `small`, la valeur que le thème de base pose déjà (#1523).
+
 ## [2.50.11] - 2026-12-11
 
 ### Added
