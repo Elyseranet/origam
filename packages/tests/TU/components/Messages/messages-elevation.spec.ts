@@ -18,13 +18,10 @@ import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { OrigamMessages } from '@origam/components'
 import { createOrigam } from '@origam/origam'
+import { headCssTexts } from '../../probe/head-css'
 
 const injectedRuleFor = (id: string): string => {
-    for (const styleEl of Array.from(document.head.querySelectorAll('style'))) {
-        if (styleEl.textContent?.includes(`#${id}`)) return styleEl.textContent
-    }
-
-    return ''
+    return headCssTexts().find((text) => text.includes(`#${id}`)) ?? ''
 }
 
 async function mountMessages (props: Record<string, unknown> = {}) {

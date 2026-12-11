@@ -18,6 +18,8 @@
 // deux candidats que le ticket cite en tete de sa liste.
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { SHARED_STYLE_TAG_ID } from '@origam/consts/Commons/ssr-style.const'
 import { mount } from '@vue/test-utils'
 
 import OrigamPagination from '@origam/components/Pagination/OrigamPagination.vue'
@@ -65,8 +67,11 @@ const CYCLES = 20
 // fuite — c'est ce que ma premiere version de ce spec faisait.
 const THEME_TAGS = new Set([ 'origam-theme', 'origam-theme-dark' ])
 
+// #1904 — les regles `useStyle` vivent dans UNE <style> partagee : on compte
+// ses regles, plus toute autre balise de composant.
 const componentStyleTags = () => [ ...document.head.querySelectorAll('style') ]
-    .filter((el) => !THEME_TAGS.has(el.id)).length
+    .filter((el) => !THEME_TAGS.has(el.id))
+    .reduce((count, el) => count + (el.id === SHARED_STYLE_TAG_ID ? el.sheet?.cssRules.length ?? 0 : 1), 0)
 
 let observed: number
 let disconnected: number

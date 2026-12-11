@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.11',
+        date: '2026-12-11',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25011.summary',
+        summaryFallback: '2 additions, 1 change and 3 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v25011.h1', textFallback: 'OrigamTable : jeton --origam-table__caption---font-weight pour la graisse de la légende visible.' },
+            { type: 'fixed', textKey: 'changelog.versions.v25011.h2', textFallback: 'OrigamWatermark : la couleur d\'un filigrane texte suit les jetons et le thème, en clair comme en sombre.' },
+            { type: 'changed', textKey: 'changelog.versions.v25011.h3', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'added', textKey: 'changelog.versions.v25011.h4', textFallback: 'rounded : en développement, une valeur hors de l\'échelle (pill, par exemple) déclenche un avertissement, une seule fois par composant et par valeur.' },
+            { type: 'fixed', textKey: 'changelog.versions.v25011.h5', textFallback: 'useGroup (Tabs, ChipGroup, BtnToggle, ItemGroup…) : un groupe obligatoire sans v-model sélectionne son premier élément dès le rendu serveur.' },
+            { type: 'fixed', textKey: 'changelog.versions.v25011.h6', textFallback: 'Types de valeur typographique (TFontFamilyValue, TFontWeightValue, TLineHeightValue, TLetterSpacingValue) : TAnyString remplace string & {}, que…' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.10',
         date: '2026-12-11',
         type: 'patch',
