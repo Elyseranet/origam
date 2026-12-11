@@ -50,6 +50,11 @@
 				</div>
         </template>
     </template>
+    <template v-if="variant === 'token'">
+        <origam-watermark text="TOKEN" color="var(--origam-color__text---primary)" data-cy="wm-token">
+            <p>token colour</p>
+        </origam-watermark>
+    </template>
     <template v-if="variant === 'slots-default'">
 <div class="story-shell">
 				<origam-watermark

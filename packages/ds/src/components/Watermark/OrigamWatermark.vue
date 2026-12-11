@@ -93,7 +93,7 @@
 
 	defineSlots<IWatermarkSlots>()
 
-	const { patternUrl } = useWatermark(resolvedOptions)
+	const { patternUrl, layerPaint } = useWatermark(resolvedOptions)
 
 	/*********************************************************
 	 * Anti-tamper — local MutationObserver scoped to the component's
@@ -129,8 +129,7 @@
 					right: '0',
 					bottom: '0',
 					left: '0',
-					backgroundImage: patternUrl.value,
-					backgroundRepeat: 'repeat',
+					...layerPaint.value,
 					pointerEvents: props.pointerEvents,
 					zIndex: String(props.zIndex),
 					userSelect: 'none'
@@ -141,8 +140,7 @@
 				// Layer is still there but its style was tampered with —
 				// re-apply the canonical inline declarations.
 				const layer = layerEl.value
-				layer.style.backgroundImage = patternUrl.value
-				layer.style.backgroundRepeat = 'repeat'
+				Object.assign(layer.style, layerPaint.value)
 				layer.style.pointerEvents = props.pointerEvents
 				layer.style.zIndex = String(props.zIndex)
 			}
@@ -220,7 +218,7 @@
 	] as StyleValue)
 
 	const layerStyles = computed<StyleValue>(() => ({
-		backgroundImage: patternUrl.value,
+		...layerPaint.value,
 		pointerEvents: props.pointerEvents,
 		zIndex: props.zIndex
 	}))
@@ -248,6 +246,7 @@
 		position: absolute;
 		inset: 0;
 		background-repeat: repeat;
+		mask-repeat: repeat;
 		user-select: none;
 	}
 </style>

@@ -63,7 +63,7 @@
  * measurement. A precision figure is only as good as the population it was
  * measured over — check that population before trusting the percentage.
  *
- * COMPONENTS THIS GUARD DOES NOT JUDGE — 17, and the verdict says so
+ * COMPONENTS THIS GUARD DOES NOT JUDGE — the count is printed by the verdict
  * -------------------------------------------------------------------
  * A component that spreads its whole props object (`...props`,
  * `v-bind="props"`, `mergeProps(props, …)`, or hands them to a composable
@@ -74,7 +74,7 @@
  * ⛔ THE COVERAGE IS PART OF THE VERDICT (#608). It used to live behind
  * `--why` only, and `PASS — 0 violation` was cited as a full sweep to close
  * #548; that closure had to be corrected. The pass line now reads
- * `PASS — … 201/218 components analysed, 17 excluded`.
+ * `PASS — … N/M components analysed, K excluded` (re-read it, never quote it).
  *
  * WHY 51 BECAME 17 (#608)
  * -----------------------
