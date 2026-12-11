@@ -57,6 +57,15 @@ async function hydrated (page: Page): Promise<void> {
     })
 }
 
+/**
+ * Attend la fin de la View Transition du filtrage (#1817). Pendant qu'elle tourne, le navigateur peint un instantane
+ * par-dessus la page : un clic y est perdu sans erreur, et Playwright ne le voit pas (`elementFromPoint` ignore les
+ * pseudo-elements `::view-transition`). Le filtrage de /consts (458 entrees) est la transition la plus lourde.
+ */
+async function transitionSettled (page: Page): Promise<void> {
+    await page.waitForFunction(() => !document.documentElement.matches(':active-view-transition'))
+}
+
 const tiles = (page: Page, route: string): Locator => page.locator(`article[data-cy^="${ route }-card-"]`)
 const count = (page: Page, route: string): Locator => page.locator(`[data-cy="${ route }-count"]`)
 const categoryButtons = (page: Page, route: string): Locator => page.locator(`[data-cy^="${ route }-category-"]`)
@@ -325,10 +334,22 @@ for (const { route, categorised } of PAGES) {
             await expect(active).toHaveCount(1)
             await expect(active).toContainText(label)
 
+            // Ralentit les transitions suivantes de 400 ms : la course se joue a chaque execution, pas seulement quand la machine est chargee.
+            await page.evaluate(() => {
+                const start = document.startViewTransition.bind(document)
+                document.startViewTransition = ((update: () => Promise<void>) => start(async () => {
+                    await new Promise(resolve => setTimeout(resolve, 400))
+                    await update()
+                })) as typeof document.startViewTransition
+            })
+
             await page.locator(`[data-cy="${ route }-search"] input`).fill('zzzzqqqq')
             await expect(tiles(page, route)).toHaveCount(0)
             await page.locator(`[data-cy="${ route }-search"] input`).fill('')
 
+            // #1817 — le clic sur la croix tombait dans la transition du filtrage precedent et etait perdu : on laisse la liste se restaurer.
+            await expect(tiles(page, route)).toHaveCount(filtered)
+            await transitionSettled(page)
             await active.click()
             await expect(active).toHaveCount(0)
             await expect(tiles(page, route)).toHaveCount(total)
