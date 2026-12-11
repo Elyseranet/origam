@@ -1,7 +1,7 @@
 {
   "kind": "interface",
-  "exportedAt": "2026-12-10T12:16:43.116Z",
-  "sourceCommit": "d2aca71e6",
+  "exportedAt": "2026-12-10T23:00:28.972Z",
+  "sourceCommit": "993536259",
   "entryCount": 1017,
   "entries": [
     {
@@ -7735,7 +7735,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_bracket_match_props.description",
         "description_fallback": "Props for <OrigamBracketMatch> — a single match card rendered inside <OrigamBracket>. Carries the full cross-cutting surface and can be rendered standalone on a match-details page.",
-        "definition": "export interface IBracketMatchProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IHoverProps, IActiveProps, IRoundedProps, IElevationProps, TBracketBorderProps, IDensityProps, IDimensionProps, IPaddingProps, IMarginProps {\n    /** The match payload to render. */\n    match: IBracketMatch\n    /**\n     * Override of the per-match status — useful when the caller wants\n     * to force a status (e.g. preview a \"live\" badge from a story).\n     */\n    status?: TBracketMatchStatus\n    /**\n     * Destination of the \"Watch live\" link, shown in the meta header only\n     * when the match is `live`. A URL (rendered as an `<a>` opening in a\n     * new tab). Omit to hide the link.\n     */\n    to?: string\n    /**\n     * Hoists the match into the \"final\" visual treatment — bigger\n     * card, shadow, and rounded corners.\n     *\n     * @default false\n     */\n    isFinal?: boolean\n    /**\n     * Hides the score column when `false`.\n     *\n     * @default true\n     */\n    showScores?: boolean\n    /**\n     * Shows the seed prefix on competitor names.\n     *\n     * @default false\n     */\n    showSeed?: boolean\n    /**\n     * Whether the card advertises interactivity (hover state, cursor,\n     * keyboard focus, `role=\"button\"`).\n     *\n     * @default true\n     */\n    interactive?: boolean\n}",
+        "definition": "export interface IBracketMatchProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IHoverProps, IActiveProps, IRoundedProps, IElevationProps, IBorderProps, IDensityProps, IDimensionProps, IPaddingProps, IMarginProps {\n    /** The match payload to render. */\n    match: IBracketMatch\n    /**\n     * Override of the per-match status — useful when the caller wants\n     * to force a status (e.g. preview a \"live\" badge from a story).\n     */\n    status?: TBracketMatchStatus\n    /**\n     * Destination of the \"Watch live\" link, shown in the meta header only\n     * when the match is `live`. A URL (rendered as an `<a>` opening in a\n     * new tab). Omit to hide the link.\n     */\n    to?: string\n    /**\n     * Hoists the match into the \"final\" visual treatment — bigger\n     * card, shadow, and rounded corners.\n     *\n     * @default false\n     */\n    isFinal?: boolean\n    /**\n     * Hides the score column when `false`.\n     *\n     * @default true\n     */\n    showScores?: boolean\n    /**\n     * Shows the seed prefix on competitor names.\n     *\n     * @default false\n     */\n    showSeed?: boolean\n    /**\n     * Whether the card advertises interactivity (hover state, cursor,\n     * keyboard focus, `role=\"button\"`).\n     *\n     * @default true\n     */\n    interactive?: boolean\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -7947,10 +7947,20 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
+          "to_slug": "i-border-props",
+          "to_name": "IBorderProps",
+          "prop_name": null,
+          "position": 8,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "extends",
+          "to_kind": "interface",
           "to_slug": "i-density-props",
           "to_name": "IDensityProps",
           "prop_name": null,
-          "position": 8,
+          "position": 9,
           "description_key": null,
           "description_fallback": null
         },
@@ -7960,7 +7970,7 @@
           "to_slug": "i-dimension-props",
           "to_name": "IDimensionProps",
           "prop_name": null,
-          "position": 9,
+          "position": 10,
           "description_key": null,
           "description_fallback": null
         },
@@ -7970,7 +7980,7 @@
           "to_slug": "i-padding-props",
           "to_name": "IPaddingProps",
           "prop_name": null,
-          "position": 10,
+          "position": 11,
           "description_key": null,
           "description_fallback": null
         },
@@ -7980,7 +7990,7 @@
           "to_slug": "i-margin-props",
           "to_name": "IMarginProps",
           "prop_name": null,
-          "position": 11,
+          "position": 12,
           "description_key": null,
           "description_fallback": null
         }
@@ -8046,7 +8056,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_bracket_props.description",
         "description_fallback": "Props for <OrigamBracket> — a tournament tree renderer supporting single-elimination, double-elimination and round-robin layouts. Purely presentational: accepts immutable rounds and emits interaction events.",
-        "definition": "export interface IBracketProps extends ICommonsComponentProps, ITagProps, IDensityProps, TBracketRoundedProps, IColorProps, IBgColorProps, TBracketBorderProps, IDimensionProps, IElevationProps, IMarginProps, IPaddingProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'letterSpacing'> {\n    /**\n     * Required. Pre-ordered list of rounds. For single-elimination,\n     * the rounds are laid out from earliest (e.g. round-of-16) to\n     * final. For double-elimination, segregate by `IBracketRound.side`\n     * (`'winner'`, `'loser'`, `'grand-final'`).\n     */\n    rounds: IBracketRound[]\n    /**\n     * Tournament shape. Single-elimination is the default.\n     * Round-robin renders a NxN matrix instead of a tree.\n     *\n     * @default 'single-elimination'\n     */\n    variant?: TBracketVariant\n    /**\n     * Layout axis. Horizontal stacks rounds as columns (the classic\n     * tournament tree look). Vertical stacks rounds as rows — useful\n     * for narrow viewports. Ignored when `variant === 'round-robin'`\n     * (the matrix layout has its own grid axis).\n     *\n     * @default 'horizontal'\n     */\n    direction?: 'horizontal' | 'vertical'\n    /**\n     * Toggle round headers (`<h3>Quarter-finals</h3>`).\n     *\n     * @default true\n     */\n    showRoundTitles?: boolean\n    /**\n     * Toggle the score column on each competitor row.\n     *\n     * @default true\n     */\n    showScores?: boolean\n    /**\n     * Toggle the seed prefix on competitor names (e.g. `1. Team Liquid`).\n     *\n     * @default false\n     */\n    showSeed?: boolean\n    /**\n     * Whether match cards should be interactive (cursor, hover state,\n     * keyboard focus). When `false`, click handlers still fire but the\n     * cards do not advertise affordance.\n     *\n     * @default true\n     */\n    interactive?: boolean\n    /**\n     * Heading shown above the winner-bracket tree in a\n     * double-elimination layout. Pre-translate before passing — the\n     * component never calls `useT`.\n     *\n     * @default 'Winners bracket'\n     */\n    winnersLabel?: string\n    /**\n     * Heading shown above the loser-bracket tree in a\n     * double-elimination layout.\n     *\n     * @default 'Losers bracket'\n     */\n    losersLabel?: string\n}",
+        "definition": "export interface IBracketProps extends ICommonsComponentProps, ITagProps, IDensityProps, IRoundedProps, IColorProps, IBgColorProps, IBorderProps, IDimensionProps, IElevationProps, IMarginProps, IPaddingProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'letterSpacing'> {\n    /**\n     * Required. Pre-ordered list of rounds. For single-elimination,\n     * the rounds are laid out from earliest (e.g. round-of-16) to\n     * final. For double-elimination, segregate by `IBracketRound.side`\n     * (`'winner'`, `'loser'`, `'grand-final'`).\n     */\n    rounds: IBracketRound[]\n    /**\n     * Tournament shape. Single-elimination is the default.\n     * Round-robin renders a NxN matrix instead of a tree.\n     *\n     * @default 'single-elimination'\n     */\n    variant?: TBracketVariant\n    /**\n     * Layout axis. Horizontal stacks rounds as columns (the classic\n     * tournament tree look). Vertical stacks rounds as rows — useful\n     * for narrow viewports. Ignored when `variant === 'round-robin'`\n     * (the matrix layout has its own grid axis).\n     *\n     * @default 'horizontal'\n     */\n    direction?: 'horizontal' | 'vertical'\n    /**\n     * Toggle round headers (`<h3>Quarter-finals</h3>`).\n     *\n     * @default true\n     */\n    showRoundTitles?: boolean\n    /**\n     * Toggle the score column on each competitor row.\n     *\n     * @default true\n     */\n    showScores?: boolean\n    /**\n     * Toggle the seed prefix on competitor names (e.g. `1. Team Liquid`).\n     *\n     * @default false\n     */\n    showSeed?: boolean\n    /**\n     * Whether match cards should be interactive (cursor, hover state,\n     * keyboard focus). When `false`, click handlers still fire but the\n     * cards do not advertise affordance.\n     *\n     * @default true\n     */\n    interactive?: boolean\n    /**\n     * Heading shown above the winner-bracket tree in a\n     * double-elimination layout. Pre-translate before passing — the\n     * component never calls `useT`.\n     *\n     * @default 'Winners bracket'\n     */\n    winnersLabel?: string\n    /**\n     * Heading shown above the loser-bracket tree in a\n     * double-elimination layout.\n     *\n     * @default 'Losers bracket'\n     */\n    losersLabel?: string\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -8232,10 +8242,20 @@
         {
           "rel_type": "extends",
           "to_kind": "interface",
+          "to_slug": "i-rounded-props",
+          "to_name": "IRoundedProps",
+          "prop_name": null,
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "extends",
+          "to_kind": "interface",
           "to_slug": "i-color-props",
           "to_name": "IColorProps",
           "prop_name": null,
-          "position": 3,
+          "position": 4,
           "description_key": null,
           "description_fallback": null
         },
@@ -8245,7 +8265,17 @@
           "to_slug": "i-bg-color-props",
           "to_name": "IBgColorProps",
           "prop_name": null,
-          "position": 4,
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "extends",
+          "to_kind": "interface",
+          "to_slug": "i-border-props",
+          "to_name": "IBorderProps",
+          "prop_name": null,
+          "position": 6,
           "description_key": null,
           "description_fallback": null
         },
@@ -8255,7 +8285,7 @@
           "to_slug": "i-dimension-props",
           "to_name": "IDimensionProps",
           "prop_name": null,
-          "position": 5,
+          "position": 7,
           "description_key": null,
           "description_fallback": null
         },
@@ -8265,7 +8295,7 @@
           "to_slug": "i-elevation-props",
           "to_name": "IElevationProps",
           "prop_name": null,
-          "position": 6,
+          "position": 8,
           "description_key": null,
           "description_fallback": null
         },
@@ -8275,7 +8305,7 @@
           "to_slug": "i-margin-props",
           "to_name": "IMarginProps",
           "prop_name": null,
-          "position": 7,
+          "position": 9,
           "description_key": null,
           "description_fallback": null
         },
@@ -8285,7 +8315,7 @@
           "to_slug": "i-padding-props",
           "to_name": "IPaddingProps",
           "prop_name": null,
-          "position": 8,
+          "position": 10,
           "description_key": null,
           "description_fallback": null
         },
@@ -8295,7 +8325,7 @@
           "to_slug": "i-typography-props",
           "to_name": "ITypographyProps",
           "prop_name": null,
-          "position": 9,
+          "position": 11,
           "description_key": null,
           "description_fallback": null
         }
@@ -8952,7 +8982,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export interface IBracketSurfaceInput {\n    bgColor?: TBracketColor\n    rounded?: TBracketRounded\n    elevation?: TBracketElevation\n    border?: TBracketBorder\n    borderColor?: TBracketColor\n    borderStyle?: string | null\n\n    /**\n     * Per-corner radius and per-side border overrides.\n     *\n     * The bracket resolves `rounded` / `border` onto the MATCH CARD rather\n     * than its own root (each card is what the user sees shaped and\n     * bordered), so the directional rungs of `IRoundedProps` /\n     * `IBorderProps` have to follow the same target — otherwise\n     * `roundedTopLeft` is typed, editable in Histoire, and inert, which is\n     * exactly the class of bug this surface is being audited for.\n     */\n    roundedTopLeft?: TBracketRounded\n    roundedTopRight?: TBracketRounded\n    roundedBottomLeft?: TBracketRounded\n    roundedBottomRight?: TBracketRounded\n\n    borderTop?: TBracketBorder\n    borderRight?: TBracketBorder\n    borderBottom?: TBracketBorder\n    borderLeft?: TBracketBorder\n    borderBlock?: TBracketBorder\n    borderInline?: TBracketBorder\n\n    borderTopColor?: TBracketColor\n    borderRightColor?: TBracketColor\n    borderBottomColor?: TBracketColor\n    borderLeftColor?: TBracketColor\n\n    /*********************************************************\n     * LES DEUX ARETES LOGIQUES DE BLOC — ET POURQUOI PAS LES INLINE\n     *\n     * @description\n     * `borderBlockStart` / `borderBlockEnd` (+ `*Color`), issue #1013. Ce\n     * sont les SEULES des quatre aretes logiques que cette couche peut\n     * honorer, et l'asymetrie est mesuree, pas arbitraire.\n     *\n     * @description\n     * Cette couche peint via des custom properties\n     * `--origam-bracket-match---*` que la SCSS d'`OrigamBracketMatch` lit\n     * dans des declarations PHYSIQUES. Mapper une arete logique sur une\n     * arete physique a l'ecriture de la feuille demande donc de connaitre\n     * le mode d'ecriture.\n     * @description\n     * • AXE DE BLOC — `block-start` vaut `top` et `block-end` vaut `bottom`\n     *   en `horizontal-tb`, invariablement. Bracket ne declare jamais\n     *   `writing-mode` (verifie : 0 occurrence) et sa feuille fait DEJA\n     *   cette hypothese pour `borderBlock`, dont la var alimente\n     *   `border-top-width` et `border-bottom-width`. Ces deux aretes\n     *   n'ajoutent donc aucune hypothese nouvelle.\n     * @description\n     * • AXE INLINE — `inline-start` vaut `left` en LTR mais `right` en RTL.\n     *   Aucune chaine de repli ne peut exprimer ca : la substitution\n     *   `var()` est aveugle au mode d'ecriture alors que le mapping de la\n     *   propriete ne l'est pas. Les 4 props inline sont donc RETIREES de la\n     *   surface de Bracket par `Omit<>` (`bracket.interface.ts`) plutot que\n     *   declarees et ignorees — une prop typee et inerte est pire qu'une\n     *   prop absente.\n     *\n     * @description\n     * La completude de Bracket sur l'axe inline part dans son propre\n     * ticket ; elle demande de convertir la cascade en longhands logiques,\n     * ce qui change le comportement RTL des props physiques existantes.\n     ********************************************************/\n    borderBlockStart?: TBracketBorder\n    borderBlockEnd?: TBracketBorder\n\n    borderBlockStartColor?: TBracketColor\n    borderBlockEndColor?: TBracketColor\n}",
+        "definition": "export interface IBracketSurfaceInput {\n    bgColor?: TBracketColor\n    rounded?: TBracketRounded\n    elevation?: TBracketElevation\n    border?: TBracketBorder\n    borderColor?: TBracketColor\n    borderStyle?: string | null\n\n    /**\n     * Per-corner radius and per-side border overrides.\n     *\n     * The bracket resolves `rounded` / `border` onto the MATCH CARD rather\n     * than its own root (each card is what the user sees shaped and\n     * bordered), so the directional rungs of `IRoundedProps` /\n     * `IBorderProps` have to follow the same target — otherwise\n     * `roundedTopLeft` is typed, editable in Histoire, and inert, which is\n     * exactly the class of bug this surface is being audited for.\n     */\n    roundedTopLeft?: TBracketRounded\n    roundedTopRight?: TBracketRounded\n    roundedBottomLeft?: TBracketRounded\n    roundedBottomRight?: TBracketRounded\n\n    borderTop?: TBracketBorder\n    borderRight?: TBracketBorder\n    borderBottom?: TBracketBorder\n    borderLeft?: TBracketBorder\n    borderBlock?: TBracketBorder\n    borderInline?: TBracketBorder\n\n    borderTopColor?: TBracketColor\n    borderRightColor?: TBracketColor\n    borderBottomColor?: TBracketColor\n    borderLeftColor?: TBracketColor\n\n    roundedStartStart?: TBracketRounded\n    roundedStartEnd?: TBracketRounded\n    roundedEndStart?: TBracketRounded\n    roundedEndEnd?: TBracketRounded\n\n    borderInlineStart?: TBracketBorder\n    borderInlineEnd?: TBracketBorder\n    borderInlineStartColor?: TBracketColor\n    borderInlineEndColor?: TBracketColor\n\n    borderBlockStart?: TBracketBorder\n    borderBlockEnd?: TBracketBorder\n\n    borderBlockStartColor?: TBracketColor\n    borderBlockEndColor?: TBracketColor\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -9210,13 +9240,109 @@
           "description_fallback": null
         },
         {
+          "name": "roundedStartStart",
+          "type_label": "TBracketRounded",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 20,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedStartEnd",
+          "type_label": "TBracketRounded",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 21,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedEndStart",
+          "type_label": "TBracketRounded",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 22,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "roundedEndEnd",
+          "type_label": "TBracketRounded",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 23,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInlineStart",
+          "type_label": "TBracketBorder",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 24,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInlineEnd",
+          "type_label": "TBracketBorder",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 25,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInlineStartColor",
+          "type_label": "TBracketColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 26,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "borderInlineEndColor",
+          "type_label": "TBracketColor",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 27,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "borderBlockStart",
           "type_label": "TBracketBorder",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 20,
+          "position": 28,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -9228,7 +9354,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 21,
+          "position": 29,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -9240,7 +9366,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 22,
+          "position": 30,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -9252,7 +9378,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 23,
+          "position": 31,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -31705,7 +31831,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_chip_group_props.description",
         "description_fallback": "Props for <OrigamChipGroup>. A container that manages selection state across its child <OrigamChip> elements. Supports single and multiple selection, horizontal scrolling (slide group), column wrapping and filter mode.",
-        "definition": "export interface IChipGroupProps extends ICommonsComponentProps, ITagProps, IGroupProps, IColorProps, IBgColorProps, IMarginProps, IPaddingProps, IBorderProps, IRoundedProps, ISlideGroupProps {\n    column?: boolean\n    filter?: boolean\n    valueComparator?: (a: any, b: any) => boolean\n    active?: IActiveState\n    hover?: IHoverState\n}",
+        "definition": "export interface IChipGroupProps extends ICommonsComponentProps, ITagProps, IGroupProps, IColorProps, IBgColorProps, IMarginProps, IPaddingProps, IBorderProps, IRoundedProps, ISlideGroupProps {\n    filter?: boolean\n    valueComparator?: (a: any, b: any) => boolean\n    active?: IActiveState\n    hover?: IHoverState\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -31723,25 +31849,13 @@
       },
       "props": [
         {
-          "name": "column",
-          "type_label": "boolean",
-          "type_slug": null,
-          "type_kind": null,
-          "optional": true,
-          "required": false,
-          "position": 0,
-          "default_value": null,
-          "description_key": null,
-          "description_fallback": "Wrap chips across multiple rows instead of scrolling horizontally."
-        },
-        {
           "name": "filter",
           "type_label": "boolean",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 1,
+          "position": 0,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Propagates filter mode to all child chips — they show a check icon when selected."
@@ -31753,7 +31867,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 2,
+          "position": 1,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Custom equality function used when comparing chip values for selection state."
@@ -31765,7 +31879,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 3,
+          "position": 2,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -31777,7 +31891,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 4,
+          "position": 3,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -93061,7 +93175,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_slide_group_props.description",
         "description_fallback": "Props contract for <OrigamSlideGroup> — a horizontally/vertically scrollable group with optional prev/next arrow navigation, active-slide centering, and the full design surface (border, padding, margin, rounded).",
-        "definition": "export interface ISlideGroupProps extends ICommonsComponentProps, ITagProps, IDirectionProps, IGroupProps, IPaddingProps, IMarginProps, IRoundedProps, IBorderProps, IDisplayProps {\n    centerActive?: boolean\n    nextIcon?: TIcon\n    prevIcon?: TIcon\n    showArrows?: boolean | string\n}",
+        "definition": "export interface ISlideGroupProps extends ICommonsComponentProps, ITagProps, IDirectionProps, IGroupProps, IPaddingProps, IMarginProps, IRoundedProps, IBorderProps, IDisplayProps {\n    centerActive?: boolean\n    nextIcon?: TIcon\n    prevIcon?: TIcon\n    showArrows?: boolean | string\n    wrap?: boolean\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -93125,6 +93239,18 @@
           "default_value": null,
           "description_key": null,
           "description_fallback": "Controls arrow visibility. Pass true to always show, false to always hide, or a string breakpoint to show only above it."
+        },
+        {
+          "name": "wrap",
+          "type_label": "boolean",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 4,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
         }
       ],
       "values": [],
@@ -107128,7 +107254,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export interface ITypographyProps {\n    /**\n     * Font family token. Maps to `--origam-font__family---{fontFamily}`\n     * (sans · mono · serif · display).\n     * When unset, the component keeps its theme font-family.\n     */\n    fontFamily?: TFontFamily\n    /**\n     * Font size token. Maps to `--origam-font__size---{fontSize}`\n     * (xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl). Any other value is a\n     * free CSS length (`0.9375rem`) emitted verbatim — also settable from a\n     * theme's `components` block (#1104).\n     * When unset, the component keeps its theme / density font-size.\n     */\n    fontSize?: TFontSizeValue\n    /**\n     * Font weight token. Maps to `--origam-font__weight---{fontWeight}`\n     * (regular 400 · medium 500 · semibold 600 · bold 700 · extrabold 800 · black 900).\n     * When unset, the component keeps its theme font-weight.\n     */\n    fontWeight?: TFontWeight\n    /**\n     * Line-height token. Maps to `--origam-font__lineHeight---{lineHeight}`\n     * (none 1 · tight 1.25 · snug 1.375 · normal 1.5 · relaxed 1.625 · loose 2).\n     * When unset, the component keeps its theme line-height.\n     */\n    lineHeight?: TLineHeight\n    /**\n     * Letter-spacing token. Maps to `--origam-font__letterSpacing---{letterSpacing}`\n     * (tight -0.025em · normal 0em · wide 0.0094em · wider 0.0125em · widest 0.0893em).\n     * When unset, the component keeps its theme letter-spacing.\n     */\n    letterSpacing?: TLetterSpacing\n    /*********************************************************\n     * fontStyle\n     *\n     * @description\n     * Style de fonte, emis LITTERALEMENT dans\n     * `--origam-{prefix}---font-style`. Seul membre PASSTHROUGH de cette\n     * interface : les cinq autres props sont des cles de token que\n     * `useTypography` enveloppe en `var(--origam-font__{groupe}---{valeur})`.\n     *\n     * @description\n     * ⛔ POURQUOI PAS UN TOKEN. `italic` / `normal` / `oblique` sont des\n     * MOTS-CLES CSS, pas les echelons d'une echelle de design : il n'existe\n     * aucun groupe `--origam-font__style---*` dans `primitive.css` (verifie,\n     * zero occurrence) et il n'en faut pas. Enveloppee, la valeur sortirait\n     * en `var(--origam-font__style---italic)`, un nom que nulle feuille ne\n     * declare — donc rien ne peindrait.\n     *\n     * @description\n     * Type `string` volontairement large, par coherence avec\n     * `IBorderProps.borderStyle` / `borderColor`, les deux autres\n     * passthrough de mot-cle CSS des interfaces Commons. Laisse passer\n     * `oblique 10deg`, qu'une union fermee rejetterait.\n     *\n     * @description\n     * ⚠️ N'a d'EFFET que si la SCSS du composant lit le var GENERIQUE\n     * `--origam-{prefix}---font-style`. Mesure a l'ajout : un seul composant\n     * le fait — `OrigamBlockquote`\n     * (`--origam-blockquote---resolved-font-style` retombe dessus).\n     * @description\n     * ⛔ `OrigamBracketCompetitor` ne compte PAS, et la nuance vaut d'etre\n     * lue : il lit `--origam-bracket-competitor--pending---font-style`, un\n     * var de MODIFICATEUR D'ETAT (double tiret `--pending---`), pas le\n     * generique que `useTypography(props, 'bracket-competitor')` emet. La\n     * prop y type-check et emet sa variable sans rien peindre — meme cas\n     * que `fontFamily` sur Btn. Ne pas ajouter de regle SCSS pour lui\n     * forcer un effet sans le signaler.\n     ********************************************************/\n    fontStyle?: string\n    /*********************************************************\n     * textTransform\n     *\n     * @description\n     * Casse du texte (`none` · `uppercase` · `lowercase` · `capitalize`),\n     * emise LITTERALEMENT dans `--origam-{prefix}---text-transform`.\n     * Second membre PASSTHROUGH : `text-transform` est un mot-cle CSS, pas\n     * un echelon d'echelle, et aucun groupe `--origam-font__textTransform---*`\n     * n'existe.\n     *\n     * @description\n     * ⚠️ N'a d'EFFET que si la SCSS du composant lit le var GENERIQUE\n     * `--origam-{prefix}---text-transform`. Adoptants : `OrigamChip`, `OrigamTitle`, `OrigamTextMask`, `OrigamBlockquote`.\n     * Ne pas ajouter la prop a un autre composant sans cabler sa SCSS ET\n     * prouver l'effet en navigateur.\n     ********************************************************/\n    textTransform?: TTextTransform\n}",
+        "definition": "export interface ITypographyProps {\n    /**\n     * Font family token. Maps to `--origam-font__family---{fontFamily}`\n     * (sans · mono · serif · display).\n     * When unset, the component keeps its theme font-family.\n     */\n    fontFamily?: TFontFamilyValue\n    /**\n     * Font size token. Maps to `--origam-font__size---{fontSize}`\n     * (xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl). Any other value is a\n     * free CSS length (`0.9375rem`) emitted verbatim — also settable from a\n     * theme's `components` block (#1104).\n     * When unset, the component keeps its theme / density font-size.\n     */\n    fontSize?: TFontSizeValue\n    /**\n     * Font weight token. Maps to `--origam-font__weight---{fontWeight}`\n     * (regular 400 · medium 500 · semibold 600 · bold 700 · extrabold 800 · black 900).\n     * When unset, the component keeps its theme font-weight.\n     */\n    fontWeight?: TFontWeightValue\n    /**\n     * Line-height token. Maps to `--origam-font__lineHeight---{lineHeight}`\n     * (none 1 · tight 1.25 · snug 1.375 · normal 1.5 · relaxed 1.625 · loose 2).\n     * When unset, the component keeps its theme line-height.\n     */\n    lineHeight?: TLineHeightValue\n    /**\n     * Letter-spacing token. Maps to `--origam-font__letterSpacing---{letterSpacing}`\n     * (tight -0.025em · normal 0em · wide 0.0094em · wider 0.0125em · widest 0.0893em).\n     * When unset, the component keeps its theme letter-spacing.\n     */\n    letterSpacing?: TLetterSpacingValue\n    /*********************************************************\n     * fontStyle\n     *\n     * @description\n     * Style de fonte, emis LITTERALEMENT dans\n     * `--origam-{prefix}---font-style`. Seul membre PASSTHROUGH de cette\n     * interface : les cinq autres props sont des cles de token que\n     * `useTypography` enveloppe en `var(--origam-font__{groupe}---{valeur})`.\n     *\n     * @description\n     * ⛔ POURQUOI PAS UN TOKEN. `italic` / `normal` / `oblique` sont des\n     * MOTS-CLES CSS, pas les echelons d'une echelle de design : il n'existe\n     * aucun groupe `--origam-font__style---*` dans `primitive.css` (verifie,\n     * zero occurrence) et il n'en faut pas. Enveloppee, la valeur sortirait\n     * en `var(--origam-font__style---italic)`, un nom que nulle feuille ne\n     * declare — donc rien ne peindrait.\n     *\n     * @description\n     * Type `string` volontairement large, par coherence avec\n     * `IBorderProps.borderStyle` / `borderColor`, les deux autres\n     * passthrough de mot-cle CSS des interfaces Commons. Laisse passer\n     * `oblique 10deg`, qu'une union fermee rejetterait.\n     *\n     * @description\n     * ⚠️ N'a d'EFFET que si la SCSS du composant lit le var GENERIQUE\n     * `--origam-{prefix}---font-style`. Mesure a l'ajout : un seul composant\n     * le fait — `OrigamBlockquote`\n     * (`--origam-blockquote---resolved-font-style` retombe dessus).\n     * @description\n     * ⛔ `OrigamBracketCompetitor` ne compte PAS, et la nuance vaut d'etre\n     * lue : il lit `--origam-bracket-competitor--pending---font-style`, un\n     * var de MODIFICATEUR D'ETAT (double tiret `--pending---`), pas le\n     * generique que `useTypography(props, 'bracket-competitor')` emet. La\n     * prop y type-check et emet sa variable sans rien peindre — meme cas\n     * que `fontFamily` sur Btn. Ne pas ajouter de regle SCSS pour lui\n     * forcer un effet sans le signaler.\n     ********************************************************/\n    fontStyle?: string\n    /*********************************************************\n     * textTransform\n     *\n     * @description\n     * Casse du texte (`none` · `uppercase` · `lowercase` · `capitalize`),\n     * emise LITTERALEMENT dans `--origam-{prefix}---text-transform`.\n     * Second membre PASSTHROUGH : `text-transform` est un mot-cle CSS, pas\n     * un echelon d'echelle, et aucun groupe `--origam-font__textTransform---*`\n     * n'existe.\n     *\n     * @description\n     * ⚠️ N'a d'EFFET que si la SCSS du composant lit le var GENERIQUE\n     * `--origam-{prefix}---text-transform`. Adoptants : `OrigamChip`, `OrigamTitle`, `OrigamTextMask`, `OrigamBlockquote`.\n     * Ne pas ajouter la prop a un autre composant sans cabler sa SCSS ET\n     * prouver l'effet en navigateur.\n     ********************************************************/\n    textTransform?: TTextTransform\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -107147,7 +107273,7 @@
       "props": [
         {
           "name": "fontFamily",
-          "type_label": "TFontFamily",
+          "type_label": "TFontFamilyValue",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
@@ -107171,7 +107297,7 @@
         },
         {
           "name": "fontWeight",
-          "type_label": "TFontWeight",
+          "type_label": "TFontWeightValue",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
@@ -107183,7 +107309,7 @@
         },
         {
           "name": "lineHeight",
-          "type_label": "TLineHeight",
+          "type_label": "TLineHeightValue",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
@@ -107195,7 +107321,7 @@
         },
         {
           "name": "letterSpacing",
-          "type_label": "TLetterSpacing",
+          "type_label": "TLetterSpacingValue",
           "type_slug": null,
           "type_kind": null,
           "optional": true,

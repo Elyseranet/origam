@@ -70,7 +70,7 @@ describe('OrigamImg SSR hydration (#1192)', { timeout: 60000 }, () => {
         const callbacks: IntersectionObserverCallback[] = []
 
         fire = (isIntersecting) => callbacks.forEach((cb) => cb(
-            [{ isIntersecting } as IntersectionObserverEntry],
+            [{ isIntersecting, target: host.querySelector(".origam-img") } as unknown as IntersectionObserverEntry],
             {} as IntersectionObserver
         ))
 

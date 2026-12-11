@@ -122,7 +122,7 @@ describe('v-intersect — hook updated (C3)', () => {
 
     const fire = (isIntersecting: boolean) => {
         observerCallback?.(
-            [{ isIntersecting } as IntersectionObserverEntry],
+            [{ isIntersecting, target: el } as unknown as IntersectionObserverEntry],
             {} as IntersectionObserver
         )
     }

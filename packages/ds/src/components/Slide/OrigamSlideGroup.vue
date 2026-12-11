@@ -400,6 +400,13 @@
 	}))
 
 	const hasAffixes = computed(() => {
+		/*********************************************************
+		 * wrap
+		 *
+		 * @description
+		 * Wrapped items never scroll, so arrows would be dead UI.
+		 ********************************************************/
+		if (props.wrap) return false
 		switch (props.showArrows) {
 				// Always show arrows on desktop & mobile
 			case 'always':
@@ -469,7 +476,8 @@
 			{
 				'origam-slide-group--vertical': !isHorizontal.value,
 				'origam-slide-group--has-affixes': hasAffixes.value,
-				'origam-slide-group--is-overflowing': isOverflowing.value
+				'origam-slide-group--is-overflowing': isOverflowing.value,
+				'origam-slide-group--wrap': props.wrap
 			},
 			displayClasses.value,
 			roundedClasses.value,
@@ -584,6 +592,20 @@
 
 			&::-webkit-scrollbar {
 				display: none;
+			}
+		}
+
+		// wrap: items flow onto new lines, no scroll, no arrows.
+		&--wrap {
+			#{$this}__container {
+				min-width: 0;
+				overflow: visible;
+			}
+
+			#{$this}__content {
+				flex: 1 1 auto;
+				flex-wrap: wrap;
+				gap: var(--origam-space---2, 8px);
 			}
 		}
 

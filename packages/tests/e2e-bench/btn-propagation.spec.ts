@@ -31,8 +31,8 @@ const GROUP_PRIMARY = { ...GROUP_DESIGN, props: { ...GROUP_DESIGN.props, color: 
 
 const SLOTS_ITEM = instance('test:BtnGroupItemSlot', {}, { id: 'group' })
 
-/** Story `OrigamChipGroup` — "Default": init-state `{ color: 'primary', multiple/mandatory/filter: false, column: false, direction: 'horizontal' }`, three chips. */
-const CHIP_GROUP = instance('OrigamChipGroup', { color: 'primary', multiple: false, mandatory: false, filter: false, column: false, direction: 'horizontal' }, {
+/** Story `OrigamChipGroup` — "Default": init-state `{ color: 'primary', multiple/mandatory/filter: false, direction: 'horizontal' }`, three chips. */
+const CHIP_GROUP = instance('OrigamChipGroup', { color: 'primary', multiple: false, mandatory: false, filter: false, direction: 'horizontal' }, {
     id: 'chips',
     children: { default: [1, 2, 3].map((value, i) => instance('OrigamChip', { value, link: true, text: ['Alpha', 'Beta', 'Gamma'][i] }, { id: `chip-${value}` })) }
 })
