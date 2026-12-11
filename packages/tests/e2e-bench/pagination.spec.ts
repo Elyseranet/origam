@@ -433,6 +433,26 @@ test.describe('OrigamPagination — #1278', () => {
         expect(await read()).toEqual({ margin: '0px', col: '10px', row: '0px' })
     })
 
+    test('coloured mode: inactive pages take the pagination tokens, the active page keeps the intent fill, text readable', async ({ page }) => {
+        // tokens set BEFORE mount: v-contrast measures at mount, not on a later CSS change
+        await page.addInitScript(() => {
+            const s = document.createElement('style')
+            s.textContent = '.origam-pagination{--origam-pagination--primary---background-color: rgb(250, 250, 250); --origam-pagination--primary---color: rgb(250, 250, 250)}'
+            document.addEventListener('DOMContentLoaded', () => document.head.appendChild(s))
+        })
+        await open(page, { length: 5, modelValue: 2, color: 'primary', bgColor: 'primary' })
+        const read = () => page.locator(BTN).evaluateAll((els) => els.map((el) => ({ bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el).color })))
+        await expect.poll(async () => (await read())[0].fg).not.toBe('rgb(250, 250, 250)')
+        const pages = await read()
+        pages.forEach((p, i) => {
+            if (i === 1) expect(p.bg, 'active keeps the intent fill').not.toBe('rgb(250, 250, 250)')
+            else {
+                expect(p.bg, `page ${i + 1} takes the token`).toBe('rgb(250, 250, 250)')
+                expect(p.fg, `page ${i + 1} text readable on the token`).not.toBe('rgb(250, 250, 250)')
+            }
+        })
+    })
+
     test('the list wraps instead of overflowing a narrow container', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 800 })
         await open(page, { length: 8, modelValue: 2, size: 'large', totalVisible: 8 })

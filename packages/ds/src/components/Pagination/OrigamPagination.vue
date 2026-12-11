@@ -415,8 +415,6 @@
 			// !important`, which would otherwise swallow the colored fill. When
 			// no color is set, leave `variant` undefined → the neutral text look.
 			variant: baseBg ? VARIANT.FLAT : undefined,
-			color: props.color,
-			bgColor: baseBg,
 			// Size / density flow through to every nav btn so the whole row
 			// scales consistently — matches the PDF spec which shows the
 			// pagination at sm / default / lg sizes (no per-btn override).
@@ -527,12 +525,12 @@
 	 * le contrat uniforme de `color` / `bgColor` reste intact.
 	 ********************************************************/
 	const activeBtnColorProps = computed(() => {
-		const bgColor = props.activeBgColor || props.activeColor
+		const bgColor = props.activeBgColor || props.activeColor || props.bgColor || props.color
 		if (!bgColor) return {}
 
 		return {
 			variant: VARIANT.FLAT,
-			color: props.activeColor || sharedBtnColorProps.value.color,
+			color: props.activeColor || props.color,
 			bgColor
 		}
 	})
