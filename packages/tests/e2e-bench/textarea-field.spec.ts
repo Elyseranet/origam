@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { MDI_ICONS } from '../../ds/src/enums/Commons/mdi.enum'
-import { benchEvents, instance, openBench } from './_support/bench'
+import { benchEvents, instance, openBench, setProps } from './_support/bench'
 
 /**
  * OrigamTextareaField — e2e spec
@@ -555,5 +555,16 @@ test.describe('OrigamTextareaField', () => {
             expect(classes).not.toContain('origam-input--disabled')
             expect(classes).not.toContain('origam-input--error')
         })
+    })
+
+    // #1892 — fall-through aria attrs changed AFTER mount must reach the <textarea>
+    test('aria-invalid / aria-describedby set after mount reach the <textarea>', async ({ page }) => {
+        const sandbox = await openBench(page, TA({ id: 'aria-ta', label: 'Message' }, { id: 'aria-ta' }))
+        const ta = sandbox.locator('textarea')
+        await expect(ta).toBeAttached({ timeout: 12000 })
+        await expect(ta).not.toHaveAttribute('aria-invalid', /.*/)
+        await setProps(page, 'aria-ta', { 'aria-invalid': 'true', 'aria-describedby': 'aria-ta-error' })
+        await expect(ta).toHaveAttribute('aria-invalid', 'true')
+        await expect(ta).toHaveAttribute('aria-describedby', /aria-ta-error/)
     })
 })
