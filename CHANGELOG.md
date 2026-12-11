@@ -16,6 +16,23 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.11] - 2026-12-11
+
+### Added
+
+- `OrigamTable` : jeton `--origam-table__caption---font-weight` pour la graisse de la légende visible. Sans thème, le rendu ne change pas (#1283).
+- `rounded` : en développement, une valeur hors de l'échelle (`pill`, par exemple) déclenche un avertissement, une seule fois par composant et par valeur. Rien en production (#1901).
+
+### Fixed
+
+- `OrigamWatermark` : la couleur d'un filigrane texte suit les jetons et le thème, en clair comme en sombre. Avant, elle restait figée dans le SVG (#1842).
+- `useGroup` (Tabs, ChipGroup, BtnToggle, ItemGroup…) : un groupe obligatoire sans `v-model` sélectionne son premier élément dès le rendu serveur. Le soulignement des onglets n'arrive plus en retard après l'hydratation (#1753).
+- Types de valeur typographique (`TFontFamilyValue`, `TFontWeightValue`, `TLineHeightValue`, `TLetterSpacingValue`) : `TAnyString` remplace `string & {}`, que Sonar refusait. L'API ne change pas (#1902).
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- `OrigamWatermark` : le glyphe d'un filigrane texte devient un `mask-image`, et sa couleur un `background-color`. Un sélecteur ou un test qui lisait le `background-image` du calque doit lire `mask-image` et `background-color` (#1842).
+
 ## [2.50.10] - 2026-12-11
 
 ### Added
