@@ -9,6 +9,7 @@ import OrigamBtnToggle from '@origam/components/Btn/OrigamBtnToggle.vue'
 import OrigamBtn from '@origam/components/Btn/OrigamBtn.vue'
 import { createOrigam } from '@origam/origam'
 import type { IOrigamTheme } from '@origam/interfaces'
+import { headCssTexts } from '../../probe/head-css'
 
 Object.defineProperty(window, 'matchMedia', {
     writable: true,
@@ -45,7 +46,7 @@ describe('OrigamBtnToggle — active segment keeps the themed props (#1848)', ()
             expect(first.classes()).toContain('origam-btn--active')
             // rule 4 of CLAUDE.md: the active state paints through the per-instance
             // rule (`useColorEffect`), never a utility class
-            const rules = Array.from(document.querySelectorAll('style')).map(s => s.textContent ?? '').join('\n')
+            const rules = headCssTexts().join('\n')
             expect(rules).toMatch(/#origam-btn-v-\d+ \{background-color: var\(--origam-color__action--primary---bgActive/)
             wrapper.unmount()
         })

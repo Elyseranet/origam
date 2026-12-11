@@ -26,7 +26,7 @@ import type { ISsrStyleCollector, ISsrStyleEntry } from '../../interfaces/Common
  *
  * @description
  * `getSsrStyles(app)` returns the rules of a finished server render, one entry
- * per component instance (empty when the app was never installed on the
+ * per component instance whose rule has a declaration (empty when the app was never installed on the
  * server), for hosts that assemble their own head: Nuxt feeds it to `useHead`.
  *
  * @description
@@ -50,7 +50,9 @@ export function createSsrStyleCollector (): ISsrStyleCollector {
             getters.set(id, css)
         },
         entries () {
-            return [...getters].map(([id, css]) => ({ id, css: escapeStyleText(css()) }))
+            return [...getters]
+                .map(([id, css]) => ({ id, css: escapeStyleText(css()) }))
+                .filter(({ css }) => css.length > 0)
         }
     }
 }

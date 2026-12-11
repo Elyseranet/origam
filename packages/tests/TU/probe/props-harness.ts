@@ -27,9 +27,10 @@
  * Vitest's default `test.css` setting means a mounted SFC's OWN
  * `<style scoped lang="scss">` block is NEVER injected into jsdom's
  * `document.head` — verified empirically: after mounting `OrigamBtn`,
- * `document.head` contains exactly 4 `<style>` tags (`origam-theme`,
- * `origam-theme-dark`, and two `useStyleTag`-generated per-instance
- * rules) and NONE of them is the component's own compiled SCSS. Two
+ * `document.head` contained exactly 4 `<style>` tags (`origam-theme`,
+ * `origam-theme-dark`, and two per-instance `useStyle()` rules — since
+ * #1904 those rules share one sheet) and NONE of them is the component's
+ * own compiled SCSS. Two
  * direct consequences:
  *
  *   - `getComputedStyle()` cannot be trusted as ground truth here: even a
@@ -69,6 +70,7 @@ import { mount, type VueWrapper } from '@vue/test-utils'
  * paths sidestep whatever narrows `vite-tsconfig-paths`'s reach to
  * top-level test entries.
  */
+import { SHARED_STYLE_TAG_ID } from '../../../ds/src/consts/Commons/ssr-style.const'
 import { createOrigam } from '../../../ds/src/origam'
 import { toKebabCase } from '../../../ds/src/utils'
 import {
@@ -349,17 +351,16 @@ async function settle (): Promise<void> {
     await nextTick()
 }
 
+// #1904 — every `useStyle()` rule lives in ONE shared `<style>`: a rule is
+// identified by its text, not by a per-instance tag id.
 function headStyleTagIds (): Set<string> {
-    return new Set(
-        Array.from(document.head.querySelectorAll('style[id^="origam-style-"]'))
-            .map((el) => el.id)
-    )
+    const sheet = (document.getElementById(SHARED_STYLE_TAG_ID) as HTMLStyleElement | null)?.sheet
+
+    return new Set(sheet ? Array.from(sheet.cssRules).map((rule) => rule.cssText) : [])
 }
 
-function styleTextFor (ids: Iterable<string>): string {
-    return Array.from(ids).sort()
-        .map((id) => document.getElementById(id)?.textContent ?? '')
-        .join('\n')
+function styleTextFor (rules: Iterable<string>): string {
+    return Array.from(rules).sort().join('\n')
 }
 
 interface ICaptured {

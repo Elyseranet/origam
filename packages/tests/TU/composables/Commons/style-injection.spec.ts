@@ -1,8 +1,9 @@
 // #1113 — `useStyle` must never let a style VALUE escape its declaration.
 //
-// Reads the TEXT of the `<style>` `useStyle()` injects in `<head>`, and the
-// rules jsdom parsed out of it — never `getComputedStyle`, blind to `var()`
-// under jsdom (CLAUDE.md, #398).
+// Reads the rule TEXT `useStyle()` hands to the shared sheet (#1904), and the
+// rules jsdom parsed into that sheet — never `getComputedStyle`, blind to
+// `var()` under jsdom (CLAUDE.md, #398). A rule left with no declaration is
+// not written at all, hence `expectedRules`.
 
 import { computed, defineComponent, h, type StyleValue } from 'vue'
 import { mount } from '@vue/test-utils'
@@ -12,20 +13,21 @@ import { useStyle } from '@origam/composables/Commons/style.composable'
 
 function injectedSheet (bag: StyleValue) {
     let tagId = ''
+    let css = ''
     const Host = defineComponent({
         name: 'OrigamStyleInjectionHost',
         setup () {
-            const { styleTagId } = useStyle(computed(() => bag), 'host')
-            tagId = styleTagId
+            const style = useStyle(computed(() => bag), 'host')
+            tagId = style.styleTagId
+            css = style.css.value
             return () => h('div', { id: 'host' })
         }
     })
     const wrapper = mount(Host, { attachTo: document.body })
     const el = document.getElementById(tagId) as HTMLStyleElement
-    const text = el.textContent ?? ''
     const rules = el.sheet ? Array.from(el.sheet.cssRules).map((r) => r.cssText) : []
     wrapper.unmount()
-    return { text, rules }
+    return { text: css, rules, expectedRules: css === '#host {}' ? 0 : 1 }
 }
 
 const PAYLOADS = [
@@ -46,6 +48,7 @@ describe('useStyle — injection (#1113)', () => {
         const { text, rules } = injectedSheet({ color: payload, padding: '4px' })
 
         expect(rules).toHaveLength(1)
+        expect(rules.join('')).not.toContain('body')
         expect(text).not.toContain('body')
         expect(text).not.toContain('attacker')
         expect(text).not.toContain('<')
@@ -55,18 +58,20 @@ describe('useStyle — injection (#1113)', () => {
     })
 
     it.each(PAYLOADS)('a string declaration cannot escape the rule: %s', (payload) => {
-        const { text, rules } = injectedSheet(`color: ${payload}`)
+        const { text, rules, expectedRules } = injectedSheet(`color: ${payload}`)
 
-        expect(rules).toHaveLength(1)
+        expect(rules).toHaveLength(expectedRules)
+        expect(rules.join('')).not.toContain('body')
         expect(text).not.toContain('body')
         expect(text).not.toContain('attacker')
         expect(text).not.toContain('<')
     })
 
     it('an injected property NAME is refused too', () => {
-        const { text, rules } = injectedSheet({ ['color:red} body{display:none} .x{color']: 'red' })
+        const { text, rules, expectedRules } = injectedSheet({ ['color:red} body{display:none} .x{color']: 'red' })
 
-        expect(rules).toHaveLength(1)
+        expect(rules).toHaveLength(expectedRules)
+        expect(rules.join('')).not.toContain('body')
         expect(text).not.toContain('body')
     })
 })
