@@ -623,6 +623,27 @@ test.describe('OrigamImg — hauteur explicite (#1891)', () => {
         expect(pic!.height).toBeCloseTo(280, 0)
         expect(pic!.width).toBeCloseTo(357, 0)
     })
+
+    for (const fit of ['cover', 'contain'] as const) {
+        test(`${fit}, width/height 100% dans un parent 357x280 : l'image tient la boite`, async ({ page }) => {
+            await page.route('**/photo.png', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: pngOf(400, 300) }))
+            await openBench(page, h('div', { id: 'box', style: 'width: 357px; height: 280px;' }, [
+                img({ src: '/photo.png', alt: 'Photo', eager: true, [fit]: true, width: '100%', height: '100%' })
+            ]))
+            await expect(page.locator('.origam-img img')).toHaveCount(1, { timeout: 15000 })
+            await expect.poll(() => page.evaluate(() => (document.querySelector('.origam-img img') as HTMLImageElement).complete)).toBe(true)
+            await expect(page.locator('.origam-img')).not.toHaveClass(/origam-img--booting/, { timeout: 15000 })
+
+            const box = await page.locator('#box').boundingBox()
+            const pic = await page.locator('.origam-img img').first().boundingBox()
+
+            expect(box!.height).toBeCloseTo(280, 0)
+            expect(pic!.height).toBeCloseTo(280, 0)
+            expect(pic!.width).toBeCloseTo(357, 0)
+            expect(pic!.x).toBeCloseTo(box!.x, 0)
+            expect(pic!.y).toBeCloseTo(box!.y, 0)
+        })
+    }
 })
 
 test.describe('OrigamImg — fetchpriority (#1864)', () => {
