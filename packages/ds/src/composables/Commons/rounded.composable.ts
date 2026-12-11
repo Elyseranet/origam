@@ -9,6 +9,7 @@ import type { TRounded } from '../../types/Commons/rounded.type'
 
 import { convertToUnit } from '../../utils/Commons/commons.util'
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
+import { warnUnsupportedProp } from '../../utils/Commons/color.util'
 import { formatRoundedStylesVar, isCustomBorderRadius } from '../../utils/Commons/rounded.util'
 import { resolveRoundedCornerValue } from '../../utils/Commons/spacing.util'
 import type { TAnyString } from '../../types/Commons/commons.type'
@@ -232,6 +233,12 @@ export function useRounded (
                 // pass custom-property refs and computed lengths straight through.
                 // Emit the declaration verbatim — no warning, no drop.
                 styles.push(`border-radius: ${(rounded as string).trim()}`)
+            } else if (!PREDEFINED_ROUNDED.includes(rounded as TRounded)) {
+                warnUnsupportedProp(
+                    name,
+                    `rounded="${rounded}"`,
+                    `unknown value. Accepted: ${Object.keys(UTILITY_RADIUS_FALLBACK).join(' | ')}, a named variant, or a CSS length.`
+                )
             }
         } else if (typeof rounded === 'number') {
             styles.push(`border-radius: ${convertToUnit(rounded)}`)
