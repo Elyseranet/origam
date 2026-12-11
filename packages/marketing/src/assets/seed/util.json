@@ -1,9 +1,73 @@
 {
   "kind": "util",
-  "exportedAt": "2026-12-10T23:00:29.031Z",
-  "sourceCommit": "993536259",
-  "entryCount": 416,
+  "exportedAt": "2026-12-11T20:28:04.714Z",
+  "sourceCommit": "7b6550a12",
+  "entryCount": 418,
   "entries": [
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "acquire-shared-style-rule",
+        "name": "acquireSharedStyleRule",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function acquireSharedStyleRule(doc: Document, css: string): () => void",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/shared-style-sheet.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "doc",
+          "type": "Document",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "css",
+          "type": "string",
+          "required": true,
+          "default_value": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "() => void",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
     {
       "entry": {
         "kind": "util",
@@ -29510,6 +29574,61 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "shared-style-rule-texts",
+        "name": "sharedStyleRuleTexts",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function sharedStyleRuleTexts(doc: Document): string[]",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/shared-style-sheet.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "doc",
+          "type": "Document",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "string[]",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {

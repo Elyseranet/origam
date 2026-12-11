@@ -1,8 +1,8 @@
 {
   "kind": "interface",
-  "exportedAt": "2026-12-10T23:00:28.972Z",
-  "sourceCommit": "993536259",
-  "entryCount": 1017,
+  "exportedAt": "2026-12-11T20:28:04.629Z",
+  "sourceCommit": "7b6550a12",
+  "entryCount": 1019,
   "entries": [
     {
       "entry": {
@@ -10750,7 +10750,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_btn_props.description",
         "description_fallback": "Props for <OrigamBtn> — the primary action component. Supports all visual surfaces (color, bgColor, border, elevation, rounded, size, density, dimension, padding, margin), link navigation, ripple, loader, position, location, group membership, adjacent icons, status, hover, and variant.",
-        "definition": "export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IBorderProps, IDensityProps, IDimensionProps, IElevationProps, IRoundedProps, ITagProps, ISizeProps, ILinkProps, IRippleProps, IControlLoaderProps, IPositionProps, ILocationProps, IGroupItemProps, IPaddingProps, IMarginProps, IAdjacentProps, IHoverProps, IActiveProps, IActionVariantProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {\n    /** @deprecated Use `variant=\"flat\"` instead. Kept for backward compat. */\n    flat?: boolean,\n    /** Pass `true` to activate icon-only mode; pass a `TIcon` value to set the icon. */\n    icon?: boolean | TIcon\n    block?: boolean\n    slim?: boolean\n    stacked?: boolean\n    wrap?: boolean\n    text?: string\n    status?: TStatus\n    statusIconPosition?: TStatusPosition\n}",
+        "definition": "export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IBorderProps, IDensityProps, IDimensionProps, IElevationProps, IRoundedProps, ITagProps, ISizeProps, ILinkProps, IRippleProps, IControlLoaderProps, IPositionProps, ILocationProps, IGroupItemProps, IPaddingProps, IMarginProps, IAdjacentProps, IHoverProps, IActiveProps, IActionVariantProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {\n    /** @deprecated Use `variant=\"flat\"` instead. Kept for backward compat. */\n    flat?: boolean,\n    /** Pass `true` to activate icon-only mode; pass a `TIcon` value to set the icon. */\n    icon?: boolean | TIcon\n    /*********************************************************\n     * Overlay\n     *\n     * @description\n     * `false` turns off the state veil (`__overlay`) shown on hover / focus-visible / active. Default `true`.\n     ********************************************************/\n    overlay?: boolean\n    block?: boolean\n    slim?: boolean\n    stacked?: boolean\n    wrap?: boolean\n    text?: string\n    status?: TStatus\n    statusIconPosition?: TStatusPosition\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -10792,13 +10792,25 @@
           "description_fallback": "Icon-only mode when boolean true, or explicit icon name. Removes text padding and makes the button square."
         },
         {
-          "name": "block",
+          "name": "overlay",
           "type_label": "boolean",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
           "position": 2,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "block",
+          "type_label": "boolean",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 3,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Makes the button span the full width of its container."
@@ -10810,7 +10822,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 3,
+          "position": 4,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Reduces horizontal padding for a compact appearance."
@@ -10822,7 +10834,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 4,
+          "position": 5,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Stacks icon above text in a column layout."
@@ -10834,7 +10846,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 5,
+          "position": 6,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -10846,7 +10858,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 6,
+          "position": 7,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Button label text — alternative to default slot."
@@ -10858,7 +10870,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 7,
+          "position": 8,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -10870,7 +10882,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 8,
+          "position": 9,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -13262,7 +13274,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_card_props.description",
         "description_fallback": "Full prop surface for OrigamCard — extends the entire cross-cutting DS commons (tag, color, bgColor, border, density, dimension, elevation, loader, location, position, rounded, margin, padding, link, ripple, adjacent, active) plus card-specific props (disabled, flat, hover, image, link, subtitle, text, title, type).",
-        "definition": "export interface ICardProps extends ICommonsComponentProps, ITagProps, IBorderProps, IColorProps, IBgColorProps, IDensityProps, IDimensionProps, IElevationProps, ILoaderProps, ILocationProps, IPositionProps, IRoundedProps, IMarginProps, IPaddingProps, ILinkProps, IRippleProps, IAdjacentProps, IActiveProps, IHoverProps, IContentProps {\n    disabled?: boolean\n    flat?: boolean\n    image?: string\n    link?: boolean\n    subtitle?: string | number\n    text?: string | number\n    title?: string | number\n    type?: TCardType\n    /*********************************************************\n     * titleId\n     *\n     * @description\n     * Forwarded to the nested `<OrigamCardHeader>` as its own `titleId`\n     * (#412) — lets a consumer (e.g. `<OrigamDialog>`) give the rendered\n     * title element a stable DOM id to target with `aria-labelledby`,\n     * without overloading `id` (already the Card's own root/style id).\n     ********************************************************/\n    titleId?: string\n}",
+        "definition": "export interface ICardProps extends ICommonsComponentProps, ITagProps, IBorderProps, IColorProps, IBgColorProps, IDensityProps, IDimensionProps, IElevationProps, ILoaderProps, ILocationProps, IPositionProps, IRoundedProps, IMarginProps, IPaddingProps, ILinkProps, IRippleProps, IAdjacentProps, IActiveProps, IHoverProps, IContentProps {\n    disabled?: boolean\n    flat?: boolean\n    image?: string\n    link?: boolean\n    /*********************************************************\n     * stretchedLink (#1735)\n     *\n     * @description\n     * With `href`/`to`: the title becomes the card's single link and its\n     * clickable area covers the whole card, while interactive children\n     * (chips, buttons) stay clickable. The root is NOT an `<a>`.\n     ********************************************************/\n    stretchedLink?: boolean\n    subtitle?: string | number\n    text?: string | number\n    title?: string | number\n    type?: TCardType\n    /*********************************************************\n     * titleId\n     *\n     * @description\n     * Forwarded to the nested `<OrigamCardHeader>` as its own `titleId`\n     * (#412) — lets a consumer (e.g. `<OrigamDialog>`) give the rendered\n     * title element a stable DOM id to target with `aria-labelledby`,\n     * without overloading `id` (already the Card's own root/style id).\n     ********************************************************/\n    titleId?: string\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -13328,13 +13340,25 @@
           "description_fallback": "Renders the card as a navigable link surface (adds cursor pointer and focuses via href/to)."
         },
         {
+          "name": "stretchedLink",
+          "type_label": "boolean",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 4,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
           "name": "subtitle",
           "type_label": "string | number",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 4,
+          "position": 5,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Secondary text line rendered below the title in the built-in header."
@@ -13346,7 +13370,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 5,
+          "position": 6,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Body text rendered inside the built-in card text area."
@@ -13358,7 +13382,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 6,
+          "position": 7,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Headline text rendered in the built-in card header."
@@ -13370,7 +13394,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 7,
+          "position": 8,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Card type variant — controls layout and semantic role (e.g. outlined, tonal, elevated)."
@@ -13382,7 +13406,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 8,
+          "position": 9,
           "default_value": null,
           "description_key": null,
           "description_fallback": null
@@ -79964,7 +79988,7 @@
         "icon": null,
         "description_key": "",
         "description_fallback": "",
-        "definition": "export interface IPaginationProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IBorderProps, IRoundedProps, IPaddingProps, IMarginProps, IElevationProps, ISizeProps, IDensityProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {\n    /*********************************************************\n     * Colors the CURRENT page only (text / icon). `color` keeps painting\n     * every button of the row; this one overrides it on the active page.\n     ********************************************************/\n    activeColor?: TColor\n    /*********************************************************\n     * Surface of the CURRENT page only. Falls back to `activeColor` when\n     * only that one is set, like `bgColor` falls back to `color`.\n     ********************************************************/\n    activeBgColor?: TColor\n    start?: number\n    modelValue?: number\n    disabled?: boolean\n    length?: number | string\n    totalVisible?: number | string\n    firstIcon?: TIcon\n    prevIcon?: TIcon\n    nextIcon?: TIcon\n    lastIcon?: TIcon\n    ariaLabel?: string\n    pageAriaLabel?: string\n    currentPageAriaLabel?: string\n    firstAriaLabel?: string\n    previousAriaLabel?: string\n    nextAriaLabel?: string\n    lastAriaLabel?: string\n    ellipsis?: string\n    showFirstLastPage?: boolean\n    compact?: boolean\n    pageText?: string\n    ofText?: string\n    /**\n     * Toggle the \"with info\" mode — pagination then renders a left-side\n     * range label `Showing {start}-{end} of {total}` next to the standard\n     * list of page buttons. Requires `total` (and optionally `perPage`)\n     * to compute meaningful start/end indices.\n     */\n    withInfo?: boolean\n    /**\n     * Total number of *items* (NOT pages). Drives the `withInfo` label —\n     * \"Showing 21-40 of {total}\". When omitted while `withInfo` is true,\n     * falls back to `length * perPage`.\n     */\n    total?: number | string\n    /**\n     * Number of items rendered on a single page. Used together with\n     * `total` to compute the Showing N-M range. Defaults to 10 when\n     * `withInfo` is enabled.\n     */\n    perPage?: number | string\n    /** i18n key for the `withInfo` label. Receives `{0}=start`, `{1}=end`, `{2}=total`. */\n    infoText?: string\n    /**\n     * Label rendered next to the prev chevron in `withInfo` mode.\n     * Default falls back to the `origam.pagination.previous` i18n key\n     * (`\"Previous\"` in English). Useful for setting a translated label\n     * inline without touching the locale catalogue.\n     */\n    previousText?: string\n    /**\n     * Label rendered next to the next chevron in `withInfo` mode.\n     * Default falls back to the `origam.pagination.next` i18n key\n     * (`\"Next\"` in English).\n     */\n    nextText?: string\n    /**\n     * aria-label for the compact mode page number `<input>`. Falls back to\n     * the `origam.pagination.aria_label.page_number` i18n key.\n     *\n     * @default 'origam.pagination.aria_label.page_number'\n     */\n    pageNumberAriaLabel?: string\n}",
+        "definition": "export interface IPaginationProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IBorderProps, IRoundedProps, IPaddingProps, IMarginProps, IElevationProps, ISizeProps, IDensityProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {\n    /*********************************************************\n     * Colors the CURRENT page only (text / icon). `color` keeps painting\n     * every button of the row; this one overrides it on the active page.\n     ********************************************************/\n    activeColor?: TColor\n    /*********************************************************\n     * Surface of the CURRENT page only. Falls back to `activeColor` when\n     * only that one is set, like `bgColor` falls back to `color`.\n     ********************************************************/\n    activeBgColor?: TColor\n    start?: number\n    modelValue?: number\n    disabled?: boolean\n    length?: number | string\n    totalVisible?: number | string\n    firstIcon?: TIcon\n    prevIcon?: TIcon\n    nextIcon?: TIcon\n    lastIcon?: TIcon\n    ariaLabel?: string\n    pageAriaLabel?: string\n    currentPageAriaLabel?: string\n    firstAriaLabel?: string\n    previousAriaLabel?: string\n    nextAriaLabel?: string\n    lastAriaLabel?: string\n    ellipsis?: string\n    showFirstLastPage?: boolean\n    showPrevNext?: boolean\n    compact?: boolean\n    pageText?: string\n    ofText?: string\n    /**\n     * Toggle the \"with info\" mode — pagination then renders a left-side\n     * range label `Showing {start}-{end} of {total}` next to the standard\n     * list of page buttons. Requires `total` (and optionally `perPage`)\n     * to compute meaningful start/end indices.\n     */\n    withInfo?: boolean\n    /**\n     * Total number of *items* (NOT pages). Drives the `withInfo` label —\n     * \"Showing 21-40 of {total}\". When omitted while `withInfo` is true,\n     * falls back to `length * perPage`.\n     */\n    total?: number | string\n    /**\n     * Number of items rendered on a single page. Used together with\n     * `total` to compute the Showing N-M range. Defaults to 10 when\n     * `withInfo` is enabled.\n     */\n    perPage?: number | string\n    /** i18n key for the `withInfo` label. Receives `{0}=start`, `{1}=end`, `{2}=total`. */\n    infoText?: string\n    /**\n     * Label rendered next to the prev chevron in `withInfo` mode.\n     * Default falls back to the `origam.pagination.previous` i18n key\n     * (`\"Previous\"` in English). Useful for setting a translated label\n     * inline without touching the locale catalogue.\n     */\n    previousText?: string\n    /**\n     * Label rendered next to the next chevron in `withInfo` mode.\n     * Default falls back to the `origam.pagination.next` i18n key\n     * (`\"Next\"` in English).\n     */\n    nextText?: string\n    /**\n     * aria-label for the compact mode page number `<input>`. Falls back to\n     * the `origam.pagination.aria_label.page_number` i18n key.\n     *\n     * @default 'origam.pagination.aria_label.page_number'\n     */\n    pageNumberAriaLabel?: string\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -80222,13 +80246,25 @@
           "description_fallback": ""
         },
         {
-          "name": "compact",
+          "name": "showPrevNext",
           "type_label": "boolean",
           "type_slug": null,
           "type_kind": null,
           "optional": true,
           "required": false,
           "position": 20,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "compact",
+          "type_label": "boolean",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 21,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -80240,7 +80276,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 21,
+          "position": 22,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -80252,7 +80288,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 22,
+          "position": 23,
           "default_value": null,
           "description_key": null,
           "description_fallback": ""
@@ -80264,7 +80300,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 23,
+          "position": 24,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Toggle the \"with info\" mode — pagination then renders a left-side\nrange label `Showing {start}-{end} of {total}` next to the standard\nlist of page buttons. Requires `total` (and optionally `perPage`)\nto compute meaningful start/end indices."
@@ -80276,7 +80312,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 24,
+          "position": 25,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Total number of *items* (NOT pages). Drives the `withInfo` label —\n\"Showing 21-40 of {total}\". When omitted while `withInfo` is true,\nfalls back to `length * perPage`."
@@ -80288,7 +80324,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 25,
+          "position": 26,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Number of items rendered on a single page. Used together with\n`total` to compute the Showing N-M range. Defaults to 10 when\n`withInfo` is enabled."
@@ -80300,7 +80336,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 26,
+          "position": 27,
           "default_value": null,
           "description_key": null,
           "description_fallback": "i18n key for the `withInfo` label. Receives `{0}=start`, `{1}=end`, `{2}=total`."
@@ -80312,7 +80348,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 27,
+          "position": 28,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Label rendered next to the prev chevron in `withInfo` mode.\nDefault falls back to the `origam.pagination.previous` i18n key\n(`\"Prev\"` in English). Useful for setting a translated label\ninline without touching the locale catalogue."
@@ -80324,7 +80360,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 28,
+          "position": 29,
           "default_value": null,
           "description_key": null,
           "description_fallback": "Label rendered next to the next chevron in `withInfo` mode.\nDefault falls back to the `origam.pagination.next` i18n key\n(`\"Next\"` in English)."
@@ -80336,7 +80372,7 @@
           "type_kind": null,
           "optional": true,
           "required": false,
-          "position": 29,
+          "position": 30,
           "default_value": null,
           "description_key": null,
           "description_fallback": "aria-label for the compact mode page number `<input>`. Falls back to\nthe `origam.pagination.ariaLabel.pageNumber` i18n key."
@@ -91849,6 +91885,142 @@
         "edited_by_user": false
       },
       "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "interface",
+        "slug": "i-shared-style-rule",
+        "name": "ISharedStyleRule",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export interface ISharedStyleRule {\n    rule: CSSRule\n\n    count: number\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/interfaces/Commons/style.interface.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [
+        {
+          "name": "rule",
+          "type_label": "CSSRule",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 0,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "count",
+          "type_label": "number",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 1,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "interface",
+        "slug": "i-shared-style-sheet",
+        "name": "ISharedStyleSheet",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export interface ISharedStyleSheet {\n    el: HTMLStyleElement\n\n    rules: CSSRule[]\n\n    byCss: Map<string, ISharedStyleRule>\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/interfaces/Commons/style.interface.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [
+        {
+          "name": "el",
+          "type_label": "HTMLStyleElement",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 0,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "rules",
+          "type_label": "CSSRule[]",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 1,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "byCss",
+          "type_label": "Map<string, ISharedStyleRule>",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": false,
+          "required": false,
+          "position": 2,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
       "values": [],
       "params": [],
       "returns": [],
