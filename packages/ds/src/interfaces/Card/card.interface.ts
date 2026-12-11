@@ -49,6 +49,15 @@ export interface ICardProps extends ICommonsComponentProps, ITagProps, IBorderPr
     flat?: boolean
     image?: string
     link?: boolean
+    /*********************************************************
+     * stretchedLink (#1735)
+     *
+     * @description
+     * With `href`/`to`: the title becomes the card's single link and its
+     * clickable area covers the whole card, while interactive children
+     * (chips, buttons) stay clickable. The root is NOT an `<a>`.
+     ********************************************************/
+    stretchedLink?: boolean
     subtitle?: string | number
     text?: string | number
     title?: string | number

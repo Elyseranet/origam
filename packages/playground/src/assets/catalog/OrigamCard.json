@@ -45,6 +45,17 @@
       "source": "types"
     },
     {
+      "name": "stretchedLink",
+      "label": "stretchedLink",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "description": "stretchedLink (#1735)",
+      "source": "types"
+    },
+    {
       "name": "subtitle",
       "label": "subtitle",
       "tsType": "string | number | undefined",
