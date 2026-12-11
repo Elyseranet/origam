@@ -252,6 +252,7 @@
 				font-size: var(--origam-table__caption---font-size, 0.875rem);
 				color: var(--origam-table__caption---color, var(--origam-color__text---secondary));
 				text-align: var(--origam-table__caption---text-align, start);
+				font-weight: var(--origam-table__caption---font-weight, inherit);
 			}
 		}
 
