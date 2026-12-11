@@ -127,7 +127,16 @@
 		emits('click:label', e)
 	}
 
-	const [rootAttrs, controlAttrs] = filterInputAttrs(attrs)
+	/*********************************************************
+	 * Attrs distribution — REACTIVE, not a setup snapshot — #1905
+	 *
+	 * @description
+	 * A one-shot destructure of `filterInputAttrs(attrs)` froze the
+	 * distribution at mount. Same fix as OrigamTextField (#938).
+	 ********************************************************/
+	const filteredAttrs = computed(() => filterInputAttrs(attrs))
+	const rootAttrs = computed(() => filteredAttrs.value[0])
+	const controlAttrs = computed(() => filteredAttrs.value[1])
 
 	/*********************************************************
 	 * Forwarded props
