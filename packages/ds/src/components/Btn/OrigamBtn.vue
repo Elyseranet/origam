@@ -193,6 +193,7 @@
 	const props = withDefaults(defineProps<IBtnProps>(), {
 		tag: 'button',
 		ripple: true,
+		overlay: true,
 		active: undefined,
 		size: SIZES.DEFAULT,
 		density: DENSITY.DEFAULT
@@ -519,6 +520,7 @@
 				// so consumers can pick either spelling.
 				'origam-btn--flat': props.flat,
 				'origam-btn--icon': !!props.icon,
+				'origam-btn--no-overlay': !props.overlay,
 				[`origam-btn--spinner-${spinnerHost.value}`]: isLoading.value,
 				// `origam-btn--loading` comes from `loaderClasses` below: one
 				// source, emitted once.
@@ -899,6 +901,12 @@
 					--origam-btn__overlay---opacity: var(--origam-btn---overlay-opacity-active-hover, 0.28);
 				}
 			}
+		}
+
+		// `overlay: false` — state veil off (hover / focus / active). Doubled class so it outranks the
+		// `--active:hover` rule above without `!important`.
+		&--no-overlay#{&}--no-overlay > #{$this}__overlay {
+			--origam-btn__overlay---opacity: 0;
 		}
 
 		&--icon {
