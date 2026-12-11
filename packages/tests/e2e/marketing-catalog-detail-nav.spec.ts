@@ -25,6 +25,10 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
+/** Requêtes /neighbours simultanées par lot (#1804). */
+const NEIGHBOURS_BATCH = 8
+/** Tranches par catégorie (#1804) : chaque test reste sous les 30 s par défaut, la couverture reste exhaustive. */
+const NEIGHBOURS_SLICES = 4
 const KINDS = ['component', 'composable', 'directive', 'enum', 'interface', 'type', 'util', 'const'] as const
 
 interface ICatalogRow { slug: string; parentSlug?: string | null; category?: string; domain?: string }
@@ -57,11 +61,11 @@ function indexOrder (kind: string, catalog: ICatalogRow[], categories: string[])
 
 test.describe('Navigation des fiches de détail (#1032)', () => {
     test.describe('ordre prev / next == ordre de l’index', () => {
-        for (const kind of KINDS) {
-            test(`catégorie ${kind}`, async ({ request }) => {
-                // Une requête par fiche, non mise en cache : 1 010 interfaces × ~55 ms mesurés dépassent les 30 s par défaut.
-                test.setTimeout(180_000)
-
+        for (const kind of KINDS) for (let slice = 0; slice < NEIGHBOURS_SLICES; slice++) {
+            test(`catégorie ${kind} (tranche ${slice + 1}/${NEIGHBOURS_SLICES})`, async ({ request }) => {
+                // #1804 — une requête par fiche, non mise en cache, ~20-28 ms de CPU serveur chacune : 1 017 interfaces
+                // en un seul test dépassent les 30 s par défaut (30,0 s mesuré). Chaque kind est donc coupé en tranches
+                // entrelacées (index % 4) : toutes les fiches restent vérifiées, aucun délai relevé.
                 const catalog: ICatalogRow[] = await (await request.get(`/api/reference/${kind}`)).json()
                 const categories: string[] = await (await request.get(`/api/reference/categories/${kind}`)).json()
                 const order = indexOrder(kind, catalog, categories)
@@ -69,17 +73,17 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
                 expect(order.length).toBeGreaterThan(0)
 
                 const wrong: string[] = []
+                // Un slug qui commence par « - » (`-t-not-a-union`) est refusé par `assertSlug` — il n'a pas de fiche.
+                const checkable = [...order.entries()].filter(([i, slug]) => i % NEIGHBOURS_SLICES === slice && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
 
-                for (const [i, slug] of order.entries()) {
-                    // Un slug qui commence par « - » (`-t-not-a-union`) est refusé par `assertSlug` — il n'a pas de fiche.
-                    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) continue
+                for (let from = 0; from < checkable.length; from += NEIGHBOURS_BATCH) {
+                    await Promise.all(checkable.slice(from, from + NEIGHBOURS_BATCH).map(async ([i, slug]) => {
+                        const body: INeighbours = await (await request.get(`/api/reference/neighbours/${kind}/${slug}`)).json()
+                        const want = [order[i - 1] ?? null, order[i + 1] ?? null]
+                        const got = [body.prev?.slug ?? null, body.next?.slug ?? null]
 
-                    const res = await request.get(`/api/reference/neighbours/${kind}/${slug}`)
-                    const body: INeighbours = await res.json()
-                    const want = [order[i - 1] ?? null, order[i + 1] ?? null]
-                    const got = [body.prev?.slug ?? null, body.next?.slug ?? null]
-
-                    if (got[0] !== want[0] || got[1] !== want[1]) wrong.push(`${slug}: got ${got} want ${want}`)
+                        if (got[0] !== want[0] || got[1] !== want[1]) wrong.push(`${slug}: got ${got} want ${want}`)
+                    }))
                 }
 
                 expect(wrong).toEqual([])
