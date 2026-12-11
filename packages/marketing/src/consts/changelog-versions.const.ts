@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.10',
+        date: '2026-12-11',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25010.summary',
+        summaryFallback: '2 additions, 1 change, 5 fixes and 1 breaking or removed item. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v25010.h1', textFallback: 'OrigamSlideGroup / OrigamChipGroup : prop wrap.' },
+            { type: 'fixed', textKey: 'changelog.versions.v25010.h2', textFallback: 'useTypography laisse passer une valeur var() ou libre sur fontFamily, fontWeight, lineHeight et letterSpacing.' },
+            { type: 'changed', textKey: 'changelog.versions.v25010.h3', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'deprecated', textKey: 'changelog.versions.v25010.h4', textFallback: 'OrigamChipGroup : la prop column, qui n\'avait aucun effet.' },
+            { type: 'added', textKey: 'changelog.versions.v25010.h5', textFallback: 'Typographie : types TFontFamilyValue, TFontWeightValue, TLineHeightValue, TLetterSpacingValue, sur le modèle de TFontSizeValue (#1018).' },
+            { type: 'fixed', textKey: 'changelog.versions.v25010.h6', textFallback: 'OrigamBracketMatch suit le sens de lecture : arêtes inline et coins en propriétés logiques.' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.9',
         date: '2026-12-10',
         type: 'patch',
