@@ -2359,6 +2359,8 @@ export type TTokenName =
   | '--origam-pagination---color'
   | '--origam-pagination---gap'
   | '--origam-pagination---gap-info'
+  | '--origam-pagination---gap-block'
+  | '--origam-pagination---gap-inline'
   | '--origam-pagination---input-padding-inline'
   | '--origam-pagination---input-width'
   | '--origam-pagination---label-gap'

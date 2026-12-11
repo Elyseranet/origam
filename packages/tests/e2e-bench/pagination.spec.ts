@@ -367,3 +367,100 @@ test.describe('OrigamPagination — activeColor / activeBgColor (#1658)', () => 
         expect(explicit).not.toBe(fromTheme)
     })
 })
+
+/**
+ * #1278 — what a theme could not say: hide prev/next, keep the list with the info label,
+ * a readable neutral active page, item font-size token, gap instead of li margins, wrap.
+ * Computed styles in a real browser (jsdom does not resolve var()).
+ */
+test.describe('OrigamPagination — #1278', () => {
+    const open = async (page: Page, props: Record<string, unknown>) => {
+        await openBench(page, n('OrigamPagination', props))
+        await expect(page.locator(BTN).first()).toBeVisible()
+    }
+
+    test('showPrevNext=false removes previous / next, default keeps them', async ({ page }) => {
+        await open(page, { length: 5, modelValue: 2 })
+        await expect(page.locator('.origam-pagination__prev')).toHaveCount(1)
+        await expect(page.locator('.origam-pagination__next')).toHaveCount(1)
+        await open(page, { length: 5, modelValue: 2, showPrevNext: false })
+        await expect(page.locator('.origam-pagination__prev')).toHaveCount(0)
+        await expect(page.locator('.origam-pagination__next')).toHaveCount(0)
+        await expect(page.locator(BTN)).toHaveCount(5)
+    })
+
+    test('withInfo keeps the page list next to the info label', async ({ page }) => {
+        await open(page, { length: 5, modelValue: 2, withInfo: true, total: 50 })
+        await expect(page.locator('[data-cy="pagination-info"]')).toBeVisible()
+        await expect(page.locator(BTN)).toHaveCount(5)
+    })
+
+    test('neutral active page stays readable on a dark surface (contrast measured on the real fill)', async ({ page }) => {
+        await page.addInitScript(() => {
+            const s = document.createElement('style')
+            s.textContent = '.origam-pagination{background:#111 !important}'
+            document.addEventListener('DOMContentLoaded', () => document.head.appendChild(s))
+        })
+        await open(page, { length: 5, modelValue: 2 })
+        const active = page.locator('.origam-pagination__item--is-active .origam-btn')
+        // v-contrast runs in rAF: wait until it has settled on the other (transparent) pages
+        await expect(page.locator(BTN).nth(3)).toHaveAttribute('style', /color: rgb\(255, 255, 255\) !important/)
+        const { fg, bg, inline } = await active.evaluate((el) => ({
+            fg: getComputedStyle(el).color, bg: getComputedStyle(el).backgroundColor, inline: el.getAttribute('style'),
+        }))
+        expect(bg, 'the fill is the btn own background').not.toBe('rgba(0, 0, 0, 0)')
+        expect(inline ?? '', 'v-contrast did not force white on the light fill').not.toContain('255, 255, 255')
+        expect(fg).not.toBe('rgb(255, 255, 255)')
+    })
+
+    test('--origam-pagination__item---font-size drives the page text', async ({ page }) => {
+        await open(page, { length: 5, modelValue: 2, size: 'large' })
+        const size = () => page.locator(BTN).first().evaluate((el) => getComputedStyle(el).fontSize)
+        const before = await size()
+        await page.addStyleTag({ content: '.origam-pagination{--origam-pagination__item---font-size: 11px}' })
+        expect(before).not.toBe('11px')
+        expect(await size()).toBe('11px')
+    })
+
+    test('li carry no margin, spacing is the list gap with separate inline / block tokens', async ({ page }) => {
+        await open(page, { length: 5, modelValue: 2 })
+        const read = () => page.evaluate(() => {
+            const l = getComputedStyle(document.querySelector('.origam-pagination__list')!)
+            return { margin: getComputedStyle(document.querySelector('.origam-pagination__item')!).margin, col: l.columnGap, row: l.rowGap }
+        })
+        expect(await read()).toEqual({ margin: '0px', col: '4px', row: '4px' })
+        await page.addStyleTag({ content: '.origam-pagination{--origam-pagination---gap-block: 0px; --origam-pagination---gap-inline: 10px}' })
+        expect(await read()).toEqual({ margin: '0px', col: '10px', row: '0px' })
+    })
+
+    test('coloured mode: inactive pages take the pagination tokens, the active page keeps the intent fill, text readable', async ({ page }) => {
+        // tokens set BEFORE mount: v-contrast measures at mount, not on a later CSS change
+        await page.addInitScript(() => {
+            const s = document.createElement('style')
+            s.textContent = '.origam-pagination{--origam-pagination--primary---background-color: rgb(250, 250, 250); --origam-pagination--primary---color: rgb(250, 250, 250)}'
+            document.addEventListener('DOMContentLoaded', () => document.head.appendChild(s))
+        })
+        await open(page, { length: 5, modelValue: 2, color: 'primary', bgColor: 'primary' })
+        const read = () => page.locator(BTN).evaluateAll((els) => els.map((el) => ({ bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el).color })))
+        await expect.poll(async () => (await read())[0].fg).not.toBe('rgb(250, 250, 250)')
+        const pages = await read()
+        pages.forEach((p, i) => {
+            if (i === 1) expect(p.bg, 'active keeps the intent fill').not.toBe('rgb(250, 250, 250)')
+            else {
+                expect(p.bg, `page ${i + 1} takes the token`).toBe('rgb(250, 250, 250)')
+                expect(p.fg, `page ${i + 1} text readable on the token`).not.toBe('rgb(250, 250, 250)')
+            }
+        })
+    })
+
+    test('the list wraps instead of overflowing a narrow container', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 800 })
+        await open(page, { length: 8, modelValue: 2, size: 'large', totalVisible: 8 })
+        const m = await page.locator('.origam-pagination__list').evaluate((el) => ({
+            wrap: getComputedStyle(el).flexWrap, over: el.scrollWidth > (el.parentElement as HTMLElement).clientWidth, h: el.getBoundingClientRect().height,
+        }))
+        expect(m.wrap).toBe('wrap')
+        expect(m.over).toBe(false)
+        expect(m.h).toBeGreaterThan(60)
+    })
+})

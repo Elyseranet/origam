@@ -235,6 +235,17 @@
       "source": "types"
     },
     {
+      "name": "showPrevNext",
+      "label": "showPrevNext",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "defaultValue": true,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
+    },
+    {
       "name": "compact",
       "label": "compact",
       "tsType": "boolean | undefined",
