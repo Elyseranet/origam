@@ -132,6 +132,7 @@
 								:icon="incrementIcon"
 								aria-hidden="true"
 								flat
+								rounded="var(--origam-number-field__control---border-radius, 0px)"
 								height="100%"
 								tabindex="-1"
 								@click="handleIncrementClick"
@@ -206,6 +207,7 @@
 								:icon="incrementIcon"
 								aria-hidden="true"
 								flat
+								rounded="var(--origam-number-field__control---border-radius, 0px)"
 								height="auto"
 								tabindex="-1"
 								@click="handleIncrementClick"
@@ -227,6 +229,7 @@
 							:icon="decrementIcon"
 							aria-hidden="true"
 							flat
+							rounded="var(--origam-number-field__control---border-radius, 0px)"
 							height="auto"
 							tabindex="-1"
 							@click="handleDecrementClick"
