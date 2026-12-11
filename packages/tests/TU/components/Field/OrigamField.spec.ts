@@ -34,6 +34,7 @@ import { h, nextTick } from 'vue'
 
 import OrigamField from '@origam/components/Field/OrigamField.vue'
 import { createOrigam } from '@origam/origam'
+import { headCssTexts } from '../../probe/head-css'
 
 Object.defineProperty(window, 'matchMedia', {
     writable: true,
@@ -120,8 +121,7 @@ describe('OrigamField — fontWeight / lineHeight / letterSpacing forward to Ori
 function injectedCssFor (props: Record<string, unknown> = {}): string {
     document.head.querySelectorAll('style').forEach(tag => tag.remove())
     mountField(props)
-    return Array.from(document.head.querySelectorAll('style'))
-        .map(tag => tag.textContent || '')
+    return headCssTexts()
         .join('\n')
 }
 

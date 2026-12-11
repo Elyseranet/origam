@@ -29,6 +29,8 @@
 			<origam-btn
 					variant="text"
 					class="origam-code__copy origam-code-group__copy"
+					rounded="var(--origam-code__copy---border-radius, 4px)"
+					size="small"
 					:text="copyButtonLabel"
 					:aria-label="copyAriaLabel"
 					:style="copyBtnStyle"

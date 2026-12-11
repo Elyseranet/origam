@@ -14,6 +14,7 @@
 						:density="DENSITY.DEFAULT"
 						:disabled="disabled"
 						:icon="'mdi:mdi-eyedropper'"
+						size="small"
 						@click="openEyeDropper"
 				/>
 			</div>

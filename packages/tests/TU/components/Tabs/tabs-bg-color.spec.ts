@@ -25,13 +25,10 @@ import { mount } from '@vue/test-utils'
 import { h, nextTick } from 'vue'
 import { OrigamTab, OrigamTabs } from '@origam/components'
 import { createOrigam } from '@origam/origam'
+import { headCssTexts } from '../../probe/head-css'
 
 const injectedRuleFor = (id: string): string => {
-    for (const styleEl of Array.from(document.head.querySelectorAll('style'))) {
-        if (styleEl.textContent?.includes(`#${id}`)) return styleEl.textContent
-    }
-
-    return ''
+    return headCssTexts().find((text) => text.includes(`#${id}`)) ?? ''
 }
 
 async function mountTabs (props: Record<string, unknown> = {}) {

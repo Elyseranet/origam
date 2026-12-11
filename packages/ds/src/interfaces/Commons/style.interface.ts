@@ -52,3 +52,27 @@ export interface ISsrStyleCollector {
 
     entries (): ISsrStyleEntry[]
 }
+
+/*********************************************************
+ * ISharedStyleRule / ISharedStyleSheet (#1904)
+ *
+ * @description
+ * The single `<style>` every `useStyle()` rule of a document lives in.
+ * `rules` mirrors the sheet's order, so the index `deleteRule` needs is found
+ * by a plain array scan instead of walking `CSSRuleList`. `byCss` keys a rule
+ * by its full text: instances that produce the same text share one rule, and
+ * `count` says how many still hold it.
+ ********************************************************/
+export interface ISharedStyleRule {
+    rule: CSSRule
+
+    count: number
+}
+
+export interface ISharedStyleSheet {
+    el: HTMLStyleElement
+
+    rules: CSSRule[]
+
+    byCss: Map<string, ISharedStyleRule>
+}

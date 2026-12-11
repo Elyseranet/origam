@@ -44,6 +44,7 @@ import OrigamCard from '@origam/components/Card/OrigamCard.vue'
 import OrigamChip from '@origam/components/Chip/OrigamChip.vue'
 import OrigamChipGroup from '@origam/components/Chip/OrigamChipGroup.vue'
 import { h } from 'vue'
+import { headCssTexts } from '../probe/head-css'
 
 Object.defineProperty(window, 'matchMedia', {
     writable: true,
@@ -71,7 +72,7 @@ const origam = createOrigam()
 function surface (props: Record<string, unknown>): string {
     document.head.innerHTML = ''
     const wrapper = mount(OrigamCard, { props: props as never, global: { plugins: [origam] } })
-    const out = wrapper.html() + '\n/* head */\n' + document.head.innerHTML
+    const out = wrapper.html() + '\n/* head */\n' + document.head.innerHTML + headCssTexts().join('\n')
     wrapper.unmount()
     document.head.innerHTML = ''
     return out.replace(/(origam-[a-z-]+?)-\d+/g, '$1-N')

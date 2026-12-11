@@ -38,6 +38,7 @@ import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { OrigamBottomNav } from '@origam/components'
 import { createOrigam } from '@origam/origam'
+import { headCssTexts } from '../../probe/head-css'
 
 global.ResizeObserver = vi.fn(class { observe = vi.fn(); unobserve = vi.fn(); disconnect = vi.fn() }) as never
 
@@ -47,10 +48,7 @@ afterEach(() => {
 })
 
 const injectedRuleFor = (id: string): string => {
-    for (const styleEl of Array.from(document.head.querySelectorAll('style'))) {
-        if (styleEl.textContent?.includes(`#${id}`)) return styleEl.textContent
-    }
-    return ''
+    return headCssTexts().find((text) => text.includes(`#${id}`)) ?? ''
 }
 
 function mountBar (props: Record<string, unknown> = {}) {

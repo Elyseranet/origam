@@ -13,6 +13,7 @@ import { mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick } from 'vue'
 import { OrigamBottomNav, OrigamLayout } from '@origam/components'
 import { createOrigam } from '@origam/origam'
+import { headCssTexts } from '../../probe/head-css'
 
 global.ResizeObserver = vi.fn(class { observe = vi.fn(); unobserve = vi.fn(); disconnect = vi.fn() }) as never
 
@@ -34,10 +35,7 @@ function mountInLayout (props: Record<string, unknown> = {}) {
 // (`#id{...}`) rather than an inline `style=""` attribute — read the actual
 // injected rule text, matching how the ticket's own proof was gathered.
 const injectedRuleFor = (id: string): string => {
-    for (const styleEl of Array.from(document.head.querySelectorAll('style'))) {
-        if (styleEl.textContent?.includes(`#${id}`)) return styleEl.textContent
-    }
-    return ''
+    return headCssTexts().find((text) => text.includes(`#${id}`)) ?? ''
 }
 
 describe('OrigamBottomNav — explicit width survives inside an <OrigamLayout> (#383)', () => {

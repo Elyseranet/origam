@@ -20,3 +20,13 @@ import type { ISsrStyleCollector } from '../../interfaces/Commons/style.interfac
 export const ORIGAM_SSR_STYLES_KEY: InjectionKey<ISsrStyleCollector> = Symbol.for('origam:ssr-styles')
 
 export const SSR_STYLE_TAG_PREFIX = 'origam-style-'
+
+/*********************************************************
+ * SHARED_STYLE_TAG_ID (#1904)
+ *
+ * @description
+ * Id of the one `<style>` that holds every `useStyle()` rule of a document on
+ * the client. Starts with `SSR_STYLE_TAG_PREFIX` so a lookup of the origam
+ * style tags keeps finding it.
+ ********************************************************/
+export const SHARED_STYLE_TAG_ID = `${SSR_STYLE_TAG_PREFIX}shared`

@@ -608,7 +608,7 @@ export function scanPropReads (src, fileSrc = src) {
             }
         }
         // spread / whole-object forwarding => we cannot tell, treat as wildcard
-        if (new RegExp(`\\.\\.\\.\\s*${p}\\b`).test(src)) wildcard = true
+        if (new RegExp(`\\.\\.\\.\\s*${p}\\b(?!\\s*[.\\[?])`).test(src)) wildcard = true
         if (new RegExp(`Object\\.(keys|entries|values)\\s*\\(\\s*${p}\\s*\\)`).test(src)) wildcard = true
     }
 
@@ -1053,7 +1053,7 @@ function analyseComponent (file) {
         if (w) { wildcard = true; wildcardReasons.push(`${m[1]}() forwards/enumerates props`) }
     }
     // raw spreads of props
-    if (/\.\.\.\s*props\b/.test(cleanScript)) { wildcard = true; wildcardReasons.push('`...props` spread in script') }
+    if (/\.\.\.\s*props\b(?!\s*[.\[?])/.test(cleanScript)) { wildcard = true; wildcardReasons.push('`...props` spread in script') }
     if (/v-bind\s*=\s*"props"/.test(template)) { wildcard = true; wildcardReasons.push('`v-bind="props"` in template') }
     /*
      * `filterProps(props, …)` IS wholesale forwarding, and treating it as an

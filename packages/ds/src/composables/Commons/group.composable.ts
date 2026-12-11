@@ -65,7 +65,13 @@ export function useGroup (
             items.push(unwrapped)
         }
 
-        if (isMounted) forceMandatoryValue()
+        /*********************************************************
+         * Uncontrolled first selection (#1753)
+         *
+         * @description
+         * Pick the first item at registration so SSR and the first client render agree.
+         ********************************************************/
+        if (isMounted || props.modelValue == null) forceMandatoryValue()
     }
 
     const unregister = (id: number) => {

@@ -2922,6 +2922,7 @@ export type TTokenName =
   | '--origam-table__header-cell---font-weight'
   | '--origam-table__header-cell---letter-spacing'
   | '--origam-table__header-cell---text-transform'
+  | '--origam-table__caption---font-weight'
   | '--origam-table__header-cell---height'
   | '--origam-table__header-cell---padding-block'
   | '--origam-table__header-cell---padding-inline'

@@ -77,12 +77,19 @@ const borderRadiusAt = async (
         //    It has ID specificity (1,0,0) and wins over any class rule.
         //    We blank the border-radius declaration inside that rule so the class
         //    swap below can be observed by getComputedStyle().
+        //    Since #1904 the rule lives in ONE shared sheet written through the
+        //    CSSOM (empty textContent): it is blanked on its CSSStyleRule.
         const elId = node.id
         if (elId) {
             document.querySelectorAll<HTMLStyleElement>('head style').forEach((st) => {
                 const content = st.textContent ?? ''
                 if (content.includes(`#${elId}`) && content.includes('border-radius')) {
                     st.textContent = content.replace(/border-radius\s*:[^;]+;?\s*/g, '')
+                }
+                for (const rule of Array.from(st.sheet?.cssRules ?? [])) {
+                    if (rule instanceof CSSStyleRule && rule.selectorText === `#${CSS.escape(elId)}`) {
+                        rule.style.removeProperty('border-radius')
+                    }
                 }
             })
         }

@@ -20,6 +20,7 @@ import { mount } from '@vue/test-utils'
 
 import OrigamDatePickerHeader from '@origam/components/DatePicker/OrigamDatePickerHeader.vue'
 import { createOrigam } from '@origam/origam'
+import { headCssTexts } from '../../probe/head-css'
 
 function mountHeader (props: Record<string, unknown> = {}) {
     return mount(OrigamDatePickerHeader, {
@@ -73,8 +74,7 @@ describe('OrigamDatePickerHeader — color prop', () => {
         const id = wrapper.attributes('id')
         expect(id).toBeTruthy()
 
-        const sheets = Array.from(document.head.querySelectorAll('style'))
-            .map((el) => el.textContent ?? '')
+        const sheets = headCssTexts()
             .filter((text) => text.includes(`#${id}`))
 
         expect(sheets.length).toBeGreaterThan(0)

@@ -30,6 +30,18 @@
       "source": "types"
     },
     {
+      "name": "overlay",
+      "label": "overlay",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "defaultValue": true,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "description": "Overlay",
+      "source": "types"
+    },
+    {
       "name": "block",
       "label": "block",
       "tsType": "boolean | undefined",
