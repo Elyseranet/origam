@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-10T21:58:35.134Z",
-  "sourceCommit": "5b9ec8e88",
+  "exportedAt": "2026-12-10T23:00:28.816Z",
+  "sourceCommit": "993536259",
   "entryCount": 216,
   "entries": [
     {
@@ -71252,10 +71252,10 @@
               },
               {
                 "kind": "switch",
-                "prop": "column",
-                "labelKey": "components.chip_group.playground.column",
+                "prop": "wrap",
+                "labelKey": "components.chip_group.playground.wrap",
                 "defaultValue": false,
-                "labelFallback": "Column layout"
+                "labelFallback": "Wrap onto several lines"
               }
             ]
           },
