@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
-import { instance, openBench } from './_support/bench'
+import { instance, openBench, setProps } from './_support/bench'
 import { MDI_ICONS } from '../../ds/src/enums/Commons/mdi.enum'
 
 /**
@@ -608,5 +608,15 @@ test.describe('OrigamRadioGroup shared name (#1870)', () => {
         }
         expect(stops).toEqual(['radio:true', 'other'])
     })
-})
 
+    // #1905 — fall-through attrs changed AFTER mount must reach the native control
+    test('attrs set after mount reach the native control', async ({ page }) => {
+        const sandbox = await openBench(page, instance('OrigamRadio', {"id": "attrs-1905"}, { id: 'attrs-1905' }))
+        const el = sandbox.locator('input[type="radio"]').first()
+        await expect(el).toBeAttached({ timeout: 12000 })
+        await expect(el).not.toHaveAttribute('aria-invalid', /.*/)
+        await setProps(page, 'attrs-1905', {"aria-invalid": "true", "aria-describedby": "err"})
+        await expect(el).toHaveAttribute('aria-invalid', /true/)
+        await expect(el).toHaveAttribute('aria-describedby', /err/)
+    })
+})
