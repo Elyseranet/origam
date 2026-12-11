@@ -7,12 +7,12 @@ import { omit, pickWithRest } from '../Commons/commons.util'
  * the root element of an input component. Remaining
  * attributes should be passed to the <input> element inside.
  *
- * The bare `attrs['']` read subscribes a wrapping `computed`: the attrs proxy
- * tracks on `get` only, so with no attr at mount nothing was read and the
- * computed never re-ran (#1905).
+ * The `attrs.class` read in the early return subscribes a wrapping
+ * `computed`: the attrs proxy tracks on `get` only, so with no attr at mount
+ * nothing was read and the computed never re-ran (#1905).
  */
 export function filterInputAttrs (attrs: Record<string, unknown>) {
-    void attrs['']
+    if (attrs.class === undefined && Object.keys(attrs).length === 0) return [{}, {}]
     const [events, props] = pickWithRest(attrs, [ON_REGEX])
     const inputEvents = omit(events, BUBBLING_EVENTS)
     const [rootAttrs, inputAttrs] = pickWithRest(props, ['class', 'style', 'id', /^data-/])
