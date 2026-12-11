@@ -39,6 +39,7 @@
 				</template>
 
 				<li
+						v-if="showPrevNext"
 						key="prev"
 						class="origam-pagination__prev"
 				>
@@ -70,6 +71,7 @@
 				</li>
 
 				<li
+						v-if="showPrevNext"
 						key="next"
 						class="origam-pagination__next"
 				>
@@ -114,6 +116,7 @@
 				</template>
 
 				<li
+						v-if="showPrevNext"
 						key="prev"
 						class="origam-pagination__prev"
 				>
@@ -145,6 +148,7 @@
 				</template>
 
 				<li
+						v-if="showPrevNext"
 						key="next"
 						class="origam-pagination__next"
 				>
@@ -229,6 +233,7 @@
 		nextAriaLabel: 'origam.pagination.aria_label.next',
 		lastAriaLabel: 'origam.pagination.aria_label.last',
 		compact: false,
+		showPrevNext: true,
 		pageText: 'origam.pagination.page',
 		ofText: 'origam.pagination.of',
 		withInfo: false,
@@ -288,9 +293,10 @@
 		if (!firstItem) return
 
 		const totalWidth = contentRect.width
+		// spacing between two items is the list's column gap (#1278: it replaced the li margins)
 		const itemWidth =
 				firstItem.offsetWidth +
-				parseFloat(getComputedStyle(firstItem).marginRight) * 2
+				(parseFloat(getComputedStyle(firstItem.parentElement!).columnGap) || 0)
 
 		maxButtons.value = getMax(totalWidth, itemWidth)
 	})
@@ -328,16 +334,6 @@
 	})
 	const range = computed(() => {
 		if (length.value <= 0 || isNaN(length.value) || length.value > Number.MAX_SAFE_INTEGER) return []
-
-		// `withInfo` mode collapses the page-number row to just the
-		// current page button — the spec (PDF: WITH INFO) shows a
-		// single page indicator between the Prev / Next text buttons,
-		// since the `Showing N–M of total` label on the left already
-		// expresses position within the range. Pre-fix this rendered
-		// the full numbered list, drowning the simpler info layout.
-		if (props.withInfo) {
-			return [page.value]
-		}
 
 		if (totalVisible.value <= 0) return []
 		else if (totalVisible.value === 1) return [page.value]
@@ -466,6 +462,9 @@
 					props: {
 						ref,
 						...sharedBtnColorProps.value,
+						// Neutral active page: `flat` paints the fill on the btn itself (the `text`
+						// variant forces it transparent), so `v-contrast` measures the real surface (#1278)
+						...(isActive && !sharedBtnColorProps.value.variant ? { variant: VARIANT.FLAT } : {}),
 						...(isActive ? activeBtnColorProps.value : {}),
 						ellipsis: false,
 						// `icon: true` keeps the btn in icon-mode so its
@@ -859,6 +858,9 @@
 
 		&__list {
 			display: inline-flex;
+			// #1278 — wraps on narrow containers; spacing is a gap (block / inline), not li margins
+			flex-wrap: wrap;
+			gap: var(--origam-pagination---gap-block, var(--origam-pagination---gap, 4px)) var(--origam-pagination---gap-inline, var(--origam-pagination---gap, 4px));
 			list-style-type: none;
 			justify-content: center;
 			margin: 0;
@@ -1031,31 +1033,26 @@
 		// — so paint it with the same neutral-200 target color instead, at
 		// full opacity, which composites to exactly the intended
 		// rgb(230, 230, 230) over the (transparent) resting surface.
-		&:not(&--colored) &__item--is-active :deep(.origam-btn__overlay) {
-			background-color: var(
+		// #1278 — superseded: the neutral active page is a `flat` btn (see `items`), so the
+		// fill is the btn's own background and `v-contrast` measures it. The overlay no
+		// longer carries the fill.
+		&:not(&--colored) &__item--is-active :deep(.origam-btn) {
+			--origam-btn---background-color: var(
 				--origam-pagination__item--is-active---background-color,
 				var(--origam-color__neutral---200, #e6e6e6)
 			);
-			opacity: var(--origam-pagination__item--is-active---active-overlay-opacity, 1);
 		}
 
+		// The fill lives on `.origam-btn` itself in both modes: collapse the overlay
+		// so it doesn't double-darken on top of it.
 		&__item--is-active :deep(.origam-btn__overlay) {
-			// Colored mode: the flat-variant background derivation above
-			// (color-mix 30 % darker) already carries the contrast on
-			// `.origam-btn` itself — collapse the overlay so it doesn't
-			// double-darken on top of that fill. The uncolored-branch rule
-			// above wins over this one for uncolored instances (extra
-			// `:not(&--colored)` specificity), so it isn't shadowed by this
-			// default.
-			opacity: var(--origam-pagination__item--is-active---active-overlay-opacity, 0);
+			opacity: 0;
 		}
 
-		&__item,
-		&__first,
-		&__prev,
-		&__next,
-		&__last {
-			margin: var(--origam-pagination---gap, 4px);
+		// Item text size: size-driven by default (the btn size class), overridable per
+		// pagination. The fallback is read ON the btn, where the size class declares it (#1278).
+		:deep(.origam-btn) {
+			font-size: var(--origam-pagination__item---font-size, var(--origam-btn---font-size));
 		}
 
 		// All pagination buttons (numbered pages + prev / next chevrons
@@ -1098,7 +1095,6 @@
 			align-items: center;
 			gap: var(--origam-pagination---label-gap, 8px);
 			list-style: none;
-			margin: var(--origam-pagination---gap, 4px);
 			white-space: nowrap;
 		}
 

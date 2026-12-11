@@ -85,20 +85,20 @@ test('DEBUG pagination — default mode active is neutral gray (not violet), pai
     console.log('=== pagination neutral mode: active vs inactive ===')
     console.log(JSON.stringify(sample, null, 2))
 
-    // `.origam-btn` itself stays transparent either way (--variant-text
-    // contract) — the CONTRAST lives entirely in the overlay.
+    // #1278 — the active page is a `flat` btn: the neutral gray fill is the
+    // btn's OWN background (so v-contrast measures it), the overlay is collapsed.
+    // Inactive pages stay `text` (transparent).
     expect(sample.active).not.toBeNull()
     expect(sample.inactive).not.toBeNull()
 
-    // Assert: active item's overlay is visibly opaque (the bug this file
-    // was created for: 652a770e — active page indistinguishable from
-    // siblings), while the inactive item's overlay stays collapsed.
-    expect(sample.active!.overlayOpacity).toBeGreaterThan(0.5)
+    // The bug this file was created for (652a770e): active page
+    // indistinguishable from siblings.
+    expect(sample.active!.overlayOpacity ?? 0).toBeLessThan(0.5)
     expect(sample.inactive!.overlayOpacity ?? 0).toBeLessThan(0.5)
+    expect(sample.inactive!.btnBg).toBe('rgba(0, 0, 0, 0)')
 
-    // Assert the active overlay's colour is specifically the neutral gray
-    // token (#e6e6e6 / rgb(230, 230, 230)), NOT the brand-primary violet.
-    expect(sample.active!.overlayBg).toBe('rgb(230, 230, 230)')
+    // The neutral gray token (#e6e6e6), NOT the brand-primary violet.
+    expect(sample.active!.btnBg).toBe('rgb(230, 230, 230)')
 })
 
 test('DEBUG pagination — default mode hover is visible via the overlay (not white-on-white)', async ({ page }) => {

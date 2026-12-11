@@ -1669,6 +1669,8 @@
   --origam-tooltip__left---offset: var(--origam-space---2);
   --origam-tooltip__right---offset: var(--origam-space---2);
   --origam-pagination---gap: var(--origam-space---1);
+  --origam-pagination---gap-block: var(--origam-pagination---gap);
+  --origam-pagination---gap-inline: var(--origam-pagination---gap);
   --origam-pagination---gap-info: var(--origam-space---4);
   --origam-pagination---padding-block: var(--origam-space---0);
   --origam-pagination---padding-inline: var(--origam-space---0);
@@ -4734,6 +4736,8 @@
     --origam-tooltip__left---offset: var(--origam-space---2);
     --origam-tooltip__right---offset: var(--origam-space---2);
     --origam-pagination---gap: var(--origam-space---1);
+    --origam-pagination---gap-block: var(--origam-pagination---gap);
+    --origam-pagination---gap-inline: var(--origam-pagination---gap);
     --origam-pagination---gap-info: var(--origam-space---4);
     --origam-pagination---padding-block: var(--origam-space---0);
     --origam-pagination---padding-inline: var(--origam-space---0);

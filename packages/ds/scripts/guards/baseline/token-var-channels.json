@@ -101,7 +101,7 @@
     "packages/ds/src/components/OtpInputField/OrigamOtpInputField.vue::--origam-otp-input-field__cell---border",
     "packages/ds/src/components/OtpInputField/OrigamOtpInputField.vue::--origam-otp-input-field__details---padding-inline",
     "packages/ds/src/components/Pagination/OrigamPagination.vue::--origam-pagination---color-hover",
-    "packages/ds/src/components/Pagination/OrigamPagination.vue::--origam-pagination__item--is-active---active-overlay-opacity",
+    "packages/ds/src/components/Pagination/OrigamPagination.vue::--origam-pagination__item---font-size",
     "packages/ds/src/components/Pagination/OrigamPagination.vue::--origam-pagination__item--is-active---background-color",
     "packages/ds/src/components/Pagination/OrigamPagination.vue::--origam-pagination__item--is-active---color",
     "packages/ds/src/components/Parallax/OrigamParallaxLayer.vue::--origam-parallax__layer---offset-x",
