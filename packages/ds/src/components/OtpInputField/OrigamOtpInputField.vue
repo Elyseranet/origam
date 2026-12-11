@@ -64,7 +64,8 @@
 						<input
 								ref="inputRef"
 								:aria-label="t('origam.input.otp', i + 1)"
-								:aria-invalid="isValid === false || undefined"
+								:aria-describedby="cellDescribedby"
+								:aria-invalid="cellInvalid"
 								:autofocus="i === 0 && autofocus"
 								:disabled="disabled"
 								:inputmode="type === 'number' ? 'numeric' : 'text'"
@@ -111,7 +112,7 @@
 					:value="model.join('')"
 					class="origam-otp-input-field__input"
 					type="hidden"
-					v-bind="{ ...inputAttrs }"
+					v-bind="{ ...hiddenAttrs }"
 			/>
 
 			<origam-overlay
@@ -378,6 +379,28 @@
 	const filteredAttrs = computed(() => filterInputAttrs(attrs))
 	const rootAttrs = computed(() => filteredAttrs.value[0])
 	const inputAttrs = computed(() => filteredAttrs.value[1])
+
+	/*********************************************************
+	 * ARIA on the cells, not on the hidden input — #1907
+	 *
+	 * @description
+	 * A screen reader never lands on `<input type="hidden">`. The consumer's
+	 * `aria-invalid` / `aria-describedby` go on every digit input, merged with
+	 * the component's own validity and messages id; the hidden input keeps the
+	 * rest (name, form, ...).
+	 ********************************************************/
+	const hiddenAttrs = computed(() => {
+		const { 'aria-invalid': _i, 'aria-describedby': _d, ...rest } = inputAttrs.value as Record<string, unknown>
+		return rest
+	})
+	const cellInvalid = computed(() => {
+		const a = (inputAttrs.value as Record<string, unknown>)['aria-invalid']
+		return isValid.value === false || (a != null && a !== false && a !== 'false') ? 'true' : undefined
+	})
+	const cellDescribedby = computed(() => {
+		const ids = [(inputAttrs.value as Record<string, unknown>)['aria-describedby'], hasMessages.value ? messagesId.value : undefined].filter(Boolean).join(' ')
+		return ids || undefined
+	})
 
 	const wasPropPassed = usePassedProps(props)
 

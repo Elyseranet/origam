@@ -173,6 +173,29 @@ describe('OrigamOtpInputField — divider', () => {
     })
 })
 
+// #1907 — aria-invalid / aria-describedby must reach the digit inputs, not the hidden one.
+describe('OrigamOtpInputField — aria attrs on the cells (#1907)', () => {
+    it('puts aria-invalid and aria-describedby on every cell, not on the hidden input', () => {
+        const wrapper = mountOtpField({ length: 3, 'aria-invalid': 'true', 'aria-describedby': 'err' })
+        const cells = wrapper.findAll('input.origam-otp-input-field__field')
+        expect(cells).toHaveLength(3)
+        for (const c of cells) {
+            expect(c.attributes('aria-invalid')).toBe('true')
+            expect(c.attributes('aria-describedby')).toContain('err')
+        }
+        const hidden = wrapper.find('input[type="hidden"]')
+        expect(hidden.attributes('aria-invalid')).toBeUndefined()
+        expect(hidden.attributes('aria-describedby')).toBeUndefined()
+    })
+
+    it('keeps the component messages id merged with the consumer describedby', () => {
+        const wrapper = mountOtpField({ length: 2, 'aria-describedby': 'err', messages: ['hello'] })
+        const d = wrapper.find('input.origam-otp-input-field__field').attributes('aria-describedby')!.split(' ')
+        expect(d).toContain('err')
+        expect(d.some((x) => x.endsWith('-messages'))).toBe(true)
+    })
+})
+
 describe('OrigamOtpInputField — type guard', () => {
     it('uses inputmode="numeric" for number type', () => {
         const wrapper = mountOtpField({ type: 'number' })
