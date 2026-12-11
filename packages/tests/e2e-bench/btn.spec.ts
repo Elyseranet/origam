@@ -476,4 +476,23 @@ test.describe('OrigamBtn', () => {
             expect(ruleCheck, 'variant-text rule must have background-color: transparent without !important').toBe(true)
         })
     })
+    // #1736 — `overlay: false` switches the state veil off (hover, focus-visible, active).
+    test.describe('overlay prop', () => {
+        const hoveredOverlayOpacity = async (page: import('@playwright/test').Page, overlay?: boolean) => {
+            const sandbox = await openBench(page, btn({ color: 'primary', text: 'Button', ...(overlay === undefined ? {} : { overlay }) }))
+            const el = sandbox.locator('.origam-btn').first()
+            await expect(el).toBeVisible({ timeout: 12000 })
+            await el.hover()
+            await page.waitForTimeout(600) // root transition is 0.28s
+            return el.locator('.origam-btn__overlay').evaluate(o => parseFloat(getComputedStyle(o).opacity))
+        }
+
+        test('default: hover lights the overlay (unchanged)', async ({ page }) => {
+            expect(await hoveredOverlayOpacity(page)).toBeGreaterThan(0)
+        })
+
+        test('overlay=false: hover leaves the overlay at 0', async ({ page }) => {
+            expect(await hoveredOverlayOpacity(page, false)).toBe(0)
+        })
+    })
 })

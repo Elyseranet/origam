@@ -50,6 +50,13 @@ export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColor
     flat?: boolean,
     /** Pass `true` to activate icon-only mode; pass a `TIcon` value to set the icon. */
     icon?: boolean | TIcon
+    /*********************************************************
+     * Overlay
+     *
+     * @description
+     * `false` turns off the state veil (`__overlay`) shown on hover / focus-visible / active. Default `true`.
+     ********************************************************/
+    overlay?: boolean
     block?: boolean
     slim?: boolean
     stacked?: boolean
