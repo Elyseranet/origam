@@ -11,6 +11,7 @@ import { mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick } from 'vue'
 import { OrigamLayout, OrigamSystemBar } from '@origam/components'
 import { createOrigam } from '@origam/origam'
+import { headCssTexts } from '../../probe/head-css'
 
 global.ResizeObserver = vi.fn(class { observe = vi.fn(); unobserve = vi.fn(); disconnect = vi.fn() }) as never
 
@@ -29,10 +30,7 @@ function mountInLayout (props: Record<string, unknown> = {}) {
 }
 
 const injectedRuleFor = (id: string): string => {
-    for (const styleEl of Array.from(document.head.querySelectorAll('style'))) {
-        if (styleEl.textContent?.includes(`#${id}`)) return styleEl.textContent
-    }
-    return ''
+    return headCssTexts().find((text) => text.includes(`#${id}`)) ?? ''
 }
 
 describe('OrigamSystemBar — explicit width survives inside an <OrigamLayout> (#383)', () => {

@@ -23,6 +23,7 @@ import { mount } from '@vue/test-utils'
 
 import OrigamDatePickerMonth from '@origam/components/DatePicker/OrigamDatePickerMonth.vue'
 import { createOrigam } from '@origam/origam'
+import { headCssTexts } from '../../probe/head-css'
 
 function mountMonth (props: Record<string, unknown> = {}) {
     return mount(OrigamDatePickerMonth, {
@@ -123,8 +124,7 @@ describe('OrigamDatePickerMonth — color prop', () => {
         const id = wrapper.attributes('id')
         expect(id).toBeTruthy()
 
-        const sheets = Array.from(document.head.querySelectorAll('style'))
-            .map((el) => el.textContent ?? '')
+        const sheets = headCssTexts()
             .filter((text) => text.includes(`#${id}`))
 
         expect(sheets.length).toBeGreaterThan(0)

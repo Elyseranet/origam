@@ -1,7 +1,11 @@
 /**
  * #1092 — the server renders one `<style id="origam-style-…">` per `useStyle()`
- * instance; the client must REUSE it at hydration (same id, no stacking) and
- * the element ids the rules target must be the ones the markup still carries.
+ * instance, and the element ids the rules target must be the ones the markup
+ * still carries after hydration.
+ *
+ * #1904 — on the client every rule lives in ONE shared `<style>`: hydration
+ * moves the server's rule into it and removes the server's tag, so `<head>`
+ * ends with a single origam style tag whatever the number of instances.
  *
  * jsdom has a `document`, so `createOrigam()` would not provide the server
  * collector on its own; the spec provides one by hand, which is exactly what
@@ -13,12 +17,18 @@ import { createApp, createSSRApp, h } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { OrigamBtn } from '@origam/components'
-import { ORIGAM_SSR_STYLES_KEY } from '@origam/consts/Commons/ssr-style.const'
+import { ORIGAM_SSR_STYLES_KEY, SHARED_STYLE_TAG_ID } from '@origam/consts/Commons/ssr-style.const'
 import { createOrigam } from '@origam/origam'
 import { origamTheme } from '@origam/themes'
 import { createSsrStyleCollector } from '@origam/utils/Commons/ssr-styles.util'
 
 const tree = () => h(OrigamBtn, { bgColor: 'primary', rounded: 'xl' }, () => 'Go')
+
+const sharedRules = (): string[] => {
+    const el = document.getElementById(SHARED_STYLE_TAG_ID) as HTMLStyleElement | null
+
+    return el?.sheet ? Array.from(el.sheet.cssRules).map((rule) => rule.cssText) : []
+}
 
 describe('useStyle — server tag reused at hydration (#1092)', () => {
     afterEach(() => {
@@ -27,7 +37,7 @@ describe('useStyle — server tag reused at hydration (#1092)', () => {
         vi.restoreAllMocks()
     })
 
-    it('keeps the same ids, reuses the server <style>, warns about nothing', async () => {
+    it('keeps the same ids, moves the server rule into the shared sheet, warns about nothing', async () => {
         // ── server half ────────────────────────────────────────────────
         const collector = createSsrStyleCollector()
         const serverApp = createSSRApp({ render: tree })
@@ -43,7 +53,6 @@ describe('useStyle — server tag reused at hydration (#1092)', () => {
 
         // What the host does with the rules: put them in <head>.
         document.head.innerHTML = serverEntries.map(({ id, css }) => `<style id="${id}">${css}</style>`).join('')
-        const serverTag = document.getElementById(serverEntries[0].id)!
 
         const container = document.createElement('div')
 
@@ -60,15 +69,11 @@ describe('useStyle — server tag reused at hydration (#1092)', () => {
         // Same id on the element the rule targets.
         expect(container.querySelector('button')!.id).toBe(serverRootId)
 
-        // Same tag id, and it is THE element the server rendered: not a copy.
-        const tags = document.head.querySelectorAll(`style[id="${serverEntries[0].id}"]`)
-
-        expect(tags).toHaveLength(1)
-        expect(tags[0]).toBe(serverTag)
-        expect(document.head.querySelectorAll('style[id^="origam-style-"]')).toHaveLength(1)
-
-        // …and it still holds the rule for that id.
-        expect(tags[0].textContent).toContain(`#${serverRootId}`)
+        // The server's tag is gone, the shared one holds the rule for that id.
+        expect(document.getElementById(serverEntries[0].id)).toBeNull()
+        expect([...document.head.querySelectorAll('style[id^="origam-style-"]')].map((tag) => tag.id))
+            .toEqual([SHARED_STYLE_TAG_ID])
+        expect(sharedRules().filter((rule) => rule.startsWith(`#${serverRootId} `))).toHaveLength(1)
 
         const hydrationWarnings = warn.mock.calls.filter((call) => String(call[0]).toLowerCase().includes('hydration'))
 
@@ -76,11 +81,11 @@ describe('useStyle — server tag reused at hydration (#1092)', () => {
 
         clientApp.unmount()
 
-        // Unmount removes it, as for any client-created tag.
-        expect(document.getElementById(serverEntries[0].id)).toBeNull()
+        // Unmount removes the rule.
+        expect(sharedRules()).toEqual([])
     })
 
-    it('a client-only mount creates exactly one tag, with the same id grammar', async () => {
+    it('a client-only mount writes into the one shared tag', async () => {
         const app = createApp({ render: tree })
         const container = document.createElement('div')
 
@@ -91,16 +96,14 @@ describe('useStyle — server tag reused at hydration (#1092)', () => {
         const tags = document.head.querySelectorAll('style[id^="origam-style-"]')
 
         expect(tags).toHaveLength(1)
-        expect(tags[0].id).toMatch(/^origam-style-origam-btn-.+-0$/)
+        expect(tags[0].id).toBe(SHARED_STYLE_TAG_ID)
+        expect(sharedRules()).toHaveLength(1)
+        expect(sharedRules()[0]).toMatch(/^#origam-btn-/)
 
         app.unmount()
     })
 
-    it('two apps in one document keep a tag each: the 2nd never rewrites nor removes the 1st', () => {
-        // Ids are unique per APP, not per document, so two apps derive the same
-        // tag id. Without the ownership flag the second `load()` adopted the
-        // first one's tag and the first unmount left the second without a rule
-        // (and `removeChild(null)` threw).
+    it('two apps in one document: the 2nd never rewrites nor removes the 1st rule', () => {
         const mountOne = (color: string) => {
             const app = createApp({ render: () => h(OrigamBtn, { bgColor: color }, () => 'x') })
             const container = document.createElement('div')
@@ -115,17 +118,17 @@ describe('useStyle — server tag reused at hydration (#1092)', () => {
         const a = mountOne('primary')
         const b = mountOne('danger')
 
-        const tags = [...document.head.querySelectorAll('style[id^="origam-style-"]')]
+        expect(document.head.querySelectorAll('style[id^="origam-style-"]')).toHaveLength(1)
+        expect(sharedRules()).toHaveLength(2)
+        expect(sharedRules()[0]).not.toBe(sharedRules()[1])
 
-        expect(tags).toHaveLength(2)
-        expect(new Set(tags.map((tag) => tag.id)).size).toBe(2)
-        expect(tags[0].textContent).not.toBe(tags[1].textContent)
+        const bRule = sharedRules()[1]
 
         a.unmount()
-        expect(document.head.querySelectorAll('style[id^="origam-style-"]')).toHaveLength(1)
+        expect(sharedRules()).toEqual([bRule])
 
         expect(() => b.unmount()).not.toThrow()
-        expect(document.head.querySelectorAll('style[id^="origam-style-"]')).toHaveLength(0)
+        expect(sharedRules()).toEqual([])
     })
 
     it('unmounting after the head was wiped does not throw', () => {

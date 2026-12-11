@@ -1,10 +1,12 @@
 import type { ComponentInternalInstance, ComputedRef, MaybeRefOrGetter } from 'vue'
-import { computed, getCurrentInstance, inject, onMounted, toValue } from 'vue'
-import { ORIGAM_SSR_STYLES_KEY, SSR_STYLE_TAG_PREFIX } from '../../consts/Commons/ssr-style.const'
+import { computed, getCurrentInstance, inject, onMounted, readonly, shallowRef, toValue, watch } from 'vue'
+import { DEFAULT_DOCUMENT } from '../../consts/Commons/commons.const'
+import { ORIGAM_SSR_STYLES_KEY, SHARED_STYLE_TAG_ID, SSR_STYLE_TAG_PREFIX } from '../../consts/Commons/ssr-style.const'
+import { tryOnScopeDispose } from '../../utils/Commons/commons.util'
 import { escapeCssIdent } from '../../utils/Commons/dom.util'
 import { getCurrentInstanceName, getUid } from '../../utils/Commons/getCurrentInstance.util'
+import { acquireSharedStyleRule } from '../../utils/Commons/shared-style-sheet.util'
 import { toSafeCssDeclaration, toSafeCssDeclarations } from '../../utils/Commons/style.util'
-import { useStyleTag } from './styleTag.composable'
 
 /**
  * Flatten a Vue style bag (`StyleValue`) into a list of `prop: value`
@@ -98,10 +100,10 @@ function nextStyleSlot (): number {
  * useStyle
  *
  * @description
- * Serialises a reactive style bag into a scoped `#id { … }` rule and
- * delegates the actual `<head>` injection to `useStyleTag` rather than
- * duplicating it — this hook only owns the id resolution + style-bag
- * flattening (`toDeclarations`).
+ * Serialises a reactive style bag into a scoped `#id { … }` rule and writes
+ * it into the document's ONE shared sheet (`shared-style-sheet.util.ts`,
+ * #1904), never into a `<style>` of its own: the tag count no longer grows
+ * with the number of instances. A rule with no declaration is not written.
  ********************************************************/
 export function useStyle (
     styles: ComputedRef,
@@ -125,53 +127,79 @@ export function useStyle (
         return typeof requested === 'string' && requested.length > 0 ? requested : fallbackId
     })
 
-    const customCss = computed(() => {
-        const stylesArray = toDeclarations(styles.value)
+    const declarations = computed(() => toDeclarations(styles.value))
 
-        return `#${escapeCssIdent(id.value)} {${stylesArray.join(';')}}`
-    })
+    const customCss = computed(() => `#${escapeCssIdent(id.value)} {${declarations.value.join(';')}}`)
+
+    const injectedCss = computed(() => declarations.value.length > 0 ? customCss.value : '')
 
     /*********************************************************
-     * SSR — one <style id> per useStyle() call (#1092)
+     * SSR — one <style id> per useStyle() call on the server (#1092)
      *
      * @description
      * The tag id is derived from the instance's `useId()` value, the same on
-     * the server and at hydration. `useStyleTag`'s own default is a module
-     * counter, unusable here: it differs between the two sides, so the client
-     * could never find the tag the server rendered.
+     * the server and at hydration, plus the call index (an instance may call
+     * `useStyle` several times; setup runs the same calls in the same order
+     * on both sides).
      *
      * @description
-     * An instance may call `useStyle` several times (its own, plus the
-     * composables it uses): the call index keeps the tags apart, and it is
-     * deterministic because setup runs the same calls in the same order on
-     * both sides.
+     * `onMounted` never runs on the server, so the rule is handed to the
+     * per-app collector `createOrigam()` provides there (`null` on the
+     * client) as a GETTER, read when the host collects the rules. An empty
+     * rule yields `''`, which the collector skips.
      *
      * @description
-     * `onMounted` never runs on the server, so the rule used to exist only
-     * after hydration. The collector is provided by `createOrigam()` on the
-     * server alone (`null` on the client, no warning thanks to the default)
-     * and is handed a GETTER, read when the host collects the rules.
-     *
-     * @description
-     * On the client `load()` reuses the server's `<style id=tagId>` when it
-     * is in the document (`getElementById` first): never a second one.
+     * On the client the rule moves into the shared sheet (#1904) and the
+     * server's tag for it is removed in the same task: no frame without it.
+     * `injectedCss` is what reaches a sheet — nothing for a rule without
+     * declarations. On a change the new rule is taken BEFORE the old one is
+     * given back, so a text both hold is never deleted and re-inserted.
      ********************************************************/
     const tagId = `${SSR_STYLE_TAG_PREFIX}${fallbackId}-${nextStyleSlot()}`
 
-    inject(ORIGAM_SSR_STYLES_KEY, null)?.add(tagId, () => customCss.value)
+    inject(ORIGAM_SSR_STYLES_KEY, null)?.add(tagId, () => injectedCss.value)
 
-    const {id: styleTagId, css, load, unload, isLoaded} = useStyleTag(customCss, {id: tagId})
+    const isLoaded = shallowRef(false)
+    let release = () => {}
+    let stop = () => {}
 
-    onMounted(() => {
-        load()
-    })
+    const load = () => {
+        const doc = DEFAULT_DOCUMENT
+
+        if (!doc || isLoaded.value) return
+
+        stop = watch(injectedCss, (value) => {
+            const previous = release
+
+            release = value ? acquireSharedStyleRule(doc, value) : () => {}
+            previous()
+        }, {immediate: true})
+
+        const serverTag = doc.getElementById(tagId)
+
+        if (serverTag?.tagName === 'STYLE') serverTag.remove()
+
+        isLoaded.value = true
+    }
+
+    const unload = () => {
+        if (!isLoaded.value) return
+
+        stop()
+        release()
+        release = () => {}
+        isLoaded.value = false
+    }
+
+    onMounted(load)
+    tryOnScopeDispose(unload)
 
     return {
         id,
-        styleTagId,
-        css,
+        styleTagId: SHARED_STYLE_TAG_ID,
+        css: customCss,
         load,
         unload,
-        isLoaded
+        isLoaded: readonly(isLoaded)
     }
 }

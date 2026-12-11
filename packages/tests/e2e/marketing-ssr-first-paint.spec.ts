@@ -21,7 +21,8 @@
  *
  * Il vérifie aussi le contrat d'identité qui rend la règle utile : l'id de
  * chaque élément rendu par le serveur est encore celui de la page hydratée, et
- * il n'y a qu'UN `<style>` par id (celui du serveur est réutilisé, pas doublé).
+ * une fois hydratée, la page ne garde qu'UN `<style>` origam : les règles du
+ * serveur sont passées dans la feuille partagée (#1904), ses balises retirées.
  *
  * Run :
  *   MARKETING_BASE_URL=http://localhost:3011 pnpm -F @origam/tests exec \
@@ -106,9 +107,9 @@ test.describe('#1092 — le HTML servi est déjà stylé', () => {
         expect(servedIds.elements.length).toBeGreaterThan(0)
         expect(hydratedIds.elements).toEqual(expect.arrayContaining(servedIds.elements))
 
-        // The server rendered one <style> per id and the client reused them.
+        // The server rendered one <style> per id; hydration folds them into the
+        // one shared sheet (#1904) and removes the server's tags.
         expect(servedIds.tags.length).toBeGreaterThan(0)
-        expect(new Set(hydratedIds.tags).size, 'aucun <style> en double après hydratation').toBe(hydratedIds.tags.length)
-        expect(hydratedIds.tags).toEqual(expect.arrayContaining(servedIds.tags))
+        expect(hydratedIds.tags, 'une seule <style> origam après hydratation').toEqual(['origam-style-shared'])
     })
 })

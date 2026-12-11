@@ -90,7 +90,7 @@ describe('useStyle on the server (#1092)', () => {
         const Evil = defineComponent({
             name: 'OrigamEvil',
             setup () {
-                const s = useStyle(computed(() => ({ color: 'red;}</style><script>alert(1)</script>' })))
+                const s = useStyle(computed(() => ({ color: 'red;}</style><script>alert(1)</script>', content: '"</style><script>alert(2)</script>"' })))
 
                 return () => h('div', { id: s.id.value })
             }
