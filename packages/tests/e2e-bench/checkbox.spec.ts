@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { instance, openBench } from './_support/bench'
+import { instance, openBench, setProps } from './_support/bench'
 
 /**
  * OrigamCheckbox — e2e spec
@@ -372,5 +372,15 @@ test.describe('OrigamCheckbox', () => {
             const valueDiv = sandbox.locator('div').filter({ hasText: /^value =/ }).first()
             await expect(valueDiv).toContainText('value = true')
         })
+    })
+
+    // #1905 — fall-through attrs changed AFTER mount must reach the native control
+    test('attrs set after mount reach the native control', async ({ page }) => {
+        const sandbox = await openBench(page, instance('OrigamCheckbox', {"id": "attrs-1905"}, { id: 'attrs-1905' }))
+        const el = sandbox.locator('input[type="checkbox"]').first()
+        await expect(el).toBeAttached({ timeout: 12000 })
+        await expect(el).not.toHaveAttribute('aria-invalid', /.*/)
+        await setProps(page, 'attrs-1905', {"aria-invalid": "true"})
+        await expect(el).toHaveAttribute('aria-invalid', /true/)
     })
 })

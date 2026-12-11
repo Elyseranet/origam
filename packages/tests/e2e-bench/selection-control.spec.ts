@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { instance, openBench } from './_support/bench'
+import { instance, openBench, setProps } from './_support/bench'
 
 /**
  * OrigamSelectionControl — e2e spec
@@ -154,5 +154,16 @@ test.describe('OrigamSelectionControl — border/rounded/elevation on __input (#
         expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)')
         expect(style.borderStyle).toBe('none')
         expect(style.boxShadow).toBe('none')
+    })
+
+    // #1905 — fall-through attrs changed AFTER mount must reach the native control
+    test('attrs set after mount reach the native control', async ({ page }) => {
+        const sandbox = await openBench(page, instance('OrigamSelectionControl', {"type": "checkbox", "id": "attrs-1905"}, { id: 'attrs-1905' }))
+        const el = sandbox.locator('input').first()
+        await expect(el).toBeAttached({ timeout: 12000 })
+        await expect(el).not.toHaveAttribute('aria-invalid', /.*/)
+        await setProps(page, 'attrs-1905', {"aria-invalid": "true", "aria-describedby": "err"})
+        await expect(el).toHaveAttribute('aria-invalid', /true/)
+        await expect(el).toHaveAttribute('aria-describedby', /err/)
     })
 })
