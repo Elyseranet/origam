@@ -150,7 +150,7 @@ export function useStyle (
      *
      * @description
      * On the client the rule moves into the shared sheet (#1904) and the
-     * server's tag for it is removed in the same task: no frame without it.
+     * server's copy of it is neutralised in the same task: no frame without it.
      * `injectedCss` is what reaches a sheet — nothing for a rule without
      * declarations. On a change the new rule is taken BEFORE the old one is
      * given back, so a text both hold is never deleted and re-inserted.
@@ -174,10 +174,6 @@ export function useStyle (
             release = value ? acquireSharedStyleRule(doc, value) : () => {}
             previous()
         }, {immediate: true})
-
-        const serverTag = doc.getElementById(tagId)
-
-        if (serverTag?.tagName === 'STYLE') serverTag.remove()
 
         isLoaded.value = true
     }

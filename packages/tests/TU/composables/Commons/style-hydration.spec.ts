@@ -17,7 +17,7 @@ import { createApp, createSSRApp, h } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { OrigamBtn } from '@origam/components'
-import { ORIGAM_SSR_STYLES_KEY, SHARED_STYLE_TAG_ID } from '@origam/consts/Commons/ssr-style.const'
+import { ORIGAM_SSR_STYLES_KEY, SHARED_STYLE_TAG_ID, SSR_ADOPTED_STYLE_TAG_ID } from '@origam/consts/Commons/ssr-style.const'
 import { createOrigam } from '@origam/origam'
 import { origamTheme } from '@origam/themes'
 import { createSsrStyleCollector } from '@origam/utils/Commons/ssr-styles.util'
@@ -52,7 +52,7 @@ describe('useStyle — server tag reused at hydration (#1092)', () => {
         expect(serverEntries).toHaveLength(1)
 
         // What the host does with the rules: put them in <head>.
-        document.head.innerHTML = serverEntries.map(({ id, css }) => `<style id="${id}">${css}</style>`).join('')
+        document.head.innerHTML = `<style id="${SHARED_STYLE_TAG_ID}">${serverEntries.map(({ css }) => css).join('\n')}</style>`
 
         const container = document.createElement('div')
 
@@ -70,7 +70,7 @@ describe('useStyle — server tag reused at hydration (#1092)', () => {
         expect(container.querySelector('button')!.id).toBe(serverRootId)
 
         // The server's tag is gone, the shared one holds the rule for that id.
-        expect(document.getElementById(serverEntries[0].id)).toBeNull()
+        expect(document.getElementById(SSR_ADOPTED_STYLE_TAG_ID)).toBeNull()
         expect([...document.head.querySelectorAll('style[id^="origam-style-"]')].map((tag) => tag.id))
             .toEqual([SHARED_STYLE_TAG_ID])
         expect(sharedRules().filter((rule) => rule.startsWith(`#${serverRootId} `))).toHaveLength(1)
@@ -82,6 +82,43 @@ describe('useStyle — server tag reused at hydration (#1092)', () => {
         clientApp.unmount()
 
         // Unmount removes the rule.
+        expect(sharedRules()).toEqual([])
+    })
+
+    it('adopts the ONE server sheet: painted before hydration, one rule per instance after, released on unmount (#1904)', async () => {
+        const many = () => h('div', [1, 2, 3].map((i) => h(OrigamBtn, { key: i, bgColor: ['primary', 'danger', 'success'][i - 1] }, () => 'x')))
+        const collector = createSsrStyleCollector()
+        const serverApp = createSSRApp({ render: many })
+
+        serverApp.use(createOrigam({ themes: origamTheme, ssr: true }))
+        serverApp.provide(ORIGAM_SSR_STYLES_KEY, collector)
+
+        const html = await renderToString(serverApp)
+        const css = collector.entries().map((e) => e.css)
+
+        document.head.innerHTML = `<style id="${SHARED_STYLE_TAG_ID}">${css.join('\n')}</style>`
+
+        const server = document.getElementById(SHARED_STYLE_TAG_ID) as HTMLStyleElement
+
+        // before hydration the rules already apply
+        expect(server.sheet!.cssRules).toHaveLength(3)
+
+        const container = document.createElement('div')
+
+        container.innerHTML = html
+        document.body.appendChild(container)
+
+        const app = createSSRApp({ render: many })
+
+        app.use(createOrigam({ themes: origamTheme, ssr: true }))
+        app.mount(container)
+
+        expect(document.head.querySelectorAll('style[id^="origam-style-"]')).toHaveLength(1)
+        expect(document.getElementById(SHARED_STYLE_TAG_ID)).not.toBe(server)
+        expect(sharedRules()).toHaveLength(3)
+
+        app.unmount()
+
         expect(sharedRules()).toEqual([])
     })
 

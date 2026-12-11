@@ -1,4 +1,4 @@
-import { SHARED_STYLE_TAG_ID } from '../../consts/Commons/ssr-style.const'
+import { SHARED_STYLE_TAG_ID, SSR_ADOPTED_STYLE_TAG_ID } from '../../consts/Commons/ssr-style.const'
 import type { ISharedStyleSheet } from '../../interfaces/Commons/style.interface'
 
 /*********************************************************
@@ -28,10 +28,69 @@ import type { ISharedStyleSheet } from '../../interfaces/Commons/style.interface
  ********************************************************/
 const sheets = new WeakMap<Document, ISharedStyleSheet>()
 
+/*********************************************************
+ * server sheet adoption (#1904)
+ *
+ * @description
+ * The server ships every rule in ONE `<style id="origam-style-shared">`. The
+ * client renames it, keeps painting from it until each instance has written
+ * its own rule into the client sheet, then neutralises that instance's rule
+ * there (same task, so no frame without it) and drops the tag when none is
+ * left. Rules are found by selector: `#<id> {…}` is unique per instance.
+ ********************************************************/
+interface IServerSheet {
+    el: HTMLStyleElement
+
+    bySelector: Map<string, CSSStyleRule> | null
+
+    left: number
+}
+
+const serverSheets = new WeakMap<Document, IServerSheet>()
+
+function adoptServerSheet (doc: Document): void {
+    const el = doc.getElementById(SHARED_STYLE_TAG_ID)
+
+    if (el?.tagName !== 'STYLE') return
+
+    el.id = SSR_ADOPTED_STYLE_TAG_ID
+    serverSheets.set(doc, { el: el as HTMLStyleElement, bySelector: null, left: 0 })
+}
+
+function releaseServerRule (doc: Document, css: string): void {
+    const server = serverSheets.get(doc)
+
+    if (!server) return
+
+    if (!server.bySelector) {
+        server.bySelector = new Map()
+
+        for (const rule of Array.from(server.el.sheet?.cssRules ?? [])) {
+            if ('selectorText' in rule) server.bySelector.set((rule as CSSStyleRule).selectorText, rule as CSSStyleRule)
+        }
+
+        server.left = server.bySelector.size
+    }
+
+    const rule = server.bySelector.get(css.slice(0, css.indexOf(' {')))
+
+    if (!rule) return
+
+    server.bySelector.delete(css.slice(0, css.indexOf(' {')))
+    rule.style.cssText = ''
+
+    if (--server.left <= 0) {
+        server.el.remove()
+        serverSheets.delete(doc)
+    }
+}
+
 function sharedSheetFor (doc: Document): ISharedStyleSheet {
     const current = sheets.get(doc)
 
     if (current?.el.isConnected) return current
+
+    adoptServerSheet(doc)
 
     const el = doc.createElement('style')
 
@@ -73,6 +132,7 @@ export function acquireSharedStyleRule (doc: Document, css: string): () => void 
 
         shared.rules.push(sheet.cssRules[shared.rules.length])
         shared.byCss.set(css, { rule: shared.rules[shared.rules.length - 1], count: 1 })
+        releaseServerRule(doc, css)
     }
 
     const entry = shared.byCss.get(css)!

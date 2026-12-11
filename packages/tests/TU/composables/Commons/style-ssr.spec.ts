@@ -105,6 +105,18 @@ describe('useStyle on the server (#1092)', () => {
         expect(out).not.toContain('</style><script>')
     })
 
+    it('renders N instances as ONE <style> with N distinct rules (#1904)', async () => {
+        const app = ssrApp(() => h('div', ['primary', 'danger', 'success', 'warning'].map((c) => h(OrigamBtn, { key: c, bgColor: c }, () => c))))
+
+        await renderToString(app)
+
+        const out = renderSsrStyles(app)
+
+        expect(out.match(/<style/g)).toHaveLength(1)
+        expect(out).toMatch(/^<style id="origam-style-shared">/)
+        expect(out.match(/#origam-btn-[^ ]+ \{/g)).toHaveLength(4)
+    })
+
     it('keeps the registries of two apps apart (persistent server, many requests)', async () => {
         const a = ssrApp(() => h(OrigamBtn, { bgColor: 'primary' }, () => 'a'))
         const b = ssrApp(() => h('div', 'nothing styled'))

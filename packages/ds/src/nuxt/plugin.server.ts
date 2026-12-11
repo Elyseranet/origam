@@ -5,7 +5,8 @@ import { nuxtLocaleOptions } from '../utils/Commons/nuxt-locale.util'
 
 import { isModePinned, knownBrand } from '../utils/Commons/apply-theme.util'
 import { renderThemeCss } from '../utils/Commons/theme-ssr.util'
-import { getSsrStyles } from '../utils/Commons/ssr-styles.util'
+import { getSsrSharedCss } from '../utils/Commons/ssr-styles.util'
+import { SHARED_STYLE_TAG_ID } from '../consts/Commons/ssr-style.const'
 
 import type { IOrigamNuxtRuntimeConfig } from '../interfaces/Commons/nuxt-module.interface'
 
@@ -151,11 +152,11 @@ export default defineNuxtPlugin({
          * looks up at mount, so it is reused, not doubled.
          ********************************************************/
         nuxtApp.hook('app:rendered', ({ ssrContext }) => {
-            const styles = getSsrStyles(nuxtApp.vueApp)
+            const css = getSsrSharedCss(nuxtApp.vueApp)
 
-            if (styles.length && ssrContext) {
+            if (css && ssrContext) {
                 ssrContext.head.push({
-                    style: styles.map(({ id, css }) => ({ id, key: id, innerHTML: css }))
+                    style: [{ id: SHARED_STYLE_TAG_ID, key: SHARED_STYLE_TAG_ID, innerHTML: css }]
                 })
             }
         })
