@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.12',
+        date: '2026-12-11',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25012.summary',
+        summaryFallback: '1 addition, 1 change and 5 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v25012.h1', textFallback: 'OrigamBtn : prop overlay (par défaut true). overlay=false coupe le voile d\'état au survol, au focus clavier et à l\'état actif.' },
+            { type: 'fixed', textKey: 'changelog.versions.v25012.h2', textFallback: 'useStyle écrit toutes ses règles dans une seule feuille <style id="origam-style-shared">, au lieu d\'une balise par instance de composant.' },
+            { type: 'changed', textKey: 'changelog.versions.v25012.h3', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'fixed', textKey: 'changelog.versions.v25012.h4', textFallback: 'Champs : aria-invalid et aria-describedby posés après le montage sont enfin répercutés sur OrigamTextareaField, OrigamCheckbox, OrigamRadio…' },
+            { type: 'fixed', textKey: 'changelog.versions.v25012.h5', textFallback: 'OrigamOtpInputField : ces deux attributs arrivent sur les cases de saisie, et non plus sur le champ caché qu\'aucun lecteur d\'écran ne parcourt…' },
+            { type: 'fixed', textKey: 'changelog.versions.v25012.h6', textFallback: 'OrigamImg : une image cover remplit de nouveau une boîte à hauteur explicite sans ratio (#1891).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.11',
         date: '2026-12-11',
         type: 'patch',
