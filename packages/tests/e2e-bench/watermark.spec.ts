@@ -53,7 +53,7 @@ const openVariant = (page: Page, variant: string) => openBench(page, instance('t
 const getDecodedBackground = async (
     layer: ReturnType<import('@playwright/test').Page['locator']>
 ): Promise<string> => {
-    const raw = await layer.evaluate((el) => (el as HTMLElement).style.backgroundImage)
+    const raw = await layer.evaluate((el) => (el as HTMLElement).style.maskImage || (el as HTMLElement).style.backgroundImage)
     const match = raw.match(/url\("data:image\/svg\+xml,(.+)"\)/)
     if (!match) throw new Error(`unexpected backgroundImage shape: ${raw.slice(0, 300)}`)
     return decodeURIComponent(match[1])
@@ -86,12 +86,12 @@ test.describe('OrigamWatermark', () => {
             await expect(layer).toHaveAttribute('aria-hidden', 'true')
         })
 
-        test('layer backgroundImage is a data:image/svg+xml URL', async ({ page }) => {
+        test('layer maskImage is a data:image/svg+xml URL', async ({ page }) => {
             await openVariant(page, 'design')
             const sandbox = page
             const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
-            const raw = await layer.evaluate((el) => (el as HTMLElement).style.backgroundImage)
+            const raw = await layer.evaluate((el) => (el as HTMLElement).style.maskImage)
             expect(raw).toMatch(/^url\("data:image\/svg\+xml,/)
         })
 
@@ -256,13 +256,27 @@ test.describe('OrigamWatermark', () => {
             expect(svg).toContain('opacity="0.08"')
         })
 
-        test('SVG fill uses the static color #dc2626', async ({ page }) => {
+        test('the static color #dc2626 is the layer background-color (masked by the glyph)', async ({ page }) => {
             await openVariant(page, 'slots-default')
-            const sandbox = page
-            const layer = sandbox.locator('[data-cy="origam-watermark-layer"]').first()
+            const layer = page.locator('[data-cy="origam-watermark-layer"]').first()
             await expect(layer).toBeVisible({ timeout: 30000 })
-            const svg = await getDecodedBackground(layer)
-            expect(svg).toContain('fill="#dc2626"')
+            await expect(layer).toHaveCSS('background-color', 'rgb(220, 38, 38)')
+        })
+
+        // #1842: a colour baked in a data-URI cannot follow a token; mask + background-color can.
+        test('colour follows the token in light and dark', async ({ page }) => {
+            await openVariant(page, 'token')
+            const layer = page.locator('[data-cy="origam-watermark-layer"]').first()
+            await expect(layer).toBeVisible({ timeout: 30000 })
+            const setMode = (m: string) => page.evaluate((mode) => {
+                document.documentElement.setAttribute('data-theme', mode)
+                document.documentElement.setAttribute('data-mode', mode)
+            }, m)
+            const bg = () => layer.evaluate((el) => getComputedStyle(el).backgroundColor)
+            await setMode('light')
+            await expect.poll(bg).toBe('rgb(27, 17, 39)')
+            await setMode('dark')
+            await expect.poll(bg).not.toBe('rgb(27, 17, 39)')
         })
     })
 
