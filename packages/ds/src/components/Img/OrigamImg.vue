@@ -515,7 +515,7 @@
 		return [
 			'origam-img',
 			{'origam-img--booting': !isBooted.value},
-			{'origam-img--intrinsic': !hasExplicitRatio.value},
+			{'origam-img--intrinsic': !hasExplicitRatio.value && !props.height},
 			colorClasses.value,
 			roundedClasses.value,
 			borderClasses.value,
@@ -601,7 +601,7 @@
 			border-radius: var(--origam-radius---2xl, 24px);
 		}
 
-		// #1861 / #1873 — no ratio given: the box is sized by the image itself, before,
+		// #1861 / #1873 — no ratio and no height given (#1891: an explicit height wins, cover fills it): the box is sized by the image itself, before,
 		// without and after JS, so the picture stays in flow instead of an absolute 0px hole.
 		&--intrinsic &__picture {
 			position: static;
