@@ -67,12 +67,11 @@ function buildPatternUrl (options: IWatermarkResolvedOptions): string {
     } else {
         const safeText = escapeXml(options.text)
         const safeFamily = escapeXml(options.fontFamily)
-        const safeColor = escapeXml(options.color)
         const safeWeight = escapeXml(String(options.fontWeight))
         glyph = (
             `<text x="${cx}" y="${cy}" ` +
             `text-anchor="middle" dominant-baseline="middle" ` +
-            `fill="${safeColor}" ` +
+            `fill="#000" ` +
             `font-size="${options.fontSize}" ` +
             `font-family="${safeFamily}" ` +
             `font-weight="${safeWeight}" ` +
@@ -88,6 +87,20 @@ function buildPatternUrl (options: IWatermarkResolvedOptions): string {
     )
 
     return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+}
+
+/*********************************************************
+ * Paint declarations of the layer
+ *
+ * @description
+ * A colour baked into a data-URI cannot follow a token or `currentColor`,
+ * so the text glyph is a `mask-image` and the colour a `background-color` (#1842).
+ * An image watermark keeps its own pixels, so it stays a `background-image`.
+ ********************************************************/
+function paintStyles (options: IWatermarkResolvedOptions, pattern: string): Record<string, string> {
+    return options.image
+        ? { backgroundImage: pattern }
+        : { maskImage: pattern, backgroundColor: options.color }
 }
 
 /**
@@ -124,7 +137,7 @@ function applyLayerStyles (layer: HTMLElement, options: IWatermarkResolvedOption
     layer.style.right = '0'
     layer.style.bottom = '0'
     layer.style.left = '0'
-    layer.style.backgroundImage = pattern
+    Object.assign(layer.style, paintStyles(options, pattern))
     layer.style.backgroundRepeat = 'repeat'
     layer.style.pointerEvents = options.pointerEvents
     layer.style.zIndex = String(options.zIndex)
@@ -158,6 +171,7 @@ export function useWatermark (
     options: MaybeRefOrGetter<IUseWatermarkOptions> = {}
 ): {
     patternUrl: ComputedRef<string>
+    layerPaint: ComputedRef<Record<string, string>>
     install: (target?: HTMLElement) => HTMLElement | null
     uninstall: () => void
 } {
@@ -167,6 +181,8 @@ export function useWatermark (
     })
 
     const patternUrl: ComputedRef<string> = computed(() => buildPatternUrl(resolved.value))
+
+    const layerPaint = computed(() => paintStyles(resolved.value, patternUrl.value))
 
     let layer: HTMLElement | null = null
     let host: HTMLElement | null = null
@@ -271,6 +287,7 @@ export function useWatermark (
 
     return {
         patternUrl,
+        layerPaint,
         install,
         uninstall
     }
