@@ -18,6 +18,21 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.13',
+        date: '2026-12-11',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25013.summary',
+        summaryFallback: '2 additions, 1 change and 1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v25013.h1', textFallback: 'OrigamCard : prop stretchedLink, qui rend toute la carte cliquable avec href ou to.' },
+            { type: 'fixed', textKey: 'changelog.versions.v25013.h2', textFallback: 'OrigamPagination (#1278) : - withInfo garde la liste de pages au lieu de la réduire à la page courante ; - la page active en mode neutre reste…' },
+            { type: 'changed', textKey: 'changelog.versions.v25013.h3', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'added', textKey: 'changelog.versions.v25013.h4', textFallback: 'OrigamPagination : - prop showPrevNext (par défaut true), pour masquer les boutons précédent / suivant ; - jeton…' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.12',
         date: '2026-12-11',
         type: 'patch',

@@ -16,6 +16,31 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.13] - 2026-12-11
+
+### Added
+
+- `OrigamCard` : prop `stretchedLink`, qui rend toute la carte cliquable avec `href` ou `to`. Le titre devient l'unique lien et son `::after` couvre la carte. Les boutons et chips internes restent cliquables, et aucun voile n'apparaît au survol (#1735).
+- `OrigamPagination` :
+  - prop `showPrevNext` (par défaut `true`), pour masquer les boutons précédent / suivant ;
+  - jeton `--origam-pagination__item---font-size` ;
+  - deux jetons d'espacement, bloc et ligne, qui se replient sur `--origam-pagination---gap` (#1278).
+
+### Fixed
+
+- `OrigamPagination` (#1278) :
+  - `withInfo` garde la liste de pages au lieu de la réduire à la page courante ;
+  - la page active en mode neutre reste lisible, et `--origam-pagination__item--is-active---color` s'applique ;
+  - en mode coloré, les jetons des pages inactives s'appliquent enfin ;
+  - la liste passe à la ligne au lieu de déborder.
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- `OrigamPagination` (#1278) :
+  - l'espace entre deux pages passe de 8 px à 4 px : la liste utilise `gap`, les `<li>` n'ont plus de marge ;
+  - en mode coloré (`color` / `bgColor`), seule la page active reçoit l'intention. Les autres pages sont peintes par les jetons `--origam-pagination--primary---*`, qui valent primary par défaut. Avec `color="danger"`, les pages inactives restent donc teintées primary ;
+  - la page active neutre passe en variante `flat`.
+
 ## [2.50.12] - 2026-12-11
 
 ### Added
