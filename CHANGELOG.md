@@ -16,6 +16,31 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.10] - 2026-12-11
+
+### Added
+
+- `OrigamSlideGroup` / `OrigamChipGroup` : prop `wrap`. Les éléments passent à la ligne, sans défilement horizontal ni flèches (#1284).
+- Typographie : types `TFontFamilyValue`, `TFontWeightValue`, `TLineHeightValue`, `TLetterSpacingValue`, sur le modèle de `TFontSizeValue` (#1018).
+
+### Fixed
+
+- `useTypography` laisse passer une valeur `var()` ou libre sur `fontFamily`, `fontWeight`, `lineHeight` et `letterSpacing`. Elle était enveloppée dans un jeton qui n'existe pas (#1018).
+- `OrigamBracketMatch` suit le sens de lecture : arêtes inline et coins en propriétés logiques. Les props logiques de bordure et de coin reviennent sur Bracket et BracketMatch (#1021).
+- `OrigamImg` décoratif n'expose plus d'`aria-label` vide (#1725).
+- `OrigamInlineEdit` : un thème qui pose `rounded` sur `origam-btn` ne change plus le rayon des boutons d'action ; le jeton `--origam-inline-edit__action-btn---border-radius` reste réglable (#1523).
+- `OrigamMediaScrubber` : le `color` du thème atteint la barre de progression et le curseur (#578).
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- `OrigamMediaScrubber` : `color` ne peint plus la piste non remplie, seulement la progression et le curseur (#578).
+- Directive `v-intersect` : un seul `IntersectionObserver` partagé par jeu d'options, au lieu d'un par élément (Img, Dialog, Lazy, champs de texte) (#1725).
+- `OrigamSliderField` : les valeurs de repli du curseur passent de 20px à 16px, comme le jeton. Le rendu ne change pas tant que les feuilles de jetons sont chargées (#526).
+
+### Removed
+
+- `OrigamChipGroup` : la prop `column`, qui n'avait aucun effet. Utiliser `wrap` (#1284).
+
 ## [2.50.9] - 2026-12-10
 
 ### Fixed
