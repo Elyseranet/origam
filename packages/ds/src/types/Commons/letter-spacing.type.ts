@@ -1,4 +1,5 @@
 import { LETTER_SPACING } from '../../enums/Commons/letter-spacing.enum'
+import type { TAnyString } from './commons.type'
 
 /**
  * Letter-spacing token keys (map to `--origam-font__letterSpacing---{key}`):
@@ -11,6 +12,6 @@ export type TLetterSpacing = `${LETTER_SPACING}`
  *
  * @description
  * A token rung (`TLetterSpacing`) OR a free CSS value (`var(--x)`, `calc()`...)
- * emitted verbatim (#1018). `& {}` keeps the rung autocompletion.
+ * emitted verbatim (#1018). `TAnyString` keeps the rung autocompletion (Sonar S4335).
  ********************************************************/
-export type TLetterSpacingValue = TLetterSpacing | (string & {})
+export type TLetterSpacingValue = TLetterSpacing | TAnyString
