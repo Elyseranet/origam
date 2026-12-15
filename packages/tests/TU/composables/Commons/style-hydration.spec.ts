@@ -153,14 +153,17 @@ describe('useStyle — server tag reused at hydration (#1092)', () => {
     })
 
     it('releases the server rule when the client text already exists (shared rule) (#1904)', () => {
-        document.head.innerHTML = `<style id="${SHARED_STYLE_TAG_ID}">#s1 {color: red}\n#s2 {color: red}</style>`
+        const first = mountProbes(['s1', { color: 'red' }])
 
-        const app = mountProbes(['s1', { color: 'red' }], ['s2', { color: 'red' }])
-        const ids = [...document.querySelectorAll('style[id^="origam-style-"]')].map((el) => el.id)
+        document.head.insertAdjacentHTML('beforeend', `<style id="${SHARED_STYLE_TAG_ID}">#s1 {color: red}</style>`)
 
-        expect(ids).toEqual([SHARED_STYLE_TAG_ID])
+        const second = mountProbes(['s1', { color: 'red' }])
 
-        app.unmount()
+        expect([...document.querySelectorAll('style[id^="origam-style-"]')].map((el) => el.id)).toEqual([SHARED_STYLE_TAG_ID])
+        expect((document.querySelector(`style#${SHARED_STYLE_TAG_ID}`) as HTMLStyleElement).sheet!.cssRules).toHaveLength(1)
+
+        second.unmount()
+        first.unmount()
     })
 
     it('adopts EVERY server tag when two apps rendered one each (#1904)', () => {
