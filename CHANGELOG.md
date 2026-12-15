@@ -16,6 +16,16 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.14] - 2026-12-15
+
+### Fixed
+
+- `useStyle` en SSR : le serveur rend une seule balise `<style id="origam-style-shared">` au lieu d'une balise par instance. Sur la page marketing `/interfaces`, le HTML servi passe de 4027 à 237 balises `<style>`. Au montage, le client reprend cette feuille et en vide les règles une par une, sans frame où une règle manque. Plusieurs apps Vue sur une même page sont prises en charge (#1904).
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- `renderSsrStyles` et le plugin Nuxt émettent désormais une balise unique `origam-style-shared`, et non plus une balise `origam-style-<id>` par instance. `getSsrSharedCss(app)` est exporté par `origam/ssr`. `getSsrStyles` garde son contrat : ses balises par identifiant sont toujours retirées au montage (#1904).
+
 ## [2.50.13] - 2026-12-11
 
 ### Added

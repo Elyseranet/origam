@@ -18,6 +18,19 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.14',
+        date: '2026-12-15',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25014.summary',
+        summaryFallback: '1 change and 1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v25014.h1', textFallback: 'useStyle en SSR : le serveur rend une seule balise <style id="origam-style-shared"> au lieu d\'une balise par instance.' },
+            { type: 'changed', textKey: 'changelog.versions.v25014.h2', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.13',
         date: '2026-12-11',
         type: 'patch',
