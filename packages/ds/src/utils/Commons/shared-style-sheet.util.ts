@@ -36,7 +36,7 @@ const sheets = new WeakMap<Document, ISharedStyleSheet>()
  * client renames it, keeps painting from it until each instance has written
  * its own rule into the client sheet, then neutralises that instance's rule
  * there (same task, so no frame without it) and drops the tag when none is
- * left. Rules are found by selector: `#<id> {…}` is unique per instance.
+ * left. Every server tag is adopted (one per app). Rules are found by selector: `#<id> {…}` is unique per instance.
  ********************************************************/
 interface IServerSheet {
     el: HTMLStyleElement
@@ -48,8 +48,6 @@ interface IServerSheet {
 
 const serverSheets = new WeakMap<Document, IServerSheet[]>()
 
-// Every server tag (one per Vue app that rendered, each with its own idPrefix)
-// that is not the client's own sheet, which carries the same id.
 function adoptServerSheets (doc: Document): IServerSheet[] {
     const list = (serverSheets.get(doc) ?? []).filter((server) => server.el.isConnected)
     const own = sheets.get(doc)?.el

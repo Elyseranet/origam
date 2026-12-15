@@ -151,6 +151,9 @@ export function useStyle (
      * @description
      * On the client the rule moves into the shared sheet (#1904) and the
      * server's copy of it is neutralised in the same task: no frame without it.
+     * Every server tag is adopted (one per app), the instance's server rule is released
+     * whatever the client wrote for it, and the per-id tag of a host using
+     * `getSsrStyles` is still removed.
      * `injectedCss` is what reaches a sheet — nothing for a rule without
      * declarations. On a change the new rule is taken BEFORE the old one is
      * given back, so a text both hold is never deleted and re-inserted.
@@ -175,10 +178,8 @@ export function useStyle (
             previous()
         }, {immediate: true})
 
-        // #1904: whatever the client wrote (or not), the server's copy of THIS instance goes.
         releaseSharedServerRule(doc, `#${escapeCssIdent(id.value)}`)
 
-        // Hosts that assemble their own head (`getSsrStyles`) ship one tag per id.
         const serverTag = doc.getElementById(tagId)
 
         if (serverTag?.tagName === 'STYLE') serverTag.remove()
