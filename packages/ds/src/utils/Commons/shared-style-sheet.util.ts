@@ -1,4 +1,4 @@
-import { SHARED_STYLE_TAG_ID } from '../../consts/Commons/ssr-style.const'
+import { SHARED_STYLE_TAG_ID, SSR_ADOPTED_STYLE_TAG_ID } from '../../consts/Commons/ssr-style.const'
 import type { ISharedStyleSheet } from '../../interfaces/Commons/style.interface'
 
 /*********************************************************
@@ -28,10 +28,80 @@ import type { ISharedStyleSheet } from '../../interfaces/Commons/style.interface
  ********************************************************/
 const sheets = new WeakMap<Document, ISharedStyleSheet>()
 
+/*********************************************************
+ * server sheet adoption (#1904)
+ *
+ * @description
+ * The server ships every rule in ONE `<style id="origam-style-shared">`. The
+ * client renames it, keeps painting from it until each instance has written
+ * its own rule into the client sheet, then neutralises that instance's rule
+ * there (same task, so no frame without it) and drops the tag when none is
+ * left. Every server tag is adopted (one per app). Rules are found by selector: `#<id> {…}` is unique per instance.
+ ********************************************************/
+interface IServerSheet {
+    el: HTMLStyleElement
+
+    bySelector: Map<string, CSSStyleRule> | null
+
+    left: number
+}
+
+const serverSheets = new WeakMap<Document, IServerSheet[]>()
+
+function adoptServerSheets (doc: Document): IServerSheet[] {
+    const list = (serverSheets.get(doc) ?? []).filter((server) => server.el.isConnected)
+    const own = sheets.get(doc)?.el
+
+    doc.querySelectorAll<HTMLStyleElement>(`style#${SHARED_STYLE_TAG_ID}`).forEach((el) => {
+        if (el === own) return
+
+        el.id = list.length ? `${SSR_ADOPTED_STYLE_TAG_ID}-${list.length + 1}` : SSR_ADOPTED_STYLE_TAG_ID
+        list.push({ el, bySelector: null, left: 0 })
+    })
+
+    serverSheets.set(doc, list)
+
+    return list
+}
+
+/*********************************************************
+ * releaseSharedServerRule
+ *
+ * @description
+ * Neutralises the server's copy of `selector` (`#<id>`), whatever the client
+ * wrote for that instance (a new rule, a shared one, or nothing at all when
+ * its rule is empty). `useStyle()` calls it at load, AFTER the client rule is
+ * in place.
+ ********************************************************/
+export function releaseSharedServerRule (doc: Document, selector: string): void {
+    for (const server of adoptServerSheets(doc)) {
+        if (!server.bySelector) {
+            server.bySelector = new Map()
+
+            for (const rule of Array.from(server.el.sheet?.cssRules ?? [])) {
+                if ('selectorText' in rule) server.bySelector.set((rule as CSSStyleRule).selectorText, rule as CSSStyleRule)
+            }
+
+            server.left = server.bySelector.size
+        }
+
+        const rule = server.bySelector.get(selector)
+
+        if (!rule) continue
+
+        server.bySelector.delete(selector)
+        rule.style.cssText = ''
+
+        if (--server.left <= 0) server.el.remove()
+    }
+}
+
 function sharedSheetFor (doc: Document): ISharedStyleSheet {
     const current = sheets.get(doc)
 
     if (current?.el.isConnected) return current
+
+    adoptServerSheets(doc)
 
     const el = doc.createElement('style')
 

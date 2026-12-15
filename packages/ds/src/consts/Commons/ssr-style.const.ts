@@ -30,3 +30,13 @@ export const SSR_STYLE_TAG_PREFIX = 'origam-style-'
  * style tags keeps finding it.
  ********************************************************/
 export const SHARED_STYLE_TAG_ID = `${SSR_STYLE_TAG_PREFIX}shared`
+
+/*********************************************************
+ * SSR_ADOPTED_STYLE_TAG_ID (#1904)
+ *
+ * @description
+ * The server renders ONE `<style id="origam-style-shared">` holding every
+ * rule. The client renames it to this id when it adopts it, so the sheet it
+ * writes itself can take `SHARED_STYLE_TAG_ID`.
+ ********************************************************/
+export const SSR_ADOPTED_STYLE_TAG_ID = `${SSR_STYLE_TAG_PREFIX}server`

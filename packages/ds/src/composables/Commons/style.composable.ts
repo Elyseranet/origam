@@ -5,7 +5,7 @@ import { ORIGAM_SSR_STYLES_KEY, SHARED_STYLE_TAG_ID, SSR_STYLE_TAG_PREFIX } from
 import { tryOnScopeDispose } from '../../utils/Commons/commons.util'
 import { escapeCssIdent } from '../../utils/Commons/dom.util'
 import { getCurrentInstanceName, getUid } from '../../utils/Commons/getCurrentInstance.util'
-import { acquireSharedStyleRule } from '../../utils/Commons/shared-style-sheet.util'
+import { acquireSharedStyleRule, releaseSharedServerRule } from '../../utils/Commons/shared-style-sheet.util'
 import { toSafeCssDeclaration, toSafeCssDeclarations } from '../../utils/Commons/style.util'
 
 /**
@@ -150,7 +150,10 @@ export function useStyle (
      *
      * @description
      * On the client the rule moves into the shared sheet (#1904) and the
-     * server's tag for it is removed in the same task: no frame without it.
+     * server's copy of it is neutralised in the same task: no frame without it.
+     * Every server tag is adopted (one per app), the instance's server rule is released
+     * whatever the client wrote for it, and the per-id tag of a host using
+     * `getSsrStyles` is still removed.
      * `injectedCss` is what reaches a sheet — nothing for a rule without
      * declarations. On a change the new rule is taken BEFORE the old one is
      * given back, so a text both hold is never deleted and re-inserted.
@@ -174,6 +177,8 @@ export function useStyle (
             release = value ? acquireSharedStyleRule(doc, value) : () => {}
             previous()
         }, {immediate: true})
+
+        releaseSharedServerRule(doc, `#${escapeCssIdent(id.value)}`)
 
         const serverTag = doc.getElementById(tagId)
 

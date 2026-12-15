@@ -107,9 +107,9 @@ test.describe('#1092 — le HTML servi est déjà stylé', () => {
         expect(servedIds.elements.length).toBeGreaterThan(0)
         expect(hydratedIds.elements).toEqual(expect.arrayContaining(servedIds.elements))
 
-        // The server rendered one <style> per id; hydration folds them into the
-        // one shared sheet (#1904) and removes the server's tags.
-        expect(servedIds.tags.length).toBeGreaterThan(0)
+        // The server renders ONE <style> for every rule (#1904); hydration folds
+        // it into the client's shared sheet and removes the server's tag.
+        expect(servedIds.tags, 'une seule <style> origam dans le HTML servi').toEqual(['origam-style-shared'])
         expect(hydratedIds.tags, 'une seule <style> origam après hydratation').toEqual(['origam-style-shared'])
     })
 })

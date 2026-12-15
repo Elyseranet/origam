@@ -1,5 +1,6 @@
 import type { App } from 'vue'
 
+import { SHARED_STYLE_TAG_ID } from '../../consts/Commons/ssr-style.const'
 import type { ISsrStyleCollector, ISsrStyleEntry } from '../../interfaces/Commons/style.interface'
 
 /*********************************************************
@@ -69,8 +70,20 @@ export function getSsrStyles (app: App): ISsrStyleEntry[] {
     return collectors.get(app)?.entries() ?? []
 }
 
+/*********************************************************
+ * getSsrSharedCss (#1904)
+ *
+ * @description
+ * Every rule of the render as ONE stylesheet text, deduplicated by text (the
+ * key the client's shared sheet uses): one `<style id="origam-style-shared">`
+ * instead of one tag per instance (~4 800 on a large page).
+ ********************************************************/
+export function getSsrSharedCss (app: App): string {
+    return [...new Set(getSsrStyles(app).map(({ css }) => css))].join('\n')
+}
+
 export function renderSsrStyles (app: App): string {
-    return getSsrStyles(app)
-        .map(({ id, css }) => `<style id="${id}">${css}</style>`)
-        .join('')
+    const css = getSsrSharedCss(app)
+
+    return css ? `<style id="${SHARED_STYLE_TAG_ID}">${css}</style>` : ''
 }
