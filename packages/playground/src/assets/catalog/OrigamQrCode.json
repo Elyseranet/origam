@@ -628,7 +628,7 @@
     {
       "name": "size",
       "label": "size",
-      "tsType": "number | \"default\" | \"x-small\" | \"small\" | \"large\" | \"x-large\" | undefined",
+      "tsType": "number | \"small\" | \"default\" | \"x-small\" | \"large\" | \"x-large\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": 240,
