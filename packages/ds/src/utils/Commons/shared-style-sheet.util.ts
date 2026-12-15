@@ -46,42 +46,55 @@ interface IServerSheet {
     left: number
 }
 
-const serverSheets = new WeakMap<Document, IServerSheet>()
+const serverSheets = new WeakMap<Document, IServerSheet[]>()
 
-function adoptServerSheet (doc: Document): void {
-    const el = doc.getElementById(SHARED_STYLE_TAG_ID)
+// Every server tag (one per Vue app that rendered, each with its own idPrefix)
+// that is not the client's own sheet, which carries the same id.
+function adoptServerSheets (doc: Document): IServerSheet[] {
+    const list = (serverSheets.get(doc) ?? []).filter((server) => server.el.isConnected)
+    const own = sheets.get(doc)?.el
 
-    if (el?.tagName !== 'STYLE') return
+    doc.querySelectorAll<HTMLStyleElement>(`style#${SHARED_STYLE_TAG_ID}`).forEach((el) => {
+        if (el === own) return
 
-    el.id = SSR_ADOPTED_STYLE_TAG_ID
-    serverSheets.set(doc, { el: el as HTMLStyleElement, bySelector: null, left: 0 })
+        el.id = list.length ? `${SSR_ADOPTED_STYLE_TAG_ID}-${list.length + 1}` : SSR_ADOPTED_STYLE_TAG_ID
+        list.push({ el, bySelector: null, left: 0 })
+    })
+
+    serverSheets.set(doc, list)
+
+    return list
 }
 
-function releaseServerRule (doc: Document, css: string): void {
-    const server = serverSheets.get(doc)
+/*********************************************************
+ * releaseSharedServerRule
+ *
+ * @description
+ * Neutralises the server's copy of `selector` (`#<id>`), whatever the client
+ * wrote for that instance (a new rule, a shared one, or nothing at all when
+ * its rule is empty). `useStyle()` calls it at load, AFTER the client rule is
+ * in place.
+ ********************************************************/
+export function releaseSharedServerRule (doc: Document, selector: string): void {
+    for (const server of adoptServerSheets(doc)) {
+        if (!server.bySelector) {
+            server.bySelector = new Map()
 
-    if (!server) return
+            for (const rule of Array.from(server.el.sheet?.cssRules ?? [])) {
+                if ('selectorText' in rule) server.bySelector.set((rule as CSSStyleRule).selectorText, rule as CSSStyleRule)
+            }
 
-    if (!server.bySelector) {
-        server.bySelector = new Map()
-
-        for (const rule of Array.from(server.el.sheet?.cssRules ?? [])) {
-            if ('selectorText' in rule) server.bySelector.set((rule as CSSStyleRule).selectorText, rule as CSSStyleRule)
+            server.left = server.bySelector.size
         }
 
-        server.left = server.bySelector.size
-    }
+        const rule = server.bySelector.get(selector)
 
-    const rule = server.bySelector.get(css.slice(0, css.indexOf(' {')))
+        if (!rule) continue
 
-    if (!rule) return
+        server.bySelector.delete(selector)
+        rule.style.cssText = ''
 
-    server.bySelector.delete(css.slice(0, css.indexOf(' {')))
-    rule.style.cssText = ''
-
-    if (--server.left <= 0) {
-        server.el.remove()
-        serverSheets.delete(doc)
+        if (--server.left <= 0) server.el.remove()
     }
 }
 
@@ -90,7 +103,7 @@ function sharedSheetFor (doc: Document): ISharedStyleSheet {
 
     if (current?.el.isConnected) return current
 
-    adoptServerSheet(doc)
+    adoptServerSheets(doc)
 
     const el = doc.createElement('style')
 
@@ -132,7 +145,6 @@ export function acquireSharedStyleRule (doc: Document, css: string): () => void 
 
         shared.rules.push(sheet.cssRules[shared.rules.length])
         shared.byCss.set(css, { rule: shared.rules[shared.rules.length - 1], count: 1 })
-        releaseServerRule(doc, css)
     }
 
     const entry = shared.byCss.get(css)!

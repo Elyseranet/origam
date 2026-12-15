@@ -5,7 +5,7 @@ import { ORIGAM_SSR_STYLES_KEY, SHARED_STYLE_TAG_ID, SSR_STYLE_TAG_PREFIX } from
 import { tryOnScopeDispose } from '../../utils/Commons/commons.util'
 import { escapeCssIdent } from '../../utils/Commons/dom.util'
 import { getCurrentInstanceName, getUid } from '../../utils/Commons/getCurrentInstance.util'
-import { acquireSharedStyleRule } from '../../utils/Commons/shared-style-sheet.util'
+import { acquireSharedStyleRule, releaseSharedServerRule } from '../../utils/Commons/shared-style-sheet.util'
 import { toSafeCssDeclaration, toSafeCssDeclarations } from '../../utils/Commons/style.util'
 
 /**
@@ -174,6 +174,14 @@ export function useStyle (
             release = value ? acquireSharedStyleRule(doc, value) : () => {}
             previous()
         }, {immediate: true})
+
+        // #1904: whatever the client wrote (or not), the server's copy of THIS instance goes.
+        releaseSharedServerRule(doc, `#${escapeCssIdent(id.value)}`)
+
+        // Hosts that assemble their own head (`getSsrStyles`) ship one tag per id.
+        const serverTag = doc.getElementById(tagId)
+
+        if (serverTag?.tagName === 'STYLE') serverTag.remove()
 
         isLoaded.value = true
     }
