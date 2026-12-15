@@ -25,7 +25,7 @@ import { waitForHydration } from './_support/hydration'
 import { requireMarketingDb } from './_support/require-marketing-db'
 
 
-// ── Tier 2 — Runtime (best-effort; skips if OrigamSelect won't open headlessly) ─
+// ── Tier 2 — Runtime ─
 
 test.describe('Tier 2 — Runtime: preset canvas inline CSS vars', () => {
     // #835 — ce bloc navigue vers /theming avec des presets réels, il lui faut
@@ -38,39 +38,19 @@ test.describe('Tier 2 — Runtime: preset canvas inline CSS vars', () => {
         await page.goto('/theming')
         await waitForHydration(page)
 
-        // The <client-only> wrapper renders the canvas only after JS hydration.
-        // If the Vite dev server has stale optimized deps (504), hydration fails
-        // and the canvas never appears — skip in that case (pre-existing server issue).
+        // The <client-only> wrapper renders the canvas only after JS hydration. A canvas that never
+        // appears is a failure, not a skip (#1929).
         const canvas = page.locator('[data-cy="theming-canvas-light"]')
-        const canvasReady = await canvas.waitFor({ state: 'attached', timeout: 10000 }).then(() => true).catch(() => false)
-        if (!canvasReady) {
-            console.log('[Tier 2] canvas not found — likely a Vite optimizer 504 on the dev server. Restart with --force to clear. Tier 1 already validates the data pipeline.')
-            test.skip()
-            return
-        }
+        await canvas.waitFor({ state: 'attached', timeout: 10000 })
 
-        // Dispatch mousedown to the OrigamSelect control — the select opens on mousedown
-        await page.locator('[data-cy="theming-preset"] .origam-input__control').dispatchEvent('mousedown')
-        await page.waitForTimeout(500)
+        // Same opening gesture as marketing-brand-presets.spec.ts: a real click on the select root.
+        await page.locator('[data-cy="theming-preset"]').click()
+        const apple = page.locator('[role="option"]').filter({ hasText: 'Apple' }).first()
+        await apple.waitFor({ state: 'visible', timeout: 3000 })
+        await apple.click()
 
-        const optionCount = await page.locator('[role="option"]').count()
-        if (optionCount === 0) {
-            // OrigamSelect's mousedown-based open does not work in headless Chromium via
-            // dispatchEvent — this is a pre-existing limitation (the existing
-            // marketing-theme-builder.spec.ts has the same issue when run against a
-            // fresh server). Tier 1 verified the full data pipeline.
-            console.log('[Tier 2] OrigamSelect did not open in headless mode — Tier 1 already validates data pipeline.')
-            test.skip()
-            return
-        }
-
-        await page.locator('[role="option"]').filter({ hasText: 'Apple' }).first().click()
-        await page.waitForTimeout(400)
-
-        const successBg = await canvas.evaluate((el) =>
-            getComputedStyle(el).getPropertyValue('--origam-color__feedback--success---bg').trim()
-        )
-        console.log(`[Tier 2/apple] success---bg="${successBg}"`)
-        expect(successBg.toLowerCase()).toBe('#28cd41')
+        await expect.poll(() => canvas.evaluate((el) =>
+            getComputedStyle(el).getPropertyValue('--origam-color__feedback--success---bg').trim().toLowerCase()
+        )).toBe('#28cd41')
     })
 })
