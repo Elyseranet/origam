@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.21',
+        date: '2026-12-16',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25021.summary',
+        summaryFallback: '1 addition, 1 change and 4 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v25021.h1', textFallback: 'Une zone sombre (origam-theme-provider en mode="dark") ne remet plus à zéro les jetons de taille et de forme réglés par le thème sur la racine.' },
+            { type: 'added', textKey: 'changelog.versions.v25021.h2', textFallback: 'Jeton --origam-snackbar-item__action---border-radius (vaut var(--origam-radius---sm)) pour le rayon des boutons d\'une Snackbar (#1523).' },
+            { type: 'changed', textKey: 'changelog.versions.v25021.h3', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'fixed', textKey: 'changelog.versions.v25021.h4', textFallback: 'origam-main n\'écrit plus en ligne les décalages left / right / top / bottom qui valent 0px.' },
+            { type: 'fixed', textKey: 'changelog.versions.v25021.h5', textFallback: 'origam-title verrouille sa couleur face à v-contrast dès qu\'une color est posée, comme origam-btn (#1962).' },
+            { type: 'fixed', textKey: 'changelog.versions.v25021.h6', textFallback: 'Les boutons internes de BottomNav, InfiniteScroll, Dialog, DialogConfirmation, Snackbar, TextareaField (barre riche) et du retour drilldown des…' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.20',
         date: '2026-12-16',
         type: 'patch',

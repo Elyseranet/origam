@@ -16,6 +16,25 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.21] - 2026-12-16
+
+### Fixed
+
+- Une zone sombre (`origam-theme-provider` en `mode="dark"`) ne remet plus à zéro les jetons de taille et de forme réglés par le thème sur la racine. Le bloc sombre ne redéclare plus que les 635 jetons qui dépendent du mode (couleurs et leurs dérivés), au lieu de 3 011 (#1965).
+- `origam-main` n'écrit plus en ligne les décalages `left` / `right` / `top` / `bottom` qui valent `0px`. Une classe du consommateur peut donc le placer sous un en-tête qui n'appartient pas au layout. Un côté réservé par un élément du layout reste écrit en ligne (#1961).
+- `origam-title` verrouille sa couleur face à `v-contrast` dès qu'une `color` est posée, comme `origam-btn` (#1962).
+- Les boutons internes de BottomNav, InfiniteScroll, Dialog, DialogConfirmation, Snackbar, TextareaField (barre riche) et du retour drilldown des graphiques ne suivent plus la taille et le rayon posés par le thème sur `origam-btn`. Le variant suit toujours le thème (#1523).
+
+### Added
+
+- Jeton `--origam-snackbar-item__action---border-radius` (vaut `var(--origam-radius---sm)`) pour le rayon des boutons d'une Snackbar (#1523).
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- `origam-main` sans élément de layout : un `main` en `position: absolute` qui comptait sur `right: 0` / `bottom: 0` écrits en ligne pour s'étirer ne s'étire plus. Poser ces valeurs dans sa classe (#1961).
+- Un thème qui pose `color` sur `origam-title` verrouille désormais la couleur de tous les titres face à `v-contrast` (#1962).
+- Un thème qui redéclarait des jetons de taille dans son bloc sombre pour contourner #1965 peut les retirer (#1965).
+
 ## [2.50.20] - 2026-12-16
 
 ### Fixed
