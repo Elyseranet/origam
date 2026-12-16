@@ -168,7 +168,7 @@
 	 ********************************************************/
 	defineOptions({inheritAttrs: false})
 
-	const props = withDefaults(defineProps<IListItemProps>(), {tag: 'div'})
+	const props = withDefaults(defineProps<IListItemProps>(), {tag: 'div', active: undefined})
 
 	const emits = defineEmits<IListItemEmits>()
 
@@ -293,7 +293,7 @@
 	})
 
 	const isActive = computed(() => {
-		return isActiveFlag.value || link.isActive?.value || isSelected.value
+		return isActiveFlag.value || (props.active === false ? false : link.isActive?.value) || isSelected.value
 	})
 	/*********************************************************
 	 * itemRole (#424)

@@ -99,7 +99,7 @@
 	 * Props resolved against the closest OrigamBreadcrumb
 	 * defaults provider.
 	 ********************************************************/
-	const props = withDefaults(defineProps<IBreadcrumbItemProps>(), {tag: 'span', density: DENSITY.DEFAULT})
+	const props = withDefaults(defineProps<IBreadcrumbItemProps>(), {tag: 'span', active: undefined, density: DENSITY.DEFAULT})
 
 	defineEmits<IBreadcrumbItemEmits>()
 
@@ -121,7 +121,7 @@
 	const {isOn: active, config: activeState, classes: activeClasses} = useStateFlag(props, {state: 'active'})
 
 	const isActive = computed(() => {
-		return active.value || link.isActive?.value
+		return active.value || (props.active === false ? false : link.isActive?.value)
 	})
 
 	// Phase 3 (Vague D) — class-first companion alongside inline styles.
