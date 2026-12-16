@@ -18,6 +18,21 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.17',
+        date: '2026-12-16',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25017.summary',
+        summaryFallback: '2 changes and 2 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v25017.h1', textFallback: 'OrigamAvatar ne rend plus de <div> : __wrapper, __image, __icon et __text sont des <span>, et l\'origam-img intégré reçoit tag="span".' },
+            { type: 'changed', textKey: 'changelog.versions.v25017.h2', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'changed', textKey: 'changelog.versions.v25017.h3', textFallback: 'Dépendances de développement du groupe vue : vue-tsc 3.4.1, vue-router 5.7.1, @vitejs/plugin-vue 6.1.1, vue-eslint-parser 10.5.1, vue-sfc-transformer…' },
+            { type: 'fixed', textKey: 'changelog.versions.v25017.h4', textFallback: 'OrigamListItem et OrigamBreadcrumbItem en lien : un :active="false" explicite désactive l\'état actif sur la page ciblée, comme OrigamBtn depuis…' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.16',
         date: '2026-12-16',
         type: 'patch',
