@@ -18,7 +18,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { build } from 'vite'
 import type { Rolldown } from 'vite'
 
-import { createLiteTokenState, liteTokensVitePlugin, parseTokenSheet, tokenHead } from '../../../ds/src/nuxt/lite-tokens'
+import { createLiteTokenIndex, createLiteTokenState, liteTokensVitePlugin, parseTokenSheet, tokenHead } from '../../../ds/src/nuxt/lite-tokens'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const FIXTURE = resolve(HERE, '../fixtures/lite-entry')
@@ -119,6 +119,27 @@ describe('découpage des feuilles de jetons (#1911)', () => {
         for (const query of ['', '?direct', '?inline&used']) {
             expect(load(`\0virtual:origam-tokens/btn.css${query}`), query).toBe(index.css('btn'))
         }
+    })
+})
+
+describe('lite: { includeTokens } (#1911, décision propriétaire)', () => {
+    const baselineHeads = (css: string) => new Set(parseTokenSheet(css).flatMap((r) => r.decls.map(([n]) => tokenHead(n))))
+
+    it('une famille listée passe dans la baseline et quitte son bloc', () => {
+        const withCard = createLiteTokenIndex(TOKENS, COMPONENTS, ['card'])
+        expect(baselineHeads(index.baseline).has('card')).toBe(false)
+        expect(baselineHeads(withCard.baseline).has('card')).toBe(true)
+        expect(withCard.css('card')).toBe('')
+        expect(withCard.headsFor(resolve(COMPONENTS, 'Card/OrigamCard.vue'))).not.toContain('card')
+    })
+
+    it('une famille inconnue fait échouer, en listant les noms valides', () => {
+        expect(() => createLiteTokenIndex(TOKENS, COMPONENTS, ['crad'])).toThrow(/unknown token family "crad"\. Valid names: .*\bcard\b/)
+    })
+
+    it('lite: true est inchangé (aucune famille ajoutée)', () => {
+        expect(createLiteTokenIndex(TOKENS, COMPONENTS, []).baseline).toBe(index.baseline)
+        expect(createLiteTokenIndex(TOKENS, COMPONENTS).baseline).toBe(index.baseline)
     })
 })
 

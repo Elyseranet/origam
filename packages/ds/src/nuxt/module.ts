@@ -221,9 +221,11 @@ const origamNuxtModule: NuxtModule<IOrigamNuxtModuleOptions, IOrigamNuxtModuleOp
          * @description
          * #1911 — the entry stylesheet keeps only the baseline tokens (every non-component declaration of `light.css` / `dark.css`, same selectors); each origam SFC the app compiles imports the token blocks it reads.
          ********************************************************/
-        const lite = options.lite ?? DEFAULTS.lite
+        const liteOption = options.lite ?? DEFAULTS.lite
+        const lite = Boolean(liteOption)
+        const includeTokens = typeof liteOption === 'object' ? liteOption.includeTokens ?? [] : []
         if (lite) {
-            const state = createLiteTokenState(resolver.resolve('../assets/css/tokens'), resolver.resolve('../components'))
+            const state = createLiteTokenState(resolver.resolve('../assets/css/tokens'), resolver.resolve('../components'), includeTokens)
             const baseline = addTemplate({filename: LITE_TOKENS_BASELINE_FILE, getContents: () => state.index.baseline, write: true})
             registerStyleSheets(nuxt, includeUtilities, [baseline.dst])
             addVitePlugin(liteTokensVitePlugin(state, resolver.resolve('../components'), () => updateTemplates({filter: (template) => template.filename === LITE_TOKENS_BASELINE_FILE})))

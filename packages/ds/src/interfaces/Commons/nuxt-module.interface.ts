@@ -133,11 +133,11 @@ export interface IOrigamNuxtModuleOptions {
      * @description
      * #1911 — the entry stylesheet carries only the baseline tokens (semantic, primitive, and the component tokens the utilities sheet reads); each origam component brings its own component tokens with it, found in its SFC and in the DS modules it imports.
      * @description
-     * Consequence: application CSS that reads a component token (`var(--origam-card---padding)`) on a page that never renders that component gets nothing, and its `var()` fallback applies. Render the component, or set the value yourself.
+     * Consequence: application CSS that reads a component token (`var(--origam-card---padding)`) on a page that never renders that component gets nothing, and its `var()` fallback applies. List the family in `lite: { includeTokens: ['card'] }` to keep it in the entry stylesheet; an unknown family fails the build.
      *
      * @default false
      ********************************************************/
-    lite?: boolean
+    lite?: boolean | IOrigamLiteOptions
 
     /*********************************************************
      * include (#1384)
@@ -201,4 +201,16 @@ export interface IOrigamNuxtRuntimeConfig {
 export interface IOrigamNuxtProvide {
     theme: TTheme
     mode: TMode
+}
+
+/*********************************************************
+ * IOrigamLiteOptions (#1911)
+ *
+ * @description
+ * Object form of the Nuxt `lite` option. `lite: {}` behaves as `lite: true`.
+ * @description
+ * `includeTokens`: component token families (the prefix after `--origam-`: `'card'`, `'btn-group'`) kept in the entry stylesheet even when no rendered component reads them. An unknown family fails the build and lists the valid names.
+ ********************************************************/
+export interface IOrigamLiteOptions {
+    includeTokens?: string[]
 }

@@ -128,9 +128,11 @@ function resolveModule (from: string, spec: string): string | null {
  * @description
  * The heads the utilities sheet reads (`.origam--skeleton` → `skeleton`) stay in the baseline too: a utility class may be used without its component.
  * @description
+ * `includeTokens` (#1911, owner decision) forces families into the baseline, for application CSS that reads a component token without rendering the component. An unknown family throws, listing the valid ones.
+ * @description
  * `headsFor(sfc)` reads the SFC AND the DS modules it imports, transitively (`OrigamMasonry` → `grid.const` → `--origam-grid---gap-*`), then closes over the `var()` references between heads.
  ********************************************************/
-export function createLiteTokenIndex (tokensDir: string, componentsDir: string): ILiteTokenIndex {
+export function createLiteTokenIndex (tokensDir: string, componentsDir: string, includeTokens: string[] = []): ILiteTokenIndex {
     const rules = LITE_TOKENS_SHEETS.flatMap((sheet) => parseTokenSheet(readFileSync(join(tokensDir, sheet), 'utf8')))
     const components = [...componentNames(componentsDir, new Set())]
     const isComponentHead = (head: string) => components.some((c) => head === c || head.startsWith(`${c}-`))
@@ -165,7 +167,11 @@ export function createLiteTokenIndex (tokensDir: string, componentsDir: string):
     const utilitiesSeeds = existsSync(utilitiesPath)
         ? [...readFileSync(utilitiesPath, 'utf8').replace(LITE_TOKENS_COMMENT_REGEX, '').matchAll(LITE_TOKENS_NAME_REGEX)].map(([n]) => tokenHead(n))
         : []
-    const baselineHeads = close(utilitiesSeeds)
+    const unknown = includeTokens.filter((head) => !refs.has(head))
+    if (unknown.length) {
+        throw new Error(`[origam] \`lite.includeTokens\`: unknown token family ${unknown.map((h) => `"${h}"`).join(', ')}. Valid names: ${[...refs.keys()].sort().join(', ')}`)
+    }
+    const baselineHeads = close([...utilitiesSeeds, ...includeTokens])
     const isSplitHead = (head: string) => isComponentHead(head) && !baselineHeads.has(head)
 
     const moduleCache = new Map<string, {names: string[], deps: string[]}>()
@@ -219,12 +225,12 @@ export function createLiteTokenIndex (tokensDir: string, componentsDir: string):
  * @description
  * Holds the index and rebuilds it when a token sheet changes in dev.
  ********************************************************/
-export function createLiteTokenState (tokensDir: string, componentsDir: string): ILiteTokenState {
+export function createLiteTokenState (tokensDir: string, componentsDir: string, includeTokens: string[] = []): ILiteTokenState {
     const state: ILiteTokenState = {
-        index: createLiteTokenIndex(tokensDir, componentsDir),
+        index: createLiteTokenIndex(tokensDir, componentsDir, includeTokens),
         sheets: [...LITE_TOKENS_SHEETS, LITE_TOKENS_UTILITIES_SHEET].map((sheet) => join(tokensDir, sheet)),
         reload: () => {
-            state.index = createLiteTokenIndex(tokensDir, componentsDir)
+            state.index = createLiteTokenIndex(tokensDir, componentsDir, includeTokens)
         }
     }
     return state
