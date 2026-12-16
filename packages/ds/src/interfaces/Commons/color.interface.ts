@@ -83,7 +83,7 @@ export interface IBgColorProps {
  * Combine with {@link IColorProps} on components that paint a
  * **decorative accent** — a border bar, a background glyph, a pull-rule
  * — rather than their own surface fill. `accentColor` is the canonical
- * name for that axis (see ROADMAP.md — "Renommer `bgColor` →
+ * name for that axis (see the Origam roadmap (Obsidian vault) — "Renommer `bgColor` →
  * `accentColor`"). Do NOT reach for this on surface-fill components
  * (Btn, Card, Chip, Badge, Alert, Pagination, …) — those keep
  * {@link IBgColorProps}, whose `bgColor` paints a real

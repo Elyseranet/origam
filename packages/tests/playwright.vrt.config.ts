@@ -12,7 +12,7 @@ const PLAYGROUND_PORT = process.env.E2E_PLAYGROUND_PORT ?? '5183'
 /*
  * Standalone Playwright config for `pnpm -F @origam/tests test:vrt`.
  *
- * Full rationale: packages/tests/vrt/VRT.md. Short version — this is a
+ * Full rationale: the VRT doc (Obsidian vault, Origam/Docs). Short version — this is a
  * SEPARATE suite from the functional e2e gate (playwright.config.ts) on
  * purpose:
  *
@@ -22,7 +22,7 @@ const PLAYGROUND_PORT = process.env.E2E_PLAYGROUND_PORT ?? '5183'
  *   - Visual baselines are platform-sensitive (anti-aliasing, font
  *     fallback, sub-pixel rendering differ between macOS and Linux). This
  *     suite is ONLY meaningful when the comparison runs on the same OS +
- *     fontconfig the baseline was captured on. See VRT.md for the pinned
+ *     fontconfig the baseline was captured on. See the VRT doc for the pinned
  *     Docker image used for both baseline capture and CI comparison.
  *   - chromium only, single worker, ZERO retries. A retry that turns a red
  *     run green would hide the exact ambiguity (flaky non-determinism vs.
@@ -33,7 +33,7 @@ const PLAYGROUND_PORT = process.env.E2E_PLAYGROUND_PORT ?? '5183'
  *
  * Snapshot file naming keeps Playwright's default template, which embeds
  * `{platform}` (e.g. `-linux.png`). Because both the baseline-generation
- * recipe (VRT.md → Docker) and the CI job run inside the SAME pinned Linux
+ * recipe (the VRT doc → Docker) and the CI job run inside the SAME pinned Linux
  * container, `process.platform` reports `linux` in both places and the
  * filenames line up without any custom `snapshotPathTemplate`. Running the
  * suite natively on a contributor's macOS machine produces `-darwin.png`

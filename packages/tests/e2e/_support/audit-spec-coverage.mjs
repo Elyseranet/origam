@@ -19,7 +19,7 @@
  *
  * ─── CE QUE CE GARDE NE FAIT PAS ─────────────────────────────────────────
  * Il ne juge PAS qu'une spec devrait etre gardee. La liste blanche a une
- * raison d'etre : la migration vague par vague documentee dans ROADMAP.md,
+ * raison d'etre : la migration vague par vague documentee dans the Origam roadmap (Obsidian vault),
  * et l'ecartement de specs connues instables. Reintegrer en masse rendrait
  * la CI rouge en permanence — c'est le defaut d'a cote (#771 : Quality Gate
  * rouge sur 59 runs sur 59, que plus personne ne regardait).

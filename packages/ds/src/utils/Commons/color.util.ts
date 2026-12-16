@@ -1008,7 +1008,7 @@ export function warnLegacyColor (
 // Same once-per-key cache strategy as `warnLegacyColor` above, but for a
 // prop that got RENAMED (not a raw-value deprecation). First user: the
 // `bgColor` → `accentColor` migration on accent-only components (see
-// ROADMAP.md — "Renommer `bgColor` → `accentColor`"). Reused by any future
+// the Origam roadmap (Obsidian vault) — "Renommer `bgColor` → `accentColor`"). Reused by any future
 // prop rename that needs a non-breaking, warn-once alias.
 
 const _warnedDeprecatedPropKeys = new Set<string>()

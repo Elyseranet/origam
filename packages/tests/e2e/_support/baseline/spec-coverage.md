@@ -68,7 +68,7 @@ inexécutables contre Histoire. Les 150 autres relèvent de la config Histoire.
 La liste blanche est née le **2026-06-22** (`bfefb6124`,
 *« ci(e2e): gate the e2e job on the migrated green subset »*).
 
-- Une spec **antérieure** appartient au retard de migration que `ROADMAP.md`
+- Une spec **antérieure** appartient au retard de migration que `the Origam roadmap (Obsidian vault)`
   documente explicitement (« faire entrer les specs restantes dans
   `GREEN_SPECS`, vague par vague »). Son auteur n'avait aucun mécanisme
   auquel s'inscrire : **exclusion voulue**, dette connue.
