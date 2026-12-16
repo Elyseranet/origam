@@ -5,6 +5,8 @@ import type { IStateEffectConfig } from './state-effect.interface'
  *
  *   • `undefined` / `false` → `isActive` is driven by interaction
  *     (click / `useVModel(props, 'active')` toggle). Default.
+ *     On a router link (`to`), an explicit `false` also opts out of the
+ *     route-driven active state; `undefined` keeps it (#1921).
  *
  *   • `true` → `isActive` is FORCED to `true`. Useful for stories,
  *     screenshot tests, or parent-controlled selected states. No visual
