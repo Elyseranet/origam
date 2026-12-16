@@ -5,7 +5,7 @@
  *  - survol : aucun voile (le `__overlay` du lien étiré vaut 0), aucun déplacement, le fond ne change pas ;
  *    la bordure prend la couleur du pastel de la catégorie, le nom se souligne, la flèche apparaît, le pictogramme grossit ;
  *  - `:focus-visible` du lien : même rendu, plus l'anneau primaire ;
- *  - filtrage et recherche passent par `document.startViewTransition`, chaque carte porte un `view-transition-name` unique ;
+ *  - filtrage et recherche n'utilisent aucune View Transition (un clic y était perdu, #1817) ;
  *  - liste → fiche : le nom de la carte cliquée (et d'elle seule) est partagé avec le titre de la fiche ; la planche ne l'est pas ;
  *  - fiche → fiche : le sens (précédent / suivant) est posé sur la transition ;
  *  - `prefers-reduced-motion: reduce` : aucune animation (durées calculées à 0, pseudo-éléments de transition sans animation).
@@ -180,27 +180,22 @@ test.describe('catalogue — survol des cartes (#1730)', () => {
 })
 
 test.describe('catalogue — transitions (#1730)', () => {
-    test('le filtrage et la recherche passent par startViewTransition, chaque carte a un nom unique', async ({ page }) => {
+    test('le filtrage et la recherche n\'appellent aucune View Transition et ne nomment aucune carte (#1817)', async ({ page }) => {
         await recordTransitions(page)
         await openComponents(page)
 
-        const names = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.catalog-mosaic__item:not(.catalog-mosaic__item--air)')].map(el => getComputedStyle(el).viewTransitionName))
+        const names = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.catalog-mosaic__item')].map(el => getComputedStyle(el).viewTransitionName))
 
         expect(names.length).toBeGreaterThan(3)
-        expect(names.every(name => name.startsWith('tile-'))).toBe(true)
-        expect(new Set(names).size).toBe(names.length)
+        expect(names.every(name => name === 'none')).toBe(true)
 
-        const before = (await recorded(page)).length
         const count = await page.locator(TILES).count()
 
         await page.locator('[data-cy^="components-category-"]:not([data-cy$="-category-all"])').first().click()
         await expect.poll(async () => page.locator(TILES).count()).toBeLessThan(count)
-        expect((await recorded(page)).length).toBeGreaterThan(before)
-
-        const afterFilter = (await recorded(page)).length
-
         await page.locator('[data-cy="components-search"] input').fill('btn')
-        await expect.poll(async () => (await recorded(page)).length).toBeGreaterThan(afterFilter)
+        await expect(page).toHaveURL(/[?&]q=btn/)
+        expect(await recorded(page)).toEqual([])
     })
 
     test('une très longue liste (/interfaces, ~1 000 cartes) ne nomme aucune carte et n\'appelle jamais startViewTransition, au filtrage comme au retour', async ({ page }) => {
