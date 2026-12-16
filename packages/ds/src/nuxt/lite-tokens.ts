@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync, realpathSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
 
 import type { Plugin } from 'vite'
 
@@ -7,12 +7,16 @@ import {
     LITE_TOKENS_COMMENT_REGEX,
     LITE_TOKENS_COMPONENT_FILE_REGEX,
     LITE_TOKENS_HEAD_SEPARATOR,
+    LITE_TOKENS_IMPORT_REGEX,
+    LITE_TOKENS_LINE_COMMENT_REGEX,
+    LITE_TOKENS_MODULE_EXTENSIONS,
     LITE_TOKENS_NAME_REGEX,
     LITE_TOKENS_PREFIX,
     LITE_TOKENS_SHEETS,
+    LITE_TOKENS_UTILITIES_SHEET,
     LITE_TOKENS_VIRTUAL_PREFIX
 } from '../consts/Commons/lite-tokens.const'
-import type { ILiteTokenIndex, ITokenRule } from '../interfaces/Commons/lite-tokens.interface'
+import type { ILiteTokenIndex, ILiteTokenState, ITokenRule } from '../interfaces/Commons/lite-tokens.interface'
 
 const VIRTUAL_ID_PREFIX = `\0${LITE_TOKENS_VIRTUAL_PREFIX}`
 
@@ -24,6 +28,16 @@ const VIRTUAL_ID_PREFIX = `\0${LITE_TOKENS_VIRTUAL_PREFIX}`
  ********************************************************/
 export function tokenHead (name: string): string {
     return name.slice(LITE_TOKENS_PREFIX.length).split(LITE_TOKENS_HEAD_SEPARATOR)[0]
+}
+
+/*********************************************************
+ * virtualHead (#1911)
+ *
+ * @description
+ * `\0virtual:origam-tokens/btn.css?direct` → `btn`. The query Vite adds (`?direct`, `?inline&used`) is dropped, the head is what is left before `.css`.
+ ********************************************************/
+export function virtualHead (id: string): string {
+    return id.slice(VIRTUAL_ID_PREFIX.length).split('?')[0].replace(/\.css$/, '')
 }
 
 /*********************************************************
@@ -91,6 +105,19 @@ function kebab (pascal: string): string {
     return pascal.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 }
 
+function stripComments (code: string): string {
+    return code.replace(LITE_TOKENS_COMMENT_REGEX, '').replace(LITE_TOKENS_LINE_COMMENT_REGEX, '$1')
+}
+
+function resolveModule (from: string, spec: string): string | null {
+    const base = resolve(dirname(from), spec)
+    for (const ext of LITE_TOKENS_MODULE_EXTENSIONS) {
+        const candidate = base + ext
+        if (existsSync(candidate) && statSync(candidate).isFile()) return candidate
+    }
+    return null
+}
+
 /*********************************************************
  * createLiteTokenIndex (#1911)
  *
@@ -98,11 +125,16 @@ function kebab (pascal: string): string {
  * Splits `light.css` + `dark.css` into the baseline and per-head blocks.
  * @description
  * A head is a component head when it is a component's kebab name or starts with one (`bracket-connector` → Bracket): an unknown head stays in the baseline, so a new semantic tier is shipped rather than lost.
+ * @description
+ * The heads the utilities sheet reads (`.origam--skeleton` → `skeleton`) stay in the baseline too: a utility class may be used without its component.
+ * @description
+ * `headsFor(sfc)` reads the SFC AND the DS modules it imports, transitively (`OrigamMasonry` → `grid.const` → `--origam-grid---gap-*`), then closes over the `var()` references between heads.
  ********************************************************/
 export function createLiteTokenIndex (tokensDir: string, componentsDir: string): ILiteTokenIndex {
     const rules = LITE_TOKENS_SHEETS.flatMap((sheet) => parseTokenSheet(readFileSync(join(tokensDir, sheet), 'utf8')))
     const components = [...componentNames(componentsDir, new Set())]
     const isComponentHead = (head: string) => components.some((c) => head === c || head.startsWith(`${c}-`))
+    const srcRoot = `${dirname(componentsDir)}/`
 
     const refs = new Map<string, Set<string>>()
     for (const rule of rules) {
@@ -117,33 +149,85 @@ export function createLiteTokenIndex (tokensDir: string, componentsDir: string):
         }
     }
 
-    const cssCache = new Map<string, string>()
-    const cache = new Map<string, string[]>()
-    const headsFor = (file: string): string[] => {
-        if (cache.has(file)) return cache.get(file)!
-        const own = LITE_TOKENS_COMPONENT_FILE_REGEX.exec(file.split('/').pop() ?? '')
-        const seeds = [...readFileSync(file, 'utf8').matchAll(LITE_TOKENS_NAME_REGEX)].map(([n]) => tokenHead(n))
+    const close = (seeds: string[]): Set<string> => {
         const found = new Set<string>()
-        const queue = own ? [kebab(own[1]), ...seeds] : seeds
+        const queue = [...seeds]
         while (queue.length) {
             const head = queue.pop()!
             if (found.has(head) || !refs.has(head)) continue
             found.add(head)
             queue.push(...refs.get(head)!)
         }
-        const heads = [...found].sort()
-        cache.set(file, heads)
+        return found
+    }
+
+    const utilitiesPath = join(tokensDir, LITE_TOKENS_UTILITIES_SHEET)
+    const utilitiesSeeds = existsSync(utilitiesPath)
+        ? [...readFileSync(utilitiesPath, 'utf8').replace(LITE_TOKENS_COMMENT_REGEX, '').matchAll(LITE_TOKENS_NAME_REGEX)].map(([n]) => tokenHead(n))
+        : []
+    const baselineHeads = close(utilitiesSeeds)
+    const isSplitHead = (head: string) => isComponentHead(head) && !baselineHeads.has(head)
+
+    const moduleCache = new Map<string, {names: string[], deps: string[]}>()
+    const scanModule = (file: string) => {
+        if (!moduleCache.has(file)) {
+            const code = readFileSync(file, 'utf8')
+            const clean = file.endsWith('.vue') ? code : stripComments(code)
+            const names = [...clean.matchAll(LITE_TOKENS_NAME_REGEX)].map(([n]) => tokenHead(n))
+            const deps = [...clean.matchAll(LITE_TOKENS_IMPORT_REGEX)]
+                .map((m) => resolveModule(file, m[1]))
+                .filter((dep): dep is string => !!dep && !dep.endsWith('.vue') && safeRealpath(dep).startsWith(safeRealpath(srcRoot)))
+            moduleCache.set(file, {names, deps})
+        }
+        return moduleCache.get(file)!
+    }
+
+    const headsCache = new Map<string, string[]>()
+    const headsFor = (file: string): string[] => {
+        if (headsCache.has(file)) return headsCache.get(file)!
+        const own = LITE_TOKENS_COMPONENT_FILE_REGEX.exec(file.split('/').pop() ?? '')
+        const seeds = own ? [kebab(own[1])] : []
+        const seen = new Set<string>()
+        const files = [file]
+        while (files.length) {
+            const current = files.pop()!
+            if (seen.has(current)) continue
+            seen.add(current)
+            const scan = scanModule(current)
+            seeds.push(...scan.names)
+            files.push(...scan.deps)
+        }
+        const heads = [...close(seeds)].filter(isSplitHead).sort()
+        headsCache.set(file, heads)
         return heads
     }
 
+    const cssCache = new Map<string, string>()
     return {
-        baseline: emitTokenRules(rules, (name) => !isComponentHead(tokenHead(name))),
+        baseline: emitTokenRules(rules, (name) => !isSplitHead(tokenHead(name))),
         css: (head) => {
-            if (!cssCache.has(head)) cssCache.set(head, emitTokenRules(rules, (name) => tokenHead(name) === head))
+            if (!cssCache.has(head)) cssCache.set(head, isSplitHead(head) ? emitTokenRules(rules, (name) => tokenHead(name) === head) : '')
             return cssCache.get(head)!
         },
         headsFor
     }
+}
+
+/*********************************************************
+ * createLiteTokenState (#1911)
+ *
+ * @description
+ * Holds the index and rebuilds it when a token sheet changes in dev.
+ ********************************************************/
+export function createLiteTokenState (tokensDir: string, componentsDir: string): ILiteTokenState {
+    const state: ILiteTokenState = {
+        index: createLiteTokenIndex(tokensDir, componentsDir),
+        sheets: [...LITE_TOKENS_SHEETS, LITE_TOKENS_UTILITIES_SHEET].map((sheet) => join(tokensDir, sheet)),
+        reload: () => {
+            state.index = createLiteTokenIndex(tokensDir, componentsDir)
+        }
+    }
+    return state
 }
 
 /*********************************************************
@@ -153,26 +237,39 @@ export function createLiteTokenIndex (tokensDir: string, componentsDir: string):
  * Appends to each compiled origam SFC one `import` per component token head it reads, so a component brings its own tokens into the chunk that uses it.
  * @description
  * Appended, not prepended: the SFC's sourcemap stays valid.
+ * @description
+ * Dev: the token sheets are watched; an edit rebuilds the index, invalidates the virtual blocks and calls `onReload` (the module regenerates the baseline).
  ********************************************************/
-export function liteTokensVitePlugin (index: ILiteTokenIndex, componentsDir: string): Plugin {
+export function liteTokensVitePlugin (state: ILiteTokenState, componentsDir: string, onReload?: () => void): Plugin {
     const roots = [componentsDir, safeRealpath(componentsDir)].map((dir) => dir.endsWith('/') ? dir : `${dir}/`)
     return {
         name: 'origam:lite-tokens',
         enforce: 'post',
+        buildStart () {
+            for (const sheet of state.sheets) this.addWatchFile(sheet)
+        },
         resolveId: (id) => id.startsWith(LITE_TOKENS_VIRTUAL_PREFIX) ? `\0${id}` : undefined,
-        load: (id) => id.startsWith(VIRTUAL_ID_PREFIX) ? index.css(id.slice(VIRTUAL_ID_PREFIX.length, -'.css'.length)) : undefined,
+        load: (id) => id.startsWith(VIRTUAL_ID_PREFIX) ? state.index.css(virtualHead(id)) : undefined,
         transform (code, id) {
             if (id.includes('?') || !id.endsWith('.vue') || !roots.some((root) => id.startsWith(root))) return undefined
-            const imports = index.headsFor(id).map((head) => `import "${LITE_TOKENS_VIRTUAL_PREFIX}${head}.css";`)
+            const imports = state.index.headsFor(id).map((head) => `import "${LITE_TOKENS_VIRTUAL_PREFIX}${head}.css";`)
             return imports.length ? {code: `${code}\n${imports.join('\n')}\n`, map: null} : undefined
+        },
+        handleHotUpdate ({file, server}) {
+            if (!state.sheets.includes(file)) return undefined
+            state.reload()
+            onReload?.()
+            const stale = [...server.moduleGraph.idToModuleMap.entries()].filter(([id]) => id.startsWith(VIRTUAL_ID_PREFIX)).map(([, mod]) => mod)
+            for (const mod of stale) server.moduleGraph.invalidateModule(mod)
+            return stale
         }
     }
 }
 
-function safeRealpath (dir: string): string {
+function safeRealpath (path: string): string {
     try {
-        return realpathSync(dir)
+        return realpathSync(path)
     } catch {
-        return dir
+        return path
     }
 }

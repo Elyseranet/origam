@@ -131,7 +131,9 @@ export interface IOrigamNuxtModuleOptions {
      * @description
      * Icons become opt-in: add `@mdi/font/css/materialdesignicons.css` to `css` yourself, or pass SVG icons.
      * @description
-     * #1911 — the entry stylesheet carries only the baseline tokens; each component brings its own component tokens with it.
+     * #1911 — the entry stylesheet carries only the baseline tokens (semantic, primitive, and the component tokens the utilities sheet reads); each origam component brings its own component tokens with it, found in its SFC and in the DS modules it imports.
+     * @description
+     * Consequence: application CSS that reads a component token (`var(--origam-card---padding)`) on a page that never renders that component gets nothing, and its `var()` fallback applies. Render the component, or set the value yourself.
      *
      * @default false
      ********************************************************/
@@ -178,6 +180,13 @@ export interface IOrigamNuxtRuntimeConfig {
     cookieMaxAge: number
     locale?: ILocaleOptions
     icons?: TNuxtIconOptions
+    /*********************************************************
+     * lite (#1911)
+     *
+     * @description
+     * The client plugin keeps the theme `<style>` blocks after the per-component token sheets.
+     ********************************************************/
+    lite?: boolean
 }
 
 /*********************************************************

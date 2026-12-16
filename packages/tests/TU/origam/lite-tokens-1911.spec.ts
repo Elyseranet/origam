@@ -18,7 +18,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { build } from 'vite'
 import type { Rolldown } from 'vite'
 
-import { createLiteTokenIndex, liteTokensVitePlugin, parseTokenSheet, tokenHead } from '../../../ds/src/nuxt/lite-tokens'
+import { createLiteTokenState, liteTokensVitePlugin, parseTokenSheet, tokenHead } from '../../../ds/src/nuxt/lite-tokens'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const FIXTURE = resolve(HERE, '../fixtures/lite-entry')
@@ -31,7 +31,9 @@ const BUDGET_TOKENS_CSS_GZ = 16 * KIB
 const read = (name: string) => readFileSync(resolve(TOKENS, `${name}.css`), 'utf8')
 const gz = (css: string) => gzipSync(css, {level: 9}).length
 const text = (source: string | Uint8Array) => typeof source === 'string' ? source : Buffer.from(source).toString('utf8')
-const index = createLiteTokenIndex(TOKENS, COMPONENTS)
+const state = createLiteTokenState(TOKENS, COMPONENTS)
+const index = state.index
+const stripComments = (code: string) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1')
 
 describe('découpage des feuilles de jetons (#1911)', () => {
     it('baseline + blocs par composant recomposent toutes les déclarations de light et dark', () => {
@@ -74,6 +76,50 @@ describe('découpage des feuilles de jetons (#1911)', () => {
         }
         expect(index.headsFor(resolve(COMPONENTS, 'Btn/OrigamBtnGroup.vue'))).toContain('btn-group')
     })
+
+    it('un jeton de composant nommé dans un module TS du DS suit le SFC qui importe ce module (Masonry -> grid.const)', () => {
+        expect(index.headsFor(resolve(COMPONENTS, 'Masonry/OrigamMasonry.vue'))).toContain('grid')
+        const named = new Map<string, Set<string>>()
+        for (const layer of ['consts', 'composables', 'utils']) {
+            for (const rel of readdirSync(resolve(DS, layer), {recursive: true, encoding: 'utf8'})) {
+                if (!rel.endsWith('.ts') || rel.endsWith('.d.ts')) continue
+                const file = resolve(DS, layer, rel)
+                const heads = [...stripComments(readFileSync(file, 'utf8')).matchAll(/--origam-[\w-]+/g)].map(([n]) => tokenHead(n)).filter((h) => index.css(h))
+                if (heads.length) named.set(file, new Set(heads))
+            }
+        }
+        expect(named.size).toBeGreaterThan(0)
+        let checked = 0
+        for (const rel of readdirSync(COMPONENTS, {recursive: true, encoding: 'utf8'}).filter((f) => /Origam\w+\.vue$/.test(f))) {
+            const sfc = resolve(COMPONENTS, rel)
+            const heads = new Set(index.headsFor(sfc))
+            for (const [, spec] of readFileSync(sfc, 'utf8').matchAll(/from\s+['"](\.{1,2}\/[^'"]+)['"]/g)) {
+                const target = named.get(resolve(dirname(sfc), `${spec}.ts`))
+                for (const head of target ?? []) {
+                    checked++
+                    expect(heads.has(head), `${rel} importe ${spec} qui nomme ${head}`).toBe(true)
+                }
+            }
+        }
+        expect(checked).toBeGreaterThan(0)
+    })
+
+    it('les jetons que lit la feuille utilitaire restent dans la baseline (.origam--skeleton)', () => {
+        const baselineNames = new Set(parseTokenSheet(index.baseline).flatMap((r) => r.decls.map(([n]) => n)))
+        const declared = new Set(['light', 'dark'].flatMap((s) => parseTokenSheet(read(s)).flatMap((r) => r.decls.map(([n]) => n))))
+        const read_ = [...new Set([...read('origam-utilities').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/var\((--origam-[\w-]+)/g)].map((m) => m[1]))].filter((n) => declared.has(n))
+        expect(read_.some((n) => n.startsWith('--origam-skeleton---'))).toBe(true)
+        for (const name of read_) expect(baselineNames.has(name), name).toBe(true)
+    })
+
+    it('le module virtuel ignore la requête que Vite ajoute (?direct, ?inline&used)', () => {
+        const plugin = liteTokensVitePlugin(state, COMPONENTS)
+        const load = plugin.load as (id: string) => string | undefined
+        expect(index.css('btn').length).toBeGreaterThan(0)
+        for (const query of ['', '?direct', '?inline&used']) {
+            expect(load(`\0virtual:origam-tokens/btn.css${query}`), query).toBe(index.css('btn'))
+        }
+    })
 })
 
 describe('build lite de la fixture (#1911)', () => {
@@ -83,7 +129,7 @@ describe('build lite de la fixture (#1911)', () => {
         const result = await build({
             configFile: resolve(FIXTURE, 'vite.config.ts'),
             logLevel: 'silent',
-            plugins: [liteTokensVitePlugin(index, COMPONENTS)],
+            plugins: [liteTokensVitePlugin(state, COMPONENTS)],
             build: {write: false}
         }) as Rolldown.RolldownOutput
         css = result.output.filter((o) => o.fileName.endsWith('.css')).map((o) => o.type === 'chunk' ? o.code : text(o.source)).join('\n')

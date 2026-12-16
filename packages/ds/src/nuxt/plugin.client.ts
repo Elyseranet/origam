@@ -10,6 +10,7 @@ import { nuxtIconsOptions } from '../utils/Commons/nuxt-icons.util'
 import { nuxtLocaleOptions } from '../utils/Commons/nuxt-locale.util'
 
 import { isModePinned, knownBrand } from '../utils/Commons/apply-theme.util'
+import { keepThemeStylesLast } from '../utils/Commons/lite-style-order.util'
 
 import type { TMode, TTheme } from '../types/Commons/theme.type'
 
@@ -62,6 +63,7 @@ export default defineNuxtPlugin({
         // flipping to real viewport metrics only once the DOM is stable.
         const themes = config.themes ?? []
         const code = { highlighter: () => import('#origam-shiki') }
+        if (config.lite) keepThemeStylesLast(document)
         const origam = createOrigam({ themes, ssr: true, code, ...nuxtLocaleOptions(config), ...nuxtIconsOptions(config) })
         nuxtApp.vueApp.use(origam)
 

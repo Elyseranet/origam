@@ -13,10 +13,22 @@ export interface ITokenRule {
  * ILiteTokenIndex (#1911)
  *
  * @description
- * `baseline`: every declaration whose token is not owned by a component. `css(head)`: the declarations of one component token head, under their original selectors. `headsFor(file)`: the component heads an SFC reads, closed over the `var()` references between heads.
+ * `baseline`: every declaration not moved to a component block. `css(head)`: the declarations of one component token head, under their original selectors. `headsFor(file)`: the component heads an SFC and the DS modules it imports read, closed over the `var()` references between heads.
  ********************************************************/
 export interface ILiteTokenIndex {
     baseline: string
     css: (head: string) => string
     headsFor: (file: string) => string[]
+}
+
+/*********************************************************
+ * ILiteTokenState (#1911)
+ *
+ * @description
+ * The live index, the sheet paths it is built from, and `reload()` to rebuild it after a sheet edit.
+ ********************************************************/
+export interface ILiteTokenState {
+    index: ILiteTokenIndex
+    sheets: string[]
+    reload: () => void
 }

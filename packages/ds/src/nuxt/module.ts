@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
-import { addComponent, addComponentsDir, addImports, addPlugin, addTemplate, addVitePlugin, createResolver, defineNuxtModule, tryResolveModule } from '@nuxt/kit'
+import { addComponent, addComponentsDir, addImports, addPlugin, addTemplate, addVitePlugin, createResolver, defineNuxtModule, tryResolveModule, updateTemplates } from '@nuxt/kit'
 // `NuxtModule` is imported from `@nuxt/schema`, not `@nuxt/kit`: kit uses the
 // type internally but does not re-export it. It is needed to ANNOTATE the
 // default export below — without the annotation TypeScript infers a type it
@@ -15,7 +15,7 @@ import type { IOrigamTheme } from '../interfaces/Commons/theme.interface'
 import { LITE_TOKENS_BASELINE_FILE } from '../consts/Commons/lite-tokens.const'
 import { origamTheme } from '../themes/origam.theme'
 
-import { createLiteTokenIndex, liteTokensVitePlugin } from './lite-tokens'
+import { createLiteTokenState, liteTokensVitePlugin } from './lite-tokens'
 
 const MODULE_NAME = 'origam-nuxt'
 const CONFIG_KEY = 'origam'
@@ -223,10 +223,10 @@ const origamNuxtModule: NuxtModule<IOrigamNuxtModuleOptions, IOrigamNuxtModuleOp
          ********************************************************/
         const lite = options.lite ?? DEFAULTS.lite
         if (lite) {
-            const index = createLiteTokenIndex(resolver.resolve('../assets/css/tokens'), resolver.resolve('../components'))
-            const baseline = addTemplate({filename: LITE_TOKENS_BASELINE_FILE, getContents: () => index.baseline, write: true})
+            const state = createLiteTokenState(resolver.resolve('../assets/css/tokens'), resolver.resolve('../components'))
+            const baseline = addTemplate({filename: LITE_TOKENS_BASELINE_FILE, getContents: () => state.index.baseline, write: true})
             registerStyleSheets(nuxt, includeUtilities, [baseline.dst])
-            addVitePlugin(liteTokensVitePlugin(index, resolver.resolve('../components')))
+            addVitePlugin(liteTokensVitePlugin(state, resolver.resolve('../components'), () => updateTemplates({filter: (template) => template.filename === LITE_TOKENS_BASELINE_FILE})))
         } else {
             registerStyleSheets(nuxt, includeUtilities, ['origam/tokens/css/light', 'origam/tokens/css/dark'])
         }
@@ -269,7 +269,8 @@ const origamNuxtModule: NuxtModule<IOrigamNuxtModuleOptions, IOrigamNuxtModuleOp
             modeCookieName,
             cookieMaxAge,
             locale: options.locale,
-            icons: options.icons
+            icons: options.icons,
+            lite
         }
     }
 })
