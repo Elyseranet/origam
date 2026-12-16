@@ -26,7 +26,7 @@
 
 		<template v-if="hasFilter">
 			<origam-expand-x key="filter">
-				<div
+				<span
 						v-show="isSelected"
 						class="origam-chip__filter"
 				>
@@ -36,11 +36,11 @@
 					>
 						<origam-icon :icon="filterIcon"/>
 					</slot>
-				</div>
+				</span>
 			</origam-expand-x>
 		</template>
 
-		<div
+		<span
 				v-if="hasPrepend"
 				key="prepend"
 				class="origam-chip__prepend"
@@ -62,9 +62,9 @@
 						:icon="prependIcon"
 				/>
 			</slot>
-		</div>
+		</span>
 
-		<div
+		<span
 				class="origam-chip__content"
 				data-no-activator=""
 		>
@@ -74,9 +74,9 @@
 			>
 				{{ text }}
 			</slot>
-		</div>
+		</span>
 
-		<div
+		<span
 				v-if="hasAppend"
 				key="append"
 				class="origam-chip__append"
@@ -98,7 +98,7 @@
 						:icon="appendIcon"
 				/>
 			</slot>
-		</div>
+		</span>
 
 		<origam-btn
 				v-if="hasClose"
