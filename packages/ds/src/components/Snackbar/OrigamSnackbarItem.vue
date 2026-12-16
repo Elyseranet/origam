@@ -334,7 +334,7 @@
       font-weight: 600;
       cursor: pointer;
       padding: 4px 8px;
-      border-radius: 4px;
+      border-radius: var(--origam-snackbar-item__action---border-radius, 4px);
 
       &:hover {
         background-color: var(--origam-snackbar-item__action--hover---background-color, rgba(0, 0, 0, 0.04));
