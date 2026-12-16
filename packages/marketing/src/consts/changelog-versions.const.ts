@@ -18,6 +18,20 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.20',
+        date: '2026-12-16',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25020.summary',
+        summaryFallback: '1 addition, 1 change and 1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v25020.h1', textFallback: 'Module Nuxt en lite: true : la feuille d\'entrée ne porte plus les jetons de tous les composants.' },
+            { type: 'added', textKey: 'changelog.versions.v25020.h2', textFallback: 'Option lite: { includeTokens: [\'card\'] } du module Nuxt : elle force des familles de jetons de composant dans la feuille d\'entrée, pour le CSS d\'une…' },
+            { type: 'changed', textKey: 'changelog.versions.v25020.h3', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.19',
         date: '2026-12-16',
         type: 'patch',
