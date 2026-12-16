@@ -46,22 +46,82 @@ interface IServerSheet {
     left: number
 }
 
-const serverSheets = new WeakMap<Document, IServerSheet[]>()
+interface IServerState {
+    list: IServerSheet[]
+
+    count: number
+
+    dirty: boolean
+
+    watcher: MutationObserver | null
+}
+
+const serverSheets = new WeakMap<Document, IServerState>()
+
+function isServerTag (node: Node): boolean {
+    return node instanceof Element && node.id === SHARED_STYLE_TAG_ID
+}
+
+/*********************************************************
+ * @description
+ * `count` is monotonic (`list.length + 1` repeated an id once a tag was removed) and
+ * `dirty` means a server tag may be waiting. Once the first scan is done, a document is rescanned only when `<head>` received a
+ * `<style id="origam-style-shared">` since (#1932). `takeRecords()` answers
+ * synchronously, so a tag inserted a line ago is seen, and a mount with nothing new
+ * costs no tree walk. The first scan does one.
+ * shortcut: only `<head>` is watched; a server tag put in `<body>` after the first
+ * scan is not adopted. Watch `documentElement` (subtree) if that case appears.
+ ********************************************************/
+function stateFor (doc: Document): IServerState {
+    let state = serverSheets.get(doc)
+
+    if (state) return state
+
+    const Observer = doc.defaultView?.MutationObserver
+    const created: IServerState = { list: [], count: 0, dirty: true, watcher: null }
+    const mark = (records: MutationRecord[]) => {
+        if (records.some((record) => Array.from(record.addedNodes).some(isServerTag))) created.dirty = true
+    }
+
+    if (Observer && doc.head) {
+        created.watcher = new Observer(mark)
+        created.watcher.observe(doc.head, { childList: true })
+    }
+
+    state = created
+    serverSheets.set(doc, state)
+
+    return state
+}
 
 function adoptServerSheets (doc: Document): IServerSheet[] {
-    const list = (serverSheets.get(doc) ?? []).filter((server) => server.el.isConnected)
+    const state = stateFor(doc)
+
+    if (state.watcher) {
+        const records = state.watcher.takeRecords()
+
+        if (records.some((record) => Array.from(record.addedNodes).some(isServerTag))) state.dirty = true
+    } else {
+        state.dirty = true
+    }
+
+    if (!state.dirty) return state.list
+
+    state.dirty = false
+
     const own = sheets.get(doc)?.el
+
+    state.list = state.list.filter((server) => server.el.isConnected)
 
     doc.querySelectorAll<HTMLStyleElement>(`style#${SHARED_STYLE_TAG_ID}`).forEach((el) => {
         if (el === own) return
 
-        el.id = list.length ? `${SSR_ADOPTED_STYLE_TAG_ID}-${list.length + 1}` : SSR_ADOPTED_STYLE_TAG_ID
-        list.push({ el, bySelector: null, left: 0 })
+        state.count++
+        el.id = state.count === 1 ? SSR_ADOPTED_STYLE_TAG_ID : `${SSR_ADOPTED_STYLE_TAG_ID}-${state.count}`
+        state.list.push({ el, bySelector: null, left: 0 })
     })
 
-    serverSheets.set(doc, list)
-
-    return list
+    return state.list
 }
 
 /*********************************************************
