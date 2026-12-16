@@ -543,7 +543,6 @@ export type TTokenName =
   | '--origam-btn---padding-xs'
   | '--origam-btn---position'
   | '--origam-btn---text-decoration'
-  | '--origam-btn---text-indent'
   | '--origam-btn---transition-duration'
   | '--origam-btn---transition-easing'
   | '--origam-btn---width'

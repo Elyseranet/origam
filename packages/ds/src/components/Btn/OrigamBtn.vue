@@ -634,7 +634,7 @@
 		letter-spacing: var(--origam-btn---letter-spacing);
 		line-height: var(--origam-btn---line-height);
 		text-decoration: var(--origam-btn---text-decoration);
-		text-indent: var(--origam-btn---text-indent);
+		text-indent: var(--origam-btn---letter-spacing);
 
 		transition-property: box-shadow, transform, opacity, background;
 		transition-duration: var(--origam-btn---transition-duration, 0.28s);
