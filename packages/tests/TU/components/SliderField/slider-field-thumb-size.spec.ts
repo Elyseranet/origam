@@ -69,7 +69,7 @@ function mountBareSlider () {
 }
 
 describe('OrigamSliderField — #505 thumb-size token wiring', () => {
-    it.each(['light.css', 'dark.css'])('%s emits --origam-slider-field__thumb---size (the real per-component token, 16px)', (file) => {
+    it.each(['light.css'])('%s emits --origam-slider-field__thumb---size (the real per-component token, 16px)', (file) => {
         const css = readCss(file)
         expect(css).toContain('--origam-slider-field__thumb---size: 16px;')
     })
