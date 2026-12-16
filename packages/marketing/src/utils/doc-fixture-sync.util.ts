@@ -33,6 +33,8 @@ import type { TReferenceKind } from '../types/api-reference.type'
 import { buildCategoryRows } from './catalog-category.util'
 import { fetchEffectiveCategories } from './catalog-queries.util'
 
+const SYNC_ALGORITHM = 'sync-orphan-absent-entries-v1'
+
 const blank = (): IFixtureSyncCounts => ({ created: 0, updated: 0, unchanged: 0, orphaned: 0 })
 
 /**
@@ -40,7 +42,7 @@ const blank = (): IFixtureSyncCounts => ({ created: 0, updated: 0, unchanged: 0,
  * restore the editorial lock for records that carry it. Runs against the caller's
  * EntityManager (wrap it in a transaction upstream). Returns aggregated counts.
  */
-export async function syncFixtures (manager: EntityManager, records: IFixtureRecord[]): Promise<IFixtureSyncCounts> {
+export async function syncFixtures (manager: EntityManager, records: IFixtureRecord[], scope: IFixtureRecord[] = records): Promise<IFixtureSyncCounts> {
     const total = blank()
 
     for (const record of records) {
@@ -62,6 +64,23 @@ export async function syncFixtures (manager: EntityManager, records: IFixtureRec
         }
     }
 
+    // #1703 — ingestFull only orphans CHILDREN of a record it sees. An entry that left the fixtures
+    // (merged, renamed) was never visited, so it stayed live forever. `scope` is the full fixture set
+    // (a sampled sync passes the unsampled one, so unsampled entries are not mistaken for removed ones).
+    // Never hard-deletes; an editorial lock (`edited_by_user`) is left alone.
+    const seen = new Map<string, Set<string>>()
+    for (const { entry } of scope) {
+        if (!seen.has(entry.kind)) seen.set(entry.kind, new Set())
+        seen.get(entry.kind)!.add(entry.slug)
+    }
+    for (const [kind, slugs] of seen) {
+        for (const row of await manager.find(DocEntry, { where: { kind } })) {
+            if (slugs.has(row.slug) || row.edited_by_user || row.orphaned_at !== null) continue
+            await manager.update(DocEntry, { id: row.id }, { orphaned_at: new Date() })
+            total.orphaned++
+        }
+    }
+
     return total
 }
 
@@ -73,6 +92,9 @@ export async function syncFixtures (manager: EntityManager, records: IFixtureRec
  */
 export function fixtureHash (contentsByKind: Record<string, string | null | undefined>): string {
     const h = createHash('sha256')
+    // Bump when syncFixtures learns to repair what older versions left behind: every DB resyncs once.
+    h.update(SYNC_ALGORITHM)
+    h.update('\0')
     for (const kind of DOC_KINDS) {
         h.update(kind)
         h.update('\0')

@@ -128,16 +128,21 @@ export default defineNitroPlugin(async () => {
 
         // ── Base PEUPLÉE (ou vide sans SQL) : sync idempotent des fixtures ───
         const records = []
+        const scope = []
         for (const kind of DOC_KINDS) {
             const text = texts[kind]
             if (!text) continue
             const fixture = JSON.parse(text)
+            for (const rec of fixture.entries ?? []) scope.push(rec)
             for (const rec of sampleFixtureRecords(fixture.entries ?? [], sample)) records.push(rec)
         }
 
+        // Content and hash commit together: a crash or a concurrent reader never sees one without the other.
         const counts = await ds.transaction(async (manager) => {
-            const synced = await syncFixtures(manager, records)
+            const synced = await syncFixtures(manager, records, scope)
             await syncDocCategories(manager)
+            await writeMeta(manager, DOC_META_KEYS.SEED_FIXTURE_HASH, hash)
+            await writeMeta(manager, DOC_META_KEYS.SEED_SAMPLE_PERCENT, String(sample))
             return synced
         })
 
@@ -152,8 +157,6 @@ export default defineNitroPlugin(async () => {
             status: 'success',
             error: null,
         })
-        await writeMeta(ds.manager, DOC_META_KEYS.SEED_FIXTURE_HASH, hash)
-        await writeMeta(ds.manager, DOC_META_KEYS.SEED_SAMPLE_PERCENT, String(sample))
 
         console.info(
             `[db-bootstrap] sync fixtures appliqué (échantillon ${sample} %) — created=${counts.created} updated=${counts.updated} ` +

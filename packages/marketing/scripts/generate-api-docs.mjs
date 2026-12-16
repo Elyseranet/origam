@@ -145,7 +145,7 @@ async function runSeed (manager) {
 
             // Reuse the shared boot-time sync loop (ingestFull + lock restore) so
             // the runtime bootstrap and this script never drift apart.
-            const r = await syncFixtures(manager, records)
+            const r = await syncFixtures(manager, records, fixture.entries ?? [])
             add(c, r); add(total, r)
             console.log(`[${kind}] fixture=${records.length}/${fixture.entries?.length ?? 0} created=${c.created} updated=${c.updated} unchanged=${c.unchanged} orphaned=${c.orphaned}`)
         }
