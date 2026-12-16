@@ -146,6 +146,7 @@
 	import { useLink } from '../../composables/Commons/link.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
+	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
 	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
@@ -227,6 +228,7 @@
 		marginClasses, marginStyles,
 	} = useStateEffect(props, isHover, active, hoverState, activeState)
 	const {sizeClasses, sizeStyles} = useSize(props)
+	const {dimensionStyles} = useDimension(props)
 	const {typographyStyles} = useTypography(props, 'chip')
 	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
@@ -461,6 +463,7 @@
 	const chipStyles = computed(() => {
 		return [
 			sizeStyles.value,
+			dimensionStyles.value,
 			roundedStyles.value,
 			borderStyles.value,
 			paddingStyles.value,
