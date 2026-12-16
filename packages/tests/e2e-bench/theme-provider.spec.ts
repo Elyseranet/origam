@@ -90,4 +90,42 @@ test.describe('OrigamThemeProvider', () => {
         await expect(light).toHaveAttribute('data-mode', 'light')
         expect(await ink(light)).toBe('rgb(27, 17, 39)')
     })
+
+    /**
+     * #1910 -- a provider given only `mode` (no `theme`) under a brand ancestor
+     * keeps the brand: same rendering as its explicit `theme` + `mode` twin.
+     * The brand is emitted by the real `themeToCss`, one named theme per mode,
+     * and its `components` block resolves through `ORIGAM_THEME_DEFAULTS_KEY`.
+     * The probed prop is `size`: the resolver patches only keys known at
+     * `beforeCreate` (registered themes), and the bench registers `origamTheme`
+     * alone, which names `size` for `origam-btn`.
+     */
+    for (const [mode, bg, radius, size] of [
+        ['dark', 'rgb(10, 60, 30)', '10px', 'large'],
+        ['light', 'rgb(200, 220, 240)', '3px', 'x-small']
+    ] as const) {
+        test(`#1910 -- mode="${mode}" without theme keeps the inherited brand`, async ({ page }) => {
+            const sandbox = await openBench(page, [instance('test:ThemeProviderModeOnlyBrand', {}, { id: 'brand' })])
+            const modeOnly = sandbox.locator(`[data-cy="mode-only-${mode}"]`)
+            const explicit = sandbox.locator(`[data-cy="explicit-${mode}"]`)
+            await expect(modeOnly).toBeAttached({ timeout: 5000 })
+
+            await expect.soft(modeOnly).toHaveAttribute('data-theme', 'brand-1910')
+            await expect.soft(modeOnly).toHaveAttribute('data-mode', mode)
+
+            const paint = (l: typeof modeOnly) => l.locator('.origam-btn').evaluate(el => {
+                const cs = getComputedStyle(el)
+                return { token: cs.getPropertyValue('--origam-btn---background-color').trim(), bg: cs.backgroundColor, radius: cs.borderTopLeftRadius, classes: el.className }
+            })
+            const got = await paint(modeOnly)
+            const want = await paint(explicit)
+            expect(want.bg, 'control: the explicit twin paints the brand').toBe(bg)
+            expect.soft(got.token, 'the brand token reaches the sub-tree').toBe(bg)
+            expect.soft(got.bg).toBe(bg)
+            expect.soft(got.radius).toBe(radius)
+            expect.soft(want.radius).toBe(radius)
+            expect.soft(want.classes, 'control').toContain(`origam-btn--size-${size}`)
+            expect.soft(got.classes, 'brand components props apply in the sub-tree').toContain(`origam-btn--size-${size}`)
+        })
+    }
 })

@@ -9,6 +9,8 @@ import { describe, expect, it, vi } from 'vitest'
 
 import OrigamThemeProvider from '@origam/components/ThemeProvider/OrigamThemeProvider.vue'
 import { createOrigam } from '@origam/origam'
+import { ORIGAM_DEFAULTS_KEY, ORIGAM_THEME_DEFAULTS_KEY } from '@origam/consts'
+import { defineComponent, h, inject } from 'vue'
 
 /********************************************************
  *  FIXED DEFECT — inheritAttrs:false without v-bind="$attrs"
@@ -92,6 +94,89 @@ describe('OrigamThemeProvider — mode="auto" under a brand (#1696)', () => {
         const wrapper = mountIn(null, { theme: 'brand-x', mode: 'auto' })
         await wrapper.vm.$nextTick()
         expect(wrapper.attributes('data-mode')).toBe('light')
+        wrapper.unmount()
+    })
+})
+
+/********************************************************
+ *  #1910 — a provider given only `mode` keeps the inherited brand
+ *
+ *  Attributes and the resolved theme name only; the computed paint is asserted
+ *  in e2e-bench/theme-provider.spec.ts (jsdom never resolves var(), #398).
+ ********************************************************/
+describe('OrigamThemeProvider — mode without theme under a brand (#1910)', () => {
+    const mountIn = (ancestor: Record<string, string>, props: Record<string, unknown>, options: Record<string, unknown> = {}) => {
+        const host = document.createElement('div')
+        for (const [k, v] of Object.entries(ancestor)) host.setAttribute(k, v)
+        document.body.appendChild(host)
+        return mount(OrigamThemeProvider, { props, attachTo: host, ...options })
+    }
+
+    it('writes the closest ancestor brand next to the requested mode', async () => {
+        const wrapper = mountIn({ 'data-theme': 'brand-x', 'data-mode': 'light' }, { mode: 'dark' })
+        await wrapper.vm.$nextTick()
+        expect(wrapper.attributes('data-theme')).toBe('brand-x')
+        expect(wrapper.attributes('data-mode')).toBe('dark')
+        wrapper.unmount()
+    })
+
+    it('works the other way round: light inside a dark brand page', async () => {
+        const wrapper = mountIn({ 'data-theme': 'brand-x', 'data-mode': 'dark' }, { mode: 'light' })
+        await wrapper.vm.$nextTick()
+        expect(wrapper.attributes('data-theme')).toBe('brand-x')
+        expect(wrapper.attributes('data-mode')).toBe('light')
+        wrapper.unmount()
+    })
+
+    it('a built-in light/dark ancestor theme is not copied (it would override the mode)', async () => {
+        const wrapper = mountIn({ 'data-theme': 'dark', 'data-mode': 'dark' }, { mode: 'light' })
+        await wrapper.vm.$nextTick()
+        expect(wrapper.attributes('data-theme')).toBeUndefined()
+        expect(wrapper.attributes('data-mode')).toBe('light')
+        wrapper.unmount()
+    })
+
+    it('an explicit theme still wins over the ancestor brand', async () => {
+        const wrapper = mountIn({ 'data-theme': 'brand-x' }, { theme: 'brand-y', mode: 'dark' })
+        await wrapper.vm.$nextTick()
+        expect(wrapper.attributes('data-theme')).toBe('brand-y')
+        wrapper.unmount()
+    })
+
+    it('mode="auto" without theme writes nothing (the sub-tree inherits)', async () => {
+        const wrapper = mountIn({ 'data-theme': 'brand-x', 'data-mode': 'dark' }, {})
+        await wrapper.vm.$nextTick()
+        expect(wrapper.attributes('data-theme')).toBeUndefined()
+        expect(wrapper.attributes('data-mode')).toBeUndefined()
+        wrapper.unmount()
+    })
+
+    it('follows the ancestor brand when it changes', async () => {
+        const wrapper = mountIn({ 'data-theme': 'brand-x', 'data-mode': 'light' }, { mode: 'dark' })
+        await wrapper.vm.$nextTick()
+        wrapper.element.parentElement?.setAttribute('data-theme', 'brand-z')
+        await new Promise(resolve => setTimeout(resolve, 0))
+        await wrapper.vm.$nextTick()
+        expect(wrapper.attributes('data-theme')).toBe('brand-z')
+        wrapper.unmount()
+    })
+
+    it('re-applies the inherited brand component defaults for the requested mode', async () => {
+        const resolver = vi.fn((brand: string, mode?: string) => ({ 'origam-btn': { density: `${brand}:${mode}` } }))
+        // The scoped defaults are a lazy computed: a child has to read them.
+        const Reader = defineComponent({
+            setup () {
+                const defaults = inject(ORIGAM_DEFAULTS_KEY)
+                return () => h('span', JSON.stringify(defaults?.value))
+            }
+        })
+        const wrapper = mountIn({ 'data-theme': 'brand-x', 'data-mode': 'light' }, { mode: 'dark' }, {
+            slots: { default: () => h(Reader) },
+            global: { provide: { [ORIGAM_THEME_DEFAULTS_KEY as symbol]: resolver } }
+        })
+        await wrapper.vm.$nextTick()
+        expect(resolver).toHaveBeenLastCalledWith('brand-x', 'dark')
+        expect(wrapper.text()).toContain('brand-x:dark')
         wrapper.unmount()
     })
 })
