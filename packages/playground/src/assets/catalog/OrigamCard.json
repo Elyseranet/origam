@@ -1204,7 +1204,7 @@
     {
       "name": "to",
       "label": "to",
-      "tsType": "string | $ | Y | undefined",
+      "tsType": "string | Rr | Pr | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
