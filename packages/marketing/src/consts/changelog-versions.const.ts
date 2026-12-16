@@ -18,6 +18,21 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.16',
+        date: '2026-12-16',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25016.summary',
+        summaryFallback: '1 change and 3 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v25016.h1', textFallback: 'OrigamBtn en lien (to) : un :active="false" explicite désactive l\'état actif sur la page ciblée.' },
+            { type: 'changed', textKey: 'changelog.versions.v25016.h2', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'fixed', textKey: 'changelog.versions.v25016.h3', textFallback: 'OrigamBtn : le text-indent de __content suit l\'interlettrage réel du bouton.' },
+            { type: 'fixed', textKey: 'changelog.versions.v25016.h4', textFallback: 'OrigamChip : __filter, __prepend, __content et __append sont rendus en <span> au lieu de <div>.' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.15',
         date: '2026-12-16',
         type: 'patch',

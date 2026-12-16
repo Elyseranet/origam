@@ -16,6 +16,18 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.16] - 2026-12-16
+
+### Fixed
+
+- `OrigamBtn` en lien (`to`) : un `:active="false"` explicite désactive l'état actif sur la page ciblée. Sans `active`, le bouton reste actif sur la route exacte (#1921).
+- `OrigamBtn` : le `text-indent` de `__content` suit l'interlettrage réel du bouton. Avec `letter-spacing="normal"`, le retrait passe de 1,07 px à 0 sur un bouton de 12 px. Le rendu par défaut est inchangé (#1915).
+- `OrigamChip` : `__filter`, `__prepend`, `__content` et `__append` sont rendus en `<span>` au lieu de `<div>`. Un chip peut se placer dans un `<p>` sans casser l'hydratation. La taille du chip est inchangée (#1928). Un chip avec avatar reste concerné : voir #1941.
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- Le jeton `--origam-btn---text-indent` est supprimé. Une surcharge de ce jeton est ignorée : le retrait se règle désormais par `letter-spacing` (#1915).
+
 ## [2.50.15] - 2026-12-16
 
 ### Fixed
