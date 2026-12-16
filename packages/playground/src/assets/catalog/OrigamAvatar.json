@@ -241,7 +241,7 @@
       "tsType": "string | undefined",
       "runtimeType": "String",
       "required": false,
-      "defaultValue": "div",
+      "defaultValue": "span",
       "hasFactoryDefault": false,
       "control": "text",
       "source": "types"

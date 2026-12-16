@@ -76,8 +76,8 @@ const SCENES: Record<number, ReturnType<typeof n>> = {
     // each, all sizes + image / icon / text. Scene 18: a chip with an avatar in a <p> vs outside.
     17: h('div', COLUMN, [
         ...['x-small', 'small', 'default', 'large', 'x-large'].flatMap(size => [
-            n('OrigamAvatar', { size, text: 'AP', bgColor: 'primary' }, undefined, { id: `av-${size}` }),
-            n('OrigamAvatar', { size, text: 'AP', bgColor: 'primary', tag: 'div' }, undefined, { id: `ref-${size}` })
+            n('OrigamAvatar', { id: `av-${size}`, size, text: 'AP', bgColor: 'primary' }),
+            n('OrigamAvatar', { id: `ref-${size}`, size, text: 'AP', bgColor: 'primary', tag: 'div' })
         ]),
         n('OrigamAvatar', { id: 'av-image', image: DEMO_AVATAR_IMAGE, bgColor: 'primary' }),
         n('OrigamAvatar', { id: 'ref-image', image: DEMO_AVATAR_IMAGE, bgColor: 'primary', tag: 'div' }),
@@ -344,11 +344,9 @@ test.describe('OrigamAvatar', () => {
             const w = el.querySelector('.origam-avatar__wrapper')!.getBoundingClientRect()
             return { tag: el.tagName, w: r.width, h: r.height, ww: w.width, wh: w.height, display: getComputedStyle(el).display, divs: el.querySelectorAll('div').length }
         }, id)
-        const out: Record<string, unknown> = {}
-        for (const id of ids) {
-            const a = await measure(`av-${id}`)
-            const b = await measure(`ref-${id}`)
-            out[id] = { a, b }
+        const boxes = await Promise.all(ids.map(async id => ({ id, a: await measure(`av-${id}`), b: await measure(`ref-${id}`) })))
+        console.log('AVATAR_BOX', JSON.stringify(boxes.map(({ id, a, b }) => `${id}: ${a.tag} ${a.w}x${a.h} wrapper ${a.ww}x${a.wh} divs=${a.divs} | ref ${b.w}x${b.h} wrapper ${b.ww}x${b.wh}`)))
+        for (const { a, b } of boxes) {
             expect(a.tag).toBe('SPAN')
             expect(b.tag).toBe('DIV')
             expect(a.divs).toBe(0)
@@ -358,7 +356,6 @@ test.describe('OrigamAvatar', () => {
             expect(Math.abs(a.wh - b.wh)).toBeLessThanOrEqual(0.5)
             expect(a.display).toBe(b.display)
         }
-        console.log('AVATAR_BOX', JSON.stringify(out))
     })
 
     // #1941 — a chip with avatars inside a <p>: nothing leaves the paragraph, box = reference.
