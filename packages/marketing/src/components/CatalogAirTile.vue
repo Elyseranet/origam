@@ -27,8 +27,7 @@ import type { ICatalogAirTileProps } from '~/interfaces/catalog-air.interface'
  * Une tuile d'air (#1680) : un décor 2×1 sans contenu, qui aère la mosaïque. Pastel, texture et côté se déduisent du rang
  * (cf. `catalog-air.util.ts`) ; la mosaïque lui pose `aria-hidden` et `inert`. Aucun lien, aucun bouton, `pointer-events: none`.
  * Les calques sont des `origam-img` (`alt=""`, chargement paresseux) ; seul le calque du mode courant est affiché,
- * l'autre est en `display: none`. 
- * shortcut: `OrigamImg` pose un `IntersectionObserver` et un `aria-label=""` par calque et charge d'emblée 14 calques sur 31 malgré le pli (/components), voir #1725 ; à retirer quand le DS est corrigé.
+ * l'autre est en `display: none`.
  ********************************************************/
 const props = defineProps<ICatalogAirTileProps>()
 
