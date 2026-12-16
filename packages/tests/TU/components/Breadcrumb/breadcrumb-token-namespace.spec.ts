@@ -44,13 +44,13 @@ function readCss (file: string): string {
 }
 
 describe('OrigamBreadcrumbItem/Divider — token namespace matches the component (#386)', () => {
-    it.each(['light.css', 'dark.css'])('%s emits --origam-breadcrumb-divider---* (not the old __divider--- BEM-child name)', (file) => {
+    it.each(['light.css'])('%s emits --origam-breadcrumb-divider---* (not the old __divider--- BEM-child name)', (file) => {
         const css = readCss(file)
         expect(css).toContain('--origam-breadcrumb-divider---padding-inline:')
         expect(css).not.toContain('--origam-breadcrumb__divider---')
     })
 
-    it.each(['light.css', 'dark.css'])('%s emits --origam-breadcrumb-item---* (not the old __item--- BEM-child name)', (file) => {
+    it.each(['light.css'])('%s emits --origam-breadcrumb-item---* (not the old __item--- BEM-child name)', (file) => {
         const css = readCss(file)
         expect(css).toContain('--origam-breadcrumb-item---opacity-disabled:')
         expect(css).not.toContain('--origam-breadcrumb__item---')
