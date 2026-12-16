@@ -119,6 +119,44 @@ function resolveModule (from: string, spec: string): string | null {
 }
 
 /*********************************************************
+ * byCodeUnit (#1911)
+ *
+ * @description
+ * Explicit code-unit comparator: same order as the default sort, without locale dependence.
+ ********************************************************/
+function byCodeUnit (a: string, b: string): number {
+    return a < b ? -1 : a > b ? 1 : 0
+}
+
+function buildTokenRefs (rules: ITokenRule[], isComponentHead: (head: string) => boolean): Map<string, Set<string>> {
+    const refs = new Map<string, Set<string>>()
+    for (const rule of rules) {
+        for (const [name, value] of rule.decls) {
+            const head = tokenHead(name)
+            if (!isComponentHead(head)) continue
+            if (!refs.has(head)) refs.set(head, new Set())
+            for (const [ref] of value.matchAll(LITE_TOKENS_NAME_REGEX)) {
+                const refHead = tokenHead(ref)
+                if (refHead !== head && isComponentHead(refHead)) refs.get(head)!.add(refHead)
+            }
+        }
+    }
+    return refs
+}
+
+function readUtilitiesSeeds (utilitiesPath: string): string[] {
+    if (!existsSync(utilitiesPath)) return []
+    return [...readFileSync(utilitiesPath, 'utf8').replace(LITE_TOKENS_COMMENT_REGEX, '').matchAll(LITE_TOKENS_NAME_REGEX)].map(([n]) => tokenHead(n))
+}
+
+function assertKnownFamilies (includeTokens: string[], refs: Map<string, Set<string>>): void {
+    const unknown = includeTokens.filter((head) => !refs.has(head))
+    if (unknown.length) {
+        throw new Error(`[origam] \`lite.includeTokens\`: unknown token family ${unknown.map((h) => `"${h}"`).join(', ')}. Valid names: ${[...refs.keys()].sort(byCodeUnit).join(', ')}`)
+    }
+}
+
+/*********************************************************
  * createLiteTokenIndex (#1911)
  *
  * @description
@@ -138,18 +176,7 @@ export function createLiteTokenIndex (tokensDir: string, componentsDir: string, 
     const isComponentHead = (head: string) => components.some((c) => head === c || head.startsWith(`${c}-`))
     const srcRoot = `${dirname(componentsDir)}/`
 
-    const refs = new Map<string, Set<string>>()
-    for (const rule of rules) {
-        for (const [name, value] of rule.decls) {
-            const head = tokenHead(name)
-            if (!isComponentHead(head)) continue
-            if (!refs.has(head)) refs.set(head, new Set())
-            for (const [ref] of value.matchAll(LITE_TOKENS_NAME_REGEX)) {
-                const refHead = tokenHead(ref)
-                if (refHead !== head && isComponentHead(refHead)) refs.get(head)!.add(refHead)
-            }
-        }
-    }
+    const refs = buildTokenRefs(rules, isComponentHead)
 
     const close = (seeds: string[]): Set<string> => {
         const found = new Set<string>()
@@ -163,14 +190,8 @@ export function createLiteTokenIndex (tokensDir: string, componentsDir: string, 
         return found
     }
 
-    const utilitiesPath = join(tokensDir, LITE_TOKENS_UTILITIES_SHEET)
-    const utilitiesSeeds = existsSync(utilitiesPath)
-        ? [...readFileSync(utilitiesPath, 'utf8').replace(LITE_TOKENS_COMMENT_REGEX, '').matchAll(LITE_TOKENS_NAME_REGEX)].map(([n]) => tokenHead(n))
-        : []
-    const unknown = includeTokens.filter((head) => !refs.has(head))
-    if (unknown.length) {
-        throw new Error(`[origam] \`lite.includeTokens\`: unknown token family ${unknown.map((h) => `"${h}"`).join(', ')}. Valid names: ${[...refs.keys()].sort().join(', ')}`)
-    }
+    const utilitiesSeeds = readUtilitiesSeeds(join(tokensDir, LITE_TOKENS_UTILITIES_SHEET))
+    assertKnownFamilies(includeTokens, refs)
     const baselineHeads = close([...utilitiesSeeds, ...includeTokens])
     const isSplitHead = (head: string) => isComponentHead(head) && !baselineHeads.has(head)
 
@@ -203,7 +224,7 @@ export function createLiteTokenIndex (tokensDir: string, componentsDir: string, 
             seeds.push(...scan.names)
             files.push(...scan.deps)
         }
-        const heads = [...close(seeds)].filter(isSplitHead).sort()
+        const heads = [...close(seeds)].filter(isSplitHead).sort(byCodeUnit)
         headsCache.set(file, heads)
         return heads
     }
