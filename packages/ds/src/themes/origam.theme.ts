@@ -217,7 +217,7 @@ export const origamLightTheme: IOrigamTheme = {
          * (`useStateEffect`, `bgColor` → matching `fg` token) do the job it
          * was built for instead of being pre-empted by a static default.
          ********************************************************/
-        'origam-avatar': { tag: 'div', size: 'default', rounded: 'full' },
+        'origam-avatar': { tag: 'span', size: 'default', rounded: 'full' },
         'origam-badge': { tag: 'div', location: 'top right' },
         'origam-blockquote': { tag: 'blockquote', variant: 'default' },
         'origam-bottom-nav': { tag: 'nav', position: 'start' },
@@ -404,7 +404,7 @@ export const origamDarkTheme: IOrigamTheme = {
          * (`useStateEffect`, `bgColor` → matching `fg` token) do the job it
          * was built for instead of being pre-empted by a static default.
          ********************************************************/
-        'origam-avatar': { tag: 'div', size: 'default', rounded: 'full' },
+        'origam-avatar': { tag: 'span', size: 'default', rounded: 'full' },
         'origam-badge': { tag: 'div', location: 'top right' },
         'origam-blockquote': { tag: 'blockquote', variant: 'default' },
         'origam-bottom-nav': { tag: 'nav', position: 'start' },

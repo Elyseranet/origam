@@ -7,41 +7,42 @@
 			@mouseenter="handleMouseenter"
 			@mouseleave="handleMouseleave"
 	>
-		<div class="origam-avatar__wrapper">
+		<span class="origam-avatar__wrapper">
 			<slot name="default">
 				<template v-if="hasImage">
-					<div class="origam-avatar__image">
+					<span class="origam-avatar__image">
 						<slot name="avatar">
 							<origam-img
 									key="image"
 									cover
 									eager
+									tag="span"
 									v-bind="imageProps"
 							/>
 						</slot>
-					</div>
+					</span>
 				</template>
 
 				<template v-else-if="hasIcon">
-					<div class="origam-avatar__icon">
+					<span class="origam-avatar__icon">
 						<slot name="icon">
 							<origam-icon
 									key="icon"
 									:icon="icon"
 							/>
 						</slot>
-					</div>
+					</span>
 				</template>
 
 				<template v-else-if="hasText">
-					<div class="origam-avatar__text">
+					<span class="origam-avatar__text">
 						<slot name="text">
 							<span>{{ text }}</span>
 						</slot>
-					</div>
+					</span>
 				</template>
 			</slot>
-		</div>
+		</span>
 	</component>
 </template>
 
@@ -76,7 +77,7 @@
 	 * Props resolution with defaults inheritance from parent
 	 * groups (e.g. OrigamAvatarGroup via provideDefaults).
 	 ********************************************************/
-	const props = withDefaults(defineProps<IAvatarProps>(), {tag: 'div', size: 'default'})
+	const props = withDefaults(defineProps<IAvatarProps>(), {tag: 'span', size: 'default'})
 
 	defineEmits<IAvatarEmits>()
 
@@ -352,7 +353,13 @@
 			margin-inline-end: var(--origam-avatar__wrapper---margin-inline-end);
 		}
 
+		&__icon,
+		&__text {
+			display: block;
+		}
+
 		&__image {
+			display: block;
 			width: var(--origam-avatar__image---width);
 			height: var(--origam-avatar__image---height);
 			// OrigamImg paints its <img> with `z-index: -1` (so the
