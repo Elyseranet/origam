@@ -261,13 +261,13 @@ export function liteTokensVitePlugin (state: ILiteTokenState, componentsDir: str
             const imports = state.index.headsFor(id).map((head) => `import "${LITE_TOKENS_VIRTUAL_PREFIX}${head}.css";`)
             return imports.length ? {code: `${code}\n${imports.join('\n')}\n`, map: null} : undefined
         },
-        handleHotUpdate ({file, server}) {
+        handleHotUpdate ({file, server, modules}) {
             if (!state.sheets.includes(file)) return undefined
             state.reload()
             onReload?.()
             const stale = [...server.moduleGraph.idToModuleMap.entries()].filter(([id]) => id.startsWith(VIRTUAL_ID_PREFIX)).map(([, mod]) => mod)
             for (const mod of stale) server.moduleGraph.invalidateModule(mod)
-            return stale
+            return [...modules, ...stale]
         }
     }
 }
