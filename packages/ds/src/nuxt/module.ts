@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
-import { addComponent, addComponentsDir, addImports, addPlugin, createResolver, defineNuxtModule, tryResolveModule } from '@nuxt/kit'
+import { addComponent, addComponentsDir, addImports, addPlugin, addTemplate, addVitePlugin, createResolver, defineNuxtModule, tryResolveModule, updateTemplates } from '@nuxt/kit'
 // `NuxtModule` is imported from `@nuxt/schema`, not `@nuxt/kit`: kit uses the
 // type internally but does not re-export it. It is needed to ANNOTATE the
 // default export below — without the annotation TypeScript infers a type it
@@ -12,7 +12,10 @@ import type { Nuxt, NuxtModule } from '@nuxt/schema'
 import type { IOrigamNuxtModuleOptions } from '../interfaces/Commons/nuxt-module.interface'
 import type { IOrigamTheme } from '../interfaces/Commons/theme.interface'
 
+import { LITE_TOKENS_BASELINE_FILE } from '../consts/Commons/lite-tokens.const'
 import { origamTheme } from '../themes/origam.theme'
+
+import { createLiteTokenState, liteTokensVitePlugin } from './lite-tokens'
 
 const MODULE_NAME = 'origam-nuxt'
 const CONFIG_KEY = 'origam'
@@ -86,11 +89,10 @@ const SCALAR_DEFAULTS = {
  * + component); the per-brand `vars` / default-props blocks are injected on top
  * at runtime by the plugins via `createOrigam({ themes })`.
  */
-function registerStyleSheets (nuxt: Nuxt, includeUtilities: boolean): void {
+function registerStyleSheets (nuxt: Nuxt, includeUtilities: boolean, themeSheets: string[]): void {
     nuxt.options.css = nuxt.options.css || []
     const sheets = [
-        'origam/tokens/css/light',
-        'origam/tokens/css/dark',
+        ...themeSheets,
         ...(includeUtilities ? ['origam/tokens/css/utilities'] : [])
     ]
     if (!nuxt.options.css.includes('origam/tokens/css/primitive')) {
@@ -211,15 +213,25 @@ const origamNuxtModule: NuxtModule<IOrigamNuxtModuleOptions, IOrigamNuxtModuleOp
         // semantic/scale token via `vars` cascades to every component. Load them
         // as CSS here; the per-brand `vars` / default-props blocks are injected
         // on top at runtime by the plugins via `createOrigam({ themes })`.
-        registerStyleSheets(nuxt, includeUtilities)
-
         /*********************************************************
-         * lite (#1384)
+         * lite (#1384, #1911)
          *
          * @description
          * The plugins build the app through `createOrigamCore` (no `import *` of the components, no MDI stylesheet). Both import `#origam-create`, aliased here to the matching entry.
+         * @description
+         * #1911 — the entry stylesheet keeps only the baseline tokens (every non-component declaration of `light.css` / `dark.css`, same selectors); each origam SFC the app compiles imports the token blocks it reads.
          ********************************************************/
-        const lite = options.lite ?? DEFAULTS.lite
+        const liteOption = options.lite ?? DEFAULTS.lite
+        const lite = Boolean(liteOption)
+        const includeTokens = typeof liteOption === 'object' ? liteOption.includeTokens ?? [] : []
+        if (lite) {
+            const state = createLiteTokenState(resolver.resolve('../assets/css/tokens'), resolver.resolve('../components'), includeTokens)
+            const baseline = addTemplate({filename: LITE_TOKENS_BASELINE_FILE, getContents: () => state.index.baseline, write: true})
+            registerStyleSheets(nuxt, includeUtilities, [baseline.dst])
+            addVitePlugin(liteTokensVitePlugin(state, resolver.resolve('../components'), () => updateTemplates({filter: (template) => template.filename === LITE_TOKENS_BASELINE_FILE})))
+        } else {
+            registerStyleSheets(nuxt, includeUtilities, ['origam/tokens/css/light', 'origam/tokens/css/dark'])
+        }
         nuxt.options.alias = nuxt.options.alias || {}
         nuxt.options.alias['#origam-create'] = resolver.resolve(lite ? './create.core' : './create.full')
 
@@ -259,7 +271,8 @@ const origamNuxtModule: NuxtModule<IOrigamNuxtModuleOptions, IOrigamNuxtModuleOp
             modeCookieName,
             cookieMaxAge,
             locale: options.locale,
-            icons: options.icons
+            icons: options.icons,
+            lite
         }
     }
 })

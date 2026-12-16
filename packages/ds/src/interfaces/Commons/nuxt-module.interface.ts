@@ -130,10 +130,14 @@ export interface IOrigamNuxtModuleOptions {
      * Build the app with `createOrigamCore` instead of `createOrigam`: no `import *` of the components and directives, no MDI stylesheet. Themes, PROPS-FIRST, locale, display and SSR styles are unchanged; components come from Nuxt's on-demand auto-import, so only the ones a template uses are bundled.
      * @description
      * Icons become opt-in: add `@mdi/font/css/materialdesignicons.css` to `css` yourself, or pass SVG icons.
+     * @description
+     * #1911 — the entry stylesheet carries only the baseline tokens (semantic, primitive, and the component tokens the utilities sheet reads); each origam component brings its own component tokens with it, found in its SFC and in the DS modules it imports.
+     * @description
+     * Consequence: application CSS that reads a component token (`var(--origam-card---padding)`) on a page that never renders that component gets nothing, and its `var()` fallback applies. List the family in `lite: { includeTokens: ['card'] }` to keep it in the entry stylesheet; an unknown family fails the build.
      *
      * @default false
      ********************************************************/
-    lite?: boolean
+    lite?: boolean | IOrigamLiteOptions
 
     /*********************************************************
      * include (#1384)
@@ -176,6 +180,13 @@ export interface IOrigamNuxtRuntimeConfig {
     cookieMaxAge: number
     locale?: ILocaleOptions
     icons?: TNuxtIconOptions
+    /*********************************************************
+     * lite (#1911)
+     *
+     * @description
+     * The client plugin keeps the theme `<style>` blocks after the per-component token sheets.
+     ********************************************************/
+    lite?: boolean
 }
 
 /*********************************************************
@@ -190,4 +201,16 @@ export interface IOrigamNuxtRuntimeConfig {
 export interface IOrigamNuxtProvide {
     theme: TTheme
     mode: TMode
+}
+
+/*********************************************************
+ * IOrigamLiteOptions (#1911)
+ *
+ * @description
+ * Object form of the Nuxt `lite` option. `lite: {}` behaves as `lite: true`.
+ * @description
+ * `includeTokens`: component token families (the prefix after `--origam-`: `'card'`, `'btn-group'`) kept in the entry stylesheet even when no rendered component reads them. An unknown family fails the build and lists the valid names.
+ ********************************************************/
+export interface IOrigamLiteOptions {
+    includeTokens?: string[]
 }
