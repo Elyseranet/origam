@@ -18,6 +18,18 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.18',
+        date: '2026-12-16',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25018.summary',
+        summaryFallback: '1 addition. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v25018.h1', textFallback: 'OrigamChip accepte les props de dimension (height, minHeight, maxHeight, width, minWidth, maxWidth).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.17',
         date: '2026-12-16',
         type: 'patch',
