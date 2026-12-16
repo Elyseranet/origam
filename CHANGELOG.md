@@ -16,6 +16,12 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.19] - 2026-12-16
+
+### Fixed
+
+- `OrigamThemeProvider` avec seulement `mode` (`theme` reste à `auto`) garde la marque de l'app. Il reprend le `data-theme` de l'ancêtre le plus proche quand celui-ci désigne une marque. Les couleurs, les rayons et les props `components` de la marque s'appliquent dans le mode demandé, comme avec `theme="<marque>" mode="…"`. Un `light` ou `dark` intégré n'est pas recopié. La marque héritée n'est résolue qu'au montage côté client, comme dans le cas inverse corrigé par #1696 (#1910).
+
 ## [2.50.18] - 2026-12-16
 
 ### Added
