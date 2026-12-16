@@ -47,7 +47,6 @@
 
 	const attrs = useAttrs()
 
-	const dataTheme = computed(() => (props.theme === 'auto' ? undefined : props.theme))
 	/*********************************************************
 	 * effectiveMode (#1696)
 	 *
@@ -64,21 +63,45 @@
 	 ********************************************************/
 	const root = ref<HTMLElement | null>(null)
 	const inheritedMode = ref<TModeResolved>()
+	const inheritedBrand = ref<string>()
 	const systemPrefersDark = ensureSystemPreference()
-	const isBrand = computed(() => !['auto', 'light', 'dark'].includes(props.theme))
+	const isBrandName = (name?: string | null): name is string => !!name && !['auto', 'light', 'dark'].includes(name)
 	let observer: MutationObserver | undefined
 
-	function readInheritedMode () {
-		const attr = root.value?.parentElement?.closest('[data-mode]')?.getAttribute('data-mode')
-		inheritedMode.value = attr === 'light' || attr === 'dark' ? attr : undefined
+	function readInherited () {
+		const parent = root.value?.parentElement
+		const mode = parent?.closest('[data-mode]')?.getAttribute('data-mode')
+		const theme = parent?.closest('[data-theme]')?.getAttribute('data-theme')
+		inheritedMode.value = mode === 'light' || mode === 'dark' ? mode : undefined
+		inheritedBrand.value = isBrandName(theme) ? theme : undefined
 	}
 
 	onMounted(() => {
-		readInheritedMode()
-		observer = new MutationObserver(readInheritedMode)
-		observer.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-mode'] })
+		readInherited()
+		observer = new MutationObserver(readInherited)
+		observer.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-mode', 'data-theme'] })
 	})
 	onBeforeUnmount(() => observer?.disconnect())
+
+	/*********************************************************
+	 * effectiveTheme (#1910)
+	 *
+	 * @description
+	 * The mirror of #1696. A provider given only `mode` writes `data-mode` on its
+	 * element, and a brand's mode block is `[data-theme="X"][data-mode="Y"]`: both
+	 * attributes on the SAME element. Without `data-theme` there, the sub-tree got
+	 * the baseline palette of that mode and lost the brand. So when `theme` is
+	 * `auto` and `mode` is concrete, the closest ancestor brand is written here
+	 * too, which renders exactly like `theme="X" mode="Y"`. A built-in
+	 * `light` / `dark` ancestor is NOT copied: it would override the mode asked
+	 * for. With `mode="auto"` nothing is written, the sub-tree simply inherits.
+	 ********************************************************/
+	const effectiveTheme = computed<string | undefined>(() => {
+		if (props.theme !== 'auto') return props.theme
+		return props.mode === 'auto' ? undefined : inheritedBrand.value
+	})
+	const dataTheme = effectiveTheme
+	const isBrand = computed(() => isBrandName(effectiveTheme.value))
 
 	const effectiveMode = computed<TModeResolved | undefined>(() => {
 		if (props.mode !== 'auto') return props.mode
@@ -114,8 +137,8 @@
 	const resolveThemeDefaults = inject(ORIGAM_THEME_DEFAULTS_KEY, null)
 	const parentDefaults = inject(ORIGAM_DEFAULTS_KEY, ref<IDefault>({}))
 	const scopedDefaults = computed<IDefault>(() => {
-		if (props.theme === 'auto' || !resolveThemeDefaults) return parentDefaults.value
-		return resolveThemeDefaults(props.theme, effectiveMode.value)
+		if (!effectiveTheme.value || !resolveThemeDefaults) return parentDefaults.value
+		return resolveThemeDefaults(effectiveTheme.value, effectiveMode.value)
 	})
 	provideDefaults(scopedDefaults, { scoped: true })
 </script>
