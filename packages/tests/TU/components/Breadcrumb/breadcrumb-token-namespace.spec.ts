@@ -56,6 +56,12 @@ describe('OrigamBreadcrumbItem/Divider — token namespace matches the component
         expect(css).not.toContain('--origam-breadcrumb__item---')
     })
 
+    it('dark.css never reintroduces the old __divider--- / __item--- BEM-child names', () => {
+        const css = readCss('dark.css')
+        expect(css).not.toContain('--origam-breadcrumb__divider---')
+        expect(css).not.toContain('--origam-breadcrumb__item---')
+    })
+
     it('OrigamBreadcrumbDivider.vue reads --origam-breadcrumb-divider---padding-inline (the exact name now emitted)', () => {
         const src = readFileSync(path.join(DS_ROOT, 'src/components/Breadcrumb/OrigamBreadcrumbDivider.vue'), 'utf-8')
         expect(src).toContain('var(--origam-breadcrumb-divider---padding-inline,')

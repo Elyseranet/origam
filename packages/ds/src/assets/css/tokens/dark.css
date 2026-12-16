@@ -189,12 +189,17 @@
   --origam-color__text---tertiary: var(--origam-color__neutral---400);
   --origam-color__text---disabled: var(--origam-color__neutral---600);
   --origam-color__text---inverse: var(--origam-color__neutral---950); /* #615 — voir light.css : le bloc runtime de `origamDarkTheme` pose #0a0a0a */
+  --origam-color__text---onColor: var(--origam-color__neutral---0);
   --origam-color__border---default: #494152;
   --origam-color__border---subtle: #362e41;
   --origam-color__border---strong: #9b96a0;
   --origam-color__border---focus: var(--origam-color__primary---400);
+  --origam-color__action--primary---bg: var(--origam-color__primary---600);
+  --origam-color__accent---base: var(--origam-color__action--primary---bg);
+  --origam-color__action--primary---bgHover: var(--origam-color__primary---700);
   --origam-color__action--primary---bgSubtle: var(--origam-color__primary---900);
   --origam-color__action--primary---bgDisabled: var(--origam-color__neutral---800);
+  --origam-color__action--primary---fg: var(--origam-color__neutral---0);
   --origam-color__action--primary---fgSubtle: var(--origam-color__primary---400);
   --origam-color__action--primary---fgDisabled: var(--origam-color__neutral---600);
   --origam-color__action--secondary---bg: var(--origam-color__neutral---800);
@@ -203,18 +208,29 @@
   --origam-color__action--secondary---fg: var(--origam-color__neutral---100);
   --origam-color__action--secondary---fgSubtle: var(--origam-color__neutral---300);
   --origam-color__action--secondary---fgDisabled: var(--origam-color__neutral---600);
+  --origam-color__action--ghost---bg: rgba(0, 0, 0, 0);
   --origam-color__action--ghost---bgHover: var(--origam-color__neutral---800);
+  --origam-color__action--ghost---bgDisabled: rgba(0, 0, 0, 0);
   --origam-color__action--ghost---fg: var(--origam-color__primary---400);
   --origam-color__action--ghost---fgDisabled: var(--origam-color__neutral---600);
+  --origam-color__feedback--success---bg: var(--origam-color__green---700);
   --origam-color__feedback--success---bgSubtle: var(--origam-color__neutral---900);
+  --origam-color__feedback--success---fg: var(--origam-color__neutral---0);
   --origam-color__feedback--success---fgSubtle: var(--origam-color__green---400);
   --origam-color__feedback--success---border: var(--origam-color__green---500);
+  --origam-color__feedback--warning---bg: var(--origam-color__amber---700);
   --origam-color__feedback--warning---bgSubtle: var(--origam-color__neutral---900);
+  --origam-color__feedback--warning---fg: var(--origam-color__neutral---0);
   --origam-color__feedback--warning---fgSubtle: var(--origam-color__amber---400);
   --origam-color__feedback--warning---border: var(--origam-color__amber---600);
+  --origam-color__feedback--danger---bg: var(--origam-color__red---600);
   --origam-color__feedback--danger---bgSubtle: var(--origam-color__neutral---900);
+  --origam-color__feedback--danger---fg: var(--origam-color__neutral---0);
   --origam-color__feedback--danger---fgSubtle: #f87171;
+  --origam-color__feedback--danger---border: var(--origam-color__red---400);
+  --origam-color__feedback--info---bg: #2563eb;
   --origam-color__feedback--info---bgSubtle: var(--origam-color__neutral---900);
+  --origam-color__feedback--info---fg: var(--origam-color__neutral---0);
   --origam-color__feedback--info---fgSubtle: var(--origam-color__blue---400);
   --origam-color__feedback--info---border: var(--origam-color__blue---500);
   --origam-color__overlay---scrim: var(--origam-color---black);
@@ -224,6 +240,8 @@
   --origam-gradient---fire: linear-gradient(135deg, #8c1a0b, #8a6210);
   --origam-gradient---midnight: linear-gradient(135deg, #0d0d0e, #1f2022);
   --origam-bracket-match--final---background-color: var(--origam-color__surface---raised);
+  --origam-bracket-match--final---border-color: var(--origam-color__action--primary---bg);
+  --origam-bracket-match--final---box-shadow: 0 2px 8px color-mix(in srgb, var(--origam-color__action--primary---bg) 24%, transparent);
   /* Bracket — #592. Each value is the literal (or token reference) the
      component SCSS already fell back to, so nothing moves on screen; what was
      a component-local default becomes a real, per-mode, typed token channel.
@@ -244,6 +262,8 @@
   --origam-bracket-competitor--loser---color: var(--origam-color__text---secondary);
   --origam-bracket-competitor--pending---color: var(--origam-color__text---secondary);
   --origam-bracket-seed---color: var(--origam-color__text---secondary);
+  --origam-bracket-advantage---background-color: var(--origam-color__action--primary---bg);
+  --origam-bracket-advantage---color: var(--origam-color__action--primary---fg);
   --origam-btn---background-color: var(--origam-color__action--secondary---bg);
   --origam-btn---color: var(--origam-color__action--secondary---fg);
   --origam-btn---background-color-hover: var(--origam-color__action--secondary---bgHover);
@@ -251,7 +271,19 @@
   --origam-btn---color-disabled: var(--origam-color__action--primary---fgDisabled);
   --origam-btn---background-color-tonal: var(--origam-color__surface---overlay);
   --origam-btn---background-color-tonal-active: var(--origam-color__surface---raised);
+  --origam-btn--primary---background-color: var(--origam-color__action--primary---bg);
+  --origam-btn--primary---color: var(--origam-color__action--primary---fg);
+  --origam-btn--primary---background-color-hover: var(--origam-color__action--primary---bgHover);
+  --origam-btn--ghost---background-color: var(--origam-color__action--ghost---bg);
   --origam-btn--ghost---background-color-hover: var(--origam-color__action--ghost---bgHover);
+  --origam-btn--success---background-color: var(--origam-color__feedback--success---bg);
+  --origam-btn--success---color: var(--origam-color__feedback--success---fg);
+  --origam-btn--warning---background-color: var(--origam-color__feedback--warning---bg);
+  --origam-btn--warning---color: var(--origam-color__feedback--warning---fg);
+  --origam-btn--danger---background-color: var(--origam-color__feedback--danger---bg);
+  --origam-btn--danger---color: var(--origam-color__feedback--danger---fg);
+  --origam-btn--info---background-color: var(--origam-color__feedback--info---bg);
+  --origam-btn--info---color: var(--origam-color__feedback--info---fg);
   --origam-card---background: var(--origam-color__surface---raised);
   --origam-card---color: var(--origam-color__text---primary);
   --origam-card---border-color: var(--origam-color__border---subtle);
@@ -265,6 +297,8 @@
      see the comment at its read site in OrigamCard.vue. */
   --origam-chip---background-color: var(--origam-color__surface---overlay);
   --origam-chip---color: var(--origam-color__text---primary);
+  --origam-chip--selected---background-color: var(--origam-color__action--primary---bg);
+  --origam-chip--selected---color: var(--origam-color__action--primary---fg);
   --origam-chip--success---background-color: var(--origam-color__feedback--success---bgSubtle);
   --origam-chip--success---color: var(--origam-color__feedback--success---fgSubtle);
   --origam-chip--success---border-color: var(--origam-color__feedback--success---border);
@@ -273,6 +307,7 @@
   --origam-chip--warning---border-color: var(--origam-color__feedback--warning---border);
   --origam-chip--danger---background-color: var(--origam-color__feedback--danger---bgSubtle);
   --origam-chip--danger---color: var(--origam-color__feedback--danger---fgSubtle);
+  --origam-chip--danger---border-color: var(--origam-color__feedback--danger---border);
   --origam-chip--info---background-color: var(--origam-color__feedback--info---bgSubtle);
   --origam-chip--info---color: var(--origam-color__feedback--info---fgSubtle);
   --origam-chip--info---border-color: var(--origam-color__feedback--info---border);
@@ -280,26 +315,67 @@
   /* #595 — canaux C2 ouverts : lus par OrigamChip, declares par personne. Valeurs = le repli deja rendu. Les hauteurs ne passent PAS par l echelle `space` : 38px et 44px n y ont aucun barreau. */
   --origam-avatar---background-color: var(--origam-color__surface---overlay);
   --origam-avatar---color: var(--origam-color__text---secondary);
+  --origam-avatar--warning---background-color: var(--origam-color__feedback--warning---bg);
+  --origam-avatar--warning---color: var(--origam-color__feedback--warning---fg);
+  --origam-avatar--success---background-color: var(--origam-color__feedback--success---bg);
+  --origam-avatar--success---color: var(--origam-color__feedback--success---fg);
+  --origam-avatar--info---background-color: var(--origam-color__feedback--info---bg);
+  --origam-avatar--info---color: var(--origam-color__feedback--info---fg);
+  --origam-avatar--danger---background-color: var(--origam-color__feedback--danger---bg);
+  --origam-avatar--danger---color: var(--origam-color__feedback--danger---fg);
+  --origam-avatar--error---background-color: var(--origam-color__feedback--danger---bg);
+  --origam-avatar--error---color: var(--origam-color__feedback--danger---fg);
   --origam-avatar-group__item---outline-color: var(--origam-color__surface---default);
+  --origam-badge__badge---background-color: var(--origam-color__action--primary---bg);
+  --origam-badge__badge---color: var(--origam-color__action--primary---fg);
+  --origam-badge--warning---background-color: var(--origam-color__feedback--warning---bg);
+  --origam-badge--warning---color: var(--origam-color__feedback--warning---fg);
+  --origam-badge--success---background-color: var(--origam-color__feedback--success---bg);
+  --origam-badge--success---color: var(--origam-color__feedback--success---fg);
+  --origam-badge--danger---background-color: var(--origam-color__feedback--danger---bg);
+  --origam-badge--danger---color: var(--origam-color__feedback--danger---fg);
+  --origam-badge--info---background-color: var(--origam-color__feedback--info---bg);
+  --origam-badge--info---color: var(--origam-color__feedback--info---fg);
+  --origam-badge--error---background-color: var(--origam-color__feedback--danger---bg);
+  --origam-badge--error---color: var(--origam-color__feedback--danger---fg);
   --origam-alert---background-color: var(--origam-color__surface---disabled);
   --origam-alert---color: var(--origam-color__text---primary);
+  --origam-alert--success---bg: var(--origam-color__feedback--success---bg);
+  --origam-alert--success---fg: var(--origam-color__feedback--success---fg);
   --origam-alert--success---bg-subtle: var(--origam-color__feedback--success---bgSubtle);
   --origam-alert--success---fg-subtle: var(--origam-color__feedback--success---fgSubtle);
   --origam-alert--success---border: var(--origam-color__feedback--success---border);
+  --origam-alert--warning---bg: var(--origam-color__feedback--warning---bg);
+  --origam-alert--warning---fg: var(--origam-color__feedback--warning---fg);
   --origam-alert--warning---bg-subtle: var(--origam-color__feedback--warning---bgSubtle);
   --origam-alert--warning---fg-subtle: var(--origam-color__feedback--warning---fgSubtle);
   --origam-alert--warning---border: var(--origam-color__feedback--warning---border);
+  --origam-alert--danger---bg: var(--origam-color__feedback--danger---bg);
+  --origam-alert--danger---fg: var(--origam-color__feedback--danger---fg);
   --origam-alert--danger---bg-subtle: var(--origam-color__feedback--danger---bgSubtle);
   --origam-alert--danger---fg-subtle: var(--origam-color__feedback--danger---fgSubtle);
+  --origam-alert--danger---border: var(--origam-color__feedback--danger---border);
+  --origam-alert--info---bg: var(--origam-color__feedback--info---bg);
+  --origam-alert--info---fg: var(--origam-color__feedback--info---fg);
   --origam-alert--info---bg-subtle: var(--origam-color__feedback--info---bgSubtle);
   --origam-alert--info---fg-subtle: var(--origam-color__feedback--info---fgSubtle);
   --origam-alert--info---border: var(--origam-color__feedback--info---border);
+  --origam-snackbar--success---bg: var(--origam-color__feedback--success---bg);
+  --origam-snackbar--success---fg: var(--origam-color__feedback--success---fg);
   --origam-snackbar--success---border: var(--origam-color__feedback--success---border);
+  --origam-snackbar--warning---bg: var(--origam-color__feedback--warning---bg);
+  --origam-snackbar--warning---fg: var(--origam-color__feedback--warning---fg);
   --origam-snackbar--warning---border: var(--origam-color__feedback--warning---border);
+  --origam-snackbar--danger---bg: var(--origam-color__feedback--danger---bg);
+  --origam-snackbar--danger---fg: var(--origam-color__feedback--danger---fg);
+  --origam-snackbar--danger---border: var(--origam-color__feedback--danger---border);
+  --origam-snackbar--info---bg: var(--origam-color__feedback--info---bg);
+  --origam-snackbar--info---fg: var(--origam-color__feedback--info---fg);
   --origam-snackbar--info---border: var(--origam-color__feedback--info---border);
   --origam-snackbar-item---background-color: var(--origam-color__surface---default);
   --origam-snackbar-item---border-color: var(--origam-color__border---subtle);
   --origam-snackbar-item---color: var(--origam-color__text---primary);
+  --origam-snackbar-item__action---color: var(--origam-color__action--primary---fg);
   --origam-bottom-nav---background: var(--origam-color__surface---overlay);
   --origam-bottom-nav---color: var(--origam-color__text---primary);
   --origam-toolbar---border-color: var(--origam-color__text---primary);
@@ -332,6 +408,7 @@
   --origam-confirm-wrapper--error---color: var(--origam-color__feedback--danger---fgSubtle);
   --origam-field---border-color: var(--origam-color__text---secondary);
   --origam-field---color: var(--origam-color__text---primary);
+  --origam-field--error---border-color: var(--origam-color__feedback--danger---border);
   --origam-field--error---color: var(--origam-color__feedback--danger---fgSubtle);
   --origam-field---focus-ring-color: var(--origam-color__border---focus); /* #970 — defaut visible (WCAG 2.4.7) ; etait transparent + 0px, soit AUCUN indicateur sur 5 identites sur 8 */
   /* #595 — canaux C2 ouverts : lus par OrigamField, declares par personne. Valeurs = le repli deja rendu. `16px` et `4px` coincident EXACTEMENT avec `radius---xl` et `space---1` (verifie sur primitive.css), donc routes par leurs barreaux ; `0.42` n a aucun barreau (l echelle opacity va 0/12/26/32/50/60/70/87/100), litteral assume ; le `color-mix` est recopie VERBATIM — `currentColor` doit rester substitue sur l element consommateur, pas ici. */
@@ -346,6 +423,7 @@
   --origam-otp-input-field__cell---border-color: var(--origam-color__border---default);
   --origam-otp-input-field__cell---border-color-filled: var(--origam-color__border---strong);
   --origam-otp-input-field__cell---border-color-focused: var(--origam-color__border---focus);
+  --origam-otp-input-field__cell---border-color-error: var(--origam-color__feedback--danger---border);
   --origam-selection-control---color: var(--origam-color__text---primary);
   --origam-selection-control---color-disabled: var(--origam-color__text---disabled);
   --origam-selection-control---color-error: var(--origam-color__feedback--danger---fgSubtle);
@@ -354,8 +432,12 @@
   --origam-file-field__dropzone---color: var(--origam-color__border---default);
   --origam-file-field__dropzone---color-hover: var(--origam-color__border---strong);
   --origam-file-field__dropzone--dragging---background-color: var(--origam-color__feedback--info---bgSubtle);
+  --origam-file-field__dropzone--dragging---border-color: var(--origam-color__feedback--info---bg);
+  --origam-file-field__dropzone--error---border-color: var(--origam-color__feedback--danger---bg);
   --origam-file-field__dropzone--error---fg: var(--origam-color__feedback--danger---fgSubtle);
   --origam-file-field__dropzone---border-color: var(--origam-color__border---default);
+  --origam-file-field__dropzone---border-color-dragging: var(--origam-color__action--primary---bg);
+  --origam-file-field__dropzone---border-color-error: var(--origam-color__feedback--danger---bg);
   --origam-file-field__dropzone---bg-dragging: var(--origam-color__surface---sunken);
   --origam-file-field-dragndrop-item__icon---color: var(--origam-color__text---secondary);
   --origam-file-field-dragndrop-item__meta---color: var(--origam-color__text---secondary);
@@ -364,9 +446,15 @@
   --origam-file-field-list-item__icon---color: var(--origam-color__text---secondary);
   --origam-file-field-list-item__meta---color: var(--origam-color__text---secondary);
   --origam-password-field__strength---bg-empty: var(--origam-color__surface---sunken);
+  --origam-password-field__strength---bg-weak: var(--origam-color__feedback--danger---bg);
+  --origam-password-field__strength---bg-fair: var(--origam-color__feedback--warning---bg);
+  --origam-password-field__strength---bg-good: var(--origam-color__feedback--info---bg);
+  --origam-password-field__strength---bg-strong: var(--origam-color__feedback--success---bg);
   --origam-password-field__requirements---color-pending: var(--origam-color__text---secondary);
+  --origam-password-field__requirements---color-satisfied: var(--origam-color__feedback--success---bg);
   --origam-input---error-color: var(--origam-color__feedback--danger---fgSubtle);
   --origam-inline-edit--editing---background-color: var(--origam-color__surface---raised);
+  --origam-inline-edit--has-error---outline-color: var(--origam-color__feedback--danger---border);
   --origam-inline-edit__display---hover-bg-color: var(--origam-color__surface---raised);
   --origam-inline-edit__display---color-empty: var(--origam-color__text---disabled);
   --origam-inline-edit__error---color: var(--origam-color__feedback--danger---fgSubtle);
@@ -377,12 +465,21 @@
   --origam-textarea-field__rich-toolbar-btn---color: var(--origam-color__text---primary);
   --origam-textarea-field__rich-toolbar-btn-hover---bg-color: var(--origam-color__action--ghost---bgHover);
   --origam-textarea-field__rich-toolbar-btn-hover---color: var(--origam-color__text---primary);
+  --origam-textarea-field__rich-toolbar-btn-active---bg-color: var(--origam-color__action--primary---bg);
+  --origam-textarea-field__rich-toolbar-btn-active---color: var(--origam-color__action--primary---fg);
+  --origam-textarea-field__rich-toolbar-btn-focus---outline-color: var(--origam-color__action--primary---bg);
   --origam-textarea-field__rich-content---placeholder-color: var(--origam-color__text---secondary);
   --origam-textarea-field__rich-code-inline---bg-color: var(--origam-color__surface---sunken);
   --origam-textarea-field__rich-code-inline---color: var(--origam-color__text---primary);
+  --origam-textarea-field__rich-link---color: var(--origam-color__action--primary---bg);
   --origam-overlay__scrim---background-color: var(--origam-color__overlay---scrim);
   --origam-overlay-scrim---background-color: var(--origam-color__overlay---scrim);
   --origam-progress-circular__underlay---color: var(--origam-color__surface---disabled);
+  --origam-progress-circular__overlay---color: var(--origam-color__action--primary---bg);
+  --origam-progress-circular--success---color: var(--origam-color__feedback--success---bg);
+  --origam-progress-circular--warning---color: var(--origam-color__feedback--warning---bg);
+  --origam-progress-circular--danger---color: var(--origam-color__feedback--danger---bg);
+  --origam-progress-circular--info---color: var(--origam-color__feedback--info---bg);
   --origam-dialog---background: var(--origam-color__surface---raised);
   --origam-dialog---color: var(--origam-color__text---primary);
   --origam-dialog__header---border-bottom-color: var(--origam-color__border---subtle);
@@ -392,9 +489,14 @@
   --origam-tooltip---color: var(--origam-color__text---primary);
   --origam-pagination---background-color-hover: var(--origam-color__action--secondary---bgHover);
   --origam-pagination---color: var(--origam-color__text---primary);
+  --origam-pagination--primary---background-color: var(--origam-color__action--primary---bg);
+  --origam-pagination--primary---background-color-hover: var(--origam-color__action--primary---bgHover);
+  --origam-pagination--primary---color: var(--origam-color__action--primary---fg);
   --origam-pagination--info---color: var(--origam-color__text---secondary);
   --origam-pagination__item---color: var(--origam-color__text---primary);
   --origam-pagination__item---background-color-hover: var(--origam-color__action--secondary---bgHover);
+  --origam-pagination__item---active-background-color: var(--origam-color__action--primary---bg);
+  --origam-pagination__item---active-color: var(--origam-color__action--primary---fg);
   --origam-pagination---prev-next-icon-color: var(--origam-color__text---primary);
   --origam-pagination__ellipsis---color: var(--origam-color__text---secondary);
   /* Pagination — #596. rgba(0, 0, 0, 0) is the computed equivalent of the
@@ -411,9 +513,12 @@
      token so it can't drift out of sync with it. */
   --origam-table__cell---border-color: var(--origam-color__border---subtle);
   --origam-table__row---hover-background-color: var(--origam-color__surface---sunken);
+  --origam-infinite-scroll__loader---color: var(--origam-color__action--primary---bg);
   --origam-infinite-scroll__empty---color: var(--origam-color__text---secondary);
   --origam-breadcrumb---color: var(--origam-color__text---primary);
+  --origam-breadcrumb---home-icon-color: var(--origam-color__action--primary---bg);
   --origam-breadcrumb-item---color: var(--origam-color__text---primary);
+  --origam-breadcrumb-item---hover-color: var(--origam-color__action--primary---bg);
   --origam-breadcrumb-item---active-color: var(--origam-color__text---secondary);
   --origam-breadcrumb-divider---color: var(--origam-color__text---secondary);
   --origam-data-table---background-color: var(--origam-color__surface---default);
@@ -462,13 +567,17 @@
   --origam-data-list__kv---value-color: var(--origam-color__text---primary);
   --origam-carousel__controls---color: var(--origam-color__text---primary);
   --origam-carousel__delimiters---color: var(--origam-color__text---primary);
+  --origam-carousel__delimiters---active-color: var(--origam-color__action--primary---bg);
   --origam-window__controls---color: var(--origam-color__text---primary);
+  --origam-window__controls---hover-color: var(--origam-color__action--primary---fg);
   --origam-slide-group__prev---color: var(--origam-color__text---primary);
   --origam-slide-group__next---color: var(--origam-color__text---primary);
   --origam-picker---background-color: var(--origam-color__surface---raised);
   --origam-picker---color: var(--origam-color__text---primary);
   --origam-picker---border-color: var(--origam-color__border---subtle);
   --origam-date-picker__day---color: var(--origam-color__text---primary);
+  --origam-date-picker__day---background-color-selected: var(--origam-color__action--primary---bg);
+  --origam-date-picker__day---color-selected: var(--origam-color__action--primary---fg);
   --origam-date-picker__day---background-color-in-range: var(--origam-color__surface---overlay);
   /* #535 — was `surface---sunken`. See the matching comment in light.css:
    * `surface---raised` clears WCAG AA against Shiki's fixed token colours
@@ -488,15 +597,30 @@
   --origam-code__prompt---color: var(--origam-color__text---disabled);
   --origam-code---line-number-color: var(--origam-color__text---disabled);
   --origam-code__scrollbar---color: var(--origam-color__border---subtle);
+  --origam-color-picker__controls---padding-block: var(--origam-space---4);
+  --origam-color-picker__controls---padding-inline: var(--origam-space---4);
+  --origam-color-picker__canvas__dot---box-shadow: 0 0 0 1.5px #fff, inset 0 0 1px 1.5px #0000004d;
+  --origam-color-picker__canvas__dot---border-radius: 50%;
+  --origam-color-picker__edit---gap: var(--origam-space---2);
+  --origam-color-picker-edit__label---font-size: .75rem;
   --origam-color-picker-edit__input---border-color: var(--origam-color__border---default);
   --origam-color-picker-edit__input---background-color: var(--origam-color__surface---default);
   --origam-color-picker-edit__input---color: var(--origam-color__text---secondary);
+  --origam-color-picker__swatches__color---border-radius: 2px;
+  --origam-color-picker-field---min-width: 200px;
+  --origam-color-picker-field__swatch---width: 24px;
+  --origam-color-picker-field__swatch---height: 24px;
+  --origam-color-picker-field__swatch---border-radius: var(--origam-radius---sm);
   --origam-color-picker-field__swatch---border-color: var(--origam-color__border---subtle);
+  --origam-color-picker-field__swatch---border-width: var(--origam-border__width---thin);
   --origam-color-picker-field__icon---color: var(--origam-color__text---secondary);
   --origam-color-picker-field__icon---color-hover: var(--origam-color__text---primary);
   /* #919 — track-vs-page mesure 1.06-1.83:1 sur les 16 combos identite x mode (Playwright/Chromium) quand ce token vaut surface---disabled : la teinte est visuellement trop proche de la page dans les 8 identites. Derive de text---primary (garanti contraste contre la page par la lisibilite du texte) via color-mix ; comme le pouce par defaut vaut surface---default (= la page), il herite automatiquement du meme contraste contre ce nouveau track. Pire cas remesure apres correctif (cartoon|light) : 3.90:1. */
   --origam-switch__track---background-color: color-mix(in srgb, var(--origam-color__text---primary) 60%, var(--origam-color__surface---default));
+  --origam-switch__track---background-color-checked: var(--origam-color__action--primary---bg);
   --origam-switch__track---background-color-disabled: var(--origam-color__surface---disabled);
+  --origam-switch__track---background-color-error: var(--origam-color__feedback--danger---bg);
+  --origam-switch__track---color-error: var(--origam-color__feedback--danger---fg);
   --origam-switch__track---border-color: var(--origam-color__border---default);
   --origam-switch__thumb---background-color: var(--origam-color__surface---default);
   --origam-switch__thumb---background-color-checked: var(--origam-color__surface---default);
@@ -504,24 +628,35 @@
   /* #919 point 5 — voir light.css pour l'explication complete (pouce invisible
      sur le rail en erreur, 1.00:1 mesure ; revient a surface---default). */
   --origam-switch__thumb---background-color-error: var(--origam-color__surface---default);
+  --origam-switch__thumb---color-error: var(--origam-color__feedback--danger---fg);
   --origam-switch__label---color: var(--origam-color__text---primary);
   --origam-switch__label---color-disabled: var(--origam-color__text---disabled);
   --origam-switch__label---color-error: var(--origam-color__feedback--danger---fgSubtle);
   /* #595 — canaux C2 ouverts : ces neuf noms etaient lus par OrigamSwitch / OrigamSwitchTrack et declares par personne. Chaque valeur est le repli deja rendu, recopie a l identique. */
   --origam-slider-field---color-error: var(--origam-color__feedback--danger---fgSubtle);
   --origam-slider-field__track---background-color: color-mix(in srgb, var(--origam-color__text---primary) 55%, var(--origam-color__surface---default)); /* #1758 — rail >= 3:1 contre la page (1.4.11), ancien surface---disabled : 1.14:1 clair / 1.61:1 sombre */
+  --origam-slider-field-track__fill---background-color: var(--origam-color__action--primary---bg);
+  --origam-slider-field__thumb---background-color: var(--origam-color__action--primary---bg);
   --origam-slider-field__thumb---border-color: var(--origam-color__surface---default);
   --origam-slider-field__thumb---focus-ring-color: var(--origam-color__action--primary---bgSubtle);
   --origam-slider-field__tick---background-color: var(--origam-color__text---disabled);
+  --origam-slider-field__tick---background-color-active: var(--origam-color__action--primary---fg);
   --origam-slider-field__label---color: var(--origam-color__text---secondary);
   /* #595 — canaux C2 ouverts : lus par OrigamSliderField / OrigamSliderFieldTrack, declares par personne. Valeurs = le repli deja rendu ; les `var()` internes sont recopies VERBATIM pour ne pas fermer le canal `--origam-color__*--inverse---*`, encore non declare. */
   --origam-slider-field__hover-tooltip---background-color: var(--origam-color__surface---inverse);
   --origam-slider-field__hover-tooltip---color: var(--origam-color__text---inverse);
+  --origam-slider-field--bare---accent-color: var(--origam-color__action--primary---bg);
+  --origam-icon---color-primary: var(--origam-color__action--primary---bg);
+  --origam-icon---color-success: var(--origam-color__feedback--success---bg);
+  --origam-icon---color-warning: var(--origam-color__feedback--warning---bg);
+  --origam-icon---color-danger: var(--origam-color__feedback--danger---bg);
+  --origam-icon---color-info: var(--origam-color__feedback--info---bg);
   --origam-icon---color-disabled: var(--origam-color__text---disabled);
   --origam-divider---color: var(--origam-color__border---subtle);
   --origam-divider__label---color: var(--origam-color__text---secondary);
   --origam-title---color: var(--origam-color__text---primary);
   --origam-counter---color: var(--origam-color__text---secondary);
+  --origam-counter---color-active: var(--origam-color__action--primary---bg);
   --origam-counter---color-error: var(--origam-color__feedback--danger---fgSubtle);
   --origam-parallax---color: var(--origam-color__text---primary);
   --origam-skeleton---background-color: color-mix(in srgb, currentColor 13%, transparent);
@@ -538,13 +673,22 @@
   --origam-stepper---color: var(--origam-color__text---primary);
   --origam-stepper---indicator-bg: var(--origam-color__surface---overlay);
   --origam-stepper---indicator-color: var(--origam-color__text---secondary);
+  --origam-stepper---indicator-active-bg: var(--origam-color__action--primary---bg);
+  --origam-stepper---indicator-active-color: var(--origam-color__action--primary---fg);
+  --origam-stepper---indicator-done-bg: var(--origam-color__action--primary---bg);
+  --origam-stepper---indicator-done-color: var(--origam-color__action--primary---fg);
+  --origam-stepper---indicator-error-bg: var(--origam-color__feedback--danger---bg);
+  --origam-stepper---indicator-error-color: var(--origam-color__feedback--danger---fg);
   --origam-stepper---title-color: var(--origam-color__text---primary);
   --origam-stepper---subtitle-color: var(--origam-color__text---secondary);
   --origam-stepper---connector-color: var(--origam-color__border---subtle);
+  --origam-stepper---connector-color-done: var(--origam-color__action--primary---bg);
   --origam-stepper---color-active: var(--origam-stepper---color);
   --origam-stepper---color-done: var(--origam-stepper---color);
   --origam-timeline---background-color: var(--origam-color__surface---default);
   --origam-timeline---color: var(--origam-color__text---primary);
+  --origam-timeline---dot-bg: var(--origam-color__action--primary---bg);
+  --origam-timeline---dot-color: var(--origam-color__action--primary---fg);
   --origam-timeline---dot-border-color: var(--origam-color__surface---default);
   --origam-timeline---connector-color: var(--origam-color__border---subtle);
   --origam-timeline---subtitle-color: var(--origam-color__text---secondary);
@@ -562,6 +706,7 @@
   --origam-tabs---border-color: var(--origam-color__border---subtle);
   --origam-tabs---color: var(--origam-color__text---primary);
   --origam-tabs__item---color: var(--origam-color__text---secondary);
+  --origam-tabs__indicator---color: var(--origam-color__action--primary---bg);
   /* Tabs — #596. Each value is exactly the literal (or token reference) the
      component SCSS already fell back to, so nothing moves on screen: the
      variant (--default / --pills / --underline) and item-state channels were
@@ -573,9 +718,12 @@
      Declaring them here is what finally lets a theme fix that. */
   --origam-tabs--default---border-block-end-color: var(--origam-color__border---subtle);
   --origam-tabs--underline---border-block-end-color: var(--origam-color__border---subtle);
+  --origam-tabs__item--pills--active---background-color: var(--origam-color__action--primary---bg);
+  --origam-tabs__item--pills--active---color: var(--origam-color__action--primary---fg);
   --origam-snackbar-group__item---background-color: var(--origam-color__surface---default);
   --origam-snackbar-group__item---border-color: var(--origam-color__border---subtle);
   --origam-snackbar-group__item---color: var(--origam-color__text---primary);
+  --origam-snackbar-group__item---action-color: var(--origam-color__action--primary---fg);
   --origam-command-palette---background-color: var(--origam-color__surface---raised);
   --origam-command-palette---color: var(--origam-color__text---primary);
   --origam-command-palette---border-color: var(--origam-color__border---subtle);
@@ -592,10 +740,13 @@
   --origam-command-palette__footer---border-color: var(--origam-color__border---subtle);
   --origam-command-palette__footer---color: var(--origam-color__text---secondary);
   --origam-blockquote---color: var(--origam-color__text---primary);
+  --origam-blockquote__accent---color: var(--origam-color__action--primary---bg);
   --origam-blockquote__author---color: var(--origam-color__text---secondary);
   --origam-blockquote__source---color: var(--origam-color__text---secondary);
+  --origam-blockquote---quote-mark-color: var(--origam-color__action--primary---bg);
   --origam-audio---background-color: var(--origam-color__surface---raised);
   --origam-audio---color: var(--origam-color__text---primary);
+  --origam-audio---accent-color: var(--origam-color__action--primary---bg);
   --origam-audio---secondary-color: var(--origam-color__text---secondary);
   --origam-audio---border-color: var(--origam-color__border---subtle);
   --origam-audio__meta---color: var(--origam-color__text---secondary);
@@ -603,6 +754,7 @@
   --origam-audio__artist---color: var(--origam-color__text---secondary);
   --origam-audio__album---color: var(--origam-color__text---secondary);
   --origam-audio__duration---color: var(--origam-color__text---secondary);
+  --origam-audio__waveform---color: var(--origam-color__action--primary---bg);
   --origam-audio__loading---color: var(--origam-color__text---secondary);
   --origam-audio--error---background-color: var(--origam-color__feedback--danger---bgSubtle);
   --origam-audio--error---color: var(--origam-color__feedback--danger---fgSubtle);
@@ -610,9 +762,12 @@
   /* Les deux lignes de meta de la playlist resolvaient `var(--origam-color__text---secondary)` par repli — exactement ce que `--origam-audio---secondary-color` declare deja. Les brancher dessus ouvre les deux canaux ET rend ce token atteignable, a valeur rendue identique. */
   --origam-audio__playlist-subtitle---color: var(--origam-audio---secondary-color);
   --origam-audio__playlist-duration---color: var(--origam-audio---secondary-color);
+  --origam-media-scrubber---color: var(--origam-color__action--primary---bg);
   --origam-media-scrubber---track-background-color: var(--origam-color__surface---overlay);
   --origam-media-scrubber---buffer-background-color: var(--origam-color__surface---disabled);
   --origam-media-controller---color: var(--origam-color__text---primary);
+  --origam-media-controller__scrubber---color: var(--origam-color__action--primary---bg);
+  --origam-media-controller---accent-color: var(--origam-color__action--primary---bg);
   --origam-media-controller__time-sep---color: var(--origam-color__text---secondary);
   --origam-media-controller__time-total---color: var(--origam-color__text---secondary);
   --origam-clipboard__feedback---color: var(--origam-color__feedback--success---fgSubtle);
@@ -634,7 +789,10 @@
   --origam-calendar__timeline__hour-label---color: var(--origam-color__text---secondary);
   --origam-calendar__timeline---grid-line-color: var(--origam-color__border---subtle);
   --origam-calendar__range-select---bg-color: var(--origam-color__action--primary---bgSubtle);
+  --origam-calendar__range-select---border-color: var(--origam-color__action--primary---bg);
   --origam-calendar__week-number---color: var(--origam-color__text---secondary);
+  --origam-calendar__event---bg-color-default: var(--origam-color__action--primary---bg);
+  --origam-calendar__event---color-default: var(--origam-color__action--primary---fg);
   --origam-calendar__toolbar---background-color: var(--origam-color__surface---default);
   --origam-calendar__toolbar---border-color: var(--origam-color__border---subtle);
   --origam-calendar__toolbar---title-color: var(--origam-color__text---primary);
@@ -658,6 +816,10 @@
   --origam-chart-pareto__line-dot---stroke: var(--origam-color__surface---default);
   --origam-chart-range-selector__btn---border-color: var(--origam-color__border---default);
   --origam-chart-range-selector__btn---color: var(--origam-color__text---secondary);
+  --origam-chart-range-selector__btn--active---background-color: var(--origam-color__action--primary---bg);
+  --origam-chart-range-selector__btn--active---color: var(--origam-color__action--primary---fg);
+  --origam-chart-range-selector__btn--active--hover---background-color: var(--origam-color__action--primary---bgHover);
+  --origam-chart-range-selector__btn--active--hover---color: var(--origam-color__action--primary---fg);
   --origam-chart-variwide__grid---stroke: var(--origam-color__border---subtle);
   --origam-chart-variwide__axis---stroke: var(--origam-color__border---default);
   --origam-chart-variwide__tick---stroke: var(--origam-color__border---default);
@@ -717,12 +879,17 @@
     --origam-color__text---tertiary: var(--origam-color__neutral---400);
     --origam-color__text---disabled: var(--origam-color__neutral---600);
     --origam-color__text---inverse: var(--origam-color__neutral---950); /* #615 — voir light.css : le bloc runtime de `origamDarkTheme` pose #0a0a0a */
+    --origam-color__text---onColor: var(--origam-color__neutral---0);
     --origam-color__border---default: #494152;
     --origam-color__border---subtle: #362e41;
     --origam-color__border---strong: #9b96a0;
     --origam-color__border---focus: var(--origam-color__primary---400);
+    --origam-color__action--primary---bg: var(--origam-color__primary---600);
+    --origam-color__accent---base: var(--origam-color__action--primary---bg);
+    --origam-color__action--primary---bgHover: var(--origam-color__primary---700);
     --origam-color__action--primary---bgSubtle: var(--origam-color__primary---900);
     --origam-color__action--primary---bgDisabled: var(--origam-color__neutral---800);
+    --origam-color__action--primary---fg: var(--origam-color__neutral---0);
     --origam-color__action--primary---fgSubtle: var(--origam-color__primary---400);
     --origam-color__action--primary---fgDisabled: var(--origam-color__neutral---600);
     --origam-color__action--secondary---bg: var(--origam-color__neutral---800);
@@ -731,18 +898,29 @@
     --origam-color__action--secondary---fg: var(--origam-color__neutral---100);
     --origam-color__action--secondary---fgSubtle: var(--origam-color__neutral---300);
     --origam-color__action--secondary---fgDisabled: var(--origam-color__neutral---600);
+    --origam-color__action--ghost---bg: rgba(0, 0, 0, 0);
     --origam-color__action--ghost---bgHover: var(--origam-color__neutral---800);
+    --origam-color__action--ghost---bgDisabled: rgba(0, 0, 0, 0);
     --origam-color__action--ghost---fg: var(--origam-color__primary---400);
     --origam-color__action--ghost---fgDisabled: var(--origam-color__neutral---600);
+    --origam-color__feedback--success---bg: var(--origam-color__green---700);
     --origam-color__feedback--success---bgSubtle: var(--origam-color__neutral---900);
+    --origam-color__feedback--success---fg: var(--origam-color__neutral---0);
     --origam-color__feedback--success---fgSubtle: var(--origam-color__green---400);
     --origam-color__feedback--success---border: var(--origam-color__green---500);
+    --origam-color__feedback--warning---bg: var(--origam-color__amber---700);
     --origam-color__feedback--warning---bgSubtle: var(--origam-color__neutral---900);
+    --origam-color__feedback--warning---fg: var(--origam-color__neutral---0);
     --origam-color__feedback--warning---fgSubtle: var(--origam-color__amber---400);
     --origam-color__feedback--warning---border: var(--origam-color__amber---600);
+    --origam-color__feedback--danger---bg: var(--origam-color__red---600);
     --origam-color__feedback--danger---bgSubtle: var(--origam-color__neutral---900);
+    --origam-color__feedback--danger---fg: var(--origam-color__neutral---0);
     --origam-color__feedback--danger---fgSubtle: #f87171;
+    --origam-color__feedback--danger---border: var(--origam-color__red---400);
+    --origam-color__feedback--info---bg: #2563eb;
     --origam-color__feedback--info---bgSubtle: var(--origam-color__neutral---900);
+    --origam-color__feedback--info---fg: var(--origam-color__neutral---0);
     --origam-color__feedback--info---fgSubtle: var(--origam-color__blue---400);
     --origam-color__feedback--info---border: var(--origam-color__blue---500);
     --origam-color__overlay---scrim: var(--origam-color---black);
@@ -752,6 +930,8 @@
     --origam-gradient---fire: linear-gradient(135deg, #8c1a0b, #8a6210);
     --origam-gradient---midnight: linear-gradient(135deg, #0d0d0e, #1f2022);
     --origam-bracket-match--final---background-color: var(--origam-color__surface---raised);
+    --origam-bracket-match--final---border-color: var(--origam-color__action--primary---bg);
+    --origam-bracket-match--final---box-shadow: 0 2px 8px color-mix(in srgb, var(--origam-color__action--primary---bg) 24%, transparent);
     /* Bracket — #592. Each value is the literal (or token reference) the
        component SCSS already fell back to, so nothing moves on screen; what was
        a component-local default becomes a real, per-mode, typed token channel.
@@ -772,6 +952,8 @@
     --origam-bracket-competitor--loser---color: var(--origam-color__text---secondary);
     --origam-bracket-competitor--pending---color: var(--origam-color__text---secondary);
     --origam-bracket-seed---color: var(--origam-color__text---secondary);
+    --origam-bracket-advantage---background-color: var(--origam-color__action--primary---bg);
+    --origam-bracket-advantage---color: var(--origam-color__action--primary---fg);
     --origam-btn---background-color: var(--origam-color__action--secondary---bg);
     --origam-btn---color: var(--origam-color__action--secondary---fg);
     --origam-btn---background-color-hover: var(--origam-color__action--secondary---bgHover);
@@ -779,7 +961,19 @@
     --origam-btn---color-disabled: var(--origam-color__action--primary---fgDisabled);
     --origam-btn---background-color-tonal: var(--origam-color__surface---overlay);
     --origam-btn---background-color-tonal-active: var(--origam-color__surface---raised);
+    --origam-btn--primary---background-color: var(--origam-color__action--primary---bg);
+    --origam-btn--primary---color: var(--origam-color__action--primary---fg);
+    --origam-btn--primary---background-color-hover: var(--origam-color__action--primary---bgHover);
+    --origam-btn--ghost---background-color: var(--origam-color__action--ghost---bg);
     --origam-btn--ghost---background-color-hover: var(--origam-color__action--ghost---bgHover);
+    --origam-btn--success---background-color: var(--origam-color__feedback--success---bg);
+    --origam-btn--success---color: var(--origam-color__feedback--success---fg);
+    --origam-btn--warning---background-color: var(--origam-color__feedback--warning---bg);
+    --origam-btn--warning---color: var(--origam-color__feedback--warning---fg);
+    --origam-btn--danger---background-color: var(--origam-color__feedback--danger---bg);
+    --origam-btn--danger---color: var(--origam-color__feedback--danger---fg);
+    --origam-btn--info---background-color: var(--origam-color__feedback--info---bg);
+    --origam-btn--info---color: var(--origam-color__feedback--info---fg);
     --origam-card---background: var(--origam-color__surface---raised);
     --origam-card---color: var(--origam-color__text---primary);
     --origam-card---border-color: var(--origam-color__border---subtle);
@@ -793,6 +987,8 @@
        see the comment at its read site in OrigamCard.vue. */
     --origam-chip---background-color: var(--origam-color__surface---overlay);
     --origam-chip---color: var(--origam-color__text---primary);
+    --origam-chip--selected---background-color: var(--origam-color__action--primary---bg);
+    --origam-chip--selected---color: var(--origam-color__action--primary---fg);
     --origam-chip--success---background-color: var(--origam-color__feedback--success---bgSubtle);
     --origam-chip--success---color: var(--origam-color__feedback--success---fgSubtle);
     --origam-chip--success---border-color: var(--origam-color__feedback--success---border);
@@ -801,6 +997,7 @@
     --origam-chip--warning---border-color: var(--origam-color__feedback--warning---border);
     --origam-chip--danger---background-color: var(--origam-color__feedback--danger---bgSubtle);
     --origam-chip--danger---color: var(--origam-color__feedback--danger---fgSubtle);
+    --origam-chip--danger---border-color: var(--origam-color__feedback--danger---border);
     --origam-chip--info---background-color: var(--origam-color__feedback--info---bgSubtle);
     --origam-chip--info---color: var(--origam-color__feedback--info---fgSubtle);
     --origam-chip--info---border-color: var(--origam-color__feedback--info---border);
@@ -808,26 +1005,67 @@
     /* #595 — canaux C2 ouverts : lus par OrigamChip, declares par personne. Valeurs = le repli deja rendu. Les hauteurs ne passent PAS par l echelle `space` : 38px et 44px n y ont aucun barreau. */
     --origam-avatar---background-color: var(--origam-color__surface---overlay);
     --origam-avatar---color: var(--origam-color__text---secondary);
+    --origam-avatar--warning---background-color: var(--origam-color__feedback--warning---bg);
+    --origam-avatar--warning---color: var(--origam-color__feedback--warning---fg);
+    --origam-avatar--success---background-color: var(--origam-color__feedback--success---bg);
+    --origam-avatar--success---color: var(--origam-color__feedback--success---fg);
+    --origam-avatar--info---background-color: var(--origam-color__feedback--info---bg);
+    --origam-avatar--info---color: var(--origam-color__feedback--info---fg);
+    --origam-avatar--danger---background-color: var(--origam-color__feedback--danger---bg);
+    --origam-avatar--danger---color: var(--origam-color__feedback--danger---fg);
+    --origam-avatar--error---background-color: var(--origam-color__feedback--danger---bg);
+    --origam-avatar--error---color: var(--origam-color__feedback--danger---fg);
     --origam-avatar-group__item---outline-color: var(--origam-color__surface---default);
+    --origam-badge__badge---background-color: var(--origam-color__action--primary---bg);
+    --origam-badge__badge---color: var(--origam-color__action--primary---fg);
+    --origam-badge--warning---background-color: var(--origam-color__feedback--warning---bg);
+    --origam-badge--warning---color: var(--origam-color__feedback--warning---fg);
+    --origam-badge--success---background-color: var(--origam-color__feedback--success---bg);
+    --origam-badge--success---color: var(--origam-color__feedback--success---fg);
+    --origam-badge--danger---background-color: var(--origam-color__feedback--danger---bg);
+    --origam-badge--danger---color: var(--origam-color__feedback--danger---fg);
+    --origam-badge--info---background-color: var(--origam-color__feedback--info---bg);
+    --origam-badge--info---color: var(--origam-color__feedback--info---fg);
+    --origam-badge--error---background-color: var(--origam-color__feedback--danger---bg);
+    --origam-badge--error---color: var(--origam-color__feedback--danger---fg);
     --origam-alert---background-color: var(--origam-color__surface---disabled);
     --origam-alert---color: var(--origam-color__text---primary);
+    --origam-alert--success---bg: var(--origam-color__feedback--success---bg);
+    --origam-alert--success---fg: var(--origam-color__feedback--success---fg);
     --origam-alert--success---bg-subtle: var(--origam-color__feedback--success---bgSubtle);
     --origam-alert--success---fg-subtle: var(--origam-color__feedback--success---fgSubtle);
     --origam-alert--success---border: var(--origam-color__feedback--success---border);
+    --origam-alert--warning---bg: var(--origam-color__feedback--warning---bg);
+    --origam-alert--warning---fg: var(--origam-color__feedback--warning---fg);
     --origam-alert--warning---bg-subtle: var(--origam-color__feedback--warning---bgSubtle);
     --origam-alert--warning---fg-subtle: var(--origam-color__feedback--warning---fgSubtle);
     --origam-alert--warning---border: var(--origam-color__feedback--warning---border);
+    --origam-alert--danger---bg: var(--origam-color__feedback--danger---bg);
+    --origam-alert--danger---fg: var(--origam-color__feedback--danger---fg);
     --origam-alert--danger---bg-subtle: var(--origam-color__feedback--danger---bgSubtle);
     --origam-alert--danger---fg-subtle: var(--origam-color__feedback--danger---fgSubtle);
+    --origam-alert--danger---border: var(--origam-color__feedback--danger---border);
+    --origam-alert--info---bg: var(--origam-color__feedback--info---bg);
+    --origam-alert--info---fg: var(--origam-color__feedback--info---fg);
     --origam-alert--info---bg-subtle: var(--origam-color__feedback--info---bgSubtle);
     --origam-alert--info---fg-subtle: var(--origam-color__feedback--info---fgSubtle);
     --origam-alert--info---border: var(--origam-color__feedback--info---border);
+    --origam-snackbar--success---bg: var(--origam-color__feedback--success---bg);
+    --origam-snackbar--success---fg: var(--origam-color__feedback--success---fg);
     --origam-snackbar--success---border: var(--origam-color__feedback--success---border);
+    --origam-snackbar--warning---bg: var(--origam-color__feedback--warning---bg);
+    --origam-snackbar--warning---fg: var(--origam-color__feedback--warning---fg);
     --origam-snackbar--warning---border: var(--origam-color__feedback--warning---border);
+    --origam-snackbar--danger---bg: var(--origam-color__feedback--danger---bg);
+    --origam-snackbar--danger---fg: var(--origam-color__feedback--danger---fg);
+    --origam-snackbar--danger---border: var(--origam-color__feedback--danger---border);
+    --origam-snackbar--info---bg: var(--origam-color__feedback--info---bg);
+    --origam-snackbar--info---fg: var(--origam-color__feedback--info---fg);
     --origam-snackbar--info---border: var(--origam-color__feedback--info---border);
     --origam-snackbar-item---background-color: var(--origam-color__surface---default);
     --origam-snackbar-item---border-color: var(--origam-color__border---subtle);
     --origam-snackbar-item---color: var(--origam-color__text---primary);
+    --origam-snackbar-item__action---color: var(--origam-color__action--primary---fg);
     --origam-bottom-nav---background: var(--origam-color__surface---overlay);
     --origam-bottom-nav---color: var(--origam-color__text---primary);
     --origam-toolbar---border-color: var(--origam-color__text---primary);
@@ -860,6 +1098,7 @@
     --origam-confirm-wrapper--error---color: var(--origam-color__feedback--danger---fgSubtle);
     --origam-field---border-color: var(--origam-color__text---secondary);
     --origam-field---color: var(--origam-color__text---primary);
+    --origam-field--error---border-color: var(--origam-color__feedback--danger---border);
     --origam-field--error---color: var(--origam-color__feedback--danger---fgSubtle);
     --origam-field---focus-ring-color: var(--origam-color__border---focus); /* #970 — defaut visible (WCAG 2.4.7) ; etait transparent + 0px, soit AUCUN indicateur sur 5 identites sur 8 */
     /* #595 — canaux C2 ouverts : lus par OrigamField, declares par personne. Valeurs = le repli deja rendu. `16px` et `4px` coincident EXACTEMENT avec `radius---xl` et `space---1` (verifie sur primitive.css), donc routes par leurs barreaux ; `0.42` n a aucun barreau (l echelle opacity va 0/12/26/32/50/60/70/87/100), litteral assume ; le `color-mix` est recopie VERBATIM — `currentColor` doit rester substitue sur l element consommateur, pas ici. */
@@ -874,6 +1113,7 @@
     --origam-otp-input-field__cell---border-color: var(--origam-color__border---default);
     --origam-otp-input-field__cell---border-color-filled: var(--origam-color__border---strong);
     --origam-otp-input-field__cell---border-color-focused: var(--origam-color__border---focus);
+    --origam-otp-input-field__cell---border-color-error: var(--origam-color__feedback--danger---border);
     --origam-selection-control---color: var(--origam-color__text---primary);
     --origam-selection-control---color-disabled: var(--origam-color__text---disabled);
     --origam-selection-control---color-error: var(--origam-color__feedback--danger---fgSubtle);
@@ -882,8 +1122,12 @@
     --origam-file-field__dropzone---color: var(--origam-color__border---default);
     --origam-file-field__dropzone---color-hover: var(--origam-color__border---strong);
     --origam-file-field__dropzone--dragging---background-color: var(--origam-color__feedback--info---bgSubtle);
+    --origam-file-field__dropzone--dragging---border-color: var(--origam-color__feedback--info---bg);
+    --origam-file-field__dropzone--error---border-color: var(--origam-color__feedback--danger---bg);
     --origam-file-field__dropzone--error---fg: var(--origam-color__feedback--danger---fgSubtle);
     --origam-file-field__dropzone---border-color: var(--origam-color__border---default);
+    --origam-file-field__dropzone---border-color-dragging: var(--origam-color__action--primary---bg);
+    --origam-file-field__dropzone---border-color-error: var(--origam-color__feedback--danger---bg);
     --origam-file-field__dropzone---bg-dragging: var(--origam-color__surface---sunken);
     --origam-file-field-dragndrop-item__icon---color: var(--origam-color__text---secondary);
     --origam-file-field-dragndrop-item__meta---color: var(--origam-color__text---secondary);
@@ -892,9 +1136,15 @@
     --origam-file-field-list-item__icon---color: var(--origam-color__text---secondary);
     --origam-file-field-list-item__meta---color: var(--origam-color__text---secondary);
     --origam-password-field__strength---bg-empty: var(--origam-color__surface---sunken);
+    --origam-password-field__strength---bg-weak: var(--origam-color__feedback--danger---bg);
+    --origam-password-field__strength---bg-fair: var(--origam-color__feedback--warning---bg);
+    --origam-password-field__strength---bg-good: var(--origam-color__feedback--info---bg);
+    --origam-password-field__strength---bg-strong: var(--origam-color__feedback--success---bg);
     --origam-password-field__requirements---color-pending: var(--origam-color__text---secondary);
+    --origam-password-field__requirements---color-satisfied: var(--origam-color__feedback--success---bg);
     --origam-input---error-color: var(--origam-color__feedback--danger---fgSubtle);
     --origam-inline-edit--editing---background-color: var(--origam-color__surface---raised);
+    --origam-inline-edit--has-error---outline-color: var(--origam-color__feedback--danger---border);
     --origam-inline-edit__display---hover-bg-color: var(--origam-color__surface---raised);
     --origam-inline-edit__display---color-empty: var(--origam-color__text---disabled);
     --origam-inline-edit__error---color: var(--origam-color__feedback--danger---fgSubtle);
@@ -905,12 +1155,21 @@
     --origam-textarea-field__rich-toolbar-btn---color: var(--origam-color__text---primary);
     --origam-textarea-field__rich-toolbar-btn-hover---bg-color: var(--origam-color__action--ghost---bgHover);
     --origam-textarea-field__rich-toolbar-btn-hover---color: var(--origam-color__text---primary);
+    --origam-textarea-field__rich-toolbar-btn-active---bg-color: var(--origam-color__action--primary---bg);
+    --origam-textarea-field__rich-toolbar-btn-active---color: var(--origam-color__action--primary---fg);
+    --origam-textarea-field__rich-toolbar-btn-focus---outline-color: var(--origam-color__action--primary---bg);
     --origam-textarea-field__rich-content---placeholder-color: var(--origam-color__text---secondary);
     --origam-textarea-field__rich-code-inline---bg-color: var(--origam-color__surface---sunken);
     --origam-textarea-field__rich-code-inline---color: var(--origam-color__text---primary);
+    --origam-textarea-field__rich-link---color: var(--origam-color__action--primary---bg);
     --origam-overlay__scrim---background-color: var(--origam-color__overlay---scrim);
     --origam-overlay-scrim---background-color: var(--origam-color__overlay---scrim);
     --origam-progress-circular__underlay---color: var(--origam-color__surface---disabled);
+    --origam-progress-circular__overlay---color: var(--origam-color__action--primary---bg);
+    --origam-progress-circular--success---color: var(--origam-color__feedback--success---bg);
+    --origam-progress-circular--warning---color: var(--origam-color__feedback--warning---bg);
+    --origam-progress-circular--danger---color: var(--origam-color__feedback--danger---bg);
+    --origam-progress-circular--info---color: var(--origam-color__feedback--info---bg);
     --origam-dialog---background: var(--origam-color__surface---raised);
     --origam-dialog---color: var(--origam-color__text---primary);
     --origam-dialog__header---border-bottom-color: var(--origam-color__border---subtle);
@@ -920,9 +1179,14 @@
     --origam-tooltip---color: var(--origam-color__text---primary);
     --origam-pagination---background-color-hover: var(--origam-color__action--secondary---bgHover);
     --origam-pagination---color: var(--origam-color__text---primary);
+    --origam-pagination--primary---background-color: var(--origam-color__action--primary---bg);
+    --origam-pagination--primary---background-color-hover: var(--origam-color__action--primary---bgHover);
+    --origam-pagination--primary---color: var(--origam-color__action--primary---fg);
     --origam-pagination--info---color: var(--origam-color__text---secondary);
     --origam-pagination__item---color: var(--origam-color__text---primary);
     --origam-pagination__item---background-color-hover: var(--origam-color__action--secondary---bgHover);
+    --origam-pagination__item---active-background-color: var(--origam-color__action--primary---bg);
+    --origam-pagination__item---active-color: var(--origam-color__action--primary---fg);
     --origam-pagination---prev-next-icon-color: var(--origam-color__text---primary);
     --origam-pagination__ellipsis---color: var(--origam-color__text---secondary);
     /* Pagination — #596. rgba(0, 0, 0, 0) is the computed equivalent of the
@@ -939,9 +1203,12 @@
        token so it can't drift out of sync with it. */
     --origam-table__cell---border-color: var(--origam-color__border---subtle);
     --origam-table__row---hover-background-color: var(--origam-color__surface---sunken);
+    --origam-infinite-scroll__loader---color: var(--origam-color__action--primary---bg);
     --origam-infinite-scroll__empty---color: var(--origam-color__text---secondary);
     --origam-breadcrumb---color: var(--origam-color__text---primary);
+    --origam-breadcrumb---home-icon-color: var(--origam-color__action--primary---bg);
     --origam-breadcrumb-item---color: var(--origam-color__text---primary);
+    --origam-breadcrumb-item---hover-color: var(--origam-color__action--primary---bg);
     --origam-breadcrumb-item---active-color: var(--origam-color__text---secondary);
     --origam-breadcrumb-divider---color: var(--origam-color__text---secondary);
     --origam-data-table---background-color: var(--origam-color__surface---default);
@@ -990,13 +1257,17 @@
     --origam-data-list__kv---value-color: var(--origam-color__text---primary);
     --origam-carousel__controls---color: var(--origam-color__text---primary);
     --origam-carousel__delimiters---color: var(--origam-color__text---primary);
+    --origam-carousel__delimiters---active-color: var(--origam-color__action--primary---bg);
     --origam-window__controls---color: var(--origam-color__text---primary);
+    --origam-window__controls---hover-color: var(--origam-color__action--primary---fg);
     --origam-slide-group__prev---color: var(--origam-color__text---primary);
     --origam-slide-group__next---color: var(--origam-color__text---primary);
     --origam-picker---background-color: var(--origam-color__surface---raised);
     --origam-picker---color: var(--origam-color__text---primary);
     --origam-picker---border-color: var(--origam-color__border---subtle);
     --origam-date-picker__day---color: var(--origam-color__text---primary);
+    --origam-date-picker__day---background-color-selected: var(--origam-color__action--primary---bg);
+    --origam-date-picker__day---color-selected: var(--origam-color__action--primary---fg);
     --origam-date-picker__day---background-color-in-range: var(--origam-color__surface---overlay);
     /* #535 — was `surface---sunken`; see light.css / the top of this file
      * for the AA rationale (`surface---raised`, measured worst 5.79:1). */
@@ -1015,15 +1286,30 @@
     --origam-code__prompt---color: var(--origam-color__text---disabled);
     --origam-code---line-number-color: var(--origam-color__text---disabled);
     --origam-code__scrollbar---color: var(--origam-color__border---subtle);
+    --origam-color-picker__controls---padding-block: var(--origam-space---4);
+    --origam-color-picker__controls---padding-inline: var(--origam-space---4);
+    --origam-color-picker__canvas__dot---box-shadow: 0 0 0 1.5px #fff, inset 0 0 1px 1.5px #0000004d;
+    --origam-color-picker__canvas__dot---border-radius: 50%;
+    --origam-color-picker__edit---gap: var(--origam-space---2);
+    --origam-color-picker-edit__label---font-size: .75rem;
     --origam-color-picker-edit__input---border-color: var(--origam-color__border---default);
     --origam-color-picker-edit__input---background-color: var(--origam-color__surface---default);
     --origam-color-picker-edit__input---color: var(--origam-color__text---secondary);
+    --origam-color-picker__swatches__color---border-radius: 2px;
+    --origam-color-picker-field---min-width: 200px;
+    --origam-color-picker-field__swatch---width: 24px;
+    --origam-color-picker-field__swatch---height: 24px;
+    --origam-color-picker-field__swatch---border-radius: var(--origam-radius---sm);
     --origam-color-picker-field__swatch---border-color: var(--origam-color__border---subtle);
+    --origam-color-picker-field__swatch---border-width: var(--origam-border__width---thin);
     --origam-color-picker-field__icon---color: var(--origam-color__text---secondary);
     --origam-color-picker-field__icon---color-hover: var(--origam-color__text---primary);
     /* #919 — track-vs-page mesure 1.06-1.83:1 sur les 16 combos identite x mode (Playwright/Chromium) quand ce token vaut surface---disabled : la teinte est visuellement trop proche de la page dans les 8 identites. Derive de text---primary (garanti contraste contre la page par la lisibilite du texte) via color-mix ; comme le pouce par defaut vaut surface---default (= la page), il herite automatiquement du meme contraste contre ce nouveau track. Pire cas remesure apres correctif (cartoon|light) : 3.90:1. */
     --origam-switch__track---background-color: color-mix(in srgb, var(--origam-color__text---primary) 60%, var(--origam-color__surface---default));
+    --origam-switch__track---background-color-checked: var(--origam-color__action--primary---bg);
     --origam-switch__track---background-color-disabled: var(--origam-color__surface---disabled);
+    --origam-switch__track---background-color-error: var(--origam-color__feedback--danger---bg);
+    --origam-switch__track---color-error: var(--origam-color__feedback--danger---fg);
     --origam-switch__track---border-color: var(--origam-color__border---default);
     --origam-switch__thumb---background-color: var(--origam-color__surface---default);
     --origam-switch__thumb---background-color-checked: var(--origam-color__surface---default);
@@ -1031,24 +1317,35 @@
     /* #919 point 5 — voir light.css pour l'explication complete (pouce invisible
        sur le rail en erreur, 1.00:1 mesure ; revient a surface---default). */
     --origam-switch__thumb---background-color-error: var(--origam-color__surface---default);
+    --origam-switch__thumb---color-error: var(--origam-color__feedback--danger---fg);
     --origam-switch__label---color: var(--origam-color__text---primary);
     --origam-switch__label---color-disabled: var(--origam-color__text---disabled);
     --origam-switch__label---color-error: var(--origam-color__feedback--danger---fgSubtle);
     /* #595 — canaux C2 ouverts : ces neuf noms etaient lus par OrigamSwitch / OrigamSwitchTrack et declares par personne. Chaque valeur est le repli deja rendu, recopie a l identique. */
     --origam-slider-field---color-error: var(--origam-color__feedback--danger---fgSubtle);
     --origam-slider-field__track---background-color: color-mix(in srgb, var(--origam-color__text---primary) 55%, var(--origam-color__surface---default)); /* #1758 — rail >= 3:1 contre la page (1.4.11), ancien surface---disabled : 1.14:1 clair / 1.61:1 sombre */
+    --origam-slider-field-track__fill---background-color: var(--origam-color__action--primary---bg);
+    --origam-slider-field__thumb---background-color: var(--origam-color__action--primary---bg);
     --origam-slider-field__thumb---border-color: var(--origam-color__surface---default);
     --origam-slider-field__thumb---focus-ring-color: var(--origam-color__action--primary---bgSubtle);
     --origam-slider-field__tick---background-color: var(--origam-color__text---disabled);
+    --origam-slider-field__tick---background-color-active: var(--origam-color__action--primary---fg);
     --origam-slider-field__label---color: var(--origam-color__text---secondary);
     /* #595 — canaux C2 ouverts : lus par OrigamSliderField / OrigamSliderFieldTrack, declares par personne. Valeurs = le repli deja rendu ; les `var()` internes sont recopies VERBATIM pour ne pas fermer le canal `--origam-color__*--inverse---*`, encore non declare. */
     --origam-slider-field__hover-tooltip---background-color: var(--origam-color__surface---inverse);
     --origam-slider-field__hover-tooltip---color: var(--origam-color__text---inverse);
+    --origam-slider-field--bare---accent-color: var(--origam-color__action--primary---bg);
+    --origam-icon---color-primary: var(--origam-color__action--primary---bg);
+    --origam-icon---color-success: var(--origam-color__feedback--success---bg);
+    --origam-icon---color-warning: var(--origam-color__feedback--warning---bg);
+    --origam-icon---color-danger: var(--origam-color__feedback--danger---bg);
+    --origam-icon---color-info: var(--origam-color__feedback--info---bg);
     --origam-icon---color-disabled: var(--origam-color__text---disabled);
     --origam-divider---color: var(--origam-color__border---subtle);
     --origam-divider__label---color: var(--origam-color__text---secondary);
     --origam-title---color: var(--origam-color__text---primary);
     --origam-counter---color: var(--origam-color__text---secondary);
+    --origam-counter---color-active: var(--origam-color__action--primary---bg);
     --origam-counter---color-error: var(--origam-color__feedback--danger---fgSubtle);
     --origam-parallax---color: var(--origam-color__text---primary);
     --origam-skeleton---background-color: color-mix(in srgb, currentColor 13%, transparent);
@@ -1065,13 +1362,22 @@
     --origam-stepper---color: var(--origam-color__text---primary);
     --origam-stepper---indicator-bg: var(--origam-color__surface---overlay);
     --origam-stepper---indicator-color: var(--origam-color__text---secondary);
+    --origam-stepper---indicator-active-bg: var(--origam-color__action--primary---bg);
+    --origam-stepper---indicator-active-color: var(--origam-color__action--primary---fg);
+    --origam-stepper---indicator-done-bg: var(--origam-color__action--primary---bg);
+    --origam-stepper---indicator-done-color: var(--origam-color__action--primary---fg);
+    --origam-stepper---indicator-error-bg: var(--origam-color__feedback--danger---bg);
+    --origam-stepper---indicator-error-color: var(--origam-color__feedback--danger---fg);
     --origam-stepper---title-color: var(--origam-color__text---primary);
     --origam-stepper---subtitle-color: var(--origam-color__text---secondary);
     --origam-stepper---connector-color: var(--origam-color__border---subtle);
+    --origam-stepper---connector-color-done: var(--origam-color__action--primary---bg);
     --origam-stepper---color-active: var(--origam-stepper---color);
     --origam-stepper---color-done: var(--origam-stepper---color);
     --origam-timeline---background-color: var(--origam-color__surface---default);
     --origam-timeline---color: var(--origam-color__text---primary);
+    --origam-timeline---dot-bg: var(--origam-color__action--primary---bg);
+    --origam-timeline---dot-color: var(--origam-color__action--primary---fg);
     --origam-timeline---dot-border-color: var(--origam-color__surface---default);
     --origam-timeline---connector-color: var(--origam-color__border---subtle);
     --origam-timeline---subtitle-color: var(--origam-color__text---secondary);
@@ -1089,6 +1395,7 @@
     --origam-tabs---border-color: var(--origam-color__border---subtle);
     --origam-tabs---color: var(--origam-color__text---primary);
     --origam-tabs__item---color: var(--origam-color__text---secondary);
+    --origam-tabs__indicator---color: var(--origam-color__action--primary---bg);
     /* Tabs — #596. Each value is exactly the literal (or token reference) the
        component SCSS already fell back to, so nothing moves on screen: the
        variant (--default / --pills / --underline) and item-state channels were
@@ -1100,9 +1407,12 @@
        Declaring them here is what finally lets a theme fix that. */
     --origam-tabs--default---border-block-end-color: var(--origam-color__border---subtle);
     --origam-tabs--underline---border-block-end-color: var(--origam-color__border---subtle);
+    --origam-tabs__item--pills--active---background-color: var(--origam-color__action--primary---bg);
+    --origam-tabs__item--pills--active---color: var(--origam-color__action--primary---fg);
     --origam-snackbar-group__item---background-color: var(--origam-color__surface---default);
     --origam-snackbar-group__item---border-color: var(--origam-color__border---subtle);
     --origam-snackbar-group__item---color: var(--origam-color__text---primary);
+    --origam-snackbar-group__item---action-color: var(--origam-color__action--primary---fg);
     --origam-command-palette---background-color: var(--origam-color__surface---raised);
     --origam-command-palette---color: var(--origam-color__text---primary);
     --origam-command-palette---border-color: var(--origam-color__border---subtle);
@@ -1119,10 +1429,13 @@
     --origam-command-palette__footer---border-color: var(--origam-color__border---subtle);
     --origam-command-palette__footer---color: var(--origam-color__text---secondary);
     --origam-blockquote---color: var(--origam-color__text---primary);
+    --origam-blockquote__accent---color: var(--origam-color__action--primary---bg);
     --origam-blockquote__author---color: var(--origam-color__text---secondary);
     --origam-blockquote__source---color: var(--origam-color__text---secondary);
+    --origam-blockquote---quote-mark-color: var(--origam-color__action--primary---bg);
     --origam-audio---background-color: var(--origam-color__surface---raised);
     --origam-audio---color: var(--origam-color__text---primary);
+    --origam-audio---accent-color: var(--origam-color__action--primary---bg);
     --origam-audio---secondary-color: var(--origam-color__text---secondary);
     --origam-audio---border-color: var(--origam-color__border---subtle);
     --origam-audio__meta---color: var(--origam-color__text---secondary);
@@ -1130,6 +1443,7 @@
     --origam-audio__artist---color: var(--origam-color__text---secondary);
     --origam-audio__album---color: var(--origam-color__text---secondary);
     --origam-audio__duration---color: var(--origam-color__text---secondary);
+    --origam-audio__waveform---color: var(--origam-color__action--primary---bg);
     --origam-audio__loading---color: var(--origam-color__text---secondary);
     --origam-audio--error---background-color: var(--origam-color__feedback--danger---bgSubtle);
     --origam-audio--error---color: var(--origam-color__feedback--danger---fgSubtle);
@@ -1137,9 +1451,12 @@
     /* Les deux lignes de meta de la playlist resolvaient `var(--origam-color__text---secondary)` par repli — exactement ce que `--origam-audio---secondary-color` declare deja. Les brancher dessus ouvre les deux canaux ET rend ce token atteignable, a valeur rendue identique. */
     --origam-audio__playlist-subtitle---color: var(--origam-audio---secondary-color);
     --origam-audio__playlist-duration---color: var(--origam-audio---secondary-color);
+    --origam-media-scrubber---color: var(--origam-color__action--primary---bg);
     --origam-media-scrubber---track-background-color: var(--origam-color__surface---overlay);
     --origam-media-scrubber---buffer-background-color: var(--origam-color__surface---disabled);
     --origam-media-controller---color: var(--origam-color__text---primary);
+    --origam-media-controller__scrubber---color: var(--origam-color__action--primary---bg);
+    --origam-media-controller---accent-color: var(--origam-color__action--primary---bg);
     --origam-media-controller__time-sep---color: var(--origam-color__text---secondary);
     --origam-media-controller__time-total---color: var(--origam-color__text---secondary);
     --origam-clipboard__feedback---color: var(--origam-color__feedback--success---fgSubtle);
@@ -1161,7 +1478,10 @@
     --origam-calendar__timeline__hour-label---color: var(--origam-color__text---secondary);
     --origam-calendar__timeline---grid-line-color: var(--origam-color__border---subtle);
     --origam-calendar__range-select---bg-color: var(--origam-color__action--primary---bgSubtle);
+    --origam-calendar__range-select---border-color: var(--origam-color__action--primary---bg);
     --origam-calendar__week-number---color: var(--origam-color__text---secondary);
+    --origam-calendar__event---bg-color-default: var(--origam-color__action--primary---bg);
+    --origam-calendar__event---color-default: var(--origam-color__action--primary---fg);
     --origam-calendar__toolbar---background-color: var(--origam-color__surface---default);
     --origam-calendar__toolbar---border-color: var(--origam-color__border---subtle);
     --origam-calendar__toolbar---title-color: var(--origam-color__text---primary);
@@ -1185,6 +1505,10 @@
     --origam-chart-pareto__line-dot---stroke: var(--origam-color__surface---default);
     --origam-chart-range-selector__btn---border-color: var(--origam-color__border---default);
     --origam-chart-range-selector__btn---color: var(--origam-color__text---secondary);
+    --origam-chart-range-selector__btn--active---background-color: var(--origam-color__action--primary---bg);
+    --origam-chart-range-selector__btn--active---color: var(--origam-color__action--primary---fg);
+    --origam-chart-range-selector__btn--active--hover---background-color: var(--origam-color__action--primary---bgHover);
+    --origam-chart-range-selector__btn--active--hover---color: var(--origam-color__action--primary---fg);
     --origam-chart-variwide__grid---stroke: var(--origam-color__border---subtle);
     --origam-chart-variwide__axis---stroke: var(--origam-color__border---default);
     --origam-chart-variwide__tick---stroke: var(--origam-color__border---default);
