@@ -36,7 +36,7 @@
 		>
 			<origam-btn
 					size="small"
-					rounded="sm"
+					rounded="var(--origam-chart__breadcrumb-back---border-radius, 4px)"
 					class="origam-chart-polar__breadcrumb-back"
 					variant="outlined"
 					:text="drilldownBackLabel"

@@ -108,3 +108,19 @@ for (const name of ['MediaController', 'FileFieldListItem']) {
         expect(themed.map(b => [b.radius, b.height])).toEqual(bare.map(b => [b.radius, b.height]))
     })
 }
+
+/** Owner decision (#1523): the frozen radius stays a TOKEN — a brand redeclaring it must still reach the button. */
+const BRAND_TOKENS: Record<string, string> = {
+    SnackbarItem: '--origam-snackbar-item__action---border-radius',
+    ChartCartesian: '--origam-chart__breadcrumb-back---border-radius',
+    ChartPolar: '--origam-chart__breadcrumb-back---border-radius'
+}
+
+for (const [name, token] of Object.entries(BRAND_TOKENS)) {
+    test(`${name} inner button radius follows ${token}`, async ({ page }) => {
+        await openBench(page, instance('OrigamDefaultsProvider', { defaults: { 'origam-btn': { rounded: 'full' } } }, { children: { default: [SCENES[name]] } }))
+        await AFTER[name]?.(page)
+        await page.evaluate(t => document.documentElement.style.setProperty(t, '17px'), token)
+        await expect.poll(() => page.locator('.origam-btn').first().evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('17px')
+    })
+}

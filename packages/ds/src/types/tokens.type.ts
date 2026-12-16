@@ -2766,6 +2766,7 @@ export type TTokenName =
   | '--origam-snackbar-item---max-width'
   | '--origam-snackbar-item---min-width'
   | '--origam-snackbar-item---padding'
+  | '--origam-snackbar-item__action---border-radius'
   | '--origam-snackbar-item__action---color'
   | '--origam-snackbar-item__action--hover---background-color'
   | '--origam-snackbar-item__content---gap'
