@@ -35,6 +35,7 @@ import { DocSyncRun } from '../db/entities'
 import { fixtureHash, readMeta, syncDocCategories, syncFixtures, writeMeta } from '../../utils/doc-fixture-sync.util'
 import { resolveSamplePercent, sampleFixtureRecords } from '../../utils/doc-fixture-sample.util'
 
+import { ensureDatabase, resolveWorktreeDb } from '../db/worktree-db.mjs'
 import { isDbConfigured, useDb } from '../../utils/db.util'
 /** Normalise a raw server-asset value (string | Buffer | Uint8Array) to string. */
 function toText (raw: unknown): string | null {
@@ -62,6 +63,10 @@ export default defineNitroPlugin(async () => {
 
     let runner
     try {
+        const worktreeDb = resolveWorktreeDb()
+        if (worktreeDb && await ensureDatabase(process.env, worktreeDb)) {
+            console.info(`[db-bootstrap] base de worktree « ${worktreeDb} » créée.`)
+        }
         const ds = await useDb()
         runner = ds.createQueryRunner()
         await runner.connect()
