@@ -16,6 +16,12 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.18] - 2026-12-16
+
+### Added
+
+- `OrigamChip` accepte les props de dimension (`height`, `minHeight`, `maxHeight`, `width`, `minWidth`, `maxWidth`). Avec `height: 28` et `paddingInline: 12`, réglés sur l'instance ou dans `components['origam-chip']` du thème, le chip fait 28 px de haut, a 12 px de chaque côté, et sa largeur suit toujours le texte. Une `height` explicite l'emporte sur une `size` numérique. Avec `variant="outlined"`, la bordure s'ajoute à `height`, car la boîte du chip est en `content-box` (#1920).
+
 ## [2.50.17] - 2026-12-16
 
 ### Fixed
