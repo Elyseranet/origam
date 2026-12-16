@@ -16,6 +16,16 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.15] - 2026-12-16
+
+### Fixed
+
+- `useStyle` en SSR : une fois les feuilles serveur reprises, un montage ne parcourt plus le DOM. Mesuré sous jsdom : 1000 appels `querySelectorAll` → 0 sur 1000 montages. Une balise serveur qui arrive plus tard dans `<head>` (island, nouveau head) est toujours reprise. Les balises reprises reçoivent des identifiants uniques : `origam-style-server`, puis `-2`, `-3`, etc. (#1932).
+
+### Changed
+
+- Dépendances de développement : `vue` 3.5.47, ainsi que les lots dependabot `vite-and-test`, `lint`, `shiki` et `@types/node` (PR #1931). La dépendance pair `vue ^3.5.0` reste inchangée.
+
 ## [2.50.14] - 2026-12-15
 
 ### Fixed
