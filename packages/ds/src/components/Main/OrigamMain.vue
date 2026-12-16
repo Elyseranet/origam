@@ -23,6 +23,7 @@
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
 	import { useElevation } from '../../composables/Commons/elevation.composable'
+	import { LAYOUT_DEFAULT_OFFSET } from '../../consts/Commons/layout.const'
 	import { useLayoutMain } from '../../composables/Commons/layout.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
@@ -60,7 +61,19 @@
 	 * Composables
 	 ********************************************************/
 
-	const {mainStyles: mainLayoutStyles} = useLayoutMain()
+	const {mainStyles: layoutMainStyles} = useLayoutMain()
+	/*********************************************************
+	 * #1961 — a side no layout item reserves is `0px`: written inline it would
+	 * beat any consumer rule (`top: var(--head-h)`) without carrying information.
+	 * Only reserved sides stay inline; the `--origam-layout---position-*` vars are untouched.
+	 ********************************************************/
+	const mainLayoutStyles = computed(() => {
+		const styles = {...layoutMainStyles.value} as Record<string, unknown>
+		for (const side of ['left', 'right', 'top', 'bottom']) {
+			if (styles[side] === LAYOUT_DEFAULT_OFFSET) delete styles[side]
+		}
+		return styles
+	})
 	const {ssrBootStyles} = useSsrBoot()
 	const {colorClasses, colorStyles} = useBothColor(toRef(props, 'bgColor'), toRef(props, 'color'))
 	const {elevationClasses} = useElevation(props)
