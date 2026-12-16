@@ -108,9 +108,8 @@ test.describe('Theme Builder · viewport-height clipping', () => {
             await gotoTheming(page)
 
             const colorRow = page.locator('[data-cy="theming-prop-color"]').first()
-            if (await colorRow.count() === 0) {
-                test.skip(true, 'no color control rendered for the default component entry')
-            }
+            // #1936 — the default entry (Btn) renders a color control: its absence is a regression, not a skip.
+            await expect(colorRow).toBeAttached()
 
             const colorGroup = page.locator('details:has([data-cy="theming-prop-color"])').first()
             const isOpen = await colorGroup.evaluate(el => el.hasAttribute('open'))

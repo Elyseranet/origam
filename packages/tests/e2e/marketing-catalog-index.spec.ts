@@ -186,7 +186,7 @@ for (const { route, categorised } of PAGES) {
             for (const box of boxes) expect(TILE_SIZES).toContain(box.size)
 
             const unit = boxes.find(b => b.size === '1x1')
-            test.skip(!unit, 'aucune tuile 1 x 1 dans cette liste')
+            expect(unit, 'au moins une tuile 1 x 1 dans cette liste (#1936 : son absence est une régression, pas un skip)').toBeDefined()
             for (const box of boxes) {
                 const [cols, rows] = box.size.split('x').map(Number)
                 if (cols === 2) expect(box.width).toBeGreaterThan(unit!.width * 1.8)
@@ -313,7 +313,7 @@ for (const { route, categorised } of PAGES) {
             const total = await tiles(page, route).count()
             const firstTile = tiles(page, route).first()
             const tag = firstTile.locator('ul[aria-label] button').first()
-            test.skip(await tag.count() === 0, 'aucun tag sur la première tuile')
+            await expect(tag, 'un tag sur la première tuile (#1936 : son absence est une régression, pas un skip)').toBeAttached()
 
             const label = (await tag.innerText()).trim()
             await tag.click()

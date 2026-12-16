@@ -117,39 +117,14 @@ test.describe('OrigamDatePickerField', () => {
         await singleField.click()
         await page.waitForTimeout(600)
 
-        // Click the first available (not disabled) day cell in the calendar
+        // Click the first available (not disabled) day cell — #1936: an unreachable cell is a failure, not a skip.
         const dayBtn = sandbox.locator('.origam-date-picker-month__day button:not([disabled])').first()
-        const dayVisible = await dayBtn.isVisible().catch(() => false)
-
-        if (dayVisible) {
-            await dayBtn.click()
-            // Picker closes on selection; wait for it to animate away then blur the
-            // field wrapper so validate-on="blur" re-runs with the now-present value.
-            await page.waitForTimeout(600)
-            await singleField.press('Tab')
-            await page.waitForTimeout(400)
-
-            // After a date is selected and blur has fired, the required error must NOT be visible
-            const errorMsg = singleField.locator('.origam-messages__message').first()
-            const errorVisible = await errorMsg.isVisible().catch(() => false)
-            if (errorVisible) {
-                // Documented limitation: validate-on="blur" may not re-evaluate after picker
-                // auto-close if the blur event is swallowed by the picker overlay.
-                // Verify manually: select a date → the required error clears.
-                test.info().annotations.push({
-                    type: 'limitation',
-                    description: 'validate-on="blur" does not clear error after picker selection in headless mode — verify manually.'
-                })
-                test.skip()
-            }
-        } else {
-            // Calendar DOM not reachable inside nested iframe sandbox — document limitation
-            test.info().annotations.push({
-                type: 'limitation',
-                description: 'Date cell not reachable. Verify manually: select a date → error clears.'
-            })
-            test.skip()
-        }
+        await expect(dayBtn).toBeVisible({ timeout: 5000 })
+        await dayBtn.click()
+        // Picker closes on selection; blur the field so validate-on="blur" re-runs on the now-present value.
+        await page.waitForTimeout(600)
+        await singleField.press('Tab')
+        await expect(singleField.locator('.origam-messages__message').first()).toBeHidden({ timeout: 3000 })
     })
 
     test('Prop — rules (range): required error appears when range incomplete after blur', async ({ page }) => {
