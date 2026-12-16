@@ -135,13 +135,17 @@ function buildTokenRefs (rules: ITokenRule[], isComponentHead: (head: string) =>
             const head = tokenHead(name)
             if (!isComponentHead(head)) continue
             if (!refs.has(head)) refs.set(head, new Set())
-            for (const [ref] of value.matchAll(LITE_TOKENS_NAME_REGEX)) {
-                const refHead = tokenHead(ref)
-                if (refHead !== head && isComponentHead(refHead)) refs.get(head)!.add(refHead)
-            }
+            addComponentRefs(refs.get(head)!, head, value, isComponentHead)
         }
     }
     return refs
+}
+
+function addComponentRefs (into: Set<string>, head: string, value: string, isComponentHead: (head: string) => boolean): void {
+    for (const [ref] of value.matchAll(LITE_TOKENS_NAME_REGEX)) {
+        const refHead = tokenHead(ref)
+        if (refHead !== head && isComponentHead(refHead)) into.add(refHead)
+    }
 }
 
 function readUtilitiesSeeds (utilitiesPath: string): string[] {
