@@ -169,18 +169,23 @@ for (const { path, surfaces } of PAGES) {
 
                 test('sous l\'en-tête : lavis de 100 px (60 sous 860), derrière le texte de l\'en-tête', async ({ page }) => {
                     await open(page, path, mode)
-                    const wash = (await readBands(page)).find(b => b.junction === 'header')
+                    const bands = await readBands(page)
+                    const wash = bands.find(b => b.junction === 'header')
 
-                    if (!wash) {
-                        test.skip(true, 'aucune bande ne suit l\'en-tête avec un fond différent sur cette page')
+                    // #1936 — le contrat décide, jamais l'absence de lavis : une première bande sur le fond de l'en-tête n'en porte pas
+                    // (`expectedJunction('header', 'default')` = 'none') ; toute autre en porte un.
+                    expect(bands[0]?.previous, 'la première bande suit l\'en-tête').toBe('header')
+                    if (bands[0].surface === 'default') {
+                        expect(wash, 'fond identique à celui de l\'en-tête : aucun lavis').toBeUndefined()
                         return
                     }
-                    expect(Math.round(wash.before.height)).toBe(viewport.width <= 860 ? 61 : 101)
+                    expect(wash, 'lavis sous l\'en-tête').toBeDefined()
+                    expect(Math.round(wash!.before.height)).toBe(viewport.width <= 860 ? 61 : 101)
                     // Le lavis est à `z-index: 1` ; l'en-tête, à `z-index: 2`, passe AU-DESSUS : jamais sur son texte.
-                    expect(wash.before.zIndex).toBe('1')
-                    expect(Number(wash.headerZIndex)).toBeGreaterThan(Number(wash.before.zIndex))
+                    expect(wash!.before.zIndex).toBe('1')
+                    expect(Number(wash!.headerZIndex)).toBeGreaterThan(Number(wash!.before.zIndex))
                     // Le lavis démarre dans l'en-tête, jamais plus haut que sa marge.
-                    expect(wash.top - wash.headerBottom).toBe(0)
+                    expect(wash!.top - wash!.headerBottom).toBe(0)
                 })
             })
         }

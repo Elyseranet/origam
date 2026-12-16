@@ -49,6 +49,7 @@ const cal = (props: Record<string, unknown>, content?: Parameters<typeof n>[2], 
 const SCENES: Record<string, ReturnType<typeof n>> = {
     Design: shell([cal({ view: 'month', currentDate: REFERENCE_DATE, ...COMMON, events: FIXTURE_EVENTS, categoryColors: CATEGORY_COLORS })]),
     Functional: shell([cal({ view: 'month', currentDate: REFERENCE_DATE, selectable: true, eventColorKey: 'category', weekendHighlight: true, showWeekNumbers: false, disabledDates: [], events: FIXTURE_EVENTS, categoryColors: CATEGORY_COLORS })]),
+    'Disabled dates': shell([cal({ view: 'month', currentDate: REFERENCE_DATE, ...COMMON, selectable: true, disabledDates: ['2026-05-20'], events: FIXTURE_EVENTS, categoryColors: CATEGORY_COLORS })]),
     Default: shell([cal({ view: 'month', currentDate: REFERENCE_DATE, ...COMMON, selectable: true, eventColorKey: 'category', events: FIXTURE_EVENTS, categoryColors: CATEGORY_COLORS })]),
     'Events - event-click': shell([cal({ view: 'month', currentDate: REFERENCE_DATE, events: FIXTURE_EVENTS, categoryColors: CATEGORY_COLORS, 'data-cy': 'cal-emit-event-click-cal' })], 'cal-emit-event-click'),
     'Events - date-click': shell([cal({ view: 'month', currentDate: REFERENCE_DATE, events: FIXTURE_EVENTS, 'data-cy': 'cal-emit-date-click-cal' })], 'cal-emit-date-click'),
@@ -450,12 +451,11 @@ test.describe('OrigamCalendar — day-cell hover', () => {
     })
 
     test('hovering a disabled day cell keeps the base background-color', async ({ page }) => {
-        await openBench(page, SCENES['Functional'])
+        await openBench(page, SCENES['Disabled dates'])
         const sandbox = page
 
         const disabledCell = sandbox.locator('.origam-calendar__day-cell--disabled').first()
-        const count = await disabledCell.count()
-        test.skip(count === 0, 'no disabled cell in the Functional fixture')
+        await expect(disabledCell).toBeVisible({ timeout: 8000 })
 
         const before = await disabledCell.evaluate(el => getComputedStyle(el).backgroundColor)
         await disabledCell.hover()

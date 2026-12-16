@@ -80,17 +80,24 @@ function parseExportedArray (code: string): Record<string, unknown>[] {
     return new Function(`"use strict"; return (${literal});`)() as Record<string, unknown>[]
 }
 
-/** Édite le premier token couleur du panneau CSS Tokens (mode actif). */
-async function editFirstTokenColor (page: Page, value: string): Promise<void> {
+/**
+ * Édite le premier token couleur du panneau CSS Tokens (mode actif) en TAPANT dans le champ, comme un humain (#859 est corrigé :
+ * la frappe atteint le state). Retourne le nom de la variable CSS éditée.
+ */
+async function editFirstTokenColor (page: Page, value: string): Promise<string> {
     await page.locator('[data-cy="theming-tab-tokens"]').click()
-    const firstColor = page.locator('[data-cy^="theming-token-"] input[type="color"]').first()
-    await firstColor.waitFor({ state: 'attached', timeout: 5000 })
-    await firstColor.evaluate((el, v) => {
-        const input = el as HTMLInputElement
-        input.value = v
-        input.dispatchEvent(new Event('input', { bubbles: true }))
-    }, value)
-    await page.waitForTimeout(200)
+    const row = page.locator('[data-cy^="theming-token---"]').first()
+    await row.waitFor({ state: 'attached', timeout: 10_000 })
+    // Les groupes de tokens sont repliés : on ouvre celui de la ligne (un <details> dont le résumé alterne l'état).
+    const group = row.locator('xpath=ancestor::details[1]')
+    if (!(await group.evaluate(el => el.hasAttribute('open')))) await group.locator('summary').first().click()
+    await expect(row).toBeVisible()
+    const cssVar = (await row.getAttribute('data-cy'))!.replace('theming-token-', '')
+    const field = row.locator('input').first()
+    await field.fill(value)
+    await field.press('Tab')
+    await expect(row).toHaveClass(/tb-row--edited/)
+    return cssVar
 }
 
 test.describe('Theme Builder · structure (UI validée)', () => {
@@ -231,32 +238,44 @@ test.describe('Theme Builder · structure (UI validée)', () => {
 })
 
 test.describe('Theme Builder · export IOrigamTheme[] (dual-mode)', () => {
-    test('le code généré est un IOrigamTheme[] light + dark', async ({ page: _page }) => {
-        // Bloqué par #859 : OrigamColorPickerField n'a ni v-model ni
-        // @update:model-value sur son text-field — seul le clic dans le
-        // popover (handleSelectColor) écrit model.value, la frappe clavier
-        // n'atteint jamais le state. Le sélecteur `input[type="color"]` de
-        // editFirstTokenColor() est par ailleurs mort (le composant rend
-        // toujours un champ TEXT_FIELD_TYPE.TEXT, jamais un <input
-        // type="color">), mais corriger CE sélecteur ne suffit pas : un
-        // agent l'a déjà tenté et reverté, la spec passerait pour la
-        // mauvaise raison tant que #859 reste ouvert.
-        test.skip(true, 'Bloqué par #859 — la frappe clavier dans OrigamColorPickerField n\'atteint jamais le state (seul le popover écrit model.value) ; le sélecteur input[type="color"] du helper est mort mais ne pas le corriger seul, cf. commentaire ci-dessus.')
+    type TExported = { mode?: string, cssVars?: Record<string, string> }
+    const readExport = async (page: Page): Promise<{ light: TExported, dark: TExported }> => {
+        const arr = parseExportedArray(await generatedCode(page)) as TExported[]
+        return { light: arr.find(e => !e.mode)!, dark: arr.find(e => e.mode === 'dark')! }
+    }
+
+    test('le code généré est un IOrigamTheme[] light + dark', async ({ page }) => {
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForThemeBuilderReady(page)
+        const cssVar = await editFirstTokenColor(page, '#123456')
+
+        const { light, dark } = await readExport(page)
+        expect(light, 'entrée de base (light)').toBeTruthy()
+        expect(dark, 'entrée dark').toBeTruthy()
+        expect(light.cssVars?.[cssVar]).toBe('#123456')
     })
 
-    test('un token édité en light n\'apparaît pas dans l\'entrée dark', async ({ page: _page }) => {
-        // Bloqué par #859 — voir le commentaire détaillé sur le test
-        // précédent : même helper (editFirstTokenColor), même mécanisme.
-        test.skip(true, 'Bloqué par #859 — la frappe clavier dans OrigamColorPickerField n\'atteint jamais le state (seul le popover écrit model.value) ; le sélecteur input[type="color"] du helper est mort mais ne pas le corriger seul, cf. le test précédent dans ce fichier.')
+    test('un token édité en light n\'apparaît pas dans l\'entrée dark', async ({ page }) => {
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForThemeBuilderReady(page)
+        const cssVar = await editFirstTokenColor(page, '#123456')
+
+        const { light, dark } = await readExport(page)
+        expect(light.cssVars?.[cssVar]).toBe('#123456')
+        expect(dark.cssVars?.[cssVar]).not.toBe('#123456')
     })
 })
 
 test.describe('Theme Builder · persistance localStorage', () => {
-    test('le state survit au reload', async ({ page: _page }) => {
-        // Bloqué par #859 — voir le commentaire détaillé dans « Theme
-        // Builder · export IOrigamTheme[] (dual-mode) » (premier test du
-        // fichier) : même helper (editFirstTokenColor), même mécanisme.
-        test.skip(true, 'Bloqué par #859 — la frappe clavier dans OrigamColorPickerField n\'atteint jamais le state (seul le popover écrit model.value) ; le sélecteur input[type="color"] du helper est mort mais ne pas le corriger seul, cf. le premier test du fichier.')
+    test('le state survit au reload', async ({ page }) => {
+        await page.goto('/theming', { waitUntil: 'load' })
+        await waitForThemeBuilderReady(page)
+        const cssVar = await editFirstTokenColor(page, '#123456')
+
+        await page.reload({ waitUntil: 'load' })
+        await waitForThemeBuilderReady(page)
+        const light = (parseExportedArray(await generatedCode(page)) as { mode?: string, cssVars?: Record<string, string> }[]).find(e => !e.mode)
+        expect(light?.cssVars?.[cssVar]).toBe('#123456')
     })
 
     /**

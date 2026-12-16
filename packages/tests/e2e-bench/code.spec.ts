@@ -149,10 +149,7 @@ test.describe('OrigamCode', () => {
                     return raw.includes('--shiki-light') && raw.includes('--shiki-dark')
                 }).length
             })
-            // `shiki` is an optional peer dep: when it can't load (e.g. the static
-            // Histoire build served to a bare browser), OrigamCode degrades to
-            // plain, un-highlighted rows — the token-span assertions don't apply.
-            test.skip(dualThemeCount === 0, 'shiki highlighting unavailable (plain fallback) — no token spans to assert')
+            // #1936 — shiki is bundled in the static bench host: a plain fallback here is a regression, not a skip.
             expect(dualThemeCount).toBeGreaterThan(0)
         })
 
@@ -517,10 +514,8 @@ test.describe('OrigamCode', () => {
             const sandbox = page
             await expect(sandbox.locator('.origam-code__row').first()).toBeVisible({ timeout: 16000 })
 
-            // Optional-peer guard: skip when shiki couldn't load → plain fallback,
-            // no `--shiki-*` token spans to compare across themes.
-            const shikiSpanCount = await sandbox.locator('.origam-code__code span[style*="--shiki-light"]').count()
-            test.skip(shikiSpanCount === 0, 'shiki highlighting unavailable (plain fallback) — no token spans to compare')
+            // #1936 — shiki is bundled in the static bench host: no token span means a regression, not a skip.
+            await expect(sandbox.locator('.origam-code__code span[style*="--shiki-light"]').first()).toBeAttached()
 
             // Dual-theme: shiki emits --shiki-light / --shiki-dark as inline custom props.
             // The SCSS maps color: var(--shiki-light) for light and
@@ -637,8 +632,8 @@ test.describe('OrigamCode', () => {
             const sandbox = page
             await expect(sandbox.locator('.origam-code__row').first()).toBeVisible({ timeout: 16000 })
 
-            const shikiSpanCount = await sandbox.locator('.origam-code__code span[style*="--shiki-light"]').count()
-            test.skip(shikiSpanCount === 0, 'shiki highlighting unavailable (plain fallback) — no token spans to measure')
+            // #1936 — no token span means shiki regressed to the plain fallback: fail, do not skip.
+            await expect(sandbox.locator('.origam-code__code span[style*="--shiki-light"]').first()).toBeAttached()
 
             const html = sandbox.locator('html')
             const light = await contrastReport(html, 'light')
@@ -660,8 +655,8 @@ test.describe('OrigamCode', () => {
             const sandbox = page
             await expect(sandbox.locator('.origam-code__row').first()).toBeVisible({ timeout: 16000 })
 
-            const shikiSpanCount = await sandbox.locator('.origam-code__code span[style*="--shiki-light"]').count()
-            test.skip(shikiSpanCount === 0, 'shiki highlighting unavailable (plain fallback) — no token spans to measure')
+            // #1936 — no token span means shiki regressed to the plain fallback: fail, do not skip.
+            await expect(sandbox.locator('.origam-code__code span[style*="--shiki-light"]').first()).toBeAttached()
 
             const html = sandbox.locator('html')
             const light = await contrastReport(html, 'light')
