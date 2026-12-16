@@ -16,6 +16,20 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.20] - 2026-12-16
+
+### Fixed
+
+- Module Nuxt en `lite: true` : la feuille d'entrée ne porte plus les jetons de tous les composants. Elle garde les jetons primitifs et sémantiques, ceux du thème, et ceux des composants Origam réellement importés. Sur une page de 6 composants, `entry.css` passe de 65,7 Ko à 4,6 Ko gzip. Le rendu est inchangé en clair, en sombre forcé et en sombre système. Le mode complet et l'export `origam/styles` ne changent pas (#1911).
+
+### Added
+
+- Option `lite: { includeTokens: ['card'] }` du module Nuxt : elle force des familles de jetons de composant dans la feuille d'entrée, pour le CSS d'une app qui lit `var(--origam-card---…)` sans afficher le composant. Un nom inconnu fait échouer le build, avec la liste des noms valides (#1911).
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- En `lite`, le CSS d'une app qui lit le jeton d'un composant Origam absent de la page ne reçoit plus ce jeton : le repli de son `var()` s'applique. Pour garder le jeton, ajoutez sa famille à `includeTokens` (#1911).
+
 ## [2.50.19] - 2026-12-16
 
 ### Fixed
