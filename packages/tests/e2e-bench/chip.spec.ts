@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openBench } from './_support/bench'
+import { instance, openBench } from './_support/bench'
 import { h, n } from './_support/data-layout-scene'
 
 /**
@@ -535,5 +535,41 @@ test.describe('OrigamChip', () => {
         expect(box.padding).toBe(ref.padding)
         expect(box.display).toBe(ref.display)
         expect(await chip.locator('div').count()).toBe(0)
+    })
+})
+
+// #1920 — height + inline padding through props, from a theme/provider block; width follows the text.
+test.describe('OrigamChip — height / paddingInline (#1920)', () => {
+    const measure = (chip: import('@playwright/test').Locator) => chip.evaluate((el) => {
+        const cs = getComputedStyle(el)
+
+        return { height: cs.height, pl: cs.paddingLeft, pr: cs.paddingRight, width: el.getBoundingClientRect().width }
+    })
+
+    test('instance props: height 28 / paddingInline 12, width follows the text', async ({ page }) => {
+        await openBench(page, [
+            instance('OrigamChip', { text: 'A', height: 28, paddingInline: 12 }, { id: 'short' }),
+            instance('OrigamChip', { text: 'A much longer chip text', height: 28, paddingInline: 12 }, { id: 'long' })
+        ])
+        const chips = page.locator('.origam-chip')
+        await expect(chips).toHaveCount(2)
+        const short = await measure(chips.nth(0))
+        const long = await measure(chips.nth(1))
+        expect(short).toMatchObject({ height: '28px', pl: '12px', pr: '12px' })
+        expect(long).toMatchObject({ height: '28px', pl: '12px', pr: '12px' })
+        expect(long.width).toBeGreaterThan(short.width)
+    })
+
+    test('theme block reaches the chip, instance override beats it', async ({ page }) => {
+        await openBench(page, instance('test:ChipThemed', {}, { id: 'themed' }))
+        const chips = page.locator('.origam-chip')
+        await expect(chips).toHaveCount(3)
+        const a = await measure(chips.nth(0))
+        const b = await measure(chips.nth(1))
+        const over = await measure(chips.nth(2))
+        expect(a).toMatchObject({ height: '28px', pl: '12px', pr: '12px' })
+        expect(b).toMatchObject({ height: '28px', pl: '12px', pr: '12px' })
+        expect(b.width).toBeGreaterThan(a.width)
+        expect(over).toMatchObject({ height: '36px', pl: '20px', pr: '20px' })
     })
 })
