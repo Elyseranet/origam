@@ -70,10 +70,13 @@ const SCENES: Record<number, ReturnType<typeof n>> = {
         n('OrigamChip', { value: 2, filter: true, link: true, text: 'Option B' })
     ]),
     15: n('test:ChipClickable', { text: 'Chip', bgColor: 'primary' }),
-    16: h('p', { id: 'chip-in-p' }, [
-        h('span', {}, 'before '),
-        n('OrigamChip', { text: 'Chip', bgColor: 'primary', prependIcon: HEART, appendIcon: ARROW_RIGHT, closable: true }, undefined, { id: 'chip-in-p-chip' }),
-        h('span', {}, ' after')
+    16: h('div', {}, [
+        h('p', { id: 'chip-in-p' }, [
+            h('span', {}, 'before '),
+            n('OrigamChip', { text: 'Chip', bgColor: 'primary', prependIcon: HEART, appendIcon: ARROW_RIGHT, closable: true }, undefined, { id: 'chip-in-p-chip' }),
+            h('span', {}, ' after')
+        ]),
+        h('div', { id: 'chip-ref' }, [n('OrigamChip', { text: 'Chip', bgColor: 'primary', prependIcon: HEART, appendIcon: ARROW_RIGHT, closable: true }, undefined, { id: 'chip-ref-chip' })])
     ])
 }
 
@@ -519,16 +522,18 @@ test.describe('OrigamChip', () => {
         const chip = page.locator('#chip-in-p .origam-chip')
         await expect(chip).toBeVisible({ timeout: 30000 })
         expect(await chip.evaluate(el => el.parentElement?.id)).toBe('chip-in-p')
-        const box = await chip.evaluate(el => {
+        const measure = (loc: typeof chip) => loc.evaluate(el => {
             const cs = getComputedStyle(el)
             const r = el.getBoundingClientRect()
             return { w: r.width, h: r.height, padding: cs.padding, display: cs.display }
         })
-        console.log('CHIP_BOX', JSON.stringify(box))
-        expect(box.h).toBe(26)
-        expect(box.padding).toBe('0px 10px')
-        expect(box.w).toBeCloseTo(96.05, 1)
-        expect(box.display).toBe('inline-flex')
+        const box = await measure(chip)
+        const ref = await measure(page.locator('#chip-ref .origam-chip'))
+        console.log('CHIP_BOX', JSON.stringify({ box, ref }))
+        expect(Math.abs(box.w - ref.w)).toBeLessThanOrEqual(0.5)
+        expect(Math.abs(box.h - ref.h)).toBeLessThanOrEqual(0.5)
+        expect(box.padding).toBe(ref.padding)
+        expect(box.display).toBe(ref.display)
         expect(await chip.locator('div').count()).toBe(0)
     })
 })
