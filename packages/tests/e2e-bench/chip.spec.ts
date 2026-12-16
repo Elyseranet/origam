@@ -69,7 +69,12 @@ const SCENES: Record<number, ReturnType<typeof n>> = {
         n('OrigamChip', { value: 1, filter: true, link: true, text: 'Option A' }, { filter: [n('OrigamIcon', { icon: HEART, size: 'x-small' })] }),
         n('OrigamChip', { value: 2, filter: true, link: true, text: 'Option B' })
     ]),
-    15: n('test:ChipClickable', { text: 'Chip', bgColor: 'primary' })
+    15: n('test:ChipClickable', { text: 'Chip', bgColor: 'primary' }),
+    16: h('p', { id: 'chip-in-p' }, [
+        h('span', {}, 'before '),
+        n('OrigamChip', { text: 'Chip', bgColor: 'primary', prependIcon: HEART, appendIcon: ARROW_RIGHT, closable: true }, undefined, { id: 'chip-in-p-chip' }),
+        h('span', {}, ' after')
+    ])
 }
 
 test.describe('OrigamChip', () => {
@@ -504,5 +509,26 @@ test.describe('OrigamChip', () => {
         const tag = await chip.evaluate(el => el.tagName.toLowerCase())
         expect(tag).toBe('button')
         await expect(chip).toHaveAttribute('type', 'button')
+    })
+
+    // #1928 — a chip inside a <p>: every element it renders is phrasing content, so the
+    // HTML parser keeps it in the paragraph (a <div> would close the <p>, Vue then
+    // reports a hydration children mismatch). The box numbers are the layout guard.
+    test('Inside a <p>: stays a descendant, no <div> in its subtree, box unchanged', async ({ page }) => {
+        await openBench(page, SCENES[16])
+        const chip = page.locator('#chip-in-p .origam-chip')
+        await expect(chip).toBeVisible({ timeout: 30000 })
+        expect(await chip.evaluate(el => el.parentElement?.id)).toBe('chip-in-p')
+        const box = await chip.evaluate(el => {
+            const cs = getComputedStyle(el)
+            const r = el.getBoundingClientRect()
+            return { w: r.width, h: r.height, padding: cs.padding, display: cs.display }
+        })
+        console.log('CHIP_BOX', JSON.stringify(box))
+        expect(box.h).toBe(26)
+        expect(box.padding).toBe('0px 10px')
+        expect(box.w).toBeCloseTo(96.05, 1)
+        expect(box.display).toBe('inline-flex')
+        expect(await chip.locator('div').count()).toBe(0)
     })
 })
