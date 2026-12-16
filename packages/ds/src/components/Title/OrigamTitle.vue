@@ -3,6 +3,7 @@
 			:is="tag"
 			:id="id"
 			v-contrast
+			:data-origam-color-locked="colorLocked"
 			:class="titleClasses"
 			:style="titleStyles"
 	>
@@ -61,6 +62,16 @@
 	 ********************************************************/
 
 	const {colorClasses, colorStyles} = useBothColor(toRef(props, 'bgColor'), toRef(props, 'color'))
+
+	/*********************************************************
+	 * Color lock
+	 *
+	 * @description
+	 * An explicit foreground `color` locks the element so `v-contrast` keeps
+	 * the intentional colour instead of forcing black/white (same rule as
+	 * OrigamBtn, #1962).
+	 ********************************************************/
+	const colorLocked = computed(() => (props.color ? 'true' : undefined))
 
 	/*********************************************************
 	 * Composables

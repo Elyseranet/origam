@@ -50,6 +50,7 @@
 					<template #header.append>
 						<slot name="header-append">
 							<origam-btn
+									size="small"
 									:icon="'mdi:mdi-close'"
 									:rounded="0"
 									:aria-label="t(closeLabel)"

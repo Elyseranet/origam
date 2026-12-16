@@ -12,6 +12,8 @@
 		>
 			<origam-btn
 					v-if="!isLink(item)"
+					size="small"
+					rounded="var(--origam-textarea-field__rich-toolbar-btn---border-radius, 4px)"
 					variant="text"
 					:icon="true"
 					class="origam-rich-toolbar__btn"
@@ -32,6 +34,8 @@
 					class="origam-rich-toolbar__link-host"
 			>
 				<origam-btn
+						size="small"
+						rounded="var(--origam-textarea-field__rich-toolbar-btn---border-radius, 4px)"
 						variant="text"
 						:icon="true"
 						class="origam-rich-toolbar__btn"
@@ -65,6 +69,8 @@
 							@keydown.escape.prevent="closeLinkPopover"
 					>
 					<origam-btn
+							size="small"
+							rounded="var(--origam-textarea-field__rich-toolbar-btn---border-radius, 4px)"
 							variant="text"
 							class="origam-rich-toolbar__btn origam-rich-toolbar__link-apply"
 							:aria-label="linkApplyLabel"

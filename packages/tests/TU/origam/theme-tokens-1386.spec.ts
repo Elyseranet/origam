@@ -48,9 +48,11 @@ describe('feuilles de jetons par mode (#1386)', () => {
 
     it('budget : mode sombre épinglé <= 62 Kio gzip, et sous la référence de 25 %', () => {
         const total = gz(primitive + light + pinned)
-        const before = gz(primitive + light + dark)
+        // Référence FIXE : 84 Kio. Elle était `gz(primitive + light + dark)` jusqu'à #1965, qui a
+        // retiré de dark.css les jetons identiques en clair et en sombre : la référence rétrécissait
+        // avec le correctif et le ratio ne mesurait plus la même chose.
         expect(total, `gz = ${(total / KIB).toFixed(1)} Kio`).toBeLessThanOrEqual(62 * KIB)
-        expect(total).toBeLessThan(before * 0.75)
+        expect(total).toBeLessThan(84 * KIB * 0.75)
     })
 })
 

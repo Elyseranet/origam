@@ -42,7 +42,7 @@ describe('découpage des feuilles de jetons (#1911)', () => {
         const baselineHeads = new Set(names(index.baseline).map(tokenHead))
         const componentHeads = [...new Set(all.map(tokenHead))].filter((h) => !baselineHeads.has(h))
         const split = names(index.baseline).length + componentHeads.reduce((n, h) => n + names(index.css(h)).length, 0)
-        expect(all.length).toBeGreaterThan(5000)
+        expect(all.length).toBeGreaterThan(3000) // 5000 avant #1965 : dark.css ne redéclare plus les jetons indépendants du mode
         expect(split).toBe(all.length)
     })
 

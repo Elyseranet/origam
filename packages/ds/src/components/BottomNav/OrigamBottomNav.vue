@@ -28,6 +28,7 @@
 								>
 									<origam-btn
 											ref="origamBtnRef"
+											rounded="var(--origam-btn---border-radius, 0px)"
 											class="origam-bottom-nav__btn"
 											v-bind="item"
 									/>
