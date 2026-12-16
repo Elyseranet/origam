@@ -16,6 +16,21 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.17] - 2026-12-16
+
+### Fixed
+
+- `OrigamAvatar` ne rend plus de `<div>` : `__wrapper`, `__image`, `__icon` et `__text` sont des `<span>`, et l'`origam-img` intégré reçoit `tag="span"`. Un chip avec avatar se place dans un `<p>` sans casser l'hydratation. La taille d'un avatar seul est inchangée pour toutes les tailles (#1941).
+- `OrigamListItem` et `OrigamBreadcrumbItem` en lien : un `:active="false"` explicite désactive l'état actif sur la page ciblée, comme `OrigamBtn` depuis 2.50.16. Sans `active`, rien ne change. Ces deux composants déclarent désormais `active: undefined` par défaut (#1945).
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- La racine d'`OrigamAvatar` est un `<span>` par défaut, au lieu d'un `<div>`, dans le composant comme dans le thème `origam`. `tag="div"` rend l'ancien élément (#1941).
+
+### Changed
+
+- Dépendances de développement du groupe vue : `vue-tsc` 3.4.1, `vue-router` 5.7.1, `@vitejs/plugin-vue` 6.1.1, `vue-eslint-parser` 10.5.1, `vue-sfc-transformer` 0.3.6 (PR #1946).
+
 ## [2.50.16] - 2026-12-16
 
 ### Fixed
