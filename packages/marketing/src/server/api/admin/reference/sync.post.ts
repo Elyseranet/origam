@@ -58,9 +58,12 @@ export default defineEventHandler(async () => {
     let runError: string | null = null
 
     try {
-        counts = await db.transaction(manager => syncFixtures(manager, records))
-        // Keep the hash in sync so the next boot takes the fast path.
-        await writeMeta(db.manager, DOC_META_KEYS.SEED_FIXTURE_HASH, fixtureHash(texts))
+        // Hash in the same transaction as the content (#1703), so the next boot's fast path is never wrong.
+        counts = await db.transaction(async (manager) => {
+            const synced = await syncFixtures(manager, records)
+            await writeMeta(manager, DOC_META_KEYS.SEED_FIXTURE_HASH, fixtureHash(texts))
+            return synced
+        })
     } catch (err) {
         runStatus = 'failed'
         runError = err instanceof Error ? err.message : String(err)

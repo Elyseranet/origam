@@ -6,6 +6,7 @@
  */
 
 import { DB_ENV, DB_DEFAULTS } from '../../consts/db.const.ts'
+import { resolveWorktreeDb } from './worktree-db.mjs'
 
 /** Truthy string → SSL config accepted by node-postgres. Empty → no SSL. */
 function parseSsl (raw) {
@@ -46,7 +47,7 @@ export function resolveConnection (env = process.env) {
         port: Number(env[DB_ENV.PORT]) || DB_DEFAULTS.PORT,
         username: env[DB_ENV.USER],
         password: env[DB_ENV.PASSWORD],
-        database: env[DB_ENV.NAME],
+        database: env[DB_ENV.NAME] ?? resolveWorktreeDb(env),
         ...(ssl ? { ssl } : {}),
     }
 }

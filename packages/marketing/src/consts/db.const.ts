@@ -104,7 +104,12 @@ export const DB_ENV = Object.freeze({
     SSL: 'NUXT_DB_SSL',
     /** Deterministic partial seed (#1351): integer 1..100, unset = 100 (full). */
     SEED_SAMPLE: 'NUXT_DB_SEED_SAMPLE',
+    /** Optional admin URL used to CREATE the per-worktree dev database (#1703). */
+    ADMIN_URL: 'NUXT_DB_ADMIN_URL',
 })
+
+/** One dev database per git worktree (#1703). */
+export const DB_WORKTREE = Object.freeze({ PREFIX: 'origam_', MAX_LENGTH: 63 })
 
 /** Default discrete-mode values (host/port only — never a credential). */
 export const DB_DEFAULTS = Object.freeze({
