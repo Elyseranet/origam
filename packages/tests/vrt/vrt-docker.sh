@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Runs the VRT suite inside the pinned Playwright Docker image, matching the
-# environment the CI `vrt` job uses (.github/workflows/ci.yml). See VRT.md
+# environment the CI `vrt` job uses (.github/workflows/ci.yml). See the VRT doc
 # for why this indirection exists: screenshots are platform-sensitive
 # (fonts, anti-aliasing) and are only trustworthy when compared inside the
 # same OS + fontconfig they were captured in. Never trust a native macOS/
@@ -24,7 +24,7 @@ set -euo pipefail
 # `*-chromium-linux.png`, and CI only ever COMPARES them. It has no
 # `--update-snapshots` job and could not commit the result if it had one.
 # Contributors are on macOS, where a native run writes `*-darwin.png` — a
-# different, useless file (see VRT.md). `vrt-docker.sh update` is therefore
+# different, useless file (see the VRT doc). `vrt-docker.sh update` is therefore
 # the ONLY way to regenerate the baselines this repo actually ships.
 #
 # The container steps below MUST stay in lockstep with the `vrt` job in

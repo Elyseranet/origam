@@ -5,15 +5,15 @@ import { instance, openBench } from '../e2e-bench/_support/bench'
 /**
  * Visual-regression net for `OrigamBtn`'s `variant` prop.
  *
- * WHY THIS SPEC EXISTS — see packages/tests/vrt/VRT.md for the full
- * writeup. Short version: ADR-005 (adr/adr-005-variant-as-props-preset.md)
+ * WHY THIS SPEC EXISTS — see the VRT doc (Obsidian vault, Origam/Docs) for the full
+ * writeup. Short version: ADR-005 (Obsidian vault, Origam/Décisions)
  * turns `variant` from a CSS class into a props preset. A renamed prop is
  * caught by the type-checker; a variant that silently stops painting is
  * not — nothing in the e2e specs asserted on a rendered screenshot before
  * this suite. This is the pilot: `OrigamBtn`, the highest-risk /
  * first-migrated component (7 `variant` values), and nothing else.
  * Widening to other `variant`-carrying components is a follow-up, not
- * bundled here — see VRT.md "Scope" section for why.
+ * bundled here — see the VRT doc "Scope" section for why.
  *
  * DETERMINISM — the scene below is served by the playground bench host
  * (`?bench=quiet`, #1727):
