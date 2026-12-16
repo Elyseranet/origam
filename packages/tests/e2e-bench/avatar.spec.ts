@@ -71,7 +71,29 @@ const SCENES: Record<number, ReturnType<typeof n>> = {
     6: n('OrigamAvatar', { text: 'AP', bgColor: 'primary' }, undefined, { slotTexts: { avatar: 'Custom avatar slot' } }),
     7: n('OrigamAvatar', { icon: ACCOUNT, bgColor: 'primary' }, { icon: [n('OrigamIcon', { icon: HEART })] }),
     8: n('OrigamAvatar', { text: 'AP' }, { text: [h('span', { style: 'font-style: italic;' }, 'Custom')] }),
-    16: n('OrigamAvatar', { text: 'AP', bgColor: 'primary' })
+    16: n('OrigamAvatar', { text: 'AP', bgColor: 'primary' }),
+    // #1941 — scene 17: standalone avatars (default root) next to a `tag: 'div'` reference of
+    // each, all sizes + image / icon / text. Scene 18: a chip with an avatar in a <p> vs outside.
+    17: h('div', COLUMN, [
+        ...['x-small', 'small', 'default', 'large', 'x-large'].flatMap(size => [
+            n('OrigamAvatar', { size, text: 'AP', bgColor: 'primary' }, undefined, { id: `av-${size}` }),
+            n('OrigamAvatar', { size, text: 'AP', bgColor: 'primary', tag: 'div' }, undefined, { id: `ref-${size}` })
+        ]),
+        n('OrigamAvatar', { id: 'av-image', image: DEMO_AVATAR_IMAGE, bgColor: 'primary' }),
+        n('OrigamAvatar', { id: 'ref-image', image: DEMO_AVATAR_IMAGE, bgColor: 'primary', tag: 'div' }),
+        n('OrigamAvatar', { id: 'av-icon', icon: ACCOUNT, bgColor: 'primary' }),
+        n('OrigamAvatar', { id: 'ref-icon', icon: ACCOUNT, bgColor: 'primary', tag: 'div' }),
+        n('OrigamAvatar', { id: 'av-text', text: 'AP', bgColor: 'primary' }),
+        n('OrigamAvatar', { id: 'ref-text', text: 'AP', bgColor: 'primary', tag: 'div' })
+    ]),
+    18: h('div', {}, [
+        h('p', { id: 'chip-av-in-p' }, [
+            h('span', {}, 'before '),
+            n('OrigamChip', { text: 'Chip', bgColor: 'primary', prependAvatar: DEMO_AVATAR_IMAGE, appendAvatar: DEMO_AVATAR_IMAGE }),
+            h('span', {}, ' after')
+        ]),
+        h('div', { id: 'chip-av-ref' }, [n('OrigamChip', { text: 'Chip', bgColor: 'primary', prependAvatar: DEMO_AVATAR_IMAGE, appendAvatar: DEMO_AVATAR_IMAGE })])
+    ])
 }
 
 test.describe('OrigamAvatar', () => {
@@ -308,5 +330,53 @@ test.describe('OrigamAvatar', () => {
 
         // Both emits wired without throwing
         await avatar.hover()
+    })
+
+    // #1941 — the default root is a <span>: a standalone avatar keeps the box of the same avatar
+    // rendered with `tag: 'div'` (relative measurement, no absolute pixels).
+    test('Standalone: span root default, same box as the div reference, no <div> inside', async ({ page }) => {
+        await openBench(page, SCENES[17])
+        await expect(page.locator('#av-image .origam-img img').first()).toBeVisible({ timeout: 30000 })
+        const ids = ['x-small', 'small', 'default', 'large', 'x-large', 'image', 'icon', 'text']
+        const measure = (id: string) => page.evaluate(i => {
+            const el = document.getElementById(i) as HTMLElement
+            const r = el.getBoundingClientRect()
+            const w = el.querySelector('.origam-avatar__wrapper')!.getBoundingClientRect()
+            return { tag: el.tagName, w: r.width, h: r.height, ww: w.width, wh: w.height, display: getComputedStyle(el).display, divs: el.querySelectorAll('div').length }
+        }, id)
+        const out: Record<string, unknown> = {}
+        for (const id of ids) {
+            const a = await measure(`av-${id}`)
+            const b = await measure(`ref-${id}`)
+            out[id] = { a, b }
+            expect(a.tag).toBe('SPAN')
+            expect(b.tag).toBe('DIV')
+            expect(a.divs).toBe(0)
+            expect(Math.abs(a.w - b.w)).toBeLessThanOrEqual(0.5)
+            expect(Math.abs(a.h - b.h)).toBeLessThanOrEqual(0.5)
+            expect(Math.abs(a.ww - b.ww)).toBeLessThanOrEqual(0.5)
+            expect(Math.abs(a.wh - b.wh)).toBeLessThanOrEqual(0.5)
+            expect(a.display).toBe(b.display)
+        }
+        console.log('AVATAR_BOX', JSON.stringify(out))
+    })
+
+    // #1941 — a chip with avatars inside a <p>: nothing leaves the paragraph, box = reference.
+    test('Chip avatar inside a <p>: no <div> in the subtree, box unchanged', async ({ page }) => {
+        await openBench(page, SCENES[18])
+        const chip = page.locator('#chip-av-in-p .origam-chip')
+        await expect(chip).toBeVisible({ timeout: 30000 })
+        expect(await chip.evaluate(el => el.parentElement?.id)).toBe('chip-av-in-p')
+        const measure = (loc: typeof chip) => loc.evaluate(el => {
+            const r = el.getBoundingClientRect()
+            return { w: r.width, h: r.height, display: getComputedStyle(el).display }
+        })
+        const box = await measure(chip)
+        const ref = await measure(page.locator('#chip-av-ref .origam-chip'))
+        console.log('CHIP_AVATAR_BOX', JSON.stringify({ box, ref }))
+        expect(Math.abs(box.w - ref.w)).toBeLessThanOrEqual(0.5)
+        expect(Math.abs(box.h - ref.h)).toBeLessThanOrEqual(0.5)
+        expect(box.display).toBe(ref.display)
+        expect(await chip.locator('div').count()).toBe(0)
     })
 })
