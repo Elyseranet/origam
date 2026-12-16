@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { MDI_ICONS } from '../../ds/src/enums/Commons/mdi.enum'
 import { instance, openBench } from './_support/bench'
 import type { IPlaygroundInstance } from '../../playground/src/interfaces/Scene/playground-instance.interface'
@@ -493,6 +493,40 @@ test.describe('OrigamBtn', () => {
 
         test('overlay=false: hover leaves the overlay at 0', async ({ page }) => {
             expect(await hoveredOverlayOpacity(page, false)).toBe(0)
+        })
+    })
+
+    test.describe('text-indent follows the letter-spacing (#1915)', () => {
+        const read = async (page: Page, props: IPlaygroundInstance['props']) => {
+            const sandbox = await openBench(page, btn({ variant: 'plain', paddingInline: 0, text: 'Telecharger', ...props }))
+            const content = sandbox.locator('.origam-btn__content').first()
+            await expect(content).toBeVisible({ timeout: 12000 })
+            return content.evaluate((el) => {
+                const cs = getComputedStyle(el)
+                const range = document.createRange()
+                range.selectNodeContents(el)
+                return { indent: parseFloat(cs.textIndent), ls: parseFloat(cs.letterSpacing) || 0, gap: range.getClientRects()[0].left - el.getBoundingClientRect().left }
+            })
+        }
+
+        test('default: indent unchanged, equals the default letter-spacing', async ({ page }) => {
+            const r = await read(page, {})
+            console.log('#1915 default', JSON.stringify(r))
+            expect(r.indent).toBeCloseTo(r.ls, 2)
+        })
+
+        test('letter-spacing=normal: indent is 0 and the text starts at the content box', async ({ page }) => {
+            const r = await read(page, { letterSpacing: 'normal' })
+            console.log('#1915 normal', JSON.stringify(r))
+            expect(r.indent).toBe(0)
+            expect(Math.abs(r.gap)).toBeLessThanOrEqual(0.5)
+        })
+
+        test('custom letter-spacing=tight: indent equals it', async ({ page }) => {
+            const r = await read(page, { letterSpacing: 'tight' })
+            console.log('#1915 tight', JSON.stringify(r))
+            expect(r.ls).toBeLessThan(0)
+            expect(r.indent).toBeCloseTo(r.ls, 2)
         })
     })
 })
