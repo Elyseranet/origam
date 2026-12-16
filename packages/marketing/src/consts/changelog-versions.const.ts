@@ -18,6 +18,19 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.15',
+        date: '2026-12-16',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25015.summary',
+        summaryFallback: '1 change and 1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v25015.h1', textFallback: 'useStyle en SSR : une fois les feuilles serveur reprises, un montage ne parcourt plus le DOM.' },
+            { type: 'changed', textKey: 'changelog.versions.v25015.h2', textFallback: 'Dépendances de développement : vue 3.5.47, ainsi que les lots dependabot vite-and-test, lint, shiki et @types/node (PR #1931).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.14',
         date: '2026-12-15',
         type: 'patch',
