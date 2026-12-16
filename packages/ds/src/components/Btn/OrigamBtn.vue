@@ -249,9 +249,9 @@
 			 * Link active (#1125)
 			 *
 			 * @description
-			 * Exact match only: a parent route in the matched chain is not "the current page". An explicit `active` still wins (above).
+			 * Exact match only: a parent route in the matched chain is not "the current page". An explicit `active` still wins: `true` forces it on (above), an explicit `false` forces it off (#1921). The default is `undefined`, so `false` here was passed by the caller (or a theme).
 			 ********************************************************/
-			return link.isExactActive?.value
+			return a === false ? false : link.isExactActive?.value
 		}
 
 		return active.value

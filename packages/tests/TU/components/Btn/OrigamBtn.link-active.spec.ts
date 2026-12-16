@@ -42,6 +42,14 @@ describe('OrigamBtn link active (#1125)', () => {
         expect(wrapper.classes()).toContain('origam-btn--active')
     })
 
+    it('#1921 explicit `active: false` turns the route-driven active off, absent keeps it', async () => {
+        const off = await mountAt('/x', { to: '/x', active: false })
+        const unset = await mountAt('/x', { to: '/x' })
+
+        expect(off.classes()).not.toContain('origam-btn--active')
+        expect(unset.classes()).toContain('origam-btn--active')
+    })
+
     it('`exact` keeps comparing the query', async () => {
         const wrapper = await mountAt('/x?a=1', { to: '/x?a=2', exact: true })
 
