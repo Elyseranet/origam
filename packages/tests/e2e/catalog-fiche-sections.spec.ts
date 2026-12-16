@@ -239,26 +239,7 @@ test.describe('lien Source (#1617)', () => {
         })
     }
 
-    // #1633 — un composable dont le fichier n'existe plus n'a pas de chemin connu : pas de lien, plutôt qu'un lien mort.
-    // La fiche est cherchée dans les données servies, jamais figée : `use-active`, qui servait ici, a été masquée par #1772.
-    // #1936 — mesuré : les fixtures commitées (`seed/composable.json`, 142 entrées) n'ont AUCUN composable sans `source_file`, donc sur une base
-    // fraîchement semée ce chemin n'est pas exercé (la base partagée en avait, restes périmés, d'où un vert trompeur). Désactivé de façon
-    // CONSTANTE, pas sur une sonde d'exécution : à réactiver quand une donnée (ou un test de composant) couvre #1633.
-    test('composable sans fichier source connu : pas de lien Source', async ({ page }) => {
-        test.fixme(true, '#1633 non couvert : aucune entrée de composable sans source_file dans les fixtures — voir #1936')
-        const rows: { slug: string }[] = await (await page.request.get('/api/reference/composable')).json()
-        let slug: string | undefined
-        for (const row of rows) {
-            const doc = await (await page.request.get(`/api/reference/composable/${ row.slug }`)).json()
-            if (!doc.sourceFile) {
-                slug = row.slug
-                break
-            }
-        }
-        expect(slug, `#1936 : au moins un des ${ rows.length } composables servis doit avoir un sourceFile vide, sinon le chemin #1633 n'est plus exercé par les données`).toBeDefined()
-        await open(page, 'composables', slug!)
-        await expect(page.locator('[data-cy="composable-source-link"]')).toHaveCount(0)
-    })
+    // #1633 (composable sans sourceFile : pas de lien) : aucune donnée réelle ne l'exerce, couvert en TU — TU/marketing/catalog-fiche-meta-source-link.spec.ts (#1936).
 
     test('composable : le lien Source garde la casse réelle du fichier (useColorEffect)', async ({ page }) => {
         await open(page, 'composables', 'use-color-effect')
