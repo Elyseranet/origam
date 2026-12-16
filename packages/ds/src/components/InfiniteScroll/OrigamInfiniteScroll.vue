@@ -40,6 +40,8 @@
 							v-bind="{side: INFINITE_SCROLL_SIDE.START, props: { onClick: () => intersecting(INFINITE_SCROLL_SIDE.START), color }}"
 					>
 						<origam-btn
+								size="small"
+								rounded="var(--origam-btn---border-radius, 12px)"
 								:color="color"
 								:text="t(loadMoreText)"
 								@click="intersecting(INFINITE_SCROLL_SIDE.START)"
@@ -104,6 +106,8 @@
 							v-bind="{side: INFINITE_SCROLL_SIDE.END, props: { onClick: () => intersecting(INFINITE_SCROLL_SIDE.END), color }}"
 					>
 						<origam-btn
+								size="small"
+								rounded="var(--origam-btn---border-radius, 12px)"
 								:color="color"
 								:text="t(loadMoreText)"
 								@click="intersecting(INFINITE_SCROLL_SIDE.END)"

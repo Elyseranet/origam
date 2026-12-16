@@ -49,6 +49,8 @@
         <origam-btn
           v-for="(action, index) in actions"
           :key="index"
+          size="small"
+          rounded="sm"
           :color="action.intent ?? 'primary'"
           :data-cy="`${dataCy}-action-${index}`"
           :text="action.label"
@@ -61,6 +63,7 @@
 
     <origam-btn
       v-if="dismissible !== false"
+      rounded="sm"
       :aria-label="dismissLabel"
       :data-cy="`${dataCy}-dismiss`"
       :icon="'mdi:mdi-close'"

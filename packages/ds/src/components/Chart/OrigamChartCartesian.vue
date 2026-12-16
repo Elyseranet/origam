@@ -44,6 +44,8 @@
 				data-cy="origam-chart-cartesian-breadcrumb"
 		>
 			<origam-btn
+					size="small"
+					rounded="sm"
 					class="origam-chart-cartesian__breadcrumb-back"
 					variant="outlined"
 					:text="drilldownBackLabel"

@@ -101,6 +101,8 @@
 						<origam-col cols="auto">
 							<origam-btn
 									v-if="cancellable"
+									size="small"
+									rounded="var(--origam-btn---border-radius, 12px)"
 									:text="cancelText"
 									@click="handleCancel"
 							/>
@@ -108,6 +110,8 @@
 
 						<origam-col cols="auto">
 							<origam-btn
+									size="small"
+									rounded="var(--origam-btn---border-radius, 12px)"
 									:disabled="!validatable"
 									:text="validateText"
 									@click="handleValidate"

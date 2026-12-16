@@ -35,6 +35,8 @@
 				data-cy="origam-chart-polar-breadcrumb"
 		>
 			<origam-btn
+					size="small"
+					rounded="sm"
 					class="origam-chart-polar__breadcrumb-back"
 					variant="outlined"
 					:text="drilldownBackLabel"
