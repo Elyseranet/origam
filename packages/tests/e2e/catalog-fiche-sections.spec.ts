@@ -254,7 +254,7 @@ test.describe('#1772 — use-active et use-hover fusionnés dans use-state-flag'
         test(`/composables/${ merged } n'est plus servie`, async ({ page }) => {
             expect((await page.request.get(`/api/reference/composable/${ merged }`)).status()).toBe(404)
             const res = await page.goto(`/composables/${ merged }`, { waitUntil: 'load' })
-            expect(res?.status()).toBe(200)
+            expect(res?.status()).toBe(404) // #1950 : le SSR dit 404, la page garde son état « introuvable »
             await expect(page.locator('[data-cy="composable-not-found"]')).toBeVisible()
             await expect(page.locator('[data-cy="catalog-fiche"]')).toHaveCount(0)
         })

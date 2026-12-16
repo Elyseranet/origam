@@ -92,6 +92,7 @@ export async function useReferenceDoc<T>(
 ) {
     const slugRef: Ref<string | null | undefined> = isRef(slug) ? slug : ref(slug)
     const { locale } = useI18n()
+    const event = import.meta.server ? useRequestEvent() : undefined // avant l'await : le contexte Nuxt est perdu apres
 
     const result = await useAsyncData<T | null>(
         () => slugRef.value ? `doc:${kind}:${slugRef.value}:${locale.value}` : `doc:${kind}:__skip`,
@@ -135,6 +136,8 @@ export async function useReferenceDoc<T>(
          * visiteur comme au developpeur.
          */
         if (status === 404) {
+            // #1950 : la page garde son etat « introuvable », mais le statut HTTP du SSR dit 404 (liens externes, moteurs).
+            if (event) setResponseStatus(event, 404)
             return result
         }
 
