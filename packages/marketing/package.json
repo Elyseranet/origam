@@ -50,9 +50,9 @@
   "dependencies": {
     "@nuxtjs/i18n": "^10.6.0",
     "@nuxtjs/seo": "^6.0.1",
-    "@origam/playground": "workspace:*",
+    "@origam/playground": "*",
     "nuxt": "^4.6.4",
-    "origam": "workspace:*",
+    "origam": "*",
     "pg": "^8.22.0",
     "reflect-metadata": "^0.2.2",
     "shiki": "^4.3.1",

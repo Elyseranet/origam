@@ -160,13 +160,13 @@ importers:
         specifier: ^6.0.1
         version: 6.1.0(23n2u6v3xawgtjjlcmd7pbkkpm)
       '@origam/playground':
-        specifier: workspace:*
+        specifier: '*'
         version: link:../playground
       nuxt:
         specifier: ^4.6.4
         version: 4.7.1(z64i7r7ye7nxcyfbpil4kfdlxa)
       origam:
-        specifier: workspace:*
+        specifier: '*'
         version: link:../ds
       pg:
         specifier: ^8.22.0
@@ -215,7 +215,7 @@ importers:
         specifier: ^1.32.2
         version: 1.32.2(zod@4.6.7)
       '@origam/playground':
-        specifier: workspace:*
+        specifier: '*'
         version: link:../playground
       '@playwright/test':
         specifier: ^1.65.1
@@ -243,7 +243,7 @@ importers:
         specifier: ^7.4.47
         version: 7.4.47
       origam:
-        specifier: workspace:*
+        specifier: '*'
         version: link:../ds
       vue:
         specifier: 3.5.45
@@ -274,7 +274,7 @@ importers:
         specifier: 3.5.45
         version: 3.5.45
       origam:
-        specifier: workspace:*
+        specifier: '*'
         version: link:../ds
       vue:
         specifier: 3.5.45
