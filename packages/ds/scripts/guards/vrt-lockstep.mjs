@@ -5,7 +5,7 @@
  * @description
  * `packages/tests/vrt/vrt-docker.sh` et le job `vrt` de
  * `.github/workflows/ci.yml` doivent executer LA MEME recette : la meme
- * image Playwright, et la meme suite ordonnee de commandes `pnpm`. C'est
+ * image Playwright, et la meme suite ordonnee de commandes `npm`. C'est
  * ce qui fait qu'un verdict local et un verdict CI sont le meme verdict.
  *
  * @description
@@ -13,7 +13,7 @@
  * n'exerce est une doc mensongere executable ». La CI n'appelle pas ce
  * script — elle rejoue ses etapes en ligne — donc seul un lancement local
  * l'exerce, et il a derive sans que personne ne le voie : un
- * `pnpm -F origam tokens:build` supprime le 2026-08-31 y est reste plus de
+ * `npm run tokens:build -w origam` supprime le 2026-08-31 y est reste plus de
  * deux semaines, sans jamais faire echouer quoi que ce soit.
  *
  * @description
@@ -30,7 +30,7 @@
  * assertion que rien ne verifie est un commentaire, pas une garantie.
  *
  * @description
- * La version de Playwright est lue dans `pnpm-lock.yaml` et non dans
+ * La version de Playwright est lue dans `package-lock.json` et non dans
  * `package.json` : la plage `^1.48.0` qui y est declaree n'est pas ce que
  * `--frozen-lockfile` installera, et le script lui-meme resout la version
  * INSTALLEE, precisement pour eviter cet ecart. Le lockfile est aussi
@@ -46,8 +46,8 @@ import {
     playwrightVersionFromLock,
     extractJobBlock,
     imageVersionFromJob,
-    pnpmStepsFromJob,
-    pnpmStepsFromDockerScript
+    npmStepsFromJob,
+    npmStepsFromDockerScript
 } from './lib/vrt-lockstep.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -55,7 +55,7 @@ const ROOT = path.resolve(HERE, '../../../..')
 
 const WORKFLOW = path.join(ROOT, '.github', 'workflows', 'ci.yml')
 const SCRIPT = path.join(ROOT, 'packages', 'tests', 'vrt', 'vrt-docker.sh')
-const LOCKFILE = path.join(ROOT, 'pnpm-lock.yaml')
+const LOCKFILE = path.join(ROOT, 'package-lock.json')
 
 const offenders = []
 
@@ -92,23 +92,23 @@ if (!offenders.length) {
             offenders.push('le job `vrt` ne reference aucune image `mcr.microsoft.com/playwright:vX.Y.Z-*`')
         } else if (versions.length !== 1) {
             offenders.push(
-                `pnpm-lock.yaml resout ${versions.length} version(s) de @playwright/test (${versions.join(', ') || 'aucune'})`
+                `package-lock.json resout ${versions.length} version(s) de @playwright/test (${versions.join(', ') || 'aucune'})`
                 + ' — impossible de dire laquelle le conteneur installera'
             )
         } else if (versions[0] !== imageVersion) {
             offenders.push(
-                `image du job \`vrt\` = v${imageVersion}, mais pnpm-lock.yaml installera @playwright/test ${versions[0]}.`
+                `image du job \`vrt\` = v${imageVersion}, mais package-lock.json installera @playwright/test ${versions[0]}.`
                 + ' Les baselines ont ete capturees dans UNE image ; comparer dans une autre reintroduit'
                 + ' exactement la derive de police/anti-aliasing que ce job existe pour eliminer.'
             )
         }
 
-        const ciSteps = pnpmStepsFromJob(job)
-        const shSteps = pnpmStepsFromDockerScript(sh, 'test')
+        const ciSteps = npmStepsFromJob(job)
+        const shSteps = npmStepsFromDockerScript(sh, 'test')
 
         if (JSON.stringify(ciSteps) !== JSON.stringify(shSteps)) {
             offenders.push(
-                'les commandes `pnpm` du conteneur ont diverge de celles du job CI.\n'
+                'les commandes `npm` du conteneur ont diverge de celles du job CI.\n'
                 + `      job CI (.github/workflows/ci.yml) :\n${ciSteps.map((s) => `        ${s}`).join('\n') || '        (aucune)'}\n`
                 + `      script (packages/tests/vrt/vrt-docker.sh, mode test) :\n${shSteps.map((s) => `        ${s}`).join('\n') || '        (aucune)'}`
             )

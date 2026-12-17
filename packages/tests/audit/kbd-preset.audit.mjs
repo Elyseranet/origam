@@ -34,8 +34,8 @@
  * du harnais voisin pour mesurees alors qu'elles etaient toutes claires.
  *
  * Usage:
- *   pnpm -F @origam/tests audit:kbd-preset -- --json /tmp/avant.json
- *   pnpm -F @origam/tests audit:kbd-preset -- --compare /tmp/avant.json /tmp/apres.json
+ *   npm run audit:kbd-preset -w @origam/tests -- --json /tmp/avant.json
+ *   npm run audit:kbd-preset -w @origam/tests -- --compare /tmp/avant.json /tmp/apres.json
  */
 
 import { createServer } from 'node:http'

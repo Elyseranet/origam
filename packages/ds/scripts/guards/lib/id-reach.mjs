@@ -75,7 +75,7 @@
  * PRECISION AND RECALL, MEASURED (2026-09-16)
  * `origin/develop` @ 5b5818668 — remeasured identically after six merges.
  * ----------------------------------------------------------------------
- * The runtime companion `pnpm -F @origam/tests audit:id-forwarding` mounts
+ * The runtime companion `npm run audit:id-forwarding -w @origam/tests` mounts
  * every component declaring an `id` prop and reads the rendered attribute.
  * On that commit it announces 193 components — root 154, descendant 38,
  * **lost 0**.

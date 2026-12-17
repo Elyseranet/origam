@@ -437,7 +437,7 @@ test.describe('OrigamSvgIcon — inline SVG leaf', () => {
      *
      * Screenshot assertions belong to the dedicated VRT suite, which exists
      * precisely to pin the rendering host: packages/tests/playwright.vrt.config.ts
-     * with `pnpm -F @origam/tests test:vrt:docker` (and
+     * with `npm run test:vrt:docker -w @origam/tests` (and
      * `test:vrt:docker:update` to regenerate baselines inside the container).
      *
      * TO LIFT: move this assertion into packages/tests/vrt/, generate the

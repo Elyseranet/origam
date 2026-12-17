@@ -27,7 +27,7 @@ import { benchUrl, instance, openBench } from './_support/bench'
  * Opt-in, like the Histoire sweep (it mounts ~215 pages, minutes not seconds), and it measures
  * rather than gates:
  *
- *   LAYER_PROBE_SWEEP=1 E2E_STATIC=1 pnpm -F @origam/tests exec playwright test \
+ *   LAYER_PROBE_SWEEP=1 E2E_STATIC=1 npm exec -w @origam/tests -- playwright test \
  *     -c playwright.playground.config.ts --project=bench layer-blast-radius-catalogue
  *
  * A component that cannot mount alone (it injects from a parent, or needs a required prop) is

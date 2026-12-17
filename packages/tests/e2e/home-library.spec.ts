@@ -4,7 +4,7 @@
  *
  * Requires `<home-library>` to be mounted on the home page.
  *
- *   pnpm -F @origam/tests playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts home-library.spec.ts
  */
 

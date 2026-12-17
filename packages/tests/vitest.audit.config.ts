@@ -18,7 +18,7 @@ const REPO_ROOT = resolve(__dirname, '..', '..')
  * nobody can run observes nothing, which is the very defect this tooling
  * exists to catch.
  *
- * Entry point: `pnpm -F @origam/tests audit:inert-props` (shards the run
+ * Entry point: `npm run audit:inert-props -w @origam/tests` (shards the run
  * across separate processes — see audit/run-inert-props-audit.mjs).
  */
 export default defineConfig({

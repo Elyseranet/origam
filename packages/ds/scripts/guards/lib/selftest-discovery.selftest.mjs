@@ -172,7 +172,7 @@ console.log('\nles cinq orphelins nommés par #964 sont découverts :')
         'comment-format.selftest.mjs',
         'layer-folders.selftest.mjs',
         'no-usedefaults-in-components.selftest.mjs',
-        'pnpm-tree-integrity.selftest.mjs',
+        'single-manager-tree.selftest.mjs',
         'token-var-channels.selftest.mjs'
     ]
 

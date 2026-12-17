@@ -16,7 +16,7 @@
  * Idempotent: re-running when all playgrounds exist produces 0 changes.
  *
  * USAGE
- *   pnpm -F @origam/marketing docs:playgrounds
+ *   npm run docs:playgrounds -w @origam/marketing
  *   tsx --tsconfig ./tsconfig.typeorm.json scripts/generate-playgrounds.mjs
  *   tsx --tsconfig ./tsconfig.typeorm.json scripts/generate-playgrounds.mjs --dry-run
  *   tsx --tsconfig ./tsconfig.typeorm.json scripts/generate-playgrounds.mjs --verbose

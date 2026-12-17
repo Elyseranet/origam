@@ -12,7 +12,7 @@
  *     guards/comment-format.selftest.mjs
  *     guards/layer-folders.selftest.mjs
  *     guards/no-usedefaults-in-components.selftest.mjs
- *     guards/pnpm-tree-integrity.selftest.mjs
+ *     guards/single-manager-tree.selftest.mjs
  *     guards/token-var-channels.selftest.mjs
  *
  * @description

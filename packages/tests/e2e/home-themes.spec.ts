@@ -12,7 +12,7 @@
  *
  * Prerequisites: marketing dev server at http://localhost:3000 (or
  * MARKETING_BASE_URL env var). Run with:
- *   pnpm -F @origam/tests playwright test --config=playwright.marketing.config.ts
+ *   npm exec -w @origam/tests -- playwright test --config=playwright.marketing.config.ts
  *   e2e/home-themes.spec.ts
  */
 

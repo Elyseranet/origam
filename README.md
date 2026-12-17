@@ -262,7 +262,7 @@ requires **Node >= 22** (see [`.nvmrc`](./.nvmrc)).
 
 ## Repository layout
 
-The repo is a pnpm monorepo with five packages.
+The repo is a monorepo (npm workspaces) with five packages.
 
 | Package | Purpose | Published? |
 |---|---|---|
@@ -271,7 +271,7 @@ The repo is a pnpm monorepo with five packages.
 | [`packages/playground`](./packages/playground) | Playground and browser test bench of the components. | private |
 | [`packages/tests`](./packages/tests) | Vitest (unit) + Playwright (e2e + a11y) suites. | private |
 
-Cross-package dependencies use pnpm's `workspace:*` protocol.
+Cross-package dependencies use the plain `"*"` version range (no `workspace:*` protocol), so npm, pnpm and yarn all link the local package.
 `packages/ds` is the only package published to npm; tags trigger
 `release.yml` which publishes from that directory exclusively.
 
@@ -287,52 +287,44 @@ tokens" section of [`CLAUDE.md`](./CLAUDE.md).
 
 ### Local setup (~5 min on a fresh clone)
 
-The repo declares **both** `"workspaces": ["packages/*"]` (npm / yarn
-syntax) and ships a `pnpm-workspace.yaml` so any of the three package
-managers works. Internal cross-package refs use the plain `"*"` version
-range (no `workspace:*` protocol), keeping every PM happy.
+The repo declares `"workspaces": ["packages/*"]` (npm / yarn) and ships a
+`pnpm-workspace.yaml`, so any of the three package managers works. Use **one**
+manager per clone: mixing two in the same `node_modules/` is what the
+`single-manager-tree` guard rejects.
 
 | PM | Install | Run a script in a package |
 |---|---|---|
-| **pnpm** (recommended — fastest install, the only lockfile we commit) | `corepack enable && pnpm install` | `pnpm -F <pkg> <script>` |
-| **npm** | `npm install` | `npm run <script> --workspace=<pkg>` |
-| **yarn** (1.x) | `yarn install` | `yarn workspace <pkg> <script>` |
+| **npm** (reference — the CI and the release use it) | `npm ci` | `npm run <script> -w <pkg>` |
+| **pnpm** | `pnpm install` | `pnpm -F <pkg> <script>` |
+| **yarn** (4, `nodeLinker: node-modules`) | `yarn install` | `yarn workspace <pkg> <script>` |
 
-Only `pnpm-lock.yaml` is committed. `package-lock.json` and `yarn.lock`
-are git-ignored, so the three lockfiles never drift against each other
-in version control.
+Only `package-lock.json` is committed. `pnpm-lock.yaml` and `yarn.lock` are
+git-ignored: pnpm and yarn users regenerate theirs locally.
 
 ```bash
 git clone https://github.com/Elyseranet/origam.git
 cd origam
 
-# Recommended:
-corepack enable                # pnpm@9.15.0
-pnpm install
+npm ci
 
-# Or equivalent:
-# npm install
-# yarn install
-
-pnpm -F origam build           # build the library
-pnpm -F @origam/playground dev # playground (browser test bench: `--mode bench`)
-pnpm -F @origam/marketing dev  # http://localhost:3000 — marketing site
+npm run build -w origam              # build the library
+npm run dev -w @origam/playground    # playground (browser test bench: `-- --mode bench`)
+npm run dev -w @origam/marketing     # http://localhost:3000 — marketing site
 ```
 
 ### Common commands
 
-The root scripts are pnpm-flavoured for brevity, but every script
-delegates to a workspace package so the equivalent npm / yarn invocation
-also works.
+The root scripts delegate to a workspace package; the equivalent pnpm / yarn
+invocation also works.
 
-| Goal | pnpm | npm | yarn |
+| Goal | npm | pnpm | yarn |
 |---|---|---|---|
-| Build the library | `pnpm -F origam build` | `npm run build --workspace=origam` | `yarn workspace origam build` |
-| Build every package | `pnpm -r build` | `npm run build --workspaces` | `yarn workspaces run build` |
-| Run unit tests | `pnpm -F @origam/tests test:unit:run` | `npm run test:unit:run --workspace=@origam/tests` | `yarn workspace @origam/tests test:unit:run` |
-| Run e2e tests | `pnpm -F @origam/tests test:e2e` | (idem) | (idem) |
-| Run a11y tests | `pnpm -F @origam/tests test:a11y` | (idem) | (idem) |
-| Lint (auto-fix) | `pnpm run lint:fix` | `npm run lint:fix` | `yarn lint:fix` |
+| Build the library | `npm run build -w origam` | `pnpm -F origam build` | `yarn workspace origam build` |
+| Build every package | `npm run build --workspaces --if-present` | `pnpm -r build` | `yarn workspaces foreach -A run build` |
+| Run unit tests | `npm run test:unit:run -w @origam/tests` | `pnpm -F @origam/tests test:unit:run` | `yarn workspace @origam/tests test:unit:run` |
+| Run e2e tests | `npm run test:e2e -w @origam/tests` | (idem) | (idem) |
+| Run a11y tests | `npm run test:a11y -w @origam/tests` | (idem) | (idem) |
+| Lint (auto-fix) | `npm run lint:fix` | `pnpm run lint:fix` | `yarn lint:fix` |
 
 Node ≥ 22 is mandatory (see [`.nvmrc`](./.nvmrc)). See
 [`CLAUDE.md`](./CLAUDE.md) → *Monorepo workflow* for the full convention

@@ -14,7 +14,7 @@
  *
  * Usage :
  *   node packages/tests/e2e/_support/lib/spec-coverage.selftest.mjs
- *   (ou `pnpm -F @origam/tests run test:e2e:audit:self`, qui l'appelle)
+ *   (ou `npm run test:e2e:audit:self -w @origam/tests`, qui l'appelle)
  */
 
 import { blindnessCheck, classifySpecs, isConfigWiredInCi, isScratchSpecPath, prefixSpecPaths, specFilesFromListReport } from './spec-coverage.mjs'
@@ -169,7 +169,7 @@ push('prefixe de testDir — deux homonymes de testDir differents ne se confonde
 })
 
 const SCRIPTS_WIRED = { 'test:e2e:playground': 'playwright test -c playwright.playground.config.ts' }
-const CI_WIRED = 'steps:\n  - run: pnpm -F @origam/tests run test:e2e:playground\n'
+const CI_WIRED = 'steps:\n  - run: npm run test:e2e:playground -w @origam/tests\n'
 
 push('config branchee : ci.yml appelle le script ET le script vise la config', () => {
     if (!isConfigWiredInCi({ ciYaml: CI_WIRED, scripts: SCRIPTS_WIRED, scriptName: 'test:e2e:playground', configFile: 'playwright.playground.config.ts' })) {
@@ -178,13 +178,13 @@ push('config branchee : ci.yml appelle le script ET le script vise la config', (
 })
 
 push('⛔ ci.yml n\'appelle pas le script → NON branche', () => {
-    if (isConfigWiredInCi({ ciYaml: 'steps:\n  - run: pnpm -F @origam/tests run test:unit:run\n', scripts: SCRIPTS_WIRED, scriptName: 'test:e2e:playground', configFile: 'playwright.playground.config.ts' })) {
+    if (isConfigWiredInCi({ ciYaml: 'steps:\n  - run: npm run test:unit:run -w @origam/tests\n', scripts: SCRIPTS_WIRED, scriptName: 'test:e2e:playground', configFile: 'playwright.playground.config.ts' })) {
         throw new Error('une config que la CI ne lance pas a ete comptee gardee')
     }
 })
 
 push('⛔ un script homonyme plus long (`…:playground:x`) ne vaut pas branchement', () => {
-    if (isConfigWiredInCi({ ciYaml: 'run: pnpm run test:e2e:playground:debug', scripts: SCRIPTS_WIRED, scriptName: 'test:e2e:playground', configFile: 'playwright.playground.config.ts' })) {
+    if (isConfigWiredInCi({ ciYaml: 'run: npm run test:e2e:playground:debug', scripts: SCRIPTS_WIRED, scriptName: 'test:e2e:playground', configFile: 'playwright.playground.config.ts' })) {
         throw new Error('un prefixe de nom de script a ete pris pour le script')
     }
 })

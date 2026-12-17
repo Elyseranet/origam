@@ -23,9 +23,16 @@ a public issue or pull request for it.
 3. **A remediation ticket**, so the waiver has an owner and an exit.
 4. **A review date.** A waiver with no expiry becomes permanent by neglect.
 
-Waivers live in `pnpm.auditConfig.ignoreGhsas` (root `package.json`). Every entry
-there **must** have a matching section here — an unexplained identifier in that
-list is a policy breach in itself.
+The gate is `npm audit --audit-level=high` (CI, reference manager since #1954).
+`npm audit` has **no ignore list**: an advisory it reports cannot be waived in
+configuration, it must be fixed. Measured 2026-12-17 on `package-lock.json`:
+`npm audit` exits 0 with `found 0 vulnerabilities` (all severities) and no
+`ignoreGhsas` entry, and the npm bulk advisory endpoint returns `{}` for
+`picomatch@4.0.7`, `braces@3.0.3` and `deepmerge@4.3.1`. The root
+`pnpm.auditConfig.ignoreGhsas` list was removed with the switch; the sections
+below stay as the written record of the risk assessment. A `pnpm audit` run by
+a pnpm user may still list these three advisories, which pnpm reads from a
+different feed.
 
 ---
 
@@ -57,7 +64,7 @@ fixed, not a way to close a ticket.
   published `origam` package carries no occurrence (`packages/ds/dist`: 0).
   A ReDoS needs an attacker-controlled pattern; none was found.
 - **Exit**: as soon as a patched `picomatch` is published, force it with an
-  override, drop the `ignoreGhsas` entry and re-run `pnpm audit` with a
+  override, re-run `npm audit` with a
   positive control (re-pin the vulnerable version, see the advisory return).
 
 ### GHSA-vfj7-8cjw-p6xm (`braces`), GHSA-hp3w-g68c-fv3c (`sprintf-js`)
@@ -92,7 +99,7 @@ fixed, not a way to close a ticket.
   are not supplied by end users: glob patterns come from build configuration,
   and `listhen` HTTPS is a dev-server feature. `sprintf-js` is reached only by
   the stories package (dev).
-- **Exit**: drop the matching `ignoreGhsas` entry as soon as a patched version
+- **Exit**: retire this section as soon as a patched version
   is published or the chain no longer resolves the module.
 
 ### GHSA-gcqx-w48m-w2h4 (`deepmerge`)
@@ -108,7 +115,7 @@ fixed, not a way to close a ticket.
   `unbuild` (`packages/ds` devDependency) and `nuxt > @nuxt/nitro-server > nitropack`.
 - **Reachability** (assessment, not a proof): build tooling only, absent from the
   published `origam` tarball; the inputs are build configuration, not end-user data.
-- **Exit**: drop the `ignoreGhsas` entry as soon as a patched `deepmerge` is
+- **Exit**: retire this section as soon as a patched `deepmerge` is
   published or `@rollup/plugin-node-resolve` stops depending on it.
 
 ### Retired: `patches/@nuxt__devtools@3.4.2.patch` (not a waiver)

@@ -13,7 +13,7 @@
  *
  * Run `meta:runtime` and `meta:unions` first; this reads their output.
  *
- * Usage: pnpm -F @origam/playground meta:report
+ * Usage: npm run meta:report -w @origam/playground
  */
 
 import path from 'node:path'

@@ -32,10 +32,10 @@ components.
 | report | `meta:report` | cross-reads A and B and prints the verdict |
 
 ```sh
-pnpm -F @origam/playground meta:runtime   # 218/218, 11 276 prop entries
-pnpm -F @origam/playground meta:unions    # 218/218, 564 enumerable unions, 410 emits, 735 slots
-pnpm -F @origam/playground meta:aliases   # 34 aliases queried, 13 finite unions
-pnpm -F @origam/playground meta:report
+npm run meta:runtime -w @origam/playground   # 218/218, 11 276 prop entries
+npm run meta:unions -w @origam/playground    # 218/218, 564 enumerable unions, 410 emits, 735 slots
+npm run meta:aliases -w @origam/playground   # 34 aliases queried, 13 finite unions
+npm run meta:report -w @origam/playground
 ```
 
 Output lands in `.metadata/` and is **gitignored** — it is a build artefact,
@@ -117,8 +117,8 @@ Declarations live only in their layer folder — never inline elsewhere.
 ## Type-check and CI
 
 ```sh
-pnpm -F @origam/playground type-check     # vue-tsc, origam resolved to DS SOURCE
-pnpm -F @origam/tests test:playground     # the TU/playground specs
+npm run type-check -w @origam/playground     # vue-tsc, origam resolved to DS SOURCE
+npm run test:playground -w @origam/tests     # the TU/playground specs
 ```
 
 Both run in the `playground` job of `.github/workflows/ci.yml` (#1141).
@@ -136,10 +136,10 @@ Every public DS component's `IComponentDefinition` — **215** (`meta:catalog:ch
 "catalog up to date: 215 components", measured 2026-12-04) — is a COMMITTED artefact, one JSON per component, plus an index:
 
 ```sh
-pnpm -F @origam/playground meta:runtime && pnpm -F @origam/playground meta:unions \
-  && pnpm -F @origam/playground meta:aliases
-pnpm -F @origam/playground meta:catalog          # writes src/assets/catalog/*.json + catalog-index.json
-pnpm -F @origam/playground meta:catalog:check    # exit 1 on drift — run by the CI `playground` job
+npm run meta:runtime -w @origam/playground && npm run meta:unions -w @origam/playground \
+  && npm run meta:aliases -w @origam/playground
+npm run meta:catalog -w @origam/playground          # writes src/assets/catalog/*.json + catalog-index.json
+npm run meta:catalog:check -w @origam/playground    # exit 1 on drift — run by the CI `playground` job
 ```
 
 - **Committed**, because every host build (the marketing Docker image, CI,
@@ -251,7 +251,7 @@ committed catalogue" below.
 E2E against the standalone host:
 
 ```sh
-E2E_PLAYGROUND_PORT=<free port> pnpm -F @origam/tests test:e2e:playground
+E2E_PLAYGROUND_PORT=<free port> npm run test:e2e:playground -w @origam/tests
 ```
 
 
@@ -315,12 +315,12 @@ fails there.
   (props, emits, slots) does not change.
 
 ```sh
-E2E_PLAYGROUND_PORT=<free port> pnpm -F @origam/tests test:e2e:playground   # includes playground-select.spec.ts
+E2E_PLAYGROUND_PORT=<free port> npm run test:e2e:playground -w @origam/tests   # includes playground-select.spec.ts
 ```
 
 ## Pilotage externe (#1441)
 
-The standalone host (`pnpm -F @origam/playground dev`) can be driven without a
+The standalone host (`npm run dev -w @origam/playground`) can be driven without a
 mouse, by a headless browser: the scene comes from the URL, readiness and
 errors come back on `<html>`.
 
@@ -370,7 +370,7 @@ If something rendered but the DOM never goes quiet within 15 s (a perpetual
 animation), the scene is reported ready rather than failed.
 
 ```sh
-E2E_PLAYGROUND_PORT=<free port> pnpm -F @origam/tests test:e2e:playground   # includes playground-external-scene.spec.ts
+E2E_PLAYGROUND_PORT=<free port> npm run test:e2e:playground -w @origam/tests   # includes playground-external-scene.spec.ts
 ```
 
 ## Banc de test (#1727)
@@ -407,7 +407,7 @@ cannot reach them.
 | a root that is a teleport, fragment or transition (overlays, `Fade`/`Slide*`: 29 components) | nothing to do: the bench adds a hidden sibling carrying `data-playground-instance` + `data-playground-marker`, so the scene becomes ready. The DS is untouched. Smoke over the 215 components: 156 -> **185 ready**, `render_timeout` 29 -> **0** |
 | a scoped slot (`#day="{ date, events }"`) or a function-only prop (`formatHoverTooltip`) | a bench test component: `componentName: 'test:<FileName>'`, one small `.vue` per case in `packages/tests/e2e-bench/_fixtures/`, wrapping the Origam component. Examples: `CalendarDaySlot`, `MediaScrubberFormat` |
 
-⛔ The test components are bundled only by `pnpm -F @origam/playground build:bench`
+⛔ The test components are bundled only by `npm run build:bench -w @origam/playground`
 (`vite --mode bench` aliases `@bench-fixtures` to `_fixtures/`; every other mode
 aliases it to an empty stub). A public build carries none.
 
@@ -419,14 +419,14 @@ The 8 story targets absent from the catalogue are not missing: 5 are
 `INTERNAL_COMPONENTS` (#1249, never in the playground) and 3 (`ColorGradient`,
 `Item` = `ItemGroupItem`, `Utilities`) have no SFC of their own.
 
-The static host is `pnpm -F @origam/playground build:bench` (`dist/`, gitignored,
+The static host is `npm run build:bench -w @origam/playground` (`dist/`, gitignored,
 CSS **not** minified: specs read declarations through the CSSOM and the
 minifier rewrites `transparent` as `#0000`). The `bench` project of
 `playwright.playground.config.ts` runs `packages/tests/e2e-bench/` against it:
 
 ```sh
-pnpm -F @origam/playground build:bench
-E2E_STATIC=1 E2E_PLAYGROUND_PORT=<free port> pnpm -F @origam/tests test:e2e:bench
+npm run build:bench -w @origam/playground
+E2E_STATIC=1 E2E_PLAYGROUND_PORT=<free port> npm run test:e2e:bench -w @origam/tests
 ```
 
 Helpers: `packages/tests/e2e-bench/_support/bench.ts` (`instance`, `openBench`,

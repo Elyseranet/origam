@@ -188,7 +188,7 @@ const COMPANIONS: Record<string, Record<string, unknown>> = {
  *   NODE_OPTIONS=--max-old-space-size=8192 \
  *   SWEEP_PROPS=margin,padding,rounded,border,marginTop,... \
  *   SWEEP_REPORT=/tmp/shard1.json \
- *   pnpm -F @origam/tests exec vitest --run TU/origam/inert-props-sweep.spec.ts
+ *   npm exec -w @origam/tests -- vitest --run TU/origam/inert-props-sweep.spec.ts
  */
 const DEFAULT_PROPS = ['margin', 'padding', 'rounded', 'border', 'marginTop', 'paddingTop', 'roundedTopLeft']
 const propFilter = process.env.SWEEP_PROPS?.split(',').map((s) => s.trim()).filter(Boolean) ?? DEFAULT_PROPS

@@ -22,21 +22,19 @@ jobs:
           # Full history so SonarQube can attribute blame / new-code period.
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Unit tests with coverage
         # Emits coverage/lcov.info at the repo root with SF: paths relative to
         # the repo root (see packages/tests/vitest.config.ts) — exactly what
         # sonar.javascript.lcov.reportPaths expects.
-        run: pnpm -F @origam/tests run test:coverage
+        run: npm run test:coverage -w @origam/tests
 
       - name: Assert coverage report exists
         run: |

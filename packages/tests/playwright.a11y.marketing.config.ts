@@ -55,7 +55,7 @@ export default defineConfig({
     ],
 
     webServer: {
-        command: 'NUXT_IGNORE_LOCK=1 pnpm -F @origam/marketing dev',
+        command: 'NUXT_IGNORE_LOCK=1 npm run dev -w @origam/marketing',
         cwd: REPO_ROOT,
         url: 'http://localhost:3000',
         reuseExistingServer: true,

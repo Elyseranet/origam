@@ -43,7 +43,7 @@
  * `itemsPerPageText: 'origam.data_footer.items_per_page_text'`. Confondre
  * les deux ferait crier ce détecteur sur la moitié du catalogue DÉJÀ
  * correctement traduite — la mort d'un détecteur en une semaine (cf. le
- * garde `pnpm-tree-integrity`, dont le header documente le même risque).
+ * garde `single-manager-tree`, dont le header documente le même risque).
  *
  * Le classifieur `looksLikeDisplayText()` s'appuie sur une observation
  * vérifiée sur ce dépôt, pas une supposition : TOUTE clé i18n existante

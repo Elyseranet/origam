@@ -56,7 +56,7 @@
  *
  * USAGE
  *   node scripts/i18n-check.mjs [--json] [--strict-warnings]
- *   pnpm -F @origam/marketing i18n:check
+ *   npm run i18n:check -w @origam/marketing
  *
  * FLAGS
  *   --json             machine-readable report on stdout instead of the

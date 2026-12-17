@@ -31,7 +31,7 @@
  * the surface that 1 561 prop entries reference, so the option lists are
  * written once and shared.
  *
- * Usage: pnpm -F @origam/playground meta:aliases
+ * Usage: npm run meta:aliases -w @origam/playground
  */
 
 import ts from 'typescript'

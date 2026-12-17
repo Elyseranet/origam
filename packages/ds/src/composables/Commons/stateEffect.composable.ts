@@ -423,7 +423,7 @@ export function useStateEffect (
      * Nothing type-checks this: the bag is cast `as IPaddingProps`, so a
      * missing key is not a compile error. Measured on the #1013 delivery —
      * with the four `padding*Start|End` getters deleted,
-     * `pnpm -F origam type-check` still exits 0 while the props emit
+     * `npm run type-check -w origam` still exits 0 while the props emit
      * nothing on 30 components.
      *
      * @description

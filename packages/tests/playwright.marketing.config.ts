@@ -374,7 +374,7 @@ const MARKETING_GREEN_SPECS = [
  * dev server at :3000. A single config file cannot target two different
  * webServers, so we keep them apart.
  *
- * Run: `pnpm -F @origam/tests playwright test --config=playwright.marketing.config.ts`
+ * Run: `npm exec -w @origam/tests -- playwright test --config=playwright.marketing.config.ts`
  */
 export default defineConfig({
     testDir: './e2e',
@@ -414,7 +414,7 @@ export default defineConfig({
         // les visiteurs, et il hydrate bien avant `nuxt dev`. En local le defaut reste `nuxt dev`.
         command: process.env.MARKETING_SERVE_BUILD === '1'
             ? `PORT=${ new URL(MARKETING_BASE_URL).port || '3000' } node packages/marketing/.output/server/index.mjs`
-            : 'NUXT_IGNORE_LOCK=1 pnpm -F @origam/marketing dev',
+            : 'NUXT_IGNORE_LOCK=1 npm run dev -w @origam/marketing',
         cwd: REPO_ROOT,
         // ⛔ Must follow `baseURL`, never a hardcoded :3000. With
         // `reuseExistingServer: true`, a probe on :3000 that finds ANOTHER

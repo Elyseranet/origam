@@ -21,8 +21,8 @@
  * statique ne monte pas Vue).
  *
  * Usage:
- *   pnpm -F @origam/tests audit:btn-height -- --json /tmp/avant.json
- *   pnpm -F @origam/tests audit:btn-height -- --compare /tmp/avant.json /tmp/apres.json
+ *   npm run audit:btn-height -w @origam/tests -- --json /tmp/avant.json
+ *   npm run audit:btn-height -w @origam/tests -- --compare /tmp/avant.json /tmp/apres.json
  */
 
 import { createServer } from 'node:http'

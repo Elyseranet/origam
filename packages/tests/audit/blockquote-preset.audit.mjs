@@ -27,8 +27,8 @@
  * Jumeau de `kbd-preset.audit.mjs` — meme forme, mêmes pieges traites.
  *
  * Usage:
- *   pnpm -F @origam/tests audit:blockquote-preset -- --json /tmp/avant.json
- *   pnpm -F @origam/tests audit:blockquote-preset -- --compare /tmp/avant.json /tmp/apres.json
+ *   npm run audit:blockquote-preset -w @origam/tests -- --json /tmp/avant.json
+ *   npm run audit:blockquote-preset -w @origam/tests -- --compare /tmp/avant.json /tmp/apres.json
  */
 
 import { createServer } from 'node:http'

@@ -2,7 +2,7 @@
  * Rythme de fonds et transitions T1, T2, T3 de la home enso (#1595, spec v12 § 1, 5, 6).
  * Mesuré en navigateur (un test jsdom ne résout pas `var()`), clair ET sombre.
  *
- *   pnpm -F @origam/tests exec playwright test -c playwright.marketing.config.ts home-rhythm.spec.ts
+ *   npm exec -w @origam/tests -- playwright test -c playwright.marketing.config.ts home-rhythm.spec.ts
  */
 
 import { expect, test } from '@playwright/test'

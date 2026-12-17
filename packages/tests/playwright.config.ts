@@ -23,7 +23,7 @@ const GREEN_SPECS = [
 /**
  * Playwright configuration for the SERVER-LESS component specs of origam.
  *
- * The unit tests stay in Vitest (`pnpm -F @origam/tests test:unit`). The component specs that
+ * The unit tests stay in Vitest (`npm run test:unit -w @origam/tests`). The component specs that
  * need a mounted component run against the playground bench (`playwright.playground.config.ts`,
  * `e2e-bench/`, #1727); the marketing ones against the Nuxt server
  * (`playwright.marketing.config.ts`). What is left here reads pages written to disk (`file://`),

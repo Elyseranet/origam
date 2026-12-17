@@ -18,8 +18,8 @@
  * puis sur l'autre, la difference est le resultat.
  *
  * Usage:
- *   pnpm -F @origam/tests audit:skeleton-containers
- *   pnpm -F @origam/tests audit:skeleton-containers -- --json /tmp/apres.json
+ *   npm run audit:skeleton-containers -w @origam/tests
+ *   npm run audit:skeleton-containers -w @origam/tests -- --json /tmp/apres.json
  */
 
 import { createServer } from 'node:http'

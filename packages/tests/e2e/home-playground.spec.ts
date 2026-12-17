@@ -4,7 +4,7 @@
  * Targets: http://localhost:3000 (Nuxt dev or preview server)
  *
  * Run with the marketing Playwright config:
- *   pnpm -F @origam/tests playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts \
  *     home-playground.spec.ts
  *

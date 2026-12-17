@@ -56,10 +56,10 @@ export default defineConfig({
             // import straight from `packages/ds/src` via the `@origam/*`
             // tsconfig path above. `origam/<subpath>` resolves through
             // package.json `exports` to `dist/src/<subpath>/index.js` — a
-            // build artifact `pnpm -F origam tokens:build` (the only DS
+            // build artifact `npm run tokens:build -w origam` (the only DS
             // prerequisite the CI unit-test job runs) never produces. Alias
             // the plain-TS barrel subpaths straight to source so these specs
-            // don't require a full `pnpm -F origam build` just to resolve an
+            // don't require a full `npm run build -w origam` just to resolve an
             // enum import.
             // #1173 — `TU/playground/embedded-mode.spec.ts` mounts
             // `Playground.vue`, which imports `useVModel` from

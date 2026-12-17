@@ -3,7 +3,7 @@
  * écart de section, une seule échelle typographique, et la marque dorée des
  * eyebrows (#1592). Mesuré en navigateur : un test jsdom ne résout pas `var()`.
  *
- *   pnpm -F @origam/tests playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts home-foundations.spec.ts
  */
 

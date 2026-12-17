@@ -27,18 +27,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Run ESLint (no auto-fix)
-        run: pnpm exec eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --max-warnings 0
+        run: npx --no-install eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --max-warnings 0
 
   architecture-guards:
     name: Architecture guards (DS)
@@ -49,15 +47,13 @@ jobs:
           # `baseline-growth` (#1023) diffs against the merge-base with origin/develop.
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       # Static-analysis guards over packages/ds/src — see
       # packages/ds/scripts/guards/README.md for what each one checks and
@@ -71,7 +67,7 @@ jobs:
       # and was audited by nothing — 841 dead reads on 52 names. It still
       # needs no build: it reads source text like every other guard.
       - name: Run architecture guards
-        run: pnpm -F origam guards
+        run: npm run guards -w origam
 
       # Pins the DS guards' own detectors, for the same reason the e2e audit
       # self-tests are pinned below: a guard whose extractor has regressed
@@ -80,7 +76,7 @@ jobs:
       # 2026-09-16, #574. The list is discovered, not written, so a new
       # self-test is covered without anyone having to remember.
       - name: Run architecture guard self-tests
-        run: pnpm -F origam guards:self
+        run: npm run guards:self -w origam
 
       # The e2e audit guards, added 2026-08-17. They were repaired and wired
       # into `pretest:e2e` that day, and then measured to be in NO workflow at
@@ -92,13 +88,13 @@ jobs:
       # that every e2e spec is run by a CI job or recorded as not being so. The
       # runner aggregates exit codes instead of chaining with `&&`.
       - name: Run e2e audit guards
-        run: pnpm -F @origam/tests run test:e2e:audit
+        run: npm run test:e2e:audit -w @origam/tests
 
       # Pins the guards' own detectors. Without this a regression in an
       # extractor makes both guards go quiet — the failure mode that let 55
       # broken specs pass as "no drift".
       - name: Run e2e audit self-tests
-        run: pnpm -F @origam/tests run test:e2e:audit:self
+        run: npm run test:e2e:audit:self -w @origam/tests
 
   migrations-guard:
     name: Migration guard (marketing)
@@ -123,21 +119,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Run migration guard self-test (detector mutation-check)
-        run: pnpm -F @origam/marketing guard:migrations:self
+        run: npm run guard:migrations:self -w @origam/marketing
 
       - name: Run migration guard
-        run: pnpm -F @origam/marketing guard:migrations
+        run: npm run guard:migrations -w @origam/marketing
 
       # #960 — the catalogue may not document a token the design system does
       # not declare, nor name the Style Dictionary / Tokens Studio pipeline
@@ -146,18 +140,18 @@ jobs:
       # RESYNC_POLICY), so it drifted for a month across three passes that each
       # touched the very lines concerned. Static, no DB, no build.
       - name: Run seed-tokens guard self-test (detector mutation-check)
-        run: pnpm -F @origam/marketing guard:seed-tokens:self
+        run: npm run guard:seed-tokens:self -w @origam/marketing
 
       - name: Run seed-tokens guard
-        run: pnpm -F @origam/marketing guard:seed-tokens
+        run: npm run guard:seed-tokens -w @origam/marketing
 
       # #1029 / #1353 / #1703 — kind_extra vs the component API, dangling links,
       # and db-seed.sql stamped with the hash of the fixtures next to it.
       - name: Run seed-sync guard self-test (detector mutation-check)
-        run: pnpm -F @origam/marketing guard:seed-sync:self
+        run: npm run guard:seed-sync:self -w @origam/marketing
 
       - name: Run seed-sync guard
-        run: pnpm -F @origam/marketing guard:seed-sync
+        run: npm run guard:seed-sync -w @origam/marketing
 
   type-check:
     name: Type-check (vue-tsc)
@@ -165,33 +159,31 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       # Hard gate: the DS must stay at ZERO vue-tsc errors. This locks in the
       # #65 type-debt cleanup (262 -> 0) and fails the build on any regression.
       - name: vue-tsc --noEmit
-        run: pnpm -F origam run type-check
+        run: npm run type-check -w origam
 
       # `noUnusedLocals` is temporarily OFF on the DS (TS 6 x @vue/language-core
       # false-positives on template refs). This canary fails once the upstream
       # engine is fixed, forcing us to re-enable the flag. See the script header.
       - name: noUnusedLocals re-enable canary
-        run: pnpm -F origam run type-check:canary
+        run: npm run type-check:canary -w origam
 
   playground:
     name: Playground (vue-tsc + Vitest)
     runs-on: ubuntu-latest
     # `packages/playground` (#1141). Its `type-check` resolves `origam` to DS
-    # SOURCE through `tsconfig.json` `paths`, so it needs no `pnpm -F origam
-    # build` first — and must not get one: a built `packages/ds/dist/` is
+    # SOURCE through `tsconfig.json` `paths`, so it needs no `npm run build -w origam`
+    # first — and must not get one: a built `packages/ds/dist/` is
     # exactly what used to make this check report 2 399 errors that were not
     # the playground's (see `packages/playground/src/shims.d.ts`).
     #
@@ -201,21 +193,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: vue-tsc --noEmit (playground)
-        run: pnpm -F @origam/playground run type-check
+        run: npm run type-check -w @origam/playground
 
       - name: Vitest (TU/playground)
-        run: pnpm -F @origam/tests run test:playground
+        run: npm run test:playground -w @origam/tests
 
       # #1145 — the catalogue under `packages/playground/src/assets/catalog/`
       # is a COMMITTED artefact (219 definitions) that marketing renders from.
@@ -223,10 +213,10 @@ jobs:
       # renamed or retyped in the DS without `meta:catalog` turns this red.
       - name: Catalogue drift (meta:catalog:check)
         run: |
-          pnpm -F @origam/playground run meta:runtime
-          pnpm -F @origam/playground run meta:unions
-          pnpm -F @origam/playground run meta:aliases
-          pnpm -F @origam/playground run meta:catalog:check
+          npm run meta:runtime -w @origam/playground
+          npm run meta:unions -w @origam/playground
+          npm run meta:aliases -w @origam/playground
+          npm run meta:catalog:check -w @origam/playground
 
       # E2E against the standalone playground host (#1143). Same browser
       # cache recipe as `test-e2e`. The config boots its own Vite dev server
@@ -248,14 +238,14 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
+        run: for i in 1 2 3; do npm exec -w @origam/tests -- playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Install Playwright OS deps only
         if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
+        run: for i in 1 2 3; do npm exec -w @origam/tests -- playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Playwright (e2e-playground, chromium)
-        run: pnpm -F @origam/tests run test:e2e:playground
+        run: npm run test:e2e:playground -w @origam/tests
 
       # The component bench (`e2e-bench/`) moved to the `playground-bench-build` +
       # `playground-bench` jobs below (sharded) — it was 2249 s of this job's 2576 s.
@@ -280,18 +270,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Build playground host (static, bench mode)
-        run: pnpm -F @origam/playground run build:bench
+        run: npm run build:bench -w @origam/playground
 
       - uses: actions/upload-artifact@v7
         with:
@@ -316,15 +304,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - uses: actions/download-artifact@v8
         with:
@@ -346,14 +332,14 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
+        run: for i in 1 2 3; do npm exec -w @origam/tests -- playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Install Playwright OS deps only
         if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
+        run: for i in 1 2 3; do npm exec -w @origam/tests -- playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Playwright (e2e-bench, static playground)
-        run: pnpm -F @origam/tests run test:e2e:bench --shard=${{ matrix.shard }}/8
+        run: npm run test:e2e:bench -w @origam/tests -- --shard=${{ matrix.shard }}/8
         env:
           E2E_STATIC: '1'
 
@@ -371,7 +357,7 @@ jobs:
     runs-on: ubuntu-latest
     # `packages/marketing` declares its own `typecheck` script (`nuxt
     # typecheck`) and, until now, nothing in CI ever called it — the
-    # `type-check` job above only runs `pnpm -F origam run type-check`, i.e.
+    # `type-check` job above only runs `npm run type-check -w origam`, i.e.
     # the DS alone (see its own comment: "the DS must stay at ZERO vue-tsc
     # errors"). The marketing site had accumulated a large, silent type-debt
     # (measured 2026-10-07, this commit's parent: 3332 errors) with no CI
@@ -383,15 +369,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Run typecheck-ratchet guard self-test (detector check)
         run: node packages/marketing/scripts/guard-typecheck-ratchet.selftest.mjs
@@ -427,15 +411,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node }}
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       # `test:coverage` et non `test:unit:run` : le provider V8 traverse
       # `test-exclude` -> `glob` -> `minimatch`, un chemin que la suite nue
@@ -445,7 +427,7 @@ jobs:
       # Le surcout mesure est de l'ordre de +30 % sur ce job — le prix d'un
       # filet qui manquait. Cf. #308.
       - name: Vitest (avec couverture)
-        run: pnpm -F @origam/tests test:coverage
+        run: npm run test:coverage -w @origam/tests
 
   build:
     name: Library build (unbuild)
@@ -453,18 +435,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Build library
-        run: pnpm -F origam build
+        run: npm run build -w origam
 
       - name: Assert dist output exists
         run: |
@@ -496,7 +476,7 @@ jobs:
     # here instead of only at deploy time. See postmortem: a stale root
     # tsconfig project reference (fixed in 29e9c1b7) broke every Coolify
     # deploy on `develop` for days while this workflow stayed green, because
-    # nothing here ever ran `pnpm -F @origam/marketing build`.
+    # nothing here ever ran `npm run build -w @origam/marketing`.
     #
     # Deliberately narrow: builds the lib (marketing imports `origam`) then
     # the Nuxt app directly. Reproduces the original incident
@@ -510,21 +490,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Build library (marketing imports `origam`)
-        run: pnpm -F origam build
+        run: npm run build -w origam
 
       - name: Build marketing (Nuxt)
-        run: pnpm -F @origam/marketing build
+        run: npm run build -w @origam/marketing
 
       - name: Assert Nuxt output exists
         run: |
@@ -537,15 +515,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       # Checks 1 (missing key definitions) and 2 (EN/FR parity) run in
       # WARNING mode: ~400 referenced keys are missing and ~93 FR values
@@ -554,7 +530,7 @@ jobs:
       # red on day one). Check 3 (zero hardcoded strings in .vue templates)
       # is BLOCKING and starts clean, so any regression fails this job.
       - name: i18n check (marketing)
-        run: pnpm -F @origam/marketing i18n:check
+        run: npm run i18n:check -w @origam/marketing
 
   changelog-check:
     name: Changelog drift check (marketing)
@@ -580,18 +556,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Assert CHANGELOG_VERSIONS matches CHANGELOG.md
-        run: pnpm -F @origam/marketing changelog:generate:check
+        run: npm run changelog:generate:check -w @origam/marketing
 
   test-e2e:
     name: E2E tests (Playwright / Chromium)
@@ -605,15 +579,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Resolve Playwright version
         id: pw
@@ -630,14 +602,14 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
+        run: for i in 1 2 3; do npm exec -w @origam/tests -- playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Install Playwright OS deps only
         if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
+        run: for i in 1 2 3; do npm exec -w @origam/tests -- playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Run Playwright (chromium)
-        run: pnpm -F @origam/tests exec playwright test --project=chromium
+        run: npm exec -w @origam/tests -- playwright test --project=chromium
 
       - name: Upload Playwright report
         if: always()
@@ -714,24 +686,22 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       # #953 — sans ces deux etapes, le catalogue est vide et les pages qui le
       # lisent rendent du vide en silence. `docs:seed` charge les fixtures
       # commitees, il n'extrait rien : il ne peut donc pas diverger des sources.
       - name: Apply migrations
-        run: pnpm -F @origam/marketing db:migrate
+        run: npm run db:migrate -w @origam/marketing
 
       - name: Seed DB from committed fixtures
-        run: pnpm -F @origam/marketing docs:seed
+        run: npm run docs:seed -w @origam/marketing
 
       - name: Resolve Playwright version
         id: pw
@@ -748,20 +718,20 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
+        run: for i in 1 2 3; do npm exec -w @origam/tests -- playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Install Playwright OS deps only
         if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
+        run: for i in 1 2 3; do npm exec -w @origam/tests -- playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       # `nuxt dev` resolves `origam/nuxt` from packages/ds/dist at startup —
       # without this step the marketing webServer fails at boot. Captured as
-      # a plain `run:` (no pipe) on purpose: piping `pnpm build` output
+      # a plain `run:` (no pipe) on purpose: piping `npm run build` output
       # through `tail`/`grep` swallows a non-zero exit code, which is
       # exactly how a broken build ran green here once already (see the
       # `build-marketing` job's own comment on this same failure mode).
       - name: Build library (marketing imports `origam`)
-        run: pnpm -F origam build
+        run: npm run build -w origam
 
       # #1639 — les specs tournent contre le build de production servi, pas
       # `nuxt dev` (hydratation tardive, suite lente et instable). Un build par
@@ -770,17 +740,17 @@ jobs:
       - name: Build marketing (Nuxt, served by Playwright)
         env:
           NODE_OPTIONS: --max-old-space-size=8192
-        run: pnpm -F @origam/marketing build
+        run: npm run build -w @origam/marketing
 
       # Two phases, same shard index — see HEAVY_SPEC in playwright.marketing.config.ts.
       # Separate `--output` / HTML folders: a second run wipes the first one's outputDir.
       - name: Run Playwright (marketing nav/footer, chromium)
-        run: pnpm -F @origam/tests exec playwright test --config=playwright.marketing.config.ts --project=chromium --shard=${{ matrix.shard }}/8
+        run: npm exec -w @origam/tests -- playwright test --config=playwright.marketing.config.ts --project=chromium --shard=${{ matrix.shard }}/8
         env:
           MARKETING_HEAVY: skip
 
       - name: Run Playwright (marketing catalog index, chromium)
-        run: pnpm -F @origam/tests exec playwright test --config=playwright.marketing.config.ts --project=chromium --shard=${{ matrix.shard }}/8 --output=e2e/.results-marketing-heavy
+        run: npm exec -w @origam/tests -- playwright test --config=playwright.marketing.config.ts --project=chromium --shard=${{ matrix.shard }}/8 --output=e2e/.results-marketing-heavy
         env:
           MARKETING_HEAVY: only
           PLAYWRIGHT_HTML_REPORT: e2e/.report-marketing-heavy
@@ -844,15 +814,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Resolve Playwright version
         id: pw
@@ -869,21 +837,21 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
+        run: for i in 1 2 3; do npm exec -w @origam/tests -- playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Install Playwright OS deps only
         if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
+        run: for i in 1 2 3; do npm exec -w @origam/tests -- playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
-      # Plain `run:`, no pipe: `pnpm build | tail` returns `tail`'s exit code
+      # Plain `run:`, no pipe: `npm run build | tail` returns `tail`'s exit code
       # and a broken build would then run green. Same rationale as the
       # marketing jobs above.
       # The component sweep runs on the playground bench (`e2e-bench/a11y-components.spec.ts`).
       - name: Build playground host (static, bench mode)
-        run: pnpm -F @origam/playground run build:bench
+        run: npm run build:bench -w @origam/playground
 
       - name: Run Playwright (components a11y, chromium)
-        run: pnpm -F @origam/tests run test:a11y --shard=${{ matrix.shard }}/2
+        run: npm run test:a11y -w @origam/tests -- --shard=${{ matrix.shard }}/2
 
       - name: Upload Playwright report
         if: always()
@@ -938,21 +906,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Apply migrations
-        run: pnpm -F @origam/marketing db:migrate
+        run: npm run db:migrate -w @origam/marketing
 
       - name: Seed DB from committed fixtures
-        run: pnpm -F @origam/marketing docs:seed
+        run: npm run docs:seed -w @origam/marketing
 
       - name: Resolve Playwright version
         id: pw
@@ -969,19 +935,19 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
+        run: for i in 1 2 3; do npm exec -w @origam/tests -- playwright install --with-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       - name: Install Playwright OS deps only
         if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: for i in 1 2 3; do pnpm -F @origam/tests exec playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
+        run: for i in 1 2 3; do npm exec -w @origam/tests -- playwright install-deps chromium && break; [ "$i" = 3 ] && exit 1; sudo apt-get update; done
 
       # Same rationale as `test-e2e-marketing` above — plain `run:`, no pipe,
       # so a broken build fails this job instead of running green.
       - name: Build library (marketing imports `origam`)
-        run: pnpm -F origam build
+        run: npm run build -w origam
 
       - name: Run Playwright (marketing a11y, chromium)
-        run: pnpm -F @origam/tests exec playwright test --config=playwright.a11y.marketing.config.ts --project=chromium
+        run: npm exec -w @origam/tests -- playwright test --config=playwright.a11y.marketing.config.ts --project=chromium
 
       - name: Upload Playwright report
         if: always()
@@ -1007,27 +973,25 @@ jobs:
     # bump there without bumping this tag re-introduces the exact drift
     # this job exists to eliminate.
     container:
-      image: mcr.microsoft.com/playwright:v1.65.2-jammy
+      image: mcr.microsoft.com/playwright:v1.66.0-jammy
     env:
       E2E_STATIC: '1'
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Build playground host (static, bench mode)
-        run: pnpm -F @origam/playground run build:bench
+        run: npm run build:bench -w @origam/playground
 
       - name: Run VRT suite (chromium, in-container)
-        run: pnpm -F @origam/tests exec playwright test --config=playwright.vrt.config.ts
+        run: npm exec -w @origam/tests -- playwright test --config=playwright.vrt.config.ts
 
       - name: Upload VRT report
         if: always()
@@ -1039,51 +1003,3 @@ jobs:
             packages/tests/vrt/.results
           retention-days: 7
           if-no-files-found: ignore
-
-  # #1954 lot 2 — the npm install path, run next to the pnpm jobs. NON-BLOCKING:
-  # pnpm-lock.yaml and the pnpm jobs stay authoritative until lot 3 flips the CI.
-  # package-lock.json re-resolves versions (shiki, jsdom, vite, vitest drift), so
-  # this job is what tells us the npm tree is green before it becomes the reference.
-  # Skipped on purpose: `pnpm-tree-integrity` (pnpm-only, rewritten in lot 3).
-  npm-path:
-    name: npm path (non-blocking)
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    env:
-      NODE_OPTIONS: --max-old-space-size=8192
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          # `baseline-growth` (#1023) diffs against the merge-base with origin/develop.
-          fetch-depth: 0
-
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build library
-        run: npm run -w origam build
-
-      - name: Unit tests (Vitest)
-        run: npm run -w @origam/tests test:unit:run
-
-      - name: Architecture guards (without pnpm-tree-integrity)
-        run: npm run -w origam guards
-        env:
-          GUARDS_SKIP: pnpm-tree-integrity.mjs
-
-      - name: Architecture guard self-tests
-        run: npm run -w origam guards:self
-
-      - name: Build playground host (static, bench mode)
-        run: npm run -w @origam/playground build:bench
-
-      - name: Build marketing (Nuxt)
-        run: npm run -w @origam/marketing build
-
-      - name: Audit (high / critical)
-        run: npm audit --audit-level=high

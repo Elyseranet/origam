@@ -6,7 +6,7 @@ import { defineConfig, devices } from '@playwright/test'
  * NUXT_IGNORE_LOCK conflict that arises with the default marketing config.
  *
  * Run:
- *   pnpm -F @origam/tests playwright test --config=playwright.marketing-dev.config.ts <spec>
+ *   npm exec -w @origam/tests -- playwright test --config=playwright.marketing-dev.config.ts <spec>
  */
 export default defineConfig({
     testDir: './e2e',

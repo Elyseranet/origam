@@ -1,5 +1,5 @@
 /*********************************************************
- * #1849 / #1850 / #1857 — type-level test, checked by `pnpm -F origam type-check`.
+ * #1849 / #1850 / #1857 — type-level test, checked by `npm run type-check -w origam`.
  *
  * @description
  * Never run: it only has to COMPILE. Each line reproduces what a consumer

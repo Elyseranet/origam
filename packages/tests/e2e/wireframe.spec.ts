@@ -15,7 +15,7 @@
  *
  * Prerequisites: marketing dev server at http://localhost:3000.
  * Run:
- *   pnpm -F @origam/tests playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts wireframe
  */
 

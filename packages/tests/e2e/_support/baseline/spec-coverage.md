@@ -94,7 +94,7 @@ diagnostic** écrites pour mesurer un défaut, pas des filets de régression. Le
 tri a donc été fait à l'exécution, pas à la lecture.
 
 Les **64 specs postérieures non-marketing** ont été exécutées :
-`pnpm -F @origam/stories build` (exit 0 capturé), puis Playwright contre le
+`npm run build -w @origam/stories` (exit 0 capturé), puis Playwright contre le
 Histoire **statique** sur un port isolé (`E2E_STATIC=1 E2E_HISTOIRE_PORT=6074`
 — `:6006` appartenait à un autre worktree, vérifié via
 `lsof -p <pid> -a -d cwd -Fn`), chromium.

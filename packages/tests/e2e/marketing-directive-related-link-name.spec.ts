@@ -1,6 +1,6 @@
 /**
  * #1786 — `.directive-related__link` : le nom accessible contient le texte visible (WCAG 2.5.3).
- * Run : MARKETING_BASE_URL=http://localhost:3011 pnpm -F @origam/tests exec playwright test \
+ * Run : MARKETING_BASE_URL=http://localhost:3011 npm exec -w @origam/tests -- playwright test \
  *         --config=playwright.marketing.config.ts marketing-directive-related-link-name
  */
 import AxeBuilder from '@axe-core/playwright'
