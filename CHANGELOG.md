@@ -16,6 +16,16 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.23] - 2026-12-17
+
+### Added
+
+- `origam-select` : le slot `selection` reçoit maintenant `{ item, index }` et se rend une fois par valeur choisie, comme le slot `chip`. On peut donc afficher soi-même les valeurs sélectionnées. Un slot `selection` qui n'utilise pas ces données continue de marcher. `OrigamDataTableHeadersCellMobile` relaie ces données (#1980).
+
+### Changed
+
+- Refactor sans changement de comportement : la complexité de `expandRecurrence` (`rrule.util.ts`) repasse sous le seuil de 15, et les lectures `void` qui abonnent un effet réactif (`useVModel`, `useStateEffect`) passent par un helper `track()`. Trois tests vérifient que ces abonnements tiennent (#1977).
+
 ## [2.50.22] - 2026-12-17
 
 ### Fixed
