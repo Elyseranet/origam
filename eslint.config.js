@@ -2,6 +2,7 @@ import eslint from '@eslint/js';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import eslintPluginVue from 'eslint-plugin-vue';
 import globals from 'globals';
+import sonarjs from 'eslint-plugin-sonarjs';
 import typescriptEslint from 'typescript-eslint';
 
 export default typescriptEslint.config(
@@ -168,6 +169,50 @@ export default typescriptEslint.config(
 		rules: {
 			"no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }]
 		}
+	},
+	{
+		// #1123 — free PR-side twin of the Sonar blocking gate (build.yml, develop only).
+		// Same scope as sonar.sources, same CRITICAL families: S3776, S2871, S3735.
+		files: ['packages/ds/src/**/*.{ts,vue}'],
+		ignores: ['**/*.d.ts', 'packages/ds/src/assets/**'],
+		plugins: { sonarjs },
+		rules: {
+			"sonarjs/cognitive-complexity": ["error", 15],
+			"sonarjs/void-use": "error"
+		}
+	},
+	{
+		// no-alphabetical-sort (S2871) needs type information to know the array is
+		// not numbers. Typed linting is paid only for .ts (a .vue would need the
+		// vue parser wired to the TS program); the Sonar hit was in a .ts file.
+		files: ['packages/ds/src/**/*.ts'],
+		ignores: ['**/*.d.ts', 'packages/ds/src/assets/**'],
+		plugins: { sonarjs },
+		languageOptions: {
+			parserOptions: {
+				project: 'packages/ds/tsconfig.json',
+				tsconfigRootDir: import.meta.dirname
+			}
+		},
+		rules: {
+			"sonarjs/no-alphabetical-sort": "error",
+			// With type info this vue rule starts firing on 4 existence checks of a
+			// ref (`if (value)`), where it was blind before. Not part of this gate.
+			"vue/no-ref-as-operand": "off"
+		}
+	},
+	{
+		// #1123 — pre-existing violations, measured 2026-12-17 on develop (4 total).
+		// Shrink-only: remove an entry when its file is fixed; never add one.
+		files: [
+			'packages/ds/src/composables/Commons/stateEffect.composable.ts',
+			'packages/ds/src/composables/Commons/vModel.composable.ts'
+		],
+		rules: { "sonarjs/void-use": "off" }
+	},
+	{
+		files: ['packages/ds/src/utils/Calendar/rrule.util.ts'],
+		rules: { "sonarjs/cognitive-complexity": "off" }
 	},
 	eslintConfigPrettier
 );
