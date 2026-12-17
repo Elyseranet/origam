@@ -27,7 +27,8 @@ import { FOCUS_LOCATION } from '../../enums/Commons/commons.enum'
 import { TClientPosition, TFn, TFocusLocation, TNotAUnion, TSelectItemKey, TTemplateRef, TWrapInArrayResult } from '../../types/Commons/commons.type'
 import { getLifeCycleTarget } from './getCurrentInstance.util'
 
-export function track (_dep: unknown): void {
+export function track<T> (dep: T): T {
+    return dep
 }
 
 /**
