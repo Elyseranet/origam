@@ -260,6 +260,7 @@ export function useStateEffect (
     })
 
     const colorStyles = computed<string[]>(() => {
+        // eslint-disable-next-line sonarjs/void-use -- #1977
         void isDisabled.value // accepted for API symmetry; disabled is an opacity veil, not a token swap
 
         // Display priority: normal → active → HOVER. Hover takes precedence

@@ -105,6 +105,7 @@
         "@eslint/js": "^10.0.1",
         "eslint": "^10.6.0",
         "eslint-config-prettier": "^10.1.5",
+        "eslint-plugin-sonarjs": "4.2.3",
         "eslint-plugin-vue": "^10.12.1",
         "globals": "^17.9.0",
         "husky": "^9.1.7",
