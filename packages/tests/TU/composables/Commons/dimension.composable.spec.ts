@@ -121,3 +121,15 @@ describe('useDimension — reactivity', () => {
         expect(api().dimensionStyles.value).toHaveLength(0)
     })
 })
+
+describe('useDimension — zero is a value (#1990)', () => {
+    it('0 and "0" emit a declaration', () => {
+        const { api } = mountWith({ minWidth: 0, height: '0' })
+        expect(api().dimensionStyles.value).toEqual(['height: 0px', 'min-width: 0px'])
+    })
+
+    it('null, "" and Infinity stay unset', () => {
+        const { api } = mountWith({ width: null as any, height: '', maxWidth: Infinity })
+        expect(api().dimensionStyles.value).toEqual([])
+    })
+})
