@@ -14,6 +14,7 @@ const GREEN_SPECS = [
     'elevation-rungs.spec.ts',
     'derived-tokens-subtree.spec.ts',
     'dark-subtree-size-tokens.spec.ts',
+    'light-subtree-size-tokens.spec.ts',
     'unnamed-theme-specificity.spec.ts',
     'contrast-directive.spec.ts',
     'contrast-directive-settle.spec.ts',
