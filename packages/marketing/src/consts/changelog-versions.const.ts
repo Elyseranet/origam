@@ -23,9 +23,12 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         type: 'patch',
         breaking: false,
         summaryKey: 'changelog.versions.v25022.summary',
-        summaryFallback: '1 fix. See the full changelog for detail.',
+        summaryFallback: '1 change and 3 fixes. See the full changelog for detail.',
         highlights: [
-            { type: 'fixed', textKey: 'changelog.versions.v25022.h1', textFallback: 'Une zone claire (data-mode="light" ou data-theme="light") dans une page sombre ne remet plus à zéro les jetons de taille et de forme réglés par le…' }
+            { type: 'fixed', textKey: 'changelog.versions.v25022.h1', textFallback: 'Une zone claire (data-mode="light" ou data-theme="light") dans une page sombre ne remet plus à zéro les jetons de taille et de forme réglés par le…' },
+            { type: 'fixed', textKey: 'changelog.versions.v25022.h2', textFallback: 'Dépendance de développement : l\'override vite@8 monte à ^8.3.7, à cause de la faille critique GHSA-p4f5-76q4-ffq7 (serveur de dev exposé sur le…' },
+            { type: 'changed', textKey: 'changelog.versions.v25022.h3', textFallback: 'rendus et comportements modifiés (à lire avant de monter de version)' },
+            { type: 'fixed', textKey: 'changelog.versions.v25022.h4', textFallback: 'origam-list utilisé comme simple liste (contenu en slot, sans items) ne charge plus le code des listes pilotées par items (OrigamListChildren…' }
         ]
     },
     {
