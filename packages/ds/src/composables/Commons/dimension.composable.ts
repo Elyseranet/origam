@@ -24,23 +24,19 @@ import { convertToUnit, toKebabCase } from '../../utils/Commons/commons.util'
  * a la main dans un nouveau composant.
  *
  * @description
- * ⛔ La garde d'emission est `if (props[dimension])` — une garde de
- * VERACITE, pas un test de presence. Toute valeur falsy est donc omise
- * SILENCIEUSEMENT, y compris celles que `convertToUnit` sait pourtant
- * traduire : mesure — `height={0}` n'emet RIEN (alors que
- * `convertToUnit(0)` rend `"0px"`), et `height={NaN}` non plus. Pour une
- * dimension nulle, passer la chaine `"0px"`. Symetriquement, `Infinity`
- * est truthy et traverse la garde : `convertToUnit` rend `undefined` et la
- * declaration emise est la chaine `"height: undefined"` — invalide, donc
- * ignoree par le navigateur.
+ * La garde d'emission est le resultat de `convertToUnit` : `undefined`,
+ * `null` et `''` (et `Infinity`) ne produisent rien, mais `0` et `'0'` sont
+ * de vraies valeurs (`"0px"`) — `:min-width="0"` retire le minimum du jeton.
  ********************************************************/
 export function useDimension (props: IDimensionProps) {
     const dimensionStyles = computed(() => {
         const dimensions: Array<string> = []
 
         DIMENSIONS_ARRAY.forEach((dimension) => {
-            if (props[dimension]) {
-                dimensions.push(`${toKebabCase(dimension)}: ${convertToUnit(props[dimension])}`)
+            const value = convertToUnit(props[dimension])
+
+            if (value != null && value !== 'NaN') {
+                dimensions.push(`${toKebabCase(dimension)}: ${value}`)
             }
         })
 
