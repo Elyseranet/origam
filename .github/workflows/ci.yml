@@ -1039,3 +1039,48 @@ jobs:
             packages/tests/vrt/.results
           retention-days: 7
           if-no-files-found: ignore
+
+  # #1954 lot 2 — the npm install path, run next to the pnpm jobs. NON-BLOCKING:
+  # pnpm-lock.yaml and the pnpm jobs stay authoritative until lot 3 flips the CI.
+  # package-lock.json re-resolves versions (shiki, jsdom, vite, vitest drift), so
+  # this job is what tells us the npm tree is green before it becomes the reference.
+  # Skipped on purpose: `pnpm-tree-integrity` (pnpm-only, rewritten in lot 3).
+  npm-path:
+    name: npm path (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build library
+        run: npm run -w origam build
+
+      - name: Unit tests (Vitest)
+        run: npm run -w @origam/tests test:unit:run
+
+      - name: Architecture guards (without pnpm-tree-integrity)
+        run: npm run -w origam guards
+        env:
+          GUARDS_SKIP: pnpm-tree-integrity.mjs
+
+      - name: Architecture guard self-tests
+        run: npm run -w origam guards:self
+
+      - name: Build playground host (static, bench mode)
+        run: npm run -w @origam/playground build:bench
+
+      - name: Build marketing (Nuxt)
+        run: npm run -w @origam/marketing build
+
+      - name: Audit (high / critical)
+        run: npm audit --audit-level=high

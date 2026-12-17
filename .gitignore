@@ -105,10 +105,8 @@ vite.config.d.ts
 docs/tsconfig.tsbuildinfo
 origam-*.tgz
 
-# Multi-PM support — only pnpm-lock.yaml is committed as the source of
-# truth. Contributors can install via npm or yarn, but their generated
-# lockfiles stay local to avoid the 3-way lockfile-drift problem.
-package-lock.json
+# Multi-PM support (#1954) — package-lock.json is the one committed lock.
+# pnpm-lock.yaml stays versioned until lot 3 flips the CI; yarn.lock stays local.
 yarn.lock
 .yarn/
 .pnp.*
