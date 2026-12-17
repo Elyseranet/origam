@@ -5,7 +5,7 @@ import { UNSEEDED } from '../../consts/Commons/vmodel.const'
 import type { TEventProp, TInnerVal } from '../../types/Commons/commons.type'
 import type { TVModel } from '../../types/Commons/v-model.type'
 
-import { toKebabCase } from '../../utils/Commons/commons.util'
+import { toKebabCase, track } from '../../utils/Commons/commons.util'
 import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
 
 import { computed, MaybeRefOrGetter, ref, Ref, toRaw, toValue, watch } from 'vue'
@@ -90,16 +90,14 @@ export function useVModel<
 
     const isControlled = checkKebab
         ? computed(() => {
-            // eslint-disable-next-line sonarjs/void-use -- #1977
-            void props[prop]
+            track(props[prop])
             return (
                 (has(prop) || has(kebabProp)) &&
                 (has(`onUpdate:${prop}`) || has(`onUpdate:${kebabProp}`))
             )
         })
         : computed(() => {
-            // eslint-disable-next-line sonarjs/void-use -- #1977
-            void props[prop]
+            track(props[prop])
             return has(prop) && has(`onUpdate:${prop}`)
         })
 

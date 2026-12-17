@@ -8,6 +8,7 @@ import { useOpacity } from './opacity.composable'
 import { usePadding } from './padding.composable'
 import { useRounded } from './rounded.composable'
 
+import { track } from '../../utils/Commons/commons.util'
 import { isIntent, tonalTokensForIntent } from '../../utils/Commons/color.util'
 import { isGradient } from '../../utils/Commons/gradient.util'
 import { resolveColorClasses, resolveColorStyles } from '../../utils/Commons/color-effect.util'
@@ -260,8 +261,7 @@ export function useStateEffect (
     })
 
     const colorStyles = computed<string[]>(() => {
-        // eslint-disable-next-line sonarjs/void-use -- #1977
-        void isDisabled.value // accepted for API symmetry; disabled is an opacity veil, not a token swap
+        track(isDisabled.value) // accepted for API symmetry; disabled is an opacity veil, not a token swap
 
         // Display priority: normal → active → HOVER. Hover takes precedence
         // over active, so a simultaneous press+hover lands on the hover

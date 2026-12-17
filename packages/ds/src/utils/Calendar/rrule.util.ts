@@ -124,6 +124,10 @@ function canEmitMore (cursor: Date, rule: ICalendarParsedRule, range: { start: D
         && emitted < MAX_OCCURRENCES
 }
 
+function matchesByDay (rule: ICalendarParsedRule, cursor: Date): boolean {
+    return rule.freq === 'WEEKLY' && rule.byDay ? rule.byDay.includes(cursor.getDay()) : true
+}
+
 /**
  * Expand an event with an `rrule` into the list of concrete
  * occurrences that fall inside `[range.start, range.end]`. Events
@@ -135,7 +139,6 @@ function canEmitMore (cursor: Date, rule: ICalendarParsedRule, range: { start: D
  * - `rule.count` reached
  * - `MAX_OCCURRENCES` reached (safety net)
  */
-// eslint-disable-next-line sonarjs/cognitive-complexity -- #1977
 export function expandRecurrence (
     event: IEvent,
     range: { start: Date, end: Date }
@@ -158,9 +161,7 @@ export function expandRecurrence (
     let emitted = 0
 
     while (canEmitMore(cursor, rule, range, emitted)) {
-        const passesByDay = rule.freq === 'WEEKLY' && rule.byDay
-            ? rule.byDay.includes(cursor.getDay())
-            : true
+        const passesByDay = matchesByDay(rule, cursor)
 
         if (passesByDay && cursor.getTime() >= range.start.getTime() - duration * 60000) {
             occurrences.push(cloneOccurrence(event, new Date(cursor.getTime()), duration))
