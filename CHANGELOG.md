@@ -16,6 +16,12 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.27] - 2026-12-17
+
+### Fixed
+
+- Un `rounded` posé sur `origam-btn` par le thème ne s'applique plus aux boutons icônes internes de Clipboard, DatePicker (jours), Video, Audio et MediaController, Carousel, Alert, Chip, RatingField, Window, ColorPicker et FileField. Leur rayon passe par le jeton `--origam-btn---border-radius-icon` : une marque peut toujours le régler, mais le `rounded` thémé de `origam-btn` ne les atteint plus. Le recensement couvre maintenant toutes les valeurs de `rounded` et de `size` ; aucune fuite de taille trouvée (#1523).
+
 ## [2.50.26] - 2026-12-17
 
 ### Fixed
