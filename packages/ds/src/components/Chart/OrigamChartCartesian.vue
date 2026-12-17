@@ -94,7 +94,6 @@
 					@mousemove="onSvgMouseMove"
 					@mouseleave="onSvgMouseLeave"
 					@mousedown="onSvgMouseDown"
-					@mouseup="onSvgMouseUp"
 					@wheel.prevent="onSvgWheel"
 			>
 				<title>{{ svgTitle }}</title>
@@ -1248,9 +1247,6 @@ return [ out, props.style as StyleValue ]
 
 		window.addEventListener('mousemove', handleMouseMove)
 		window.addEventListener('mouseup', handleMouseUp)
-	}
-
-	const onSvgMouseUp = (_event: MouseEvent): void => {
 	}
 
 	const onSvgWheel = (event: WheelEvent): void => {

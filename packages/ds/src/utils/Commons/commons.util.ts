@@ -260,7 +260,8 @@ export function oops (): never {
 /**
  * Noop.
  */
-export function noop () {
+export function noop (): void {
+    return undefined
 }
 
 /**
@@ -689,8 +690,7 @@ export function defer (timeout: number, cb: () => void) {
     if (!IN_BROWSER || timeout === 0) {
         cb()
 
-        return () => {
-        }
+        return noop
     }
 
     const timeoutId = window.setTimeout(cb, timeout)

@@ -27,6 +27,7 @@ import type { IMediaPlayerMethods, IMediaPlayerState, IUseMediaPlayerOptions } f
  * doc; kept as a single implementation rather than duplicated per
  * consumer (cf. CLAUDE.md "reuse before writing" rule).
  ********************************************************/
+import { noop } from '../../utils/Commons/commons.util'
 import { prefersReducedMotion } from '../../utils/Commons/animation.util'
 
 // `MEDIA_DEFAULT_VOLUME` lives in `src/consts/Media/media.const.ts`.
@@ -379,7 +380,7 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
             remote.removeEventListener?.('connect', onRemoteConnect)
             remote.removeEventListener?.('disconnect', onRemoteDisconnect)
             if (_remoteAvailabilityCallbackId != null && typeof remote.cancelWatchAvailability === 'function') {
-                remote.cancelWatchAvailability(_remoteAvailabilityCallbackId).catch(() => {})
+                remote.cancelWatchAvailability(_remoteAvailabilityCallbackId).catch(noop)
                 _remoteAvailabilityCallbackId = null
             }
         }

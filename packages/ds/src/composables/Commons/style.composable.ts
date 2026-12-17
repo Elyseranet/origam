@@ -2,7 +2,7 @@ import type { ComponentInternalInstance, ComputedRef, MaybeRefOrGetter } from 'v
 import { computed, getCurrentInstance, inject, onMounted, readonly, shallowRef, toValue, watch } from 'vue'
 import { DEFAULT_DOCUMENT } from '../../consts/Commons/commons.const'
 import { ORIGAM_SSR_STYLES_KEY, SHARED_STYLE_TAG_ID, SSR_STYLE_TAG_PREFIX } from '../../consts/Commons/ssr-style.const'
-import { tryOnScopeDispose } from '../../utils/Commons/commons.util'
+import { noop, tryOnScopeDispose } from '../../utils/Commons/commons.util'
 import { escapeCssIdent } from '../../utils/Commons/dom.util'
 import { getCurrentInstanceName, getUid } from '../../utils/Commons/getCurrentInstance.util'
 import { acquireSharedStyleRule, releaseSharedServerRule } from '../../utils/Commons/shared-style-sheet.util'
@@ -163,8 +163,8 @@ export function useStyle (
     inject(ORIGAM_SSR_STYLES_KEY, null)?.add(tagId, () => injectedCss.value)
 
     const isLoaded = shallowRef(false)
-    let release = () => {}
-    let stop = () => {}
+    let release = noop
+    let stop = noop
 
     const load = () => {
         const doc = DEFAULT_DOCUMENT
@@ -174,7 +174,7 @@ export function useStyle (
         stop = watch(injectedCss, (value) => {
             const previous = release
 
-            release = value ? acquireSharedStyleRule(doc, value) : () => {}
+            release = value ? acquireSharedStyleRule(doc, value) : noop
             previous()
         }, {immediate: true})
 
@@ -192,7 +192,7 @@ export function useStyle (
 
         stop()
         release()
-        release = () => {}
+        release = noop
         isLoaded.value = false
     }
 

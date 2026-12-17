@@ -1,5 +1,5 @@
 import type { IDelayProps } from '../../interfaces/Commons/delay.interface'
-import { defer } from '../../utils/Commons/commons.util'
+import { defer, noop } from '../../utils/Commons/commons.util'
 
 /*********************************************************
  * useDelay
@@ -34,7 +34,7 @@ import { defer } from '../../utils/Commons/commons.util'
  * consommateur, ne l'annule pas non plus a la destruction du scope.
  ********************************************************/
 export function useDelay (props: IDelayProps, cb?: (value: boolean) => void) {
-    const cancelRef: { current: (() => void) } = { current: () => {} }
+    const cancelRef: { current: (() => void) } = { current: noop }
 
     const runDelay = (isOpening: boolean) => {
         cancelRef.current()

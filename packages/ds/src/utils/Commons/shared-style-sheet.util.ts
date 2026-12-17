@@ -1,4 +1,5 @@
 import { SHARED_STYLE_TAG_ID, SSR_ADOPTED_STYLE_TAG_ID } from '../../consts/Commons/ssr-style.const'
+import { noop } from './commons.util'
 import type { ISharedStyleSheet } from '../../interfaces/Commons/style.interface'
 
 /*********************************************************
@@ -193,12 +194,12 @@ export function acquireSharedStyleRule (doc: Document, css: string): () => void 
     } else {
         const sheet = shared.el.sheet
 
-        if (!sheet) return () => {}
+        if (!sheet) return noop
 
         try {
             sheet.insertRule(css, shared.rules.length)
         } catch {
-            return () => {}
+            return noop
         }
 
         shared.rules.push(sheet.cssRules[shared.rules.length])

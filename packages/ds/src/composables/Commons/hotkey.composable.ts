@@ -8,6 +8,7 @@ import {
 } from '../../consts/Commons/hotkey.const'
 import { IHotkeyOptions } from '../../interfaces/Commons/hotkey.interface'
 import { TKeyboardModifiers } from '../../types/Commons/hotkey.type'
+import { noop } from '../../utils/Commons/commons.util'
 import { consoleWarn } from '../../utils/Commons/console.util'
 import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
 import { splitKeyCombination, splitKeySequence } from '../../utils/Commons/hotkey.util'
@@ -47,8 +48,7 @@ export function useHotkey (
     callback: (e: KeyboardEvent) => void,
     options: IHotkeyOptions = {}
 ) {
-    if (!IN_BROWSER) return function () {
-    }
+    if (!IN_BROWSER) return noop
 
     const {
         event = 'keydown',

@@ -2,7 +2,7 @@ import type { MaybeRef } from 'vue'
 import { readonly, shallowRef, watch } from 'vue'
 import { DEFAULT_DOCUMENT } from '../../consts/Commons/commons.const'
 import type { IStyleTagOptions } from '../../interfaces/Commons/style.interface'
-import { tryOnMounted, tryOnScopeDispose } from '../../utils/Commons/commons.util'
+import { noop, tryOnMounted, tryOnScopeDispose } from '../../utils/Commons/commons.util'
 
 let _id = 0
 
@@ -40,8 +40,7 @@ export function useStyleTag (
 
     const cssRef = shallowRef(css)
 
-    let stop = () => {
-    }
+    let stop = noop
     /*********************************************************
      * load / unload — adopt the server's tag, never share a live one (#1092)
      *
