@@ -24,15 +24,31 @@ a public issue or pull request for it.
 4. **A review date.** A waiver with no expiry becomes permanent by neglect.
 
 The gate is `npm audit --audit-level=high` (CI, reference manager since #1954).
+The pnpm and yarn legs of the CI (`other-managers`) run their own audit and are
+blocking too:
+
+| Manager | Audit command |
+|---|---|
+| npm (reference) | `npm audit --audit-level=high` |
+| pnpm 9 | `pnpm audit --audit-level high` |
+| yarn 4 | `yarn npm audit --all --recursive --severity high` |
+
+The root `package.json` `overrides` is the source of truth. It is mirrored into
+`pnpm.overrides` and `resolutions` (yarn), and the guard `overrides-parity`
+fails when they drift. yarn cannot express an override scoped to a version
+range: a `resolutions` key only applies to an identical descriptor. The one
+case that needs it is expressed as a descriptor resolution
+(`"tar@npm:^7.4.0": "^8.0.0"`, the exact range `@mapbox/node-pre-gyp`
+declares). Other range-scoped overrides are not mirrored for yarn, which is why
+the yarn audit is blocking: it is what keeps the yarn tree safe.
 `npm audit` has **no ignore list**: an advisory it reports cannot be waived in
 configuration, it must be fixed. Measured 2026-12-17 on `package-lock.json`:
 `npm audit` exits 0 with `found 0 vulnerabilities` (all severities) and no
 `ignoreGhsas` entry, and the npm bulk advisory endpoint returns `{}` for
 `picomatch@4.0.7`, `braces@3.0.3` and `deepmerge@4.3.1`. The root
-`pnpm.auditConfig.ignoreGhsas` list was removed with the switch; the sections
-below stay as the written record of the risk assessment. A `pnpm audit` run by
-a pnpm user may still list these three advisories, which pnpm reads from a
-different feed.
+ignore list was removed with the switch; the sections below stay as the
+written record of the risk assessment. A `pnpm audit` run by a pnpm user may
+still list these three advisories, which pnpm reads from a different feed.
 
 ---
 
@@ -94,7 +110,7 @@ fixed, not a way to close a ticket.
 | GHSA-hp3w-g68c-fv3c | moderate | `sprintf-js <=1.1.3` | `@origam/stories > histoire > gray-matter > js-yaml@3 > argparse@1 > sprintf-js@1.0.3` |
 
 - **Reachability** (assessment, not a proof): all three are build and dev
-  tooling. After `pnpm -F @origam/marketing build`, `.output/server` contains no
+  tooling. After `npm run build -w @origam/marketing`, `.output/server` contains no
   occurrence of `node-forge`, `braces` or `listhen`. Patterns and certificates
   are not supplied by end users: glob patterns come from build configuration,
   and `listhen` HTTPS is a dev-server feature. `sprintf-js` is reached only by
