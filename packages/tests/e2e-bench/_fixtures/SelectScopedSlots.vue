@@ -21,7 +21,7 @@
                 #selection="{ item }"
         >
             <origam-chip
-                    :text="String(item.title ?? item.value ?? item)"
+                    :text="String(item.title)"
                     size="small"
                     data-cy="select-slot-selection-chip"
             />

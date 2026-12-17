@@ -19,7 +19,7 @@
 
 import { describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 
 import OrigamSelect from '@origam/components/Select/OrigamSelect.vue'
 import { createOrigam } from '@origam/origam'
@@ -349,5 +349,30 @@ describe('OrigamSelect — #693 la prop validationValue du consommateur atteint 
         await nextTick()
 
         expect(seen).toEqual(['a'])
+    })
+})
+
+// ---------------------------------------------------------------------------
+// #1980 — the `selection` slot is `() => any` (ISelectSlots): the component
+// binds NO slot props. A consumer writing `#selection="{ item }"` gets
+// `undefined` and throws in its own slot render, which unmounts the tree.
+// ---------------------------------------------------------------------------
+describe('OrigamSelect — selection slot, multiple without chips (#1980)', () => {
+    const mountWith = (selection: (p: { item: { title: string }, index: number }) => unknown) => mount(OrigamSelect, {
+        props: { items: ['a', 'b', 'c'], multiple: true, modelValue: ['a', 'c'] } as never,
+        slots: { selection: selection as never },
+        global: { plugins: [createOrigam()] }
+    })
+
+    it('passes { item, index } once per selected value', async () => {
+        const wrapper = mountWith(({ item, index }) => h('i', { class: 'probe-selection' }, `${index}:${item.title}`))
+        await nextTick()
+        expect(wrapper.findAll('.probe-selection').map((n) => n.text())).toEqual(['0:a', '1:c'])
+    })
+
+    it('still renders a slot that ignores its props', async () => {
+        const wrapper = mountWith(() => h('i', { class: 'probe-selection' }, 'x'))
+        await nextTick()
+        expect(wrapper.findAll('.probe-selection')).toHaveLength(2)
     })
 })

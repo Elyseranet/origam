@@ -314,28 +314,22 @@ test.describe('OrigamSelect', () => {
             await expect(sandbox.locator('[data-cy="select-slot-chip-item"]').first()).toBeVisible({ timeout: 5000 })
         })
 
-        // DS BUG (filed): In the Slots - Selection variant (multiple=true, chips=false),
-        // clicking .origam-list-item does NOT add the item to the model.
-        // Comparison test (Slots - Chip, chips=true) passes identically → the bug
-        // is specific to multiple+non-chips mode. The list items appear at 56px
-        // (default OrigamListItem height) instead of 48px which suggests the
-        // .origam-select__content scoped override does not apply for this variant.
-        // Observable: field model stays [], origam-select__selection never mounts.
-        // Expected: first click should add France to model and mount the #selection slot.
-        // Workaround: none headlessly. The story renders correctly when interacted
-        // with in a real browser.
-        test.fail('Slots - Selection — custom selection slot renders on multiple', async ({ page }) => {
+        // `selection` receives { item, index }, once per selected value (#1980).
+        test('Slots - Selection — custom selection slot renders on multiple', async ({ page }) => {
             const sandbox = await openBench(page, SCENES[25])
             const field = sandbox.locator('[data-cy="select-slot-selection"]')
             await expect(field).toBeVisible({ timeout: 12000 })
 
             await field.locator('.origam-field').first().click()
             await expect(sandbox.locator('.origam-list-item').first()).toBeVisible({ timeout: 5000 })
-            await sandbox.locator('.origam-list-item').first().click()
+            await sandbox.locator('.origam-list-item').nth(0).click()
+            await sandbox.locator('.origam-list-item').nth(1).click()
             await page.keyboard.press('Escape')
-            await page.waitForTimeout(600)
 
-            await expect(sandbox.locator('[data-cy="select-slot-selection-chip"]').first()).toBeVisible({ timeout: 8000 })
+            const picked = sandbox.locator('[data-cy="select-slot-selection-chip"]')
+            await expect(picked).toHaveCount(2, { timeout: 8000 })
+            await expect(picked.nth(0)).toContainText('France')
+            await expect(picked.nth(1)).toContainText('Germany')
         })
 
         test('Slots - Label — custom label slot renders', async ({ page }) => {

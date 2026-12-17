@@ -58,7 +58,7 @@ export interface IDataTableHeadersCellMobileSlots {
     'select.label'?: () => any
     'select.prefix'?: () => any
     'select.chip'?: (props: IDataTableHeadersCellMobileChipSlot) => any
-    'select.selection'?: () => any
+    'select.selection'?: (props: { item: IInternalListItem, index: number }) => any
     'select.noData'?: () => any
     'select.prependItem'?: () => any
     'select.item'?: () => any

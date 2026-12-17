@@ -119,9 +119,12 @@
 
 						<template
 								v-if="slots['select.selection']"
-								#selection
+								#selection="selectionProps"
 						>
-							<slot name="select.selection"/>
+							<slot
+									name="select.selection"
+									v-bind="selectionProps"
+							/>
 						</template>
 
 						<template
