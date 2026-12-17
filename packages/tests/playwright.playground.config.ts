@@ -7,7 +7,7 @@ const REPO_ROOT = resolve(__dirname, '..', '..')
 
 /**
  * Playground specs — they target the standalone playground host
- * (`pnpm -F @origam/playground dev`), not Histoire and not the Nuxt site, so
+ * (`npm run dev -w @origam/playground`), not Histoire and not the Nuxt site, so
  * they live in their own directory and their own config: a spec under
  * `./e2e` would be picked up by `playwright.config.ts` and pointed at
  * Histoire's baseURL, where the playground's DOM never exists.
@@ -17,7 +17,7 @@ const REPO_ROOT = resolve(__dirname, '..', '..')
  * - `bench` (`./e2e-bench`, #1727) — component specs migrated from Histoire,
  *   each opening `/?bench=1&scene=…` (see `e2e-bench/_support/bench.ts`).
  *
- * `E2E_STATIC=1` serves the BUILT host (`pnpm -F @origam/playground build:bench`,
+ * `E2E_STATIC=1` serves the BUILT host (`npm run build:bench -w @origam/playground`,
  * then `vite preview`), exactly as it serves the built Histoire in
  * `playwright.config.ts`: no per-module Vite cold compile, which is what made
  * the live-server runs slow and flaky there.
@@ -52,8 +52,8 @@ export default defineConfig({
     ],
     webServer: {
         command: STATIC
-            ? `pnpm -F @origam/playground preview --port ${PLAYGROUND_PORT} --strictPort`
-            : `pnpm -F @origam/playground dev --mode bench --port ${PLAYGROUND_PORT} --strictPort`,
+            ? `npm run preview -w @origam/playground -- --port ${PLAYGROUND_PORT} --strictPort`
+            : `npm run dev -w @origam/playground -- --mode bench --port ${PLAYGROUND_PORT} --strictPort`,
         cwd: REPO_ROOT,
         url: `http://localhost:${PLAYGROUND_PORT}/`,
         reuseExistingServer: !process.env.CI && !STATIC,

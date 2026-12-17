@@ -34,7 +34,7 @@
  * THE SHAPE THIS GUARD DELIBERATELY DOES NOT FLAG (three OTHER #381/#421
  * mechanisms, all runtime-only — see the ticket and
  * `packages/tests/audit/id-forwarding.audit.mjs`, runnable via
- * `pnpm -F @origam/tests audit:id-forwarding`)
+ * `npm run audit:id-forwarding -w @origam/tests`)
  * -------------------------------------------------------------------------
  *   A. LOCAL COMPUTED SHADOWING — `const id = computed(() => props.id ||
  *      fallback)` declared SEPARATELY from useStyle (which is then renamed
@@ -62,7 +62,7 @@
  *      textual shape to detect; they require mounting the component and
  *      reading the rendered attribute. Out of scope for a static AST guard
  *      by construction — see `packages/tests/audit/id-forwarding.audit.mjs`
- *      (`pnpm -F @origam/tests audit:id-forwarding`) for the runtime
+ *      (`npm run audit:id-forwarding -w @origam/tests`) for the runtime
  *      cross-check, following the same split as guard 5
  *      (`unconsumed-props.mjs` static guard + `audit:inert-props` runtime
  *      sweep in packages/tests). That audit currently reports 10 components

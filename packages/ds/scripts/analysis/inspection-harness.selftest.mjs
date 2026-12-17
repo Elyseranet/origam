@@ -17,7 +17,7 @@
  * défaut réel que le détecteur DOIT voir) ; chaque cas MUST_NOT_FLAG est un
  * vrai piège de PRÉCISION (un cas correct que le détecteur DOIT laisser
  * tranquille). La précision compte plus que le rappel (cf. header du dépôt
- * sur `pnpm-tree-integrity.selftest.mjs`) : un détecteur qui crie sur du
+ * sur `single-manager-tree.selftest.mjs`) : un détecteur qui crie sur du
  * code correct est ignoré en une semaine.
  *
  * Run: node packages/ds/scripts/analysis/inspection-harness.selftest.mjs

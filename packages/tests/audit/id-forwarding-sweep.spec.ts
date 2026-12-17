@@ -43,7 +43,7 @@
  * mesure de ce piege, pas un detail d'implementation.
  *
  * Sortie machine : `ID_FORWARDING_REPORT=<path>`.
- * Point d'entree : `pnpm -F @origam/tests audit:id-forwarding`.
+ * Point d'entree : `npm run audit:id-forwarding -w @origam/tests`.
  */
 
 import { describe, expect, it, vi } from 'vitest'

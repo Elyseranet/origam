@@ -206,7 +206,7 @@ const DECLARED = new Set([
  * existent, mais rien ne les execute, donc rien ne les empeche de
  * pourrir. Des fixtures qui ne tournent jamais ne pinnent rien — elles
  * decorent. `prop-shadowing.mjs` appelle donc ce jeu AVANT de balayer le
- * catalogue : `pnpm -F origam guards` exerce les 14 temoins a chaque
+ * catalogue : `npm run guards -w origam` exerce les 14 temoins a chaque
  * execution, et un detecteur redevenu aveugle fait echouer le garde au
  * lieu d'annoncer sereinement « 0 nouvelle violation ».
  *

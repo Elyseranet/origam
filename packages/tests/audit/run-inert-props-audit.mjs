@@ -12,8 +12,8 @@
  * reports are merged here.
  *
  * Usage:
- *   pnpm -F @origam/tests audit:inert-props
- *   pnpm -F @origam/tests audit:inert-props -- --json /tmp/report.json
+ *   npm run audit:inert-props -w @origam/tests
+ *   npm run audit:inert-props -w @origam/tests -- --json /tmp/report.json
  */
 
 import { execFileSync } from 'node:child_process'

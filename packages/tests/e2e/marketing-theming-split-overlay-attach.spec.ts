@@ -12,7 +12,7 @@
  * MÊME evaluate — est celui du pane.
  *
  * Prérequis : serveur marketing + base seedée (voir `requireMarketingDb`).
- * Run : cd packages/tests && pnpm exec playwright test \
+ * Run : cd packages/tests && npx --no-install playwright test \
  *         --config=playwright.marketing.config.ts marketing-theming-split-overlay-attach
  */
 

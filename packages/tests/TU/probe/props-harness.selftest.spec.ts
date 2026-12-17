@@ -2,7 +2,7 @@
  * props-harness — self-test
  *
  * @description
- * Modelled on `packages/ds/scripts/guards/pnpm-tree-integrity.selftest.mjs`:
+ * Modelled on `packages/ds/scripts/guards/single-manager-tree.selftest.mjs`:
  * a MUST_FLAG list (things the harness must NOT miss) and a MUST_NOT_FLAG
  * list (things it must NOT cry wolf on), with precision weighted at least
  * as heavily as recall — a harness that flags everything "suspect" gets

@@ -20,21 +20,21 @@
         "packages/*"
     ],
     "scripts": {
-        "build:lib": "pnpm -F origam build",
-        "build:marketing": "pnpm -F @origam/marketing build",
-        "build:all": "pnpm -r build",
-        "guards": "pnpm -F origam guards",
-        "dev:marketing": "pnpm -F @origam/marketing dev",
-        "test:unit": "pnpm -F @origam/tests test:unit",
-        "test:unit:run": "pnpm -F @origam/tests test:unit:run",
-        "test:run": "pnpm -F @origam/tests test:unit:run",
-        "test:e2e": "pnpm -F @origam/tests test:e2e",
-        "test:a11y": "pnpm -F @origam/tests test:a11y",
-        "test:unit:coverage": "pnpm -F @origam/tests test:unit --coverage",
+        "build:lib": "npm run build -w origam",
+        "build:marketing": "npm run build -w @origam/marketing",
+        "build:all": "npm run build --workspaces --if-present",
+        "guards": "npm run guards -w origam",
+        "dev:marketing": "npm run dev -w @origam/marketing",
+        "test:unit": "npm run test:unit -w @origam/tests",
+        "test:unit:run": "npm run test:unit:run -w @origam/tests",
+        "test:run": "npm run test:unit:run -w @origam/tests",
+        "test:e2e": "npm run test:e2e -w @origam/tests",
+        "test:a11y": "npm run test:a11y -w @origam/tests",
+        "test:unit:coverage": "npm run test:unit -w @origam/tests -- --coverage",
         "lint:fix": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",
         "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --max-warnings 0",
         "lint:staged": "lint-staged --no-stash",
-        "clean": "pnpm -r exec rm -rf dist node_modules && rm -rf node_modules",
+        "clean": "npm exec --workspaces --if-present -- rm -rf dist node_modules && rm -rf node_modules",
         "prepare": "husky",
         "sonar": "node scripts/sonar.mjs",
         "sonar:gate": "node scripts/sonar-gate.mjs"
@@ -91,13 +91,6 @@
             "glob@13": "^14.0.6",
             "minimatch@9": "^11.0.8",
             "minimatch@10": "^11.0.8"
-        },
-        "auditConfig": {
-            "ignoreGhsas": [
-                "GHSA-vfj7-8cjw-p6xm",
-                "GHSA-gcqx-w48m-w2h4",
-                "GHSA-fc5q-39xc-vjpf"
-            ]
         }
     },
     "overrides": {
@@ -185,6 +178,5 @@
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.72.2",
         "vue-eslint-parser": "^10.4.2"
-    },
-    "packageManager": "pnpm@9.15.0+sha512.76e2379760a4328ec4415815bcd6628dee727af3779aaa4c914e3944156c4299921a89f976381ee107d41f12cfa4b66681ca9c718f0668fa0831ed4c6d8ba56c"
+    }
 }

@@ -10,7 +10,7 @@ const REPO_ROOT = resolve(__dirname, '..', '..')
 const PLAYGROUND_PORT = process.env.E2E_PLAYGROUND_PORT ?? '5183'
 
 /*
- * Standalone Playwright config for `pnpm -F @origam/tests test:vrt`.
+ * Standalone Playwright config for `npm run test:vrt -w @origam/tests`.
  *
  * Full rationale: the VRT doc (Obsidian vault, Origam/Docs). Short version — this is a
  * SEPARATE suite from the functional e2e gate (playwright.config.ts) on
@@ -74,12 +74,12 @@ export default defineConfig({
 
     webServer: {
         // The VRT suite only ever runs against the prebuilt bench host
-        // (`pnpm -F @origam/playground run build:bench`, never the dev server) —
+        // (`npm run build:bench -w @origam/playground`, never the dev server) —
         // HMR / cold Vite compiles are exactly the kind of non-determinism this
         // suite must not depend on. `reuseExistingServer: false`: a stale server
         // would produce visually plausible screenshots of ANOTHER build and
         // silently poison the baselines (`--strictPort` makes a busy port fail).
-        command: `pnpm -F @origam/playground preview --port ${PLAYGROUND_PORT} --strictPort`,
+        command: `npm run preview -w @origam/playground -- --port ${PLAYGROUND_PORT} --strictPort`,
         cwd: REPO_ROOT,
         url: `http://localhost:${PLAYGROUND_PORT}/`,
         reuseExistingServer: false,

@@ -91,7 +91,7 @@ import { MANY_ITEMS, SORTABLE_HEADERS } from './_support/data-table-data'
  * ⛔ La première version de ce spec naviguait par
  * `page.getByText(STICKY_VARIANT_TITLE, { exact: true }).first().click()`.
  * Ça fait passer `audit-variant-titles.mjs` (garde `variant-titles`,
- * `pnpm -F @origam/tests test:e2e:audit`) au ROUGE : la convention que CE
+ * `npm run test:e2e:audit -w @origam/tests`) au ROUGE : la convention que CE
  * garde impose est la navigation par INDEX (`?variantId=<slug>-N`), pas par
  * titre — malgré ce que dit encore la section "Test-as-you-build" du
  * `CLAUDE.md` racine de ce paquet (« via the dedicated Variant titles, not

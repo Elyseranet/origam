@@ -14,7 +14,7 @@ export interface IBuildStats {
     composables: number
     /** Fichiers *.directive.ts sous packages/ds/src/directives. */
     directives: number
-    /** Gardes listés dans GUARDS de packages/ds/scripts/guards/run-all.mjs (ceux que `pnpm -F origam guards` exécute). */
+    /** Gardes listés dans GUARDS de packages/ds/scripts/guards/run-all.mjs (ceux que `npm run guards -w origam` exécute). */
     architectureGuards: number
     /** Champ `license` de packages/ds/package.json. */
     license: string

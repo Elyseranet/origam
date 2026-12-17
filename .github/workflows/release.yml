@@ -73,17 +73,15 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          cache: npm
           registry-url: "https://registry.npmjs.org"
           always-auth: true
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Assert tag matches packages/ds/package.json version
         run: |
@@ -96,17 +94,17 @@ jobs:
           echo "version=$pkg" >> "$GITHUB_ENV"
 
       - name: Build library
-        run: pnpm -F origam build
+        run: npm run build -w origam
 
       - name: Unit tests
-        run: pnpm -F @origam/tests test:unit:run
+        run: npm run test:unit:run -w @origam/tests
 
       - name: Publish to npm (with provenance)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         working-directory: packages/ds
         run: |
-          # Publish with `npm` (not `pnpm`): `pnpm publish --provenance` fails
+          # Publish with `npm` (not `pnpm`): `pnpm publish --provenance` failed
           # here with E404 (the PUT to the registry — auth + provenance handling
           # differs). `origam` has NO `workspace:*` deps, so `npm` publishes
           # cleanly with a mature/reliable provenance implementation.

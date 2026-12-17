@@ -50,7 +50,7 @@ console.log(`    commite : …${JSON.stringify(committed.slice(Math.max(0, i - 4
 console.log(`    attendu : …${JSON.stringify(expected.slice(Math.max(0, i - 40), i + 80))}`)
 console.log('')
 console.log('FAIL — main.css est en retard sur main.scss.')
-console.log('       Regenerer puis committer : `pnpm -F origam run styles:build`.')
+console.log('       Regenerer puis committer : `npm run styles:build -w origam`.')
 console.log('       ⛔ Ne PAS editer main.css a la main — il est genere depuis main.scss.')
 console.log(BAR)
 process.exit(1)

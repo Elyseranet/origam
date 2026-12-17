@@ -42,7 +42,7 @@
  * Le chiffre n'etait pas dans le ticket. Il est de TROIS, et il n'a pas ete
  * obtenu en lisant le code :
  *
- *   - Le compagnon runtime `pnpm -F @origam/tests audit:id-forwarding` monte
+ *   - Le compagnon runtime `npm run audit:id-forwarding -w @origam/tests` monte
  *     chaque composant declarant `id` et annonce 193 composants, `lost 0`.
  *   - ⛔ CE ZERO EST FAUX. Son verdict « descendant » est
  *     `html.includes(SENTINEL)` — un test de SOUS-CHAINE, que toute
@@ -99,7 +99,7 @@
  *
  * Run: `node packages/ds/scripts/guards/id-forwarding.mjs`
  *      `node packages/ds/scripts/guards/id-forwarding.mjs --update-baseline`
- *      (or `pnpm -F origam guards:id-forwarding`)
+ *      (or `npm run guards:id-forwarding -w origam`)
  */
 
 import { readFileSync } from 'node:fs'
@@ -197,7 +197,7 @@ function run () {
         fixHint: 'Deux defauts distincts sous le meme garde.\n'
             + '  MASQUAGE — passer () => props.id en second argument de useStyle(...) (cf. le JSDoc de style.composable.ts). Si un `id` local existe deja pour eviter la collision, renommer la destructuration useStyle en `{id: styleId}`.\n'
             + '  NON-ATTEINTE (#633) — binder l\'id du consommateur sur un noeud rendu : la racine, ou le controle reel (un champ le pose sur son <input>, cible du <label for>). Une valeur DERIVEE (`${id}-messages`) ne compte pas : rien ne repond a document.getElementById(id). Un id GENERE par useStyle() sans 2e argument non plus.\n'
-            + 'Verifier au runtime, pas en lisant : pnpm -F @origam/tests audit:id-forwarding (⚠️ son verdict « descendant » repose sur html.includes(), donc il credite une derivation — voir #633).'
+            + 'Verifier au runtime, pas en lisant : npm run audit:id-forwarding -w @origam/tests (⚠️ son verdict « descendant » repose sur html.includes(), donc il credite une derivation — voir #633).'
     })
     process.exit(exitCode)
 }

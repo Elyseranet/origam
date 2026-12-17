@@ -14,21 +14,21 @@ below from getting worse. The existing debt is grandfathered in a baseline
 ## Run locally
 
 ```bash
-pnpm -F origam guards                      # the whole suite (recount it — never quote a number from a doc)
-pnpm -F origam guards:self                 # the guards' OWN detectors (see below)
-pnpm -F origam guards:declarations         # guard 1 only
-pnpm -F origam guards:variant-css          # guard 2 only
-pnpm -F origam guards:instance-types       # guard 3 only
-pnpm -F origam guards:naming               # guard 4 only
-pnpm -F origam guards:unconsumed-props     # guard 5 only
-pnpm -F origam guards:emits-completeness   # guard 7 only
-pnpm -F origam guards:no-usedefaults       # guard 8 only
-pnpm -F origam guards:token-var-channels   # guard 13 only
-pnpm -F origam guards:token-var-channels-marketing   # guard 30 only
-pnpm -F origam guards:dead-handlers        # guard 14 only
-pnpm -F origam guards:function-as-value    # guard 19 only
-pnpm -F origam guards:id-forwarding        # guard 15 only
-pnpm -F origam guards:unemitted-declarations  # guard 18 only
+npm run guards -w origam                      # the whole suite (recount it — never quote a number from a doc)
+npm run guards:self -w origam                 # the guards' OWN detectors (see below)
+npm run guards:declarations -w origam         # guard 1 only
+npm run guards:variant-css -w origam          # guard 2 only
+npm run guards:instance-types -w origam       # guard 3 only
+npm run guards:naming -w origam               # guard 4 only
+npm run guards:unconsumed-props -w origam     # guard 5 only
+npm run guards:emits-completeness -w origam   # guard 7 only
+npm run guards:no-usedefaults -w origam       # guard 8 only
+npm run guards:token-var-channels -w origam   # guard 13 only
+npm run guards:token-var-channels-marketing -w origam   # guard 30 only
+npm run guards:dead-handlers -w origam        # guard 14 only
+npm run guards:function-as-value -w origam    # guard 19 only
+npm run guards:id-forwarding -w origam        # guard 15 only
+npm run guards:unemitted-declarations -w origam  # guard 18 only
 ```
 
 No build step required — every guard parses `.vue`/`.ts`/`.scss` source
@@ -80,7 +80,7 @@ deleting that one entry.
 | 9 | `layer-folders.mjs` | Every sub-folder of the six declaration layers names a real component, or is `Commons` | 0 |
 | 10 | `seed-source-paths.mjs` | Every `source_file` / `sourceFile` in the marketing seed points at a file that exists | 82 |
 | 11 | `comment-format.mjs` | No comment block is ADDED outside the repo's block format (per-file counts, total may only fall) | 6925 blocks |
-| 12 | `pnpm-tree-integrity.mjs` | No `node_modules/` entry is a physical copy — every package is a pnpm store link or a workspace link | 0 |
+| 12 | `single-manager-tree.mjs` | One package manager per tree: no mix of npm / pnpm / yarn markers in `node_modules/`, no physical copy in a pnpm tree, no duplicate `name@version` (root + workspace) in a hoisted tree (#382, #1954) | 0 |
 | 13 | `token-var-channels.mjs` | Every `var(--origam-…)` a component reads is emitted by the token pipeline, or synthesised locally — and (secondary, non-fatal-by-default in spirit but still baselined) every emitted var is read by at least one component | 1275 dead / 1588 dormant |
 | 14 | `dead-handlers.mjs` | A `v-on` binding (`@click`, `@keydown`, …) must CALL the handler it names — not just reference it as an unused operand of `&&`/`\|\|`/`?:`, or via a `withModifiers`/`withKeys` call whose return value is discarded | 6 |
 | 15 | `id-forwarding.mjs` | **Two halves.** (a) SHADOWING: a bare `const {id, ...} = useStyle(xxxStyles)` (no `() => props.id` second argument) must not be the value an unshadowed `:id="id"` template binding resolves to — the generated stylesheet id silently wins over the consumer's prop. (b) REACH (#633): a component declaring an `id` prop must carry that id to SOME rendered node — root or descendant, directly or through a whole-props channel. A DERIVED value (`` `${id}-messages` ``) does not count, nor does a `<slot v-bind>` payload, nor a `useStyle()` id from a one-argument call. Pinned by 29 fixtures run BEFORE the sweep | 3 |
@@ -90,8 +90,7 @@ deleting that one entry.
 | 21 | `prop-shadowing.mjs` | A module-scope `const`/`let`/`function` bearing the name of a DECLARED prop (full `extends` chain resolved) shadows that prop in the template, which reads bare names. Only two provably-harmful shapes are raised: **A** the prop is read nowhere in the script (dead prop), **B** the bare name feeds a user-facing TEXT attribute (`aria-label`, `title`, `placeholder`, …) and the local does not carry the prop's value. 49 of the 66 raw shadowings in the catalogue are deliberate derivations and are deliberately NOT raised | 4 |
 | 22 | `class-fallthrough.mjs` | Declaring `class` as a prop REMOVES it from `$attrs`, so Vue's automatic attribute fallthrough stops and the component owes a MANUAL re-bind. Any component whose props interface declares `class` transitively must read it back — `props.class` (the conventional shape: last entry of `rootClasses`), `$props.class` / `v-bind="$props"` in the template, or a `filterProps(props, [...])` whose explicit exclusion array omits `'class'`. AST-based, so a mention in a comment or a string does not count. Covers `class` only, not `style` — see the lib header for the measured reason | 0 |
 | 19 | `function-as-value.mjs` | A name bound to a function LITERAL in a component's own `<script setup>` must not be used where the code consumes a VALUE — interpolated (`{{ fn }}`), used as a condition (`v-if="fn"`, operand of `&&`/`\|\|`/`!`/`?:`), or compared (`fn === x`, `deepEqual(x, fn)`): the mirror image of guard 14 | 0 |
-| 24 | `pnpm-script-exists.mjs` | Every `pnpm -F <paquet> <script>` in an EXECUTABLE surface (`.github/workflows/*.yml`, workspace `package.json` scripts, versioned `*.sh`) targets a package that exists and a script that exists in it. pnpm returns **`exit 0`** on a missing script as soon as a filter is present — measured on pnpm 9.15.0 — so `set -euo pipefail` cannot catch a dead call. That is how `vrt-docker.sh` kept calling `tokens:build` for 16 days after the script was deleted (#606). `pnpm run <script>`, unfiltered, correctly exits 1; only the filtered form — the one this repo's CLAUDE.md mandates everywhere — swallows it. Docs (`*.md`) are out of scope: a command quoted in prose may legitimately describe a past state | 0 |
-| 25 | `vrt-lockstep.mjs` | `packages/tests/vrt/vrt-docker.sh` and the `vrt` job of `.github/workflows/ci.yml` pin the same Playwright image (checked against the version `pnpm-lock.yaml` resolves, not the `^` range in `package.json`) and run the same ordered `pnpm` recipe. The script's own header already asserted this lockstep; nothing verified it. CI does not execute the script — it replays the steps inline — so only a local run exercises it, which is how a deleted `tokens:build` survived in it for over two weeks (#606). `pnpm config set …` is excluded as container plumbing; the exclusion list is one entry and pinned by the self-test | 0 |
+| 25 | `vrt-lockstep.mjs` | `packages/tests/vrt/vrt-docker.sh` and the `vrt` job of `.github/workflows/ci.yml` pin the same Playwright image (checked against the version `package-lock.json` resolves, not the `^` range in `package.json`) and run the same ordered `npm` recipe. The script's own header already asserted this lockstep; nothing verified it. CI does not execute the script — it replays the steps inline — so only a local run exercises it, which is how a deleted `tokens:build` survived in it for over two weeks (#606). `pnpm config set …` is excluded as container plumbing; the exclusion list is one entry and pinned by the self-test | 0 |
 | 26 | `unitless-zero-in-calc.mjs` | A custom property set to a UNITLESS `0`, read as an ADDITIVE term of a `calc()`/`min()`/`max()`/`clamp()` that also carries a length or percentage literal. `0` is a `<number>`, `<length> + <number>` is illegal, and the browser discards the WHOLE declaration — not the offending term. With `var()` the failure lands at computed-value time, AFTER the declaration has won the cascade, so it ERASES the previous value instead of yielding to it (measured: `calc(36px + var(--x:0))` → `auto`, not the 7px witness underneath). Three occurrences before the guard (`OrigamRow`, `OrigamBtnGroup`, then #568's sweep found three more), none caught by a red test — jsdom's `getComputedStyle` never resolves `var()` and fabricates `16px`. Multiplicative operands are deliberately NOT raised: `calc(var(--depth, 0) * 16px)` REQUIRES a unitless number | 5 |
 | 27 | `token-twins.mjs` | Each token sheet `src/assets/css/tokens/{n}.css` is BYTE-IDENTICAL to its SCSS twin `src/assets/scss/tokens/_{n}.scss`, header comment included. The root `CLAUDE.md` has always stated the rule; nothing checked it. #794 is what that cost: `dark.css` carried a `@media (prefers-color-scheme: dark)` block of ~2730 declarations that `_dark.scss` did not, and `main.css` — the file the `./styles` export resolves to, i.e. the entry a consumer gets by default — is COMPILED FROM THE SCSS. The published bundle therefore had no automatic dark mode at all, while the CSS file, `main.scss`'s own header comment and the Multi-theme section of `CLAUDE.md` all three said otherwise. Measured in Chromium: OS dark, no `data-theme` → `rgb(255, 255, 255)`. Byte identity rather than "equivalent declarations" on purpose — the four pairs are already identical, a textual diff points at a line, and the rule becomes impossible to satisfy by halves. A looser comparison would have let exactly #794 through, since it is a divergence of STRUCTURE, not of values | 0 |
 
@@ -351,7 +350,7 @@ run by the guard BEFORE it sweeps, exactly like `class-fallthrough` — pins
 both directions.
 
 ⛔ **The three baseline entries are real defects, measured, not a
-whitewash.** The runtime companion `pnpm -F @origam/tests audit:id-forwarding`
+whitewash.** The runtime companion `npm run audit:id-forwarding -w @origam/tests`
 announces `lost 0`; **that zero is wrong**, because its `descendant` verdict
 is `html.includes(SENTINEL)` — a SUBSTRING test that any derivative
 satisfies. Replayed with an exact `getAttribute('id')` comparison the same
@@ -363,7 +362,7 @@ NOT in this PR — tooling and product fixes have different blast radii.
 
 Guard 12 was written after issue #382, and its value is entirely in the
 class of failure it covers: one nothing else in this repo can see. A
-`npm install` run at the root on 17 May left **676 real directories** in
+`npm install` run at the root of a pnpm tree on 17 May left **676 real directories** in
 `node_modules/`, among them `playwright`. pnpm does not delete foreign
 directories — it lays its symlinks *beside* them. So two physical copies of
 playwright **1.59.1** coexisted, identical in version and content, and Node
@@ -377,10 +376,10 @@ Playwright's own error message blamed *"two different versions of
 version anywhere; it was `realpathSync`.
 
 The reason CI never caught it is worth stating plainly: CI and every project
-script go through `pnpm -F @origam/tests exec playwright`, which resolves
+script go through `npm exec -w @origam/tests -- playwright`, which resolves
 `packages/tests/node_modules/.bin` and therefore the correct copy. Only an
 invocation from the repo root (`npx playwright`, an agent that forgets the
-`-F`) hit the stray one. The cross test that settled it:
+`-w`) hit the stray one. The cross test that settled it:
 
 ```
 bin of packages/tests + cwd repo root        -> 102 tests listed
@@ -391,9 +390,11 @@ Same config, same cwd, different binary. A defect that exists only *off* the
 tooled paths cannot be caught by running the tooled paths — which is why
 this guard inspects the tree itself rather than any command.
 
-The guard assumes pnpm's **isolated** layout. Were the repo ever to move to
-`node-linker=hoisted` (real directories by design), delete this guard rather
-than loosen it: a tolerant version of this check distinguishes nothing.
+Since #1954 the guard (`single-manager-tree.mjs`) no longer assumes pnpm: it
+recognises each manager's marker in `node_modules/` (`.pnpm`, `.package-lock.json`,
+`.yarn-state.yml`), fails when two coexist, keeps the #382 rule on pnpm trees
+(only links), and on hoisted trees (npm / yarn) fails on the same `name@version`
+physically present at the root and under a workspace.
 
 Guard 10 exists because moving a declaration file silently breaks the
 marketing catalogue, and nothing else notices. Measured on the #368 merge:
@@ -659,7 +660,7 @@ This gives exactly the three properties asked for:
 ### Retiring a baseline entry (once you've fixed the underlying violation)
 
 1. Fix the code.
-2. Run the guard locally: `pnpm -F origam guards:<name>`.
+2. Run the guard locally: `npm run guards: -w origam<name>`.
 3. It fails with "STALE baseline entr(y|ies)" and prints exactly which
    line(s) to delete from `baseline/<guard>.json`.
 4. Delete those lines, in the **same commit** as the fix.
@@ -779,7 +780,7 @@ flag 152 legitimate local constants to catch a handful of real ones.
 Added as its own job, `architecture-guards`, in `.github/workflows/ci.yml`
 (parallel to `lint`, no shared dependency). Measured on this repo: **~0.9s**
 for all five guards combined (see `run-all.mjs`'s own timing line), plus the
-job's fixed `actions/checkout` + `pnpm install --frozen-lockfile` overhead
+job's fixed `actions/checkout` + `npm ci` overhead
 already paid by every other job in the pipeline. No `tokens:build` or other
 prerequisite — the guards never touch generated token types, so this job
 has no `needs:` and runs independently of the `tokens` job.

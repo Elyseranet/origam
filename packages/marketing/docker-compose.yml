@@ -9,7 +9,7 @@
 #             serving the site on port 3000.
 #
 # Build context is the monorepo root (../..) because the Dockerfile needs the
-# full pnpm workspace. Connection settings come from .env (see .env.example);
+# full npm workspace. Connection settings come from .env (see .env.example);
 # no secret is hardcoded.
 #
 # Usage:
@@ -56,9 +56,9 @@ services:
             db:
                 condition: service_healthy
         command: >
-            sh -c "pnpm -F @origam/marketing db:migrate &&
-                   pnpm -F @origam/marketing docs:seed &&
-                   pnpm -F @origam/marketing docs:sync"
+            sh -c "npm run db:migrate -w @origam/marketing &&
+                   npm run docs:seed -w @origam/marketing &&
+                   npm run docs:sync -w @origam/marketing"
         restart: "no"
 
     app:

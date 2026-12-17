@@ -25,7 +25,7 @@
  * serveur sont passées dans la feuille partagée (#1904), ses balises retirées.
  *
  * Run :
- *   MARKETING_BASE_URL=http://localhost:3011 pnpm -F @origam/tests exec \
+ *   MARKETING_BASE_URL=http://localhost:3011 npm exec -w @origam/tests -- \
  *     playwright test --config=playwright.marketing.config.ts marketing-ssr-first-paint
  */
 

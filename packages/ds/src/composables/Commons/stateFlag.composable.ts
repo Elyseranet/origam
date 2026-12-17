@@ -132,7 +132,7 @@ export function useStateFlag<S extends TStateName> (
              * key is invisible to that text-based scan, which turned
              * `hoverClass`/`activeClass` into 30 NEW unconsumed-props
              * violations across the 24 migrated components — caught by
-             * running `pnpm -F origam guards`, not by reasoning about it.
+             * running `npm run guards -w origam`, not by reasoning about it.
              *
              * The cast target is the OWNING interface rather than `any`: the
              * guard only needs the `(props as TYPE).literal` SHAPE, never `any`

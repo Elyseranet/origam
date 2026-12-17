@@ -11,7 +11,7 @@
 // dechet pas encore collecte, pas de la retention. Un test de heap qui
 // s'execute sans GC est un generateur de faux verdicts, dans les deux sens.
 //
-//   NODE_OPTIONS=--expose-gc pnpm exec vitest run TU/components/Pagination
+//   NODE_OPTIONS=--expose-gc npx --no-install vitest run TU/components/Pagination
 //
 // ## Verdict, 2026-09-06 : la fuite ne se reproduit PAS
 //

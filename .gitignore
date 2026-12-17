@@ -105,12 +105,6 @@ vite.config.d.ts
 docs/tsconfig.tsbuildinfo
 origam-*.tgz
 
-# Multi-PM support (#1954) — package-lock.json is the one committed lock.
-# pnpm-lock.yaml stays versioned until lot 3 flips the CI; yarn.lock stays local.
-yarn.lock
-.yarn/
-.pnp.*
-
 # Test coverage output (generated; consumed by SonarQube in CI)
 coverage/
 ds-bundle/
@@ -150,7 +144,10 @@ founder
 CLAUDE.md
 AGENTS.md
 
-# Lockfiles / etat des gestionnaires non retenus comme reference (#1954)
+# Lockfiles / etat des gestionnaires non retenus comme reference (#1954) :
+# package-lock.json est le seul versionne (CI, publication). pnpm et yarn
+# regenerent le leur en local.
 yarn.lock
 .yarn/
 .pnp.*
+pnpm-lock.yaml

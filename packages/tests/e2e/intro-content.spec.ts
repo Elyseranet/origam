@@ -8,7 +8,7 @@
  *
  * Run (serveur marketing sur un port isolé) :
  *   MARKETING_BASE_URL=http://localhost:3187 \
- *   pnpm -F @origam/tests exec playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts intro-content
  */
 

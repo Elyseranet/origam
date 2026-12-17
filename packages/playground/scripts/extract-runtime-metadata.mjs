@@ -20,7 +20,7 @@
  * grepping for `Omit`: a grep over source text cannot answer a question about
  * a resolved type.
  *
- * Usage: pnpm -F @origam/playground meta:runtime [-- --out <file>]
+ * Usage: npm run meta:runtime -w @origam/playground [-- --out <file>]
  */
 
 import { createServer } from 'vite'

@@ -32,7 +32,7 @@
  *   décision utilisateur du 2026-08-31, normative pour ce fichier aussi.
  *
  * Run:
- *   pnpm -F @origam/tests playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts nav-link-availability
  */
 

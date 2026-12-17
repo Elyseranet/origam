@@ -17,7 +17,7 @@
  * the rule only asks for the type to exist, not for a specific location.
  *
  * Run: `node packages/ds/scripts/guards/instance-types.mjs`
- * (or `pnpm -F origam guards:instance-types`)
+ * (or `npm run guards:instance-types -w origam`)
  */
 
 import { readFileSync, readdirSync, statSync } from 'node:fs'

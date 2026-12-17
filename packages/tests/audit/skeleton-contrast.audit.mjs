@@ -34,8 +34,8 @@
  * l'identite n'aurait pas ete appliquee.
  *
  * Usage:
- *   pnpm -F @origam/tests audit:skeleton-contrast
- *   pnpm -F @origam/tests audit:skeleton-contrast -- --json /tmp/contraste.json
+ *   npm run audit:skeleton-contrast -w @origam/tests
+ *   npm run audit:skeleton-contrast -w @origam/tests -- --json /tmp/contraste.json
  */
 
 import { createServer } from 'node:http'

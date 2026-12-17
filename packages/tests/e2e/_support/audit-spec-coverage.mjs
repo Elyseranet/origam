@@ -133,7 +133,7 @@ let PW_CLI
 try {
     PW_CLI = require_.resolve('@playwright/test/cli')
 } catch {
-    console.log('⛔ @playwright/test introuvable. `pnpm install` d\'abord — le garde ne peut pas')
+    console.log('⛔ @playwright/test introuvable. `npm ci` d\'abord — le garde ne peut pas')
     console.log('   mesurer ce que la CI executera sans demander a Playwright lui-meme.')
     process.exit(1)
 }
@@ -335,7 +335,7 @@ const exitCode = report({
         + '      Une spec de e2e-playground/ n\'a pas de liste blanche : c\'est le job `playground` de ci.yml\n'
         + `      qui doit appeler \`${PLAYGROUND_SCRIPT}\`, et ce script viser ${PLAYGROUND_CONFIG}.\n`
         + '      ⚠️ Ne l\'y mettre qu\'apres l\'avoir verifiee verte ET stable :\n'
-        + '      `pnpm -F @origam/tests exec playwright test <spec> --project=chromium --repeat-each=5`. Une spec instable rendrait la CI rouge en permanence,\n'
+        + '      `npm exec -w @origam/tests -- playwright test <spec> --project=chromium --repeat-each=5`. Une spec instable rendrait la CI rouge en permanence,\n'
         + '      ce qui est le defaut d\'a cote (#771).\n'
         + '  B — ELLE NE DOIT PAS GARDER (sonde de diagnostic, defaut encore ouvert, instabilite connue).\n'
         + '      L\'ajouter a packages/tests/e2e/_support/baseline/spec-coverage.json ET ecrire POURQUOI dans\n'

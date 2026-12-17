@@ -19,7 +19,7 @@
  * composant du catalogue (remplacées par l'index de catégories).
  *
  * Run :
- *   pnpm -F @origam/tests exec playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts roadmap.spec.ts --project=chromium
  */
 

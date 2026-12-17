@@ -35,7 +35,7 @@
  *
  *   # 2. un serveur de dev marketing À NOUS, jamais :3000 (~150 worktrees)
  *   DATABASE_URL="postgres://…" NUXT_IGNORE_LOCK=1 \
- *     pnpm -F @origam/marketing dev --port 3141
+ *     npm run dev -w @origam/marketing -- --port 3141
  *
  *   # 3. la charge
  *   PORT=3141 ROUNDS=120 node packages/tests/bench/marketing-ssr-leak.mjs

@@ -8,7 +8,7 @@
 // `Omit` cannot answer "what does this prop actually accept", because the
 // restriction can live behind an alias, an `extends` chain, or (as here) a
 // renamed interface. `extractLiteralUnions` runs the real `vue-component-meta`
-// checker (the same one `pnpm -F @origam/playground meta:unions` uses) over
+// checker (the same one `npm run meta:unions -w @origam/playground` uses) over
 // the live `.vue` SFCs and reads back the UNION MEMBERS TypeScript itself
 // resolved for the `variant` prop — immune to which interface declares it or
 // which file it lives in.

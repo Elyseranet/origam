@@ -20,8 +20,8 @@
  * n'observe rien.
  *
  * Usage :
- *   pnpm -F @origam/tests audit:id-forwarding
- *   pnpm -F @origam/tests audit:id-forwarding -- --json /tmp/id.json
+ *   npm run audit:id-forwarding -w @origam/tests
+ *   npm run audit:id-forwarding -w @origam/tests -- --json /tmp/id.json
  *
  * Pas de sharding, contrairement a l'audit inert-props : celui-ci monte
  * chaque composant UNE fois (~190 montages), la ou l'autre en fait ~10 000.

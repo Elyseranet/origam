@@ -12,7 +12,7 @@
  * au mode système juste après (décision propriétaire, #1103).
  *
  * Run :
- *   MARKETING_BASE_URL=http://localhost:3011 pnpm -F @origam/tests exec \
+ *   MARKETING_BASE_URL=http://localhost:3011 npm exec -w @origam/tests -- \
  *     playwright test --config=playwright.marketing.config.ts marketing-ssr-both-modes
  */
 

@@ -16,7 +16,7 @@
  *
  * Run (avec serveur sur 3001) :
  *   MARKETING_BASE_URL=http://localhost:3001 \
- *   pnpm -F @origam/tests playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts why-origam
  */
 

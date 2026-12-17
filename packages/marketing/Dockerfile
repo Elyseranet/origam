@@ -11,7 +11,10 @@
 #
 # The single image serves the marketing landing. One container = the whole origam.* site.
 # -----------------------------------------------------------------------------
-FROM node:22-alpine AS base
+# Build on Node 24 (.nvmrc): package-lock.json is written by npm 11, and npm 10
+# (Node 22) rejects it in `npm ci` ("lock file out of sync", measured). The
+# runtime stage below stays on Node 22: the Nitro output is self-contained.
+FROM node:24-alpine AS base
 
 WORKDIR /app
 
@@ -23,21 +26,21 @@ RUN apk add --no-cache python3 make g++ libc6-compat
 # during the Nitro build.
 ENV NODE_OPTIONS=--max-old-space-size=8192
 
-# Enable pnpm via corepack (pinned to the repo's package manager).
-RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
-
 # --- Dependency layer: only invalidated when manifests / lockfile change. ---
 FROM base AS deps
-COPY pnpm-workspace.yaml pnpm-lock.yaml package.json .npmrc ./
+COPY package.json package-lock.json .npmrc ./
 COPY packages/ds/package.json packages/ds/package.json
 COPY packages/tests/package.json packages/tests/package.json
 COPY packages/marketing/package.json packages/marketing/package.json
 # marketing hosts @origam/playground: prop-group classification (#1141), the
 # engine and its committed catalogue (#1145).
 COPY packages/playground/package.json packages/playground/package.json
+# npm ci checks every workspace the lockfile lists, so the lockfile's
+# other workspace (packages/mcp) needs its manifest too.
+COPY packages/mcp/package.json packages/mcp/package.json
 
-RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
-    pnpm install --frozen-lockfile
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci
 
 # --- Source: everything the marketing build needs. ---
 FROM deps AS source
@@ -63,7 +66,7 @@ COPY packages/playground packages/playground
 COPY packages/tests/TU/tsconfig.json packages/tests/TU/tsconfig.json
 COPY packages/tests/e2e/tsconfig.json packages/tests/e2e/tsconfig.json
 
-# generate-build-stats.mjs (run by `pnpm -F @origam/marketing build`, #1545)
+# generate-build-stats.mjs (run by `npm run build -w @origam/marketing`, #1545)
 # COUNTS spec files and reads the a11y sweep list of the bench: it needs the test trees, not
 # only their tsconfigs. If one is missing the script fails and so does the build.
 COPY packages/tests/TU packages/tests/TU
@@ -80,15 +83,15 @@ FROM source AS tools
 # --- Build stage: compile the lib and the Nuxt/Nitro app output.
 FROM source AS build
 # 1. Build the published lib (tokens + unbuild) — marketing imports `origam`.
-RUN pnpm -F origam build
+RUN npm run build -w origam
 # 2. Generate `.nuxt/` (the `~` alias the SFC compiler resolves defineProps
 #    types through). Outside Docker the package's `postinstall` does it; here
 #    the install ran in `deps`, BEFORE the sources existed, so it never did —
 #    measured while verifying #1145: 5 SFCs failed with « Failed to resolve
 #    import source "~/interfaces/…" », on the parent commit too.
-RUN pnpm -F @origam/marketing exec nuxt prepare
+RUN npm exec -w @origam/marketing -- nuxt prepare
 # 3. Build the Nuxt app → packages/marketing/.output (self-contained server).
-RUN pnpm -F @origam/marketing build
+RUN npm run build -w @origam/marketing
 # 4. TypeORM requires `pg` dynamically, which Nitro's tracer does not follow
 #    (nitro.externals.traceInclude in nuxt.config.ts). Fail the image build —
 #    not the first request — if it ever goes missing again (#1166).

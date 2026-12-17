@@ -48,8 +48,8 @@
  * comment before touching the build step.
  *
  * Usage:
- *   pnpm -F @origam/tests audit:dark-contrast
- *   pnpm -F @origam/tests audit:dark-contrast -- --json /tmp/before.json
+ *   npm run audit:dark-contrast -w @origam/tests
+ *   npm run audit:dark-contrast -w @origam/tests -- --json /tmp/before.json
  */
 
 import { createServer } from 'node:http'
@@ -237,7 +237,7 @@ async function serveDist () {
  * AUTO-INSTALLED PEER of the declared `@vitejs/plugin-vue`, so pnpm links its
  * bin next to the package that asked for it — inside the virtual store — not
  * into `packages/tests/node_modules/.bin`. Measured on a clean
- * `pnpm install --frozen-lockfile` at `4c23037ee`:
+ * `npm ci` at `4c23037ee`:
  *
  *     ls packages/tests/node_modules/.bin/   →  playwright  vitest
  *     npx vite build …                       →  sh: vite: command not found (127)

@@ -75,8 +75,8 @@
  *
  * USAGE
  *   node scripts/generate-changelog.mjs [--check] [--verbose]
- *   pnpm -F @origam/marketing changelog:generate
- *   pnpm -F @origam/marketing changelog:generate:check
+ *   npm run changelog:generate -w @origam/marketing
+ *   npm run changelog:generate:check -w @origam/marketing
  *
  * FLAGS
  *   --check    dry-run; write nothing. Exit 1 if the committed file differs
@@ -586,9 +586,9 @@ ${hs.join(',\n')}
  *
  * GÉNÉRÉ depuis /CHANGELOG.md par packages/marketing/scripts/generate-changelog.mjs.
  * NE PAS ÉDITER À LA MAIN — toute modification est écrasée. Régénérer via:
- *   pnpm -F @origam/marketing changelog:generate
+ *   npm run changelog:generate -w @origam/marketing
  * La dérive est gardée par:
- *   pnpm -F @origam/marketing changelog:generate:check   (exit 1 si périmé)
+ *   npm run changelog:generate:check -w @origam/marketing   (exit 1 si périmé)
  *
  * Chaque chaîne est une PAIRE clé/repli (convention maison "*Key" / "*Fallback",
  * cf. scripts/i18n-check.mjs). \`useT().t(key, fallback)\` rend la traduction
@@ -650,7 +650,7 @@ async function run () {
         }
         console.log('\n[generate-changelog] --check: file WOULD CHANGE — CHANGELOG.md and the')
         console.log('[generate-changelog] committed constant have drifted apart. Run:')
-        console.log('[generate-changelog]   pnpm -F @origam/marketing changelog:generate')
+        console.log('[generate-changelog]   npm run changelog:generate -w @origam/marketing')
         process.exit(1)
     }
 

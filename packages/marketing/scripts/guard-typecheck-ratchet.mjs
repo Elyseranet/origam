@@ -6,7 +6,7 @@
  * WHY THIS EXISTS
  *   `packages/marketing` declares a `typecheck` script (`nuxt typecheck`),
  *   and nothing in CI ever calls it. The `type-check` job
- *   (`.github/workflows/ci.yml`) only runs `pnpm -F origam run type-check` —
+ *   (`.github/workflows/ci.yml`) only runs `npm run type-check -w origam` —
  *   its own comment says so plainly: "Hard gate: the DS must stay at ZERO
  *   vue-tsc errors." That gate was never meant to cover the marketing
  *   package, and it does not. The marketing site has accumulated a large,
@@ -67,7 +67,7 @@ const floorPath = resolve(scriptDir, 'guard-typecheck-ratchet-floor.json')
  * that sit in files the marketing project OWNS. Anything under `../ds/`
  * (DS sources or a built `dist/`, whose SFCs are shipped with their types
  * stripped) is the DS's debt, not marketing's: counting it made the floor
- * depend on whether `pnpm -F origam build` had run on the machine (#1193).
+ * depend on whether `npm run build -w origam` had run on the machine (#1193).
  */
 export function countTypeErrors (output) {
     const re = /^(\S.*?)\(\d+,\d+\): error TS\d+:/gm
@@ -126,8 +126,8 @@ function run () {
 
     if (count > floor) {
         console.log(`FAIL — ${count} error(s), floor is ${floor} (+${count - floor} new).`)
-        console.log(`\nRe-run locally: pnpm -F @origam/marketing typecheck`)
-        console.log(`(packages/ds must be built first: pnpm -F origam build)`)
+        console.log(`\nRe-run locally: npm run typecheck -w @origam/marketing`)
+        console.log(`(packages/ds must be built first: npm run build -w origam)`)
         console.log(line)
         process.exit(1)
     }

@@ -77,7 +77,7 @@ export const VARIANT_PROP_KEY = 'variant'
  *
  * @description
  * La mesure d'acceptation se rejoue :
- * `pnpm -F @origam/tests audit:kbd-preset -- --json <fichier>`, puis
+ * `npm run audit:kbd-preset -w @origam/tests -- --json <fichier>`, puis
  * `-- --compare <avant> <apres>`. Elle monte le composant sous les 8
  * identites x 2 modes et lit chaque surface peinte, `__key` compris.
  ********************************************************/

@@ -8,5 +8,5 @@ principal garde sa base, un nom explicite l'emporte toujours, la production n'es
 
 - Passer `NUXT_DB_HOST`, `NUXT_DB_PORT`, `NUXT_DB_USER`, `NUXT_DB_PASSWORD` en ligne de commande (jamais de `.env` copié).
   Si ce rôle ne peut pas créer de base, ajouter `NUXT_DB_ADMIN_URL`.
-- Nettoyage : `pnpm -F @origam/marketing db:prune-worktrees` liste les bases `origam_*` dont le worktree n'existe
+- Nettoyage : `npm run db:prune-worktrees -w @origam/marketing` liste les bases `origam_*` dont le worktree n'existe
   plus ; `-- --yes` les supprime. Même variables de connexion.

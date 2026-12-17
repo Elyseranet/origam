@@ -8,9 +8,9 @@ set -euo pipefail
 # same OS + fontconfig they were captured in. Never trust a native macOS/
 # Windows run of this suite as a verdict — only this script, or CI, count.
 #
-# Usage (from repo root, via `pnpm -F @origam/tests`):
-#   pnpm test:vrt:docker          # compare against committed baselines
-#   pnpm test:vrt:docker:update   # (re)generate baselines after a WANTED
+# Usage (from repo root, via `npm run … -w @origam/tests`):
+#   npm run test:vrt:docker -w @origam/tests          # compare against committed baselines
+#   npm run test:vrt:docker:update -w @origam/tests   # (re)generate baselines after a WANTED
 #                                  # visual change — review the diff, then
 #                                  # commit the updated *-linux.png files
 #
@@ -34,9 +34,9 @@ set -euo pipefail
 # ⛔ It used to run `pnpm -F origam tokens:build` here. That script was
 # removed on 2026-08-31 with the whole Style Dictionary pipeline, and the
 # call did NOT fail: a filtered pnpm invocation of a missing script prints a
-# notice and returns `exit 0`, so `set -e` never fired (measured, #574). The
-# `pnpm-script-exists` guard now fails on any such dead call — that is what
-# keeps this file honest between two local runs.
+# notice and returns `exit 0`, so `set -e` never fired (measured, #574).
+# npm exits 1 on a missing script or workspace (measured, #1954), so a dead
+# call now stops the script by itself.
 
 MODE="${1:-test}"
 case "$MODE" in
@@ -53,19 +53,16 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 # Pinned to the exact INSTALLED @playwright/test version (not the semver
 # range in package.json — "^1.48.0" would silently drift from whatever
 # actually got installed). Resolved via Node's module resolution from
-# inside packages/tests so pnpm's workspace symlinks are honoured. Keeping
+# inside packages/tests so workspace links are honoured. Keeping
 # the image version in lockstep with the installed package is what makes
 # "generated via this script" and "compared in CI" the same environment —
 # bump both together, never independently.
 PLAYWRIGHT_VERSION="$(cd "$REPO_ROOT/packages/tests" && node -p "require('@playwright/test/package.json').version" 2>/dev/null || echo "")"
 if [ -z "$PLAYWRIGHT_VERSION" ]; then
-    echo "Could not resolve the installed @playwright/test version — run 'pnpm install' first." >&2
+    echo "Could not resolve the installed @playwright/test version — run 'npm ci' first." >&2
     exit 1
 fi
 IMAGE="mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-jammy"
-# The image ships Node 26, which has no `corepack` any more: pnpm is installed with npm, at the
-# version the root `packageManager` field pins.
-PNPM_VERSION="$(node -p "require('$REPO_ROOT/package.json').packageManager.split('@')[1].split('+')[0]")"
 
 echo "== VRT (Docker) =========================================="
 echo "Mode  : $MODE"
@@ -75,36 +72,32 @@ echo "==========================================================="
 # Anonymous volumes shadow every node_modules directory in the workspace so
 # the container gets its OWN Linux-native install (esbuild, sass, etc. ship
 # platform-specific binaries) without ever touching — or being polluted by
-# — the host's macOS node_modules. A named volume caches the pnpm store
+# — the host's macOS node_modules. A named volume caches the npm cache
 # across runs so repeat invocations don't re-download the registry.
 # (Plain `while read` instead of `mapfile` — macOS still ships bash 3.2,
 # which has no `mapfile` builtin; this loop works on both bash 3.2+ and
 # any modern bash a contributor might have via Homebrew.)
-VOLUME_ARGS=(-v "$REPO_ROOT:/work" -v "origam-vrt-pnpm-store:/pnpm-store")
+VOLUME_ARGS=(-v "$REPO_ROOT:/work" -v "origam-vrt-npm-cache:/npm-cache")
 while IFS= read -r dir; do
     VOLUME_ARGS+=(-v "/work/$dir")
 done < <(cd "$REPO_ROOT" && find . -maxdepth 3 -type d -name node_modules -not -path '*/node_modules/*' | sed 's#^\./##')
 
 CONTAINER_CMD='
 set -euo pipefail
-npm install -g "pnpm@$PNPM_VERSION"
-export PNPM_HOME=/pnpm-home
-export PATH="$PNPM_HOME:$PATH"
-pnpm config set store-dir /pnpm-store
-pnpm install --frozen-lockfile
-pnpm -F @origam/playground run build:bench
+npm config set cache /npm-cache
+npm ci
+npm run build:bench -w @origam/playground
 '
 
 if [ "$MODE" = "update" ]; then
-    CONTAINER_CMD+='pnpm -F @origam/tests exec playwright test --config=playwright.vrt.config.ts --update-snapshots'
+    CONTAINER_CMD+='npm exec -w @origam/tests -- playwright test --config=playwright.vrt.config.ts --update-snapshots'
 else
-    CONTAINER_CMD+='pnpm -F @origam/tests exec playwright test --config=playwright.vrt.config.ts'
+    CONTAINER_CMD+='npm exec -w @origam/tests -- playwright test --config=playwright.vrt.config.ts'
 fi
 
 docker run --rm \
     -w /work \
     -e CI=1 \
-    -e "PNPM_VERSION=$PNPM_VERSION" \
     "${VOLUME_ARGS[@]}" \
     "$IMAGE" \
     bash -c "$CONTAINER_CMD"

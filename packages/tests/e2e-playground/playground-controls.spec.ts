@@ -1,6 +1,6 @@
 // Playground lot B (#1142) — editable inspector controls + emits log,
 // measured in a REAL browser against the standalone host
-// (`pnpm -F @origam/playground dev`, see `playwright.playground.config.ts`).
+// (`npm run dev -w @origam/playground`, see `playwright.playground.config.ts`).
 //
 // What this pins, and why each assertion reads the RENDERED component rather
 // than the inspector:

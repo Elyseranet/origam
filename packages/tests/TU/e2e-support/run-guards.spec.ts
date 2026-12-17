@@ -11,7 +11,7 @@ import { afterEach, describe, expect, it } from 'vitest'
  *
  * `packages/tests/package.json`'s `pretest:e2e` script is exactly
  * `node e2e/_support/run-guards.mjs`: whatever exit code this file produces
- * IS the exit code a caller (a human, CI, `pnpm run test:e2e`) sees before a
+ * IS the exit code a caller (a human, CI, `npm run test:e2e`) sees before a
  * single Playwright spec starts. The bug report claimed that a failing guard
  * still let that exit code read as 0 — a green result for a suite that never
  * ran.

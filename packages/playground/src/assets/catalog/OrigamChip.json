@@ -1169,7 +1169,7 @@
     {
       "name": "to",
       "label": "to",
-      "tsType": "string | Rr | Pr | undefined",
+      "tsType": "string | Jr | Wr | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
