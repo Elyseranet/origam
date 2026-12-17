@@ -90,11 +90,13 @@
 >
 	import {
 		computed,
+		inject,
 		nextTick,
 		onBeforeMount,
 		onBeforeUnmount,
 		ref,
 		shallowRef,
+		ssrContextKey,
 		StyleValue,
 		toRef,
 		useSlots,
@@ -484,8 +486,12 @@
 	 * the server `IN_BROWSER` is false, so the `<img>` is always served
 	 * visible. Read once, at setup, on purpose: it describes how this
 	 * instance came to exist, and never changes.
+	 *
+	 * @description
+	 * #1995 — `ssrContextKey` is provided by renderToString only: a server
+	 * pass that sees a `window` (jsdom, edge shims) must not fade either.
 	 ********************************************************/
-	const fadesIn = IN_BROWSER && !vm.vnode.el
+	const fadesIn = IN_BROWSER && !vm.vnode.el && !inject(ssrContextKey, null)
 	const isPictureShown = computed(() => {
 		return fadesIn ? isLoaded.value : !isError.value
 	})

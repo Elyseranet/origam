@@ -72,9 +72,7 @@ describe('lazy Avatar / Img (#1470)', () => {
         document.body.appendChild(root)
         make().mount(root)
         await flushPromises()
-        // Pre-existing on the parent commit (tracked in #1995), unrelated to laziness: OrigamImg's <img> is SSR'd `display:none`
-        // (style mismatch). Anything else, e.g. a node/children mismatch, is ours.
-        expect(warn.mock.calls.filter(([ m ]) => /mismatch/i.test(String(m)) && !/style mismatch/i.test(String(m)))).toEqual([])
+        expect(warn.mock.calls.filter(([ m ]) => /mismatch/i.test(String(m)))).toEqual([])
         expect(root.querySelectorAll('.origam-avatar')).toHaveLength(1)
         root.remove()
     })
