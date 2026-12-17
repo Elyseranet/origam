@@ -478,6 +478,76 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+  # #1954 lot 4 — npm is the reference manager, but each human uses ONE tool and
+  # all three must work. No lock is committed for pnpm / yarn, so each leg
+  # installs from scratch (resolves fresh, hence the audit below).
+  # Blocking: a normal job, no `continue-on-error`.
+  other-managers:
+    name: Install + build + tests (${{ matrix.manager }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        manager: [pnpm, yarn]
+    env:
+      # Yarn 4 defaults to PnP; the repo needs a node_modules tree. An env var
+      # rather than a committed .yarnrc.yml: nothing yarn-specific lands in the repo.
+      YARN_NODE_LINKER: node-modules
+      # No yarn.lock committed, and CI turns immutable installs on by default.
+      YARN_ENABLE_IMMUTABLE_INSTALLS: 'false'
+      # Same for pnpm (it defaults to --frozen-lockfile on CI).
+      PNPM_CONFIG_FROZEN_LOCKFILE: 'false'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+
+      # No `packageManager` field in the repo, so corepack needs the version.
+      - name: Enable ${{ matrix.manager }}
+        run: |
+          corepack enable
+          if [ "${{ matrix.manager }}" = pnpm ]; then
+            corepack prepare pnpm@9 --activate
+          else
+            corepack prepare yarn@4 --activate
+          fi
+          ${{ matrix.manager }} --version
+
+      - name: Install dependencies
+        run: ${{ matrix.manager }} install
+
+      # Audit is the safety net: yarn cannot express the 27 range-scoped
+      # overrides (#1954 lot 1), so its tree may differ from npm's.
+      - name: Audit (high / critical)
+        run: |
+          if [ "${{ matrix.manager }}" = pnpm ]; then
+            pnpm audit --audit-level high
+          else
+            yarn npm audit --all --recursive --severity high
+          fi
+
+      - name: Build library
+        run: ${{ matrix.manager }} --filter origam run build
+        if: matrix.manager == 'pnpm'
+
+      - name: Build library
+        run: yarn workspace origam run build
+        if: matrix.manager == 'yarn'
+
+      - name: Unit tests (Vitest)
+        run: |
+          if [ "${{ matrix.manager }}" = pnpm ]; then
+            pnpm --filter @origam/tests run test:unit:run
+          else
+            yarn workspace @origam/tests run test:unit:run
+          fi
+
+      - name: Single-manager tree guard
+        run: node packages/ds/scripts/guards/single-manager-tree.mjs
+
   build-marketing:
     name: Build marketing (Nuxt)
     runs-on: ubuntu-latest

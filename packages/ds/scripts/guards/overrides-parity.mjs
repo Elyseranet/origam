@@ -15,14 +15,23 @@
  *      memes valeurs, plus les surcharges imbriquees de `NESTED_OVERRIDES`
  *      (rien d'autre).
  *   2. `resolutions` contient toutes les cles de `pnpm.overrides` SAUF les cles
- *      a plage (`nom@N`) — memes valeurs, aucune cle en plus.
+ *      a plage (`nom@N`) — memes valeurs — PLUS les miroirs par descripteur de
+ *      `YARN_DESCRIPTOR_MIRRORS` (aucune autre cle en plus).
  *
  * @description
  * EXCEPTION YARN, mesuree dans le code de berry (`reduceDependency`, CorePlugin) :
  * une cle `nom@plage` ne s'applique que si le descripteur de la dependance est
  * IDENTIQUE (`descriptorHash`), pas si les plages s'intersectent. `vite@5`
  * ne toucherait qu'une dependance declaree litteralement `5`, jamais `^5.0.0`.
- * La cle n'est donc pas exprimable : elle est listee ici, pas copiee.
+ * La cle n'est donc pas exprimable telle quelle : elle est listee ici, pas copiee.
+ *
+ * @description
+ * MIROIR PAR DESCRIPTEUR. Quand la plage declaree par le dependant est connue
+ * (`@mapbox/node-pre-gyp` declare `tar: ^7.4.0`), la cle yarn `tar@npm:^7.4.0`
+ * EST identique au descripteur et s'applique. Seuls les miroirs de
+ * `YARN_DESCRIPTOR_MIRRORS` sont acceptes — ceux que `yarn npm audit` (CI,
+ * job `other-managers`) a releves comme high/critical. Si le dependant change
+ * sa plage, le miroir tombe en silence : l'audit yarn est le filet.
  *
  * @description
  * EXCEPTION NPM, mesuree (npm 10.9.7, #1954) : npm applique une cle `nom@plage`
@@ -48,6 +57,9 @@ export const NESTED_OVERRIDES = ['typeorm-naming-strategies', 'unbuild']
 
 /** Cles `pnpm.overrides` que npm ne peut pas recevoir (voir en-tete). */
 export const NPM_EXCEPTIONS = ['vite@5', 'vite@7']
+
+/** Cle pnpm a plage -> descripteur yarn exact (plage declaree par le dependant). */
+export const YARN_DESCRIPTOR_MIRRORS = { 'tar@7': 'tar@npm:^7.4.0' }
 
 /** Une cle `nom@plage` (le `@` de tete d'un scope ne compte pas). */
 export const isRangeScoped = (key) => key.indexOf('@', 1) > 0
@@ -81,7 +93,12 @@ export function checkParity (pkg) {
     }
     compare('overrides', npm, npmExpected)
 
-    compare('resolutions', yarn, Object.fromEntries(Object.entries(source).filter(([key]) => !isRangeScoped(key))))
+    const yarnExpected = Object.fromEntries(Object.entries(source).filter(([key]) => !isRangeScoped(key)))
+    for (const [key, descriptor] of Object.entries(YARN_DESCRIPTOR_MIRRORS)) {
+        if (!(key in source)) problems.push(`resolutions: miroir ${descriptor} sans cle pnpm ${key}`)
+        else yarnExpected[descriptor] = source[key]
+    }
+    compare('resolutions', yarn, yarnExpected)
 
     return problems
 }
