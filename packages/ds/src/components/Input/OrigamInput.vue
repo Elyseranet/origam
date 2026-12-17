@@ -99,8 +99,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, StyleValue, toRef, useSlots } from 'vue'
-	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
+	import { computed, StyleValue, toRef, useSlots, defineAsyncComponent } from 'vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 	import OrigamMessages from '../../components/Messages/OrigamMessages.vue'
 	import vContrast from '../../directives/Contrast/contrast.directive'
@@ -129,6 +128,8 @@
 
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
 	import { wrapInArray } from '../../utils/Commons/commons.util'
+
+	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 	/*********************************************************
 	 * Global

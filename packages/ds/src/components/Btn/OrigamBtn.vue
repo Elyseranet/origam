@@ -141,9 +141,8 @@
 		lang="ts"
 		setup
 >
-	import { computed, StyleValue, toRef, useAttrs, useSlots, watchEffect } from 'vue'
+	import { computed, StyleValue, toRef, useAttrs, useSlots, watchEffect, defineAsyncComponent } from 'vue'
 	import type { ComputedRef, ExtractPropTypes } from 'vue'
-	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 	import OrigamProgress from '../Progress/OrigamProgress.vue'
 
@@ -182,6 +181,8 @@
 	import type { IBtnProps, IBtnEmits, IBtnSlots } from '../../interfaces/Btn/btn.interface'
 	import type { IProgressProps } from '../../interfaces/Progress/progress.interface'
 	import type { IStatusProps } from '../../interfaces/Commons/status.interface'
+
+	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 
 

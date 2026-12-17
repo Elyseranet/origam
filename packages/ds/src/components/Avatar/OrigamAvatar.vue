@@ -51,7 +51,6 @@
 		setup
 >
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
-	import OrigamImg from '../Img/OrigamImg.vue'
 
 	import { useDensity } from '../../composables/Commons/density.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
@@ -68,7 +67,9 @@
 	import { isIntent, tokenStylesForIntent } from '../../utils/Commons/color.util'
 
 	import type { ComputedRef, StyleValue } from 'vue'
-	import { computed, useSlots } from 'vue'
+	import { computed, useSlots, defineAsyncComponent } from 'vue'
+
+	const OrigamImg = defineAsyncComponent(() => import('../Img/OrigamImg.vue'))
 
 	/*********************************************************
 	 * Global
