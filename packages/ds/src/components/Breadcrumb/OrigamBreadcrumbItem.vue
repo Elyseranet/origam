@@ -71,7 +71,6 @@
 		lang="ts"
 		setup
 >
-	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
 	import vContrast from '../../directives/Contrast/contrast.directive'
@@ -90,7 +89,9 @@
 	import type { IBreadcrumbItemProps, IBreadcrumbItemEmits, IBreadcrumbItemSlots } from '../../interfaces/Breadcrumb/breadcrumb-item.interface'
 
 
-	import { computed, ComputedRef, StyleValue, toRef, useAttrs } from 'vue'
+	import { computed, ComputedRef, StyleValue, toRef, useAttrs, defineAsyncComponent } from 'vue'
+
+	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 	/*********************************************************
 	 * Global

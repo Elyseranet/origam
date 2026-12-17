@@ -92,7 +92,6 @@
 		lang="ts"
 		setup
 >
-	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamFade from '../Transition/OrigamFade.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 	import OrigamTransition from '../Transition/OrigamTransition.vue'
@@ -114,7 +113,9 @@
 
 	import { omit, pick } from '../../utils/Commons/commons.util'
 
-	import { computed, ref, StyleValue, useAttrs } from 'vue'
+	import { computed, ref, StyleValue, useAttrs, defineAsyncComponent } from 'vue'
+
+	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 	/*********************************************************
 	 * Global

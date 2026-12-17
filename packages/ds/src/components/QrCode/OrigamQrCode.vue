@@ -53,10 +53,8 @@
 		ref,
 		type StyleValue,
 		useSlots,
-		watchEffect
-	} from 'vue'
+		watchEffect, defineAsyncComponent } from 'vue'
 
-	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
@@ -77,6 +75,8 @@
 	} from '../../interfaces/QrCode/qr-code.interface'
 
 	import { resolveQrColor, resolveQrCornerRadius } from '../../utils/QrCode/qr-code-adapters.util'
+
+	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 	/*********************************************************
 	 * Global

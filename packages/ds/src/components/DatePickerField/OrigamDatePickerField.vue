@@ -177,7 +177,6 @@
 		lang="ts"
 		setup
 >
-	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamChip from '../Chip/OrigamChip.vue'
 	import OrigamDatePicker from '../DatePicker/OrigamDatePicker.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
@@ -215,7 +214,9 @@
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 	import { isEmpty, matchesSelector, wrapInArray } from '../../utils/Commons/commons.util'
 
-	import { computed, inject, nextTick, ref, shallowRef, StyleValue, toRef, useSlots, watch } from "vue"
+	import { computed, defineAsyncComponent, inject, nextTick, ref, shallowRef, StyleValue, toRef, useSlots, watch } from "vue"
+
+	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 	/*********************************************************
 	 * Global

@@ -297,9 +297,7 @@
 		toRef,
 		useSlots,
 		VNodeRef,
-		watch
-	} from 'vue'
-	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
+		watch, defineAsyncComponent } from 'vue'
 	import OrigamCheckboxBtn from '../Checkbox/OrigamCheckboxBtn.vue'
 	import OrigamChip from '../Chip/OrigamChip.vue'
 	import OrigamDivider from '../Divider/OrigamDivider.vue'
@@ -353,6 +351,8 @@
 	import { deepEqual, hasEvent, matchesSelector, wrapInArray } from '../../utils/Commons/commons.util'
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
+
+	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 	/*********************************************************
 	 * Global

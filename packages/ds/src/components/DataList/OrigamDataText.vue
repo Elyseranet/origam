@@ -69,7 +69,6 @@
 		setup
 >
 
-	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
@@ -81,7 +80,9 @@
 	import vContrast from '../../directives/Contrast/contrast.directive'
 
 	import type { IDataTextEmits, IDataTextProps, IDataTextSlots } from '../../interfaces/DataList/data-text.interface'
-	import { computed, StyleValue, toRef } from "vue"
+	import { computed, defineAsyncComponent, StyleValue, toRef } from "vue"
+
+	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 	/*********************************************************
 	 * Global

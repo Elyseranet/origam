@@ -124,8 +124,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, onBeforeMount, StyleValue, toRef, useAttrs, useSlots, watch } from 'vue'
-	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
+	import { computed, onBeforeMount, StyleValue, toRef, useAttrs, useSlots, watch, defineAsyncComponent } from 'vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
 	import OrigamListItemWrapper from './OrigamListItemWrapper.vue'
@@ -153,6 +152,8 @@
 
 
 	import type { TListItemSlot } from '../../types/List/list-item.type'
+
+	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 	const attrs = useAttrs()
 
