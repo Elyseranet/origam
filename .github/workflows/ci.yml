@@ -1053,6 +1053,9 @@ jobs:
       NODE_OPTIONS: --max-old-space-size=8192
     steps:
       - uses: actions/checkout@v7
+        with:
+          # `baseline-growth` (#1023) diffs against the merge-base with origin/develop.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v6
         with:
