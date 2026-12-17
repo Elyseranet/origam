@@ -29,7 +29,8 @@ Peer dependencies — pulled in by default, but you can dedupe in your app:
 | `vue-i18n`   | `^11.1`  | Optional — locale composable. |
 | `vue-router` | `^4.5 \|\| ^5`   | Optional — link components.   |
 
-Node >= 22 is required to **build** the package from source. Consumers only
+Node 24 (see [`.nvmrc`](./.nvmrc)) is what the repo is developed and built
+with; the published package declares `engines.node >= 22`. Consumers only
 need Vue 3.5+ at runtime.
 
 Wondering what the `2.x` version number means, or how often releases break
@@ -256,7 +257,7 @@ export default defineNuxtConfig({
 
 Older browsers still receive a degraded but functional experience through
 the `useCssSupport()` fallback paths. Building the package locally
-requires **Node >= 22** (see [`.nvmrc`](./.nvmrc)).
+requires **Node 24** (see [`.nvmrc`](./.nvmrc)).
 
 ---
 
@@ -298,8 +299,24 @@ manager per clone: mixing two in the same `node_modules/` is what the
 | **pnpm** | `pnpm install` | `pnpm -F <pkg> <script>` |
 | **yarn** (4, `nodeLinker: node-modules`) | `yarn install` | `yarn workspace <pkg> <script>` |
 
-Only `package-lock.json` is committed. `pnpm-lock.yaml` and `yarn.lock` are
-git-ignored: pnpm and yarn users regenerate theirs locally.
+Only `package-lock.json` is committed: it is the reference for the CI and for
+publishing, and a single committed lock avoids three files drifting apart.
+`pnpm-lock.yaml` and `yarn.lock` are git-ignored; pnpm and yarn users
+regenerate theirs locally, and the CI installs with pnpm and yarn on every PR
+(job `other-managers`) to prove those two paths keep working.
+
+- **Node 24** (`nvm use`, from [`.nvmrc`](./.nvmrc)). On Node 22 the bundled
+  npm 10 rejects the npm 11 lockfile; `npm i -g npm@11` fixes it.
+- **yarn 4** must use the `node_modules` linker. The repo versions no
+  `.yarnrc.yml`: export `YARN_NODE_LINKER=node-modules` (or put
+  `nodeLinker: node-modules` in your own `.yarnrc.yml`) before
+  `yarn install`.
+- **One manager per tree.** If `npm run guards -w origam` fails on
+  `single-manager-tree`, two managers have written into the same
+  `node_modules/` (issue #382: duplicate physical copies of a package break
+  Playwright). Recover with
+  `rm -rf node_modules packages/*/node_modules`, then reinstall with a single
+  tool.
 
 ```bash
 git clone https://github.com/Elyseranet/origam.git
@@ -326,7 +343,7 @@ invocation also works.
 | Run a11y tests | `npm run test:a11y -w @origam/tests` | (idem) | (idem) |
 | Lint (auto-fix) | `npm run lint:fix` | `pnpm run lint:fix` | `yarn lint:fix` |
 
-Node ≥ 22 is mandatory (see [`.nvmrc`](./.nvmrc)). See
+See
 [`CLAUDE.md`](./CLAUDE.md) → *Monorepo workflow* for the full convention
 on adding deps and keeping the playground bench specs in sync with components.
 
