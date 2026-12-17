@@ -314,17 +314,8 @@ test.describe('OrigamSelect', () => {
             await expect(sandbox.locator('[data-cy="select-slot-chip-item"]').first()).toBeVisible({ timeout: 5000 })
         })
 
-        // DS BUG (filed): In the Slots - Selection variant (multiple=true, chips=false),
-        // clicking .origam-list-item does NOT add the item to the model.
-        // Comparison test (Slots - Chip, chips=true) passes identically → the bug
-        // is specific to multiple+non-chips mode. The list items appear at 56px
-        // (default OrigamListItem height) instead of 48px which suggests the
-        // .origam-select__content scoped override does not apply for this variant.
-        // Observable: field model stays [], origam-select__selection never mounts.
-        // Expected: first click should add France to model and mount the #selection slot.
-        // Workaround: none headlessly. The story renders correctly when interacted
-        // with in a real browser.
-        test.fail('Slots - Selection — custom selection slot renders on multiple', async ({ page }) => {
+        // `selection` is `() => any`: it receives no slot props (#1980).
+        test('Slots - Selection — custom selection slot renders on multiple', async ({ page }) => {
             const sandbox = await openBench(page, SCENES[25])
             const field = sandbox.locator('[data-cy="select-slot-selection"]')
             await expect(field).toBeVisible({ timeout: 12000 })
