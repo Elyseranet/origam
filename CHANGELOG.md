@@ -16,6 +16,16 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.24] - 2026-12-17
+
+### Changed
+
+- Refactor sans changement de comportement : les 14 fonctions vides de `packages/ds/src` passent par le helper partagé `noop`. Le lint des PR refuse maintenant toute nouvelle fonction vide, ce qui correspond à la règle Sonar S1186 (#1986).
+
+### Removed
+
+- `OrigamChartCartesian` : suppression du listener `@mouseup` vide posé sur le SVG. Il ne faisait rien (#1986).
+
 ## [2.50.23] - 2026-12-17
 
 ### Added
