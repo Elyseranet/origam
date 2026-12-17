@@ -17,6 +17,8 @@
 	import { useIntersectionObserver } from '../../composables/Commons/intersectionObserver.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 
+	import { noop } from '../../utils/Commons/commons.util'
+
 	import type { IInfiniteScrollIntersectProps, IInfiniteScrollIntersectEmits, IInfiniteScrollIntersectSlots } from '../../interfaces/InfiniteScroll/infinite-scroll-intersect.interface'
 
 	/*********************************************************
@@ -72,8 +74,7 @@
 		return Object.keys(options).length ? options : undefined
 	})
 
-	const {intersectionRef, isIntersecting} = useIntersectionObserver(() => {
-	}, observerOptions)
+	const {intersectionRef, isIntersecting} = useIntersectionObserver(noop, observerOptions)
 
 	watch(isIntersecting, async (val) => {
 		if (!props.side) return

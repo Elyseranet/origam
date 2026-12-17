@@ -172,13 +172,16 @@ export default typescriptEslint.config(
 	},
 	{
 		// #1123 — free PR-side twin of the Sonar blocking gate (build.yml, develop only).
-		// Same scope as sonar.sources, same CRITICAL families: S3776, S2871, S3735.
+		// Same scope as sonar.sources, same CRITICAL families: S3776, S2871, S3735, S1186.
 		files: ['packages/ds/src/**/*.{ts,vue}'],
 		ignores: ['**/*.d.ts', 'packages/ds/src/assets/**'],
 		plugins: { sonarjs },
 		rules: {
 			"sonarjs/cognitive-complexity": ["error", 15],
-			"sonarjs/void-use": "error"
+			"sonarjs/void-use": "error",
+			// S1186 (empty function): sonarjs 4.2.3 ships no rule for it. The base rule
+			// accepts a body holding a comment, as Sonar does. Shared no-op: noop().
+			"no-empty-function": "error"
 		}
 	},
 	{
