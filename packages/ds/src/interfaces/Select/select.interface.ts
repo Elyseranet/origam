@@ -85,6 +85,6 @@ export interface ISelectSlots extends Omit<IFieldSlots, 'default'>, IAdjacentSlo
     'items.append'?: () => any
     /** Overrides one selected-value chip (`chips` mode). */
     chip?: (data: { item: IInternalListItem, index: number, props: Record<string, unknown> }) => any
-    /** Overrides a single selected value's text representation. */
-    selection?: () => any
+    /** Overrides a single selected value's text representation, rendered once per selected value. */
+    selection?: (data: { item: IInternalListItem, index: number }) => any
 }

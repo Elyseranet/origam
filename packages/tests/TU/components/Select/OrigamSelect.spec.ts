@@ -358,15 +358,21 @@ describe('OrigamSelect — #693 la prop validationValue du consommateur atteint 
 // `undefined` and throws in its own slot render, which unmounts the tree.
 // ---------------------------------------------------------------------------
 describe('OrigamSelect — selection slot, multiple without chips (#1980)', () => {
-    const mountWith = (selection: () => unknown) => mount(OrigamSelect, {
-        props: { items: ['a', 'b'], multiple: true, modelValue: ['a'] } as never,
+    const mountWith = (selection: (p: { item: { title: string }, index: number }) => unknown) => mount(OrigamSelect, {
+        props: { items: ['a', 'b', 'c'], multiple: true, modelValue: ['a', 'c'] } as never,
         slots: { selection: selection as never },
         global: { plugins: [createOrigam()] }
     })
 
-    it('renders the slot once per selected value, with no slot props', async () => {
+    it('passes { item, index } once per selected value', async () => {
+        const wrapper = mountWith(({ item, index }) => h('i', { class: 'probe-selection' }, `${index}:${item.title}`))
+        await nextTick()
+        expect(wrapper.findAll('.probe-selection').map((n) => n.text())).toEqual(['0:a', '1:c'])
+    })
+
+    it('still renders a slot that ignores its props', async () => {
         const wrapper = mountWith(() => h('i', { class: 'probe-selection' }, 'x'))
         await nextTick()
-        expect(wrapper.findAll('.probe-selection')).toHaveLength(1)
+        expect(wrapper.findAll('.probe-selection')).toHaveLength(2)
     })
 })

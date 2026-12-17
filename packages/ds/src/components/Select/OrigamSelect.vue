@@ -212,7 +212,7 @@
 									v-bind="chipSlotProps(item)"
 							>
 								<template #default>
-									<slot name="selection">
+									<slot name="selection" v-bind="{ item, index }">
 										{{ item.title }}
 									</slot>
 								</template>
@@ -221,7 +221,7 @@
 					</template>
 					<template v-else>
             <span class="origam-select__selection-text">
-              <slot name="selection">
+              <slot name="selection" v-bind="{ item, index }">
                 {{ item.title }}
               </slot>
               <span

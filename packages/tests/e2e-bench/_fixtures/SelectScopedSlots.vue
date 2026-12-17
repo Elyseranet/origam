@@ -18,10 +18,10 @@
         </template>
         <template
                 v-else
-                #selection
+                #selection="{ item }"
         >
             <origam-chip
-                    text="Picked"
+                    :text="String(item.title)"
                     size="small"
                     data-cy="select-slot-selection-chip"
             />
@@ -35,7 +35,7 @@
      *
      * @description
      * The scoped-slot Variants of `OrigamSelect` (#1727, G3): `Slots - Chip`
-     * (`#chip="{ item }"`, `chips` on) and `Slots - Selection` (`#selection`, which receives no slot props),
+     * (`#chip="{ item }"`, `chips` on) and `Slots - Selection` (`#selection="{ item }"`),
      * both `multiple` over the story's string items. `kind` picks one; the scene's
      * attributes (`data-cy`) fall through onto the `OrigamSelect`.
      ********************************************************/

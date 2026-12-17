@@ -314,7 +314,7 @@ test.describe('OrigamSelect', () => {
             await expect(sandbox.locator('[data-cy="select-slot-chip-item"]').first()).toBeVisible({ timeout: 5000 })
         })
 
-        // `selection` is `() => any`: it receives no slot props (#1980).
+        // `selection` receives { item, index }, once per selected value (#1980).
         test('Slots - Selection — custom selection slot renders on multiple', async ({ page }) => {
             const sandbox = await openBench(page, SCENES[25])
             const field = sandbox.locator('[data-cy="select-slot-selection"]')
@@ -322,11 +322,14 @@ test.describe('OrigamSelect', () => {
 
             await field.locator('.origam-field').first().click()
             await expect(sandbox.locator('.origam-list-item').first()).toBeVisible({ timeout: 5000 })
-            await sandbox.locator('.origam-list-item').first().click()
+            await sandbox.locator('.origam-list-item').nth(0).click()
+            await sandbox.locator('.origam-list-item').nth(1).click()
             await page.keyboard.press('Escape')
-            await page.waitForTimeout(600)
 
-            await expect(sandbox.locator('[data-cy="select-slot-selection-chip"]').first()).toBeVisible({ timeout: 8000 })
+            const picked = sandbox.locator('[data-cy="select-slot-selection-chip"]')
+            await expect(picked).toHaveCount(2, { timeout: 8000 })
+            await expect(picked.nth(0)).toContainText('France')
+            await expect(picked.nth(1)).toContainText('Germany')
         })
 
         test('Slots - Label — custom label slot renders', async ({ page }) => {

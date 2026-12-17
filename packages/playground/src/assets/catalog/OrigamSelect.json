@@ -2284,8 +2284,8 @@
     {
       "name": "selection",
       "label": "selection",
-      "slotPropsType": "any",
-      "description": "Overrides a single selected value's text representation.",
+      "slotPropsType": "{ item: IInternalListItem<any>; index: number; }",
+      "description": "Overrides a single selected value's text representation, rendered once per selected value.",
       "source": "types"
     },
     {
