@@ -21,7 +21,14 @@
 // `vnode.props` via `usePassedProps`, never off `props.selectStrategy`.
 
 import { describe, expect, it, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
+// #1893 — `OrigamList` loads its `items` renderer lazily: the rows land one tick after mount.
+async function mountAsync (component: Parameters<typeof mount>[0], options: Record<string, unknown>) {
+    const wrapper = mount(component, options as never)
+    await flushPromises()
+    return wrapper
+}
+
 
 import OrigamList from '@origam/components/List/OrigamList.vue'
 import OrigamListItem from '@origam/components/List/OrigamListItem.vue'
@@ -50,31 +57,31 @@ const ITEMS = [
 ]
 
 function mountList (props: Record<string, unknown> = {}) {
-    return mount(OrigamList, {
+    return mountAsync(OrigamList, {
         props: { items: ITEMS, ...props } as never,
         global: { plugins: [ createOrigam() ] }
     })
 }
 
-const rowRoles = (wrapper: ReturnType<typeof mountList>) =>
+const rowRoles = (wrapper: Awaited<ReturnType<typeof mountList>>) =>
     wrapper.findAll('.origam-list-item').map((r) => r.attributes('role'))
 
 describe('OrigamList — mode liste (aucune sélection demandée)', () => {
-    it('the root announces itself as a plain list, not a selection widget', () => {
-        expect(mountList().attributes('role')).toBe('list')
+    it('the root announces itself as a plain list, not a selection widget', async () => {
+        expect((await mountList()).attributes('role')).toBe('list')
     })
 
-    it('every row announces itself as a list item', () => {
-        expect(rowRoles(mountList())).toEqual([ 'listitem', 'listitem' ])
+    it('every row announces itself as a list item', async () => {
+        expect(rowRoles((await mountList()))).toEqual([ 'listitem', 'listitem' ])
     })
 
-    it('a list row carries no aria-selected — there is nothing to select', () => {
-        const rows = mountList().findAll('.origam-list-item')
+    it('a list row carries no aria-selected — there is nothing to select', async () => {
+        const rows = (await mountList()).findAll('.origam-list-item')
         for (const row of rows) expect(row.attributes('aria-selected')).toBeUndefined()
     })
 
-    it('the subheader and the divider stay out of the row roles entirely', () => {
-        const wrapper = mountList()
+    it('the subheader and the divider stay out of the row roles entirely', async () => {
+        const wrapper = (await mountList())
         expect(wrapper.find('.origam-list-subheader').attributes('role')).toBeUndefined()
         // `<origam-divider>` owns its own `role="separator"`.
         expect(wrapper.find('hr').attributes('role')).toBe('separator')
@@ -82,35 +89,35 @@ describe('OrigamList — mode liste (aucune sélection demandée)', () => {
 })
 
 describe('OrigamList — mode sélection via `selected` (v-model:selected)', () => {
-    it('the root announces itself as a listbox', () => {
-        expect(mountList({ selected: [ 1 ] }).attributes('role')).toBe('listbox')
+    it('the root announces itself as a listbox', async () => {
+        expect((await mountList({ selected: [ 1 ] })).attributes('role')).toBe('listbox')
     })
 
-    it('every row announces itself as an option', () => {
-        expect(rowRoles(mountList({ selected: [ 1 ] }))).toEqual([ 'option', 'option' ])
+    it('every row announces itself as an option', async () => {
+        expect(rowRoles((await mountList({ selected: [ 1 ] })))).toEqual([ 'option', 'option' ])
     })
 
-    it('aria-selected mirrors the selection, option by option', () => {
-        const rows = mountList({ selected: [ 1 ] }).findAll('.origam-list-item')
+    it('aria-selected mirrors the selection, option by option', async () => {
+        const rows = (await mountList({ selected: [ 1 ] })).findAll('.origam-list-item')
         expect(rows[0].attributes('aria-selected')).toBe('true')
         expect(rows[1].attributes('aria-selected')).toBe('false')
     })
 })
 
 describe('OrigamList — mode sélection via un `selectStrategy` explicite', () => {
-    it('the root announces itself as a listbox', () => {
-        expect(mountList({ selectStrategy: 'independent' }).attributes('role')).toBe('listbox')
+    it('the root announces itself as a listbox', async () => {
+        expect((await mountList({ selectStrategy: 'independent' })).attributes('role')).toBe('listbox')
     })
 
-    it('every row announces itself as an option', () => {
-        expect(rowRoles(mountList({ selectStrategy: 'independent' }))).toEqual([ 'option', 'option' ])
+    it('every row announces itself as an option', async () => {
+        expect(rowRoles((await mountList({ selectStrategy: 'independent' })))).toEqual([ 'option', 'option' ])
     })
 
-    it('⛔ the withDefaults value alone does NOT enter selection mode', () => {
+    it('⛔ the withDefaults value alone does NOT enter selection mode', async () => {
         // `selectStrategy` defaults to SINGLE_LEAF, so `props.selectStrategy`
         // is ALWAYS truthy. Reading the prop instead of `vnode.props` would put
         // every list on earth into listbox mode — the very defect being fixed.
-        expect(mountList().attributes('role')).toBe('list')
+        expect((await mountList()).attributes('role')).toBe('list')
     })
 })
 
@@ -122,29 +129,29 @@ describe('OrigamList — mode sélection via un écouteur `@update:selected`', (
     //
     // ⛔ Détectable via `vnode.props` (ce que lit `usePassedProps`), PAS via
     // `$attrs` : Vue retire des attrs les écouteurs d'un emit déclaré.
-    const withListener = () => mount(OrigamList, {
+    const withListener = () => mountAsync(OrigamList, {
         props: { items: ITEMS } as never,
         attrs: { 'onUpdate:selected': () => undefined },
         global: { plugins: [ createOrigam() ] }
     })
 
-    it('the root announces itself as a listbox', () => {
-        expect(withListener().attributes('role')).toBe('listbox')
+    it('the root announces itself as a listbox', async () => {
+        expect((await withListener()).attributes('role')).toBe('listbox')
     })
 
-    it('every row announces itself as an option', () => {
-        expect(rowRoles(withListener())).toEqual([ 'option', 'option' ])
+    it('every row announces itself as an option', async () => {
+        expect(rowRoles((await withListener()))).toEqual([ 'option', 'option' ])
     })
 })
 
 describe('OrigamList — un `role` explicite du consommateur fait autorité', () => {
-    it('keeps a consumer-supplied role on the root', () => {
-        expect(mountList({ role: 'menu' }).attributes('role')).toBe('menu')
+    it('keeps a consumer-supplied role on the root', async () => {
+        expect((await mountList({ role: 'menu' })).attributes('role')).toBe('menu')
     })
 })
 
 describe('OrigamListItem — hors de toute liste', () => {
-    it('carries no role at all: no ARIA is better than a role whose container does not exist', () => {
+    it('carries no role at all: no ARIA is better than a role whose container does not exist', async () => {
         const wrapper = mount(OrigamListItem, {
             props: { title: 'Bare row' } as never,
             global: { plugins: [ createOrigam() ] }
@@ -159,20 +166,20 @@ describe('OrigamList — une ligne lien porte le rôle listitem sur un conteneur
         { title: 'Events', href: '/admin/events' }
     ]
     const mountLinks = (props: Record<string, unknown> = {}) =>
-        mount(OrigamList, {
+        mountAsync(OrigamList, {
             props: { items: LINKS, itemProps: true, ...props } as never,
             attachTo: document.body,
             global: { plugins: [ createOrigam() ] }
         })
 
-    it('the <a> keeps its implicit link role (no explicit role attribute)', () => {
-        const anchors = mountLinks().findAll('a')
+    it('the <a> keeps its implicit link role (no explicit role attribute)', async () => {
+        const anchors = (await mountLinks()).findAll('a')
         expect(anchors).toHaveLength(2)
         for (const a of anchors) expect(a.attributes('role')).toBeUndefined()
     })
 
-    it('each <a> sits directly inside a role="listitem" container, and the list counts N listitems', () => {
-        const wrapper = mountLinks()
+    it('each <a> sits directly inside a role="listitem" container, and the list counts N listitems', async () => {
+        const wrapper = (await mountLinks())
         const items = wrapper.findAll('[role="listitem"]')
         expect(items).toHaveLength(2)
         for (const item of items) {
@@ -182,24 +189,24 @@ describe('OrigamList — une ligne lien porte le rôle listitem sur un conteneur
         expect(wrapper.attributes('role')).toBe('list')
     })
 
-    it('the <a> keeps the row classes and its href', () => {
-        const a = mountLinks().find('a')
+    it('the <a> keeps the row classes and its href', async () => {
+        const a = (await mountLinks()).find('a')
         expect(a.classes()).toContain('origam-list-item')
         expect(a.attributes('href')).toBe('/admin/participants')
     })
 
     it('axe reports no violation on a nav list of links', async () => {
-        const wrapper = mountLinks({ nav: true })
+        const wrapper = (await mountLinks({ nav: true }))
         const { violations } = await axe.run(wrapper.element as Element, { rules: { 'color-contrast': { enabled: false } } })
         expect(violations.map((v) => v.id)).toEqual([])
         wrapper.unmount()
     })
 
-    it('modes without a link keep the flat structure: no wrapper, role on the row itself', () => {
-        const wrapper = mountList()
+    it('modes without a link keep the flat structure: no wrapper, role on the row itself', async () => {
+        const wrapper = (await mountList())
         expect(wrapper.findAll('.origam-list-item-wrapper')).toHaveLength(0)
         expect(rowRoles(wrapper)).toEqual([ 'listitem', 'listitem' ])
-        const click = mount(OrigamList, {
+        const click = await mountAsync(OrigamList, {
             props: { items: [ { title: 'A', onClick: () => {} } ], itemProps: true } as never,
             global: { plugins: [ createOrigam() ] }
         })
@@ -207,8 +214,8 @@ describe('OrigamList — une ligne lien porte le rôle listitem sur un conteneur
         expect(click.find('.origam-list-item-wrapper').exists()).toBe(false)
     })
 
-    it('selection mode: a link row stays a flat role="option" (unchanged)', () => {
-        const wrapper = mountLinks({ selectStrategy: 'single-leaf' })
+    it('selection mode: a link row stays a flat role="option" (unchanged)', async () => {
+        const wrapper = (await mountLinks({ selectStrategy: 'single-leaf' }))
         expect(wrapper.findAll('.origam-list-item-wrapper')).toHaveLength(0)
         expect(wrapper.findAll('a').map((a) => a.attributes('role'))).toEqual([ 'option', 'option' ])
     })

@@ -90,6 +90,7 @@ export function useVModel<
 
     const isControlled = checkKebab
         ? computed(() => {
+            // eslint-disable-next-line sonarjs/void-use -- #1977
             void props[prop]
             return (
                 (has(prop) || has(kebabProp)) &&
@@ -97,6 +98,7 @@ export function useVModel<
             )
         })
         : computed(() => {
+            // eslint-disable-next-line sonarjs/void-use -- #1977
             void props[prop]
             return has(prop) && has(`onUpdate:${prop}`)
         })

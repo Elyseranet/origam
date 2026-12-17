@@ -135,6 +135,7 @@ function canEmitMore (cursor: Date, rule: ICalendarParsedRule, range: { start: D
  * - `rule.count` reached
  * - `MAX_OCCURRENCES` reached (safety net)
  */
+// eslint-disable-next-line sonarjs/cognitive-complexity -- #1977
 export function expandRecurrence (
     event: IEvent,
     range: { start: Date, end: Date }

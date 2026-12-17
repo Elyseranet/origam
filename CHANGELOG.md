@@ -16,6 +16,21 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.22] - 2026-12-17
+
+### Fixed
+
+- Une zone claire (`data-mode="light"` ou `data-theme="light"`) dans une page sombre ne remet plus à zéro les jetons de taille et de forme réglés par le thème sur la racine. Le bloc clair est coupé en deux : `:root, [data-theme="light"], [data-mode="light"]` ne porte plus que les 657 jetons qui dépendent du mode, et un bloc `:root` seul porte les autres. Aucun sélecteur ne change, et le nombre de déclarations non plus (#1972).
+- `origam-list` utilisé comme simple liste (contenu en slot, sans `items`) ne charge plus le code des listes pilotées par `items` (`OrigamListChildren`, `OrigamListItem`, groupes, sous-titres…). Sur une page minimale avec un `ul` et deux `li` (build Vite de production), le JS passe de 60,5 à 45,6 kB gzip, et le CSS de 4,8 à 0,85 kB gzip (#1893).
+
+### Security
+
+- Dépendance de développement : l'override `vite@8` monte à `^8.3.7`, à cause de la faille critique GHSA-p4f5-76q4-ffq7 (serveur de dev exposé sur le réseau, exécution de code à distance). L'arbre résout vite 8.4.1. Le paquet publié n'embarque pas vite.
+
+### Changed — rendus et comportements modifiés (à lire avant de monter de version)
+
+- `origam-list` avec `items` : les lignes se rendent un tick après le montage, parce que leur composant est chargé à la demande. Un test qui lit les lignes juste après `mount()` doit attendre, par exemple avec `await flushPromises()`. Le rendu serveur contient toujours les lignes, et l'hydratation ne produit pas d'écart. En développement, Vue peut afficher l'avertissement « Skipping lazy hydration for component 'OrigamListChildren' » (#1893).
+
 ## [2.50.21] - 2026-12-16
 
 ### Fixed
