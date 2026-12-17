@@ -18,6 +18,19 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.25',
+        date: '2026-12-17',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25025.summary',
+        summaryFallback: '2 changes. See the full changelog for detail.',
+        highlights: [
+            { type: 'changed', textKey: 'changelog.versions.v25025.h1', textFallback: 'origam-btn, origam-input (donc origam-radio, origam-checkbox…) et origam-avatar chargent OrigamAvatar et OrigamImg seulement quand un avatar ou une…' },
+            { type: 'changed', textKey: 'changelog.versions.v25025.h2', textFallback: 'Outillage : le dépôt passe à npm comme gestionnaire de référence (#1954).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.24',
         date: '2026-12-17',
         type: 'patch',
