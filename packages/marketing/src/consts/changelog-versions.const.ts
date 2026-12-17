@@ -18,6 +18,19 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.23',
+        date: '2026-12-17',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25023.summary',
+        summaryFallback: '1 addition and 1 change. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v25023.h1', textFallback: 'origam-select : le slot selection reçoit maintenant { item, index } et se rend une fois par valeur choisie, comme le slot chip.' },
+            { type: 'changed', textKey: 'changelog.versions.v25023.h2', textFallback: 'Refactor sans changement de comportement : la complexité de expandRecurrence (rrule.util.ts) repasse sous le seuil de 15, et les lectures void qui…' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.22',
         date: '2026-12-17',
         type: 'patch',
