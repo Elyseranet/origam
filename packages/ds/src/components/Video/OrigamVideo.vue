@@ -116,6 +116,7 @@
 				/>
 				<origam-btn
 						:icon="ICONS.PLAY"
+						rounded="var(--origam-btn---border-radius-icon, 50%)"
 						class="origam-video__poster-btn"
 						:aria-label="t('origam.media.play')"
 						data-cy="origam-video-poster-btn"
@@ -188,6 +189,7 @@
 					<origam-btn
 							v-if="hasCaptions"
 							:icon="ICONS.CAPTIONS"
+							rounded="var(--origam-btn---border-radius-icon, 50%)"
 							variant="text"
 							:active="captionsEnabled"
 							class="origam-video__btn"
@@ -198,6 +200,7 @@
 					<origam-btn
 							v-if="pipSupported"
 							:icon="ICONS.PIP"
+							rounded="var(--origam-btn---border-radius-icon, 50%)"
 							variant="text"
 							class="origam-video__btn"
 							:aria-label="t(pipLabelKey)"
@@ -206,6 +209,7 @@
 					/>
 					<origam-btn
 							:icon="fullscreenIcon"
+							rounded="var(--origam-btn---border-radius-icon, 50%)"
 							variant="text"
 							class="origam-video__btn"
 							:aria-label="t(fullscreenLabelKey)"

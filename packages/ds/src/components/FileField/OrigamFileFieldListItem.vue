@@ -36,6 +36,7 @@
             v-if="downloadable"
             :aria-label="downloadAriaLabel"
             :icon="downloadIcon"
+            rounded="var(--origam-btn---border-radius-icon, 50%)"
             data-cy="file-field-item-download"
             flat
             size="small"
@@ -45,6 +46,7 @@
         <origam-btn
             :aria-label="removeAriaLabel"
             :icon="removeIcon"
+            rounded="var(--origam-btn---border-radius-icon, 50%)"
             flat
             size="small"
             :disabled="disabled || readonly"

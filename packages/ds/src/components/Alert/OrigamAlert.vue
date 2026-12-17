@@ -102,6 +102,7 @@
           key="close-btn"
           :aria-label="t(closeLabel)"
           :icon="closeIcon"
+          rounded="var(--origam-btn---border-radius-icon, 50%)"
           data-cy="close"
           size="x-small"
           @click="handleClose"

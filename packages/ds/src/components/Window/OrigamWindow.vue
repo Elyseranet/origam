@@ -306,6 +306,7 @@
 	const prevProps = computed(() => ({
 		icon: props.prevIcon,
 		size: SIZES.SMALL,
+		rounded: 'var(--origam-btn---border-radius-icon, 50%)',
 		class: 'origam-window__prev',
 		onClick: group.prev,
 		'aria-label': t('origam.carousel.prev')
@@ -321,6 +322,7 @@
 	const nextProps = computed(() => ({
 		icon: props.nextIcon,
 		size: SIZES.SMALL,
+		rounded: 'var(--origam-btn---border-radius-icon, 50%)',
 		class: 'origam-window__next',
 		onClick: group.next,
 		'aria-label': t('origam.carousel.next')

@@ -24,6 +24,7 @@
 					:aria-label="cycleModeAriaLabel"
 					:disabled="disabled"
 					:icon="'mdi:mdi-unfold-less-horizontal'"
+					rounded="var(--origam-btn---border-radius-icon, 50%)"
 					size="x-small"
 					@click="handleUpdateMode"
 			/>

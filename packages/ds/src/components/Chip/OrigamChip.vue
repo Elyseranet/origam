@@ -107,6 +107,7 @@
 				class="origam-chip__close"
 				variant="text"
 				:icon="true"
+				rounded="var(--origam-btn---border-radius-icon, 50%)"
 				size="x-small"
 				density="compact"
 				:style="{'--origam-btn---min-width': '0'}"
