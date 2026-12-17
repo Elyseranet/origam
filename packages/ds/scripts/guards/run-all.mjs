@@ -91,11 +91,19 @@ if (!cwd.startsWith(AUDITED_ROOT)) {
     console.log('')
 }
 
+/*
+ * GUARDS_SKIP=a.mjs,b.mjs — leaves those guards out of the run. Only the non-blocking
+ * npm CI job uses it (#1954 lot 2): `pnpm-tree-integrity` is pnpm-only until lot 3 rewrites it.
+ */
+const skipped = new Set((process.env.GUARDS_SKIP ?? '').split(',').filter(Boolean))
+const guardsToRun = GUARDS.filter((g) => !skipped.has(g))
+if (skipped.size) console.log(`Gardes ignores (GUARDS_SKIP) : ${[...skipped].join(', ')}`)
+
 const violations = []
 const crashes = []
 const started = Date.now()
 
-for (const guard of GUARDS) {
+for (const guard of guardsToRun) {
     const { status, code, signal } = runGuard(path.join(__dirname, guard))
 
     if (status === 'violation') violations.push(guard)
@@ -107,7 +115,7 @@ for (const guard of GUARDS) {
 
 const failed = violations.length + crashes.length
 const elapsedMs = Date.now() - started
-console.log(`\n${GUARDS.length - failed}/${GUARDS.length} guards passed in ${(elapsedMs / 1000).toFixed(1)}s.`)
+console.log(`\n${guardsToRun.length - failed}/${guardsToRun.length} guards passed in ${(elapsedMs / 1000).toFixed(1)}s.`)
 if (violations.length) console.log(`Violations : ${violations.join(', ')}`)
 if (crashes.length) console.log(`Plantages (chargement/execution) : ${crashes.join(', ')}`)
 
