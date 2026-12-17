@@ -33,7 +33,7 @@ const HERE = dirname(fileURLToPath(import.meta.url))
  * commit ailleurs (`git archive <sha> packages/ds | tar -x -C <tmp>`) et
  * on pointe l'alias dessus :
  *
- *     ORIGAM_DS_ROOT=<tmp>/packages/ds pnpm -F @origam/tests audit:blockquote-preset -- --json avant.json
+ *     ORIGAM_DS_ROOT=<tmp>/packages/ds npm run audit:blockquote-preset -w @origam/tests -- --json avant.json
  *
  * @description
  * ⛔ Pourquoi pas un `git checkout <sha> -- packages/ds`. Parce qu'il

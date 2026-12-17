@@ -132,7 +132,7 @@ for (const o of offenders) {
 console.log('')
 console.log(`FAIL — ${offenders.length} paire(s) divergente(s) sur ${cssFiles.length}.`)
 console.log('       Reporter la modification dans les DEUX fichiers (ils doivent etre identiques,')
-console.log('       en-tete compris), puis regenerer le bundle : `pnpm -F origam run styles:build`.')
+console.log('       en-tete compris), puis regenerer le bundle : `npm run styles:build -w origam`.')
 console.log('       ⛔ Ne PAS editer main.css a la main — il est genere depuis main.scss.')
 console.log(BAR)
 process.exit(1)

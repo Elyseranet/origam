@@ -1,5 +1,5 @@
 /*********************************************************
- * #1136 — type-level test, checked by `pnpm -F origam type-check`.
+ * #1136 — type-level test, checked by `npm run type-check -w origam`.
  *
  * @description
  * Convention: a `*.type-test.ts` serves the DS vue-tsc check only and is

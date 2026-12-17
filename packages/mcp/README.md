@@ -4,15 +4,15 @@ Serveur MCP (stdio, prive, jamais publie) pour piloter l'API du site marketing o
 
 ## Prerequis
 
-- Node 24 (`.nvmrc`), `pnpm install` a la racine.
-- Chromium de Playwright : `pnpm -F @origam/tests exec playwright install chromium`.
-- Playground : `pnpm -F @origam/playground dev` (hote vite, `http://localhost:5183`).
-- Marketing local : `pnpm -F @origam/marketing dev --port 3000` (la base doit etre configuree pour les routes `reference/*` ; `health` repond sans base).
+- Node 24 (`.nvmrc`), `npm ci` a la racine.
+- Chromium de Playwright : `npm exec -w @origam/tests -- playwright install chromium`.
+- Playground : `npm run dev -w @origam/playground` (hote vite, `http://localhost:5183`).
+- Marketing local : `npm run dev -w @origam/marketing -- --port 3000` (la base doit etre configuree pour les routes `reference/*` ; `health` repond sans base).
 
 ## Installation dans Claude Code
 
 ```sh
-claude mcp add origam -- pnpm -F @origam/mcp start
+claude mcp add origam -- npm run start -w @origam/mcp
 ```
 
 ou `.mcp.json` a la racine du depot :
@@ -21,8 +21,8 @@ ou `.mcp.json` a la racine du depot :
 {
   "mcpServers": {
     "origam": {
-      "command": "pnpm",
-      "args": ["-F", "@origam/mcp", "start"],
+      "command": "npm",
+      "args": ["run", "start", "-w", "@origam/mcp"],
       "env": { "ORIGAM_MCP_LOCAL_URL": "http://localhost:3000" }
     }
   }
@@ -62,7 +62,7 @@ Playground : `playground_render` (PNG + styles calcules + classes + console, ou 
 ## Tests
 
 ```sh
-pnpm -F @origam/mcp test
+npm run test -w @origam/mcp
 ```
 
 Les tests d'integration (stdio) sont conditionnels : `health` / `reference` si un marketing repond sur `ORIGAM_MCP_LOCAL_URL` ; rendu playground si l'hote repond sur `ORIGAM_MCP_PLAYGROUND_URL` **et** `ORIGAM_MCP_TEST_PLAYGROUND=1` (necessite la partie A de #1441).

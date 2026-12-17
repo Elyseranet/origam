@@ -221,7 +221,7 @@ console.log('\nwalkSources — `node_modules`, `.nuxt`, `.output`, `dist` sont s
 
         /*
          * ⛔ LE CAS #966 : `public/stories/` est la sortie d'un
-         * `pnpm -F @origam/stories build` recopiée dans le `public/` du
+         * `npm run build -w @origam/stories` recopiée dans le `public/` du
          * marketing — 35 Mo, zéro fichier suivi, ignorée par
          * `packages/marketing/.gitignore:16`. Elle N'EST PAS dans
          * `IGNORED_DIRS` et ne l'a jamais été : c'est exactement pour ça que

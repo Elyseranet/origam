@@ -6,7 +6,7 @@
  * du texte. (Une mesure « sur le fond plat » ou sur un pic opaque ne voit pas le blob sous la carte.)
  * Les éléments hors page (bulle de dev Nuxt) sont masqués : posés sur un libellé, ils donnent 1,02:1.
  *
- * Run : MARKETING_BASE_URL=http://localhost:3011 pnpm -F @origam/tests exec playwright test \
+ * Run : MARKETING_BASE_URL=http://localhost:3011 npm exec -w @origam/tests -- playwright test \
  *         --config=playwright.marketing.config.ts marketing-why-demo-glass-contrast
  */
 import { expect, test } from '@playwright/test'

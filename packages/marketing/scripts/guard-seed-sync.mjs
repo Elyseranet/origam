@@ -266,7 +266,7 @@ if (!invokedDirectly) {
         for (const l of links.slice(0, 40)) console.log(`  ✗ ${l.id}\n      ${l.detail}`)
         if (links.length > 40) console.log(`  … ${links.length - 40} more`)
         if (stampProblem) console.log(`  ✗ ${stampProblem}`)
-        if (links.length) console.log('\nFix: pnpm -F @origam/marketing docs:sync, then docs:dump and docs:dump:sql.')
+        if (links.length) console.log('\nFix: npm run docs:sync -w @origam/marketing, then docs:dump and docs:dump:sql.')
     }
 
     const kindExtraCode = report({

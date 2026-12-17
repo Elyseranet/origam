@@ -24,7 +24,7 @@
  *
  * TO RE-ENABLE (when this canary fails green-light):
  *   1. Remove `noUnusedLocals`/`noUnusedParameters: false` from packages/ds/tsconfig.json.
- *   2. Run `pnpm -F origam type-check` → confirm 0 errors.
+ *   2. Run `npm run type-check -w origam` → confirm 0 errors.
  *   3. Delete this script + its `type-check:canary` package.json entry + CI step.
  *
  * FAIL-OPEN: this canary must NEVER redden CI on its own errors. If it cannot
@@ -126,7 +126,7 @@ try {
         console.error(
             `\n[canary] ✅ @vue/language-core ${version} no longer false-positives on template refs.\n` +
             `         → RE-ENABLE noUnusedLocals: remove the "noUnusedLocals"/"noUnusedParameters": false\n` +
-            `           overrides from packages/ds/tsconfig.json, confirm \`pnpm -F origam type-check\` is 0,\n` +
+            `           overrides from packages/ds/tsconfig.json, confirm \`npm run type-check -w origam\` is 0,\n` +
             `           then delete this canary (script + package.json entry + CI step).\n`
         )
         process.exit(1)

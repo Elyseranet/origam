@@ -12,7 +12,7 @@
  *
  * Pre-req: Nuxt dev server on http://localhost:3000
  * Run:
- *   pnpm -F @origam/tests playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts composables
  */
 

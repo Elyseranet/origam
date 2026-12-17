@@ -75,7 +75,7 @@
  * covers them too for the same reason ADR-005's grep does).
  *
  * Run: `node packages/ds/scripts/guards/no-variant-css.mjs`
- * (or `pnpm -F origam guards:variant-css`)
+ * (or `npm run guards:variant-css -w origam`)
  */
 
 import { readFileSync, readdirSync, statSync } from 'node:fs'

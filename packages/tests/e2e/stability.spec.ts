@@ -9,7 +9,7 @@
  *
  * Run (serveur marketing sur un port isolé) :
  *   MARKETING_BASE_URL=http://localhost:3648 \
- *   pnpm -F @origam/tests exec playwright test --config=playwright.marketing.config.ts stability
+ *   npm exec -w @origam/tests -- playwright test --config=playwright.marketing.config.ts stability
  */
 
 import { readFileSync } from 'node:fs'

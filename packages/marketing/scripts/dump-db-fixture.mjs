@@ -11,7 +11,7 @@
  * is preserved on entry records so that `docs:seed --fixture` can re-apply it.
  *
  * USAGE
- *   pnpm -F @origam/marketing docs:dump
+ *   npm run docs:dump -w @origam/marketing
  *   tsx --tsconfig ./tsconfig.typeorm.json scripts/dump-db-fixture.mjs
  *   tsx --tsconfig ./tsconfig.typeorm.json scripts/dump-db-fixture.mjs --domain=component
  *

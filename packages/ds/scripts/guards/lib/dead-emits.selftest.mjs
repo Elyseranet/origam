@@ -16,7 +16,7 @@
  * détecteur DOIT voir) ; chaque cas MUST_NOT_FLAG est un vrai piège de
  * PRÉCISION (un cas correct que le détecteur DOIT laisser tranquille). La
  * précision compte plus que le rappel (cf. header du dépôt sur
- * `pnpm-tree-integrity.selftest.mjs`) : un détecteur qui crie sur du code
+ * `single-manager-tree.selftest.mjs`) : un détecteur qui crie sur du code
  * correct est ignoré en une semaine.
  *
  * `useStateFlag` (2026-09-03) — signalé par un agent d'un lot parallèle,

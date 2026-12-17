@@ -98,7 +98,7 @@
  * Interfaces remain OUT OF SCOPE for this guard — not yet audited.
  *
  * Run: `node packages/ds/scripts/guards/file-naming.mjs`
- * (or `pnpm -F origam guards:naming`)
+ * (or `npm run guards:naming -w origam`)
  */
 
 import { readdirSync, statSync } from 'node:fs'

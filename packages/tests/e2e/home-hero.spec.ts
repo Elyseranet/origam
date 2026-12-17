@@ -8,7 +8,7 @@
  *
  * Pré-requis : dev server marketing sur MARKETING_BASE_URL (défaut :3000).
  * Run :
- *   pnpm -F @origam/tests exec playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts home-hero
  */
 

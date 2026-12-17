@@ -79,18 +79,18 @@ export default defineNuxtConfig({
     //
     // `modules: []` entries are resolved by Nuxt/exsolve at config-load time,
     // through the `origam` package's `exports` map. `./nuxt` there points at
-    // `dist/src/nuxt/module.js`, which only exists after `pnpm -F origam build`.
-    // Nothing builds `ds` during `pnpm install` (it carries no postinstall —
+    // `dist/src/nuxt/module.js`, which only exists after `npm run build -w origam`.
+    // Nothing builds `ds` during `npm ci` (it carries no postinstall —
     // only `prepublishOnly`, which npm publish runs and pnpm install does not),
     // so on a virgin worktree the specifier resolved to a file that was not on
-    // disk yet and `nuxt prepare` aborted, making `pnpm install` exit 1.
+    // disk yet and `nuxt prepare` aborted, making `npm ci` exit 1.
     //
     // The `vite.resolve.alias` block at the bottom of this file could not help:
     // it governs bundling, not Nuxt's module resolution. Pointing straight at
     // the source makes this entry consistent with the 11 sibling `origam/*`
     // aliases already declared there, and with how `tests`
     // resolves the DS (`packages/tests/vitest.config.ts` states outright that
-    // its aliases exist so specs "don't require a full `pnpm -F origam build`").
+    // its aliases exist so specs "don't require a full `npm run build -w origam`").
     // Measured: identical module output either way — 218 registered Origam
     // components, byte-for-byte the same list, with and without `ds/dist`.
     modules: [
@@ -345,10 +345,10 @@ export default defineNuxtConfig({
                 // array into the virtual `#build/css.mjs`, whose imports the
                 // bundler resolves through the `origam` package's `exports` map
                 // — and every `./tokens/css/*` entry there points into `dist/`,
-                // which only `pnpm -F origam build` creates.
+                // which only `npm run build -w origam` creates.
                 //
                 // Measured on a worktree with no `packages/ds/dist`:
-                // `pnpm -F @origam/marketing build` exited 1 on
+                // `npm run build -w @origam/marketing` exited 1 on
                 // `Rolldown failed to resolve import "origam/tokens/css/primitive"`.
                 // The token stylesheets are hand-maintained sources committed
                 // under `ds/src/assets/css/tokens/` and `dist/` only copies

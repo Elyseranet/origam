@@ -1,6 +1,6 @@
 // Pins the playground lot 2 inspector's prop classification + per-side fold
 // mechanism against REAL prop-name lists captured from the runtime metadata
-// extractor (`pnpm -F @origam/playground meta:runtime`, `origam` @ develop
+// extractor (`npm run meta:runtime -w @origam/playground`, `origam` @ develop
 // `5835fa025`) — not hand-invented fixtures. `OrigamBtn` (106 props) and
 // `OrigamSelect` (161 — the catalogue's largest prop surface, per the lot's
 // own PR) are the two components the PR cites measured counts for.

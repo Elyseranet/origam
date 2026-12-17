@@ -21,7 +21,7 @@ const REPO_ROOT = resolve(__dirname, '..', '..')
  * `packages/marketing/tsconfig.json`. When `.nuxt/` hasn't been generated
  * (true on a fresh CI runner — the package's `postinstall` script
  * deliberately no-ops in CI via `nuxt prepare || [ "$CI" = "true" ]`,
- * since `origam` isn't built yet at `pnpm install` time), that `extends`
+ * since `origam` isn't built yet at `npm ci` time), that `extends`
  * target is missing and esbuild's tsconfig resolution throws a hard
  * `TSConfckParseError`, failing every spec that imports a marketing file
  * — regardless of what those specs actually test.

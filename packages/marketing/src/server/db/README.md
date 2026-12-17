@@ -76,16 +76,16 @@ Coolify provisions a PostgreSQL service (port `Y432`) and injects `DATABASE_URL`
 
 ```bash
 # Apply all pending migrations (up)
-pnpm -F @origam/marketing db:migrate
+npm run db:migrate -w @origam/marketing
 
 # Revert the last applied migration (down) — see "Rollback" below
-pnpm -F @origam/marketing db:rollback
+npm run db:rollback -w @origam/marketing
 
 # Report whether pending migrations exist
-pnpm -F @origam/marketing db:migrate:status
+npm run db:migrate:status -w @origam/marketing
 
 # Scaffold a NEW migration from the current entity/DB diff (hand-edit after):
-pnpm -F @origam/marketing db:migrate:make -- ./src/server/db/migrations/MyChange
+npm run db:migrate:make -w @origam/marketing -- ./src/server/db/migrations/MyChange
 ```
 
 > All four scripts run the TypeORM CLI through `tsx` with an EXPLICIT
@@ -116,7 +116,7 @@ and those 2 indexes are superfluous, and proposes to **DROP all 16**. Applying
 that output as-is destroys referential integrity and two data invariants,
 silently — the command succeeds and the migration runs clean.
 
-**Every migration is gated by `pnpm -F @origam/marketing guard:migrations`**
+**Every migration is gated by `npm run guard:migrations -w @origam/marketing`**
 (CI job `migrations-guard`, and `lint-staged` on any staged
 `src/server/db/migrations/*.ts`). It parses each migration's `up()` (never
 `down()` — a migration undoing its own additions is normal) and fails the
@@ -178,8 +178,8 @@ function. It is fully reversible: `db:rollback` followed by `db:migrate` returns
 to an identical schema.
 
 ```bash
-pnpm -F @origam/marketing db:rollback     # drops all doc_* / theme tables + trigger fn
-pnpm -F @origam/marketing db:migrate       # recreate from scratch
+npm run db:rollback -w @origam/marketing     # drops all doc_* / theme tables + trigger fn
+npm run db:migrate -w @origam/marketing       # recreate from scratch
 ```
 
 > The rollback drops data. In stage/prod, snapshot the database (Coolify backup)
@@ -192,10 +192,10 @@ Two entry points, both idempotent (a second run reports `created: 0`):
 ```bash
 # PROD — 100 % of the fixtures: migrations + seed, then records the fixture
 # hash in doc_meta so the next boot takes the fast path.
-DATABASE_URL=… pnpm -F @origam/marketing db:import
+DATABASE_URL=… npm run db:import -w @origam/marketing
 
 # DEV — a deterministic ~20 % (same subset on every run), on a FRESH database.
-DATABASE_URL=… pnpm -F @origam/marketing db:import:dev
+DATABASE_URL=… npm run db:import:dev -w @origam/marketing
 ```
 
 How the dev subset is chosen (`src/utils/doc-fixture-sample.util.ts`,
@@ -246,23 +246,23 @@ files to UPSERTing into this database. It reuses the same libs
 # First load: ingest the committed fixtures src/assets/seed/<kind>.json (all 8
 # families) into the DB without loss. Idempotent; respects the editorial lock.
 # (`--sample=N` keeps a deterministic N % — see "Full vs partial import".)
-pnpm -F @origam/marketing docs:seed
+npm run docs:seed -w @origam/marketing
 
 # Re-sync: re-extract STRUCTURAL [SRC] facts from packages/ds/src for all 8
 # families and UPSERT only the [SRC] columns each family can honestly derive
 # (see RESYNC_POLICY). Editorial fields are never touched. Run on every DS change.
-pnpm -F @origam/marketing docs:sync
+npm run docs:sync -w @origam/marketing
 
 # One family at a time — the eight domain keys are: enums, interfaces, consts,
 # utils, composables, types, directives, components.
-pnpm -F @origam/marketing docs:sync -- --domain=components
+npm run docs:sync -w @origam/marketing -- --domain=components
 
 # Dry-run drift gates (write nothing, exit 1 if the DB would change):
-pnpm -F @origam/marketing docs:seed:check
-pnpm -F @origam/marketing docs:sync:check
+npm run docs:seed:check -w @origam/marketing
+npm run docs:sync:check -w @origam/marketing
 
 # Legacy file writer (kept until the pages are rebranched — ticket F):
-pnpm -F @origam/marketing docs:generate
+npm run docs:generate -w @origam/marketing
 ```
 
 Properties:

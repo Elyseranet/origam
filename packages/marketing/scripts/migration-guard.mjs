@@ -2,7 +2,7 @@
  * migration-guard — detector for #831.
  *
  * WHY
- *   `pnpm -F @origam/marketing db:migrate:make` diffs the live schema
+ *   `npm run db:migrate:make -w @origam/marketing` diffs the live schema
  *   against the 16 entities. Ten FKs, four CHECK constraints and two
  *   functional unique indexes exist only as raw DDL (see the 3 committed
  *   migrations) — nothing an entity declares. TypeORM's differ correctly

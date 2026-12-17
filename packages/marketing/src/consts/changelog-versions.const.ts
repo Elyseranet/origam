@@ -5,9 +5,9 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
  *
  * GÉNÉRÉ depuis /CHANGELOG.md par packages/marketing/scripts/generate-changelog.mjs.
  * NE PAS ÉDITER À LA MAIN — toute modification est écrasée. Régénérer via:
- *   pnpm -F @origam/marketing changelog:generate
+ *   npm run changelog:generate -w @origam/marketing
  * La dérive est gardée par:
- *   pnpm -F @origam/marketing changelog:generate:check   (exit 1 si périmé)
+ *   npm run changelog:generate:check -w @origam/marketing   (exit 1 si périmé)
  *
  * Chaque chaîne est une PAIRE clé/repli (convention maison "*Key" / "*Fallback",
  * cf. scripts/i18n-check.mjs). `useT().t(key, fallback)` rend la traduction

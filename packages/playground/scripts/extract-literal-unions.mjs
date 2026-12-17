@@ -18,8 +18,8 @@
  * something the playground does at runtime.
  *
  * Usage:
- *   pnpm -F @origam/playground meta:unions                 # all components
- *   pnpm -F @origam/playground meta:unions -- --only OrigamBtn,OrigamKbd
+ *   npm run meta:unions -w @origam/playground                 # all components
+ *   npm run meta:unions -w @origam/playground -- --only OrigamBtn,OrigamKbd
  */
 
 import path from 'node:path'

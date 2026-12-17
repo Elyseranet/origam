@@ -18,7 +18,7 @@
  *   - Ces violations = findings DS (à corriger dans tokens, pas marketing).
  *   Prend aussi un screenshot /tmp/final/{brand}-dark.png par brand.
  *
- * Prerequis : DS rebuild (pnpm -F origam build) + serveur marketing :3000.
+ * Prerequis : DS rebuild (npm run build -w origam) + serveur marketing :3000.
  *
  * Run : cd packages/tests && node_modules/.bin/playwright test
  *         --config=playwright.marketing.config.ts

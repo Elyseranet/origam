@@ -25,7 +25,7 @@ import vue from '@vitejs/plugin-vue'
  * ⛔ CE QUI A CHANGE DEPUIS, ET QUI A CASSE L'AUDIT (#871, mesure du
  * 2026-09-23) : ce commentaire affirmait aussi que
  * `packages/tests/node_modules/.bin/` portait `vite` et `sass`. Ce n'est
- * plus vrai — sur un `pnpm install --frozen-lockfile` propre au commit
+ * plus vrai — sur un `npm ci` propre au commit
  * `4c23037ee`, ce dossier ne contient QUE `playwright` et `vitest`. Un peer
  * auto-installe est lie a cote du paquet qui le reclame, dans le magasin
  * virtuel, pas dans le `node_modules` du paquet consommateur.

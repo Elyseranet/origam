@@ -29,8 +29,8 @@
  * `category` is absent: it is an editorial judgement a host supplies.
  *
  * Usage:
- *   pnpm -F @origam/playground meta:catalog          # write
- *   pnpm -F @origam/playground meta:catalog:check    # exit 1 on drift
+ *   npm run meta:catalog -w @origam/playground          # write
+ *   npm run meta:catalog:check -w @origam/playground    # exit 1 on drift
  * Prerequisite: meta:runtime, meta:unions, meta:aliases.
  */
 
@@ -152,7 +152,7 @@ function main () {
         if (!existsSync(INDEX_FILE) || readFileSync(INDEX_FILE, 'utf8') !== index) drift.push(`changed  ${path.basename(INDEX_FILE)}`)
 
         if (drift.length) {
-            console.error(`catalog drift (${drift.length}) — run \`pnpm -F @origam/playground meta:catalog\`:\n  ${drift.join('\n  ')}`)
+            console.error(`catalog drift (${drift.length}) — run \`npm run meta:catalog -w @origam/playground\`:\n  ${drift.join('\n  ')}`)
             process.exit(1)
         }
         console.log(`catalog up to date: ${files.size} components`)

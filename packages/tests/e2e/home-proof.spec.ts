@@ -13,7 +13,7 @@
  * redémarrage) avant de lancer ce spec en local.
  *
  * Run :
- *   pnpm -F @origam/tests exec playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts home-proof
  */
 

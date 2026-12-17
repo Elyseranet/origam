@@ -10,7 +10,7 @@
  * - Audit a11y axe-core : 0 violation critical/serious (exclusion .origam-code__code)
  *
  * Run :
- *   pnpm exec playwright test components.spec.ts \
+ *   npx --no-install playwright test components.spec.ts \
  *     --config=playwright.marketing.config.ts
  *   (depuis packages/tests/)
  */

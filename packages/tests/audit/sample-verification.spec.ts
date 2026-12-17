@@ -5,7 +5,7 @@
  *
  * Lives under `audit/` — see vitest.audit.config.ts for why these do not run
  * in the unit suite. Run with:
- *   pnpm -F @origam/tests exec vitest --run --config=vitest.audit.config.ts \
+ *   npm exec -w @origam/tests -- vitest --run --config=vitest.audit.config.ts \
  *     audit/sample-verification.spec.ts
  */
 

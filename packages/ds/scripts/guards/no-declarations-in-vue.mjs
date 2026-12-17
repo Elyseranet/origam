@@ -51,7 +51,7 @@
  * section for the honest account of what that leaves uncovered.
  *
  * Run: `node packages/ds/scripts/guards/no-declarations-in-vue.mjs`
- * (or `pnpm -F origam guards:declarations`)
+ * (or `npm run guards:declarations -w origam`)
  *
  * SCOPE — `packages/marketing/src`, since #<marketing-reference-factorisation>
  * -------------------------------------------------------------------------

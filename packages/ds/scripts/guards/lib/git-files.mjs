@@ -12,7 +12,7 @@
  * @description
  * MESURÉ, #966, garde 30 (`token-var-channels-marketing`). Le même arbre, la
  * seule variable étant la présence de `packages/marketing/public/stories/`
- * (35 Mo, ZÉRO fichier suivi, sortie d'un `pnpm -F @origam/stories build`
+ * (35 Mo, ZÉRO fichier suivi, sortie d'un `npm run build -w @origam/stories`
  * recopiée dans le `public/` du marketing) :
  *
  *     artefact présent : 29/30, exit 1, des centaines de violations, 8 périmées
@@ -49,7 +49,7 @@
  * build est, par définition de ce dépôt, ignoré.
  *
  * @description
- * ⛔ CE MODULE NE DOIT PAS ÊTRE UTILISÉ PAR `pnpm-tree-integrity`. Ce garde
+ * ⛔ CE MODULE NE DOIT PAS ÊTRE UTILISÉ PAR `single-manager-tree`. Ce garde
  * scanne `node_modules/` DÉLIBÉRÉMENT — y chercher des copies physiques
  * laissées par un `npm install` est toute sa raison d'être. Un arbre ignoré
  * n'est pas toujours un artefact hors sujet ; c'est parfois le sujet.

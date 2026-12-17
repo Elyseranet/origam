@@ -21,8 +21,8 @@
  * published at the next commit.
  *
  * Usage:
- *   pnpm run sonar
- *   pnpm run sonar -- --skip-coverage
+ *   npm run sonar
+ *   npm run sonar -- --skip-coverage
  */
 
 import { execFileSync } from 'node:child_process'

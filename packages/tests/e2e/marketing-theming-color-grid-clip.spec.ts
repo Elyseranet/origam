@@ -1,6 +1,6 @@
 /**
  * #1790 — Theme Builder, Bordure > Couleur : la grille de pastilles tient dans le rail (rien de rogné).
- * Run : MARKETING_BASE_URL=http://localhost:3011 pnpm -F @origam/tests exec playwright test \
+ * Run : MARKETING_BASE_URL=http://localhost:3011 npm exec -w @origam/tests -- playwright test \
  *         --config=playwright.marketing.config.ts marketing-theming-color-grid-clip
  */
 import { expect, test } from '@playwright/test'

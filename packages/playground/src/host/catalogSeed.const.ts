@@ -1,7 +1,7 @@
 /*
  * Demo catalogue of the standalone host (src/host/main.ts) — a SUBSET of the
  * full committed catalogue, `src/assets/catalog/*.json`
- * (`pnpm -F @origam/playground meta:catalog`, #1145).
+ * (`npm run meta:catalog -w @origam/playground`, #1145).
  *
  * ⛔ Not generated any more, and no prop is written here. Until #1145 this
  * file was a generated copy of its definitions, a second source of truth

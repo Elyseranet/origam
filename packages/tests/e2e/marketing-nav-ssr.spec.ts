@@ -15,7 +15,7 @@
  * never give, however it's rewritten.
  *
  * Baseline measured on `develop` BEFORE the fix (commit 73393b85, via
- * `pnpm -F @origam/marketing dev`): same-origin `<a href="/…">` count in
+ * `npm run dev -w @origam/marketing`): same-origin `<a href="/…">` count in
  * the raw HTML — `/` : 4, `/components` : 2, `/installation` : 3,
  * `/support` : 2. Independently re-measured for this branch — see the PR
  * description for the actual numbers captured. Every test below must FAIL

@@ -14,16 +14,16 @@
  *
  * WHERE THIS IS WIRED, AND WHY NOT INTO THE TWO EXISTING GUARD FAMILIES
  *   This repo already runs two "Architecture guards (DS)" jobs:
- *     - `pnpm -F origam guards` — audits `packages/ds/src` (the published
+ *     - `npm run guards -w origam` — audits `packages/ds/src` (the published
  *       Vue component library): props, emits, tokens, file layout.
- *     - `pnpm -F @origam/tests test:e2e:audit` — audits the e2e
+ *     - `npm run test:e2e:audit -w @origam/tests` — audits the e2e
  *       suite (spec coverage: every spec is run by a CI job or recorded as not being so).
  *   Neither one has ever looked at `packages/marketing/src/server/db` — that
  *   tree is not a component and not a spec. Bolting this
  *   check onto either family would be exactly the "confused the two
  *   families" mistake #831's own ticket warns happened today. This guard
  *   is therefore its OWN thing: a script local to `@origam/marketing`
- *   (`pnpm -F @origam/marketing guard:migrations`), with its own CI job
+ *   (`npm run guard:migrations -w @origam/marketing`), with its own CI job
  *   (`migrations-guard`, `.github/workflows/ci.yml`) parallel to
  *   `i18n-check` and `build-marketing` — not a member of either existing
  *   guard suite. It is also wired into `lint-staged` (root `package.json`)

@@ -46,7 +46,7 @@
  * positives over 1 317 flagged pairs — for **recall 82.3 %**. That trade is
  * deliberate and right for a blocking guard: a false positive blocks an
  * innocent PR, a false negative only fails to catch some debt.
- * Re-run the cross-check with `pnpm -F @origam/tests audit:inert-props`.
+ * Re-run the cross-check with `npm run audit:inert-props -w @origam/tests`.
  *
  * The first baseline held 3 340 entries and was WRONG. `filterProps(props, …)`
  * was recorded as "an explicit key list, not a wildcard" — it is neither: it
@@ -100,11 +100,11 @@
  * ⚠️ These 108 are CANDIDATES, not runtime-confirmed inert pairs. The 100 %
  * precision figure quoted above was measured over the population the guard
  * judged BEFORE this change; it does not transfer to the 108. Confirm with
- * `pnpm -F @origam/tests audit:inert-props` before calling any of them dead.
+ * `npm run audit:inert-props -w @origam/tests` before calling any of them dead.
  *
  * Run: `node packages/ds/scripts/guards/unconsumed-props.mjs`
  *      `node packages/ds/scripts/guards/unconsumed-props.mjs --why`
- *      (or `pnpm -F origam guards:unconsumed-props`)
+ *      (or `npm run guards:unconsumed-props -w origam`)
  */
 
 import path from 'node:path'
@@ -128,7 +128,7 @@ const BASELINE_PATH = path.join(__dirname, 'baseline/unconsumed-props.json')
  *
  * @description
  * Le detail des fixtures et leur intention : `lib/interface-resolution.selftest.mjs`.
- * Pour les jouer seules : `pnpm -F origam guards:unconsumed-props:self`.
+ * Pour les jouer seules : `npm run guards:unconsumed-props:self -w origam`.
  ********************************************************/
 const selfTest = runInterfaceResolutionSelfTest()
 if (selfTest.failures.length > 0) {
@@ -278,5 +278,5 @@ process.exit(report({
         + '  2. The composable itself ignores the prop (useMargin reads only `props.margin`).\n'
         + '     -> that is a transverse change; raise it rather than patching one caller.\n'
         + '  3. The prop was never meant to be on this component -> drop it from the interface.\n'
-        + 'Verify the fix at runtime, not by reading: `pnpm -F @origam/tests audit:inert-props`.'
+        + 'Verify the fix at runtime, not by reading: `npm run audit:inert-props -w @origam/tests`.'
 }))

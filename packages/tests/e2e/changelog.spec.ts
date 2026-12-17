@@ -10,7 +10,7 @@
  * - Audit a11y axe-core : 0 violation critical/serious
  *
  * Run :
- *   pnpm -F @origam/tests playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts changelog.spec.ts
  */
 

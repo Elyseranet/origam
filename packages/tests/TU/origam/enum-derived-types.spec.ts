@@ -20,7 +20,7 @@
  * WHICH HALF ACTUALLY GATES CI — read before trusting this file
  * -------------------------------------------------------------
  * The `assertType<Equals<…>>()` calls are compile-time only, and CI's
- * type-check job runs `pnpm -F origam type-check` — whose tsconfig covers
+ * type-check job runs `npm run type-check -w origam` — whose tsconfig covers
  * `packages/ds/src` ONLY. Nothing in CI type-checks `packages/tests`, so the
  * type-level half of this file is verified by your IDE and by a manual:
  *

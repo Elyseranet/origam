@@ -27,7 +27,7 @@ import { ORIGAM_COMPONENT_RESET_DARK, ORIGAM_COMPONENT_RESET_LIGHT } from '../co
  * into a Glass preview). A hand-curated list can never keep up (~2700 component
  * vars per mode), so the COMPLETE baseline reset is GENERATED from the DS
  * light.css / dark.css sheets — regenerate with
- * `pnpm -F @origam/marketing theme:reset:generate` after a DS token rebuild.
+ * `npm run theme:reset:generate -w @origam/marketing` after a DS token rebuild.
  *
  * Component DEFAULT PROPS reset is handled by `OrigamThemeProvider` (which now
  * applies `theme.components` to its sub-tree) — this file supplies the CSS-var

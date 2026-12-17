@@ -3,7 +3,7 @@
  * tactile = défilement seul, reduced-motion = tout figé. Mesuré en navigateur
  * (`getComputedStyle` : `translate` porte le pointeur, `transform` le défilement).
  *
- *   pnpm -F @origam/tests exec playwright test \
+ *   npm exec -w @origam/tests -- playwright test \
  *     --config=playwright.marketing.config.ts home-hero-parallax
  */
 

@@ -56,7 +56,7 @@ const openVariant = (page: Page, variant: string) => openBench(page, instance('t
  * La matrice complète — 3 variants x 2 formes x 8 identités x 2 modes — n'est
  * pas ici : Histoire est épinglé `data-theme="light"` et n'enregistre aucun
  * thème de marque, donc l'axe des identités y est immesurable. Elle vit dans
- * `pnpm -F @origam/tests audit:kbd-preset`.
+ * `npm run audit:kbd-preset -w @origam/tests`.
  */
 
 
@@ -308,7 +308,7 @@ test.describe('OrigamKbd', () => {
      * ⛔ Ces tests lisent le rendu par PROP, jamais en echangeant une classe.
      * La matrice complete — 3 variants x 2 formes x 8 identites x 2 modes,
      * avec le diff avant/apres — vit dans
-     * `pnpm -F @origam/tests audit:kbd-preset`, parce que Histoire est
+     * `npm run audit:kbd-preset -w @origam/tests`, parce que Histoire est
      * epingle `data-theme="light"` et n'enregistre aucun theme de marque :
      * l'axe des identites y est immesurable.
      */

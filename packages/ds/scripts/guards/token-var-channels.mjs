@@ -113,7 +113,7 @@
  *
  * Run: `node packages/ds/scripts/guards/token-var-channels.mjs`
  *      `node packages/ds/scripts/guards/token-var-channels.mjs --why`
- *      (or `pnpm -F origam guards:token-var-channels`)
+ *      (or `npm run guards:token-var-channels -w origam`)
  */
 
 import { readFileSync, readdirSync, statSync } from 'node:fs'

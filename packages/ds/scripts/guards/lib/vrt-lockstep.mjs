@@ -5,7 +5,7 @@
  * Extrait, de part et d'autre, ce qui DOIT coincider entre
  * `packages/tests/vrt/vrt-docker.sh` et le job `vrt` de
  * `.github/workflows/ci.yml` : la version de l'image Playwright et la
- * suite ordonnee des commandes `pnpm` executees dans le conteneur.
+ * suite ordonnee des commandes `npm` executees dans le conteneur.
  *
  * @description
  * ⛔ POURQUOI CE VERROU EXISTE. Le script porte deja l'assertion dans son
@@ -32,10 +32,10 @@
  * Plomberie de conteneur — hors comparaison, et pourquoi
  *
  * @description
- * Toutes les commandes `pnpm` des deux cotes ne font pas partie de la
- * RECETTE. `pnpm config set store-dir /pnpm-store` pointe le store vers le
+ * Toutes les commandes `npm` des deux cotes ne font pas partie de la
+ * RECETTE. `npm config set cache /npm-cache` pointe le store vers le
  * volume nomme qui met le registre en cache d'un lancement local a
- * l'autre ; son equivalent CI n'est pas une commande mais le `cache: pnpm`
+ * l'autre ; son equivalent CI n'est pas une commande mais le `cache: npm`
  * de `actions/setup-node`. Les comparer produirait une divergence
  * permanente sur deux surfaces parfaitement alignees.
  *
@@ -45,7 +45,7 @@
  * pour empecher : tout ce qui influence CE QUI EST TESTE doit rester
  * compare.
  ********************************************************/
-export const PLUMBING_PREFIXES = ['pnpm config set ']
+export const PLUMBING_PREFIXES = ['npm config set ']
 
 /** Vrai si la commande releve de la plomberie et non de la recette. */
 export function isPlumbing (command) {
@@ -63,9 +63,10 @@ export function isPlumbing (command) {
  ********************************************************/
 export function playwrightVersionFromLock (lockText) {
     const versions = new Set()
+    const { packages = {} } = JSON.parse(lockText)
 
-    for (const match of lockText.matchAll(/^\s{0,4}'@playwright\/test@([^'@]+)':/gm)) {
-        versions.add(match[1])
+    for (const [key, entry] of Object.entries(packages)) {
+        if (key === 'node_modules/@playwright/test' || key.endsWith('/node_modules/@playwright/test')) versions.add(entry.version)
     }
 
     return { versions: [...versions].sort() }
@@ -108,15 +109,15 @@ export function imageVersionFromJob (jobText) {
 }
 
 /*********************************************************
- * Commandes `pnpm` d'un bloc de job, dans l'ordre
+ * Commandes `npm` d'un bloc de job, dans l'ordre
  *
  * @description
  * Couvre les deux formes de `run:` — valeur sur la ligne, et bloc
  * litteral `run: |` sur plusieurs lignes. Seules les lignes qui COMMENCENT
- * par `pnpm` sont retenues : le reste (checkout, upload d'artefact) n'a
+ * par `npm` sont retenues : le reste (checkout, upload d'artefact) n'a
  * pas d'equivalent dans le conteneur local et n'a pas a en avoir.
  ********************************************************/
-export function pnpmStepsFromJob (jobText) {
+export function npmStepsFromJob (jobText) {
     const steps = []
     const lines = jobText.split('\n')
 
@@ -124,7 +125,7 @@ export function pnpmStepsFromJob (jobText) {
         const inline = lines[i].match(/^\s*run:\s*(\S.*)$/)
 
         if (inline && inline[1] !== '|' && inline[1] !== '>') {
-            if (inline[1].startsWith('pnpm ') && !isPlumbing(inline[1].trim())) steps.push(inline[1].trim())
+            if (inline[1].startsWith('npm ') && !isPlumbing(inline[1].trim())) steps.push(inline[1].trim())
             continue
         }
 
@@ -137,7 +138,7 @@ export function pnpmStepsFromJob (jobText) {
 
             if (body.trim() === '') continue
             if (body.match(/^\s*/)[0].length <= indent) break
-            if (body.trim().startsWith('pnpm ') && !isPlumbing(body.trim())) steps.push(body.trim())
+            if (body.trim().startsWith('npm ') && !isPlumbing(body.trim())) steps.push(body.trim())
         }
     }
 
@@ -145,7 +146,7 @@ export function pnpmStepsFromJob (jobText) {
 }
 
 /*********************************************************
- * Commandes `pnpm` du conteneur de `vrt-docker.sh`, dans l'ordre
+ * Commandes `npm` du conteneur de `vrt-docker.sh`, dans l'ordre
  *
  * @description
  * Le script construit `CONTAINER_CMD` en deux temps : un tronc commun,
@@ -154,13 +155,13 @@ export function pnpmStepsFromJob (jobText) {
  * aucun equivalent en CI (voir l'en-tete du script : la CI ne peut pas
  * committer une baseline).
  ********************************************************/
-export function pnpmStepsFromDockerScript (shText, mode = 'test') {
+export function npmStepsFromDockerScript (shText, mode = 'test') {
     const steps = []
     const trunk = shText.match(/CONTAINER_CMD='\n([\s\S]*?)\n'/)
 
     if (trunk) {
         for (const line of trunk[1].split('\n')) {
-            if (line.trim().startsWith('pnpm ') && !isPlumbing(line.trim())) steps.push(line.trim())
+            if (line.trim().startsWith('npm ') && !isPlumbing(line.trim())) steps.push(line.trim())
         }
     }
 
@@ -169,7 +170,7 @@ export function pnpmStepsFromDockerScript (shText, mode = 'test') {
     for (const match of shText.matchAll(/CONTAINER_CMD\+='(.*?)'/g)) {
         const command = match[1].trim()
 
-        if (!command.startsWith('pnpm ') || isPlumbing(command)) continue
+        if (!command.startsWith('npm ') || isPlumbing(command)) continue
 
         const isUpdate = /--update-snapshots/.test(command)
 

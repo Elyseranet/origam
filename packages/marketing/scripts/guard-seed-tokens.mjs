@@ -37,7 +37,7 @@
  * to notice; three passes over the same lines did not.
  *
  * @description
- * WHY IT IS NOT A MEMBER OF `pnpm -F origam guards`. That suite audits
+ * WHY IT IS NOT A MEMBER OF `npm run guards -w origam`. That suite audits
  * `packages/ds/src` — the published component library. This is marketing
  * catalogue data. It follows `guard-migrations.mjs`, which made the same call
  * for the same reason and has its own CI step alongside `i18n-check`.

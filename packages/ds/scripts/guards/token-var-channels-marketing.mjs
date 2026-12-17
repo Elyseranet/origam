@@ -61,7 +61,7 @@
  *
  * Run: `node packages/ds/scripts/guards/token-var-channels-marketing.mjs`
  *      `node packages/ds/scripts/guards/token-var-channels-marketing.mjs --why`
- *      (ou `pnpm -F origam guards:token-var-channels-marketing`)
+ *      (ou `npm run guards:token-var-channels-marketing -w origam`)
  */
 
 import path from 'node:path'
