@@ -16,6 +16,12 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.22] - 2026-12-17
+
+### Fixed
+
+- Une zone claire (`data-mode="light"` ou `data-theme="light"`) dans une page sombre ne remet plus à zéro les jetons de taille et de forme réglés par le thème sur la racine. Le bloc clair est coupé en deux : `:root, [data-theme="light"], [data-mode="light"]` ne porte plus que les 657 jetons qui dépendent du mode, et un bloc `:root` seul porte les autres. Aucun sélecteur ne change, et le nombre de déclarations non plus (#1972).
+
 ## [2.50.21] - 2026-12-16
 
 ### Fixed
