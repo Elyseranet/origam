@@ -85,4 +85,19 @@ describe('e2e/_support/run-guards.mjs — #534 (pretest:e2e exit-code propagatio
         expect(result.status).not.toBe(0)
         expect(result.status).not.toBeNull()
     })
+
+    it('kills a guard that never returns and fails with a message — #1991', () => {
+        tmpDir = mkdtempSync(join(tmpdir(), 'run-guards-'))
+        const hanging = join(tmpDir, 'hanging.mjs')
+        writeFileSync(hanging, 'setInterval(() => {}, 1000)\n')
+
+        const result = spawnSync(process.execPath, [RUN_GUARDS_SCRIPT], {
+            env: { ...process.env, RUN_GUARDS_FIXTURE_FILES: hanging, RUN_GUARDS_TIMEOUT_MS: '500' },
+            encoding: 'utf-8',
+            timeout: 20_000
+        })
+
+        expect(result.status).toBe(1)
+        expect(result.stdout).toContain('n\'a pas rendu la main')
+    })
 })
