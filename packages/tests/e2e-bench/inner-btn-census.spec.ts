@@ -124,3 +124,27 @@ for (const [name, token] of Object.entries(BRAND_TOKENS)) {
         await expect.poll(() => page.locator('.origam-btn').first().evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('17px')
     })
 }
+
+/**
+ * #1523 — every value of the scale, not only `full` / `x-large`: whatever `rounded` or `size` a theme poses on
+ * `origam-btn`, no inner button of any census component changes radius (resp. height). Only `variant` follows.
+ */
+const ROUNDED_VALUES = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full', 'x-small', 'small', 'default', 'medium', 'large', 'x-large', 'shaped', 'shaped-invert']
+const SIZE_VALUES = ['x-small', 'small', 'default', 'large', 'x-large']
+
+for (const name of Object.keys(SCENES)) {
+    test(`census values ${name}: no rounded / size value of a themed origam-btn reaches the inner buttons`, async ({ page }) => {
+        const bare = await render(page, SCENES[name], {}, name)
+        expect(bare.length).toBeGreaterThan(0)
+        const leaks: string[] = []
+        for (const rounded of ROUNDED_VALUES) {
+            const themed = await render(page, SCENES[name], { 'origam-btn': { rounded } }, name)
+            bare.forEach((b, i) => { if (themed[i]?.radius !== b.radius) leaks.push(`rounded=${rounded} ${b.radius} => ${themed[i]?.radius}`) })
+        }
+        for (const size of SIZE_VALUES) {
+            const themed = await render(page, SCENES[name], { 'origam-btn': { size } }, name)
+            bare.forEach((b, i) => { if (themed[i]?.height !== b.height) leaks.push(`size=${size} ${b.height} => ${themed[i]?.height}`) })
+        }
+        expect([...new Set(leaks)]).toEqual([])
+    })
+}

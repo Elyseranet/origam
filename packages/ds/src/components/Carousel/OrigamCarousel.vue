@@ -24,6 +24,7 @@
 						:aria-label="playPauseLabel"
 						:aria-pressed="isPaused"
 						:icon="playPauseIcon"
+						rounded="var(--origam-btn---border-radius-icon, 50%)"
 						class="origam-carousel__play-pause"
 						data-cy="carousel-play-pause"
 						:density="DENSITY.COMPACT"
@@ -356,6 +357,7 @@
 					],
 					onClick: () => group.select(item.id, true),
 					icon: props.delimiterIcon,
+					rounded: 'var(--origam-btn---border-radius-icon, 50%)',
 					bgColor: props.bgColor,
 					size: SIZES.SMALL,
 					density: DENSITY.COMPACT

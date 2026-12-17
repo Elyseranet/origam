@@ -23,6 +23,7 @@
 							class="origam-clipboard__default-trigger"
 							:class="{ 'origam-clipboard__default-trigger--copied': copied }"
 							:icon="triggerIcon"
+							rounded="var(--origam-btn---border-radius-icon, 50%)"
 							size="small"
 							:disabled="disabled"
 							:aria-label="defaultAriaLabel"

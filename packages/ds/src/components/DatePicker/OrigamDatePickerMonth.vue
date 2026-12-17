@@ -76,6 +76,7 @@
 										:density="DENSITY.COMFORTABLE"
 										:disabled="item.isDisabled"
 										:icon="true"
+										rounded="var(--origam-btn---border-radius-icon, 50%)"
 										:ripple="false"
 										:text="item.localized"
 										class="origam-date-picker-month__day-btn"

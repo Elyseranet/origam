@@ -124,7 +124,7 @@
 		const icon = isFullIcon ? props.fullIcon : props.emptyIcon
 		const btnProps = pickPassed(filterPropsOf(OrigamBtn, props, ['class', 'style', 'id', 'bgColor']), wasPropPassed, OrigamBtn)
 
-		return {variant: VARIANT.TEXT, ...btnProps, icon}
+		return {variant: VARIANT.TEXT, rounded: 'var(--origam-btn---border-radius-icon, 50%)', ...btnProps, icon}
 	})
 
 	/*********************************************************

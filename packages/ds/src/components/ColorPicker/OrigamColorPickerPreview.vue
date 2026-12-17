@@ -14,6 +14,7 @@
 						:density="DENSITY.DEFAULT"
 						:disabled="disabled"
 						:icon="'mdi:mdi-eyedropper'"
+						rounded="var(--origam-btn---border-radius-icon, 50%)"
 						size="small"
 						@click="openEyeDropper"
 				/>

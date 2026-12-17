@@ -48,6 +48,7 @@
 						v-if="clearable && normalizedValue > 0 && !disabled && !readonly"
 						:aria-label="t('origam.rating.clear')"
 						:icon="'mdi:mdi-close-circle-outline'"
+						rounded="var(--origam-btn---border-radius-icon, 50%)"
 						:variant="VARIANT.TEXT"
 						class="origam-rating-field__clear"
 						data-cy="rating-field-clear"
