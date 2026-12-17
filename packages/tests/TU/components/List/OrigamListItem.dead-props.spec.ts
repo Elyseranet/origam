@@ -15,7 +15,14 @@
 //      `getComputedStyle` under jsdom never resolves `var()`.
 
 import { describe, expect, it, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
+// #1893 — `OrigamList` loads its `items` renderer lazily: the rows land one tick after mount.
+async function mountAsync (component: Parameters<typeof mount>[0], options: Record<string, unknown>) {
+    const wrapper = mount(component, options as never)
+    await flushPromises()
+    return wrapper
+}
+
 
 import OrigamList from '@origam/components/List/OrigamList.vue'
 import OrigamListItem from '@origam/components/List/OrigamListItem.vue'
@@ -43,12 +50,12 @@ function mountItem (props: Record<string, unknown> = {}) {
 }
 
 describe('OrigamListItem — `color` reaches the foreground channel (#436)', () => {
-    it('emits the tokenised foreground utility class for `color="primary"`', () => {
+    it('emits the tokenised foreground utility class for `color="primary"`', async () => {
         const wrapper = mountItem({ color: 'primary' })
         expect(wrapper.classes()).toContain('origam--color-primary')
     })
 
-    it('emits a `color:` declaration in the inline style for `color="primary"`', () => {
+    it('emits a `color:` declaration in the inline style for `color="primary"`', async () => {
         // Strategy A / issue #514: on the FOREGROUND channel the inline
         // declaration is emitted alongside the class on purpose — the utility
         // (0,1,0) loses to any scoped rule, so only the inline decl paints.
@@ -56,18 +63,18 @@ describe('OrigamListItem — `color` reaches the foreground channel (#436)', () 
         expect(style).toMatch(/(^|;)\s*color:/)
     })
 
-    it('keeps painting the background independently — `bgColor` is not regressed', () => {
+    it('keeps painting the background independently — `bgColor` is not regressed', async () => {
         const wrapper = mountItem({ bgColor: 'primary' })
         expect(wrapper.classes()).toContain('origam--bg-primary')
     })
 
-    it('paints both channels at once when `color` and `bgColor` differ', () => {
+    it('paints both channels at once when `color` and `bgColor` differ', async () => {
         const wrapper = mountItem({ color: 'success', bgColor: 'primary' })
         expect(wrapper.classes()).toContain('origam--bg-primary')
         expect(wrapper.classes()).toContain('origam--color-success')
     })
 
-    it('a custom (non-tokenised) `color` lands in the inline style, not as a class', () => {
+    it('a custom (non-tokenised) `color` lands in the inline style, not as a class', async () => {
         const wrapper = mountItem({ color: '#ff00aa' })
         // jsdom normalises a hex literal to its rgb() form when it round-trips
         // through the style attribute — assert on the resolved colour, not on
@@ -76,10 +83,10 @@ describe('OrigamListItem — `color` reaches the foreground channel (#436)', () 
         expect(wrapper.classes().some((c) => c.startsWith('origam--color-'))).toBe(false)
     })
 
-    it('a `color` forwarded by <origam-list> reaches the row it was forwarded to', () => {
+    it('a `color` forwarded by <origam-list> reaches the row it was forwarded to', async () => {
         // `<origam-list>` pushes `color` down via its defaults provider. Before
         // the fix the value arrived on a prop the row never read.
-        const wrapper = mount(OrigamList, {
+        const wrapper = await mountAsync(OrigamList, {
             props: { color: 'primary', items: [{ title: 'A', value: 1 }] } as never,
             global: { plugins: [createOrigam()] }
         })
@@ -90,11 +97,11 @@ describe('OrigamListItem — `color` reaches the foreground channel (#436)', () 
 })
 
 describe('OrigamListItem — `slim` (#440)', () => {
-    it('emits the `--slim` modifier class', () => {
+    it('emits the `--slim` modifier class', async () => {
         expect(mountItem({ slim: true }).classes()).toContain('origam-list-item--slim')
     })
 
-    it('does not emit it when the prop is absent', () => {
+    it('does not emit it when the prop is absent', async () => {
         expect(mountItem().classes()).not.toContain('origam-list-item--slim')
     })
 })

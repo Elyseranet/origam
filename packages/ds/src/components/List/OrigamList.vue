@@ -89,10 +89,8 @@
 		lang="ts"
 		setup
 >
-	import { computed, onBeforeUnmount, onMounted, ref, shallowRef, StyleValue, toRef, useSlots } from 'vue'
+	import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallowRef, StyleValue, toRef, useSlots } from 'vue'
 	import OrigamDefaultsProvider from '../DefaultsProvider/OrigamDefaultsProvider.vue'
-	import OrigamListChildren from './OrigamListChildren.vue'
-
 
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
@@ -123,6 +121,14 @@
 	import type { TListItemRole } from '../../types/List/list-item.type'
 
 	import { deepEqual, focusableChildren, focusChild, omitUndefined } from '../../utils/Commons/commons.util'
+
+	/*********************************************************
+	 * Lazy items renderer (#1893)
+	 *
+	 * @description
+	 * Only the `items` path renders OrigamListChildren, so slot lists never fetch the group/item machinery.
+	 ********************************************************/
+	const OrigamListChildren = defineAsyncComponent(() => import('./OrigamListChildren.vue'))
 
 	/*********************************************************
 	 * Global
