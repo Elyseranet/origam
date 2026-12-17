@@ -18,6 +18,20 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.26',
+        date: '2026-12-17',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25026.summary',
+        summaryFallback: '3 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v25026.h1', textFallback: 'origam-code rend maintenant son code dans le HTML serveur, échappé, dans pre > code.' },
+            { type: 'fixed', textKey: 'changelog.versions.v25026.h2', textFallback: 'Une dimension à 0 (width, minWidth, height, maxHeight…) produit maintenant 0px au lieu d\'être ignorée.' },
+            { type: 'fixed', textKey: 'changelog.versions.v25026.h3', textFallback: 'OrigamImg ne pose plus display:none sur l\'<img> pendant un rendu serveur, même quand un window global existe (jsdom, shims edge).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.25',
         date: '2026-12-17',
         type: 'patch',

@@ -16,6 +16,14 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.26] - 2026-12-17
+
+### Fixed
+
+- `origam-code` rend maintenant son code dans le HTML serveur, échappé, dans `pre > code`. La coloration shiki s'applique après le montage. Les boutons Copier ne sont rendus qu'une fois la page hydratée : sans JS, il n'y a plus de bouton qui ne fait rien (#1996).
+- Une dimension à `0` (`width`, `minWidth`, `height`, `maxHeight`…) produit maintenant `0px` au lieu d'être ignorée. Seuls `null`, `''` et les valeurs non numériques restent « non défini ». Effet de bord : le `minWidth: 0` par défaut d'`OrigamTooltip` émet maintenant `min-width: 0px`, qui est déjà la valeur CSS par défaut (#1990).
+- `OrigamImg` ne pose plus `display:none` sur l'`<img>` pendant un rendu serveur, même quand un `window` global existe (jsdom, shims edge). L'avertissement d'hydratation « style mismatch » disparaît ; le fondu au montage côté client ne change pas (#1995).
+
 ## [2.50.25] - 2026-12-17
 
 ### Changed
