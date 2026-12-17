@@ -6,7 +6,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, nextTick, ref } from 'vue'
-import { createI18n } from '../../../marketing/node_modules/vue-i18n'
+import { createI18n } from 'vue-i18n'
 
 import en from '../../../marketing/src/assets/locales/en.json'
 import fr from '../../../marketing/src/assets/locales/fr.json'

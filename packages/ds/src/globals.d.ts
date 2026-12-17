@@ -145,34 +145,6 @@ declare global {
     export const __VUE_OPTIONS_API__: boolean | undefined
 }
 
-declare module '@vue/runtime-core' {
-    export interface ComponentCustomProperties {
-        _: ComponentInternalInstance
-    }
-
-    export interface ComponentInternalInstance {
-        provides: Record<string, unknown>
-        setupState: any
-    }
-
-    export interface FunctionalComponent {
-        aliasName?: string
-    }
-
-
-    export interface ComponentOptionsBase<_Props, _RawBindings, _D, _C extends ComputedOptions, _M extends MethodOptions, _Mixin extends ComponentOptionsMixin, _Extends extends ComponentOptionsMixin, _E extends EmitsOptions, _EE extends string = string, _Defaults = Record<string, never>> {
-        aliasName?: string
-    }
-
-    export interface App {
-        $nuxt?: { hook: (name: string, fn: () => void) => void }
-    }
-
-    export interface VNode {
-        ctx: ComponentInternalInstance | null
-    }
-}
-
 declare module '@vue/runtime-dom' {
     type UnionToIntersection<U> =
         (U extends any ? (k: U) => void : never) extends ((k: infer I) => void) ? I : never

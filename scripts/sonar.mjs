@@ -77,7 +77,7 @@ if (skipCoverage) {
     console.log('\n▶ Couverture : ignorée (--skip-coverage)')
 } else {
     console.log('\n▶ Régénération de la couverture…')
-    run('pnpm', ['-F', '@origam/tests', 'run', 'test:coverage'])
+    run('npm', ['run', 'test:coverage'], { cwd: join(ROOT, 'packages', 'tests') })
 }
 
 const lcov = join(ROOT, 'coverage', 'lcov.info')

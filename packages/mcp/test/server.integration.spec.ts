@@ -32,7 +32,7 @@ const [marketingUp, playgroundUp] = await Promise.all([up(`${MARKETING}/api/heal
 let client: Client
 beforeAll(async () => {
     client = new Client({ name: 'test', version: '0.0.0' })
-    await client.connect(new StdioClientTransport({ command: 'pnpm', args: ['exec', 'tsx', 'src/index.ts'], env: { ...process.env as Record<string, string> } }))
+    await client.connect(new StdioClientTransport({ command: 'npx', args: ['--no-install', 'tsx', 'src/index.ts'], env: { ...process.env as Record<string, string> } }))
 })
 afterAll(async () => { await client.close() })
 

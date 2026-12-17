@@ -93,7 +93,7 @@ function writeFloor (count) {
 
 function runTypecheck () {
     try {
-        const out = execFileSync('pnpm', ['run', 'typecheck'], {
+        const out = execFileSync('npm', ['run', 'typecheck'], {
             cwd: marketingRoot,
             encoding: 'utf8',
             maxBuffer: 64 * 1024 * 1024
