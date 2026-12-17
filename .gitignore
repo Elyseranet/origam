@@ -151,3 +151,8 @@ founder
 # Fichiers d agent, non versionnés
 CLAUDE.md
 AGENTS.md
+
+# Lockfiles / etat des gestionnaires non retenus comme reference (#1954)
+yarn.lock
+.yarn/
+.pnp.*

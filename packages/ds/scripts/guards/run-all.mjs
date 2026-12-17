@@ -28,6 +28,7 @@ const GUARDS = [
     'seed-source-paths.mjs',
     'comment-format.mjs',
     'pnpm-tree-integrity.mjs',
+    'overrides-parity.mjs',
     'token-var-channels.mjs',
     'token-var-channels-marketing.mjs',
     'token-twins.mjs',
