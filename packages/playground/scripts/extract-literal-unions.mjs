@@ -27,6 +27,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { createChecker } from 'vue-component-meta'
 
+import { stableTsType } from './lib/stable-type.mjs'
 import { REPO_ROOT, componentNameOf, familyOf, listComponentFiles } from './lib/component-files.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -163,7 +164,7 @@ export function extractLiteralUnions ({ only = null } = {}) {
                 const reordered = members && members.some((m, i) => m !== printedMembers[i])
                 const tsType = reordered
                     ? members.map(m => JSON.stringify(m)).join(' | ') + (/\bundefined\b/.test(prop.type) ? ' | undefined' : '')
-                    : prop.type
+                    : stableTsType(prop.type, prop.declarations)
 
                 if (members) unionCount += 1
 

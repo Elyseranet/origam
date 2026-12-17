@@ -772,7 +772,7 @@
     {
       "name": "to",
       "label": "to",
-      "tsType": "string | Jr | Wr | undefined",
+      "tsType": "RouteLocationRaw | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
