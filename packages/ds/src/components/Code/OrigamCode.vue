@@ -17,7 +17,7 @@
 				<span v-if="filename" class="origam-code__filename" data-cy="origam-code-filename">{{ filename }}</span>
 				<span v-else class="origam-code__lang-badge" data-cy="origam-code-lang">{{ lang }}</span>
 				<origam-btn
-						v-if="copyable"
+						v-if="isMounted && copyable"
 						variant="text"
 						class="origam-code__copy origam-code__copy--header"
 						rounded="var(--origam-code__copy---border-radius, 4px)"
@@ -33,7 +33,7 @@
 		</component>
 
 		<origam-btn
-				v-if="copyable && !showHeader && !compact"
+				v-if="isMounted && copyable && !showHeader && !compact"
 				variant="text"
 				class="origam-code__copy origam-code__copy--floating"
 				rounded="var(--origam-code__copy---border-radius, 4px)"
@@ -61,15 +61,18 @@
 				:style="scrollerStyles"
 				tabindex="0"
 		>
+			<!-- eslint-disable vue/no-v-html -- rowsHtml is HTML-escaped text or shiki output (#1996) -->
 			<pre class="origam-code__pre" :class="preClasses"><code
 					ref="codeRef"
 					class="origam-code__code"
 					:data-lang="lang"
+					v-html="rowsHtml"
 			></code></pre>
+			<!-- eslint-enable vue/no-v-html -->
 		</section>
 
 		<origam-btn
-				v-if="copyable && compact"
+				v-if="isMounted && copyable && compact"
 				variant="text"
 				size="x-small"
 				class="origam-code__copy origam-code__copy--compact"
@@ -291,6 +294,8 @@
 	 * current `data-theme`/`data-mode` calls for.
 	 ********************************************************/
 	const codeRef = ref<HTMLElement | null>(null)
+	// #1996 — the copy button needs JS: render it only once mounted, never as a dead control in SSR HTML.
+	const isMounted = ref(false)
 	const isHighlighting = ref(false)
 	let _renderToken = 0
 
@@ -319,9 +324,7 @@
 			 ********************************************************/
 			console.warn('[origam] OrigamCode: highlighting failed — rendering plain code.', err)
 			if (token === _renderToken) {
-				const plain = document.createElement('div')
-				plain.textContent = formattedCode.value
-				paintIntoDom(plain.innerHTML)
+				paintIntoDom(escapeHtml(formattedCode.value))
 			}
 		} finally {
 			if (token === _renderToken) isHighlighting.value = false
@@ -334,10 +337,7 @@
 	 * We extract only the inner `<code>...</code>` and wrap each `.line`
 	 * span with a `.origam-code__row` element that carries our data-* hooks.
 	 */
-	function paintIntoDom (rawHtml: string) {
-		const target = codeRef.value
-		if (!target) return
-
+	function buildRows (rawHtml: string): string {
 		// Strip outer <pre>... </pre> — we already render our own.
 		const innerMatch = rawHtml.match(/<code[^>]*>([\s\S]*?)<\/code>/)
 		const inner = innerMatch ? innerMatch[1] : rawHtml
@@ -354,17 +354,29 @@
 		 ********************************************************/
 		const lines = inner.split(/\n/).filter((l, idx, arr) => !(idx === arr.length - 1 && l.replace(/<span class="line"><\/span>/, '').trim() === ''))
 		const highlightSet = highlightedLines.value
-		const rows = lines.map((line, i) => {
+		return lines.map((line, i) => {
 			const lineNo = i + 1
 			const isHl = highlightSet.has(lineNo) ? ' origam-code__row--highlighted' : ''
 			return `<span class="origam-code__row${isHl}" data-line="${lineNo}">${line || '&nbsp;'}</span>`
 		}).join('')
-
-		// Background colour comes from origam tokens via SCSS — we ignore
-		// any background colour shiki would emit because our surface is
-		// always themed by the design system tokens.
-		target.innerHTML = rows
 	}
+
+	/*********************************************************
+	 * #1996 — raw code in the SSR HTML
+	 *
+	 * @description
+	 * `rowsHtml` is bound with `v-html`: it starts as the escaped plain rows
+	 * (rendered on the server, identical on hydration), then `rebuild()` swaps
+	 * in shiki's highlighted rows once mounted. Background colour comes from
+	 * origam tokens via SCSS — shiki's own background is ignored.
+	 ********************************************************/
+	function escapeHtml (text: string): string {
+		return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+	}
+
+	const rowsHtml = ref('')
+	rowsHtml.value = buildRows(escapeHtml(formattedCode.value))
+	const paintIntoDom = (rawHtml: string): void => { rowsHtml.value = buildRows(rawHtml) }
 
 	watch(
 		[formattedCode, () => props.lang],
@@ -383,7 +395,7 @@
 		})
 	})
 
-	onMounted(() => { rebuild().catch(onRebuildRejection) })
+	onMounted(() => { isMounted.value = true; rebuild().catch(onRebuildRejection) })
 
 	/*********************************************************
 	 * Copy-to-clipboard with feedback.
