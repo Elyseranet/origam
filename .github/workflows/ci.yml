@@ -416,6 +416,14 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
 
+      # Node 22 bundles npm 10, which rejects the lockfile written by npm 11
+      # (`npm ci` EUSAGE "not in sync", measured #1954). Node 24 already ships
+      # npm 11. Only the npm CLI is upgraded: the Node runtime under test stays
+      # 22, which is the whole point of this matrix leg.
+      - name: Use npm 11 (Node 22 ships npm 10)
+        if: matrix.node == 22
+        run: npm i -g npm@11
+
       - name: Install dependencies
         run: npm ci
 
