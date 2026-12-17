@@ -96,8 +96,8 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "pnpm run styles:build && unbuild",
-    "lib:build": "pnpm run build",
+    "build": "npm run styles:build && unbuild",
+    "lib:build": "npm run build",
     "type-check": "vue-tsc --noEmit -p tsconfig.json",
     "type-check:canary": "node scripts/nounusedlocals-canary.mjs",
     "styles:build": "sass src/assets/scss/main.scss src/assets/css/main.css --no-source-map --style=compressed",
@@ -119,7 +119,7 @@
     "guards:function-as-value": "node scripts/guards/function-as-value.mjs",
     "guards:id-forwarding": "node scripts/guards/id-forwarding.mjs",
     "guards:unemitted-declarations": "node scripts/guards/unemitted-declarations.mjs",
-    "prepublishOnly": "pnpm run build",
+    "prepublishOnly": "npm run build",
     "prepack": "node -e \"require('fs').copyFileSync('../../CHANGELOG.md','CHANGELOG.md')\"",
     "guards:prop-shadowing": "node scripts/guards/prop-shadowing.mjs",
     "guards:prop-shadowing:self": "node scripts/guards/lib/prop-shadowing.selftest.mjs",

@@ -28,6 +28,23 @@ import { vi, beforeEach, afterEach } from 'vitest'
 enableAutoUnmount(afterEach)
 
 /*
+ * jsdom's Blob has no stream(). @shikijs/engine-oniguruma >= 4.6.1 inflates its
+ * inlined wasm with `new Blob([bytes]).stream().pipeThrough(new DecompressionStream(…))`,
+ * so OrigamCode specs die at highlighter init (#1954). Node's own Blob has it.
+ */
+if (typeof Blob !== 'undefined' && typeof Blob.prototype.stream !== 'function') {
+    Blob.prototype.stream = function stream (this: Blob) {
+        const bytes = this.arrayBuffer()
+        return new ReadableStream({
+            async start (controller) {
+                controller.enqueue(new Uint8Array(await bytes))
+                controller.close()
+            }
+        })
+    }
+}
+
+/*
  * Polyfill PointerEvent on jsdom (jsdom@25+ ships without it).
  * Required by useSheetSwipe tests that dispatch synthetic gestures.
  * Mirrors the public PointerEvent shape needed by the composable —
