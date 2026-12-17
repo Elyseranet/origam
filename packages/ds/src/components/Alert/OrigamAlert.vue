@@ -116,7 +116,8 @@
   setup
 >
   import type { StyleValue } from 'vue'
-  import { computed, useSlots, defineAsyncComponent } from 'vue'
+  import { computed, useSlots } from 'vue'
+  import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
   import OrigamBtn from '../Btn/OrigamBtn.vue'
   import OrigamIcon from '../Icon/OrigamIcon.vue'
 
@@ -139,8 +140,6 @@
   import { STATUS } from '../../enums/Commons/status.enum'
 
   import type { IAlertProps, IAlertEmits, IAlertSlots } from '../../interfaces/Alert/alert.interface'
-
-  const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 
   /*********************************************************

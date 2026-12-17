@@ -98,7 +98,8 @@
 		lang="ts"
 		setup
 >
-	import { computed, inject, StyleValue, toRef, useSlots, watchEffect, defineAsyncComponent } from 'vue'
+	import { computed, inject, StyleValue, toRef, useSlots, watchEffect } from 'vue'
+	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
@@ -117,8 +118,6 @@
 
 
 	import type { IExpansionPanelHeaderProps, IExpansionPanelHeaderEmits, IExpansionPanelHeaderSlots } from '../../interfaces/ExpansionPanel/expansion-panel-header.interface'
-
-	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 
 	/*********************************************************

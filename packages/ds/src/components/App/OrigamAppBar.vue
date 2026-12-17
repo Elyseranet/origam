@@ -58,6 +58,7 @@
 		lang="ts"
 		setup
 >
+	import OrigamImg from '../Img/OrigamImg.vue'
 	import OrigamToolbar from '../Toolbar/OrigamToolbar.vue'
 
 	import { useLayoutItem } from '../../composables/Commons/layoutItem.composable'
@@ -79,9 +80,7 @@
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 	import { int } from '../../utils/Commons/commons.util'
 
-	import { computed, ComputedRef, ref, shallowRef, StyleValue, toRef, useSlots, watchEffect, defineAsyncComponent } from 'vue'
-
-	const OrigamImg = defineAsyncComponent(() => import('../Img/OrigamImg.vue'))
+	import { computed, ComputedRef, ref, shallowRef, StyleValue, toRef, useSlots, watchEffect } from 'vue'
 
 	/*********************************************************
 	 * Global

@@ -80,6 +80,7 @@
 		lang="ts"
 		setup
 >
+	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 	import OrigamTransition from '../Transition/OrigamTransition.vue'
 
@@ -97,9 +98,7 @@
 	import { hasEvent } from '../../utils/Commons/commons.util'
 	import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
 
-	import { computed, defineAsyncComponent, StyleValue, toRef, useAttrs, useSlots } from "vue"
-
-	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
+	import { computed, StyleValue, toRef, useAttrs, useSlots } from "vue"
 
 	/*********************************************************
 	 * Global

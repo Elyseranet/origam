@@ -4,7 +4,7 @@ import { n } from './_support/data-layout-scene'
 
 /**
  * #1470 — OrigamAvatar and OrigamImg are loaded on demand where they are an optional branch
- * (Btn, Radio via Input, Avatar's image). The bench host imports everything, so the skipped chunk
+ * (Btn, Input, Avatar image). The bench host imports everything, so the skipped chunk
  * is measured on a minimal Vite build (see the PR); this spec pins that the branches still render
  * and that the loading spinner, which stays static, is there on first paint.
  */

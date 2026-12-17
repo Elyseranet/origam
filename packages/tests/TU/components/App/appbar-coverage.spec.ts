@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { flushPromises, mount } from '@vue/test-utils'
+import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { OrigamAppBar } from '@origam/components'
 import { createOrigam } from '@origam/origam'
@@ -104,7 +104,7 @@ describe('OrigamAppBar — untested props (#379)', () => {
 
     it('image renders an origam-img with the given src/alt inside .origam-bar__img', async () => {
         const wrapper = mountBar({ image: { src: 'banner.jpg', alt: 'Banner' } })
-        await flushPromises()
+        await nextTick()
 
         const imgWrapper = wrapper.find('.origam-bar__img')
         expect(imgWrapper.exists()).toBe(true)

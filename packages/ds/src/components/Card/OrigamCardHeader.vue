@@ -101,6 +101,7 @@
 		lang="ts"
 		setup
 >
+	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
@@ -116,9 +117,7 @@
 	import type { ICardHeaderProps, ICardHeaderEmits, ICardHeaderSlots } from '../../interfaces/Card/card-header.interface'
 
 
-	import { computed, StyleValue, toRef, useSlots, defineAsyncComponent } from 'vue'
-
-	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
+	import { computed, StyleValue, toRef, useSlots } from 'vue'
 
 	/*********************************************************
 	 * Global

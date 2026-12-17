@@ -68,8 +68,9 @@
 		lang="ts"
 		setup
 >
-	import { computed, inject, ref, StyleValue, toRef, watchEffect, defineAsyncComponent } from 'vue'
+	import { computed, inject, ref, StyleValue, toRef, watchEffect } from 'vue'
 
+	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
@@ -90,8 +91,6 @@
 		ITabProps,
 		ITabSlots
 	} from '../../interfaces/Tabs/tab.interface'
-
-	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 	/*********************************************************
 	 * Global

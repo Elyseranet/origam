@@ -1,5 +1,5 @@
-// #1470 — OrigamAvatar and OrigamImg are optional branches (prepend/append avatar, image source):
-// they load on demand so Btn / Radio / Chip... do not ship them when unused. Pins the static
+// #1470 — OrigamAvatar (in Btn, Input) and OrigamImg (in Avatar) are optional branches:
+// they load on demand so Btn / Radio do not ship them when unused. Pins the static
 // guarantee, the one-tick render, the SSR output and the hydration.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -18,7 +18,7 @@ const IMG = 'data:image/gif;base64,R0lGODlhAQABAAAAACw='
 afterEach(() => vi.restoreAllMocks())
 
 describe('lazy Avatar / Img (#1470)', () => {
-    it.each([ 'Btn/OrigamBtn.vue', 'Input/OrigamInput.vue', 'Chip/OrigamChip.vue', 'Field/OrigamField.vue', 'Alert/OrigamAlert.vue' ])(
+    it.each([ 'Btn/OrigamBtn.vue', 'Input/OrigamInput.vue' ])(
         '%s does not import OrigamAvatar statically', (f) => {
             expect(src(f)).not.toMatch(/^\s*import\s+OrigamAvatar\s+from/m)
             expect(src(f)).toMatch(/import\('\.\.\/Avatar\/OrigamAvatar\.vue'\)/)
@@ -72,7 +72,7 @@ describe('lazy Avatar / Img (#1470)', () => {
         document.body.appendChild(root)
         make().mount(root)
         await flushPromises()
-        // Pre-existing on the parent commit, unrelated to laziness: OrigamImg's <img> is SSR'd `display:none`
+        // Pre-existing on the parent commit (tracked in #1995), unrelated to laziness: OrigamImg's <img> is SSR'd `display:none`
         // (style mismatch). Anything else, e.g. a node/children mismatch, is ours.
         expect(warn.mock.calls.filter(([ m ]) => /mismatch/i.test(String(m)) && !/style mismatch/i.test(String(m)))).toEqual([])
         expect(root.querySelectorAll('.origam-avatar')).toHaveLength(1)

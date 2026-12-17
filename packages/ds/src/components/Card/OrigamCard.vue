@@ -207,6 +207,7 @@
 >
 	import OrigamCardHeader from './OrigamCardHeader.vue'
 	import OrigamCardText from './OrigamCardText.vue'
+	import OrigamImg from '../Img/OrigamImg.vue'
 	import OrigamProgress from '../Progress/OrigamProgress.vue'
 	import OrigamSkeleton from '../Skeleton/OrigamSkeleton.vue'
 	import OrigamSkeletonGroup from '../Skeleton/OrigamSkeletonGroup.vue'
@@ -238,9 +239,7 @@
 	import type { ICardProps, ICardEmits, ICardSlots } from '../../interfaces/Card/card.interface'
 
 
-	import { computed, ref, StyleValue, toRef, useAttrs, useSlots, defineAsyncComponent } from 'vue'
-
-	const OrigamImg = defineAsyncComponent(() => import('../Img/OrigamImg.vue'))
+	import { computed, ref, StyleValue, toRef, useAttrs, useSlots } from 'vue'
 
 	/*********************************************************
 	 * Global

@@ -162,7 +162,8 @@
 		lang="ts"
 		setup
 >
-	import { computed, onBeforeUnmount, onMounted, ref, StyleValue, useAttrs, useSlots, watch, defineAsyncComponent } from 'vue'
+	import { computed, onBeforeUnmount, onMounted, ref, StyleValue, useAttrs, useSlots, watch } from 'vue'
+	import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
 	import OrigamExpandX from '../Transition/OrigamExpandX.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 	import OrigamLabel from '../Label/OrigamLabel.vue'
@@ -203,8 +204,6 @@
 	import { animate, nullifyTransforms } from '../../utils/Commons/animation.util'
 	import { convertToUnit } from '../../utils/Commons/commons.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
-
-	const OrigamAvatar = defineAsyncComponent(() => import('../Avatar/OrigamAvatar.vue'))
 
 	/*********************************************************
 	 * Global
