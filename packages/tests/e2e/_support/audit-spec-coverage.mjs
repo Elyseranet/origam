@@ -344,4 +344,9 @@ const exitCode = report({
         + '  Le critere de classement et le recensement sont dans baseline/spec-coverage.md.'
 })
 
+// #1991 — la CI a bloque APRES le verdict : on dit ce qui restait ouvert, puis on sort explicitement.
+if (process.env.CI) {
+    const handles = process.getActiveResourcesInfo().filter((t) => t !== 'TTYWrap')
+    console.log(`[#1991] handles actifs avant exit : ${handles.length}${handles.length ? ` (${handles.join(', ')})` : ''}`)
+}
 process.exit(exitCode)

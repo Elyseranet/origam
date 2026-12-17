@@ -41,6 +41,8 @@ const GUARDS = FIXTURE_FILES
         { name: 'spec-coverage', file: join(HERE, 'audit-spec-coverage.mjs'), covers: 'specs executees par un job de CI, ou enregistrees comme ne l\'etant pas' }
     ]
 
+const GUARD_TIMEOUT_MS = Number(process.env.RUN_GUARDS_TIMEOUT_MS) || 300_000
+
 const mode = SELF_TEST ? '--self-test' : null
 const label = SELF_TEST ? 'self-tests' : 'audits'
 
@@ -52,7 +54,13 @@ for (const g of GUARDS) {
     // stdio 'inherit': the diagnostic is the product. Never capture-and-summarise
     // it away — a guard whose findings get swallowed by its own runner is the
     // failure mode this whole exercise is about.
-    const r = spawnSync(process.execPath, mode ? [g.file, mode] : [g.file], { stdio: 'inherit' })
+    const r = spawnSync(process.execPath, mode ? [g.file, mode] : [g.file], {
+        stdio: 'inherit',
+        // #1991 — un garde qui ne rend pas la main bloquait la CI 30+ min sans message.
+        timeout: GUARD_TIMEOUT_MS,
+        killSignal: 'SIGKILL'
+    })
+    if (r.error?.code === 'ETIMEDOUT') console.log(`\n⛔ ${g.name} n'a pas rendu la main en ${GUARD_TIMEOUT_MS / 1000} s — tué (#1991).`)
     // A guard killed by a signal (OOM, timeout) has status === null. Treating
     // that as 0 would let a crashed guard read as a pass.
     const code = r.status === null ? 1 : r.status

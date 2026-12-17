@@ -41,6 +41,8 @@ jobs:
   architecture-guards:
     name: Architecture guards (DS)
     runs-on: ubuntu-latest
+    # #1991 — the whole job takes ~1.5 min; a hang used to run until the 6 h default.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
@@ -88,12 +90,14 @@ jobs:
       # that every e2e spec is run by a CI job or recorded as not being so. The
       # runner aggregates exit codes instead of chaining with `&&`.
       - name: Run e2e audit guards
+        timeout-minutes: 8
         run: npm run test:e2e:audit -w @origam/tests
 
       # Pins the guards' own detectors. Without this a regression in an
       # extractor makes both guards go quiet — the failure mode that let 55
       # broken specs pass as "no drift".
       - name: Run e2e audit self-tests
+        timeout-minutes: 8
         run: npm run test:e2e:audit:self -w @origam/tests
 
   migrations-guard:
