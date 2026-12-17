@@ -201,18 +201,5 @@ export default typescriptEslint.config(
 			"vue/no-ref-as-operand": "off"
 		}
 	},
-	{
-		// #1123 — pre-existing violations, measured 2026-12-17 on develop (4 total).
-		// Shrink-only: remove an entry when its file is fixed; never add one.
-		files: [
-			'packages/ds/src/composables/Commons/stateEffect.composable.ts',
-			'packages/ds/src/composables/Commons/vModel.composable.ts'
-		],
-		rules: { "sonarjs/void-use": "off" }
-	},
-	{
-		files: ['packages/ds/src/utils/Calendar/rrule.util.ts'],
-		rules: { "sonarjs/cognitive-complexity": "off" }
-	},
 	eslintConfigPrettier
 );
