@@ -16,6 +16,13 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.25] - 2026-12-17
+
+### Changed
+
+- `origam-btn`, `origam-input` (donc `origam-radio`, `origam-checkbox`…) et `origam-avatar` chargent `OrigamAvatar` et `OrigamImg` seulement quand un avatar ou une image est demandé. Une page avec Btn + Icon + Radio charge environ 14 kB de JS et 11 kB de CSS en moins au premier affichage (bruts, avant gzip). L'avatar ou l'image s'affiche un tick après le montage côté client ; le rendu serveur ne change pas (#1470).
+- Outillage : le dépôt passe à npm comme gestionnaire de référence (#1954). Le paquet publié perd les 222 fichiers `*.d.vue.ts`, qui étaient des copies identiques des `*.vue.d.ts` ; les imports de types ne changent pas.
+
 ## [2.50.24] - 2026-12-17
 
 ### Changed
