@@ -38,7 +38,7 @@ export interface IMenuProvide {
  * `ripple`, `subtitle`, `lines`, `slim`…). Narrowing those is a separate,
  * wider decision and is deliberately NOT done in this fix.
  ********************************************************/
-export interface IMenuProps extends IOverlayProps, IListProps, Omit<IListItemProps, 'prependIcon' | 'appendIcon' | 'prependAvatar' | 'appendAvatar' | 'prependAriaLabel' | 'appendAriaLabel'> {
+export interface IMenuProps extends IOverlayProps, Omit<IListProps, 'limit' | 'expanded' | 'columns'>, Omit<IListItemProps, 'prependIcon' | 'appendIcon' | 'prependAvatar' | 'appendAvatar' | 'prependAriaLabel' | 'appendAriaLabel'> {
     id?: string
 }
 

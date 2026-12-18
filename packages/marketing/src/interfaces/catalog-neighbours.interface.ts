@@ -52,8 +52,15 @@ export interface ICatalogSequenceRow {
 /** Une entrée de l'encart « même sujet », prête à rendre (#1172). */
 export interface ICatalogRelatedEntryView extends ICatalogNeighbourLink {
     href: string
-    /** Faux pour une entrée repliée : elle reste dans le DOM, masquée. */
-    isShown: boolean
+}
+
+/** Une entrée telle que `<origam-list :items>` la rend : les props de son `<origam-list-item>`. */
+export interface ICatalogRelatedItemView {
+    title: string
+    href: string
+    rounded: string
+    fontSize: string
+    'data-cy': string
 }
 
 /** Une ligne de l'encart « même sujet » : une catégorie, ses entrées, son repli (#1172). */
@@ -66,6 +73,7 @@ export interface ICatalogRelatedGroupView {
     listId: string
     count: string
     entries: ICatalogRelatedEntryView[]
+    items: ICatalogRelatedItemView[]
     /** Vrai au-delà de `CATALOG_RELATED_LIMIT` entrées : la ligne porte un bouton de repli. */
     isCollapsible: boolean
     isOpen: boolean

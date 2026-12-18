@@ -162,6 +162,10 @@
         "increment": "Increment"
       }
     },
+    "list": {
+      "show_all": "Show all {0}",
+      "show_fewer": "Show fewer"
+    },
     "pagination": {
       "aria_label": {
         "root": "Pagination Navigation",

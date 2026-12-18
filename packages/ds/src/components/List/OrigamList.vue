@@ -1,88 +1,114 @@
 <template>
-	<component
-			:is="tag"
-			:id="id"
-			ref="contentRef"
-			:class="listClasses"
-			:style="listStyles"
-			:tabindex="tabIndex"
-			:role="listRole"
-			@focus="handleFocus"
-			@focusin="handleFocusIn"
-			@focusout="handleFocusOut"
-			@keydown="handleKeydown"
-			@mousedown="handleMouseDown"
-	>
-		<origam-defaults-provider :defaults="slotDefaults">
-			<slot name="default">
-				<origam-list-children
-						v-if="items"
-						:items="items"
-						:return-object="returnObject"
+	<origam-list-frame :wrap="hasLimit">
+		<template #list>
+			<component
+					:is="tag"
+					:id="id"
+					ref="contentRef"
+					:class="listClasses"
+					:style="listStyles"
+					:tabindex="tabIndex"
+					:role="listRole"
+					v-bind="$attrs"
+					@focus="handleFocus"
+					@focusin="handleFocusIn"
+					@focusout="handleFocusOut"
+					@keydown="handleKeydown"
+					@mousedown="handleMouseDown"
+			>
+				<origam-defaults-provider :defaults="slotDefaults">
+					<slot name="default">
+						<origam-list-children
+								v-if="items"
+								:items="items"
+								:return-object="returnObject"
+								:hidden-from="hiddenFrom"
+						>
+							<template
+									v-if="hasChildrenItem"
+									#children="{item, index}"
+							>
+								<slot
+										name="childrenItem"
+										v-bind="{item, index}"
+								/>
+							</template>
+
+							<template
+									v-if="hasDivider"
+									#divider="{itemProps}"
+							>
+								<slot
+										name="divider"
+										v-bind="itemProps"
+								/>
+							</template>
+
+							<template
+									v-if="hasSubheader"
+									#subheader="{itemProps}"
+							>
+								<slot
+										name="subheader"
+										v-bind="itemProps"
+								/>
+							</template>
+
+							<template
+									v-if="hasGroup"
+									#group="{itemProps}"
+							>
+								<slot
+										name="group"
+										v-bind="itemProps"
+								/>
+							</template>
+
+							<template
+									v-if="hasGroupActivator"
+									#groupActivator="{props, isOpen, events, toggleIcon}"
+							>
+								<slot
+										name="groupActivator"
+										v-bind="{props, isOpen, events, toggleIcon}"
+								/>
+							</template>
+
+							<template
+									v-if="hasItem"
+									#item="{itemProps}"
+							>
+								<slot
+										name="item"
+										v-bind="itemProps"
+								/>
+							</template>
+						</origam-list-children>
+					</slot>
+				</origam-defaults-provider>
+			</component>
+		</template>
+
+		<template #toggle>
+			<slot
+					name="show-all"
+					v-bind="showAllSlotProps"
+			>
+				<origam-btn
+						variant="text"
+						size="small"
+						:aria-expanded="isExpanded"
+						:aria-controls="id"
+						data-cy="origam-list-toggle"
+						@click="toggle"
 				>
-					<template
-							v-if="hasChildrenItem"
-							#children="{item, index}"
-					>
-						<slot
-								name="childrenItem"
-								v-bind="{item, index}"
-						/>
+					<template #default>
+						{{ toggleLabel }}
 					</template>
-
-					<template
-							v-if="hasDivider"
-							#divider="{itemProps}"
-					>
-						<slot
-								name="divider"
-								v-bind="itemProps"
-						/>
-					</template>
-
-					<template
-							v-if="hasSubheader"
-							#subheader="{itemProps}"
-					>
-						<slot
-								name="subheader"
-								v-bind="itemProps"
-						/>
-					</template>
-
-					<template
-							v-if="hasGroup"
-							#group="{itemProps}"
-					>
-						<slot
-								name="group"
-								v-bind="itemProps"
-						/>
-					</template>
-
-					<template
-							v-if="hasGroupActivator"
-							#groupActivator="{props, isOpen, events, toggleIcon}"
-					>
-						<slot
-								name="groupActivator"
-								v-bind="{props, isOpen, events, toggleIcon}"
-						/>
-					</template>
-
-					<template
-							v-if="hasItem"
-							#item="{itemProps}"
-					>
-						<slot
-								name="item"
-								v-bind="itemProps"
-						/>
-					</template>
-				</origam-list-children>
+				</origam-btn>
 			</slot>
-		</origam-defaults-provider>
-	</component>
+		</template>
+	</origam-list-frame>
 </template>
 
 <script
@@ -91,6 +117,7 @@
 >
 	import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallowRef, StyleValue, toRef, useSlots } from 'vue'
 	import OrigamDefaultsProvider from '../DefaultsProvider/OrigamDefaultsProvider.vue'
+	import OrigamListFrame from './OrigamListFrame'
 
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
@@ -99,6 +126,7 @@
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useElevation } from '../../composables/Commons/elevation.composable'
 	import { useItems } from '../../composables/Commons/items.composable'
+	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { useNested } from '../../composables/Commons/nested.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
@@ -106,6 +134,7 @@
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
+	import { useVModel } from '../../composables/Commons/vModel.composable'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
@@ -121,6 +150,7 @@
 	import type { TListItemRole } from '../../types/List/list-item.type'
 
 	import { deepEqual, focusableChildren, focusChild, omitUndefined } from '../../utils/Commons/commons.util'
+	import { serialiseGridGap, serialiseGridTracks } from '../../utils/Grid/grid.util'
 
 	/*********************************************************
 	 * Lazy items renderer (#1893)
@@ -129,6 +159,9 @@
 	 * Only the `items` path renders OrigamListChildren, so slot lists never fetch the group/item machinery.
 	 ********************************************************/
 	const OrigamListChildren = defineAsyncComponent(() => import('./OrigamListChildren.vue'))
+	const OrigamBtn = defineAsyncComponent(() => import('../Btn/OrigamBtn.vue'))
+
+	defineOptions({inheritAttrs: false})
 
 	/*********************************************************
 	 * Global
@@ -177,6 +210,25 @@
 	 ********************************************************/
 
 	const {items} = useItems(props)
+
+	/*********************************************************
+	 * Limit + expand (#1171)
+	 *
+	 * @description
+	 * `items` path only: slotted children cannot be counted. Everything is read
+	 * lazily (computed) so a theme-resolved `limit` (ADR-005) is seen.
+	 * Rows beyond `limit` stay in the DOM, collapsed with `display: none`; a row revealed fades in (CSS only: allow-discrete + @starting-style, off under prefers-reduced-motion). The toggle (async Btn, kept out of other lists' chunk) is a sibling AFTER the list; `inheritAttrs: false` sends attributes to the list element, not the frame. With `columns`, `display: contents` on `.origam-list-children` hands its rows to the root grid (#1170).
+	 ********************************************************/
+	const {t} = useLocale()
+	const isExpanded = useVModel(props, 'expanded', () => false)
+	const hasLimit = computed(() => typeof props.limit === 'number' && props.limit >= 0 && items.value.length > props.limit)
+	const total = computed(() => items.value.length)
+	const hiddenCount = computed(() => hasLimit.value ? total.value - (props.limit as number) : 0)
+	const hiddenFrom = computed(() => hasLimit.value && !isExpanded.value ? props.limit : undefined)
+	const toggle = () => {
+		isExpanded.value = !isExpanded.value
+	}
+	const toggleLabel = computed(() => isExpanded.value ? t('origam.list.show_fewer') : t('origam.list.show_all', total.value))
 	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
@@ -337,8 +389,13 @@
 	/*********************************************************
 	 * Class & Style
 	 ********************************************************/
+	const columnsStyles = computed(() => omitUndefined({
+		'--origam-list---template-columns': serialiseGridTracks(props.columns),
+		'--origam-list---gap': serialiseGridGap(props.gap)
+	}))
 	const listStyles = computed(() => {
 		return [
+			columnsStyles.value,
 			colorStyles.value,
 			dimensionStyles.value,
 			borderStyles.value,
@@ -354,7 +411,8 @@
 			{
 				'origam-list--disabled': props.disabled,
 				'origam-list--nav': props.nav,
-				'origam-list--slim': props.slim
+				'origam-list--slim': props.slim,
+				'origam-list--columns': props.columns !== undefined
 			},
 			colorClasses.value,
 			borderClasses.value,
@@ -378,6 +436,14 @@
 	 * generated id, never the consumer's.
 	 ********************************************************/
 	const {id, css, load, isLoaded, unload} = useStyle(listStyles, () => props.id)
+
+	const showAllSlotProps = computed(() => ({
+		expanded: isExpanded.value,
+		toggle,
+		hiddenCount: hiddenCount.value,
+		total: total.value,
+		controls: id.value
+	}))
 
 
 	/*********************************************************
@@ -438,6 +504,36 @@
 		&--border {
 			--origam-list---border-width: thin;
 			--origam-list---box-shadow: none;
+		}
+
+		&--columns {
+			display: grid;
+			grid-template-columns: var(--origam-list---template-columns, none);
+			gap: var(--origam-list---gap, 0);
+
+			> :deep(.origam-list-children) {
+				display: contents;
+			}
+		}
+
+		:deep(.origam-list-children__item) {
+			transition-property: opacity, display;
+			transition-duration: var(--origam-list__item---transition-duration, 0.2s);
+			transition-timing-function: ease-out;
+			transition-behavior: allow-discrete;
+
+			@starting-style {
+				opacity: 0;
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				transition: none;
+			}
+		}
+
+		:deep(.origam-list-children__item--collapsed) {
+			display: none;
+			opacity: 0;
 		}
 
 		&--disabled {

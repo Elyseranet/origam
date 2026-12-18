@@ -47,53 +47,43 @@
           cols="12"
           md="9"
         >
-          <origam-grid
+          <origam-list
             :id="group.listId"
-            tag="ul"
-            columns="repeat(auto-fill, minmax(12rem, 1fr))"
+            :items="group.items"
+            :item-props="true"
+            :limit="CATALOG_RELATED_LIMIT"
+            :expanded="group.isOpen"
+            :columns="CATALOG_RELATED_COLUMNS"
             gap="xs"
+            density="compact"
+            color="primary"
+            padding="0"
+            class="catalog-related__list"
+            bg-color="transparent"
             :aria-labelledby="group.labelId"
             :data-cy="`catalog-related-list-${group.kind}`"
+            @update:expanded="handleToggle(group.kind)"
           >
-            <origam-grid-item
-              v-for="entry in group.entries"
-              v-show="entry.isShown"
-              :key="entry.slug"
-              tag="li"
-            >
-              <origam-list-item
-                :href="entry.href"
-                :title="entry.name"
-                density="compact"
-                rounded="sm"
-                color="primary"
-                font-size="sm"
-                :data-cy="`catalog-related-link-${group.kind}-${entry.slug}`"
-              />
-            </origam-grid-item>
-            <origam-grid-item
-              v-if="group.isCollapsible"
-              tag="li"
-              class="catalog-related__more"
-            >
+            <template #show-all="{ toggle: toggleList, controls }">
+              <div class="catalog-related__more">
               <origam-btn
-                v-if="group.isCollapsible"
                 variant="text"
                 size="small"
                 :border="false"
                 :elevation="0"
                 :append-icon="group.toggleIcon"
                 :aria-expanded="group.isOpen"
-                :aria-controls="group.listId"
+                :aria-controls="controls"
                 :data-cy="`catalog-related-toggle-${group.kind}`"
-                @click="handleToggle(group.kind)"
+                @click="toggleList"
               >
                 <template #default>
                   {{ group.toggleLabel }}
                 </template>
               </origam-btn>
-            </origam-grid-item>
-          </origam-grid>
+              </div>
+            </template>
+          </origam-list>
         </origam-col>
       </origam-row>
     </origam-grid>
@@ -103,7 +93,7 @@
 <script setup lang="ts">
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 
-import { CATALOG_RELATED_RULE_COLOR } from '~/consts/catalog-detail-nav.const'
+import { CATALOG_RELATED_COLUMNS, CATALOG_RELATED_LIMIT, CATALOG_RELATED_RULE_COLOR } from '~/consts/catalog-detail-nav.const'
 import { CATALOG_COUNT_FALLBACKS } from '~/consts/catalog-index.const'
 import { useT } from '~/composables/useT'
 
@@ -153,15 +143,25 @@ defineExpose({})
 
 <style lang="scss" scoped>
     .catalog-related {
+        &__more {
+            margin-block-start: var(--origam-grid---gap-xs, 4px);
+            margin-block-end: var(--catalog-related__more---margin-block-end, 1rem);
+        }
+
+        &__list {
+            margin-block: var(--catalog-related__list---margin-block, 1rem);
+        }
+
+        :deep(.origam-list-frame) > &__list {
+            margin-block-end: 0;
+        }
+
         &__count {
             margin: var(--catalog-related__count---margin, 2px 0 0);
             font-size: var(--catalog-related__count---font-size, 0.8125rem);
             color: var(--origam-color__text---secondary);
         }
 
-        &__more {
-            align-self: center;
-        }
     }
 </style>
 
@@ -169,5 +169,7 @@ defineExpose({})
     :root {
         --catalog-related__count---margin: 2px 0 0;
         --catalog-related__count---font-size: 0.8125rem;
+        --catalog-related__list---margin-block: 1rem;
+        --catalog-related__more---margin-block-end: 1rem;
     }
 </style>

@@ -2082,6 +2082,9 @@
   --origam-list---padding-inline-start: var(--origam-space---0);
   --origam-list---padding-inline-end: var(--origam-space---0);
   --origam-list---overflow: auto;
+  --origam-list---template-columns: none;
+  --origam-list---gap: 0;
+  --origam-list__item---transition-duration: var(--origam-motion__duration---medium);
   --origam-list---position: relative;
   --origam-list---outline: none;
   --origam-list---pointer-events: auto;

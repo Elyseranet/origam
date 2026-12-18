@@ -36,5 +36,6 @@ export const FEATURE_QUERIES = {
     fieldSizing:          'field-sizing: content',
     textWrapBalance:      'text-wrap: balance',
     contentVisibility:    'content-visibility: auto',
-    masonry:              'grid-template-rows: masonry'
+    masonry:              'grid-template-rows: masonry',
+    discreteTransitions:  'transition-behavior: allow-discrete'
 } as const satisfies Record<string, string>
