@@ -182,6 +182,9 @@ export function useDefaults<T extends object> (
  * provideDefaults
  *
  * @description
+ * Provider side of the component defaults: declares a map of default props for the current subtree, which descendants read with `useDefaults()`.
+ *
+ * @description
  * Cote fournisseur : declare une map de defauts pour le sous-arbre courant,
  * injectee sous `ORIGAM_DEFAULTS_KEY` et lue par `useDefaults()` chez les
  * descendants. Utilise par `<OrigamDefaultsProvider>` mais aussi appelable
@@ -236,6 +239,9 @@ export function provideDefaults (
 
 /*********************************************************
  * createDefaults
+ *
+ * @description
+ * App-level factory called by `createOrigam()`: seeds the root `Ref<IDefault>` from the `components` options of the host app.
  *
  * @description
  * Fabrique installee par `createOrigam()` : seme le `Ref<IDefault>` racine

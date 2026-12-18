@@ -176,6 +176,31 @@ test.describe('Composable detail — /composables/use-color', () => {
         await expect(page.locator('[data-cy="page-composable-use-countdown"]')).not.toContainText('OrigamSnackbar')
     })
 
+    test('#602 #603 #604 — a file whose slug twin used to shadow it has its page, with one section per exported symbol', async ({ page }) => {
+        await page.goto('/composables/use-data-table-group')
+        await waitForHydration(page)
+        await expect(page.locator('[data-cy="page-composable-use-data-table-group"] h1')).toContainText('useGroupBy')
+        const twin = page.locator('[data-cy="composable-symbol-provideGroupBy"]')
+        await expect(twin).toBeVisible()
+        await expect(twin.locator('h3')).toHaveText('provideGroupBy')
+        // The heading is the accessible name of the section, and its anchor is stable.
+        await expect(twin).toHaveAttribute('id', 'symbol-provideGroupBy')
+        await expect(twin).toHaveAttribute('aria-labelledby', 'symbol-provideGroupBy-title')
+        await expect(page.locator('[data-cy="composable-symbol-createGroupBy"]')).toBeVisible()
+        await expect(twin.locator('[data-cy="composable-symbol-provideGroupBy-example"]').first()).toBeVisible()
+        await page.goto('/composables/use-data-table-group#symbol-provideGroupBy')
+        await waitForHydration(page)
+        await expect(twin).toBeInViewport()
+    })
+
+    test('#602 — a symbol lists ITS OWN consumers, not those of its file', async ({ page }) => {
+        await page.goto('/composables/use-select')
+        await waitForHydration(page)
+        const section = page.locator('[data-cy="composable-symbol-provideSelection"]')
+        await expect(section).toBeVisible()
+        await expect(section.locator('[data-cy="composable-symbol-provideSelection-used-by-card-component-data-table"]')).toBeVisible()
+    })
+
     test('not-found page for unknown slug', async ({ page }) => {
         await page.goto('/composables/xxxxxxxxxxx-unknown')
         await waitForHydration(page)

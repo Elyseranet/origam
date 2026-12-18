@@ -91,6 +91,8 @@ export const RESYNC_POLICY = {
         jsdoc: true,
         // The `used_by` edges are computed from the code (import resolution), see scripts/composable-consumers.mjs.
         consumers: true,
+        // The other exported symbols of the file (twins, helpers) ride in `kind_extra.symbols` (#602 #603 #604).
+        symbols: true,
         collections: ['params'],
         relations: false,
         orphanEntries: false,

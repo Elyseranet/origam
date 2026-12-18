@@ -141,6 +141,9 @@ export function useTheme () {
  * applyThemeSync
  *
  * @description
+ * Sets the theme (`data-theme`) on the document synchronously, before the first render, bypassing Vue reactivity: for SSR and anti-flash plugins.
+ *
+ * @description
  * Aide interne pour plugins SSR / anti-flash : applique une marque
  * (`theme`) au document SYNCHRONEMENT, avant le premier rendu, en
  * court-circuitant la reactivite Vue — utile pour poser `data-theme`
@@ -153,6 +156,9 @@ export function applyThemeSync (theme: TTheme) {
 
 /*********************************************************
  * applyModeSync
+ *
+ * @description
+ * Sets a concrete colour mode (`data-mode`) on the document synchronously; `'auto'` is resolved against `prefers-color-scheme`. For SSR and anti-flash plugins.
  *
  * @description
  * Aide interne pour plugins SSR / anti-flash : applique un mode CONCRET
@@ -175,6 +181,9 @@ export function applyModeSync (mode: TMode) {
  * readPersistedTheme
  *
  * @description
+ * Reads the theme persisted in `localStorage` without instantiating `useTheme()`; `'auto'` when nothing is stored or outside the browser.
+ *
+ * @description
  * Aide interne pour plugins SSR / anti-flash : lit la marque persistee
  * dans `localStorage` SANS instancier `useTheme()` (pas de Ref cree, pas
  * de singleton touche) — retourne `'auto'` si rien n'est persiste ou hors
@@ -186,6 +195,9 @@ export function readPersistedTheme (): TTheme {
 
 /*********************************************************
  * readPersistedMode
+ *
+ * @description
+ * Reads the colour mode persisted in `localStorage` without instantiating `useTheme()`; `'auto'` when nothing is stored or outside the browser.
  *
  * @description
  * Aide interne pour plugins SSR / anti-flash : lit le mode persiste dans

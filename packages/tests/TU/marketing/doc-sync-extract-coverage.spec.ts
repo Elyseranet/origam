@@ -228,7 +228,11 @@ describe('directive / composable / type — the three identity conventions', () 
             if (listed.includes(c.sourceFile)) continue
             expect(c.name).toMatch(/^use[A-Z]/)
         }
-        expect(extract('composables').filter(c => listed.includes(c.sourceFile)).map(c => c.slug)).toEqual(['use-password-strength'])
+        expect(extract('composables').filter(c => listed.includes(c.sourceFile)).map(c => c.slug)).toEqual(['use-icons-full', 'use-password-strength'])
+        // A test hook is no more a SECTION of a page than it is a page (#602 #603 #604).
+        const symbolNames = extract('composables').flatMap(c => (c.symbols ?? []).map((s: { name: string }) => s.name))
+        expect(symbolNames.filter(n => /^_|ForTesting$/.test(n))).toEqual([])
+        expect(symbolNames).toContain('createGroupBy')
     })
 
     it('type — values are the checker expansion, not the terms the author typed', () => {

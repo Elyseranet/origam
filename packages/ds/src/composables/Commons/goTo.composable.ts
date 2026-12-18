@@ -12,6 +12,9 @@ import { genDefaults, scrollTo } from '../../utils/Commons/goTo.util'
  * createGoTo
  *
  * @description
+ * App-level factory called by `createOrigam()`: merges the scroll options of the host app with the defaults and captures the RTL direction, for `useGoTo()`.
+ *
+ * @description
  * Fabrique installee par `createOrigam()` : fusionne les `options` de
  * scroll fournies par l'app hote avec les defauts (`genDefaults()`) et
  * capture le sens RTL courant (`locale.isRtl`) dans l'instance injectee

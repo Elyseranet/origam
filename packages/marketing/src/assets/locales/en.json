@@ -816,6 +816,15 @@
                 "desc": "The components and composables of the design system that call this composable, read from the source code.",
                 "kind_component": "component",
                 "kind_composable": "composable"
+            },
+            "symbols": {
+                "eyebrow": "Same file",
+                "title": "Other exports of this file",
+                "desc": "The twins and helpers exported next to this composable, each with its signature, its examples and the code that calls it.",
+                "params": "Parameters",
+                "returns": "Returns",
+                "examples": "Examples",
+                "used_by": "Used by"
             }
         }
     },

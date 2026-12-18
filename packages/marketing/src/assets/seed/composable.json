@@ -1,8 +1,8 @@
 {
   "kind": "composable",
-  "exportedAt": "2026-12-18T17:11:33.732Z",
-  "sourceCommit": "3e6c7e9d7",
-  "entryCount": 142,
+  "exportedAt": "2026-12-18T17:55:45.872Z",
+  "sourceCommit": "f5bdaeeb2",
+  "entryCount": 145,
   "entries": [
     {
       "entry": {
@@ -3240,6 +3240,325 @@
         "note_fallback": null,
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "computePlotBandGeometry",
+              "params": [
+                {
+                  "name": "band",
+                  "type": "IChartPlotBand",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "scales",
+                  "type": "IChartScales",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "categories",
+                  "type": "Array<string>",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "plotX0",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "plotX1",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "plotY0",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "plotY1",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamChartCartesian",
+                  "slug": "chart-cartesian"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "x",
+                  "type": "number"
+                },
+                {
+                  "name": "y",
+                  "type": "number"
+                },
+                {
+                  "name": "width",
+                  "type": "number"
+                },
+                {
+                  "name": "height",
+                  "type": "number"
+                },
+                {
+                  "name": "fill",
+                  "type": "string"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number"
+                },
+                {
+                  "name": "label",
+                  "type": "string"
+                },
+                {
+                  "name": "labelX",
+                  "type": "number"
+                },
+                {
+                  "name": "labelY",
+                  "type": "number"
+                },
+                {
+                  "name": "labelColor",
+                  "type": "string"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { computePlotBandGeometry } from 'origam/composables'\n\n// scales come from the chart; here a linear mapping stands in for them.\nconst scales = { x: (_v: number | string, i = 0) => 40 + i * 50, y: (v: number) => 200 - v * 2 }\nconst band = { axis: 'y' as const, from: 20, to: 60, color: 'success', label: 'Target' }\n\n// Plot area: x 40..340, y 20..200. Returns null when the band is outside the plot.\nconst geo = computePlotBandGeometry(band, scales, ['Jan', 'Feb', 'Mar'], 40, 340, 20, 200)",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "const computePlotBandGeometry: (band: IChartPlotBand, scales: IChartScales, categories: Array<string>, plotX0: number, plotX1: number, plotY0: number, plotY1: number) => { x: number y: number width: number height: number fill: string opacity: number label: string | undefined labelX: number labelY: number labelColor: string } | null",
+              "description": "Compute geometry for a single plot band. Returns an object with SVG rect attributes and label positioning, or `null` when the band falls entirely outside the plot."
+            },
+            {
+              "name": "computePlotLineGeometry",
+              "params": [
+                {
+                  "name": "line",
+                  "type": "IChartPlotLine",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "scales",
+                  "type": "IChartScales",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "categories",
+                  "type": "Array<string>",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "plotX0",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "plotX1",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "plotY0",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "plotY1",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamChartCartesian",
+                  "slug": "chart-cartesian"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "x1",
+                  "type": "number"
+                },
+                {
+                  "name": "y1",
+                  "type": "number"
+                },
+                {
+                  "name": "x2",
+                  "type": "number"
+                },
+                {
+                  "name": "y2",
+                  "type": "number"
+                },
+                {
+                  "name": "stroke",
+                  "type": "string"
+                },
+                {
+                  "name": "strokeWidth",
+                  "type": "number"
+                },
+                {
+                  "name": "strokeDasharray",
+                  "type": "string"
+                },
+                {
+                  "name": "label",
+                  "type": "string"
+                },
+                {
+                  "name": "labelX",
+                  "type": "number"
+                },
+                {
+                  "name": "labelY",
+                  "type": "number"
+                },
+                {
+                  "name": "labelAnchor",
+                  "type": "string"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { computePlotLineGeometry } from 'origam/composables'\n\nconst scales = { x: (_v: number | string, i = 0) => 40 + i * 50, y: (v: number) => 200 - v * 2 }\nconst line = { axis: 'y' as const, value: 50, color: 'danger', dash: 'dashed' as const, label: 'Limit' }\n\n// Returns the SVG line attributes plus the label position, or null when outside the plot.\nconst geo = computePlotLineGeometry(line, scales, ['Jan', 'Feb', 'Mar'], 40, 340, 20, 200)",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "const computePlotLineGeometry: (line: IChartPlotLine, scales: IChartScales, categories: Array<string>, plotX0: number, plotX1: number, plotY0: number, plotY1: number) => { x1: number y1: number x2: number y2: number stroke: string strokeWidth: number strokeDasharray: string label: string | undefined labelX: number labelY: number labelAnchor: string } | null",
+              "description": "Compute geometry for a single plot line. Returns an object with SVG line attributes and label positioning, or `null` when the line falls outside the plot."
+            },
+            {
+              "name": "computeAnnotationGeometry",
+              "params": [
+                {
+                  "name": "anno",
+                  "type": "IChartAnnotation",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "scales",
+                  "type": "IChartScales",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "categories",
+                  "type": "Array<string>",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "categoryCount",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamChartCartesian",
+                  "slug": "chart-cartesian"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "kind",
+                  "type": "\"arrow\" | \"label\" | \"circle\" | \"bracket\""
+                },
+                {
+                  "name": "stroke",
+                  "type": "string"
+                },
+                {
+                  "name": "strokeWidth",
+                  "type": "number"
+                },
+                {
+                  "name": "ax",
+                  "type": "number"
+                },
+                {
+                  "name": "ay",
+                  "type": "number"
+                },
+                {
+                  "name": "bx",
+                  "type": "number"
+                },
+                {
+                  "name": "by",
+                  "type": "number"
+                },
+                {
+                  "name": "arrowPoints",
+                  "type": "string"
+                },
+                {
+                  "name": "text",
+                  "type": "string"
+                },
+                {
+                  "name": "dx",
+                  "type": "number"
+                },
+                {
+                  "name": "dy",
+                  "type": "number"
+                },
+                {
+                  "name": "radius",
+                  "type": "number"
+                },
+                {
+                  "name": "callout",
+                  "type": "{ x: number; y: number; width: number; height: number; }"
+                },
+                {
+                  "name": "leaderEnd",
+                  "type": "{ x: number; y: number; }"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { computeAnnotationGeometry } from 'origam/composables'\n\nconst scales = { x: (_v: number | string, i = 0) => 40 + i * 50, y: (v: number) => 200 - v * 2 }\nconst annotation = { kind: 'circle' as const, x: 'Feb', y: 40, color: 'warning' }\n\n// Returns null when the annotation cannot be placed on the chart.\nconst geo = computeAnnotationGeometry(annotation, scales, ['Jan', 'Feb', 'Mar'], 3)",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "const computeAnnotationGeometry: (anno: IChartAnnotation, scales: IChartScales, categories: Array<string>, categoryCount: number) => IChartAnnotationGeo | null",
+              "description": "Project a single `IChartAnnotation` into pixel space using the chart's X/Y scales and the current category list."
+            }
+          ],
           "consumedInterfaces": [
             "IUseChartOptions",
             "IChartSeries",
@@ -4031,7 +4350,69 @@
         "note_key": null,
         "note_fallback": null,
         "parent_slug": null,
-        "kind_extra": null,
+        "kind_extra": {
+          "symbols": [
+            {
+              "name": "resolveChartRovingTarget",
+              "params": [
+                {
+                  "name": "series",
+                  "type": "string[]",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "current",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "action",
+                  "type": "TChartRovingAction",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": "toString",
+                  "type": "(radix?: number) => string"
+                },
+                {
+                  "name": "toFixed",
+                  "type": "(fractionDigits?: number) => string"
+                },
+                {
+                  "name": "toExponential",
+                  "type": "(fractionDigits?: number) => string"
+                },
+                {
+                  "name": "toPrecision",
+                  "type": "(precision?: number) => string"
+                },
+                {
+                  "name": "valueOf",
+                  "type": "() => number"
+                },
+                {
+                  "name": "toLocaleString",
+                  "type": "{ (locales?: string | string[], options?: NumberFormatOptions): string; (locales?: LocalesArgument, options?: NumberFormatOptions): string; }"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { resolveChartRovingTarget } from 'origam/composables'\n\n// One entry per focusable point, holding its series name, in DOM order.\nconst series = ['revenue', 'revenue', 'revenue', 'cost', 'cost', 'cost']\n\nresolveChartRovingTarget(series, 1, 'next')         // 2 : same series, one point right\nresolveChartRovingTarget(series, 1, 'nextSeries')   // 4 : same position in the next series\nresolveChartRovingTarget(series, 2, 'next')         // 2 : end of the series, stays put\nresolveChartRovingTarget(series, 4, 'first')        // 0\nresolveChartRovingTarget([], 0, 'next')             // -1 : nothing to focus",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function resolveChartRovingTarget(series: string[], current: number, action: TChartRovingAction): number",
+              "description": "Pure navigation rule of the roving tabindex (#1333): from the point at `current`, returns the index of the point `action` leads to. `series[i]` is the series key of the i-th point in DOM order. Left/Right stay inside the current series; Up/Down jump to the adjacent series at the same position (clamped when that series is shorter). With a single series the vertical arrows behave like Left/Right. Nothing wraps: at an end the focus stays where it is."
+            }
+          ]
+        },
         "svg_title_key": null,
         "svg_title_fallback": null,
         "svg_desc_key": null,
@@ -5914,6 +6295,226 @@
     {
       "entry": {
         "kind": "composable",
+        "slug": "use-data-table-group",
+        "name": "useGroupBy",
+        "category": "DataTable",
+        "domain": "DataTable",
+        "icon": null,
+        "description_key": null,
+        "description_fallback": "Reads the injected group state provided by `provideGroupBy`. Independent from `useGroupedItems` (own file) — that hook groups a plain items array and never touches this injection.",
+        "definition": null,
+        "signature": "function useGroupBy(): { opened: Ref<Set<string>, Set<string>>; toggleGroup: (group: IDataTableGroup<any>) => void; isGroupOpen: (group: IDataTableGroup<any>) => boolean; sortByWithGroups: Ref<...>; groupBy: Ref<...>; extractRows: (items: (IDataTableItem<...> | IDataTableGroup<...>)[]) => IDataTableItem<...>[]; }",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/composables/DataTable/group.composable.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": {
+          "symbols": [
+            {
+              "name": "createGroupBy",
+              "params": [
+                {
+                  "name": "props",
+                  "type": "IDataTableGroupProps",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTable",
+                  "slug": "data-table"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "groupBy",
+                  "type": "TVModel<IDataTableGroupProps, \"groupBy\", IDataTableSortItem[]>"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { createGroupBy } from 'origam/composables'\n\n// `props` stands for the props of the component being set up (IDataTableProps).\n\n// Two-way binding on props.groupBy (controlled or uncontrolled).\nconst { groupBy } = createGroupBy(props)\ngroupBy.value = [{ key: 'category', order: 'asc' }]",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function createGroupBy(props: IDataTableGroupProps): { groupBy: TVModel<IDataTableGroupProps, \"groupBy\", IDataTableSortItem[]>; }",
+              "description": "Reads the `groupBy` prop into the v-model ref `provideGroupBy` expects. Kept alongside `useGroupBy` / `provideGroupBy` in this file — all three address the same `ORIGAM_DATA_TABLE_GROUP_KEY` contract. `useGroupedItems` (own file) is the pure item-grouping sibling and does not depend on any of the three."
+            },
+            {
+              "name": "provideGroupBy",
+              "params": [
+                {
+                  "name": "options",
+                  "type": "{\n    groupBy: Ref<Array<IDataTableSortItem>>,\n    sortBy: Ref<Array<IDataTableSortItem>>\n}",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTable",
+                  "slug": "data-table"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "sortByWithGroups",
+                  "type": "ComputedRef<IDataTableSortItem[]>"
+                },
+                {
+                  "name": "toggleGroup",
+                  "type": "(group: IDataTableGroup<any>) => void"
+                },
+                {
+                  "name": "opened",
+                  "type": "Ref<Set<string> & Omit<Set<string>, keyof Set<any>>, Set<string> & Omit<Set<string>, keyof Set<any>>>"
+                },
+                {
+                  "name": "groupBy",
+                  "type": "Ref<IDataTableSortItem[], IDataTableSortItem[]>"
+                },
+                {
+                  "name": "extractRows",
+                  "type": "(items: (IDataTableGroupableItem<any> | IDataTableGroup<IDataTableGroupableItem<any>>)[]) => IDataTableGroupableItem<any>[]"
+                },
+                {
+                  "name": "isGroupOpen",
+                  "type": "(group: IDataTableGroup<any>) => boolean"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { ref } from 'vue'\nimport { provideGroupBy } from 'origam/composables'\nimport type { IDataTableSortItem } from 'origam/interfaces'\n\nconst groupBy = ref<Array<IDataTableSortItem>>([{ key: 'category' }])\nconst sortBy = ref<Array<IDataTableSortItem>>([])\n\n// Groups come first in the effective sort order (sortByWithGroups).\nconst { sortByWithGroups, opened, toggleGroup, extractRows } = provideGroupBy({ groupBy, sortBy })",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function provideGroupBy(options: { groupBy: Ref<Array<IDataTableSortItem>>, sortBy: Ref<Array<IDataTableSortItem>> }): IDataTableProvideGroup",
+              "description": "Provider-side hook: derives `sortByWithGroups` plus the `toggleGroup` / `isGroupOpen` / `extractRows` helpers, and provides `ORIGAM_DATA_TABLE_GROUP_KEY` for `useGroupBy` consumers down the tree."
+            }
+          ]
+        },
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "position": 0,
+          "title_key": null,
+          "title_fallback": "",
+          "code": "import { useGroupBy } from 'origam/composables'\nimport type { IDataTableGroup } from 'origam/interfaces'\n\n// In a descendant of the table root. Throws 'Missing group!' when no\n// ancestor called provideGroupBy().\nconst { isGroupOpen, toggleGroup } = useGroupBy()\n\nconst onGroupHeaderClick = (group: IDataTableGroup) => {\n    toggleGroup(group)\n    return isGroupOpen(group)\n}",
+          "lang": "ts"
+        }
+      ],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": [
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "data-table-rows",
+          "to_name": "OrigamDataTableRows",
+          "prop_name": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ]
+    },
+    {
+      "entry": {
+        "kind": "composable",
+        "slug": "use-data-table-items",
+        "name": "useDataTableItems",
+        "category": "DataTable",
+        "domain": "DataTable",
+        "icon": null,
+        "description_key": null,
+        "description_fallback": "Transforme les donnees brutes de `props.items` en lignes internes de `<origam-data-table>`, via `transformDataTableItems`. Retourne `{ items }`.",
+        "definition": null,
+        "signature": "function useDataTableItems(props: IDataTableItemsProps, columns: Ref<Array<IInternalDataTableHeader>>): { items: ComputedRef<IDataTableItem<any>[]>; }",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/composables/DataTable/items.composable.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "props",
+          "type": "IDataTableItemsProps",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "columns",
+          "type": "Ref<Array<IInternalDataTableHeader>>",
+          "required": true,
+          "default_value": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "position": 0,
+          "title_key": null,
+          "title_fallback": "",
+          "code": "import { createHeaders, useDataTableItems } from 'origam/composables'\n\n// `props` stands for the props of the component being set up (IDataTableProps).\n\nconst { columns } = createHeaders(props)\n\n// props.items turned into IDataTableItem rows (key, index, columns, raw).\nconst { items } = useDataTableItems(props, columns)",
+          "lang": "ts"
+        }
+      ],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": [
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "data-table",
+          "to_name": "OrigamDataTable",
+          "prop_name": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ]
+    },
+    {
+      "entry": {
+        "kind": "composable",
         "slug": "use-date",
         "name": "useDate",
         "category": null,
@@ -5931,6 +6532,39 @@
         "note_fallback": "useDate() must be called inside a component tree where date options have been registered (via createOrigam({ date: { adapter: DateAdapter } }) or a parent OrigamDateProvider). It throws with a clear message if the injection key is missing.",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "createDate",
+              "params": [
+                {
+                  "name": "options",
+                  "type": "IDateOptions | undefined",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "locale",
+                  "type": "ILocaleInstance",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": "options",
+                  "type": "IDateOptions"
+                },
+                {
+                  "name": "instance",
+                  "type": "{ locale?: any; date: (value?: any) => unknown; format: (date: unknown, formatString: string) => string; toJsDate: (value: unknown) => Date; parseISO: (date: string) => unknown; toISO: (date: unknown) => string; startOfDay: (date: unknown) => unknown; ... 35 more ...; setMinutes: (date: unknown, minutes: number) => ..."
+                }
+              ],
+              "examples": [],
+              "signature": "function createDate(options: IDateOptions | undefined, locale: ILocaleInstance): { options: IDateOptions; instance: { locale?: any; date: (value?: any) => unknown; format: (date: unknown, formatString: string) => string; toJsDate: (value: unknown) => Date; parseISO: (date: string) => unknown; ... 37 more ...; setMinutes: (date: unknown, minutes: number) => unknown; }; }",
+              "description": "App-level factory called by `createOrigam()`: builds the date adapter instance (merged options, per-language BCP-47 locale table) that `useDate()` reads."
+            }
+          ],
           "consumedInterfaces": [
             "IDateOptions",
             "ILocaleInstance"
@@ -6215,6 +6849,83 @@
         "note_fallback": "The wasPropPassed check reads vm.vnode.props on every resolution (not once at setup) to handle dynamic v-bind patterns where the parent's forwarded props may be empty on the first render.",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "provideDefaults",
+              "params": [
+                {
+                  "name": "defaults",
+                  "type": "Ref<IDefault> | IDefault",
+                  "required": false,
+                  "default_value": null
+                },
+                {
+                  "name": "options",
+                  "type": "{\n        scoped?: MaybeRefOrGetter<boolean | undefined>\n        reset?: MaybeRefOrGetter<string | number | undefined>\n        root?: MaybeRefOrGetter<string | number | undefined>\n        disabled?: MaybeRefOrGetter<boolean | undefined>\n    }",
+                  "required": false,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamDefaultsProvider",
+                  "slug": "defaults-provider"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamThemeProvider",
+                  "slug": "theme-provider"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "value",
+                  "type": "{}"
+                },
+                {
+                  "name": "effect",
+                  "type": "ComputedRefImpl<any>"
+                },
+                {
+                  "name": "__@ComputedRefSymbol@186",
+                  "type": "true"
+                },
+                {
+                  "name": "__@RefSymbol@189",
+                  "type": "true"
+                }
+              ],
+              "examples": [],
+              "signature": "function provideDefaults(defaults?: Ref<IDefault> | IDefault, options?: { scoped?: MaybeRefOrGetter<boolean | undefined> reset?: MaybeRefOrGetter<string | number | undefined> root?: MaybeRefOrGetter<string | number | undefined> disabled?: MaybeRefOrGetter<boolean | undefined> }): ComputedRef<{}>",
+              "description": "Provider side of the component defaults: declares a map of default props for the current subtree, which descendants read with `useDefaults()`."
+            },
+            {
+              "name": "createDefaults",
+              "params": [
+                {
+                  "name": "options",
+                  "type": "IDefault",
+                  "required": false,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": "value",
+                  "type": "IDefault"
+                },
+                {
+                  "name": "__@RefSymbol@189",
+                  "type": "true"
+                }
+              ],
+              "examples": [],
+              "signature": "function createDefaults(options?: IDefault): Ref<IDefault>",
+              "description": "App-level factory called by `createOrigam()`: seeds the root `Ref<IDefault>` from the `components` options of the host app."
+            }
+          ],
           "consumedInterfaces": [
             "IDefault"
           ]
@@ -7718,6 +8429,123 @@
         "note_fallback": null,
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "createDisplay",
+              "params": [
+                {
+                  "name": "options",
+                  "type": "IDisplayOptions",
+                  "required": false,
+                  "default_value": null
+                },
+                {
+                  "name": "ssr",
+                  "type": "TSSROptions",
+                  "required": false,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": "xs",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "sm",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "md",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "lg",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "xl",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "xxl",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "smAndUp",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "mdAndUp",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "lgAndUp",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "xlAndUp",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "smAndDown",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "mdAndDown",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "lgAndDown",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "xlAndDown",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "name",
+                  "type": "Ref<\"md\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"xxl\", \"md\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"xxl\">"
+                },
+                {
+                  "name": "height",
+                  "type": "Ref<number, number>"
+                },
+                {
+                  "name": "width",
+                  "type": "Ref<number, number>"
+                },
+                {
+                  "name": "mobile",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "mobileBreakpoint",
+                  "type": "Ref<number | \"md\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"xxl\", number | \"md\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"xxl\">"
+                },
+                {
+                  "name": "platform",
+                  "type": "Ref<IDisplayPlatform, IDisplayPlatform>"
+                },
+                {
+                  "name": "thresholds",
+                  "type": "Ref<TDisplayThresholds, TDisplayThresholds>"
+                },
+                {
+                  "name": "ssr",
+                  "type": "boolean"
+                },
+                {
+                  "name": "update",
+                  "type": "() => void"
+                }
+              ],
+              "examples": [],
+              "signature": "function createDisplay(options?: IDisplayOptions, ssr?: TSSROptions): IDisplayInstance",
+              "description": "App-level factory called by `createOrigam()`: tracks the viewport and derives the breakpoint flags, the platform and `mobile`, read by `useDisplay()`."
+            }
+          ],
           "consumedInterfaces": [
             "IDisplayProps",
             "IDisplayInstance",
@@ -8766,6 +9594,57 @@
         "note_fallback": "useExpanded() throws if called outside a component tree where provideExpanded() has run. It is safe to call inside any custom cell/row slot of OrigamDataTable.",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "provideExpanded",
+              "params": [
+                {
+                  "name": "props",
+                  "type": "IDataTableExpandProps",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTable",
+                  "slug": "data-table"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "expand",
+                  "type": "(item: IDataTableItem<any>, value: boolean) => void"
+                },
+                {
+                  "name": "expanded",
+                  "type": "TVModel<IDataTableExpandProps, \"expanded\", Set<string>>"
+                },
+                {
+                  "name": "expandOnClick",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "isExpanded",
+                  "type": "(item: IDataTableItem<any>) => boolean"
+                },
+                {
+                  "name": "toggleExpand",
+                  "type": "(item: IDataTableItem<any>) => void"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { provideExpanded } from 'origam/composables'\n\n// `props` stands for the props of the component being set up (IDataTableProps).\n\n// In the setup() of the table root: reads props.expanded / props.expandOnClick\n// and provides the context to every descendant (read it with useExpanded()).\nconst { expanded, isExpanded, toggleExpand } = provideExpanded(props)",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function provideExpanded(props: IDataTableExpandProps): IDataTableProvideExpanded",
+              "description": "Creates the \"which rows are expanded\" state of a data table and provides it to the rows below it."
+            }
+          ],
           "consumedInterfaces": [
             "IDataTableExpandProps",
             "IDataTableProvideExpanded",
@@ -9208,6 +10087,39 @@
         "note_fallback": "useGoTo reads RTL direction from the global locale and the injected IGoToInstance. Per-call options are deep-merged with the instance defaults, so you can customise the duration globally and override it for specific calls.",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "createGoTo",
+              "params": [
+                {
+                  "name": "options",
+                  "type": "IGoToOptions | undefined",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "locale",
+                  "type": "ILocaleInstance & IRtlInstance",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": "rtl",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "options",
+                  "type": "IGoToOptions"
+                }
+              ],
+              "examples": [],
+              "signature": "function createGoTo(options: IGoToOptions | undefined, locale: ILocaleInstance & IRtlInstance): IGoToInstance",
+              "description": "App-level factory called by `createOrigam()`: merges the scroll options of the host app with the defaults and captures the RTL direction, for `useGoTo()`."
+            }
+          ],
           "consumedInterfaces": [
             "IGoToOptions",
             "IGoToInstance"
@@ -9895,6 +10807,63 @@
         "note_fallback": "useHeaders throws if called outside a component that has createHeaders in its ancestor chain. It relies on Vue provide/inject with ORIGAM_DATA_TABLE_HEADERS_KEY.",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "createHeaders",
+              "params": [
+                {
+                  "name": "props",
+                  "type": "IDataTableHeaderProps",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "options",
+                  "type": "{\n        groupBy?: Ref<Array<IDataTableSortItem>>\n        showSelect?: Ref<boolean>\n        showExpand?: Ref<boolean>\n    }",
+                  "required": false,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTable",
+                  "slug": "data-table"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "headers",
+                  "type": "Ref<{ key: string; value: TSelectItemKey; sortable: boolean; fixedOffset?: number; lastFixed?: boolean; nowrap?: boolean; padding?: string | number; colspan?: number; rowspan?: number; ... 12 more ...; mobile?: boolean; }[][], IInternalDataTableHeader[][] | { ...; }[][]>"
+                },
+                {
+                  "name": "columns",
+                  "type": "Ref<{ key: string; value: TSelectItemKey; sortable: boolean; fixedOffset?: number; lastFixed?: boolean; nowrap?: boolean; padding?: string | number; colspan?: number; rowspan?: number; ... 12 more ...; mobile?: boolean; }[], IInternalDataTableHeader[] | { ...; }[]>"
+                },
+                {
+                  "name": "sortFunctions",
+                  "type": "Ref<Record<string, TDataTableCompareFunction>, Record<string, TDataTableCompareFunction>>"
+                },
+                {
+                  "name": "sortRawFunctions",
+                  "type": "Ref<Record<string, TDataTableCompareFunction>, Record<string, TDataTableCompareFunction>>"
+                },
+                {
+                  "name": "filterFunctions",
+                  "type": "Ref<TFilterKeyFunctions, TFilterKeyFunctions>"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { ref } from 'vue'\nimport { createHeaders } from 'origam/composables'\nimport type { IDataTableSortItem } from 'origam/interfaces'\n\n// `props` stands for the props of the component being set up (IDataTableProps).\n\nconst groupBy = ref<Array<IDataTableSortItem>>([])\n\n// Builds the header tree, the flat columns and the per-column sort / filter\n// functions, and provides them (read them with useHeaders()).\nconst { headers, columns, sortFunctions, sortRawFunctions, filterFunctions } = createHeaders(props, {\n    groupBy,\n    showSelect: ref(true),\n    showExpand: ref(false)\n})",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function createHeaders(props: IDataTableHeaderProps, options?: { groupBy?: Ref<Array<IDataTableSortItem>> showSelect?: Ref<boolean> showExpand?: Ref<boolean> }): { headers: Ref<{ key: string; value: TSelectItemKey; sortable: boolean; fixedOffset?: number; lastFixed?: boolean; nowrap?: boolean; padding?: string | number; colspan?: number; rowspan?: number; ... 12 more ...; mobile?: boolean; }[][], IInternalDataTableHeader[][] | { ...; }[][]>; columns: Ref<...>; sortFunctions:...",
+              "description": "Normalises the raw `headers` prop (or infers columns from the first item) into the internal multi-row header + column + sort/filter function maps, and provides `ORIGAM_DATA_TABLE_HEADERS_KEY` for `useHeaders` consumers down the tree. Kept alongside `useHeaders` in this file — the two address the same contract. `useHeadersCell` (own file) is the per-cell sort-icon sibling and depends on `useSort` instead, not on this injection."
+            }
+          ],
           "consumedInterfaces": [
             "IDataTableHeaderProps",
             "IDataTableHeader",
@@ -10467,7 +11436,43 @@
         "note_key": null,
         "note_fallback": "useIcon throws if the Origam icon registry has not been provided (i.e. createOrigam was not called with an icon set). Raw SVG path data is auto-detected via a leading path-command character (M, L, C, …) and routed to OrigamSvgIcon.",
         "parent_slug": null,
-        "kind_extra": null,
+        "kind_extra": {
+          "symbols": [
+            {
+              "name": "createIconsCore",
+              "params": [
+                {
+                  "name": "options",
+                  "type": "TIconOptions",
+                  "required": false,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "composable",
+                  "name": "createIcons",
+                  "slug": "use-icons-full"
+                }
+              ],
+              "returns": [
+                {
+                  "name": null,
+                  "type": "Record<string, unknown>"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { createIconsCore } from 'origam/composables'\n\n// Icon registry without the full MDI alias table: the default set is 'mdi'\n// and the options are deep-merged over the defaults.\nconst icons = createIconsCore({ aliases: { close: 'mdi-close' } })",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function createIconsCore(options?: TIconOptions): Record<string, unknown>",
+              "description": "`createIcons` without the 7 000 `MDI_ICONS` aliases: the default set and the ~45 semantic aliases only. Used by `createOrigamCore`, so the enum is not bundled. `$ABACUS`-style aliases come back by passing `icons: {aliases: MDI_ICONS}`."
+            }
+          ]
+        },
         "svg_title_key": null,
         "svg_title_fallback": null,
         "svg_desc_key": null,
@@ -10644,6 +11649,61 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "composable",
+        "slug": "use-icons-full",
+        "name": "createIcons",
+        "category": "Icon",
+        "domain": "Icon",
+        "icon": null,
+        "description_key": null,
+        "description_fallback": "Icon configuration provided by `createOrigam()`: default set, available sets and aliases, with the MDI aliases pre-loaded so `icon=\"mdi-account\"` works with no setup. Consumer options are deep-merged over the DS values.",
+        "definition": null,
+        "signature": "function createIcons(options?: TIconOptions): Record<string, unknown>",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/composables/Icon/iconsFull.composable.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "options",
+          "type": "TIconOptions",
+          "required": false,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "position": 0,
+          "title_key": null,
+          "title_fallback": "",
+          "code": "import { createIcons } from 'origam/composables'\n\n// Same as createIconsCore() plus the complete MDI alias table.\nconst icons = createIcons({ defaultSet: 'mdi' })",
+          "lang": "ts"
+        }
+      ],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
@@ -12028,6 +13088,114 @@
         "note_fallback": "useLocale exposes the DS-internal translation keys only. For application-level i18n (your own strings), keep using @nuxtjs/i18n or vue-i18n directly. The DS adapter wires into your existing i18n instance when configured via createOrigam({ locale: { adapter } }).",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "createLocale",
+              "params": [
+                {
+                  "name": "options",
+                  "type": "ILocaleOptions & IRtlOptions",
+                  "required": false,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": "isRtl",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "rtl",
+                  "type": "Ref<Record<string, boolean>, Record<string, boolean>>"
+                },
+                {
+                  "name": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "messages",
+                  "type": "ComputedRef<ILocaleMessages>"
+                },
+                {
+                  "name": "current",
+                  "type": "Ref<string, string>"
+                },
+                {
+                  "name": "fallback",
+                  "type": "Ref<string, string>"
+                },
+                {
+                  "name": "t",
+                  "type": "(key: string, ...params: unknown[]) => string"
+                },
+                {
+                  "name": "n",
+                  "type": "(value: number) => string"
+                },
+                {
+                  "name": "provide",
+                  "type": "(props: ILocaleProps) => ILocaleInstance"
+                }
+              ],
+              "examples": [],
+              "signature": "function createLocale(options?: ILocaleOptions & IRtlOptions): { isRtl: Ref<boolean, boolean>; rtl: Ref<Record<string, boolean>, Record<string, boolean>>; name: string; messages: ComputedRef<ILocaleMessages>; ... 4 more ...; provide: (props: ILocaleProps) => ILocaleInstance; }",
+              "description": "Plugin-side factory used by `createOrigam()` to seed the root locale instance (i18n adapter + RTL state) from the host app's options. Delegates the RTL half to `createRtl` (own file) rather than duplicating it."
+            },
+            {
+              "name": "provideLocale",
+              "params": [
+                {
+                  "name": "props",
+                  "type": "ILocaleProps & IRtlProps",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": "isRtl",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "rtl",
+                  "type": "Ref<Record<string, boolean>, Record<string, boolean>>"
+                },
+                {
+                  "name": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "messages",
+                  "type": "ComputedRef<ILocaleMessages>"
+                },
+                {
+                  "name": "current",
+                  "type": "Ref<string, string>"
+                },
+                {
+                  "name": "fallback",
+                  "type": "Ref<string, string>"
+                },
+                {
+                  "name": "t",
+                  "type": "(key: string, ...params: unknown[]) => string"
+                },
+                {
+                  "name": "n",
+                  "type": "(value: number) => string"
+                },
+                {
+                  "name": "provide",
+                  "type": "(props: ILocaleProps) => ILocaleInstance"
+                }
+              ],
+              "examples": [],
+              "signature": "function provideLocale(props: ILocaleProps & IRtlProps): { isRtl: Ref<boolean, boolean>; rtl: Ref<Record<string, boolean>, Record<string, boolean>>; name: string; messages: ComputedRef<ILocaleMessages>; ... 4 more ...; provide: (props: ILocaleProps) => ILocaleInstance; }",
+              "description": "Provider-side hook: derives a subtree's locale + RTL state from props, overriding the parent injection. Delegates the RTL half to `provideRtl` (own file) rather than duplicating it."
+            }
+          ],
           "consumedInterfaces": [
             "ILocaleInstance",
             "ILocaleOptions",
@@ -14255,6 +15423,126 @@
         "note_fallback": "useMasonry is the JS fallback path. OrigamMasonry first checks CSS.supports(\"grid-template-rows: masonry\") and only activates this composable when that query returns false. The bucketFill and pickColumnsForWidth utilities are exported separately for unit testing.",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "pickColumnsForWidth",
+              "params": [
+                {
+                  "name": "width",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "breakpoints",
+                  "type": "TMasonryColumnBreakpoints | undefined",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "defaultColumns",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": "toString",
+                  "type": "(radix?: number) => string"
+                },
+                {
+                  "name": "toFixed",
+                  "type": "(fractionDigits?: number) => string"
+                },
+                {
+                  "name": "toExponential",
+                  "type": "(fractionDigits?: number) => string"
+                },
+                {
+                  "name": "toPrecision",
+                  "type": "(precision?: number) => string"
+                },
+                {
+                  "name": "valueOf",
+                  "type": "() => number"
+                },
+                {
+                  "name": "toLocaleString",
+                  "type": "{ (locales?: string | string[], options?: NumberFormatOptions): string; (locales?: LocalesArgument, options?: NumberFormatOptions): string; }"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "pickColumnsForWidth(1500, { 600: 2, 900: 3, 1200: 4 }, 1) → 4\n  pickColumnsForWidth(400, { 600: 2, 900: 3, 1200: 4 }, 1) → 1",
+                  "lang": "ts",
+                  "title": "pickColumnsForWidth(750, { 600: 2, 900: 3, 1200: 4 }, 1) → 2"
+                }
+              ],
+              "signature": "function pickColumnsForWidth(width: number, breakpoints: TMasonryColumnBreakpoints | undefined, defaultColumns: number): number",
+              "description": "Decide how many columns to use given a container width and a breakpoint map. Picks the LARGEST key ≤ width. Falls back to `defaultColumns` when no key matches (i.e. the container is narrower than every declared breakpoint)."
+            },
+            {
+              "name": "bucketFill",
+              "params": [
+                {
+                  "name": "heights",
+                  "type": "ReadonlyArray<number>",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "containerWidth",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "gap",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "columns",
+                  "type": "number",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "align",
+                  "type": "TMasonryAlign",
+                  "required": false,
+                  "default_value": "'top'"
+                }
+              ],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": "containerHeight",
+                  "type": "number"
+                },
+                {
+                  "name": "items",
+                  "type": "IMasonryItemRect[]"
+                },
+                {
+                  "name": "columns",
+                  "type": "number"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { bucketFill } from 'origam/composables'\n\n// Four items of known heights, two columns of a 300px container, 10px gap:\n// each item goes in the currently shortest column.\nconst { items, containerHeight, columns } = bucketFill([100, 50, 80, 120], 300, 10, 2)\n// containerHeight 230 ; items[2] => { column: 1, left: 155, top: 60, width: 145, height: 80 }",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function bucketFill(heights: ReadonlyArray<number>, containerWidth: number, gap: number, columns: number, align?: TMasonryAlign = 'top'): IMasonryLayoutResult",
+              "description": "Pure bucket-fill layout, the engine of `useMasonry`. Places each item, in order, in the currently shortest column, from the container width, the gap and the column count, and returns the rect of every item plus the container height. With `align: 'center'` each column is shifted down by half of its unused height. Exported so the layout can be tested without a DOM."
+            }
+          ],
           "consumedInterfaces": [
             "IUseMasonryOptions",
             "IMasonryLayoutResult",
@@ -14383,6 +15671,39 @@
         "note_fallback": "useMediaPlayer is the single source of truth for HTMLMediaElement event wiring in origam. Specialised composables (useAudioPlayer, useVideoPlayer) layer type-narrowing and medium-specific features (fullscreen, PIP) on top of this base without duplicating the listener code.",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "shouldSuppressAutoplay",
+              "params": [],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamAudio",
+                  "slug": "audio"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamVideo",
+                  "slug": "video"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "valueOf",
+                  "type": "() => boolean"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { shouldSuppressAutoplay } from 'origam/composables'\n\n// true when the user asked for reduced motion: skip autoplay in that case.\nconst autoplay = (requested: boolean) => requested && !shouldSuppressAutoplay()",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function shouldSuppressAutoplay(): boolean",
+              "description": "Reduced-motion check exported for the host components — kept here so the single source of truth for \"should autoplay run?\" stays in the composable, even when the decision is made by the SFC at attribute resolution time (i.e. before the composable's onMounted has fired)."
+            }
+          ],
           "consumedInterfaces": [
             "IUseMediaPlayerOptions",
             "IMediaPlayerState",
@@ -16064,6 +17385,114 @@
         "note_fallback": null,
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "createPagination",
+              "params": [
+                {
+                  "name": "props",
+                  "type": "IDataTablePaginationProps",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTable",
+                  "slug": "data-table"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "page",
+                  "type": "TVModel<IDataTablePaginationProps, \"page\", number>"
+                },
+                {
+                  "name": "itemsPerPage",
+                  "type": "TVModel<IDataTablePaginationProps, \"itemsPerPage\", number>"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { createPagination } from 'origam/composables'\n\n// `props` stands for the props of the component being set up (IDataTableProps).\n\n// Two-way bindings on props.page and props.itemsPerPage (numbers).\nconst { page, itemsPerPage } = createPagination(props)",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function createPagination(props: IDataTablePaginationProps): { page: TVModel<IDataTablePaginationProps, \"page\", number>; itemsPerPage: TVModel<IDataTablePaginationProps, \"itemsPerPage\", number>; }",
+              "description": "Reads the `page` / `itemsPerPage` props into the v-model refs `providePagination` expects. Kept alongside `usePagination` / `providePagination` in this file — all three address the same `ORIGAM_DATA_TABLE_PAGINATION_KEY` contract. `usePaginatedItems` (own file) is the pure item-slicing sibling and does not depend on any of the three."
+            },
+            {
+              "name": "providePagination",
+              "params": [
+                {
+                  "name": "options",
+                  "type": "{\n    page: Ref<number>\n    itemsPerPage: Ref<number>\n    itemsLength: Ref<number>\n}",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTable",
+                  "slug": "data-table"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "page",
+                  "type": "Ref<number, number>"
+                },
+                {
+                  "name": "itemsPerPage",
+                  "type": "Ref<number, number>"
+                },
+                {
+                  "name": "startIndex",
+                  "type": "ComputedRef<number>"
+                },
+                {
+                  "name": "stopIndex",
+                  "type": "ComputedRef<number>"
+                },
+                {
+                  "name": "pageCount",
+                  "type": "ComputedRef<number>"
+                },
+                {
+                  "name": "itemsLength",
+                  "type": "Ref<number, number>"
+                },
+                {
+                  "name": "nextPage",
+                  "type": "() => void"
+                },
+                {
+                  "name": "prevPage",
+                  "type": "() => void"
+                },
+                {
+                  "name": "setPage",
+                  "type": "(value: number) => void"
+                },
+                {
+                  "name": "setItemsPerPage",
+                  "type": "(value: number) => void"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { computed } from 'vue'\nimport { createPagination, providePagination } from 'origam/composables'\n\n// `props` stands for the props of the component being set up (IDataTableProps).\n\nconst { page, itemsPerPage } = createPagination(props)\nconst itemsLength = computed(() => 120)\n\nconst { startIndex, stopIndex, pageCount, nextPage, setItemsPerPage } = providePagination({ page, itemsPerPage, itemsLength })\nsetItemsPerPage(25) // also goes back to page 1",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function providePagination(options: { page: Ref<number> itemsPerPage: Ref<number> itemsLength: Ref<number> }): IDataTableProvidePagination",
+              "description": "Provider-side hook: derives `startIndex` / `stopIndex` / `pageCount` plus the `nextPage` / `prevPage` / `setPage` / `setItemsPerPage` mutators, and provides `ORIGAM_DATA_TABLE_PAGINATION_KEY` for `usePagination` consumers down the tree."
+            }
+          ],
           "consumedInterfaces": [
             "IDataTablePaginationProps",
             "IDataTableProvidePagination",
@@ -16445,6 +17874,16 @@
           "to_kind": "composable",
           "to_slug": "use-css-support",
           "to_name": null,
+          "prop_name": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "parallax-element",
+          "to_name": "OrigamParallaxElement",
           "prop_name": null,
           "position": 0,
           "description_key": null,
@@ -17605,6 +19044,461 @@
         "note_fallback": null,
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "filterPropsOf",
+              "params": [
+                {
+                  "name": "component",
+                  "type": "object",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "properties",
+                  "type": "object",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "excludes",
+                  "type": "string[]",
+                  "required": false,
+                  "default_value": "defaultExcludes"
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamAppBar",
+                  "slug": "app-bar"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamBtn",
+                  "slug": "btn"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamBtnToggle",
+                  "slug": "btn-toggle"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamCarousel",
+                  "slug": "carousel"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamCarouselItem",
+                  "slug": "carousel-item"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamCheckbox",
+                  "slug": "checkbox"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamCheckboxBtn",
+                  "slug": "checkbox-btn"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamCheckboxGroup",
+                  "slug": "checkbox-group"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamChipGroup",
+                  "slug": "chip-group"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamColorPicker",
+                  "slug": "color-picker"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamColorPickerField",
+                  "slug": "color-picker-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamConfirmWrapper",
+                  "slug": "confirm-wrapper"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamContextualMenu",
+                  "slug": "contextual-menu"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTable",
+                  "slug": "data-table"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTableFooter",
+                  "slug": "data-table-footer"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTableHeaders",
+                  "slug": "data-table-headers"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDatePicker",
+                  "slug": "date-picker"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDatePickerField",
+                  "slug": "date-picker-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDialog",
+                  "slug": "dialog"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDialogConfirmation",
+                  "slug": "dialog-confirmation"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamExpansionPanel",
+                  "slug": "expansion-panel"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamField",
+                  "slug": "field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamFileField",
+                  "slug": "file-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamMenu",
+                  "slug": "menu"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamNumberField",
+                  "slug": "number-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamPasswordField",
+                  "slug": "password-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamPicker",
+                  "slug": "picker"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamProgress",
+                  "slug": "progress"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamRadio",
+                  "slug": "radio"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamRadioBtn",
+                  "slug": "radio-btn"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamRadioGroup",
+                  "slug": "radio-group"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamRatingField",
+                  "slug": "rating-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamRatingFieldItem",
+                  "slug": "rating-field-item"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamSelect",
+                  "slug": "select"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamSelectionControl",
+                  "slug": "selection-control"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamSliderField",
+                  "slug": "slider-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamSnackbar",
+                  "slug": "snackbar"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamSwitch",
+                  "slug": "switch"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamTextareaField",
+                  "slug": "textarea-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamTextField",
+                  "slug": "text-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamTooltip",
+                  "slug": "tooltip"
+                }
+              ],
+              "returns": [
+                {
+                  "name": null,
+                  "type": "Record<string, unknown>"
+                }
+              ],
+              "examples": [],
+              "signature": "function filterPropsOf(component: object, properties: object, excludes?: string[] = defaultExcludes): Record<string, unknown>",
+              "description": "Same output as `childRef.value?.filterProps(props, excludes)`, but the child's declared prop names are read from its STATIC component definition instead of through a template ref. The ref is `undefined` on the server and during hydration, so every relayed prop (`id`, `variant`, `rounded`…) was missing from the SSR HTML and arrived one tick after mount, with no hydration warning."
+            },
+            {
+              "name": "pickPassed",
+              "params": [
+                {
+                  "name": "relayed",
+                  "type": "Record<string, unknown>",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "wasPropPassed",
+                  "type": "(key: string) => boolean",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "child",
+                  "type": "object",
+                  "required": false,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamBtn",
+                  "slug": "btn"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamBtnToggle",
+                  "slug": "btn-toggle"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamCarousel",
+                  "slug": "carousel"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamCheckbox",
+                  "slug": "checkbox"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamCheckboxBtn",
+                  "slug": "checkbox-btn"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamCheckboxGroup",
+                  "slug": "checkbox-group"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamChipGroup",
+                  "slug": "chip-group"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamColorPicker",
+                  "slug": "color-picker"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamColorPickerField",
+                  "slug": "color-picker-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamContextualMenu",
+                  "slug": "contextual-menu"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTable",
+                  "slug": "data-table"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDatePicker",
+                  "slug": "date-picker"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDatePickerField",
+                  "slug": "date-picker-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDialog",
+                  "slug": "dialog"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDialogConfirmation",
+                  "slug": "dialog-confirmation"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamField",
+                  "slug": "field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamFileField",
+                  "slug": "file-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamMenu",
+                  "slug": "menu"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamNumberField",
+                  "slug": "number-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamOtpInputField",
+                  "slug": "otp-input-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamPasswordField",
+                  "slug": "password-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamPicker",
+                  "slug": "picker"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamProgress",
+                  "slug": "progress"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamRadio",
+                  "slug": "radio"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamRadioBtn",
+                  "slug": "radio-btn"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamRadioGroup",
+                  "slug": "radio-group"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamRatingField",
+                  "slug": "rating-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamRatingFieldItem",
+                  "slug": "rating-field-item"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamSelect",
+                  "slug": "select"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamSelectionControl",
+                  "slug": "selection-control"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamSliderField",
+                  "slug": "slider-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamSnackbar",
+                  "slug": "snackbar"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamSwitch",
+                  "slug": "switch"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamTextareaField",
+                  "slug": "textarea-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamTextField",
+                  "slug": "text-field"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamTooltip",
+                  "slug": "tooltip"
+                }
+              ],
+              "returns": [
+                {
+                  "name": null,
+                  "type": "Record<string, unknown>"
+                }
+              ],
+              "examples": [],
+              "signature": "function pickPassed(relayed: Record<string, unknown>, wasPropPassed: (key: string) => boolean, child?: object): Record<string, unknown>",
+              "description": "Keeps, among relayed props, only those the consumer (or the theme) set on the relaying component. Vue resolves every unset boolean-typed prop to `false` and `withDefaults` fills the rest, so relaying `filterPropsOf`'s raw output makes the receiving group believe they were passed and impose them on its children, over the children's themed values."
+            }
+          ],
           "consumedInterfaces": [
             "IFilterPropsOptions"
           ]
@@ -20784,7 +22678,90 @@
         "note_key": null,
         "note_fallback": null,
         "parent_slug": null,
-        "kind_extra": null,
+        "kind_extra": {
+          "symbols": [
+            {
+              "name": "createRtl",
+              "params": [
+                {
+                  "name": "i18n",
+                  "type": "ILocaleInstance",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "options",
+                  "type": "IRtlOptions",
+                  "required": false,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "composable",
+                  "name": "useLocale",
+                  "slug": "use-locale"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "isRtl",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "rtl",
+                  "type": "Ref<Record<string, boolean>, Record<string, boolean>>"
+                }
+              ],
+              "examples": [],
+              "signature": "function createRtl(i18n: ILocaleInstance, options?: IRtlOptions): IRtlInstance",
+              "description": "Builds a fresh RTL state (locale → boolean map + derived `isRtl`) for a given locale instance. Called by `createLocale` (locale.composable.ts) when the consumer doesn't supply their own adapter — kept in this file since `useRtl` / `provideRtl` are its direct siblings on the same RTL contract."
+            },
+            {
+              "name": "provideRtl",
+              "params": [
+                {
+                  "name": "locale",
+                  "type": "ILocaleInstance",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "rtl",
+                  "type": "IRtlInstance['rtl']",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "props",
+                  "type": "IRtlProps",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "composable",
+                  "name": "useLocale",
+                  "slug": "use-locale"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "isRtl",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "rtl",
+                  "type": "Ref<Record<string, boolean>, Record<string, boolean>>"
+                }
+              ],
+              "examples": [],
+              "signature": "function provideRtl(locale: ILocaleInstance, rtl: IRtlInstance['rtl'], props: IRtlProps): IRtlInstance",
+              "description": "Derives a subtree's RTL state from a prop override (`props.rtl`) falling back to the parent locale's RTL map. Called by `provideLocale` (locale.composable.ts) — kept in this file since `useRtl` / `createRtl` are its direct siblings on the same RTL contract."
+            }
+          ]
+        },
         "svg_title_key": null,
         "svg_title_fallback": null,
         "svg_desc_key": null,
@@ -21406,6 +23383,81 @@
         "note_fallback": "useSelection throws when called outside a DataTable context (no inject match for ORIGAM_DATA_TABLE_SELECT_KEY). It must be used inside a component tree where provideSelection() was called by the parent table.",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "provideSelection",
+              "params": [
+                {
+                  "name": "props",
+                  "type": "IDataTableSelectProps",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "allItems",
+                  "type": "Ref<Array<IDataTableSelectableItem>>",
+                  "required": true,
+                  "default_value": null
+                },
+                {
+                  "name": "currentPage",
+                  "type": "Ref<Array<IDataTableSelectableItem>>",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTable",
+                  "slug": "data-table"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "toggleSelect",
+                  "type": "(item: IDataTableSelectableItem) => void"
+                },
+                {
+                  "name": "select",
+                  "type": "(items: IDataTableSelectableItem[], value: boolean) => void"
+                },
+                {
+                  "name": "selectAll",
+                  "type": "(value: boolean) => void"
+                },
+                {
+                  "name": "isSelected",
+                  "type": "(items: IDataTableSelectableItem | IDataTableSelectableItem[]) => boolean"
+                },
+                {
+                  "name": "isSomeSelected",
+                  "type": "(items: IDataTableSelectableItem | IDataTableSelectableItem[]) => boolean"
+                },
+                {
+                  "name": "someSelected",
+                  "type": "ComputedRef<boolean>"
+                },
+                {
+                  "name": "allSelected",
+                  "type": "ComputedRef<boolean>"
+                },
+                {
+                  "name": "showSelectAll",
+                  "type": "ComputedRef<boolean>"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { computed } from 'vue'\nimport { createHeaders, provideSelection, useDataTableItems } from 'origam/composables'\n\n// `props` stands for the props of the component being set up (IDataTableProps).\n\nconst { columns } = createHeaders(props)\nconst { items } = useDataTableItems(props, columns)\nconst currentPage = computed(() => items.value.slice(0, 10))\n\n// Strategy (single / page / all) comes from props.selectStrategy.\nconst { isSelected, toggleSelect, selectAll } = provideSelection(props, { allItems: items, currentPage })",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function provideSelection(props: IDataTableSelectProps, allItems: Ref<Array<IDataTableSelectableItem>>, currentPage: Ref<Array<IDataTableSelectableItem>>): IDataTableProvideSelection",
+              "description": "Creates the selection state of a data table (single, page or all strategy) and provides it to the rows below it."
+            }
+          ],
           "consumedInterfaces": [
             "IDataTableProvideSelection",
             "IDataTableSelectableItem",
@@ -21681,6 +23733,61 @@
         "note_fallback": "Only the handle element receives pointer events — the sheet body stays fully interactive (lists scroll, buttons click). The persistent prop prevents accidental dismissal; the gesture falls back to the next non-zero snap point instead of closing.",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "resolveHeightPx",
+              "params": [
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamSheet",
+                  "slug": "sheet"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "toString",
+                  "type": "(radix?: number) => string"
+                },
+                {
+                  "name": "toFixed",
+                  "type": "(fractionDigits?: number) => string"
+                },
+                {
+                  "name": "toExponential",
+                  "type": "(fractionDigits?: number) => string"
+                },
+                {
+                  "name": "toPrecision",
+                  "type": "(precision?: number) => string"
+                },
+                {
+                  "name": "valueOf",
+                  "type": "() => number"
+                },
+                {
+                  "name": "toLocaleString",
+                  "type": "{ (locales?: string | string[], options?: NumberFormatOptions): string; (locales?: LocalesArgument, options?: NumberFormatOptions): string; }"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { resolveHeightPx } from 'origam/composables'\n\nresolveHeightPx(240)    // 240\nresolveHeightPx('50vh') // half of window.innerHeight (0 during SSR)\nresolveHeightPx('abc')  // 0",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function resolveHeightPx(height: number | string): number",
+              "description": "Resolve a height token (number → px, string → CSS length) to absolute pixels at the current viewport. SSR-safe: when `window` is missing we fall back to a 0/static interpretation since the DOM cannot be read anyway."
+            }
+          ],
           "consumedInterfaces": [
             "ISheetSwipeOptions",
             "ISheetSwipeReturn"
@@ -22516,6 +24623,90 @@
         "note_fallback": "useSort throws when called outside a DataTable context (no inject match). It must be used inside a component tree that has provideSort() called by the parent table.",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "createSort",
+              "params": [
+                {
+                  "name": "props",
+                  "type": "IDataTableSortProps",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTable",
+                  "slug": "data-table"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "sortBy",
+                  "type": "TVModel<IDataTableSortProps, \"sortBy\", IDataTableSortItem[]>"
+                },
+                {
+                  "name": "mustSort",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "multiSort",
+                  "type": "Ref<boolean, boolean>"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { createSort } from 'origam/composables'\n\n// `props` stands for the props of the component being set up (IDataTableProps).\n\n// Two-way binding on props.sortBy, plus refs on props.mustSort / props.multiSort.\nconst { sortBy, mustSort, multiSort } = createSort(props)",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function createSort(props: IDataTableSortProps): { sortBy: TVModel<IDataTableSortProps, \"sortBy\", IDataTableSortItem[]>; mustSort: Ref<boolean, boolean>; multiSort: Ref<boolean, boolean>; }",
+              "description": "Reads the `sortBy` / `mustSort` / `multiSort` props into the v-model + refs shape `provideSort` expects. Kept alongside `useSort` / `provideSort` in this file — all three address the same `ORIGAM_DATA_TABLE_SORT_KEY` contract. `useSortedItems` (own file) is the pure item-sorting sibling and does not depend on any of the three."
+            },
+            {
+              "name": "provideSort",
+              "params": [
+                {
+                  "name": "options",
+                  "type": "{\n    sortBy: Ref<Array<IDataTableSortItem>>\n    mustSort: Ref<boolean>\n    multiSort: Ref<boolean>\n    page?: Ref<number>\n}",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTable",
+                  "slug": "data-table"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "sortBy",
+                  "type": "Ref<IDataTableSortItem[], IDataTableSortItem[]>"
+                },
+                {
+                  "name": "toggleSort",
+                  "type": "(column: IInternalDataTableHeader) => void"
+                },
+                {
+                  "name": "isSorted",
+                  "type": "(column: IInternalDataTableHeader) => boolean"
+                }
+              ],
+              "examples": [
+                {
+                  "code": "import { ref } from 'vue'\nimport { createPagination, provideSort } from 'origam/composables'\nimport type { IDataTableSortItem } from 'origam/interfaces'\n\n// `props` stands for the props of the component being set up (IDataTableProps).\n\nconst sortBy = ref<Array<IDataTableSortItem>>([])\nconst mustSort = ref(false)\nconst multiSort = ref(true)\nconst { page } = createPagination(props)\n\n// Passing `page` makes every sort change go back to page 1.\nconst { toggleSort, isSorted } = provideSort({ sortBy, mustSort, multiSort, page })",
+                  "lang": "ts",
+                  "title": ""
+                }
+              ],
+              "signature": "function provideSort(options: { sortBy: Ref<Array<IDataTableSortItem>> mustSort: Ref<boolean> multiSort: Ref<boolean> page?: Ref<number> }): IDataTableProvideSort",
+              "description": "Provider-side hook: wires `toggleSort` / `isSorted` on top of the `sortBy` / `mustSort` / `multiSort` refs (typically built by `createSort`) and provides `ORIGAM_DATA_TABLE_SORT_KEY` for `useSort` consumers down the tree."
+            }
+          ],
           "consumedInterfaces": [
             "IDataTableProvideSort",
             "IDataTableSortItem",
@@ -26223,7 +28414,18 @@
       ],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": []
+      "relations": [
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "textarea-field",
+          "to_name": "OrigamTextareaField",
+          "prop_name": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ]
     },
     {
       "entry": {
@@ -26459,6 +28661,470 @@
         "note_fallback": "useTheme() is a module-level singleton — all components share the same refs. The prefers-color-scheme listener is initialised once (not in onMounted), so resolvedMode is correct even when called from a Nuxt plugin before the first component renders.",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "applyThemeSync",
+              "params": [
+                {
+                  "name": "theme",
+                  "type": "TTheme",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": null,
+                  "type": "void"
+                }
+              ],
+              "examples": [],
+              "signature": "function applyThemeSync(theme: TTheme): void",
+              "description": "Sets the theme (`data-theme`) on the document synchronously, before the first render, bypassing Vue reactivity: for SSR and anti-flash plugins."
+            },
+            {
+              "name": "applyModeSync",
+              "params": [
+                {
+                  "name": "mode",
+                  "type": "TMode",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": null,
+                  "type": "void"
+                }
+              ],
+              "examples": [],
+              "signature": "function applyModeSync(mode: TMode): void",
+              "description": "Sets a concrete colour mode (`data-mode`) on the document synchronously; `'auto'` is resolved against `prefers-color-scheme`. For SSR and anti-flash plugins."
+            },
+            {
+              "name": "readPersistedTheme",
+              "params": [],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": "toString",
+                  "type": "() => string"
+                },
+                {
+                  "name": "charAt",
+                  "type": "(pos: number) => string"
+                },
+                {
+                  "name": "charCodeAt",
+                  "type": "(index: number) => number"
+                },
+                {
+                  "name": "concat",
+                  "type": "(...strings: string[]) => string"
+                },
+                {
+                  "name": "indexOf",
+                  "type": "(searchString: string, position?: number) => number"
+                },
+                {
+                  "name": "lastIndexOf",
+                  "type": "(searchString: string, position?: number) => number"
+                },
+                {
+                  "name": "localeCompare",
+                  "type": "{ (that: string): number; (that: string, locales?: string | string[], options?: CollatorOptions): number; (that: string, locales?: LocalesArgument, options?: CollatorOptions): number; }"
+                },
+                {
+                  "name": "match",
+                  "type": "{ (regexp: string | RegExp): RegExpMatchArray; (matcher: { [Symbol.match](string: string): RegExpMatchArray; }): RegExpMatchArray; }"
+                },
+                {
+                  "name": "replace",
+                  "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; (searchValue: { ...; }, replaceValue: string): string; (searchValue: { ...; }, replacer: (substring: string, ...args: any[]) => string): string; }"
+                },
+                {
+                  "name": "search",
+                  "type": "{ (regexp: string | RegExp): number; (searcher: { [Symbol.search](string: string): number; }): number; }"
+                },
+                {
+                  "name": "slice",
+                  "type": "(start?: number, end?: number) => string"
+                },
+                {
+                  "name": "split",
+                  "type": "{ (separator: string | RegExp, limit?: number): string[]; (splitter: { [Symbol.split](string: string, limit?: number): string[]; }, limit?: number): string[]; }"
+                },
+                {
+                  "name": "substring",
+                  "type": "(start: number, end?: number) => string"
+                },
+                {
+                  "name": "toLowerCase",
+                  "type": "() => string"
+                },
+                {
+                  "name": "toLocaleLowerCase",
+                  "type": "{ (locales?: string | string[]): string; (locales?: LocalesArgument): string; }"
+                },
+                {
+                  "name": "toUpperCase",
+                  "type": "() => string"
+                },
+                {
+                  "name": "toLocaleUpperCase",
+                  "type": "{ (locales?: string | string[]): string; (locales?: LocalesArgument): string; }"
+                },
+                {
+                  "name": "trim",
+                  "type": "() => string"
+                },
+                {
+                  "name": "length",
+                  "type": "number"
+                },
+                {
+                  "name": "substr",
+                  "type": "(from: number, length?: number) => string"
+                },
+                {
+                  "name": "valueOf",
+                  "type": "() => string"
+                },
+                {
+                  "name": "codePointAt",
+                  "type": "(pos: number) => number"
+                },
+                {
+                  "name": "includes",
+                  "type": "(searchString: string, position?: number) => boolean"
+                },
+                {
+                  "name": "endsWith",
+                  "type": "(searchString: string, endPosition?: number) => boolean"
+                },
+                {
+                  "name": "normalize",
+                  "type": "{ (form: \"NFC\" | \"NFD\" | \"NFKC\" | \"NFKD\"): string; (form?: string): string; }"
+                },
+                {
+                  "name": "repeat",
+                  "type": "(count: number) => string"
+                },
+                {
+                  "name": "startsWith",
+                  "type": "(searchString: string, position?: number) => boolean"
+                },
+                {
+                  "name": "anchor",
+                  "type": "(name: string) => string"
+                },
+                {
+                  "name": "big",
+                  "type": "() => string"
+                },
+                {
+                  "name": "blink",
+                  "type": "() => string"
+                },
+                {
+                  "name": "bold",
+                  "type": "() => string"
+                },
+                {
+                  "name": "fixed",
+                  "type": "() => string"
+                },
+                {
+                  "name": "fontcolor",
+                  "type": "(color: string) => string"
+                },
+                {
+                  "name": "fontsize",
+                  "type": "{ (size: number): string; (size: string): string; }"
+                },
+                {
+                  "name": "italics",
+                  "type": "() => string"
+                },
+                {
+                  "name": "link",
+                  "type": "(url: string) => string"
+                },
+                {
+                  "name": "small",
+                  "type": "() => string"
+                },
+                {
+                  "name": "strike",
+                  "type": "() => string"
+                },
+                {
+                  "name": "sub",
+                  "type": "() => string"
+                },
+                {
+                  "name": "sup",
+                  "type": "() => string"
+                },
+                {
+                  "name": "padStart",
+                  "type": "(maxLength: number, fillString?: string) => string"
+                },
+                {
+                  "name": "padEnd",
+                  "type": "(maxLength: number, fillString?: string) => string"
+                },
+                {
+                  "name": "trimEnd",
+                  "type": "() => string"
+                },
+                {
+                  "name": "trimStart",
+                  "type": "() => string"
+                },
+                {
+                  "name": "trimLeft",
+                  "type": "() => string"
+                },
+                {
+                  "name": "trimRight",
+                  "type": "() => string"
+                },
+                {
+                  "name": "matchAll",
+                  "type": "(regexp: RegExp) => RegExpStringIterator<RegExpExecArray>"
+                },
+                {
+                  "name": "replaceAll",
+                  "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; }"
+                },
+                {
+                  "name": "at",
+                  "type": "(index: number) => string"
+                },
+                {
+                  "name": "__@iterator@223",
+                  "type": "() => StringIterator<string>"
+                }
+              ],
+              "examples": [],
+              "signature": "function readPersistedTheme(): TTheme",
+              "description": "Reads the theme persisted in `localStorage` without instantiating `useTheme()`; `'auto'` when nothing is stored or outside the browser."
+            },
+            {
+              "name": "readPersistedMode",
+              "params": [],
+              "usedBy": [],
+              "returns": [
+                {
+                  "name": "toString",
+                  "type": "() => string"
+                },
+                {
+                  "name": "charAt",
+                  "type": "(pos: number) => string"
+                },
+                {
+                  "name": "charCodeAt",
+                  "type": "(index: number) => number"
+                },
+                {
+                  "name": "concat",
+                  "type": "(...strings: string[]) => string"
+                },
+                {
+                  "name": "indexOf",
+                  "type": "(searchString: string, position?: number) => number"
+                },
+                {
+                  "name": "lastIndexOf",
+                  "type": "(searchString: string, position?: number) => number"
+                },
+                {
+                  "name": "localeCompare",
+                  "type": "{ (that: string): number; (that: string, locales?: string | string[], options?: CollatorOptions): number; (that: string, locales?: LocalesArgument, options?: CollatorOptions): number; }"
+                },
+                {
+                  "name": "match",
+                  "type": "{ (regexp: string | RegExp): RegExpMatchArray; (matcher: { [Symbol.match](string: string): RegExpMatchArray; }): RegExpMatchArray; }"
+                },
+                {
+                  "name": "replace",
+                  "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; (searchValue: { ...; }, replaceValue: string): string; (searchValue: { ...; }, replacer: (substring: string, ...args: any[]) => string): string; }"
+                },
+                {
+                  "name": "search",
+                  "type": "{ (regexp: string | RegExp): number; (searcher: { [Symbol.search](string: string): number; }): number; }"
+                },
+                {
+                  "name": "slice",
+                  "type": "(start?: number, end?: number) => string"
+                },
+                {
+                  "name": "split",
+                  "type": "{ (separator: string | RegExp, limit?: number): string[]; (splitter: { [Symbol.split](string: string, limit?: number): string[]; }, limit?: number): string[]; }"
+                },
+                {
+                  "name": "substring",
+                  "type": "(start: number, end?: number) => string"
+                },
+                {
+                  "name": "toLowerCase",
+                  "type": "() => string"
+                },
+                {
+                  "name": "toLocaleLowerCase",
+                  "type": "{ (locales?: string | string[]): string; (locales?: LocalesArgument): string; }"
+                },
+                {
+                  "name": "toUpperCase",
+                  "type": "() => string"
+                },
+                {
+                  "name": "toLocaleUpperCase",
+                  "type": "{ (locales?: string | string[]): string; (locales?: LocalesArgument): string; }"
+                },
+                {
+                  "name": "trim",
+                  "type": "() => string"
+                },
+                {
+                  "name": "length",
+                  "type": "number"
+                },
+                {
+                  "name": "substr",
+                  "type": "(from: number, length?: number) => string"
+                },
+                {
+                  "name": "valueOf",
+                  "type": "() => string"
+                },
+                {
+                  "name": "codePointAt",
+                  "type": "(pos: number) => number"
+                },
+                {
+                  "name": "includes",
+                  "type": "(searchString: string, position?: number) => boolean"
+                },
+                {
+                  "name": "endsWith",
+                  "type": "(searchString: string, endPosition?: number) => boolean"
+                },
+                {
+                  "name": "normalize",
+                  "type": "{ (form: \"NFC\" | \"NFD\" | \"NFKC\" | \"NFKD\"): string; (form?: string): string; }"
+                },
+                {
+                  "name": "repeat",
+                  "type": "(count: number) => string"
+                },
+                {
+                  "name": "startsWith",
+                  "type": "(searchString: string, position?: number) => boolean"
+                },
+                {
+                  "name": "anchor",
+                  "type": "(name: string) => string"
+                },
+                {
+                  "name": "big",
+                  "type": "() => string"
+                },
+                {
+                  "name": "blink",
+                  "type": "() => string"
+                },
+                {
+                  "name": "bold",
+                  "type": "() => string"
+                },
+                {
+                  "name": "fixed",
+                  "type": "() => string"
+                },
+                {
+                  "name": "fontcolor",
+                  "type": "(color: string) => string"
+                },
+                {
+                  "name": "fontsize",
+                  "type": "{ (size: number): string; (size: string): string; }"
+                },
+                {
+                  "name": "italics",
+                  "type": "() => string"
+                },
+                {
+                  "name": "link",
+                  "type": "(url: string) => string"
+                },
+                {
+                  "name": "small",
+                  "type": "() => string"
+                },
+                {
+                  "name": "strike",
+                  "type": "() => string"
+                },
+                {
+                  "name": "sub",
+                  "type": "() => string"
+                },
+                {
+                  "name": "sup",
+                  "type": "() => string"
+                },
+                {
+                  "name": "padStart",
+                  "type": "(maxLength: number, fillString?: string) => string"
+                },
+                {
+                  "name": "padEnd",
+                  "type": "(maxLength: number, fillString?: string) => string"
+                },
+                {
+                  "name": "trimEnd",
+                  "type": "() => string"
+                },
+                {
+                  "name": "trimStart",
+                  "type": "() => string"
+                },
+                {
+                  "name": "trimLeft",
+                  "type": "() => string"
+                },
+                {
+                  "name": "trimRight",
+                  "type": "() => string"
+                },
+                {
+                  "name": "matchAll",
+                  "type": "(regexp: RegExp) => RegExpStringIterator<RegExpExecArray>"
+                },
+                {
+                  "name": "replaceAll",
+                  "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; }"
+                },
+                {
+                  "name": "at",
+                  "type": "(index: number) => string"
+                },
+                {
+                  "name": "__@iterator@223",
+                  "type": "() => StringIterator<string>"
+                }
+              ],
+              "examples": [],
+              "signature": "function readPersistedMode(): TMode",
+              "description": "Reads the colour mode persisted in `localStorage` without instantiating `useTheme()`; `'auto'` when nothing is stored or outside the browser."
+            }
+          ],
           "consumedInterfaces": []
         },
         "svg_title_key": null,
@@ -26569,7 +29235,503 @@
         "note_key": null,
         "note_fallback": null,
         "parent_slug": null,
-        "kind_extra": null,
+        "kind_extra": {
+          "symbols": [
+            {
+              "name": "themeSingleton",
+              "params": [],
+              "usedBy": [
+                {
+                  "kind": "composable",
+                  "name": "useTheme",
+                  "slug": "use-theme"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "theme",
+                  "type": "Ref<TTheme, TTheme>"
+                },
+                {
+                  "name": "mode",
+                  "type": "Ref<\"auto\" | \"dark\" | \"light\", \"auto\" | \"dark\" | \"light\">"
+                },
+                {
+                  "name": "systemPrefersDark",
+                  "type": "Ref<boolean, boolean>"
+                },
+                {
+                  "name": "mediaInitDone",
+                  "type": "boolean"
+                }
+              ],
+              "examples": [],
+              "signature": "function themeSingleton(): IOrigamThemeSingletonState",
+              "description": "Returns the shared theme state object (`theme`, `mode`, `systemPrefersDark`, `mediaInitDone`) that `useThemeState` and `useTheme` read: one object per browser realm, anchored on `globalThis`, and a per-process module object on the server."
+            },
+            {
+              "name": "ensureSystemPreference",
+              "params": [],
+              "usedBy": [
+                {
+                  "kind": "component",
+                  "name": "OrigamThemeProvider",
+                  "slug": "theme-provider"
+                },
+                {
+                  "kind": "composable",
+                  "name": "useTheme",
+                  "slug": "use-theme"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "value",
+                  "type": "boolean"
+                },
+                {
+                  "name": "__@RefSymbol@189",
+                  "type": "true"
+                }
+              ],
+              "examples": [],
+              "signature": "function ensureSystemPreference(): Ref<boolean>",
+              "description": "Starts, once, the `prefers-color-scheme` watcher and returns the ref that tracks it; callable from any context, with no lifecycle needed."
+            },
+            {
+              "name": "readPersisted",
+              "params": [],
+              "usedBy": [
+                {
+                  "kind": "composable",
+                  "name": "useTheme",
+                  "slug": "use-theme"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "toString",
+                  "type": "() => string"
+                },
+                {
+                  "name": "charAt",
+                  "type": "(pos: number) => string"
+                },
+                {
+                  "name": "charCodeAt",
+                  "type": "(index: number) => number"
+                },
+                {
+                  "name": "concat",
+                  "type": "(...strings: string[]) => string"
+                },
+                {
+                  "name": "indexOf",
+                  "type": "(searchString: string, position?: number) => number"
+                },
+                {
+                  "name": "lastIndexOf",
+                  "type": "(searchString: string, position?: number) => number"
+                },
+                {
+                  "name": "localeCompare",
+                  "type": "{ (that: string): number; (that: string, locales?: string | string[], options?: CollatorOptions): number; (that: string, locales?: LocalesArgument, options?: CollatorOptions): number; }"
+                },
+                {
+                  "name": "match",
+                  "type": "{ (regexp: string | RegExp): RegExpMatchArray; (matcher: { [Symbol.match](string: string): RegExpMatchArray; }): RegExpMatchArray; }"
+                },
+                {
+                  "name": "replace",
+                  "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; (searchValue: { ...; }, replaceValue: string): string; (searchValue: { ...; }, replacer: (substring: string, ...args: any[]) => string): string; }"
+                },
+                {
+                  "name": "search",
+                  "type": "{ (regexp: string | RegExp): number; (searcher: { [Symbol.search](string: string): number; }): number; }"
+                },
+                {
+                  "name": "slice",
+                  "type": "(start?: number, end?: number) => string"
+                },
+                {
+                  "name": "split",
+                  "type": "{ (separator: string | RegExp, limit?: number): string[]; (splitter: { [Symbol.split](string: string, limit?: number): string[]; }, limit?: number): string[]; }"
+                },
+                {
+                  "name": "substring",
+                  "type": "(start: number, end?: number) => string"
+                },
+                {
+                  "name": "toLowerCase",
+                  "type": "() => string"
+                },
+                {
+                  "name": "toLocaleLowerCase",
+                  "type": "{ (locales?: string | string[]): string; (locales?: LocalesArgument): string; }"
+                },
+                {
+                  "name": "toUpperCase",
+                  "type": "() => string"
+                },
+                {
+                  "name": "toLocaleUpperCase",
+                  "type": "{ (locales?: string | string[]): string; (locales?: LocalesArgument): string; }"
+                },
+                {
+                  "name": "trim",
+                  "type": "() => string"
+                },
+                {
+                  "name": "length",
+                  "type": "number"
+                },
+                {
+                  "name": "substr",
+                  "type": "(from: number, length?: number) => string"
+                },
+                {
+                  "name": "valueOf",
+                  "type": "() => string"
+                },
+                {
+                  "name": "codePointAt",
+                  "type": "(pos: number) => number"
+                },
+                {
+                  "name": "includes",
+                  "type": "(searchString: string, position?: number) => boolean"
+                },
+                {
+                  "name": "endsWith",
+                  "type": "(searchString: string, endPosition?: number) => boolean"
+                },
+                {
+                  "name": "normalize",
+                  "type": "{ (form: \"NFC\" | \"NFD\" | \"NFKC\" | \"NFKD\"): string; (form?: string): string; }"
+                },
+                {
+                  "name": "repeat",
+                  "type": "(count: number) => string"
+                },
+                {
+                  "name": "startsWith",
+                  "type": "(searchString: string, position?: number) => boolean"
+                },
+                {
+                  "name": "anchor",
+                  "type": "(name: string) => string"
+                },
+                {
+                  "name": "big",
+                  "type": "() => string"
+                },
+                {
+                  "name": "blink",
+                  "type": "() => string"
+                },
+                {
+                  "name": "bold",
+                  "type": "() => string"
+                },
+                {
+                  "name": "fixed",
+                  "type": "() => string"
+                },
+                {
+                  "name": "fontcolor",
+                  "type": "(color: string) => string"
+                },
+                {
+                  "name": "fontsize",
+                  "type": "{ (size: number): string; (size: string): string; }"
+                },
+                {
+                  "name": "italics",
+                  "type": "() => string"
+                },
+                {
+                  "name": "link",
+                  "type": "(url: string) => string"
+                },
+                {
+                  "name": "small",
+                  "type": "() => string"
+                },
+                {
+                  "name": "strike",
+                  "type": "() => string"
+                },
+                {
+                  "name": "sub",
+                  "type": "() => string"
+                },
+                {
+                  "name": "sup",
+                  "type": "() => string"
+                },
+                {
+                  "name": "padStart",
+                  "type": "(maxLength: number, fillString?: string) => string"
+                },
+                {
+                  "name": "padEnd",
+                  "type": "(maxLength: number, fillString?: string) => string"
+                },
+                {
+                  "name": "trimEnd",
+                  "type": "() => string"
+                },
+                {
+                  "name": "trimStart",
+                  "type": "() => string"
+                },
+                {
+                  "name": "trimLeft",
+                  "type": "() => string"
+                },
+                {
+                  "name": "trimRight",
+                  "type": "() => string"
+                },
+                {
+                  "name": "matchAll",
+                  "type": "(regexp: RegExp) => RegExpStringIterator<RegExpExecArray>"
+                },
+                {
+                  "name": "replaceAll",
+                  "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; }"
+                },
+                {
+                  "name": "at",
+                  "type": "(index: number) => string"
+                },
+                {
+                  "name": "__@iterator@223",
+                  "type": "() => StringIterator<string>"
+                }
+              ],
+              "examples": [],
+              "signature": "function readPersisted(): TTheme",
+              "description": "Lecture de la marque et du mode persistes dans `localStorage`, `'auto'` par defaut ou hors navigateur (`localStorage` peut lever en navigation privee). Partagees avec `theme.composable.ts`."
+            },
+            {
+              "name": "readPersistedModeValue",
+              "params": [],
+              "usedBy": [
+                {
+                  "kind": "composable",
+                  "name": "useTheme",
+                  "slug": "use-theme"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "toString",
+                  "type": "() => string"
+                },
+                {
+                  "name": "charAt",
+                  "type": "(pos: number) => string"
+                },
+                {
+                  "name": "charCodeAt",
+                  "type": "(index: number) => number"
+                },
+                {
+                  "name": "concat",
+                  "type": "(...strings: string[]) => string"
+                },
+                {
+                  "name": "indexOf",
+                  "type": "(searchString: string, position?: number) => number"
+                },
+                {
+                  "name": "lastIndexOf",
+                  "type": "(searchString: string, position?: number) => number"
+                },
+                {
+                  "name": "localeCompare",
+                  "type": "{ (that: string): number; (that: string, locales?: string | string[], options?: CollatorOptions): number; (that: string, locales?: LocalesArgument, options?: CollatorOptions): number; }"
+                },
+                {
+                  "name": "match",
+                  "type": "{ (regexp: string | RegExp): RegExpMatchArray; (matcher: { [Symbol.match](string: string): RegExpMatchArray; }): RegExpMatchArray; }"
+                },
+                {
+                  "name": "replace",
+                  "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; (searchValue: { ...; }, replaceValue: string): string; (searchValue: { ...; }, replacer: (substring: string, ...args: any[]) => string): string; }"
+                },
+                {
+                  "name": "search",
+                  "type": "{ (regexp: string | RegExp): number; (searcher: { [Symbol.search](string: string): number; }): number; }"
+                },
+                {
+                  "name": "slice",
+                  "type": "(start?: number, end?: number) => string"
+                },
+                {
+                  "name": "split",
+                  "type": "{ (separator: string | RegExp, limit?: number): string[]; (splitter: { [Symbol.split](string: string, limit?: number): string[]; }, limit?: number): string[]; }"
+                },
+                {
+                  "name": "substring",
+                  "type": "(start: number, end?: number) => string"
+                },
+                {
+                  "name": "toLowerCase",
+                  "type": "() => string"
+                },
+                {
+                  "name": "toLocaleLowerCase",
+                  "type": "{ (locales?: string | string[]): string; (locales?: LocalesArgument): string; }"
+                },
+                {
+                  "name": "toUpperCase",
+                  "type": "() => string"
+                },
+                {
+                  "name": "toLocaleUpperCase",
+                  "type": "{ (locales?: string | string[]): string; (locales?: LocalesArgument): string; }"
+                },
+                {
+                  "name": "trim",
+                  "type": "() => string"
+                },
+                {
+                  "name": "length",
+                  "type": "number"
+                },
+                {
+                  "name": "substr",
+                  "type": "(from: number, length?: number) => string"
+                },
+                {
+                  "name": "valueOf",
+                  "type": "() => string"
+                },
+                {
+                  "name": "codePointAt",
+                  "type": "(pos: number) => number"
+                },
+                {
+                  "name": "includes",
+                  "type": "(searchString: string, position?: number) => boolean"
+                },
+                {
+                  "name": "endsWith",
+                  "type": "(searchString: string, endPosition?: number) => boolean"
+                },
+                {
+                  "name": "normalize",
+                  "type": "{ (form: \"NFC\" | \"NFD\" | \"NFKC\" | \"NFKD\"): string; (form?: string): string; }"
+                },
+                {
+                  "name": "repeat",
+                  "type": "(count: number) => string"
+                },
+                {
+                  "name": "startsWith",
+                  "type": "(searchString: string, position?: number) => boolean"
+                },
+                {
+                  "name": "anchor",
+                  "type": "(name: string) => string"
+                },
+                {
+                  "name": "big",
+                  "type": "() => string"
+                },
+                {
+                  "name": "blink",
+                  "type": "() => string"
+                },
+                {
+                  "name": "bold",
+                  "type": "() => string"
+                },
+                {
+                  "name": "fixed",
+                  "type": "() => string"
+                },
+                {
+                  "name": "fontcolor",
+                  "type": "(color: string) => string"
+                },
+                {
+                  "name": "fontsize",
+                  "type": "{ (size: number): string; (size: string): string; }"
+                },
+                {
+                  "name": "italics",
+                  "type": "() => string"
+                },
+                {
+                  "name": "link",
+                  "type": "(url: string) => string"
+                },
+                {
+                  "name": "small",
+                  "type": "() => string"
+                },
+                {
+                  "name": "strike",
+                  "type": "() => string"
+                },
+                {
+                  "name": "sub",
+                  "type": "() => string"
+                },
+                {
+                  "name": "sup",
+                  "type": "() => string"
+                },
+                {
+                  "name": "padStart",
+                  "type": "(maxLength: number, fillString?: string) => string"
+                },
+                {
+                  "name": "padEnd",
+                  "type": "(maxLength: number, fillString?: string) => string"
+                },
+                {
+                  "name": "trimEnd",
+                  "type": "() => string"
+                },
+                {
+                  "name": "trimStart",
+                  "type": "() => string"
+                },
+                {
+                  "name": "trimLeft",
+                  "type": "() => string"
+                },
+                {
+                  "name": "trimRight",
+                  "type": "() => string"
+                },
+                {
+                  "name": "matchAll",
+                  "type": "(regexp: RegExp) => RegExpStringIterator<RegExpExecArray>"
+                },
+                {
+                  "name": "replaceAll",
+                  "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; }"
+                },
+                {
+                  "name": "at",
+                  "type": "(index: number) => string"
+                },
+                {
+                  "name": "__@iterator@223",
+                  "type": "() => StringIterator<string>"
+                }
+              ],
+              "examples": [],
+              "signature": "function readPersistedModeValue(): TMode",
+              "description": "Reads the colour mode persisted in `localStorage` (`'auto'`, `'light'` or `'dark'`); `'auto'` outside the browser, when nothing is stored, or when `localStorage` throws. The twin of `readPersisted`, which reads the theme."
+            }
+          ]
+        },
         "svg_title_key": null,
         "svg_title_fallback": null,
         "svg_desc_key": null,
@@ -29236,10 +32398,20 @@
         {
           "rel_type": "used_by",
           "to_kind": "composable",
+          "to_slug": "use-data-table-group",
+          "to_name": "useGroupBy",
+          "prop_name": null,
+          "position": 47,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "composable",
           "to_slug": "use-nested",
           "to_name": "useNested",
           "prop_name": null,
-          "position": 47,
+          "position": 48,
           "description_key": null,
           "description_fallback": null
         },
@@ -29249,7 +32421,7 @@
           "to_slug": "use-pagination",
           "to_name": "usePagination",
           "prop_name": null,
-          "position": 48,
+          "position": 49,
           "description_key": null,
           "description_fallback": null
         },
@@ -29259,7 +32431,7 @@
           "to_slug": "use-progress",
           "to_name": "useProgress",
           "prop_name": null,
-          "position": 49,
+          "position": 50,
           "description_key": null,
           "description_fallback": null
         },
@@ -29269,7 +32441,7 @@
           "to_slug": "use-select",
           "to_name": "useSelection",
           "prop_name": null,
-          "position": 50,
+          "position": 51,
           "description_key": null,
           "description_fallback": null
         },
@@ -29279,7 +32451,7 @@
           "to_slug": "use-sort",
           "to_name": "useSort",
           "prop_name": null,
-          "position": 51,
+          "position": 52,
           "description_key": null,
           "description_fallback": null
         },
@@ -29289,7 +32461,7 @@
           "to_slug": "use-state-flag",
           "to_name": "useStateFlag",
           "prop_name": null,
-          "position": 52,
+          "position": 53,
           "description_key": null,
           "description_fallback": null
         },
@@ -29299,7 +32471,7 @@
           "to_slug": "use-validation",
           "to_name": "useValidation",
           "prop_name": null,
-          "position": 53,
+          "position": 54,
           "description_key": null,
           "description_fallback": null
         }

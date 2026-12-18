@@ -50,6 +50,13 @@ const _serverSingleton: IOrigamThemeSingletonState = {
     mediaInitDone: false
 }
 
+/*********************************************************
+ * themeSingleton
+ *
+ * @description
+ * Returns the shared theme state object (`theme`, `mode`, `systemPrefersDark`, `mediaInitDone`) that `useThemeState`
+ * and `useTheme` read: one object per browser realm, anchored on `globalThis`, and a per-process module object on the server.
+ ********************************************************/
 export function themeSingleton (): IOrigamThemeSingletonState {
     if (typeof window === 'undefined') return _serverSingleton
 
@@ -67,6 +74,9 @@ export function themeSingleton (): IOrigamThemeSingletonState {
 
 /*********************************************************
  * ensureSystemPreference
+ *
+ * @description
+ * Starts, once, the `prefers-color-scheme` watcher and returns the ref that tracks it; callable from any context, with no lifecycle needed.
  *
  * @description
  * Initialisation unique, independante du cycle de vie, du watcher
@@ -109,6 +119,13 @@ export function readPersisted (): TTheme {
     return 'auto'
 }
 
+/*********************************************************
+ * readPersistedModeValue
+ *
+ * @description
+ * Reads the colour mode persisted in `localStorage` (`'auto'`, `'light'` or `'dark'`); `'auto'` outside the browser, when
+ * nothing is stored, or when `localStorage` throws. The twin of `readPersisted`, which reads the theme.
+ ********************************************************/
 export function readPersistedModeValue (): TMode {
     if (typeof window === 'undefined') return 'auto'
     try {

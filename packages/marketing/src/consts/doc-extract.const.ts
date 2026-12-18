@@ -57,4 +57,10 @@ export const NO_SLOT_PROPS = '—'
  * stands for the file. An explicit list, because the other files in that case export internals
  * (`themedPropKeysUnion`, `createIcons`) that must not become public pages without an editorial decision.
  */
-export const COMPOSABLE_FILES_WITHOUT_USE_EXPORT: ReadonlyArray<string> = ['PasswordField/passwordStrength.composable.ts']
+export const COMPOSABLE_FILES_WITHOUT_USE_EXPORT: ReadonlyArray<string> = ['PasswordField/passwordStrength.composable.ts', 'Icon/iconsFull.composable.ts']
+
+/**
+ * Exports kept for the unit tests, never for a consumer (`_resetThemeForTesting`, `__clearQrCodeCache`, `resetCodeHighlighterForTesting`…):
+ * a leading underscore or a `ForTesting` suffix. They get no section on a composable page (#602 #603 #604).
+ */
+export const COMPOSABLE_TEST_HOOK = /^_|ForTesting$/

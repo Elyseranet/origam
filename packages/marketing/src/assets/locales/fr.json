@@ -3327,6 +3327,15 @@
                 "desc": "Les composants et composables du design system qui appellent ce composable, lus dans le code source.",
                 "kind_component": "composant",
                 "kind_composable": "composable"
+            },
+            "symbols": {
+                "eyebrow": "Même fichier",
+                "title": "Autres exports de ce fichier",
+                "desc": "Les jumeaux et helpers exportés à côté de ce composable, chacun avec sa signature, ses exemples et le code qui l'appelle.",
+                "params": "Paramètres",
+                "returns": "Retourne",
+                "examples": "Exemples",
+                "used_by": "Utilisé par"
             }
         }
     },

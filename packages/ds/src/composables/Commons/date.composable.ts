@@ -15,6 +15,9 @@ import { createInstance } from '../../utils/Commons/date.util'
  * createDate
  *
  * @description
+ * App-level factory called by `createOrigam()`: builds the date adapter instance (merged options, per-language BCP-47 locale table) that `useDate()` reads.
+ *
+ * @description
  * Fabrique installee au niveau app (voir `createOrigam()`), pas un hook de
  * composant : fusionne les `options` fournies avec un adaptateur par
  * defaut (`DateAdapter`) et une table de locales BCP-47 par langue (`fr`,

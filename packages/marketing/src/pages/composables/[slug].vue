@@ -246,6 +246,22 @@
         </catalog-band>
 
         <catalog-band
+          v-if="hasSymbols"
+          id="section-symbols"
+          class="composable-symbols"
+          :eyebrow="t('composables.detail.symbols.eyebrow', 'Same file')"
+          :title="t('composables.detail.symbols.title', 'Other exports of this file')"
+          :lead="t('composables.detail.symbols.desc', 'The twins and helpers exported next to this composable, each with its signature, its examples and the code that calls it.')"
+          data-cy="composable-symbols"
+        >
+          <composable-symbol
+            v-for="symbol in displayDoc?.symbols"
+            :key="symbol.name"
+            :symbol="symbol"
+          />
+        </catalog-band>
+
+        <catalog-band
           v-if="hasUsedBy"
           id="section-used-by"
           class="composable-used-by"
@@ -371,6 +387,7 @@
   const hasReturns = computed(() => (displayDoc.value?.returns?.length ?? 0) > 0)
   const hasExamples = computed(() => (displayDoc.value?.examples?.length ?? 0) > 0)
   const hasRelated = computed(() => (displayDoc.value?.related?.length ?? 0) > 0)
+  const hasSymbols = computed(() => (displayDoc.value?.symbols?.length ?? 0) > 0)
   const hasUsedBy = computed(() => (displayDoc.value?.usedBy?.length ?? 0) > 0)
   /** One line per consumer found in the code; past 12, « 12 of N » + « Show all N » (CatalogUsedBy). */
   const usedByEntries = computed(() => (displayDoc.value?.usedBy ?? []).map(ref => ({
@@ -420,6 +437,10 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
       id: 'section-examples',
       label: t('composables.detail.examples.title', 'Examples')
     })
+    if (hasSymbols.value) {
+      sections.push({ id: 'section-symbols', label: t('composables.detail.symbols.title', 'Other exports of this file') })
+      for (const symbol of displayDoc.value?.symbols ?? []) sections.push({ id: `symbol-${symbol.name}`, label: symbol.name })
+    }
     if (hasUsedBy.value) sections.push({
       id: 'section-used-by',
       label: t('composables.detail.used_by.title', 'Used by')

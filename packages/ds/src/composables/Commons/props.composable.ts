@@ -80,8 +80,9 @@ function pickDeclared (properties: object, declared: string[], excludes: string[
 }
 
 /*********************************************************
- * filterPropsOf — #1226
+ * filterPropsOf
  *
+ * @description
  * Same output as `childRef.value?.filterProps(props, excludes)`, but the child's
  * declared prop names are read from its STATIC component definition instead of
  * through a template ref. The ref is `undefined` on the server and during
@@ -98,8 +99,9 @@ export function filterPropsOf (
 }
 
 /*********************************************************
- * pickPassed — #1848 / #1854
+ * pickPassed
  *
+ * @description
  * Keeps, among relayed props, only those the consumer (or the theme) set on
  * the relaying component. Vue resolves every unset boolean-typed prop to
  * `false` and `withDefaults` fills the rest, so relaying `filterPropsOf`'s

@@ -11,7 +11,8 @@
  *     and the declaring file is a catalogued composable under the name the catalogue gives it.
  *
  * Input is caller-supplied (the catalogue's survivors after slug de-duplication), so a shadowed twin
- * (`DataTable/group.composable.ts` vs `Commons/group.composable.ts`) never inherits the other one's consumers.
+ * never inherits the other one's consumers. Every exported symbol of a file has its own list: the key is
+ * `${slug}#${symbolName}`, because the key of a symbol is (file, name), not the name alone.
  */
 
 import fs from 'node:fs'
@@ -61,9 +62,9 @@ function isReferenced (sf, local) {
 
 /**
  * @param {object} p
- * @param {{ file: string, slug: string, name: string }[]} p.composables survivors of the catalogue (absolute files)
+ * @param {{ file: string, slug: string, name: string, symbols?: string[] }[]} p.composables survivors of the catalogue (absolute files); `name` is the primary export, `symbols` the other exports of the file
  * @param {{ file: string, slug: string, name: string }[]} p.components   catalogue components (absolute files)
- * @returns {Map<string, { kind: 'component' | 'composable', slug: string, name: string }[]>} composable slug → consumers
+ * @returns {Map<string, { kind: 'component' | 'composable', slug: string, name: string }[]>} `slug#symbol` → consumers
  */
 export function computeComposableConsumers ({ composables, components }) {
     const options = {
@@ -102,21 +103,22 @@ export function computeComposableConsumers ({ composables, components }) {
         return sym.declarations?.[0]?.getSourceFile().fileName
     }
 
-    const result = new Map(composables.map(c => [c.slug, new Map()]))
+    const keyOf = (c, name) => `${c.slug}#${name}`
+    const result = new Map(composables.flatMap(c => [c.name, ...(c.symbols ?? [])].map(n => [keyOf(c, n), new Map()])))
     for (const { consumer, sf, imports } of parsed) {
         for (const imp of imports) {
             const declared = declaringFile(imp.resolved, imp.imported)
             const target = declared && byFile.get(path.resolve(declared))
-            if (!target || target.name !== imp.imported || target.slug === consumer.slug) continue
+            if (!target || ![target.name, ...(target.symbols ?? [])].includes(imp.imported) || target.slug === consumer.slug) continue
             if (!isReferenced(sf, imp.local)) continue
-            result.get(target.slug).set(`${consumer.kind}:${consumer.slug}`, { kind: consumer.kind, slug: consumer.slug, name: consumer.name })
+            result.get(keyOf(target, imp.imported)).set(`${consumer.kind}:${consumer.slug}`, { kind: consumer.kind, slug: consumer.slug, name: consumer.name })
         }
     }
 
     // Components first, then composables, each by name — a stable order, so the fixture dump does not churn.
     const rank = { component: 0, composable: 1 }
-    return new Map([...result].map(([slug, found]) => [
-        slug,
+    return new Map([...result].map(([key, found]) => [
+        key,
         [...found.values()].sort((a, b) => rank[a.kind] - rank[b.kind] || a.name.localeCompare(b.name)),
     ]))
 }

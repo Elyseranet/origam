@@ -208,6 +208,23 @@ async function replaceExamples (manager: EntityManager, entryId: string, rows) {
 }
 
 /**
+ * `kind_extra.symbols` — the other exported symbols of a composable file (#602 #603 #604) — is owned by the extraction:
+ * it is replaced as a whole, and absent when the file exports nothing else. The other keys of `kind_extra` are curated
+ * (`consumedInterfaces`) and are carried over untouched.
+ */
+async function syncSymbols (manager: EntityManager, entryId: string, symbols?: unknown[]) {
+    const counts = blankCounts()
+    const existing = await manager.findOneByOrFail(DocEntry, { id: entryId })
+    const { symbols: _old, ...rest } = (existing.kind_extra ?? {}) as Record<string, unknown>
+    const next = symbols?.length ? { ...rest, symbols } : rest
+    const value = Object.keys(next).length ? next : null
+    if (norm('kind_extra', value) === norm('kind_extra', existing.kind_extra)) { counts.unchanged++; return counts }
+    await manager.update(DocEntry, { id: entryId }, { kind_extra: value })
+    counts.updated++
+    return counts
+}
+
+/**
  * Ingest a full record (first seed): entry + every collection, mask 'all'.
  * Returns aggregated counts.
  */
@@ -242,6 +259,7 @@ export async function ingestSrc (manager: EntityManager, record, opts: {
     relations?: boolean
     examples?: boolean
     consumers?: boolean
+    symbols?: boolean
 } = {}) {
     const total = blankCounts()
     const { id, counts } = await upsertEntry(manager, record.entry, 'src', opts.entryCols ?? ENTRY_SRC)
@@ -254,6 +272,7 @@ export async function ingestSrc (manager: EntityManager, record, opts: {
         const extendsRels = (record.relations ?? []).filter(r => r.rel_type === 'extends')
         bump(total, await reconcile(manager, 'relations', id, extendsRels, 'src', 'extends'))
     }
+    if (opts.symbols) bump(total, await syncSymbols(manager, id, record.entry.kind_extra?.symbols))
     if (opts.consumers) {
         // Computed `used_by` edges (#602): scoped to that rel_type, so the curated `related` edges are never orphaned.
         const usedBy = (record.relations ?? []).filter(r => r.rel_type === 'used_by')
