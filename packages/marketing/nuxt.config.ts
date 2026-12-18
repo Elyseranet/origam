@@ -188,6 +188,8 @@ export default defineNuxtConfig({
         // Polices auto-hébergées (#761) — doit précéder les thèmes, qui se
         // contentent de référencer les familles par leur nom.
         '~/assets/css/fonts.css',
+        // #1130 — le module est `lite` par défaut : la feuille MDI n'est plus embarquée par `createOrigam`, le site la charge lui-même.
+        '@mdi/font/css/materialdesignicons.css',
         'origam/tokens/css/dark',
         '~/assets/css/themes/_shared.css',
         '~/assets/css/base.css',

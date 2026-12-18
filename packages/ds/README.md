@@ -55,6 +55,13 @@ export default defineNuxtConfig({
 })
 ```
 
+The module is **lite by default** (#1130): only the components a template uses
+are bundled, with their CSS, and the entry stylesheet no longer carries every
+component's CSS (3 components: 1.29 MB -> 153 KB raw, 164 KB -> 18 KB gzip).
+Consequences: directives are not registered globally, and the MDI icon font is
+opt-in (`css: ['@mdi/font/css/materialdesignicons.css']`, or SVG icons). Set
+`origam: { lite: false }` to get the full build back.
+
 ## Theming
 
 - **Multi-theme, two axes** — `data-theme` (brand) × `data-mode`

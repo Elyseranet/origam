@@ -134,8 +134,10 @@ export interface IOrigamNuxtModuleOptions {
      * #1911 — the entry stylesheet carries only the baseline tokens (semantic, primitive, and the component tokens the utilities sheet reads); each origam component brings its own component tokens with it, found in its SFC and in the DS modules it imports.
      * @description
      * Consequence: application CSS that reads a component token (`var(--origam-card---padding)`) on a page that never renders that component gets nothing, and its `var()` fallback applies. List the family in `lite: { includeTokens: ['card'] }` to keep it in the entry stylesheet; an unknown family fails the build.
+     * @description
+     * #1130 — `lite` is the DEFAULT. Set `lite: false` to get the previous full build: every component, every directive (globally registered) and the MDI stylesheet in the entry.
      *
-     * @default false
+     * @default true
      ********************************************************/
     lite?: boolean | IOrigamLiteOptions
 
@@ -143,7 +145,7 @@ export interface IOrigamNuxtModuleOptions {
      * include (#1384)
      *
      * @description
-     * Only meaningful with `lite` and `autoImport`: names of the components Nuxt may auto-import (`['OrigamBtn', 'OrigamTitle']`). When omitted, every component stays available on demand. An unknown name fails the build.
+     * Only meaningful with `lite` and `autoImport`: names of the components Nuxt may auto-import (`['OrigamBtn', 'OrigamTitle']`). When omitted, every component stays available on demand and only the ones a template uses are bundled. An unknown name fails the build.
      *
      * @default undefined
      ********************************************************/
