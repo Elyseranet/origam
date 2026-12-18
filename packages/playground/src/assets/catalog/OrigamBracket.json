@@ -61,6 +61,18 @@
       "source": "types"
     },
     {
+      "name": "connectors",
+      "label": "connectors",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "defaultValue": true,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "description": "Connectors",
+      "source": "types"
+    },
+    {
       "name": "showScores",
       "label": "showScores",
       "tsType": "boolean | undefined",

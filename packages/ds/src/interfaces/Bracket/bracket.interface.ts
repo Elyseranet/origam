@@ -66,6 +66,14 @@ export interface IBracketProps extends ICommonsComponentProps, ITagProps, IDensi
      * @default true
      */
     showRoundTitles?: boolean
+    /*********************************************************
+     * Connectors
+     *
+     * @description
+     * Draw the connector links between matches. `false` hides them all
+     * (the `connector` slot is then not rendered either). Default `true`.
+     ********************************************************/
+    connectors?: boolean
     /**
      * Toggle the score column on each competitor row.
      *

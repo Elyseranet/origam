@@ -166,7 +166,7 @@
 			font-weight: var(--origam-bracket-round-title---font-weight, 600);
 			letter-spacing: var(--origam-bracket-round-title---letter-spacing, 0.04em);
 			text-transform: var(--origam-bracket-round-title---text-transform, uppercase);
-			text-align: center;
+			text-align: var(--origam-bracket-round-title---text-align, center);
 		}
 
 		&__matches {
