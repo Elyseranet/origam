@@ -16,6 +16,20 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.29] - 2026-12-18
+
+### Added
+- `OrigamList` sait limiter l'affichage et déplier le reste (#1171).
+  - Nouvelles props et nouveau slot : `limit` (pour `items` uniquement), `v-model:expanded`, et le slot `#show-all` qui reçoit `{ expanded, toggle, hiddenCount, total, controls }`.
+  - Le bouton par défaut est un `OrigamBtn` placé après la liste, avec `aria-expanded` et `aria-controls`. Le focus reste sur le bouton.
+  - Les libellés par défaut sont traduits, en anglais et en français (`origam.list.show_all`, `origam.list.show_fewer`).
+  - Seule l'apparition des lignes est animée, en CSS, et l'animation est coupée sous `prefers-reduced-motion`.
+  - Sans `limit`, ou si `limit` couvre tous les items, le DOM de la liste ne change pas.
+- `OrigamList` accepte `columns` et `gap`, sous les mêmes formes qu'`OrigamGrid`, pour disposer ses items en colonnes sans les sortir de la liste (#1170).
+
+### Changed
+- `OrigamMenu` n'expose pas `limit`, `expanded` ni `columns`, hérités d'`IListProps`.
+
 ## [2.50.28] - 2026-12-18
 
 ### Changed
