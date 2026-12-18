@@ -16,6 +16,15 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.28] - 2026-12-18
+
+### Changed
+- **Rupture.** Le module Nuxt est désormais en mode `lite` par défaut (#1130). Seuls les composants utilisés dans les templates sont embarqués, avec leur CSS. Mesuré sur une app Nuxt 4 qui utilise 3 composants : la feuille d'entrée passe de 1,29 Mo à 153 ko brut, et de 164 ko à 18 ko en gzip. Ce que ça change pour vous :
+  - Les directives (`v-ripple`, `v-contrast`, `v-hover`, `v-intersect`, `v-touch`, `v-click-outside`) ne sont plus enregistrées globalement.
+  - La police d'icônes MDI n'est plus embarquée. Ajoutez `css: ['@mdi/font/css/materialdesignicons.css']`, ou utilisez des icônes SVG.
+  - Un jeton de composant lu par le CSS de l'application, sur une page qui ne rend pas ce composant, tombe sur le repli de son `var()`. `lite: { includeTokens: [...] }` permet de le garder.
+  - Pour retrouver le build complet : `origam: { lite: false }`.
+
 ## [2.50.27] - 2026-12-17
 
 ### Fixed
