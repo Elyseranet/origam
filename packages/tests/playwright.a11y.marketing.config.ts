@@ -55,7 +55,10 @@ export default defineConfig({
     ],
 
     webServer: {
-        command: 'NUXT_IGNORE_LOCK=1 npm run dev -w @origam/marketing',
+        // #1822 — `MARKETING_SERVE_BUILD=1` (CI) sert le build de production, comme `playwright.marketing.config.ts`.
+        command: process.env.MARKETING_SERVE_BUILD === '1'
+            ? 'PORT=3000 node packages/marketing/.output/server/index.mjs'
+            : 'NUXT_IGNORE_LOCK=1 npm run dev -w @origam/marketing',
         cwd: REPO_ROOT,
         url: 'http://localhost:3000',
         reuseExistingServer: true,
