@@ -16,6 +16,19 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.32] - 2026-12-18
+
+### Fixed
+- Les props `padding`, `margin` et `elevation` à valeur d'échelle gagnent désormais toujours sur la règle par défaut du composant, quel que soit l'ordre des feuilles (#2025). Depuis la 2.50.31, l'utilitaire et la règle par défaut étaient à égalité de spécificité, si bien que la prop peignait avec Vite et restait sans effet avec Nuxt en lite.
+  - `usePadding` et `useMargin` émettent en plus une déclaration inline : `var(--origam-space---N, …)`.
+  - Drawer, List et le `__shadow` d'ExpansionPanel lient `elevationStyles`.
+  - **Changement de rendu** : des props qui ne peignaient pas s'appliquent maintenant. Mesuré avec `padding=6`, `margin=6` et `elevation=md` : 20 valeurs dans 5 composants (Btn, Chip, Col, SliderField, Stepper).
+
+### Documentation
+- La JSDoc des composables est la source de la doc de référence : description, exemples, et sur chaque page la liste « Utilisé par », calculée à partir des imports (#602, #603, #604).
+  - 77 composables ont un premier paragraphe en anglais.
+  - Plus de 90 `@example` vérifiés à la compilation.
+  - Les en-têtes en double sont retirés.
 ## [2.50.31] - 2026-12-18
 
 ### Fixed
