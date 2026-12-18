@@ -69,7 +69,7 @@ const DEFAULTS: Required<IOrigamNuxtModuleOptions> = {
     prefix: 'Origam',
     locale: {},
     icons: {},
-    lite: false,
+    lite: true,
     include: []
 }
 

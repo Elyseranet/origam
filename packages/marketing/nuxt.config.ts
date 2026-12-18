@@ -100,6 +100,8 @@ export default defineNuxtConfig({
     ],
 
     origam: {
+        // #1130 — le module est `lite` par défaut. Le site reste en build complet : en lite, 3 shards e2e marketing sont rouges (home-themes, home-cta-sunset, marketing-playground-host), cause non isolée.
+        lite: false,
         // ⛔ Le site n'a PLUS de sélecteur de thème de marque : il rend toujours
         // `enso` (#1649, décision propriétaire ; il rendait `origam` depuis #1515,
         // 2026-11-26). `origam` reste la copie neutre du DS et la marque de
