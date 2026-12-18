@@ -20,6 +20,7 @@
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import url from 'node:url'
+import { parseJsDocBlock } from '../src/utils/jsdoc-block.util.ts'
 import { COMPOSABLE_FILES_WITHOUT_USE_EXPORT, DOMAINS, TS_DOMAINS, FN_KINDS, SLUG_STYLE } from '../src/consts/doc-extract.const.ts'
 
 const require = createRequire(import.meta.url)
@@ -129,17 +130,16 @@ export function relSourcePath (file) {
     return path.relative(repoRoot, file).split(path.sep).join('/')
 }
 
-function getJsDoc (node) {
-    const jsdoc = ts.getJSDocCommentsAndTags(node)
-    for (const j of jsdoc) {
-        if (ts.isJSDoc(j)) {
-            const comment = typeof j.comment === 'string'
-                ? j.comment
-                : ts.getTextOfJSDocComment(j.comment) || ''
-            return comment.trim()
-        }
+/** The DS block banners (`/*****` name, `@description`, `@example`): see jsdoc-block.util.ts. */
+function getJsDocBlock (node) {
+    for (const j of ts.getJSDocCommentsAndTags(node)) {
+        if (ts.isJSDoc(j)) return parseJsDocBlock(j.getText())
     }
-    return ''
+    return { description: '', examples: [] }
+}
+
+function getJsDoc (node) {
+    return getJsDocBlock(node).description
 }
 
 function printNode (printer, sourceFile, node) {
@@ -377,7 +377,7 @@ export function extractFile (domainKey, file, program, checker) {
                 if (!ts.isIdentifier(decl.name)) continue
                 const init = decl.initializer
                 if (init && (ts.isArrowFunction(init) || ts.isFunctionExpression(init))) {
-                    results.push(buildUtilEntry(sf, checker, decl.name.text, init, category, sourceFile, getJsDoc(node), 'const', slugStyle, kind))
+                    results.push({ ...buildUtilEntry(sf, checker, decl.name.text, init, category, sourceFile, getJsDoc(node), 'const', slugStyle, kind), jsdocExamples: getJsDocBlock(node).examples })
                 }
             }
         }
@@ -390,6 +390,7 @@ export function extractFile (domainKey, file, program, checker) {
         // JSDoc lives on the first declaration (overload) in TS.
         const jsdoc = getJsDoc(decls[0])
         const entry = buildUtilEntry(sf, checker, name, impl, category, sourceFile, jsdoc, 'function', slugStyle, kind)
+        entry.jsdocExamples = getJsDocBlock(decls[0]).examples
         if (overloads.length > 0) {
             // Signature = the PUBLIC overload declarations only (the implementation
             // signature is internal and often widened by default values, so it is

@@ -19,7 +19,7 @@
 import type { EntityManager } from 'typeorm'
 import { In, IsNull } from 'typeorm'
 
-import { DocEntry, DocRelation } from '../src/server/db/entities/index.ts'
+import { DocEntry, DocExample, DocRelation } from '../src/server/db/entities/index.ts'
 import { NULL_KEY, ENTRY_SRC, ENTRY_EDIT, CHILD_SPECS, SEED_COLLECTIONS, SRC_COLLECTIONS } from '../src/consts/doc-upsert.const.ts'
 
 const blankCounts = () => ({ created: 0, updated: 0, unchanged: 0, orphaned: 0 })
@@ -177,6 +177,37 @@ async function reconcile (manager, specName, entryId, rows, mask, relTypeScope) 
 }
 
 /**
+ * The examples of an entry are REPLACED by the source ones (JSDoc `@example`, #602): same position is updated in
+ * place, a missing position is inserted, a surplus position is deleted. Called only when the source has at least one
+ * example, so an entry whose JSDoc carries none keeps the curated rows of the seed.
+ */
+async function replaceExamples (manager: EntityManager, entryId: string, rows) {
+    const counts = blankCounts()
+    const existing = new Map((await manager.find(DocExample, { where: { entry_id: entryId } })).map(r => [r.position, r]))
+    for (const row of rows) {
+        const ex = existing.get(row.position)
+        if (!ex) {
+            await manager.insert(DocExample, { entry_id: entryId, ...row })
+            counts.created++
+            continue
+        }
+        const patch = diffPatch(row, ex, ['title_key', 'title_fallback', 'code', 'lang'])
+        if (Object.keys(patch).length) {
+            await manager.update(DocExample, { id: ex.id }, patch)
+            counts.updated++
+        } else {
+            counts.unchanged++
+        }
+        existing.delete(row.position)
+    }
+    for (const ex of existing.values()) {
+        await manager.delete(DocExample, { id: ex.id })
+        counts.orphaned++
+    }
+    return counts
+}
+
+/**
  * Ingest a full record (first seed): entry + every collection, mask 'all'.
  * Returns aggregated counts.
  */
@@ -209,10 +240,12 @@ export async function ingestSrc (manager: EntityManager, record, opts: {
     entryCols?: string[]
     collections?: string[]
     relations?: boolean
+    examples?: boolean
 } = {}) {
     const total = blankCounts()
     const { id, counts } = await upsertEntry(manager, record.entry, 'src', opts.entryCols ?? ENTRY_SRC)
     bump(total, counts)
+    if (opts.examples) bump(total, await replaceExamples(manager, id, record.examples ?? []))
     for (const name of opts.collections ?? SRC_COLLECTIONS) {
         bump(total, await reconcile(manager, name, id, record[name] ?? [], 'src'))
     }
