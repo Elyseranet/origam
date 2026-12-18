@@ -1737,7 +1737,7 @@
     {
       "name": "update:sortBy",
       "label": "update:sortBy",
-      "payloadType": "[value: IDataTableSortItem[]]",
+      "payloadType": "[value: readonly IDataTableSortItem[]]",
       "source": "types"
     },
     {
