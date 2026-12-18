@@ -27,7 +27,7 @@ export interface IDataTableHeadersProps extends ICommonsComponentProps, IColorPr
 export interface IDataTableHeadersSlotProps {
     headers: Array<Array<IInternalDataTableHeader>>
     columns: Array<IInternalDataTableHeader>
-    sortBy: UnwrapRef<Ref<Array<IDataTableSortItem>>>
+    sortBy: UnwrapRef<Ref<ReadonlyArray<IDataTableSortItem>>>
     someSelected: UnwrapRef<ComputedRef<boolean>>
     allSelected: UnwrapRef<ComputedRef<boolean>>
     toggleSort: (column: IInternalDataTableHeader) => void

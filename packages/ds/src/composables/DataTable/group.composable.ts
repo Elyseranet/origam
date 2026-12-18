@@ -27,7 +27,7 @@ import type { IDataTableSortItem } from '../../interfaces/DataTable/sort.interfa
  * ```
  ********************************************************/
 export function createGroupBy (props: IDataTableGroupProps) {
-    const groupBy = useVModel(props, 'groupBy', [])
+    const groupBy = useVModel(props, 'groupBy', []) as Ref<ReadonlyArray<IDataTableSortItem>>
 
     return {groupBy}
 }
@@ -55,8 +55,8 @@ export function createGroupBy (props: IDataTableGroupProps) {
  * ```
  ********************************************************/
 export function provideGroupBy (options: {
-    groupBy: Ref<Array<IDataTableSortItem>>,
-    sortBy: Ref<Array<IDataTableSortItem>>
+    groupBy: Ref<ReadonlyArray<IDataTableSortItem>>,
+    sortBy: Ref<ReadonlyArray<IDataTableSortItem>>
 }): IDataTableProvideGroup {
     const {groupBy, sortBy} = options
     const opened = ref(new Set<string>())

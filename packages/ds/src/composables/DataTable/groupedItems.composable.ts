@@ -33,7 +33,7 @@ import { flattenItems, groupItems } from '../../utils/DataTable/group.util'
  ********************************************************/
 export function useGroupedItems<T extends IDataTableGroupableItem> (
     items: ComputedRef<Array<T>>,
-    groupBy: Ref<Array<IDataTableSortItem>>,
+    groupBy: Ref<ReadonlyArray<IDataTableSortItem>>,
     opened: Ref<Set<string>>
 ) {
     const flatItems = computed(() => {

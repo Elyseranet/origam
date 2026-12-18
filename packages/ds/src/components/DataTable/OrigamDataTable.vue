@@ -171,7 +171,6 @@
 	import type { IDataTableGroup, IDataTableGroupableItem } from '../../interfaces/DataTable/group.interface'
 	import type { IDataTableProps, IDataTableEmits, IDataTableSlots } from '../../interfaces/DataTable/data-table.interface'
 	import type { IDataTableSelectableItem } from '../../interfaces/DataTable/select.interface'
-	import type { IDataTableSortItem } from '../../interfaces/DataTable/sort.interface'
 
 
 
@@ -226,7 +225,7 @@
 		sortRawFunctions,
 		filterFunctions
 	} = createHeaders(props, {
-		groupBy: groupBy as unknown as Ref<Array<IDataTableSortItem>>,
+		groupBy,
 		showSelect: toRef(props, 'showSelect'),
 		showExpand: toRef(props, 'showExpand')
 	})
@@ -245,16 +244,8 @@
 		customKeyFilter: filterFunctions
 	})
 
-	const {toggleSort} = provideSort({sortBy, multiSort, mustSort, page} as unknown as {
-		sortBy: Ref<Array<IDataTableSortItem>>,
-		multiSort: Ref<boolean>,
-		mustSort: Ref<boolean>,
-		page: Ref | undefined
-	})
-	const {sortByWithGroups, opened, extractRows, isGroupOpen, toggleGroup} = provideGroupBy({
-		groupBy,
-		sortBy
-	} as unknown as { groupBy: Ref<Array<IDataTableSortItem>>, sortBy: Ref<Array<IDataTableSortItem>> })
+	const {toggleSort} = provideSort({sortBy, multiSort, mustSort, page})
+	const {sortByWithGroups, opened, extractRows, isGroupOpen, toggleGroup} = provideGroupBy({groupBy, sortBy})
 
 	const {t, current: locale} = useLocale()
 
@@ -264,7 +255,7 @@
 		sortRawFunctions,
 		locale
 	})
-	const {flatItems} = useGroupedItems(sortedItems, groupBy as unknown as Ref<Array<IDataTableSortItem>>, opened)
+	const {flatItems} = useGroupedItems(sortedItems, groupBy, opened)
 	const itemsLength = computed(() => flatItems.value.length)
 
 	const {startIndex, stopIndex, pageCount, setItemsPerPage} = providePagination({page, itemsPerPage, itemsLength})
@@ -293,8 +284,8 @@
 	useOptions({
 		page,
 		itemsPerPage,
-		sortBy: sortBy as unknown as Ref<Array<IDataTableSortItem>>,
-		groupBy: groupBy as unknown as Ref<Array<IDataTableSortItem>>,
+		sortBy,
+		groupBy,
 		search
 	})
 

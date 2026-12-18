@@ -40,7 +40,7 @@ export function useSortedItems<T extends IInternalItem> (
         customKeySort: TDataTableCompareFunction | undefined
     },
     items: Ref<T[]>,
-    sortBy: Ref<Array<IDataTableSortItem>>,
+    sortBy: Ref<ReadonlyArray<IDataTableSortItem>>,
     options?: {
         transform?: (item: T) => Record<string, unknown>
         sortFunctions?: Ref<Record<string, TDataTableCompareFunction> | undefined>

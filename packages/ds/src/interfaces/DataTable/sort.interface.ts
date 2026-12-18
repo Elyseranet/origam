@@ -19,7 +19,7 @@ export interface IDataTableSortItem {
 }
 
 export interface IDataTableProvideSort {
-    sortBy: Ref<Array<IDataTableSortItem>>
+    sortBy: Ref<ReadonlyArray<IDataTableSortItem>>
     toggleSort: (column: IInternalDataTableHeader) => void
     isSorted: (column: IInternalDataTableHeader) => boolean
 }
