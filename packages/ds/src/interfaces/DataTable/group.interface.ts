@@ -33,7 +33,7 @@ export interface IDataTableProvideGroup {
     sortByWithGroups: ComputedRef<Array<IDataTableSortItem>>
     toggleGroup: (group: IDataTableGroup) => void
     opened: Ref<Set<string> & Omit<Set<string>, keyof Set<any>>>
-    groupBy: Ref<Array<IDataTableSortItem>>
+    groupBy: Ref<ReadonlyArray<IDataTableSortItem>>
     extractRows: (items: Array<IDataTableGroupableItem | IDataTableGroup<IDataTableGroupableItem>>) => Array<IDataTableGroupableItem>
     isGroupOpen: (group: IDataTableGroup) => boolean
 }

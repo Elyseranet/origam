@@ -19,7 +19,7 @@ export const ORIGAM_DATA_TABLE_GROUP_KEY: InjectionKey<{
     toggleGroup: (group: IDataTableGroup) => void
     isGroupOpen: (group: IDataTableGroup) => boolean
     sortByWithGroups: Ref<Array<IDataTableSortItem>>
-    groupBy: Ref<Array<IDataTableSortItem>>
+    groupBy: Ref<ReadonlyArray<IDataTableSortItem>>
     extractRows: (items: Array<IDataTableItem | IDataTableGroup<IDataTableItem>>) => Array<IDataTableItem>
 }> = Symbol.for('origam:data-table-group')
 
@@ -189,7 +189,7 @@ export const allSelectStrategy: IDataTableSelectStrategy = {
 }
 
 export const ORIGAM_DATA_TABLE_SORT_KEY: InjectionKey<{
-    sortBy: Ref<Array<IDataTableSortItem>>
+    sortBy: Ref<ReadonlyArray<IDataTableSortItem>>
     toggleSort: (column: IInternalDataTableHeader) => void
     isSorted: (column: IInternalDataTableHeader) => boolean
 }> = Symbol.for('origam:data-table-sort')

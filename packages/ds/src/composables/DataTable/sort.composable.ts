@@ -28,9 +28,9 @@ import type { IDataTableProvideSort, IDataTableSortItem, IDataTableSortProps } f
  * ```
  ********************************************************/
 export function createSort (props: IDataTableSortProps) {
-    const sortBy = useVModel(props, 'sortBy', [])
-    const mustSort = toRef(props, 'mustSort')
-    const multiSort = toRef(props, 'multiSort')
+    const sortBy = useVModel(props, 'sortBy', []) as Ref<ReadonlyArray<IDataTableSortItem>>
+    const mustSort = toRef(props, 'mustSort', false)
+    const multiSort = toRef(props, 'multiSort', false)
 
     return {sortBy, mustSort, multiSort}
 }
@@ -62,7 +62,7 @@ export function createSort (props: IDataTableSortProps) {
  * ```
  ********************************************************/
 export function provideSort (options: {
-    sortBy: Ref<Array<IDataTableSortItem>>
+    sortBy: Ref<ReadonlyArray<IDataTableSortItem>>
     mustSort: Ref<boolean>
     multiSort: Ref<boolean>
     page?: Ref<number>

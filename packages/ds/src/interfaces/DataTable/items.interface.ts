@@ -64,7 +64,7 @@ export interface IDataTableHeaderCellColumnSlot {
     selectAll: (value: boolean) => void
     isSorted: (column: IInternalDataTableHeader) => boolean
     toggleSort: (column: IInternalDataTableHeader) => void
-    sortBy: Array<IDataTableSortItem>
+    sortBy: ReadonlyArray<IDataTableSortItem>
     someSelected: boolean
     allSelected: boolean
     getSortIcon: (column: IInternalDataTableHeader) => TIcon | undefined

@@ -79,7 +79,7 @@ function compareBySortItem<T extends IInternalItem> (
  */
 export function sortItems<T extends IInternalItem> (
     items: T[],
-    sortByItems: Array<IDataTableSortItem>,
+    sortByItems: ReadonlyArray<IDataTableSortItem>,
     options?: IDataTableSortItemsOptions<T>
 ): T[] {
     const transformedItems = items.map(item => (

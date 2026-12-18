@@ -53,8 +53,8 @@ export function useOptions ({
                             }: {
     page: Ref<number>
     itemsPerPage: Ref<number>
-    sortBy: Ref<Array<IDataTableSortItem>>
-    groupBy: Ref<Array<IDataTableSortItem>>
+    sortBy: Ref<ReadonlyArray<IDataTableSortItem>>
+    groupBy: Ref<ReadonlyArray<IDataTableSortItem>>
     search: Ref<string | undefined>
 }) {
     const vm = getCurrentInstance('OrigamDataTable')

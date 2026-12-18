@@ -84,7 +84,7 @@ function registerHeaderFunctions (
 export function createHeaders (
     props: IDataTableHeaderProps,
     options?: {
-        groupBy?: Ref<Array<IDataTableSortItem>>
+        groupBy?: Ref<ReadonlyArray<IDataTableSortItem>>
         showSelect?: Ref<boolean>
         showExpand?: Ref<boolean>
     }
