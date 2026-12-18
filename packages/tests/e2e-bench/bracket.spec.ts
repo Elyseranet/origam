@@ -294,3 +294,43 @@ test.describe('OrigamBracketRound — slots', () => {
         await expect(page.locator('.origam-bracket-competitor')).toHaveCount(0)
     })
 })
+
+test.describe('OrigamBracket — layout tokens (#1282)', () => {
+    const measure = (page: Page) => page.evaluate(() => {
+        const tree = document.querySelector('.origam-bracket__tree') as HTMLElement
+        const round = document.querySelector('.origam-bracket__round') as HTMLElement
+        const title = round.querySelector('.origam-bracket-round__title') as HTMLElement
+        return {
+            roundWidth: round.getBoundingClientRect().width,
+            roundMinHeight: getComputedStyle(round).minHeight,
+            treeWidth: tree.getBoundingClientRect().width,
+            container: (tree.parentElement as HTMLElement).clientWidth,
+            titleAlign: getComputedStyle(title).textAlign
+        }
+    })
+
+    test('defaults unchanged, then tokens set on the bracket reshape the layout', async ({ page }) => {
+        await openBench(page, playgroundScene())
+        await expect(page.locator('.origam-bracket__round').first()).toBeVisible()
+
+        const before = await measure(page)
+        expect(before.roundWidth).toBe(240)
+        expect(before.roundMinHeight).not.toBe('0px')
+        expect(before.titleAlign).toBe('center')
+
+        await page.locator('.origam-bracket').first().evaluate(el => {
+            el.style.setProperty('--origam-bracket-tree---width', '100%')
+            el.style.setProperty('--origam-bracket-round---width', 'auto')
+            el.style.setProperty('--origam-bracket-round---flex', '1 1 0')
+            el.style.setProperty('--origam-bracket-round---min-height', '0px')
+            el.style.setProperty('--origam-bracket-round-title---text-align', 'start')
+        })
+        await page.waitForTimeout(300)
+
+        const after = await measure(page)
+        expect(after.roundMinHeight).toBe('0px')
+        expect(after.titleAlign).toBe('start')
+        expect(after.roundWidth).not.toBe(240)
+        expect(after.treeWidth).toBeLessThanOrEqual(after.container)
+    })
+})

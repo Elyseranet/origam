@@ -258,7 +258,7 @@
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useTypography } from '../../composables/Commons/typography.composable'
 
-	import { BRACKET_DEFAULT_MATCH_GAP, BRACKET_DEFAULT_MATCH_HEIGHT, BRACKET_DEFAULT_MATCH_WIDTH, BRACKET_DEFAULT_ROUND_GAP } from '../../consts/Bracket/bracket.const'
+	import { BRACKET_DEFAULT_MATCH_GAP, BRACKET_DEFAULT_MATCH_HEIGHT, BRACKET_DEFAULT_ROUND_GAP } from '../../consts/Bracket/bracket.const'
 
 	import { BRACKET_ROUND_SIDE } from '../../enums/Bracket/bracket-round.enum'
 	import { BRACKET_VARIANT } from '../../enums/Bracket/bracket.enum'
@@ -524,7 +524,7 @@
 	 *
 	 * @description
 	 * Pure-function path computation. Each round occupies one
-	 * column of width `matchWidth`. Matches inside a round are
+	 * column of width `--origam-bracket-round---width` (240px). Matches inside a round are
 	 * evenly spaced — the spacing doubles at each round so the
 	 * tree branches classically.
 	 *
@@ -532,7 +532,6 @@
 	 * traversal to the centre of the target match + horizontal
 	 * entry (16px).
 	 ********************************************************/
-	const matchWidth = BRACKET_DEFAULT_MATCH_WIDTH
 	const matchHeight = BRACKET_DEFAULT_MATCH_HEIGHT
 	const baseGap = BRACKET_DEFAULT_MATCH_GAP
 	const roundGap = BRACKET_DEFAULT_ROUND_GAP
@@ -543,10 +542,10 @@
 	 * Round thickness — direction-aware
 	 *
 	 * @description
-	 * In horizontal mode each round is a column of width `matchWidth`
+	 * In horizontal mode each round is a column of width `--origam-bracket-round---width` (240px)
 	 * (~240 px). In vertical mode each round is a row whose thickness
 	 * controls how compact the bracket is vertically AND where the SVG
-	 * connectors anchor. Using `matchWidth` (240) leaves a lot of empty
+	 * connectors anchor. Using 240 leaves a lot of empty
 	 * space below every match card; using a tighter value keeps the
 	 * connectors aligned with the cards while shrinking the layout.
 	 ********************************************************/
@@ -807,14 +806,8 @@
 	)
 
 	const roundStyleFor = (_index: number): StyleValue => {
-		const minHeight = `${totalHeight.value}px`
-
 		if (isHorizontal.value) {
-			return {
-				minHeight,
-				width: `${matchWidth}px`,
-				flex: '0 0 auto'
-			}
+			return {'--origam-bracket-round---auto-min-height': `${totalHeight.value}px`}
 		}
 
 		return {
@@ -1034,11 +1027,17 @@
 			display: flex;
 			position: relative;
 			gap: var(--origam-bracket---round-gap, 48px);
-			width: max-content;
+			width: var(--origam-bracket-tree---width, max-content);
 
 			&--direction-horizontal {
 				flex-direction: row;
 				align-items: stretch;
+
+				> .origam-bracket__round {
+					flex: var(--origam-bracket-round---flex, 0 0 auto);
+					width: var(--origam-bracket-round---width, 240px);
+					min-height: var(--origam-bracket-round---min-height, var(--origam-bracket-round---auto-min-height));
+				}
 			}
 
 			&--direction-vertical {
