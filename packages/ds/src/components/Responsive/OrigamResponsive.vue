@@ -137,22 +137,26 @@
 		scoped
 >
 	.origam-responsive {
-		display: var(--origam-responsive---display);
-		flex: var(--origam-responsive---flex);
-		flex-direction: var(--origam-responsive---flex-direction);
-		max-height: var(--origam-responsive---max-height);
-		max-width: var(--origam-responsive---max-width);
-		min-width: var(--origam-responsive---min-width);
-		min-height: var(--origam-responsive---min-height);
-		overflow: var(--origam-responsive---overflow);
-		position: var(--origam-responsive---position);
-		width: var(--origam-responsive---width);
-		height: var(--origam-responsive---height);
+		@at-root :global(#{&}) {
+			display: var(--origam-responsive---display);
+			flex: var(--origam-responsive---flex);
+			flex-direction: var(--origam-responsive---flex-direction);
+			max-height: var(--origam-responsive---max-height);
+			max-width: var(--origam-responsive---max-width);
+			min-width: var(--origam-responsive---min-width);
+			min-height: var(--origam-responsive---min-height);
+			overflow: var(--origam-responsive---overflow);
+			position: var(--origam-responsive---position);
+			width: var(--origam-responsive---width);
+			height: var(--origam-responsive---height);
+		}
 
 		&__content {
-			flex: var(--origam-responsive__content---flex);
-			max-width: var(--origam-responsive__content---max-width);
-			margin: var(--origam-responsive__content---margin);
+			@at-root :global(#{&}) {
+				flex: var(--origam-responsive__content---flex);
+				max-width: var(--origam-responsive__content---max-width);
+				margin: var(--origam-responsive__content---margin);
+			}
 		}
 	}
 </style>

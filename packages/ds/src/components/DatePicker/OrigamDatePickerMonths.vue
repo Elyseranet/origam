@@ -177,17 +177,21 @@
 		scoped
 >
 	.origam-date-picker-months {
-		height: 288px;
+		@at-root :global(#{&}) {
+			height: 288px;
+		}
 
 		&__content {
-			align-items: center;
-			display: grid;
-			flex: 1 1;
-			height: inherit;
-			justify-content: space-around;
-			grid-template-columns: repeat(2, 1fr);
-			grid-gap: 0px 24px;
-			padding-inline: 36px;
+			@at-root :global(#{&}) {
+				align-items: center;
+				display: grid;
+				flex: 1 1;
+				height: inherit;
+				justify-content: space-around;
+				grid-template-columns: repeat(2, 1fr);
+				grid-gap: 0px 24px;
+				padding-inline: 36px;
+			}
 
 			:deep(.origam-btn) {
 				text-transform: none;

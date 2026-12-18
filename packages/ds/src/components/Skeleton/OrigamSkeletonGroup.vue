@@ -96,7 +96,9 @@
 		scoped
 >
 	.origam-skeleton-group {
-		display: grid;
-		gap: var(--origam-skeleton---gap);
+		@at-root :global(#{&}) {
+			display: grid;
+			gap: var(--origam-skeleton---gap);
+		}
 	}
 </style>

@@ -302,18 +302,22 @@
 	}
 
 	.origam-qr-code__title {
-		margin: 0;
-		font: 600 0.875rem/1.2 inherit;
-		text-align: center;
-		color: inherit;
-		line-height: 1.2;
-		align-self: stretch;
+		@at-root :global(#{&}) {
+			margin: 0;
+			font: 600 0.875rem/1.2 inherit;
+			text-align: center;
+			color: inherit;
+			line-height: 1.2;
+			align-self: stretch;
+		}
 	}
 
 	.origam-qr-code__svg-host {
-		display: block;
-		aspect-ratio: 1;
-		position: relative;
+		@at-root :global(#{&}) {
+			display: block;
+			aspect-ratio: 1;
+			position: relative;
+		}
 
 		:deep(svg) {
 			display: block;
@@ -323,17 +327,19 @@
 	}
 
 	.origam-qr-code__center {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-		width: 20%;
-		height: 20%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 4px;
-		pointer-events: none;
+		@at-root :global(#{&}) {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 20%;
+			height: 20%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 4px;
+			pointer-events: none;
+		}
 	}
 
 	.origam-qr-code__center-avatar,

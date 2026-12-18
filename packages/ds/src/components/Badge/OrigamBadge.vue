@@ -347,46 +347,50 @@
 	.origam-badge {
 		$this: &;
 
-		display: inline-flex;
-		line-height: 1;
+		@at-root :global(#{&}) {
+			display: inline-flex;
+			line-height: 1;
+		}
 
 		&__badge {
-			align-items: center;
-			justify-content: center;
-			display: inline-flex;
-			gap: var(--origam-badge__badge---gap, 2px);
+			@at-root :global(#{&}) {
+				align-items: center;
+				justify-content: center;
+				display: inline-flex;
+				gap: var(--origam-badge__badge---gap, 2px);
 
-			position: var(--origam-badge__badge---position);
-			pointer-events: var(--origam-badge__badge---pointer-events);
-			transition: var(--origam-badge__badge---transition-property) var(--origam-badge__badge---transition-duration) var(--origam-badge__badge---transition-timing-function);
+				position: var(--origam-badge__badge---position);
+				pointer-events: var(--origam-badge__badge---pointer-events);
+				transition: var(--origam-badge__badge---transition-property) var(--origam-badge__badge---transition-duration) var(--origam-badge__badge---transition-timing-function);
 
-			border-width: var(--origam-badge__badge---border-width);
-			border-style: var(--origam-badge__badge---border-style);
-			border-color: var(--origam-badge__badge---border-color);
-			border-radius: var(--origam-badge__badge---border-radius);
+				border-width: var(--origam-badge__badge---border-width);
+				border-style: var(--origam-badge__badge---border-style);
+				border-color: var(--origam-badge__badge---border-color);
+				border-radius: var(--origam-badge__badge---border-radius);
 
-			font-size: var(--origam-badge__badge---font-size);
-			font-weight: var(--origam-badge__badge---font-weight);
-			text-align: var(--origam-badge__badge---text-align);
-			text-indent: var(--origam-badge__badge---text-indent);
-			white-space: var(--origam-badge__badge---white-space);
+				font-size: var(--origam-badge__badge---font-size);
+				font-weight: var(--origam-badge__badge---font-weight);
+				text-align: var(--origam-badge__badge---text-align);
+				text-indent: var(--origam-badge__badge---text-indent);
+				white-space: var(--origam-badge__badge---white-space);
 
-			height: var(--origam-badge__badge---height);
-			width: var(--origam-badge__badge---width, auto);
-			min-width: var(--origam-badge__badge---min-width);
+				height: var(--origam-badge__badge---height);
+				width: var(--origam-badge__badge---width, auto);
+				min-width: var(--origam-badge__badge---min-width);
 
-			padding-block-start: var(--origam-badge__badge---padding-block-start);
-			padding-block-end: var(--origam-badge__badge---padding-block-end);
-			padding-inline-start: var(--origam-badge__badge---padding-inline-start);
-			padding-inline-end: var(--origam-badge__badge---padding-inline-end);
-			margin-block-start: var(--origam-badge__badge---margin-block-start);
-			margin-block-end: var(--origam-badge__badge---margin-block-end);
-			margin-inline-start: var(--origam-badge__badge---margin-inline-start);
-			margin-inline-end: var(--origam-badge__badge---margin-inline-end);
+				padding-block-start: var(--origam-badge__badge---padding-block-start);
+				padding-block-end: var(--origam-badge__badge---padding-block-end);
+				padding-inline-start: var(--origam-badge__badge---padding-inline-start);
+				padding-inline-end: var(--origam-badge__badge---padding-inline-end);
+				margin-block-start: var(--origam-badge__badge---margin-block-start);
+				margin-block-end: var(--origam-badge__badge---margin-block-end);
+				margin-inline-start: var(--origam-badge__badge---margin-inline-start);
+				margin-inline-end: var(--origam-badge__badge---margin-inline-end);
 
-			background-color: var(--origam-badge__badge---background-color);
-			color: var(--origam-badge__badge---color);
-			box-shadow: var(--origam-badge__badge---box-shadow);
+				background-color: var(--origam-badge__badge---background-color);
+				color: var(--origam-badge__badge---color);
+				box-shadow: var(--origam-badge__badge---box-shadow);
+			}
 
 			:deep(.origam-icon) {
 				color: inherit;
@@ -451,20 +455,22 @@
 		}
 
 		&__wrapper {
-			position: relative;
+			@at-root :global(#{&}) {
+				position: relative;
 
-			display: var(--origam-badge__wrapper---display);
-			align-items: var(--origam-badge__wrapper---align-items);
-			justify-content: var(--origam-badge__wrapper---justify-content);
+				display: var(--origam-badge__wrapper---display);
+				align-items: var(--origam-badge__wrapper---align-items);
+				justify-content: var(--origam-badge__wrapper---justify-content);
 
-			padding-block-start: var(--origam-badge__wrapper---padding-block-start);
-			padding-block-end: var(--origam-badge__wrapper---padding-block-end);
-			padding-inline-start: var(--origam-badge__wrapper---padding-inline-start);
-			padding-inline-end: var(--origam-badge__wrapper---padding-inline-end);
-			margin-block-start: var(--origam-badge__wrapper---margin-block-start);
-			margin-block-end: var(--origam-badge__wrapper---margin-block-end);
-			margin-inline-start: var(--origam-badge__wrapper---margin-inline-start);
-			margin-inline-end: var(--origam-badge__wrapper---margin-inline-end);
+				padding-block-start: var(--origam-badge__wrapper---padding-block-start);
+				padding-block-end: var(--origam-badge__wrapper---padding-block-end);
+				padding-inline-start: var(--origam-badge__wrapper---padding-inline-start);
+				padding-inline-end: var(--origam-badge__wrapper---padding-inline-end);
+				margin-block-start: var(--origam-badge__wrapper---margin-block-start);
+				margin-block-end: var(--origam-badge__wrapper---margin-block-end);
+				margin-inline-start: var(--origam-badge__wrapper---margin-inline-start);
+				margin-inline-end: var(--origam-badge__wrapper---margin-inline-end);
+			}
 		}
 
 		&--dot {

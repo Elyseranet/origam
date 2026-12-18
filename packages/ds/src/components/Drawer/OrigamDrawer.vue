@@ -639,39 +639,41 @@
 		scoped
 >
 	.origam-drawer {
-		-webkit-overflow-scrolling: touch;
+		@at-root :global(#{&}) {
+			-webkit-overflow-scrolling: touch;
 
-		display: var(--origam-drawer---display);
-		flex-direction: var(--origam-drawer---flex-direction);
+			display: var(--origam-drawer---display);
+			flex-direction: var(--origam-drawer---flex-direction);
 
-		height: var(--origam-drawer---height);
-		max-width: var(--origam-drawer---max-width);
-		width: var(--origam-drawer---width);
+			height: var(--origam-drawer---height);
+			max-width: var(--origam-drawer---max-width);
+			width: var(--origam-drawer---width);
 
-		pointer-events: var(--origam-drawer---pointer-events);
+			pointer-events: var(--origam-drawer---pointer-events);
 
-		transform: var(--origam-layout---transform);
-		transition-duration: var(--origam-drawer---transition-duration);
-		transition-property: var(--origam-drawer---transition-property);
-		transition-timing-function: var(--origam-drawer---transition-timing-function);
+			transform: var(--origam-layout---transform);
+			transition-duration: var(--origam-drawer---transition-duration);
+			transition-property: var(--origam-drawer---transition-property);
+			transition-timing-function: var(--origam-drawer---transition-timing-function);
 
-		position: var(--origam-layout---position, var(--origam-drawer---position));
-		z-index: var(--origam-layout---zIndex, var(--origam-drawer---z-index, 1000));
+			position: var(--origam-layout---position, var(--origam-drawer---position));
+			z-index: var(--origam-layout---zIndex, var(--origam-drawer---z-index, 1000));
 
-		border-color: var(--origam-drawer---border-color);
-		border-style: var(--origam-drawer---border-style);
-		border-top-width: var(--origam-drawer---border-top-width, 0);
-		border-right-width: var(--origam-drawer---border-right-width, 0);
-		border-bottom-width: var(--origam-drawer---border-bottom-width, 0);
-		border-left-width: var(--origam-drawer---border-left-width, 0);
-		border-start-start-radius: var(--origam-drawer---border-start-start-radius, 0);
-		border-start-end-radius: var(--origam-drawer---border-start-end-radius, 0);
-		border-end-end-radius: var(--origam-drawer---border-end-end-radius, 0);
-		border-end-start-radius: var(--origam-drawer---border-end-start-radius, 0);
+			border-color: var(--origam-drawer---border-color);
+			border-style: var(--origam-drawer---border-style);
+			border-top-width: var(--origam-drawer---border-top-width, 0);
+			border-right-width: var(--origam-drawer---border-right-width, 0);
+			border-bottom-width: var(--origam-drawer---border-bottom-width, 0);
+			border-left-width: var(--origam-drawer---border-left-width, 0);
+			border-start-start-radius: var(--origam-drawer---border-start-start-radius, 0);
+			border-start-end-radius: var(--origam-drawer---border-start-end-radius, 0);
+			border-end-end-radius: var(--origam-drawer---border-end-end-radius, 0);
+			border-end-start-radius: var(--origam-drawer---border-end-start-radius, 0);
 
-		background-color: var(--origam-drawer---background);
-		box-shadow: var(--origam-drawer---box-shadow);
-		color: var(--origam-drawer---color);
+			background-color: var(--origam-drawer---background);
+			box-shadow: var(--origam-drawer---box-shadow);
+			color: var(--origam-drawer---color);
+		}
 
 		&--border {
 			--origam-drawer---border-top-width: var(--origam-drawer__border---border-width, thin);
@@ -723,20 +725,24 @@
 		}
 
 		&__content {
-			flex: var(--origam-drawer__content---flex, 0 1 auto);
-			height: var(--origam-drawer__content---height, 100%);
-			max-width: var(--origam-drawer__content---max-width, 100%);
-			overflow-x: var(--origam-drawer__content---overflow-x, hidden);
-			overflow-y: var(--origam-drawer__content---overflow-y, auto);
+			@at-root :global(#{&}) {
+				flex: var(--origam-drawer__content---flex, 0 1 auto);
+				height: var(--origam-drawer__content---height, 100%);
+				max-width: var(--origam-drawer__content---max-width, 100%);
+				overflow-x: var(--origam-drawer__content---overflow-x, hidden);
+				overflow-y: var(--origam-drawer__content---overflow-y, auto);
+			}
 		}
 
 		&__img {
-			height: var(--origam-drawer__img---height, 100%);
-			left: 0;
-			position: var(--origam-drawer__img---position, absolute);
-			top: 0;
-			width: var(--origam-drawer__img---width, 100%);
-			z-index: var(--origam-drawer__img---z-index, -1);
+			@at-root :global(#{&}) {
+				height: var(--origam-drawer__img---height, 100%);
+				left: 0;
+				position: var(--origam-drawer__img---position, absolute);
+				top: 0;
+				width: var(--origam-drawer__img---width, 100%);
+				z-index: var(--origam-drawer__img---z-index, -1);
+			}
 
 			img {
 				height: inherit;
@@ -746,17 +752,19 @@
 		}
 
 		&__scrim {
-			position: var(--origam-drawer__scrim---position, absolute);
-			top: var(--origam-drawer__scrim---position-top, 0);
-			left: var(--origam-drawer__scrim---position-left, 0);
-			width: var(--origam-drawer__scrim---width, 100%);
-			height: var(--origam-drawer__scrim---height, 100%);
-			background: var(--origam-drawer__scrim---background, var(--origam-color__overlay---scrim));
-			opacity: var(--origam-drawer__scrim---opacity, 0.2);
-			transition-property: var(--origam-drawer__scrim---transition-property, opacity);
-			transition-duration: var(--origam-drawer__scrim---transition-duration, var(--origam-motion__duration---medium));
-			transition-timing-function: var(--origam-drawer__scrim---transition-timing-function, var(--origam-motion__easing---standard));
-			z-index: var(--origam-drawer__scrim---z-index, var(--origam-zIndex---raised));
+			@at-root :global(#{&}) {
+				position: var(--origam-drawer__scrim---position, absolute);
+				top: var(--origam-drawer__scrim---position-top, 0);
+				left: var(--origam-drawer__scrim---position-left, 0);
+				width: var(--origam-drawer__scrim---width, 100%);
+				height: var(--origam-drawer__scrim---height, 100%);
+				background: var(--origam-drawer__scrim---background, var(--origam-color__overlay---scrim));
+				opacity: var(--origam-drawer__scrim---opacity, 0.2);
+				transition-property: var(--origam-drawer__scrim---transition-property, opacity);
+				transition-duration: var(--origam-drawer__scrim---transition-duration, var(--origam-motion__duration---medium));
+				transition-timing-function: var(--origam-drawer__scrim---transition-timing-function, var(--origam-motion__easing---standard));
+				z-index: var(--origam-drawer__scrim---z-index, var(--origam-zIndex---raised));
+			}
 		}
 
 		&__prepend,

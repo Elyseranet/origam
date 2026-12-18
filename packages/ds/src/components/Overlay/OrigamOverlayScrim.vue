@@ -146,17 +146,19 @@
 		scoped
 >
 	.origam-scrim {
-		background-color: var(--origam-overlay-scrim---background-color, var(--origam-color__overlay---scrim)); // TODO: rename to color.overlay.backdrop once #arbitration2 resolved
-		backdrop-filter: var(--origam-overlay-scrim---backdrop-filter, none);
-		-webkit-backdrop-filter: var(--origam-overlay-scrim---backdrop-filter, none);
-		pointer-events: var(--origam-overlay-scrim---pointer-events, auto);
-		border-radius: var(--origam-overlay-scrim---border-radius, inherit);
-		inset: 0;
-		opacity: var(--origam-overlay-scrim---opacity, 0.32);
-		position: var(--origam-overlay-scrim---position, fixed);
-		transition-property: var(--origam-overlay-scrim---transition-property, opacity);
-		transition-duration: var(--origam-overlay-scrim---transition-duration, 200ms);
-		transition-timing-function: var(--origam-overlay-scrim---transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1));
+		@at-root :global(#{&}) {
+			background-color: var(--origam-overlay-scrim---background-color, var(--origam-color__overlay---scrim)); // TODO: rename to color.overlay.backdrop once #arbitration2 resolved
+			backdrop-filter: var(--origam-overlay-scrim---backdrop-filter, none);
+			-webkit-backdrop-filter: var(--origam-overlay-scrim---backdrop-filter, none);
+			pointer-events: var(--origam-overlay-scrim---pointer-events, auto);
+			border-radius: var(--origam-overlay-scrim---border-radius, inherit);
+			inset: 0;
+			opacity: var(--origam-overlay-scrim---opacity, 0.32);
+			position: var(--origam-overlay-scrim---position, fixed);
+			transition-property: var(--origam-overlay-scrim---transition-property, opacity);
+			transition-duration: var(--origam-overlay-scrim---transition-duration, 200ms);
+			transition-timing-function: var(--origam-overlay-scrim---transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1));
+		}
 
 		&--transparent {
 			--origam-overlay-scrim---background-color: transparent;

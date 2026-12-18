@@ -180,19 +180,21 @@
 		scoped
 >
 	.origam-chart__legend-button {
-		display: flex;
-		align-items: center;
-		gap: inherit;
+		@at-root :global(#{&}) {
+			display: flex;
+			align-items: center;
+			gap: inherit;
 
-		margin: 0;
-		padding: 0;
-		border: 0;
-		background: none;
+			margin: 0;
+			padding: 0;
+			border: 0;
+			background: none;
 
-		font: inherit;
-		color: inherit;
-		text-align: inherit;
-		text-decoration: inherit;
-		cursor: inherit;
+			font: inherit;
+			color: inherit;
+			text-align: inherit;
+			text-decoration: inherit;
+			cursor: inherit;
+		}
 	}
 </style>

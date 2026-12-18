@@ -228,29 +228,33 @@
 		scoped
 >
 	.origam-stepper {
-		display: flex;
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 0;
-		padding-block: var(--origam-stepper---padding-block, 8px);
-		padding-inline: var(--origam-stepper---padding-inline, 8px);
-		width: 100%;
-		box-sizing: border-box;
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-direction: row;
+			align-items: flex-start;
+			gap: 0;
+			padding-block: var(--origam-stepper---padding-block, 8px);
+			padding-inline: var(--origam-stepper---padding-inline, 8px);
+			width: 100%;
+			box-sizing: border-box;
+		}
 
 		&--vertical {
 			flex-direction: column;
 		}
 
 		&__connector {
-			flex: 1;
-			height: var(--origam-stepper---connector-thickness, 2px);
-			min-width: 16px;
-			margin-inline: 4px;
-			margin-block-start: calc((var(--origam-stepper---indicator-size, 32px) / 2) - (var(--origam-stepper---connector-thickness, 2px) / 2));
-			align-self: flex-start;
-			background-color: var(--origam-stepper---connector-color, var(--origam-color__border---subtle));
-			border-radius: var(--origam-radius---full, 9999px);
-			transition: background-color 0.2s ease;
+			@at-root :global(#{&}) {
+				flex: 1;
+				height: var(--origam-stepper---connector-thickness, 2px);
+				min-width: 16px;
+				margin-inline: 4px;
+				margin-block-start: calc((var(--origam-stepper---indicator-size, 32px) / 2) - (var(--origam-stepper---connector-thickness, 2px) / 2));
+				align-self: flex-start;
+				background-color: var(--origam-stepper---connector-color, var(--origam-color__border---subtle));
+				border-radius: var(--origam-radius---full, 9999px);
+				transition: background-color 0.2s ease;
+			}
 
 			&--done {
 				background-color: var(

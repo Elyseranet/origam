@@ -296,10 +296,12 @@
 	.origam-expansion-panels {
 		$this: &;
 
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		list-style-type: none;
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			list-style-type: none;
+		}
 
 		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
 		// `:where(.origam-expansion-panels[data-v-hash])` = (0,0,0), so
@@ -313,9 +315,11 @@
 			padding: 0;
 		}
 
-		width: 100%;
-		position: relative;
-		z-index: 1;
+		@at-root :global(#{&}) {
+			width: 100%;
+			position: relative;
+			z-index: 1;
+		}
 
 		&:not(.origam-expansion-panels--accordion) {
 			> * {

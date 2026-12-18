@@ -1229,10 +1229,12 @@
   scoped
 >
   .origam-calendar {
-    display: flex;
-    flex-direction: column;
-    gap: var(--origam-calendar---gap, 0);
-    width: 100%;
+    @at-root :global(#{&}) {
+    	display: flex;
+	    flex-direction: column;
+	    gap: var(--origam-calendar---gap, 0);
+	    width: 100%;
+    }
     // ⛔ #950 — zero-specificity default. `:where(&)` compiles to
     // `:where(.origam-calendar[data-v-hash])` = (0,0,0), so the
     // scale-driven utility class (`.origam--p-6` from `padding="6"`) wins
@@ -1243,11 +1245,13 @@
       padding: var(--origam-calendar---padding, 0);
     }
 
-    background-color: var(--origam-calendar---background-color, #ffffff);
-    color: var(--origam-calendar---color, inherit);
-    border: var(--origam-calendar---border-width, 1px) solid var(--origam-calendar---border-color, #e5e7eb);
-    border-radius: var(--origam-calendar---border-radius, 8px);
-    overflow: hidden;
+    @at-root :global(#{&}) {
+    	background-color: var(--origam-calendar---background-color, #ffffff);
+	    color: var(--origam-calendar---color, inherit);
+	    border: var(--origam-calendar---border-width, 1px) solid var(--origam-calendar---border-color, #e5e7eb);
+	    border-radius: var(--origam-calendar---border-radius, 8px);
+	    overflow: hidden;
+    }
   }
 
   .origam-calendar--density-compact {
@@ -1263,41 +1267,49 @@
   }
 
   .origam-calendar__toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--origam-calendar__toolbar---gap, 8px);
-    padding: var(--origam-calendar__toolbar---padding, 12px);
-    color: var(--origam-calendar__toolbar---color, inherit);
-    background-color: var(--origam-calendar__toolbar---background-color, transparent);
-    border-bottom: 1px solid var(--origam-calendar__toolbar---border-color, #e5e7eb);
-    --origam-btn---color: var(--origam-calendar__toolbar---color, inherit);
-    --origam-color__overlay---scrim: currentColor;
-    --origam-btn---overlay-opacity-hover: 0.16;
+    @at-root :global(#{&}) {
+    	display: flex;
+	    align-items: center;
+	    justify-content: space-between;
+	    gap: var(--origam-calendar__toolbar---gap, 8px);
+	    padding: var(--origam-calendar__toolbar---padding, 12px);
+	    color: var(--origam-calendar__toolbar---color, inherit);
+	    background-color: var(--origam-calendar__toolbar---background-color, transparent);
+	    border-bottom: 1px solid var(--origam-calendar__toolbar---border-color, #e5e7eb);
+	    --origam-btn---color: var(--origam-calendar__toolbar---color, inherit);
+	    --origam-color__overlay---scrim: currentColor;
+	    --origam-btn---overlay-opacity-hover: 0.16;
+    }
   }
 
   .origam-calendar__toolbar-title {
-    flex: 0 1 auto;
-    min-width: 0;
-    text-align: center;
-    color: var(--origam-calendar__toolbar---title-color, inherit);
-    font-size: var(--origam-calendar__toolbar---title-font-size, 1rem);
-    font-weight: var(--origam-calendar__toolbar---title-font-weight, 600);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    @at-root :global(#{&}) {
+    	flex: 0 1 auto;
+	    min-width: 0;
+	    text-align: center;
+	    color: var(--origam-calendar__toolbar---title-color, inherit);
+	    font-size: var(--origam-calendar__toolbar---title-font-size, 1rem);
+	    font-weight: var(--origam-calendar__toolbar---title-font-weight, 600);
+	    white-space: nowrap;
+	    overflow: hidden;
+	    text-overflow: ellipsis;
+    }
   }
 
   .origam-calendar__body {
-    flex: 1 1 auto;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
+    @at-root :global(#{&}) {
+    	flex: 1 1 auto;
+	    min-width: 0;
+	    display: flex;
+	    flex-direction: column;
+    }
   }
 
   .origam-calendar__weekdays {
-    display: grid;
-    grid-template-columns: var(--origam-calendar__week-number---grid-template-columns, repeat(7, minmax(0, 1fr)));
+    @at-root :global(#{&}) {
+    	display: grid;
+	    grid-template-columns: var(--origam-calendar__week-number---grid-template-columns, repeat(7, minmax(0, 1fr)));
+    }
   }
 
   .origam-calendar--week-numbers .origam-calendar__weekdays,
@@ -1306,49 +1318,61 @@
   }
 
   .origam-calendar__weekday {
-    padding: 8px;
-    text-align: center;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    color: var(--origam-calendar__weekday---color, var(--origam-calendar__day-cell---color-muted, #6b7280));
+    @at-root :global(#{&}) {
+    	padding: 8px;
+	    text-align: center;
+	    font-size: 0.75rem;
+	    text-transform: uppercase;
+	    color: var(--origam-calendar__weekday---color, var(--origam-calendar__day-cell---color-muted, #6b7280));
+    }
   }
 
   .origam-calendar__week-number {
-    padding: 8px 4px;
-    font-size: var(--origam-calendar__week-number---font-size, 0.75rem);
-    color: var(--origam-calendar__week-number---color, #6b7280);
-    text-align: center;
-    align-self: center;
+    @at-root :global(#{&}) {
+    	padding: 8px 4px;
+	    font-size: var(--origam-calendar__week-number---font-size, 0.75rem);
+	    color: var(--origam-calendar__week-number---color, #6b7280);
+	    text-align: center;
+	    align-self: center;
+    }
   }
 
   .origam-calendar__week-number-head {
-    min-width: var(--origam-calendar__week-number---width, 32px);
+    @at-root :global(#{&}) {
+    	min-width: var(--origam-calendar__week-number---width, 32px);
+    }
   }
 
   .origam-calendar__month-grid {
-    display: flex;
-    flex-direction: column;
-    flex: 1 1 auto;
+    @at-root :global(#{&}) {
+    	display: flex;
+	    flex-direction: column;
+	    flex: 1 1 auto;
+    }
   }
 
   .origam-calendar__month-row {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    flex: 1 1 auto;
+    @at-root :global(#{&}) {
+    	display: grid;
+	    grid-template-columns: repeat(7, minmax(0, 1fr));
+	    flex: 1 1 auto;
+    }
   }
 
   .origam-calendar__day-cell {
-    min-height: var(--origam-calendar__day-cell---height, 96px);
-    padding: var(--origam-calendar__day-cell---padding, 6px);
-    border-top: 1px solid var(--origam-calendar__day-cell---border-color, #e5e7eb);
-    border-left: 1px solid var(--origam-calendar__day-cell---border-color, #e5e7eb);
-    background-color: var(--origam-calendar---background-color, #ffffff);
-    color: var(--origam-calendar__day-cell---color, inherit);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    user-select: none;
+    @at-root :global(#{&}) {
+    	min-height: var(--origam-calendar__day-cell---height, 96px);
+	    padding: var(--origam-calendar__day-cell---padding, 6px);
+	    border-top: 1px solid var(--origam-calendar__day-cell---border-color, #e5e7eb);
+	    border-left: 1px solid var(--origam-calendar__day-cell---border-color, #e5e7eb);
+	    background-color: var(--origam-calendar---background-color, #ffffff);
+	    color: var(--origam-calendar__day-cell---color, inherit);
+	    cursor: pointer;
+	    display: flex;
+	    flex-direction: column;
+	    gap: 4px;
+	    user-select: none;
+    }
   }
 
   .origam-calendar__day-cell:hover:not(.origam-calendar__day-cell--disabled) {
@@ -1392,85 +1416,107 @@
   }
 
   .origam-calendar__day-number {
-    font-size: 0.875rem;
-    font-weight: 500;
+    @at-root :global(#{&}) {
+    	font-size: 0.875rem;
+	    font-weight: 500;
+    }
   }
 
   .origam-calendar__day-events {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    @at-root :global(#{&}) {
+    	display: flex;
+	    flex-direction: column;
+	    gap: 2px;
+    }
   }
 
   .origam-calendar__event {
-    all: unset;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: var(--origam-calendar__event---padding, 2px 4px);
-    font-size: var(--origam-calendar__event---font-size, 0.75rem);
-    border-radius: var(--origam-calendar__event---border-radius, 4px);
-    background-color: var(--origam-calendar__event---bg-color-default, #3b82f6);
-    color: var(--origam-calendar__event---color-default, #ffffff);
-    cursor: pointer;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    @at-root :global(#{&}) {
+    	all: unset;
+	    display: flex;
+	    align-items: center;
+	    gap: 4px;
+	    padding: var(--origam-calendar__event---padding, 2px 4px);
+	    font-size: var(--origam-calendar__event---font-size, 0.75rem);
+	    border-radius: var(--origam-calendar__event---border-radius, 4px);
+	    background-color: var(--origam-calendar__event---bg-color-default, #3b82f6);
+	    color: var(--origam-calendar__event---color-default, #ffffff);
+	    cursor: pointer;
+	    overflow: hidden;
+	    text-overflow: ellipsis;
+	    white-space: nowrap;
+    }
   }
 
   .origam-calendar__event-title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex: 1 1 auto;
+    @at-root :global(#{&}) {
+    	overflow: hidden;
+	    text-overflow: ellipsis;
+	    flex: 1 1 auto;
+    }
   }
 
   .origam-calendar__event-time {
-    opacity: 0.85;
-    font-size: 0.6875rem;
+    @at-root :global(#{&}) {
+    	opacity: 0.85;
+	    font-size: 0.6875rem;
+    }
   }
 
   .origam-calendar__day-more {
-    font-size: 0.6875rem;
-    color: var(--origam-calendar__day-cell---color-muted, #6b7280);
-    padding-left: 4px;
+    @at-root :global(#{&}) {
+    	font-size: 0.6875rem;
+	    color: var(--origam-calendar__day-cell---color-muted, #6b7280);
+	    padding-left: 4px;
+    }
   }
 
   .origam-calendar__timeline {
-    display: flex;
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: auto;
+    @at-root :global(#{&}) {
+    	display: flex;
+	    flex: 1 1 auto;
+	    min-height: 0;
+	    overflow: auto;
+    }
   }
 
   .origam-calendar__timeline-hours {
-    display: flex;
-    flex-direction: column;
-    width: var(--origam-calendar__timeline__hour-label---width, 56px);
-    padding-top: 32px;
-    border-right: 1px solid var(--origam-calendar__day-cell---border-color, #e5e7eb);
+    @at-root :global(#{&}) {
+    	display: flex;
+	    flex-direction: column;
+	    width: var(--origam-calendar__timeline__hour-label---width, 56px);
+	    padding-top: 32px;
+	    border-right: 1px solid var(--origam-calendar__day-cell---border-color, #e5e7eb);
+    }
   }
 
   .origam-calendar__hour-label {
-    font-size: var(--origam-calendar__timeline__hour-label---font-size, 0.6875rem);
-    color: var(--origam-calendar__timeline__hour-label---color, #6b7280);
-    text-align: right;
-    padding-right: 6px;
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-end;
+    @at-root :global(#{&}) {
+    	font-size: var(--origam-calendar__timeline__hour-label---font-size, 0.6875rem);
+	    color: var(--origam-calendar__timeline__hour-label---color, #6b7280);
+	    text-align: right;
+	    padding-right: 6px;
+	    display: flex;
+	    align-items: flex-start;
+	    justify-content: flex-end;
+    }
   }
 
   .origam-calendar__timeline-grid {
-    display: flex;
-    flex: 1 1 auto;
+    @at-root :global(#{&}) {
+    	display: flex;
+	    flex: 1 1 auto;
+    }
   }
 
   .origam-calendar__timeline-day {
-    flex: 1 1 0;
-    min-width: 0;
-    border-left: 1px solid var(--origam-calendar__day-cell---border-color, #e5e7eb);
-    display: flex;
-    flex-direction: column;
+    @at-root :global(#{&}) {
+    	flex: 1 1 0;
+	    min-width: 0;
+	    border-left: 1px solid var(--origam-calendar__day-cell---border-color, #e5e7eb);
+	    display: flex;
+	    flex-direction: column;
+    }
   }
 
   .origam-calendar__timeline-day--today {
@@ -1482,35 +1528,45 @@
   }
 
   .origam-calendar__day-header {
-    padding: 8px;
-    text-align: center;
-    border-bottom: 1px solid var(--origam-calendar__day-cell---border-color, #e5e7eb);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    @at-root :global(#{&}) {
+    	padding: 8px;
+	    text-align: center;
+	    border-bottom: 1px solid var(--origam-calendar__day-cell---border-color, #e5e7eb);
+	    display: flex;
+	    flex-direction: column;
+	    gap: 2px;
+    }
   }
 
   .origam-calendar__day-header-weekday {
-    font-size: 0.75rem;
-    color: var(--origam-calendar__day-cell---color-muted, #6b7280);
-    text-transform: uppercase;
+    @at-root :global(#{&}) {
+    	font-size: 0.75rem;
+	    color: var(--origam-calendar__day-cell---color-muted, #6b7280);
+	    text-transform: uppercase;
+    }
   }
 
   .origam-calendar__day-header-number {
-    font-size: 1.25rem;
-    font-weight: 600;
+    @at-root :global(#{&}) {
+    	font-size: 1.25rem;
+	    font-weight: 600;
+    }
   }
 
   .origam-calendar__timeline-slots {
-    position: relative;
-    display: flex;
-    flex-direction: column;
+    @at-root :global(#{&}) {
+    	position: relative;
+	    display: flex;
+	    flex-direction: column;
+    }
   }
 
   .origam-calendar__timeline-slot {
-    height: var(--origam-calendar__timeline---slot-height, 32px);
-    border-top: 1px solid var(--origam-calendar__timeline---grid-line-color, #f3f4f6);
-    pointer-events: auto;
+    @at-root :global(#{&}) {
+    	height: var(--origam-calendar__timeline---slot-height, 32px);
+	    border-top: 1px solid var(--origam-calendar__timeline---grid-line-color, #f3f4f6);
+	    pointer-events: auto;
+    }
   }
 
   .origam-calendar__timeline-slot--hour {
@@ -1531,13 +1587,15 @@
   }
 
   .origam-calendar__range-overlay {
-    position: absolute;
-    left: 4px;
-    right: 4px;
-    background-color: var(--origam-calendar__range-select---bg-color, rgba(59, 130, 246, 0.18));
-    border: 1px dashed var(--origam-calendar__range-select---border-color, rgba(59, 130, 246, 0.6));
-    pointer-events: none;
-    border-radius: 4px;
+    @at-root :global(#{&}) {
+    	position: absolute;
+	    left: 4px;
+	    right: 4px;
+	    background-color: var(--origam-calendar__range-select---bg-color, rgba(59, 130, 246, 0.18));
+	    border: 1px dashed var(--origam-calendar__range-select---border-color, rgba(59, 130, 246, 0.6));
+	    pointer-events: none;
+	    border-radius: 4px;
+    }
   }
 
   .origam-calendar__body--agenda {
@@ -1548,33 +1606,41 @@
   }
 
   .origam-calendar__agenda-day {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    @at-root :global(#{&}) {
+    	display: flex;
+	    flex-direction: column;
+	    gap: 4px;
+    }
   }
 
   .origam-calendar__agenda-day-header {
-    font-size: 0.875rem;
-    color: var(--origam-calendar__agenda---day-color, inherit);
-    font-weight: var(--origam-calendar__agenda---day-font-weight, 600);
+    @at-root :global(#{&}) {
+    	font-size: 0.875rem;
+	    color: var(--origam-calendar__agenda---day-color, inherit);
+	    font-weight: var(--origam-calendar__agenda---day-font-weight, 600);
+    }
   }
 
   .origam-calendar__agenda-event {
-    all: unset;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    background-color: var(--origam-calendar__event---bg-color-default, #3b82f6);
-    color: var(--origam-calendar__event---color-default, #ffffff);
-    font-size: 0.875rem;
+    @at-root :global(#{&}) {
+    	all: unset;
+	    display: flex;
+	    align-items: center;
+	    gap: 8px;
+	    padding: 8px 12px;
+	    border-radius: 6px;
+	    cursor: pointer;
+	    background-color: var(--origam-calendar__event---bg-color-default, #3b82f6);
+	    color: var(--origam-calendar__event---color-default, #ffffff);
+	    font-size: 0.875rem;
+    }
   }
 
   .origam-calendar__agenda-empty {
-    padding: 32px;
-    text-align: center;
-    color: var(--origam-calendar__day-cell---color-muted, #6b7280);
+    @at-root :global(#{&}) {
+    	padding: 32px;
+	    text-align: center;
+	    color: var(--origam-calendar__day-cell---color-muted, #6b7280);
+    }
   }
 </style>

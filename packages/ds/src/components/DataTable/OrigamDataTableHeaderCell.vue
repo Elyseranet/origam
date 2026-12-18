@@ -247,8 +247,10 @@
 	.origam-data-table-header-cell {
 		$this: &;
 
-		align-items: center;
-		color: var(--origam-data-table-header-cell---color, var(--origam-data-table__header---color, var(--origam-color__text---primary)));
+		@at-root :global(#{&}) {
+			align-items: center;
+			color: var(--origam-data-table-header-cell---color, var(--origam-data-table__header---color, var(--origam-color__text---primary)));
+		}
 
 		&__sort-icon {
 			opacity: var(--origam-data-table-header-cell__sort-icon---opacity, var(--origam-data-table__header---sort-icon-opacity, 0));
@@ -280,19 +282,21 @@
 		}
 
 		&__sort-badge {
-			display: inline-flex;
-			justify-content: center;
-			align-items: center;
-			font-size: var(--origam-data-table-header-cell__sort-badge---font-size, var(--origam-data-table__header---sort-badge-font-size, 0.875rem));
-			padding: var(--origam-data-table-header-cell__sort-badge---padding, var(--origam-data-table__header---sort-badge-padding, var(--origam-space---1, 4px)));
-			border-radius: var(--origam-data-table-header-cell__sort-badge---border-radius, var(--origam-data-table__header---sort-badge-border-radius, var(--origam-radius---full, 9999px)));
-			background: var(--origam-data-table-header-cell__sort-badge---background, var(--origam-data-table__header---sort-badge-background-color, var(--origam-color__border---default)));
-			color: var(--origam-data-table-header-cell__sort-badge---color, var(--origam-data-table__header---sort-badge-color, var(--origam-color__text---primary)));
-			min-width: var(--origam-data-table-header-cell__sort-badge---min-width, var(--origam-data-table__header---sort-badge-min-width, 20px));
-			min-height: var(--origam-data-table-header-cell__sort-badge---min-height, var(--origam-data-table__header---sort-badge-min-height, 20px));
-			width: var(--origam-data-table-header-cell__sort-badge---width, var(--origam-data-table__header---sort-badge-width, 20px));
-			height: var(--origam-data-table-header-cell__sort-badge---height, var(--origam-data-table__header---sort-badge-height, 20px))
-		}
+			@at-root :global(#{&}) {
+				display: inline-flex;
+				justify-content: center;
+				align-items: center;
+				font-size: var(--origam-data-table-header-cell__sort-badge---font-size, var(--origam-data-table__header---sort-badge-font-size, 0.875rem));
+				padding: var(--origam-data-table-header-cell__sort-badge---padding, var(--origam-data-table__header---sort-badge-padding, var(--origam-space---1, 4px)));
+				border-radius: var(--origam-data-table-header-cell__sort-badge---border-radius, var(--origam-data-table__header---sort-badge-border-radius, var(--origam-radius---full, 9999px)));
+				background: var(--origam-data-table-header-cell__sort-badge---background, var(--origam-data-table__header---sort-badge-background-color, var(--origam-color__border---default)));
+				color: var(--origam-data-table-header-cell__sort-badge---color, var(--origam-data-table__header---sort-badge-color, var(--origam-color__text---primary)));
+				min-width: var(--origam-data-table-header-cell__sort-badge---min-width, var(--origam-data-table__header---sort-badge-min-width, 20px));
+				min-height: var(--origam-data-table-header-cell__sort-badge---min-height, var(--origam-data-table__header---sort-badge-min-height, 20px));
+				width: var(--origam-data-table-header-cell__sort-badge---width, var(--origam-data-table__header---sort-badge-width, 20px));
+				height: var(--origam-data-table-header-cell__sort-badge---height, var(--origam-data-table__header---sort-badge-height, 20px))
+		
+			}}
 
 		&#{$this}--sortable {
 			cursor: var(--origam-data-table-header-cell--sortable---cursor, pointer);

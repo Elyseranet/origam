@@ -535,16 +535,20 @@
 	.origam-date-picker {
 		$this: &;
 
-		overflow: hidden;
-		width: var(--origam-date-picker---width);
+		@at-root :global(#{&}) {
+			overflow: hidden;
+			width: var(--origam-date-picker---width);
+		}
 
 		&--show-week {
 			width: var(--origam-date-picker--show-week---width);
 		}
 
 		&__title {
-			display: inline-block
-		}
+			@at-root :global(#{&}) {
+				display: inline-block
+		
+			}}
 	}
 </style>
 

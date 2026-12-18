@@ -672,7 +672,7 @@
 	} = useStateEffect(props, undefined, isActive, undefined, activeState)
 	const {rtlClasses} = useRtl()
 	const {variantClasses} = useVariant(props)
-	const {sizeClasses} = useSize(props, 'origam-field')
+	const {sizeClasses} = useSize(props, 'origam-field', false)
 
 	// The `rounded` prop rounds the OUTER box (inline `border-radius` via
 	// useStyle), but the field's inner chrome (outline legs, per-corner radii)
@@ -861,87 +861,91 @@
 	.origam-field {
 		$this: &;
 
-		display: grid;
-		grid-template-areas: "prepend-inner field clear append-inner";
-		grid-template-columns: min-content minmax(0, 1fr) min-content min-content;
-		/*
-		 * ⛔ #595 — NEUF tokens `--origam-field*` (plus un `--origam-input*`)
-		 * que les feuilles declarent et que ce SCSS ne lit pas. Ils restent en
-		 * baseline `token-var-channels-dormant.json` :
-		 *
-		 *   · les quatre `__overlay---{background-color,opacity,
-		 *     pointer-events,position}` — l element `.origam-field__overlay`
-		 *     EXISTE dans le template (ligne 10) mais AUCUNE regle ne le style :
-		 *     il est aujourd hui sans position, sans fond, sans opacite. Les
-		 *     cabler ajouterait quatre proprietes absentes du rendu. C est le
-		 *     raisonnement « visuellement inerte » qu un lot de #550 a tenu
-		 *     avant de devoir tout reverter (hypothese de containment non
-		 *     verifiee en navigateur) : on ne le rejoue pas ;
-		 *   · `---color` (text---primary) — la racine ne declare aucun `color`,
-		 *     la couleur du champ est heritee ;
-		 *   · `---transition-duration`, `---transition-easing` — la racine ne
-		 *     declare aucune `transition` ; celles qui existent sont portees par
-		 *     `__label` / `__clearable` / `__outline`, chacune avec son propre
-		 *     couple de tokens deja cable ;
-		 *   · `---prepend-inner-icon-opacity-focused`,
-		 *     `---append-inner-icon-opacity-focused` (opacity---100) — au focus,
-		 *     `opacity: 1` est pose sur les CONTENEURS `__prepend-inner` /
-		 *     `__append-inner`, pas sur l icone : l icone garde son 0.7. Cabler
-		 *     par le nom la ferait passer a 1 (changement de rendu) ; cabler le
-		 *     conteneur graverait un nom faux ;
-		 *   · `--origam-input---icon-opacity-active` (opacity---100) — le seul
-		 *     `opacity: 1` d icone vit dans `OrigamInput` sous
-		 *     `&--disabled, &--error`. La valeur coinciderait, le nom
-		 *     « active » non.
-		 *
-		 * `---letter-spacing`, lui, vient d etre cable : la valeur livree en dur
-		 * est identique aux deux sites, et la feuille a ete realignee sur elle.
-		 */
-		font-size: var(--origam-field---font-size, 16px);
-		letter-spacing: var(--origam-field---letter-spacing, 0.009375em);
-		max-width: 100%;
-		border-radius: var(--origam-field---border-radius, 8px);
-		contain: layout;
-		flex: 1 0;
-		grid-area: control;
-		position: relative;
-		// Corner-clearing: when the corner radius is larger than the inline
-		// padding, the text / floating label collide with the rounded outline.
-		// Floor the inline padding at the effective radius (capped at the control
-		// height for pills). Prepended fields opt out below — their prepend icon
-		// already fills the corner.
-		//
-		// ⛔ LE PLANCHER EST UN CANAL, PAS UNE EXPRESSION FIGEE (#800).
-		// Un champ dont le contenu est CENTRE et sans etiquette (OtpInputField)
-		// n'a aucun risque de collision avec le coin : le plancher n'y a pas
-		// lieu d'etre, et l'appliquer decentre le chiffre. Ce cas s'exprimait
-		// jusqu'ici par un `--origam-field---padding-start: 0` SANS UNITE, qui
-		// melange `<number>` et `<length>` dans le `max()` et fait JETER la
-		// declaration entiere au computed-value time. Le rendu voulu etait donc
-		// obtenu par une erreur CSS — mesure Chromium : mettre l'unite donne
-		// `padding-inline-start: 4px` avec `padding-inline-end: 0px`, soit un
-		// chiffre decentre de 2px. Un consommateur qui veut vraiment zero met
-		// desormais `--origam-field---corner-clearance: 0px` : c'est explicite,
-		// ca survit a un refactor du `max()`, et ca ne repose sur rien d'invalide.
-		// #1254 — le jeton est LU, jamais pose ici (declare `initial` dans les feuilles :
-		// le repli par instance s'applique, et un theme peut le surcharger).
-		--field-corner-default:
-			min(var(--origam-field---border-radius, 8px), var(--origam-input__control---height, 36px));
-		padding-inline:
-			max(var(--origam-field---padding-start), var(--origam-field---corner-clearance, var(--field-corner-default)))
-			var(--origam-field---padding-end);
-		backdrop-filter: var(--origam-field---backdrop-filter, none);
-		-webkit-backdrop-filter: var(--origam-field---backdrop-filter, none);
+		@at-root :global(#{&}) {
+			display: grid;
+			grid-template-areas: "prepend-inner field clear append-inner";
+			grid-template-columns: min-content minmax(0, 1fr) min-content min-content;
+			/*
+			 * ⛔ #595 — NEUF tokens `--origam-field*` (plus un `--origam-input*`)
+			 * que les feuilles declarent et que ce SCSS ne lit pas. Ils restent en
+			 * baseline `token-var-channels-dormant.json` :
+			 *
+			 *   · les quatre `__overlay---{background-color,opacity,
+			 *     pointer-events,position}` — l element `.origam-field__overlay`
+			 *     EXISTE dans le template (ligne 10) mais AUCUNE regle ne le style :
+			 *     il est aujourd hui sans position, sans fond, sans opacite. Les
+			 *     cabler ajouterait quatre proprietes absentes du rendu. C est le
+			 *     raisonnement « visuellement inerte » qu un lot de #550 a tenu
+			 *     avant de devoir tout reverter (hypothese de containment non
+			 *     verifiee en navigateur) : on ne le rejoue pas ;
+			 *   · `---color` (text---primary) — la racine ne declare aucun `color`,
+			 *     la couleur du champ est heritee ;
+			 *   · `---transition-duration`, `---transition-easing` — la racine ne
+			 *     declare aucune `transition` ; celles qui existent sont portees par
+			 *     `__label` / `__clearable` / `__outline`, chacune avec son propre
+			 *     couple de tokens deja cable ;
+			 *   · `---prepend-inner-icon-opacity-focused`,
+			 *     `---append-inner-icon-opacity-focused` (opacity---100) — au focus,
+			 *     `opacity: 1` est pose sur les CONTENEURS `__prepend-inner` /
+			 *     `__append-inner`, pas sur l icone : l icone garde son 0.7. Cabler
+			 *     par le nom la ferait passer a 1 (changement de rendu) ; cabler le
+			 *     conteneur graverait un nom faux ;
+			 *   · `--origam-input---icon-opacity-active` (opacity---100) — le seul
+			 *     `opacity: 1` d icone vit dans `OrigamInput` sous
+			 *     `&--disabled, &--error`. La valeur coinciderait, le nom
+			 *     « active » non.
+			 *
+			 * `---letter-spacing`, lui, vient d etre cable : la valeur livree en dur
+			 * est identique aux deux sites, et la feuille a ete realignee sur elle.
+			 */
+			font-size: var(--origam-field---font-size, 16px);
+			letter-spacing: var(--origam-field---letter-spacing, 0.009375em);
+			max-width: 100%;
+			border-radius: var(--origam-field---border-radius, 8px);
+			contain: layout;
+			flex: 1 0;
+			grid-area: control;
+			position: relative;
+			// Corner-clearing: when the corner radius is larger than the inline
+			// padding, the text / floating label collide with the rounded outline.
+			// Floor the inline padding at the effective radius (capped at the control
+			// height for pills). Prepended fields opt out below — their prepend icon
+			// already fills the corner.
+			//
+			// ⛔ LE PLANCHER EST UN CANAL, PAS UNE EXPRESSION FIGEE (#800).
+			// Un champ dont le contenu est CENTRE et sans etiquette (OtpInputField)
+			// n'a aucun risque de collision avec le coin : le plancher n'y a pas
+			// lieu d'etre, et l'appliquer decentre le chiffre. Ce cas s'exprimait
+			// jusqu'ici par un `--origam-field---padding-start: 0` SANS UNITE, qui
+			// melange `<number>` et `<length>` dans le `max()` et fait JETER la
+			// declaration entiere au computed-value time. Le rendu voulu etait donc
+			// obtenu par une erreur CSS — mesure Chromium : mettre l'unite donne
+			// `padding-inline-start: 4px` avec `padding-inline-end: 0px`, soit un
+			// chiffre decentre de 2px. Un consommateur qui veut vraiment zero met
+			// desormais `--origam-field---corner-clearance: 0px` : c'est explicite,
+			// ca survit a un refactor du `max()`, et ca ne repose sur rien d'invalide.
+			// #1254 — le jeton est LU, jamais pose ici (declare `initial` dans les feuilles :
+			// le repli par instance s'applique, et un theme peut le surcharger).
+			--field-corner-default:
+				min(var(--origam-field---border-radius, 8px), var(--origam-input__control---height, 36px));
+			padding-inline:
+				max(var(--origam-field---padding-start), var(--origam-field---corner-clearance, var(--field-corner-default)))
+				var(--origam-field---padding-end);
+			backdrop-filter: var(--origam-field---backdrop-filter, none);
+			-webkit-backdrop-filter: var(--origam-field---backdrop-filter, none);
+		}
 
 		&__loader {
-			position: absolute;
-			bottom: 0;
-			left: 0;
-			right: 0;
-			height: var(--origam-field__loader---height, 4px);
-			z-index: 1;
-			pointer-events: none;
-			grid-column: 1 / -1;
+			@at-root :global(#{&}) {
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				right: 0;
+				height: var(--origam-field__loader---height, 4px);
+				z-index: 1;
+				pointer-events: none;
+				grid-column: 1 / -1;
+			}
 		}
 
 		.origam-chip {
@@ -1039,29 +1043,39 @@
 		}
 
 		&__prefix {
-			padding-inline-start: var(--origam-field---padding-start, 16px);
-			opacity: var(--origam-field__prefix---opacity, 0);
+			@at-root :global(#{&}) {
+				padding-inline-start: var(--origam-field---padding-start, 16px);
+				opacity: var(--origam-field__prefix---opacity, 0);
+			}
 		}
 
 		&__suffix {
-			padding-inline-end: var(--origam-field---padding-end, 16px);
-			opacity: var(--origam-field__suffix---opacity, 0);
+			@at-root :global(#{&}) {
+				padding-inline-end: var(--origam-field---padding-end, 16px);
+				opacity: var(--origam-field__suffix---opacity, 0);
+			}
 		}
 
 		&__field {
-			flex: 1 0;
-			grid-area: field;
-			position: relative;
-			align-items: flex-start;
-			display: flex;
+			@at-root :global(#{&}) {
+				flex: 1 0;
+				grid-area: field;
+				position: relative;
+				align-items: flex-start;
+				display: flex;
+			}
 		}
 
 		&__prepend-inner {
-			grid-area: prepend-inner;
+			@at-root :global(#{&}) {
+				grid-area: prepend-inner;
+			}
 		}
 
 		&__append-inner {
-			grid-area: append-inner;
+			@at-root :global(#{&}) {
+				grid-area: append-inner;
+			}
 		}
 
 		&__append-inner,
@@ -1086,40 +1100,44 @@
 		}
 
 		&__clearable {
-			grid-area: clear;
-			cursor: pointer;
-			opacity: var(--origam-field__clearable---opacity, 0);
-			overflow: hidden;
-			margin-inline: var(--origam-field__clearable---margin-inline, 4px);
-			transition: var(--origam-field__clearable---transition-duration, 150ms) var(--origam-field__clearable---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
-			transition-property: opacity, transform, width;
+			@at-root :global(#{&}) {
+				grid-area: clear;
+				cursor: pointer;
+				opacity: var(--origam-field__clearable---opacity, 0);
+				overflow: hidden;
+				margin-inline: var(--origam-field__clearable---margin-inline, 4px);
+				transition: var(--origam-field__clearable---transition-duration, 150ms) var(--origam-field__clearable---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
+				transition-property: opacity, transform, width;
 
-			// issue #443 — now a real <button> (was a bare <div>): reset the
-			// UA button chrome the shared prepend/append/clear rule above
-			// doesn't cover (it only sets padding-top + padding-inline).
-			// `padding-bottom` alone, never the `padding` shorthand — that
-			// would clobber the token-driven padding-top/padding-inline set
-			// two rules up.
-			border: none;
-			background: none;
-			padding-bottom: 0;
-			font: inherit;
-			color: inherit;
+				// issue #443 — now a real <button> (was a bare <div>): reset the
+				// UA button chrome the shared prepend/append/clear rule above
+				// doesn't cover (it only sets padding-top + padding-inline).
+				// `padding-bottom` alone, never the `padding` shorthand — that
+				// would clobber the token-driven padding-top/padding-inline set
+				// two rules up.
+				border: none;
+				background: none;
+				padding-bottom: 0;
+				font: inherit;
+				color: inherit;
+			}
 		}
 
 		&__label {
-			contain: layout paint;
-			display: block;
-			margin-inline-start: var(--origam-field__input---padding-start, 0px);
-			margin-inline-end: var(--origam-field__input---padding-end, 0px);
-			max-width: calc(100% - var(--origam-field__input---padding-start, 0px) - var(--origam-field__input---padding-end, 0px));
-			pointer-events: none;
-			position: absolute;
-			top: calc(var(--origam-input---padding-top, 16px) + var(--origam-input---density, 0px) - 8px);
-			transform-origin: left center;
-			transition: var(--origam-field__label---transition-duration, 150ms) var(--origam-field__label---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
-			transition-property: opacity, transform;
-			z-index: 1;
+			@at-root :global(#{&}) {
+				contain: layout paint;
+				display: block;
+				margin-inline-start: var(--origam-field__input---padding-start, 0px);
+				margin-inline-end: var(--origam-field__input---padding-end, 0px);
+				max-width: calc(100% - var(--origam-field__input---padding-start, 0px) - var(--origam-field__input---padding-end, 0px));
+				pointer-events: none;
+				position: absolute;
+				top: calc(var(--origam-input---padding-top, 16px) + var(--origam-input---density, 0px) - 8px);
+				transform-origin: left center;
+				transition: var(--origam-field__label---transition-duration, 150ms) var(--origam-field__label---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
+				transition-property: opacity, transform;
+				z-index: 1;
+			}
 
 			&--floating {
 				font-size: var(--origam-field__label---font-size);
@@ -1130,15 +1148,17 @@
 		}
 
 		&__outlines {
-			align-items: stretch;
-			contain: layout;
-			display: flex;
-			height: 100%;
-			left: 0;
-			pointer-events: none;
-			position: absolute;
-			right: 0;
-			width: 100%;
+			@at-root :global(#{&}) {
+				align-items: stretch;
+				contain: layout;
+				display: flex;
+				height: 100%;
+				left: 0;
+				pointer-events: none;
+				position: absolute;
+				right: 0;
+				width: 100%;
+			}
 
 			#{$this}__outline {
 				&--start {

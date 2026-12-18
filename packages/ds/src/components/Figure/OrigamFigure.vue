@@ -138,8 +138,10 @@
 		scoped
 >
 	.origam-figure {
-		display: block;
-		box-sizing: border-box;
+		@at-root :global(#{&}) {
+			display: block;
+			box-sizing: border-box;
+		}
 
 		// Zero specificity: the UA margin (1em 40px) is reset, but the margin
 		// prop (utility classes, (0,1,0)) still wins the cascade.
@@ -148,15 +150,19 @@
 		}
 
 		&__caption {
-			padding-block: var(--origam-figure__caption---padding-block);
-			font-size: var(--origam-figure__caption---font-size);
-			color: var(--origam-figure__caption---color);
+			@at-root :global(#{&}) {
+				padding-block: var(--origam-figure__caption---padding-block);
+				font-size: var(--origam-figure__caption---font-size);
+				color: var(--origam-figure__caption---color);
+			}
 		}
 
 		&__credit {
-			display: block;
-			font-size: inherit;
-			color: var(--origam-figure__caption---credit-color);
+			@at-root :global(#{&}) {
+				display: block;
+				font-size: inherit;
+				color: var(--origam-figure__caption---credit-color);
+			}
 		}
 	}
 </style>

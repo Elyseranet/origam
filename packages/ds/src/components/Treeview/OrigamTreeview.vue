@@ -296,13 +296,15 @@
 		scoped
 >
 	.origam-treeview {
-		background-color: var(--origam-treeview---background-color, var(--origam-color__surface---default));
-		color: var(--origam-treeview---color, var(--origam-color__text---primary));
-		padding-block: var(--origam-treeview---padding-block, 4px);
-		padding-inline: var(--origam-treeview---padding-inline, 8px);
-		outline: none;
-		width: 100%;
-		box-sizing: border-box;
+		@at-root :global(#{&}) {
+			background-color: var(--origam-treeview---background-color, var(--origam-color__surface---default));
+			color: var(--origam-treeview---color, var(--origam-color__text---primary));
+			padding-block: var(--origam-treeview---padding-block, 4px);
+			padding-inline: var(--origam-treeview---padding-inline, 8px);
+			outline: none;
+			width: 100%;
+			box-sizing: border-box;
+		}
 
 		&:focus-within {
 			outline: none;

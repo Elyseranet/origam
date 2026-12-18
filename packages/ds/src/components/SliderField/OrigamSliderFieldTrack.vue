@@ -234,7 +234,9 @@
 	.origam-slider-field-track {
 		$this: &;
 
-		position: relative;
+		@at-root :global(#{&}) {
+			position: relative;
+		}
 
 		// #C2 — zero-specificity default so a scale-driven utility class
 		// (`.origam--rounded-lg` from `rounded="lg"`) wins the cascade.
@@ -245,7 +247,9 @@
 			border-radius: var(--origam-slider-field__track---border-radius, 9999px);
 		}
 
-		pointer-events: none;
+		@at-root :global(#{&}) {
+			pointer-events: none;
+		}
 
 		@media (forced-colors: active) {
 			border: thin solid buttontext;
@@ -263,17 +267,23 @@
 		}
 
 		&__background {
-			background-color: var(--origam-slider-field__track---background-color, rgb(148, 148, 148));
+			@at-root :global(#{&}) {
+				background-color: var(--origam-slider-field__track---background-color, rgb(148, 148, 148));
+			}
 		}
 
 		&__fill {
-			background-color: var(--origam-slider-field-track__fill---background-color, rgba(84, 84, 84, 1));
+			@at-root :global(#{&}) {
+				background-color: var(--origam-slider-field-track__fill---background-color, rgba(84, 84, 84, 1));
+			}
 		}
 
 		&__ticks {
-			height: 100%;
-			width: 100%;
-			position: relative;
+			@at-root :global(#{&}) {
+				height: 100%;
+				width: 100%;
+				position: relative;
+			}
 
 			#{$this}--always-show {
 				#{$this}__tick {
@@ -283,25 +293,27 @@
 		}
 
 		&__tick {
-			background-color: var(--origam-slider-field__tick---background-color, rgba(66, 66, 66, 1));
-			position: absolute;
-			opacity: 0;
-			transition: 0.2s opacity cubic-bezier(0.4, 0, 0.2, 1);
-			// #595 — remplacement litteral : la valeur livree (`2px`) est
-			// desormais lue depuis son token, dont la feuille a ete realignee
-			// sur elle (elle annoncait `radius---full`, soit 9999px). Zero
-			// pixel deplace, un canal de theme de plus.
-			//
-			// ⛔ `--origam-slider-field-track__tick---size` juste en dessous
-			// reste NON declare a dessein : OrigamSliderFieldTrack l ecrit en
-			// style INLINE par instance (`convertToUnit(props.tickSize)`,
-			// ligne ~152). Le declarer a `:root` remplacerait le repli par une
-			// valeur de feuille des que la prop est absente — un changement de
-			// rendu, pas un canal.
-			border-radius: var(--origam-slider-field__tick---border-radius, 2px);
-			width: var(--origam-slider-field-track__tick---size, 2);
-			height: var(--origam-slider-field-track__tick---size, 2);
-			transform: translate(calc(var(--origam-slider-field-track__tick---size, 2) / -2), calc(var(--origam-slider-field-track__tick---size, 2) / -2));
+			@at-root :global(#{&}) {
+				background-color: var(--origam-slider-field__tick---background-color, rgba(66, 66, 66, 1));
+				position: absolute;
+				opacity: 0;
+				transition: 0.2s opacity cubic-bezier(0.4, 0, 0.2, 1);
+				// #595 — remplacement litteral : la valeur livree (`2px`) est
+				// desormais lue depuis son token, dont la feuille a ete realignee
+				// sur elle (elle annoncait `radius---full`, soit 9999px). Zero
+				// pixel deplace, un canal de theme de plus.
+				//
+				// ⛔ `--origam-slider-field-track__tick---size` juste en dessous
+				// reste NON declare a dessein : OrigamSliderFieldTrack l ecrit en
+				// style INLINE par instance (`convertToUnit(props.tickSize)`,
+				// ligne ~152). Le declarer a `:root` remplacerait le repli par une
+				// valeur de feuille des que la prop est absente — un changement de
+				// rendu, pas un canal.
+				border-radius: var(--origam-slider-field__tick---border-radius, 2px);
+				width: var(--origam-slider-field-track__tick---size, 2);
+				height: var(--origam-slider-field-track__tick---size, 2);
+				transform: translate(calc(var(--origam-slider-field-track__tick---size, 2) / -2), calc(var(--origam-slider-field-track__tick---size, 2) / -2));
+			}
 
 			&--filled {
 				background-color: var(--origam-slider-field__tick---background-color-active, rgba(238, 238, 238, 1));
@@ -321,9 +333,11 @@
 		}
 
 		&__tick-label {
-			position: absolute;
-			user-select: none;
-			white-space: nowrap;
+			@at-root :global(#{&}) {
+				position: absolute;
+				user-select: none;
+				white-space: nowrap;
+			}
 		}
 	}
 </style>

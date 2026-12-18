@@ -560,19 +560,25 @@
 		scoped
 >
 	.origam-rating-field {
-		max-width: 100%;
-		display: inline-flex;
-		white-space: nowrap;
+		@at-root :global(#{&}) {
+			max-width: 100%;
+			display: inline-flex;
+			white-space: nowrap;
+		}
 
 		&__wrapper {
-			align-items: center;
-			display: inline-flex;
-			flex-direction: column;
+			@at-root :global(#{&}) {
+				align-items: center;
+				display: inline-flex;
+				flex-direction: column;
+			}
 		}
 
 		&__content {
-			display: inline-flex;
-			position: relative;
+			@at-root :global(#{&}) {
+				display: inline-flex;
+				position: relative;
+			}
 		}
 
 		&--readonly {

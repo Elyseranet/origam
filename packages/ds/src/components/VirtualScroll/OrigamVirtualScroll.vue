@@ -232,11 +232,15 @@
 		scoped
 >
 	.origam-virtual-scroll {
-		overflow-y: auto;
-		scroll-padding: var(--origam-virtual-scroll---scroll-padding, 0px);
+		@at-root :global(#{&}) {
+			overflow-y: auto;
+			scroll-padding: var(--origam-virtual-scroll---scroll-padding, 0px);
+		}
 
 		&__container {
-			position: relative;
+			@at-root :global(#{&}) {
+				position: relative;
+			}
 		}
 
 		&__item {
@@ -245,7 +249,9 @@
 		}
 
 		&__spacer {
-			display: block;
+			@at-root :global(#{&}) {
+				display: block;
+			}
 		}
 	}
 </style>

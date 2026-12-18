@@ -156,25 +156,31 @@
 		scoped
 >
 	.origam-bracket-round {
-		display: flex;
-		flex-direction: column;
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-direction: column;
+		}
 
 		&__title {
-			margin: 0 0 var(--origam-bracket-round-title---margin-block-end, 12px);
-			color: var(--origam-bracket-round-title---color, var(--origam-color__text---secondary, rgba(0, 0, 0, 0.66)));
-			font-size: var(--origam-bracket-round-title---font-size, 0.875rem);
-			font-weight: var(--origam-bracket-round-title---font-weight, 600);
-			letter-spacing: var(--origam-bracket-round-title---letter-spacing, 0.04em);
-			text-transform: var(--origam-bracket-round-title---text-transform, uppercase);
-			text-align: var(--origam-bracket-round-title---text-align, center);
+			@at-root :global(#{&}) {
+				margin: 0 0 var(--origam-bracket-round-title---margin-block-end, 12px);
+				color: var(--origam-bracket-round-title---color, var(--origam-color__text---secondary, rgba(0, 0, 0, 0.66)));
+				font-size: var(--origam-bracket-round-title---font-size, 0.875rem);
+				font-weight: var(--origam-bracket-round-title---font-weight, 600);
+				letter-spacing: var(--origam-bracket-round-title---letter-spacing, 0.04em);
+				text-transform: var(--origam-bracket-round-title---text-transform, uppercase);
+				text-align: var(--origam-bracket-round-title---text-align, center);
+			}
 		}
 
 		&__matches {
-			display: flex;
-			flex-direction: column;
-			justify-content: space-around;
-			flex: 1 1 auto;
-			gap: var(--origam-bracket-round---match-gap, 24px);
+			@at-root :global(#{&}) {
+				display: flex;
+				flex-direction: column;
+				justify-content: space-around;
+				flex: 1 1 auto;
+				gap: var(--origam-bracket-round---match-gap, 24px);
+			}
 		}
 
 		&__match {

@@ -243,41 +243,43 @@
 		scoped
 >
 	.origam-btn-group {
-		display: inline-flex;
-		flex-wrap: nowrap;
-		align-items: stretch;
-		// `overflow: hidden` does the whole job of shaping the children:
-		// per CSS, the clip follows the PADDING-BOX curvature — the outer
-		// radius minus the border width — so square-cornered children are
-		// clipped flush against the inside of the border ring, on any
-		// border thickness, with the browser computing the inner radius.
-		overflow: hidden;
-		vertical-align: middle;
+		@at-root :global(#{&}) {
+			display: inline-flex;
+			flex-wrap: nowrap;
+			align-items: stretch;
+			// `overflow: hidden` does the whole job of shaping the children:
+			// per CSS, the clip follows the PADDING-BOX curvature — the outer
+			// radius minus the border width — so square-cornered children are
+			// clipped flush against the inside of the border ring, on any
+			// border thickness, with the browser computing the inner radius.
+			overflow: hidden;
+			vertical-align: middle;
 
-		max-width: 100%;
-		min-width: 0;
-		// `--origam-btn-group---height` (own custom property, set by the
-		// `&--size-*` rules below) — NOT `--origam-btn---height` directly:
-		// that token is scoped LOCALLY to each Btn instance by its own
-		// size modifier class, it does not cascade from a sibling Split
-		// button down to the group. `box-sizing: border-box` makes this a
-		// TOTAL height (border included) — matching how Btn's own `height`
-		// already works — so the group's border-box height equals a themed
-		// btn's border-box height by construction, never taller by the
-		// border's own width. Children are `height: auto` + `align-items:
-		// stretch` (see :deep below): they fill the content box inside the
-		// border, exactly like a btn's own content sits inside its own
-		// border.
-		box-sizing: border-box;
-		height: calc(var(--origam-btn-group---height, 36px) + var(--origam-btn-group---density, 0px));
+			max-width: 100%;
+			min-width: 0;
+			// `--origam-btn-group---height` (own custom property, set by the
+			// `&--size-*` rules below) — NOT `--origam-btn---height` directly:
+			// that token is scoped LOCALLY to each Btn instance by its own
+			// size modifier class, it does not cascade from a sibling Split
+			// button down to the group. `box-sizing: border-box` makes this a
+			// TOTAL height (border included) — matching how Btn's own `height`
+			// already works — so the group's border-box height equals a themed
+			// btn's border-box height by construction, never taller by the
+			// border's own width. Children are `height: auto` + `align-items:
+			// stretch` (see :deep below): they fill the content box inside the
+			// border, exactly like a btn's own content sits inside its own
+			// border.
+			box-sizing: border-box;
+			height: calc(var(--origam-btn-group---height, 36px) + var(--origam-btn-group---density, 0px));
 
-		border-width: var(--origam-btn-group---border-width);
-		border-style: var(--origam-btn-group---border-style);
-		border-color: var(--origam-btn-group---border-color);
-		border-radius: var(--origam-btn-group---border-radius, 4px);
+			border-width: var(--origam-btn-group---border-width);
+			border-style: var(--origam-btn-group---border-style);
+			border-color: var(--origam-btn-group---border-color);
+			border-radius: var(--origam-btn-group---border-radius, 4px);
 
-		background-color: var(--origam-btn-group---background-color);
-		color: var(--origam-btn-group---color);
+			background-color: var(--origam-btn-group---background-color);
+			color: var(--origam-btn-group---color);
+		}
 
 		&--border {
 			--origam-btn-group---border-width: thin;

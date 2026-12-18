@@ -107,16 +107,18 @@
 		scoped
 >
 	.origam-container {
-		box-sizing: var(--origam-container---box-sizing);
-		align-items: var(--origam-container---align-items);
-		display: var(--origam-container---display);
+		@at-root :global(#{&}) {
+			box-sizing: var(--origam-container---box-sizing);
+			align-items: var(--origam-container---align-items);
+			display: var(--origam-container---display);
 
-		width: var(--origam-container---width);
-		max-width: var(--origam-container---max-width);
-		min-width: var(--origam-container---min-width);
-		height: var(--origam-container---height);
-		max-height: var(--origam-container---max-height);
-		min-height: var(--origam-container---min-height);
+			width: var(--origam-container---width);
+			max-width: var(--origam-container---max-width);
+			min-width: var(--origam-container---min-width);
+			height: var(--origam-container---height);
+			max-height: var(--origam-container---max-height);
+			min-height: var(--origam-container---min-height);
+		}
 
 		// ⛔ #950 — zero-specificity defaults. `:where(&)` compiles to
 		// `:where(.origam-container[data-v-hash])` = (0,0,0), so the

@@ -413,9 +413,11 @@
 	.origam-dialog {
 		$this: &;
 
-		align-items: center;
-		justify-content: center;
-		margin: auto;
+		@at-root :global(#{&}) {
+			align-items: center;
+			justify-content: center;
+			margin: auto;
+		}
 
 		&--size-x-small  { --origam-dialog---width: var(--origam-dialog---width-xs, 320px); }
 		&--size-small    { --origam-dialog---width: var(--origam-dialog---width-sm, 400px); }

@@ -295,18 +295,20 @@
     flex-direction: column;
 
     &__row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-height: var(--origam-treeview---row-height, 32px);
-      padding-inline-end: var(--origam-treeview---row-padding-inline, 8px);
-      border-radius: var(--origam-radius---sm, 4px);
-      cursor: pointer;
-      outline: none;
-      transition: background-color 150ms ease;
-      user-select: none;
-      box-sizing: border-box;
-      width: 100%;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      align-items: center;
+	      gap: 6px;
+	      min-height: var(--origam-treeview---row-height, 32px);
+	      padding-inline-end: var(--origam-treeview---row-padding-inline, 8px);
+	      border-radius: var(--origam-radius---sm, 4px);
+	      cursor: pointer;
+	      outline: none;
+	      transition: background-color 150ms ease;
+	      user-select: none;
+	      box-sizing: border-box;
+	      width: 100%;
+      }
 
       &:hover:not(.origam-treeview-node__row--disabled) {
         background-color: var(--origam-treeview---row-bg-hover, var(--origam-color__surface---overlay));
@@ -338,26 +340,30 @@
     }
 
     &__guide {
-      display: inline-block;
-      flex-shrink: 0;
-      align-self: stretch;
-      background-color: var(--origam-treeview---guide-color, var(--origam-color__border---subtle));
-      width: var(--origam-treeview---guide-thickness, 1px);
-      margin-inline-end: calc(var(--origam-treeview---indent-size, 16px) - var(--origam-treeview---guide-thickness, 1px));
+      @at-root :global(#{&}) {
+      	display: inline-block;
+	      flex-shrink: 0;
+	      align-self: stretch;
+	      background-color: var(--origam-treeview---guide-color, var(--origam-color__border---subtle));
+	      width: var(--origam-treeview---guide-thickness, 1px);
+	      margin-inline-end: calc(var(--origam-treeview---indent-size, 16px) - var(--origam-treeview---guide-thickness, 1px));
+      }
     }
 
     &__chevron {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      width: var(--origam-treeview---chevron-size, 16px);
-      height: var(--origam-treeview---chevron-size, 16px);
-      color: var(--origam-treeview---chevron-color, var(--origam-color__text---secondary));
-      font-size: 14px;
-      line-height: 1;
-      transform: rotate(0deg);
-      transition: transform 200ms ease;
+      @at-root :global(#{&}) {
+      	display: inline-flex;
+	      align-items: center;
+	      justify-content: center;
+	      flex-shrink: 0;
+	      width: var(--origam-treeview---chevron-size, 16px);
+	      height: var(--origam-treeview---chevron-size, 16px);
+	      color: var(--origam-treeview---chevron-color, var(--origam-color__text---secondary));
+	      font-size: 14px;
+	      line-height: 1;
+	      transform: rotate(0deg);
+	      transition: transform 200ms ease;
+      }
 
       &--expanded {
         transform: rotate(90deg);
@@ -369,31 +375,39 @@
     }
 
     &__icon {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-      font-size: var(--origam-treeview---icon-size, 16px);
-      color: var(--origam-treeview---icon-color, var(--origam-color__text---primary));
+      @at-root :global(#{&}) {
+      	display: inline-flex;
+	      align-items: center;
+	      flex-shrink: 0;
+	      font-size: var(--origam-treeview---icon-size, 16px);
+	      color: var(--origam-treeview---icon-color, var(--origam-color__text---primary));
+      }
     }
 
     &__label {
-      flex: 1;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      font-size: var(--origam-treeview---label-font-size, 0.75rem);
-      color: var(--origam-treeview---label-color, var(--origam-color__text---primary));
+      @at-root :global(#{&}) {
+      	flex: 1;
+	      overflow: hidden;
+	      white-space: nowrap;
+	      text-overflow: ellipsis;
+	      font-size: var(--origam-treeview---label-font-size, 0.75rem);
+	      color: var(--origam-treeview---label-color, var(--origam-color__text---primary));
+      }
     }
 
     &__size {
-      flex-shrink: 0;
-      font-size: var(--origam-treeview---size-font-size, 0.625rem);
-      color: var(--origam-treeview---size-color, var(--origam-color__text---secondary));
+      @at-root :global(#{&}) {
+      	flex-shrink: 0;
+	      font-size: var(--origam-treeview---size-font-size, 0.625rem);
+	      color: var(--origam-treeview---size-color, var(--origam-color__text---secondary));
+      }
     }
 
     &__children {
-      display: flex;
-      flex-direction: column;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      flex-direction: column;
+      }
     }
   }
 </style>

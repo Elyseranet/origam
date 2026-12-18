@@ -566,38 +566,40 @@
 		// `--size-*` rungs below, and it must resolve to the same number
 		// whether or not the consumer imported the reset sheet. Same
 		// precedent as `.origam-field__input`, which declares it too.
-		align-items: var(--origam-list-item---align-items, center);
-		display: var(--origam-list-item---display, grid);
-		flex: var(--origam-list-item---flex, none);
-		grid-template-areas: var(--origam-list-item---grid-template-areas, "prepend content append");
-		grid-template-columns: var(--origam-list-item---grid-template-columns, max-content 1fr auto);
+		@at-root :global(#{&}) {
+			align-items: var(--origam-list-item---align-items, center);
+			display: var(--origam-list-item---display, grid);
+			flex: var(--origam-list-item---flex, none);
+			grid-template-areas: var(--origam-list-item---grid-template-areas, "prepend content append");
+			grid-template-columns: var(--origam-list-item---grid-template-columns, max-content 1fr auto);
 
-		max-width: var(--origam-list-item---max-width, 100%);
-		// Density is added ONCE, on this term only — mirrors
-		// `.origam-field__input`'s own `min-height: max(calc(height + density), lineHeight + padding)`.
-		// The block padding below stays fixed per rung (no density term), exactly
-		// like the field's `--origam-field__input---padding-top/bottom`, which are
-		// only rung-dependent. Adding density a second time here (or a third time
-		// via the block padding) double/triple-counts it — see the mixin comment.
-		// `border-box` is declared here rather than inherited: the rung scale
-		// below resolves to a DIFFERENT height under each box model, so leaving
-		// it to the consumer's reset made the row depend on whether that reset
-		// was loaded. Measured on x-large + comfortable: 60px without the reset
-		// (content-box), 52px with it (border-box) — the second is what a built
-		// app renders, and it silently broke the control/row match. Declaring
-		// the model makes the scale mean one thing everywhere.
-		box-sizing: border-box;
+			max-width: var(--origam-list-item---max-width, 100%);
+			// Density is added ONCE, on this term only — mirrors
+			// `.origam-field__input`'s own `min-height: max(calc(height + density), lineHeight + padding)`.
+			// The block padding below stays fixed per rung (no density term), exactly
+			// like the field's `--origam-field__input---padding-top/bottom`, which are
+			// only rung-dependent. Adding density a second time here (or a third time
+			// via the block padding) double/triple-counts it — see the mixin comment.
+			// `border-box` is declared here rather than inherited: the rung scale
+			// below resolves to a DIFFERENT height under each box model, so leaving
+			// it to the consumer's reset made the row depend on whether that reset
+			// was loaded. Measured on x-large + comfortable: 60px without the reset
+			// (content-box), 52px with it (border-box) — the second is what a built
+			// app renders, and it silently broke the control/row match. Declaring
+			// the model makes the scale mean one thing everywhere.
+			box-sizing: border-box;
 
-		// Density is added ONCE, on this term only — mirrors
-		// `.origam-field__input`'s own `min-height: max(height + density, …)`.
-		// Under `border-box` this min-height IS the row height, so the rungs
-		// below hand it the FULL rung, not the rung minus its padding.
-		min-height: max(calc(var(--origam-list-item---min-height, var(--origam-list__item---min-height, 56px)) + var(--origam-list---density, 0px)), 1.5rem);
+			// Density is added ONCE, on this term only — mirrors
+			// `.origam-field__input`'s own `min-height: max(height + density, …)`.
+			// Under `border-box` this min-height IS the row height, so the rungs
+			// below hand it the FULL rung, not the rung minus its padding.
+			min-height: max(calc(var(--origam-list-item---min-height, var(--origam-list__item---min-height, 56px)) + var(--origam-list---density, 0px)), 1.5rem);
 
-		text-decoration: var(--origam-list-item---text-decoration, none);
+			text-decoration: var(--origam-list-item---text-decoration, none);
 
-		outline: var(--origam-list-item---outline, none);
-		position: var(--origam-list-item---position, relative);
+			outline: var(--origam-list-item---outline, none);
+			position: var(--origam-list-item---position, relative);
+		}
 
 		// ⛔ #950 — zero-specificity defaults. `:where(&)` compiles to
 		// `:where(.origam-list-item[data-v-hash])` = (0,0,0), so the
@@ -618,10 +620,12 @@
 			margin-inline-end: var(--origam-list-item---margin-inline-end, 0);
 		}
 
-		border-color: var(--origam-list-item---border-color, var(--origam-color__text---primary));
-		border-style: var(--origam-list-item---border-style, solid);
-		border-width: var(--origam-list-item---border-width, 0);
-		border-radius: var(--origam-list-item---border-radius, 0px);
+		@at-root :global(#{&}) {
+			border-color: var(--origam-list-item---border-color, var(--origam-color__text---primary));
+			border-style: var(--origam-list-item---border-style, solid);
+			border-width: var(--origam-list-item---border-width, 0);
+			border-radius: var(--origam-list-item---border-radius, 0px);
+		}
 
 		&--border {
 			--origam-list-item---border-width: thin;
@@ -850,22 +854,26 @@
 			// (`TTokenName`). Declarer le premier echelon a `:root` le figerait et
 			// MASQUERAIT DEFINITIVEMENT ce crochet de theming public. La garde
 			// compare des noms, pas des chaines de repli : faux positif, pas dette.
-			background-color: var(--origam-list-item__overlay---background-color, var(--origam-list__item---overlay-background-color, currentColor));
-			border-radius: var(--origam-list-item__overlay---border-radius, inherit);
-			opacity: var(--origam-list-item__overlay---opacity, var(--origam-list__item---overlay-opacity, 0));
-			pointer-events: var(--origam-list-item__overlay---pointer-events, none);
-			position: var(--origam-list-item__overlay---position, absolute);
-			bottom: var(--origam-list-item__overlay---position-bottom, 0);
-			left: var(--origam-list-item__overlay---position-left, 0);
-			right: var(--origam-list-item__overlay---position-right, 0);
-			top: var(--origam-list-item__overlay---position-top, 0);
-			transition-property: var(--origam-list-item__overlay---transition-property, opacity);
-			transition-duration: var(--origam-list-item__overlay---transition-duration, 0.2s);
-			transition-timing-function: var(--origam-list-item__overlay---transition-timing-function, var(--origam-list__item---overlay-transition-timing-function, ease-in-out));
+			@at-root :global(#{&}) {
+				background-color: var(--origam-list-item__overlay---background-color, var(--origam-list__item---overlay-background-color, currentColor));
+				border-radius: var(--origam-list-item__overlay---border-radius, inherit);
+				opacity: var(--origam-list-item__overlay---opacity, var(--origam-list__item---overlay-opacity, 0));
+				pointer-events: var(--origam-list-item__overlay---pointer-events, none);
+				position: var(--origam-list-item__overlay---position, absolute);
+				bottom: var(--origam-list-item__overlay---position-bottom, 0);
+				left: var(--origam-list-item__overlay---position-left, 0);
+				right: var(--origam-list-item__overlay---position-right, 0);
+				top: var(--origam-list-item__overlay---position-top, 0);
+				transition-property: var(--origam-list-item__overlay---transition-property, opacity);
+				transition-duration: var(--origam-list-item__overlay---transition-duration, 0.2s);
+				transition-timing-function: var(--origam-list-item__overlay---transition-timing-function, var(--origam-list__item---overlay-transition-timing-function, ease-in-out));
+			}
 		}
 
 		&__underlay {
-			position: var(--origam-list-item__underlay---position, absolute);
+			@at-root :global(#{&}) {
+				position: var(--origam-list-item__underlay---position, absolute);
+			}
 		}
 
 		&__prepend,
@@ -879,64 +887,74 @@
 		}
 
 		&__prepend {
-			align-items: var(--origam-list-item__prepend---align-items, center);
-			align-self: var(--origam-list-item__prepend---align-self, center);
-			display: var(--origam-list-item__prepend---display, flex);
-			grid-area: var(--origam-list-item__prepend---grid-area, prepend);
-			min-width: var(--origam-list-item__prepend---min-width, 24px);
-			min-height: var(--origam-list-item__prepend---min-height, 24px);
+			@at-root :global(#{&}) {
+				align-items: var(--origam-list-item__prepend---align-items, center);
+				align-self: var(--origam-list-item__prepend---align-self, center);
+				display: var(--origam-list-item__prepend---display, flex);
+				grid-area: var(--origam-list-item__prepend---grid-area, prepend);
+				min-width: var(--origam-list-item__prepend---min-width, 24px);
+				min-height: var(--origam-list-item__prepend---min-height, 24px);
+			}
 		}
 
 		&__append {
-			align-items: var(--origam-list-item__append---align-items, center);
-			align-self: var(--origam-list-item__append---align-self, center);
-			display: var(--origam-list-item__append---display, flex);
-			grid-area: var(--origam-list-item__append---grid-area, append);
-			min-width: var(--origam-list-item__append---min-width, 24px);
-			min-height: var(--origam-list-item__append---min-height, 24px);
+			@at-root :global(#{&}) {
+				align-items: var(--origam-list-item__append---align-items, center);
+				align-self: var(--origam-list-item__append---align-self, center);
+				display: var(--origam-list-item__append---display, flex);
+				grid-area: var(--origam-list-item__append---grid-area, append);
+				min-width: var(--origam-list-item__append---min-width, 24px);
+				min-height: var(--origam-list-item__append---min-height, 24px);
+			}
 		}
 
 		&__content {
-			align-self: var(--origam-list-item__content---align-self, center);
-			grid-area: var(--origam-list-item__content---grid-area, content);
-			overflow: var(--origam-list-item__content---overflow, hidden);
+			@at-root :global(#{&}) {
+				align-self: var(--origam-list-item__content---align-self, center);
+				grid-area: var(--origam-list-item__content---grid-area, content);
+				overflow: var(--origam-list-item__content---overflow, hidden);
+			}
 		}
 
 		&__title {
-			hyphens: var(--origam-list-item__title---hyphens, auto);
-			overflow-wrap: var(--origam-list-item__title---overflow-wrap, normal);
-			overflow: var(--origam-list-item__title---overflow, hidden);
-			padding-block-start: var(--origam-list-item__title---padding-block-start, 0);
-			padding-block-end: var(--origam-list-item__title---padding-block-end, 0);
-			padding-inline-start: var(--origam-list-item__title---padding-inline-start, 0);
-			padding-inline-end: var(--origam-list-item__title---padding-inline-end, 0);
-			white-space: var(--origam-list-item__title---white-space, nowrap);
-			text-overflow: var(--origam-list-item__title---text-overflow, ellipsis);
-			word-break: var(--origam-list-item__title---word-break, normal);
-			word-wrap: var(--origam-list-item__title---word-wrap, break-word);
-			font-size: var(--origam-list-item__title---font-size, var(--origam-list__item---title-font-size, 1rem));
-			font-weight: var(--origam-list-item__title---font-weight, 400);
-			letter-spacing: var(--origam-list-item__title---letter-spacing, 0.009375em);
-			line-height: var(--origam-list-item__title---line-height, 1.5rem);
-			text-transform: var(--origam-list-item__title---text-transform, none);
+			@at-root :global(#{&}) {
+				hyphens: var(--origam-list-item__title---hyphens, auto);
+				overflow-wrap: var(--origam-list-item__title---overflow-wrap, normal);
+				overflow: var(--origam-list-item__title---overflow, hidden);
+				padding-block-start: var(--origam-list-item__title---padding-block-start, 0);
+				padding-block-end: var(--origam-list-item__title---padding-block-end, 0);
+				padding-inline-start: var(--origam-list-item__title---padding-inline-start, 0);
+				padding-inline-end: var(--origam-list-item__title---padding-inline-end, 0);
+				white-space: var(--origam-list-item__title---white-space, nowrap);
+				text-overflow: var(--origam-list-item__title---text-overflow, ellipsis);
+				word-break: var(--origam-list-item__title---word-break, normal);
+				word-wrap: var(--origam-list-item__title---word-wrap, break-word);
+				font-size: var(--origam-list-item__title---font-size, var(--origam-list__item---title-font-size, 1rem));
+				font-weight: var(--origam-list-item__title---font-weight, 400);
+				letter-spacing: var(--origam-list-item__title---letter-spacing, 0.009375em);
+				line-height: var(--origam-list-item__title---line-height, 1.5rem);
+				text-transform: var(--origam-list-item__title---text-transform, none);
+			}
 		}
 
 		&__subtitle {
-			-webkit-box-orient: vertical;
-			display: var(--origam-list-item__subtitle---display, -webkit-box);
-			opacity: var(--origam-list-item__subtitle---opacity, 0.6);
-			overflow: var(--origam-list-item__subtitle---overflow, hidden);
-			padding-block-start: var(--origam-list-item__subtitle---padding-block-start, 0);
-			padding-block-end: var(--origam-list-item__subtitle---padding-block-end, 0);
-			padding-inline-start: var(--origam-list-item__subtitle---padding-inline-start, 0);
-			padding-inline-end: var(--origam-list-item__subtitle---padding-inline-end, 0);
-			text-overflow: var(--origam-list-item__subtitle---text-overflow, ellipsis);
-			word-break: var(--origam-list-item__subtitle---word-break, break-all);
-			font-size: var(--origam-list-item__subtitle---font-size, var(--origam-list__item---subtitle-font-size, 0.875rem));
-			font-weight: var(--origam-list-item__subtitle---font-weight, 400);
-			letter-spacing: var(--origam-list-item__subtitle---letter-spacing, 0.0178571429em);
-			line-height: var(--origam-list-item__subtitle---line-height, 1rem);
-			text-transform: var(--origam-list-item__subtitle---text-transform, none);
+			@at-root :global(#{&}) {
+				-webkit-box-orient: vertical;
+				display: var(--origam-list-item__subtitle---display, -webkit-box);
+				opacity: var(--origam-list-item__subtitle---opacity, 0.6);
+				overflow: var(--origam-list-item__subtitle---overflow, hidden);
+				padding-block-start: var(--origam-list-item__subtitle---padding-block-start, 0);
+				padding-block-end: var(--origam-list-item__subtitle---padding-block-end, 0);
+				padding-inline-start: var(--origam-list-item__subtitle---padding-inline-start, 0);
+				padding-inline-end: var(--origam-list-item__subtitle---padding-inline-end, 0);
+				text-overflow: var(--origam-list-item__subtitle---text-overflow, ellipsis);
+				word-break: var(--origam-list-item__subtitle---word-break, break-all);
+				font-size: var(--origam-list-item__subtitle---font-size, var(--origam-list__item---subtitle-font-size, 0.875rem));
+				font-weight: var(--origam-list-item__subtitle---font-weight, 400);
+				letter-spacing: var(--origam-list-item__subtitle---letter-spacing, 0.0178571429em);
+				line-height: var(--origam-list-item__subtitle---line-height, 1rem);
+				text-transform: var(--origam-list-item__subtitle---text-transform, none);
+			}
 		}
 	}
 </style>

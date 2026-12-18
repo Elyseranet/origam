@@ -398,12 +398,14 @@
   .origam-selection-control {
     $this: &;
 
-    align-items: center;
-    contain: layout;
-    display: flex;
-    flex: 1 0;
-    position: relative;
-    user-select: none;
+    @at-root :global(#{&}) {
+    	align-items: center;
+	    contain: layout;
+	    display: flex;
+	    flex: 1 0;
+	    position: relative;
+	    user-select: none;
+    }
 
     .origam-label {
       white-space: normal;
@@ -412,27 +414,31 @@
     }
 
     &__wrapper {
-      width: calc(var(--origam-selection-control__wrapper---width, 40px) + 1.5 * var(--origam-selection-control---density, 0px));
-      height: calc(var(--origam-selection-control__wrapper---height, 40px) + 1.5 * var(--origam-selection-control---density, 0px));
-      display: inline-flex;
-      align-items: center;
-      position: relative;
-      justify-content: center;
-      flex: none;
+      @at-root :global(#{&}) {
+      	width: calc(var(--origam-selection-control__wrapper---width, 40px) + 1.5 * var(--origam-selection-control---density, 0px));
+	      height: calc(var(--origam-selection-control__wrapper---height, 40px) + 1.5 * var(--origam-selection-control---density, 0px));
+	      display: inline-flex;
+	      align-items: center;
+	      position: relative;
+	      justify-content: center;
+	      flex: none;
+      }
     }
 
     &__input {
       // same tokens as __wrapper: the box is one size, the wrapper only centres it
-      width: calc(var(--origam-selection-control__wrapper---width, 40px) + 1.5 * var(--origam-selection-control---density, 0px));
-      height: calc(var(--origam-selection-control__wrapper---height, 40px) + 1.5 * var(--origam-selection-control---density, 0px));
-      align-items: center;
-      display: flex;
-      flex: none;
-      justify-content: center;
-      position: relative;
-      border-radius: var(--origam-selection-control__input---border-radius, 50%);
-      backdrop-filter: var(--origam-selection-control__input---backdrop-filter, none);
-      -webkit-backdrop-filter: var(--origam-selection-control__input---backdrop-filter, none);
+      @at-root :global(#{&}) {
+      	width: calc(var(--origam-selection-control__wrapper---width, 40px) + 1.5 * var(--origam-selection-control---density, 0px));
+	      height: calc(var(--origam-selection-control__wrapper---height, 40px) + 1.5 * var(--origam-selection-control---density, 0px));
+	      align-items: center;
+	      display: flex;
+	      flex: none;
+	      justify-content: center;
+	      position: relative;
+	      border-radius: var(--origam-selection-control__input---border-radius, 50%);
+	      backdrop-filter: var(--origam-selection-control__input---backdrop-filter, none);
+	      -webkit-backdrop-filter: var(--origam-selection-control__input---backdrop-filter, none);
+      }
 
       > .origam-icon {
         opacity: 0.7;

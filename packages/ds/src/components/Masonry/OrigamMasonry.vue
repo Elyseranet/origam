@@ -418,11 +418,13 @@
 		scoped
 >
 	.origam-masonry {
-		--origam-masonry---transition-duration: var(--origam-masonry---animation-duration, 200ms);
-		--origam-masonry---transition-easing: var(--origam-masonry---animation-easing, ease);
+		@at-root :global(#{&}) {
+			--origam-masonry---transition-duration: var(--origam-masonry---animation-duration, 200ms);
+			--origam-masonry---transition-easing: var(--origam-masonry---animation-easing, ease);
 
-		box-sizing: border-box;
-		gap: var(--origam-masonry---resolved-gap);
+			box-sizing: border-box;
+			gap: var(--origam-masonry---resolved-gap);
+		}
 
 		&--css {
 			display: grid;
@@ -438,7 +440,9 @@
 		}
 
 		&__item {
-			box-sizing: border-box;
+			@at-root :global(#{&}) {
+				box-sizing: border-box;
+			}
 		}
 
 		&--animated.origam-masonry--js .origam-masonry__item {

@@ -414,7 +414,9 @@
     }
 
     &__underlay {
-      position: absolute;
+      @at-root :global(#{&}) {
+      	position: absolute;
+      }
     }
 
     :deep(.origam-snackbar-item) {
@@ -429,22 +431,26 @@
     }
 
     &__timer {
-      width: 100%;
-      height: var(--origam-snackbar__timer---height, 3px);
-      position: absolute;
-      top: 0;
-      left: 0;
-      overflow: hidden;
-      pointer-events: none;
+      @at-root :global(#{&}) {
+      	width: 100%;
+	      height: var(--origam-snackbar__timer---height, 3px);
+	      position: absolute;
+	      top: 0;
+	      left: 0;
+	      overflow: hidden;
+	      pointer-events: none;
+      }
 
       &-bar {
-        width: 100%;
-        height: 100%;
-        background-color: var(--origam-snackbar__timer-bar---background-color, currentColor);
-        opacity: var(--origam-snackbar__timer-bar---opacity, 0.5);
-        transform-origin: left center;
-        animation: origam-snackbar__timer-shrink var(--origam-snackbar__timer---duration, 5000ms) linear forwards;
-        will-change: transform;
+        @at-root :global(#{&}) {
+        	width: 100%;
+	        height: 100%;
+	        background-color: var(--origam-snackbar__timer-bar---background-color, currentColor);
+	        opacity: var(--origam-snackbar__timer-bar---opacity, 0.5);
+	        transform-origin: left center;
+	        animation: origam-snackbar__timer-shrink var(--origam-snackbar__timer---duration, 5000ms) linear forwards;
+	        will-change: transform;
+        }
       }
 
       &--paused &-bar {

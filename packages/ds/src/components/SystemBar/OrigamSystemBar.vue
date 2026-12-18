@@ -232,24 +232,26 @@
 		scoped
 >
 	.origam-system-bar {
-		align-items: var(--origam-system-bar---align-items, center);
-		box-sizing: var(--origam-system-bar---box-sizing, border-box);
-		display: var(--origam-system-bar---display, flex);
-		flex: var(--origam-system-bar---flex, 1 1 auto);
-		height: var(--origam-system-bar---height, 24px);
-		justify-content: var(--origam-system-bar---justify-content, flex-end);
-		max-width: var(--origam-system-bar---max-width, 100%);
-		padding-inline: var(--origam-system-bar---padding-inline, 8px);
-		position: var(--origam-system-bar---position, relative);
-		text-align: var(--origam-system-bar---text-align, end);
-		width: var(--origam-system-bar---width, 100%);
-		background: var(--origam-system-bar---background, var(--origam-color__neutral---700, #404040));
-		color: var(--origam-system-bar---color, var(--origam-color__text---inverse, #FFFFFF));
-		font-size: var(--origam-system-bar---font-size, .75rem);
-		font-weight: var(--origam-system-bar---font-weight, 400);
-		letter-spacing: var(--origam-system-bar---letter-spacing, .0333333333em);
-		line-height: var(--origam-system-bar---line-height, 1.667);
-		text-transform: var(--origam-system-bar---text-transform, none);
+		@at-root :global(#{&}) {
+			align-items: var(--origam-system-bar---align-items, center);
+			box-sizing: var(--origam-system-bar---box-sizing, border-box);
+			display: var(--origam-system-bar---display, flex);
+			flex: var(--origam-system-bar---flex, 1 1 auto);
+			height: var(--origam-system-bar---height, 24px);
+			justify-content: var(--origam-system-bar---justify-content, flex-end);
+			max-width: var(--origam-system-bar---max-width, 100%);
+			padding-inline: var(--origam-system-bar---padding-inline, 8px);
+			position: var(--origam-system-bar---position, relative);
+			text-align: var(--origam-system-bar---text-align, end);
+			width: var(--origam-system-bar---width, 100%);
+			background: var(--origam-system-bar---background, var(--origam-color__neutral---700, #404040));
+			color: var(--origam-system-bar---color, var(--origam-color__text---inverse, #FFFFFF));
+			font-size: var(--origam-system-bar---font-size, .75rem);
+			font-weight: var(--origam-system-bar---font-weight, 400);
+			letter-spacing: var(--origam-system-bar---letter-spacing, .0333333333em);
+			line-height: var(--origam-system-bar---line-height, 1.667);
+			text-transform: var(--origam-system-bar---text-transform, none);
+		}
 
 		.origam-icon {
 			opacity: var(--origam-system-bar__icon---opacity, 0.7);

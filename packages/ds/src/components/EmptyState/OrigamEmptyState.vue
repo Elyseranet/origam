@@ -183,34 +183,38 @@
 		scoped
 >
 	.origam-empty-state {
-		--origam-empty-state---resolved-padding-block: var(--origam-empty-state---padding-block-md, var(--origam-empty-state---padding-block, 40px));
-		--origam-empty-state---resolved-padding-inline: var(--origam-empty-state---padding-inline, 24px);
-		--origam-empty-state---resolved-gap: var(--origam-empty-state---gap-md, var(--origam-empty-state---gap, 16px));
-		--origam-empty-state---resolved-max-width: var(--origam-empty-state---max-width, 480px);
-		--origam-empty-state---resolved-icon-size: var(--origam-empty-state__icon---size-md, var(--origam-empty-state__icon---size, 64px));
-		--origam-empty-state---resolved-icon-color: var(--origam-empty-state__icon---color, var(--origam-color__text---secondary, #525252));
-		--origam-empty-state---resolved-title-color: var(--origam-empty-state__title---color, var(--origam-color__text---primary, #171717));
-		--origam-empty-state---resolved-title-font-size: var(--origam-empty-state__title---font-size-md, var(--origam-empty-state__title---font-size, 1.25rem));
-		--origam-empty-state---resolved-description-color: var(--origam-empty-state__description---color, var(--origam-color__text---secondary, #525252));
-		--origam-empty-state---resolved-description-font-size: var(--origam-empty-state__description---font-size-md, var(--origam-empty-state__description---font-size, 1rem));
+		@at-root :global(#{&}) {
+			--origam-empty-state---resolved-padding-block: var(--origam-empty-state---padding-block-md, var(--origam-empty-state---padding-block, 40px));
+			--origam-empty-state---resolved-padding-inline: var(--origam-empty-state---padding-inline, 24px);
+			--origam-empty-state---resolved-gap: var(--origam-empty-state---gap-md, var(--origam-empty-state---gap, 16px));
+			--origam-empty-state---resolved-max-width: var(--origam-empty-state---max-width, 480px);
+			--origam-empty-state---resolved-icon-size: var(--origam-empty-state__icon---size-md, var(--origam-empty-state__icon---size, 64px));
+			--origam-empty-state---resolved-icon-color: var(--origam-empty-state__icon---color, var(--origam-color__text---secondary, #525252));
+			--origam-empty-state---resolved-title-color: var(--origam-empty-state__title---color, var(--origam-color__text---primary, #171717));
+			--origam-empty-state---resolved-title-font-size: var(--origam-empty-state__title---font-size-md, var(--origam-empty-state__title---font-size, 1.25rem));
+			--origam-empty-state---resolved-description-color: var(--origam-empty-state__description---color, var(--origam-color__text---secondary, #525252));
+			--origam-empty-state---resolved-description-font-size: var(--origam-empty-state__description---font-size-md, var(--origam-empty-state__description---font-size, 1rem));
 
-		display: flex;
-		flex-direction: column;
-		gap: var(--origam-empty-state---resolved-gap);
-		padding-block: var(--origam-empty-state---resolved-padding-block);
-		padding-inline: var(--origam-empty-state---resolved-padding-inline);
-		box-sizing: border-box;
-		width: 100%;
+			display: flex;
+			flex-direction: column;
+			gap: var(--origam-empty-state---resolved-gap);
+			padding-block: var(--origam-empty-state---resolved-padding-block);
+			padding-inline: var(--origam-empty-state---resolved-padding-inline);
+			box-sizing: border-box;
+			width: 100%;
+		}
 	}
 
 	.origam-empty-state__icon {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		color: var(--origam-empty-state---resolved-icon-color);
-		font-size: var(--origam-empty-state---resolved-icon-size);
-		line-height: 1;
-		margin-bottom: var(--origam-empty-state__icon---margin-bottom, 0);
+		@at-root :global(#{&}) {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			color: var(--origam-empty-state---resolved-icon-color);
+			font-size: var(--origam-empty-state---resolved-icon-size);
+			line-height: 1;
+			margin-bottom: var(--origam-empty-state__icon---margin-bottom, 0);
+		}
 	}
 
 	.origam-empty-state__icon-glyph {
@@ -228,20 +232,24 @@
 	}
 
 	.origam-empty-state__description {
-		color: var(--origam-empty-state---resolved-description-color);
-		font-family: var(--origam-empty-state__description---font-family, Inter, system-ui, sans-serif);
-		font-weight: var(--origam-empty-state__description---font-weight, 400);
-		font-size: var(--origam-empty-state__description---font-size, var(--origam-empty-state---resolved-description-font-size));
-		line-height: var(--origam-empty-state__description---line-height, 1.625);
-		max-width: var(--origam-empty-state---resolved-max-width);
-		margin: 0;
+		@at-root :global(#{&}) {
+			color: var(--origam-empty-state---resolved-description-color);
+			font-family: var(--origam-empty-state__description---font-family, Inter, system-ui, sans-serif);
+			font-weight: var(--origam-empty-state__description---font-weight, 400);
+			font-size: var(--origam-empty-state__description---font-size, var(--origam-empty-state---resolved-description-font-size));
+			line-height: var(--origam-empty-state__description---line-height, 1.625);
+			max-width: var(--origam-empty-state---resolved-max-width);
+			margin: 0;
+		}
 	}
 
 	.origam-empty-state__actions {
-		display: inline-flex;
-		flex-wrap: wrap;
-		gap: var(--origam-empty-state__actions---gap, 12px);
-		margin-top: var(--origam-empty-state__actions---margin-top, 8px);
+		@at-root :global(#{&}) {
+			display: inline-flex;
+			flex-wrap: wrap;
+			gap: var(--origam-empty-state__actions---gap, 12px);
+			margin-top: var(--origam-empty-state__actions---margin-top, 8px);
+		}
 	}
 
 	.origam-empty-state--align-center {

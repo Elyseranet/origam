@@ -145,21 +145,25 @@
 	.origam-main {
 		$this: &;
 
-		flex: var(--origam-main---flex);
-		max-width: var(--origam-main---max-width);
-		background-color: var(--origam-main---background-color);
-		color: var(--origam-main---color);
-		transition-duration: var(--origam-main---transition-duration);
-		transition-property: var(--origam-main---transition-property);
-		transition-timing-function: var(--origam-main---transition-timing-function);
-		padding-inline-start: var(--origam-layout---position-left);
-		padding-inline-end: var(--origam-layout---position-right);
-		padding-block-start: var(--origam-layout---position-top);
-		padding-block-end: var(--origam-layout---position-bottom);
+		@at-root :global(#{&}) {
+			flex: var(--origam-main---flex);
+			max-width: var(--origam-main---max-width);
+			background-color: var(--origam-main---background-color);
+			color: var(--origam-main---color);
+			transition-duration: var(--origam-main---transition-duration);
+			transition-property: var(--origam-main---transition-property);
+			transition-timing-function: var(--origam-main---transition-timing-function);
+			padding-inline-start: var(--origam-layout---position-left);
+			padding-inline-end: var(--origam-layout---position-right);
+			padding-block-start: var(--origam-layout---position-top);
+			padding-block-end: var(--origam-layout---position-bottom);
+		}
 
 		&__scroller {
-			max-width: var(--origam-main__scroller---max-width);
-			position: var(--origam-main__scroller---position);
+			@at-root :global(#{&}) {
+				max-width: var(--origam-main__scroller---max-width);
+				position: var(--origam-main__scroller---position);
+			}
 		}
 
 		&--scrollable {

@@ -323,21 +323,23 @@
 		scoped
 >
 	.origam-tabs {
-		display: flex;
-		flex-wrap: nowrap;
-		position: relative;
-		min-height: var(--origam-tabs---height, 48px);
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-wrap: nowrap;
+			position: relative;
+			min-height: var(--origam-tabs---height, 48px);
 
-		gap: var(--origam-tabs---gap, 0);
-		padding-block: var(--origam-tabs---padding-block, 0);
-		padding-inline: var(--origam-tabs---padding-inline, 0);
+			gap: var(--origam-tabs---gap, 0);
+			padding-block: var(--origam-tabs---padding-block, 0);
+			padding-inline: var(--origam-tabs---padding-inline, 0);
 
-		background-color: var(--origam-tabs---background-color, transparent);
-		border-radius: var(--origam-tabs---border-radius, 0);
-		border-width: var(--origam-tabs---border-width, 0);
-		border-style: var(--origam-tabs---border-style, solid);
-		border-color: var(--origam-tabs---border-color, currentColor);
-		color: var(--origam-tabs---color, inherit);
+			background-color: var(--origam-tabs---background-color, transparent);
+			border-radius: var(--origam-tabs---border-radius, 0);
+			border-width: var(--origam-tabs---border-width, 0);
+			border-style: var(--origam-tabs---border-style, solid);
+			border-color: var(--origam-tabs---border-color, currentColor);
+			color: var(--origam-tabs---color, inherit);
+		}
 
 		&--direction-horizontal {
 			flex-direction: row;

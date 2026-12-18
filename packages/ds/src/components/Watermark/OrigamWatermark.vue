@@ -243,10 +243,12 @@
 	}
 
 	.origam-watermark__layer {
-		position: absolute;
-		inset: 0;
-		background-repeat: repeat;
-		mask-repeat: repeat;
-		user-select: none;
+		@at-root :global(#{&}) {
+			position: absolute;
+			inset: 0;
+			background-repeat: repeat;
+			mask-repeat: repeat;
+			user-select: none;
+		}
 	}
 </style>

@@ -1007,10 +1007,12 @@
 		scoped
 >
 	.origam-bracket {
-		display: block;
-		position: relative;
-		color: var(--origam-bracket---color, currentColor);
-		background-color: var(--origam-bracket---background-color, transparent);
+		@at-root :global(#{&}) {
+			display: block;
+			position: relative;
+			color: var(--origam-bracket---color, currentColor);
+			background-color: var(--origam-bracket---background-color, transparent);
+		}
 		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
 		// `:where(.origam-bracket[data-v-hash])` = (0,0,0), so the
 		// scale-driven utility class (`.origam--p-6` from `padding="6"`)
@@ -1022,13 +1024,17 @@
 			padding-inline: var(--origam-bracket---padding-inline, 16px);
 		}
 
-		overflow: auto;
+		@at-root :global(#{&}) {
+			overflow: auto;
+		}
 
 		&__tree {
-			display: flex;
-			position: relative;
-			gap: var(--origam-bracket---round-gap, 48px);
-			width: var(--origam-bracket-tree---width, max-content);
+			@at-root :global(#{&}) {
+				display: flex;
+				position: relative;
+				gap: var(--origam-bracket---round-gap, 48px);
+				width: var(--origam-bracket-tree---width, max-content);
+			}
 
 			&--direction-horizontal {
 				flex-direction: row;
@@ -1053,20 +1059,24 @@
 		}
 
 		&__double {
-			display: grid;
-			position: relative;
-			grid-template-columns: max-content max-content;
-			grid-template-areas:
-				"winners grand-final"
-				"losers  grand-final";
-			column-gap: var(--origam-bracket---round-gap, 48px);
-			row-gap: var(--origam-bracket-double---section-gap, 40px);
-			width: max-content;
+			@at-root :global(#{&}) {
+				display: grid;
+				position: relative;
+				grid-template-columns: max-content max-content;
+				grid-template-areas:
+					"winners grand-final"
+					"losers  grand-final";
+				column-gap: var(--origam-bracket---round-gap, 48px);
+				row-gap: var(--origam-bracket-double---section-gap, 40px);
+				width: max-content;
+			}
 		}
 
 		&__de-section {
-			position: relative;
-			z-index: 1;
+			@at-root :global(#{&}) {
+				position: relative;
+				z-index: 1;
+			}
 
 			&--winners {
 				grid-area: winners;
@@ -1083,31 +1093,37 @@
 		}
 
 		&__de-label {
-			margin: 0 0 var(--origam-bracket-double-label---margin-block-end, 12px);
-			color: var(--origam-bracket-double-label---color, var(--origam-color__text---primary, #1a1a1a));
-			font-size: var(--origam-bracket-double-label---font-size, 0.75rem);
-			font-weight: var(--origam-bracket-double-label---font-weight, 700);
-			letter-spacing: var(--origam-bracket-double-label---letter-spacing, 0.08em);
-			text-transform: var(--origam-bracket-double-label---text-transform, uppercase);
+			@at-root :global(#{&}) {
+				margin: 0 0 var(--origam-bracket-double-label---margin-block-end, 12px);
+				color: var(--origam-bracket-double-label---color, var(--origam-color__text---primary, #1a1a1a));
+				font-size: var(--origam-bracket-double-label---font-size, 0.75rem);
+				font-weight: var(--origam-bracket-double-label---font-weight, 700);
+				letter-spacing: var(--origam-bracket-double-label---letter-spacing, 0.08em);
+				text-transform: var(--origam-bracket-double-label---text-transform, uppercase);
+			}
 		}
 
 		&__de-tree {
-			display: flex;
-			position: relative;
-			flex-direction: row;
-			align-items: stretch;
-			gap: var(--origam-bracket---round-gap, 48px);
-			width: max-content;
+			@at-root :global(#{&}) {
+				display: flex;
+				position: relative;
+				flex-direction: row;
+				align-items: stretch;
+				gap: var(--origam-bracket---round-gap, 48px);
+				width: max-content;
+			}
 		}
 
 		&__connectors {
-			position: absolute;
-			inset: 0;
-			width: 100%;
-			height: 100%;
-			pointer-events: none;
-			z-index: 0;
-			overflow: visible;
+			@at-root :global(#{&}) {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				pointer-events: none;
+				z-index: 0;
+				overflow: visible;
+			}
 		}
 
 		&__connector {
@@ -1117,10 +1133,12 @@
 			// Declaring the stroke tokens at `:root` would substitute that reference
 			// once at root and freeze the link — same mechanism as the long note in
 			// OrigamBracketMatch.vue's border block.
-			stroke: var(--origam-bracket-connector---stroke-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12))));
-			stroke-width: var(--origam-bracket-connector---stroke-width, var(--origam-bracket-match---border-width, 1px));
-			stroke-dasharray: var(--origam-bracket-connector---stroke-dasharray, none);
-			stroke-linecap: var(--origam-bracket-connector---stroke-linecap, butt);
+			@at-root :global(#{&}) {
+				stroke: var(--origam-bracket-connector---stroke-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12))));
+				stroke-width: var(--origam-bracket-connector---stroke-width, var(--origam-bracket-match---border-width, 1px));
+				stroke-dasharray: var(--origam-bracket-connector---stroke-dasharray, none);
+				stroke-linecap: var(--origam-bracket-connector---stroke-linecap, butt);
+			}
 
 			&--winner {
 				stroke: var(--origam-bracket-connector---stroke-color-winner, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12))));
@@ -1129,19 +1147,23 @@
 		}
 
 		&__round-robin {
-			display: grid;
-			gap: 1px;
-			background: var(--origam-color__border---subtle, rgba(0, 0, 0, 0.08));
-			border: 1px solid var(--origam-color__border---subtle, rgba(0, 0, 0, 0.08));
-			border-radius: 6px;
-			overflow: hidden;
-			min-width: max-content;
+			@at-root :global(#{&}) {
+				display: grid;
+				gap: 1px;
+				background: var(--origam-color__border---subtle, rgba(0, 0, 0, 0.08));
+				border: 1px solid var(--origam-color__border---subtle, rgba(0, 0, 0, 0.08));
+				border-radius: 6px;
+				overflow: hidden;
+				min-width: max-content;
+			}
 		}
 
 		&__rr-row {
-			display: grid;
-			grid-template-columns: 200px repeat(auto-fit, minmax(72px, 1fr));
-			gap: 1px;
+			@at-root :global(#{&}) {
+				display: grid;
+				grid-template-columns: 200px repeat(auto-fit, minmax(72px, 1fr));
+				gap: 1px;
+			}
 		}
 
 		// ⛔ `--origam-bracket-round-robin---header-background` and
@@ -1154,22 +1176,26 @@
 		// NOTE also: no Variant of any Bracket story renders the round-robin layout,
 		// so these two channels have never been exercised by a spec either.
 		&__rr-corner {
-			background: var(--origam-bracket-round-robin---header-background, var(--origam-color__surface---subtle, #f5f5f5));
+			@at-root :global(#{&}) {
+				background: var(--origam-bracket-round-robin---header-background, var(--origam-color__surface---subtle, #f5f5f5));
+			}
 		}
 
 		&__rr-head {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			padding: 8px 12px;
-			background: var(--origam-bracket-round-robin---header-background, var(--origam-color__surface---subtle, #f5f5f5));
-			color: var(--origam-bracket-round-robin---header-color, var(--origam-color__text---secondary, rgba(0, 0, 0, 0.66)));
-			font-size: 0.8125rem;
-			font-weight: 600;
-			text-align: center;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
+			@at-root :global(#{&}) {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding: 8px 12px;
+				background: var(--origam-bracket-round-robin---header-background, var(--origam-color__surface---subtle, #f5f5f5));
+				color: var(--origam-bracket-round-robin---header-color, var(--origam-color__text---secondary, rgba(0, 0, 0, 0.66)));
+				font-size: 0.8125rem;
+				font-weight: 600;
+				text-align: center;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
 
 			&--row {
 				justify-content: flex-start;
@@ -1177,14 +1203,16 @@
 		}
 
 		&__rr-cell {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			min-height: var(--origam-bracket-round-robin---cell-size, 56px);
-			padding: 8px;
-			background: var(--origam-bracket-round-robin---cell-background, var(--origam-color__surface---default, #fff));
-			font-size: 0.8125rem;
-			color: var(--origam-color__text---primary, #1a1a1a);
+			@at-root :global(#{&}) {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				min-height: var(--origam-bracket-round-robin---cell-size, 56px);
+				padding: 8px;
+				background: var(--origam-bracket-round-robin---cell-background, var(--origam-color__surface---default, #fff));
+				font-size: 0.8125rem;
+				color: var(--origam-color__text---primary, #1a1a1a);
+			}
 
 			&--diag {
 				background: var(--origam-bracket-round-robin---cell-background-diag, var(--origam-color__surface---subtle, #f5f5f5));

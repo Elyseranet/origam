@@ -577,7 +577,9 @@
 	.origam-img {
 		$this: &;
 
-		z-index: var(--origam-img---z-index);
+		@at-root :global(#{&}) {
+			z-index: var(--origam-img---z-index);
+		}
 
 		&--rounded {
 			border-radius: var(--origam-radius---2xl, 24px);
@@ -616,12 +618,14 @@
 		}
 
 		&__picture {
-			z-index: var(--origam-img__picture---z-index);
-			position: var(--origam-img__picture---position);
-			top: var(--origam-img__picture---top);
-			left: var(--origam-img__picture---left);
-			width: var(--origam-img__picture---width);
-			height: var(--origam-img__picture---height);
+			@at-root :global(#{&}) {
+				z-index: var(--origam-img__picture---z-index);
+				position: var(--origam-img__picture---position);
+				top: var(--origam-img__picture---top);
+				left: var(--origam-img__picture---left);
+				width: var(--origam-img__picture---width);
+				height: var(--origam-img__picture---height);
+			}
 
 			&--preload {
 				filter: var(--origam-img__picture--preload---filter);

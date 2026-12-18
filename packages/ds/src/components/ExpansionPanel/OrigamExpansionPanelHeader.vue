@@ -306,37 +306,43 @@
 
 		// Containing block of the absolute `__overlay`: without it the veil
 		// resolves against the panel and covers the content (#1704).
-		position: relative;
-		outline: var(--origam-expansion-panel__header---outline, none);
-		border-radius: var(--origam-expansion-panel__header---border-radius, inherit);
-		font-size: var(--origam-expansion-panel__header---font-size, 0.9375rem);
-		line-height: var(--origam-expansion-panel__header---line-height, 1);
-		min-height: var(--origam-expansion-panel__header---min-height, 48px);
-		width: var(--origam-expansion-panel__header---width, 100%);
-		border: var(--origam-expansion-panel__header---border, none);
+		@at-root :global(#{&}) {
+			position: relative;
+			outline: var(--origam-expansion-panel__header---outline, none);
+			border-radius: var(--origam-expansion-panel__header---border-radius, inherit);
+			font-size: var(--origam-expansion-panel__header---font-size, 0.9375rem);
+			line-height: var(--origam-expansion-panel__header---line-height, 1);
+			min-height: var(--origam-expansion-panel__header---min-height, 48px);
+			width: var(--origam-expansion-panel__header---width, 100%);
+			border: var(--origam-expansion-panel__header---border, none);
+		}
 
 		&__wrapper {
-			align-items: var(--origam-expansion-panel__header__wrapper---align-items, center);
-			text-align: start;
-			display: var(--origam-expansion-panel__header__wrapper---display, flex);
-			width: 100%;
-			height: 100%;
-			padding-block: var(--origam-expansion-panel__header__wrapper---padding-block, 16px);
-			padding-inline: var(--origam-expansion-panel__header__wrapper---padding-inline, 24px);
-			position: relative;
-			transition: var(--origam-expansion-panel__header__wrapper---transition-duration, 0.3s) min-height var(--origam-expansion-panel__header__wrapper---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
-			justify-content: var(--origam-expansion-panel__header__wrapper---justify-content, space-between);
+			@at-root :global(#{&}) {
+				align-items: var(--origam-expansion-panel__header__wrapper---align-items, center);
+				text-align: start;
+				display: var(--origam-expansion-panel__header__wrapper---display, flex);
+				width: 100%;
+				height: 100%;
+				padding-block: var(--origam-expansion-panel__header__wrapper---padding-block, 16px);
+				padding-inline: var(--origam-expansion-panel__header__wrapper---padding-inline, 24px);
+				position: relative;
+				transition: var(--origam-expansion-panel__header__wrapper---transition-duration, 0.3s) min-height var(--origam-expansion-panel__header__wrapper---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
+				justify-content: var(--origam-expansion-panel__header__wrapper---justify-content, space-between);
+			}
 		}
 
 		&__overlay {
-			position: var(--origam-expansion-panel__header__overlay---position, absolute);
-			top: var(--origam-expansion-panel__header__overlay---top, 0);
-			left: var(--origam-expansion-panel__header__overlay---left, 0);
-			width: var(--origam-expansion-panel__header__overlay---width, 100%);
-			height: var(--origam-expansion-panel__header__overlay---height, 100%);
-			background-color: currentColor;
-			border-radius: var(--origam-expansion-panel__header__overlay---border-radius, inherit);
-			opacity: var(--origam-expansion-panel__header__overlay---opacity, 0);
+			@at-root :global(#{&}) {
+				position: var(--origam-expansion-panel__header__overlay---position, absolute);
+				top: var(--origam-expansion-panel__header__overlay---top, 0);
+				left: var(--origam-expansion-panel__header__overlay---left, 0);
+				width: var(--origam-expansion-panel__header__overlay---width, 100%);
+				height: var(--origam-expansion-panel__header__overlay---height, 100%);
+				background-color: currentColor;
+				border-radius: var(--origam-expansion-panel__header__overlay---border-radius, inherit);
+				opacity: var(--origam-expansion-panel__header__overlay---opacity, 0);
+			}
 		}
 
 		&__append,
@@ -348,13 +354,17 @@
 		}
 
 		&__append {
-			margin-inline-start: var(--origam-expansion-panel__header__append---margin-inline-start, auto);
+			@at-root :global(#{&}) {
+				margin-inline-start: var(--origam-expansion-panel__header__append---margin-inline-start, auto);
+			}
 		}
 
 		&__prepend {
-			margin-bottom: var(--origam-expansion-panel__header__prepend---margin-block, -4px);
-			margin-top: var(--origam-expansion-panel__header__prepend---margin-block, -4px);
-			margin-inline-end: var(--origam-expansion-panel__header__prepend---margin-inline-end, 8px);
+			@at-root :global(#{&}) {
+				margin-bottom: var(--origam-expansion-panel__header__prepend---margin-block, -4px);
+				margin-top: var(--origam-expansion-panel__header__prepend---margin-block, -4px);
+				margin-inline-end: var(--origam-expansion-panel__header__prepend---margin-inline-end, 8px);
+			}
 		}
 
 		&:hover {

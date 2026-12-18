@@ -174,18 +174,20 @@
 	.origam-stepper-item {
 		$this: &;
 
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: var(--origam-stepper---gap, 8px);
-		flex: 1;
-		min-width: 0;
-		background: none;
-		border: none;
-		padding: 0;
-		margin: 0;
-		cursor: default;
-		text-decoration: none;
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: var(--origam-stepper---gap, 8px);
+			flex: 1;
+			min-width: 0;
+			background: none;
+			border: none;
+			padding: 0;
+			margin: 0;
+			cursor: default;
+			text-decoration: none;
+		}
 
 		&--clickable {
 			cursor: pointer;
@@ -204,20 +206,22 @@
 		}
 
 		&__indicator {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			width: var(--origam-stepper---indicator-size, 32px);
-			height: var(--origam-stepper---indicator-size, 32px);
-			border-radius: var(--origam-radius---full, 9999px);
-			font-size: var(--origam-stepper---indicator-font-size, 0.75rem);
-			font-weight: var(--origam-stepper---indicator-font-weight, 500);
-			flex-shrink: 0;
-			transition: background-color 0.2s ease, color 0.2s ease;
+			@at-root :global(#{&}) {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: var(--origam-stepper---indicator-size, 32px);
+				height: var(--origam-stepper---indicator-size, 32px);
+				border-radius: var(--origam-radius---full, 9999px);
+				font-size: var(--origam-stepper---indicator-font-size, 0.75rem);
+				font-weight: var(--origam-stepper---indicator-font-weight, 500);
+				flex-shrink: 0;
+				transition: background-color 0.2s ease, color 0.2s ease;
 
-			background-color: var(--origam-stepper---indicator-bg, var(--origam-color__surface---overlay));
-			color: var(--origam-stepper---indicator-color, var(--origam-color__text---secondary));
-			border: var(--origam-stepper---indicator-border-width, 2px) solid currentColor;
+				background-color: var(--origam-stepper---indicator-bg, var(--origam-color__surface---overlay));
+				color: var(--origam-stepper---indicator-color, var(--origam-color__text---secondary));
+				border: var(--origam-stepper---indicator-border-width, 2px) solid currentColor;
+			}
 
 			:deep(.origam-icon) {
 				font-size: calc(var(--origam-stepper---indicator-font-size, 0.75rem) * 1.4);
@@ -256,11 +260,13 @@
 		}
 
 		&__label {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			text-align: center;
-			min-width: 0;
+			@at-root :global(#{&}) {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				text-align: center;
+				min-width: 0;
+			}
 		}
 
 		&--vertical {
@@ -281,22 +287,26 @@
 		}
 
 		&__title {
-			font-size: var(--origam-stepper---title-font-size, 0.875rem);
-			font-weight: var(--origam-stepper---title-font-weight, 500);
-			color: var(--origam-stepper---title-color, var(--origam-color__text---primary));
-			white-space: var(--origam-stepper-item__title---white-space, nowrap);
-			overflow: hidden;
-			text-overflow: ellipsis;
-			max-width: 100%;
+			@at-root :global(#{&}) {
+				font-size: var(--origam-stepper---title-font-size, 0.875rem);
+				font-weight: var(--origam-stepper---title-font-weight, 500);
+				color: var(--origam-stepper---title-color, var(--origam-color__text---primary));
+				white-space: var(--origam-stepper-item__title---white-space, nowrap);
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 100%;
+			}
 		}
 
 		&__subtitle {
-			font-size: var(--origam-stepper---subtitle-font-size, 0.75rem);
-			color: var(--origam-stepper---subtitle-color, var(--origam-color__text---secondary));
-			white-space: var(--origam-stepper-item__subtitle---white-space, nowrap);
-			overflow: hidden;
-			text-overflow: ellipsis;
-			max-width: 100%;
+			@at-root :global(#{&}) {
+				font-size: var(--origam-stepper---subtitle-font-size, 0.75rem);
+				color: var(--origam-stepper---subtitle-color, var(--origam-color__text---secondary));
+				white-space: var(--origam-stepper-item__subtitle---white-space, nowrap);
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 100%;
+			}
 		}
 	}
 </style>

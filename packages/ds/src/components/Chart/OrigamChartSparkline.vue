@@ -659,10 +659,12 @@
 		scoped
 >
 	.origam-chart-sparkline {
-		position: relative;
-		display: inline-block;
-		box-sizing: border-box;
-		vertical-align: middle;
+		@at-root :global(#{&}) {
+			position: relative;
+			display: inline-block;
+			box-sizing: border-box;
+			vertical-align: middle;
+		}
 
 		// ⛔ #C2 — zero-specificity default so a scale-driven utility class
 		// (`.origam--m-4` / `.origam--p-4` from `margin="4"` / `padding="4"`)
@@ -677,18 +679,24 @@
 		}
 
 		&__svg {
-			display: block;
-			width: 100%;
-			height: 100%;
-			overflow: visible;
+			@at-root :global(#{&}) {
+				display: block;
+				width: 100%;
+				height: 100%;
+				overflow: visible;
+			}
 		}
 
 		&__bar {
-			rx: var(--origam-chart-sparkline__bar---border-radius, 1);
+			@at-root :global(#{&}) {
+				rx: var(--origam-chart-sparkline__bar---border-radius, 1);
+			}
 		}
 
 		&__special-marker {
-			pointer-events: none;
+			@at-root :global(#{&}) {
+				pointer-events: none;
+			}
 
 			&--min {
 				stroke: var(--origam-chart-sparkline__marker-min---stroke, transparent);
@@ -707,29 +715,35 @@
 		}
 
 		&__tooltip {
-			position: absolute;
-			pointer-events: none;
-			background-color: var(--origam-chart__tooltip---background-color, var(--origam-color__surface---overlay, #1f2937));
-			color: var(--origam-chart__tooltip---color, #ffffff);
-			padding: var(--origam-chart-sparkline__tooltip---padding, 2px 6px);
-			border-radius: var(--origam-chart-sparkline__tooltip---border-radius, 4px);
-			font-size: var(--origam-chart-sparkline__tooltip---font-size, 0.6875rem);
-			white-space: nowrap;
-			z-index: 10;
+			@at-root :global(#{&}) {
+				position: absolute;
+				pointer-events: none;
+				background-color: var(--origam-chart__tooltip---background-color, var(--origam-color__surface---overlay, #1f2937));
+				color: var(--origam-chart__tooltip---color, #ffffff);
+				padding: var(--origam-chart-sparkline__tooltip---padding, 2px 6px);
+				border-radius: var(--origam-chart-sparkline__tooltip---border-radius, 4px);
+				font-size: var(--origam-chart-sparkline__tooltip---font-size, 0.6875rem);
+				white-space: nowrap;
+				z-index: 10;
+			}
 		}
 
 		&__tooltip-value {
-			font-weight: 600;
+			@at-root :global(#{&}) {
+				font-weight: 600;
+			}
 		}
 
 		&__empty {
-			position: absolute;
-			inset: 0;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: var(--origam-chart__empty---color, var(--origam-color__text---secondary, #6b7280));
-			font-size: var(--origam-chart-sparkline__empty---font-size, 0.75rem);
+			@at-root :global(#{&}) {
+				position: absolute;
+				inset: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: var(--origam-chart__empty---color, var(--origam-color__text---secondary, #6b7280));
+				font-size: var(--origam-chart-sparkline__empty---font-size, 0.75rem);
+			}
 		}
 	}
 </style>

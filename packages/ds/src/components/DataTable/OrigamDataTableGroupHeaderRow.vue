@@ -205,9 +205,11 @@
 		scoped
 >
 	.origam-data-table-group-header-row {
-		background-color: var(--origam-data-table-group-header-row---background-color, var(--origam-color__surface---overlay));
-		color: var(--origam-data-table-group-header-row---color, var(--origam-color__text---primary));
-		font-weight: var(--origam-data-table-group-header-row---font-weight, 500);
+		@at-root :global(#{&}) {
+			background-color: var(--origam-data-table-group-header-row---background-color, var(--origam-color__surface---overlay));
+			color: var(--origam-data-table-group-header-row---color, var(--origam-color__text---primary));
+			font-weight: var(--origam-data-table-group-header-row---font-weight, 500);
+		}
 
 		&__column {
 			// ⛔ C2 (#597) — `--origam-data-table-group-header-row--depth` reste NON

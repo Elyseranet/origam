@@ -259,41 +259,43 @@
 		scoped
 >
 	.origam-breadcrumb-item {
-		--origam-breadcrumb-item---border-top-width: 0px;
-		--origam-breadcrumb-item---border-left-width: 0px;
-		--origam-breadcrumb-item---border-bottom-width: 0px;
-		--origam-breadcrumb-item---border-right-width: 0px;
-		--origam-breadcrumb-item---border-width: var(--origam-breadcrumb-item---border-top-width) var(--origam-breadcrumb-item---border-left-width) var(--origam-breadcrumb-item---border-bottom-width) var(--origam-breadcrumb-item---border-right-width);
-		--origam-breadcrumb-item---density: 0px;
-		--origam-breadcrumb-item---margin-inline-start: 0px;
-		--origam-breadcrumb-item---margin-inline-end: 0px;
-		--origam-breadcrumb-item---margin-block-start: 0px;
-		--origam-breadcrumb-item---margin-block-end: 0px;
-		--origam-breadcrumb-item---padding-block-start: 8px;
-		--origam-breadcrumb-item---padding-block-end: 8px;
-		--origam-breadcrumb-item---padding-inline-start: 8px;
-		--origam-breadcrumb-item---padding-inline-end: 8px;
-		--origam-breadcrumb-item---transition:
-			transform var(--origam-breadcrumb-item---transition-duration-transform) var(--origam-breadcrumb-item---transition-timing-function),
-			color var(--origam-breadcrumb-item---transition-duration-color) var(--origam-breadcrumb-item---transition-timing-function);
+		@at-root :global(#{&}) {
+			--origam-breadcrumb-item---border-top-width: 0px;
+			--origam-breadcrumb-item---border-left-width: 0px;
+			--origam-breadcrumb-item---border-bottom-width: 0px;
+			--origam-breadcrumb-item---border-right-width: 0px;
+			--origam-breadcrumb-item---border-width: var(--origam-breadcrumb-item---border-top-width) var(--origam-breadcrumb-item---border-left-width) var(--origam-breadcrumb-item---border-bottom-width) var(--origam-breadcrumb-item---border-right-width);
+			--origam-breadcrumb-item---density: 0px;
+			--origam-breadcrumb-item---margin-inline-start: 0px;
+			--origam-breadcrumb-item---margin-inline-end: 0px;
+			--origam-breadcrumb-item---margin-block-start: 0px;
+			--origam-breadcrumb-item---margin-block-end: 0px;
+			--origam-breadcrumb-item---padding-block-start: 8px;
+			--origam-breadcrumb-item---padding-block-end: 8px;
+			--origam-breadcrumb-item---padding-inline-start: 8px;
+			--origam-breadcrumb-item---padding-inline-end: 8px;
+			--origam-breadcrumb-item---transition:
+				transform var(--origam-breadcrumb-item---transition-duration-transform) var(--origam-breadcrumb-item---transition-timing-function),
+				color var(--origam-breadcrumb-item---transition-duration-color) var(--origam-breadcrumb-item---transition-timing-function);
 
-		align-items: center;
-		display: inline-flex;
-		vertical-align: middle;
+			align-items: center;
+			display: inline-flex;
+			vertical-align: middle;
 
-		text-decoration: var(--origam-breadcrumb-item---text-decoration);
+			text-decoration: var(--origam-breadcrumb-item---text-decoration);
 
-		transition: var(--origam-breadcrumb-item---transition);
+			transition: var(--origam-breadcrumb-item---transition);
 
-		background: var(--origam-breadcrumb-item---background);
-		box-shadow: var(--origam-breadcrumb-item---box-shadow);
-		color: var(--origam-breadcrumb-item---color);
-		opacity: var(--origam-breadcrumb-item---opacity);
+			background: var(--origam-breadcrumb-item---background);
+			box-shadow: var(--origam-breadcrumb-item---box-shadow);
+			color: var(--origam-breadcrumb-item---color);
+			opacity: var(--origam-breadcrumb-item---opacity);
 
-		border-color: var(--origam-breadcrumb-item---border-color);
-		border-style: var(--origam-breadcrumb-item---border-style);
-		border-width: var(--origam-breadcrumb-item---border-width);
-		border-radius: var(--origam-breadcrumb-item---border-radius);
+			border-color: var(--origam-breadcrumb-item---border-color);
+			border-style: var(--origam-breadcrumb-item---border-style);
+			border-width: var(--origam-breadcrumb-item---border-width);
+			border-radius: var(--origam-breadcrumb-item---border-radius);
+		}
 
 		// ⛔ #950 — zero-specificity defaults. `:where(&)` compiles to
 		// `:where(.origam-breadcrumb-item[data-v-hash])` = (0,0,0), so the

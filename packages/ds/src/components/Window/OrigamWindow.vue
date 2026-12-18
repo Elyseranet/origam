@@ -446,43 +446,51 @@
 	.origam-window {
 		$this: &;
 
-		overflow: var(--origam-window---overflow, hidden);
+		@at-root :global(#{&}) {
+			overflow: var(--origam-window---overflow, hidden);
+		}
 
 		&__live-region {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			padding: 0;
-			margin: -1px;
-			overflow: hidden;
-			clip: rect(0, 0, 0, 0);
-			white-space: nowrap;
-			border: 0;
+			@at-root :global(#{&}) {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				padding: 0;
+				margin: -1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+				white-space: nowrap;
+				border: 0;
+			}
 		}
 
 		&__container {
-			display: var(--origam-window__container---display, flex);
-			flex-direction: var(--origam-window__container---flex-direction, column);
-			height: var(--origam-window__container---height, inherit);
-			position: var(--origam-window__container---position, relative);
-			transition:
-				var(--origam-window---transition-duration, 0.3s)
-				var(--origam-window---transition-easing, cubic-bezier(0.25, 0.8, 0.5, 1));
+			@at-root :global(#{&}) {
+				display: var(--origam-window__container---display, flex);
+				flex-direction: var(--origam-window__container---flex-direction, column);
+				height: var(--origam-window__container---height, inherit);
+				position: var(--origam-window__container---position, relative);
+				transition:
+					var(--origam-window---transition-duration, 0.3s)
+					var(--origam-window---transition-easing, cubic-bezier(0.25, 0.8, 0.5, 1));
+			}
 		}
 
 		&__controls {
-			box-sizing: border-box;
-			position: var(--origam-window__controls---position, absolute);
-			left: var(--origam-window__controls---position-left, 0);
-			top: var(--origam-window__controls---position-top, 0);
-			width: var(--origam-window__controls---width, 100%);
-			height: var(--origam-window__controls---height, 100%);
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			padding: 0 var(--origam-window__controls---padding-inline, 16px);
-			pointer-events: none;
-			color: var(--origam-window__controls---color, inherit);
+			@at-root :global(#{&}) {
+				box-sizing: border-box;
+				position: var(--origam-window__controls---position, absolute);
+				left: var(--origam-window__controls---position-left, 0);
+				top: var(--origam-window__controls---position-top, 0);
+				width: var(--origam-window__controls---width, 100%);
+				height: var(--origam-window__controls---height, 100%);
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 0 var(--origam-window__controls---padding-inline, 16px);
+				pointer-events: none;
+				color: var(--origam-window__controls---color, inherit);
+			}
 
 			> * {
 				pointer-events: auto;

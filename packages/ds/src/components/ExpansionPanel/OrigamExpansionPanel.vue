@@ -361,13 +361,15 @@
 		scoped
 >
 	.origam-expansion-panel {
-		flex: var(--origam-expansion-panel---flex, 1 0 100%);
-		max-width: var(--origam-expansion-panel---max-width, 100%);
-		position: var(--origam-expansion-panel---position, relative);
-		transition-duration: var(--origam-expansion-panel---transition-duration, 0.3s);
-		transition-property: var(--origam-expansion-panel---transition-property, margin-top, border-radius, border, max-width);
-		transition-timing-function: var(--origam-expansion-panel---transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1));
-		border-radius: var(--origam-expansion-panel---border-radius, 4px);
+		@at-root :global(#{&}) {
+			flex: var(--origam-expansion-panel---flex, 1 0 100%);
+			max-width: var(--origam-expansion-panel---max-width, 100%);
+			position: var(--origam-expansion-panel---position, relative);
+			transition-duration: var(--origam-expansion-panel---transition-duration, 0.3s);
+			transition-property: var(--origam-expansion-panel---transition-property, margin-top, border-radius, border, max-width);
+			transition-timing-function: var(--origam-expansion-panel---transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1));
+			border-radius: var(--origam-expansion-panel---border-radius, 4px);
+		}
 
 		&:not(:first-child) {
 			&:after {
@@ -416,14 +418,16 @@
 		}
 
 		&__shadow {
-			position: var(--origam-expansion-panel__shadow---position, absolute);
-			top: var(--origam-expansion-panel__shadow---top, 0);
-			left: var(--origam-expansion-panel__shadow---left, 0);
-			width: var(--origam-expansion-panel__shadow---width, 100%);
-			height: var(--origam-expansion-panel__shadow---height, 100%);
-			box-shadow: var(--origam-expansion-panel__shadow---box-shadow, var(--origam-shadow---sm));
-			border-radius: var(--origam-expansion-panel__shadow---border-radius, inherit);
-			z-index: var(--origam-expansion-panel__shadow---z-index, -1);
+			@at-root :global(#{&}) {
+				position: var(--origam-expansion-panel__shadow---position, absolute);
+				top: var(--origam-expansion-panel__shadow---top, 0);
+				left: var(--origam-expansion-panel__shadow---left, 0);
+				width: var(--origam-expansion-panel__shadow---width, 100%);
+				height: var(--origam-expansion-panel__shadow---height, 100%);
+				box-shadow: var(--origam-expansion-panel__shadow---box-shadow, var(--origam-shadow---sm));
+				border-radius: var(--origam-expansion-panel__shadow---border-radius, inherit);
+				z-index: var(--origam-expansion-panel__shadow---z-index, -1);
+			}
 		}
 	}
 </style>

@@ -158,11 +158,13 @@
 		scoped
 >
 	.origam-parallax__layer {
-		position: absolute;
-		inset: 0;
-		display: block;
-		will-change: var(--origam-parallax__layer---will-change, transform);
-		transform-origin: var(--origam-parallax__layer---transform-origin, center center);
+		@at-root :global(#{&}) {
+			position: absolute;
+			inset: 0;
+			display: block;
+			will-change: var(--origam-parallax__layer---will-change, transform);
+			transform-origin: var(--origam-parallax__layer---transform-origin, center center);
+		}
 	}
 
 	.origam-parallax__layer--reduced-motion {
@@ -228,8 +230,10 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		.origam-parallax__layer {
-			animation: none !important;
-			transition: none !important;
+			@at-root :global(#{&}) {
+				animation: none !important;
+				transition: none !important;
+			}
 		}
 	}
 </style>

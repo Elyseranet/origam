@@ -288,19 +288,21 @@
 		scoped
 >
 	.origam-blockquote {
-		--origam-blockquote---resolved-padding-block: var(--origam-blockquote---padding-block, 16px);
-		--origam-blockquote---resolved-padding-inline: var(--origam-blockquote---padding-inline, 24px);
-		--origam-blockquote---resolved-font-family: var(--origam-blockquote---font-family, Inter, system-ui, sans-serif);
-		--origam-blockquote---resolved-font-size: var(--origam-blockquote---font-size, 1rem);
-		--origam-blockquote---resolved-font-style: var(--origam-blockquote---font-style, normal);
-		--origam-blockquote---resolved-font-weight: var(--origam-blockquote---font-weight, 400);
-		--origam-blockquote---resolved-line-height: var(--origam-blockquote---line-height, 1.625);
-		--origam-blockquote---resolved-letter-spacing: var(--origam-blockquote---letter-spacing, normal);
-		--origam-blockquote---resolved-accent-color: var(--origam-blockquote__accent---color, var(--origam-color__action--primary---bg, #7c3aed));
-		--origam-blockquote---resolved-quote-mark-color: var(--origam-blockquote---quote-mark-color, var(--origam-color__action--primary---bg, #7c3aed));
-		--origam-blockquote---resolved-author-color: var(--origam-blockquote__author---color, var(--origam-color__text---secondary, #525252));
+		@at-root :global(#{&}) {
+			--origam-blockquote---resolved-padding-block: var(--origam-blockquote---padding-block, 16px);
+			--origam-blockquote---resolved-padding-inline: var(--origam-blockquote---padding-inline, 24px);
+			--origam-blockquote---resolved-font-family: var(--origam-blockquote---font-family, Inter, system-ui, sans-serif);
+			--origam-blockquote---resolved-font-size: var(--origam-blockquote---font-size, 1rem);
+			--origam-blockquote---resolved-font-style: var(--origam-blockquote---font-style, normal);
+			--origam-blockquote---resolved-font-weight: var(--origam-blockquote---font-weight, 400);
+			--origam-blockquote---resolved-line-height: var(--origam-blockquote---line-height, 1.625);
+			--origam-blockquote---resolved-letter-spacing: var(--origam-blockquote---letter-spacing, normal);
+			--origam-blockquote---resolved-accent-color: var(--origam-blockquote__accent---color, var(--origam-color__action--primary---bg, #7c3aed));
+			--origam-blockquote---resolved-quote-mark-color: var(--origam-blockquote---quote-mark-color, var(--origam-color__action--primary---bg, #7c3aed));
+			--origam-blockquote---resolved-author-color: var(--origam-blockquote__author---color, var(--origam-color__text---secondary, #525252));
 
-		position: relative;
+			position: relative;
+		}
 
 		// ⛔ #950 — zero-specificity defaults. `:where(&)` compiles to
 		// `:where(.origam-blockquote[data-v-hash])` = (0,0,0), so the
@@ -321,44 +323,56 @@
 			padding-inline: var(--origam-blockquote---resolved-padding-inline);
 		}
 
-		font-family: var(--origam-blockquote---resolved-font-family);
-		font-size: var(--origam-blockquote---resolved-font-size);
-		font-style: var(--origam-blockquote---resolved-font-style);
-		font-weight: var(--origam-blockquote---resolved-font-weight);
-		line-height: var(--origam-blockquote---resolved-line-height);
-		letter-spacing: var(--origam-blockquote---resolved-letter-spacing);
-		text-transform: var(--origam-blockquote---text-transform, inherit);
-		color: var(--origam-blockquote---color, var(--origam-color__text---primary, #171717));
-		box-sizing: border-box;
+		@at-root :global(#{&}) {
+			font-family: var(--origam-blockquote---resolved-font-family);
+			font-size: var(--origam-blockquote---resolved-font-size);
+			font-style: var(--origam-blockquote---resolved-font-style);
+			font-weight: var(--origam-blockquote---resolved-font-weight);
+			line-height: var(--origam-blockquote---resolved-line-height);
+			letter-spacing: var(--origam-blockquote---resolved-letter-spacing);
+			text-transform: var(--origam-blockquote---text-transform, inherit);
+			color: var(--origam-blockquote---color, var(--origam-color__text---primary, #171717));
+			box-sizing: border-box;
+		}
 	}
 
 	.origam-blockquote__body {
-		display: block;
+		@at-root :global(#{&}) {
+			display: block;
+		}
 	}
 
 	.origam-blockquote__attribution {
-		display: block;
-		margin-top: var(--origam-blockquote__author---margin-top, 12px);
-		font-size: var(--origam-blockquote__author---font-size, 0.875rem);
-		font-style: var(--origam-blockquote__author---font-style, normal);
-		font-weight: var(--origam-blockquote__author---font-weight, 500);
-		color: var(--origam-blockquote---resolved-author-color);
+		@at-root :global(#{&}) {
+			display: block;
+			margin-top: var(--origam-blockquote__author---margin-top, 12px);
+			font-size: var(--origam-blockquote__author---font-size, 0.875rem);
+			font-style: var(--origam-blockquote__author---font-style, normal);
+			font-weight: var(--origam-blockquote__author---font-weight, 500);
+			color: var(--origam-blockquote---resolved-author-color);
+		}
 	}
 
 	.origam-blockquote__author {
-		font-style: inherit;
+		@at-root :global(#{&}) {
+			font-style: inherit;
+		}
 	}
 
 	.origam-blockquote__source {
-		color: var(--origam-blockquote__source---color, var(--origam-color__text---secondary, #525252));
-		font-size: var(--origam-blockquote__source---font-size, 0.875rem);
-		font-style: var(--origam-blockquote__source---font-style, italic);
+		@at-root :global(#{&}) {
+			color: var(--origam-blockquote__source---color, var(--origam-color__text---secondary, #525252));
+			font-size: var(--origam-blockquote__source---font-size, 0.875rem);
+			font-style: var(--origam-blockquote__source---font-style, italic);
+		}
 	}
 
 	.origam-blockquote__mark {
-		font-family: serif;
-		user-select: none;
-		color: var(--origam-blockquote---resolved-quote-mark-color);
+		@at-root :global(#{&}) {
+			font-family: serif;
+			user-select: none;
+			color: var(--origam-blockquote---resolved-quote-mark-color);
+		}
 	}
 
 	.origam-blockquote__mark--bg {

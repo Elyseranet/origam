@@ -680,13 +680,15 @@
 	.origam-otp-input-field {
 		$this: &;
 
-		align-items: center;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		padding: var(--origam-otp-input-field---padding-block, .5rem) 0;
-		position: relative;
-		border-radius: var(--origam-otp-input-field---border-radius, 4px);
+		@at-root :global(#{&}) {
+			align-items: center;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			padding: var(--origam-otp-input-field---padding-block, .5rem) 0;
+			position: relative;
+			border-radius: var(--origam-otp-input-field---border-radius, 4px);
+		}
 
 		.origam-field {
 			height: 100%;
@@ -704,30 +706,36 @@
 		}
 
 		&__divider {
-			margin: 0 var(--origam-otp-input-field__divider---margin-inline, 8px);
+			@at-root :global(#{&}) {
+				margin: 0 var(--origam-otp-input-field__divider---margin-inline, 8px);
+			}
 		}
 
 		&__content {
-			align-items: center;
-			display: flex;
-			gap: var(--origam-otp-input-field---gap, .5rem);
-			height: var(--origam-otp-input-field__content---height, 64px);
-			padding: var(--origam-otp-input-field__content---padding, .5rem);
-			justify-content: center;
-			max-width: var(--origam-otp-input-field__content---max-width, 320px);
-			position: relative;
-			border-radius: inherit;
+			@at-root :global(#{&}) {
+				align-items: center;
+				display: flex;
+				gap: var(--origam-otp-input-field---gap, .5rem);
+				height: var(--origam-otp-input-field__content---height, 64px);
+				padding: var(--origam-otp-input-field__content---padding, .5rem);
+				justify-content: center;
+				max-width: var(--origam-otp-input-field__content---max-width, 320px);
+				position: relative;
+				border-radius: inherit;
+			}
 		}
 
 		&__field {
-			color: var(--origam-otp-input-field__cell---color, inherit);
-			font-size: var(--origam-otp-input-field__cell---font-size, 1.25rem);
-			height: var(--origam-otp-input-field__cell---height, 100%);
-			outline: var(--origam-otp-input-field__cell---outline, none);
-			text-align: var(--origam-otp-input-field__cell---text-align, center);
-			width: var(--origam-otp-input-field__cell---width, 100%);
-			border: var(--origam-otp-input-field__cell---border, none);
-			background: var(--origam-otp-input-field__cell---background, transparent);
+			@at-root :global(#{&}) {
+				color: var(--origam-otp-input-field__cell---color, inherit);
+				font-size: var(--origam-otp-input-field__cell---font-size, 1.25rem);
+				height: var(--origam-otp-input-field__cell---height, 100%);
+				outline: var(--origam-otp-input-field__cell---outline, none);
+				text-align: var(--origam-otp-input-field__cell---text-align, center);
+				width: var(--origam-otp-input-field__cell---width, 100%);
+				border: var(--origam-otp-input-field__cell---border, none);
+				background: var(--origam-otp-input-field__cell---background, transparent);
+			}
 
 			&[type=number]::-webkit-outer-spin-button,
 			&[type=number]::-webkit-inner-spin-button {
@@ -753,18 +761,20 @@
 		}
 
 		&__details {
-			align-items: flex-end;
-			display: flex;
-			font-size: 0.75rem;
-			font-weight: 400;
-			letter-spacing: 0.0333333333em;
-			line-height: 1;
-			min-height: 22px;
-			padding-top: 6px;
-			overflow: hidden;
-			justify-content: space-between;
-			width: 100%;
-			padding-inline: var(--origam-otp-input-field__details---padding-inline, 4px);
+			@at-root :global(#{&}) {
+				align-items: flex-end;
+				display: flex;
+				font-size: 0.75rem;
+				font-weight: 400;
+				letter-spacing: 0.0333333333em;
+				line-height: 1;
+				min-height: 22px;
+				padding-top: 6px;
+				overflow: hidden;
+				justify-content: space-between;
+				width: 100%;
+				padding-inline: var(--origam-otp-input-field__details---padding-inline, 4px);
+			}
 		}
 
 		&--error {

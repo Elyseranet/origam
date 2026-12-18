@@ -230,14 +230,16 @@
 	.origam-date-picker-controls {
 		$this: &;
 
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		font-size: .875rem;
-		padding-top: 4px;
-		padding-bottom: 4px;
-		padding-inline-start: 6px;
-		padding-inline-end: 12px;
+		@at-root :global(#{&}) {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			font-size: .875rem;
+			padding-top: 4px;
+			padding-bottom: 4px;
+			padding-inline-start: 6px;
+			padding-inline-end: 12px;
+		}
 
 
 		&__month-btn,
@@ -263,11 +265,15 @@
 		}
 
 		&__date {
-			margin-inline-end: 4px;
+			@at-root :global(#{&}) {
+				margin-inline-end: 4px;
+			}
 		}
 
 		&__month {
-			display: flex;
+			@at-root :global(#{&}) {
+				display: flex;
+			}
 		}
 	}
 </style>

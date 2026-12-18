@@ -150,17 +150,19 @@
 		$this: &;
 
 		@extend %default;
-		flex-grow: var(--origam-col---flex-grow);
-		flex-shrink: var(--origam-col---flex-shrink);
-		flex-basis: var(--origam-col---flex-basis);
-		align-self: var(--origam-col---align-self);
-		order: var(--origam-col---order, 0);
+		@at-root :global(#{&}) {
+			flex-grow: var(--origam-col---flex-grow);
+			flex-shrink: var(--origam-col---flex-shrink);
+			flex-basis: var(--origam-col---flex-basis);
+			align-self: var(--origam-col---align-self);
+			order: var(--origam-col---order, 0);
 
-		max-width: var(--origam-col---max-width);
-		box-sizing: var(--origam-col---box-sizing);
+			max-width: var(--origam-col---max-width);
+			box-sizing: var(--origam-col---box-sizing);
 
-		background-color: var(--origam-col---background-color);
-		color: var(--origam-col---color);
+			background-color: var(--origam-col---background-color);
+			color: var(--origam-col---color);
+		}
 
 		&--auto {
 			@extend %default;

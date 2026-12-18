@@ -61,6 +61,9 @@ test.describe('OrigamBottomNav — préfixe de tokens (#384)', () => {
             const clone = el.cloneNode(true) as HTMLElement
             clone.removeAttribute('id')
             clone.removeAttribute('style')
+            // #2017 — the default rule is now `.origam-bottom-nav` (0,1,0) and ties with the
+            // prop's `.origam--bg-*` utility; drop the utilities so the token channel stays alone.
+            clone.classList.remove(...[...clone.classList].filter(c => c.startsWith('origam--')))
             host.appendChild(clone)
 
             const settle = async () => {

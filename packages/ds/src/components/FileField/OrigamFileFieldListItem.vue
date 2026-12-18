@@ -193,14 +193,16 @@
     scoped
 >
   .origam-file-field-list-item {
-    align-items: center;
-    background-color: var(--origam-file-field-list-item---background-color, var(--origam-color__surface---overlay));
-    border: var(--origam-file-field-list-item---border-width, 1px) var(--origam-file-field-list-item---border-style, solid) var(--origam-file-field-list-item---border-color, var(--origam-color__border---subtle));
-    border-radius: var(--origam-file-field-list-item---border-radius, 6px);
-    display: flex;
-    gap: var(--origam-file-field-list-item---gap, 12px);
-    padding-block: var(--origam-file-field-list-item---padding-block, 10px);
-    padding-inline: var(--origam-file-field-list-item---padding-inline, 12px);
+    @at-root :global(#{&}) {
+    	align-items: center;
+	    background-color: var(--origam-file-field-list-item---background-color, var(--origam-color__surface---overlay));
+	    border: var(--origam-file-field-list-item---border-width, 1px) var(--origam-file-field-list-item---border-style, solid) var(--origam-file-field-list-item---border-color, var(--origam-color__border---subtle));
+	    border-radius: var(--origam-file-field-list-item---border-radius, 6px);
+	    display: flex;
+	    gap: var(--origam-file-field-list-item---gap, 12px);
+	    padding-block: var(--origam-file-field-list-item---padding-block, 10px);
+	    padding-inline: var(--origam-file-field-list-item---padding-inline, 12px);
+    }
 
     &__icon {
       color: var(--origam-file-field-list-item__icon---color, var(--origam-color__text---secondary));
@@ -208,24 +210,30 @@
     }
 
     &__content {
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      gap: var(--origam-file-field-list-item---content-gap, 4px);
-      min-width: 0;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      flex-direction: column;
+	      flex-grow: 1;
+	      gap: var(--origam-file-field-list-item---content-gap, 4px);
+	      min-width: 0;
+      }
     }
 
     &__name {
-      font-size: var(--origam-file-field-list-item__name---font-size, 0.875rem);
-      font-weight: var(--origam-file-field-list-item__name---font-weight, 500);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      @at-root :global(#{&}) {
+      	font-size: var(--origam-file-field-list-item__name---font-size, 0.875rem);
+	      font-weight: var(--origam-file-field-list-item__name---font-weight, 500);
+	      overflow: hidden;
+	      text-overflow: ellipsis;
+	      white-space: nowrap;
+      }
     }
 
     &__meta {
-      color: var(--origam-file-field-list-item__meta---color, var(--origam-color__text---secondary));
-      font-size: var(--origam-file-field-list-item__meta---font-size, 0.75rem);
+      @at-root :global(#{&}) {
+      	color: var(--origam-file-field-list-item__meta---color, var(--origam-color__text---secondary));
+	      font-size: var(--origam-file-field-list-item__meta---font-size, 0.75rem);
+      }
     }
 
     &__progress {
@@ -233,10 +241,12 @@
     }
 
     &__actions {
-      align-items: center;
-      display: flex;
-      flex-shrink: 0;
-      gap: var(--origam-file-field-list-item---actions-gap, 4px);
+      @at-root :global(#{&}) {
+      	align-items: center;
+	      display: flex;
+	      flex-shrink: 0;
+	      gap: var(--origam-file-field-list-item---actions-gap, 4px);
+      }
     }
   }
 </style>

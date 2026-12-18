@@ -286,8 +286,10 @@
 		//      custom prop inherits the VARIABLE value (which falls
 		//      back to its `:root` default), not the parent's `color`.
 		//      We override the resolved `color` declaration directly.
-		--origam-toolbar---box-shadow: none;
-		--origam-toolbar---background: transparent;
+		@at-root :global(#{&}) {
+			--origam-toolbar---box-shadow: none;
+			--origam-toolbar---background: transparent;
+		}
 
 		// Compound selector to outrank the toolbar's own
 		// `.origam-toolbar[data-v-X] { color: var(--toolbar-color) }`
@@ -298,20 +300,22 @@
 			color: inherit;
 		}
 
-		align-items: var(--origam-card-header---align-items);
-		display: var(--origam-card-header---display);
-		flex: var(--origam-card-header---flex);
-		grid-template-areas: var(--origam-card-header---grid-template-areas);
-		grid-template-columns: var(--origam-card-header---grid-template-columns);
+		@at-root :global(#{&}) {
+			align-items: var(--origam-card-header---align-items);
+			display: var(--origam-card-header---display);
+			flex: var(--origam-card-header---flex);
+			grid-template-areas: var(--origam-card-header---grid-template-areas);
+			grid-template-columns: var(--origam-card-header---grid-template-columns);
 
-		max-width: var(--origam-card-header---max-width);
-		min-height: calc(var(--origam-card-header---min-height) + var(--origam-card-header---density));
-		box-sizing: var(--origam-card-header---box-sizing);
+			max-width: var(--origam-card-header---max-width);
+			min-height: calc(var(--origam-card-header---min-height) + var(--origam-card-header---density));
+			box-sizing: var(--origam-card-header---box-sizing);
 
-		text-decoration: var(--origam-card-header---text-decoration);
+			text-decoration: var(--origam-card-header---text-decoration);
 
-		outline: var(--origam-card-header---outline);
-		position: var(--origam-card-header---position);
+			outline: var(--origam-card-header---outline);
+			position: var(--origam-card-header---position);
+		}
 
 		// ⛔ #C2 — zero-specificity defaults so a scale-driven utility
 		// class (`.origam--p-4` / `.origam--m-4` from `padding="4"` /
@@ -332,10 +336,12 @@
 			margin-inline-end: var(--origam-card-header---margin-inline-end);
 		}
 
-		border-color: var(--origam-card-header---border-color);
-		border-style: var(--origam-card-header---border-style);
-		border-width: var(--origam-card-header---border-width);
-		border-radius: var(--origam-card-header---border-radius);
+		@at-root :global(#{&}) {
+			border-color: var(--origam-card-header---border-color);
+			border-style: var(--origam-card-header---border-style);
+			border-width: var(--origam-card-header---border-width);
+			border-radius: var(--origam-card-header---border-radius);
+		}
 
 		&--border {
 			--origam-card-header---border-width: thin;
@@ -359,7 +365,9 @@
 		}
 
 		&__underlay {
-			position: var(--origam-card-header__underlay---position);
+			@at-root :global(#{&}) {
+				position: var(--origam-card-header__underlay---position);
+			}
 		}
 
 		&__prepend,
@@ -373,64 +381,74 @@
 		}
 
 		&__prepend {
-			align-items: var(--origam-card-header__prepend---align-items);
-			align-self: var(--origam-card-header__prepend---align-self);
-			display: var(--origam-card-header__prepend---display);
-			grid-area: var(--origam-card-header__prepend---grid-area);
-			min-width: var(--origam-card-header__prepend---min-width);
-			min-height: var(--origam-card-header__prepend---min-height);
+			@at-root :global(#{&}) {
+				align-items: var(--origam-card-header__prepend---align-items);
+				align-self: var(--origam-card-header__prepend---align-self);
+				display: var(--origam-card-header__prepend---display);
+				grid-area: var(--origam-card-header__prepend---grid-area);
+				min-width: var(--origam-card-header__prepend---min-width);
+				min-height: var(--origam-card-header__prepend---min-height);
+			}
 		}
 
 		&__append {
-			align-items: var(--origam-card-header__append---align-items);
-			align-self: var(--origam-card-header__append---align-self);
-			display: var(--origam-card-header__append---display);
-			grid-area: var(--origam-card-header__append---grid-area);
-			min-width: var(--origam-card-header__append---min-width);
-			min-height: var(--origam-card-header__append---min-height);
+			@at-root :global(#{&}) {
+				align-items: var(--origam-card-header__append---align-items);
+				align-self: var(--origam-card-header__append---align-self);
+				display: var(--origam-card-header__append---display);
+				grid-area: var(--origam-card-header__append---grid-area);
+				min-width: var(--origam-card-header__append---min-width);
+				min-height: var(--origam-card-header__append---min-height);
+			}
 		}
 
 		&__content {
-			align-self: var(--origam-card-header__content---align-self);
-			grid-area: var(--origam-card-header__content---grid-area);
-			overflow: var(--origam-card-header__content---overflow);
+			@at-root :global(#{&}) {
+				align-self: var(--origam-card-header__content---align-self);
+				grid-area: var(--origam-card-header__content---grid-area);
+				overflow: var(--origam-card-header__content---overflow);
+			}
 		}
 
 		&__title {
-			hyphens: var(--origam-card-header__title---hyphens);
-			overflow-wrap: var(--origam-card-header__title---overflow-wrap);
-			overflow: var(--origam-card-header__title---overflow);
-			padding-block-start: var(--origam-card-header__title---padding-block-start);
-			padding-block-end: var(--origam-card-header__title---padding-block-end);
-			padding-inline-start: var(--origam-card-header__title---padding-inline-start);
-			padding-inline-end: var(--origam-card-header__title---padding-inline-end);
-			white-space: var(--origam-card-header__title---white-space);
-			text-overflow: var(--origam-card-header__title---text-overflow);
-			word-break: var(--origam-card-header__title---word-break);
-			word-wrap: var(--origam-card-header__title---word-wrap);
-			font-size: var(--origam-card-header__title---font-size);
-			font-weight: var(--origam-card-header__title---font-weight);
-			letter-spacing: var(--origam-card-header__title---letter-spacing);
-			line-height: var(--origam-card-header__title---line-height);
-			text-transform: var(--origam-card-header__title---text-transform);
+			@at-root :global(#{&}) {
+				hyphens: var(--origam-card-header__title---hyphens);
+				overflow-wrap: var(--origam-card-header__title---overflow-wrap);
+				overflow: var(--origam-card-header__title---overflow);
+				padding-block-start: var(--origam-card-header__title---padding-block-start);
+				padding-block-end: var(--origam-card-header__title---padding-block-end);
+				padding-inline-start: var(--origam-card-header__title---padding-inline-start);
+				padding-inline-end: var(--origam-card-header__title---padding-inline-end);
+				white-space: var(--origam-card-header__title---white-space);
+				text-overflow: var(--origam-card-header__title---text-overflow);
+				word-break: var(--origam-card-header__title---word-break);
+				word-wrap: var(--origam-card-header__title---word-wrap);
+				font-size: var(--origam-card-header__title---font-size);
+				font-weight: var(--origam-card-header__title---font-weight);
+				letter-spacing: var(--origam-card-header__title---letter-spacing);
+				line-height: var(--origam-card-header__title---line-height);
+				text-transform: var(--origam-card-header__title---text-transform);
+			}
 		}
 
 		&__subtitle {
-			-webkit-box-orient: vertical;
-			color: var(--origam-card-header__subtitle---color);
-			display: var(--origam-card-header__subtitle---display);
-			overflow: var(--origam-card-header__subtitle---overflow);
-			padding-block-start: var(--origam-card-header__subtitle---padding-block-start);
-			padding-block-end: var(--origam-card-header__subtitle---padding-block-end);
-			padding-inline-start: var(--origam-card-header__subtitle---padding-inline-start);
-			padding-inline-end: var(--origam-card-header__subtitle---padding-inline-end);
-			text-overflow: var(--origam-card-header__subtitle---text-overflow);
-			word-break: var(--origam-card-header__subtitle---word-break);
-			font-size: var(--origam-card-header__subtitle---font-size);
-			font-weight: var(--origam-card-header__subtitle---font-weight);
-			letter-spacing: var(--origam-card-header__subtitle---letter-spacing);
-			line-height: var(--origam-card-header__subtitle---line-height);
-			text-transform: var(--origam-card-header__subtitle---text-transform);
+			@at-root :global(#{&}) {
+				-webkit-box-orient: vertical;
+				color: var(--origam-card-header__subtitle---color);
+				display: var(--origam-card-header__subtitle---display);
+				overflow: var(--origam-card-header__subtitle---overflow);
+				padding-block-start: var(--origam-card-header__subtitle---padding-block-start);
+				padding-block-end: var(--origam-card-header__subtitle---padding-block-end);
+				padding-inline-start: var(--origam-card-header__subtitle---padding-inline-start);
+				padding-inline-end: var(--origam-card-header__subtitle---padding-inline-end);
+				text-overflow: var(--origam-card-header__subtitle---text-overflow);
+				word-break: var(--origam-card-header__subtitle---word-break);
+				font-size: var(--origam-card-header__subtitle---font-size);
+				font-weight: var(--origam-card-header__subtitle---font-weight);
+				letter-spacing: var(--origam-card-header__subtitle---letter-spacing);
+				line-height: var(--origam-card-header__subtitle---line-height);
+				text-transform: var(--origam-card-header__subtitle---text-transform);
+			}
 		}
 	}
 </style>

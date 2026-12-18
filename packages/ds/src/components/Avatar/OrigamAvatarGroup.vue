@@ -334,11 +334,13 @@
 	.origam-avatar-group {
 		$this: &;
 
-		position: var(--origam-avatar-group---position);
+		@at-root :global(#{&}) {
+			position: var(--origam-avatar-group---position);
 
-		flex-wrap: nowrap;
-		display: inline-flex;
-		flex-direction: var(--origam-avatar-group---flex-direction);
+			flex-wrap: nowrap;
+			display: inline-flex;
+			flex-direction: var(--origam-avatar-group---flex-direction);
+		}
 
 		// ⛔ #C2 — zero-specificity defaults so a scale-driven utility
 		// class (`.origam--p-4` from `padding="4"`, `.origam--m-4` from

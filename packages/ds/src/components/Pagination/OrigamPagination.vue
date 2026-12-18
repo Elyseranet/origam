@@ -818,14 +818,16 @@
 		// will hoist nested rules above bare declarations, so keeping
 		// the order is "declarations → nested rules" prevents the
 		// `mixed-decls` deprecation warning.
-		--bg-base: var(--origam-pagination---background-color, var(--origam-pagination__item---background-color, transparent));
-		--fg-base: var(--origam-pagination---color, var(--origam-pagination__item---color, currentColor));
+		@at-root :global(#{&}) {
+			--bg-base: var(--origam-pagination---background-color, var(--origam-pagination__item---background-color, transparent));
+			--fg-base: var(--origam-pagination---color, var(--origam-pagination__item---color, currentColor));
 
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: center;
-		gap: var(--origam-pagination---gap-info, 16px);
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: center;
+			gap: var(--origam-pagination---gap-info, 16px);
+		}
 		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
 		// `:where(.origam-pagination[data-v-hash])` = (0,0,0), so the
 		// scale-driven utility class (`.origam--p-6` from `padding="6"`)
@@ -846,23 +848,27 @@
 		}
 
 		&__info {
-			display: inline-flex;
-			align-items: center;
-			color: var(--origam-pagination--info---color, currentColor);
-			font-size: var(--origam-pagination--info---font-size, 0.75rem);
-			font-weight: var(--origam-pagination--info---font-weight, 400);
-			white-space: nowrap;
+			@at-root :global(#{&}) {
+				display: inline-flex;
+				align-items: center;
+				color: var(--origam-pagination--info---color, currentColor);
+				font-size: var(--origam-pagination--info---font-size, 0.75rem);
+				font-weight: var(--origam-pagination--info---font-weight, 400);
+				white-space: nowrap;
+			}
 		}
 
 		&__list {
-			display: inline-flex;
-			// #1278 — wraps on narrow containers; spacing is a gap (block / inline), not li margins
-			flex-wrap: wrap;
-			gap: var(--origam-pagination---gap-block, var(--origam-pagination---gap, 4px)) var(--origam-pagination---gap-inline, var(--origam-pagination---gap, 4px));
-			list-style-type: none;
-			justify-content: center;
-			margin: 0;
-			padding: 0;
+			@at-root :global(#{&}) {
+				display: inline-flex;
+				// #1278 — wraps on narrow containers; spacing is a gap (block / inline), not li margins
+				flex-wrap: wrap;
+				gap: var(--origam-pagination---gap-block, var(--origam-pagination---gap, 4px)) var(--origam-pagination---gap-inline, var(--origam-pagination---gap, 4px));
+				list-style-type: none;
+				justify-content: center;
+				margin: 0;
+				padding: 0;
+			}
 		}
 
 		&--colored {
@@ -1089,24 +1095,28 @@
 		}
 
 		&__compact-label {
-			display: inline-flex;
-			align-items: center;
-			gap: var(--origam-pagination---label-gap, 8px);
-			list-style: none;
-			white-space: nowrap;
+			@at-root :global(#{&}) {
+				display: inline-flex;
+				align-items: center;
+				gap: var(--origam-pagination---label-gap, 8px);
+				list-style: none;
+				white-space: nowrap;
+			}
 		}
 
 		&__compact-input {
-			display: inline-block;
-			width: var(--origam-pagination---input-width, 3em);
-			padding-inline: var(--origam-pagination---input-padding-inline, 4px);
-			text-align: center;
-			border: 1px solid currentColor;
-			border-radius: var(--origam-pagination---border-radius, 4px);
-			font: inherit;
-			line-height: 1.5;
+			@at-root :global(#{&}) {
+				display: inline-block;
+				width: var(--origam-pagination---input-width, 3em);
+				padding-inline: var(--origam-pagination---input-padding-inline, 4px);
+				text-align: center;
+				border: 1px solid currentColor;
+				border-radius: var(--origam-pagination---border-radius, 4px);
+				font: inherit;
+				line-height: 1.5;
 
-			appearance: textfield;
+				appearance: textfield;
+			}
 
 			&::-webkit-inner-spin-button,
 			&::-webkit-outer-spin-button {

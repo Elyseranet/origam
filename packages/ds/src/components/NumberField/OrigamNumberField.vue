@@ -955,8 +955,10 @@
 		}
 
 		&__control {
-			display: flex;
-			height: 100%;
+			@at-root :global(#{&}) {
+				display: flex;
+				height: 100%;
+			}
 
 			.origam-btn {
 				background-color: var(--origam-number-field__control---background-color, transparent);
@@ -1017,8 +1019,10 @@
 	}
 
 	.origam-number-field__compact-wrapper {
-		display: inline-grid;
-		width: fit-content;
+		@at-root :global(#{&}) {
+			display: inline-grid;
+			width: fit-content;
+		}
 
 		:deep(.origam-input__control) {
 			display: inline-flex;

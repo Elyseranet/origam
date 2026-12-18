@@ -529,49 +529,53 @@
 	.origam-chip {
 		$this: &;
 
-		align-items: center;
-		display: inline-flex;
-		// Every `&--size-*` height below is a CONTENT-box measurement (chip
-		// only ever rendered as `<span>`/`<a>`, both `content-box` under the
-		// UA stylesheet, when those were authored). #530 made a purely
-		// clickable chip render as a real `<button>` — and `button` is
-		// `box-sizing: border-box` by default in the UA stylesheet, which
-		// would silently shrink every bordered/outlined chip by its own
-		// border-width (measured: 26px → 24px with `border: true` + `thin`).
-		// Pinning `content-box` here keeps the token math identical no
-		// matter which tag ends up on the root.
-		box-sizing: content-box;
-		// #1101 — `font-family` / `letter-spacing` : lus par le var GENERIQUE
-		// que `useTypography` emet en inline quand la prop est posee. Le
-		// generique n'est volontairement declare dans AUCUNE feuille (meme
-		// regle que `---font-size`) : un token statique porteur de ce nom
-		// gagnerait toujours et figerait la valeur heritee du contexte. Sans
-		// prop, le repli `inherit` laisse le chip heriter, comme avant.
-		font-family: var(--origam-chip---font-family, inherit);
-		font-weight: var(--origam-chip---font-weight, 400);
-		letter-spacing: var(--origam-chip---letter-spacing, inherit);
-		text-transform: var(--origam-chip---text-transform, inherit);
-		max-width: 100%;
-		min-width: 0;
-		overflow: hidden;
-		position: relative;
-		text-decoration: none;
-		white-space: nowrap;
-		vertical-align: middle;
-		border-color: var(--origam-chip---border-color, currentColor);
-		border-style: var(--origam-chip---border-style, solid);
-		border-width: var(--origam-chip---border-width, 0px);
-		border-radius: var(--origam-chip---border-radius, 9999px);
-
-		background-color: var(--origam-chip---background-color);
-		color: var(--origam-chip---color);
-		backdrop-filter: var(--origam-chip---backdrop-filter, none);
-		-webkit-backdrop-filter: var(--origam-chip---backdrop-filter, none);
-
-		&__content {
+		@at-root :global(#{&}) {
 			align-items: center;
 			display: inline-flex;
+			// Every `&--size-*` height below is a CONTENT-box measurement (chip
+			// only ever rendered as `<span>`/`<a>`, both `content-box` under the
+			// UA stylesheet, when those were authored). #530 made a purely
+			// clickable chip render as a real `<button>` — and `button` is
+			// `box-sizing: border-box` by default in the UA stylesheet, which
+			// would silently shrink every bordered/outlined chip by its own
+			// border-width (measured: 26px → 24px with `border: true` + `thin`).
+			// Pinning `content-box` here keeps the token math identical no
+			// matter which tag ends up on the root.
+			box-sizing: content-box;
+			// #1101 — `font-family` / `letter-spacing` : lus par le var GENERIQUE
+			// que `useTypography` emet en inline quand la prop est posee. Le
+			// generique n'est volontairement declare dans AUCUNE feuille (meme
+			// regle que `---font-size`) : un token statique porteur de ce nom
+			// gagnerait toujours et figerait la valeur heritee du contexte. Sans
+			// prop, le repli `inherit` laisse le chip heriter, comme avant.
+			font-family: var(--origam-chip---font-family, inherit);
+			font-weight: var(--origam-chip---font-weight, 400);
+			letter-spacing: var(--origam-chip---letter-spacing, inherit);
+			text-transform: var(--origam-chip---text-transform, inherit);
+			max-width: 100%;
+			min-width: 0;
 			overflow: hidden;
+			position: relative;
+			text-decoration: none;
+			white-space: nowrap;
+			vertical-align: middle;
+			border-color: var(--origam-chip---border-color, currentColor);
+			border-style: var(--origam-chip---border-style, solid);
+			border-width: var(--origam-chip---border-width, 0px);
+			border-radius: var(--origam-chip---border-radius, 9999px);
+
+			background-color: var(--origam-chip---background-color);
+			color: var(--origam-chip---color);
+			backdrop-filter: var(--origam-chip---backdrop-filter, none);
+			-webkit-backdrop-filter: var(--origam-chip---backdrop-filter, none);
+		}
+
+		&__content {
+			@at-root :global(#{&}) {
+				align-items: center;
+				display: inline-flex;
+				overflow: hidden;
+			}
 		}
 
 		&__filter,
@@ -636,26 +640,30 @@
 		}
 
 		&__filter {
-			transition:
-				var(--origam-chip__filter---transition-property, transform, opacity)
-				var(--origam-chip__filter---transition-duration, 0.15s)
-				var(--origam-chip__filter---transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1));
+			@at-root :global(#{&}) {
+				transition:
+					var(--origam-chip__filter---transition-property, transform, opacity)
+					var(--origam-chip__filter---transition-duration, 0.15s)
+					var(--origam-chip__filter---transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1));
+			}
 		}
 
 		&__overlay {
-			position: var(--origam-chip__overlay---position, absolute);
-			top: var(--origam-chip__overlay---position-top, 0);
-			left: var(--origam-chip__overlay---position-left, 0);
-			width: var(--origam-chip__overlay---width, 100%);
-			height: var(--origam-chip__overlay---height, 100%);
-			background-color: var(--origam-chip__overlay---background-color, currentColor);
-			border-radius: var(--origam-chip__overlay---border-radius, inherit);
-			pointer-events: var(--origam-chip__overlay---pointer-events, none);
-			opacity: var(--origam-chip__overlay---opacity, var(--origam-chip---overlay-opacity, 0));
-			transition:
-				var(--origam-chip__overlay---transition-property, opacity)
-				var(--origam-chip__overlay---transition-duration, var(--origam-chip---transition-duration, 0.2s))
-				var(--origam-chip__overlay---transition-timing-function, var(--origam-chip---transition-easing, ease-in-out));
+			@at-root :global(#{&}) {
+				position: var(--origam-chip__overlay---position, absolute);
+				top: var(--origam-chip__overlay---position-top, 0);
+				left: var(--origam-chip__overlay---position-left, 0);
+				width: var(--origam-chip__overlay---width, 100%);
+				height: var(--origam-chip__overlay---height, 100%);
+				background-color: var(--origam-chip__overlay---background-color, currentColor);
+				border-radius: var(--origam-chip__overlay---border-radius, inherit);
+				pointer-events: var(--origam-chip__overlay---pointer-events, none);
+				opacity: var(--origam-chip__overlay---opacity, var(--origam-chip---overlay-opacity, 0));
+				transition:
+					var(--origam-chip__overlay---transition-property, opacity)
+					var(--origam-chip__overlay---transition-duration, var(--origam-chip---transition-duration, 0.2s))
+					var(--origam-chip__overlay---transition-timing-function, var(--origam-chip---transition-easing, ease-in-out));
+			}
 		}
 
 		&--disabled {
@@ -797,7 +805,9 @@
 		}
 
 		&__underlay {
-			position: var(--origam-chip__underlay---position, absolute);
+			@at-root :global(#{&}) {
+				position: var(--origam-chip__underlay---position, absolute);
+			}
 		}
 
 		&--rounded {

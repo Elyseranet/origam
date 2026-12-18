@@ -185,13 +185,15 @@
 	$aligns: ('start': flex-start, 'end': flex-end, 'center': center, 'baseline': baseline, 'stretch': stretch);
 
 	.origam-row {
-		display: var(--origam-row---display);
-		flex-direction: var(--origam-row---flex-direction);
-		flex-wrap: var(--origam-row---flex-wrap);
-		flex: var(--origam-row---flex);
-		align-items: var(--origam-row---align-items);
-		justify-content: var(--origam-row---justify-content);
-		box-sizing: var(--origam-row---box-sizing);
+		@at-root :global(#{&}) {
+			display: var(--origam-row---display);
+			flex-direction: var(--origam-row---flex-direction);
+			flex-wrap: var(--origam-row---flex-wrap);
+			flex: var(--origam-row---flex);
+			align-items: var(--origam-row---align-items);
+			justify-content: var(--origam-row---justify-content);
+			box-sizing: var(--origam-row---box-sizing);
+		}
 
 		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
 		// `:where(.origam-row[data-v-hash])` = (0,0,0), so the scale-driven
@@ -213,15 +215,17 @@
 			margin-inline-end: calc(var(--origam-row---margin-inline-end) + var(--origam-row---density));
 		}
 
-		--origam-col---padding-block-start: calc(var(--origam-row---gutter) / 2);
-		--origam-col---padding-block-end: calc(var(--origam-row---gutter) / 2);
-		--origam-col---padding-inline-start: calc(var(--origam-row---gutter) / 2);
-		--origam-col---padding-inline-end: calc(var(--origam-row---gutter) / 2);
+		@at-root :global(#{&}) {
+			--origam-col---padding-block-start: calc(var(--origam-row---gutter) / 2);
+			--origam-col---padding-block-end: calc(var(--origam-row---gutter) / 2);
+			--origam-col---padding-inline-start: calc(var(--origam-row---gutter) / 2);
+			--origam-col---padding-inline-end: calc(var(--origam-row---gutter) / 2);
 
-		--origam-row---margin-block-start: calc(var(--origam-row---gutter) / -2);
-		--origam-row---margin-block-end: calc(var(--origam-row---gutter) / -2);
-		--origam-row---margin-inline-start: calc(var(--origam-row---gutter) / -2);
-		--origam-row---margin-inline-end: calc(var(--origam-row---gutter) / -2);
+			--origam-row---margin-block-start: calc(var(--origam-row---gutter) / -2);
+			--origam-row---margin-block-end: calc(var(--origam-row---gutter) / -2);
+			--origam-row---margin-inline-start: calc(var(--origam-row---gutter) / -2);
+			--origam-row---margin-inline-end: calc(var(--origam-row---gutter) / -2);
+		}
 
 		// ⚠️ #950 gutter margin: deliberately PARTIAL: the `+ .origam-row` rule below is
 		// (0,3,0) and still overrides `margin-block-start` on every Row

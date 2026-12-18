@@ -442,7 +442,9 @@
     }
 
     &__loader {
-      display: flex;
+      @at-root :global(#{&}) {
+      	display: flex;
+      }
 
       .origam-progress {
         color: currentColor;
@@ -575,20 +577,22 @@
      *     `padding-inline` mentirait sur une regle qui ne touche que `-start`.
      */
     &__thumb {
-      align-items: center;
-      background-color: var(--origam-switch__thumb---background-color, rgb(255, 255, 255));
-      color: var(--origam-switch__thumb---color, currentColor);
-      border: 1px solid var(--origam-switch__thumb---border-color, rgba(0, 0, 0, 0.18));
-      border-radius: var(--origam-switch__thumb---border-radius, 50%);
-      display: flex;
-      font-size: 0.75rem;
-      height: var(--origam-switch__thumb---size, 20px);
-      justify-content: center;
-      width: var(--origam-switch__thumb---size, 20px);
-      pointer-events: none;
-      transition: 0.15s 0.05s transform cubic-bezier(0, 0, 0.2, 1), 0.2s color cubic-bezier(0.4, 0, 0.2, 1), 0.2s background-color cubic-bezier(0.4, 0, 0.2, 1), 0.2s border-color cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
+      @at-root :global(#{&}) {
+      	align-items: center;
+	      background-color: var(--origam-switch__thumb---background-color, rgb(255, 255, 255));
+	      color: var(--origam-switch__thumb---color, currentColor);
+	      border: 1px solid var(--origam-switch__thumb---border-color, rgba(0, 0, 0, 0.18));
+	      border-radius: var(--origam-switch__thumb---border-radius, 50%);
+	      display: flex;
+	      font-size: 0.75rem;
+	      height: var(--origam-switch__thumb---size, 20px);
+	      justify-content: center;
+	      width: var(--origam-switch__thumb---size, 20px);
+	      pointer-events: none;
+	      transition: 0.15s 0.05s transform cubic-bezier(0, 0, 0.2, 1), 0.2s color cubic-bezier(0.4, 0, 0.2, 1), 0.2s background-color cubic-bezier(0.4, 0, 0.2, 1), 0.2s border-color cubic-bezier(0.4, 0, 0.2, 1);
+	      position: relative;
+	      overflow: hidden;
+      }
 
       @media (forced-colors: active) {
         background-color: buttontext;
