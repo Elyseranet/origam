@@ -238,7 +238,7 @@
 	const {colorClasses, colorStyles} = useBothColor(toRef(props, 'bgColor'), toRef(props, 'color'))
 	const {densityClasses} = useDensity(props)
 	const {dimensionStyles} = useDimension(props)
-	const {elevationClasses} = useElevation(props)
+	const {elevationClasses, elevationStyles} = useElevation(props)
 	const {roundedClasses, roundedStyles} = useRounded(props)
 	const {borderClasses, borderStyles} = useBorder(props)
 	const {paddingClasses, paddingStyles} = usePadding(props)
@@ -400,6 +400,7 @@
 			dimensionStyles.value,
 			borderStyles.value,
 			roundedStyles.value,
+			elevationStyles.value,
 			paddingStyles.value,
 			marginStyles.value,
 			props.style

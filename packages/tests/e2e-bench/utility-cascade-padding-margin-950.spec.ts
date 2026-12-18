@@ -192,6 +192,10 @@ test.describe('#950 — la forme d\'echelle de padding/margin gagne la cascade (
                     const inlineBefore = target.style.getPropertyValue(shorthand)
                         || target.style.getPropertyValue(args.cssProp)
                     target.style.removeProperty(shorthand)
+                    // #2025: a scale prop now also lands in the `#id` rule (inline
+                    // companion), which outranks any class. Detach it so this spec
+                    // keeps measuring ONE battle: utility class vs component rule.
+                    target.removeAttribute('id')
                     target.style.removeProperty(args.cssProp)
 
                     // Meme raison cote classes : si la story a deja seme une

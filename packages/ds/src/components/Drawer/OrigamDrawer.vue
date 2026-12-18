@@ -208,7 +208,7 @@
 	const {
 		borderClasses, borderStyles,
 		roundedClasses, roundedStyles,
-		elevationClasses,
+		elevationClasses, elevationStyles,
 		paddingClasses, paddingStyles,
 		marginClasses, marginStyles,
 	} = useStateEffect(props, isHover, isActive, hoverState, activeState)
@@ -582,6 +582,7 @@
 		return [
 			backgroundColorStyles.value,
 			roundedStyles.value,
+			elevationStyles.value,
 			borderStyles.value,
 			paddingStyles.value,
 			marginStyles.value,

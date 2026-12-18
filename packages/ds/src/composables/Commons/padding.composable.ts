@@ -85,10 +85,12 @@ export function usePadding (props: IPaddingProps, name = getCurrentInstanceName(
         const styles: Array<string> = []
 
         // ── Rung 1: global `padding` shorthand ───────────────────────
-        // Scale form handled by the utility class — no inline style. The
-        // directional rungs below still run: they are additive overrides
-        // on top of whatever the class paints.
-        if (!isUtilityPaddingScale(padding)) {
+        // Scale form: the utility class AND an inline copy (#2025 — the class
+        // ties with a (0,1,0) component default rule). The directional rungs
+        // below still run as additive overrides.
+        if (isUtilityPaddingScale(padding)) {
+            styles.push(`padding: var(--origam-space---${padding}, ${Number(padding) * 4}px)`)
+        } else {
             if (typeof padding === 'string' && padding !== '') {
                 const match = PADDING_REGEX.exec(padding)?.groups
                 if (match) {

@@ -8,6 +8,7 @@
 	>
 		<div
 				:class="[...elevationClasses]"
+				:style="elevationStyles"
 				class="origam-expansion-panel__shadow"
 		/>
 
@@ -290,7 +291,7 @@
 	const {
 		borderClasses, borderStyles,
 		roundedClasses, roundedStyles,
-		elevationClasses,
+		elevationClasses, elevationStyles,
 		paddingClasses, paddingStyles,
 		marginClasses, marginStyles,
 	} = useStateEffect(props, isHover, isActive, hoverState, activeState)
