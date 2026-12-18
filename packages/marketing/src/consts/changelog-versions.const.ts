@@ -18,6 +18,19 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.30',
+        date: '2026-12-18',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25030.summary',
+        summaryFallback: '1 addition and 1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v25030.h1', textFallback: 'OrigamBracket accepte une prop connectors (vraie par défaut). :connectors="false" masque les connecteurs entre les tours (#1282).' },
+            { type: 'fixed', textKey: 'changelog.versions.v25030.h2', textFallback: 'OrigamBracket n\'impose plus sa mise en page (#1282).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.29',
         date: '2026-12-18',
         type: 'patch',

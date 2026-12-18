@@ -16,6 +16,14 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.30] - 2026-12-18
+
+### Added
+- `OrigamBracket` accepte une prop `connectors` (vraie par défaut). `:connectors="false"` masque les connecteurs entre les tours (#1282).
+
+### Fixed
+- `OrigamBracket` n'impose plus sa mise en page (#1282). La largeur et le `flex` d'un tour, sa hauteur minimale et l'alignement de son titre passent par des jetons : `--origam-bracket-round---width`, `---flex`, `---min-height` et `--origam-bracket-round-title---text-align`. Un nouveau jeton, `--origam-bracket-tree---width`, permet en plus de répartir les colonnes sur la largeur du conteneur. Le rendu par défaut ne change pas.
+
 ## [2.50.29] - 2026-12-18
 
 ### Added
