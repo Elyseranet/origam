@@ -58,7 +58,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import {
-    listSourceFiles, extractFile, createProgram, repoRoot,
+    listSourceFiles, extractFile, createProgram, repoRoot, toSlug,
 } from './extract.mjs'
 import { extractComponents, getRealComponents } from './extract-vue.mjs'
 import { computeComposableConsumers } from './composable-consumers.mjs'
@@ -195,11 +195,13 @@ async function runResync (manager) {
          * Known and pre-existing in the composable family, where the slug comes
          * from the file name: `Commons/group.composable.ts` and
          * `DataTable/group.composable.ts` both claim `use-group`, likewise
-         * `items`. The catalogue documents the `Commons/` one in both cases, and
-         * `Commons` sorts first, so the winner is the documented one.
+         * `items`. `Commons` sorts first and keeps the bare slug; the others take their folder (#602).
          */
         const seen = new Set()
         symbols = symbols.filter(s => {
+            // A composable file whose name another folder already took (`DataTable/group` vs `Commons/group`) is not
+            // dropped: its slug takes the folder (`use-data-table-group`), so the page exists (#602).
+            if (kind === 'composable' && seen.has(s.slug)) s.slug = `use-${toSlug(s.category)}-${s.slug.replace(/^use-/, '')}`
             if (!seen.has(s.slug)) { seen.add(s.slug); return true }
             console.error(`  ! [${domainKey}] slug collision on '${s.slug}' — '${s.name}' shadowed`)
             return false
@@ -216,13 +218,14 @@ async function runResync (manager) {
         // #602 — the consumers of a composable are computed from the code (import resolution), never written by hand.
         const consumersBySlug = policy.consumers
             ? computeComposableConsumers({
-                composables: symbols.map(s => ({ file: path.join(repoRoot, s.sourceFile), slug: s.slug, name: s.name })),
+                composables: symbols.map(s => ({ file: path.join(repoRoot, s.sourceFile), slug: s.slug, name: s.name, symbols: (s.symbols ?? []).map(x => x.name) })),
                 components: getRealComponents().map(cmp => ({ file: cmp.file, slug: cmp.kebabName, name: `Origam${cmp.pascalName}` })),
             })
             : null
 
         const c = blank()
         for (const src of symbols) {
+            const fileSlug = src.slug // the consumers are keyed by the slug of the FILE, `adoptRenamed` may change the entry's
             if (policy.adoptRenamed) src.slug = await adoptRenamedSlug(manager, kind, src, seen)
             // util: extract exposes `returnType`; normalise to the _DOC `returns` shape.
             // A composable already carries a NAMED `returns[]` — leave it alone.
@@ -239,7 +242,13 @@ async function runResync (manager) {
                     examples: examples.length > 0,
                 }
             }
-            if (consumersBySlug) doc = { ...doc, usedBy: consumersBySlug.get(src.slug) ?? [] }
+            if (consumersBySlug) {
+                doc = {
+                    ...doc,
+                    usedBy: consumersBySlug.get(`${fileSlug}#${src.name}`) ?? [],
+                    symbols: src.symbols?.map(x => ({ ...x, usedBy: consumersBySlug.get(`${fileSlug}#${x.name}`) ?? [] })),
+                }
+            }
             const record = mapDoc(kind, doc)
             const r = await ingestSrc(manager, record, opts)
             add(c, r); add(total, r)

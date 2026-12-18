@@ -14,6 +14,9 @@ import { computed, inject, provide, Ref } from 'vue'
  * provideSelection
  *
  * @description
+ * Creates the selection state of a data table (single, page or all strategy) and provides it to the rows below it.
+ *
+ * @description
  * Cree l'etat de selection d'un `<origam-data-table>` et le `provide` sous
  * `ORIGAM_DATA_TABLE_SELECT_KEY`. Prend en second argument `allItems` et
  * `currentPage` : la selection a besoin des deux, puisque « tout selectionner »

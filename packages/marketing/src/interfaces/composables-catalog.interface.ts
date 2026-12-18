@@ -37,6 +37,26 @@ export interface IComposableExample {
 }
 
 /**
+ * One exported symbol of a composable file, other than the primary `use…` one (#602 #603 #604):
+ * its install / provide twin (`createX`, `provideX`) or a helper exported beside it.
+ * The page lists each as its own section; the key of a symbol is (file, name).
+ */
+export interface IComposableSymbol {
+    /** Exported name, unique within the file. Anchor of the section: `#symbol-{name}`. */
+    name: string
+    /** Real signature, read from the TypeScript declaration. */
+    signature: string
+    /** First paragraph of the JSDoc banner (the code is the source of truth). */
+    description: string
+    params: IReferenceRow[]
+    returns: IReferenceRow[]
+    /** The JSDoc `@example` blocks. */
+    examples: IComposableExample[]
+    /** Components and composables of the DS that call this very symbol, computed from the code. */
+    usedBy: IInterfaceUsedByEntry[]
+}
+
+/**
  * Full documentation object for one composable.
  * Consumed by /composables/[slug].vue.
  */
@@ -83,6 +103,8 @@ export interface IComposableDoc extends ICatalogImportable {
     consumedInterfaces?: string[]
     /** Components and composables of the DS that call this composable — computed from the code (#602), never hand-written. */
     usedBy?: IInterfaceUsedByEntry[]
+    /** The other exported symbols of the same file, one section each. */
+    symbols?: IComposableSymbol[]
     /**
      * Note rendered as an info callout below the signature.
      * Use for deprecation warnings, phase notes, or important caveats.

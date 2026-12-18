@@ -20,8 +20,8 @@
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import url from 'node:url'
-import { parseJsDocBlock } from '../src/utils/jsdoc-block.util.ts'
-import { COMPOSABLE_FILES_WITHOUT_USE_EXPORT, DOMAINS, TS_DOMAINS, FN_KINDS, SLUG_STYLE } from '../src/consts/doc-extract.const.ts'
+import { jsDocLede, parseJsDocBlock } from '../src/utils/jsdoc-block.util.ts'
+import { COMPOSABLE_FILES_WITHOUT_USE_EXPORT, COMPOSABLE_TEST_HOOK, DOMAINS, TS_DOMAINS, FN_KINDS, SLUG_STYLE } from '../src/consts/doc-extract.const.ts'
 
 const require = createRequire(import.meta.url)
 /** @type {import('typescript')} */
@@ -450,7 +450,24 @@ export function composableOfFile (file, results) {
     const listed = COMPOSABLE_FILES_WITHOUT_USE_EXPORT.some(f => file.endsWith(`/${f}`))
     const primary = candidates.find(r => r.name === expected) ?? candidates[0] ?? (listed ? results[0] : undefined)
     if (!primary) return null
-    return { ...primary, slug }
+    // #602 #603 #604 — every OTHER export of the file is a symbol of the same page (twins, helpers), keyed (file, name).
+    const symbols = results.filter(r => r !== primary && !isTestHook(r.name)).map(symbolOfResult)
+    return { ...primary, slug, ...(symbols.length ? { symbols } : {}) }
+}
+
+/** Test-only hooks are exported for the unit tests, not for consumers: they get no section (#602 #603 #604). */
+export const isTestHook = (name) => COMPOSABLE_TEST_HOOK.test(name)
+
+/** One exported symbol of a composable file, as the page lists it (JSDoc = source of truth, #2028). */
+function symbolOfResult (r) {
+    return {
+        name: r.name,
+        signature: r.signature,
+        description: jsDocLede(r.jsdoc ?? ''),
+        params: (r.params ?? []).map(p => ({ name: p.name, type: p.type, required: p.required, default_value: p.defaultValue ?? null })),
+        returns: (r.returns?.length ? r.returns : (r.returnType ? [{ type: r.returnType }] : [])).map(x => ({ name: x.name ?? null, type: x.type })),
+        examples: (r.jsdocExamples ?? []).map(e => ({ title: e.title, code: e.code, lang: e.lang })),
+    }
 }
 
 /** Build just the signature string from one function declaration. */

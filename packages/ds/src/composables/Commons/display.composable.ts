@@ -58,6 +58,9 @@ export function useDisplay (
  * createDisplay
  *
  * @description
+ * App-level factory called by `createOrigam()`: tracks the viewport and derives the breakpoint flags, the platform and `mobile`, read by `useDisplay()`.
+ *
+ * @description
  * Fabrique installee par `createOrigam()` : suit `window.innerWidth/Height`
  * (via un listener `resize` passif) et derive dans un `reactive` unique
  * l'ensemble des breakpoints (`xs`..`xxl`, `smAndUp`, `mdAndDown`…), la

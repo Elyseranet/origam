@@ -221,8 +221,12 @@ function mapComposable (doc) {
         description_key: null,
         description_fallback: null,
     }))]
-    if (doc.consumedInterfaces) {
-        r.entry.kind_extra = { consumedInterfaces: doc.consumedInterfaces }
+    if (doc.consumedInterfaces || doc.symbols?.length) {
+        r.entry.kind_extra = {
+            ...(doc.consumedInterfaces ? { consumedInterfaces: doc.consumedInterfaces } : {}),
+            // The other exported symbols of the file (#602 #603 #604): each is a section of the page.
+            ...(doc.symbols?.length ? { symbols: doc.symbols } : {}),
+        }
     }
     return r
 }

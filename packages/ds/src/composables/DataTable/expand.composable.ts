@@ -10,6 +10,9 @@ import type { IDataTableItem } from '../../interfaces/DataTable/items.interface'
  * provideExpanded
  *
  * @description
+ * Creates the "which rows are expanded" state of a data table and provides it to the rows below it.
+ *
+ * @description
  * Cree l'etat « quelles lignes sont depliees » d'un `<origam-data-table>` et
  * le `provide` sous `ORIGAM_DATA_TABLE_EXPAND_KEY`, pour que les lignes le
  * consomment sans que le tableau ait a le faire descendre par props.

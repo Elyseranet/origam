@@ -20,6 +20,7 @@ import type {
     IComposableDoc,
     IComposableEntry,
     IComposableExample,
+    IComposableSymbol,
 } from '../interfaces/composables-catalog.interface'
 import type {
     IConstDoc,
@@ -458,8 +459,31 @@ export function mapComposableDoc (entry: any, ch: IComposableChildren, _locale?:
             kind: (r.to_kind ?? 'component') as 'component' | 'composable',
         })),
         consumedInterfaces: (kindExtra.consumedInterfaces as string[] | undefined) ?? undefined,
+        symbols: Array.isArray(kindExtra.symbols) ? kindExtra.symbols.map(mapComposableSymbol) : undefined,
         noteKey: entry.note_key ?? undefined,
         noteFallback: entry.note_fallback ?? undefined,
+    }
+}
+
+/** A symbol of `kind_extra.symbols` — stored with the column names of the child tables, so the row mappers are reused. */
+function mapComposableSymbol (s: any): IComposableSymbol {
+    return {
+        name: s.name,
+        signature: s.signature ?? '',
+        description: s.description ?? '',
+        params: (s.params ?? []).map(mapComposableParam),
+        returns: (s.returns ?? []).map(mapComposableReturn),
+        examples: (s.examples ?? []).map((e: any): IComposableExample => ({
+            titleKey: '',
+            titleFallback: e.title ?? '',
+            code: e.code ?? '',
+            lang: e.lang ?? 'ts',
+        })),
+        usedBy: (s.usedBy ?? []).map((r: any): IInterfaceUsedByEntry => ({
+            slug: r.slug ?? '',
+            name: r.name ?? '',
+            kind: (r.kind ?? 'component') as 'component' | 'composable',
+        })),
     }
 }
 
