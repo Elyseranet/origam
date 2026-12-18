@@ -453,7 +453,8 @@
                 "group_count": {
                     "one": "{count} prop",
                     "other": "{count} props"
-                }
+                },
+                "group_other": "Other props"
             },
             "emits": {
                 "title": "Emits",

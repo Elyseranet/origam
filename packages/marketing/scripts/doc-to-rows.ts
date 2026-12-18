@@ -266,6 +266,7 @@ function mapComponent (doc) {
         type_kind: p.type ? orNull(p.type.kind) : null,
         optional: null,
         required: orNull(p.required),
+        declared_in: orNull(p.declaredIn),
         default_value: orNull(p.defaultValue),
         description_key: orNull(p.descriptionKey),
         description_fallback: orNull(p.descriptionFallback),

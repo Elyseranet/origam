@@ -138,16 +138,18 @@ test.describe('/components/btn — page détail', () => {
         expect(count).toBeGreaterThan(5)
     })
 
-    test('§4.2 — les props sont rangées par groupe, les non documentées repliées en une ligne', async ({ page }) => {
+    test('§4.2 — les props sont rangées par interface déclarante, les non documentées repliées en une ligne (#1632)', async ({ page }) => {
         const groups = page.locator('[data-cy^="prop-group-"]')
         expect(await groups.count()).toBeGreaterThanOrEqual(5)
 
-        // Le premier groupe est ouvert, les autres repliés : la page ne s'ouvre pas sur 107 lignes.
-        await expect(page.locator('[data-cy="prop-group-color"] .prop-list__item').first()).toBeVisible()
-        await expect(page.locator('[data-cy="prop-group-border"] .prop-list__item').first()).toBeHidden()
+        // Les props propres du composant d'abord, ouvertes ; les interfaces héritées suivent, repliées : la page ne s'ouvre pas sur 107 lignes.
+        await expect(groups.first()).toHaveAttribute('data-cy', 'prop-group-IBtnProps')
+        await expect(page.locator('[data-cy="prop-group-IBtnProps"] .prop-list__item').first()).toBeVisible()
+        await expect(page.locator('[data-cy="prop-group-IBorderProps"] .prop-list__item').first()).toBeHidden()
+        await expect(page.locator('[data-cy="prop-group-IBorderProps"]')).toContainText('IBorderProps')
 
-        // `rounded*` : une prop documentée, les autres nommées dans un seul repli au lieu de « Not documented yet » répété.
-        const shape = page.locator('[data-cy="prop-group-shape"]')
+        // `IRoundedProps` : une prop documentée, les autres nommées dans un seul repli au lieu de « Not documented yet » répété.
+        const shape = page.locator('[data-cy="prop-group-IRoundedProps"]')
         await shape.getByRole('button').first().click()
         await expect(shape.locator('[data-cy="prop-row-rounded"]')).toBeVisible()
         await expect(shape.locator('.prop-list__undocumented')).toHaveCount(0)

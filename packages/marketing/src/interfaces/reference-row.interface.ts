@@ -1,5 +1,4 @@
 import type { CUSTOMIZE_PREVIEW, EXPOSED_KIND } from '~/enums/reference-row.enum'
-import type { TPropGroupId } from '@origam/playground/types'
 import type { IComponentTypeRef } from '~/interfaces/components-catalog.interface'
 
 /**
@@ -70,6 +69,8 @@ export interface IReferenceRow {
     descriptionKey?: string
     /** English fallback description — always present. */
     descriptionFallback: string
+    /** The interface that declares the prop (`IBorderProps`), resolved by the TypeScript checker. Props only. */
+    declaredIn?: string
 }
 
 /** Un membre exposé, lu dans le type que la base porte : sa nature, ses paramètres et ce qu'il renvoie (§4.4). */
@@ -94,8 +95,9 @@ export interface ICustomizeRow {
     descriptionFallback: string
 }
 
-/** Les props d'un groupe de l'inspecteur du playground (§4.2). */
-export interface IPropGroup {
-    id: TPropGroupId
+/** Les props d'une même interface : une pastille dépliable de la table des props (#1632). */
+export interface IInterfacePropGroup {
+    /** Nom de l'interface qui déclare ces props ; `''` pour les props dont l'origine n'est pas connue. */
+    interfaceName: string
     rows: IReferenceRow[]
 }

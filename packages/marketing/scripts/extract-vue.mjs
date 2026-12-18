@@ -102,6 +102,18 @@ function typeOfDeclaration (checker, decls, name) {
 }
 
 /**
+ * The interface (or type alias) whose body declares a property, read from the declaration the checker resolved —
+ * so `Pick` / `Omit` / `extends` chains name the interface the prop was written in (#1632). Null when the
+ * declaration sits in no named type.
+ */
+function declaringInterfaceOf (decl) {
+    for (let n = decl?.parent; n; n = n.parent) {
+        if ((ts.isInterfaceDeclaration(n) || ts.isTypeAliasDeclaration(n)) && n.name) return n.name.text
+    }
+    return null
+}
+
+/**
  * Property members of an interface, `extends` / `Pick` / `Omit` resolved by
  * TypeScript. Returns [{ name, type, optional }].
  *
@@ -116,6 +128,7 @@ function propertyMembers (checker, entry) {
         const written = d && d.type ? d.type.getText() : null
         out.push({
             name: sym.getName(),
+            declaredIn: declaringInterfaceOf(d),
             type: oneLine(written ?? checker.typeToString(checker.getTypeOfSymbolAtLocation(sym, entry.decl))),
             optional: !!(sym.flags & ts.SymbolFlags.Optional),
         })
@@ -215,6 +228,7 @@ export function extractComponents (program, checker) {
                     name: p.name,
                     type: { label: p.type },
                     required: !p.optional,
+                    declaredIn: p.declaredIn,
                 }))
                 : [],
             emits: emits

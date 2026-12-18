@@ -71,7 +71,7 @@ function entryShape (e) {
 const propShape = (p) => ({
     name: p.name, type_label: p.type_label, type_slug: p.type_slug, type_kind: p.type_kind,
     optional: p.optional === true || p.optional === 't', required: p.required === true || p.required === 't',
-    position: Number(p.position), default_value: p.default_value,
+    position: Number(p.position), ...(p.declared_in ? { declared_in: p.declared_in } : {}), default_value: p.default_value,
     description_key: p.description_key, description_fallback: p.description_fallback,
 })
 
