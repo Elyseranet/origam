@@ -158,6 +158,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-picker {
 		$this: &;
 
@@ -211,5 +212,6 @@
 				}
 			}
 		}
+	}
 	}
 </style>

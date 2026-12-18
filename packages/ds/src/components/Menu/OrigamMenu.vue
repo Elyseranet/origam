@@ -521,6 +521,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-menu {
 		z-index: var(--origam-menu---z-index, 1000);
 		background: transparent;
@@ -601,5 +602,6 @@
 			max-width: var(--origam-menu__content---max-width, 320px);
 			padding: var(--origam-menu__content---padding, 4px);
 		}
+	}
 	}
 </style>

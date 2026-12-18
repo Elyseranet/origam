@@ -227,6 +227,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-date-picker-controls {
 		$this: &;
 
@@ -269,5 +270,6 @@
 		&__month {
 			display: flex;
 		}
+	}
 	}
 </style>

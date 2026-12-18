@@ -261,6 +261,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-radio {
 		&.origam-input {
 			flex: 0 1 auto;
@@ -269,6 +270,7 @@
 		.origam-selection-control {
 			min-height: calc(56px + 2 * var(--origam-input---density, 0px));
 		}
+	}
 	}
 </style>
 

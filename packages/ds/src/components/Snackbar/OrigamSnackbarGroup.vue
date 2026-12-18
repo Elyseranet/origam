@@ -311,6 +311,7 @@
   lang="scss"
   scoped
 >
+	@layer origam {
   .origam-snackbar-group {
     position: fixed;
     z-index: var(--origam-snackbar-group---z-index, var(--origam-zIndex---toast, 1060));
@@ -435,4 +436,5 @@
       --origam-snackbar-item__action---color: var(--origam-snackbar-group__item---action-color, var(--origam-color__action--primary---fg));
     }
   }
+	}
 </style>

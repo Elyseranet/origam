@@ -707,6 +707,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-heatmap {
 		$this: &;
 
@@ -876,5 +877,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-heatmap .origam-chart__svg--animated .origam-chart__heatmap-cell {
 			animation: none;
 		}
+	}
 	}
 </style>

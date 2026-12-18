@@ -192,6 +192,7 @@
     lang="scss"
     scoped
 >
+	@layer origam {
   .origam-file-field-list-item {
     align-items: center;
     background-color: var(--origam-file-field-list-item---background-color, var(--origam-color__surface---overlay));
@@ -239,4 +240,5 @@
       gap: var(--origam-file-field-list-item---actions-gap, 4px);
     }
   }
+	}
 </style>

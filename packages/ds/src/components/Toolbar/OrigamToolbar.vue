@@ -218,6 +218,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-toolbar {
 		$this: &;
 
@@ -556,6 +557,7 @@
 		:deep(#{$this}__title .origam-title) {
 			--origam-title---color: var(--origam-toolbar__title---color, currentColor);
 		}
+	}
 	}
 </style>
 

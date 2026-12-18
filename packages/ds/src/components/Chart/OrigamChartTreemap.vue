@@ -656,6 +656,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-treemap {
 		$this: &;
 
@@ -903,5 +904,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-treemap .origam-chart__svg--animated .origam-chart__treemap-tile {
 			animation: none;
 		}
+	}
 	}
 </style>

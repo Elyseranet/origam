@@ -187,6 +187,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-date-picker-years {
 		height: 288px;
 		overflow-y: scroll;
@@ -203,5 +204,6 @@
 				padding-inline: 8px;
 			}
 		}
+	}
 	}
 </style>

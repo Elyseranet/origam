@@ -90,6 +90,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-range-selector {
 		$this: &;
 
@@ -149,5 +150,6 @@
 				}
 			}
 		}
+	}
 	}
 </style>

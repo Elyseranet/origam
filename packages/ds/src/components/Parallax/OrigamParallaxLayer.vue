@@ -157,6 +157,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-parallax__layer {
 		position: absolute;
 		inset: 0;
@@ -231,5 +232,6 @@
 			animation: none !important;
 			transition: none !important;
 		}
+	}
 	}
 </style>

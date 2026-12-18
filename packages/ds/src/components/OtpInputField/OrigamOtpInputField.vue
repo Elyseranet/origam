@@ -677,6 +677,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-otp-input-field {
 		$this: &;
 
@@ -783,4 +784,5 @@
 		}
 	}
 
+	}
 </style>

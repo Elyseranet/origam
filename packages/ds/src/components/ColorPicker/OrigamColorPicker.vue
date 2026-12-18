@@ -278,6 +278,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-color-picker {
 		align-self: flex-start;
 		contain: content;
@@ -296,5 +297,6 @@
     &--is-ltr {
       direction: ltr;
     }
+	}
 	}
 </style>

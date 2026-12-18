@@ -287,6 +287,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-progress {
 		$this: &;
 
@@ -461,9 +462,11 @@
 			}
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	@keyframes indeterminate-ltr {
 		0% {
 			left: -90%;
@@ -534,5 +537,6 @@
 		0% {
 			background-position-x: var(--v-progress-linear-height);
 		}
+	}
 	}
 </style>

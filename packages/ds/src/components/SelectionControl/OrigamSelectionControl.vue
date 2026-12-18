@@ -395,6 +395,7 @@
   lang="scss"
   scoped
 >
+	@layer origam {
   .origam-selection-control {
     $this: &;
 
@@ -549,5 +550,6 @@
       --origam-selection-control---density: 8px;
     }
   }
+	}
 </style>
 

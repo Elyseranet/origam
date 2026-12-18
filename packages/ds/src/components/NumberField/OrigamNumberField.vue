@@ -916,6 +916,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-number-field {
 		$this: &;
 
@@ -1023,5 +1024,6 @@
 		:deep(.origam-input__control) {
 			display: inline-flex;
 		}
+	}
 	}
 </style>

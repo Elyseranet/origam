@@ -258,6 +258,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-breadcrumb-item {
 		--origam-breadcrumb-item---border-top-width: 0px;
 		--origam-breadcrumb-item---border-left-width: 0px;
@@ -340,5 +341,6 @@
 			align-items: center;
 			display: inline-flex;
 		}
+	}
 	}
 </style>

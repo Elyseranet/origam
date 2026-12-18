@@ -136,6 +136,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-responsive {
 		display: var(--origam-responsive---display);
 		flex: var(--origam-responsive---flex);
@@ -154,5 +155,6 @@
 			max-width: var(--origam-responsive__content---max-width);
 			margin: var(--origam-responsive__content---margin);
 		}
+	}
 	}
 </style>

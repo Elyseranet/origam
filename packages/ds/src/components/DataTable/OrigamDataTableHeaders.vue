@@ -222,12 +222,14 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-data-table-headers {
 		&--progress > &__progress-cell {
 			border: none;
 			height: auto;
 			padding: 0;
 		}
+	}
 	}
 </style>
 

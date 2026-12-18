@@ -209,6 +209,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	/*
 	 * Axis component is rendered as SVG `<g>` fragments by the
 	 * cartesian family. SVG elements MUST have an explicit `stroke`
@@ -243,5 +244,6 @@
 	.origam-chart__axis-label {
 		fill: var(--origam-chart__axis-label---color, var(--origam-color__text---secondary, #6b7280));
 		font-size: var(--origam-chart__axis-label---font-size, 0.75rem);
+	}
 	}
 </style>

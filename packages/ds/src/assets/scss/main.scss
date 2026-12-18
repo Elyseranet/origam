@@ -28,6 +28,9 @@
 // the global stylesheet by default, which keeps `.origam-btn--variant-flat`
 // (component layer) winning over `.origam--bg-primary` (utility layer) on
 // equal specificity (0,1,0) thanks to source order.
+// #2017 — utilities, ripple, reset and every SFC `<style>` block sit in ONE
+// cascade layer, `origam`: their order against each other is unchanged, and any
+// consumer rule outside a layer beats them all. The token sheets stay unlayered.
 @forward 'tokens/origam-utilities';
 
 // Ripple directive nodes (#1177).
@@ -42,8 +45,11 @@
 // inside the Layout component's `<style>:root{}` block, which caused it to
 // be loaded multiple times when several Layouts mounted on the same page.
 // Now lives once at the document root.
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
+// #2017 — same cascade layer as the component styles, so it keeps its order against them.
+@layer origam {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
 }

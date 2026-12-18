@@ -123,6 +123,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-card-text {
 		flex: var(--origam-card-text---flex);
 		font-size: var(--origam-card-text---font-size);
@@ -166,9 +167,11 @@
 			--origam-card-text---density: 8px;
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	:root {
 		--origam-card-text---flex: 1 1 auto;
 		--origam-card-text---font-size: 0.875rem;
@@ -198,5 +201,6 @@
 		--origam-card-text---margin-block-end: 0;
 		--origam-card-text---margin-inline-start: 0;
 		--origam-card-text---margin-inline-end: 0;
+	}
 	}
 </style>

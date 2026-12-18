@@ -262,6 +262,7 @@
   lang="scss"
   scoped
 >
+	@layer origam {
   .origam-snackbar-item {
     $this: &;
 
@@ -381,4 +382,5 @@
       }
     }
   }
+	}
 </style>

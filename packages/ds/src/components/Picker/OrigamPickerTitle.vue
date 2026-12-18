@@ -95,6 +95,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-picker-title {
 		text-transform: var(--origam-picker-title---text-transform, uppercase);
 		font-size: var(--origam-picker-title---font-size, .75rem);
@@ -103,5 +104,6 @@
 		font-weight: var(--origam-picker-title---font-weight, 400);
 		letter-spacing: var(--origam-picker-title---letter-spacing, .1666666667em);
 		color: var(--origam-picker-title---color, inherit);
+	}
 	}
 </style>

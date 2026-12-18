@@ -131,6 +131,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-divider {
 		display: block;
 		flex: 1 1 100%;
@@ -193,5 +194,6 @@
 				max-height: calc(100% - var(--origam-divider--inset---margin-block-start, 8px) * 2);
 			}
 		}
+	}
 	}
 </style>

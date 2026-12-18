@@ -941,6 +941,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-pictorial {
 		$this: &;
 
@@ -1211,5 +1212,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-pictorial .origam-chart__svg--animated .origam-chart-pictorial__icon {
 			animation: none;
 		}
+	}
 	}
 </style>

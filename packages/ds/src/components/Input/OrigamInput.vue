@@ -349,6 +349,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-input {
 		$this: &;
 
@@ -539,6 +540,7 @@
 				}
 			}
 		}
+	}
 	}
 </style>
 

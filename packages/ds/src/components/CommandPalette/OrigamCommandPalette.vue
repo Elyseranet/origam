@@ -716,6 +716,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-command-palette {
 		position: fixed;
 		inset: 0;
@@ -917,5 +918,6 @@
 		.origam-command-palette--fade-leave-active {
 			transition: opacity 60ms ease;
 		}
+	}
 	}
 </style>

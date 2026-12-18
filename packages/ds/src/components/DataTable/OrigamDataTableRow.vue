@@ -295,6 +295,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-data-table-row {
 		$this: &;
 
@@ -356,6 +357,7 @@
 				}
 			}
 		}
+	}
 	}
 </style>
 

@@ -227,6 +227,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-stepper {
 		display: flex;
 		flex-direction: row;
@@ -314,5 +315,6 @@
 			--origam-stepper---title-font-size: 1.125rem;
 			--origam-stepper---subtitle-font-size: 0.875rem;
 		}
+	}
 	}
 </style>

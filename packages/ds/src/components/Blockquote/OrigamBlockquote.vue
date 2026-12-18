@@ -287,6 +287,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-blockquote {
 		--origam-blockquote---resolved-padding-block: var(--origam-blockquote---padding-block, 16px);
 		--origam-blockquote---resolved-padding-inline: var(--origam-blockquote---padding-inline, 24px);
@@ -476,5 +477,6 @@
 	.origam-blockquote--color-ghost {
 		--origam-blockquote---color: var(--origam-color__action--ghost---fg);
 		--origam-blockquote__source---color: var(--origam-color__action--ghost---fg);
+	}
 	}
 </style>

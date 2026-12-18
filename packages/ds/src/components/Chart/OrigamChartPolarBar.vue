@@ -620,6 +620,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-polar-bar {
 		$this: &;
 
@@ -869,5 +870,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-polar-bar .origam-chart__svg--animated .origam-chart__polar-bar-wedge {
 			animation: none;
 		}
+	}
 	}
 </style>

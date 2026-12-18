@@ -139,6 +139,7 @@
 </script>
 
 <style lang="scss" scoped>
+	@layer origam {
 	.origam-timeline {
 		display: flex;
 		flex-direction: column;
@@ -226,5 +227,6 @@
 				}
 			}
 		}
+	}
 	}
 </style>

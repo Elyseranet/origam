@@ -180,6 +180,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	$breakpoints: ('sm': 600px, 'md': 960px, 'lg': 1280px, 'xl': 1920px, 'xxl': 2560px);
 	$justifies: ('start': flex-start, 'end': flex-end, 'center': center, 'space-between': space-between, 'space-around': space-around, 'space-evenly': space-evenly);
 	$aligns: ('start': flex-start, 'end': flex-end, 'center': center, 'baseline': baseline, 'stretch': stretch);
@@ -292,9 +293,11 @@
 			}
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	:root {
 		--origam-row---display: flex;
 		--origam-row---flex-direction: row;
@@ -308,5 +311,6 @@
 
 		--origam-row---align-items: stretch;
 		--origam-row---justify-content: flex-start
+	}
 	}
 </style>

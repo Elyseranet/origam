@@ -389,6 +389,7 @@
   lang="scss"
   scoped
 >
+	@layer origam {
   .origam-snackbar {
     $this: &;
 
@@ -534,4 +535,5 @@
       justify-content: flex-end;
     }
   }
+	}
 </style>

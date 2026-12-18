@@ -248,6 +248,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-form {
 		$this: &;
 
@@ -294,5 +295,6 @@
 				}
 			}
 		}
+	}
 	}
 </style>

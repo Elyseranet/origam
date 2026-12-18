@@ -222,6 +222,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-table {
 		background-color: var(--origam-table---background-color, var(--origam-color__surface---default));
 		color: var(--origam-table---color, var(--origam-color__text---primary));
@@ -362,5 +363,6 @@
 				background-color: var(--origam-table__header-cell---background-color, var(--origam-color__surface---overlay));
 			}
 		}
+	}
 	}
 </style>

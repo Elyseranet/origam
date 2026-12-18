@@ -688,6 +688,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-date-picker-field {
 		:deep(.origam-date-picker-field__selection-text) {
 			overflow: hidden;
@@ -713,6 +714,7 @@
 				min-width: 0;
 			}
 		}
+	}
 	}
 </style>
 

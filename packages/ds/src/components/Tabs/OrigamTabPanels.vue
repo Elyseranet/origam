@@ -181,6 +181,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-tab-panels {
 		display: block;
 		position: relative;
@@ -197,5 +198,6 @@
 			overflow: hidden;
 			touch-action: pan-y;
 		}
+	}
 	}
 </style>

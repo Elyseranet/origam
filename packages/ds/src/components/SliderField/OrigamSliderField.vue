@@ -1082,6 +1082,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-slider-field {
 		$this: &;
 
@@ -1755,5 +1756,6 @@
 				}
 			}
 		}
+	}
 	}
 </style>

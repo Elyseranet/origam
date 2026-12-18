@@ -323,6 +323,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-sheet {
 		position: var(--origam-sheet---position);
 		display: var(--origam-sheet---display);
@@ -485,6 +486,7 @@
 			background-color: var(--origam-sheet__handle---color, var(--origam-color__border---subtle));
 			border-radius: var(--origam-sheet__handle---border-radius, var(--origam-radius---full, 9999px));
 		}
+	}
 	}
 </style>
 

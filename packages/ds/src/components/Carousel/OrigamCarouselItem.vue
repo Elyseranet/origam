@@ -188,6 +188,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-carousel-item {
 		display: block;
 		height: inherit;
@@ -196,6 +197,7 @@
 		> .origam-img {
 			height: inherit;
 		}
+	}
 	}
 </style>
 

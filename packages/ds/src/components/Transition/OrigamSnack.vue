@@ -60,6 +60,7 @@
 
 <style lang="scss">
 	@use '../../assets/scss/helpers' as ds;
+	@layer origam {
 
 	.origam-transition--snack {
 		&-enter-active {
@@ -89,5 +90,6 @@
 				transition-duration: 0.01ms !important;
 			}
 		}
+	}
 	}
 </style>

@@ -809,6 +809,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-pareto {
 		$this: &;
 
@@ -1130,5 +1131,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-pareto .origam-chart__svg--animated .origam-chart-pareto__line-dot {
 			animation: none;
 		}
+	}
 	}
 </style>

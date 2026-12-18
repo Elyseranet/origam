@@ -204,6 +204,7 @@
 </script>
 
 <style lang="scss">
+	@layer origam {
 	.origam-code-group {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
@@ -235,5 +236,6 @@
 		min-inline-size: 0;
 		background-color: var(--origam-code---background-color);
 		border-top: var(--origam-code---border-width) solid var(--origam-code---border-color);
+	}
 	}
 </style>

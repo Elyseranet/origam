@@ -197,6 +197,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-tooltip {
 		background-color: transparent;
 		z-index: var(--origam-tooltip---z-index, 1070);
@@ -217,5 +218,6 @@
 		opacity: var(--origam-tooltip---opacity, 1);
 		display: inline-block;
 		width: max-content;
+	}
 	}
 </style>

@@ -60,6 +60,7 @@
 
 <style lang="scss">
 	@use '../../assets/scss/helpers' as ds;
+	@layer origam {
 
 	.origam-transition--translate-picker {
 		&-enter-active {
@@ -112,5 +113,6 @@
 				transition-duration: 0.01ms !important;
 			}
 		}
+	}
 	}
 </style>

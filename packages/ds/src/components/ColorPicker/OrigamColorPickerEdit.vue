@@ -158,6 +158,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-color-picker-edit {
 		$this: &;
 
@@ -198,5 +199,6 @@
 				font-size: var(--origam-color-picker-edit__label---font-size, .75rem);
 			}
 		}
+	}
 	}
 </style>

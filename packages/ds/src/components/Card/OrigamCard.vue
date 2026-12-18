@@ -683,6 +683,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-card {
 		$this: &;
 
@@ -1055,14 +1056,17 @@
 			}
 		}
 	}
+	}
 </style>
 
 <style
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-card {
 		--origam-card---border-width: var(--origam-card---border-top-width, var(--origam-card---border-top-width, 0px)) var(--origam-card---border-left-width, 0px) var(--origam-card---border-bottom-width, 0px) var(--origam-card---border-right-width, 0px);
 		--origam-card---border-radius: var(--origam-card---border-start-start-radius, 0px) var(--origam-card---border-start-end-radius, 0px) var(--origam-card---border-end-start-radius, 0px) var(--origam-card---border-end-end-radius, 0px);
+	}
 	}
 </style>

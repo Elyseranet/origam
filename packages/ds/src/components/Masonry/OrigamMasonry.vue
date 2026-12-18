@@ -417,6 +417,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-masonry {
 		--origam-masonry---transition-duration: var(--origam-masonry---animation-duration, 200ms);
 		--origam-masonry---transition-easing: var(--origam-masonry---animation-easing, ease);
@@ -458,5 +459,6 @@
 				transition: none;
 			}
 		}
+	}
 	}
 </style>

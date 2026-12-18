@@ -343,6 +343,7 @@
   lang="scss"
   scoped
 >
+	@layer origam {
   .origam-alert {
     $this: &;
 
@@ -600,4 +601,5 @@
     }
   }
 
+	}
 </style>

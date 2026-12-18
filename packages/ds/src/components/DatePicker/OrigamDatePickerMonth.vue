@@ -433,6 +433,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-date-picker-month {
 		$this: &;
 
@@ -541,5 +542,6 @@
 				opacity: 0;
 			}
 		}
+	}
 	}
 </style>

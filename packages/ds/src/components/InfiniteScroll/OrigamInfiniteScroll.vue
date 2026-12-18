@@ -497,6 +497,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-infinite-scroll {
 		overflow-y: auto;
 
@@ -511,5 +512,6 @@
 			font-size: var(--origam-infinite-scroll__loader---font-size, 0.875rem);
 			color: var(--origam-infinite-scroll__empty---color, var(--origam-color__text---secondary));
 		}
+	}
 	}
 </style>

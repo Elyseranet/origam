@@ -258,6 +258,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-card-header {
 		$this: &;
 
@@ -433,9 +434,11 @@
 			text-transform: var(--origam-card-header__subtitle---text-transform);
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	:root {
 		--origam-card-header---align-items: center;
 		--origam-card-header---display: grid;
@@ -532,5 +535,6 @@
 		--origam-card-header__subtitle---letter-spacing: 0.0178571429em;
 		--origam-card-header__subtitle---line-height: 1rem;
 		--origam-card-header__subtitle---text-transform: none;
+	}
 	}
 </style>

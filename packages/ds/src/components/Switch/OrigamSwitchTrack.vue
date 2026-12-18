@@ -206,6 +206,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-switch-track {
 		$this: &;
 
@@ -325,6 +326,7 @@
 				color: highlight;
 			}
 		}
+	}
 	}
 </style>
 

@@ -295,6 +295,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-treeview {
 		background-color: var(--origam-treeview---background-color, var(--origam-color__surface---default));
 		color: var(--origam-treeview---color, var(--origam-color__text---primary));
@@ -333,5 +334,6 @@
 			--origam-treeview---row-height: 40px;
 			--origam-treeview---padding-block: 6px;
 		}
+	}
 	}
 </style>

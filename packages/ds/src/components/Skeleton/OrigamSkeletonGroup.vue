@@ -95,8 +95,10 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-skeleton-group {
 		display: grid;
 		gap: var(--origam-skeleton---gap);
+	}
 	}
 </style>

@@ -106,6 +106,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-container {
 		box-sizing: var(--origam-container---box-sizing);
 		align-items: var(--origam-container---align-items);
@@ -177,9 +178,11 @@
 			--origam-container---display: flex;
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	:root {
 		--origam-container---box-sizing: border-box;
 
@@ -198,5 +201,6 @@
 
 		--origam-container---align-items: auto;
 		--origam-container---display: block;
+	}
 	}
 </style>

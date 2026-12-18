@@ -163,6 +163,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-counter {
 		--origam-counter---density: 0px;
 
@@ -197,6 +198,7 @@
 		&--error {
 			color: var(--origam-counter---color-error);
 		}
+	}
 	}
 </style>
 

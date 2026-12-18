@@ -128,6 +128,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	$breakpoints: ('sm': 600px, 'md': 960px, 'lg': 1280px, 'xl': 1920px, 'xxl': 2560px);
 	$sizes: 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1;
 	$aligns: ('start': flex-start, 'end': flex-end, 'center': center, 'baseline': baseline, 'stretch': stretch);
@@ -273,9 +274,11 @@
 			}
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	:root {
 		--origam-col---width: 100%;
 
@@ -296,5 +299,6 @@
 		--origam-col---color: #000;
 
 		--origam-col---align-self: auto;
+	}
 	}
 </style>

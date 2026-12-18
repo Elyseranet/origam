@@ -109,8 +109,10 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-grid-item {
 		min-width: 0;
 		min-height: 0;
+	}
 	}
 </style>

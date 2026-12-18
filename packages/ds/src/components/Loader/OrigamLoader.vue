@@ -134,6 +134,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-loader {
 		height: var(--origam-loader---height, 100%);
 
@@ -148,5 +149,6 @@
 		&__progress {
 			margin: var(--origam-loader__progress---margin, auto);
 		}
+	}
 	}
 </style>

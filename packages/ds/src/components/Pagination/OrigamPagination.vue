@@ -790,6 +790,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-pagination {
 		// ── Unified color logic ────────────────────────────────────
 		//
@@ -1119,5 +1120,6 @@
 				outline-offset: 2px;
 			}
 		}
+	}
 	}
 </style>

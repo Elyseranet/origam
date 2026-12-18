@@ -416,6 +416,7 @@
   lang="scss"
   scoped
 >
+	@layer origam {
   .origam-switch {
     $this: &;
 
@@ -699,5 +700,6 @@
       }
     }
   }
+	}
 </style>
 

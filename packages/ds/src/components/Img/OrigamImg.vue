@@ -574,6 +574,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-img {
 		$this: &;
 
@@ -664,9 +665,11 @@
 			height: var(--origam-img__error---height);
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	:root {
 		--origam-img---z-index: 0;
 
@@ -713,5 +716,6 @@
 		--origam-img__error---left: 0;
 		--origam-img__error---width: 100%;
 		--origam-img__error---height: 100%;
+	}
 	}
 </style>

@@ -277,6 +277,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-avatar {
 		$this: &;
 
@@ -492,6 +493,7 @@
 			--origam-avatar---background-color: var(--origam-avatar--danger---background-color, var(--origam-avatar--error---background-color, var(--origam-color__feedback--danger---bg)));
 			--origam-avatar---color: var(--origam-avatar--danger---color, var(--origam-avatar--error---color, var(--origam-color__feedback--danger---fg)));
 		}
+	}
 	}
 </style>
 

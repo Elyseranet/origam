@@ -813,6 +813,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-streamgraph {
 		$this: &;
 
@@ -1070,5 +1071,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-streamgraph .origam-chart__svg--animated .origam-chart-streamgraph__ribbon {
 			animation: none;
 		}
+	}
 	}
 </style>

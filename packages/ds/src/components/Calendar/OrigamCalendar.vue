@@ -1228,6 +1228,7 @@
   lang="scss"
   scoped
 >
+	@layer origam {
   .origam-calendar {
     display: flex;
     flex-direction: column;
@@ -1577,4 +1578,5 @@
     text-align: center;
     color: var(--origam-calendar__day-cell---color-muted, #6b7280);
   }
+	}
 </style>

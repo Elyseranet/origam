@@ -203,6 +203,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-color-picker-preview {
 		align-items: center;
 		display: flex;
@@ -275,5 +276,6 @@
 				}
 			}
 		}
+	}
 	}
 </style>

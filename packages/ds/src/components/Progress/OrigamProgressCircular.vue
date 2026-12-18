@@ -297,6 +297,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-progress {
 		$this: &;
 
@@ -409,5 +410,6 @@
 		.origam-progress--circular.origam-progress--indeterminate .origam-progress__overlay {
 			animation: none;
 		}
+	}
 	}
 </style>

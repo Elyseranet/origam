@@ -497,6 +497,7 @@
 </script>
 
 <style lang="scss">
+	@layer origam {
 	.origam-code {
 		position: relative;
 		display: block;
@@ -709,9 +710,11 @@
 		background-color: var(--origam-code__scrollbar---color);
 		border-radius: 4px;
 	}
+	}
 </style>
 
 <style lang="scss">
+	@layer origam {
 	/* Dual-theme shiki — UNSCOPED on purpose. shiki injects token spans
 	 * via v-html, so they don't carry the parent SFC's data-v scoping
 	 * attribute. A scoped selector (even :deep) doesn't reliably match
@@ -766,5 +769,6 @@
 	.origam-code .shiki {
 		--origam-code-dark-bg: var(--origam-code-dark-on) var(--shiki-dark-bg, transparent);
 		background-color: var(--origam-code-dark-bg, var(--shiki-light-bg, transparent));
+	}
 	}
 </style>

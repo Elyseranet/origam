@@ -184,6 +184,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-icon--svg {
 		display: inline-flex;
 		align-items: center;
@@ -194,5 +195,6 @@
 			height: 1em;
 			fill: currentColor;
 		}
+	}
 	}
 </style>

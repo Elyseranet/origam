@@ -203,6 +203,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-rating-field-item {
 		/*
 		 * #812 — WCAG 2.4.7 (Focus Visible).
@@ -278,6 +279,7 @@
 				}
 			}
 		}
+	}
 	}
 </style>
 

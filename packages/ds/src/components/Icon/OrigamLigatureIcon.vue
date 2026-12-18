@@ -120,6 +120,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-icon--ligature {
 		font-family: 'Material Icons', 'Material Symbols Outlined', sans-serif;
 		font-weight: normal;
@@ -131,5 +132,6 @@
 		direction: ltr;
 		-webkit-font-feature-settings: 'liga';
 		-webkit-font-smoothing: antialiased;
+	}
 	}
 </style>

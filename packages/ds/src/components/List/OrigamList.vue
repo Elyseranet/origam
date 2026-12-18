@@ -470,6 +470,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-list {
 		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
 		// `:where(.origam-list[data-v-hash])` = (0,0,0), so the
@@ -704,6 +705,7 @@
 			transition-duration: var(--origam-list__overlay---transition-duration, 0.2s);
 			transition-timing-function: var(--origam-list__overlay---transition-timing-function, ease-in-out);
 		}
+	}
 	}
 </style>
 

@@ -237,6 +237,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-watermark {
 		position: relative;
 		display: block;
@@ -248,5 +249,6 @@
 		background-repeat: repeat;
 		mask-repeat: repeat;
 		user-select: none;
+	}
 	}
 </style>

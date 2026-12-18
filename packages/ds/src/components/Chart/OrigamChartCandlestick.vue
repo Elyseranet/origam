@@ -634,6 +634,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-candlestick {
 		$this: &;
 
@@ -889,5 +890,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-candlestick .origam-chart__svg--animated .origam-chart-candlestick__candle {
 			animation: none;
 		}
+	}
 	}
 </style>

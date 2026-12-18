@@ -272,6 +272,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	/*
 	 * Le wrapper n'existe que pour porter l'id cible d'`aria-labelledby`
 	 * (#814). `display: contents` le retire de l'arbre des boites : les
@@ -282,5 +283,6 @@
 	 */
 	.origam-radio-group__label {
 		display: contents;
+	}
 	}
 </style>

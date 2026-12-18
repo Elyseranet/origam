@@ -244,6 +244,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-data-table-header-cell {
 		$this: &;
 
@@ -318,6 +319,7 @@
 			background: var(--origam-data-table-header-cell---background, var(--origam-data-table__header---background-color, var(--origam-color__surface---raised)));
 			color: var(--origam-data-table-header-cell---color, var(--origam-data-table__header---color, var(--origam-color__text---primary)));
 		}
+	}
 	}
 </style>
 

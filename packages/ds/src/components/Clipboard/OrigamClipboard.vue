@@ -226,6 +226,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-clipboard {
 		position: relative;
 		display: inline-flex;
@@ -265,4 +266,5 @@
 		background-color: var(--origam-clipboard__feedback---bg-color);
 	}
 
+	}
 </style>

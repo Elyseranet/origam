@@ -176,6 +176,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-date-picker-months {
 		height: 288px;
 
@@ -194,5 +195,6 @@
 				padding-inline: 8px;
 			}
 		}
+	}
 	}
 </style>

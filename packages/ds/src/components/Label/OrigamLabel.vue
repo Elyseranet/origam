@@ -157,6 +157,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-label {
 		color:           var(--origam-label---color);
 		font-size:       var(--origam-label---font-size);
@@ -176,6 +177,7 @@
 			font-size:  var(--origam-label__floating---font-size);
 			visibility: var(--origam-label__floating---visibility);
 		}
+	}
 	}
 </style>
 

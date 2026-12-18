@@ -1379,6 +1379,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-cartesian {
 		$this: &;
 
@@ -1803,5 +1804,6 @@ return [ out, props.style as StyleValue ]
 			animation: none;
 			stroke-dashoffset: 0;
 		}
+	}
 	}
 </style>

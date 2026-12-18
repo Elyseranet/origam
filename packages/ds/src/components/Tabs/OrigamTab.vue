@@ -300,6 +300,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-tab {
 		display: inline-flex;
 		align-items: center;
@@ -404,5 +405,6 @@
 			background-color: var(--origam-tabs__item--pills--active---background-color, var(--origam-color__action--primary---bg, currentColor));
 			color: var(--origam-tabs__item--pills--active---color, var(--origam-color__action--primary---fg, white));
 		}
+	}
 	}
 </style>

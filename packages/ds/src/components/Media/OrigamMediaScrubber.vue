@@ -417,6 +417,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-media-scrubber {
 		position: relative;
 		display: flex;
@@ -597,5 +598,6 @@
 		.origam-media-scrubber__thumb {
 			transition: none;
 		}
+	}
 	}
 </style>

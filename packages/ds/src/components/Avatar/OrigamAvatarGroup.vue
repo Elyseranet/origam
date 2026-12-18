@@ -331,6 +331,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-avatar-group {
 		$this: &;
 
@@ -452,6 +453,7 @@
 			}
 		}
 
+	}
 	}
 </style>
 

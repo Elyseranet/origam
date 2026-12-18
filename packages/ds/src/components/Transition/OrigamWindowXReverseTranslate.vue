@@ -61,6 +61,7 @@
 
 <style lang="scss">
 	@use '../../assets/scss/helpers' as ds;
+	@layer origam {
 
 	.origam-transition--window-x-reverse-translate {
 		&-enter-active {
@@ -95,5 +96,6 @@
 			}
 		}
 
+	}
 	}
 </style>

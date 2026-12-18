@@ -1169,6 +1169,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	@keyframes origam-audio-vinyl-spin {
 		from {
 			transform: rotate(0deg);
@@ -2091,5 +2092,6 @@
 		&--static {
 			--origam-audio---position: static;
 		}
+	}
 	}
 </style>

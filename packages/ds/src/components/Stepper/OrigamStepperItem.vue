@@ -171,6 +171,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-stepper-item {
 		$this: &;
 
@@ -298,5 +299,6 @@
 			text-overflow: ellipsis;
 			max-width: 100%;
 		}
+	}
 	}
 </style>

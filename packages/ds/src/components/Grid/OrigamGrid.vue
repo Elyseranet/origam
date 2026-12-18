@@ -200,6 +200,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	/*
 	 * ⛔ Neutralise la feuille du NAVIGATEUR, pas celle d'un consommateur.
 	 *
@@ -266,5 +267,6 @@
 		&--inline {
 			display: inline-grid;
 		}
+	}
 	}
 </style>

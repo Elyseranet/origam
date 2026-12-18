@@ -727,6 +727,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-box-plot {
 		$this: &;
 
@@ -1009,5 +1010,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-box-plot .origam-chart__svg--animated .origam-chart__box-rect {
 			animation: none;
 		}
+	}
 	}
 </style>

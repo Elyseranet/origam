@@ -147,6 +147,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-media-volume-control__btn {
 		all: unset;
 		box-sizing: border-box;
@@ -241,5 +242,6 @@
 		--origam-media-scrubber---track-size: var(--origam-media-volume-control__scrubber---track-size);
 		--origam-media-scrubber---track-size-active: var(--origam-media-volume-control__scrubber---track-size);
 		--origam-media-scrubber---thumb-diameter: var(--origam-media-volume-control__scrubber---thumb-diameter);
+	}
 	}
 </style>

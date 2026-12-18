@@ -440,6 +440,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-carousel {
 		$this: &;
 
@@ -525,5 +526,6 @@
 				width: var(--origam-carousel--vertical-delimiters---controls-width, 50px);
 			}
 		}
+	}
 	}
 </style>

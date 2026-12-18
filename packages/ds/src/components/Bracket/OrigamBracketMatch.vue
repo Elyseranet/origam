@@ -362,6 +362,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-bracket-match {
 		display: flex;
 		flex-direction: column;
@@ -563,9 +564,11 @@
 			0%, 100% { box-shadow: none; }
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	:root {
 		--origam-bracket-match---width: 240px;
 		--origam-bracket-match---min-height: 72px;
@@ -573,5 +576,6 @@
 		--origam-bracket-match---border-style: solid;
 		--origam-bracket-match---border-radius: 6px;
 		--origam-bracket-match---transition-duration: 120ms;
+	}
 	}
 </style>

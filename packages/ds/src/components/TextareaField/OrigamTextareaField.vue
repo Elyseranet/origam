@@ -867,6 +867,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-textarea-field {
 		$this: &;
 
@@ -1010,5 +1011,6 @@
 				margin: 0 0 var(--origam-textarea-field__rich-content---paragraph-gap);
 			}
 		}
+	}
 	}
 </style>

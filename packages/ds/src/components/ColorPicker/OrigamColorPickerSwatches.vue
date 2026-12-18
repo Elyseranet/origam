@@ -182,6 +182,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-color-picker-swatches {
 		overflow-y: auto;
 
@@ -232,5 +233,6 @@
 				height: 100%;
 			}
 		}
+	}
 	}
 </style>

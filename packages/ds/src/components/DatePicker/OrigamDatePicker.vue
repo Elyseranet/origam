@@ -532,6 +532,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-date-picker {
 		$this: &;
 
@@ -545,6 +546,7 @@
 		&__title {
 			display: inline-block
 		}
+	}
 	}
 </style>
 

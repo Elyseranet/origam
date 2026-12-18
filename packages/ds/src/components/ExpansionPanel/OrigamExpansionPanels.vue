@@ -293,6 +293,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-expansion-panels {
 		$this: &;
 
@@ -466,6 +467,7 @@
 			--origam-expansion-panels---border-radius: var(--origam-radius---2xl, 24px);
 			border-radius: var(--origam-expansion-panels---border-radius);
 		}
+	}
 	}
 </style>
 

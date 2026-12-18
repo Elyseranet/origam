@@ -262,6 +262,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-bracket-competitor {
 		display: flex;
 		flex-direction: row;
@@ -396,9 +397,11 @@
 			--origam-bracket-competitor---padding-block: 8px;
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	:root {
 		--origam-bracket-competitor---height: 36px;
 		--origam-bracket-competitor---padding-block: 4px;
@@ -414,5 +417,6 @@
 		--origam-bracket-seed---min-width: 20px;
 		--origam-bracket-seed---font-size: 0.75rem;
 		--origam-bracket-seed---font-weight: 500;
+	}
 	}
 </style>

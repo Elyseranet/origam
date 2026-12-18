@@ -1012,6 +1012,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-bracket {
 		display: block;
 		position: relative;
@@ -1211,14 +1212,17 @@
 			--origam-bracket-round---match-gap: 16px;
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	:root {
 		--origam-bracket---round-gap: 48px;
 		--origam-bracket---match-gap: 24px;
 		--origam-bracket---padding-block: 16px;
 		--origam-bracket---padding-inline: 16px;
 		--origam-bracket-connector---stroke-width: 1px;
+	}
 	}
 </style>

@@ -530,6 +530,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-slide-group {
 		$this: &;
 
@@ -623,5 +624,6 @@
 				overflow-y: var(--origam-slide-group--vertical---content-overflow-y, auto);
 			}
 		}
+	}
 	}
 </style>

@@ -179,6 +179,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart__legend-button {
 		display: flex;
 		align-items: center;
@@ -194,5 +195,6 @@
 		text-align: inherit;
 		text-decoration: inherit;
 		cursor: inherit;
+	}
 	}
 </style>

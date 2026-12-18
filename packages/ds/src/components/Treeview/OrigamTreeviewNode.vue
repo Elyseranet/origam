@@ -290,6 +290,7 @@
   lang="scss"
   scoped
 >
+	@layer origam {
   .origam-treeview-node {
     display: flex;
     flex-direction: column;
@@ -396,4 +397,5 @@
       flex-direction: column;
     }
   }
+	}
 </style>

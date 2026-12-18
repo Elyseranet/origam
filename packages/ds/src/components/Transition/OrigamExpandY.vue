@@ -298,6 +298,7 @@
 
 <style lang="scss">
 	@use '../../assets/scss/helpers' as ds;
+	@layer origam {
 
 	.origam-transition--expand-y-enter-active {
 		transition-duration: var(--origam-transition--expand-y-enter-active---transition-duration);
@@ -334,6 +335,7 @@
 		.origam-transition--expand-y-move {
 			transition-duration: 0.01ms !important;
 		}
+	}
 	}
 </style>
 

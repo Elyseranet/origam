@@ -133,6 +133,7 @@
 <style
 		lang="scss"
 >
+	@layer origam {
 	.origam-icon {
 		display: inline-flex;
 		align-items: center;
@@ -165,5 +166,6 @@
 		&--size-x-large {
 			font-size: var(--origam-icon---font-size-xl, 2em);
 		}
+	}
 	}
 </style>

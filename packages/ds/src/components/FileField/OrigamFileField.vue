@@ -955,6 +955,7 @@
     lang="scss"
     scoped
 >
+	@layer origam {
   .origam-file-field {
     :deep(input[type=file]) {
       height: 100%;
@@ -1136,4 +1137,5 @@
       padding: 0;
     }
   }
+	}
 </style>

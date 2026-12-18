@@ -526,6 +526,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chip {
 		$this: &;
 
@@ -854,5 +855,6 @@
 		&--filter {
 			user-select: none;
 		}
+	}
 	}
 </style>

@@ -447,6 +447,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-confirm-wrapper {
 		$this: &;
 
@@ -589,5 +590,6 @@
 				padding-top: 0;
 			}
 		}
+	}
 	}
 </style>

@@ -412,6 +412,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-parallax {
 		display: flex;
 		flex-direction: column;
@@ -438,5 +439,6 @@
 			animation: none !important;
 			transition: none !important;
 		}
+	}
 	}
 </style>

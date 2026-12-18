@@ -1001,6 +1001,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-video {
 		position: relative;
 		display: block;
@@ -1380,5 +1381,6 @@
 
 	.origam-video--error .origam-video__poster {
 		display: none;
+	}
 	}
 </style>

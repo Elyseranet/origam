@@ -207,6 +207,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	@mixin key-surface {
 		display: inline-flex;
 		align-items: center;
@@ -283,5 +284,6 @@
 			font-size: inherit;
 			user-select: none;
 		}
+	}
 	}
 </style>

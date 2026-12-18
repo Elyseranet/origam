@@ -192,6 +192,7 @@
     lang="scss"
     scoped
 >
+	@layer origam {
   .origam-file-field-dragndrop-item {
     align-items: center;
     display: flex;
@@ -236,4 +237,5 @@
       gap: var(--origam-file-field-dragndrop-item---actions-gap, 4px);
     }
   }
+	}
 </style>

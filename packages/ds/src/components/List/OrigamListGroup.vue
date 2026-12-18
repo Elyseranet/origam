@@ -242,6 +242,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-list-group {
 		$this: &;
 
@@ -280,6 +281,7 @@
 				}
 			}
 		}
+	}
 	}
 </style>
 

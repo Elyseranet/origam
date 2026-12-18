@@ -176,6 +176,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-skeleton {
 		display: block;
 		border-radius: var(--origam-skeleton---border-radius);
@@ -205,5 +206,6 @@
 			height: var(--origam-skeleton---pill-height);
 			border-radius: var(--origam-skeleton---border-radius-pill);
 		}
+	}
 	}
 </style>

@@ -360,6 +360,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-expansion-panel {
 		flex: var(--origam-expansion-panel---flex, 1 0 100%);
 		max-width: var(--origam-expansion-panel---max-width, 100%);
@@ -425,6 +426,7 @@
 			border-radius: var(--origam-expansion-panel__shadow---border-radius, inherit);
 			z-index: var(--origam-expansion-panel__shadow---z-index, -1);
 		}
+	}
 	}
 </style>
 

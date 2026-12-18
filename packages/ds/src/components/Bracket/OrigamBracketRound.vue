@@ -155,6 +155,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-bracket-round {
 		display: flex;
 		flex-direction: column;
@@ -192,14 +193,17 @@
 			}
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	:root {
 		--origam-bracket-round-title---margin-block-end: 12px;
 		--origam-bracket-round-title---font-size: 0.875rem;
 		--origam-bracket-round-title---font-weight: 600;
 		--origam-bracket-round-title---letter-spacing: 0.04em;
 		--origam-bracket-round-title---text-transform: uppercase;
+	}
 	}
 </style>

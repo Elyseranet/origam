@@ -222,6 +222,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-rich-toolbar {
 		display: flex;
 		flex-wrap: wrap;
@@ -311,5 +312,6 @@
 			padding-inline: 10px;
 			font-size: 0.85em;
 		}
+	}
 	}
 </style>

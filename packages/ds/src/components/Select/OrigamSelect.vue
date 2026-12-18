@@ -1426,6 +1426,7 @@
 		scoped
 >
 	@use '../../assets/scss/helpers' as ds;
+	@layer origam {
 
 	.origam-select__announcement {
 		@include ds.ds-visually-hidden;
@@ -1601,9 +1602,11 @@
 			}
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	.origam-select__content .origam-menu__content {
 		display: block;
 		width: 100%;
@@ -1612,5 +1615,6 @@
 
 	.origam-select__content .origam-list-item {
 		--origam-list-item---padding-inline-start: 32px;
+	}
 	}
 </style>

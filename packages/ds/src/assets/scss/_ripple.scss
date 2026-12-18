@@ -4,6 +4,8 @@
 // wave had no fill. The container is absolute + clipped, so it never takes part
 // in the host's layout; the wave paints `currentColor`.
 
+// #2017 — same cascade layer as the component styles.
+@layer origam {
 .origam-ripple__container {
     position: absolute;
     inset: 0;
@@ -44,4 +46,5 @@
     .origam-ripple__animation {
         transition: none;
     }
+}
 }

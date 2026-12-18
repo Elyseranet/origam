@@ -676,6 +676,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-text-field {
 		$this: &;
 
@@ -715,6 +716,7 @@
 				background: transparent;
 			}
 		}
+	}
 	}
 </style>
 

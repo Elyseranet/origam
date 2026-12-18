@@ -137,6 +137,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-figure {
 		display: block;
 		box-sizing: border-box;
@@ -158,5 +159,6 @@
 			font-size: inherit;
 			color: var(--origam-figure__caption---credit-color);
 		}
+	}
 	}
 </style>

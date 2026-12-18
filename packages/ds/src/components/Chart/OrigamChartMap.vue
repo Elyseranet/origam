@@ -747,6 +747,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-map {
 		$this: &;
 
@@ -929,5 +930,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-map .origam-chart__svg--animated .origam-chart__map-route {
 			animation: none;
 		}
+	}
 	}
 </style>

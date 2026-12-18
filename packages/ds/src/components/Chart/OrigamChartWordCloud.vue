@@ -601,6 +601,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-word-cloud {
 		$this: &;
 
@@ -834,5 +835,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-word-cloud .origam-chart__svg--animated .origam-chart__word-cloud-word {
 			animation: none;
 		}
+	}
 	}
 </style>

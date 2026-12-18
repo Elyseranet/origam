@@ -231,6 +231,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-virtual-scroll {
 		overflow-y: auto;
 		scroll-padding: var(--origam-virtual-scroll---scroll-padding, 0px);
@@ -247,5 +248,6 @@
 		&__spacer {
 			display: block;
 		}
+	}
 	}
 </style>

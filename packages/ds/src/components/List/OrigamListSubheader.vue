@@ -116,6 +116,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-list-subheader {
 		align-items: center;
 		background: inherit;
@@ -150,5 +151,6 @@
 			top: 0;
 			z-index: 1;
 		}
+	}
 	}
 </style>

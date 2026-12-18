@@ -274,6 +274,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-qr-code {
 		display: inline-flex;
 		flex-direction: column;
@@ -340,5 +341,6 @@
 	.origam-qr-code__center-icon {
 		width: 100%;
 		height: 100%;
+	}
 	}
 </style>

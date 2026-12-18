@@ -128,6 +128,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-text-mask {
 		display: inline-block;
 		background-image: var(--origam-text-mask---bg);
@@ -203,5 +204,6 @@
 			background-size: cover;
 			filter: none;
 		}
+	}
 	}
 </style>

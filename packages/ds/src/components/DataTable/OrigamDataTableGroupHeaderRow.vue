@@ -204,6 +204,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-data-table-group-header-row {
 		background-color: var(--origam-data-table-group-header-row---background-color, var(--origam-color__surface---overlay));
 		color: var(--origam-data-table-group-header-row---color, var(--origam-color__text---primary));
@@ -219,5 +220,6 @@
 			// multiplicateur de `calc()`, `0px * 16px` serait invalide (#568).
 			padding-inline-start: calc(var(--origam-data-table-group-header-row--depth, 0) * var(--origam-data-table-group-header-row__column---padding-inline-start-factor, 16px));
 		}
+	}
 	}
 </style>

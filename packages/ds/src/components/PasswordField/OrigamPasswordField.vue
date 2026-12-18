@@ -765,6 +765,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-password-field {
 		$this: &;
 
@@ -920,6 +921,7 @@
 				background: transparent;
 			}
 		}
+	}
 	}
 </style>
 

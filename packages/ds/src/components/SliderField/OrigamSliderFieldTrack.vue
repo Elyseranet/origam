@@ -231,6 +231,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-slider-field-track {
 		$this: &;
 
@@ -325,5 +326,6 @@
 			user-select: none;
 			white-space: nowrap;
 		}
+	}
 	}
 </style>

@@ -182,6 +182,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-empty-state {
 		--origam-empty-state---resolved-padding-block: var(--origam-empty-state---padding-block-md, var(--origam-empty-state---padding-block, 40px));
 		--origam-empty-state---resolved-padding-inline: var(--origam-empty-state---padding-inline, 24px);
@@ -312,5 +313,6 @@
 
 	.origam-empty-state--intent-info {
 		--origam-empty-state---resolved-icon-color: var(--origam-color__feedback--info---bg);
+	}
 	}
 </style>

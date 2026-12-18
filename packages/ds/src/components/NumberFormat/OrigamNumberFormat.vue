@@ -161,7 +161,9 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-number-format {
 		font-variant-numeric: tabular-nums;
+	}
 	}
 </style>

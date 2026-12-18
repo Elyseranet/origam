@@ -716,6 +716,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-media-controller {
 		display: flex;
 		flex-direction: column;
@@ -801,5 +802,6 @@
 
 	.origam-media-controller__time-total {
 		color: var(--origam-media-controller__time-total---color);
+	}
 	}
 </style>

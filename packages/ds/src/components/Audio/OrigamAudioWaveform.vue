@@ -87,6 +87,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-audio-waveform {
 		position: absolute;
 		pointer-events: none;
@@ -103,5 +104,6 @@
 		&--inactive {
 			fill: color-mix(in srgb, currentColor 35%, transparent);
 		}
+	}
 	}
 </style>

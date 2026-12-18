@@ -371,6 +371,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-data-list {
 		display: var(--origam-data-list---display, block);
 		overflow: var(--origam-data-list---overflow, hidden);
@@ -453,5 +454,6 @@
 			gap: var(--origam-data-list__kv---value-inline-gap, 0.5rem);
 			flex-wrap: wrap;
 		}
+	}
 	}
 </style>

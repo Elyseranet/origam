@@ -194,6 +194,7 @@
 </script>
 
 <style lang="scss" scoped>
+	@layer origam {
 	.origam-timeline-item {
 		$this: &;
 
@@ -341,5 +342,6 @@
 				padding-bottom: 0;
 			}
 		}
+	}
 	}
 </style>

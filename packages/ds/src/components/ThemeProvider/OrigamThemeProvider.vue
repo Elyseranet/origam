@@ -147,6 +147,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-theme-provider {
 		display: contents;
 		/*********************************************************
@@ -159,5 +160,6 @@
 		 * No background here — a provider is not a surface.
 		 ********************************************************/
 		color: var(--origam-color__text---primary);
+	}
 	}
 </style>

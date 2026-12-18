@@ -447,6 +447,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-data-table-rows {
 		&--no-data {
 			text-align: var(--origam-data-table-rows--no-data---text-align, center);
@@ -524,5 +525,6 @@
 			background: linear-gradient(105deg, transparent 35%, var(--origam-skeleton---highlight-color) 50%, transparent 65%) 100% 0 / 200% 100% no-repeat;
 			animation-name: origam-data-table-skeleton-cell-wave;
 		}
+	}
 	}
 </style>

@@ -230,6 +230,7 @@
 </script>
 
 <style lang="scss">
+	@layer origam {
 	.origam-window-item {
 		flex: 1 1 auto;
 		min-height: 0;
@@ -372,5 +373,6 @@
 	.origam-scale-rotate-transition-leave-to {
 		opacity: 0;
 		transform: scale(0.9) rotate(4deg);
+	}
 	}
 </style>

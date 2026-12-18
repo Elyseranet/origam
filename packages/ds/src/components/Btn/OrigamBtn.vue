@@ -591,6 +591,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-btn {
 		$this: &;
 
@@ -1402,12 +1403,14 @@
 			pointer-events: none;
 		}
 	}
+	}
 </style>
 
 <style
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-btn {
 		--origam-btn__content---margin-inline-start: 0;
 		--origam-btn__content---margin-inline-end: 0;
@@ -1417,5 +1420,6 @@
 
 		--origam-btn__prepend---margin-inline-start: calc(var(--origam-btn---height) / -9);
 		--origam-btn__prepend---margin-inline-end: calc(var(--origam-btn---height) / 4.5);
+	}
 	}
 </style>

@@ -558,6 +558,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-list-item {
 		$this: &;
 
@@ -938,6 +939,7 @@
 			line-height: var(--origam-list-item__subtitle---line-height, 1rem);
 			text-transform: var(--origam-list-item__subtitle---text-transform, none);
 		}
+	}
 	}
 </style>
 

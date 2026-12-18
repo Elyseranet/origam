@@ -638,6 +638,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-drawer {
 		-webkit-overflow-scrolling: touch;
 
@@ -765,6 +766,7 @@
 			overflow: hidden;
 		}
 	}
+	}
 </style>
 
 <!--
@@ -780,6 +782,7 @@
 	the consumer area regardless of where it docks.
 -->
 <style lang="scss">
+	@layer origam {
 	// `!important` is mandatory: useLayoutItem emits an inline
 	// `transform: translateX(0%)` on the drawer root (it manages the
 	// open / close translation itself via active.value). Inline styles
@@ -866,6 +869,7 @@
 	.origam-drawer.origam-transition--fade-enter-from,
 	.origam-drawer.origam-transition--fade-leave-to {
 		opacity: 0 !important;
+	}
 	}
 </style>
 

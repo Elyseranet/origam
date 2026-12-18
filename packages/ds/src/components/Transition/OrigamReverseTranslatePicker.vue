@@ -60,6 +60,7 @@
 
 <style lang="scss">
 	@use '../../assets/scss/helpers' as ds;
+	@layer origam {
 
 	.origam-transition--reverse-translate-picker {
 		&-enter-active {
@@ -109,5 +110,6 @@
 				transition-duration: 0.01ms !important;
 			}
 		}
+	}
 	}
 </style>

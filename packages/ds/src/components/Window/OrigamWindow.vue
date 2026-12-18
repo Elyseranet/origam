@@ -443,6 +443,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-window {
 		$this: &;
 
@@ -507,5 +508,6 @@
 				}
 			}
 		}
+	}
 	}
 </style>

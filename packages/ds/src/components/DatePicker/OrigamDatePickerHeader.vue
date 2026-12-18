@@ -244,6 +244,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-date-picker-header {
 		$this: &;
 
@@ -283,5 +284,6 @@
 				}
 			}
 		}
+	}
 	}
 </style>

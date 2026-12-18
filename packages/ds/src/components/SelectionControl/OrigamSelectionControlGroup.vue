@@ -183,6 +183,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-selection-control-group {
 		display: var(--origam-selection-control-group---display, flex);
 		flex-direction: var(--origam-selection-control-group---flex-direction, column);
@@ -194,5 +195,6 @@
 		&--inline {
 			flex-direction: var(--origam-selection-control-group---flex-direction-inline, row);
 		}
+	}
 	}
 </style>

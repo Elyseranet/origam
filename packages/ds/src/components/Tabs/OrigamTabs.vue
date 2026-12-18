@@ -322,6 +322,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-tabs {
 		display: flex;
 		flex-wrap: nowrap;
@@ -384,5 +385,6 @@
 		&--density-compact {
 			--origam-tabs---height: 36px;
 		}
+	}
 	}
 </style>

@@ -95,6 +95,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-data-table-cell {
 		&--align-end {
 			text-align: end;
@@ -136,6 +137,7 @@
 		&--last-fixed {
 			border-right: var(--origam-data-table-cell--last-fixed---border-right-width, 1px) var(--origam-data-table__cell---last-fixed-border-right-style, solid) var(--origam-data-table-cell--last-fixed---border-right-color, var(--origam-color__border---subtle));
 		}
+	}
 	}
 </style>
 

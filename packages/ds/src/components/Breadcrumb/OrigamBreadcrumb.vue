@@ -266,6 +266,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-breadcrumb {
 		--origam-breadcrumb---border-top-width: 0px;
 		--origam-breadcrumb---border-left-width: 0px;
@@ -377,5 +378,6 @@
 		&--density-compact {
 			--origam-breadcrumb---density: 8px;
 		}
+	}
 	}
 </style>

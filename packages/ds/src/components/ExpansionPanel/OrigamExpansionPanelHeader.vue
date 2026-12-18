@@ -301,6 +301,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-expansion-panel-header {
 		$this: &;
 
@@ -393,5 +394,6 @@
 		}
 	}
 
+	}
 </style>
 

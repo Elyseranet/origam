@@ -858,6 +858,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-field {
 		$this: &;
 
@@ -1607,6 +1608,7 @@
 				transition-property: opacity, transform
 			}
 		}
+	}
 	}
 </style>
 

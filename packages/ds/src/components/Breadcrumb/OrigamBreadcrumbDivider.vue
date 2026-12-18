@@ -130,6 +130,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-breadcrumb-divider {
 		--origam-breadcrumb-divider---border-top-width: 0px;
 		--origam-breadcrumb-divider---border-left-width: 0px;
@@ -194,5 +195,6 @@
 		&--density-compact {
 			--origam-breadcrumb-divider---density: 8px;
 		}
+	}
 	}
 </style>

@@ -595,6 +595,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-color-picker-field {
 		:deep(.origam-field) {
 			// #800 — l'unite est obligatoire : sans elle, `0` est un `<number>`
@@ -677,5 +678,6 @@
 				min-width: 0;
 			}
 		}
+	}
 	}
 </style>

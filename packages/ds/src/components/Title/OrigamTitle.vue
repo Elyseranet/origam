@@ -149,6 +149,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-title {
 		color:          var(--origam-title---color);
 		font-family:    var(--origam-title---font-family);
@@ -181,5 +182,6 @@
 		&--density-comfortable {
 			font-size: var(--origam-title---font-size, var(--origam-title---font-size-xl));
 		}
+	}
 	}
 </style>

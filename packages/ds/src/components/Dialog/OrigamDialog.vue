@@ -410,6 +410,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-dialog {
 		$this: &;
 
@@ -506,5 +507,6 @@
 				}
 			}
 		}
+	}
 	}
 </style>

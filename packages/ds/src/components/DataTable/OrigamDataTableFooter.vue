@@ -221,6 +221,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-data-table-footer {
 		align-items: var(--origam-data-table-footer---align-items, var(--origam-data-table__footer---align-items, center));
 		background-color: var(--origam-data-table-footer---background-color, var(--origam-data-table__footer---background-color, var(--origam-color__surface---default)));
@@ -254,5 +255,6 @@
 			display: flex;
 			margin-inline-start: var(--origam-data-table-footer__pagination---margin-inline-start, var(--origam-data-table__footer---pagination-margin-inline-start, var(--origam-space---4, 16px)));
 		}
+	}
 	}
 </style>

@@ -242,6 +242,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-expansion-panel-content {
 		display: var(--origam-expansion-panel__content---display, flex);
 
@@ -257,6 +258,7 @@
 		&__skeleton-line--last.origam-skeleton {
 			width: 60%;
 		}
+	}
 	}
 </style>
 

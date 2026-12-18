@@ -559,6 +559,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-rating-field {
 		max-width: 100%;
 		display: inline-flex;
@@ -579,5 +580,6 @@
 			pointer-events: none;
 		}
 
+	}
 	}
 </style>

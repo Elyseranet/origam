@@ -674,6 +674,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-variwide {
 		$this: &;
 
@@ -941,5 +942,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-variwide .origam-chart__svg--animated .origam-chart-variwide__bar {
 			animation: none;
 		}
+	}
 	}
 </style>

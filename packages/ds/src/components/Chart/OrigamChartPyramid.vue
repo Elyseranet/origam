@@ -627,6 +627,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-pyramid {
 		$this: &;
 
@@ -875,5 +876,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-pyramid .origam-chart__svg--animated .origam-chart__pyramid-slice {
 			animation: none;
 		}
+	}
 	}
 </style>

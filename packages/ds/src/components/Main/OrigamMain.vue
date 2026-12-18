@@ -142,6 +142,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-main {
 		$this: &;
 
@@ -180,5 +181,6 @@
 				--origam-layout---position-bottom: 0px;
 			}
 		}
+	}
 	}
 </style>

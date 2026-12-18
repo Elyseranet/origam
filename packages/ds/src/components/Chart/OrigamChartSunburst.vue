@@ -830,6 +830,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-sunburst {
 		display: grid;
 		gap: var(--origam-chart---gap, 12px);
@@ -1085,5 +1086,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-sunburst .origam-chart__svg--animated .origam-chart__sunburst-arc {
 			animation: none;
 		}
+	}
 	}
 </style>

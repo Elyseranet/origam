@@ -417,6 +417,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-gauge {
 		$this: &;
 
@@ -528,5 +529,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-gauge .origam-chart__svg--animated .origam-chart__gauge-value {
 			animation: none;
 		}
+	}
 	}
 </style>

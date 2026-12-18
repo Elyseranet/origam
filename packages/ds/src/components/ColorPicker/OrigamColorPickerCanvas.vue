@@ -395,6 +395,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-color-picker-canvas {
 		$this: &;
 
@@ -430,5 +431,6 @@
 				will-change: transform;
 			}
 		}
+	}
 	}
 </style>

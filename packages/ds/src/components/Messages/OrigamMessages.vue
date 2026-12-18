@@ -215,6 +215,7 @@
 </script>
 
 <style lang="scss" scoped>
+	@layer origam {
 	.origam-messages {
 		color: var(--origam-messages---color, currentColor);
 		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
@@ -243,5 +244,6 @@
 			hyphens: auto;
 			transition-duration: var(--origam-messages__message---transition-duration, .15s);
 		}
+	}
 	}
 </style>

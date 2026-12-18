@@ -450,6 +450,7 @@
 		scoped
 >
 	@use '../../assets/scss/helpers' as ds;
+	@layer origam {
 
 	.origam-data-table__announcement {
 		@include ds.ds-visually-hidden;
@@ -488,6 +489,7 @@
 				opacity: var(--origam-data-table--loading---opacity, 0.5);
 			}
 		}
+	}
 	}
 </style>
 

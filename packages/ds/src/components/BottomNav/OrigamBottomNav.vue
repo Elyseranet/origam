@@ -424,6 +424,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-bottom-nav {
 		$this: &;
 
@@ -625,5 +626,6 @@
 				}
 			}
 		}
+	}
 	}
 </style>

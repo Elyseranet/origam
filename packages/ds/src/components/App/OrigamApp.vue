@@ -102,6 +102,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-app {
 		color: var(--origam-app---color, var(--origam-color__text---primary));
 		background-color: var(--origam-app---background-color, var(--origam-color__surface---default));
@@ -113,5 +114,6 @@
     &--is-ltr {
       direction: ltr;
     }
+	}
 	}
 </style>

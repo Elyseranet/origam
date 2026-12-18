@@ -658,6 +658,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-sparkline {
 		position: relative;
 		display: inline-block;
@@ -731,5 +732,6 @@
 			color: var(--origam-chart__empty---color, var(--origam-color__text---secondary, #6b7280));
 			font-size: var(--origam-chart-sparkline__empty---font-size, 0.75rem);
 		}
+	}
 	}
 </style>

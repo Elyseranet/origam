@@ -696,6 +696,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-inline-edit {
 		position: relative;
 		display: inline-flex;
@@ -873,5 +874,6 @@
 
 	.origam-inline-edit__action-icon {
 		line-height: 1;
+	}
 	}
 </style>

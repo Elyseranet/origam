@@ -231,6 +231,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-system-bar {
 		align-items: var(--origam-system-bar---align-items, center);
 		box-sizing: var(--origam-system-bar---box-sizing, border-box);
@@ -294,6 +295,7 @@
 		&--window {
 			height: var(--origam-system-bar---height-window, 32px);
 		}
+	}
 	}
 </style>
 

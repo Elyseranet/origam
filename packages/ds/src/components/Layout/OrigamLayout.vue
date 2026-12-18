@@ -125,6 +125,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-layout {
 		// position: relative makes this the containing block for any
 		// position:absolute / position:relative descendants (drawer,
@@ -165,6 +166,7 @@
 			width: 100vw;
 			min-height: 100vh;
 		}
+	}
 	}
 </style>
 

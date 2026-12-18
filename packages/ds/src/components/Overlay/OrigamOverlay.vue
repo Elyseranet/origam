@@ -476,6 +476,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-overlay {
 		$this: &;
 
@@ -528,5 +529,6 @@
 		&--scroll-blocked {
 			padding-inline-end: 0px;
 		}
+	}
 	}
 </style>

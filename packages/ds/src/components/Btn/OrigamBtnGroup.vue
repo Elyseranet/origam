@@ -242,6 +242,7 @@
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-btn-group {
 		display: inline-flex;
 		flex-wrap: nowrap;
@@ -503,9 +504,11 @@
 			}
 		}
 	}
+	}
 </style>
 
 <style>
+	@layer origam {
 	:root {
 		--origam-btn-group---density: 0px;
 
@@ -521,5 +524,6 @@
 		 * fallbacks) drifted from Btn's own default instead of matching. */
 		--origam-btn-group---color: var(--origam-btn---color, rgba(30, 30, 30, 0.87));
 
+	}
 	}
 </style>

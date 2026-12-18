@@ -613,6 +613,7 @@ return [ out, props.style as StyleValue ]
 		lang="scss"
 		scoped
 >
+	@layer origam {
 	.origam-chart-honeycomb {
 		$this: &;
 
@@ -854,5 +855,6 @@ return [ out, props.style as StyleValue ]
 		.origam-chart-honeycomb .origam-chart__svg--animated .origam-chart__honeycomb-tile {
 			animation: none;
 		}
+	}
 	}
 </style>
