@@ -121,6 +121,24 @@ function composeLayerTransform (
  * CSS-first scroll-driven path and a JS rAF fallback, honours
  * `prefers-reduced-motion`, and emits enter / leave / progress hooks via
  * the options bag.
+ *
+ * @example
+ * ```ts
+ * import { ref } from 'vue'
+ * import { useParallaxRuntime } from 'origam/composables'
+ *
+ * const root = ref<HTMLElement>()
+ * const { layers, progress, register, unregister, update } = useParallaxRuntime({
+ *     target: root,
+ *     direction: ref('vertical'),
+ *     easing: ref('linear'),
+ *     threshold: ref(0),
+ *     disabled: ref(false),
+ *     speed: ref(0.5),
+ *     onEnter: () => console.log('enter'),
+ *     onLeave: () => console.log('leave')
+ * })
+ * ```
  ********************************************************/
 export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
     const { supports } = useCssSupport()

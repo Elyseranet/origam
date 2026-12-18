@@ -34,6 +34,21 @@ import { computed, inject, provide, Ref } from 'vue'
  * La comparaison des valeurs passe par `props.valueComparator`, avec
  * `deepEqual` par defaut — necessaire des que la valeur d'une ligne est un
  * objet plutot qu'une cle primitive.
+ *
+ * @example
+ * ```ts
+ * import { computed } from 'vue'
+ * import { createHeaders, provideSelection, useDataTableItems } from 'origam/composables'
+ *
+ * // `props` stands for the props of the component being set up (IDataTableProps).
+ *
+ * const { columns } = createHeaders(props)
+ * const { items } = useDataTableItems(props, columns)
+ * const currentPage = computed(() => items.value.slice(0, 10))
+ *
+ * // Strategy (single / page / all) comes from props.selectStrategy.
+ * const { isSelected, toggleSelect, selectAll } = provideSelection(props, { allItems: items, currentPage })
+ * ```
  ********************************************************/
 export function provideSelection (
     props: IDataTableSelectProps,
@@ -147,6 +162,18 @@ export function provideSelection (
  * ⛔ LEVE si aucun ancetre ne l'a fourni, pour la meme raison que
  * `useExpanded` : une ligne montee hors de son tableau est une erreur de
  * structure, et un echec silencieux la rendrait invisible.
+ *
+ * @example
+ * ```ts
+ * import { useSelection } from 'origam/composables'
+ * import type { IDataTableItem } from 'origam/interfaces'
+ *
+ * // In a descendant of the table root. Throws when no ancestor called provideSelection().
+ * const { isSelected, toggleSelect, someSelected, allSelected, selectAll } = useSelection()
+ *
+ * const onHeaderCheckbox = () => selectAll(!allSelected.value)
+ * const onRowCheckbox = (item: IDataTableItem) => toggleSelect(item)
+ * ```
  ********************************************************/
 export function useSelection () {
     const data = inject(ORIGAM_DATA_TABLE_SELECT_KEY)

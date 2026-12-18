@@ -16,6 +16,16 @@ import type { IDataTableProvideSort, IDataTableSortItem, IDataTableSortProps } f
  * `ORIGAM_DATA_TABLE_SORT_KEY` contract. `useSortedItems` (own file)
  * is the pure item-sorting sibling and does not depend on any of the
  * three.
+ *
+ * @example
+ * ```ts
+ * import { createSort } from 'origam/composables'
+ *
+ * // `props` stands for the props of the component being set up (IDataTableProps).
+ *
+ * // Two-way binding on props.sortBy, plus refs on props.mustSort / props.multiSort.
+ * const { sortBy, mustSort, multiSort } = createSort(props)
+ * ```
  ********************************************************/
 export function createSort (props: IDataTableSortProps) {
     const sortBy = useVModel(props, 'sortBy', [])
@@ -33,6 +43,23 @@ export function createSort (props: IDataTableSortProps) {
  * `sortBy` / `mustSort` / `multiSort` refs (typically built by
  * `createSort`) and provides `ORIGAM_DATA_TABLE_SORT_KEY` for `useSort`
  * consumers down the tree.
+ *
+ * @example
+ * ```ts
+ * import { ref } from 'vue'
+ * import { createPagination, provideSort } from 'origam/composables'
+ * import type { IDataTableSortItem } from 'origam/interfaces'
+ *
+ * // `props` stands for the props of the component being set up (IDataTableProps).
+ *
+ * const sortBy = ref<Array<IDataTableSortItem>>([])
+ * const mustSort = ref(false)
+ * const multiSort = ref(true)
+ * const { page } = createPagination(props)
+ *
+ * // Passing `page` makes every sort change go back to page 1.
+ * const { toggleSort, isSorted } = provideSort({ sortBy, mustSort, multiSort, page })
+ * ```
  ********************************************************/
 export function provideSort (options: {
     sortBy: Ref<Array<IDataTableSortItem>>
@@ -83,6 +110,18 @@ export function provideSort (options: {
  * Reads the injected sort state provided by `provideSort`.
  * Independent from `useSortedItems` (own file) — that hook sorts a
  * plain items array and never touches this injection.
+ *
+ * @example
+ * ```ts
+ * import { useSort } from 'origam/composables'
+ * import type { IInternalDataTableHeader } from 'origam/interfaces'
+ *
+ * // In a descendant of the table root. Throws 'Missing sort!' when no ancestor
+ * // called provideSort().
+ * const { sortBy, toggleSort, isSorted } = useSort()
+ *
+ * const onHeaderClick = (column: IInternalDataTableHeader) => toggleSort(column)
+ * ```
  ********************************************************/
 export function useSort () {
     const data = inject(ORIGAM_DATA_TABLE_SORT_KEY)

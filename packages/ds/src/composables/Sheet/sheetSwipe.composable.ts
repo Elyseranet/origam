@@ -32,6 +32,15 @@ export { DEFAULT_SHEET_SNAP_POINTS } from '../../consts/Sheet/sheet.const'
  * keyboard path on the drag handle) instead of re-implementing a second,
  * slightly different regex — see the "Reuse existing composables/utils"
  * rule in the project CLAUDE.md.
+ *
+ * @example
+ * ```ts
+ * import { resolveHeightPx } from 'origam/composables'
+ *
+ * resolveHeightPx(240)    // 240
+ * resolveHeightPx('50vh') // half of window.innerHeight (0 during SSR)
+ * resolveHeightPx('abc')  // 0
+ * ```
  */
 export function resolveHeightPx (height: number | string): number {
     if (typeof height === 'number') return height
@@ -89,9 +98,6 @@ export function resolveHeightPx (height: number | string): number {
 
 /*********************************************************
  * useSheetSwipe
- ********************************************************/
-/*********************************************************
- * useSheetSwipe
  *
  * @description
  * Geste de glissement d'un `<origam-sheet>` : suit le doigt sur l'element ou
@@ -107,6 +113,27 @@ export function resolveHeightPx (height: number | string): number {
  * @description
  * `persistent` empeche la fermeture par glissement — le dernier cran reste le
  * plus bas point d'accroche au lieu d'etre l'etat ferme.
+ *
+ * @example
+ * ```ts
+ * import { ref } from 'vue'
+ * import { useSheetSwipe } from 'origam/composables'
+ *
+ * const el = ref<HTMLElement | null>(null)
+ * const handle = ref<HTMLElement | null>(null)
+ *
+ * // Drag the handle to move the sheet between its snap points.
+ * const { currentSnap, currentSnapHeight, isDragging, snapTo, dismiss } = useSheetSwipe({
+ *     el,
+ *     handle,
+ *     snapPoints: ref([
+ *         { id: 'closed', height: 0 },
+ *         { id: 'half', height: '50vh' },
+ *         { id: 'full', height: '90vh' }
+ *     ]),
+ *     defaultSnap: ref('half')
+ * })
+ * ```
  ********************************************************/
 export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
     const {

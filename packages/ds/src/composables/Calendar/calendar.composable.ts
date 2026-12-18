@@ -63,6 +63,27 @@ const NAVIGATION_STEP: Record<
  * **not** wrapped in computeds — they're pure functions / side-effect
  * channels. The reactive surface is `expandedEvents` +
  * `visibleDateRange`, which depend on every input thunk.
+ *
+ * @example
+ * ```ts
+ * import { useCalendar } from 'origam/composables'
+ *
+ * // Every option is a getter, so the grids follow reactive sources.
+ * const calendar = useCalendar(
+ *     {
+ *         events: () => [],
+ *         view: () => 'month',
+ *         currentDate: () => new Date(2026, 0, 15),
+ *         firstDayOfWeek: () => 1,
+ *         slotDuration: () => 30,
+ *         dayStartHour: () => 8,
+ *         dayEndHour: () => 20
+ *     },
+ *     (view) => console.log('view changed to', view),
+ *     (date) => console.log('date changed to', date)
+ * )
+ * const { visibleDateRange, buildMonthGrid, eventsOnDay } = calendar
+ * ```
  */
 export function useCalendar (
     options: IUseCalendarOptions,

@@ -9,9 +9,6 @@ import { consoleWarn } from '../../utils/Commons/console.util'
 
 /*********************************************************
  * useForm
- ********************************************************/
-/*********************************************************
- * useForm
  *
  * @description
  * Etat d'un `<origam-form>` : agrege les champs qui s'y enregistrent et
@@ -26,6 +23,22 @@ import { consoleWarn } from '../../utils/Commons/console.util'
  * @description
  * `disabled` et `readonly` descendent aux champs enregistres — les poser sur
  * le formulaire evite de les repeter sur chaque champ.
+ *
+ * @example
+ * ```ts
+ * import { useForm } from 'origam/composables'
+ *
+ * // `props` stands for the props of the component being set up (IFormProps).
+ *
+ * // Provides the form context that the fields inside register themselves with.
+ * const { validate, reset, resetValidation, isValid, errors } = useForm(props)
+ *
+ * const onSubmit = async () => {
+ *     const result = await validate()
+ *     if (result.valid) console.log('submit')
+ *     else console.log(result.errors) // [{ id, errorMessages }]
+ * }
+ * ```
  ********************************************************/
 export function useForm (props: IFormProps) {
     const model = useVModel(props, 'modelValue')

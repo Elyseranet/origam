@@ -157,6 +157,18 @@ const resolveCategoryX = (
  * Compute geometry for a single plot band. Returns an object with
  * SVG rect attributes and label positioning, or `null` when the
  * band falls entirely outside the plot.
+ *
+ * @example
+ * ```ts
+ * import { computePlotBandGeometry } from 'origam/composables'
+ *
+ * // scales come from the chart; here a linear mapping stands in for them.
+ * const scales = { x: (_v: number | string, i = 0) => 40 + i * 50, y: (v: number) => 200 - v * 2 }
+ * const band = { axis: 'y' as const, from: 20, to: 60, color: 'success', label: 'Target' }
+ *
+ * // Plot area: x 40..340, y 20..200. Returns null when the band is outside the plot.
+ * const geo = computePlotBandGeometry(band, scales, ['Jan', 'Feb', 'Mar'], 40, 340, 20, 200)
+ * ```
  */
 export const computePlotBandGeometry = (
     band: IChartPlotBand,
@@ -232,6 +244,17 @@ export const computePlotBandGeometry = (
  * Compute geometry for a single plot line. Returns an object with
  * SVG line attributes and label positioning, or `null` when the
  * line falls outside the plot.
+ *
+ * @example
+ * ```ts
+ * import { computePlotLineGeometry } from 'origam/composables'
+ *
+ * const scales = { x: (_v: number | string, i = 0) => 40 + i * 50, y: (v: number) => 200 - v * 2 }
+ * const line = { axis: 'y' as const, value: 50, color: 'danger', dash: 'dashed' as const, label: 'Limit' }
+ *
+ * // Returns the SVG line attributes plus the label position, or null when outside the plot.
+ * const geo = computePlotLineGeometry(line, scales, ['Jan', 'Feb', 'Mar'], 40, 340, 20, 200)
+ * ```
  */
 export const computePlotLineGeometry = (
     line: IChartPlotLine,
@@ -320,6 +343,17 @@ const arrowheadPoints = (tx: number, ty: number, hx: number, hy: number, size: n
  *
  * Returns `null` when required coordinates cannot be resolved
  * (e.g. a category string that doesn't exist in the list).
+ *
+ * @example
+ * ```ts
+ * import { computeAnnotationGeometry } from 'origam/composables'
+ *
+ * const scales = { x: (_v: number | string, i = 0) => 40 + i * 50, y: (v: number) => 200 - v * 2 }
+ * const annotation = { kind: 'circle' as const, x: 'Feb', y: 40, color: 'warning' }
+ *
+ * // Returns null when the annotation cannot be placed on the chart.
+ * const geo = computeAnnotationGeometry(annotation, scales, ['Jan', 'Feb', 'Mar'], 3)
+ * ```
  */
 export const computeAnnotationGeometry = (
     anno: IChartAnnotation,
@@ -985,6 +1019,27 @@ const niceStep = (range: number, count: number): number => {
  *
  * Every getter is a `() => …` thunk so the composable can be driven
  * from props *or* a Pinia store without re-instantiation.
+ *
+ * @example
+ * ```ts
+ * import { useChart } from 'origam/composables'
+ *
+ * const chart = useChart({
+ *     type: () => 'pie',
+ *     series: () => [{ name: 'Share', data: [40, 35, 25] }],
+ *     categories: () => ['A', 'B', 'C'],
+ *     stacked: () => false,
+ *     donutHoleSize: () => 0,
+ *     colorScheme: () => ['primary', 'success', 'warning'],
+ *     smoothing: () => 'none',
+ *     yMin: () => undefined,
+ *     yMax: () => undefined,
+ *     width: () => 320,
+ *     height: () => 320,
+ *     padding: () => ({ top: 8, right: 8, bottom: 8, left: 8 })
+ * })
+ * const { viewBox, paths, legend } = chart
+ * ```
  */
 export const useChart = (options: IUseChartOptions) => {
     const hover: Ref<IChartPoint | null> = ref(null)

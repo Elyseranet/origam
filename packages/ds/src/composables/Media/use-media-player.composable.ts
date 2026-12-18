@@ -436,6 +436,14 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
  * the composable, even when the decision is made by the SFC at
  * attribute resolution time (i.e. before the composable's onMounted
  * has fired).
+ *
+ * @example
+ * ```ts
+ * import { shouldSuppressAutoplay } from 'origam/composables'
+ *
+ * // true when the user asked for reduced motion: skip autoplay in that case.
+ * const autoplay = (requested: boolean) => requested && !shouldSuppressAutoplay()
+ * ```
  */
 export function shouldSuppressAutoplay (): boolean {
     return prefersReducedMotion()

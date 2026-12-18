@@ -20,6 +20,20 @@ import {
  * @param options.dataLength  Reactive getter returning the total
  *   number of categories (or data points when no categories array
  *   is provided). Must always be ≥ 1.
+ *
+ * @example
+ * ```ts
+ * import { useChartZoom } from 'origam/composables'
+ *
+ * const categories = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
+ * const { zoomStart, zoomEnd, isZoomed, zoomTo, zoomBy, zoomReset } = useChartZoom({
+ *     dataLength: () => categories.length
+ * })
+ *
+ * zoomTo(1, 3)       // show Feb..Apr (indexes are clamped to the data)
+ * zoomBy(0.2, 0.5)   // zoom in by 20 % around the centre of the window
+ * zoomReset()        // back to the full range
+ * ```
  */
 export function useChartZoom(options: { dataLength: () => number }) {
     const zoomStart = ref<number>(0)

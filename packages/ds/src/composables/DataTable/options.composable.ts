@@ -5,9 +5,6 @@ import { computed, Ref, watch } from 'vue'
 
 /*********************************************************
  * useOptions
- ********************************************************/
-/*********************************************************
- * useOptions
  *
  * @description
  * Regroupe pagination, tri, groupement et recherche en un seul objet
@@ -25,6 +22,23 @@ import { computed, Ref, watch } from 'vue'
  * son contenu change. Et un changement de `search` REMET LA PAGE A 1 avant
  * d'emettre — sans quoi une recherche depuis la page 4 demanderait la page 4
  * d'un jeu de resultats qui n'en a peut-etre qu'une.
+ *
+ * @example
+ * ```ts
+ * import { ref, toRef } from 'vue'
+ * import { createPagination, useOptions } from 'origam/composables'
+ * import type { IDataTableSortItem } from 'origam/interfaces'
+ *
+ * // `props` stands for the props of the component being set up (IDataTableProps).
+ *
+ * const groupBy = ref<Array<IDataTableSortItem>>([])
+ * const sortBy = ref<Array<IDataTableSortItem>>([])
+ * const { page, itemsPerPage } = createPagination(props)
+ *
+ * // Must run in a component setup(): it emits 'update:options' on the current
+ * // instance, and resets page to 1 when the search text changes.
+ * useOptions({ page, itemsPerPage, sortBy, groupBy, search: toRef(props, 'search') })
+ * ```
  ********************************************************/
 export function useOptions ({
                                 page,

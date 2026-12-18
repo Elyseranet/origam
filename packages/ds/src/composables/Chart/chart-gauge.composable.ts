@@ -32,6 +32,25 @@ import { arcPath } from '../../utils/Chart/path.util'
  * The composable is intentionally framework-agnostic in spirit:
  * inputs are thunks so `<OrigamChartGauge>` can drive it from
  * props OR a Pinia store without re-instantiating.
+ *
+ * @example
+ * ```ts
+ * import { useChartGauge } from '../../composables/Chart/chart-gauge.composable'
+ *
+ * // Internal to the chart components (not re-exported by 'origam/composables').
+ * // Every option is a getter, so the geometry follows reactive sources
+ * // (props, measured size) without extra wiring.
+ * const { geometry } = useChartGauge({
+ *     value: () => 72,
+ *     min: () => 0,
+ *     max: () => 100,
+ *     width: () => 300,
+ *     height: () => 180,
+ *     padding: () => ({ top: 8, right: 8, bottom: 8, left: 8 }),
+ *     thickness: () => 16
+ * })
+ * // geometry.value holds the arc descriptors the SVG paths are drawn from.
+ * ```
  */
 export const useChartGauge = (options: IUseChartGaugeOptions): {
     geometry: ComputedRef<IChartGaugeGeometry>

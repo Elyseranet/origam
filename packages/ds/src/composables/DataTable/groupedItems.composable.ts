@@ -14,6 +14,22 @@ import { flattenItems, groupItems } from '../../utils/DataTable/group.util'
  * (own file) — it consumes `groupBy` / `opened` refs as plain
  * arguments, never the `ORIGAM_DATA_TABLE_GROUP_KEY` injection those
  * manage.
+ *
+ * @example
+ * ```ts
+ * import { computed, ref } from 'vue'
+ * import { provideGroupBy, useGroupedItems } from 'origam/composables'
+ * import type { IDataTableGroupableItem, IDataTableSortItem } from 'origam/interfaces'
+ *
+ * const groupBy = ref<Array<IDataTableSortItem>>([{ key: 'category' }])
+ * const sortBy = ref<Array<IDataTableSortItem>>([])
+ * const { opened } = provideGroupBy({ groupBy, sortBy })
+ *
+ * // With no groupBy the list is returned as is; otherwise it is grouped and
+ * // flattened, keeping the rows of the groups listed in `opened`.
+ * const sortedItems = computed(() => [] as Array<IDataTableGroupableItem>)
+ * const { flatItems } = useGroupedItems(sortedItems, groupBy, opened)
+ * ```
  ********************************************************/
 export function useGroupedItems<T extends IDataTableGroupableItem> (
     items: ComputedRef<Array<T>>,

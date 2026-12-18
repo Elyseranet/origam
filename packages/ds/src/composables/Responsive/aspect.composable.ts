@@ -74,6 +74,15 @@ const isUsableRatio = (value: number) => Number.isFinite(value) && value > 0
  * NUMBERS parsed out of the input are re-emitted, never the raw text, so a
  * malformed prop cannot inject anything into the declaration. A numeric prop
  * has no fraction to preserve and is emitted as the number it is.
+ *
+ * @example
+ * ```ts
+ * import { useAspectRatio } from 'origam/composables'
+ *
+ * // '16/9', '1.5' and 1.5 are accepted; an invalid or null ratio produces no style.
+ * const { aspectStyles } = useAspectRatio({ aspectRatio: '16/9' })
+ * // aspectStyles.value => ['aspect-ratio: 16 / 9']
+ * ```
  ********************************************************/
 export function useAspectRatio (props: { aspectRatio?: string | number }) {
     const isHydrating = IN_BROWSER && !!getCurrentInstance()?.vnode.el

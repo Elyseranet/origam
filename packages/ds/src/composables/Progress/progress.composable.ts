@@ -11,9 +11,6 @@ import { computed, useSlots } from 'vue'
 
 /*********************************************************
  * useProgress
- ********************************************************/
-/*********************************************************
- * useProgress
  *
  * @description
  * Socle partage par `<origam-progress-linear>` et
@@ -32,6 +29,17 @@ import { computed, useSlots } from 'vue'
  * une prop : une barre hors de l'ecran n'anime pas. Consequence a connaitre
  * en test — hors d'un vrai navigateur l'observateur ne se declenche pas, donc
  * la classe reste absente et ce n'est pas un defaut du composant.
+ *
+ * @example
+ * ```ts
+ * import { useProgress } from 'origam/composables'
+ *
+ * // `props` stands for the props of the component being set up (IProgressTypeProps).
+ *
+ * // Props: modelValue, max, thickness, indeterminate, active, striped, absolute...
+ * const { progressClasses, progressStyles, normalizedValue, thickness } = useProgress(props)
+ * // normalizedValue.value is the percentage (0 to 100) of modelValue over max.
+ * ```
  ********************************************************/
 export function useProgress (props: IProgressTypeProps) {
     const progress = useVModel(props, 'modelValue')

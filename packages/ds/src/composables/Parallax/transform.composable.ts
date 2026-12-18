@@ -14,9 +14,6 @@ import { computed } from 'vue'
 
 /*********************************************************
  * useParallaxTransform
- ********************************************************/
-/*********************************************************
- * useParallaxTransform
  *
  * @description
  * Traduit une position de defilement en declaration `transform` pour un
@@ -28,6 +25,19 @@ import { computed } from 'vue'
  * negative y serait contradictoire — c'est `depth-inv` qui porte l'inversion,
  * pas le signe — et laisserait deux facons d'exprimer la meme chose, dont une
  * qui annulerait l'autre.
+ *
+ * @example
+ * ```ts
+ * import { useParallaxTransform } from 'origam/composables'
+ *
+ * // `props` stands for the props of the component being set up (IParallaxElementProps).
+ *
+ * // props.type is one of the movement types (translate, rotate, depth, scale...).
+ * const { transformStyles, strength } = useParallaxTransform(props)
+ *
+ * // x / y are the pointer offset; bind the result as the element's transform.
+ * const style = { transform: transformStyles(0.5, -0.25) }
+ * ```
  ********************************************************/
 export function useParallaxTransform (props: IParallaxElementProps) {
     const strength = computed(() => {

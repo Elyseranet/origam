@@ -2,9 +2,6 @@ import type { IInternalDataTableHeader } from '../../interfaces/DataTable/data-t
 
 /*********************************************************
  * useCell
- ********************************************************/
-/*********************************************************
- * useCell
  *
  * @description
  * Resout le `padding` d'une cellule de `<origam-data-table>` a partir de sa
@@ -21,6 +18,19 @@ import type { IInternalDataTableHeader } from '../../interfaces/DataTable/data-t
  * Pour toute autre colonne, `column.padding` est rendu tel quel, et
  * `undefined` quand rien n'est defini — la cellule garde alors le padding de
  * la feuille de style.
+ *
+ * @example
+ * ```ts
+ * import { useCell } from 'origam/composables'
+ * import type { IInternalDataTableHeader } from 'origam/interfaces'
+ *
+ * // Inside a descendant of <origam-data-table> (a header cell, a row).
+ * const { getPadding } = useCell()
+ *
+ * // '0 8' for the data-table-select / data-table-expand chrome columns,
+ * // otherwise column.padding, or undefined when the column sets none.
+ * const paddingOf = (column: IInternalDataTableHeader) => getPadding(column)
+ * ```
  ********************************************************/
 export function useCell () {
     const getPadding = (column: IInternalDataTableHeader) => {

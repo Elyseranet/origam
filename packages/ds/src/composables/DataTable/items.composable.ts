@@ -6,9 +6,6 @@ import { transformDataTableItems } from '../../utils/DataTable/items.util'
 
 /*********************************************************
  * useDataTableItems
- ********************************************************/
-/*********************************************************
- * useDataTableItems
  *
  * @description
  * Transforme les donnees brutes de `props.items` en lignes internes de
@@ -20,6 +17,18 @@ import { transformDataTableItems } from '../../utils/DataTable/items.util'
  * en valeur, pour que le calcul se refasse quand elles changent — un tableau
  * dont les colonnes sont dynamiques recalculerait sinon ses lignes sur
  * l'ancien jeu.
+ *
+ * @example
+ * ```ts
+ * import { createHeaders, useDataTableItems } from 'origam/composables'
+ *
+ * // `props` stands for the props of the component being set up (IDataTableProps).
+ *
+ * const { columns } = createHeaders(props)
+ *
+ * // props.items turned into IDataTableItem rows (key, index, columns, raw).
+ * const { items } = useDataTableItems(props, columns)
+ * ```
  ********************************************************/
 export function useDataTableItems (props: IDataTableItemsProps, columns: Ref<Array<IInternalDataTableHeader>>) {
     const items = computed(() => transformDataTableItems(props, props.items, columns.value))

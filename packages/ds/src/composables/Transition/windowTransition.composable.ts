@@ -15,6 +15,17 @@ import { useTransition } from './transition.composable'
  * Delegates the disabled/name resolution to `useTransition` rather
  * than duplicating it. `useCssTransition` is the CSS-only sibling of
  * this hook and lives in its own file.
+ *
+ * @example
+ * ```ts
+ * import { useWindowTransition } from 'origam/composables'
+ *
+ * // `props` stands for the props of the component being set up (ITransitionProps).
+ *
+ * // Same contract as useCssTransition, for the slides of a window: when a
+ * // parent window is injected it also pins the container height during the swap.
+ * const { name, tag, transitionProps } = useWindowTransition(props)
+ * ```
  ********************************************************/
 export function useWindowTransition (props: ITransitionProps) {
 

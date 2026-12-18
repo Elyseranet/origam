@@ -17,6 +17,17 @@ import { computed } from 'vue'
  * The browser owns drag now — `useSlider` (the legacy JS
  * drag pipeline) was deleted with the native `<input
  * type="range">` migration. This file used to be 280 LOC.
+ *
+ * @example
+ * ```ts
+ * import { useSteps } from 'origam/composables'
+ *
+ * // `props` stands for the props of the component being set up (ISliderFieldProps).
+ *
+ * // With min 0, max 10, step 2.5 : roundValue(3.9) => 5, roundValue(11) => 10.
+ * const { min, max, step, roundValue } = useSteps(props)
+ * const snapped = roundValue('3.9')
+ * ```
  ********************************************************/
 export function useSteps (props: ISliderFieldProps) {
     const min = computed(() => {

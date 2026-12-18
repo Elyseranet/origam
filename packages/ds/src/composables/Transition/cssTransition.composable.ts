@@ -12,6 +12,17 @@ import { useTransition } from './transition.composable'
  * the disabled/name resolution to `useTransition` rather than
  * duplicating it. `useWindowTransition` is the height-tracking sibling
  * of this hook and lives in its own file.
+ *
+ * @example
+ * ```ts
+ * import { useCssTransition } from 'origam/composables'
+ *
+ * // `props` stands for the props of the component being set up (ITransitionProps).
+ *
+ * // Template: <component :is="tag" :name="name" v-bind="transitionProps"><slot /></component>
+ * // `tag` is TransitionGroup when props.group is set, Transition otherwise.
+ * const { name, tag, transitionProps } = useCssTransition(props)
+ * ```
  ********************************************************/
 export function useCssTransition (props: ITransitionProps) {
 

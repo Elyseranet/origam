@@ -83,6 +83,27 @@ function centerColumns (items: IMasonryItemRect[], columnHeights: ReadonlyArray<
     }
 }
 
+/*********************************************************
+ * bucketFill
+ *
+ * @description
+ * Pure bucket-fill layout, the engine of `useMasonry`. Places each item, in
+ * order, in the currently shortest column, from the container width, the gap
+ * and the column count, and returns the rect of every item plus the
+ * container height. With `align: 'center'` each column is shifted down by
+ * half of its unused height. Exported so the layout can be tested without a
+ * DOM.
+ *
+ * @example
+ * ```ts
+ * import { bucketFill } from 'origam/composables'
+ *
+ * // Four items of known heights, two columns of a 300px container, 10px gap:
+ * // each item goes in the currently shortest column.
+ * const { items, containerHeight, columns } = bucketFill([100, 50, 80, 120], 300, 10, 2)
+ * // containerHeight 230 ; items[2] => { column: 1, left: 155, top: 60, width: 145, height: 80 }
+ * ```
+ ********************************************************/
 export function bucketFill (
     heights: ReadonlyArray<number>,
     containerWidth: number,
@@ -176,6 +197,20 @@ function createResizeObserver (schedule: (cb: () => void) => void, callback: () 
  *     every registered item. Run the first layout.
  *   - On every observed mutation: re-measure heights, re-run bucket-fill.
  *   - On unmount: disconnect observers.
+ *
+ * @example
+ * ```ts
+ * import { ref } from 'vue'
+ * import { useMasonry } from 'origam/composables'
+ *
+ * const { containerRef, setItem, layout, relayout } = useMasonry({
+ *     columnsRef: ref(3),
+ *     gapRef: ref(16),
+ *     breakpointsRef: ref({ 600: 2, 900: 3 })
+ * })
+ * // Set containerRef.value to the container element, call setItem(index, el)
+ * // for each child, and position each child from layout.value.items[index].
+ * ```
  */
 export function useMasonry (options: IUseMasonryOptions) {
     const containerRef = ref<HTMLElement | null>(null)

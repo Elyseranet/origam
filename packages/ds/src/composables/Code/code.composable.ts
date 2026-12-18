@@ -210,6 +210,19 @@ function resolveLang (lang: string, hasCustomHighlighter: boolean, extraLangs?: 
  * `createOrigam({ code })` ancestor provided one (or none was installed at
  * all): `loadHighlighter()` then keeps its original `import('shiki')`
  * behaviour, unchanged.
+ *
+ * @example
+ * ```ts
+ * import { useCode } from 'origam/composables'
+ *
+ * // A shared shiki highlighter, created once for the whole app.
+ * const { highlight, prime } = useCode()
+ *
+ * const render = async () => {
+ *     await prime() // optional: loads the highlighter ahead of the first use
+ *     return highlight('const answer = 42', 'ts') // HTML string
+ * }
+ * ```
  */
 export function useCode (): IUseCodeReturn {
     const codeOptions = inject(ORIGAM_CODE_KEY)
