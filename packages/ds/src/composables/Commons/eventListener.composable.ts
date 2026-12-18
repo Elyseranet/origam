@@ -10,6 +10,9 @@ type TEventListenerListeners = EventListenerOrEventListenerObject | Array<EventL
 type TEventListenerOptions = MaybeRefOrGetter<AddEventListenerOptions | undefined>
 
 /*********************************************************
+ * Attaches an event listener to a target, or to `window` when no target is given, and removes
+ * it on scope disposal. It does nothing during SSR.
+ *
  * useEventListener (surcharge sans cible — `window` implicite)
  *
  * @description

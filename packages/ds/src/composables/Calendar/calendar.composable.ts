@@ -55,9 +55,9 @@ const NAVIGATION_STEP: Record<
 }
 
 /**
- * Public composable. Stateless over the inputs (every getter is a
- * `() => …` thunk), so `<OrigamCalendar>` can drive it from props or
- * a parent store without re-instantiation.
+ * Stateless calendar engine for `<OrigamCalendar>`: computes the visible date range for month,
+ * week, day and agenda views, expands recurring events and exposes pure grid builders. Every
+ * input is a thunk, so it can be driven from props or a parent store without re-instantiation.
  *
  * Methods (`navigate`, `setView`, `buildXxxGrid`) are intentionally
  * **not** wrapped in computeds — they're pure functions / side-effect

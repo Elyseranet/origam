@@ -16,6 +16,9 @@ import { computed } from 'vue'
  * useParallaxTransform
  *
  * @description
+ * Turns a scroll position into a `transform` declaration for a `<origam-parallax-element>`
+ * according to its `type`: `translate`, `rotate`, `scale`, `depth` or `depth-inv`.
+ *
  * Traduit une position de defilement en declaration `transform` pour un
  * `<origam-parallax-element>`, selon son `type` : `translate`, `rotate`,
  * `scale`, `depth` et `depth-inv`.

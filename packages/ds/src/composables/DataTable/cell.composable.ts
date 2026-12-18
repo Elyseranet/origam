@@ -4,6 +4,9 @@ import type { IInternalDataTableHeader } from '../../interfaces/DataTable/data-t
  * useCell
  *
  * @description
+ * Resolves the `padding` of a `<origam-data-table>` cell from its column. The two chrome
+ * columns, `data-table-select` and `data-table-expand`, always get a fixed padding of `'0 8'`.
+ *
  * Resout le `padding` d'une cellule de `<origam-data-table>` a partir de sa
  * colonne. Retourne `{ getPadding }`.
  *

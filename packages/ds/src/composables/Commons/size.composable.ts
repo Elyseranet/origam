@@ -33,6 +33,10 @@ const LEGACY_SIZE_TO_UTILITY: Readonly<Record<string, string>> = {
  * useSize
  *
  * @description
+ * Resolves the `size` prop: a known size emits a `{name}--size-{value}` class plus the
+ * matching typographic utility class, while a custom number or CSS length emits inline `width`
+ * and `height` through `convertToUnit`.
+ *
  * Pour une valeur d'enum connue (`SIZES_ARRAY`), emet une classe
  * `{name}--size-{valeur}` PLUS, via `LEGACY_SIZE_TO_UTILITY`, la classe
  * utilitaire typographique `origam--text-{xs|sm|md|lg|xl}` correspondante.

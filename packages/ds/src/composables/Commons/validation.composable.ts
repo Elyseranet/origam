@@ -27,6 +27,10 @@ import {
  * useValidation
  *
  * @description
+ * Validation engine of a field: runs `props.rules` against the value, registers with the
+ * surrounding `OrigamForm`, and exposes `isValid`, `isDirty`, `isPristine`, `errorMessages`
+ * and `validationClasses`. `validateOn` decides when validation re-runs.
+ *
  * Moteur de validation d'un champ : execute `props.rules` contre
  * `validationValue`/`modelValue`, s'enregistre aupres du `OrigamForm`
  * ambiant (`ORIGAM_FORM_KEY`) via `register`/`unregister`/`update`, et

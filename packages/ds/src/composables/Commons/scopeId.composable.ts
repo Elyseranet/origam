@@ -4,6 +4,10 @@ import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
  * useScopeId
  *
  * @description
+ * Reads the scoped-style id of the current component and returns it as an attribute object
+ * ready for `v-bind`, so teleported content (Menu, Tooltip, Dialog) keeps the parent's scoped
+ * styles.
+ *
  * Lit `vm.vnode.scopeId` (l'attribut `data-v-xxxx` que Vue attache aux
  * elements d'un `<style scoped>`) et le retourne sous forme d'un objet
  * d'attribut pret a `v-bind` (`{scopeId: ''}`), ou `undefined` si le

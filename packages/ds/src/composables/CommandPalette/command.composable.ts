@@ -51,6 +51,10 @@ const removeById = (id: string): void => {
  * useCommand
  *
  * @description
+ * Process-wide registry of the commands of `<origam-command-palette>`: `register` adds or
+ * replaces a command by `id` and returns its removal function, which also runs when the
+ * registering scope is disposed.
+ *
  * Registre des commandes de `<origam-command-palette>`. `register` ajoute ou
  * remplace une commande par son `id` et retourne sa fonction de retrait.
  *

@@ -5,6 +5,10 @@ import { SUPPORTS_INTERSECTION } from '../../consts/Commons/commons.const'
  * useIntersectionObserver
  *
  * @description
+ * Exposes `intersectionRef` (a template ref to place on the observed element) and
+ * `isIntersecting`. The `IntersectionObserver` follows the element across re-renders and
+ * disconnects on unmount; where the API is unavailable the flag stays `false`.
+ *
  * Expose `intersectionRef` (a poser en template ref sur l'element a
  * observer) et `isIntersecting` — un `IntersectionObserver` est cree une
  * fois, re-attache automatiquement quand `intersectionRef` change

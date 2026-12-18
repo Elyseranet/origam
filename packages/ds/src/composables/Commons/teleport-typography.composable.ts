@@ -11,6 +11,10 @@ import type { Ref } from 'vue'
  * useTeleportTypography
  *
  * @description
+ * Carries a field's real typography (measured with `getComputedStyle`) over to a teleported
+ * surface such as a Select menu or a DatePickerField calendar, which would otherwise lose the
+ * field's CSS rules and a consistent `rem`-based font size.
+ *
  * Fait passer la typographie REELLE d'un champ (mesuree via
  * `getComputedStyle`, pas les props — les props ne voient pas le
  * stylesheet du consommateur) vers une surface teleportee (menu de

@@ -9,6 +9,11 @@ import { useHydration } from './hydration.composable'
  * useTeleport
  *
  * @description
+ * Resolves a `target` (`true` for no teleport, `false` for `document.body`, a CSS selector or
+ * an element) into the real container of `<teleport :to="teleportTarget">`. One
+ * `.origam-overlay-container` is created per parent target and reused by every component
+ * teleporting into it.
+ *
  * Resout `target` (`true` = pas de teleport ; `false` = `document.body` ;
  * une chaine = selecteur CSS ; un `Element` direct) en conteneur reel a
  * `<teleport :to="teleportTarget">`. Cree paresseusement UN conteneur

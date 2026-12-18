@@ -10,6 +10,10 @@ import { calculateImpulseVelocity } from '../../utils/Commons/velocity.util'
  * useVelocity
  *
  * @description
+ * Tracks a sliding history of touch positions per touch identifier and computes an impulse
+ * velocity from the most recent samples, which `useTouch` uses to detect a fling at the end of
+ * a gesture.
+ *
  * Suit un historique glissant (`CircularBuffer`, taille `HISTORY`) de
  * positions par identifiant de touch (`addMovement`) et calcule une
  * vitesse d'impulsion (`getVelocity`) a partir des seuls echantillons

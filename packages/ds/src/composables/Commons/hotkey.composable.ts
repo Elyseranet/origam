@@ -17,6 +17,10 @@ import { splitKeyCombination, splitKeySequence } from '../../utils/Commons/hotke
  * useHotkey
  *
  * @description
+ * Registers a global keyboard shortcut for a combination (`"ctrl+k"`) or a sequence separated
+ * by a dash (`"g-g"`). `cmd` and `meta` are translated per platform, and events from focused
+ * input fields are ignored unless `options.inputs` is set.
+ *
  * Enregistre un raccourci clavier global (`window.addEventListener`) pour
  * `keys` (une combinaison `"ctrl+k"`, ou une SEQUENCE de groupes separes
  * par un TIRET `"g-g"`, avec un `sequenceTimeout` entre chaque groupe).

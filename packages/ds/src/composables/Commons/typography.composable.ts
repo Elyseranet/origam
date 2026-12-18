@@ -183,6 +183,11 @@ const TYPOGRAPHY_PASSTHROUGH_MAP = [
  * useTypography
  *
  * @description
+ * For each of the five token typography props the consumer sets (`fontFamily`, `fontSize`,
+ * `fontWeight`, `lineHeight`, `letterSpacing`), emits an inline custom property that repoints
+ * to the matching primitive token. A prop left unset emits nothing, so the theme and the
+ * variant stay in charge.
+ *
  * Volet typographique de `useMargin`/`useBorder`/`useColor` : pour
  * chacune des cinq `ITypographyProps` de TOKEN (`fontFamily`, `fontSize`,
  * `fontWeight`, `lineHeight`, `letterSpacing`) que le consommateur a

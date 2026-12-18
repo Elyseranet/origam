@@ -24,6 +24,10 @@ const toDraft = (value: unknown): string => {
 }
 
 /**
+ * Headless edit-in-place state machine with four states (idle, editing, validating, error) and
+ * four transitions: `edit`, `confirm`, `cancel` and `setValue`. It is input-agnostic: no DOM
+ * reference, and it only v-models a value through a passed-in ref.
+ *
  * Headless edit-in-place state machine.
  *
  * The composable owns the four states — IDLE / EDITING / VALIDATING /

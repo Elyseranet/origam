@@ -6,6 +6,9 @@ import { computed, isRef, Ref } from 'vue'
  * useVariant
  *
  * @description
+ * Turns `props.variant` (or a ref) into a single `{name}--variant-{value}` class. Any non-null
+ * string produces a class, since there is no allow-list to match.
+ *
  * Traduit `props.variant` (ou un `Ref` passe directement) en une seule
  * classe `{name}--variant-{valeur}`. Accepte n'importe quelle chaine —
  * contrairement a `useDensity`/`useSize`, il n'y a pas de liste blanche

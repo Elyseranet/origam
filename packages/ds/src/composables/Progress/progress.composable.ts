@@ -13,6 +13,10 @@ import { computed, useSlots } from 'vue'
  * useProgress
  *
  * @description
+ * Shared base of `<origam-progress-linear>` and `<origam-progress-circular>`: normalises the
+ * value to a percentage, resolves thickness and maximum, and composes the root classes and
+ * styles.
+ *
  * Socle partage par `<origam-progress-linear>` et
  * `<origam-progress-circular>` : normalise la valeur, resout l'epaisseur et
  * le maximum, et compose les classes et styles de la racine. Retourne

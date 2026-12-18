@@ -14,6 +14,11 @@ import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
  * useActivator
  *
  * @description
+ * Full activator wiring for floating components (Menu, Tooltip, Dialog…): derives from the
+ * `openOn*` props the click, contextmenu, hover and focus handlers for the activator, the
+ * content and the scrim, and resolves the positioning target, including the `'cursor'` mode
+ * that follows the last click.
+ *
  * Cablage complet de l'activateur pour les composants flottants (Menu,
  * Tooltip, Dialog…) : derive depuis les props (`openOnHover`,
  * `openOnFocus`, `openOnClick`, `openOnContextMenu`) les gestionnaires

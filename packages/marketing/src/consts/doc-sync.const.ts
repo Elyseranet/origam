@@ -80,8 +80,15 @@ export const RESYNC_POLICY = {
      * `options.easing`, … as separate rows under a single `_options` parameter.
      * They are soft-flagged, never deleted.
      */
+    /*
+     * ⛔ The JSDoc of the code is the source of truth for the DESCRIPTION and the EXAMPLES of a composable (#602,
+     * owner decision): `description_fallback` is claimed from the first paragraph of the banner, `doc_example`
+     * from its `@example` tags. Each is claimed only when the JSDoc has something to say — the seed text stays as
+     * the fallback where it is empty, never blanked.
+     */
     composables: {
-        entryCols: ['name', 'source_file'],
+        entryCols: ['name', 'source_file', 'description_fallback'],
+        jsdoc: true,
         collections: ['params'],
         relations: false,
         orphanEntries: false,

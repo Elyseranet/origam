@@ -18,6 +18,10 @@ import type { IChartGaugeGeometry, IUseChartGaugeOptions } from '../../interface
 import { arcPath } from '../../utils/Chart/path.util'
 
 /**
+ * Solid-gauge geometry engine for `<OrigamChartGauge>`: turns a value clamped between `min`
+ * and `max` into the SVG arc paths of the track and of the indicator, plus the centre and
+ * radii the value label needs.
+ *
  * Solid-gauge geometry engine. Given a `value` clamped between
  * `min` and `max`, produces:
  *

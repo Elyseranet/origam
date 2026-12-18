@@ -9,6 +9,10 @@ import { onBeforeUnmount, readonly, ref, watch } from 'vue'
  * useResizeObserver
  *
  * @description
+ * Exposes `resizeRef` (a template ref to place on the observed element) and a read-only
+ * `contentRect` through a `ResizeObserver` that follows the element across re-renders. Outside
+ * a browser no observer is created.
+ *
  * Expose `resizeRef` (template ref a poser sur l'element observe) et
  * `contentRect` (lecture seule) via un `ResizeObserver` re-attache
  * automatiquement quand `resizeRef` change d'element, meme pattern que

@@ -180,6 +180,10 @@ function createResizeObserver (schedule: (cb: () => void) => void, callback: () 
 }
 
 /**
+ * JavaScript layout engine for `<OrigamMasonry>`, used when CSS-native `grid-template-rows:
+ * masonry` is unavailable. It measures the container and its items and returns the reactive
+ * `layout`, with `setItem` and `relayout()`.
+ *
  * Public composable used by `<OrigamMasonry>` when the CSS-native
  * `grid-template-rows: masonry` is unavailable. Maintains:
  *

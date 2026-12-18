@@ -9,6 +9,10 @@ import type { TTextareaToolbarCommand } from '../../types/TextareaField/textarea
 import { sanitizeHtml } from '../../utils/TextareaField/sanitize-html.util'
 
 /**
+ * Runtime contract of a rich-text textarea: mounts a `contenteditable` host, applies
+ * formatting commands through `document.execCommand`, and tracks the active formatting state
+ * at the caret.
+ *
  * Owns the runtime contract of the rich-text textarea:
  *
  *  - mounts a `contenteditable` host (caller binds the returned ref);

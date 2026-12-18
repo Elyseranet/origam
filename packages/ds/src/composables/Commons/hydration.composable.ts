@@ -6,6 +6,9 @@ import { IN_BROWSER } from '../../consts/Commons/commons.const'
  * useHydration
  *
  * @description
+ * Returns a `Ref<boolean>` that stays `false` until client-side hydration, then flips to
+ * `true` on mount. It delays hydration-sensitive rendering without `<ClientOnly>`.
+ *
  * Retourne un `Ref<boolean>` qui vaut `false` jusqu'a l'hydratation cote
  * client puis bascule a `true` dans un `onMounted` — utile pour retarder un
  * rendu sensible a l'hydratation sans passer par `<ClientOnly>`.

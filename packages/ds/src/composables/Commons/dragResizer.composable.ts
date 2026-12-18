@@ -13,6 +13,10 @@ import { addWindowListener, clamp, getPosition, tryOnScopeDispose } from '../../
  * useDragResizer
  *
  * @description
+ * Attaches a mouse or touch drag to an element that varies a numeric ref, clamped to `[min,
+ * max]`, along one axis. It is meant for resize handles (panel, column, textarea), and
+ * `resizing` stays `true` for the duration of the gesture.
+ *
  * Attache un drag mousedown/touchstart sur `el` qui fait varier `value`
  * (un `Ref<number>`, borne a `[min, max]` via `clamp`) le long de `axis` —
  * utilise pour les poignees de redimensionnement (panneau, colonne…).

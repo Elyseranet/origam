@@ -6,7 +6,8 @@ import {
 } from '../../consts/Chart/chart-cartesian.const'
 
 /**
- * Manages interactive zoom / pan state for `<OrigamChartCartesian>`.
+ * Manages interactive zoom and pan state for `<OrigamChartCartesian>` as a closed range of
+ * category indices, kept inside clamping invariants.
  *
  * The zoom window is expressed as a closed `[zoomStart, zoomEnd]`
  * range of **category indices** (integers). The engine clips the

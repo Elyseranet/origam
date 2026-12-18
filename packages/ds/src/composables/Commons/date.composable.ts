@@ -81,6 +81,11 @@ export function createDate (options: IDateOptions | undefined, locale: ILocaleIn
  * useDate
  *
  * @description
+ * Returns the date adapter instance that the Date and DatePicker components use for all date
+ * arithmetic, built from the options injected by `createDate()` and the active locale. It
+ * throws when the options are missing, which means the app was not initialised through
+ * `createOrigam()`.
+ *
  * Recupere les options de date injectees par `createDate()` (cle
  * `ORIGAM_DATE_OPTIONS_KEY`) et la locale active (`useLocale()`), puis
  * retourne l'instance d'adaptateur de date (`createInstance`) que les

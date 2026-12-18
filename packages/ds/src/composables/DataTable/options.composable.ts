@@ -7,6 +7,10 @@ import { computed, Ref, watch } from 'vue'
  * useOptions
  *
  * @description
+ * Gathers pagination, sorting, grouping and search into one `options` object and emits
+ * `update:options` on `<origam-data-table>` at each real change, which is how a server-mode
+ * consumer learns it must reload. It returns nothing.
+ *
  * Regroupe pagination, tri, groupement et recherche en un seul objet
  * `options`, et emet `update:options` sur `<origam-data-table>` a chaque
  * changement reel. C'est le point unique par lequel un consommateur en mode

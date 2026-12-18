@@ -29,6 +29,9 @@ import { nextTick, onMounted, watch } from 'vue'
  * useSelectLink
  *
  * @description
+ * Bridges a navigation link (the value of `useLink`) to a selectable group item: when the link
+ * becomes active and is a real link, the item is selected on the next tick.
+ *
  * Relie un lien de navigation (`link`, la valeur retournee par `useLink`)
  * a un groupe selectionnable (`select`, ex. `useGroupItem`) : quand le
  * lien devient actif (route courante correspond a `link.isActive`) ET que

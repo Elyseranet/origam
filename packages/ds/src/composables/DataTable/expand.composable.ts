@@ -90,6 +90,9 @@ export function provideExpanded (props: IDataTableExpandProps): IDataTableProvid
  * useExpanded
  *
  * @description
+ * Consumer side of `provideExpanded`: returns the expansion state provided by the ancestor
+ * `<origam-data-table>`. It throws when no ancestor provided it.
+ *
  * Cote consommateur de `provideExpanded` : recupere l'etat de depliage fourni
  * par le `<origam-data-table>` ancetre.
  *

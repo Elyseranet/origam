@@ -12,6 +12,10 @@ import { mergeDeep } from '../../utils/Commons/commons.util'
  * useIcon
  *
  * @description
+ * Resolves an `icon` prop value into the component to render: follows aliases, picks the icon
+ * set, and falls back to `OrigamComponentIcon` when the value is missing. It throws when
+ * `createOrigam()` did not install the icon configuration.
+ *
  * Resout une valeur de prop `icon` en composant a rendre : suit les alias,
  * choisit le jeu, et retombe sur `OrigamComponentIcon` quand la valeur est
  * absente.

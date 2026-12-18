@@ -12,6 +12,10 @@ import { validatePattern } from '../../utils/Commons/validate-pattern.util'
  * useMask
  *
  * @description
+ * Reactive input-mask engine: keeps `masked`, `unmasked`, `isValid` and `complete` in sync
+ * with a source string and a mask configuration. Both accept refs, so it plugs straight into
+ * `props.modelValue` and `props.mask`.
+ *
  * Moteur de masque reactif : maintient `masked`, `unmasked`, `isValid` et
  * `complete` synchronises avec une chaine source (`modelValue`) et une
  * config de masque (possiblement polymorphe, resolue par

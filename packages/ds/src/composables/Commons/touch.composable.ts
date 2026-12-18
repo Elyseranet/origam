@@ -17,6 +17,10 @@ import { computed, onBeforeUnmount, onMounted, Ref, shallowRef } from 'vue'
  * useTouch
  *
  * @description
+ * Swipe-to-open and swipe-to-close touch gesture for a panel anchored to a side (`left`,
+ * `right`, `top`, `bottom`), such as a navigation drawer: it listens to touch events on
+ * `window`, starts only from the edge zone or from the open panel, and toggles `isActive`.
+ *
  * Geste tactile swipe-to-open/close pour un panneau ancre a un `position`
  * (`left|right|top|bottom`, ex. Navigation Drawer) : ecoute
  * `touchstart`/`touchmove`/`touchend` sur `window`, ne se declenche que si

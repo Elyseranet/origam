@@ -73,6 +73,7 @@ import { DB_ENV, DOC_KIND_DIRS, DOC_KINDS, DOC_META_KEYS, DOC_SAMPLE } from '../
 import { DocEntry, DocSyncRun } from '../src/server/db/entities/index.ts'
 import { fixtureHash, syncDocCategories, syncFixtures, writeMeta } from '../src/utils/doc-fixture-sync.util.ts'
 import { parseSamplePercent, sampleFixtureRecords } from '../src/utils/doc-fixture-sample.util.ts'
+import { jsDocLede } from '../src/utils/jsdoc-block.util.ts'
 import { ROLLBACK, RESYNC_POLICY, FILE_DOMAINS } from '../src/consts/doc-sync.const.ts'
 
 const { getInternalComponentNames, pascalToKebab } = await import(
@@ -216,9 +217,21 @@ async function runResync (manager) {
             if (policy.adoptRenamed) src.slug = await adoptRenamedSlug(manager, kind, src, seen)
             // util: extract exposes `returnType`; normalise to the _DOC `returns` shape.
             // A composable already carries a NAMED `returns[]` — leave it alone.
-            const doc = kind === 'util' ? { ...src, returns: { type: src.returnType } } : src
+            let doc = kind === 'util' ? { ...src, returns: { type: src.returnType } } : src
+            let opts = policy
+            if (policy.jsdoc) {
+                // JSDoc wins (#602): description + examples, each claimed only when the JSDoc carries one.
+                const lede = jsDocLede(src.jsdoc ?? '')
+                const examples = (src.jsdocExamples ?? []).map(e => ({ titleFallback: e.title, code: e.code, lang: e.lang }))
+                doc = { ...src, descriptionFallback: lede || undefined, examples }
+                opts = {
+                    ...policy,
+                    entryCols: lede ? policy.entryCols : policy.entryCols.filter(c => c !== 'description_fallback'),
+                    examples: examples.length > 0,
+                }
+            }
             const record = mapDoc(kind, doc)
-            const r = await ingestSrc(manager, record, policy)
+            const r = await ingestSrc(manager, record, opts)
             add(c, r); add(total, r)
             if (verboseFlag) console.log(`  ${kind}/${record.entry.slug}: +${r.created} ~${r.updated} =${r.unchanged} ⌀${r.orphaned}`)
         }

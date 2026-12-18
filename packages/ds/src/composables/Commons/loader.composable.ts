@@ -10,6 +10,10 @@ export type { IResolvedLoader } from '../../interfaces/Commons/loader.interface'
  * useLoader
  *
  * @description
+ * Resolves the polymorphic `loading` prop (`boolean`, number or `TLoaderConfig`) into a
+ * normalised descriptor: `loaderClasses`, `isLoading` and the `loaderConfig` the component
+ * uses to mount the right renderer, with a default kind chosen by each consumer.
+ *
  * Resout la prop polymorphe `loading` (`boolean | number | TLoaderConfig`)
  * en un descripteur normalise : `loaderClasses` (`{name}--loading`),
  * `isLoading` (booleen), et `loaderConfig` (kind, `modelValue`,

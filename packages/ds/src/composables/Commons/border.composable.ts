@@ -127,6 +127,10 @@ function pushEdgeDeclarations (
  * useBorder
  *
  * @description
+ * Resolves the `border` prop (boolean, width keyword, direction, number or a full border
+ * string) into utility classes and inline border declarations, with standalone `borderColor`
+ * and `borderStyle` and per-axis and per-side overrides.
+ *
  * Precedence rule (issue #215) — SPECIFIC beats GLOBAL, always in this
  * order, enforced purely by PUSH ORDER onto the `styles` array (later
  * declarations win within the same inline `style` attribute — this holds

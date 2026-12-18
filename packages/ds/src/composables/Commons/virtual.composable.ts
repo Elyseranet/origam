@@ -22,6 +22,10 @@ import { computed, nextTick, onMounted, onScopeDispose, ref, Ref, shallowRef, wa
  * useVirtual
  *
  * @description
+ * List virtualisation: renders only the visible slice of `items` (`computedItems`), keeps
+ * per-index `offsets` and top and bottom padding that simulate the full list height, and
+ * recomputes the window on scroll and when the container resizes.
+ *
  * Virtualisation de liste : ne rend que la tranche `[first, last[` de
  * `items` réellement visible (`computedItems`), en maintenant des
  * `offsets` par index (recalcules via `updateOffsets`, debattus) et un

@@ -11,6 +11,9 @@ import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.u
  * useDensity
  *
  * @description
+ * Turns `props.density` (or a density ref) into a `{name}--density-{value}` utility class.
+ * Only values of the predefined density catalogue emit a class; anything else is ignored.
+ *
  * Traduit `props.density` (ou un `Ref` de densite passe directement) en une
  * classe utilitaire `{name}--density-{valeur}` — `name` par defaut le nom
  * kebab-case du composant courant, surchargeable pour un enfant qui

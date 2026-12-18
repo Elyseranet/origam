@@ -100,6 +100,10 @@ export function resolveHeightPx (height: number | string): number {
  * useSheetSwipe
  *
  * @description
+ * Drag gesture of an `<origam-sheet>`: follows the finger on the element or on its handle,
+ * then snaps to the nearest snap point on release. Snap points are sorted by increasing height
+ * before use.
+ *
  * Geste de glissement d'un `<origam-sheet>` : suit le doigt sur l'element ou
  * sur sa poignee, puis s'aimante au point d'accroche le plus proche a la
  * relache.
