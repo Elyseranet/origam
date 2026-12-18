@@ -159,22 +159,19 @@ describe('OrigamChartHeatmap — colorScheme has no effect (#426)', () => {
     })
 })
 
-describe('OrigamChartMap — colorScheme has no effect (#426)', () => {
-    it('does not warn when colorScheme is not passed', () => {
+describe('OrigamChartMap — colorScheme is consumed (#1766)', () => {
+    it('does not warn, with or without colorScheme', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-        mountOrigam(OrigamChartMap, {series: mapSeries})
+        mountOrigam(OrigamChartMap, { series: mapSeries })
+        mountOrigam(OrigamChartMap, { series: mapSeries, colorScheme: ['#111111', '#222222'] })
         expect(colorSchemeWarnings(warn)).toHaveLength(0)
         warn.mockRestore()
     })
 
-    it('warns once naming the component and the gradient / lineColor reason', () => {
-        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-        mountOrigam(OrigamChartMap, {series: mapSeries, colorScheme: ['#111111', '#222222']})
-        mountOrigam(OrigamChartMap, {series: mapSeries, colorScheme: ['#111111', '#222222']})
-        const warnings = colorSchemeWarnings(warn)
-        expect(warnings).toHaveLength(1)
-        expect(warnings[0]).toContain('OrigamChartMap')
-        expect(warnings[0]).toContain('colorRange')
-        warn.mockRestore()
+    it('colorScheme drives the gradient stops; an explicit colorRange wins', () => {
+        const stops = (props: object) => mountOrigam(OrigamChartMap, { series: mapSeries, ...props })
+            .findAll('#origam-map-legend-gradient stop').map(w => w.attributes('style'))
+        expect(stops({ colorScheme: ['#111111', '#222222'] }).join()).toMatch(/#111111[\s\S]*#222222|rgb\(17, 17, 17\)[\s\S]*rgb\(34, 34, 34\)/)
+        expect(stops({ colorScheme: ['#111111', '#222222'], colorRange: ['#333333', '#444444'] }).join()).not.toMatch(/#111111|rgb\(17, 17, 17\)/)
     })
 })

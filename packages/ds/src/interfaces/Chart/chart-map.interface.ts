@@ -96,7 +96,7 @@ export interface IChartMapProps extends IChartBaseProps {
      * Colour gradient endpoints for choropleth mode.
      * First colour = min value; second colour = max value.
      * Supports intent names and raw CSS strings.
-     * Default `['info', 'danger']`.
+     * Default `['info', 'danger']`, or the first two `colorScheme` entries when set.
      */
     colorRange?: [TIntent | string, TIntent | string]
     /**

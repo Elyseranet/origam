@@ -58,11 +58,11 @@
 					>
 						<stop
 								offset="0%"
-								:style="{ stopColor: resolveColor(colorRange[0]) }"
+								:style="{ stopColor: resolveColor(effectiveColorRange[0]) }"
 						/>
 						<stop
 								offset="100%"
-								:style="{ stopColor: resolveColor(colorRange[1]) }"
+								:style="{ stopColor: resolveColor(effectiveColorRange[1]) }"
 						/>
 					</linearGradient>
 				</defs>
@@ -127,7 +127,7 @@
 							:cx="node.x"
 							:cy="node.y"
 							:r="nodeRadius"
-							:style="{ fill: resolveColor(lineColor) }"
+							:style="{ fill: resolveColor(effectiveLineColor) }"
 							:data-cy="`origam-chart-map-node-${ node.key }`"
 					/>
 				</g>
@@ -217,6 +217,7 @@
 	import { useChartSize } from '../../composables/Chart/chart-size.composable'
 	import { useChartAnimationStyle } from '../../composables/Chart/chart-animation.composable'
 	import { useChartRoving } from '../../composables/Chart/chart-roving.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 	import { useUnsupportedProp } from '../../composables/Commons/unsupportedProp.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
@@ -274,7 +275,7 @@
 		title: undefined,
 		subtitle: undefined,
 		colorRange: () => ['info', 'danger'],
-		defaultCountryFill: 'rgba(0,0,0,0.08)',
+		defaultCountryFill: 'color-mix(in srgb, currentColor 8%, transparent)',
 		borderColor: 'neutral',
 		lineColor: 'primary',
 		nodeRadius: 4,
@@ -379,28 +380,30 @@
 	const choroplethColorFor = (value: number, minVal: number, maxVal: number): string => {
 		const range = maxVal - minVal
 		const pct = range === 0 ? 0 : Math.round(((value - minVal) / range) * 100)
-		const start = resolveColor(props.colorRange[0])
-		const end = resolveColor(props.colorRange[1])
+		const start = resolveColor(effectiveColorRange.value[0])
+		const end = resolveColor(effectiveColorRange.value[1])
 		return `color-mix(in srgb, ${ end } ${ pct }%, ${ start })`
 	}
 
 	/*********************************************************
-	 * useUnsupportedProp
+	 * colorScheme (#1766)
 	 *
 	 * @description
-	 * ⛔ #426 — `colorScheme` is inherited from `IChartBaseProps` but has no
-	 * effect here: choropleth colour is a CONTINUOUS gradient (`colorRange`),
-	 * and flight-routes colour is a single `lineColor` overridable per route —
-	 * neither mode has a per-series identity a rotating discrete palette could
-	 * drive. See #426 decision: neither wiring a fake behaviour nor removing
-	 * the prop — warn instead.
+	 * `colorScheme` drives the map when the dedicated prop was not passed:
+	 * `colorRange` = first two entries (one entry = flat gradient), and
+	 * `lineColor` = first entry. An explicit `colorRange` / `lineColor` wins.
+	 * `withDefaults` always fills both, hence `usePassedProps`.
 	 ********************************************************/
-	useUnsupportedProp(
-		'OrigamChartMap',
-		'colorScheme',
-		'colour is a continuous gradient (colorRange, choropleth mode) or a single lineColor (flight-routes mode) — a rotating discrete palette does not apply to either.',
-		() => !!props.colorScheme?.length
-	)
+	const wasPassed = usePassedProps(props, 'OrigamChartMap')
+	const effectiveColorRange = computed<[TIntent | string, TIntent | string]>(() => {
+		const { colorScheme: scheme, colorRange } = props
+		if (!wasPassed('colorRange') && scheme?.length) return [scheme[0], scheme[1] ?? scheme[0]]
+		return colorRange
+	})
+	const effectiveLineColor = computed(() => {
+		const { colorScheme: scheme, lineColor } = props
+		return (!wasPassed('lineColor') && scheme?.length) ? scheme[0] : lineColor
+	})
 
 	/*********************************************************
 	 * Choropleth data
@@ -508,7 +511,7 @@
 
 			const stroke = datum.color
 				? resolveColor(datum.color)
-				: resolveColor(props.lineColor)
+				: resolveColor(effectiveLineColor.value)
 
 			return [{
 				index,
