@@ -38,7 +38,9 @@ const GUARDS = FIXTURE_FILES
     ? FIXTURE_FILES.split(',').map((file, i) => ({ name: `fixture-${i}`, file, covers: '(fixture — test-only, RUN_GUARDS_FIXTURE_FILES)' }))
     : [
         // #824 — judges WHETHER a CI job runs a spec (a green spec nobody launches protects nothing: #810).
-        { name: 'spec-coverage', file: join(HERE, 'audit-spec-coverage.mjs'), covers: 'specs executees par un job de CI, ou enregistrees comme ne l\'etant pas' }
+        { name: 'spec-coverage', file: join(HERE, 'audit-spec-coverage.mjs'), covers: 'specs executees par un job de CI, ou enregistrees comme ne l\'etant pas' },
+        // #1491 — networkidle ne resout jamais sous dev server (WS HMR) et ne prouve pas l'hydratation.
+        { name: 'no-networkidle', file: join(HERE, 'audit-no-networkidle.mjs'), covers: 'aucun networkidle executable dans packages/tests (utiliser waitForHydration)' }
     ]
 
 const GUARD_TIMEOUT_MS = Number(process.env.RUN_GUARDS_TIMEOUT_MS) || 300_000
