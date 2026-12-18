@@ -9,6 +9,10 @@ import { transformListItem, transformListItems } from '../../utils/List/list-ite
  * useItems
  *
  * @description
+ * Normalises `props.items` (strings, objects, custom `itemTitle` and `itemValue`) into
+ * internal list items, and provides `transformIn` and `transformOut` to convert between the
+ * raw v-model and those items. It backs Select, Autocomplete and Combobox.
+ *
  * Normalise `props.items` (formats varies : chaine, objet, `itemTitle`/
  * `itemValue` custom…) en `IInternalListItem[]` via `transformListItems`,
  * et fournit `transformIn`/`transformOut` pour convertir entre le

@@ -5,6 +5,10 @@ import { useMediaPlayer } from '../Media/use-media-player.composable'
 import type { IAudioPlayerMethods, IAudioPlayerState, IUseOrigamAudioPlayerOptions } from '../../interfaces/Audio/audio-player.interface'
 
 /**
+ * Headless audio player: a typed wrapper around `useMediaPlayer` that exposes a typed
+ * `audioRef` (`HTMLAudioElement`) and reserves a stable home for future audio-specific
+ * features such as waveform analysis or Web Audio wiring.
+ *
  * Headless audio player composable. Today this is a trivial wrapper
  * around `useMediaPlayer` — `HTMLAudioElement` does not expose any
  * extra state or method beyond the media-shared baseline (no

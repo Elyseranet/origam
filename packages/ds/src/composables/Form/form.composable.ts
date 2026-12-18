@@ -11,6 +11,10 @@ import { consoleWarn } from '../../utils/Commons/console.util'
  * useForm
  *
  * @description
+ * State of an `<origam-form>`: aggregates the fields that register with it and exposes the
+ * form-wide validation, `reset` and `resetValidation`. Validity is delegated to the fields, so
+ * a field added dynamically takes part without the form knowing it in advance.
+ *
  * Etat d'un `<origam-form>` : agrege les champs qui s'y enregistrent et
  * expose la validation d'ensemble, `reset` et `resetValidation`.
  *

@@ -6,6 +6,9 @@ import { warnUnsupportedProp } from '../../utils/Commons/color.util'
  * useUnsupportedProp
  *
  * @description
+ * Warns once, in development only, that a prop a component declares has no effect on it. It
+ * serves the whole catalogue; the Chart family was its first consumer.
+ *
  * Avertit, une fois et en developpement seulement, qu'une prop declaree par un
  * composant n'a aucun effet sur lui. Sert tout le catalogue ; la famille Chart
  * en fut le premier consommateur.

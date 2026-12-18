@@ -7,6 +7,10 @@ import type { IUseAudioProps } from '../../interfaces/Commons/audio.interface'
  * useAudio
  *
  * @description
+ * Drives an `<audio>` element from `props.playAudio` and exposes frequency data (`audioData`,
+ * read from a Web Audio `AnalyserNode`) refreshed on every animation frame while it plays, for
+ * audio visualisers.
+ *
  * Pilote un `<audio>` via `props.playAudio` (play/pause) et expose des
  * donnees de frequence (`audioData`, via un `AnalyserNode` du Web Audio
  * API) rafraichies a chaque frame (`requestAnimationFrame`) tant que la

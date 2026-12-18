@@ -5,6 +5,10 @@ import { defer, noop } from '../../utils/Commons/commons.util'
  * useDelay
  *
  * @description
+ * Delays the opening and closing of a floating component according to `props.openDelay` and
+ * `props.closeDelay`, then calls back with `true` or `false`. Each call cancels the pending
+ * delay, so a quick enter and leave never fires a stale state change.
+ *
  * Temporise l'ouverture/fermeture d'un composant flottant selon
  * `props.openDelay` / `props.closeDelay` (via `defer`), et invoque `cb`
  * avec `true`/`false` une fois le delai ecoule. `useActivator` s'en sert

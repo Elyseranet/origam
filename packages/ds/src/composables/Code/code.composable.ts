@@ -202,7 +202,8 @@ function resolveLang (lang: string, hasCustomHighlighter: boolean, extraLangs?: 
 }
 
 /**
- * Public hook — see `IUseCodeReturn` for the surface contract.
+ * Singleton syntax highlighter backed by shiki, loaded lazily on the first highlight call to
+ * keep the initial bundle small, with an LRU cache of the rendered HTML.
  *
  * `inject(ORIGAM_CODE_KEY)` below is called synchronously here, which is
  * only valid while THIS function runs during a component's `setup()`

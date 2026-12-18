@@ -155,6 +155,9 @@ export function provideSelection (
  * useSelection
  *
  * @description
+ * Consumer side of `provideSelection`: returns the selection state provided by the ancestor
+ * `<origam-data-table>`. It throws when no ancestor provided it.
+ *
  * Cote consommateur de `provideSelection` : recupere l'etat de selection
  * fourni par le `<origam-data-table>` ancetre.
  *

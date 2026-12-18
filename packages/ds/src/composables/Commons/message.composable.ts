@@ -6,6 +6,10 @@ import type { IMessageProps } from '../../interfaces/Commons/message.interface'
  * useMessage
  *
  * @description
+ * Resolves the messages shown under a field container by priority: external errors first, then
+ * `props.hint`, then `props.messages`. `hasMessages` is true as soon as any source exists,
+ * including the `#message` slot.
+ *
  * Resout les messages a afficher sous un conteneur de champ par ordre de
  * priorite : `props.errorMessages`/`otherMessages` (erreurs externes, ex.
  * validation) d'abord, sinon `props.hint`, sinon `props.messages`.

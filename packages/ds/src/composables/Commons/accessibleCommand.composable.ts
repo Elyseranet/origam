@@ -7,8 +7,8 @@ import { warnMissingAccessibleName } from '../../utils/Commons/a11y.util'
  * useAccessibleCommand
  *
  * @description
- * ⛔ issues #747 / #653 / #660 — the ONE place the design system decides
- * whether a non-native element may claim `role="button"`.
+ * The one place the design system decides whether a non-native element may claim
+ * `role="button"`: it never emits an ARIA role it cannot name, and never invents the name.
  *
  * The three tickets are three readings of the same defect: the DS puts an
  * ARIA claim on an element it has no name for. `useAdjacent` /

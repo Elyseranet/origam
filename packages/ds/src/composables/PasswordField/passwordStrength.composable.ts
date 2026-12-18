@@ -47,6 +47,11 @@ import type { TPasswordStrengthScore } from '../../types/PasswordField/password-
  * computeStrength
  *
  * @description
+ * Pure function, not a composable despite its location: scores a password and returns `{
+ * score, level }`, where `level` is a `PASSWORD_STRENGTH_LEVEL`. The score adds independent
+ * criteria (minimum length, strong length, digits, mixed case); an empty, `null` or
+ * `undefined` input gives 0.
+ *
  * Fonction PURE — pas un composable malgre son emplacement. Note un mot de
  * passe et retourne `{ score, level }`, ou `level` est une valeur de
  * `PASSWORD_STRENGTH_LEVEL`.

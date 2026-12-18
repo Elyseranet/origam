@@ -116,6 +116,10 @@ function resolveBgRole (isHover: boolean, isActive: boolean, hoverHasOwnBg: bool
  * useStateEffect
  *
  * @description
+ * One composable for the visual axes a surface component repeats (color, bgColor, border,
+ * borderColor, rounded, elevation, padding, margin, gap, opacity), resolved state-aware from
+ * the hover, active and disabled states, each with classes and styles.
+ *
  * Composable unique remplacant la chaine `useColorEffect` +
  * `useBorder` + `useRounded` + `useElevation` + `usePadding` + `useMargin`
  * que chaque composant visuel devait repeter. Lit les etats `isHover`/

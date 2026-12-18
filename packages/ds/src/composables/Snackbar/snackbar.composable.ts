@@ -10,6 +10,9 @@ import {
  * useCountdown
  *
  * @description
+ * Reactive countdown: exposes `time` (milliseconds left) plus `start`, `clear` and `reset`.
+ * `start` accepts an element whose computed `transitionDuration` sets the tick step.
+ *
  * Compte a rebours reactif : expose `time` (millisecondes restantes) plus
  * `start`, `clear` et `reset`. `start` accepte un element optionnel dont la
  * `transitionDuration` calculee fixe le PAS du compteur — cadencer le tic sur

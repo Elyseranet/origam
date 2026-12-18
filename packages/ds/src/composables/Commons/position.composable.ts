@@ -8,6 +8,10 @@ import { computed } from 'vue'
  * usePosition
  *
  * @description
+ * Turns `props.position` (`absolute`, `fixed`, `relative`, `sticky`, `static`) into a
+ * `{name}--{position}` class, and emits an inline declaration for each of `top`, `bottom`,
+ * `left` and `right` that is set, through `convertToUnit`.
+ *
  * `positionClasses` traduit `props.position` (`'absolute'|'fixed'|'relative'|'sticky'|'static'`)
  * en classe `{name}--{position}`. `positionStyles` emet une declaration
  * inline par cote present parmi `top`/`bottom`/`left`/`right`.

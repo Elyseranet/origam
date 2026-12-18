@@ -7,6 +7,9 @@ import { ExtractPropTypes } from "vue"
 /*********************************************************
  * useProps
  *
+ * Returns `filterProps`, which picks from a props object only the keys a component declares,
+ * so a wrapper can forward its resolved props to an internal root component.
+ *
  * ## The template-ref forwarding pattern, and its one-tick delta
  *
  * 39 components (68 call sites, re-derive with

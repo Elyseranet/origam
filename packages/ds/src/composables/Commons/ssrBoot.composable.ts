@@ -7,6 +7,9 @@ import { computed, onMounted, onScopeDispose, readonly, shallowRef } from 'vue'
  * useSsrBoot
  *
  * @description
+ * Prevents a flash of CSS transition between the SSR render and hydration: `ssrBootStyles`
+ * forces `transition: none` until `isBooted` flips, one animation frame after mount.
+ *
  * Empeche un flash de transition CSS entre le rendu SSR et l'hydratation :
  * tant que `isBooted` est faux, `ssrBootStyles` force `transition: none
  * !important`. `isBooted` bascule a `true` un frame apres le montage

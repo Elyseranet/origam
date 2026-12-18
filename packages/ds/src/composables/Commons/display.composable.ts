@@ -12,6 +12,10 @@ import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.u
  * useDisplay
  *
  * @description
+ * Component-side access to the global display instance (created by `createDisplay()`), with a
+ * per-component `mobile` and `displayClasses` when `props.mobileBreakpoint` overrides the
+ * global threshold. It throws when the app was not initialised through `createOrigam()`.
+ *
  * Cote composant : lit l'instance de display globale (injectee sous
  * `ORIGAM_DISPLAY_KEY`, creee par `createDisplay()`) et y superpose un
  * `mobile`/`displayClasses` propre au composant quand `props.mobileBreakpoint`

@@ -5,6 +5,9 @@ import { effectScope, onScopeDispose, watch } from 'vue'
  * useToggleScope
  *
  * @description
+ * Runs a function inside a dedicated effect scope while a reactive boolean is true, and stops
+ * that scope (and every effect created in it) as soon as the boolean turns false.
+ *
  * Execute `fn` dans un `EffectScope` dedie tant que `source` (un booleen
  * reactif) est vrai, et arrete ce scope (`scope.stop()` — donc tous les
  * effets/watchers crees a l'interieur de `fn`) des que `source` repasse a

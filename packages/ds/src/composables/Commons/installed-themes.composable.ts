@@ -8,6 +8,10 @@ import type { TInstalledThemes } from '../../types/Commons/installed-theme.type'
  * useInstalledThemes
  *
  * @description
+ * Lists the brand themes installed through `createOrigam({ themes })`: one entry per distinct
+ * brand name, each with the modes it was installed for. It returns an empty array, never
+ * `undefined`, when no theme is installed.
+ *
  * Retourne la liste des themes de marque installes via
  * `createOrigam({ themes })` — une entree par `name` de marque distincte,
  * chacune listant les modes concrets pour lesquels elle a ete installee.

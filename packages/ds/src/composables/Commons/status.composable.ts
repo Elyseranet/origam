@@ -19,6 +19,10 @@ const STATUS_TO_INTENT: Record<string, TColor> = {
  * useStatus
  *
  * @description
+ * Turns `props.status` (`success`, `info`, `warning`, `error`) into an icon, its position, a
+ * `{name}--{status}` class and a forced color intent that `color` and `bgColor` cannot
+ * override.
+ *
  * Traduit `props.status` (`success|info|warning|error`) en icone
  * (`$success`, `$error`…), position (`prependIcon`/`appendIcon`/`icon`
  * selon `statusIconPosition`), classe `{name}--{status}` et intention de

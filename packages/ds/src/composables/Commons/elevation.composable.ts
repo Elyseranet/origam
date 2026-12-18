@@ -92,6 +92,10 @@ function warnBgColorUsage (bgColor: TColor) {
  * useElevation
  *
  * @description
+ * Turns `elevation` (a native rung from `'none'` to `'3xl'`, a Material number from 0 to 24,
+ * or a custom `box-shadow`) into `elevationClasses` and `elevationStyles`, both emitted in
+ * parallel.
+ *
  * Traduit `elevation` (`TElevation` : soit un echelon origam natif
  * `'none'|'xs'|'sm'|'md'|'lg'|'xl'|'2xl'|'3xl'`, soit un nombre Material
  * `0..24`, soit un `box-shadow` custom en clair) en `elevationClasses`

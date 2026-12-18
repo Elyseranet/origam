@@ -17,6 +17,9 @@ function isUtilityMarginScale (value: unknown): value is string {
  * useMargin
  *
  * @description
+ * Resolves the `margin` prop (shorthand, axis and per-side overrides) into utility classes and
+ * inline declarations, with the same precedence grammar as `useBorder` and `usePadding`.
+ *
  * Precedence rule — SPECIFIC beats GLOBAL, always in this order, enforced
  * purely by PUSH ORDER onto the `styles` array (later declarations win
  * within the same inline `style` attribute — this holds even across

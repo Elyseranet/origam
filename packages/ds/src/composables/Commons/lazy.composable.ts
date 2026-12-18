@@ -4,6 +4,10 @@ import { computed, Ref, shallowRef, watch } from 'vue'
  * useLazy
  *
  * @description
+ * Lazy rendering of the content of a floating or conditional component: `hasContent` becomes
+ * true on the first activation (or immediately with `props.eager`) and stays true afterwards,
+ * so the content is mounted once and kept.
+ *
  * Rendu paresseux du contenu d'un composant flottant/conditionnel :
  * `hasContent` ne devient vrai qu'apres la PREMIERE activation de
  * `active` (ou immediatement si `props.eager`), et reste vrai ensuite

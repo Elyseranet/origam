@@ -1004,6 +1004,11 @@ const niceStep = (range: number, count: number): number => {
 }
 
 /**
+ * Stateless SVG chart engine for `<OrigamChart>`: produces the viewBox, the pixel-mapping
+ * scales, the gridline ticks, the per-series path, rect and circle descriptors, the resolved
+ * legend entries and the shared hover state. Every input is a thunk, so it can be driven from
+ * props or a store without re-instantiation.
+ *
  * Stateless chart engine. Produces every render-time descriptor
  * `<OrigamChart>` needs:
  *

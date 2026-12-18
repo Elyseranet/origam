@@ -32,6 +32,11 @@ export function createGoTo (
  * useGoTo
  *
  * @description
+ * Returns a `go(target, options)` function that scrolls to a component, an element, a selector
+ * or a position, vertically by default, with `go.horizontal(...)` for the horizontal axis. RTL
+ * is read from the nearest provider, so a local `<OrigamThemeProvider>` can invert it for a
+ * subtree.
+ *
  * Retourne une fonction `go(target, options)` qui scrolle vers un
  * composant, un element, un selecteur ou une position (`scrollTo` util),
  * verticalement par defaut. `go.horizontal(...)` est la meme fonction en

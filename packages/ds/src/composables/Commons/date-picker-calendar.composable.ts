@@ -10,6 +10,10 @@ import { getWeek } from '../../utils/Commons/date.util'
  * useDatePickerCalendar
  *
  * @description
+ * Derives a calendar's day grid (week or month) from `props`: the selected date model,
+ * independently drivable year and month, and enriched days (`daysInMonth`, `daysInWeek`)
+ * carrying their status (today, selected, adjacent, disabled, hidden).
+ *
  * Derive la grille de jours d'un calendrier (semaine ou mois) a partir de
  * `props` : modele de date(s) selectionnee(s) (`model`, toujours un
  * tableau via `useVModel`), annee/mois pilotables independamment

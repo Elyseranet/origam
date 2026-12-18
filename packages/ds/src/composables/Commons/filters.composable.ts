@@ -10,6 +10,10 @@ import { filterItems } from '../../utils/Commons/filters.util'
  * useFilter
  *
  * @description
+ * Reactively filters `items` by a `query` and the filter props (`filterKeys`, `filterMode`,
+ * `customFilter`, `noFilter`). It exposes `filteredItems`, `filteredMatches` and
+ * `getMatches(item)` so List, Select and Autocomplete can highlight the matching portions.
+ *
  * Filtre reactivement `items` selon `query` (Ref ou getter) et les props de
  * filtre (`filterKeys`, `filterMode`, `customFilter`, `noFilter`), en
  * deleguant le matching a `filterItems` (util). Expose `filteredItems`,

@@ -6,6 +6,11 @@ import { useResizeObserver } from '../Commons/resizeObserver.composable'
  * useChartSize
  *
  * @description
+ * Measures the chart's drawing surface (the rendered box of the element carrying `resizeRef`)
+ * so the `viewBox` follows the container instead of a constant. It renders `fallback` until
+ * something is measured (SSR, before mount, empty box), and its `aspectRatio` mode keeps
+ * radial charts, gauges and maps undistorted.
+ *
  * Dimensions de la surface de dessin d'un chart (#1317) : la boite
  * rendue de l'element portant `resizeRef`, afin que `viewBox` suive le
  * conteneur au lieu d'une constante. Tant que rien n'est mesure (SSR,

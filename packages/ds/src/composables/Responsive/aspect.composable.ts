@@ -7,6 +7,9 @@ const isUsableRatio = (value: number) => Number.isFinite(value) && value > 0
 /*********************************************************
  * useAspectRatio
  *
+ * Emits the native CSS `aspect-ratio` declaration of a responsive root box, replacing the
+ * former padding-percentage hack.
+ *
  * Emits the native CSS `aspect-ratio` declaration for the root box.
  *
  * #709 — this used to be the classic padding-percentage hack: an empty

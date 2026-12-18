@@ -2,6 +2,9 @@
  * useThrottleFn
  *
  * @description
+ * Limits a function to one call every `wait` milliseconds, leading edge: the first call of a
+ * window runs immediately and the following ones in the same window are dropped, never queued.
+ *
  * Limite `fn` a un appel toutes les `wait` ms — pattern LEADING-edge :
  * le premier appel dans une fenetre passe immediatement, les suivants
  * dans la meme fenetre sont ignores (pas mis en file). Contrairement a

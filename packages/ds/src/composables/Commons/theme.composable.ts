@@ -57,6 +57,11 @@ function applyModeToDocument (resolvedMode: TModeResolved) {
  * useTheme
  *
  * @description
+ * Shared reactive handle on the two independent theming axes: the brand (`data-theme`) with
+ * `theme`, `setTheme`, `resolved` and `toggle`, and the light or dark mode (`data-mode`) with
+ * `mode`, `setMode`, `resolvedMode` and `toggleMode`. Each setter persists to `localStorage`
+ * and applies the attribute on `<html>`.
+ *
  * Handle reactif partage (singleton) sur DEUX axes de theming
  * independants : `theme`/`setTheme`/`resolved`/`toggle` pour la marque
  * (`data-theme`, `'auto'|'light'|'dark'|string`), et `mode`/`setMode`/

@@ -10,6 +10,10 @@ export type { IUseSnackbarGroupOptions, IUseSnackbarGroupReturn } from '../../in
  * useSnackbarGroup
  *
  * @description
+ * Public API of the snackbar stack: returns `items`, `notify`, `dismiss` and `dismissAll` for
+ * a named stack. The `items` ref is shared with the matching `<OrigamSnackbarGroup id="…">`,
+ * so each call with the same `id` reads and writes the same list.
+ *
  * Public API. Returns an interface to push / pop items
  * from a named stack. The returned `items` ref is the
  * same reactive reference shared with the matching

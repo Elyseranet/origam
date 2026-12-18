@@ -9,6 +9,10 @@ import { convertToUnit, toKebabCase } from '../../utils/Commons/commons.util'
  * useDimension
  *
  * @description
+ * Turns the six `IDimensionProps` (`height`, `maxHeight`, `maxWidth`, `minHeight`, `minWidth`,
+ * `width`) into inline CSS declarations through `convertToUnit`, which accepts numbers, CSS
+ * lengths, custom-property references and `aspect-ratio` shortcuts.
+ *
  * Traduit les six props de `IDimensionProps` (`height`, `maxHeight`,
  * `maxWidth`, `minHeight`, `minWidth`, `width`) en declarations CSS inline
  * (`dimensionStyles`, un tableau de chaines `"propriete: valeur"`) via

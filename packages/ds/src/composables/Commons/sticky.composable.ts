@@ -8,6 +8,10 @@ import type { CSSProperties } from 'vue'
  * useSticky
  *
  * @description
+ * Manual sticky positioning for an element taller than the viewport (a navigation drawer, for
+ * instance): a passive scroll listener tracks the direction, `isStuck` switches between top
+ * and bottom, and `stickyStyles` turns it into inline `top` and `bottom` declarations.
+ *
  * Cale `rootEl` en `sticky` manuel (via un listener `scroll` passif,
  * pas la propriete CSS `position: sticky`) contre le layout ambiant
  * (`layoutItemStyles.value.top`) : `isStuck` bascule entre `false`,

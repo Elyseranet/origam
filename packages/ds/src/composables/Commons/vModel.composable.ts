@@ -14,6 +14,11 @@ import { computed, MaybeRefOrGetter, ref, Ref, toRaw, toValue, watch } from 'vue
  * useVModel
  *
  * @description
+ * Generic v-model for any prop, not only `modelValue`: controlled when the parent provides
+ * both the prop and its `onUpdate:{prop}`, uncontrolled otherwise (internal state seeded from
+ * the prop or `defaultValue`), with `transformIn` and `transformOut` between the external and
+ * internal forms.
+ *
  * V-model generique pour n'importe quelle prop (pas seulement
  * `modelValue`) : detecte si `prop` est CONTROLE (le parent a fourni a la
  * fois la prop et son `onUpdate:{prop}`) ou NON CONTROLE (le composant

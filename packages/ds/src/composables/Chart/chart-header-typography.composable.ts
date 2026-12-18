@@ -6,8 +6,8 @@ import type { ITypographyProps } from '../../interfaces/Commons/typography.inter
 import { useTypography } from '../Commons/typography.composable'
 
 /**
- * useChartHeaderTypography — applies the shared `ITypographyProps` surface to a
- * chart's header (title + subtitle) at once.
+ * Applies the shared `ITypographyProps` surface to a chart's header (title and subtitle) in
+ * one go, through CSS variables bound on the chart root.
  *
  * Both the title and subtitle `<text>` of every chart read the GLOBAL
  * `--origam-chart__title---*` / `--origam-chart__subtitle---*` variables (their

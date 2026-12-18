@@ -122,6 +122,10 @@ export function readPersistedModeValue (): TMode {
  * useThemeState
  *
  * @description
+ * Read-only view of the theme and mode singleton: the refs and their resolved forms, with no
+ * watcher writing to `<html>` or `localStorage`. Use it in a component that only needs to
+ * react to a brand or mode change.
+ *
  * Lecture SEULE du singleton theme/mode : les refs et leurs formes resolues,
  * SANS le moindre watcher ecrivant sur `<html>` ni `localStorage`. C'est ce
  * qu'un composant utilise pour reagir a un changement de marque/mode (#1868) :
