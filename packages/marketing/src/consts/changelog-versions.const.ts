@@ -18,6 +18,20 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.31',
+        date: '2026-12-18',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25031.summary',
+        summaryFallback: '2 changes and 1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v25031.h1', textFallback: 'Les surcharges d\'une application regagnent sur le CSS par défaut des composants, quel que soit l\'ordre d\'injection des feuilles (#2017).' },
+            { type: 'changed', textKey: 'changelog.versions.v25031.h2', textFallback: 'Avatar, Btn, Field, Input et Kbd n\'émettent plus la classe utilitaire origam--text-* pour leur prop de taille.' },
+            { type: 'changed', textKey: 'changelog.versions.v25031.h3', textFallback: 'Un nouveau garde, unscoped-defaults, impose cette forme à toute nouvelle règle par défaut.' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.30',
         date: '2026-12-18',
         type: 'patch',

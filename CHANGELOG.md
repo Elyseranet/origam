@@ -16,6 +16,20 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.31] - 2026-12-18
+
+### Fixed
+- Les surcharges d'une application regagnent sur le CSS par défaut des composants, quel que soit l'ordre d'injection des feuilles (#2017). C'était une régression de la 2.50.28 : en mode lite, Nuxt injecte le CSS du DS après celui de l'app.
+  - Les règles par défaut des composants (la classe racine `.origam-x` et ses éléments `__y`, sans modificateur) ne sont plus scopées par Vue. Elles passent de la spécificité (0,2,0) à (0,1,0).
+  - Une surcharge d'app à (0,2,0), scopée ou globale, gagne désormais.
+  - Une surcharge globale à une seule classe (0,1,0) dépend toujours de l'ordre des feuilles.
+  - Les modificateurs, les états et la surcharge d'un composant enfant par son parent restent scopés.
+  - Mesuré : aucune différence sur 7 418 304 valeurs calculées (8 identités × 2 modes).
+
+### Changed
+- Avatar, Btn, Field, Input et Kbd n'émettent plus la classe utilitaire `origam--text-*` pour leur prop de taille. Leur règle par défaut déclare déjà `font-size`, et l'utilitaire ne peignait rien jusqu'ici.
+- Un nouveau garde, `unscoped-defaults`, impose cette forme à toute nouvelle règle par défaut.
+
 ## [2.50.30] - 2026-12-18
 
 ### Added
