@@ -28,7 +28,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
-      "description": "Colour gradient endpoints for choropleth mode.\nFirst colour = min value; second colour = max value.\nSupports intent names and raw CSS strings.\nDefault `['info', 'danger']`.",
+      "description": "Colour gradient endpoints for choropleth mode.\nFirst colour = min value; second colour = max value.\nSupports intent names and raw CSS strings.\nDefault `['info', 'danger']`, or the first two `colorScheme` entries when set.",
       "source": "types"
     },
     {
@@ -37,7 +37,7 @@
       "tsType": "\"neutral\" | \"primary\" | \"secondary\" | \"ghost\" | \"success\" | \"warning\" | \"danger\" | \"info\" | undefined",
       "runtimeType": null,
       "required": false,
-      "defaultValue": "rgba(0,0,0,0.08)",
+      "defaultValue": "color-mix(in srgb, currentColor 8%, transparent)",
       "hasFactoryDefault": false,
       "options": [
         "neutral",
@@ -250,7 +250,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
-      "description": "Palette used when a series does not pin its own `color`.\nPass intent strings (cycled in order) or raw CSS colours.\nDefault cycles through the 8 origam intents.\n\n⛔ #426 — has **no effect** on `OrigamChartBullet`,\n`OrigamChartCandlestick`, `OrigamChartHeatmap`, `OrigamChartMap`:\neach has its own colour model (uniform fill + range palette,\nbinary bullish/bearish, or continuous gradient) with no\nper-series identity axis for a rotating palette to drive.\nPassing it on those four warns once in dev builds (see\n`useUnsupportedProp`) instead of silently doing nothing.",
+      "description": "Palette used when a series does not pin its own `color`.\nPass intent strings (cycled in order) or raw CSS colours.\nDefault cycles through the 8 origam intents.\n\n⛔ #426 — has **no effect** on `OrigamChartBullet`,\n`OrigamChartCandlestick`, `OrigamChartHeatmap`: each has its own\ncolour model (uniform fill + range palette, binary bullish/bearish,\nor continuous gradient). Passing it on those warns once in dev builds\n(see `useUnsupportedProp`) instead of silently doing nothing.\n\n#1766 — `OrigamChartMap` reads it: first two entries become the\nchoropleth `colorRange`, first entry the `lineColor`, unless those\nprops are passed explicitly.",
       "source": "types"
     },
     {
