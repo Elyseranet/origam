@@ -100,8 +100,6 @@ export default defineNuxtConfig({
     ],
 
     origam: {
-        // #1130 — le module est `lite` par défaut. Le site reste en build complet : en lite, 3 shards e2e marketing sont rouges (home-themes, home-cta-sunset, marketing-playground-host), cause non isolée.
-        lite: false,
         // ⛔ Le site n'a PLUS de sélecteur de thème de marque : il rend toujours
         // `enso` (#1649, décision propriétaire ; il rendait `origam` depuis #1515,
         // 2026-11-26). `origam` reste la copie neutre du DS et la marque de
@@ -186,7 +184,17 @@ export default defineNuxtConfig({
         viewTransition: true
     },
 
+    // #2013 — en mode `lite` le CSS des composants DS n'est plus dans `entry.css` (charge en premier) mais par composant.
+    // Nuxt l'inlinait aussi dans le <body>, apres le CSS scope de la page parente : a specificite egale
+    // (`.origam-sheet[data-v]` vs `.home-themes__tile[data-v]`) le DS reprenait la main sur les surcharges du site.
+    // On n'inline que le CSS du site ; celui du DS reste en <link>, donc avant.
+    features: {
+        inlineStyles: (id?: string) => !/Origam[A-Za-z]*\.vue/.test(id ?? '')
+    },
+
     css: [
+        // Mode `lite` du module : la feuille MDI n'est plus injectee, le site utilise des classes `mdi-*`.
+        '@mdi/font/css/materialdesignicons.css',
         // Polices auto-hébergées (#761) — doit précéder les thèmes, qui se
         // contentent de référencer les familles par leur nom.
         '~/assets/css/fonts.css',
