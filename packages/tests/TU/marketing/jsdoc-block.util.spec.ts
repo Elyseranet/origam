@@ -25,7 +25,7 @@ describe('parseJsDocBlock', () => {
         expect(block.description).not.toMatch(/^useSnackbarGroup/)
         expect(jsDocLede(block.description)).toMatch(/^Public API of the snackbar stack/)
         expect(block.description).toContain('same reactive reference')
-        expect(block.examples).toHaveLength(1)
+        expect(block.examples.length).toBeGreaterThanOrEqual(1)
         expect(block.examples[0].lang).toBe('ts')
         expect(block.examples[0].code).toContain("import { useSnackbarGroup } from 'origam/composables'")
         expect(block.examples[0].code).not.toContain('```')

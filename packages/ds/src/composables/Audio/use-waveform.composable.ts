@@ -67,6 +67,32 @@ function normalisePeaks (out: Array<number>): Array<number> {
  * const src = ref('/track.mp3')
  * const { peaks, isComputing, error } = useWaveform(src, { bins: 200 })
  * ```
+ *
+ * @example Waveform thumbnail for a playlist track
+ * ```vue
+ * <script setup lang="ts">
+ * import { useWaveform } from 'origam/composables'
+ * import { ref } from 'vue'
+ *
+ * const src = ref('/tracks/song.mp3')
+ * const { peaks, isComputing, error } = useWaveform(src, { bins: 80 })
+ * </script>
+ *
+ * <template>
+ *   <div v-if="isComputing" class="skeleton" />
+ *   <div v-else-if="error" class="error">Failed to load waveform</div>
+ *   <svg v-else viewBox="0 0 80 32" width="160" height="32">
+ *     <rect
+ *       v-for="(peak, i) in peaks"
+ *       :key="i"
+ *       :x="i * 2"
+ *       y="0"
+ *       width="1"
+ *       :height="peak * 32"
+ *     />
+ *   </svg>
+ * </template>
+ * ```
  */
 export function useWaveform (
     srcRef: Ref<string | undefined | null>,

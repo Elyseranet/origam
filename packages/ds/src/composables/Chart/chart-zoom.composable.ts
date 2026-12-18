@@ -35,6 +35,51 @@ import {
  * zoomBy(0.2, 0.5)   // zoom in by 20 % around the centre of the window
  * zoomReset()        // back to the full range
  * ```
+ *
+ * @example Basic scroll-wheel zoom
+ * ```vue
+ * <script setup lang="ts">
+ * import { useChartZoom } from 'origam/composables'
+ *
+ * const categories = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
+ *
+ * const {
+ *   zoomStart,
+ *   zoomEnd,
+ *   isZoomed,
+ *   zoomReset,
+ *   zoomBy,
+ *   panBy,
+ *   WHEEL_ZOOM_STEP
+ * } = useChartZoom({ dataLength: () => categories.length })
+ *
+ * function onWheel(event: WheelEvent) {
+ *   event.preventDefault()
+ *   const delta = event.deltaY > 0 ? WHEEL_ZOOM_STEP : -WHEEL_ZOOM_STEP
+ *   zoomBy(delta, 0.5)
+ * }
+ * </script>
+ *
+ * <template>
+ *   <div @wheel.prevent="onWheel">
+ *     <span>Showing {{ zoomStart }} – {{ zoomEnd }}</span>
+ *     <button v-if="isZoomed" @click="zoomReset">Reset zoom</button>
+ *   </div>
+ * </template>
+ * ```
+ *
+ * @example Programmatic pan
+ * ```vue
+ * <script setup lang="ts">
+ * import { useChartZoom } from 'origam/composables'
+ *
+ * const { panBy, zoomTo } = useChartZoom({ dataLength: () => 12 })
+ *
+ * // Zoom in on months 2–5 then pan right by 1
+ * zoomTo(2, 5)
+ * panBy(1) // now shows [3, 6]
+ * </script>
+ * ```
  */
 export function useChartZoom(options: { dataLength: () => number }) {
     const zoomStart = ref<number>(0)

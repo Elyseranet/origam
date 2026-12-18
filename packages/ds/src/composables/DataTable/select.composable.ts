@@ -177,6 +177,25 @@ export function provideSelection (
  * const onHeaderCheckbox = () => selectAll(!allSelected.value)
  * const onRowCheckbox = (item: IDataTableItem) => toggleSelect(item)
  * ```
+ *
+ * @example Select-all header checkbox
+ * ```vue
+ * <script setup lang="ts">
+ * import { useSelection } from 'origam/composables'
+ *
+ * const { allSelected, someSelected, showSelectAll, selectAll } = useSelection()
+ * </script>
+ *
+ * <template>
+ *   <th v-if="showSelectAll">
+ *     <origam-checkbox
+ *       :model-value="allSelected"
+ *       :indeterminate="someSelected && !allSelected"
+ *       @update:model-value="selectAll"
+ *     />
+ *   </th>
+ * </template>
+ * ```
  ********************************************************/
 export function useSelection () {
     const data = inject(ORIGAM_DATA_TABLE_SELECT_KEY)

@@ -241,6 +241,7 @@ export async function ingestSrc (manager: EntityManager, record, opts: {
     collections?: string[]
     relations?: boolean
     examples?: boolean
+    consumers?: boolean
 } = {}) {
     const total = blankCounts()
     const { id, counts } = await upsertEntry(manager, record.entry, 'src', opts.entryCols ?? ENTRY_SRC)
@@ -252,6 +253,11 @@ export async function ingestSrc (manager: EntityManager, record, opts: {
     if (opts.relations ?? true) {
         const extendsRels = (record.relations ?? []).filter(r => r.rel_type === 'extends')
         bump(total, await reconcile(manager, 'relations', id, extendsRels, 'src', 'extends'))
+    }
+    if (opts.consumers) {
+        // Computed `used_by` edges (#602): scoped to that rel_type, so the curated `related` edges are never orphaned.
+        const usedBy = (record.relations ?? []).filter(r => r.rel_type === 'used_by')
+        bump(total, await reconcile(manager, 'relations', id, usedBy, 'src', 'used_by'))
     }
     return total
 }

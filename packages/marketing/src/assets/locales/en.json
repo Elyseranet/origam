@@ -809,6 +809,13 @@
                 "eyebrow": "Ecosystem",
                 "title": "Related composables",
                 "desc": "Other composables that pair naturally with this one."
+            },
+            "used_by": {
+                "eyebrow": "Ecosystem",
+                "title": "Used by",
+                "desc": "The components and composables of the design system that call this composable, read from the source code.",
+                "kind_component": "component",
+                "kind_composable": "composable"
             }
         }
     },

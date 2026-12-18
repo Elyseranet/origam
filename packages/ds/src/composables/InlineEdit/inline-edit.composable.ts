@@ -48,6 +48,58 @@ const toDraft = (value: unknown): string => {
  *     onConfirm: (v) => (model.value = v),
  * })
  * ```
+ *
+ * @example Basic inline edit field
+ * ```vue
+ * <script setup lang="ts">
+ * import { ref } from 'vue'
+ * import { useInlineEdit } from 'origam/composables'
+ *
+ * const model = ref('Hello world')
+ *
+ * const {
+ *   isEditing, draft, error, isPending,
+ *   edit, confirm, cancel, setValue
+ * } = useInlineEdit(model, {
+ *   validate: (v) => v.length >= 3 || 'Min 3 characters',
+ *   onConfirm: (v) => { model.value = v },
+ * })
+ * </script>
+ *
+ * <template>
+ *   <span v-if="!isEditing" @click="edit">{{ model }}</span>
+ *   <div v-else>
+ *     <input
+ *       :value="draft"
+ *       @input="setValue(($event.target as HTMLInputElement).value)"
+ *       @keydown.enter="confirm"
+ *       @keydown.escape="cancel"
+ *     />
+ *     <span v-if="error" role="alert">{{ error }}</span>
+ *     <span v-if="isPending">Validating…</span>
+ *   </div>
+ * </template>
+ * ```
+ *
+ * @example With async server validation
+ * ```vue
+ * <script setup lang="ts">
+ * import { ref } from 'vue'
+ * import { useInlineEdit } from 'origam/composables'
+ *
+ * const username = ref('alice')
+ *
+ * const { isEditing, draft, error, edit, confirm, cancel, setValue } =
+ *   useInlineEdit(username, {
+ *     validate: async (v) => {
+ *       const res = await fetch(`/api/check-username?q=${v}`)
+ *       const { available } = await res.json()
+ *       return available || 'Username already taken'
+ *     },
+ *     onConfirm: (v) => { username.value = v },
+ *   })
+ * </script>
+ * ```
  */
 export function useInlineEdit (
     modelValue: Ref<string | number> | ComputedRef<string | number>,

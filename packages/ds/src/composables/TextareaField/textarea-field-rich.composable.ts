@@ -45,6 +45,42 @@ import { sanitizeHtml } from '../../utils/TextareaField/sanitize-html.util'
  * })
  * // Template: <div ref="hostRef" contenteditable @input="onInput" @keydown="onKeydown" @paste="onPaste" />
  * ```
+ *
+ * @example Minimal rich textarea with toolbar
+ * ```vue
+ * <script setup lang="ts">
+ * import { ref } from 'vue'
+ * import { useTextareaRich } from 'origam/composables'
+ * import { TEXTAREA_TOOLBAR_COMMAND } from 'origam/enums'
+ *
+ * const model = ref('<p>Hello</p>')
+ *
+ * const { hostRef, active, format, onInput, onKeydown, onPaste } = useTextareaRich({
+ *   value: () => model.value,
+ *   onUpdate: (html) => { model.value = html },
+ *   onFormat: (cmd, val) => {
+ *     if (cmd === TEXTAREA_TOOLBAR_COMMAND.LINK) {
+ *       // open link popover…
+ *     }
+ *   },
+ *   disabled: () => false,
+ * })
+ * </script>
+ *
+ * <template>
+ *   <div>
+ *     <origam-btn :active="active.bold" @click="format(TEXTAREA_TOOLBAR_COMMAND.BOLD)">B</origam-btn>
+ *     <origam-btn :active="active.italic" @click="format(TEXTAREA_TOOLBAR_COMMAND.ITALIC)">I</origam-btn>
+ *     <div
+ *       ref="hostRef"
+ *       contenteditable
+ *       @input="onInput"
+ *       @keydown="onKeydown"
+ *       @paste="onPaste"
+ *     />
+ *   </div>
+ * </template>
+ * ```
  */
 export function useTextareaRich(options: IUseTextareaRichOptions) {
     const hostRef = ref<HTMLElement>()

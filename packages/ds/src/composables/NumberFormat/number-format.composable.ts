@@ -242,6 +242,46 @@ export function __clearNumberFormatCache (): void {
  * })
  * format(1234.5) // → "1 234,50 €"
  * ```
+ *
+ * @example Currency formatting (French euros)
+ * ```vue
+ * <script setup lang="ts">
+ * import { useNumberFormat } from 'origam/composables'
+ *
+ * const { format } = useNumberFormat({
+ *   locale: 'fr-FR',
+ *   format: 'currency',
+ *   currency: 'EUR'
+ * })
+ * </script>
+ *
+ * <template>
+ *   <span>{{ format(1234.5) }}</span>
+ *   <!-- → "1 234,50 €" -->
+ * </template>
+ * ```
+ *
+ * @example Reactive compact notation
+ * ```vue
+ * <script setup lang="ts">
+ * import { ref } from 'vue'
+ * import { useNumberFormat } from 'origam/composables'
+ *
+ * const locale = ref('en-US')
+ * const { format } = useNumberFormat(() => ({
+ *   locale: locale.value,
+ *   format: 'compact'
+ * }))
+ * </script>
+ *
+ * <template>
+ *   <select v-model="locale">
+ *     <option value="en-US">en-US</option>
+ *     <option value="de-DE">de-DE</option>
+ *   </select>
+ *   <span>{{ format(1_500_000) }}</span>
+ * </template>
+ * ```
  */
 export function useNumberFormat (
     options: MaybeRefOrGetter<IUseNumberFormatOptions> = {}

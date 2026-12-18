@@ -86,6 +86,37 @@ const isUsableRatio = (value: number) => Number.isFinite(value) && value > 0
  * const { aspectStyles } = useAspectRatio({ aspectRatio: '16/9' })
  * // aspectStyles.value => ['aspect-ratio: 16 / 9']
  * ```
+ *
+ * @example 16:9 video placeholder
+ * ```vue
+ * <script setup lang="ts">
+ * import { useAspectRatio } from 'origam/composables'
+ *
+ * const props = defineProps<{ aspectRatio?: string | number }>()
+ * const { aspectStyles } = useAspectRatio(props)
+ * </script>
+ *
+ * <template>
+ *   <div :style="aspectStyles" style="position: relative; width: 100%;">
+ *     <slot />
+ *   </div>
+ * </template>
+ * ```
+ *
+ * @example Hardcoded square
+ * ```vue
+ * <script setup lang="ts">
+ * import { useAspectRatio } from 'origam/composables'
+ *
+ * const { aspectStyles } = useAspectRatio({ aspectRatio: 1 })
+ * </script>
+ *
+ * <template>
+ *   <figure :style="aspectStyles">
+ *     <img src="/photo.jpg" alt="Square photo" />
+ *   </figure>
+ * </template>
+ * ```
  ********************************************************/
 export function useAspectRatio (props: { aspectRatio?: string | number }) {
     const isHydrating = IN_BROWSER && !!getCurrentInstance()?.vnode.el

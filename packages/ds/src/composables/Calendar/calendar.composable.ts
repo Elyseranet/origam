@@ -84,6 +84,35 @@ const NAVIGATION_STEP: Record<
  * )
  * const { visibleDateRange, buildMonthGrid, eventsOnDay } = calendar
  * ```
+ *
+ * @example Month grid driven from props
+ * ```vue
+ * <script setup lang="ts">
+ * import { computed, ref } from 'vue'
+ * import { useCalendar } from 'origam/composables'
+ * import type { IEvent } from 'origam/interfaces'
+ *
+ * const events = ref<IEvent[]>([])
+ * const currentDate = ref(new Date())
+ * const view = ref<'month' | 'week' | 'day' | 'agenda'>('month')
+ *
+ * const { visibleDateRange, buildMonthGrid, expandedEvents, navigate } = useCalendar(
+ *   {
+ *     events: () => events.value,
+ *     view: () => view.value,
+ *     currentDate: () => currentDate.value,
+ *     firstDayOfWeek: () => 1,
+ *     slotDuration: () => 30,
+ *     dayStartHour: () => 8,
+ *     dayEndHour: () => 20,
+ *   },
+ *   (v) => { view.value = v },
+ *   (d) => { currentDate.value = d }
+ * )
+ *
+ * const weeks = computed(() => buildMonthGrid(currentDate.value))
+ * </script>
+ * ```
  */
 export function useCalendar (
     options: IUseCalendarOptions,

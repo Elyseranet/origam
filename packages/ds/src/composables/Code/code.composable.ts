@@ -224,6 +224,38 @@ function resolveLang (lang: string, hasCustomHighlighter: boolean, extraLangs?: 
  *     return highlight('const answer = 42', 'ts') // HTML string
  * }
  * ```
+ *
+ * @example Highlight a snippet on mount
+ * ```vue
+ * <script setup lang="ts">
+ * import { ref, onMounted } from 'vue'
+ * import { useCode } from 'origam/composables'
+ *
+ * const { highlight } = useCode()
+ * const html = ref('')
+ *
+ * onMounted(async () => {
+ *   html.value = await highlight('const x = 42', 'typescript')
+ * })
+ * </script>
+ *
+ * <template>
+ *   <pre><code v-html="html" /></pre>
+ * </template>
+ * ```
+ *
+ * @example Prime the highlighter eagerly
+ * ```vue
+ * <script setup lang="ts">
+ * import { useCode } from 'origam/composables'
+ *
+ * const { prime, isReady } = useCode()
+ *
+ * // Load shiki as soon as the component mounts so the first
+ * // highlight() call is instant.
+ * prime()
+ * </script>
+ * ```
  */
 export function useCode (): IUseCodeReturn {
     const codeOptions = inject(ORIGAM_CODE_KEY)

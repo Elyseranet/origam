@@ -166,6 +166,59 @@ function applyLayerStyles (layer: HTMLElement, options: IWatermarkResolvedOption
  * onMounted(() => install(document.body))
  * onBeforeUnmount(() => uninstall())
  * ```
+ *
+ * @example Text watermark on a document container
+ * ```vue
+ * <script setup lang="ts">
+ * import { useWatermark } from 'origam/composables'
+ * import { onMounted, onBeforeUnmount, ref } from 'vue'
+ *
+ * const containerRef = ref<HTMLElement | null>(null)
+ *
+ * const { install, uninstall } = useWatermark({
+ *     text: 'CONFIDENTIAL',
+ *     opacity: 0.08,
+ *     angle: -30,
+ *     gap: 120,
+ *     color: '#000000'
+ * })
+ *
+ * onMounted(() => {
+ *     if (containerRef.value) install(containerRef.value)
+ * })
+ *
+ * onBeforeUnmount(() => {
+ *     uninstall()
+ * })
+ * </script>
+ *
+ * <template>
+ *   <div ref="containerRef" style="position: relative;">
+ *     <slot />
+ *   </div>
+ * </template>
+ * ```
+ *
+ * @example Reactive options + patternUrl binding
+ * ```vue
+ * <script setup lang="ts">
+ * import { useWatermark } from 'origam/composables'
+ * import { ref } from 'vue'
+ *
+ * const opacity = ref(0.1)
+ * const { patternUrl } = useWatermark(() => ({
+ *     text: 'DRAFT',
+ *     opacity: opacity.value,
+ *     angle: -45
+ * }))
+ * </script>
+ *
+ * <template>
+ *   <div :style="{ backgroundImage: patternUrl, backgroundRepeat: 'repeat' }">
+ *     Content
+ *   </div>
+ * </template>
+ * ```
  */
 export function useWatermark (
     options: MaybeRefOrGetter<IUseWatermarkOptions> = {}

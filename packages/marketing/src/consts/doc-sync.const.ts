@@ -89,6 +89,8 @@ export const RESYNC_POLICY = {
     composables: {
         entryCols: ['name', 'source_file', 'description_fallback'],
         jsdoc: true,
+        // The `used_by` edges are computed from the code (import resolution), see scripts/composable-consumers.mjs.
+        consumers: true,
         collections: ['params'],
         relations: false,
         orphanEntries: false,

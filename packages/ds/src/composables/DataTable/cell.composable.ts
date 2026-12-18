@@ -34,6 +34,24 @@ import type { IInternalDataTableHeader } from '../../interfaces/DataTable/data-t
  * // otherwise column.padding, or undefined when the column sets none.
  * const paddingOf = (column: IInternalDataTableHeader) => getPadding(column)
  * ```
+ *
+ * @example Using getPadding in a custom cell renderer
+ * ```vue
+ * <script setup lang="ts">
+ * import { useCell } from 'origam/composables'
+ * import type { IInternalDataTableHeader } from 'origam/interfaces'
+ *
+ * defineProps<{ column: IInternalDataTableHeader }>()
+ *
+ * const { getPadding } = useCell()
+ * </script>
+ *
+ * <template>
+ *   <td :style="{ padding: getPadding(column) }">
+ *     <slot />
+ *   </td>
+ * </template>
+ * ```
  ********************************************************/
 export function useCell () {
     const getPadding = (column: IInternalDataTableHeader) => {
