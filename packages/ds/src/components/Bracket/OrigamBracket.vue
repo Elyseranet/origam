@@ -290,6 +290,7 @@
 		variant: BRACKET_VARIANT.SINGLE_ELIMINATION,
 		direction: DIRECTION.HORIZONTAL,
 		showRoundTitles: true,
+		connectors: true,
 		showScores: true,
 		showSeed: false,
 		interactive: true,
@@ -552,7 +553,7 @@
 	const verticalRoundThickness = 120
 
 	const showConnectors = computed<boolean>(() => {
-		if (props.variant === BRACKET_VARIANT.ROUND_ROBIN) return false
+		if (!props.connectors || props.variant === BRACKET_VARIANT.ROUND_ROBIN) return false
 
 		return displayRounds.value.length > 1
 	})

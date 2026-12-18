@@ -334,3 +334,18 @@ test.describe('OrigamBracket — layout tokens (#1282)', () => {
         expect(after.treeWidth).toBeLessThanOrEqual(after.container)
     })
 })
+
+test.describe('OrigamBracket — connectors prop (#1282)', () => {
+    test('connectors=false removes every connector path, true restores them', async ({ page }) => {
+        await openBench(page, playgroundScene())
+        const paths = page.locator('.origam-bracket__connector')
+        await expect(paths.first()).toBeAttached()
+
+        await setProps(page, 'bracket', { connectors: false })
+        await expect(paths).toHaveCount(0)
+        await expect(page.locator('.origam-bracket__connectors')).toHaveCount(0)
+
+        await setProps(page, 'bracket', { connectors: true })
+        await expect(paths.first()).toBeAttached()
+    })
+})
