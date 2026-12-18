@@ -32,15 +32,25 @@ test.describe('OrigamList limit', () => {
 
         await page.keyboard.press('Enter')
         await expect(toggle).toBeFocused()
-        await expect.poll(() => display(page, 7)).toBe('none')
+        expect(await display(page, 7)).toBe('none')
     })
 
     test('a revealed row fades in (CSS transition), and snaps under prefers-reduced-motion', async ({ page }) => {
         await openBench(page, instance('OrigamList', { items: ITEMS, limit: 3 }), true)
         const row = rows(page).nth(5)
         expect(await row.evaluate(el => getComputedStyle(el).transitionDuration)).not.toBe('0s')
-        await page.locator('[data-cy="origam-list-toggle"]').click()
-        // in the same task the row has just been displayed: @starting-style keeps it transparent
+        // one evaluate: click, then sample the row on the next frames — it must start transparent (@starting-style) and end opaque
+        const seen = await page.evaluate(async () => {
+            const target = document.querySelectorAll('.origam-list-children__item')[5]
+            ;(document.querySelector('[data-cy="origam-list-toggle"]') as HTMLElement).click()
+            const samples: number[] = []
+            for (let i = 0; i < 6; i++) {
+                await new Promise(requestAnimationFrame)
+                samples.push(Number(getComputedStyle(target).opacity))
+            }
+            return samples
+        })
+        expect(Math.min(...seen)).toBeLessThan(1)
         await expect.poll(() => row.evaluate(el => getComputedStyle(el).opacity), { timeout: 3000 }).toBe('1')
 
         await page.emulateMedia({ reducedMotion: 'reduce' })

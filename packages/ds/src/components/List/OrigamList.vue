@@ -217,7 +217,7 @@
 	 * @description
 	 * `items` path only: slotted children cannot be counted. Everything is read
 	 * lazily (computed) so a theme-resolved `limit` (ADR-005) is seen.
-	 * Rows beyond `limit` stay in the DOM, collapsed with `display: none`; a row revealed fades in (CSS only: allow-discrete + @starting-style, off under prefers-reduced-motion). The toggle (async Btn, kept out of other lists' chunk) is a sibling AFTER the list; `inheritAttrs: false` sends attributes to the list element, not the frame. With `columns`, `display: contents` on `.origam-list-children` hands its rows to the root grid (#1170).
+	 * Rows beyond `limit` stay in the DOM, collapsed with `display: none`; a revealed row fades in (CSS only: @starting-style, off under prefers-reduced-motion; hiding is immediate so a hidden row is never focusable). The toggle (async Btn, kept out of other lists' chunk) is a sibling AFTER the list; `inheritAttrs: false` sends attributes to the list element, not the frame. With `columns`, `display: contents` on `.origam-list-children` hands its rows to the root grid (#1170).
 	 ********************************************************/
 	const {t} = useLocale()
 	const isExpanded = useVModel(props, 'expanded', () => false)
@@ -517,10 +517,9 @@
 		}
 
 		:deep(.origam-list-children__item) {
-			transition-property: opacity, display;
+			transition-property: opacity;
 			transition-duration: var(--origam-list__item---transition-duration, 0.2s);
 			transition-timing-function: ease-out;
-			transition-behavior: allow-discrete;
 
 			@starting-style {
 				opacity: 0;

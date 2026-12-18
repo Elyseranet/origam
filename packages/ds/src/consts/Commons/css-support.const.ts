@@ -37,5 +37,5 @@ export const FEATURE_QUERIES = {
     textWrapBalance:      'text-wrap: balance',
     contentVisibility:    'content-visibility: auto',
     masonry:              'grid-template-rows: masonry',
-    discreteTransitions:  'transition-behavior: allow-discrete'
+    startingStyle:        'at-rule(@starting-style)'
 } as const satisfies Record<string, string>
