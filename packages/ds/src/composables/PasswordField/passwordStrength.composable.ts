@@ -45,9 +45,6 @@ import type { TPasswordStrengthScore } from '../../types/PasswordField/password-
 
 /*********************************************************
  * computeStrength
- ********************************************************/
-/*********************************************************
- * computeStrength
  *
  * @description
  * Fonction PURE — pas un composable malgre son emplacement. Note un mot de
@@ -64,6 +61,14 @@ import type { TPasswordStrengthScore } from '../../types/PasswordField/password-
  * ⛔ Ce n'est pas une mesure d'entropie et ca ne pretend pas en etre une :
  * c'est un indicateur d'interface, a ne pas confondre avec une politique de
  * securite cote serveur.
+ *
+ * @example
+ * ```ts
+ * import { computeStrength } from 'origam/composables'
+ *
+ * computeStrength('')                   // { score: 0, level: 'weak' }
+ * computeStrength('Tr0ub4dor&3-horse')  // { score: 4, level: 'strong' }
+ * ```
  ********************************************************/
 export function computeStrength (value: string | null | undefined): IPasswordStrength {
     const v = (value ?? '').toString()

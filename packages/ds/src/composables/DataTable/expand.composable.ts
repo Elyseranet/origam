@@ -23,6 +23,17 @@ import type { IDataTableItem } from '../../interfaces/DataTable/items.interface'
  * Retourne `{ expand, expanded, expandOnClick, isExpanded, toggleExpand }` —
  * le meme objet que celui qui est fourni, pour que le composant appelant
  * puisse s'en servir directement sans re-injecter.
+ *
+ * @example
+ * ```ts
+ * import { provideExpanded } from 'origam/composables'
+ *
+ * // `props` stands for the props of the component being set up (IDataTableProps).
+ *
+ * // In the setup() of the table root: reads props.expanded / props.expandOnClick
+ * // and provides the context to every descendant (read it with useExpanded()).
+ * const { expanded, isExpanded, toggleExpand } = provideExpanded(props)
+ * ```
  ********************************************************/
 export function provideExpanded (props: IDataTableExpandProps): IDataTableProvideExpanded {
     const expandOnClick = toRef(props, 'expandOnClick')
@@ -87,6 +98,21 @@ export function provideExpanded (props: IDataTableExpandProps): IDataTableProvid
  * retourner `undefined`. Un composant de ligne utilise hors d'un tableau est
  * une erreur de montage, pas un cas a gerer : echouer bruyamment au montage
  * vaut mieux qu'un `isExpanded` qui repond toujours `false` sans rien dire.
+ *
+ * @example
+ * ```ts
+ * import { useExpanded } from 'origam/composables'
+ * import type { IDataTableItem } from 'origam/interfaces'
+ *
+ * // In a descendant of the table root. Throws 'Missing expand!' when no
+ * // ancestor called provideExpanded().
+ * const { isExpanded, toggleExpand, expandOnClick } = useExpanded()
+ *
+ * // A plain function, to be called directly (not a handler factory):
+ * const onRowActivate = (item: IDataTableItem) => {
+ *     if (expandOnClick.value) toggleExpand(item)
+ * }
+ * ```
  ********************************************************/
 export function useExpanded () {
     const data = inject(ORIGAM_DATA_TABLE_EXPAND_KEY)

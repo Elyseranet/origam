@@ -14,6 +14,17 @@ import { NUMBER_FIELD_DEFAULT_HOLD_DELAY, NUMBER_FIELD_DEFAULT_HOLD_REPEAT } fro
  * change reaching the component after mount is honoured by the next
  * press-and-hold, instead of being silently frozen for the component's
  * whole lifetime (#487).
+ *
+ * @example
+ * ```ts
+ * import { useHold } from 'origam/composables'
+ *
+ * // Press and hold: one step immediately, then a step every 80 ms after a 400 ms delay.
+ * // holdRepeat and holdDelay accept a number, a ref or a getter.
+ * const { holdStart, holdStop } = useHold({ toggleUpDown: (increment) => console.log(increment ? '+1' : '-1') }, 80, 400)
+ *
+ * // <button @pointerdown="holdStart('up')" @pointerup="holdStop" @pointerleave="holdStop">
+ * ```
  ********************************************************/
 export function useHold ({toggleUpDown}: {
     toggleUpDown: (increment: boolean) => void

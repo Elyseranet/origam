@@ -21,6 +21,18 @@ import { mergeDeep } from '../../utils/Commons/commons.util'
  * (`Missing Origam Icons provide!`). C'est deliberement bruyant : une icone
  * qui ne resout pas silencieusement laisserait un trou dans l'interface sans
  * que rien ne l'explique.
+ *
+ * @example
+ * ```ts
+ * import { computed } from 'vue'
+ * import { useIcon } from 'origam/composables'
+ *
+ * // Needs the icons provided by createOrigam() (throws 'Missing Origam Icons
+ * // provide!' otherwise). Resolves '$alias', 'set:name', SVG paths and arrays.
+ * const icon = computed(() => 'mdi:mdi-check')
+ * const { iconData } = useIcon(icon)
+ * // iconData.value => { component, icon }, to render with <component :is="iconData.component" :icon="iconData.icon" />
+ * ```
  ********************************************************/
 export const useIcon = (props: Ref<TIcon | undefined>) => {
     const icons = inject(ORIGAM_ICONS_KEY)
@@ -93,6 +105,15 @@ export const useIcon = (props: Ref<TIcon | undefined>) => {
  * the ~45 semantic aliases only. Used by `createOrigamCore`, so the enum is
  * not bundled. `$ABACUS`-style aliases come back by passing
  * `icons: {aliases: MDI_ICONS}`.
+ *
+ * @example
+ * ```ts
+ * import { createIconsCore } from 'origam/composables'
+ *
+ * // Icon registry without the full MDI alias table: the default set is 'mdi'
+ * // and the options are deep-merged over the defaults.
+ * const icons = createIconsCore({ aliases: { close: 'mdi-close' } })
+ * ```
  ********************************************************/
 export function createIconsCore (options?: TIconOptions) {
     return mergeDeep({

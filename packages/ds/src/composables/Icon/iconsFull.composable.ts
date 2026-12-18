@@ -17,6 +17,14 @@ import { createIconsCore } from './icon.composable'
  * ~7 000-entry `MDI_ICONS` enum, ~430 Kio). In `icon.composable.ts`, every
  * component importing `useIcon` (Btn, Avatar, Chip...) pulled the enum in
  * through the module graph, icon or not.
+ *
+ * @example
+ * ```ts
+ * import { createIcons } from 'origam/composables'
+ *
+ * // Same as createIconsCore() plus the complete MDI alias table.
+ * const icons = createIcons({ defaultSet: 'mdi' })
+ * ```
  ********************************************************/
 export function createIcons (options?: TIconOptions) {
     return createIconsCore(mergeDeep({aliases: MDI_ALIASES}, options))

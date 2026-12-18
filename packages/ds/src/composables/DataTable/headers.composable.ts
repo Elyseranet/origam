@@ -61,6 +61,25 @@ function registerHeaderFunctions (
  * this file — the two address the same contract. `useHeadersCell` (own
  * file) is the per-cell sort-icon sibling and depends on `useSort`
  * instead, not on this injection.
+ *
+ * @example
+ * ```ts
+ * import { ref } from 'vue'
+ * import { createHeaders } from 'origam/composables'
+ * import type { IDataTableSortItem } from 'origam/interfaces'
+ *
+ * // `props` stands for the props of the component being set up (IDataTableProps).
+ *
+ * const groupBy = ref<Array<IDataTableSortItem>>([])
+ *
+ * // Builds the header tree, the flat columns and the per-column sort / filter
+ * // functions, and provides them (read them with useHeaders()).
+ * const { headers, columns, sortFunctions, sortRawFunctions, filterFunctions } = createHeaders(props, {
+ *     groupBy,
+ *     showSelect: ref(true),
+ *     showExpand: ref(false)
+ * })
+ * ```
  ********************************************************/
 export function createHeaders (
     props: IDataTableHeaderProps,
@@ -114,6 +133,17 @@ export function createHeaders (
  * Reads the injected headers state provided by `createHeaders`.
  * Independent from `useHeadersCell` (own file) — that hook resolves a
  * per-cell sort icon via `useSort` and never touches this injection.
+ *
+ * @example
+ * ```ts
+ * import { useHeaders } from 'origam/composables'
+ *
+ * // In a descendant of the table root. Throws 'Missing headers!' when no
+ * // ancestor called createHeaders().
+ * const { columns, headers } = useHeaders()
+ *
+ * const columnKeys = () => columns.value.map(column => column.key)
+ * ```
  ********************************************************/
 export function useHeaders () {
     const data = inject(ORIGAM_DATA_TABLE_HEADERS_KEY)

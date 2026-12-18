@@ -18,6 +18,16 @@ import { useResizeObserver } from '../Commons/resizeObserver.composable'
  * ce rapport exact, sa largeur suit le conteneur et une hauteur imposee
  * (prop `height`) la plafonne — le cercle ou la carte n'est jamais
  * ecrase.
+ *
+ * @example
+ * ```ts
+ * import { useChartSize } from 'origam/composables'
+ *
+ * // Template: <svg :ref="resizeRef" :viewBox="`0 0 ${width} ${height}`">.
+ * // Until the first measure, the fallback size is used; with an aspectRatio
+ * // (height / width) the height follows the width.
+ * const { resizeRef, width, height } = useChartSize({ width: 300, height: 180 }, { aspectRatio: 0.6 })
+ * ```
  ********************************************************/
 export function useChartSize (fallback: { width: number, height: number }, options: { aspectRatio?: number } = {}) {
     const { resizeRef, contentRect } = useResizeObserver<SVGSVGElement>()

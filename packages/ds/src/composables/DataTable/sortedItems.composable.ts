@@ -14,6 +14,26 @@ import { sortItems } from '../../utils/DataTable/sort.util'
  * `provideSort` / `createSort` (own file) — it consumes a `sortBy` ref
  * as a plain argument, never the `ORIGAM_DATA_TABLE_SORT_KEY`
  * injection those manage.
+ *
+ * @example
+ * ```ts
+ * import { computed, ref } from 'vue'
+ * import { createHeaders, useDataTableItems, useSortedItems } from 'origam/composables'
+ * import type { IDataTableSortItem } from 'origam/interfaces'
+ *
+ * // `props` stands for the props of the component being set up (IDataTableProps).
+ *
+ * const { columns, sortFunctions, sortRawFunctions } = createHeaders(props)
+ * const sortBy = ref<Array<IDataTableSortItem>>([{ key: 'name', order: 'asc' }])
+ * const { items } = useDataTableItems(props, columns)
+ *
+ * const { sortedItems } = useSortedItems({ customKeySort: props.customKeySort }, items, sortBy, {
+ *     transform: item => item.columns,
+ *     sortFunctions,
+ *     sortRawFunctions,
+ *     locale: computed(() => 'en')
+ * })
+ * ```
  ********************************************************/
 export function useSortedItems<T extends IInternalItem> (
     props: {

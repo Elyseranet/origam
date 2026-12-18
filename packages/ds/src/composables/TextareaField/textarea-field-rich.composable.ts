@@ -27,6 +27,20 @@ import { sanitizeHtml } from '../../utils/TextareaField/sanitize-html.util'
  * way to do this without a 100 KB library; we accept the tradeoff and
  * document the limitations (no IME-safe undo stack, no granular
  * collaborative cursor) downstream.
+ *
+ * @example
+ * ```ts
+ * import { useTextareaRich } from 'origam/composables'
+ *
+ * // A contenteditable host kept in sync with an HTML string.
+ * const { hostRef, onInput, onKeydown, onPaste, format } = useTextareaRich({
+ *     disabled: () => false,
+ *     value: () => '<p>Hello</p>',
+ *     onUpdate: (html) => console.log('html', html),
+ *     onFormat: (command, value) => console.log('format', command, value)
+ * })
+ * // Template: <div ref="hostRef" contenteditable @input="onInput" @keydown="onKeydown" @paste="onPaste" />
+ * ```
  */
 export function useTextareaRich(options: IUseTextareaRichOptions) {
     const hostRef = ref<HTMLElement>()

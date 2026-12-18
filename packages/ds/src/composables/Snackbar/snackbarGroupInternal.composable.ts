@@ -39,6 +39,16 @@ import { getStore } from '../../utils/Snackbar/snackbar-group.util'
  * `defineProperty` patch). Each accessor below re-resolves the store
  * independently so an early, unavoidable read by one of them never
  * poisons the others.
+ *
+ * @example
+ * ```ts
+ * import { useSnackbarGroupInternal } from 'origam/composables'
+ *
+ * // Internal bridge for <origam-snackbar-group>: reads the shared store of a
+ * // group id. Applications call useSnackbarGroup() instead.
+ * const { rawItems, itemCount, registerDefaultDuration } = useSnackbarGroupInternal(() => 'default')
+ * registerDefaultDuration(4000)
+ * ```
  ********************************************************/
 export function useSnackbarGroupInternal (id: MaybeRefOrGetter<string> = SNACKBAR_GROUP_DEFAULT_ID) {
     // Links the component's `defaultDuration` prop to `notify()`'s

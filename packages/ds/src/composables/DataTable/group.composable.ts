@@ -14,6 +14,17 @@ import type { IDataTableSortItem } from '../../interfaces/DataTable/sort.interfa
  * — all three address the same `ORIGAM_DATA_TABLE_GROUP_KEY` contract.
  * `useGroupedItems` (own file) is the pure item-grouping sibling and
  * does not depend on any of the three.
+ *
+ * @example
+ * ```ts
+ * import { createGroupBy } from 'origam/composables'
+ *
+ * // `props` stands for the props of the component being set up (IDataTableProps).
+ *
+ * // Two-way binding on props.groupBy (controlled or uncontrolled).
+ * const { groupBy } = createGroupBy(props)
+ * groupBy.value = [{ key: 'category', order: 'asc' }]
+ * ```
  ********************************************************/
 export function createGroupBy (props: IDataTableGroupProps) {
     const groupBy = useVModel(props, 'groupBy', [])
@@ -29,6 +40,19 @@ export function createGroupBy (props: IDataTableGroupProps) {
  * `toggleGroup` / `isGroupOpen` / `extractRows` helpers, and provides
  * `ORIGAM_DATA_TABLE_GROUP_KEY` for `useGroupBy` consumers down the
  * tree.
+ *
+ * @example
+ * ```ts
+ * import { ref } from 'vue'
+ * import { provideGroupBy } from 'origam/composables'
+ * import type { IDataTableSortItem } from 'origam/interfaces'
+ *
+ * const groupBy = ref<Array<IDataTableSortItem>>([{ key: 'category' }])
+ * const sortBy = ref<Array<IDataTableSortItem>>([])
+ *
+ * // Groups come first in the effective sort order (sortByWithGroups).
+ * const { sortByWithGroups, opened, toggleGroup, extractRows } = provideGroupBy({ groupBy, sortBy })
+ * ```
  ********************************************************/
 export function provideGroupBy (options: {
     groupBy: Ref<Array<IDataTableSortItem>>,
@@ -86,6 +110,21 @@ export function provideGroupBy (options: {
  * Reads the injected group state provided by `provideGroupBy`.
  * Independent from `useGroupedItems` (own file) — that hook groups a
  * plain items array and never touches this injection.
+ *
+ * @example
+ * ```ts
+ * import { useGroupBy } from 'origam/composables'
+ * import type { IDataTableGroup } from 'origam/interfaces'
+ *
+ * // In a descendant of the table root. Throws 'Missing group!' when no
+ * // ancestor called provideGroupBy().
+ * const { isGroupOpen, toggleGroup } = useGroupBy()
+ *
+ * const onGroupHeaderClick = (group: IDataTableGroup) => {
+ *     toggleGroup(group)
+ *     return isGroupOpen(group)
+ * }
+ * ```
  ********************************************************/
 export function useGroupBy () {
     const data = inject(ORIGAM_DATA_TABLE_GROUP_KEY)

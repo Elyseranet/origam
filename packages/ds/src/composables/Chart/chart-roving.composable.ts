@@ -20,6 +20,20 @@ import type { TChartRovingAction } from '../../types/Chart/chart.type'
  * series at the same position (clamped when that series is shorter).
  * With a single series the vertical arrows behave like Left/Right.
  * Nothing wraps: at an end the focus stays where it is.
+ *
+ * @example
+ * ```ts
+ * import { resolveChartRovingTarget } from 'origam/composables'
+ *
+ * // One entry per focusable point, holding its series name, in DOM order.
+ * const series = ['revenue', 'revenue', 'revenue', 'cost', 'cost', 'cost']
+ *
+ * resolveChartRovingTarget(series, 1, 'next')         // 2 : same series, one point right
+ * resolveChartRovingTarget(series, 1, 'nextSeries')   // 4 : same position in the next series
+ * resolveChartRovingTarget(series, 2, 'next')         // 2 : end of the series, stays put
+ * resolveChartRovingTarget(series, 4, 'first')        // 0
+ * resolveChartRovingTarget([], 0, 'next')             // -1 : nothing to focus
+ * ```
  ********************************************************/
 export function resolveChartRovingTarget(series: string[], current: number, action: TChartRovingAction): number {
     if (!series.length) return -1
@@ -58,6 +72,18 @@ export function resolveChartRovingTarget(series: string[], current: number, acti
  * The focus listener lives on the svg's PARENT, never on the svg: Blink makes
  * an SVG element keyboard-focusable as soon as it has a focus / focusin
  * listener, which would add a second tab stop (the svg itself).
+ *
+ * @example
+ * ```ts
+ * import { ref } from 'vue'
+ * import { useChartRoving } from 'origam/composables'
+ *
+ * // Template: <svg ref="svgRef" @keydown="onChartKeydown"> with focusable
+ * // points (CHART_POINT_SELECTOR) inside. One point is tabbable at a time;
+ * // the arrow, Home and End keys move between them.
+ * const svgRef = ref<SVGSVGElement | null>(null)
+ * const { onKeydown: onChartKeydown } = useChartRoving(svgRef)
+ * ```
  ********************************************************/
 export function useChartRoving(svgRef: Ref<SVGSVGElement | null | undefined>): IChartRoving {
     let activeIndex = 0

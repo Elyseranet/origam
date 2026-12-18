@@ -55,6 +55,15 @@ import { computed, useAttrs, watchEffect } from 'vue'
  * obligation. `useAttrs()` is safe to call from within a composable:
  * it resolves against whichever component is currently mid-`setup()`,
  * regardless of how many function calls deep it's invoked from.
+ *
+ * @example
+ * ```ts
+ * import { useIconAccessibility } from 'origam/composables'
+ *
+ * // In an icon component: reads the attrs of the instance (onClick, aria-label,
+ * // aria-labelledby). An icon is aria-hidden unless it is clickable.
+ * const { ariaHidden, isClickable, hasAccessibleName } = useIconAccessibility()
+ * ```
  ********************************************************/
 export function useIconAccessibility () {
     const attrs = useAttrs()

@@ -20,6 +20,18 @@ export type { IUseSnackbarGroupOptions, IUseSnackbarGroupReturn } from '../../in
  * in `utils/Snackbar/snackbar-group.util.ts`, shared with
  * `useSnackbarGroupInternal` (own file) — both hooks address the same
  * per-id stack and must never own separate copies of it.
+ *
+ * @example
+ * ```ts
+ * import { useSnackbarGroup } from 'origam/composables'
+ *
+ * // Needs an <origam-snackbar-group> mounted with the same id (default id here).
+ * const { items, notify, dismiss, dismissAll } = useSnackbarGroup({ max: 3, defaultDuration: 4000 })
+ *
+ * const id = notify({ message: 'Saved' })   // returns the id of the snackbar
+ * dismiss(id)
+ * dismissAll()
+ * ```
  ********************************************************/
 export function useSnackbarGroup (options: IUseSnackbarGroupOptions = {}): IUseSnackbarGroupReturn {
     const id = options.id ?? SNACKBAR_GROUP_DEFAULT_ID

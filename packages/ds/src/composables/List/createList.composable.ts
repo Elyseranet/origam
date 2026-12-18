@@ -29,6 +29,16 @@ import type { TListItemRole } from '../../types/List/list-item.type'
  * mode derives from props, and ADR-005 writes theme-resolved props AFTER
  * `setup()`. Resolving it eagerly here would snapshot the pre-theme
  * value, and nothing would warn.
+ *
+ * @example
+ * ```ts
+ * import { computed } from 'vue'
+ * import { useCreateList } from 'origam/composables'
+ *
+ * // In the root of a list: provides the list context to its items and returns
+ * // the PARENT context (a default one when this is the outermost list).
+ * const parent = useCreateList(computed(() => 'listitem' as const))
+ * ```
  ********************************************************/
 export function useCreateList (itemRole?: ComputedRef<TListItemRole>) {
     const parent = inject(ORIGAM_LIST_KEY, {

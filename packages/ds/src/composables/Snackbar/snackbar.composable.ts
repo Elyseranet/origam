@@ -8,9 +8,6 @@ import {
 
 /*********************************************************
  * useCountdown
- ********************************************************/
-/*********************************************************
- * useCountdown
  *
  * @description
  * Compte a rebours reactif : expose `time` (millisecondes restantes) plus
@@ -29,6 +26,19 @@ import {
  * Il reste exporte pour les consommateurs externes. `onScopeDispose` annule
  * l'intervalle, donc l'utiliser dans un `setup()` ne demande aucun nettoyage
  * manuel.
+ *
+ * @example
+ * ```ts
+ * import { useCountdown } from 'origam/composables'
+ *
+ * // A standalone timer: <origam-snackbar> does NOT use it (it has its own
+ * // window.setTimeout), and nothing in the design system consumes it.
+ * const { time, start, reset, clear } = useCountdown(5000)
+ *
+ * start()   // `time` counts down from 5000 to 0, ticking at the element's transition duration
+ * reset()   // back to 5000 (call start() again to resume)
+ * clear()   // stop ticking; also run automatically when the effect scope is disposed
+ * ```
  ********************************************************/
 export function useCountdown (milliseconds: number) {
     const time = shallowRef(milliseconds)

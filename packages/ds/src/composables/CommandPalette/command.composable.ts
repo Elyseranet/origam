@@ -59,6 +59,24 @@ const removeById = (id: string): void => {
  * enregistree depuis un `setup()` disparait avec le composant, sans que
  * l'appelant ait a garder la fonction retournee. Hors d'un scope Vue, cet
  * accrochage ne fait rien et c'est au consommateur d'appeler le retrait.
+ *
+ * @example
+ * ```ts
+ * import { onBeforeUnmount } from 'vue'
+ * import { useCommand } from 'origam/composables'
+ *
+ * // The registry is shared by the whole app: <origam-command-palette> lists it.
+ * const { register, open } = useCommand()
+ *
+ * const unregister = register({
+ *     id: 'go-home',
+ *     label: 'Go home',
+ *     perform: () => console.log('navigate to /')
+ * })
+ * onBeforeUnmount(unregister) // register() returns its own unregister function
+ *
+ * const onShortcut = () => open()
+ * ```
  ********************************************************/
 export function useCommand (): IUseCommandReturn {
     const register = (cmd: ICommand): () => void => {
