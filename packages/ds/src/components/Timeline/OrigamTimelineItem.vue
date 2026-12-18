@@ -197,49 +197,59 @@
 	.origam-timeline-item {
 		$this: &;
 
-		display: flex;
-		flex-direction: row;
-		gap: var(--origam-timeline---gap, 14px);
-		position: relative;
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-direction: row;
+			gap: var(--origam-timeline---gap, 14px);
+			position: relative;
+		}
 
 		&__track {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			flex-shrink: 0;
-			width: var(--origam-timeline---track-width, 24px);
-			position: relative;
+			@at-root :global(#{&}) {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				flex-shrink: 0;
+				width: var(--origam-timeline---track-width, 24px);
+				position: relative;
+			}
 		}
 
 		&__dot {
-			width: var(--origam-timeline---dot-size, 12px);
-			height: var(--origam-timeline---dot-size, 12px);
-			border-radius: 50%;
-			background-color: var(--origam-timeline-item---dot-bg, var(--origam-timeline---dot-bg, var(--origam-color__action--primary---bg)));
-			color: var(--origam-timeline-item---dot-color, var(--origam-timeline---dot-color, var(--origam-color__action--primary---fg)));
-			border: var(--origam-timeline---dot-border-width, 2px) solid var(--origam-timeline---dot-border-color, var(--origam-color__surface---default));
-			flex-shrink: 0;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			box-shadow: 0 0 0 1px var(--origam-color__border---default, var(--origam-color__border---subtle));
-			z-index: 1;
-			position: relative;
+			@at-root :global(#{&}) {
+				width: var(--origam-timeline---dot-size, 12px);
+				height: var(--origam-timeline---dot-size, 12px);
+				border-radius: 50%;
+				background-color: var(--origam-timeline-item---dot-bg, var(--origam-timeline---dot-bg, var(--origam-color__action--primary---bg)));
+				color: var(--origam-timeline-item---dot-color, var(--origam-timeline---dot-color, var(--origam-color__action--primary---fg)));
+				border: var(--origam-timeline---dot-border-width, 2px) solid var(--origam-timeline---dot-border-color, var(--origam-color__surface---default));
+				flex-shrink: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				box-shadow: 0 0 0 1px var(--origam-color__border---default, var(--origam-color__border---subtle));
+				z-index: 1;
+				position: relative;
+			}
 		}
 
 		&__connector {
-			flex: 1;
-			min-height: 16px;
-			width: var(--origam-timeline---connector-thickness, 1px);
-			background-color: var(--origam-timeline---connector-color, var(--origam-color__border---subtle));
-			margin-top: 4px;
-			display: block;
+			@at-root :global(#{&}) {
+				flex: 1;
+				min-height: 16px;
+				width: var(--origam-timeline---connector-thickness, 1px);
+				background-color: var(--origam-timeline---connector-color, var(--origam-color__border---subtle));
+				margin-top: 4px;
+				display: block;
+			}
 		}
 
 		&__content {
-			flex: 1;
-			padding-bottom: var(--origam-timeline---gap, 14px);
-			padding-top: 0;
+			@at-root :global(#{&}) {
+				flex: 1;
+				padding-bottom: var(--origam-timeline---gap, 14px);
+				padding-top: 0;
+			}
 		}
 
 		// ── Horizontal orientation ────────────────────────────────────
@@ -297,31 +307,39 @@
 		}
 
 		&__header {
-			display: flex;
-			align-items: baseline;
-			flex-wrap: wrap;
-			gap: 6px;
+			@at-root :global(#{&}) {
+				display: flex;
+				align-items: baseline;
+				flex-wrap: wrap;
+				gap: 6px;
+			}
 		}
 
 		&__title {
-			font-size: var(--origam-timeline---title-font-size, var(--origam-font__size---md, 0.875rem));
-			font-weight: var(--origam-timeline---title-font-weight, var(--origam-font__weight---semibold, 600));
-			font-family: var(--origam-font__family---mono, monospace);
-			color: var(--origam-timeline---color, var(--origam-color__text---primary));
-			line-height: 1.4;
+			@at-root :global(#{&}) {
+				font-size: var(--origam-timeline---title-font-size, var(--origam-font__size---md, 0.875rem));
+				font-weight: var(--origam-timeline---title-font-weight, var(--origam-font__weight---semibold, 600));
+				font-family: var(--origam-font__family---mono, monospace);
+				color: var(--origam-timeline---color, var(--origam-color__text---primary));
+				line-height: 1.4;
+			}
 		}
 
 		&__subtitle {
-			font-size: var(--origam-timeline---subtitle-font-size, var(--origam-font__size---sm, 0.75rem));
-			color: var(--origam-timeline---subtitle-color, var(--origam-color__text---secondary));
-			line-height: 1.4;
+			@at-root :global(#{&}) {
+				font-size: var(--origam-timeline---subtitle-font-size, var(--origam-font__size---sm, 0.75rem));
+				color: var(--origam-timeline---subtitle-color, var(--origam-color__text---secondary));
+				line-height: 1.4;
+			}
 		}
 
 		&__body {
-			font-size: var(--origam-timeline---subtitle-font-size, var(--origam-font__size---sm, 0.75rem));
-			color: var(--origam-timeline---subtitle-color, var(--origam-color__text---secondary));
-			margin-top: 4px;
-			line-height: 1.5;
+			@at-root :global(#{&}) {
+				font-size: var(--origam-timeline---subtitle-font-size, var(--origam-font__size---sm, 0.75rem));
+				color: var(--origam-timeline---subtitle-color, var(--origam-color__text---secondary));
+				margin-top: 4px;
+				line-height: 1.5;
+			}
 		}
 
 		&--content-end {

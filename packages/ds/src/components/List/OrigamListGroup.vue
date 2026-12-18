@@ -258,7 +258,9 @@
 		}
 
 		&__items {
-			--origam-list---indent-padding: calc(var(--origam-list-group---parent-padding, 0px) + var(--origam-list-group---list-indent-size, 16px));
+			@at-root :global(#{&}) {
+				--origam-list---indent-padding: calc(var(--origam-list-group---parent-padding, 0px) + var(--origam-list-group---list-indent-size, 16px));
+			}
 		}
 
 		&__header {

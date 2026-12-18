@@ -189,9 +189,11 @@
 		scoped
 >
 	.origam-carousel-item {
-		display: block;
-		height: inherit;
-		text-decoration: none;
+		@at-root :global(#{&}) {
+			display: block;
+			height: inherit;
+			text-decoration: none;
+		}
 
 		> .origam-img {
 			height: inherit;

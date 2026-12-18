@@ -786,26 +786,32 @@
 		}
 
 		&__toggle-icon {
-			cursor: var(--origam-password-field__toggle-icon---cursor, pointer);
-			opacity: var(--origam-password-field__toggle-icon---opacity, 1);
+			@at-root :global(#{&}) {
+				cursor: var(--origam-password-field__toggle-icon---cursor, pointer);
+				opacity: var(--origam-password-field__toggle-icon---opacity, 1);
 
-			// issue #443 — now a real <button> (was a bare <div>): reset the
-			// UA button chrome. `padding-bottom` alone, never the `padding`
-			// shorthand, to avoid clobbering any padding set elsewhere.
-			border: none;
-			background: none;
-			padding-bottom: 0;
-			font: inherit;
-			color: inherit;
+				// issue #443 — now a real <button> (was a bare <div>): reset the
+				// UA button chrome. `padding-bottom` alone, never the `padding`
+				// shorthand, to avoid clobbering any padding set elsewhere.
+				border: none;
+				background: none;
+				padding-bottom: 0;
+				font: inherit;
+				color: inherit;
+			}
 		}
 
 		&__details {
-			padding-inline: var(--origam-password-field__details---padding-inline, 16px);
+			@at-root :global(#{&}) {
+				padding-inline: var(--origam-password-field__details---padding-inline, 16px);
+			}
 		}
 
 		&__infos {
-			padding-block: var(--origam-password-field__infos---padding, 0px);
-			padding-inline: var(--origam-password-field__infos---padding-inline, 10px);
+			@at-root :global(#{&}) {
+				padding-block: var(--origam-password-field__infos---padding, 0px);
+				padding-inline: var(--origam-password-field__infos---padding-inline, 10px);
+			}
 		}
 
 		&__item {
@@ -826,38 +832,48 @@
 		}
 
 		&__validate {
-			position: var(--origam-password-field__validate---position, absolute);
-			top: var(--origam-password-field__validate---top, 0px);
-			right: var(--origam-password-field__validate---right, 0px);
-			transform: var(--origam-password-field__validate---transform, translate(50%, -50%));
+			@at-root :global(#{&}) {
+				position: var(--origam-password-field__validate---position, absolute);
+				top: var(--origam-password-field__validate---top, 0px);
+				right: var(--origam-password-field__validate---right, 0px);
+				transform: var(--origam-password-field__validate---transform, translate(50%, -50%));
+			}
 		}
 
 		&__icon {
-			font-size: var(--origam-password-field__icon---font-size, 45px);
-			font-weight: var(--origam-password-field__icon---font-weight, bold);
+			@at-root :global(#{&}) {
+				font-size: var(--origam-password-field__icon---font-size, 45px);
+				font-weight: var(--origam-password-field__icon---font-weight, bold);
+			}
 		}
 
 		&__inline-footer {
-			display: flex;
-			flex-direction: column;
-			gap: var(--origam-password-field__requirements---gap, 4px);
-			margin-block-start: var(--origam-password-field__strength---margin-block-start, 8px);
-			width: 100%;
+			@at-root :global(#{&}) {
+				display: flex;
+				flex-direction: column;
+				gap: var(--origam-password-field__requirements---gap, 4px);
+				margin-block-start: var(--origam-password-field__strength---margin-block-start, 8px);
+				width: 100%;
+			}
 		}
 
 		&__strength {
-			display: grid;
-			grid-template-columns: repeat(4, 1fr);
-			gap: var(--origam-password-field__strength---gap, 4px);
-			margin-block-start: var(--origam-password-field__strength---margin-block-start, 8px);
-			width: 100%;
+			@at-root :global(#{&}) {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: var(--origam-password-field__strength---gap, 4px);
+				margin-block-start: var(--origam-password-field__strength---margin-block-start, 8px);
+				width: 100%;
+			}
 		}
 
 		&__strength-segment {
-			height: var(--origam-password-field__strength---height, 4px);
-			border-radius: var(--origam-password-field__strength---border-radius, 9999px);
-			background-color: var(--origam-password-field__strength---bg-empty, #fafafa);
-			transition: background-color 0.18s ease-out;
+			@at-root :global(#{&}) {
+				height: var(--origam-password-field__strength---height, 4px);
+				border-radius: var(--origam-password-field__strength---border-radius, 9999px);
+				background-color: var(--origam-password-field__strength---bg-empty, #fafafa);
+				transition: background-color 0.18s ease-out;
+			}
 
 			&--empty  { background-color: var(--origam-password-field__strength---bg-empty,  #fafafa); }
 			&--weak   { background-color: var(--origam-password-field__strength---bg-weak,   #ef4444); }
@@ -867,10 +883,12 @@
 		}
 
 		&__requirements {
-			margin: 0;
-			padding: 0;
-			font-size: var(--origam-password-field__requirements---font-size, 0.75rem);
-			margin-block-start: var(--origam-password-field__requirements---margin-block-start, 8px);
+			@at-root :global(#{&}) {
+				margin: 0;
+				padding: 0;
+				font-size: var(--origam-password-field__requirements---font-size, 0.75rem);
+				margin-block-start: var(--origam-password-field__requirements---margin-block-start, 8px);
+			}
 
 			&--list {
 				list-style: none;
@@ -887,11 +905,13 @@
 		}
 
 		&__requirement {
-			display: flex;
-			align-items: center;
-			gap: var(--origam-password-field__requirements---gap, 4px);
-			color: var(--origam-password-field__requirements---color-pending, #525252);
-			transition: color 0.18s ease-out;
+			@at-root :global(#{&}) {
+				display: flex;
+				align-items: center;
+				gap: var(--origam-password-field__requirements---gap, 4px);
+				color: var(--origam-password-field__requirements---color-pending, #525252);
+				transition: color 0.18s ease-out;
+			}
 
 			&--satisfied {
 				color: var(--origam-password-field__requirements---color-satisfied, #4caf50);
@@ -904,7 +924,9 @@
 		}
 
 		&__requirement-label {
-			line-height: 1.2;
+			@at-root :global(#{&}) {
+				line-height: 1.2;
+			}
 		}
 
 		:deep(.origam-field) {

@@ -49,6 +49,7 @@ const GUARDS = [
     'main-css-fresh.mjs',
     'one-file-per-surface.mjs',
     'no-barrel-imports.mjs',
+    'unscoped-defaults.mjs',
     'baseline-growth.mjs'
 ]
 

@@ -324,24 +324,26 @@
 		scoped
 >
 	.origam-sheet {
-		position: var(--origam-sheet---position);
-		display: var(--origam-sheet---display);
-		box-sizing: var(--origam-sheet---box-sizing);
+		@at-root :global(#{&}) {
+			position: var(--origam-sheet---position);
+			display: var(--origam-sheet---display);
+			box-sizing: var(--origam-sheet---box-sizing);
 
-		border-color: var(--origam-sheet---border-color);
-		border-style: var(--origam-sheet---border-style);
-		border-top-width: var(--origam-sheet---border-top-width, var(--origam-sheet---border-width, 0));
-		border-right-width: var(--origam-sheet---border-right-width, var(--origam-sheet---border-width, 0));
-		border-bottom-width: var(--origam-sheet---border-bottom-width, var(--origam-sheet---border-width, 0));
-		border-left-width: var(--origam-sheet---border-left-width, var(--origam-sheet---border-width, 0));
-		border-radius: var(--origam-sheet---border-radius);
+			border-color: var(--origam-sheet---border-color);
+			border-style: var(--origam-sheet---border-style);
+			border-top-width: var(--origam-sheet---border-top-width, var(--origam-sheet---border-width, 0));
+			border-right-width: var(--origam-sheet---border-right-width, var(--origam-sheet---border-width, 0));
+			border-bottom-width: var(--origam-sheet---border-bottom-width, var(--origam-sheet---border-width, 0));
+			border-left-width: var(--origam-sheet---border-left-width, var(--origam-sheet---border-width, 0));
+			border-radius: var(--origam-sheet---border-radius);
 
-		width: var(--origam-sheet---width);
-		max-width: var(--origam-sheet---max-width);
-		min-width: var(--origam-sheet---min-width);
-		height: var(--origam-sheet---height);
-		max-height: var(--origam-sheet---max-height);
-		min-height: var(--origam-sheet---min-height);
+			width: var(--origam-sheet---width);
+			max-width: var(--origam-sheet---max-width);
+			min-width: var(--origam-sheet---min-width);
+			height: var(--origam-sheet---height);
+			max-height: var(--origam-sheet---max-height);
+			min-height: var(--origam-sheet---min-height);
+		}
 
 		// ⛔ #950 — zero-specificity defaults so the scale-driven utility
 		// classes (`.origam--p-6` from `padding="6"`, `.origam--m-6` from
@@ -362,11 +364,13 @@
 			margin-inline-end: var(--origam-sheet---margin-inline-end);
 		}
 
-		background: var(--origam-sheet---background);
-		backdrop-filter: var(--origam-sheet---backdrop-filter, none);
-		-webkit-backdrop-filter: var(--origam-sheet---backdrop-filter, none);
-		box-shadow: var(--origam-sheet---box-shadow);
-		color: var(--origam-sheet---color);
+		@at-root :global(#{&}) {
+			background: var(--origam-sheet---background);
+			backdrop-filter: var(--origam-sheet---backdrop-filter, none);
+			-webkit-backdrop-filter: var(--origam-sheet---backdrop-filter, none);
+			box-shadow: var(--origam-sheet---box-shadow);
+			color: var(--origam-sheet---color);
+		}
 
 		&--border {
 			--origam-sheet---border-top-width: var(--origam-sheet--border---border-top-width, var(--origam-border__width---thin, 1px));
@@ -457,21 +461,23 @@
 		}
 
 		&__handle {
-			appearance: none;
-			margin: 0;
-			padding-inline: 0;
-			border: 0;
-			background: none;
-			color: inherit;
-			font: inherit;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			width: 100%;
-			padding-block: var(--origam-sheet__handle---margin-block, 8px);
-			cursor: grab;
-			touch-action: none;
-			user-select: none;
+			@at-root :global(#{&}) {
+				appearance: none;
+				margin: 0;
+				padding-inline: 0;
+				border: 0;
+				background: none;
+				color: inherit;
+				font: inherit;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 100%;
+				padding-block: var(--origam-sheet__handle---margin-block, 8px);
+				cursor: grab;
+				touch-action: none;
+				user-select: none;
+			}
 		}
 
 		&--dragging &__handle {
@@ -479,11 +485,13 @@
 		}
 
 		&__handle-pill {
-			display: block;
-			width: var(--origam-sheet__handle---width, 32px);
-			height: var(--origam-sheet__handle---height, 4px);
-			background-color: var(--origam-sheet__handle---color, var(--origam-color__border---subtle));
-			border-radius: var(--origam-sheet__handle---border-radius, var(--origam-radius---full, 9999px));
+			@at-root :global(#{&}) {
+				display: block;
+				width: var(--origam-sheet__handle---width, 32px);
+				height: var(--origam-sheet__handle---height, 4px);
+				background-color: var(--origam-sheet__handle---color, var(--origam-color__border---subtle));
+				border-radius: var(--origam-sheet__handle---border-radius, var(--origam-radius---full, 9999px));
+			}
 		}
 	}
 </style>

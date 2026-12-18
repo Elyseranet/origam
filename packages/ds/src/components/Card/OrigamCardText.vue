@@ -124,14 +124,16 @@
 		scoped
 >
 	.origam-card-text {
-		flex: var(--origam-card-text---flex);
-		font-size: var(--origam-card-text---font-size);
-		font-weight: var(--origam-card-text---font-weight);
-		letter-spacing: var(--origam-card-text---letter-spacing);
-		text-transform: var(--origam-card-text---text-transform);
+		@at-root :global(#{&}) {
+			flex: var(--origam-card-text---flex);
+			font-size: var(--origam-card-text---font-size);
+			font-weight: var(--origam-card-text---font-weight);
+			letter-spacing: var(--origam-card-text---letter-spacing);
+			text-transform: var(--origam-card-text---text-transform);
 
-		border-color: var(--origam-card-text---border-color);
-		border-style: var(--origam-card-text---border-style);
+			border-color: var(--origam-card-text---border-color);
+			border-style: var(--origam-card-text---border-style);
+		}
 
 		// #C2 — zero-specificity defaults so scale-driven utility classes
 		// (`.origam--p-4`, `.origam--m-4`, `.origam--border-thick`,

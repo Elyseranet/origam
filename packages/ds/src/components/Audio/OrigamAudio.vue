@@ -1239,16 +1239,20 @@
 		}
 
 		&__el {
-			display: block;
-			width: 100%;
+			@at-root :global(#{&}) {
+				display: block;
+				width: 100%;
+			}
 		}
 
 		&__header {
-			display: grid;
-			grid-template-columns: auto 1fr;
-			gap: var(--origam-audio__header---gap, 16px);
-			align-items: center;
-			margin-bottom: var(--origam-audio__header---margin-bottom, 12px);
+			@at-root :global(#{&}) {
+				display: grid;
+				grid-template-columns: auto 1fr;
+				gap: var(--origam-audio__header---gap, 16px);
+				align-items: center;
+				margin-bottom: var(--origam-audio__header---margin-bottom, 12px);
+			}
 
 			&--no-cover {
 				grid-template-columns: 1fr;
@@ -1277,61 +1281,65 @@
 		 *     bloc `&__transport` est de toute facon un selecteur mort.
 		 */
 		&__cover {
-			margin: 0;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			flex: 0 0 auto;
-			position: relative;
-			width: var(--origam-audio__cover---size, 96px);
-			height: var(--origam-audio__cover---size, 96px);
-			border-radius: 50%;
-			overflow: hidden;
-			box-shadow:
-				0 4px 12px rgba(0, 0, 0, 0.28),
-				inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+			@at-root :global(#{&}) {
+				margin: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex: 0 0 auto;
+				position: relative;
+				width: var(--origam-audio__cover---size, 96px);
+				height: var(--origam-audio__cover---size, 96px);
+				border-radius: 50%;
+				overflow: hidden;
+				box-shadow:
+					0 4px 12px rgba(0, 0, 0, 0.28),
+					inset 0 0 0 1px rgba(0, 0, 0, 0.4);
 
-			/*
-			 * Vinyl body fallback — a fixed dark disc behind the album art so a
-			 * transparent / not-yet-loaded image never lets the surface colour
-			 * bleed through the record.
-			 */
-			background: var(--origam-audio__cover---background, #18181b);
+				/*
+				 * Vinyl body fallback — a fixed dark disc behind the album art so a
+				 * transparent / not-yet-loaded image never lets the surface colour
+				 * bleed through the record.
+				 */
+				background: var(--origam-audio__cover---background, #18181b);
 
-			/*
-			 * Spindle hole — a real transparent dot punched THROUGH the
-			 * whole disc (image + grooves + label) so the audio shell
-			 * background (or whatever is rendered behind it) shows
-			 * through. Implemented with a CSS `mask` that fills the
-			 * disc with opaque black except for a small radial cutout
-			 * at the centre. Prefix variant covers Safari ≤ 15.
-			 */
-			--origam-audio__cover---spindle-radius: 3%;
+				/*
+				 * Spindle hole — a real transparent dot punched THROUGH the
+				 * whole disc (image + grooves + label) so the audio shell
+				 * background (or whatever is rendered behind it) shows
+				 * through. Implemented with a CSS `mask` that fills the
+				 * disc with opaque black except for a small radial cutout
+				 * at the centre. Prefix variant covers Safari ≤ 15.
+				 */
+				--origam-audio__cover---spindle-radius: 3%;
 
-			mask:
-				radial-gradient(
-					circle at center,
-					transparent 0,
-					transparent var(--origam-audio__cover---spindle-radius),
-					black calc(var(--origam-audio__cover---spindle-radius) + 0.5%),
-					black 100%
-				);
-			-webkit-mask:
-				radial-gradient(
-					circle at center,
-					transparent 0,
-					transparent var(--origam-audio__cover---spindle-radius),
-					black calc(var(--origam-audio__cover---spindle-radius) + 0.5%),
-					black 100%
-				);
+				mask:
+					radial-gradient(
+						circle at center,
+						transparent 0,
+						transparent var(--origam-audio__cover---spindle-radius),
+						black calc(var(--origam-audio__cover---spindle-radius) + 0.5%),
+						black 100%
+					);
+				-webkit-mask:
+					radial-gradient(
+						circle at center,
+						transparent 0,
+						transparent var(--origam-audio__cover---spindle-radius),
+						black calc(var(--origam-audio__cover---spindle-radius) + 0.5%),
+						black 100%
+					);
+			}
 		}
 
 		&__cover-img {
-			display: block;
-			width: 100%;
-			height: 100%;
-			border-radius: 50%;
-			object-fit: cover;
+			@at-root :global(#{&}) {
+				display: block;
+				width: 100%;
+				height: 100%;
+				border-radius: 50%;
+				object-fit: cover;
+			}
 		}
 
 		/*
@@ -1418,35 +1426,43 @@
 
 		@media (prefers-reduced-motion: reduce) {
 			&__cover {
-				animation: none !important;
+				@at-root :global(#{&}) {
+					animation: none !important;
+				}
 			}
 		}
 
 		&__metadata {
-			display: flex;
-			flex-direction: column;
-			min-width: 0;
-			gap: var(--origam-audio__metadata---gap, 2px);
+			@at-root :global(#{&}) {
+				display: flex;
+				flex-direction: column;
+				min-width: 0;
+				gap: var(--origam-audio__metadata---gap, 2px);
+			}
 		}
 
 		&__title {
-			font-size: var(--origam-audio__title---font-size, 18px);
-			font-weight: var(--origam-audio__title---font-weight, 700);
-			line-height: var(--origam-audio__title---line-height, 1.25);
-			color: var(--origam-audio__title---color, inherit);
-			white-space: nowrap;
-			overflow: hidden;
-			text-overflow: ellipsis;
+			@at-root :global(#{&}) {
+				font-size: var(--origam-audio__title---font-size, 18px);
+				font-weight: var(--origam-audio__title---font-weight, 700);
+				line-height: var(--origam-audio__title---line-height, 1.25);
+				color: var(--origam-audio__title---color, inherit);
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
 		}
 
 		&__meta {
-			display: inline-flex;
-			flex-wrap: wrap;
-			align-items: baseline;
-			gap: var(--origam-audio__meta---gap, 6px);
-			font-size: var(--origam-audio__meta---font-size, 13px);
-			color: var(--origam-audio__meta---color, color-mix(in srgb, currentColor 60%, transparent));
-			min-width: 0;
+			@at-root :global(#{&}) {
+				display: inline-flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: var(--origam-audio__meta---gap, 6px);
+				font-size: var(--origam-audio__meta---font-size, 13px);
+				color: var(--origam-audio__meta---color, color-mix(in srgb, currentColor 60%, transparent));
+				min-width: 0;
+			}
 		}
 
 		&__artist,
@@ -1467,9 +1483,11 @@
 		}
 
 		&__waveform {
-			display: block;
-			width: 100%;
-			--origam-slider-field--audio---track-height: var(--origam-audio__waveform---height, 56px);
+			@at-root :global(#{&}) {
+				display: block;
+				width: 100%;
+				--origam-slider-field--audio---track-height: var(--origam-audio__waveform---height, 56px);
+			}
 		}
 
 		&__waveform-slider {
@@ -1499,25 +1517,29 @@
 		 * Meme cas une trentaine de lignes plus bas pour `&__playlist-artist`.
 		 */
 		&__transport {
-			display: flex;
-			align-items: center;
-			gap: var(--origam-audio__transport---gap, 8px);
-			min-height: var(--origam-audio__transport---min-height, 48px);
+			@at-root :global(#{&}) {
+				display: flex;
+				align-items: center;
+				gap: var(--origam-audio__transport---gap, 8px);
+				min-height: var(--origam-audio__transport---min-height, 48px);
+			}
 		}
 
 		&__nav-btn {
-			all: unset;
-			box-sizing: border-box;
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			width: var(--origam-audio__nav-btn---size, 32px);
-			height: var(--origam-audio__nav-btn---size, 32px);
-			border-radius: var(--origam-audio__nav-btn---border-radius, 50%);
-			cursor: pointer;
-			color: var(--origam-audio__nav-btn---color, inherit);
-			opacity: 0.85;
-			transition: background-color 120ms ease, opacity 120ms ease, transform 120ms ease;
+			@at-root :global(#{&}) {
+				all: unset;
+				box-sizing: border-box;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: var(--origam-audio__nav-btn---size, 32px);
+				height: var(--origam-audio__nav-btn---size, 32px);
+				border-radius: var(--origam-audio__nav-btn---border-radius, 50%);
+				cursor: pointer;
+				color: var(--origam-audio__nav-btn---color, inherit);
+				opacity: 0.85;
+				transition: background-color 120ms ease, opacity 120ms ease, transform 120ms ease;
+			}
 
 			&:hover,
 			&:focus-visible {
@@ -1555,18 +1577,24 @@
 		}
 
 		&__play-btn {
-			--origam-media-play-btn---size: var(--origam-audio__play-btn---size, 48px);
-			--origam-media-play-btn---icon-size: var(--origam-audio__play-btn---icon-size, 24px);
-			--origam-media-play-btn---color: var(--origam-audio__play-btn---color, var(--origam-audio---accent-color, var(--origam-color__accent---base)));
+			@at-root :global(#{&}) {
+				--origam-media-play-btn---size: var(--origam-audio__play-btn---size, 48px);
+				--origam-media-play-btn---icon-size: var(--origam-audio__play-btn---icon-size, 24px);
+				--origam-media-play-btn---color: var(--origam-audio__play-btn---color, var(--origam-audio---accent-color, var(--origam-color__accent---base)));
+			}
 		}
 
 		&__time {
-			--origam-media-time-label---color: var(--origam-audio__time---color, inherit);
+			@at-root :global(#{&}) {
+				--origam-media-time-label---color: var(--origam-audio__time---color, inherit);
+			}
 		}
 
 		&__spacer {
-			flex: 1 1 auto;
-			min-width: 0;
+			@at-root :global(#{&}) {
+				flex: 1 1 auto;
+				min-width: 0;
+			}
 		}
 
 		&__volume,
@@ -1576,39 +1604,43 @@
 		}
 
 		&__loading {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			gap: 8px;
-			color: var(--origam-audio__loading---color, inherit);
-			font-size: var(--origam-audio__loading---font-size, 0.875rem);
-			grid-column: 1 / -1;
+			@at-root :global(#{&}) {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 8px;
+				color: var(--origam-audio__loading---color, inherit);
+				font-size: var(--origam-audio__loading---font-size, 0.875rem);
+				grid-column: 1 / -1;
+			}
 		}
 
 		&__error {
-			display: inline-flex;
-			align-items: center;
-			gap: var(--origam-audio--error---gap, 6px);
-			padding: var(--origam-audio--error---padding, 8px 12px);
-			/*
-			 * #594 — EFFONDREMENT de deux replis fantomes. Les deux lignes
-			 * lisaient `var(RUNG1, var(--origam-color__status--error---*, T))`.
-			 * Mesure : la famille `--origam-color__status--*` n est declaree
-			 * NULLE PART (zero occurrence en partie gauche dans
-			 * `assets/css/tokens/*` ni `assets/scss/tokens/*`) — c est une
-			 * grammaire fantome, et `--error--bg` y ecrivait meme `--bg` au
-			 * lieu de `---bg`. Les deux RUNG1 sont eux declares light ET dark
-			 * (`--origam-color__feedback--danger---bgSubtle` / `---fgSubtle`),
-			 * donc l echelon fantome etait INATTEIGNABLE par construction : il
-			 * ne peignait rien et ne pouvait rien peindre. Retire du site de
-			 * lecture — zero pixel deplace, deux canaux morts en moins, et pas
-			 * un nom faux grave dans le canal public.
-			 */
-			background-color: var(--origam-audio--error---background-color, transparent);
-			color: var(--origam-audio--error---color, inherit);
-			border-radius: var(--origam-audio--error---border-radius, var(--origam-radius---sm, 4px));
-			font-size: var(--origam-audio--error---font-size, 0.875rem);
-			grid-column: 1 / -1;
+			@at-root :global(#{&}) {
+				display: inline-flex;
+				align-items: center;
+				gap: var(--origam-audio--error---gap, 6px);
+				padding: var(--origam-audio--error---padding, 8px 12px);
+				/*
+				 * #594 — EFFONDREMENT de deux replis fantomes. Les deux lignes
+				 * lisaient `var(RUNG1, var(--origam-color__status--error---*, T))`.
+				 * Mesure : la famille `--origam-color__status--*` n est declaree
+				 * NULLE PART (zero occurrence en partie gauche dans
+				 * `assets/css/tokens/*` ni `assets/scss/tokens/*`) — c est une
+				 * grammaire fantome, et `--error--bg` y ecrivait meme `--bg` au
+				 * lieu de `---bg`. Les deux RUNG1 sont eux declares light ET dark
+				 * (`--origam-color__feedback--danger---bgSubtle` / `---fgSubtle`),
+				 * donc l echelon fantome etait INATTEIGNABLE par construction : il
+				 * ne peignait rien et ne pouvait rien peindre. Retire du site de
+				 * lecture — zero pixel deplace, deux canaux morts en moins, et pas
+				 * un nom faux grave dans le canal public.
+				 */
+				background-color: var(--origam-audio--error---background-color, transparent);
+				color: var(--origam-audio--error---color, inherit);
+				border-radius: var(--origam-audio--error---border-radius, var(--origam-radius---sm, 4px));
+				font-size: var(--origam-audio--error---font-size, 0.875rem);
+				grid-column: 1 / -1;
+			}
 		}
 
 		&__error-icon {
@@ -1753,18 +1785,22 @@
 		 * qui ne peint rien ne doit pas entrer dans la feuille publique.
 		 */
 		&__playlist-artist {
-			color: var(--origam-audio__playlist-artist---color, var(--origam-color__text---secondary));
-			font-size: 12px;
-			white-space: nowrap;
-			overflow: hidden;
-			text-overflow: ellipsis;
+			@at-root :global(#{&}) {
+				color: var(--origam-audio__playlist-artist---color, var(--origam-color__text---secondary));
+				font-size: 12px;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
 		}
 
 		&__playlist-duration {
-			color: var(--origam-audio__playlist-duration---color, var(--origam-color__text---secondary));
-			font-variant-numeric: tabular-nums;
-			font-size: 12px;
-			flex: 0 0 auto;
+			@at-root :global(#{&}) {
+				color: var(--origam-audio__playlist-duration---color, var(--origam-color__text---secondary));
+				font-variant-numeric: tabular-nums;
+				font-size: 12px;
+				flex: 0 0 auto;
+			}
 		}
 
 		/*

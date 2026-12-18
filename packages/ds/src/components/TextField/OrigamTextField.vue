@@ -699,7 +699,9 @@
 		}
 
 		&__details {
-			padding-inline: var(--origam-text-field__details---padding-inline, 16px);
+			@at-root :global(#{&}) {
+				padding-inline: var(--origam-text-field__details---padding-inline, 16px);
+			}
 		}
 
 		:deep(.origam-field) {

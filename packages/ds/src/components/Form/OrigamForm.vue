@@ -252,29 +252,35 @@
 		$this: &;
 
 		&__content {
-			display: var(--origam-form__content---display, block);
-			flex-direction: var(--origam-form__content---flex-direction, row);
-			gap: var(--origam-form__content---gap, 0);
+			@at-root :global(#{&}) {
+				display: var(--origam-form__content---display, block);
+				flex-direction: var(--origam-form__content---flex-direction, row);
+				gap: var(--origam-form__content---gap, 0);
+			}
 		}
 
 		&__actions {
-			margin-top: var(--origam-form__actions---margin-top, 16px);
-			display: var(--origam-form__actions---display, flex);
-			gap: var(--origam-form__actions---gap, 8px);
+			@at-root :global(#{&}) {
+				margin-top: var(--origam-form__actions---margin-top, 16px);
+				display: var(--origam-form__actions---display, flex);
+				gap: var(--origam-form__actions---gap, 8px);
+			}
 		}
 
 		&__details {
-			align-items: flex-end;
-			display: flex;
-			font-size: var(--origam-form__details---font-size, 0.75rem);
-			font-weight: var(--origam-form__details---font-weight, 400);
-			grid-area: messages;
-			letter-spacing: var(--origam-form__details---letter-spacing, 0.0333333333em);
-			line-height: var(--origam-form__details---line-height, 1);
-			min-height: var(--origam-form__details---min-height, 22px);
-			padding-top: var(--origam-form__details---padding-top, 6px);
-			overflow: hidden;
-			justify-content: space-between;
+			@at-root :global(#{&}) {
+				align-items: flex-end;
+				display: flex;
+				font-size: var(--origam-form__details---font-size, 0.75rem);
+				font-weight: var(--origam-form__details---font-weight, 400);
+				grid-area: messages;
+				letter-spacing: var(--origam-form__details---letter-spacing, 0.0333333333em);
+				line-height: var(--origam-form__details---line-height, 1);
+				min-height: var(--origam-form__details---min-height, 22px);
+				padding-top: var(--origam-form__details---padding-top, 6px);
+				overflow: hidden;
+				justify-content: space-between;
+			}
 
 			> .origam-icon {
 				opacity: var(--origam-form__details---icon-opacity, 0.7);

@@ -717,24 +717,30 @@
 		scoped
 >
 	.origam-media-controller {
-		display: flex;
-		flex-direction: column;
-		gap: 0;
-		padding: 0 0 6px;
-		color: var(--origam-media-controller---color, inherit);
-		transition: opacity 180ms ease, transform 220ms ease;
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-direction: column;
+			gap: 0;
+			padding: 0 0 6px;
+			color: var(--origam-media-controller---color, inherit);
+			transition: opacity 180ms ease, transform 220ms ease;
+		}
 	}
 
 	.origam-media-controller__progress-row {
-		padding: 0 12px;
+		@at-root :global(#{&}) {
+			padding: 0 12px;
+		}
 	}
 
 	.origam-media-controller__buttons-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding: 0 8px;
-		min-height: 36px;
+		@at-root :global(#{&}) {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0 8px;
+			min-height: 36px;
+		}
 	}
 
 	.origam-media-controller__buttons-left,
@@ -783,23 +789,29 @@
 	}
 
 	.origam-media-controller__time {
-		display: inline-flex;
-		align-items: center;
-		gap: 4px;
-		padding: 0 6px;
-		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-		font-size: 12px;
-		font-variant-numeric: tabular-nums;
-		color: var(--origam-media-controller__time---color);
-		white-space: nowrap;
-		user-select: none;
+		@at-root :global(#{&}) {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			padding: 0 6px;
+			font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+			font-size: 12px;
+			font-variant-numeric: tabular-nums;
+			color: var(--origam-media-controller__time---color);
+			white-space: nowrap;
+			user-select: none;
+		}
 	}
 
 	.origam-media-controller__time-sep {
-		color: var(--origam-media-controller__time-sep---color);
+		@at-root :global(#{&}) {
+			color: var(--origam-media-controller__time-sep---color);
+		}
 	}
 
 	.origam-media-controller__time-total {
-		color: var(--origam-media-controller__time-total---color);
+		@at-root :global(#{&}) {
+			color: var(--origam-media-controller__time-total---color);
+		}
 	}
 </style>

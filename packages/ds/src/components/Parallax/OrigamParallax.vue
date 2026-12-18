@@ -413,23 +413,25 @@
 		scoped
 >
 	.origam-parallax {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		position: relative;
-		// `clip`, not `hidden`: `hidden` makes the host a scroll container, and
-		// the layers' `view()` timeline then binds to it instead of the page
-		// scroller — progress stuck at 0.5, no scroll movement (#1591).
-		overflow: clip;
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			position: relative;
+			// `clip`, not `hidden`: `hidden` makes the host a scroll container, and
+			// the layers' `view()` timeline then binds to it instead of the page
+			// scroller — progress stuck at 0.5, no scroll movement (#1591).
+			overflow: clip;
 
-		perspective: var(--origam-parallax---perspective, 1000px);
-		transform-origin: var(--origam-parallax---transform-origin, center center);
-		transition-duration: var(--origam-parallax---transition-duration, 600ms);
-		transition-timing-function: var(--origam-parallax---transition-timing-function, cubic-bezier(0.23, 1, 0.32, 1));
+			perspective: var(--origam-parallax---perspective, 1000px);
+			transform-origin: var(--origam-parallax---transform-origin, center center);
+			transition-duration: var(--origam-parallax---transition-duration, 600ms);
+			transition-timing-function: var(--origam-parallax---transition-timing-function, cubic-bezier(0.23, 1, 0.32, 1));
 
-		background-color: var(--origam-parallax---background-color, transparent);
-		color: var(--origam-parallax---color, inherit);
+			background-color: var(--origam-parallax---background-color, transparent);
+			color: var(--origam-parallax---color, inherit);
+		}
 	}
 
 	.origam-parallax--disabled,

@@ -372,13 +372,15 @@
 		scoped
 >
 	.origam-data-list {
-		display: var(--origam-data-list---display, block);
-		overflow: var(--origam-data-list---overflow, hidden);
-		background-color: var(--origam-data-list---background-color, transparent);
-		color: var(--origam-data-list---color, inherit);
-		border-radius: var(--origam-data-list---border-radius, 0);
-		// #1761/#1847 — useBorder no longer inlines a colour: the token paints, an explicit `borderColor` (inline) still wins.
-		border-color: var(--origam-data-list---border-color, var(--origam-color__border---subtle));
+		@at-root :global(#{&}) {
+			display: var(--origam-data-list---display, block);
+			overflow: var(--origam-data-list---overflow, hidden);
+			background-color: var(--origam-data-list---background-color, transparent);
+			color: var(--origam-data-list---color, inherit);
+			border-radius: var(--origam-data-list---border-radius, 0);
+			// #1761/#1847 — useBorder no longer inlines a colour: the token paints, an explicit `borderColor` (inline) still wins.
+			border-color: var(--origam-data-list---border-color, var(--origam-color__border---subtle));
+		}
 		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
 		// `:where(.origam-data-list[data-v-hash])` = (0,0,0), so the
 		// scale-driven utility class (`.origam--p-6` from `padding="6"`)
@@ -389,7 +391,9 @@
 			padding: var(--origam-data-list---padding, 0);
 		}
 
-		gap: var(--origam-data-list---gap, 0);
+		@at-root :global(#{&}) {
+			gap: var(--origam-data-list---gap, 0);
+		}
 
 		&__title {
 			font-size: var(--origam-data-list__title---font-size, 0.75rem);
@@ -411,19 +415,21 @@
 		}
 
 		&__kv-row {
-			display: grid;
-			grid-template-columns: var(
-				--origam-data-list__kv---row-columns,
-				var(--origam-data-list__kv---key-width, 160px) 1fr
-			);
-			column-gap: var(--origam-data-list__kv---gap-key-value, 1rem);
-			row-gap: var(--origam-data-list__kv---row-gap, normal);
-			padding-inline: var(--origam-data-list__kv---row-padding-inline, 0);
-			border-radius: var(--origam-data-list__kv---row-radius, 0);
-			background: var(--origam-data-list__kv---row-background, none);
-			align-items: center;
-			padding-block: var(--origam-data-list__kv---row-padding-block, 0.75rem);
-			border-bottom: var(--origam-data-list__kv---row-border-width, 1px) solid var(--origam-data-list__kv---row-divider, transparent);
+			@at-root :global(#{&}) {
+				display: grid;
+				grid-template-columns: var(
+					--origam-data-list__kv---row-columns,
+					var(--origam-data-list__kv---key-width, 160px) 1fr
+				);
+				column-gap: var(--origam-data-list__kv---gap-key-value, 1rem);
+				row-gap: var(--origam-data-list__kv---row-gap, normal);
+				padding-inline: var(--origam-data-list__kv---row-padding-inline, 0);
+				border-radius: var(--origam-data-list__kv---row-radius, 0);
+				background: var(--origam-data-list__kv---row-background, none);
+				align-items: center;
+				padding-block: var(--origam-data-list__kv---row-padding-block, 0.75rem);
+				border-bottom: var(--origam-data-list__kv---row-border-width, 1px) solid var(--origam-data-list__kv---row-divider, transparent);
+			}
 
 			&:last-child {
 				border-bottom: 0;
@@ -431,27 +437,31 @@
 		}
 
 		&__kv-key {
-			color: var(--origam-data-list__kv---key-color, inherit);
-			font-size: var(--origam-data-list__kv---key-font-size, 0.875rem);
-			font-weight: var(--origam-data-list__kv---key-font-weight, 500);
-			line-height: var(--origam-data-list__kv---key-line-height, 1.5);
-			letter-spacing: var(--origam-data-list__kv---key-letter-spacing, inherit);
-			text-transform: var(--origam-data-list__kv---key-text-transform, inherit);
-			margin: 0;
+			@at-root :global(#{&}) {
+				color: var(--origam-data-list__kv---key-color, inherit);
+				font-size: var(--origam-data-list__kv---key-font-size, 0.875rem);
+				font-weight: var(--origam-data-list__kv---key-font-weight, 500);
+				line-height: var(--origam-data-list__kv---key-line-height, 1.5);
+				letter-spacing: var(--origam-data-list__kv---key-letter-spacing, inherit);
+				text-transform: var(--origam-data-list__kv---key-text-transform, inherit);
+				margin: 0;
+			}
 		}
 
 		&__kv-value {
-			color: var(--origam-data-list__kv---value-color, inherit);
-			font-size: var(--origam-data-list__kv---value-font-size, 0.875rem);
-			line-height: var(--origam-data-list__kv---value-line-height, 1.5);
-			font-weight: var(--origam-data-list__kv---value-font-weight, inherit);
-			font-variant-numeric: var(--origam-data-list__kv---value-font-variant-numeric, inherit);
-			margin: 0;
-			min-width: 0;
-			display: flex;
-			align-items: center;
-			gap: var(--origam-data-list__kv---value-inline-gap, 0.5rem);
-			flex-wrap: wrap;
+			@at-root :global(#{&}) {
+				color: var(--origam-data-list__kv---value-color, inherit);
+				font-size: var(--origam-data-list__kv---value-font-size, 0.875rem);
+				line-height: var(--origam-data-list__kv---value-line-height, 1.5);
+				font-weight: var(--origam-data-list__kv---value-font-weight, inherit);
+				font-variant-numeric: var(--origam-data-list__kv---value-font-variant-numeric, inherit);
+				margin: 0;
+				min-width: 0;
+				display: flex;
+				align-items: center;
+				gap: var(--origam-data-list__kv---value-inline-gap, 0.5rem);
+				flex-wrap: wrap;
+			}
 		}
 	}
 </style>

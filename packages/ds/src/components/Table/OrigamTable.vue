@@ -223,22 +223,26 @@
 		scoped
 >
 	.origam-table {
-		background-color: var(--origam-table---background-color, var(--origam-color__surface---default));
-		color: var(--origam-table---color, var(--origam-color__text---primary));
-		font-size: var(--origam-table---font-size, 0.875rem);
-		border-radius: var(--origam-table---border-radius, 0);
-		overflow: hidden;
+		@at-root :global(#{&}) {
+			background-color: var(--origam-table---background-color, var(--origam-color__surface---default));
+			color: var(--origam-table---color, var(--origam-color__text---primary));
+			font-size: var(--origam-table---font-size, 0.875rem);
+			border-radius: var(--origam-table---border-radius, 0);
+			overflow: hidden;
+		}
 
 		&__caption {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			padding: 0;
-			margin: -1px;
-			overflow: hidden;
-			clip: rect(0, 0, 0, 0);
-			white-space: nowrap;
-			border: 0;
+			@at-root :global(#{&}) {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				padding: 0;
+				margin: -1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+				white-space: nowrap;
+				border: 0;
+			}
 
 			&--visible {
 				position: static;
@@ -257,7 +261,9 @@
 		}
 
 		&__wrapper {
-			overflow-x: auto;
+			@at-root :global(#{&}) {
+				overflow-x: auto;
+			}
 
 			&:focus-visible {
 				outline: var(--origam-border__width---2, 2px) solid var(--origam-color__border---focus, currentColor);

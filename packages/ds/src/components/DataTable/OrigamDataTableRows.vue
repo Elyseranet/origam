@@ -468,7 +468,9 @@
 	// `translateX` would carry it out of the bar into the cell, so inside
 	// the bar it sweeps by `background-position` instead.
 	.origam-data-table-rows__skeleton-cell {
-		block-size: calc(2 * var(--origam-table__cell---padding-block, 12px) + 1.5em);
+		@at-root :global(#{&}) {
+			block-size: calc(2 * var(--origam-table__cell---padding-block, 12px) + 1.5em);
+		}
 
 		&::before,
 		&::after {

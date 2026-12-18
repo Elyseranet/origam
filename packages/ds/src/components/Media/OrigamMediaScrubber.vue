@@ -418,34 +418,36 @@
 		scoped
 >
 	.origam-media-scrubber {
-		position: relative;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		cursor: pointer;
-		touch-action: none;
-		outline: none;
-		user-select: none;
-		--origam-media-scrubber---track-bg: var(
-			--origam-media-scrubber---track-background-color,
-			rgba(255, 255, 255, 0.3)
-		);
-		--origam-media-scrubber---buffer-bg: var(
-			--origam-media-scrubber---buffer-background-color,
-			rgba(255, 255, 255, 0.4)
-		);
-		--origam-media-scrubber---thumb-size: var(
-			--origam-media-scrubber---thumb-diameter,
-			13px
-		);
-		--origam-media-scrubber---track-thickness: var(
-			--origam-media-scrubber---track-size,
-			3px
-		);
-		--origam-media-scrubber---track-thickness-active: var(
-			--origam-media-scrubber---track-size-active,
-			5px
-		);
+		@at-root :global(#{&}) {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			touch-action: none;
+			outline: none;
+			user-select: none;
+			--origam-media-scrubber---track-bg: var(
+				--origam-media-scrubber---track-background-color,
+				rgba(255, 255, 255, 0.3)
+			);
+			--origam-media-scrubber---buffer-bg: var(
+				--origam-media-scrubber---buffer-background-color,
+				rgba(255, 255, 255, 0.4)
+			);
+			--origam-media-scrubber---thumb-size: var(
+				--origam-media-scrubber---thumb-diameter,
+				13px
+			);
+			--origam-media-scrubber---track-thickness: var(
+				--origam-media-scrubber---track-size,
+				3px
+			);
+			--origam-media-scrubber---track-thickness-active: var(
+				--origam-media-scrubber---track-size-active,
+				5px
+			);
+		}
 	}
 
 	.origam-media-scrubber--horizontal {
@@ -467,10 +469,12 @@
 	}
 
 	.origam-media-scrubber__track {
-		position: relative;
-		background-color: var(--origam-media-scrubber---track-bg);
-		border-radius: 2px;
-		transition: height 140ms ease, width 140ms ease;
+		@at-root :global(#{&}) {
+			position: relative;
+			background-color: var(--origam-media-scrubber---track-bg);
+			border-radius: 2px;
+			transition: height 140ms ease, width 140ms ease;
+		}
 	}
 
 	.origam-media-scrubber--horizontal .origam-media-scrubber__track {
@@ -511,25 +515,31 @@
 	}
 
 	.origam-media-scrubber__buffer {
-		background: var(--origam-media-scrubber---buffer-bg);
-		z-index: 1;
+		@at-root :global(#{&}) {
+			background: var(--origam-media-scrubber---buffer-bg);
+			z-index: 1;
+		}
 	}
 
 	.origam-media-scrubber__progress {
-		background: var(--origam-media-scrubber---color, var(--origam-color__action--primary---bg, #ef4444));
-		z-index: 2;
+		@at-root :global(#{&}) {
+			background: var(--origam-media-scrubber---color, var(--origam-color__action--primary---bg, #ef4444));
+			z-index: 2;
+		}
 	}
 
 	.origam-media-scrubber__thumb {
-		position: absolute;
-		width: var(--origam-media-scrubber---thumb-size);
-		height: var(--origam-media-scrubber---thumb-size);
-		border-radius: 50%;
-		background: var(--origam-media-scrubber---color, var(--origam-color__action--primary---bg, #ef4444));
-		transition: transform 140ms ease;
-		pointer-events: none;
-		z-index: 3;
-		box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+		@at-root :global(#{&}) {
+			position: absolute;
+			width: var(--origam-media-scrubber---thumb-size);
+			height: var(--origam-media-scrubber---thumb-size);
+			border-radius: 50%;
+			background: var(--origam-media-scrubber---color, var(--origam-color__action--primary---bg, #ef4444));
+			transition: transform 140ms ease;
+			pointer-events: none;
+			z-index: 3;
+			box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+		}
 	}
 
 	.origam-media-scrubber--horizontal .origam-media-scrubber__thumb {
@@ -567,29 +577,31 @@
 	}
 
 	.origam-media-scrubber__hover-tooltip {
-		position: absolute;
-		bottom: calc(100% + 8px);
-		transform: translateX(-50%);
-		padding: 3px 6px;
-		background: var(--origam-media-scrubber__tooltip---background-color, rgba(0, 0, 0, 0.85));
-		color: var(--origam-media-scrubber__tooltip---color, #ffffff);
-		font-size: 11px;
-		font-weight: 600;
-		/*
-		 * #595 — REFERENCE CORRIGEE : lisait `var(--origam-font---family, …)`,
-		 * un nom que AUCUNE feuille ne declare (zero occurrence en partie
-		 * gauche dans `assets/`). Ce composant retombait donc toujours sur
-		 * `system-ui` et ignorait la police du DS. Le barreau reel est
-		 * `--origam-font__family---sans` (primitive.css) = `Inter, 'Helvetica
-		 * Neue', Arial, sans-serif`. ⚠️ Change le rendu, volontairement. Le
-		 * repli `system-ui, sans-serif` reste en ceinture de securite si la
-		 * feuille de primitives n est pas chargee.
-		 */
-		font-family: var(--origam-font__family---sans, system-ui, sans-serif);
-		border-radius: 3px;
-		white-space: nowrap;
-		pointer-events: none;
-		z-index: 4;
+		@at-root :global(#{&}) {
+			position: absolute;
+			bottom: calc(100% + 8px);
+			transform: translateX(-50%);
+			padding: 3px 6px;
+			background: var(--origam-media-scrubber__tooltip---background-color, rgba(0, 0, 0, 0.85));
+			color: var(--origam-media-scrubber__tooltip---color, #ffffff);
+			font-size: 11px;
+			font-weight: 600;
+			/*
+			 * #595 — REFERENCE CORRIGEE : lisait `var(--origam-font---family, …)`,
+			 * un nom que AUCUNE feuille ne declare (zero occurrence en partie
+			 * gauche dans `assets/`). Ce composant retombait donc toujours sur
+			 * `system-ui` et ignorait la police du DS. Le barreau reel est
+			 * `--origam-font__family---sans` (primitive.css) = `Inter, 'Helvetica
+			 * Neue', Arial, sans-serif`. ⚠️ Change le rendu, volontairement. Le
+			 * repli `system-ui, sans-serif` reste en ceinture de securite si la
+			 * feuille de primitives n est pas chargee.
+			 */
+			font-family: var(--origam-font__family---sans, system-ui, sans-serif);
+			border-radius: 3px;
+			white-space: nowrap;
+			pointer-events: none;
+			z-index: 4;
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

@@ -533,17 +533,21 @@
 	.origam-slide-group {
 		$this: &;
 
-		display: var(--origam-slide-group---display, flex);
-		overflow: var(--origam-slide-group---overflow, hidden);
+		@at-root :global(#{&}) {
+			display: var(--origam-slide-group---display, flex);
+			overflow: var(--origam-slide-group---overflow, hidden);
+		}
 
 		&__prev {
-			align-items: var(--origam-slide-group__prev---align-items, center);
-			display: var(--origam-slide-group__prev---display, flex);
-			flex: 0 1 var(--origam-slide-group__prev---min-width, 52px);
-			justify-content: center;
-			min-width: var(--origam-slide-group__prev---min-width, 52px);
-			cursor: var(--origam-slide-group__prev---cursor, pointer);
-			color: var(--origam-slide-group__prev---color, inherit);
+			@at-root :global(#{&}) {
+				align-items: var(--origam-slide-group__prev---align-items, center);
+				display: var(--origam-slide-group__prev---display, flex);
+				flex: 0 1 var(--origam-slide-group__prev---min-width, 52px);
+				justify-content: center;
+				min-width: var(--origam-slide-group__prev---min-width, 52px);
+				cursor: var(--origam-slide-group__prev---cursor, pointer);
+				color: var(--origam-slide-group__prev---color, inherit);
+			}
 
 			&--disabled {
 				pointer-events: none;
@@ -552,13 +556,15 @@
 		}
 
 		&__next {
-			align-items: var(--origam-slide-group__next---align-items, center);
-			display: var(--origam-slide-group__next---display, flex);
-			flex: 0 1 var(--origam-slide-group__next---min-width, 52px);
-			justify-content: center;
-			min-width: var(--origam-slide-group__next---min-width, 52px);
-			cursor: var(--origam-slide-group__next---cursor, pointer);
-			color: var(--origam-slide-group__next---color, inherit);
+			@at-root :global(#{&}) {
+				align-items: var(--origam-slide-group__next---align-items, center);
+				display: var(--origam-slide-group__next---display, flex);
+				flex: 0 1 var(--origam-slide-group__next---min-width, 52px);
+				justify-content: center;
+				min-width: var(--origam-slide-group__next---min-width, 52px);
+				cursor: var(--origam-slide-group__next---cursor, pointer);
+				color: var(--origam-slide-group__next---color, inherit);
+			}
 
 			&--disabled {
 				pointer-events: none;
@@ -567,14 +573,16 @@
 		}
 
 		&__content {
-			display: var(--origam-slide-group__content---display, flex);
-			flex: var(--origam-slide-group__content---flex, 1 0 auto);
-			position: var(--origam-slide-group__content---position, relative);
-			transition:
-				var(--origam-slide-group---transition-duration, 0.2s)
-				all
-				var(--origam-slide-group---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
-			white-space: var(--origam-slide-group__content---white-space, nowrap);
+			@at-root :global(#{&}) {
+				display: var(--origam-slide-group__content---display, flex);
+				flex: var(--origam-slide-group__content---flex, 1 0 auto);
+				position: var(--origam-slide-group__content---position, relative);
+				transition:
+					var(--origam-slide-group---transition-duration, 0.2s)
+					all
+					var(--origam-slide-group---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
+				white-space: var(--origam-slide-group__content---white-space, nowrap);
+			}
 
 			> * {
 				white-space: initial;
@@ -582,13 +590,15 @@
 		}
 
 		&__container {
-			contain: content;
-			display: var(--origam-slide-group__container---display, flex);
-			flex: var(--origam-slide-group__container---flex, 1 1 auto);
-			overflow-x: var(--origam-slide-group__container---overflow-x, auto);
-			overflow-y: var(--origam-slide-group__container---overflow-y, hidden);
-			scrollbar-width: none;
-			scrollbar-color: var(--origam-slide-group__container---scrollbar-color, transparent);
+			@at-root :global(#{&}) {
+				contain: content;
+				display: var(--origam-slide-group__container---display, flex);
+				flex: var(--origam-slide-group__container---flex, 1 1 auto);
+				overflow-x: var(--origam-slide-group__container---overflow-x, auto);
+				overflow-y: var(--origam-slide-group__container---overflow-y, hidden);
+				scrollbar-width: none;
+				scrollbar-color: var(--origam-slide-group__container---scrollbar-color, transparent);
+			}
 
 			&::-webkit-scrollbar {
 				display: none;

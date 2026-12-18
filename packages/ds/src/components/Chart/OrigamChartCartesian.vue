@@ -1382,8 +1382,10 @@ return [ out, props.style as StyleValue ]
 	.origam-chart-cartesian {
 		$this: &;
 
-		display: grid;
-		gap: var(--origam-chart---gap, 12px);
+		@at-root :global(#{&}) {
+			display: grid;
+			gap: var(--origam-chart---gap, 12px);
+		}
 
 		// ⛔ #C2 — zero-specificity default so a scale-driven utility
 		// class (`.origam--p-4` from `padding="4"`) wins the cascade.
@@ -1395,18 +1397,20 @@ return [ out, props.style as StyleValue ]
 			padding: var(--origam-chart---padding, 12px);
 		}
 
-		background-color: var(--origam-chart---background-color, transparent);
-		color: var(--origam-chart---color, inherit);
-		width: 100%;
-		box-sizing: border-box;
-		grid-template-rows: auto auto auto 1fr auto;
-		grid-template-columns: 1fr;
-		grid-template-areas:
-			"header"
-			"range-selector"
-			"breadcrumb"
-			"body"
-			"legend";
+		@at-root :global(#{&}) {
+			background-color: var(--origam-chart---background-color, transparent);
+			color: var(--origam-chart---color, inherit);
+			width: 100%;
+			box-sizing: border-box;
+			grid-template-rows: auto auto auto 1fr auto;
+			grid-template-columns: 1fr;
+			grid-template-areas:
+				"header"
+				"range-selector"
+				"breadcrumb"
+				"body"
+				"legend";
+		}
 
 		&--legend-top {
 			grid-template-areas:
@@ -1449,10 +1453,12 @@ return [ out, props.style as StyleValue ]
 		}
 
 		&__header {
-			grid-area: header;
-			display: flex;
-			flex-direction: column;
-			gap: 4px;
+			@at-root :global(#{&}) {
+				grid-area: header;
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+			}
 		}
 
 		:deep(.origam-chart-range-selector) {
@@ -1460,12 +1466,14 @@ return [ out, props.style as StyleValue ]
 		}
 
 		&__breadcrumb {
-			grid-area: breadcrumb;
-			display: flex;
-			align-items: center;
-			gap: var(--origam-chart__breadcrumb---gap, 8px);
-			font-size: var(--origam-chart__breadcrumb---font-size, 0.8125rem);
-			color: var(--origam-chart__breadcrumb---color, var(--origam-color__text---secondary, #6b7280));
+			@at-root :global(#{&}) {
+				grid-area: breadcrumb;
+				display: flex;
+				align-items: center;
+				gap: var(--origam-chart__breadcrumb---gap, 8px);
+				font-size: var(--origam-chart__breadcrumb---font-size, 0.8125rem);
+				color: var(--origam-chart__breadcrumb---color, var(--origam-color__text---secondary, #6b7280));
+			}
 		}
 
 		&__breadcrumb-back {
@@ -1490,19 +1498,23 @@ return [ out, props.style as StyleValue ]
 		}
 
 		&__breadcrumb-trail {
-			display: flex;
-			align-items: center;
-			gap: 4px;
-			list-style: none;
-			margin: 0;
-			padding: 0;
-			flex-wrap: wrap;
+			@at-root :global(#{&}) {
+				display: flex;
+				align-items: center;
+				gap: 4px;
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				flex-wrap: wrap;
+			}
 		}
 
 		&__breadcrumb-item {
-			display: flex;
-			align-items: center;
-			gap: 4px;
+			@at-root :global(#{&}) {
+				display: flex;
+				align-items: center;
+				gap: 4px;
+			}
 
 			&:not(:last-child)::after {
 				content: "/";
@@ -1510,14 +1522,16 @@ return [ out, props.style as StyleValue ]
 		}
 
 		&__breadcrumb-link {
-			background: none;
-			border: none;
-			padding: 0;
-			color: var(--origam-chart__breadcrumb-link---color, var(--origam-color__action--ghost---fg, #3b82f6));
-			font-size: inherit;
-			cursor: pointer;
-			text-decoration: underline;
-			text-underline-offset: 2px;
+			@at-root :global(#{&}) {
+				background: none;
+				border: none;
+				padding: 0;
+				color: var(--origam-chart__breadcrumb-link---color, var(--origam-color__action--ghost---fg, #3b82f6));
+				font-size: inherit;
+				cursor: pointer;
+				text-decoration: underline;
+				text-underline-offset: 2px;
+			}
 
 			&:hover,
 			&:focus-visible {
@@ -1527,27 +1541,35 @@ return [ out, props.style as StyleValue ]
 		}
 
 		&__breadcrumb-current {
-			font-weight: var(--origam-chart__breadcrumb-current---font-weight, 600);
-			color: var(--origam-chart__breadcrumb-current---color, inherit);
+			@at-root :global(#{&}) {
+				font-weight: var(--origam-chart__breadcrumb-current---font-weight, 600);
+				color: var(--origam-chart__breadcrumb-current---color, inherit);
+			}
 		}
 
 		&__title {
-			font-size: var(--origam-chart__title---font-size, 1.125rem);
-			font-weight: var(--origam-chart__title---font-weight, 600);
-			color: var(--origam-chart__title---color, inherit);
+			@at-root :global(#{&}) {
+				font-size: var(--origam-chart__title---font-size, 1.125rem);
+				font-weight: var(--origam-chart__title---font-weight, 600);
+				color: var(--origam-chart__title---color, inherit);
+			}
 		}
 
 		&__subtitle {
-			font-size: var(--origam-chart__subtitle---font-size, 0.875rem);
-			color: var(--origam-chart__subtitle---color, var(--origam-color__text---secondary, #6b7280));
+			@at-root :global(#{&}) {
+				font-size: var(--origam-chart__subtitle---font-size, 0.875rem);
+				color: var(--origam-chart__subtitle---color, var(--origam-color__text---secondary, #6b7280));
+			}
 		}
 
 		&__body {
-			grid-area: body;
-			position: relative;
-			display: flex;
-			min-height: 0;
-			min-width: 0;
+			@at-root :global(#{&}) {
+				grid-area: body;
+				position: relative;
+				display: flex;
+				min-height: 0;
+				min-width: 0;
+			}
 
 			&--with-side-legend {
 				min-width: var(--origam-chart__body---min-width, 200px);
@@ -1555,13 +1577,15 @@ return [ out, props.style as StyleValue ]
 		}
 
 		&__svg {
-			flex: 1 1 auto;
-			width: 100%;
-			height: 100%;
-			min-width: 0;
-			min-height: 0;
-			overflow: visible;
-			display: block;
+			@at-root :global(#{&}) {
+				flex: 1 1 auto;
+				width: 100%;
+				height: 100%;
+				min-width: 0;
+				min-height: 0;
+				overflow: visible;
+				display: block;
+			}
 
 			&--zoomable {
 				cursor: crosshair;
@@ -1661,12 +1685,14 @@ return [ out, props.style as StyleValue ]
 		}
 
 		&__empty {
-			position: absolute;
-			inset: 0;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: var(--origam-chart__empty---color, var(--origam-color__text---secondary, #6b7280));
+			@at-root :global(#{&}) {
+				position: absolute;
+				inset: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: var(--origam-chart__empty---color, var(--origam-color__text---secondary, #6b7280));
+			}
 		}
 
 		:deep(.origam-chart__legend) {

@@ -572,30 +572,32 @@
 	}
 
 	.origam-menu__content {
-		background: var(--origam-menu---background, var(--origam-color__surface---raised));
-		backdrop-filter: var(--origam-menu---backdrop-filter, none);
-		-webkit-backdrop-filter: var(--origam-menu---backdrop-filter, none);
-		color: var(--origam-menu---color, var(--origam-color__text---primary));
-		border-radius: var(--origam-menu---border-radius, 8px);
-		box-shadow: var(--origam-menu---box-shadow);
-		max-height: var(--origam-menu---max-height, calc(100vh - 32px));
-		min-height: 0;
-		overflow: var(--origam-menu__content---overflow, auto);
-		/**
-		 * `block`, plus `inline-block`. Un item flex est BLOCKIFIÉ : depuis
-		 * que le parent est un conteneur flex, `inline-block` ne pouvait
-		 * plus gagner — le déclarer aurait été exactement le genre de
-		 * déclaration morte que ce ticket corrige. Le rétrécissement au
-		 * contenu était déjà assuré par `width: max-content`, pas par
-		 * `inline-block` : mesuré avant/après sur 8 panneaux (menu, select,
-		 * contextual-menu, date-picker-field, color-picker-field,
-		 * media-controller), le rectangle du panneau est IDENTIQUE au pixel.
-		 * Seule la boîte parente perd 5px — le descendeur de la line-box
-		 * qu'un enfant inline-block imposait à son bloc parent, bande
-		 * transparente sous chaque panneau.
-		 */
-		display: block;
-		width: max-content;
+		@at-root :global(#{&}) {
+			background: var(--origam-menu---background, var(--origam-color__surface---raised));
+			backdrop-filter: var(--origam-menu---backdrop-filter, none);
+			-webkit-backdrop-filter: var(--origam-menu---backdrop-filter, none);
+			color: var(--origam-menu---color, var(--origam-color__text---primary));
+			border-radius: var(--origam-menu---border-radius, 8px);
+			box-shadow: var(--origam-menu---box-shadow);
+			max-height: var(--origam-menu---max-height, calc(100vh - 32px));
+			min-height: 0;
+			overflow: var(--origam-menu__content---overflow, auto);
+			/**
+			 * `block`, plus `inline-block`. Un item flex est BLOCKIFIÉ : depuis
+			 * que le parent est un conteneur flex, `inline-block` ne pouvait
+			 * plus gagner — le déclarer aurait été exactement le genre de
+			 * déclaration morte que ce ticket corrige. Le rétrécissement au
+			 * contenu était déjà assuré par `width: max-content`, pas par
+			 * `inline-block` : mesuré avant/après sur 8 panneaux (menu, select,
+			 * contextual-menu, date-picker-field, color-picker-field,
+			 * media-controller), le rectangle du panneau est IDENTIQUE au pixel.
+			 * Seule la boîte parente perd 5px — le descendeur de la line-box
+			 * qu'un enfant inline-block imposait à son bloc parent, bande
+			 * transparente sous chaque panneau.
+			 */
+			display: block;
+			width: max-content;
+		}
 
 		.origam-menu__list {
 			max-width: var(--origam-menu__content---max-width, 320px);

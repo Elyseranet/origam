@@ -193,11 +193,13 @@
     scoped
 >
   .origam-file-field-dragndrop-item {
-    align-items: center;
-    display: flex;
-    gap: var(--origam-file-field-dragndrop-item---gap, 12px);
-    width: 100%;
-    z-index: 2;
+    @at-root :global(#{&}) {
+    	align-items: center;
+	    display: flex;
+	    gap: var(--origam-file-field-dragndrop-item---gap, 12px);
+	    width: 100%;
+	    z-index: 2;
+    }
 
     &__icon {
       color: var(--origam-file-field-dragndrop-item__icon---color, var(--origam-color__text---secondary));
@@ -205,24 +207,30 @@
     }
 
     &__content {
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      gap: var(--origam-file-field-dragndrop-item---content-gap, 4px);
-      min-width: 0;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      flex-direction: column;
+	      flex-grow: 1;
+	      gap: var(--origam-file-field-dragndrop-item---content-gap, 4px);
+	      min-width: 0;
+      }
     }
 
     &__name {
-      font-size: var(--origam-file-field-dragndrop-item__name---font-size, 0.875rem);
-      font-weight: var(--origam-file-field-dragndrop-item__name---font-weight, 500);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      @at-root :global(#{&}) {
+      	font-size: var(--origam-file-field-dragndrop-item__name---font-size, 0.875rem);
+	      font-weight: var(--origam-file-field-dragndrop-item__name---font-weight, 500);
+	      overflow: hidden;
+	      text-overflow: ellipsis;
+	      white-space: nowrap;
+      }
     }
 
     &__meta {
-      color: var(--origam-file-field-dragndrop-item__meta---color, var(--origam-color__text---secondary));
-      font-size: var(--origam-file-field-dragndrop-item__meta---font-size, 0.75rem);
+      @at-root :global(#{&}) {
+      	color: var(--origam-file-field-dragndrop-item__meta---color, var(--origam-color__text---secondary));
+	      font-size: var(--origam-file-field-dragndrop-item__meta---font-size, 0.75rem);
+      }
     }
 
     &__progress {
@@ -230,10 +238,12 @@
     }
 
     &__actions {
-      align-items: center;
-      display: flex;
-      flex-shrink: 0;
-      gap: var(--origam-file-field-dragndrop-item---actions-gap, 4px);
+      @at-root :global(#{&}) {
+      	align-items: center;
+	      display: flex;
+	      flex-shrink: 0;
+	      gap: var(--origam-file-field-dragndrop-item---actions-gap, 4px);
+      }
     }
   }
 </style>

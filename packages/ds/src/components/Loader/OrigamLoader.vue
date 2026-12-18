@@ -135,7 +135,9 @@
 		scoped
 >
 	.origam-loader {
-		height: var(--origam-loader---height, 100%);
+		@at-root :global(#{&}) {
+			height: var(--origam-loader---height, 100%);
+		}
 
 		&--fullscreen {
 			position: var(--origam-loader__fullscreen---position, fixed);

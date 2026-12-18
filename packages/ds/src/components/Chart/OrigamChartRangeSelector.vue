@@ -93,38 +93,46 @@
 	.origam-chart-range-selector {
 		$this: &;
 
-		display: flex;
-		align-items: center;
-		padding-inline: var(--origam-chart-range-selector---padding-inline, 4px);
-
-		&__list {
+		@at-root :global(#{&}) {
 			display: flex;
 			align-items: center;
-			gap: var(--origam-chart-range-selector__list---gap, 2px);
-			list-style: none;
-			margin: 0;
-			padding: 0;
+			padding-inline: var(--origam-chart-range-selector---padding-inline, 4px);
+		}
+
+		&__list {
+			@at-root :global(#{&}) {
+				display: flex;
+				align-items: center;
+				gap: var(--origam-chart-range-selector__list---gap, 2px);
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
 		}
 
 		&__item {
-			display: contents;
+			@at-root :global(#{&}) {
+				display: contents;
+			}
 		}
 
 		&__btn {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			padding: var(--origam-chart-range-selector__btn---padding, 3px 8px);
-			border: 1px solid var(--origam-chart-range-selector__btn---border-color, var(--origam-color__border---default, #d1d5db));
-			border-radius: var(--origam-chart-range-selector__btn---border-radius, 4px);
-			background-color: var(--origam-chart-range-selector__btn---background-color, transparent);
-			color: var(--origam-chart-range-selector__btn---color, var(--origam-color__text---secondary, #6b7280));
-			font-size: var(--origam-chart-range-selector__btn---font-size, 0.75rem);
-			font-weight: 500;
-			cursor: pointer;
-			white-space: nowrap;
-			transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
-			user-select: none;
+			@at-root :global(#{&}) {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				padding: var(--origam-chart-range-selector__btn---padding, 3px 8px);
+				border: 1px solid var(--origam-chart-range-selector__btn---border-color, var(--origam-color__border---default, #d1d5db));
+				border-radius: var(--origam-chart-range-selector__btn---border-radius, 4px);
+				background-color: var(--origam-chart-range-selector__btn---background-color, transparent);
+				color: var(--origam-chart-range-selector__btn---color, var(--origam-color__text---secondary, #6b7280));
+				font-size: var(--origam-chart-range-selector__btn---font-size, 0.75rem);
+				font-weight: 500;
+				cursor: pointer;
+				white-space: nowrap;
+				transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+				user-select: none;
+			}
 
 			&:hover,
 			&:focus-visible {

@@ -68,7 +68,7 @@
 	 * Composables
 	 ********************************************************/
 
-	const { sizeClasses, sizeStyles } = useSize(props)
+	const { sizeClasses, sizeStyles } = useSize(props, 'origam-kbd', false)
 	const { roundedClasses, roundedStyles } = useRounded(props)
 	const { borderClasses, borderStyles } = useBorder(props)
 	const { elevationClasses, elevationStyles } = useElevation(props)
@@ -239,11 +239,13 @@
 	}
 
 	.origam-kbd {
-		@include key-surface;
+		@at-root :global(#{&}) {
+			@include key-surface;
 
-		font-size: var(--origam-kbd---font-size, 0.875em);
+			font-size: var(--origam-kbd---font-size, 0.875em);
 
-		gap: var(--origam-kbd---gap, 4px);
+			gap: var(--origam-kbd---gap, 4px);
+		}
 
 		&--combination {
 			display: inline-flex;
@@ -260,7 +262,9 @@
 		}
 
 		&__key {
-			@include key-surface;
+			@at-root :global(#{&}) {
+				@include key-surface;
+			}
 		}
 
 		&--size-x-small { font-size: var(--origam-kbd---font-size, var(--origam-kbd---font-size-xs, 0.625rem)); }
@@ -278,10 +282,12 @@
 		&--rounded-x-large { --origam-kbd---border-radius: var(--origam-radius---2xl, 24px); }
 
 		&__separator {
-			color: var(--origam-kbd__separator---color, var(--origam-color__text---secondary, rgba(0, 0, 0, 0.55)));
-			font-family: inherit;
-			font-size: inherit;
-			user-select: none;
+			@at-root :global(#{&}) {
+				color: var(--origam-kbd__separator---color, var(--origam-color__text---secondary, rgba(0, 0, 0, 0.55)));
+				font-family: inherit;
+				font-size: inherit;
+				user-select: none;
+			}
 		}
 	}
 </style>

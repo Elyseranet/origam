@@ -443,21 +443,25 @@
 	.origam-carousel {
 		$this: &;
 
-		overflow: var(--origam-carousel---overflow, hidden);
-		position: var(--origam-carousel---position, relative);
-		width: var(--origam-carousel---width, 100%);
+		@at-root :global(#{&}) {
+			overflow: var(--origam-carousel---overflow, hidden);
+			position: var(--origam-carousel---position, relative);
+			width: var(--origam-carousel---width, 100%);
+		}
 
 		&__controls {
-			align-items: center;
-			bottom: var(--origam-carousel__controls---position-bottom, 0);
-			display: flex;
-			height: var(--origam-carousel__controls---height, 50px);
-			justify-content: center;
-			list-style-type: none;
-			position: var(--origam-carousel__controls---position, absolute);
-			width: var(--origam-carousel__controls---width, 100%);
-			z-index: var(--origam-carousel__controls---z-index, 1);
-			background-color: var(--origam-carousel__controls---background-color, rgba(0, 0, 0, 0.4));
+			@at-root :global(#{&}) {
+				align-items: center;
+				bottom: var(--origam-carousel__controls---position-bottom, 0);
+				display: flex;
+				height: var(--origam-carousel__controls---height, 50px);
+				justify-content: center;
+				list-style-type: none;
+				position: var(--origam-carousel__controls---position, absolute);
+				width: var(--origam-carousel__controls---width, 100%);
+				z-index: var(--origam-carousel__controls---z-index, 1);
+				background-color: var(--origam-carousel__controls---background-color, rgba(0, 0, 0, 0.4));
+			}
 
 			> .origam-item-group {
 				flex: 0 1 auto;
@@ -465,7 +469,9 @@
 		}
 
 		&__controls-item {
-			margin-inline: var(--origam-carousel__controls-item---margin-inline, 8px);
+			@at-root :global(#{&}) {
+				margin-inline: var(--origam-carousel__controls-item---margin-inline, 8px);
+			}
 
 			:deep(.origam-icon) {
 				opacity: var(--origam-carousel__controls-item---opacity, 0.5);
@@ -498,18 +504,20 @@
 		}
 
 		&__progress {
-			margin: var(--origam-carousel__progress---margin, 0);
-			position: var(--origam-carousel__progress---position, absolute);
-			// Defaults to TOP so the progress bar isn't hidden behind the
-			// 50 px-tall `__controls` strip at the bottom. Both edges are
-			// still overridable via the CSS variable triplet below — set
-			// `--origam-carousel__progress---position-top: auto` and a
-			// `--…position-bottom` value to put it at the bottom instead.
-			top: var(--origam-carousel__progress---position-top, 0);
-			bottom: var(--origam-carousel__progress---position-bottom, auto);
-			left: var(--origam-carousel__progress---position-left, 0);
-			right: var(--origam-carousel__progress---position-right, 0);
-			z-index: var(--origam-carousel__progress---z-index, 2);
+			@at-root :global(#{&}) {
+				margin: var(--origam-carousel__progress---margin, 0);
+				position: var(--origam-carousel__progress---position, absolute);
+				// Defaults to TOP so the progress bar isn't hidden behind the
+				// 50 px-tall `__controls` strip at the bottom. Both edges are
+				// still overridable via the CSS variable triplet below — set
+				// `--origam-carousel__progress---position-top: auto` and a
+				// `--…position-bottom` value to put it at the bottom instead.
+				top: var(--origam-carousel__progress---position-top, 0);
+				bottom: var(--origam-carousel__progress---position-bottom, auto);
+				left: var(--origam-carousel__progress---position-left, 0);
+				right: var(--origam-carousel__progress---position-right, 0);
+				z-index: var(--origam-carousel__progress---z-index, 2);
+			}
 		}
 
 		&--hide-delimiter-background {

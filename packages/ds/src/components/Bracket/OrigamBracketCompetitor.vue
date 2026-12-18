@@ -263,11 +263,13 @@
 		scoped
 >
 	.origam-bracket-competitor {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		gap: var(--origam-bracket-competitor---gap, 8px);
-		min-height: var(--origam-bracket-competitor---height, 36px);
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			gap: var(--origam-bracket-competitor---gap, 8px);
+			min-height: var(--origam-bracket-competitor---height, 36px);
+		}
 
 		// #C2 — zero-specificity default so a scale-driven utility class
 		// (`.origam--p-4` from `padding="4"`) wins the cascade. Without
@@ -279,62 +281,74 @@
 			padding-inline: var(--origam-bracket-competitor---padding-inline, 12px);
 		}
 
-		font-size: var(--origam-bracket-competitor---font-size, 0.875rem);
-		font-weight: var(--origam-bracket-competitor---font-weight, 400);
-		color: var(--origam-bracket-competitor---color, currentColor);
-		background-color: var(--origam-bracket-competitor---background-color, transparent);
-		appearance: none;
-		transition: background-color 120ms ease, color 120ms ease;
-		user-select: none;
+		@at-root :global(#{&}) {
+			font-size: var(--origam-bracket-competitor---font-size, 0.875rem);
+			font-weight: var(--origam-bracket-competitor---font-weight, 400);
+			color: var(--origam-bracket-competitor---color, currentColor);
+			background-color: var(--origam-bracket-competitor---background-color, transparent);
+			appearance: none;
+			transition: background-color 120ms ease, color 120ms ease;
+			user-select: none;
+		}
 
 		&__seed {
-			min-width: var(--origam-bracket-seed---min-width, 20px);
-			font-size: var(--origam-bracket-seed---font-size, 0.75rem);
-			font-weight: var(--origam-bracket-seed---font-weight, 500);
-			color: var(--origam-bracket-seed---color, var(--origam-color__text---secondary));
-			text-align: end;
-			flex: 0 0 auto;
+			@at-root :global(#{&}) {
+				min-width: var(--origam-bracket-seed---min-width, 20px);
+				font-size: var(--origam-bracket-seed---font-size, 0.75rem);
+				font-weight: var(--origam-bracket-seed---font-weight, 500);
+				color: var(--origam-bracket-seed---color, var(--origam-color__text---secondary));
+				text-align: end;
+				flex: 0 0 auto;
+			}
 		}
 
 		&__avatar {
-			width: var(--origam-bracket-avatar---size, 20px);
-			height: var(--origam-bracket-avatar---size, 20px);
-			border-radius: var(--origam-bracket-avatar---border-radius, 9999px);
-			object-fit: cover;
-			flex: 0 0 auto;
+			@at-root :global(#{&}) {
+				width: var(--origam-bracket-avatar---size, 20px);
+				height: var(--origam-bracket-avatar---size, 20px);
+				border-radius: var(--origam-bracket-avatar---border-radius, 9999px);
+				object-fit: cover;
+				flex: 0 0 auto;
+			}
 		}
 
 		&__name {
-			flex: 1 1 auto;
-			min-width: 0;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
+			@at-root :global(#{&}) {
+				flex: 1 1 auto;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
 		}
 
 		&__advantage {
-			flex: 0 0 auto;
-			padding-block: var(--origam-bracket-advantage---padding-block, 1px);
-			padding-inline: var(--origam-bracket-advantage---padding-inline, 6px);
-			font-size: var(--origam-bracket-advantage---font-size, 0.6875rem);
-			font-weight: var(--origam-bracket-advantage---font-weight, 700);
-			line-height: 1.4;
-			color: var(--origam-bracket-advantage---color, var(--origam-color__action--primary---fg, #fff));
-			background-color: var(--origam-bracket-advantage---background-color, var(--origam-color__action--primary---bg, #1976d2));
-			border-radius: var(--origam-bracket-advantage---border-radius, 9999px);
+			@at-root :global(#{&}) {
+				flex: 0 0 auto;
+				padding-block: var(--origam-bracket-advantage---padding-block, 1px);
+				padding-inline: var(--origam-bracket-advantage---padding-inline, 6px);
+				font-size: var(--origam-bracket-advantage---font-size, 0.6875rem);
+				font-weight: var(--origam-bracket-advantage---font-weight, 700);
+				line-height: 1.4;
+				color: var(--origam-bracket-advantage---color, var(--origam-color__action--primary---fg, #fff));
+				background-color: var(--origam-bracket-advantage---background-color, var(--origam-color__action--primary---bg, #1976d2));
+				border-radius: var(--origam-bracket-advantage---border-radius, 9999px);
+			}
 		}
 
 		&__forfeit {
-			flex: 0 0 auto;
-			padding-block: 1px;
-			padding-inline: 6px;
-			font-size: 0.625rem;
-			font-weight: 700;
-			text-transform: uppercase;
-			letter-spacing: 0.04em;
-			color: var(--origam-color__feedback--warning---fgSubtle, #b45309);
-			border: 1px solid currentColor;
-			border-radius: 4px;
+			@at-root :global(#{&}) {
+				flex: 0 0 auto;
+				padding-block: 1px;
+				padding-inline: 6px;
+				font-size: 0.625rem;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.04em;
+				color: var(--origam-color__feedback--warning---fgSubtle, #b45309);
+				border: 1px solid currentColor;
+				border-radius: 4px;
+			}
 		}
 
 		&--forfeit {
@@ -345,12 +359,14 @@
 		}
 
 		&__score {
-			min-width: var(--origam-bracket-score---min-width, 28px);
-			text-align: end;
-			font-size: var(--origam-bracket-score---font-size, 0.875rem);
-			font-weight: var(--origam-bracket-score---font-weight, 600);
-			color: var(--origam-bracket-score---color, currentColor);
-			flex: 0 0 auto;
+			@at-root :global(#{&}) {
+				min-width: var(--origam-bracket-score---min-width, 28px);
+				text-align: end;
+				font-size: var(--origam-bracket-score---font-size, 0.875rem);
+				font-weight: var(--origam-bracket-score---font-weight, 600);
+				color: var(--origam-bracket-score---color, currentColor);
+				flex: 0 0 auto;
+			}
 		}
 
 		&--interactive {

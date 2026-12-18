@@ -182,11 +182,13 @@
 		scoped
 >
 	.origam-tab-panels {
-		display: block;
-		position: relative;
+		@at-root :global(#{&}) {
+			display: block;
+			position: relative;
 
-		padding-block: var(--origam-tab-panels__panel---padding-block, 16px);
-		padding-inline: var(--origam-tab-panels__panel---padding-inline, 0);
+			padding-block: var(--origam-tab-panels__panel---padding-block, 16px);
+			padding-inline: var(--origam-tab-panels__panel---padding-inline, 0);
+		}
 
 		&--direction-vertical {
 			display: flex;

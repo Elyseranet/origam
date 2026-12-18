@@ -88,11 +88,13 @@
 		scoped
 >
 	.origam-audio-waveform {
-		position: absolute;
-		pointer-events: none;
-		inset: 0;
-		width: 100%;
-		height: 100%;
+		@at-root :global(#{&}) {
+			position: absolute;
+			pointer-events: none;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+		}
 	}
 
 	.origam-audio-waveform__bar {

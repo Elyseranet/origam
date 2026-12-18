@@ -1086,31 +1086,37 @@
 		$this: &;
 
 		&__container {
-			position: relative;
-			min-height: inherit;
-			width: 100%;
-			height: 100%;
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			cursor: pointer;
+			@at-root :global(#{&}) {
+				position: relative;
+				min-height: inherit;
+				width: 100%;
+				height: 100%;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				cursor: pointer;
+			}
 		}
 
 		&__label {
-			margin-inline-end: 12px;
+			@at-root :global(#{&}) {
+				margin-inline-end: 12px;
+			}
 		}
 
 		&__input {
-			-webkit-appearance: none;
-			-moz-appearance: none;
-			appearance: none;
-			position: absolute;
-			margin: 0;
-			padding: 0;
-			background: transparent;
-			cursor: pointer;
-			outline: none;
-			pointer-events: auto;
+			@at-root :global(#{&}) {
+				-webkit-appearance: none;
+				-moz-appearance: none;
+				appearance: none;
+				position: absolute;
+				margin: 0;
+				padding: 0;
+				background: transparent;
+				cursor: pointer;
+				outline: none;
+				pointer-events: auto;
+			}
 
 			&::-webkit-slider-runnable-track {
 				background: transparent;
@@ -1162,25 +1168,29 @@
 		}
 
 		&__thumb {
-			position: absolute;
-			pointer-events: none;
-			width: var(--origam-slider-field__thumb---size, 16px);
-			height: var(--origam-slider-field__thumb---size, 16px);
-			transform: translate(-50%, -50%);
-			top: 50%;
-			transition: 0.15s 0.05s transform cubic-bezier(0, 0, 0.2, 1);
+			@at-root :global(#{&}) {
+				position: absolute;
+				pointer-events: none;
+				width: var(--origam-slider-field__thumb---size, 16px);
+				height: var(--origam-slider-field__thumb---size, 16px);
+				transform: translate(-50%, -50%);
+				top: 50%;
+				transition: 0.15s 0.05s transform cubic-bezier(0, 0, 0.2, 1);
+			}
 		}
 
 		&__buffered {
-			position: absolute;
-			pointer-events: none;
-			background: var(--origam-slider-field__buffered---background-color, color-mix(in srgb, currentColor 40%, transparent));
-			opacity: var(--origam-slider-field__buffered---opacity, 0.5);
-			border-radius: var(--origam-slider-field---border-radius, 999px);
-			top: 50%;
-			transform: translateY(-50%);
-			height: var(--origam-slider-field--variant--field---track-thickness, var(--origam-slider-field---track-size, 4px));
-			z-index: 1;
+			@at-root :global(#{&}) {
+				position: absolute;
+				pointer-events: none;
+				background: var(--origam-slider-field__buffered---background-color, color-mix(in srgb, currentColor 40%, transparent));
+				opacity: var(--origam-slider-field__buffered---opacity, 0.5);
+				border-radius: var(--origam-slider-field---border-radius, 999px);
+				top: 50%;
+				transform: translateY(-50%);
+				height: var(--origam-slider-field--variant--field---track-thickness, var(--origam-slider-field---track-size, 4px));
+				z-index: 1;
+			}
 		}
 
 		&__waveform {
@@ -1192,75 +1202,77 @@
 		}
 
 		&__hover-tooltip {
-			position: absolute;
-			pointer-events: none;
-			bottom: calc(100% + 6px);
-			/*
-			 * ⛔ #595 — FAUX POSITIF de `token-var-channels`, a laisser en
-			 * baseline. `--origam-slider-field---hover-x` est ECRIT PAR
-			 * INSTANCE, en style inline, par le `pointermove` de ce meme
-			 * composant (`container.style.setProperty(...)`, ~l.680) et RETIRE
-			 * au `pointerleave` (`removeProperty`, ~l.703). Une custom property
-			 * est substituee SUR L ELEMENT QUI LA DECLARE : la declarer a
-			 * `:root` ferait que, apres `removeProperty`, l infobulle ne
-			 * retomberait plus sur le repli `0%` mais sur la valeur de la
-			 * feuille — l infobulle resterait collee a sa derniere position au
-			 * lieu de revenir au depart. La garde compare des noms, pas des
-			 * chaines de repli : elle ne peut pas voir la difference.
-			 */
-			inset-inline-start: var(--origam-slider-field---hover-x, 0%);
-			transform: translateX(-50%);
-			padding: 3px 6px;
-			/*
-			 * #595 — EFFONDREMENT. Ces deux lignes lisaient
-			 * `var(RUNG1, var(--origam-color__{surface--inverse---bg,
-			 * on--inverse---fg}, T))`. Les deux RUNG1 viennent d etre declares
-			 * dans les feuilles — AVEC leur `var()` interne recopie verbatim,
-			 * donc le canal `--inverse` reste atteignable PAR LA FEUILLE. Le
-			 * garder aussi ici etait du poids mort : RUNG1 etant declare,
-			 * l echelon 2 du site de lecture est inatteignable par
-			 * construction. Retire : zero pixel deplace, deux canaux morts en
-			 * moins.
-			 *
-			 * ⛔ Et les deux noms de l echelon 2 etaient FAUX. Forme d ETAT
-			 * (`--inverse---`) d une famille qui n existe pas : zero
-			 * declaration dans tout `assets/`. L infobulle retombait donc
-			 * eternellement sur son repli sombre en dur, qui n inversait
-			 * JAMAIS. Les vrais noms existaient a cote depuis toujours, et ils
-			 * inversent — mesure en Chromium le 2026-09-29, data-theme pilote :
-			 *
-			 *     --origam-color__surface---inverse   light #171717  dark #ffffff
-			 *     --origam-color__text---inverse      light #ffffff  dark #0a0a0a
-			 *
-			 * La DECLARATION de chaque RUNG1, dans les quatre feuilles, pointe
-			 * maintenant sur eux. C est la que vit la correction : RUNG1 etant
-			 * declare, le repli ecrit ici ne serait jamais atteint — corriger
-			 * ce fichier seul n aurait rien change.
-			 *
-			 * ⚠️ Ceci CHANGE le rendu, volontairement : l infobulle inverse
-			 * enfin (surface claire + texte sombre en mode sombre). Avant, les
-			 * deux tokens rendaient la MEME valeur dans les deux modes.
-			 */
-			background: var(--origam-slider-field__hover-tooltip---background-color, rgba(0, 0, 0, 0.85));
-			color: var(--origam-slider-field__hover-tooltip---color, #ffffff);
-			font-size: 11px;
-			font-weight: 600;
-			/*
-			 * #595 — REFERENCE CORRIGEE : lisait `var(--origam-font---family, …)`,
-			 * un nom que AUCUNE feuille ne declare (zero occurrence en partie
-			 * gauche dans `assets/`). Ce composant retombait donc toujours sur
-			 * `system-ui` et ignorait la police du DS. Le barreau reel est
-			 * `--origam-font__family---sans` (primitive.css) = `Inter, 'Helvetica
-			 * Neue', Arial, sans-serif`. ⚠️ Change le rendu, volontairement. Le
-			 * repli `system-ui, sans-serif` reste en ceinture de securite si la
-			 * feuille de primitives n est pas chargee.
-			 */
-			font-family: var(--origam-font__family---sans, system-ui, sans-serif);
-			border-radius: 3px;
-			white-space: nowrap;
-			z-index: 4;
-			opacity: 0;
-			transition: opacity 120ms ease;
+			@at-root :global(#{&}) {
+				position: absolute;
+				pointer-events: none;
+				bottom: calc(100% + 6px);
+				/*
+				 * ⛔ #595 — FAUX POSITIF de `token-var-channels`, a laisser en
+				 * baseline. `--origam-slider-field---hover-x` est ECRIT PAR
+				 * INSTANCE, en style inline, par le `pointermove` de ce meme
+				 * composant (`container.style.setProperty(...)`, ~l.680) et RETIRE
+				 * au `pointerleave` (`removeProperty`, ~l.703). Une custom property
+				 * est substituee SUR L ELEMENT QUI LA DECLARE : la declarer a
+				 * `:root` ferait que, apres `removeProperty`, l infobulle ne
+				 * retomberait plus sur le repli `0%` mais sur la valeur de la
+				 * feuille — l infobulle resterait collee a sa derniere position au
+				 * lieu de revenir au depart. La garde compare des noms, pas des
+				 * chaines de repli : elle ne peut pas voir la difference.
+				 */
+				inset-inline-start: var(--origam-slider-field---hover-x, 0%);
+				transform: translateX(-50%);
+				padding: 3px 6px;
+				/*
+				 * #595 — EFFONDREMENT. Ces deux lignes lisaient
+				 * `var(RUNG1, var(--origam-color__{surface--inverse---bg,
+				 * on--inverse---fg}, T))`. Les deux RUNG1 viennent d etre declares
+				 * dans les feuilles — AVEC leur `var()` interne recopie verbatim,
+				 * donc le canal `--inverse` reste atteignable PAR LA FEUILLE. Le
+				 * garder aussi ici etait du poids mort : RUNG1 etant declare,
+				 * l echelon 2 du site de lecture est inatteignable par
+				 * construction. Retire : zero pixel deplace, deux canaux morts en
+				 * moins.
+				 *
+				 * ⛔ Et les deux noms de l echelon 2 etaient FAUX. Forme d ETAT
+				 * (`--inverse---`) d une famille qui n existe pas : zero
+				 * declaration dans tout `assets/`. L infobulle retombait donc
+				 * eternellement sur son repli sombre en dur, qui n inversait
+				 * JAMAIS. Les vrais noms existaient a cote depuis toujours, et ils
+				 * inversent — mesure en Chromium le 2026-09-29, data-theme pilote :
+				 *
+				 *     --origam-color__surface---inverse   light #171717  dark #ffffff
+				 *     --origam-color__text---inverse      light #ffffff  dark #0a0a0a
+				 *
+				 * La DECLARATION de chaque RUNG1, dans les quatre feuilles, pointe
+				 * maintenant sur eux. C est la que vit la correction : RUNG1 etant
+				 * declare, le repli ecrit ici ne serait jamais atteint — corriger
+				 * ce fichier seul n aurait rien change.
+				 *
+				 * ⚠️ Ceci CHANGE le rendu, volontairement : l infobulle inverse
+				 * enfin (surface claire + texte sombre en mode sombre). Avant, les
+				 * deux tokens rendaient la MEME valeur dans les deux modes.
+				 */
+				background: var(--origam-slider-field__hover-tooltip---background-color, rgba(0, 0, 0, 0.85));
+				color: var(--origam-slider-field__hover-tooltip---color, #ffffff);
+				font-size: 11px;
+				font-weight: 600;
+				/*
+				 * #595 — REFERENCE CORRIGEE : lisait `var(--origam-font---family, …)`,
+				 * un nom que AUCUNE feuille ne declare (zero occurrence en partie
+				 * gauche dans `assets/`). Ce composant retombait donc toujours sur
+				 * `system-ui` et ignorait la police du DS. Le barreau reel est
+				 * `--origam-font__family---sans` (primitive.css) = `Inter, 'Helvetica
+				 * Neue', Arial, sans-serif`. ⚠️ Change le rendu, volontairement. Le
+				 * repli `system-ui, sans-serif` reste en ceinture de securite si la
+				 * feuille de primitives n est pas chargee.
+				 */
+				font-family: var(--origam-font__family---sans, system-ui, sans-serif);
+				border-radius: 3px;
+				white-space: nowrap;
+				z-index: 4;
+				opacity: 0;
+				transition: opacity 120ms ease;
+			}
 		}
 
 		&__container:hover &__hover-tooltip,
@@ -1685,19 +1697,23 @@
 	.origam-slider-field-thumb {
 		$this: &;
 
-		color: var(--origam-slider-field__thumb---background-color, rgba(66, 66, 66, 1));
-		outline: none;
-		transition: 0.3s cubic-bezier(0.25, 0.8, 0.5, 1);
+		@at-root :global(#{&}) {
+			color: var(--origam-slider-field__thumb---background-color, rgba(66, 66, 66, 1));
+			outline: none;
+			transition: 0.3s cubic-bezier(0.25, 0.8, 0.5, 1);
+		}
 
 		&__surface {
-			width: var(--origam-slider-field__thumb---size, 16px);
-			height: var(--origam-slider-field__thumb---size, 16px);
-			border: 1px solid var(--origam-slider-field-thumb__surface---border-color, rgba(0, 0, 0, 0.18));
-			border-radius: 50%;
-			user-select: none;
-			background-color: currentColor;
-			box-shadow: none;
-			transition: 0.15s 0.05s transform cubic-bezier(0, 0, 0.2, 1), 0.2s color cubic-bezier(0.4, 0, 0.2, 1), 0.2s background-color cubic-bezier(0.4, 0, 0.2, 1), 0.2s border-color cubic-bezier(0.4, 0, 0.2, 1);
+			@at-root :global(#{&}) {
+				width: var(--origam-slider-field__thumb---size, 16px);
+				height: var(--origam-slider-field__thumb---size, 16px);
+				border: 1px solid var(--origam-slider-field-thumb__surface---border-color, rgba(0, 0, 0, 0.18));
+				border-radius: 50%;
+				user-select: none;
+				background-color: currentColor;
+				box-shadow: none;
+				transition: 0.15s 0.05s transform cubic-bezier(0, 0, 0.2, 1), 0.2s color cubic-bezier(0.4, 0, 0.2, 1), 0.2s background-color cubic-bezier(0.4, 0, 0.2, 1), 0.2s border-color cubic-bezier(0.4, 0, 0.2, 1);
+			}
 
 			@media (forced-colors: active) {
 				background-color: highlight;

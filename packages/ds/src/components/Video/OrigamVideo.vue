@@ -1035,30 +1035,36 @@
 	}
 
 	.origam-video__el {
-		position: absolute;
-		inset: 0;
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
+		@at-root :global(#{&}) {
+			position: absolute;
+			inset: 0;
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
 	}
 
 	.origam-video__poster {
-		position: absolute;
-		inset: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		cursor: pointer;
-		background-color: var(--origam-video__poster---background-color, #000000);
+		@at-root :global(#{&}) {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			background-color: var(--origam-video__poster---background-color, #000000);
+		}
 	}
 
 	.origam-video__poster-img {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
+		@at-root :global(#{&}) {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
 	}
 
 	.origam-video__poster-btn {
@@ -1082,14 +1088,16 @@
 	}
 
 	.origam-video__loading {
-		position: absolute;
-		inset: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		color: var(--origam-video__loading---color, #ffffff);
-		font-size: var(--origam-video__loading---font-size, 32px);
-		pointer-events: none;
+		@at-root :global(#{&}) {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: var(--origam-video__loading---color, #ffffff);
+			font-size: var(--origam-video__loading---font-size, 32px);
+			pointer-events: none;
+		}
 	}
 
 	.origam-video__loading-icon {
@@ -1106,18 +1114,20 @@
 	}
 
 	.origam-video__error {
-		position: absolute;
-		inset: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-direction: column;
-		gap: var(--origam-video--error---gap, 8px);
-		padding: var(--origam-video--error---padding, 16px);
-		background-color: var(--origam-video--error---background-color, rgba(0, 0, 0, 0.85));
-		color: var(--origam-video--error---color, #f87171);
-		font-size: var(--origam-video--error---font-size, 14px);
-		text-align: center;
+		@at-root :global(#{&}) {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			gap: var(--origam-video--error---gap, 8px);
+			padding: var(--origam-video--error---padding, 16px);
+			background-color: var(--origam-video--error---background-color, rgba(0, 0, 0, 0.85));
+			color: var(--origam-video--error---color, #f87171);
+			font-size: var(--origam-video--error---font-size, 14px);
+			text-align: center;
+		}
 	}
 
 	.origam-video__error-icon {
@@ -1125,20 +1135,22 @@
 	}
 
 	.origam-video__state-pulse {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 80px;
-		height: 80px;
-		border-radius: 50%;
-		background: rgba(0, 0, 0, 0.55);
-		color: #ffffff;
-		pointer-events: none;
-		z-index: 2;
+		@at-root :global(#{&}) {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 80px;
+			height: 80px;
+			border-radius: 50%;
+			background: rgba(0, 0, 0, 0.55);
+			color: #ffffff;
+			pointer-events: none;
+			z-index: 2;
+		}
 	}
 
 	.origam-video__state-pulse-icon {
@@ -1147,18 +1159,26 @@
 	}
 
 	.origam-video-state-pulse-enter-active {
-		transition: opacity 180ms ease, transform 480ms cubic-bezier(0.2, 0.6, 0.2, 1);
+		@at-root :global(#{&}) {
+			transition: opacity 180ms ease, transform 480ms cubic-bezier(0.2, 0.6, 0.2, 1);
+		}
 	}
 	.origam-video-state-pulse-leave-active {
-		transition: opacity 280ms ease, transform 480ms cubic-bezier(0.2, 0.6, 0.2, 1);
+		@at-root :global(#{&}) {
+			transition: opacity 280ms ease, transform 480ms cubic-bezier(0.2, 0.6, 0.2, 1);
+		}
 	}
 	.origam-video-state-pulse-enter-from {
-		opacity: 0;
-		transform: translate(-50%, -50%) scale(0.6);
+		@at-root :global(#{&}) {
+			opacity: 0;
+			transform: translate(-50%, -50%) scale(0.6);
+		}
 	}
 	.origam-video-state-pulse-leave-to {
-		opacity: 0;
-		transform: translate(-50%, -50%) scale(1.5);
+		@at-root :global(#{&}) {
+			opacity: 0;
+			transform: translate(-50%, -50%) scale(1.5);
+		}
 	}
 	.origam-video-state-pulse-enter-to,
 	.origam-video-state-pulse-leave-from {
@@ -1201,28 +1221,32 @@
 	//   • Disc itself fades + scales in/out (200 ms ease) — no
 	//     translate, just a subtle "puff in" matching YouTube.
 	.origam-video__skip-ripple {
-		position: absolute;
-		top: 50%;
-		width: 40%;
-		aspect-ratio: 1;
-		z-index: 3;
-		pointer-events: none;
-		background: rgba(0, 0, 0, 0.45);
-		border-radius: 50%;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		// Anchored at `top: 50%` with no static positioning transform — the
-		// y-axis `translateY(-50%)` is composed here with the scale so the
-		// enter/leave keyframes below can animate the same pair.
-		transform: translateY(-50%) scale(1);
+		@at-root :global(#{&}) {
+			position: absolute;
+			top: 50%;
+			width: 40%;
+			aspect-ratio: 1;
+			z-index: 3;
+			pointer-events: none;
+			background: rgba(0, 0, 0, 0.45);
+			border-radius: 50%;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			// Anchored at `top: 50%` with no static positioning transform — the
+			// y-axis `translateY(-50%)` is composed here with the scale so the
+			// enter/leave keyframes below can animate the same pair.
+			transform: translateY(-50%) scale(1);
+		}
 	}
 
 	@supports ((backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px))) {
 		.origam-video__skip-ripple {
-			background: rgba(0, 0, 0, 0.30);
-			backdrop-filter: blur(6px);
-			-webkit-backdrop-filter: blur(6px);
+			@at-root :global(#{&}) {
+				background: rgba(0, 0, 0, 0.30);
+				backdrop-filter: blur(6px);
+				-webkit-backdrop-filter: blur(6px);
+			}
 		}
 	}
 
@@ -1239,20 +1263,24 @@
 	}
 
 	.origam-video__skip-ripple-content {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 4px;
-		color: #ffffff;
-		text-align: center;
-		filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 4px;
+			color: #ffffff;
+			text-align: center;
+			filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+		}
 	}
 
 	.origam-video__skip-chevrons {
-		display: inline-flex;
-		align-items: center;
-		gap: 0;
-		line-height: 0;
+		@at-root :global(#{&}) {
+			display: inline-flex;
+			align-items: center;
+			gap: 0;
+			line-height: 0;
+		}
 	}
 
 	.origam-video__skip-chevron {
@@ -1284,23 +1312,25 @@
 	.origam-video__skip-ripple--left  .origam-video__skip-chevron--3 { animation-delay:   0ms; }
 
 	.origam-video__skip-ripple-label {
-		font-size: 13px;
-		font-weight: 600;
-		/*
-		 * #595 — REFERENCE CORRIGEE : lisait `var(--origam-font---family, …)`,
-		 * un nom que AUCUNE feuille ne declare (zero occurrence en partie
-		 * gauche dans `assets/`). Ce composant retombait donc toujours sur
-		 * `system-ui` et ignorait la police du DS. Le barreau reel est
-		 * `--origam-font__family---sans` (primitive.css) = `Inter, 'Helvetica
-		 * Neue', Arial, sans-serif`. ⚠️ Change le rendu, volontairement. Le
-		 * repli `system-ui, sans-serif` reste en ceinture de securite si la
-		 * feuille de primitives n est pas chargee.
-		 */
-		font-family: var(--origam-font__family---sans, system-ui, sans-serif);
-		letter-spacing: 0.02em;
-		white-space: nowrap;
-		user-select: none;
-		line-height: 1.2;
+		@at-root :global(#{&}) {
+			font-size: 13px;
+			font-weight: 600;
+			/*
+			 * #595 — REFERENCE CORRIGEE : lisait `var(--origam-font---family, …)`,
+			 * un nom que AUCUNE feuille ne declare (zero occurrence en partie
+			 * gauche dans `assets/`). Ce composant retombait donc toujours sur
+			 * `system-ui` et ignorait la police du DS. Le barreau reel est
+			 * `--origam-font__family---sans` (primitive.css) = `Inter, 'Helvetica
+			 * Neue', Arial, sans-serif`. ⚠️ Change le rendu, volontairement. Le
+			 * repli `system-ui, sans-serif` reste en ceinture de securite si la
+			 * feuille de primitives n est pas chargee.
+			 */
+			font-family: var(--origam-font__family---sans, system-ui, sans-serif);
+			letter-spacing: 0.02em;
+			white-space: nowrap;
+			user-select: none;
+			line-height: 1.2;
+		}
 	}
 
 	.origam-video-skip-ripple-enter-active,

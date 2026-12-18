@@ -1428,7 +1428,9 @@
 	@use '../../assets/scss/helpers' as ds;
 
 	.origam-select__announcement {
-		@include ds.ds-visually-hidden;
+		@at-root :global(#{&}) {
+			@include ds.ds-visually-hidden;
+		}
 	}
 
 	.origam-select {
@@ -1470,9 +1472,11 @@
 		}
 
 		&__selection-text {
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
+			@at-root :global(#{&}) {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
 		}
 
 		&__content {
@@ -1482,11 +1486,13 @@
 		}
 
 		&__selection {
-			display: inline-flex;
-			align-items: center;
-			letter-spacing: inherit;
-			line-height: inherit;
-			max-width: calc(100% - 2px - 2px);
+			@at-root :global(#{&}) {
+				display: inline-flex;
+				align-items: center;
+				letter-spacing: inherit;
+				line-height: inherit;
+				max-width: calc(100% - 2px - 2px);
+			}
 
 			&:first-child {
 				margin-inline-start: 0;

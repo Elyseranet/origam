@@ -213,7 +213,7 @@
 	 * variant classes/styles onto the root element.
 	 ********************************************************/
 	const {densityClasses} = useDensity(props)
-	const {sizeClasses, sizeStyles} = useSize(props)
+	const {sizeClasses, sizeStyles} = useSize(props, 'origam-avatar', false)
 
 	const avatarStyles = computed(() => {
 		return [
@@ -291,32 +291,34 @@
 		// `inline-flex` and not `block`: `tag="span"` exists so an avatar can sit
 		// in phrasing content — inside a `<button>`, whose content model rejects
 		// block-level elements.
-		display: var(--origam-avatar---display, inline-flex);
-		vertical-align: var(--origam-avatar---vertical-align, middle);
+		@at-root :global(#{&}) {
+			display: var(--origam-avatar---display, inline-flex);
+			vertical-align: var(--origam-avatar---vertical-align, middle);
 
-		line-height: var(--origam-avatar---line-height);
-		text-align: var(--origam-avatar---text-align);
-		font-size: var(--origam-avatar---font-size);
-		font-weight: var(--origam-avatar---font-weight);
-		letter-spacing: var(--origam-avatar---letter-spacing);
-		text-transform: var(--origam-avatar---text-transform);
+			line-height: var(--origam-avatar---line-height);
+			text-align: var(--origam-avatar---text-align);
+			font-size: var(--origam-avatar---font-size);
+			font-weight: var(--origam-avatar---font-weight);
+			letter-spacing: var(--origam-avatar---letter-spacing);
+			text-transform: var(--origam-avatar---text-transform);
 
-		height: calc(var(--origam-avatar---height) - var(--origam-avatar---density));
-		width: calc(var(--origam-avatar---width) - var(--origam-avatar---density));
+			height: calc(var(--origam-avatar---height) - var(--origam-avatar---density));
+			width: calc(var(--origam-avatar---width) - var(--origam-avatar---density));
 
-		overflow: var(--origam-avatar---overflow);
-		position: var(--origam-avatar---position);
+			overflow: var(--origam-avatar---overflow);
+			position: var(--origam-avatar---position);
 
-		transition: var(--origam-avatar---transition-property) var(--origam-avatar---transition-duration) var(--origam-avatar---transition-timing-function);
+			transition: var(--origam-avatar---transition-property) var(--origam-avatar---transition-duration) var(--origam-avatar---transition-timing-function);
 
-		border-color: var(--origam-avatar---border-color);
-		border-style: var(--origam-avatar---border-style);
-		border-width: var(--origam-avatar---border-width);
-		border-radius: var(--origam-avatar---border-radius);
+			border-color: var(--origam-avatar---border-color);
+			border-style: var(--origam-avatar---border-style);
+			border-width: var(--origam-avatar---border-width);
+			border-radius: var(--origam-avatar---border-radius);
 
-		background-color: var(--origam-avatar---background-color);
-		box-shadow: var(--origam-avatar---box-shadow);
-		color: var(--origam-avatar---color);
+			background-color: var(--origam-avatar---background-color);
+			box-shadow: var(--origam-avatar---box-shadow);
+			color: var(--origam-avatar---color);
+		}
 
 		// ⛔ #C2 — zero-specificity defaults so a scale-driven utility
 		// class (`.origam--p-4` from `padding="4"`, `.origam--m-4` from
@@ -337,21 +339,23 @@
 		}
 
 		&__wrapper {
-			flex: var(--origam-avatar__wrapper---flex);
-			align-items: var(--origam-avatar__wrapper---align-items);
-			display: var(--origam-avatar__wrapper---display);
-			justify-content: var(--origam-avatar__wrapper---justify-content);
-			vertical-align: var(--origam-avatar__wrapper---vertical-align);
-			width: var(--origam-avatar__wrapper---width);
-			height: var(--origam-avatar__wrapper---height);
-			padding-block-start: var(--origam-avatar__wrapper---padding-block-start);
-			padding-block-end: var(--origam-avatar__wrapper---padding-block-end);
-			padding-inline-start: var(--origam-avatar__wrapper---padding-inline-start);
-			padding-inline-end: var(--origam-avatar__wrapper---padding-inline-end);
-			margin-block-start: var(--origam-avatar__wrapper---margin-block-start);
-			margin-block-end: var(--origam-avatar__wrapper---margin-block-end);
-			margin-inline-start: var(--origam-avatar__wrapper---margin-inline-start);
-			margin-inline-end: var(--origam-avatar__wrapper---margin-inline-end);
+			@at-root :global(#{&}) {
+				flex: var(--origam-avatar__wrapper---flex);
+				align-items: var(--origam-avatar__wrapper---align-items);
+				display: var(--origam-avatar__wrapper---display);
+				justify-content: var(--origam-avatar__wrapper---justify-content);
+				vertical-align: var(--origam-avatar__wrapper---vertical-align);
+				width: var(--origam-avatar__wrapper---width);
+				height: var(--origam-avatar__wrapper---height);
+				padding-block-start: var(--origam-avatar__wrapper---padding-block-start);
+				padding-block-end: var(--origam-avatar__wrapper---padding-block-end);
+				padding-inline-start: var(--origam-avatar__wrapper---padding-inline-start);
+				padding-inline-end: var(--origam-avatar__wrapper---padding-inline-end);
+				margin-block-start: var(--origam-avatar__wrapper---margin-block-start);
+				margin-block-end: var(--origam-avatar__wrapper---margin-block-end);
+				margin-inline-start: var(--origam-avatar__wrapper---margin-inline-start);
+				margin-inline-end: var(--origam-avatar__wrapper---margin-inline-end);
+			}
 		}
 
 		&__icon,
@@ -360,18 +364,20 @@
 		}
 
 		&__image {
-			display: block;
-			width: var(--origam-avatar__image---width);
-			height: var(--origam-avatar__image---height);
-			// OrigamImg paints its <img> with `z-index: -1` (so the
-			// optional gradient overlay can sit on top of the picture).
-			// Without a contained stacking context here, the negative
-			// z-index would push the image BEHIND the Avatar's own
-			// background — the user sees only the bg color, not the
-			// photo.
-			position: relative;
-			overflow: hidden;
-			border-radius: inherit;
+			@at-root :global(#{&}) {
+				display: block;
+				width: var(--origam-avatar__image---width);
+				height: var(--origam-avatar__image---height);
+				// OrigamImg paints its <img> with `z-index: -1` (so the
+				// optional gradient overlay can sit on top of the picture).
+				// Without a contained stacking context here, the negative
+				// z-index would push the image BEHIND the Avatar's own
+				// background — the user sees only the bg color, not the
+				// photo.
+				position: relative;
+				overflow: hidden;
+				border-radius: inherit;
+			}
 
 			&:deep(.origam-img) {
 				--origam-img---height: 100%;

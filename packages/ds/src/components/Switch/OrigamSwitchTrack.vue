@@ -209,12 +209,14 @@
 	.origam-switch-track {
 		$this: &;
 
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-		font-size: 0.5rem;
-		padding: 0 5px;
-		background-color: var(--origam-switch__track---background-color, rgb(163, 163, 163));
+		@at-root :global(#{&}) {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			font-size: 0.5rem;
+			padding: 0 5px;
+			background-color: var(--origam-switch__track---background-color, rgb(163, 163, 163));
+		}
 
 		// #C2 — zero-specificity default so a scale-driven utility class
 		// (`.origam--rounded-lg` from `rounded="lg"`) wins the cascade.
@@ -245,13 +247,15 @@
 			border-color: var(--origam-switch__track---border-color, currentColor);
 		}
 
-		height: var(--origam-switch__track---height, 14px);
-		min-width: var(--origam-switch__track---width, 36px);
-		backdrop-filter: var(--origam-switch__track---backdrop-filter, none);
-		-webkit-backdrop-filter: var(--origam-switch__track---backdrop-filter, none);
-		cursor: pointer;
-		transition: var(--origam-switch---transition-duration, 0.2s) background-color var(--origam-switch---transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1));
-		overflow: hidden;
+		@at-root :global(#{&}) {
+			height: var(--origam-switch__track---height, 14px);
+			min-width: var(--origam-switch__track---width, 36px);
+			backdrop-filter: var(--origam-switch__track---backdrop-filter, none);
+			-webkit-backdrop-filter: var(--origam-switch__track---backdrop-filter, none);
+			cursor: pointer;
+			transition: var(--origam-switch---transition-duration, 0.2s) background-color var(--origam-switch---transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1));
+			overflow: hidden;
+		}
 
 		@media (prefers-reduced-motion: reduce) {
 			transition: none;
@@ -264,11 +268,15 @@
 		}
 
 		&__true {
-			margin-inline-end: auto;
+			@at-root :global(#{&}) {
+				margin-inline-end: auto;
+			}
 		}
 
 		&__false {
-			margin-inline-start: auto;
+			@at-root :global(#{&}) {
+				margin-inline-start: auto;
+			}
 		}
 
 		&:not(#{$this}--dirty) {

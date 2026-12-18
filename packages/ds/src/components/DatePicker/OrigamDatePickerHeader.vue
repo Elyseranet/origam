@@ -247,31 +247,39 @@
 	.origam-date-picker-header {
 		$this: &;
 
-		align-items: flex-end;
-		height: var(--origam-date-picker__header---min-height, 70px);
-		display: grid;
-		grid-template-areas: "prepend content append";
-		grid-template-columns: min-content minmax(0, 1fr) min-content;
-		overflow: hidden;
-		padding-inline: var(--origam-date-picker__header---padding-inline, 24px 12px);
-		padding-block: var(--origam-date-picker__header---padding-block, 0 12px);
+		@at-root :global(#{&}) {
+			align-items: flex-end;
+			height: var(--origam-date-picker__header---min-height, 70px);
+			display: grid;
+			grid-template-areas: "prepend content append";
+			grid-template-columns: min-content minmax(0, 1fr) min-content;
+			overflow: hidden;
+			padding-inline: var(--origam-date-picker__header---padding-inline, 24px 12px);
+			padding-block: var(--origam-date-picker__header---padding-block, 0 12px);
+		}
 
 		&__append {
-			grid-area: append;
+			@at-root :global(#{&}) {
+				grid-area: append;
+			}
 		}
 
 		&__prepend {
-			grid-area: prepend;
-			padding-inline-start: 8px;
+			@at-root :global(#{&}) {
+				grid-area: prepend;
+				padding-inline-start: 8px;
+			}
 		}
 
 		&__content {
-			align-items: center;
-			display: inline-flex;
-			font-size: var(--origam-date-picker__header---font-size, 32px);
-			line-height: 40px;
-			grid-area: content;
-			justify-content: space-between;
+			@at-root :global(#{&}) {
+				align-items: center;
+				display: inline-flex;
+				font-size: var(--origam-date-picker__header---font-size, 32px);
+				line-height: 40px;
+				grid-area: content;
+				justify-content: space-between;
+			}
 		}
 
 		&--clickable {

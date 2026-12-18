@@ -302,7 +302,7 @@
 	const {loaderClasses, isLoading, loaderConfig} = useLoader(props, LOADER_KIND.CIRCULAR)
 	const {locationStyles} = useLocation(props)
 	const {positionClasses} = usePosition(props)
-	const {sizeClasses, sizeStyles} = useSize(props)
+	const {sizeClasses, sizeStyles} = useSize(props, 'origam-btn', false)
 	const {typographyStyles} = useTypography(props, 'btn')
 
 	/*********************************************************
@@ -623,96 +623,98 @@
 		// pointer is down. A grid root gives it an implicit row that takes half
 		// the free height, and the label jumps 4 px on every press; a flex row
 		// leaves the label where it is.
-		display: inline-flex;
-		align-items: center;
+		@at-root :global(#{&}) {
+			display: inline-flex;
+			align-items: center;
 
-		position: var(--origam-btn---position, relative);
-		vertical-align: middle;
-		flex-shrink: 0;
+			position: var(--origam-btn---position, relative);
+			vertical-align: middle;
+			flex-shrink: 0;
 
-		font-size: var(--origam-btn---font-size);
-		font-weight: var(--origam-btn---font-weight);
-		letter-spacing: var(--origam-btn---letter-spacing);
-		line-height: var(--origam-btn---line-height);
-		text-decoration: var(--origam-btn---text-decoration);
-		text-indent: var(--origam-btn---letter-spacing);
+			font-size: var(--origam-btn---font-size);
+			font-weight: var(--origam-btn---font-weight);
+			letter-spacing: var(--origam-btn---letter-spacing);
+			line-height: var(--origam-btn---line-height);
+			text-decoration: var(--origam-btn---text-decoration);
+			text-indent: var(--origam-btn---letter-spacing);
 
-		transition-property: box-shadow, transform, opacity, background;
-		transition-duration: var(--origam-btn---transition-duration, 0.28s);
-		transition-timing-function: var(--origam-btn---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
+			transition-property: box-shadow, transform, opacity, background;
+			transition-duration: var(--origam-btn---transition-duration, 0.28s);
+			transition-timing-function: var(--origam-btn---transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
 
-		// ⛔ #929 — le padding vertical est LU depuis `--origam-btn---padding-block`
-		// (repli `0` : un bouton qui ne le pose pas ne bouge pas). Il n'etait
-		// qu'ecrit, jamais lu. Les rubriques `&--size-*` / `&--slim` ne posent
-		// plus que `padding-inline`, sans quoi leur shorthand `padding: 0 …`
-		// remettrait ce bloc a zero.
-		padding-block: var(--origam-btn---padding-block, 0);
-		padding-inline: calc(16px + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
+			// ⛔ #929 — le padding vertical est LU depuis `--origam-btn---padding-block`
+			// (repli `0` : un bouton qui ne le pose pas ne bouge pas). Il n'etait
+			// qu'ecrit, jamais lu. Les rubriques `&--size-*` / `&--slim` ne posent
+			// plus que `padding-inline`, sans quoi leur shorthand `padding: 0 …`
+			// remettrait ce bloc a zero.
+			padding-block: var(--origam-btn---padding-block, 0);
+			padding-inline: calc(16px + var(--origam-btn---density-padding-x, 0px) - var(--origam-btn---border-compensation, 0px));
 
-		width: var(--origam-btn---width, auto);
-		min-width: calc(var(--origam-btn---min-width, 64px) + var(--origam-btn---density, 0px));
-		max-width: var(--origam-btn---max-width, 100%);
-		// ⛔ #1094 — la hauteur est un MINIMUM, plus une valeur fixe : `height: auto`
-		// laisse un contenu a deux lignes (`wrap`) agrandir le bouton, et le
-		// `min-height` ci-dessous garde la taille du token pour un contenu d'une
-		// ligne. La prop `height` reste prioritaire (declaration inline).
-		height: auto;
-		// ⛔ C2 (#597) — `--origam-btn---min-height` reste NON DECLARE, a dessein.
-		// Son repli est `calc(height + density)`, deux vars reglees PAR INSTANCE
-		// (`&--size-*` / `&--density-*` plus bas dans ce bloc). Une custom property
-		// est substituee SUR L'ELEMENT QUI LA DECLARE : une declaration `:root`
-		// figerait la hauteur minimale a la taille/densite racine et les props
-		// `size` / `density` cesseraient d'agir sur elle. Faux positif de la garde,
-		// qui compare des noms et non des chaines de repli.
-		//
-		// ⛔ #1094 — ce `min-height` est desormais le SEUL garant de la hauteur au repos
-		// (la hauteur est `auto`). `--origam-btn---min-height` peut le RELEVER (le site
-		// marketing le fait : 34 / 38 / 44 px) ; le poser a `0` SUPPRIME le plancher et le
-		// bouton retombe a la hauteur de son contenu. Avec une hauteur fixe, ce `0` etait
-		// sans effet : c'est pourquoi Chip / Code / graphes l'ecrivaient en pure perte, et
-		// pourquoi ces ecritures ont ete retirees dans le meme lot.
-		min-height: var(--origam-btn---min-height, calc(var(--origam-btn---height, 36px) + var(--origam-btn---density, 0px)));
-		max-height: var(--origam-btn---max-height, 100%);
+			width: var(--origam-btn---width, auto);
+			min-width: calc(var(--origam-btn---min-width, 64px) + var(--origam-btn---density, 0px));
+			max-width: var(--origam-btn---max-width, 100%);
+			// ⛔ #1094 — la hauteur est un MINIMUM, plus une valeur fixe : `height: auto`
+			// laisse un contenu a deux lignes (`wrap`) agrandir le bouton, et le
+			// `min-height` ci-dessous garde la taille du token pour un contenu d'une
+			// ligne. La prop `height` reste prioritaire (declaration inline).
+			height: auto;
+			// ⛔ C2 (#597) — `--origam-btn---min-height` reste NON DECLARE, a dessein.
+			// Son repli est `calc(height + density)`, deux vars reglees PAR INSTANCE
+			// (`&--size-*` / `&--density-*` plus bas dans ce bloc). Une custom property
+			// est substituee SUR L'ELEMENT QUI LA DECLARE : une declaration `:root`
+			// figerait la hauteur minimale a la taille/densite racine et les props
+			// `size` / `density` cesseraient d'agir sur elle. Faux positif de la garde,
+			// qui compare des noms et non des chaines de repli.
+			//
+			// ⛔ #1094 — ce `min-height` est desormais le SEUL garant de la hauteur au repos
+			// (la hauteur est `auto`). `--origam-btn---min-height` peut le RELEVER (le site
+			// marketing le fait : 34 / 38 / 44 px) ; le poser a `0` SUPPRIME le plancher et le
+			// bouton retombe a la hauteur de son contenu. Avec une hauteur fixe, ce `0` etait
+			// sans effet : c'est pourquoi Chip / Code / graphes l'ecrivaient en pure perte, et
+			// pourquoi ces ecritures ont ete retirees dans le meme lot.
+			min-height: var(--origam-btn---min-height, calc(var(--origam-btn---height, 36px) + var(--origam-btn---density, 0px)));
+			max-height: var(--origam-btn---max-height, 100%);
 
-		background-color: var(--origam-btn---background-color, rgb(230, 230, 230));
-		color: var(--origam-btn---color, rgba(30, 30, 30, 0.87));
+			background-color: var(--origam-btn---background-color, rgb(230, 230, 230));
+			color: var(--origam-btn---color, rgba(30, 30, 30, 0.87));
 
-		outline: none;
-		cursor: pointer;
+			outline: none;
+			cursor: pointer;
 
-		user-select: none;
-		opacity: var(--origam-btn---opacity, 1);
+			user-select: none;
+			opacity: var(--origam-btn---opacity, 1);
 
-		// #391 — the base rule used to read `--origam-btn-group---border-*`
-		// EXCLUSIVELY, but `&--border` (below) only ever wrote
-		// `--origam-btn---border-width` — two different custom properties,
-		// so the `border` prop painted nothing. A naive
-		// `var(--origam-btn-group---border-width, var(--origam-btn---border-width))`
-		// fallback does NOT fix this: the group token is registered
-		// GLOBALLY at `:root`/`[data-theme]` (`tokens/component/btn-group.json`
-		// → `light.css`/`dark.css`), always defined (`0` at rest), so the
-		// `var()` fallback never falls through to the btn's own value —
-		// measured, see the #391/#530 root-vs-token audit
-		// (supprimé du dépôt, #1346 — historique git): on every conflict of this shape checked in a
-		// real browser, the globally-registered token wins, never the
-		// component-local declaration. So the STANDALONE default below
-		// reads the BTN's OWN var directly (no group fallback) — this is
-		// what actually makes `&--border`'s write visible.
-		//
-		// Width is split per physical side so the `border="top|right|
-		// bottom|left"` sub-values (useBorder's `${name}--border-{side}`
-		// classes below) can zero the other three sides — mirrors
-		// OrigamCard's identical `border-{side}-width` pattern.
-		border-color: var(--origam-btn---border-color, currentColor);
-		border-style: var(--origam-btn---border-style, solid);
-		border-top-width: var(--origam-btn---border-top-width, var(--origam-btn---border-width, 0));
-		border-right-width: var(--origam-btn---border-right-width, var(--origam-btn---border-width, 0));
-		border-bottom-width: var(--origam-btn---border-bottom-width, var(--origam-btn---border-width, 0));
-		border-left-width: var(--origam-btn---border-left-width, var(--origam-btn---border-width, 0));
-		border-radius: var(
-			--origam-btn---border-radius,
-			var(--origam-btn-group---border-radius, 4px)
-		);
+			// #391 — the base rule used to read `--origam-btn-group---border-*`
+			// EXCLUSIVELY, but `&--border` (below) only ever wrote
+			// `--origam-btn---border-width` — two different custom properties,
+			// so the `border` prop painted nothing. A naive
+			// `var(--origam-btn-group---border-width, var(--origam-btn---border-width))`
+			// fallback does NOT fix this: the group token is registered
+			// GLOBALLY at `:root`/`[data-theme]` (`tokens/component/btn-group.json`
+			// → `light.css`/`dark.css`), always defined (`0` at rest), so the
+			// `var()` fallback never falls through to the btn's own value —
+			// measured, see the #391/#530 root-vs-token audit
+			// (supprimé du dépôt, #1346 — historique git): on every conflict of this shape checked in a
+			// real browser, the globally-registered token wins, never the
+			// component-local declaration. So the STANDALONE default below
+			// reads the BTN's OWN var directly (no group fallback) — this is
+			// what actually makes `&--border`'s write visible.
+			//
+			// Width is split per physical side so the `border="top|right|
+			// bottom|left"` sub-values (useBorder's `${name}--border-{side}`
+			// classes below) can zero the other three sides — mirrors
+			// OrigamCard's identical `border-{side}-width` pattern.
+			border-color: var(--origam-btn---border-color, currentColor);
+			border-style: var(--origam-btn---border-style, solid);
+			border-top-width: var(--origam-btn---border-top-width, var(--origam-btn---border-width, 0));
+			border-right-width: var(--origam-btn---border-right-width, var(--origam-btn---border-width, 0));
+			border-bottom-width: var(--origam-btn---border-bottom-width, var(--origam-btn---border-width, 0));
+			border-left-width: var(--origam-btn---border-left-width, var(--origam-btn---border-width, 0));
+			border-radius: var(
+				--origam-btn---border-radius,
+				var(--origam-btn-group---border-radius, 4px)
+			);
+		}
 
 		@media (prefers-reduced-motion: reduce) {
 			transition: none;
@@ -1353,26 +1355,32 @@
 		}
 
 		&__prepend {
-			grid-area: prepend;
+			@at-root :global(#{&}) {
+				grid-area: prepend;
 
-			margin-inline-start: var(--origam-btn__prepend---margin-inline-start);
-			margin-inline-end: var(--origam-btn__prepend---margin-inline-end);
+				margin-inline-start: var(--origam-btn__prepend---margin-inline-start);
+				margin-inline-end: var(--origam-btn__prepend---margin-inline-end);
+			}
 		}
 
 		&__append {
-			grid-area: append;
+			@at-root :global(#{&}) {
+				grid-area: append;
 
-			margin-inline-start: var(--origam-btn__append---margin-inline-start);
-			margin-inline-end: var(--origam-btn__append---margin-inline-end);
+				margin-inline-start: var(--origam-btn__append---margin-inline-start);
+				margin-inline-end: var(--origam-btn__append---margin-inline-end);
+			}
 		}
 
 		&__content {
-			grid-area: content;
-			justify-content: var(--origam-btn__content---justify-content, center);
-			white-space: nowrap;
+			@at-root :global(#{&}) {
+				grid-area: content;
+				justify-content: var(--origam-btn__content---justify-content, center);
+				white-space: nowrap;
 
-			margin-inline-start: var(--origam-btn__content---margin-inline-start);
-			margin-inline-end: var(--origam-btn__content---margin-inline-end);
+				margin-inline-start: var(--origam-btn__content---margin-inline-start);
+				margin-inline-end: var(--origam-btn__content---margin-inline-end);
+			}
 
 			> :deep(.origam-icon--start) {
 				--origam-btn__content---margin-inline-start: calc(var(--origam-btn---height) / -9);
@@ -1386,10 +1394,12 @@
 		}
 
 		&__overlay {
-			background-color: var(--origam-color__overlay---scrim);
-			border-radius: inherit;
-			opacity: var(--origam-btn__overlay---opacity, 0);
-			transition: opacity 0.2s ease-in-out;
+			@at-root :global(#{&}) {
+				background-color: var(--origam-color__overlay---scrim);
+				border-radius: inherit;
+				opacity: var(--origam-btn__overlay---opacity, 0);
+				transition: opacity 0.2s ease-in-out;
+			}
 		}
 
 		&__overlay,
@@ -1409,13 +1419,15 @@
 		scoped
 >
 	.origam-btn {
-		--origam-btn__content---margin-inline-start: 0;
-		--origam-btn__content---margin-inline-end: 0;
+		@at-root :global(#{&}) {
+			--origam-btn__content---margin-inline-start: 0;
+			--origam-btn__content---margin-inline-end: 0;
 
-		--origam-btn__append---margin-inline-end: calc(var(--origam-btn---height) / -9);
-		--origam-btn__append---margin-inline-start: calc(var(--origam-btn---height) / 4.5);
+			--origam-btn__append---margin-inline-end: calc(var(--origam-btn---height) / -9);
+			--origam-btn__append---margin-inline-start: calc(var(--origam-btn---height) / 4.5);
 
-		--origam-btn__prepend---margin-inline-start: calc(var(--origam-btn---height) / -9);
-		--origam-btn__prepend---margin-inline-end: calc(var(--origam-btn---height) / 4.5);
+			--origam-btn__prepend---margin-inline-start: calc(var(--origam-btn---height) / -9);
+			--origam-btn__prepend---margin-inline-end: calc(var(--origam-btn---height) / 4.5);
+		}
 	}
 </style>

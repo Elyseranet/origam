@@ -131,38 +131,40 @@
 		scoped
 >
 	.origam-breadcrumb-divider {
-		--origam-breadcrumb-divider---border-top-width: 0px;
-		--origam-breadcrumb-divider---border-left-width: 0px;
-		--origam-breadcrumb-divider---border-bottom-width: 0px;
-		--origam-breadcrumb-divider---border-right-width: 0px;
-		--origam-breadcrumb-divider---border-width: var(--origam-breadcrumb-divider---border-top-width) var(--origam-breadcrumb-divider---border-left-width) var(--origam-breadcrumb-divider---border-bottom-width) var(--origam-breadcrumb-divider---border-right-width);
-		--origam-breadcrumb-divider---density: 0px;
-		--origam-breadcrumb-divider---margin-inline-start: 0px;
-		--origam-breadcrumb-divider---margin-inline-end: 0px;
-		--origam-breadcrumb-divider---margin-block-start: 0px;
-		--origam-breadcrumb-divider---margin-block-end: 0px;
-		--origam-breadcrumb-divider---padding-block-start: 0px;
-		--origam-breadcrumb-divider---padding-block-end: 0px;
-		--origam-breadcrumb-divider---padding-inline-start: var(--origam-breadcrumb-divider---padding-inline, 8px);
-		--origam-breadcrumb-divider---padding-inline-end: var(--origam-breadcrumb-divider---padding-inline, 8px);
-		--origam-breadcrumb-divider---transition:
-			transform var(--origam-breadcrumb-divider---transition-duration-transform) var(--origam-breadcrumb-divider---transition-timing-function),
-			color var(--origam-breadcrumb-divider---transition-duration-color) var(--origam-breadcrumb-divider---transition-timing-function);
+		@at-root :global(#{&}) {
+			--origam-breadcrumb-divider---border-top-width: 0px;
+			--origam-breadcrumb-divider---border-left-width: 0px;
+			--origam-breadcrumb-divider---border-bottom-width: 0px;
+			--origam-breadcrumb-divider---border-right-width: 0px;
+			--origam-breadcrumb-divider---border-width: var(--origam-breadcrumb-divider---border-top-width) var(--origam-breadcrumb-divider---border-left-width) var(--origam-breadcrumb-divider---border-bottom-width) var(--origam-breadcrumb-divider---border-right-width);
+			--origam-breadcrumb-divider---density: 0px;
+			--origam-breadcrumb-divider---margin-inline-start: 0px;
+			--origam-breadcrumb-divider---margin-inline-end: 0px;
+			--origam-breadcrumb-divider---margin-block-start: 0px;
+			--origam-breadcrumb-divider---margin-block-end: 0px;
+			--origam-breadcrumb-divider---padding-block-start: 0px;
+			--origam-breadcrumb-divider---padding-block-end: 0px;
+			--origam-breadcrumb-divider---padding-inline-start: var(--origam-breadcrumb-divider---padding-inline, 8px);
+			--origam-breadcrumb-divider---padding-inline-end: var(--origam-breadcrumb-divider---padding-inline, 8px);
+			--origam-breadcrumb-divider---transition:
+				transform var(--origam-breadcrumb-divider---transition-duration-transform) var(--origam-breadcrumb-divider---transition-timing-function),
+				color var(--origam-breadcrumb-divider---transition-duration-color) var(--origam-breadcrumb-divider---transition-timing-function);
 
-		display: inline-block;
-		vertical-align: middle;
+			display: inline-block;
+			vertical-align: middle;
 
-		transition: var(--origam-breadcrumb-divider---transition);
+			transition: var(--origam-breadcrumb-divider---transition);
 
-		background: var(--origam-breadcrumb-divider---background);
-		box-shadow: var(--origam-breadcrumb-divider---box-shadow);
-		color: var(--origam-breadcrumb-divider---color);
-		opacity: var(--origam-breadcrumb-divider---opacity);
+			background: var(--origam-breadcrumb-divider---background);
+			box-shadow: var(--origam-breadcrumb-divider---box-shadow);
+			color: var(--origam-breadcrumb-divider---color);
+			opacity: var(--origam-breadcrumb-divider---opacity);
 
-		border-color: var(--origam-breadcrumb-divider---border-color);
-		border-style: var(--origam-breadcrumb-divider---border-style);
-		border-width: var(--origam-breadcrumb-divider---border-width);
-		border-radius: var(--origam-breadcrumb-divider---border-radius);
+			border-color: var(--origam-breadcrumb-divider---border-color);
+			border-style: var(--origam-breadcrumb-divider---border-style);
+			border-width: var(--origam-breadcrumb-divider---border-width);
+			border-radius: var(--origam-breadcrumb-divider---border-radius);
+		}
 
 		// ⛔ #950 — zero-specificity defaults. `:where(&)` compiles to
 		// `:where(.origam-breadcrumb-divider[data-v-hash])` = (0,0,0), so

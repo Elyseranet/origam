@@ -450,37 +450,47 @@
 	.origam-confirm-wrapper {
 		$this: &;
 
-		font-size: 1rem;
-		font-weight: 400;
-		line-height: 1.5;
-		display: grid;
-		flex: 1 1 auto;
-		grid-template-areas: "header" "content" "messages";
-		grid-template-columns: 1fr;
-		grid-template-rows: auto auto auto;
-
-		&__header {
-			grid-area: header;
+		@at-root :global(#{&}) {
+			font-size: 1rem;
+			font-weight: 400;
+			line-height: 1.5;
 			display: grid;
 			flex: 1 1 auto;
-			grid-template-areas: "prepend label append";
-			grid-template-columns: max-content minmax(0, 1fr) max-content;
-			grid-template-rows: auto;
-			padding-block: var(--origam-confirm-wrapper---padding-top) var(--origam-confirm-wrapper---padding-bottom);
+			grid-template-areas: "header" "content" "messages";
+			grid-template-columns: 1fr;
+			grid-template-rows: auto auto auto;
+		}
+
+		&__header {
+			@at-root :global(#{&}) {
+				grid-area: header;
+				display: grid;
+				flex: 1 1 auto;
+				grid-template-areas: "prepend label append";
+				grid-template-columns: max-content minmax(0, 1fr) max-content;
+				grid-template-rows: auto;
+				padding-block: var(--origam-confirm-wrapper---padding-top) var(--origam-confirm-wrapper---padding-bottom);
+			}
 		}
 
 		&__content {
-			display: grid;
-			flex: 1 1 auto;
-			grid-area: content;
+			@at-root :global(#{&}) {
+				display: grid;
+				flex: 1 1 auto;
+				grid-area: content;
+			}
 		}
 
 		&__field {
-			grid-area: field;
+			@at-root :global(#{&}) {
+				grid-area: field;
+			}
 		}
 
 		&__confirm {
-			grid-area: confirm;
+			@at-root :global(#{&}) {
+				grid-area: confirm;
+			}
 		}
 
 		&__prepend,
@@ -490,27 +500,33 @@
 		}
 
 		&__prepend {
-			grid-area: prepend;
-			padding-inline-end: var(--origam-confirm-wrapper---padding-end);
+			@at-root :global(#{&}) {
+				grid-area: prepend;
+				padding-inline-end: var(--origam-confirm-wrapper---padding-end);
+			}
 		}
 
 		&__append {
-			grid-area: append;
-			padding-inline-start: var(--origam-confirm-wrapper---padding-start);
+			@at-root :global(#{&}) {
+				grid-area: append;
+				padding-inline-start: var(--origam-confirm-wrapper---padding-start);
+			}
 		}
 
 		&__details {
-			align-items: flex-end;
-			display: flex;
-			font-size: var(--origam-confirm-wrapper---details-font-size);
-			font-weight: 400;
-			grid-area: messages;
-			letter-spacing: var(--origam-confirm-wrapper---details-letter-spacing);
-			line-height: var(--origam-confirm-wrapper---details-line-height);
-			min-height: var(--origam-confirm-wrapper---details-min-height);
-			overflow: hidden;
-			justify-content: space-between;
-			padding-block: var(--origam-confirm-wrapper---padding-top) var(--origam-confirm-wrapper---padding-bottom);
+			@at-root :global(#{&}) {
+				align-items: flex-end;
+				display: flex;
+				font-size: var(--origam-confirm-wrapper---details-font-size);
+				font-weight: 400;
+				grid-area: messages;
+				letter-spacing: var(--origam-confirm-wrapper---details-letter-spacing);
+				line-height: var(--origam-confirm-wrapper---details-line-height);
+				min-height: var(--origam-confirm-wrapper---details-min-height);
+				overflow: hidden;
+				justify-content: space-between;
+				padding-block: var(--origam-confirm-wrapper---padding-top) var(--origam-confirm-wrapper---padding-bottom);
+			}
 		}
 
 		&__details,

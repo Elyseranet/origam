@@ -265,65 +265,79 @@
   .origam-snackbar-item {
     $this: &;
 
-    pointer-events: auto;
-    display: flex;
-    align-items: flex-start;
-    gap: var(--origam-snackbar-item---gap, 12px);
-    min-width: var(--origam-snackbar-item---min-width, 288px);
-    max-width: var(--origam-snackbar-item---max-width, 420px);
-    padding: var(--origam-snackbar-item---padding, 12px 14px);
-    border-radius: var(--origam-snackbar-item---border-radius, 8px);
-    border-width: var(--origam-snackbar-item---border-width, 1px);
-    border-style: solid;
-    background-color: var(--origam-snackbar-item---background-color, var(--origam-color__surface---default, #fff));
-    border-color: var(--origam-snackbar-item---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)));
-    color: var(--origam-snackbar-item---color, var(--origam-color__text---primary, #1a1a1a));
-    box-shadow: var(--origam-snackbar-item---box-shadow, 0 4px 12px rgba(0, 0, 0, 0.12));
-    backdrop-filter: var(--origam-snackbar-item---backdrop-filter, none);
-    -webkit-backdrop-filter: var(--origam-snackbar-item---backdrop-filter, none);
-    font-size: var(--origam-snackbar-item---font-size, 0.875rem);
-    line-height: 1.4;
+    @at-root :global(#{&}) {
+    	pointer-events: auto;
+	    display: flex;
+	    align-items: flex-start;
+	    gap: var(--origam-snackbar-item---gap, 12px);
+	    min-width: var(--origam-snackbar-item---min-width, 288px);
+	    max-width: var(--origam-snackbar-item---max-width, 420px);
+	    padding: var(--origam-snackbar-item---padding, 12px 14px);
+	    border-radius: var(--origam-snackbar-item---border-radius, 8px);
+	    border-width: var(--origam-snackbar-item---border-width, 1px);
+	    border-style: solid;
+	    background-color: var(--origam-snackbar-item---background-color, var(--origam-color__surface---default, #fff));
+	    border-color: var(--origam-snackbar-item---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)));
+	    color: var(--origam-snackbar-item---color, var(--origam-color__text---primary, #1a1a1a));
+	    box-shadow: var(--origam-snackbar-item---box-shadow, 0 4px 12px rgba(0, 0, 0, 0.12));
+	    backdrop-filter: var(--origam-snackbar-item---backdrop-filter, none);
+	    -webkit-backdrop-filter: var(--origam-snackbar-item---backdrop-filter, none);
+	    font-size: var(--origam-snackbar-item---font-size, 0.875rem);
+	    line-height: 1.4;
+    }
 
     &__content {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--origam-snackbar-item__content---gap, 10px);
-      flex: 1 1 auto;
-      min-width: 0;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      align-items: flex-start;
+	      gap: var(--origam-snackbar-item__content---gap, 10px);
+	      flex: 1 1 auto;
+	      min-width: 0;
+      }
     }
 
     &__prepend {
-      display: flex;
-      align-items: center;
-      color: var(--origam-snackbar-item__prepend---color, currentColor);
-      flex: 0 0 auto;
-      line-height: 1;
-      padding-top: 1px;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      align-items: center;
+	      color: var(--origam-snackbar-item__prepend---color, currentColor);
+	      flex: 0 0 auto;
+	      line-height: 1;
+	      padding-top: 1px;
+      }
     }
 
     &__text {
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-snackbar-item__text---gap, 2px);
-      flex: 1 1 auto;
-      min-width: 0;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      flex-direction: column;
+	      gap: var(--origam-snackbar-item__text---gap, 2px);
+	      flex: 1 1 auto;
+	      min-width: 0;
+      }
     }
 
     &__title {
-      font-weight: var(--origam-snackbar-item__title---font-weight, 600);
+      @at-root :global(#{&}) {
+      	font-weight: var(--origam-snackbar-item__title---font-weight, 600);
+      }
     }
 
     &__message {
-      font-weight: var(--origam-snackbar-item__message---font-weight, 400);
-      color: var(--origam-snackbar-item__message---color, currentColor);
-      opacity: var(--origam-snackbar-item__message---opacity, 0.85);
+      @at-root :global(#{&}) {
+      	font-weight: var(--origam-snackbar-item__message---font-weight, 400);
+	      color: var(--origam-snackbar-item__message---color, currentColor);
+	      opacity: var(--origam-snackbar-item__message---opacity, 0.85);
+      }
     }
 
     &__actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex: 0 0 auto;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      align-items: center;
+	      gap: 6px;
+	      flex: 0 0 auto;
+      }
     }
 
     &__action {

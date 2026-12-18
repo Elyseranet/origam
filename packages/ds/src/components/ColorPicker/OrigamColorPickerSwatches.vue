@@ -183,7 +183,9 @@
 		scoped
 >
 	.origam-color-picker-swatches {
-		overflow-y: auto;
+		@at-root :global(#{&}) {
+			overflow-y: auto;
+		}
 
 		> div {
 			display: flex;
@@ -193,31 +195,35 @@
 		}
 
 		&__swatch {
-			display: flex;
-			flex-direction: column;
-			margin-bottom: 10px
-		}
+			@at-root :global(#{&}) {
+				display: flex;
+				flex-direction: column;
+				margin-bottom: 10px
+		
+			}}
 
 		&__color {
-			position: relative;
-			height: 18px;
-			max-height: 18px;
-			width: 45px;
-			margin: 2px 4px;
-			border-radius: var(--origam-color-picker__swatches__color---border-radius, 2px);
-			-webkit-user-select: none;
-			user-select: none;
-			overflow: hidden;
-			background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAACRJREFUKFNjPHTo0H8GJGBnZ8eIzGekgwJk+0BsdCtRHEQbBQBbbh0dIGKknQAAAABJRU5ErkJggg==) repeat;
-			cursor: pointer;
+			@at-root :global(#{&}) {
+				position: relative;
+				height: 18px;
+				max-height: 18px;
+				width: 45px;
+				margin: 2px 4px;
+				border-radius: var(--origam-color-picker__swatches__color---border-radius, 2px);
+				-webkit-user-select: none;
+				user-select: none;
+				overflow: hidden;
+				background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAACRJREFUKFNjPHTo0H8GJGBnZ8eIzGekgwJk+0BsdCtRHEQbBQBbbh0dIGKknQAAAABJRU5ErkJggg==) repeat;
+				cursor: pointer;
 
-			// issue #443 — now a real <button> (was a bare <div>): reset the
-			// UA button chrome so the checkerboard background + dimensions
-			// aren't disturbed by a default border/padding/font.
-			border: none;
-			padding: 0;
-			font: inherit;
-			color: inherit;
+				// issue #443 — now a real <button> (was a bare <div>): reset the
+				// UA button chrome so the checkerboard background + dimensions
+				// aren't disturbed by a default border/padding/font.
+				border: none;
+				padding: 0;
+				font: inherit;
+				color: inherit;
+			}
 
 			&:disabled {
 				cursor: default;

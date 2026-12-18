@@ -229,7 +229,9 @@
 		}
 
 		&__label {
-			cursor: pointer;
+			@at-root :global(#{&}) {
+				cursor: pointer;
+			}
 
 			.origam-btn {
 				opacity: 1;
@@ -243,10 +245,12 @@
 		}
 
 		&__hidden {
-			height: 0;
-			opacity: 0;
-			position: absolute;
-			width: 0;
+			@at-root :global(#{&}) {
+				height: 0;
+				opacity: 0;
+				position: absolute;
+				width: 0;
+			}
 		}
 
 		&--half {

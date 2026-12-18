@@ -982,29 +982,37 @@
     }
 
     &__field {
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-file-field---field-gap, 8px);
-      width: 100%;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      flex-direction: column;
+	      gap: var(--origam-file-field---field-gap, 8px);
+	      width: 100%;
+      }
     }
 
     &__selections {
-      display: flex;
-      align-items: center;
-      min-width: 0;
-      overflow: hidden;
-      flex: 1;
-      z-index: 2;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      align-items: center;
+	      min-width: 0;
+	      overflow: hidden;
+	      flex: 1;
+	      z-index: 2;
+      }
     }
 
     &__selection {
-      max-width: 100%;
+      @at-root :global(#{&}) {
+      	max-width: 100%;
+      }
     }
 
     &__selection-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      @at-root :global(#{&}) {
+      	overflow: hidden;
+	      text-overflow: ellipsis;
+	      white-space: nowrap;
+      }
     }
 
     &__inline-counter {
@@ -1019,29 +1027,33 @@
     }
 
     &__dragndrop {
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-file-field---gap, 12px);
-      width: 100%;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      flex-direction: column;
+	      gap: var(--origam-file-field---gap, 12px);
+	      width: 100%;
+      }
     }
 
     &__dropzone {
-      align-items: center;
-      background-color: var(--origam-file-field__dropzone---background-color, transparent);
-      border: var(--origam-file-field__dropzone---border-width, 2px) var(--origam-file-field__dropzone---border-style, dashed) var(--origam-file-field__dropzone---border-color, var(--origam-file-field__dropzone---color, var(--origam-color__border---default)));
-      border-radius: var(--origam-file-field__dropzone---border-radius, 8px);
-      color: var(--origam-file-field__dropzone---color, inherit);
-      cursor: var(--origam-file-field__dropzone---cursor, pointer);
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-file-field__dropzone---gap, 8px);
-      justify-content: center;
-      min-height: calc(var(--origam-file-field__dropzone---min-height, 140px) + var(--origam-file-field__dropzone---density, 0px));
-      padding: calc(var(--origam-file-field__dropzone---padding, 24px) + var(--origam-file-field__dropzone---density, 0px));
-      padding-block: calc(var(--origam-file-field__dropzone---padding-block, var(--origam-file-field__dropzone---padding, 24px)) + var(--origam-file-field__dropzone---density, 0px));
-      position: relative;
-      text-align: center;
-      transition: border-color var(--origam-file-field---transition-duration, 200ms) ease, background-color var(--origam-file-field---transition-duration, 200ms) ease;
+      @at-root :global(#{&}) {
+      	align-items: center;
+	      background-color: var(--origam-file-field__dropzone---background-color, transparent);
+	      border: var(--origam-file-field__dropzone---border-width, 2px) var(--origam-file-field__dropzone---border-style, dashed) var(--origam-file-field__dropzone---border-color, var(--origam-file-field__dropzone---color, var(--origam-color__border---default)));
+	      border-radius: var(--origam-file-field__dropzone---border-radius, 8px);
+	      color: var(--origam-file-field__dropzone---color, inherit);
+	      cursor: var(--origam-file-field__dropzone---cursor, pointer);
+	      display: flex;
+	      flex-direction: column;
+	      gap: var(--origam-file-field__dropzone---gap, 8px);
+	      justify-content: center;
+	      min-height: calc(var(--origam-file-field__dropzone---min-height, 140px) + var(--origam-file-field__dropzone---density, 0px));
+	      padding: calc(var(--origam-file-field__dropzone---padding, 24px) + var(--origam-file-field__dropzone---density, 0px));
+	      padding-block: calc(var(--origam-file-field__dropzone---padding-block, var(--origam-file-field__dropzone---padding, 24px)) + var(--origam-file-field__dropzone---density, 0px));
+	      position: relative;
+	      text-align: center;
+	      transition: border-color var(--origam-file-field---transition-duration, 200ms) ease, background-color var(--origam-file-field---transition-duration, 200ms) ease;
+      }
 
       /*********************************************************
        * Focus ring — #1383
@@ -1073,9 +1085,11 @@
       }
 
       &-error {
-        color: var(--origam-file-field__dropzone--error---fg, var(--origam-color__feedback--danger---fgSubtle));
-        font-size: var(--origam-file-field__dropzone---subtitle-font-size, 0.75rem);
-        margin-top: var(--origam-file-field__dropzone---gap-deck, 8px);
+        @at-root :global(#{&}) {
+        	color: var(--origam-file-field__dropzone--error---fg, var(--origam-color__feedback--danger---fgSubtle));
+	        font-size: var(--origam-file-field__dropzone---subtitle-font-size, 0.75rem);
+	        margin-top: var(--origam-file-field__dropzone---gap-deck, 8px);
+        }
       }
 
       &--has-file {
@@ -1108,32 +1122,40 @@
       }
 
       &-title {
-        font-size: var(--origam-file-field__dropzone---title-font-size, 0.875rem);
-        font-weight: var(--origam-file-field__dropzone---title-font-weight, 500);
+        @at-root :global(#{&}) {
+        	font-size: var(--origam-file-field__dropzone---title-font-size, 0.875rem);
+	        font-weight: var(--origam-file-field__dropzone---title-font-weight, 500);
+        }
       }
 
       &-subtitle {
-        font-size: var(--origam-file-field__dropzone---subtitle-font-size, 0.75rem);
-        opacity: var(--origam-file-field__dropzone---subtitle-opacity, 0.6);
+        @at-root :global(#{&}) {
+        	font-size: var(--origam-file-field__dropzone---subtitle-font-size, 0.75rem);
+	        opacity: var(--origam-file-field__dropzone---subtitle-opacity, 0.6);
+        }
       }
 
       &-input {
-        height: 100%;
-        left: 0;
-        opacity: 0;
-        position: absolute;
-        top: 0;
-        width: 100%;
+        @at-root :global(#{&}) {
+        	height: 100%;
+	        left: 0;
+	        opacity: 0;
+	        position: absolute;
+	        top: 0;
+	        width: 100%;
+        }
       }
     }
 
     &__list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-file-field---list-gap, 8px);
-      list-style: none;
-      margin: 0;
-      padding: 0;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      flex-direction: column;
+	      gap: var(--origam-file-field---list-gap, 8px);
+	      list-style: none;
+	      margin: 0;
+	      padding: 0;
+      }
     }
   }
 </style>

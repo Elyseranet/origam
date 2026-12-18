@@ -182,11 +182,13 @@
 		scoped
 >
 	.origam-tab-panel {
-		flex: 1 1 auto;
-		min-height: 0;
-		min-width: 0;
-		width: 100%;
-		outline: none;
+		@at-root :global(#{&}) {
+			flex: 1 1 auto;
+			min-height: 0;
+			min-width: 0;
+			width: 100%;
+			outline: none;
+		}
 
 		&:focus-visible {
 			outline: 2px solid var(--origam-tab-panels__panel--focus---outline-color, currentColor);

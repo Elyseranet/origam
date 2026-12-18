@@ -436,21 +436,25 @@
 	.origam-date-picker-month {
 		$this: &;
 
-		display: flex;
-		justify-content: center;
-		padding: 0 12px 8px;
-		--origam-date-picker-month-day-diff: 4px;
+		@at-root :global(#{&}) {
+			display: flex;
+			justify-content: center;
+			padding: 0 12px 8px;
+			--origam-date-picker-month-day-diff: 4px;
+		}
 
 		&__weeks {
-			display: grid;
-			grid-template-rows: repeat(7, 1fr);
-			column-gap: 4px;
-			// `rem` resolves against the document root, not this component's
-			// ancestor — a plain literal here would be immune to the typography
-			// bridge `OrigamDatePickerField` republishes on the teleported
-			// surface (see `useTeleportTypography`). Generic-first read, same
-			// convention as `useTypography`'s rollout.
-			font-size: var(--origam-date-picker-month__weeks---font-size, .85rem);
+			@at-root :global(#{&}) {
+				display: grid;
+				grid-template-rows: repeat(7, 1fr);
+				column-gap: 4px;
+				// `rem` resolves against the document root, not this component's
+				// ancestor — a plain literal here would be immune to the typography
+				// bridge `OrigamDatePickerField` republishes on the teleported
+				// surface (see `useTeleportTypography`). Generic-first read, same
+				// convention as `useTypography`'s rollout.
+				font-size: var(--origam-date-picker-month__weeks---font-size, .85rem);
+			}
 
 			+ #{$this}__days {
 				grid-row-gap: 0;
@@ -458,25 +462,31 @@
 		}
 
 		&__weekday {
-			font-size: var(--origam-date-picker-month__weekday---font-size, .85rem);
+			@at-root :global(#{&}) {
+				font-size: var(--origam-date-picker-month__weekday---font-size, .85rem);
+			}
 		}
 
 		&__days {
-			display: grid;
-			grid-template-columns: repeat(7, 1fr);
-			column-gap: 4px;
-			flex: 1 1;
-			justify-content: space-around;
+			@at-root :global(#{&}) {
+				display: grid;
+				grid-template-columns: repeat(7, 1fr);
+				column-gap: 4px;
+				flex: 1 1;
+				justify-content: space-around;
+			}
 		}
 
 		&__day {
-			align-items: center;
-			display: flex;
-			justify-content: center;
-			position: relative;
-			height: var(--origam-date-picker__day---size, 40px);
-			background-color: var(--origam-date-picker__day---background-color, transparent);
-			color: var(--origam-date-picker__day---color, var(--origam-color__text---primary));
+			@at-root :global(#{&}) {
+				align-items: center;
+				display: flex;
+				justify-content: center;
+				position: relative;
+				height: var(--origam-date-picker__day---size, 40px);
+				background-color: var(--origam-date-picker__day---background-color, transparent);
+				color: var(--origam-date-picker__day---color, var(--origam-color__text---primary));
+			}
 
 			:deep(.origam-btn) {
 				--origam-btn---height: 24px;

@@ -216,7 +216,9 @@
 
 <style lang="scss" scoped>
 	.origam-messages {
-		color: var(--origam-messages---color, currentColor);
+		@at-root :global(#{&}) {
+			color: var(--origam-messages---color, currentColor);
+		}
 		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
 		// `:where(.origam-messages[data-v-hash])` = (0,0,0), so the
 		// scale-driven utility class (`.origam--p-6` from `padding="6"`)
@@ -227,21 +229,25 @@
 			padding: var(--origam-messages---padding, var(--origam-messages---density, 0));
 		}
 
-		flex: var(--origam-messages---flex, 1 1 auto);
-		font-size: var(--origam-messages---font-size, 12px);
-		min-height: var(--origam-messages---min-height, 14px);
-		min-width: var(--origam-messages---min-width, 1px);
-		opacity: var(--origam-messages---opacity, 0.87);
-		position: var(--origam-messages---position, relative);
+		@at-root :global(#{&}) {
+			flex: var(--origam-messages---flex, 1 1 auto);
+			font-size: var(--origam-messages---font-size, 12px);
+			min-height: var(--origam-messages---min-height, 14px);
+			min-width: var(--origam-messages---min-width, 1px);
+			opacity: var(--origam-messages---opacity, 0.87);
+			position: var(--origam-messages---position, relative);
+		}
 
 		&__message {
-			line-height: var(--origam-messages__message---line-height, 12px);
-			word-break: var(--origam-messages__message---word-break, break-word);
-			overflow-wrap: var(--origam-messages__message---overflow-wrap, break-word);
-			word-wrap: break-word;
-			-webkit-hyphens: auto;
-			hyphens: auto;
-			transition-duration: var(--origam-messages__message---transition-duration, .15s);
+			@at-root :global(#{&}) {
+				line-height: var(--origam-messages__message---line-height, 12px);
+				word-break: var(--origam-messages__message---word-break, break-word);
+				overflow-wrap: var(--origam-messages__message---overflow-wrap, break-word);
+				word-wrap: break-word;
+				-webkit-hyphens: auto;
+				hyphens: auto;
+				transition-duration: var(--origam-messages__message---transition-duration, .15s);
+			}
 		}
 	}
 </style>

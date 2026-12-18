@@ -363,57 +363,59 @@
 		scoped
 >
 	.origam-bracket-match {
-		display: flex;
-		flex-direction: column;
-		width: var(--origam-bracket-match---width, 240px);
-		min-height: var(--origam-bracket-match---min-height, 72px);
-		background-color: var(--origam-bracket-match---background-color, var(--origam-color__surface---default, #fff));
-		border-width: var(--origam-bracket-match---border-width, 1px);
-		border-style: var(--origam-bracket-match---border-style, solid);
-		border-color: var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)));
-		border-radius: var(--origam-bracket-match---border-radius, 6px);
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-direction: column;
+			width: var(--origam-bracket-match---width, 240px);
+			min-height: var(--origam-bracket-match---min-height, 72px);
+			background-color: var(--origam-bracket-match---background-color, var(--origam-color__surface---default, #fff));
+			border-width: var(--origam-bracket-match---border-width, 1px);
+			border-style: var(--origam-bracket-match---border-style, solid);
+			border-color: var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)));
+			border-radius: var(--origam-bracket-match---border-radius, 6px);
 
-		// ⛔ THE 14 PER-SIDE LONGHANDS BELOW ARE LEFT UNDECLARED ON PURPOSE (#592).
-		// Each falls back to the general knob above it (`---border-width`,
-		// `---border-color`, `---border-radius`), which #592 DID declare in the
-		// token sheets. That cascade is the feature: a theme sets the general
-		// token once and all four sides follow — measured in Chromium, setting
-		// only `---border-width: 5px` gives 5px on all four sides.
-		//
-		// Declaring a longhand would destroy it. A custom property is substituted
-		// ON THE ELEMENT THAT DECLARES IT, so a `:root` declaration of
-		// `---border-top-width: var(---border-block-width, var(---border-width, 1px))`
-		// resolves to `1px` AT ROOT and every descendant inherits that literal.
-		// A consumer then setting `---border-width: 3px` on a wrapper would move
-		// the shorthand and nothing else — the four sides would stay pinned at 1px.
-		border-block-width: var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px));
+			// ⛔ THE 14 PER-SIDE LONGHANDS BELOW ARE LEFT UNDECLARED ON PURPOSE (#592).
+			// Each falls back to the general knob above it (`---border-width`,
+			// `---border-color`, `---border-radius`), which #592 DID declare in the
+			// token sheets. That cascade is the feature: a theme sets the general
+			// token once and all four sides follow — measured in Chromium, setting
+			// only `---border-width: 5px` gives 5px on all four sides.
+			//
+			// Declaring a longhand would destroy it. A custom property is substituted
+			// ON THE ELEMENT THAT DECLARES IT, so a `:root` declaration of
+			// `---border-top-width: var(---border-block-width, var(---border-width, 1px))`
+			// resolves to `1px` AT ROOT and every descendant inherits that literal.
+			// A consumer then setting `---border-width: 3px` on a wrapper would move
+			// the shorthand and nothing else — the four sides would stay pinned at 1px.
+			border-block-width: var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px));
 
-		// #1021 — l'axe INLINE passe par les longhands LOGIQUES : le navigateur
-		// les mappe selon `dir`, ce qu'une chaine `var()` ne sait pas faire.
-		// Precedence (celle de `useBorder`) : physique par cote > logique par
-		// cote > axe > global. Le physique garde son sens PHYSIQUE : sous
-		// `:dir(rtl)` on echange simplement quel physique alimente start/end.
-		// Les aretes de bloc (top/bottom) sont invariantes en `horizontal-tb`.
-		border-top-width: var(--origam-bracket-match---border-top-width, var(--origam-bracket-match---border-block-start-width, var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px))));
-		border-bottom-width: var(--origam-bracket-match---border-bottom-width, var(--origam-bracket-match---border-block-end-width, var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px))));
-		border-inline-start-width: var(--origam-bracket-match---border-left-width, var(--origam-bracket-match---border-inline-start-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px))));
-		border-inline-end-width: var(--origam-bracket-match---border-right-width, var(--origam-bracket-match---border-inline-end-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px))));
+			// #1021 — l'axe INLINE passe par les longhands LOGIQUES : le navigateur
+			// les mappe selon `dir`, ce qu'une chaine `var()` ne sait pas faire.
+			// Precedence (celle de `useBorder`) : physique par cote > logique par
+			// cote > axe > global. Le physique garde son sens PHYSIQUE : sous
+			// `:dir(rtl)` on echange simplement quel physique alimente start/end.
+			// Les aretes de bloc (top/bottom) sont invariantes en `horizontal-tb`.
+			border-top-width: var(--origam-bracket-match---border-top-width, var(--origam-bracket-match---border-block-start-width, var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px))));
+			border-bottom-width: var(--origam-bracket-match---border-bottom-width, var(--origam-bracket-match---border-block-end-width, var(--origam-bracket-match---border-block-width, var(--origam-bracket-match---border-width, 1px))));
+			border-inline-start-width: var(--origam-bracket-match---border-left-width, var(--origam-bracket-match---border-inline-start-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px))));
+			border-inline-end-width: var(--origam-bracket-match---border-right-width, var(--origam-bracket-match---border-inline-end-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px))));
 
-		border-top-color: var(--origam-bracket-match---border-top-color, var(--origam-bracket-match---border-block-start-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
-		border-bottom-color: var(--origam-bracket-match---border-bottom-color, var(--origam-bracket-match---border-block-end-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
-		border-inline-start-color: var(--origam-bracket-match---border-left-color, var(--origam-bracket-match---border-inline-start-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
-		border-inline-end-color: var(--origam-bracket-match---border-right-color, var(--origam-bracket-match---border-inline-end-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
+			border-top-color: var(--origam-bracket-match---border-top-color, var(--origam-bracket-match---border-block-start-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
+			border-bottom-color: var(--origam-bracket-match---border-bottom-color, var(--origam-bracket-match---border-block-end-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
+			border-inline-start-color: var(--origam-bracket-match---border-left-color, var(--origam-bracket-match---border-inline-start-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
+			border-inline-end-color: var(--origam-bracket-match---border-right-color, var(--origam-bracket-match---border-inline-end-color, var(--origam-bracket-match---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)))));
 
-		border-start-start-radius: var(--origam-bracket-match---border-top-left-radius, var(--origam-bracket-match---border-start-start-radius, var(--origam-bracket-match---border-radius, 6px)));
-		border-start-end-radius: var(--origam-bracket-match---border-top-right-radius, var(--origam-bracket-match---border-start-end-radius, var(--origam-bracket-match---border-radius, 6px)));
-		border-end-start-radius: var(--origam-bracket-match---border-bottom-left-radius, var(--origam-bracket-match---border-end-start-radius, var(--origam-bracket-match---border-radius, 6px)));
-		border-end-end-radius: var(--origam-bracket-match---border-bottom-right-radius, var(--origam-bracket-match---border-end-end-radius, var(--origam-bracket-match---border-radius, 6px)));
+			border-start-start-radius: var(--origam-bracket-match---border-top-left-radius, var(--origam-bracket-match---border-start-start-radius, var(--origam-bracket-match---border-radius, 6px)));
+			border-start-end-radius: var(--origam-bracket-match---border-top-right-radius, var(--origam-bracket-match---border-start-end-radius, var(--origam-bracket-match---border-radius, 6px)));
+			border-end-start-radius: var(--origam-bracket-match---border-bottom-left-radius, var(--origam-bracket-match---border-end-start-radius, var(--origam-bracket-match---border-radius, 6px)));
+			border-end-end-radius: var(--origam-bracket-match---border-bottom-right-radius, var(--origam-bracket-match---border-end-end-radius, var(--origam-bracket-match---border-radius, 6px)));
 
-		box-shadow: var(--origam-bracket-match---box-shadow, 0 1px 2px rgba(0, 0, 0, 0.06));
-		overflow: hidden;
-		transition: background-color var(--origam-bracket-match---transition-duration, 120ms) ease,
-		border-color var(--origam-bracket-match---transition-duration, 120ms) ease,
-		box-shadow var(--origam-bracket-match---transition-duration, 120ms) ease;
+			box-shadow: var(--origam-bracket-match---box-shadow, 0 1px 2px rgba(0, 0, 0, 0.06));
+			overflow: hidden;
+			transition: background-color var(--origam-bracket-match---transition-duration, 120ms) ease,
+			border-color var(--origam-bracket-match---transition-duration, 120ms) ease,
+			box-shadow var(--origam-bracket-match---transition-duration, 120ms) ease;
+		}
 
 		&:dir(rtl) {
 			border-inline-start-width: var(--origam-bracket-match---border-right-width, var(--origam-bracket-match---border-inline-start-width, var(--origam-bracket-match---border-inline-width, var(--origam-bracket-match---border-width, 1px))));
@@ -427,21 +429,25 @@
 		}
 
 		&__meta {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			padding: 2px 8px;
-			font-size: 0.6875rem;
-			border-block-end: 1px solid var(--origam-color__border---subtle, rgba(0, 0, 0, 0.08));
+			@at-root :global(#{&}) {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 2px 8px;
+				font-size: 0.6875rem;
+				border-block-end: 1px solid var(--origam-color__border---subtle, rgba(0, 0, 0, 0.08));
+			}
 		}
 
 		&__status {
-			display: inline-flex;
-			align-items: center;
-			gap: 5px;
-			text-transform: uppercase;
-			font-weight: 600;
-			letter-spacing: 0.04em;
+			@at-root :global(#{&}) {
+				display: inline-flex;
+				align-items: center;
+				gap: 5px;
+				text-transform: uppercase;
+				font-weight: 600;
+				letter-spacing: 0.04em;
+			}
 
 			&::before {
 				content: '';
@@ -475,12 +481,14 @@
 		}
 
 		&__watch {
-			display: inline-flex;
-			align-items: center;
-			gap: 2px;
-			color: var(--origam-color__feedback--danger---fgSubtle, #d32f2f);
-			font-weight: 600;
-			text-decoration: none;
+			@at-root :global(#{&}) {
+				display: inline-flex;
+				align-items: center;
+				gap: 2px;
+				color: var(--origam-color__feedback--danger---fgSubtle, #d32f2f);
+				font-weight: 600;
+				text-decoration: none;
+			}
 
 			&::after {
 				content: '↗';
@@ -492,13 +500,17 @@
 		}
 
 		&__schedule {
-			color: var(--origam-color__text---tertiary, var(--origam-color__text---secondary));
+			@at-root :global(#{&}) {
+				color: var(--origam-color__text---tertiary, var(--origam-color__text---secondary));
+			}
 		}
 
 		&__body {
-			display: flex;
-			flex-direction: column;
-			flex: 1 1 auto;
+			@at-root :global(#{&}) {
+				display: flex;
+				flex-direction: column;
+				flex: 1 1 auto;
+			}
 		}
 
 		&--interactive {

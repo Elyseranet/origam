@@ -150,14 +150,16 @@
 		scoped
 >
 	.origam-title {
-		color:          var(--origam-title---color);
-		font-family:    var(--origam-title---font-family);
-		font-size:      var(--origam-title---font-size, var(--origam-title---font-size-md));
-		font-weight:    var(--origam-title---font-weight);
-		font-style:     var(--origam-title---font-style, inherit);
-		letter-spacing: var(--origam-title---letter-spacing);
-		text-transform: var(--origam-title---text-transform, inherit);
-		line-height:    var(--origam-title---line-height);
+		@at-root :global(#{&}) {
+			color:          var(--origam-title---color);
+			font-family:    var(--origam-title---font-family);
+			font-size:      var(--origam-title---font-size, var(--origam-title---font-size-md));
+			font-weight:    var(--origam-title---font-weight);
+			font-style:     var(--origam-title---font-style, inherit);
+			letter-spacing: var(--origam-title---letter-spacing);
+			text-transform: var(--origam-title---text-transform, inherit);
+			line-height:    var(--origam-title---line-height);
+		}
 		// ⛔ #950 — zero-specificity default. `:where(&)` compiles to
 		// `:where(.origam-title[data-v-hash])` = (0,0,0), so the
 		// scale-driven utility class (`.origam--m-6` from `margin="6"`)

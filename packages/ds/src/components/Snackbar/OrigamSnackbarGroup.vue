@@ -312,19 +312,23 @@
   scoped
 >
   .origam-snackbar-group {
-    position: fixed;
-    z-index: var(--origam-snackbar-group---z-index, var(--origam-zIndex---toast, 1060));
-    pointer-events: none;
-    max-width: var(--origam-snackbar-group---max-width, 420px);
-    width: max-content;
-    display: flex;
-    flex-direction: column;
+    @at-root :global(#{&}) {
+    	position: fixed;
+	    z-index: var(--origam-snackbar-group---z-index, var(--origam-zIndex---toast, 1060));
+	    pointer-events: none;
+	    max-width: var(--origam-snackbar-group---max-width, 420px);
+	    width: max-content;
+	    display: flex;
+	    flex-direction: column;
+    }
 
     &__items {
-      display: flex;
-      flex-direction: column;
-      gap: var(--origam-snackbar-group---gap, 12px);
-      width: 100%;
+      @at-root :global(#{&}) {
+      	display: flex;
+	      flex-direction: column;
+	      gap: var(--origam-snackbar-group---gap, 12px);
+	      width: 100%;
+      }
     }
 
     &--top-left {

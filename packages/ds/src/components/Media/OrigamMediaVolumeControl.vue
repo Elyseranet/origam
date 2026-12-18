@@ -148,22 +148,24 @@
 		scoped
 >
 	.origam-media-volume-control__btn {
-		all: unset;
-		box-sizing: border-box;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: calc(var(--origam-media-volume-control__btn---size) + var(--origam-media-volume-control---density));
-		height: calc(var(--origam-media-volume-control__btn---size) + var(--origam-media-volume-control---density));
-		border-radius: var(--origam-media-volume-control__btn---border-radius);
-		cursor: pointer;
-		color: var(--origam-media-volume-control__btn---color);
-		background-color: var(--origam-media-volume-control__btn---background-color);
-		transition:
-			background-color var(--origam-media-volume-control__btn---transition-duration) ease,
-			transform var(--origam-media-volume-control__btn---transition-duration) ease,
-			opacity var(--origam-media-volume-control__btn---transition-duration) ease;
-		opacity: var(--origam-media-volume-control__btn---opacity);
+		@at-root :global(#{&}) {
+			all: unset;
+			box-sizing: border-box;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: calc(var(--origam-media-volume-control__btn---size) + var(--origam-media-volume-control---density));
+			height: calc(var(--origam-media-volume-control__btn---size) + var(--origam-media-volume-control---density));
+			border-radius: var(--origam-media-volume-control__btn---border-radius);
+			cursor: pointer;
+			color: var(--origam-media-volume-control__btn---color);
+			background-color: var(--origam-media-volume-control__btn---background-color);
+			transition:
+				background-color var(--origam-media-volume-control__btn---transition-duration) ease,
+				transform var(--origam-media-volume-control__btn---transition-duration) ease,
+				opacity var(--origam-media-volume-control__btn---transition-duration) ease;
+			opacity: var(--origam-media-volume-control__btn---opacity);
+		}
 	}
 
 	.origam-media-volume-control__btn:hover,
@@ -228,11 +230,13 @@
 	}
 
 	.origam-media-volume-control__wrapper {
-		width: var(--origam-media-volume-control__wrapper---width);
-		height: var(--origam-media-volume-control__wrapper---height);
-		display: flex;
-		align-items: stretch;
-		justify-content: center;
+		@at-root :global(#{&}) {
+			width: var(--origam-media-volume-control__wrapper---width);
+			height: var(--origam-media-volume-control__wrapper---height);
+			display: flex;
+			align-items: stretch;
+			justify-content: center;
+		}
 	}
 
 	.origam-media-volume-control__scrubber {

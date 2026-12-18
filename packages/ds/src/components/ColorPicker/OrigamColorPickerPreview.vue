@@ -204,13 +204,17 @@
 		scoped
 >
 	.origam-color-picker-preview {
-		align-items: center;
-		display: flex;
-		margin-bottom: 0;
+		@at-root :global(#{&}) {
+			align-items: center;
+			display: flex;
+			margin-bottom: 0;
+		}
 
 		&__eye-dropper {
-			position: relative;
-			margin-right: 12px;
+			@at-root :global(#{&}) {
+				position: relative;
+				margin-right: 12px;
+			}
 		}
 
 		&__track {
@@ -247,20 +251,24 @@
 		}
 
 		&__sliders {
-			display: flex;
-			flex: 1 0 auto;
-			flex-direction: column;
-			padding-inline-end: 16px;
+			@at-root :global(#{&}) {
+				display: flex;
+				flex: 1 0 auto;
+				flex-direction: column;
+				padding-inline-end: 16px;
+			}
 		}
 
 		&__dot {
-			position: relative;
-			height: 30px;
-			width: 30px;
-			background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAACRJREFUKFNjPHTo0H8GJGBnZ8eIzGekgwJk+0BsdCtRHEQbBQBbbh0dIGKknQAAAABJRU5ErkJggg==) repeat;
-			border-radius: 50%;
-			overflow: hidden;
-			margin-inline-end: 24px;
+			@at-root :global(#{&}) {
+				position: relative;
+				height: 30px;
+				width: 30px;
+				background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAACRJREFUKFNjPHTo0H8GJGBnZ8eIzGekgwJk+0BsdCtRHEQbBQBbbh0dIGKknQAAAABJRU5ErkJggg==) repeat;
+				border-radius: 50%;
+				overflow: hidden;
+				margin-inline-end: 24px;
+			}
 
 			> div {
 				width: 100%;

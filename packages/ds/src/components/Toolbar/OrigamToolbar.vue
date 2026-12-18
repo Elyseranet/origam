@@ -227,87 +227,89 @@
 		// "declarations → nested rules" prevents the `mixed-decls`
 		// deprecation warnings that were spamming `npm run story:dev`.
 
-		max-width: var(--origam-toolbar---max-width);
-		width: var(--origam-toolbar---width);
-		height: var(--origam-toolbar---height);
-		box-sizing: var(--origam-toolbar---box-sizing);
+		@at-root :global(#{&}) {
+			max-width: var(--origam-toolbar---max-width);
+			width: var(--origam-toolbar---width);
+			height: var(--origam-toolbar---height);
+			box-sizing: var(--origam-toolbar---box-sizing);
 
-		// Default inline gutter so content (prepend / title / append)
-		// never sits flush against the bar's edges — applies to every
-		// Toolbar usage (AppBar, standalone, footer, etc.). 16 px matches
-		// Material / iOS bar spec; consumer can override per-instance
-		// via the public CSS var.
-		//
-		// The toolbar ALSO respects the layout's reserved-space
-		// (`--origam-layout---position-{left,right}`) so when a permanent
-		// drawer is present, the toolbar's content area is pushed past
-		// the drawer instead of being painted over it. \`calc()\` composes
-		// the toolbar's own gutter (16 px) with whatever the layout
-		// reserved on each side (defaults to 0 when no layout item is
-		// present, so the standalone case still gets the 16 px gutter).
-		//
-		// ⛔ #596 — `--origam-layout---position-{left,right}` STAY UNDECLARED
-		// in the token sheets, deliberately. They are not theme tokens: they
-		// are runtime MEASUREMENTS, written as INLINE STYLES on the layout
-		// root by `useCreateLayout`'s `layoutStyles` (and on main by
-		// `mainStyles`) from `mainRect`, via `LAYOUT_POSITION_VARS` — see
-		// `composables/Commons/createLayout.composable.ts`. Descendants
-		// inherit them from that element, which is how this toolbar receives
-		// them. Declaring them at `:root` would publish a themeable channel
-		// that the layout's inline style overrides on every real instance —
-		// dead by construction — and `LAYOUT_DEFAULT_OFFSET` already is the
-		// `0px` written below. The guard flags them only because it compares
-		// names against the SHEETS; `OrigamMain` reads the same four vars and
-		// is absent from the baseline solely because it declares its own
-		// `0px` block locally. They stay in
-		// `baseline/token-var-channels.json` as known false positives.
-		padding-inline-start: calc(
-			var(--origam-toolbar---padding-inline, 16px) +
-			var(--origam-layout---position-left, 0px)
-		);
-		padding-inline-end: calc(
-			var(--origam-toolbar---padding-inline, 16px) +
-			var(--origam-layout---position-right, 0px)
-		);
+			// Default inline gutter so content (prepend / title / append)
+			// never sits flush against the bar's edges — applies to every
+			// Toolbar usage (AppBar, standalone, footer, etc.). 16 px matches
+			// Material / iOS bar spec; consumer can override per-instance
+			// via the public CSS var.
+			//
+			// The toolbar ALSO respects the layout's reserved-space
+			// (`--origam-layout---position-{left,right}`) so when a permanent
+			// drawer is present, the toolbar's content area is pushed past
+			// the drawer instead of being painted over it. \`calc()\` composes
+			// the toolbar's own gutter (16 px) with whatever the layout
+			// reserved on each side (defaults to 0 when no layout item is
+			// present, so the standalone case still gets the 16 px gutter).
+			//
+			// ⛔ #596 — `--origam-layout---position-{left,right}` STAY UNDECLARED
+			// in the token sheets, deliberately. They are not theme tokens: they
+			// are runtime MEASUREMENTS, written as INLINE STYLES on the layout
+			// root by `useCreateLayout`'s `layoutStyles` (and on main by
+			// `mainStyles`) from `mainRect`, via `LAYOUT_POSITION_VARS` — see
+			// `composables/Commons/createLayout.composable.ts`. Descendants
+			// inherit them from that element, which is how this toolbar receives
+			// them. Declaring them at `:root` would publish a themeable channel
+			// that the layout's inline style overrides on every real instance —
+			// dead by construction — and `LAYOUT_DEFAULT_OFFSET` already is the
+			// `0px` written below. The guard flags them only because it compares
+			// names against the SHEETS; `OrigamMain` reads the same four vars and
+			// is absent from the baseline solely because it declares its own
+			// `0px` block locally. They stay in
+			// `baseline/token-var-channels.json` as known false positives.
+			padding-inline-start: calc(
+				var(--origam-toolbar---padding-inline, 16px) +
+				var(--origam-layout---position-left, 0px)
+			);
+			padding-inline-end: calc(
+				var(--origam-toolbar---padding-inline, 16px) +
+				var(--origam-layout---position-right, 0px)
+			);
 
-		// ── Btn surface / fg base (consumed by nested btn rules below) ─
-		// Dedicated CSS vars (NOT the bar's own bg / fg) so the nested
-		// btn defaults to a transparent fill on top of the bar's
-		// surface, then derives hover / active via color-mix.
-		--btn-bg-base: var(--origam-toolbar---btn-background-color, transparent);
-		--btn-fg-base: var(--origam-toolbar---btn-color, currentColor);
+			// ── Btn surface / fg base (consumed by nested btn rules below) ─
+			// Dedicated CSS vars (NOT the bar's own bg / fg) so the nested
+			// btn defaults to a transparent fill on top of the bar's
+			// surface, then derives hover / active via color-mix.
+			--btn-bg-base: var(--origam-toolbar---btn-background-color, transparent);
+			--btn-fg-base: var(--origam-toolbar---btn-color, currentColor);
 
-		overflow: var(--origam-toolbar---overflow);
+			overflow: var(--origam-toolbar---overflow);
 
-		position: var(--origam-toolbar---position);
-		z-index: var(--origam-toolbar---z-index);
+			position: var(--origam-toolbar---position);
+			z-index: var(--origam-toolbar---z-index);
 
-		transform: var(--origam-toolbar---transform);
-		transition-duration: var(--origam-toolbar---transition-duration);
-		transition-property: var(--origam-toolbar---transition-property);
-		transition-timing-function: var(--origam-toolbar---transition-timing-function);
+			transform: var(--origam-toolbar---transform);
+			transition-duration: var(--origam-toolbar---transition-duration);
+			transition-property: var(--origam-toolbar---transition-property);
+			transition-timing-function: var(--origam-toolbar---transition-timing-function);
 
-		border-color: var(--origam-toolbar---border-color);
-		border-style: var(--origam-toolbar---border-style);
-		border-top-width: var(--origam-toolbar---border-top-width, 0);
-		border-right-width: var(--origam-toolbar---border-right-width, 0);
-		border-bottom-width: var(--origam-toolbar---border-bottom-width, 0);
-		border-left-width: var(--origam-toolbar---border-left-width, 0);
-		border-start-start-radius: var(--origam-toolbar---border-start-start-radius, 0);
-		border-start-end-radius: var(--origam-toolbar---border-start-end-radius, 0);
-		border-end-end-radius: var(--origam-toolbar---border-end-end-radius, 0);
-		border-end-start-radius: var(--origam-toolbar---border-end-start-radius, 0);
+			border-color: var(--origam-toolbar---border-color);
+			border-style: var(--origam-toolbar---border-style);
+			border-top-width: var(--origam-toolbar---border-top-width, 0);
+			border-right-width: var(--origam-toolbar---border-right-width, 0);
+			border-bottom-width: var(--origam-toolbar---border-bottom-width, 0);
+			border-left-width: var(--origam-toolbar---border-left-width, 0);
+			border-start-start-radius: var(--origam-toolbar---border-start-start-radius, 0);
+			border-start-end-radius: var(--origam-toolbar---border-start-end-radius, 0);
+			border-end-end-radius: var(--origam-toolbar---border-end-end-radius, 0);
+			border-end-start-radius: var(--origam-toolbar---border-end-start-radius, 0);
 
-		background: var(--origam-toolbar---background);
-		// #598 — the glass effect is read from the component that paints it:
-		// `--origam-toolbar---backdrop-filter`, declared `none` in the token sheets.
-		// It used to be read as `--origam-appbar---backdrop-filter`, a name only
-		// `packages/marketing` declared, so any other consumer got `none` with no
-		// way to theme it. `--origam-app-bar---*` is a separate, still unwired family.
-		backdrop-filter: var(--origam-toolbar---backdrop-filter, none);
-		-webkit-backdrop-filter: var(--origam-toolbar---backdrop-filter, none);
-		box-shadow: var(--origam-toolbar---box-shadow);
-		color: var(--origam-toolbar---color);
+			background: var(--origam-toolbar---background);
+			// #598 — the glass effect is read from the component that paints it:
+			// `--origam-toolbar---backdrop-filter`, declared `none` in the token sheets.
+			// It used to be read as `--origam-appbar---backdrop-filter`, a name only
+			// `packages/marketing` declared, so any other consumer got `none` with no
+			// way to theme it. `--origam-app-bar---*` is a separate, still unwired family.
+			backdrop-filter: var(--origam-toolbar---backdrop-filter, none);
+			-webkit-backdrop-filter: var(--origam-toolbar---backdrop-filter, none);
+			box-shadow: var(--origam-toolbar---box-shadow);
+			color: var(--origam-toolbar---color);
+		}
 
     &--is-rtl {
       direction: rtl;
@@ -395,19 +397,21 @@
 		}
 
 		&__wrapper {
-			align-items: var(--origam-toolbar__wrapper---align-items);
-			display: var(--origam-toolbar__wrapper---display);
-			flex: var(--origam-toolbar__wrapper---flex);
-			flex-direction: var(--origam-toolbar__wrapper---flex-direction);
-			justify-content: var(--origam-toolbar__wrapper---justify-content);
-			height: var(--origam-toolbar__wrapper---height);
-			flex-wrap: var(--origam-toolbar__wrapper---flex-wrap);
-			// Gap between prepend / title / content / append flex children.
-			// User reported the prepend btn was glued to the title — the
-			// previous margin-based attempt on `__prepend` / `__append`
-			// didn't compose with the `__title { margin-inline: auto }`
-			// flex trick. `gap` on the flex wrapper is the canonical fix.
-			gap: var(--origam-toolbar__wrapper---gap, 12px);
+			@at-root :global(#{&}) {
+				align-items: var(--origam-toolbar__wrapper---align-items);
+				display: var(--origam-toolbar__wrapper---display);
+				flex: var(--origam-toolbar__wrapper---flex);
+				flex-direction: var(--origam-toolbar__wrapper---flex-direction);
+				justify-content: var(--origam-toolbar__wrapper---justify-content);
+				height: var(--origam-toolbar__wrapper---height);
+				flex-wrap: var(--origam-toolbar__wrapper---flex-wrap);
+				// Gap between prepend / title / content / append flex children.
+				// User reported the prepend btn was glued to the title — the
+				// previous margin-based attempt on `__prepend` / `__append`
+				// didn't compose with the `__title { margin-inline: auto }`
+				// flex trick. `gap` on the flex wrapper is the canonical fix.
+				gap: var(--origam-toolbar__wrapper---gap, 12px);
+			}
 		}
 
 		&__content,
@@ -422,7 +426,9 @@
 		}
 
 		&__content {
-			height: var(--origam-toolbar__content---height);
+			@at-root :global(#{&}) {
+				height: var(--origam-toolbar__content---height);
+			}
 
 			> .origam-btn:first-child {
 				margin-inline-start: 10px;
@@ -443,34 +449,40 @@
 		}
 
 		&__prepend {
-			align-items: var(--origam-toolbar__prepend---align-items);
-			align-self: var(--origam-toolbar__prepend---align-self);
-			display: var(--origam-toolbar__prepend---display);
-			height: var(--origam-toolbar__prepend---height);
-			flex-grow: var(--origam-toolbar__prepend---flex-grow);
-			flex-shrink: var(--origam-toolbar__prepend---flex-shrink);
-			flex-basis: var(--origam-toolbar__prepend---flex-basis);
+			@at-root :global(#{&}) {
+				align-items: var(--origam-toolbar__prepend---align-items);
+				align-self: var(--origam-toolbar__prepend---align-self);
+				display: var(--origam-toolbar__prepend---display);
+				height: var(--origam-toolbar__prepend---height);
+				flex-grow: var(--origam-toolbar__prepend---flex-grow);
+				flex-shrink: var(--origam-toolbar__prepend---flex-shrink);
+				flex-basis: var(--origam-toolbar__prepend---flex-basis);
+			}
 		}
 
 		&__append {
-			align-items: var(--origam-toolbar__append---align-items);
-			align-self: var(--origam-toolbar__append---align-self);
-			display: var(--origam-toolbar__append---display);
-			height: var(--origam-toolbar__append---height);
-			flex-grow: var(--origam-toolbar__append---flex-grow);
-			flex-shrink: var(--origam-toolbar__append---flex-shrink);
-			flex-basis: var(--origam-toolbar__append---flex-basis);
+			@at-root :global(#{&}) {
+				align-items: var(--origam-toolbar__append---align-items);
+				align-self: var(--origam-toolbar__append---align-self);
+				display: var(--origam-toolbar__append---display);
+				height: var(--origam-toolbar__append---height);
+				flex-grow: var(--origam-toolbar__append---flex-grow);
+				flex-shrink: var(--origam-toolbar__append---flex-shrink);
+				flex-basis: var(--origam-toolbar__append---flex-basis);
+			}
 		}
 
 		&__title {
-			align-items: var(--origam-toolbar__title---align-items);
-			height: var(--origam-toolbar__title---height);
-			flex-grow: var(--origam-toolbar__title---flex-grow);
-			flex-shrink: var(--origam-toolbar__title---flex-shrink);
-			flex-basis: var(--origam-toolbar__title---flex-basis);
-			align-self: var(--origam-toolbar__title---align-self);
-			min-width: var(--origam-toolbar__title---min-width);
-			display: var(--origam-toolbar__title---display);
+			@at-root :global(#{&}) {
+				align-items: var(--origam-toolbar__title---align-items);
+				height: var(--origam-toolbar__title---height);
+				flex-grow: var(--origam-toolbar__title---flex-grow);
+				flex-shrink: var(--origam-toolbar__title---flex-shrink);
+				flex-basis: var(--origam-toolbar__title---flex-basis);
+				align-self: var(--origam-toolbar__title---align-self);
+				min-width: var(--origam-toolbar__title---min-width);
+				display: var(--origam-toolbar__title---display);
+			}
 
 			.origam-title {
 				font-size: var(--origam-toolbar__title---font-size);
@@ -483,9 +495,11 @@
 		}
 
 		&__items {
-			display: flex;
-			height: inherit;
-			align-self: stretch;
+			@at-root :global(#{&}) {
+				display: flex;
+				height: inherit;
+				align-self: stretch;
+			}
 
 			> .origam-btn {
 				border-radius: 0;

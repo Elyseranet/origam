@@ -243,15 +243,19 @@
 		scoped
 >
 	.origam-expansion-panel-content {
-		display: var(--origam-expansion-panel__content---display, flex);
+		@at-root :global(#{&}) {
+			display: var(--origam-expansion-panel__content---display, flex);
+		}
 
 		&__wrapper {
-			padding-block-start: var(--origam-expansion-panel__content---padding-block-start, 8px);
-			padding-block-end: var(--origam-expansion-panel__content---padding-block-end, 16px);
-			padding-inline-start: var(--origam-expansion-panel__content---padding-inline-start, 24px);
-			padding-inline-end: var(--origam-expansion-panel__content---padding-inline-end, 24px);
-			flex: var(--origam-expansion-panel__content---flex, 1 1 auto);
-			max-width: var(--origam-expansion-panel__content---max-width, 100%);
+			@at-root :global(#{&}) {
+				padding-block-start: var(--origam-expansion-panel__content---padding-block-start, 8px);
+				padding-block-end: var(--origam-expansion-panel__content---padding-block-end, 16px);
+				padding-inline-start: var(--origam-expansion-panel__content---padding-inline-start, 24px);
+				padding-inline-end: var(--origam-expansion-panel__content---padding-inline-end, 24px);
+				flex: var(--origam-expansion-panel__content---flex, 1 1 auto);
+				max-width: var(--origam-expansion-panel__content---max-width, 100%);
+			}
 		}
 
 		&__skeleton-line--last.origam-skeleton {

@@ -749,19 +749,21 @@
 	}
 
 	.origam-inline-edit__display {
-		all: unset;
-		box-sizing: border-box;
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--origam-inline-edit__display---min-height, 24px);
-		padding: var(--origam-inline-edit__display---padding-block, 2px)
-		         var(--origam-inline-edit__display---padding-inline, 6px);
-		border-radius: var(--origam-inline-edit__display---border-radius, 4px);
-		font: inherit;
-		color: var(--origam-color__text---primary);
-		cursor: text;
-		transition: background-color var(--origam-inline-edit---transition-duration, 160ms) ease,
-		            color var(--origam-inline-edit---transition-duration, 160ms) ease;
+		@at-root :global(#{&}) {
+			all: unset;
+			box-sizing: border-box;
+			display: inline-flex;
+			align-items: center;
+			min-height: var(--origam-inline-edit__display---min-height, 24px);
+			padding: var(--origam-inline-edit__display---padding-block, 2px)
+			         var(--origam-inline-edit__display---padding-inline, 6px);
+			border-radius: var(--origam-inline-edit__display---border-radius, 4px);
+			font: inherit;
+			color: var(--origam-color__text---primary);
+			cursor: text;
+			transition: background-color var(--origam-inline-edit---transition-duration, 160ms) ease,
+			            color var(--origam-inline-edit---transition-duration, 160ms) ease;
+		}
 	}
 
 	.origam-inline-edit__display:hover:not(:disabled) {
@@ -788,30 +790,34 @@
 	}
 
 	.origam-inline-edit__error {
-		position: absolute;
-		top: calc(100% + 4px);
-		left: 0;
-		right: 0;
-		z-index: 2;
-		padding: var(--origam-inline-edit__error---padding-block, 4px)
-		         var(--origam-inline-edit__error---padding-inline, 8px);
-		border-radius: var(--origam-inline-edit__error---border-radius, 4px);
-		background-color: var(
-			--origam-inline-edit__error---background-color,
-			color-mix(in srgb, var(--origam-color__feedback--danger---bg-subtle, #ffe5e7) 75%, transparent)
-		);
-		color: var(--origam-inline-edit__error---color, var(--origam-color__feedback--danger---fgSubtle, #b91c1c));
-		font-size: var(--origam-inline-edit__error---font-size, 0.75rem);
-		font-weight: var(--origam-inline-edit__error---font-weight, 500);
-		line-height: 1.3;
-		pointer-events: none;
+		@at-root :global(#{&}) {
+			position: absolute;
+			top: calc(100% + 4px);
+			left: 0;
+			right: 0;
+			z-index: 2;
+			padding: var(--origam-inline-edit__error---padding-block, 4px)
+			         var(--origam-inline-edit__error---padding-inline, 8px);
+			border-radius: var(--origam-inline-edit__error---border-radius, 4px);
+			background-color: var(
+				--origam-inline-edit__error---background-color,
+				color-mix(in srgb, var(--origam-color__feedback--danger---bg-subtle, #ffe5e7) 75%, transparent)
+			);
+			color: var(--origam-inline-edit__error---color, var(--origam-color__feedback--danger---fgSubtle, #b91c1c));
+			font-size: var(--origam-inline-edit__error---font-size, 0.75rem);
+			font-weight: var(--origam-inline-edit__error---font-weight, 500);
+			line-height: 1.3;
+			pointer-events: none;
+		}
 	}
 
 	.origam-inline-edit__actions {
-		display: inline-flex;
-		flex-shrink: 0;
-		align-items: center;
-		gap: var(--origam-inline-edit__actions---gap, 2px);
+		@at-root :global(#{&}) {
+			display: inline-flex;
+			flex-shrink: 0;
+			align-items: center;
+			gap: var(--origam-inline-edit__actions---gap, 2px);
+		}
 	}
 
 	.origam-inline-edit__action-btn {
@@ -872,6 +878,8 @@
 	}
 
 	.origam-inline-edit__action-icon {
-		line-height: 1;
+		@at-root :global(#{&}) {
+			line-height: 1;
+		}
 	}
 </style>

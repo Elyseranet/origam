@@ -452,19 +452,25 @@
 	@use '../../assets/scss/helpers' as ds;
 
 	.origam-data-table__announcement {
-		@include ds.ds-visually-hidden;
+		@at-root :global(#{&}) {
+			@include ds.ds-visually-hidden;
+		}
 	}
 
 	.origam-data-table {
-		width: var(--origam-data-table---width, 100%);
-		background-color: var(--origam-data-table---background-color, var(--origam-color__surface---default));
-		color: var(--origam-data-table---color, var(--origam-color__text---primary));
+		@at-root :global(#{&}) {
+			width: var(--origam-data-table---width, 100%);
+			background-color: var(--origam-data-table---background-color, var(--origam-color__surface---default));
+			color: var(--origam-data-table---color, var(--origam-color__text---primary));
+		}
 
 		&__table {
-			width: 100%;
-			border-collapse: var(--origam-data-table---border-collapse, separate);
-			border-spacing: var(--origam-data-table---border-spacing, 0)
-		}
+			@at-root :global(#{&}) {
+				width: 100%;
+				border-collapse: var(--origam-data-table---border-collapse, separate);
+				border-spacing: var(--origam-data-table---border-spacing, 0)
+		
+			}}
 
 		&--loading {
 			/*********************************************************

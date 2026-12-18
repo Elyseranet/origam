@@ -161,14 +161,16 @@
 	.origam-picker {
 		$this: &;
 
-		display: grid;
-		grid-auto-rows: min-content;
-		grid-template-areas: "title" "header" "body";
-		overflow: hidden;
-		background-color: var(--origam-picker---background-color);
-		color: var(--origam-picker---color);
-		box-shadow: var(--origam-picker---box-shadow);
-		border-radius: var(--origam-picker---border-radius);
+		@at-root :global(#{&}) {
+			display: grid;
+			grid-auto-rows: min-content;
+			grid-template-areas: "title" "header" "body";
+			overflow: hidden;
+			background-color: var(--origam-picker---background-color);
+			color: var(--origam-picker---color);
+			box-shadow: var(--origam-picker---box-shadow);
+			border-radius: var(--origam-picker---border-radius);
+		}
 
 		&--landscape {
 			grid-template-areas: "title" "header body" "header body";
@@ -187,21 +189,27 @@
 		}
 
 		&__header {
-			grid-area: header;
+			@at-root :global(#{&}) {
+				grid-area: header;
+			}
 		}
 
 		&__body {
-			grid-area: body;
-			overflow: hidden;
-			position: relative;
+			@at-root :global(#{&}) {
+				grid-area: body;
+				overflow: hidden;
+				position: relative;
+			}
 		}
 
 		&__actions {
-			grid-area: actions;
-			padding: var(--origam-picker__actions---padding, 0 12px 12px);
-			display: flex;
-			align-items: center;
-			justify-content: flex-end;
+			@at-root :global(#{&}) {
+				grid-area: actions;
+				padding: var(--origam-picker__actions---padding, 0 12px 12px);
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+			}
 
 			:deep(.origam-btn) {
 				min-width: var(--origam-picker__actions__btn---min-width, 48px);

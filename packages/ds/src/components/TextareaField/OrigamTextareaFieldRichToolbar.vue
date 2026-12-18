@@ -223,13 +223,15 @@
 		scoped
 >
 	.origam-rich-toolbar {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--origam-textarea-field__rich-toolbar---gap);
-		padding: var(--origam-textarea-field__rich-toolbar---padding);
-		background-color: var(--origam-textarea-field__rich-toolbar---bg-color);
-		border: 1px solid var(--origam-textarea-field__rich-toolbar---border-color);
-		border-radius: var(--origam-textarea-field__rich-toolbar---border-radius);
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--origam-textarea-field__rich-toolbar---gap);
+			padding: var(--origam-textarea-field__rich-toolbar---padding);
+			background-color: var(--origam-textarea-field__rich-toolbar---bg-color);
+			border: 1px solid var(--origam-textarea-field__rich-toolbar---border-color);
+			border-radius: var(--origam-textarea-field__rich-toolbar---border-radius);
+		}
 
 		&--floating {
 			position: sticky;
@@ -273,31 +275,37 @@
 		}
 
 		&__link-host {
-			position: relative;
-			display: inline-flex;
+			@at-root :global(#{&}) {
+				position: relative;
+				display: inline-flex;
+			}
 		}
 
 		&__link-popover {
-			position: absolute;
-			top: calc(100% + 4px);
-			left: 0;
-			display: flex;
-			gap: 4px;
-			padding: 6px;
-			background-color: var(--origam-textarea-field__rich-toolbar---bg-color);
-			border: 1px solid var(--origam-textarea-field__rich-toolbar---border-color);
-			border-radius: var(--origam-textarea-field__rich-toolbar---border-radius);
-			z-index: 2;
+			@at-root :global(#{&}) {
+				position: absolute;
+				top: calc(100% + 4px);
+				left: 0;
+				display: flex;
+				gap: 4px;
+				padding: 6px;
+				background-color: var(--origam-textarea-field__rich-toolbar---bg-color);
+				border: 1px solid var(--origam-textarea-field__rich-toolbar---border-color);
+				border-radius: var(--origam-textarea-field__rich-toolbar---border-radius);
+				z-index: 2;
+			}
 		}
 
 		&__link-input {
-			padding: 4px 8px;
-			border: 1px solid var(--origam-textarea-field__rich-toolbar---border-color);
-			border-radius: var(--origam-textarea-field__rich-toolbar-btn---border-radius);
-			background-color: transparent;
-			color: inherit;
-			min-width: 200px;
-			font: inherit;
+			@at-root :global(#{&}) {
+				padding: 4px 8px;
+				border: 1px solid var(--origam-textarea-field__rich-toolbar---border-color);
+				border-radius: var(--origam-textarea-field__rich-toolbar-btn---border-radius);
+				background-color: transparent;
+				color: inherit;
+				min-width: 200px;
+				font: inherit;
+			}
 
 			&:focus-visible {
 				outline: 2px solid var(--origam-textarea-field__rich-toolbar-btn-focus---outline-color);

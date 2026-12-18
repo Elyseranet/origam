@@ -485,21 +485,23 @@
 			padding-inline-end: var(--origam-list---padding-inline-end, 0);
 		}
 
-		position: var(--origam-list---position, relative);
-		overflow: var(--origam-list---overflow, auto);
-		outline: var(--origam-list---outline, none);
+		@at-root :global(#{&}) {
+			position: var(--origam-list---position, relative);
+			overflow: var(--origam-list---overflow, auto);
+			outline: var(--origam-list---outline, none);
 
-		border-color: var(--origam-list---border-color, var(--origam-color__text---primary));
-		border-style: var(--origam-list---border-style, solid);
-		border-width: var(--origam-list---border-width, 0);
-		border-radius: var(--origam-list---border-radius, 0px);
+			border-color: var(--origam-list---border-color, var(--origam-color__text---primary));
+			border-style: var(--origam-list---border-style, solid);
+			border-width: var(--origam-list---border-width, 0);
+			border-radius: var(--origam-list---border-radius, 0px);
 
-		background: var(--origam-list---background, var(--origam-color__surface---default));
-		box-shadow: var(--origam-list---box-shadow, var(--origam-shadow---none));
-		color: var(--origam-list---color, var(--origam-color__text---primary));
+			background: var(--origam-list---background, var(--origam-color__surface---default));
+			box-shadow: var(--origam-list---box-shadow, var(--origam-shadow---none));
+			color: var(--origam-list---color, var(--origam-color__text---primary));
 
-		pointer-events: var(--origam-list---pointer-events, auto);
-		user-select: var(--origam-list---user-select, auto);
+			pointer-events: var(--origam-list---pointer-events, auto);
+			user-select: var(--origam-list---user-select, auto);
+		}
 
 		&--border {
 			--origam-list---border-width: thin;
@@ -691,18 +693,20 @@
 		}
 
 		&__overlay {
-			background-color: var(--origam-list__overlay---background-color, var(--origam-color__overlay---scrim));
-			border-radius: var(--origam-list__overlay---border-radius, inherit);
-			opacity: var(--origam-list__overlay---opacity, 0);
-			pointer-events: var(--origam-list__overlay---pointer-events, none);
-			position: var(--origam-list__overlay---position, absolute);
-			bottom: var(--origam-list__overlay---position-bottom, 0);
-			left: var(--origam-list__overlay---position-left, 0);
-			right: var(--origam-list__overlay---position-right, 0);
-			top: var(--origam-list__overlay---position-top, 0);
-			transition-property: var(--origam-list__overlay---transition-property, opacity);
-			transition-duration: var(--origam-list__overlay---transition-duration, 0.2s);
-			transition-timing-function: var(--origam-list__overlay---transition-timing-function, ease-in-out);
+			@at-root :global(#{&}) {
+				background-color: var(--origam-list__overlay---background-color, var(--origam-color__overlay---scrim));
+				border-radius: var(--origam-list__overlay---border-radius, inherit);
+				opacity: var(--origam-list__overlay---opacity, 0);
+				pointer-events: var(--origam-list__overlay---pointer-events, none);
+				position: var(--origam-list__overlay---position, absolute);
+				bottom: var(--origam-list__overlay---position-bottom, 0);
+				left: var(--origam-list__overlay---position-left, 0);
+				right: var(--origam-list__overlay---position-right, 0);
+				top: var(--origam-list__overlay---position-top, 0);
+				transition-property: var(--origam-list__overlay---transition-property, opacity);
+				transition-duration: var(--origam-list__overlay---transition-duration, 0.2s);
+				transition-timing-function: var(--origam-list__overlay---transition-timing-function, ease-in-out);
+			}
 		}
 	}
 </style>

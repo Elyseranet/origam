@@ -188,16 +188,20 @@
 		scoped
 >
 	.origam-date-picker-years {
-		height: 288px;
-		overflow-y: scroll;
+		@at-root :global(#{&}) {
+			height: 288px;
+			overflow-y: scroll;
+		}
 
 		&__content {
-			display: grid;
-			flex: 1 1;
-			justify-content: space-around;
-			grid-template-columns: repeat(3, 1fr);
-			gap: 8px 24px;
-			padding-inline: 32px;
+			@at-root :global(#{&}) {
+				display: grid;
+				flex: 1 1;
+				justify-content: space-around;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 8px 24px;
+				padding-inline: 32px;
+			}
 
 			:deep(.origam-btn) {
 				padding-inline: 8px;

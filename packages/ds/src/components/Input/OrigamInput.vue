@@ -245,7 +245,7 @@
 
 	const {colorClasses, colorStyles} = useBothColor(toRef(props, 'bgColor'), toRef(props, 'color'))
 	const {rtlClasses} = useRtl()
-	const {sizeClasses} = useSize(props, 'origam-input')
+	const {sizeClasses} = useSize(props, 'origam-input', false)
 	const {typographyStyles} = useTypography(props, 'input')
 
 	/*********************************************************
@@ -352,24 +352,28 @@
 	.origam-input {
 		$this: &;
 
-		display: grid;
-		flex: 1 1 auto;
-		font-size: var(--origam-input---font-size, 1rem);
-		font-weight: var(--origam-input---font-weight, 400);
-		line-height: var(--origam-input---line-height, 1.5);
+		@at-root :global(#{&}) {
+			display: grid;
+			flex: 1 1 auto;
+			font-size: var(--origam-input---font-size, 1rem);
+			font-weight: var(--origam-input---font-weight, 400);
+			line-height: var(--origam-input---line-height, 1.5);
+		}
 
 		&__details {
-			align-items: flex-end;
-			display: flex;
-			font-size: var(--origam-input__details---font-size, 0.75rem);
-			font-weight: var(--origam-input__details---font-weight, 400);
-			grid-area: messages;
-			letter-spacing: var(--origam-input__details---letter-spacing, 0.0333333333em);
-			line-height: var(--origam-input__details---line-height, 1);
-			min-height: var(--origam-input__details---min-height, 22px);
-			padding-top: var(--origam-input__details---padding-top, 6px);
-			overflow: hidden;
-			justify-content: space-between;
+			@at-root :global(#{&}) {
+				align-items: flex-end;
+				display: flex;
+				font-size: var(--origam-input__details---font-size, 0.75rem);
+				font-weight: var(--origam-input__details---font-weight, 400);
+				grid-area: messages;
+				letter-spacing: var(--origam-input__details---letter-spacing, 0.0333333333em);
+				line-height: var(--origam-input__details---line-height, 1);
+				min-height: var(--origam-input__details---min-height, 22px);
+				padding-top: var(--origam-input__details---padding-top, 6px);
+				overflow: hidden;
+				justify-content: space-between;
+			}
 		}
 
 		&__details,
@@ -387,18 +391,24 @@
 		}
 
 		&__prepend {
-			padding-top: var(--origam-input__prepend---padding-top, 8px);
-			grid-area: prepend;
+			@at-root :global(#{&}) {
+				padding-top: var(--origam-input__prepend---padding-top, 8px);
+				grid-area: prepend;
+			}
 		}
 
 		&__append {
-			padding-top: var(--origam-input__append---padding-top, 8px);
-			grid-area: append;
+			@at-root :global(#{&}) {
+				padding-top: var(--origam-input__append---padding-top, 8px);
+				grid-area: append;
+			}
 		}
 
 		&__control {
-			display: flex;
-			grid-area: control;
+			@at-root :global(#{&}) {
+				display: flex;
+				grid-area: control;
+			}
 		}
 
     &--is-rtl {

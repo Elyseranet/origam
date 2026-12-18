@@ -140,12 +140,14 @@
 
 <style lang="scss" scoped>
 	.origam-timeline {
-		display: flex;
-		flex-direction: column;
-		background-color: var(--origam-timeline---background-color, var(--origam-color__surface---default));
-		color: var(--origam-timeline---color, var(--origam-color__text---primary));
-		padding-block: var(--origam-timeline---padding-block, 8px);
-		padding-inline: var(--origam-timeline---padding-inline, 16px);
+		@at-root :global(#{&}) {
+			display: flex;
+			flex-direction: column;
+			background-color: var(--origam-timeline---background-color, var(--origam-color__surface---default));
+			color: var(--origam-timeline---color, var(--origam-color__text---primary));
+			padding-block: var(--origam-timeline---padding-block, 8px);
+			padding-inline: var(--origam-timeline---padding-inline, 16px);
+		}
 
 		// ── Size variants ────────────────────────────────────────────
 		// Each tier scales the dot, the track width, the gap between

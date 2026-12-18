@@ -427,50 +427,54 @@
 	.origam-bottom-nav {
 		$this: &;
 
-		display: flex;
-		overflow: hidden;
+		@at-root :global(#{&}) {
+			display: flex;
+			overflow: hidden;
 
-		box-sizing: border-box;
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		width: 100%;
+			box-sizing: border-box;
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			width: 100%;
 
-		transition: var(--origam-bottom-nav---transition-property) var(--origam-bottom-nav---transition-duration) var(--origam-bottom-nav---transition-timing-function);
+			transition: var(--origam-bottom-nav---transition-property) var(--origam-bottom-nav---transition-duration) var(--origam-bottom-nav---transition-timing-function);
 
-		max-width: var(--origam-bottom-nav---max-width);
-		min-height: calc(var(--origam-bottom-nav---height) - var(--origam-bottom-nav---density));
+			max-width: var(--origam-bottom-nav---max-width);
+			min-height: calc(var(--origam-bottom-nav---height) - var(--origam-bottom-nav---density));
 
-		background-color: var(--origam-bottom-nav---background);
-		box-shadow: var(--origam-bottom-nav---box-shadow);
-		color: var(--origam-bottom-nav---color);
+			background-color: var(--origam-bottom-nav---background);
+			box-shadow: var(--origam-bottom-nav---box-shadow);
+			color: var(--origam-bottom-nav---color);
 
-		border-color: var(--origam-bottom-nav---border-color);
-		border-style: var(--origam-bottom-nav---border-style);
-		border-top-width: var(--origam-bottom-nav---border-top-width, var(--origam-bottom-nav---border-width, 0));
-		border-right-width: var(--origam-bottom-nav---border-right-width, var(--origam-bottom-nav---border-width, 0));
-		border-bottom-width: var(--origam-bottom-nav---border-bottom-width, var(--origam-bottom-nav---border-width, 0));
-		border-left-width: var(--origam-bottom-nav---border-left-width, var(--origam-bottom-nav---border-width, 0));
-		border-radius: var(--origam-bottom-nav---border-radius);
+			border-color: var(--origam-bottom-nav---border-color);
+			border-style: var(--origam-bottom-nav---border-style);
+			border-top-width: var(--origam-bottom-nav---border-top-width, var(--origam-bottom-nav---border-width, 0));
+			border-right-width: var(--origam-bottom-nav---border-right-width, var(--origam-bottom-nav---border-width, 0));
+			border-bottom-width: var(--origam-bottom-nav---border-bottom-width, var(--origam-bottom-nav---border-width, 0));
+			border-left-width: var(--origam-bottom-nav---border-left-width, var(--origam-bottom-nav---border-width, 0));
+			border-radius: var(--origam-bottom-nav---border-radius);
 
-		padding-block-start: calc(var(--origam-bottom-nav---padding-block-start) - var(--origam-bottom-nav---density));
-		padding-block-end: calc(var(--origam-bottom-nav---padding-block-end) - var(--origam-bottom-nav---density));
-		padding-inline-start: calc(var(--origam-bottom-nav---padding-inline-start) - var(--origam-bottom-nav---density));
-		padding-inline-end: calc(var(--origam-bottom-nav---padding-inline-end) - var(--origam-bottom-nav---density));
-		margin-block-start: var(--origam-bottom-nav---margin-block-start);
-		margin-block-end: var(--origam-bottom-nav---margin-block-end);
-		margin-inline-start: var(--origam-bottom-nav---margin-inline-start);
-		margin-inline-end: var(--origam-bottom-nav---margin-inline-end);
+			padding-block-start: calc(var(--origam-bottom-nav---padding-block-start) - var(--origam-bottom-nav---density));
+			padding-block-end: calc(var(--origam-bottom-nav---padding-block-end) - var(--origam-bottom-nav---density));
+			padding-inline-start: calc(var(--origam-bottom-nav---padding-inline-start) - var(--origam-bottom-nav---density));
+			padding-inline-end: calc(var(--origam-bottom-nav---padding-inline-end) - var(--origam-bottom-nav---density));
+			margin-block-start: var(--origam-bottom-nav---margin-block-start);
+			margin-block-end: var(--origam-bottom-nav---margin-block-end);
+			margin-inline-start: var(--origam-bottom-nav---margin-inline-start);
+			margin-inline-end: var(--origam-bottom-nav---margin-inline-end);
+		}
 
 		&__content {
-			flex: none;
-			display: flex;
-			justify-content: var(--origam-bottom-nav__content---justify-content);
-			align-items: var(--origam-bottom-nav__content---align-items);
-			flex-wrap: var(--origam-bottom-nav__content---flex-wrap);
-			width: 100%;
-			transform: var(--origam-bottom-nav__content---transform);
+			@at-root :global(#{&}) {
+				flex: none;
+				display: flex;
+				justify-content: var(--origam-bottom-nav__content---justify-content);
+				align-items: var(--origam-bottom-nav__content---align-items);
+				flex-wrap: var(--origam-bottom-nav__content---flex-wrap);
+				width: 100%;
+				transform: var(--origam-bottom-nav__content---transform);
+			}
 
 			> :deep(.origam-btn) {
 				--origam-btn---font-size: 0.75rem;

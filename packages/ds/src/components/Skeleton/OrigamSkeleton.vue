@@ -177,8 +177,10 @@
 		scoped
 >
 	.origam-skeleton {
-		display: block;
-		border-radius: var(--origam-skeleton---border-radius);
+		@at-root :global(#{&}) {
+			display: block;
+			border-radius: var(--origam-skeleton---border-radius);
+		}
 
 		&--text {
 			width: 100%;

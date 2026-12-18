@@ -132,19 +132,21 @@
 		scoped
 >
 	.origam-divider {
-		display: block;
-		flex: 1 1 100%;
-		height: 0px;
-		max-height: 0px;
-		max-width: var(--origam-divider---max-width, 100%);
-		opacity: var(--origam-divider---opacity, 0.12);
-		transition: inherit;
-		border-style: var(--origam-divider---border-style, solid);
+		@at-root :global(#{&}) {
+			display: block;
+			flex: 1 1 100%;
+			height: 0px;
+			max-height: 0px;
+			max-width: var(--origam-divider---max-width, 100%);
+			opacity: var(--origam-divider---opacity, 0.12);
+			transition: inherit;
+			border-style: var(--origam-divider---border-style, solid);
 
-		border-top-width: var(--origam-divider---border-top-width, var(--origam-divider---thickness, thin));
-		border-right-width: 0;
-		border-bottom-width: 0;
-		border-left-width: 0;
+			border-top-width: var(--origam-divider---border-top-width, var(--origam-divider---thickness, thin));
+			border-right-width: 0;
+			border-bottom-width: 0;
+			border-left-width: 0;
+		}
 		// ⛔ #950 — zero-specificity defaults. `:where(&)` compiles to
 		// `:where(.origam-divider[data-v-hash])` = (0,0,0), so the
 		// scale-driven utility class (`.origam--m-6` from `margin="6"`)
@@ -164,10 +166,12 @@
 			margin-block: var(--origam-divider---margin-block, 0);
 		}
 
-		padding-block-start: var(--origam-divider---padding-block-start, 0);
-		padding-block-end: var(--origam-divider---padding-block-end, 0);
-		padding-inline-start: var(--origam-divider---padding-inline-start, 0);
-		padding-inline-end: var(--origam-divider---padding-inline-end, 0);
+		@at-root :global(#{&}) {
+			padding-block-start: var(--origam-divider---padding-block-start, 0);
+			padding-block-end: var(--origam-divider---padding-block-end, 0);
+			padding-inline-start: var(--origam-divider---padding-inline-start, 0);
+			padding-inline-end: var(--origam-divider---padding-inline-end, 0);
+		}
 
 		&--vertical {
 			align-self: stretch;

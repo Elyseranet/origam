@@ -110,7 +110,9 @@
 		scoped
 >
 	.origam-grid-item {
-		min-width: 0;
-		min-height: 0;
+		@at-root :global(#{&}) {
+			min-width: 0;
+			min-height: 0;
+		}
 	}
 </style>

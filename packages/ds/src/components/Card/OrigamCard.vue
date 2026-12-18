@@ -686,26 +686,28 @@
 	.origam-card {
 		$this: &;
 
-		display: var(--origam-card---display);
-		overflow: var(--origam-card---overflow);
-		overflow-wrap: var(--origam-card---overflow-wrap);
-		position: var(--origam-card---position);
-		z-index: var(--origam-card---z-index);
+		@at-root :global(#{&}) {
+			display: var(--origam-card---display);
+			overflow: var(--origam-card---overflow);
+			overflow-wrap: var(--origam-card---overflow-wrap);
+			position: var(--origam-card---position);
+			z-index: var(--origam-card---z-index);
 
-		text-decoration: var(--origam-card---text-decoration);
-		transition-duration: var(--origam-card---transition-duration);
-		transition-property: var(--origam-card---transition-property);
-		transition-timing-function: var(--origam-card---transition-timing-function);
+			text-decoration: var(--origam-card---text-decoration);
+			transition-duration: var(--origam-card---transition-duration);
+			transition-property: var(--origam-card---transition-property);
+			transition-timing-function: var(--origam-card---transition-timing-function);
 
-		pointer-events: var(--origam-card---pointer-events);
-		user-select: var(--origam-card---user-select);
-		cursor: var(--origam-card---cursor);
+			pointer-events: var(--origam-card---pointer-events);
+			user-select: var(--origam-card---user-select);
+			cursor: var(--origam-card---cursor);
 
-		background-color: var(--origam-card---background);
-		backdrop-filter: var(--origam-card---backdrop-filter, none);
-		-webkit-backdrop-filter: var(--origam-card---backdrop-filter, none);
-		box-shadow: var(--origam-card---box-shadow);
-		color: var(--origam-card---color);
+			background-color: var(--origam-card---background);
+			backdrop-filter: var(--origam-card---backdrop-filter, none);
+			-webkit-backdrop-filter: var(--origam-card---backdrop-filter, none);
+			box-shadow: var(--origam-card---box-shadow);
+			color: var(--origam-card---color);
+		}
 
 		// ⛔ #950 — zero-specificity defaults. `:where(&)` compiles to
 		// `:where(.origam-card[data-v-hash])` = (0,0,0), so the
@@ -728,45 +730,55 @@
 			margin-inline-end: var(--origam-card---margin-inline-end);
 		}
 
-		border-color: var(--origam-card---border-color);
-		border-style: var(--origam-card---border-style);
-		border-top-width: var(--origam-card---border-top-width, 0);
-		border-right-width: var(--origam-card---border-right-width, 0);
-		border-bottom-width: var(--origam-card---border-bottom-width, 0);
-		border-left-width: var(--origam-card---border-left-width, 0);
-		border-start-start-radius: var(--origam-card---border-start-start-radius, 0);
-		border-start-end-radius: var(--origam-card---border-start-end-radius, 0);
-		border-end-end-radius: var(--origam-card---border-end-end-radius, 0);
-		border-end-start-radius: var(--origam-card---border-end-start-radius, 0);
+		@at-root :global(#{&}) {
+			border-color: var(--origam-card---border-color);
+			border-style: var(--origam-card---border-style);
+			border-top-width: var(--origam-card---border-top-width, 0);
+			border-right-width: var(--origam-card---border-right-width, 0);
+			border-bottom-width: var(--origam-card---border-bottom-width, 0);
+			border-left-width: var(--origam-card---border-left-width, 0);
+			border-start-start-radius: var(--origam-card---border-start-start-radius, 0);
+			border-start-end-radius: var(--origam-card---border-start-end-radius, 0);
+			border-end-end-radius: var(--origam-card---border-end-end-radius, 0);
+			border-end-start-radius: var(--origam-card---border-end-start-radius, 0);
+		}
 
 		&__content {
-			display: var(--origam-card__content---display, block);
-			flex-direction: var(--origam-card__content---flex-direction, row);
-			gap: var(--origam-card__content---gap, 0);
+			@at-root :global(#{&}) {
+				display: var(--origam-card__content---display, block);
+				flex-direction: var(--origam-card__content---flex-direction, row);
+				gap: var(--origam-card__content---gap, 0);
+			}
 		}
 
 		&__asset {
-			aspect-ratio: var(--origam-card__asset---aspect-ratio, 16 / 9);
-			overflow: hidden;
+			@at-root :global(#{&}) {
+				aspect-ratio: var(--origam-card__asset---aspect-ratio, 16 / 9);
+				overflow: hidden;
+			}
 		}
 
 		&__overlay {
-			background-color: var(--origam-card__overlay---background-color, var(--origam-color__overlay---scrim));
-			border-radius: var(--origam-card__overlay---border-radius, inherit);
-			opacity: var(--origam-card__overlay---opacity, 0);
-			pointer-events: var(--origam-card__overlay---pointer-events, none);
-			position: var(--origam-card__overlay---position, absolute);
-			bottom: var(--origam-card__overlay---position-bottom, 0);
-			left: var(--origam-card__overlay---position-left, 0);
-			right: var(--origam-card__overlay---position-right, 0);
-			top: var(--origam-card__overlay---position-top, 0);
-			transition-property: var(--origam-card__overlay---transition-property, opacity);
-			transition-duration: var(--origam-card__overlay---transition-duration, 0.2s);
-			transition-timing-function: var(--origam-card__overlay---transition-timing-function, ease-in-out);
+			@at-root :global(#{&}) {
+				background-color: var(--origam-card__overlay---background-color, var(--origam-color__overlay---scrim));
+				border-radius: var(--origam-card__overlay---border-radius, inherit);
+				opacity: var(--origam-card__overlay---opacity, 0);
+				pointer-events: var(--origam-card__overlay---pointer-events, none);
+				position: var(--origam-card__overlay---position, absolute);
+				bottom: var(--origam-card__overlay---position-bottom, 0);
+				left: var(--origam-card__overlay---position-left, 0);
+				right: var(--origam-card__overlay---position-right, 0);
+				top: var(--origam-card__overlay---position-top, 0);
+				transition-property: var(--origam-card__overlay---transition-property, opacity);
+				transition-duration: var(--origam-card__overlay---transition-duration, 0.2s);
+				transition-timing-function: var(--origam-card__overlay---transition-timing-function, ease-in-out);
+			}
 		}
 
 		&__underlay {
-			position: var(--origam-card__underlay---position, absolute);
+			@at-root :global(#{&}) {
+				position: var(--origam-card__underlay---position, absolute);
+			}
 		}
 
 		// Content only: the overlay owns its opacity (scrim, 0 at rest).
@@ -822,12 +834,14 @@
 		}
 
 		&__loader {
-			position: relative;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			width: 100%;
-			min-height: var(--origam-card__loader---min-height, 4px);
+			@at-root :global(#{&}) {
+				position: relative;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 100%;
+				min-height: var(--origam-card__loader---min-height, 4px);
+			}
 
 			:deep(.origam-progress--linear) {
 				position: absolute;
@@ -1062,7 +1076,9 @@
 		scoped
 >
 	.origam-card {
-		--origam-card---border-width: var(--origam-card---border-top-width, var(--origam-card---border-top-width, 0px)) var(--origam-card---border-left-width, 0px) var(--origam-card---border-bottom-width, 0px) var(--origam-card---border-right-width, 0px);
-		--origam-card---border-radius: var(--origam-card---border-start-start-radius, 0px) var(--origam-card---border-start-end-radius, 0px) var(--origam-card---border-end-start-radius, 0px) var(--origam-card---border-end-end-radius, 0px);
+		@at-root :global(#{&}) {
+			--origam-card---border-width: var(--origam-card---border-top-width, var(--origam-card---border-top-width, 0px)) var(--origam-card---border-left-width, 0px) var(--origam-card---border-bottom-width, 0px) var(--origam-card---border-right-width, 0px);
+			--origam-card---border-radius: var(--origam-card---border-start-start-radius, 0px) var(--origam-card---border-start-end-radius, 0px) var(--origam-card---border-end-start-radius, 0px) var(--origam-card---border-end-end-radius, 0px);
+		}
 	}
 </style>

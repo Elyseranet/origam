@@ -870,7 +870,9 @@
 	.origam-textarea-field {
 		$this: &;
 
-		--origam-field__input---padding-bottom: var(--origam-field__input---padding-top);
+		@at-root :global(#{&}) {
+			--origam-field__input---padding-bottom: var(--origam-field__input---padding-top);
+		}
 
 		:deep(.origam-field) {
 			--origam-textarea-field__control---height: var(--origam-input__control---height);
@@ -926,19 +928,21 @@
 		}
 
 		&__grip {
-			position: absolute;
-			bottom: 0;
-			left: calc(0px - var(--origam-field---padding-start));
-			border: 1px solid var(--origam-textarea-field__grip---border-color, var(--origam-color__border---subtle));
-			border-top-width: 0;
-			cursor: ns-resize;
-			height: var(--origam-textarea-field__grip---height, 9px);
-			overflow: hidden;
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			opacity: var(--origam-textarea-field__grip---opacity, 0.2);
-			width: calc(100% + var(--origam-field---padding-start) + var(--origam-field---padding-end));
+			@at-root :global(#{&}) {
+				position: absolute;
+				bottom: 0;
+				left: calc(0px - var(--origam-field---padding-start));
+				border: 1px solid var(--origam-textarea-field__grip---border-color, var(--origam-color__border---subtle));
+				border-top-width: 0;
+				cursor: ns-resize;
+				height: var(--origam-textarea-field__grip---height, 9px);
+				overflow: hidden;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				opacity: var(--origam-textarea-field__grip---opacity, 0.2);
+				width: calc(100% + var(--origam-field---padding-start) + var(--origam-field---padding-end));
+			}
 
 			&:hover {
 				color: currentColor;
@@ -947,16 +951,18 @@
 		}
 
 		&__rich {
-			flex: 1 1 auto;
-			width: 100%;
-			min-height: var(--origam-textarea-field__rich-content---min-height);
-			padding: var(--origam-textarea-field__rich-content---padding);
-			outline: none;
-			line-height: var(--origam-textarea-field__rich-content---line-height);
-			color: inherit;
-			white-space: pre-wrap;
-			word-break: break-word;
-			overflow-wrap: anywhere;
+			@at-root :global(#{&}) {
+				flex: 1 1 auto;
+				width: 100%;
+				min-height: var(--origam-textarea-field__rich-content---min-height);
+				padding: var(--origam-textarea-field__rich-content---padding);
+				outline: none;
+				line-height: var(--origam-textarea-field__rich-content---line-height);
+				color: inherit;
+				white-space: pre-wrap;
+				word-break: break-word;
+				overflow-wrap: anywhere;
+			}
 
 			&[data-empty="true"]::before {
 				content: attr(data-placeholder);

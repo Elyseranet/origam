@@ -281,6 +281,8 @@
 	 * « Slots - Label ».
 	 */
 	.origam-radio-group__label {
-		display: contents;
+		@at-root :global(#{&}) {
+			display: contents;
+		}
 	}
 </style>

@@ -398,12 +398,14 @@
 	.origam-color-picker-canvas {
 		$this: &;
 
-		display: flex;
-		position: relative;
-		overflow: hidden;
-		contain: content;
-		touch-action: none;
-		outline: none;
+		@at-root :global(#{&}) {
+			display: flex;
+			position: relative;
+			overflow: hidden;
+			contain: content;
+			touch-action: none;
+			outline: none;
+		}
 
 		&:focus-visible {
 			outline: 2px solid var(--origam-color__border---focus);
@@ -411,14 +413,16 @@
 		}
 
 		&__dot {
-			position: absolute;
-			top: 0;
-			left: 0;
-			width: 15px;
-			height: 15px;
-			background: transparent;
-			border-radius: var(--origam-color-picker__canvas__dot---border-radius, 50%);
-			box-shadow: var(--origam-color-picker__canvas__dot---box-shadow, 0 0 0 1.5px #fff, inset 0 0 1px 1.5px #0000004d);
+			@at-root :global(#{&}) {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 15px;
+				height: 15px;
+				background: transparent;
+				border-radius: var(--origam-color-picker__canvas__dot---border-radius, 50%);
+				box-shadow: var(--origam-color-picker__canvas__dot---box-shadow, 0 0 0 1.5px #fff, inset 0 0 1px 1.5px #0000004d);
+			}
 
 			&--disabled {
 				box-shadow: 0 0 0 1.5px #ffffffb3, inset 0 0 1px 1.5px #0000004d

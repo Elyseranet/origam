@@ -677,8 +677,10 @@ return [ out, props.style as StyleValue ]
 	.origam-chart-variwide {
 		$this: &;
 
-		display: grid;
-		gap: var(--origam-chart---gap, 12px);
+		@at-root :global(#{&}) {
+			display: grid;
+			gap: var(--origam-chart---gap, 12px);
+		}
 
 		// ⛔ #C2 — zero-specificity default so a scale-driven utility
 		// class (`.origam--p-4` from `padding="4"`) wins the cascade.
@@ -690,16 +692,18 @@ return [ out, props.style as StyleValue ]
 			padding: var(--origam-chart---padding, 12px);
 		}
 
-		background-color: var(--origam-chart---background-color, transparent);
-		color: var(--origam-chart---color, inherit);
-		width: 100%;
-		box-sizing: border-box;
-		grid-template-rows: auto 1fr auto;
-		grid-template-columns: 1fr;
-		grid-template-areas:
-			"header"
-			"body"
-			"legend";
+		@at-root :global(#{&}) {
+			background-color: var(--origam-chart---background-color, transparent);
+			color: var(--origam-chart---color, inherit);
+			width: 100%;
+			box-sizing: border-box;
+			grid-template-rows: auto 1fr auto;
+			grid-template-columns: 1fr;
+			grid-template-areas:
+				"header"
+				"body"
+				"legend";
+		}
 
 		&--legend-top {
 			grid-template-areas:
@@ -734,29 +738,37 @@ return [ out, props.style as StyleValue ]
 		}
 
 		&__header {
-			grid-area: header;
-			display: flex;
-			flex-direction: column;
-			gap: 4px;
+			@at-root :global(#{&}) {
+				grid-area: header;
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+			}
 		}
 
 		&__title {
-			font-size: var(--origam-chart__title---font-size, 1.125rem);
-			font-weight: var(--origam-chart__title---font-weight, 600);
-			color: var(--origam-chart__title---color, inherit);
+			@at-root :global(#{&}) {
+				font-size: var(--origam-chart__title---font-size, 1.125rem);
+				font-weight: var(--origam-chart__title---font-weight, 600);
+				color: var(--origam-chart__title---color, inherit);
+			}
 		}
 
 		&__subtitle {
-			font-size: var(--origam-chart__subtitle---font-size, 0.875rem);
-			color: var(--origam-chart__subtitle---color, var(--origam-color__text---secondary, #6b7280));
+			@at-root :global(#{&}) {
+				font-size: var(--origam-chart__subtitle---font-size, 0.875rem);
+				color: var(--origam-chart__subtitle---color, var(--origam-color__text---secondary, #6b7280));
+			}
 		}
 
 		&__body {
-			grid-area: body;
-			position: relative;
-			display: flex;
-			min-height: 0;
-			min-width: 0;
+			@at-root :global(#{&}) {
+				grid-area: body;
+				position: relative;
+				display: flex;
+				min-height: 0;
+				min-width: 0;
+			}
 
 			&--with-side-legend {
 				min-width: var(--origam-chart__body---min-width, 200px);
@@ -764,42 +776,54 @@ return [ out, props.style as StyleValue ]
 		}
 
 		&__svg {
-			flex: 1 1 auto;
-			width: 100%;
-			height: 100%;
-			min-width: 0;
-			min-height: 0;
-			overflow: visible;
-			display: block;
+			@at-root :global(#{&}) {
+				flex: 1 1 auto;
+				width: 100%;
+				height: 100%;
+				min-width: 0;
+				min-height: 0;
+				overflow: visible;
+				display: block;
+			}
 		}
 
 		&__grid-line {
-			stroke: var(--origam-chart-variwide__grid---stroke, var(--origam-color__border---subtle, #e5e7eb));
-			stroke-width: 1;
-			stroke-dasharray: 4 4;
+			@at-root :global(#{&}) {
+				stroke: var(--origam-chart-variwide__grid---stroke, var(--origam-color__border---subtle, #e5e7eb));
+				stroke-width: 1;
+				stroke-dasharray: 4 4;
+			}
 		}
 
 		&__axis-line {
-			stroke: var(--origam-chart-variwide__axis---stroke, var(--origam-color__border---default, #d1d5db));
-			stroke-width: 1;
+			@at-root :global(#{&}) {
+				stroke: var(--origam-chart-variwide__axis---stroke, var(--origam-color__border---default, #d1d5db));
+				stroke-width: 1;
+			}
 		}
 
 		&__tick-mark {
-			stroke: var(--origam-chart-variwide__tick---stroke, var(--origam-color__border---default, #d1d5db));
-			stroke-width: 1;
+			@at-root :global(#{&}) {
+				stroke: var(--origam-chart-variwide__tick---stroke, var(--origam-color__border---default, #d1d5db));
+				stroke-width: 1;
+			}
 		}
 
 		&__tick-label {
-			font-size: var(--origam-chart-variwide__tick-label---font-size, 0.6875rem);
-			fill: var(--origam-chart-variwide__tick-label---fill, var(--origam-color__text---secondary, #6b7280));
-			user-select: none;
+			@at-root :global(#{&}) {
+				font-size: var(--origam-chart-variwide__tick-label---font-size, 0.6875rem);
+				fill: var(--origam-chart-variwide__tick-label---fill, var(--origam-color__text---secondary, #6b7280));
+				user-select: none;
+			}
 		}
 
 		&__bar {
-			cursor: pointer;
-			transition: opacity 150ms ease, filter 150ms ease;
-			stroke: var(--origam-chart-variwide__bar---stroke-color, var(--origam-color__surface---default, #ffffff));
-			stroke-width: var(--origam-chart-variwide__bar---stroke-width, 1);
+			@at-root :global(#{&}) {
+				cursor: pointer;
+				transition: opacity 150ms ease, filter 150ms ease;
+				stroke: var(--origam-chart-variwide__bar---stroke-color, var(--origam-color__surface---default, #ffffff));
+				stroke-width: var(--origam-chart-variwide__bar---stroke-width, 1);
+			}
 
 			&:hover,
 			&:focus-visible,
@@ -810,11 +834,13 @@ return [ out, props.style as StyleValue ]
 		}
 
 		&__bar-label {
-			pointer-events: none;
-			font-size: var(--origam-chart-variwide__bar-label---font-size, 0.6875rem);
-			font-weight: var(--origam-chart-variwide__bar-label---font-weight, 600);
-			fill: var(--origam-chart-variwide__bar-label---fill, var(--origam-color__text---primary, currentColor));
-			user-select: none;
+			@at-root :global(#{&}) {
+				pointer-events: none;
+				font-size: var(--origam-chart-variwide__bar-label---font-size, 0.6875rem);
+				font-weight: var(--origam-chart-variwide__bar-label---font-weight, 600);
+				fill: var(--origam-chart-variwide__bar-label---fill, var(--origam-color__text---primary, currentColor));
+				user-select: none;
+			}
 		}
 
 		.origam-chart__svg--animated &__bar {
@@ -857,12 +883,14 @@ return [ out, props.style as StyleValue ]
 		}
 
 		&__empty {
-			position: absolute;
-			inset: 0;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: var(--origam-chart__empty---color, var(--origam-color__text---secondary, #6b7280));
+			@at-root :global(#{&}) {
+				position: absolute;
+				inset: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: var(--origam-chart__empty---color, var(--origam-color__text---secondary, #6b7280));
+			}
 		}
 
 		:deep(.origam-chart__legend) {

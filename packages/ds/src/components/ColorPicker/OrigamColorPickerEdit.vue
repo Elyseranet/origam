@@ -161,15 +161,19 @@
 	.origam-color-picker-edit {
 		$this: &;
 
-		display: flex;
-		margin-top: 24px;
+		@at-root :global(#{&}) {
+			display: flex;
+			margin-top: 24px;
+		}
 
 		&__field {
-			width: 100%;
-			display: flex;
-			flex-wrap: wrap;
-			justify-content: center;
-			text-align: center;
+			@at-root :global(#{&}) {
+				width: 100%;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				text-align: center;
+			}
 
 			&:not(:last-child) {
 				margin-inline-end: var(--origam-color-picker__edit---gap, 8px);

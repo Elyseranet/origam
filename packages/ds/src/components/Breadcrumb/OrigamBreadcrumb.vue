@@ -267,34 +267,36 @@
 		scoped
 >
 	.origam-breadcrumb {
-		--origam-breadcrumb---border-top-width: 0px;
-		--origam-breadcrumb---border-left-width: 0px;
-		--origam-breadcrumb---border-bottom-width: 0px;
-		--origam-breadcrumb---border-right-width: 0px;
-		--origam-breadcrumb---border-width: var(--origam-breadcrumb---border-top-width) var(--origam-breadcrumb---border-left-width) var(--origam-breadcrumb---border-bottom-width) var(--origam-breadcrumb---border-right-width);
-		--origam-breadcrumb---density: 0px;
-		--origam-breadcrumb---margin-inline-start: 0px;
-		--origam-breadcrumb---margin-inline-end: 0px;
-		--origam-breadcrumb---margin-block-start: 0px;
-		--origam-breadcrumb---margin-block-end: 0px;
-		--origam-breadcrumb---padding-block-start: var(--origam-breadcrumb---padding-block, 8px);
-		--origam-breadcrumb---padding-block-end: var(--origam-breadcrumb---padding-block, 8px);
-		--origam-breadcrumb---padding-inline-start: var(--origam-breadcrumb---padding-inline, 8px);
-		--origam-breadcrumb---padding-inline-end: var(--origam-breadcrumb---padding-inline, 8px);
-		--origam-breadcrumb---transition:
-			transform var(--origam-breadcrumb---transition-duration-transform) var(--origam-breadcrumb---transition-timing-function),
-			color var(--origam-breadcrumb---transition-duration-color) var(--origam-breadcrumb---transition-timing-function);
+		@at-root :global(#{&}) {
+			--origam-breadcrumb---border-top-width: 0px;
+			--origam-breadcrumb---border-left-width: 0px;
+			--origam-breadcrumb---border-bottom-width: 0px;
+			--origam-breadcrumb---border-right-width: 0px;
+			--origam-breadcrumb---border-width: var(--origam-breadcrumb---border-top-width) var(--origam-breadcrumb---border-left-width) var(--origam-breadcrumb---border-bottom-width) var(--origam-breadcrumb---border-right-width);
+			--origam-breadcrumb---density: 0px;
+			--origam-breadcrumb---margin-inline-start: 0px;
+			--origam-breadcrumb---margin-inline-end: 0px;
+			--origam-breadcrumb---margin-block-start: 0px;
+			--origam-breadcrumb---margin-block-end: 0px;
+			--origam-breadcrumb---padding-block-start: var(--origam-breadcrumb---padding-block, 8px);
+			--origam-breadcrumb---padding-block-end: var(--origam-breadcrumb---padding-block, 8px);
+			--origam-breadcrumb---padding-inline-start: var(--origam-breadcrumb---padding-inline, 8px);
+			--origam-breadcrumb---padding-inline-end: var(--origam-breadcrumb---padding-inline, 8px);
+			--origam-breadcrumb---transition:
+				transform var(--origam-breadcrumb---transition-duration-transform) var(--origam-breadcrumb---transition-timing-function),
+				color var(--origam-breadcrumb---transition-duration-color) var(--origam-breadcrumb---transition-timing-function);
 
-		transition: var(--origam-breadcrumb---transition);
+			transition: var(--origam-breadcrumb---transition);
 
-		background: var(--origam-breadcrumb---background);
-		box-shadow: var(--origam-breadcrumb---box-shadow);
-		color: var(--origam-breadcrumb---color);
+			background: var(--origam-breadcrumb---background);
+			box-shadow: var(--origam-breadcrumb---box-shadow);
+			color: var(--origam-breadcrumb---color);
 
-		border-color: var(--origam-breadcrumb---border-color);
-		border-style: var(--origam-breadcrumb---border-style);
-		border-width: var(--origam-breadcrumb---border-width);
-		border-radius: var(--origam-breadcrumb---border-radius);
+			border-color: var(--origam-breadcrumb---border-color);
+			border-style: var(--origam-breadcrumb---border-style);
+			border-width: var(--origam-breadcrumb---border-width);
+			border-radius: var(--origam-breadcrumb---border-radius);
+		}
 
 		// ⛔ #950 — zero-specificity defaults. `:where(&)` compiles to
 		// `:where(.origam-breadcrumb[data-v-hash])` = (0,0,0), so the
@@ -316,18 +318,22 @@
 		}
 
 		&__items {
-			display: flex;
-			align-items: center;
-			gap: var(--origam-breadcrumb---gap);
-			line-height: var(--origam-breadcrumb---line-height, 1.6);
-			list-style: none;
-			margin-block: 0;
-			padding-inline-start: 0;
+			@at-root :global(#{&}) {
+				display: flex;
+				align-items: center;
+				gap: var(--origam-breadcrumb---gap);
+				line-height: var(--origam-breadcrumb---line-height, 1.6);
+				list-style: none;
+				margin-block: 0;
+				padding-inline-start: 0;
+			}
 		}
 
 		&__item {
-			display: flex;
-			align-items: center;
+			@at-root :global(#{&}) {
+				display: flex;
+				align-items: center;
+			}
 		}
 
 		&--elevated {

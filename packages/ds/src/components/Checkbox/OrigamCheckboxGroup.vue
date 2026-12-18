@@ -280,6 +280,8 @@
 	 * « Slots - Label ».
 	 */
 	.origam-checkbox-group__label {
-		display: contents;
+		@at-root :global(#{&}) {
+			display: contents;
+		}
 	}
 </style>
