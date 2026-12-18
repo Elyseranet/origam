@@ -13,6 +13,7 @@ import { CATALOG_CATEGORIES } from '../consts/catalog-category.const'
 import {
     CATALOG_RELATED_ICON_COLLAPSED,
     CATALOG_RELATED_ICON_EXPANDED,
+    CATALOG_RELATED_ITEM_PROPS,
     CATALOG_RELATED_LIMIT
 } from '../consts/catalog-detail-nav.const'
 import type { ICatalogRelatedGroup, ICatalogRelatedGroupView } from '../interfaces/catalog-neighbours.interface'
@@ -22,11 +23,6 @@ import type { TTranslate } from '../types/global-search.type'
 /** Vrai quand une catégorie compte plus d'entrées que la limite : elle se replie. */
 export function isRelatedGroupCollapsible (count: number, limit = CATALOG_RELATED_LIMIT): boolean {
     return count > limit
-}
-
-/** Vrai quand l'entrée de rang `index` est affichée : ligne dépliée, ou rang sous la limite. */
-export function isRelatedEntryShown (index: number, isOpen: boolean, limit = CATALOG_RELATED_LIMIT): boolean {
-    return isOpen || index < limit
 }
 
 /**
@@ -56,11 +52,16 @@ export function buildRelatedGroupViews (
             labelId: `${idPrefix}-${category.kind}-label`,
             listId: `${idPrefix}-${category.kind}-list`,
             count: String(count),
-            entries: group.entries.map((entry, index) => ({
+            entries: group.entries.map(entry => ({
                 slug: entry.slug,
                 name: entry.name,
+                href: localeHref(`${category.route}/${entry.slug}`)
+            })),
+            items: group.entries.map(entry => ({
+                title: entry.name,
                 href: localeHref(`${category.route}/${entry.slug}`),
-                isShown: !isCollapsible || isRelatedEntryShown(index, isOpen)
+                ...CATALOG_RELATED_ITEM_PROPS,
+                'data-cy': `catalog-related-link-${category.kind}-${entry.slug}`
             })),
             isCollapsible,
             isOpen,

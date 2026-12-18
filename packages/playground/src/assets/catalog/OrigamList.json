@@ -92,6 +92,51 @@
       "source": "types"
     },
     {
+      "name": "limit",
+      "label": "limit",
+      "tsType": "number | undefined",
+      "runtimeType": "Number",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "number",
+      "description": "limit / expanded / columns / gap (#1171, #1170)",
+      "source": "types"
+    },
+    {
+      "name": "expanded",
+      "label": "expanded",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
+    },
+    {
+      "name": "columns",
+      "label": "columns",
+      "tsType": "TGridTracks | undefined",
+      "runtimeType": [
+        "Number",
+        "String",
+        "Array"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "gap",
+      "label": "gap",
+      "tsType": "TGridGap | undefined",
+      "runtimeType": null,
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
       "name": "tag",
       "label": "tag",
       "tsType": "string | undefined",
@@ -1169,6 +1214,12 @@
   ],
   "events": [
     {
+      "name": "update:expanded",
+      "label": "update:expanded",
+      "payloadType": "[value: boolean]",
+      "source": "types"
+    },
+    {
       "name": "update:selected",
       "label": "update:selected",
       "payloadType": "[value: unknown[]]",
@@ -1194,6 +1245,12 @@
     }
   ],
   "slots": [
+    {
+      "name": "show-all",
+      "label": "show-all",
+      "slotPropsType": "IListShowAllSlotProps",
+      "source": "types"
+    },
     {
       "name": "default",
       "label": "default",

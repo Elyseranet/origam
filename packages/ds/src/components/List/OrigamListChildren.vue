@@ -8,7 +8,7 @@
 				>
 					<div
 							:key="index"
-							class="origam-list-children__item"
+							:class="['origam-list-children__item', {'origam-list-children__item--collapsed': isCollapsed(index)}]"
 					>
 						<slot
 								v-if="hasDivider(item)"
@@ -164,6 +164,9 @@
 	}
 	const hasSubheader = (item: IInternalListItemChildren) => {
 		return item.type === LIST_ITEM_TYPE.SUBHEADER
+	}
+	const isCollapsed = (index: number) => {
+		return props.hiddenFrom !== undefined && index >= props.hiddenFrom
 	}
 	const hasChildren = (item: IInternalListItemChildren) => {
 		return item.children && item.children.length

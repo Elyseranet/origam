@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { CATALOG_RELATED_LIMIT } from '~/consts/catalog-detail-nav.const'
-import { buildRelatedGroupViews, isRelatedEntryShown, isRelatedGroupCollapsible } from '~/utils/catalog-related.util'
+import { buildRelatedGroupViews, isRelatedGroupCollapsible } from '~/utils/catalog-related.util'
 
 import type { ICatalogRelatedGroup } from '~/interfaces/catalog-neighbours.interface'
 import type { TReferenceKind } from '~/types/api-reference.type'
@@ -31,12 +31,6 @@ describe('catalog-related.util', () => {
         expect(isRelatedGroupCollapsible(13)).toBe(true)
     })
 
-    it('montre les 12 premières entrées repliées, toutes une fois dépliée', () => {
-        expect(isRelatedEntryShown(11, false)).toBe(true)
-        expect(isRelatedEntryShown(12, false)).toBe(false)
-        expect(isRelatedEntryShown(21, true)).toBe(true)
-    })
-
     it('suit l’ordre du catalogue et écarte la catégorie de la fiche lue', () => {
         expect(build().map(g => g.kind)).toEqual(['directive', 'interface', 'const'])
     })
@@ -45,11 +39,12 @@ describe('catalog-related.util', () => {
         expect(build().find(g => g.kind === 'interface')!.entries.map(e => e.name)).toEqual(related[1].entries.map(e => e.name))
     })
 
-    it('replie la ligne de 22 : 12 entrées montrées, les 10 autres gardées mais masquées', () => {
+    it('replie la ligne de 22 : la liste reçoit les 22 entrées, c’est elle qui masque au-delà de la limite', () => {
         const group = build().find(g => g.kind === 'interface')!
 
         expect(group.entries).toHaveLength(22)
-        expect(group.entries.filter(e => e.isShown)).toHaveLength(12)
+        expect(group.items).toHaveLength(22)
+        expect(group.items[0]).toMatchObject({ title: group.entries[0].name, href: group.entries[0].href, 'data-cy': `catalog-related-link-interface-${group.entries[0].slug}` })
         expect(group.isCollapsible).toBe(true)
         expect(group.isOpen).toBe(false)
         expect(group.toggleLabel).toBe('catalog_nav.related_show_all|Show all 22|{"count":22}')
@@ -61,7 +56,6 @@ describe('catalog-related.util', () => {
         const group = groups.find(g => g.kind === 'interface')!
 
         expect(group.isOpen).toBe(true)
-        expect(group.entries.every(e => e.isShown)).toBe(true)
         expect(group.toggleLabel).toBe('catalog_nav.related_show_fewer|Show fewer|')
         expect(group.toggleIcon).toBe('mdi-chevron-up')
         expect(groups.find(g => g.kind === 'const')!.isOpen).toBe(false)
@@ -72,7 +66,6 @@ describe('catalog-related.util', () => {
 
         expect(group.isCollapsible).toBe(false)
         expect(group.isOpen).toBe(false)
-        expect(group.entries.every(e => e.isShown)).toBe(true)
     })
 
     it('construit les liens localisés, les ids et le compteur', () => {

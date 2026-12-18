@@ -58,6 +58,7 @@ export * from './DataList/data-list-kv-item-value-component.util'
 
 export * from './Input/input.util'
 
+export * from './Grid/grid.util'
 export * from './List/list-item.util'
 
 export * from './Transition/transition.util'

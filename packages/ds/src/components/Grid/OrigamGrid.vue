@@ -24,12 +24,11 @@
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
-	import { GRID_GAP_SIZE_VAR } from '../../consts/Grid/grid.const'
 
 	import type { ICommonsComponentSlots } from '../../interfaces/Commons/commons.interface'
-	import type { IGridEmits, IGridProps, TGridTracks } from '../../interfaces/Grid/grid.interface'
+	import type { IGridEmits, IGridProps } from '../../interfaces/Grid/grid.interface'
 
-	import type { TGridGapSize } from '../../types/Grid/grid.type'
+	import { serialiseGridGap, serialiseGridTracks } from '../../utils/Grid/grid.util'
 
 	/*********************************************************
 	 * Global
@@ -77,20 +76,8 @@
 	 * `number` → `repeat(N, 1fr)` — the 90 % case ("12 columns
 	 * of equal width").
 	 ********************************************************/
-	const serialiseTracks = (value: TGridTracks | undefined): string | undefined => {
-		if (value == null) return undefined
-		if (typeof value === 'number') {
-			if (!Number.isFinite(value) || value < 1) return undefined
-
-			return `repeat(${Math.floor(value)}, 1fr)`
-		}
-		if (Array.isArray(value)) return value.join(' ')
-
-		return String(value)
-	}
-
-	const columnsCss = computed<string | undefined>(() => serialiseTracks(props.columns))
-	const rowsCss = computed<string | undefined>(() => serialiseTracks(props.rows))
+	const columnsCss = computed<string | undefined>(() => serialiseGridTracks(props.columns))
+	const rowsCss = computed<string | undefined>(() => serialiseGridTracks(props.rows))
 
 	/*********************************************************
 	 * Areas serialisation
@@ -126,25 +113,9 @@
 	 * a consumer who legitimately wants `gap="xs"` to map to the
 	 * token and not to a literal 2-character CSS length.
 	 ********************************************************/
-	const serialiseGap = (value: TGridGapSize | string | number | undefined): string | undefined => {
-		if (value == null) return undefined
-		if (typeof value === 'number') {
-			if (!Number.isFinite(value)) return undefined
-
-			return `${value}px`
-		}
-		if (typeof value === 'string') {
-			if (value in GRID_GAP_SIZE_VAR) return GRID_GAP_SIZE_VAR[value as TGridGapSize]
-
-			return value
-		}
-
-		return undefined
-	}
-
-	const gapCss = computed<string | undefined>(() => serialiseGap(props.gap))
-	const columnGapCss = computed<string | undefined>(() => serialiseGap(props.columnGap))
-	const rowGapCss = computed<string | undefined>(() => serialiseGap(props.rowGap))
+	const gapCss = computed<string | undefined>(() => serialiseGridGap(props.gap))
+	const columnGapCss = computed<string | undefined>(() => serialiseGridGap(props.columnGap))
+	const rowGapCss = computed<string | undefined>(() => serialiseGridGap(props.rowGap))
 
 	/*********************************************************
 	 * Composables

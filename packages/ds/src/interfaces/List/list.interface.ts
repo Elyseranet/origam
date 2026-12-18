@@ -22,6 +22,8 @@ import type { IPaddingProps } from '../Commons/padding.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ISizeProps } from '../Commons/size.interface'
 
+import type { TGridGap } from '../../types/Grid/grid.type'
+import type { TGridTracks } from '../Grid/grid.interface'
 import type { TLines } from '../../types/List/list.type'
 
 /**
@@ -41,6 +43,18 @@ export interface IListProps extends ITagProps, ICommonsComponentProps, IElevatio
     slim?: boolean
     nav?: boolean
     itemType?: string
+    /*********************************************************
+     * limit / expanded / columns / gap (#1171, #1170)
+     *
+     * @description
+     * `limit` = rows shown while collapsed (`items` path only: slotted children cannot be counted). It wraps the list in a frame and renders a toggle AFTER the list; hidden rows stay in the DOM (`display: none`). Without it the DOM is unchanged.
+     * @description
+     * `expanded` = `v-model:expanded`. `columns` / `gap` = same shapes as `<origam-grid>`: rows laid out in a grid.
+     ********************************************************/
+    limit?: number
+    expanded?: boolean
+    columns?: TGridTracks
+    gap?: TGridGap
 }
 
 /** Emits fired by `<OrigamList>` — selection / open state propagation and
@@ -49,6 +63,7 @@ export interface IListEmits {
     (e: 'update:selected', value: Array<unknown>): void
     (e: 'update:opened', value: Array<unknown>): void
     (e: 'click:open', value: { id: unknown, value: boolean, path: Array<unknown> }): void
+    (e: 'update:expanded', value: boolean): void
     (e: 'click:select', value: { id: unknown, value: boolean, path: Array<unknown> }): void
 }
 
@@ -60,7 +75,16 @@ export interface IListEmits {
  * `v-bind="{itemProps}"`), `childrenItem` mirrors ListChildren's own
  * `children` slot scope.
  */
+export interface IListShowAllSlotProps {
+    expanded: boolean
+    toggle: () => void
+    hiddenCount: number
+    total: number
+    controls: string
+}
+
 export interface IListSlots {
+    'show-all'?: (data: IListShowAllSlotProps) => any
     default?: () => any
     childrenItem?: (data: { item: IInternalListItemChildren, index: number }) => any
     divider?: (props: IInternalListItem['props']) => any

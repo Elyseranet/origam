@@ -16,6 +16,15 @@ export const CATALOG_BREADCRUMB_CATEGORY_SLOT = 'item.2'
  */
 export const CATALOG_RELATED_LIMIT = 12
 
+/** Props de chaque entrée de l'encart « même sujet » (lien compact, coins `sm`, corps `sm`). */
+export const CATALOG_RELATED_ITEM_PROPS = {
+    rounded: 'sm',
+    fontSize: 'sm'
+} as const
+
+/** Pistes de la grille des entrées : autant de colonnes de 12rem que la ligne en contient. */
+export const CATALOG_RELATED_COLUMNS = 'repeat(auto-fill, minmax(12rem, 1fr))'
+
 /** Icône du bouton de repli de l'encart « même sujet » : ligne repliée, puis dépliée. */
 export const CATALOG_RELATED_ICON_COLLAPSED = 'mdi-chevron-down'
 export const CATALOG_RELATED_ICON_EXPANDED = 'mdi-chevron-up'

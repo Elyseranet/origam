@@ -4,6 +4,7 @@ import type { TListItemType } from '../../types/List/list-item.type'
 export interface IListItemChildren {
     items: Array<IInternalListItemChildren>
     returnObject?: boolean
+    hiddenFrom?: number
 }
 
 export interface IInternalListItemChildren<T = any> extends IInternalListItem<T> {
