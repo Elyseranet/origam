@@ -81,6 +81,7 @@ function mapPropRow (row: any): IReferenceRow {
             slug: row.type_slug ?? '',
             kind: (row.type_kind ?? 'primitive') as 'primitive' | 'type' | 'enum',
         },
+        declaredIn: row.declared_in ?? undefined,
         value: row.default_value ?? '',
         descriptionKey: row.description_key ?? '',
         descriptionFallback: row.description_fallback ?? '',

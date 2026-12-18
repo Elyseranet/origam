@@ -27,7 +27,7 @@ export const ENTRY_EDIT = [
  *   orphan— whether the table has an `orphaned_at` soft-delete column
  */
 export const CHILD_SPECS = {
-    props: { entity: DocProp, key: ['name'], src: ['type_label', 'optional', 'required', 'position'], edit: ['type_slug', 'type_kind', 'default_value', 'description_key', 'description_fallback'], orphan: true },
+    props: { entity: DocProp, key: ['name'], src: ['type_label', 'optional', 'required', 'declared_in', 'position'], edit: ['type_slug', 'type_kind', 'default_value', 'description_key', 'description_fallback'], orphan: true },
     values: { entity: DocValue, key: ['value'], src: ['position'], edit: ['description_key', 'description_fallback'], orphan: true },
     params: { entity: DocParam, key: ['name'], src: ['type', 'required', 'default_value', 'position'], edit: ['description_key', 'description_fallback'], orphan: true },
     returns: { entity: DocReturn, key: ['name'], src: ['type', 'position'], edit: ['description_key', 'description_fallback'], orphan: true },

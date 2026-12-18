@@ -1014,7 +1014,8 @@
                 "group_count": {
                     "one": "{count} prop",
                     "other": "{count} props"
-                }
+                },
+                "group_other": "Autres props"
             },
             "emits": {
                 "title": "Emits",

@@ -20,7 +20,7 @@
         :data-cy="`prop-group-${group.id}`"
       >
         <template #title>
-          <span class="prop-groups__title">{{ t(display[group.id].labelKey, display[group.id].labelFallback) }}</span>
+          <span class="prop-groups__title">{{ group.interfaceName || t('components.detail.props.group_other', 'Other props') }}</span>
           <span class="prop-groups__count">{{ tn('components.detail.props.group_count', group.rows.length, { one: '{count} prop', other: '{count} props' }) }}</span>
         </template>
 
@@ -37,17 +37,16 @@
 
 <script setup lang="ts">
   import type { IComponentPropGroupsProps } from "~/interfaces/component-prop-groups.interface";
-  import { THEME_BUILDER_PROP_GROUP_DISPLAY } from "~/consts/theme-builder-groups.const";
-  import { groupPropRows, propCopyAttr } from "~/utils/reference-row.util";
+  import { groupPropRowsByInterface, propCopyAttr } from "~/utils/reference-row.util";
 
   const props = defineProps<IComponentPropGroupsProps>()
 
   const { t, tn } = useT()
 
-  const display = THEME_BUILDER_PROP_GROUP_DISPLAY
-  const groups = computed(() => groupPropRows(props.items))
+  // Une pastille par interface déclarante ; `other` porte les props dont l'origine n'est pas encore extraite.
+  const groups = computed(() => groupPropRowsByInterface(props.items).map(group => ({ ...group, id: group.interfaceName || 'other' })))
 
-  // Le premier groupe est ouvert : la page ne s'ouvre pas sur 107 lignes, et on voit à quoi ressemble un groupe.
+  // Le premier groupe (les props propres du composant) est ouvert : la page ne s'ouvre pas sur 107 lignes.
   const openGroups = ref<string[]>(groups.value.length ? [groups.value[0].id] : [])
 </script>
 

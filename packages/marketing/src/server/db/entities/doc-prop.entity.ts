@@ -33,6 +33,10 @@ export class DocProp extends DocRowBase {
     @Column({ type: 'boolean', nullable: true })
     required!: boolean | null
 
+    /** The interface that declares the prop, resolved by the TypeScript checker (#1632). Null for rows no re-sync has refreshed yet. */
+    @Column({ type: 'text', nullable: true })
+    declared_in!: string | null
+
     @Column({ type: 'text', nullable: true })
     default_value!: string | null
 

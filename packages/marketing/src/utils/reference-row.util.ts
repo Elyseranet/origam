@@ -3,13 +3,9 @@
  * by every `RowList` table of the reference pages.
  */
 
-import { PROP_GROUP_IDS } from '@origam/playground/consts'
-import type { TPropGroupId } from '@origam/playground/types'
-import { classifyPropGroup } from '@origam/playground/utils'
-
 import { CUSTOMIZE_PREVIEW_PATTERNS, CUSTOMIZE_TOKEN_REF, EXPOSED_REACTIVE_TYPE } from '~/consts/reference-row.const'
 import { CUSTOMIZE_PREVIEW, EXPOSED_KIND } from '~/enums/reference-row.enum'
-import type { ICustomizeRow, IExposedView, IPropGroup, IReferenceRow } from '~/interfaces/reference-row.interface'
+import type { ICustomizeRow, IExposedView, IInterfacePropGroup, IReferenceRow } from '~/interfaces/reference-row.interface'
 
 /**
  * The paste-ready Vue attribute for a component prop row:
@@ -143,15 +139,21 @@ function dottedName (cssVar: string): string {
     return cssVar.replace(/^--origam-/, '').replace(/---/g, '.').replace(/__/g, '.')
 }
 
-/** Les props rangées dans les groupes de l'inspecteur du playground (Couleur, Forme, Bordure…), dans l'ordre du playground ; un groupe vide est omis. */
-export function groupPropRows (rows: IReferenceRow[]): IPropGroup[] {
-    const byGroup = new Map<TPropGroupId, IReferenceRow[]>()
+/**
+ * Les props rangées par interface déclarante, dans l'ordre où l'extraction les a posées : celles de l'interface du composant
+ * d'abord (le compilateur liste les membres propres avant les hérités), puis chaque interface héritée. Les props sans origine
+ * connue closent la liste.
+ */
+export function groupPropRowsByInterface (rows: IReferenceRow[]): IInterfacePropGroup[] {
+    const byInterface = new Map<string, IReferenceRow[]>()
 
     for (const row of rows) {
-        const id = classifyPropGroup(row.label)
+        const name = row.declaredIn ?? ''
 
-        byGroup.set(id, [...(byGroup.get(id) ?? []), row])
+        byInterface.set(name, [...(byInterface.get(name) ?? []), row])
     }
 
-    return PROP_GROUP_IDS.filter(id => byGroup.has(id)).map(id => ({ id, rows: byGroup.get(id) ?? [] }))
+    const groups = [...byInterface].map(([interfaceName, groupRows]) => ({ interfaceName, rows: groupRows }))
+
+    return [...groups.filter(g => g.interfaceName), ...groups.filter(g => !g.interfaceName)]
 }
