@@ -66,9 +66,9 @@ async function mountMapThemed (componentDefaults: Record<string, unknown>, props
 }
 
 describe('OrigamChartMap — defaultCountryFill no longer bypasses resolveColor (#411)', () => {
-    it('default (no theme, no explicit prop) keeps the literal scrim unchanged', () => {
+    it('default (no theme, no explicit prop) falls back to the currentColor scrim', () => {
         const wrapper = mount(OrigamChartMap, { props: { series: EMPTY_SERIES } as never, global: { plugins: [createOrigam()] } })
-        expect(firstCountryStyle(wrapper)).toContain('fill: rgba(0, 0, 0, 0.08)')
+        expect(firstCountryStyle(wrapper)).toMatch(/fill: color-mix\(in srgb, currentcolor 8%, transparent/i)
     })
 
     it('a theme naming defaultCountryFill as an intent reaches the prop AND renders as a resolved token expression (not the raw intent keyword)', async () => {
