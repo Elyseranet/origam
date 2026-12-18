@@ -979,6 +979,8 @@ jobs:
           --health-retries 20
 
     env:
+      # #1822 — audite le build de production servi, pas l'habillage de `nuxt dev`.
+      MARKETING_SERVE_BUILD: '1'
       NUXT_DB_HOST: localhost
       NUXT_DB_PORT: '5432'
       NUXT_DB_NAME: origam_docs
@@ -1027,6 +1029,11 @@ jobs:
       # so a broken build fails this job instead of running green.
       - name: Build library (marketing imports `origam`)
         run: npm run build -w origam
+
+      - name: Build marketing (Nuxt, served by Playwright)
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: npm run build -w @origam/marketing
 
       - name: Run Playwright (marketing a11y, chromium)
         run: npm exec -w @origam/tests -- playwright test --config=playwright.a11y.marketing.config.ts --project=chromium
