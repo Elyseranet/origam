@@ -19,6 +19,17 @@ import { ORIGAM_LIST_KEY } from '../../consts/List/list.const'
  * const list = useList()
  * const role = list?.itemRole.value
  * ```
+ *
+ * @example Read list context in a custom item
+ * ```vue
+ * <script setup lang="ts">
+ * import { useList } from 'origam/composables'
+ *
+ * const list = useList()
+ * // null when used outside OrigamList
+ * const hasPrepend = list?.hasPrepend ?? false
+ * </script>
+ * ```
  ********************************************************/
 export function useList () {
     return inject(ORIGAM_LIST_KEY, null)

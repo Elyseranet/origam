@@ -29,6 +29,23 @@ import type { IAudioPlayerMethods, IAudioPlayerState, IUseOrigamAudioPlayerOptio
  * // template:
  * // <audio ref="audioRef" src="…" />
  * ```
+ *
+ * @example Minimal headless audio player
+ * ```vue
+ * <script setup lang="ts">
+ * import { useAudioPlayer } from 'origam/composables'
+ *
+ * const { audioRef, state, methods } = useAudioPlayer({ autoplay: false })
+ * </script>
+ *
+ * <template>
+ *   <audio ref="audioRef" src="/track.mp3" />
+ *   <button @click="methods.toggle()">
+ *     {{ state.playing.value ? 'Pause' : 'Play' }}
+ *   </button>
+ *   <span>{{ state.currentTime.value.toFixed(1) }} / {{ state.duration.value.toFixed(1) }}s</span>
+ * </template>
+ * ```
  */
 export function useAudioPlayer (options: IUseOrigamAudioPlayerOptions = {}): {
     audioRef: Ref<HTMLAudioElement | null>

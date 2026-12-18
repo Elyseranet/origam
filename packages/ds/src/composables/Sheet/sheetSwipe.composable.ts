@@ -138,6 +138,43 @@ export function resolveHeightPx (height: number | string): number {
  *     defaultSnap: ref('half')
  * })
  * ```
+ *
+ * @example Basic bottom sheet with swipe gesture
+ * ```vue
+ * <script setup lang="ts">
+ * import { ref, computed } from 'vue'
+ * import { useSheetSwipe } from 'origam/composables'
+ * import { DEFAULT_SHEET_SNAP_POINTS } from 'origam/consts'
+ *
+ * const el = ref<HTMLElement>()
+ * const handle = ref<HTMLElement>()
+ *
+ * const { currentSnap, dragOffset, isDragging, snapTo, dismiss, currentSnapHeight } =
+ *   useSheetSwipe({
+ *     el,
+ *     handle,
+ *     snapPoints: ref(DEFAULT_SHEET_SNAP_POINTS),
+ *     defaultSnap: ref('half'),
+ *     persistent: ref(false),
+ *     disabled: ref(false),
+ *   })
+ *
+ * const sheetStyle = computed(() => ({
+ *   height: `${currentSnapHeight.value + dragOffset.value}px`,
+ *   transition: isDragging.value ? 'none' : 'height 0.3s ease',
+ * }))
+ * </script>
+ *
+ * <template>
+ *   <div ref="el" class="sheet" :style="sheetStyle">
+ *     <div ref="handle" class="sheet__handle" />
+ *     <div class="sheet__content">
+ *       <origam-btn @click="snapTo('full')">Expand</origam-btn>
+ *       <origam-btn @click="dismiss">Dismiss</origam-btn>
+ *     </div>
+ *   </div>
+ * </template>
+ * ```
  ********************************************************/
 export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
     const {

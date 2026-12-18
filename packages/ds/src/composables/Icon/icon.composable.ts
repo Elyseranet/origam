@@ -37,6 +37,26 @@ import { mergeDeep } from '../../utils/Commons/commons.util'
  * const { iconData } = useIcon(icon)
  * // iconData.value => { component, icon }, to render with <component :is="iconData.component" :icon="iconData.icon" />
  * ```
+ *
+ * @example Resolve an icon inside a component
+ * ```vue
+ * <script setup lang="ts">
+ * import { toRef } from 'vue'
+ * import { useIcon } from 'origam/composables'
+ * import type { TIcon } from 'origam/types'
+ *
+ * const props = defineProps<{ icon?: TIcon }>()
+ * const { iconData } = useIcon(toRef(props, 'icon'))
+ * </script>
+ *
+ * <template>
+ *   <component
+ *     :is="iconData.component"
+ *     :icon="iconData.icon"
+ *     aria-hidden="true"
+ *   />
+ * </template>
+ * ```
  ********************************************************/
 export const useIcon = (props: Ref<TIcon | undefined>) => {
     const icons = inject(ORIGAM_ICONS_KEY)

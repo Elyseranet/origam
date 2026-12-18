@@ -3320,6 +3320,13 @@
                 "eyebrow": "Écosystème",
                 "title": "Composables liés",
                 "desc": "D'autres composables qui s'associent naturellement à celui-ci."
+            },
+            "used_by": {
+                "eyebrow": "Écosystème",
+                "title": "Utilisé par",
+                "desc": "Les composants et composables du design system qui appellent ce composable, lus dans le code source.",
+                "kind_component": "composant",
+                "kind_composable": "composable"
             }
         }
     },

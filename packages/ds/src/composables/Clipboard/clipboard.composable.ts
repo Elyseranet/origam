@@ -68,6 +68,39 @@ async function writeToClipboard (text: string): Promise<boolean> {
  * await copy('hello world')
  * // copied.value === true for 2000ms, then auto-resets to false
  * ```
+ *
+ * @example Copy with automatic feedback
+ * ```vue
+ * <script setup lang="ts">
+ * import { useClipboard } from 'origam/composables'
+ *
+ * const { copy, copied, error } = useClipboard({ feedbackDuration: 2000 })
+ * </script>
+ *
+ * <template>
+ *   <button @click="copy('Hello, world!')">
+ *     {{ copied ? 'Copied!' : 'Copy' }}
+ *   </button>
+ *   <p v-if="error">Failed: {{ error.message }}</p>
+ * </template>
+ * ```
+ *
+ * @example Check API support before copying
+ * ```vue
+ * <script setup lang="ts">
+ * import { useClipboard } from 'origam/composables'
+ *
+ * const { copy, isSupported } = useClipboard()
+ *
+ * async function handleCopy() {
+ *   if (!isSupported.value) {
+ *     console.warn('Clipboard API not available — using fallback')
+ *   }
+ *   const ok = await copy('npm install origam')
+ *   if (!ok) console.error('Copy failed')
+ * }
+ * </script>
+ * ```
  */
 export function useClipboard (options: IUseClipboardOptions = {}) {
     const feedbackDuration = options.feedbackDuration ?? DEFAULT_FEEDBACK_DURATION_MS

@@ -452,6 +452,11 @@ export function mapComposableDoc (entry: any, ch: IComposableChildren, _locale?:
             lang: r.lang ?? 'ts',
         })),
         related: relatedRels.map((r: any) => r.to_slug ?? '').filter(Boolean),
+        usedBy: ch.relations.filter((r: any) => r.rel_type === 'used_by').map((r: any): IInterfaceUsedByEntry => ({
+            slug: r.to_slug ?? '',
+            name: r.to_name ?? '',
+            kind: (r.to_kind ?? 'component') as 'component' | 'composable',
+        })),
         consumedInterfaces: (kindExtra.consumedInterfaces as string[] | undefined) ?? undefined,
         noteKey: entry.note_key ?? undefined,
         noteFallback: entry.note_fallback ?? undefined,

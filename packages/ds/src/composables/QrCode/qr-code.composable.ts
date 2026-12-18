@@ -197,6 +197,54 @@ export function __clearQrCodeCache (): void {
  *     background: '#fff'
  * })
  * ```
+ *
+ * @example Basic reactive QR code
+ * ```vue
+ * <script setup lang="ts">
+ * import { ref } from 'vue'
+ * import { useQrCode } from 'origam/composables'
+ *
+ * const url = ref('https://origam.dev')
+ * const { svg } = useQrCode(url, {
+ *   errorCorrectionLevel: 'M',
+ *   foreground: '#000000',
+ *   background: '#ffffff',
+ *   margin: 2
+ * })
+ * </script>
+ *
+ * <template>
+ *   <input v-model="url" placeholder="Enter URL" />
+ *   <div v-html="svg" style="width: 200px; height: 200px" />
+ * </template>
+ * ```
+ *
+ * @example Custom canvas rendering using modules
+ * ```vue
+ * <script setup lang="ts">
+ * import { ref, watchEffect } from 'vue'
+ * import { useQrCode } from 'origam/composables'
+ *
+ * const canvas = ref<HTMLCanvasElement>()
+ * const { modules } = useQrCode('https://example.com')
+ *
+ * watchEffect(() => {
+ *   const ctx = canvas.value?.getContext('2d')
+ *   if (!ctx) return
+ *   const grid = modules.value
+ *   const cell = 4
+ *   ctx.clearRect(0, 0, canvas.value!.width, canvas.value!.height)
+ *   grid.forEach((row, r) => row.forEach((dark, c) => {
+ *     ctx.fillStyle = dark ? '#000' : '#fff'
+ *     ctx.fillRect(c * cell, r * cell, cell, cell)
+ *   }))
+ * })
+ * </script>
+ *
+ * <template>
+ *   <canvas ref="canvas" :width="modules.length * 4" :height="modules.length * 4" />
+ * </template>
+ * ```
  */
 export function useQrCode (
     value: MaybeRefOrGetter<string>,

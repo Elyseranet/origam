@@ -70,6 +70,35 @@ function readBufferedEnd (media: HTMLMediaElement): number {
  * // template:
  * // <audio ref="audioRef" src="…" />
  * ```
+ *
+ * @example Custom video player UI
+ * ```vue
+ * <script setup lang="ts">
+ * import { useMediaPlayer } from 'origam/composables'
+ * import { ref } from 'vue'
+ *
+ * const mediaRef = ref<HTMLVideoElement | null>(null)
+ * const { state, methods } = useMediaPlayer({ mediaRef, muted: true })
+ * </script>
+ *
+ * <template>
+ *   <video ref="mediaRef" src="/demo.mp4" />
+ *   <div class="controls">
+ *     <button @click="methods.toggle()">
+ *       {{ state.playing.value ? 'Pause' : 'Play' }}
+ *     </button>
+ *     <input
+ *       type="range"
+ *       :max="state.duration.value"
+ *       :value="state.currentTime.value"
+ *       @input="(e) => methods.seek(Number((e.target as HTMLInputElement).value))"
+ *     />
+ *     <button @click="methods.toggleMute()">
+ *       {{ state.muted.value ? 'Unmute' : 'Mute' }}
+ *     </button>
+ *   </div>
+ * </template>
+ * ```
  */
 export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
     mediaRef: Ref<HTMLMediaElement | null>

@@ -246,6 +246,21 @@
         </catalog-band>
 
         <catalog-band
+          v-if="hasUsedBy"
+          id="section-used-by"
+          class="composable-used-by"
+          :eyebrow="t('composables.detail.used_by.eyebrow', 'Ecosystem')"
+          :title="t('composables.detail.used_by.title', 'Used by')"
+          :lead="t('composables.detail.used_by.desc', 'The components and composables of the design system that call this composable, read from the source code.')"
+          data-cy="composable-used-by"
+        >
+          <catalog-used-by
+            :entries="usedByEntries"
+            prefix="composable"
+          />
+        </catalog-band>
+
+        <catalog-band
           v-if="hasRelated"
           id="section-related"
           class="composable-related"
@@ -356,6 +371,14 @@
   const hasReturns = computed(() => (displayDoc.value?.returns?.length ?? 0) > 0)
   const hasExamples = computed(() => (displayDoc.value?.examples?.length ?? 0) > 0)
   const hasRelated = computed(() => (displayDoc.value?.related?.length ?? 0) > 0)
+  const hasUsedBy = computed(() => (displayDoc.value?.usedBy?.length ?? 0) > 0)
+  /** One line per consumer found in the code; past 12, « 12 of N » + « Show all N » (CatalogUsedBy). */
+  const usedByEntries = computed(() => (displayDoc.value?.usedBy ?? []).map(ref => ({
+    key: `${ref.kind}-${ref.slug}`,
+    name: ref.name,
+    to: localeHref(ref.kind === 'composable' ? `/composables/${ref.slug}` : `/components/${ref.slug}`),
+    context: ref.kind === 'composable' ? t('composables.detail.used_by.kind_composable', 'composable') : t('composables.detail.used_by.kind_component', 'component'),
+  })))
   const hasConsumed = computed(() => (displayDoc.value?.consumedInterfaces?.length ?? 0) > 0)
   /** §5.2-B — plus de bande Signature (doublon de Paramètres + Valeur de retour) : seule l'info en plus reste, et la signature repliée quand rien d'autre ne documente l'API. */
   const hasOverview = computed(() => hasNote.value || hasConsumed.value || (!hasParams.value && !hasReturns.value && !!displayDoc.value?.signature))
@@ -396,6 +419,10 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
     if (hasExamples.value) sections.push({
       id: 'section-examples',
       label: t('composables.detail.examples.title', 'Examples')
+    })
+    if (hasUsedBy.value) sections.push({
+      id: 'section-used-by',
+      label: t('composables.detail.used_by.title', 'Used by')
     })
     if (hasRelated.value) sections.push({
       id: 'section-related',

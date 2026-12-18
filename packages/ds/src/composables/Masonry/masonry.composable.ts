@@ -215,6 +215,21 @@ function createResizeObserver (schedule: (cb: () => void) => void, callback: () 
  * // Set containerRef.value to the container element, call setItem(index, el)
  * // for each child, and position each child from layout.value.items[index].
  * ```
+ *
+ * @example Responsive breakpoints
+ * ```vue
+ * <script setup lang="ts">
+ * import { ref } from 'vue'
+ * import { useMasonry } from 'origam/composables'
+ *
+ * const { containerRef, setItem, layout, relayout } = useMasonry({
+ *   columnsRef: ref(1),
+ *   gapRef: ref(12),
+ *   breakpointsRef: ref({ 600: 2, 900: 3, 1200: 4 }),
+ *   alignRef: ref('center')
+ * })
+ * </script>
+ * ```
  */
 export function useMasonry (options: IUseMasonryOptions) {
     const containerRef = ref<HTMLElement | null>(null)

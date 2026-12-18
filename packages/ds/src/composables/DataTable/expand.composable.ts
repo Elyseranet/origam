@@ -116,6 +116,25 @@ export function provideExpanded (props: IDataTableExpandProps): IDataTableProvid
  *     if (expandOnClick.value) toggleExpand(item)
  * }
  * ```
+ *
+ * @example Custom expand cell using useExpanded
+ * ```vue
+ * <script setup lang="ts">
+ * import { useExpanded } from 'origam/composables'
+ * import type { IDataTableItem } from 'origam/interfaces'
+ *
+ * const { isExpanded, toggleExpand } = useExpanded()
+ *
+ * defineProps<{ item: IDataTableItem }>()
+ * </script>
+ *
+ * <template>
+ *   <origam-btn
+ *     :icon="isExpanded(item) ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+ *     @click="toggleExpand(item)"
+ *   />
+ * </template>
+ * ```
  ********************************************************/
 export function useExpanded () {
     const data = inject(ORIGAM_DATA_TABLE_EXPAND_KEY)

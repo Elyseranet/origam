@@ -41,6 +41,33 @@ import { computed } from 'vue'
  * // x / y are the pointer offset; bind the result as the element's transform.
  * const style = { transform: transformStyles(0.5, -0.25) }
  * ```
+ *
+ * @example Manual parallax layer (custom wrapper)
+ * ```vue
+ * <script setup lang="ts">
+ * import { useParallaxTransform } from 'origam/composables'
+ * import { PARALLAX_ELEMENT_TYPE } from 'origam/enums'
+ * import { ref, computed } from 'vue'
+ *
+ * const props = {
+ *     type: PARALLAX_ELEMENT_TYPE.TRANSLATE,
+ *     strength: 20
+ * }
+ *
+ * const { transformStyles } = useParallaxTransform(props)
+ *
+ * const mouse = ref({ x: 0, y: 0 })
+ * const layerStyle = computed(() => ({
+ *     transform: transformStyles(mouse.value.x, mouse.value.y)
+ * }))
+ * </script>
+ *
+ * <template>
+ *   <div :style="layerStyle">
+ *     <slot />
+ *   </div>
+ * </template>
+ * ```
  ********************************************************/
 export function useParallaxTransform (props: IParallaxElementProps) {
     const strength = computed(() => {

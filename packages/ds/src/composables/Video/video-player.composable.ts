@@ -38,6 +38,30 @@ import type { IUseVideoPlayerOptions, IVideoPlayerMethods, IVideoPlayerState } f
  * // template:
  * // <video ref="videoRef" src="…" />
  * ```
+ *
+ * @example Custom video player with fullscreen and PIP
+ * ```vue
+ * <script setup lang="ts">
+ * import { useVideoPlayer } from 'origam/composables'
+ *
+ * const { videoRef, state, methods } = useVideoPlayer({ muted: true })
+ * </script>
+ *
+ * <template>
+ *   <video ref="videoRef" src="/demo.mp4" />
+ *   <div class="controls">
+ *     <button @click="methods.toggle()">
+ *       {{ state.playing.value ? 'Pause' : 'Play' }}
+ *     </button>
+ *     <button @click="methods.toggleFullscreen()">
+ *       {{ state.fullscreen.value ? 'Exit fullscreen' : 'Fullscreen' }}
+ *     </button>
+ *     <button @click="methods.togglePip()">
+ *       {{ state.pip.value ? 'Exit PiP' : 'Picture-in-picture' }}
+ *     </button>
+ *   </div>
+ * </template>
+ * ```
  */
 export function useVideoPlayer (options: IUseVideoPlayerOptions = {}): {
     videoRef: Ref<HTMLVideoElement | null>

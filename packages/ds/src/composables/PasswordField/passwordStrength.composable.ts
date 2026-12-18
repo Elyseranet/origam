@@ -74,6 +74,22 @@ import type { TPasswordStrengthScore } from '../../types/PasswordField/password-
  * computeStrength('')                   // { score: 0, level: 'weak' }
  * computeStrength('Tr0ub4dor&3-horse')  // { score: 4, level: 'strong' }
  * ```
+ *
+ * @example Reactive strength indicator
+ * ```vue
+ * <script setup lang="ts">
+ * import { computed, ref } from 'vue'
+ * import { computeStrength } from 'origam/composables'
+ *
+ * const password = ref('')
+ * const strength = computed(() => computeStrength(password.value))
+ * </script>
+ *
+ * <template>
+ *   <origam-password-field v-model="password" label="Password" />
+ *   <p>Score: {{ strength.score }} / 4 — {{ strength.level }}</p>
+ * </template>
+ * ```
  ********************************************************/
 export function computeStrength (value: string | null | undefined): IPasswordStrength {
     const v = (value ?? '').toString()

@@ -28,6 +28,26 @@ import { computed } from 'vue'
  * const { min, max, step, roundValue } = useSteps(props)
  * const snapped = roundValue('3.9')
  * ```
+ *
+ * @example Snap a user-typed value to the step grid
+ * ```vue
+ * <script setup lang="ts">
+ * import { useSteps } from 'origam/composables'
+ *
+ * const props = defineProps<{
+ *   min?: number | string
+ *   max?: number | string
+ *   step?: number | string
+ * }>()
+ *
+ * const { min, max, decimals, roundValue } = useSteps(props)
+ *
+ * function onInputChange(raw: string) {
+ *   const snapped = roundValue(raw)
+ *   console.log(`Snapped ${raw} → ${snapped} (decimals: ${decimals.value})`)
+ * }
+ * </script>
+ * ```
  ********************************************************/
 export function useSteps (props: ISliderFieldProps) {
     const min = computed(() => {

@@ -152,6 +152,30 @@ test.describe('Composable detail — /composables/use-color', () => {
         await expect(page.locator('[data-cy="composable-related-grid"]')).toBeVisible()
     })
 
+    test('#602 — « Utilisé par » liste les consommateurs lus dans le code, avec un lien vers leur fiche', async ({ page }) => {
+        const band = page.locator('[data-cy="composable-used-by"]')
+        await expect(band).toBeVisible()
+        // `useColor` n'est appele que par trois composables (useBackgroundColor, useBothColor, useTextColor), aucun composant.
+        const card = page.locator('[data-cy="composable-used-by-card-composable-use-both-color"]')
+        await expect(card).toBeVisible()
+        await expect(card).toHaveAttribute('href', /\/composables\/use-both-color$/)
+    })
+
+    test('#602 — un composable appele par un composant renvoie a la fiche du composant', async ({ page }) => {
+        await page.goto('/composables/use-sheet-swipe')
+        await waitForHydration(page)
+        const card = page.locator('[data-cy="composable-used-by-card-component-sheet"]')
+        await expect(card).toBeVisible()
+        await expect(card).toHaveAttribute('href', /\/components\/sheet$/)
+    })
+
+    test('#602 — useCountdown : aucune affirmation « utilise par » fausse, aucun consommateur affiche', async ({ page }) => {
+        await page.goto('/composables/use-countdown')
+        await waitForHydration(page)
+        await expect(page.locator('[data-cy="composable-used-by"]')).toHaveCount(0)
+        await expect(page.locator('[data-cy="page-composable-use-countdown"]')).not.toContainText('OrigamSnackbar')
+    })
+
     test('not-found page for unknown slug', async ({ page }) => {
         await page.goto('/composables/xxxxxxxxxxx-unknown')
         await waitForHydration(page)

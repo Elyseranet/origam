@@ -25,6 +25,38 @@ import { NUMBER_FIELD_DEFAULT_HOLD_DELAY, NUMBER_FIELD_DEFAULT_HOLD_REPEAT } fro
  *
  * // <button @pointerdown="holdStart('up')" @pointerup="holdStop" @pointerleave="holdStop">
  * ```
+ *
+ * @example Press-and-hold stepper
+ * ```vue
+ * <script setup lang="ts">
+ * import { ref } from 'vue'
+ * import { useHold } from 'origam/composables'
+ *
+ * const count = ref(0)
+ *
+ * const { holdStart, holdStop } = useHold({
+ *   toggleUpDown: (increment) => {
+ *     count.value += increment ? 1 : -1
+ *   }
+ * })
+ * </script>
+ *
+ * <template>
+ *   <div>
+ *     <button
+ *       @mousedown="holdStart('down')"
+ *       @mouseup="holdStop"
+ *       @mouseleave="holdStop"
+ *     >−</button>
+ *     <span>{{ count }}</span>
+ *     <button
+ *       @mousedown="holdStart('up')"
+ *       @mouseup="holdStop"
+ *       @mouseleave="holdStop"
+ *     >+</button>
+ *   </div>
+ * </template>
+ * ```
  ********************************************************/
 export function useHold ({toggleUpDown}: {
     toggleUpDown: (increment: boolean) => void

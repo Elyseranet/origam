@@ -211,7 +211,16 @@ function mapComposable (doc) {
         description_fallback: orNull(rt.descriptionFallback),
     }))
     r.examples = examples(doc)
-    r.relations = relatedSlugs(doc.related, 'composable')
+    r.relations = [...relatedSlugs(doc.related, 'composable'), ...arr(doc.usedBy).map((u, i) => ({
+        position: i,
+        rel_type: 'used_by',
+        to_kind: orNull(u.kind),
+        to_slug: orNull(u.slug),
+        to_name: orNull(u.name),
+        prop_name: null,
+        description_key: null,
+        description_fallback: null,
+    }))]
     if (doc.consumedInterfaces) {
         r.entry.kind_extra = { consumedInterfaces: doc.consumedInterfaces }
     }

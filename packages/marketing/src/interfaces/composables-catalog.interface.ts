@@ -1,5 +1,6 @@
 import type { IReferenceRow } from '~/interfaces/reference-row.interface'
 import type { ICatalogImportable } from './catalog-import.interface'
+import type { IInterfaceUsedByEntry } from './interfaces-catalog.interface'
 
 /**
  * Composable catalog entry — one row in the flat composable list displayed on /composables.
@@ -80,6 +81,8 @@ export interface IComposableDoc extends ICatalogImportable {
      * E.g. ["IDimensionProps", "IMarginProps"]
      */
     consumedInterfaces?: string[]
+    /** Components and composables of the DS that call this composable — computed from the code (#602), never hand-written. */
+    usedBy?: IInterfaceUsedByEntry[]
     /**
      * Note rendered as an info callout below the signature.
      * Use for deprecation warnings, phase notes, or important caveats.

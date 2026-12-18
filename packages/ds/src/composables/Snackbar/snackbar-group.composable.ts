@@ -36,6 +36,19 @@ export type { IUseSnackbarGroupOptions, IUseSnackbarGroupReturn } from '../../in
  * dismiss(id)
  * dismissAll()
  * ```
+ *
+ * @example Named stack with bounded capacity
+ * ```vue
+ * <!-- app.vue — register the rendering component once -->
+ * <origam-snackbar-group id="alerts" :max="3" />
+ *
+ * <!-- any.vue — address the same stack by id -->
+ * <script setup lang="ts">
+ * import { useSnackbarGroup } from 'origam/composables'
+ *
+ * const { notify, dismissAll } = useSnackbarGroup({ id: 'alerts', max: 3 })
+ * </script>
+ * ```
  ********************************************************/
 export function useSnackbarGroup (options: IUseSnackbarGroupOptions = {}): IUseSnackbarGroupReturn {
     const id = options.id ?? SNACKBAR_GROUP_DEFAULT_ID

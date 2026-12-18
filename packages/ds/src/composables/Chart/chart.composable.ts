@@ -1045,6 +1045,37 @@ const niceStep = (range: number, count: number): number => {
  * })
  * const { viewBox, paths, legend } = chart
  * ```
+ *
+ * @example Line chart driven from props
+ * ```vue
+ * <script setup lang="ts">
+ * import { computed } from 'vue'
+ * import { useChart } from 'origam/composables'
+ * import type { IChartSeries } from 'origam/interfaces'
+ *
+ * const props = defineProps<{
+ *   series: IChartSeries[]
+ *   categories: string[]
+ *   width: number
+ *   height: number
+ * }>()
+ *
+ * const { viewBox, scales, ticks, paths, legend, hover, onPointHover } = useChart({
+ *   type: () => 'line',
+ *   series: () => props.series,
+ *   categories: () => props.categories,
+ *   stacked: () => false,
+ *   donutHoleSize: () => 0.6,
+ *   colorScheme: () => [],
+ *   smoothing: () => 'none',
+ *   yMin: () => undefined,
+ *   yMax: () => undefined,
+ *   width: () => props.width,
+ *   height: () => props.height,
+ *   padding: () => ({ top: 20, right: 20, bottom: 40, left: 50 }),
+ * })
+ * </script>
+ * ```
  */
 export const useChart = (options: IUseChartOptions) => {
     const hover: Ref<IChartPoint | null> = ref(null)

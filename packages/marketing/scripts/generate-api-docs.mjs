@@ -60,7 +60,8 @@ import path from 'node:path'
 import {
     listSourceFiles, extractFile, createProgram, repoRoot,
 } from './extract.mjs'
-import { extractComponents } from './extract-vue.mjs'
+import { extractComponents, getRealComponents } from './extract-vue.mjs'
+import { computeComposableConsumers } from './composable-consumers.mjs'
 import { DOMAINS, TS_DOMAINS } from '../src/consts/doc-extract.const.ts'
 import { mergers } from './merge.mjs'
 import { serialize } from './serialize.mjs'
@@ -212,6 +213,14 @@ async function runResync (manager) {
         }
         if (limitArg) symbols = symbols.slice(0, limitArg)
 
+        // #602 — the consumers of a composable are computed from the code (import resolution), never written by hand.
+        const consumersBySlug = policy.consumers
+            ? computeComposableConsumers({
+                composables: symbols.map(s => ({ file: path.join(repoRoot, s.sourceFile), slug: s.slug, name: s.name })),
+                components: getRealComponents().map(cmp => ({ file: cmp.file, slug: cmp.kebabName, name: `Origam${cmp.pascalName}` })),
+            })
+            : null
+
         const c = blank()
         for (const src of symbols) {
             if (policy.adoptRenamed) src.slug = await adoptRenamedSlug(manager, kind, src, seen)
@@ -230,6 +239,7 @@ async function runResync (manager) {
                     examples: examples.length > 0,
                 }
             }
+            if (consumersBySlug) doc = { ...doc, usedBy: consumersBySlug.get(src.slug) ?? [] }
             const record = mapDoc(kind, doc)
             const r = await ingestSrc(manager, record, opts)
             add(c, r); add(total, r)
