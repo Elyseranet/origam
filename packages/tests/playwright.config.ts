@@ -18,6 +18,10 @@ const GREEN_SPECS = [
     'unnamed-theme-specificity.spec.ts',
     'contrast-directive.spec.ts',
     'contrast-directive-settle.spec.ts',
+
+    // #952 — 3/3 verts (102 passed en --repeat-each=3 --retries=0), sortis de la baseline spec-coverage.
+    'token-intent-contrast.spec.ts',
+    'tokens-prefers-color-scheme.spec.ts',
 ]
 
 /**

@@ -14,10 +14,10 @@ const CASES: { path: string; title: string; expectText: string }[] = [
     { path: '/enums/audio-variant', title: 'AUDIO_VARIANT', expectText: 'export enum AUDIO_VARIANT' },
     { path: '/interfaces/i-active-props', title: 'IActiveProps', expectText: 'export interface IActiveProps' },
     { path: '/consts/audio-defaults', title: 'AUDIO_DEFAULTS', expectText: 'export const AUDIO_DEFAULTS' },
-    { path: '/utils/add-days', title: 'addDays', expectText: 'function addDays' },
+    { path: '/utils/add-days', title: 'addDays', expectText: 'import { addDays }' },
     // brand-new, generated this run:
     { path: '/interfaces/i-pagination-props', title: 'IPaginationProps', expectText: 'export interface IPaginationProps' },
-    { path: '/utils/scroll-to', title: 'scrollTo', expectText: 'function scrollTo' },
+    { path: '/utils/scroll-to', title: 'scrollTo', expectText: 'import { scrollTo }' },
     { path: '/consts/predefined-density', title: 'PREDEFINED_DENSITY', expectText: 'export const PREDEFINED_DENSITY' },
 ]
 

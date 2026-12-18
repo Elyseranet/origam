@@ -358,6 +358,23 @@ const MARKETING_GREEN_SPECS = [
     'marketing-theming-color-grid-clip.spec.ts',
     // #1827 — la demo glass de /why-origam garde un texte >= 4,5:1 en sombre.
     'marketing-why-demo-glass-contrast.spec.ts',
+
+    // #952 — 3/3 verts sur le build de production servi, base semee (--repeat-each=3 --retries=0), sortis de la baseline spec-coverage.
+    'api-docs-generated.spec.ts',
+    'composables.spec.ts',
+    'home-benefits.spec.ts',
+    'home-hero.spec.ts',
+    'home-playground.spec.ts',
+    'installation.spec.ts',
+    'marketing-nav-locale.spec.ts',
+    'marketing-theming-isolation.spec.ts',
+    'marketing-theming-theme-bg-and-triggers.spec.ts',
+    'marketing-theming-toggle-vs-split-parity.spec.ts',
+    'marketing-theming-viewport-height.spec.ts',
+    'marketing-theming.spec.ts',
+    'types.spec.ts',
+    'why-origam.spec.ts',
+    'wireframe.spec.ts',
 ]
 
 /*
