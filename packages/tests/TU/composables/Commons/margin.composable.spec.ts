@@ -26,11 +26,11 @@ function mountWith (initial: IMarginProps['margin']) {
 
 describe('useMargin — classes-first', () => {
     it.each(['0', '1', '2', '3', '4', '5', '6', '8', '10', '12'])(
-        'scale step "%s" (string opt-in) → emits .origam--m-{n} class, no inline style',
+        'scale step "%s" (string opt-in) → emits .origam--m-{n} class + inline copy (#2025)',
         (step) => {
             const { api } = mountWith(step)
             expect(api().marginClasses.value).toContain(`origam--m-${step}`)
-            expect(api().marginStyles.value).toEqual([])
+            expect(api().marginStyles.value).toEqual([`margin: var(--origam-space---${step}, ${Number(step) * 4}px)`])
         }
     )
 

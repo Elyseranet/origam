@@ -3,18 +3,15 @@ import { expect, test } from '@playwright/test'
 import { instance, openBench } from './_support/bench'
 
 /**
- * OrigamStepper is deliberately absent: the analyzer lists it, but its always-on
- * `--density-default` modifier (0,2,0) beats both rules, so no order changes the
- * value (measured 8px / 8px) — a dead `padding` prop, not a tie.
+ * #2025 — a utility (`origam--p-*` / `origam--m-*` / `origam--shadow-*`) and an
+ * unscoped component default rule weigh the same (0,1,0), so the stylesheet
+ * ORDER decided the value. The composables now emit an inline companion
+ * (`#id` rule, 1,0,0) next to the class: the prop must win in BOTH orders.
  *
- * #2025 — a utility (`origam--p-*` / `origam--m-*`) and an unscoped component
- * default rule weigh the same (0,1,0). Prove it on the real element: take the
- * two REAL rules out of the built sheets, re-inject them as two fresh sheets,
- * and read the computed value in both orders. A tie flips with the order; a
- * deterministic winner does not.
- *
- * Both rules are moved in the SAME evaluate, and `transition` is switched off
- * on the element first (a mid-transition read measures the animation).
+ * Take the two REAL rules out of the built sheets, re-inject them as two fresh
+ * sheets, read the computed value in both orders. Both rules move in the SAME
+ * evaluate, and `transition` is switched off first (a mid-transition read
+ * measures the animation). Red on the parent commit, green with the fix.
  */
 interface IPair { component: string, prop: 'padding' | 'margin' | 'elevation', value: string, utility: string, element: string, property: string }
 
@@ -28,7 +25,7 @@ const PAIRS: IPair[] = [
 ]
 
 for (const pair of PAIRS) {
-    test(`tie measured — ${pair.component} ${pair.prop} → ${pair.property}`, async ({ page }) => {
+    test(`order-independent — ${pair.component} ${pair.prop} → ${pair.property}`, async ({ page }) => {
         await openBench(page, instance(pair.component, { [pair.prop]: pair.value }))
         const utility = pair.utility
 
@@ -64,7 +61,8 @@ for (const pair of PAIRS) {
 
         test.info().annotations.push({ type: 'measure', description: JSON.stringify(result) })
         expect(result).not.toHaveProperty('error')
-        // the tie is CONFIRMED when the order alone changes the painted value
-        expect((result as { utilityLast: string }).utilityLast).not.toBe((result as { defaultLast: string }).defaultLast)
+        // the utility's value must win in BOTH orders (inline companion, #2025)
+        const r = result as { utilityLast: string, defaultLast: string }
+        expect(r.defaultLast).toBe(r.utilityLast)
     })
 }

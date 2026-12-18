@@ -81,10 +81,12 @@ export function useMargin (props: IMarginProps, name = getCurrentInstanceName())
         const styles: Array<string> = []
 
         // ── Rung 1: global `margin` shorthand ────────────────────────
-        // Scale form handled by the utility class — no inline style. The
-        // directional rungs below still run: they are additive overrides
-        // on top of whatever the class paints.
-        if (!isUtilityMarginScale(margin)) {
+        // Scale form: the utility class AND an inline copy (#2025 — the class
+        // ties with a (0,1,0) component default rule). The directional rungs
+        // below still run as additive overrides.
+        if (isUtilityMarginScale(margin)) {
+            styles.push(`margin: var(--origam-space---${margin}, ${Number(margin) * 4}px)`)
+        } else {
             if (typeof margin === 'string' && margin !== '') {
                 const match = MARGIN_REGEX.exec(margin)?.groups
                 if (match) {

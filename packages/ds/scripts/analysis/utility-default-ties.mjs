@@ -10,8 +10,8 @@
  *
  * A group can only tie when it travels by CLASS ALONE: every composable below
  * also returns an inline companion (`*Styles`) that beats any class, so a
- * component that binds both is safe. `p` / `m` / `text` have no companion for
- * the scale form at all, so they are always class-only. The result is an
+ * component that binds both is safe. `text` has none (it is opted out per
+ * component, `useSize(props, name, false)`); `p` / `m` gained theirs in #2025. The result is an
  * OVER-approximation (a modifier at (0,2,0) can still decide the value: OrigamStepper).
  *
  * Usage: node packages/ds/scripts/analysis/utility-default-ties.mjs [--json] [--self-check]
@@ -26,8 +26,8 @@ const corner = '(top|bottom)-(left|right)|(start|end)-(start|end)'
 
 /** utility group → composable result carrying it, its inline companion, and the properties it paints. */
 export const UTILITY_CHANNELS = {
-    p: { classVar: 'paddingClasses', props: new RegExp(`^padding(-${side})?$`) },
-    m: { classVar: 'marginClasses', props: new RegExp(`^margin(-${side})?$`) },
+    p: { classVar: 'paddingClasses', stylesVar: 'paddingStyles', props: new RegExp(`^padding(-${side})?$`) },
+    m: { classVar: 'marginClasses', stylesVar: 'marginStyles', props: new RegExp(`^margin(-${side})?$`) },
     text: { classVar: 'sizeClasses', props: /^font-size$/ },
     shadow: { classVar: 'elevationClasses', stylesVar: 'elevationStyles', props: /^box-shadow$/ },
     rounded: { classVar: 'roundedClasses', stylesVar: 'roundedStyles', props: new RegExp(`^border(-(${corner}))?-radius$`) },

@@ -26,11 +26,11 @@ function mountWith (initial: IPaddingProps['padding']) {
 
 describe('usePadding — classes-first', () => {
     it.each(['0', '1', '2', '3', '4', '5', '6', '8', '10', '12'])(
-        'scale step "%s" (string opt-in) → emits .origam--p-{n} class, no inline style',
+        'scale step "%s" (string opt-in) → emits .origam--p-{n} class + inline copy (#2025)',
         (step) => {
             const { api } = mountWith(step)
             expect(api().paddingClasses.value).toContain(`origam--p-${step}`)
-            expect(api().paddingStyles.value).toEqual([])
+            expect(api().paddingStyles.value).toEqual([`padding: var(--origam-space---${step}, ${Number(step) * 4}px)`])
         }
     )
 
