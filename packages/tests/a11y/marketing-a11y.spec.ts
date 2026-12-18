@@ -27,6 +27,7 @@
 
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { waitForHydration } from '../e2e/_support/hydration'
 
 const LANDMARK_RULES = ['region', 'landmark-one-main', 'page-has-heading-one'] as const
 const IMPACT_FAIL_LEVEL: Array<'serious' | 'critical'> = ['serious', 'critical']
@@ -48,18 +49,18 @@ function scanPage (page: Page) {
 }
 
 /**
- * "Settled" = the primary nav is visible AND the network has gone idle.
+ * "Settled" = the primary nav is visible AND Nuxt has hydrated.
  * Chosen explicitly because the repo's own history has a documented trap
  * here: axe-core run against a page whose nav appears at ~1.8s can pass or
  * fail depending on when exactly the scan starts. `.primary-nav` visible
  * is the same readiness signal `nav-link-availability.spec.ts` uses post
- * `[data-nav-ready]` removal; `networkidle` additionally waits out any
+ * `[data-nav-ready]` removal; `waitForHydration` additionally guarantees Vue attached its listeners (the `networkidle` it replaces never resolves under a dev server, #1491); any
  * late-loading chrome (theme swatches, GitHub star count) so axe doesn't
  * catch a landmark mid-paint.
  */
 async function settle (page: Page): Promise<void> {
     await page.locator('.primary-nav').waitFor({ state: 'visible', timeout: 15_000 })
-    await page.waitForLoadState('networkidle')
+    await waitForHydration(page)
 }
 
 test.describe('Marketing a11y — landmarks and headings, real pages, JS enabled', () => {
