@@ -48,6 +48,7 @@
     "docs:tokens:check": "node scripts/sync-token-excerpts.mjs --check"
   },
   "dependencies": {
+    "@mdi/font": "^7.4.47",
     "@nuxtjs/i18n": "^10.6.0",
     "@nuxtjs/seo": "^6.0.1",
     "@origam/playground": "*",

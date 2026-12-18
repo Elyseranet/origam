@@ -143,6 +143,7 @@
     import PlaygroundSceneTree from './PlaygroundSceneTree.vue'
     import PlaygroundSnippets from './PlaygroundSnippets.vue'
     import PlaygroundTopbar from './PlaygroundTopbar.vue'
+    import { OrigamSheet } from 'origam/components'
     import { useResizeObserver, useVModel } from 'origam/composables'
     import { useEventLog } from '../../composables/Commons/eventLog.composable'
     import { useSceneEditor } from '../../composables/Commons/sceneEditor.composable'
@@ -410,7 +411,7 @@
     const isNarrow = computed(() => (contentRect.value?.width ?? Number.POSITIVE_INFINITY) <= NARROW_MAX_WIDTH)
     const sheetOpen = ref(false)
 
-    const inspectorHost = computed(() => (isNarrow.value ? 'origam-sheet' : 'div'))
+    const inspectorHost = computed(() => (isNarrow.value ? OrigamSheet : 'div'))
     const inspectorHostProps = computed(() => (isNarrow.value
         ? { side: 'bottom', swipeable: true, position: 'absolute', roundedTopLeft: 'lg', roundedTopRight: 'lg', open: sheetOpen.value, class: 'pg__sheet', 'onUpdate:open': (value: boolean) => { sheetOpen.value = value } }
         : {}))

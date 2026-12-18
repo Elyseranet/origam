@@ -68,6 +68,8 @@ export default defineConfig({
             // CI (measured: « Failed to resolve import "origam/composables" »,
             // reproduced locally with `packages/ds/dist` moved aside).
             'origam/composables': resolve(REPO_ROOT, 'packages/ds/src/composables/index.ts'),
+            // #2013 — `Playground.vue` imports `OrigamSheet` from `origam/components` (same reason).
+            'origam/components': resolve(REPO_ROOT, 'packages/ds/src/components/index.ts'),
             'origam/enums': resolve(REPO_ROOT, 'packages/ds/src/enums/index.ts'),
             'origam/utils': resolve(REPO_ROOT, 'packages/ds/src/utils/index.ts'),
             'origam/consts': resolve(REPO_ROOT, 'packages/ds/src/consts/index.ts'),
