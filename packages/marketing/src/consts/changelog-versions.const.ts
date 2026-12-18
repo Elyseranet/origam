@@ -18,6 +18,20 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.29',
+        date: '2026-12-18',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25029.summary',
+        summaryFallback: '2 additions and 1 change. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v25029.h1', textFallback: 'OrigamList sait limiter l\'affichage et déplier le reste (#1171). - Nouvelles props et nouveau slot : limit (pour items uniquement), v-model:expanded…' },
+            { type: 'changed', textKey: 'changelog.versions.v25029.h2', textFallback: 'OrigamMenu n\'expose pas limit, expanded ni columns, hérités d\'IListProps.' },
+            { type: 'added', textKey: 'changelog.versions.v25029.h3', textFallback: 'OrigamList accepte columns et gap, sous les mêmes formes qu\'OrigamGrid, pour disposer ses items en colonnes sans les sortir de la liste (#1170).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.28',
         date: '2026-12-18',
         type: 'patch',
