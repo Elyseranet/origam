@@ -34,7 +34,7 @@
     "theme:reset:generate": "node scripts/generate-origam-reset.mjs",
     "i18n:check": "node scripts/i18n-check.mjs",
     "db:prune-worktrees": "tsx --tsconfig ./tsconfig.typeorm.json scripts/db-prune-worktrees.mjs",
-    "db:migrate":"tsx --tsconfig ./tsconfig.typeorm.json scripts/typeorm-cli.mjs migration:run -d src/server/db/data-source.cli.ts",
+    "db:migrate": "tsx --tsconfig ./tsconfig.typeorm.json scripts/typeorm-cli.mjs migration:run -d src/server/db/data-source.cli.ts",
     "db:rollback": "tsx --tsconfig ./tsconfig.typeorm.json scripts/typeorm-cli.mjs migration:revert -d src/server/db/data-source.cli.ts",
     "db:migrate:status": "tsx --tsconfig ./tsconfig.typeorm.json scripts/typeorm-cli.mjs migration:show -d src/server/db/data-source.cli.ts",
     "db:migrate:make": "tsx --tsconfig ./tsconfig.typeorm.json scripts/typeorm-cli.mjs migration:generate -d src/server/db/data-source.cli.ts",
@@ -59,13 +59,13 @@
     "shiki": "^4.3.1",
     "typeorm": "^1.1.1",
     "typeorm-naming-strategies": "4.1.0",
-    "vue": "3.5.47",
+    "vue": "^3.5.47",
     "vue-i18n": "^11.4.22",
-    "vue-router": "^5.5.1"
+    "vue-router": "^5.7.5"
   },
   "devDependencies": {
-    "@vue/compiler-dom": "3.5.47",
-    "@vue/compiler-sfc": "3.5.47",
+    "@vue/compiler-dom": "^3.5.47",
+    "@vue/compiler-sfc": "^3.5.47",
     "tsx": "^4.23.5",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"
