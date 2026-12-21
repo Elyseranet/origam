@@ -1124,7 +1124,16 @@
 		}
 
 		&__label {
-			@at-root :global(#{&}) {
+			/*
+			 * #2021 — la surcharge parente sur un composant enfant doit gagner,
+			 * quel que soit l'ordre d'injection des feuilles. En mode lite, la
+			 * règle d'OrigamLabel (`.origam-label`, 0,1,0) peut arriver après
+			 * celle-ci avec la même spécificité : le label flottant perdait sa
+			 * transition `opacity` / `transform`. Le descendant
+			 * `.origam-field .origam-field__label` (0,2,0) tranche le conflit
+			 * sans dépendre de l'ordre.
+			 */
+			@at-root :global(#{$this} #{&}) {
 				contain: layout paint;
 				display: block;
 				margin-inline-start: var(--origam-field__input---padding-start, 0px);
@@ -1139,7 +1148,7 @@
 				z-index: 1;
 			}
 
-			&--floating {
+			@at-root :global(#{$this} #{&}--floating) {
 				font-size: var(--origam-field__label---font-size);
 				visibility: hidden;
 				max-width: 100%;
