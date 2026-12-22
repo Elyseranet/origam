@@ -1,4 +1,4 @@
-import { defineComponent, h } from 'vue'
+import { cloneVNode, defineComponent, h } from 'vue'
 
 /*********************************************************
  * OrigamListFrame (#1171)
@@ -12,13 +12,14 @@ export default defineComponent({
     props: {
         wrap: Boolean
     },
-    setup (props, { slots }) {
+    setup (props, { attrs, slots }) {
+        // SSR hands the consumer's scoped-style attribute (`data-v-…`) down as attrs: put it back on the list element (#2041).
         return () => {
             const list = slots.list?.() ?? []
 
             return props.wrap
                 ? h('div', { class: 'origam-list-frame' }, [...list, ...(slots.toggle?.() ?? [])])
-                : list[0]
+                : list[0] && cloneVNode(list[0], attrs)
         }
     }
 })
