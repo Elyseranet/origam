@@ -5,6 +5,7 @@ import { cloneVNode, defineComponent, h } from 'vue'
  *
  * @description
  * Optional frame of `<OrigamList>`. Without `wrap` it renders the list element ALONE (no wrapper, same root element and `$el` as before `limit` existed); with `wrap` the list and its toggle become siblings in a `div`.
+ * SSR hands the scoped-style attribute (`data-v-…`) of the page down as attrs: without `wrap` it goes back on the list element (#2041).
  ********************************************************/
 export default defineComponent({
     name: 'OrigamListFrame',
@@ -13,7 +14,6 @@ export default defineComponent({
         wrap: Boolean
     },
     setup (props, { attrs, slots }) {
-        // SSR hands the consumer's scoped-style attribute (`data-v-…`) down as attrs: put it back on the list element (#2041).
         return () => {
             const list = slots.list?.() ?? []
 
