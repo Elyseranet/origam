@@ -23,7 +23,10 @@ import type {
 } from '../Field/field.interface'
 import type { IFiltersProps } from '../Commons/filters.interface'
 import type { IFocusEmits } from '../Commons/focus.interface'
-import type { IInputProps } from '../Input/input.interface'
+import type {
+    IInputProps,
+    IInputSlots
+} from '../Input/input.interface'
 import type { IInternalListItem } from '../List/list-children.interface'
 import type { IItemProps } from '../Commons/item.interface'
 import type { ILazyProps } from '../Commons/lazy.interface'
@@ -73,8 +76,9 @@ export interface ISelectEmits extends ICommonsComponentEmits, IFocusEmits, IAdja
 /** Slot signatures for `<OrigamSelect>` — the field chrome slots
  *  (`IFieldSlots` minus its scoped `default`, since this field renders
  *  its own dropdown/selection markup instead) plus `prepend` / `append`
- *  (`IAdjacentSlots`) and the dropdown/selection overrides. */
-export interface ISelectSlots extends Omit<IFieldSlots, 'default'>, IAdjacentSlots {
+ *  (`IAdjacentSlots`), the `message` / `messages` slots of the input
+ *  and the dropdown/selection overrides. */
+export interface ISelectSlots extends Omit<IFieldSlots, 'default'>, IAdjacentSlots, Pick<IInputSlots, 'message' | 'messages'> {
     /** Rendered before the option list, inside the dropdown. */
     'items.prepend'?: () => any
     /** Overrides the "no results" row. */

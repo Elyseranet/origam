@@ -278,6 +278,26 @@
 		>
 			<slot name="append"/>
 		</template>
+
+		<template
+				v-if="slots.messages"
+				#messages="{hasMessages, messages}"
+		>
+			<slot
+					name="messages"
+					v-bind="{hasMessages, messages}"
+			/>
+		</template>
+
+		<template
+				v-if="slots.message"
+				#message="{message}"
+		>
+			<slot
+					name="message"
+					v-bind="{message}"
+			/>
+		</template>
 	</origam-text-field>
 </template><script
 		lang="ts"
