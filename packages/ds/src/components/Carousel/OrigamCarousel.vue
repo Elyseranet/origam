@@ -358,7 +358,7 @@
 					onClick: () => group.select(item.id, true),
 					icon: props.delimiterIcon,
 					rounded: 'var(--origam-btn---border-radius-icon, 50%)',
-					bgColor: props.bgColor,
+					...(props.bgColor ? {bgColor: props.bgColor} : {}),
 					...(props.color ? {color: props.color} : {}),
 					size: SIZES.SMALL,
 					density: DENSITY.COMPACT

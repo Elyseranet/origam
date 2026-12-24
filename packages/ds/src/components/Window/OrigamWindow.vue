@@ -40,7 +40,7 @@
 						<origam-btn
 								v-if="canMoveBack"
 								v-bind="prevProps"
-								:bg-color="bgColor"
+								:bg-color="bgColor || undefined"
 								:hover="hover"
 								:active="active"
 								:hover-class="hoverClass"
@@ -57,7 +57,7 @@
 						<origam-btn
 								v-if="canMoveForward"
 								v-bind="nextProps"
-								:bg-color="bgColor"
+								:bg-color="bgColor || undefined"
 								:hover="hover"
 								:active="active"
 								:hover-class="hoverClass"

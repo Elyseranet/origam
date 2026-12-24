@@ -155,7 +155,6 @@
 	import { useLoader } from '../../composables/Commons/loader.composable'
 	import { useLocation } from '../../composables/Commons/location.composable'
 	import { usePosition } from '../../composables/Commons/position.composable'
-	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useSelectLink } from '../../composables/Commons/selectLink.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
@@ -165,6 +164,7 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTypography } from '../../composables/Commons/typography.composable'
 	import { useVariant } from '../../composables/Commons/variant.composable'
+	import { useVariantPreset } from '../../composables/Commons/variantPreset.composable'
 
 	import { warnMissingNativeControlName } from '../../utils/Commons/a11y.util'
 
@@ -206,7 +206,7 @@
 	// When the consumer explicitly picks a foreground `color`, mark the element
 	// so `v-contrast` doesn't override that intentional colour for legibility.
 	// A colour that comes from the variant preset is not such a choice.
-	const wasPropPassed = usePassedProps(props)
+	const {isPreset, toPresetStyles, wasPropPassed} = useVariantPreset(props)
 	const explicitColor = computed(() => (wasPropPassed('color') ? props.color : undefined))
 	const colorLocked = computed(() => (explicitColor.value ? 'true' : undefined))
 
@@ -336,7 +336,7 @@
 		paddingClasses, paddingStyles,
 		marginClasses, marginStyles,
 		opacityClasses, opacityStyles,
-	} = useStateEffect(props, isHover, isActive as ComputedRef<boolean>, hoverState, activeState, isDisabled, {flat: toRef(props, 'flat'), isPreset: (key) => !wasPropPassed(key)})
+	} = useStateEffect(props, isHover, isActive as ComputedRef<boolean>, hoverState, activeState, isDisabled, {flat: toRef(props, 'flat'), isPreset})
 	const {backdropClasses, backdropStyles} = useBackdrop(props)
 	const {variantClasses} = useVariant(props)
 	const {
@@ -500,28 +500,15 @@
 	 * What the preset's props cannot say on their own.
 	 *
 	 * @description
-	 * `disabledStyles`: the fill goes through the base var, so a preset
-	 * background (`text`, `outlined`, `plain`, `ghost`, `tonal`) stays. A
-	 * `text` button given a `bgColor` still goes back to transparent.
-	 *
-	 * @description
-	 * `btnTypographyStyles`: a preset weight is written on the property itself.
-	 * Its fallback IS `--origam-btn---font-weight`, so writing that variable
-	 * would be a cycle.
+	 * `disabledStyles` (#1097): the disabled tokens, not the brand colour. The fill goes through the base var, so a preset background (`text`, `outlined`, `plain`, `ghost`, `tonal`) stays. A `text` button given a `bgColor` still goes back to transparent.
 	 ********************************************************/
 	const disabledStyles = computed(() => {
 		const styles = ['--origam-btn---background-color: var(--origam-btn---background-color-disabled)', 'color: var(--origam-btn---color-disabled)']
 
-		if (!wasPropPassed('bgColor') && props.bgColor) styles.push(`background-color: ${props.bgColor}`)
-		else if (props.variant === VARIANT.TEXT) styles.push('background-color: transparent')
+		if (isPreset('bgColor')) styles.push(`background-color: ${props.bgColor}`)
+		else if (props.variant === VARIANT.TEXT) styles.push('--origam-btn---preset-background-color: transparent')
 
 		return styles
-	})
-
-	const btnTypographyStyles = computed(() => {
-		const {'--origam-btn---font-weight': fontWeight, ...styles} = typographyStyles.value ?? {}
-
-		return fontWeight && !wasPropPassed('fontWeight') ? {...styles, 'font-weight': fontWeight} : typographyStyles.value
 	})
 
 	const borderCompensationStyles = computed(() => {
@@ -532,24 +519,20 @@
 
 	const btnStyles = computed(() => {
 		return [
-			borderStyles.value,
+			...toPresetStyles([
+				borderStyles.value,
+				isDisabled.value ? disabledStyles.value : colorStyles.value,
+				elevationStyles.value,
+				typographyStyles.value,
+				opacityStyles.value,
+				backdropStyles.value
+			]),
 			paddingStyles.value,
 			marginStyles.value,
-			/*********************************************************
-			 * Disabled (#1097)
-			 *
-			 * @description
-			 * Reads the disabled tokens, not the brand colour.
-			 ********************************************************/
-			isDisabled.value ? disabledStyles.value : colorStyles.value,
 			dimensionStyles.value,
 			locationStyles.value,
 			roundedStyles.value,
 			sizeStyles.value,
-			elevationStyles.value,
-			btnTypographyStyles.value,
-			opacityStyles.value,
-			backdropStyles.value,
 			borderCompensationStyles.value,
 			props.style
 		] as StyleValue
@@ -677,7 +660,7 @@
 			flex-shrink: 0;
 
 			font-size: var(--origam-btn---font-size);
-			font-weight: var(--origam-btn---font-weight);
+			font-weight: var(--origam-btn---preset-font-weight, var(--origam-btn---font-weight));
 			letter-spacing: var(--origam-btn---letter-spacing);
 			line-height: var(--origam-btn---line-height);
 			text-decoration: var(--origam-btn---text-decoration);
@@ -720,14 +703,18 @@
 			min-height: var(--origam-btn---min-height, calc(var(--origam-btn---height, 36px) + var(--origam-btn---density, 0px)));
 			max-height: var(--origam-btn---max-height, 100%);
 
-			background-color: var(--origam-btn---background-color, rgb(230, 230, 230));
-			color: var(--origam-btn---color, rgba(30, 30, 30, 0.87));
+			// #1027 — `--origam-btn---preset-*` : ce que pose le preset du `variant` (voir `useVariantPreset`).
+			background-color: var(--origam-btn---preset-background-color, var(--origam-btn---background-color, rgb(230, 230, 230)));
+			color: var(--origam-btn---preset-color, var(--origam-btn---color, rgba(30, 30, 30, 0.87)));
+			box-shadow: var(--origam-btn---preset-box-shadow, none);
+			backdrop-filter: var(--origam-btn---preset-backdrop-filter, none);
+			-webkit-backdrop-filter: var(--origam-btn---preset-backdrop-filter, none);
 
 			outline: none;
 			cursor: pointer;
 
 			user-select: none;
-			opacity: var(--origam-btn---opacity, 1);
+			opacity: var(--origam-btn---preset-opacity, var(--origam-btn---opacity, 1));
 
 			// #391 — the base rule used to read `--origam-btn-group---border-*`
 			// EXCLUSIVELY, but `&--border` (below) only ever wrote
@@ -749,12 +736,12 @@
 			// bottom|left"` sub-values (useBorder's `${name}--border-{side}`
 			// classes below) can zero the other three sides — mirrors
 			// OrigamCard's identical `border-{side}-width` pattern.
-			border-color: var(--origam-btn---border-color, currentColor);
-			border-style: var(--origam-btn---border-style, solid);
-			border-top-width: var(--origam-btn---border-top-width, var(--origam-btn---border-width, 0));
-			border-right-width: var(--origam-btn---border-right-width, var(--origam-btn---border-width, 0));
-			border-bottom-width: var(--origam-btn---border-bottom-width, var(--origam-btn---border-width, 0));
-			border-left-width: var(--origam-btn---border-left-width, var(--origam-btn---border-width, 0));
+			border-color: var(--origam-btn---preset-border-color, var(--origam-btn---border-color, currentColor));
+			border-style: var(--origam-btn---preset-border-style, var(--origam-btn---border-style, solid));
+			border-top-width: var(--origam-btn---preset-border-width, var(--origam-btn---border-top-width, var(--origam-btn---border-width, 0)));
+			border-right-width: var(--origam-btn---preset-border-width, var(--origam-btn---border-right-width, var(--origam-btn---border-width, 0)));
+			border-bottom-width: var(--origam-btn---preset-border-width, var(--origam-btn---border-bottom-width, var(--origam-btn---border-width, 0)));
+			border-left-width: var(--origam-btn---preset-border-width, var(--origam-btn---border-left-width, var(--origam-btn---border-width, 0)));
 			border-radius: var(
 				--origam-btn---border-radius,
 				var(--origam-btn-group---border-radius, 4px)

@@ -35,7 +35,7 @@ import type { ComputedRef, Ref } from 'vue'
 export interface IStateEffectOptions {
     flat?: Ref<boolean> | ComputedRef<boolean>
     statusForcesIntent?: boolean
-    isPreset?: (key: 'color' | 'bgColor' | 'borderColor') => boolean
+    isPreset?: (key: string) => boolean
 }
 
 /**

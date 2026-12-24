@@ -23,6 +23,25 @@ import { KBD_VARIANT_PRESETS } from '../Kbd/kbd.const'
 export const VARIANT_PROP_KEY = 'variant'
 
 /*********************************************************
+ * PRESET_DECLARATION_PROPS
+ *
+ * @description
+ * Pour chaque propriete CSS qu'un preset peut peindre, la prop qui la porte.
+ * Lu par `useVariantPreset`.
+ ********************************************************/
+export const PRESET_DECLARATION_PROPS: Readonly<Record<string, string>> = {
+    'background-color': 'bgColor',
+    'color': 'color',
+    'border-width': 'border',
+    'border-style': 'border',
+    'border-color': 'borderColor',
+    'box-shadow': 'elevation',
+    'opacity': 'opacity',
+    'backdrop-filter': 'backdropFilter',
+    'font-weight': 'fontWeight'
+}
+
+/*********************************************************
  * VARIANT_PRESETS
  *
  * @description

@@ -33,12 +33,12 @@
 	import OrigamDefaultsProvider from '../DefaultsProvider/OrigamDefaultsProvider.vue'
 	import { useBackdrop } from '../../composables/Commons/backdrop.composable'
 	import { useDensity } from '../../composables/Commons/density.composable'
-	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVariant } from '../../composables/Commons/variant.composable'
+	import { useVariantPreset } from '../../composables/Commons/variantPreset.composable'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
 
@@ -83,10 +83,10 @@
 	// A plain `omitUndefined` is NOT enough for `hover` / `active`: both are
 	// typed `boolean | IHoverState / IActiveState`, so Vue resolves an UNSET
 	// prop to the concrete value `false` (its boolean-prop coercion), never
-	// to `undefined` — there is no `undefined` left to filter. `usePassedProps`
+	// to `undefined` — there is no `undefined` left to filter. `wasPropPassed`
 	// reads `vnode.props` directly, so it tells the truth regardless of
 	// Vue's coercion.
-	const wasPropPassed = usePassedProps(props)
+	const {isPreset, toPresetStyles, wasPropPassed} = useVariantPreset(props)
 	const slotDefaults = computed(() => ({
 		'origam-btn': omitUndefined({
 			// `variant` is the ONE deliberate exception, kept unconditional:
@@ -178,17 +178,14 @@
 		elevationClasses, elevationStyles,
 		paddingClasses, paddingStyles,
 		marginClasses, marginStyles,
-	} = useStateEffect(props, undefined, undefined, undefined, undefined, undefined, {isPreset: (key) => !wasPropPassed(key)})
+	} = useStateEffect(props, undefined, undefined, undefined, undefined, undefined, {isPreset})
 	const {backdropClasses, backdropStyles} = useBackdrop(props)
 	const btnGroupStyles = computed(() => {
 		return [
-			borderStyles.value,
+			...toPresetStyles([borderStyles.value, colorStyles.value, elevationStyles.value, backdropStyles.value]),
 			roundedStyles.value,
-			colorStyles.value,
 			marginStyles.value,
 			paddingStyles.value,
-			elevationStyles.value,
-			backdropStyles.value,
 			props.style
 		] as StyleValue
 	})
@@ -273,13 +270,16 @@
 			box-sizing: border-box;
 			height: calc(var(--origam-btn-group---height, 36px) + var(--origam-btn-group---density, 0px));
 
-			border-width: var(--origam-btn-group---border-width);
-			border-style: var(--origam-btn-group---border-style);
-			border-color: var(--origam-btn-group---border-color);
+			border-width: var(--origam-btn-group---preset-border-width, var(--origam-btn-group---border-width));
+			border-style: var(--origam-btn-group---preset-border-style, var(--origam-btn-group---border-style));
+			border-color: var(--origam-btn-group---preset-border-color, var(--origam-btn-group---border-color));
 			border-radius: var(--origam-btn-group---border-radius, 4px);
 
-			background-color: var(--origam-btn-group---background-color);
+			background-color: var(--origam-btn-group---preset-background-color, var(--origam-btn-group---background-color));
 			color: var(--origam-btn-group---color);
+			box-shadow: var(--origam-btn-group---preset-box-shadow, none);
+			backdrop-filter: var(--origam-btn-group---preset-backdrop-filter, none);
+			-webkit-backdrop-filter: var(--origam-btn-group---preset-backdrop-filter, none);
 		}
 
 		&--border {
@@ -388,7 +388,7 @@
 
 			// Resting (non-selected) segments stay fully naked — no
 			// background of their own — so the group's ONE surface
-			// (painted above via `variantClasses`) shows through evenly
+			// (painted by its variant preset) shows through evenly
 			// across the whole strip instead of each child individually
 			// re-painting its own themed variant background (that
 			// per-child repaint, at varying opacity/tint per button, is
@@ -397,8 +397,7 @@
 			// keeps its own active-state background — that fill is the
 			// documented, intentional "reads as a real filled button"
 			// affordance for the current selection (see `OrigamBtn`'s
-			// `&--variant-outlined &--active` / `&--variant-tonal
-			// &--active` rules) and is NOT the bug being fixed here.
+			// "Variant states") and is NOT the bug being fixed here.
 			&:not(.origam-btn--active) {
 				background-color: transparent !important;
 			}

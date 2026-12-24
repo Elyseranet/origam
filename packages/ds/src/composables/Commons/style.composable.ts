@@ -49,7 +49,7 @@ function toKebabCase (key: string): string {
     return key.startsWith('--') ? key : key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
 }
 
-function toDeclarations (value: unknown): string[] {
+export function toDeclarations (value: unknown): string[] {
     if (value == null || typeof value === 'boolean' || typeof value === 'number') return []
 
     if (typeof value === 'string') return toSafeCssDeclarations(value)
