@@ -30,7 +30,8 @@ export default {
     build: {
         outDir: resolve(HERE, 'dist'),
         emptyOutDir: true,
-        sourcemap: false
+        sourcemap: false,
+        cssMinify: false // le minifieur supprime `backdrop-filter` a cote de son jumeau `-webkit-` : le flou de ghost serait invisible
     },
     logLevel: 'warn'
 }

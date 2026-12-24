@@ -3,6 +3,7 @@ import type {
     IAdjacentProps,
     IAdjacentSlots
 } from '../Commons/adjacent.interface'
+import type { IBackdropProps } from '../Commons/backdrop.interface'
 import type { IBorderProps } from '../Commons/border.interface'
 import type {
     IBgColorProps,
@@ -27,6 +28,7 @@ import type { ILinkProps } from '../Commons/router.interface'
 import type { IControlLoaderProps } from '../Commons/loader.interface'
 import type { ILocationProps } from '../Commons/location.interface'
 import type { IMarginProps } from '../Commons/margin.interface'
+import type { IOpacityProps } from '../Commons/opacity.interface'
 import type { IPaddingProps } from '../Commons/padding.interface'
 import type { IPositionProps } from '../Commons/position.interface'
 import type { IRippleProps } from '../Commons/ripple.interface'
@@ -45,8 +47,8 @@ import type {
  *  `icon` prop accepts `boolean | TIcon` (boolean = icon-only mode) which is
  *  wider than `IIconProps.icon?: TIcon`.  Pulling the two status props in
  *  directly avoids the TS2430 incompatible-extends error. */
-export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IBorderProps, IDensityProps, IDimensionProps, IElevationProps, IRoundedProps, ITagProps, ISizeProps, ILinkProps, IRippleProps, IControlLoaderProps, IPositionProps, ILocationProps, IGroupItemProps, IPaddingProps, IMarginProps, IAdjacentProps, IHoverProps, IActiveProps, IActionVariantProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
-    /** @deprecated Use `variant="flat"` instead. Kept for backward compat. */
+export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IBackdropProps, IOpacityProps, IBorderProps, IDensityProps, IDimensionProps, IElevationProps, IRoundedProps, ITagProps, ISizeProps, ILinkProps, IRippleProps, IControlLoaderProps, IPositionProps, ILocationProps, IGroupItemProps, IPaddingProps, IMarginProps, IAdjacentProps, IHoverProps, IActiveProps, IActionVariantProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
+    /** @deprecated Use `elevation="none"` instead: `flat` only removes the shadow, whatever the variant. */
     flat?: boolean,
     /** Pass `true` to activate icon-only mode; pass a `TIcon` value to set the icon. */
     icon?: boolean | TIcon

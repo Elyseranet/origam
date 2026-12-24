@@ -73,9 +73,9 @@ function readInPage ({ identity, mode, properties }) {
 
     const out = {}
     for (const host of document.querySelectorAll('[data-probe-case]')) {
-        host.querySelectorAll('.origam-btn, .origam-btn-group').forEach((el, index) => {
+        host.querySelectorAll('.origam-btn, .origam-btn-group, .origam-btn .origam-progress').forEach((el, index) => {
             const style = getComputedStyle(el)
-            const surface = `${el.classList.contains('origam-btn') ? 'btn' : 'groupe'}${index}`
+            const surface = `${['origam-btn', 'origam-btn-group', 'origam-progress'].find((name) => el.classList.contains(name)).slice(7)}${index}`
             for (const property of properties) out[`${host.dataset.probeCase}|${surface}|${property}`] = style.getPropertyValue(property)
         })
     }

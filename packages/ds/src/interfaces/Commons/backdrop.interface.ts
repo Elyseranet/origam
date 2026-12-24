@@ -4,19 +4,8 @@ import type { TBackdropBlur } from '../../types/Commons/backdrop.type'
  * IBackdropProps
  *
  * @description
- * Backdrop-filter surface — the "frosted glass" channel. Carries the blur
- * rung only; it is not a general `filter` surface.
- *
- * @description
- * ⛔ SCOPE, AND WHY IT STOPS HERE. ADR-005 Q1 was arbitrated as "a new
- * prop surface" so `OrigamBtn`'s `ghost` variant can become a pure props
- * preset instead of a `.origam-btn--variant-ghost` rule. What `ghost`
- * needs is `backdrop-filter: blur(8px)` — that is the whole requirement,
- * and this interface covers exactly it. `saturate()`, `brightness()` and
- * multi-function filters are NOT guessed at here: a component that needs
- * one keeps writing its own `--origam-{cmp}---backdrop-filter`, the
- * channel 12 components already use today (Alert, Card, Chip, Field,
- * Menu, Sheet, Snackbar, Tooltip, Toolbar, Overlay, CommandPalette, Btn).
+ * Backdrop-filter surface — the "frosted glass" channel: a blur rung, or a
+ * free-form filter for what a rung cannot say.
  *
  * @description
  * ⚠️ ADR-005 D6 recorded "no prop, no token group, no utility class" for
@@ -47,4 +36,14 @@ export interface IBackdropProps {
      * and not this one.
      ********************************************************/
     backdropBlur?: TBackdropBlur
+
+    /*********************************************************
+     * backdropFilter
+     *
+     * @description
+     * Any other `backdrop-filter`, emitted verbatim (#1027):
+     * `saturate(180%) blur(20px)`, or a component token holding one.
+     * `backdropBlur` wins when both are set.
+     ********************************************************/
+    backdropFilter?: string
 }

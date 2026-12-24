@@ -1,5 +1,7 @@
 import type { TVariantPresetRegistry } from '../../types/Commons/variant-preset.type'
 import { BLOCKQUOTE_VARIANT_PRESETS } from '../Blockquote/blockquote.const'
+import { BTN_GROUP_VARIANT_PRESETS } from '../Btn/btn-group.const'
+import { BTN_VARIANT_PRESETS } from '../Btn/btn.const'
 import { KBD_VARIANT_PRESETS } from '../Kbd/kbd.const'
 
 /*********************************************************
@@ -29,8 +31,8 @@ export const VARIANT_PROP_KEY = 'variant'
  * constitue pas.
  *
  * @description
- * ⛔ DEUX COMPOSANTS CONVERTIS A CE JOUR — `OrigamKbd` (lot 2) et
- * `OrigamBlockquote` (lot #1015). Le lot 1 d'ADR-005 livre le MECANISME
+ * ⛔ LA FAMILLE A DE D5 EST CONVERTIE — `OrigamKbd` (lot 2),
+ * `OrigamBlockquote` (#1015), `OrigamBtn` et `OrigamBtnGroup` (#1027). Le lot 1 d'ADR-005 livre le MECANISME
  * (type partage, rang dans le resolveur, canal `theme.variants`) et aucune
  * conversion : chaque composant arrive avec son propre lot, parce
  * qu'aucun ne se convertit mecaniquement. Mesure a l'appui (2026-09-30),
@@ -47,9 +49,10 @@ export const VARIANT_PROP_KEY = 'variant'
  *   `key-surface` a (0,2,0) contre une classe utilitaire a (0,1,0), tombe
  *   de lui-meme : un preset porte une chaine `var(…)`, qu'`isCssColor`
  *   route vers le canal INLINE, lequel passe devant la regle scopee.
- * - `OrigamBtnGroup` — recopie `--origam-btn-group---border-width` dans
- *   une propriete custom qui alimente un `calc()` de rayon interieur.
- *   Inexprimable en prop de racine.
+ * - `OrigamBtnGroup` — FAIT (#1027). Ce paragraphe le disait
+ *   inexprimable a cause d'un `calc()` de rayon interieur : ce calcul
+ *   n'existe plus, `overflow: hidden` fait decouper le rayon par le
+ *   navigateur.
  * - `OrigamBlockquote` — FAIT (lot #1015). Les deux reserves que ce
  *   paragraphe posait se sont reglees sans nouveau mecanisme. Le
  *   `calc(var(--…) + var(--…))` voyage verbatim : `resolveSpacingValue`
@@ -63,25 +66,28 @@ export const VARIANT_PROP_KEY = 'variant'
  *   autres variants. Le vrai obstacle etait ailleurs — `useTypography` n'a
  *   aucune echappatoire pour une valeur custom (#1018).
  * @description
- * Seul `OrigamBtn` ne peint que des proprietes de racine — mais il depend
- * de `IOpacityProps` / `IBackdropProps` (Q1, absents) et son `ghost` porte
- * une branche `@supports not (backdrop-filter)` qui echange le fond de
- * 12 % a 18 % : aucune prop n'exprime une valeur conditionnee a une
- * feature query.
+ * - `OrigamBtn` — FAIT (#1027). Aucune prop n'exprime une valeur
+ *   conditionnee a un etat CSS ou au `@supports not (backdrop-filter)` de
+ *   `ghost` : les chaines du preset lisent donc d'abord un jeton que la
+ *   feuille du composant ne pose que dans cette condition. Voir
+ *   `BTN_VARIANT_PRESETS`.
  *
  * @description
  * Le pilote est `OrigamKbd`, pour une raison que D7 ne donne pas : AUCUN
  * theme de marque ne touche un seul token `origam-kbd` (verifie, zero
  * occurrence sur les 8 themes), donc le zero-changement y est prouvable en
- * isolation. `OrigamBtn` vient au lot 4.
+ * isolation.
  *
  * @description
  * La mesure d'acceptation se rejoue :
  * `npm run audit:kbd-preset -w @origam/tests -- --json <fichier>`, puis
  * `-- --compare <avant> <apres>`. Elle monte le composant sous les 8
  * identites x 2 modes et lit chaque surface peinte, `__key` compris.
+ * `audit:btn-preset` fait de meme pour Btn, BtnGroup et leurs consommateurs.
  ********************************************************/
 export const VARIANT_PRESETS: TVariantPresetRegistry = {
     'origam-blockquote': BLOCKQUOTE_VARIANT_PRESETS,
+    'origam-btn': BTN_VARIANT_PRESETS,
+    'origam-btn-group': BTN_GROUP_VARIANT_PRESETS,
     'origam-kbd': KBD_VARIANT_PRESETS
 }

@@ -1,0 +1,34 @@
+import type { IBtnGroupProps } from '../../interfaces/Btn/btn-group.interface'
+
+import type { TVariant } from '../../types/Commons/variant.type'
+import type { TVariantPresets } from '../../types/Commons/variant-preset.type'
+
+/*********************************************************
+ * BTN_GROUP_VARIANT_PRESETS
+ *
+ * @description
+ * ADR-005, #1027 — meme principe que `BTN_VARIANT_PRESETS`, sur la surface
+ * unique du groupe. Il lit les jetons `--origam-btn---*` : un groupe se lit
+ * comme un seul bouton. Pas d'etat ici, le groupe ne se survole pas ; son
+ * voile `ghost` est a 12 %, celui du bouton a 10 % (#1758 n'a touche que
+ * le bouton).
+ ********************************************************/
+export const BTN_GROUP_VARIANT_PRESETS: TVariantPresets<TVariant, IBtnGroupProps> = {
+    flat: {},
+    text: { bgColor: 'transparent' },
+    elevated: { elevation: 'var(--origam-btn---box-shadow-elevated, var(--origam-shadow---md))' },
+    tonal: { bgColor: 'var(--origam-btn---background-color-tonal, var(--origam-color__surface---overlay))' },
+    outlined: {
+        bgColor: 'transparent',
+        border: 'var(--origam-btn---border-width-outlined,1px) solid',
+        borderColor: 'var(--origam-btn---border-color, currentColor)'
+    },
+    plain: { bgColor: 'transparent' },
+    ghost: {
+        bgColor: 'var(--origam-btn---background-color-ghost, color-mix(in srgb, currentColor 12%, transparent))',
+        border: 'var(--origam-btn---border-width-ghost,1px) solid',
+        borderColor: 'var(--origam-btn---border-color-ghost, color-mix(in srgb, currentColor 24%, transparent))',
+        elevation: 'var(--origam-btn---box-shadow-ghost, 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent), 0 4px 18px 0 color-mix(in srgb, currentColor 28%, transparent), 0 1px 0 0 color-mix(in srgb, white 35%, transparent) inset)',
+        backdropFilter: 'var(--origam-btn---backdrop-filter-ghost, blur(8px))'
+    }
+}

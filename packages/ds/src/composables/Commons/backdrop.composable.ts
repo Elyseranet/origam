@@ -55,7 +55,7 @@ function resolveBackdropBlur (value: TBackdropBlur | null | undefined): TResolve
  * useBackdrop
  *
  * @description
- * Translates the `backdropBlur` prop into `backdropClasses` (the global
+ * Translates `backdropBlur` (or the free-form `backdropFilter`) into `backdropClasses` (the global
  * utility class, when the value lands on a token rung) AND
  * `backdropStyles` (always a `backdrop-filter` pair). Both channels are
  * emitted in PARALLEL — strategy A, same contract as `useElevation`.
@@ -88,11 +88,10 @@ export function useBackdrop (props: IBackdropProps | Ref<TBackdropBlur | undefin
     })
 
     const backdropStyles = computed<Array<string>>(() => {
-        const current = resolved.value
+        const free = isRef(props) ? undefined : props.backdropFilter
+        const filter = resolved.value ? `blur(${resolved.value.length})` : free
 
-        if (!current) return []
-
-        const filter = `blur(${current.length})`
+        if (!filter) return []
 
         return [`backdrop-filter: ${filter}`, `-webkit-backdrop-filter: ${filter}`]
     })
