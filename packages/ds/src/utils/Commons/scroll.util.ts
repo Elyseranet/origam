@@ -114,14 +114,16 @@ export function lockScroll (el: HTMLElement) {
  * @description
  * Block scroll strategy: locks the scroll parents, and the page itself unless the
  * overlay is confined to a part of it (#2052). No `--origam-body-scroll-*` on the
- * page: it does not move.
+ * page: it does not move. The overlay's own scrollers are left alone, or the
+ * end of a long dialog is out of reach (#563).
  ********************************************************/
 export function blockScrollStrategy (data: IScrollStrategyData, props: IScrollStrategyProps) {
     const offsetParent = data.root.value?.offsetParent
     const scrollElements = [...new Set([
         ...getScrollParents(data.targetEl.value, props.contained ? offsetParent : undefined),
         ...getScrollParents(data.contentEl.value, props.contained ? offsetParent : undefined)
-    ])].filter(el => el !== document.documentElement && !el.classList.contains('origam-overlay--scroll-blocked'))
+    ])].filter(el => el !== document.documentElement && !data.root.value!.contains(el) &&
+        !el.classList.contains('origam-overlay--scroll-blocked'))
     const scrollbarWidth = window.innerWidth - document.documentElement.offsetWidth
 
     const scrollableParent = offsetParent || document.documentElement
