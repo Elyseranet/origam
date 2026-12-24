@@ -60,7 +60,7 @@ import { resolveThemeVars, themeSelector } from '@origam/utils/Commons/apply-the
  * (3.19 / 2.37) : le bon sens n'était NI l'un NI l'autre, mais une troisième
  * valeur. Les deux sources portent désormais la MÊME, conforme dans les deux
  * cas — `success` 5.02, `warning` 5.02, `info` 5.17 des deux côtés. Six noms
- * ont donc quitté `DIVERGENCES_CONNUES` ci-dessous, dans le sens A que #793
+ * ont donc quitté la liste des divergences connues (vide depuis #793), dans le sens A que #793
  * recommande (la feuille suit le thème). Mesures et témoins :
  * `packages/tests/e2e/token-intent-contrast.spec.ts`.
  *
@@ -113,34 +113,6 @@ function resolveIn (scope: Record<string, string>, expr: string, depth = 0): str
 const norm = (v: string | number) => String(v).toLowerCase().replace(/\s+/g, ' ').trim()
 
 /*********************************************************
- * DIVERGENCES_CONNUES — ce qui reste après #793 (le thème fait foi)
- *
- * @description
- * Ces valeurs du thème n'ont PAS été versées dans les feuilles : chacune
- * fait passer une paire sous son seuil WCAG pour une page sans
- * `createOrigam()` (alpha composé, Chromium, 2026-12-24). En attente d'un
- * arbitrage du propriétaire ; la liste ne doit que rétrécir.
- *
- *     border---default / subtle   2.31 → 1.19 / 1.36 → 1.09 sur surface.default
- *     border---strong             9.51 → 1.45 (seuil 3:1)
- *     action--primary---bgSubtle  fgSubtle dessus, sur sunken : 5.17 → 4.04
- *     action--ghost---bgHover     ghost.fg dessus, sur sunken : 5.29 → 3.99
- ********************************************************/
-const DIVERGENCES_CONNUES = {
-    light: new Set([
-        '--origam-color__border---default',
-        '--origam-color__border---subtle',
-        '--origam-color__border---strong',
-        '--origam-color__action--primary---bgSubtle',
-        '--origam-color__action--ghost---bgHover'
-    ]),
-    dark: new Set([
-        '--origam-color__action--primary---bgSubtle',
-        '--origam-color__action--ghost---bgHover'
-    ])
-}
-
-/*********************************************************
  * En sombre, la page qui appelle `createOrigam()` voit le thème clair (`:root`)
  * recouvert par le thème sombre : un nom que seul le clair pose vaut donc sa
  * valeur claire, sauf si `dark.css` le redéclare.
@@ -187,8 +159,7 @@ describe('#615 — le thème runtime racine et les feuilles de tokens', () => {
         expect(norm(dark)).toBe('#fafafa')
     })
 
-    it.each(MODES)('$mode : la feuille suit le thème, hors divergences connues', ({ mode, sheet, theme }) => {
-        // Égalité stricte : une divergence nouvelle ET une entrée périmée rougissent.
-        expect(diverging(sheet, theme).sort()).toEqual([...DIVERGENCES_CONNUES[mode]].sort())
+    it.each(MODES)('$mode : la feuille et le thème disent la même chose', ({ sheet, theme }) => {
+        expect(diverging(sheet, theme)).toEqual([])
     })
 })
