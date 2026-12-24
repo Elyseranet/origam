@@ -253,6 +253,18 @@
   ],
   "events": [
     {
+      "name": "update:month",
+      "label": "update:month",
+      "payloadType": "[value: number]",
+      "source": "types"
+    },
+    {
+      "name": "update:year",
+      "label": "update:year",
+      "payloadType": "[value: number]",
+      "source": "types"
+    },
+    {
       "name": "update:date",
       "label": "update:date",
       "payloadType": "[value: unknown[] | readonly unknown[]]",
