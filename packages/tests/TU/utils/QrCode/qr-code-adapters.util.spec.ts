@@ -15,6 +15,11 @@ import {
 // ---------------------------------------------------------------------------
 
 describe('resolveQrColor', () => {
+    it('falls back on a non-string value instead of emitting "[object Object]"', () => {
+        expect(resolveQrColor({type: 'linear', stops: []} as never, 'foreground', 'currentColor')).toBe('currentColor')
+        expect(resolveQrColor(false, 'background', 'transparent')).toBe('transparent')
+    })
+
     // ── null / undefined / empty → fallback ──────────────────────────────
     it('null → fallback', () => {
         expect(resolveQrColor(null, 'foreground', '#000000')).toBe('#000000')
