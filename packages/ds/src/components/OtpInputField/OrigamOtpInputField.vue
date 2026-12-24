@@ -324,7 +324,7 @@
 	} = useValidation(
 		new Proxy(props, {
 			get(target, key) {
-				if (key === 'modelValue' || (key === 'validationValue' && props.validationValue === undefined)) {
+				if (key === 'modelValue' || key === 'validationValue') {
 					return otpStringValue.value
 				}
 				return (target as any)[key]

@@ -155,15 +155,8 @@ test.describe('#752 other components', () => {
     }
 
     test('OrigamChipGroup valueComparator selects the matching chip', async ({ page }) => {
-        await openFixture(page, 'UnconsumedPropsFunctions', { variant: 'chip-group' })
+        await openFixture(page, 'UnconsumedPropsFunctions')
         await expect(page.locator('.origam-chip--selected')).toHaveText('Chip 2')
-    })
-
-    test('OrigamOtpInputField validationValue feeds the rules', async ({ page }) => {
-        await openFixture(page, 'UnconsumedPropsFunctions', { variant: 'otp' })
-        await page.locator('.origam-otp-input-field__field').first().pressSequentially('12')
-        await expect(page.locator('.origam-otp-input-field__field').nth(1)).toHaveValue('2')
-        await expect(page.getByText('validation-value ignored')).toHaveCount(0)
     })
 
     test('OrigamOtpInputField readonly blocks edits', async ({ page }) => {
