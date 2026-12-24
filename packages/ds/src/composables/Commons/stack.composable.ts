@@ -1,4 +1,6 @@
+import { useActivated } from './activated.composable'
 import { useToggleScope } from './toggleScope.composable'
+import { IN_BROWSER } from '../../consts/Commons/commons.const'
 import { GLOBAL_STACK, KEYDOWN_STACK_TOP, ORIGAM_STACK_KEY, STACK_Z_INDEX_STEP } from '../../consts/Commons/stack.const'
 import type { IStackProvide } from '../../interfaces/Commons/stack.interface'
 
@@ -39,7 +41,15 @@ export function useStack (
     provide(ORIGAM_STACK_KEY, stack)
 
     const _zIndex = shallowRef(+zIndex.value)
-    useToggleScope(isActive, () => {
+    /*********************************************************
+     * Note
+     *
+     * @description
+     * Nothing is stacked on the server: no scope is ever disposed there, so it would leak across requests.
+     ********************************************************/
+    const isActivated = useActivated()
+
+    useToggleScope(() => IN_BROWSER && isActive.value && isActivated.value, () => {
         const lastZIndex = GLOBAL_STACK.at(-1)?.[1]
         _zIndex.value = lastZIndex ? lastZIndex + STACK_Z_INDEX_STEP : +zIndex.value
 

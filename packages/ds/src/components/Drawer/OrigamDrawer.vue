@@ -81,6 +81,7 @@
 	import OrigamOverlayScrim from '../Overlay/OrigamOverlayScrim.vue'
 	import OrigamTransition from '../Transition/OrigamTransition.vue'
 
+	import { useActivated } from '../../composables/Commons/activated.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useDensity } from '../../composables/Commons/density.composable'
 	import { useLayoutItem } from '../../composables/Commons/layoutItem.composable'
@@ -107,7 +108,7 @@
 	import type { IDrawerProps, IDrawerEmits, IDrawerSlots } from '../../interfaces/Drawer/drawer.interface'
 
 
-	import { coversViewport, int, trapFocus } from '../../utils/Commons/commons.util'
+	import { coversViewport, holdsFocus, int, trapFocus } from '../../utils/Commons/commons.util'
 	import { lockScroll } from '../../utils/Commons/scroll.util'
 
 	/*********************************************************
@@ -287,7 +288,8 @@
 	 * closes it (top of the global stack only, same `useStack` as the
 	 * Overlay family), and focus returns to whatever held it before opening.
 	 ********************************************************/
-	const isModal = computed(() => isActive.value && isTemporary.value && !!props.scrim)
+	const isActivated = useActivated()
+	const isModal = computed(() => isActivated.value && isActive.value && isTemporary.value && !!props.scrim)
 	const {snapshotTop, wasTopAt} = useStack(isModal, shallowRef(1000), shallowRef(false))
 	let returnFocusEl: HTMLElement | null = null
 
@@ -315,6 +317,11 @@
 	 ********************************************************/
 	const scrimRef = ref<InstanceType<typeof OrigamOverlayScrim>>()
 
+	const giveFocusBack = () => {
+		if (returnFocusEl?.isConnected && holdsFocus(rootEl.value)) returnFocusEl.focus({preventScroll: true})
+		returnFocusEl = null
+	}
+
 	if (IN_BROWSER) {
 		watch(() => isModal.value ? scrimRef.value?.$el as Element | undefined : undefined, (el, _, onCleanup) => {
 			if (el instanceof Element && coversViewport(el)) onCleanup(lockScroll(document.documentElement))
@@ -330,12 +337,12 @@
 			} else {
 				window.removeEventListener('keydown', snapshotTop, true)
 				window.removeEventListener('keydown', handleModalKeydown)
-				returnFocusEl?.focus({preventScroll: true})
-				returnFocusEl = null
+				giveFocusBack()
 			}
 		}, {immediate: true})
 
 		onBeforeUnmount(() => {
+			if (isModal.value) giveFocusBack()
 			window.removeEventListener('keydown', snapshotTop, true)
 			window.removeEventListener('keydown', handleModalKeydown)
 		})

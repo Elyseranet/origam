@@ -143,6 +143,7 @@
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 	import OrigamOverlay from '../Overlay/OrigamOverlay.vue'
 	import OrigamTranslateScale from '../Transition/OrigamTranslateScale.vue'
+	import { useActivated } from '../../composables/Commons/activated.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
@@ -152,12 +153,13 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { IN_BROWSER } from '../../consts/Commons/commons.const'
+	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 	import vIntersect from '../../directives/Intersect/intersect.directive'
 	import type { IDialogProps, IDialogEmits, IDialogSlots } from '../../interfaces/Dialog/dialog.interface'
 
 	import type { TOrigamOverlay } from '../../types/Overlay/overlay.type'
 	import type { TTransitionProps } from '../../types/Transition/transition.type'
-	import { coversViewport, trapFocus } from '../../utils/Commons/commons.util'
+	import { coversViewport, holdsFocus, tabbableChildren, trapFocus } from '../../utils/Commons/commons.util'
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 
 	/*********************************************************
@@ -254,6 +256,20 @@
 		return props.retainFocus && !props.contained && !!root && coversViewport(root)
 	}
 
+	/*********************************************************
+	 * Note
+	 *
+	 * @description
+	 * Where the focus was last seen outside: an opener (menu, palette) may give it back after we opened.
+	 ********************************************************/
+	let returnFocusEl: HTMLElement | null = null
+
+	const rememberFocus = () => {
+		const active = document.activeElement as HTMLElement | null
+
+		if (active && active !== document.body && !overlayContent()?.contains(active)) returnFocusEl = active
+	}
+
 	const focusDialog = (framesLeft = 5) => {
 		const el = dialogElement()
 
@@ -261,28 +277,59 @@
 		if (!isModal() && document.activeElement !== origamOverlayRef.value?.activatorEl) return
 		if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
 
+		rememberFocus()
 		el.focus({preventScroll: true})
 
 		if (framesLeft && document.activeElement !== el) requestAnimationFrame(() => focusDialog(framesLeft - 1))
 	}
 
+	/*********************************************************
+	 * Note
+	 *
+	 * @description
+	 * `Tab` out of a popup of the dialog lands on the page or on `body`: bring it back once it has moved.
+	 ********************************************************/
+	const recoverFocus = (shift: boolean) => {
+		const el = dialogElement()
+
+		if (!isActive.value || !el || !origamOverlayRef.value?.globalTop || !isModal()) return
+		if (el.contains(document.activeElement)) return
+
+		const tabbable = tabbableChildren(el)
+
+		;((shift ? tabbable.at(-1) : tabbable[0]) ?? el).focus({preventScroll: true})
+	}
+
 	const handleKeydown = (e: KeyboardEvent) => {
 		const el = dialogElement()
 
-		if (el && origamOverlayRef.value?.wasTopAt(e) && isModal()) trapFocus(e, el)
+		if (!el) return
+		if (origamOverlayRef.value?.wasTopAt(e) && isModal()) trapFocus(e, el)
+		if (e.key === KEYBOARD_VALUES.TAB && !e.defaultPrevented) setTimeout(recoverFocus, 0, e.shiftKey)
 	}
 
-	let returnFocusEl: HTMLElement | null = null
+	const giveFocusBack = () => {
+		if (!holdsFocus(overlayContent())) return
+
+		const target = [origamOverlayRef.value?.activatorEl, returnFocusEl].find(el => el?.isConnected)
+
+		target?.focus({preventScroll: true})
+	}
+
+	const isActivated = useActivated()
 
 	if (IN_BROWSER) {
-		watch(isActive, (val) => {
-			if (val) returnFocusEl = document.activeElement as HTMLElement | null
+		watch(() => isActivated.value && isActive.value, (val) => {
+			if (val) rememberFocus()
 			window[val ? 'addEventListener' : 'removeEventListener']('keydown', handleKeydown as EventListener)
 		}, {immediate: true})
 
-		onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
+		onBeforeUnmount(() => {
+			window.removeEventListener('keydown', handleKeydown as EventListener)
+			if (isActive.value) giveFocusBack()
+		})
 
-		watch(() => isActive.value ? overlayContent() : undefined, (el) => {
+		watch(() => isActivated.value && isActive.value ? overlayContent() : undefined, (el) => {
 			if (el) focusDialog()
 		}, {flush: 'post'})
 
@@ -290,8 +337,7 @@
 			if (val) return
 
 			await nextTick()
-			const target = origamOverlayRef.value?.activatorEl ?? returnFocusEl
-			target?.focus({preventScroll: true})
+			giveFocusBack()
 		})
 	}
 
