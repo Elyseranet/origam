@@ -560,6 +560,16 @@ export function focusableChildren (el: Element, filterByTabIndex = true) {
 }
 
 /**
+ * Whether the element bound to the listener is itself the target: a key that
+ * bubbles up from a focusable descendant (slot content) belongs to it (#614, #2050).
+ *
+ * @param e …
+ */
+export function ownsKey (e: Event) {
+    return e.target === e.currentTarget
+}
+
+/**
  * Get next element.
  *
  * @param elements  …

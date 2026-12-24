@@ -2,7 +2,7 @@ import type { ComputedRef, Ref } from 'vue'
 import { computed, useSlots } from 'vue'
 import type { IAdjacentProps } from '../../interfaces/Commons/adjacent.interface'
 import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
-import { hasEvent } from '../../utils/Commons/commons.util'
+import { hasEvent, ownsKey } from '../../utils/Commons/commons.util'
 import { useAccessibleCommand } from './accessibleCommand.composable'
 import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
 
@@ -103,6 +103,7 @@ export function useAdjacent (props: IAdjacentProps, prependIcon?: Ref | Computed
 
     const onKeydownPrepend = (e: KeyboardEvent) => {
         if (!isPrependClickable.value) return
+        if (!ownsKey(e)) return
         if (e.key !== KEYBOARD_VALUES.ENTER && e.key !== KEYBOARD_VALUES.EMPTY) return
 
         e.preventDefault()
@@ -110,6 +111,7 @@ export function useAdjacent (props: IAdjacentProps, prependIcon?: Ref | Computed
     }
     const onKeydownAppend = (e: KeyboardEvent) => {
         if (!isAppendClickable.value) return
+        if (!ownsKey(e)) return
         if (e.key !== KEYBOARD_VALUES.ENTER && e.key !== KEYBOARD_VALUES.EMPTY) return
 
         e.preventDefault()
