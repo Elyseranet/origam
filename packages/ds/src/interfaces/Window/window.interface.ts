@@ -1,5 +1,5 @@
 import type { IActiveProps } from '../Commons/active.interface'
-import type { IBgColorProps } from '../Commons/color.interface'
+import type { IBgColorProps, IColorProps } from '../Commons/color.interface'
 import type { IBorderProps } from '../Commons/border.interface'
 import type {
     ICommonsComponentEmits,
@@ -19,7 +19,7 @@ import type { TIcon } from '../../types/Icon/icon.type'
 
 import type { ComputedRef, Ref } from 'vue'
 
-export interface IWindowProps extends ICommonsComponentProps, ITagProps, IDirectionProps, IBorderProps, IPaddingProps, IMarginProps, IRoundedProps, IElevationProps, IBgColorProps, IHoverProps, IActiveProps {
+export interface IWindowProps extends ICommonsComponentProps, ITagProps, IDirectionProps, IBorderProps, IPaddingProps, IMarginProps, IRoundedProps, IElevationProps, IBgColorProps, IColorProps, IHoverProps, IActiveProps {
     continuous?: boolean,
     nextIcon?: TIcon
     prevIcon?: TIcon

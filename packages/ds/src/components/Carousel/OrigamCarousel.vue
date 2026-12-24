@@ -359,6 +359,7 @@
 					icon: props.delimiterIcon,
 					rounded: 'var(--origam-btn---border-radius-icon, 50%)',
 					bgColor: props.bgColor,
+					...(props.color ? {color: props.color} : {}),
 					size: SIZES.SMALL,
 					density: DENSITY.COMPACT
 		}
