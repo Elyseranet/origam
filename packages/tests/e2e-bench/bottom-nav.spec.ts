@@ -285,7 +285,8 @@ test.describe('OrigamBottomNav — active indicator tokens (#277)', () => {
             background: getComputedStyle(prepend).backgroundColor,
             pill: box(prepend),
             icon: box(prepend.querySelector('.origam-icon') as Element),
-            label: box(btn.querySelector('.origam-btn__content') as Element)
+            label: box(btn.querySelector('.origam-btn__content') as Element),
+            button: box(btn)
         }
     }))
 
@@ -307,14 +308,35 @@ test.describe('OrigamBottomNav — active indicator tokens (#277)', () => {
             --origam-bottom-nav---height: 80px;
         `)
         await expect.poll(async () => (await geometry(page))[0].background).toBe('rgb(232, 222, 248)')
+        // the buttons transition to their new height
+        await page.waitForTimeout(500)
         const after = await geometry(page)
         const [, , iconWidth, iconHeight] = after[0].icon
 
         expect(after[0].pill.slice(2)).toEqual([iconWidth + 40, iconHeight + 8])
         // pill bottom to label top = the gap token; both items stay aligned; icons keep their size
         expect(after[0].label[1] - (after[0].pill[1] + after[0].pill[3])).toBe(4)
+        expect(after[0].pill[1], 'the pill stays inside its item').toBeGreaterThanOrEqual(after[0].button[1])
         expect([after[1].icon[1], after[1].label[1]]).toEqual([after[0].icon[1], after[0].label[1]])
         expect(after.map(b => b.icon.slice(2))).toEqual(before.map(b => b.icon.slice(2)))
         expect(after[1].background).toBe('rgba(0, 0, 0, 0)')
+    })
+
+    test('an icon-only item gets the pill behind its icon', async ({ page }) => {
+        await openBench(page, instance('OrigamBottomNav', {
+            modelValue: true,
+            active: false,
+            items: [{ icon: 'mdi-home', active: true }, { icon: 'mdi-heart' }]
+        }))
+        await themeTokens(page, `
+            --origam-bottom-nav__indicator---background-color: rgb(232, 222, 248);
+            --origam-bottom-nav__indicator---padding-block: 4px;
+            --origam-bottom-nav__indicator---padding-inline: 20px;
+        `)
+        const contents = page.locator('.origam-bottom-nav .origam-btn__content')
+
+        await expect(contents.first()).toHaveCSS('background-color', 'rgb(232, 222, 248)')
+        await expect(contents.first()).toHaveCSS('padding', '4px 20px')
+        await expect(contents.nth(1)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     })
 })
