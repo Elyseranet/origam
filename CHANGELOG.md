@@ -59,6 +59,8 @@ Les lignes d'`OrigamMenu` portent `role="menuitem"` au lieu de `listitem`, et le
 - `OrigamBottomNav` : la prop `variant` s'applique à ses boutons, et le jeton `--origam-bottom-nav__icon---size` règle la taille des icônes (#277).
 - `OrigamCommandPalette` annonce le nombre de résultats (#2059).
 - Le calendrier d'`OrigamDatePicker` se parcourt au clavier : flèches, Début, Fin, Page précédente et Page suivante (#2058).
+- `OrigamDatePickerMonth` déclare `update:month` et `update:year`, émis quand le clavier change de mois (#2058).
+- Le composable `useActivated` indique si un `<KeepAlive>` parent a désactivé le composant (#2052).
 
 ### Fixed
 - Entrée et Espace déclenchent un bouton placé dans un slot `prepend` ou `append`, dont le bouton de fermeture d'`OrigamDialog` (#2050).
@@ -71,6 +73,7 @@ Les lignes d'`OrigamMenu` portent `role="menuitem"` au lieu de `listitem`, et le
 - Échap dans le popup d'`OrigamDatePickerField` ou d'`OrigamColorPickerField` rend le focus au champ (#2058).
 - `OrigamDrawer` respecte `prefers-reduced-motion`. Le popup des exigences d'`OrigamPasswordField` est relié à son champ. La liste d'`OrigamSelect` a un nom (#2059).
 - `OrigamOtpInputField` : `readonly` bloque réellement la saisie (#752).
+- Un overlay ouvert libère le défilement et le clavier quand un `<KeepAlive>` le désactive, et rend le focus s'il est démonté encore ouvert (#2051, #2052).
 
 ### Changed
 - **Changement de rendu, mode clair** : les bordures du thème Origam sont plus visibles (`border---default` passe de 8 % de noir à `#a3a3a3`), ainsi que les fonds `primary` subtil et `ghost` au survol. Le contraste des textes posés dessus dépasse maintenant 4,5:1 (#793).

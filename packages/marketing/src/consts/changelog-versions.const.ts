@@ -23,7 +23,7 @@ export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
         type: 'minor',
         breaking: true,
         summaryKey: 'changelog.versions.v2510.summary',
-        summaryFallback: '7 additions, 7 changes, 10 fixes and 3 breaking or removed items. See the full changelog for detail.',
+        summaryFallback: '9 additions, 7 changes, 11 fixes and 3 breaking or removed items. See the full changelog for detail.',
         highlights: [
             { type: 'deprecated', textKey: 'changelog.versions.v2510.h1', textFallback: '67 props sans effet sont retirées' },
             { type: 'deprecated', textKey: 'changelog.versions.v2510.h2', textFallback: 'le slot #action d\'OrigamSnackbar reçoit une ref' },
