@@ -600,14 +600,16 @@ export function trapFocus (e: KeyboardEvent, el: HTMLElement) {
  *
  * @description
  * Whether a layer fills the whole viewport, i.e. is not confined to a box of
- * the page (`contained`, or `attach` into a containing block).
+ * the page (`contained`, or `attach` into a containing block). One pixel of
+ * slack: at a fractional device scale the rect (633.64) misses the rounded
+ * `clientHeight` (634).
  ********************************************************/
 export function coversViewport (el: Element) {
     const rect = el.getBoundingClientRect()
 
-    return rect.top <= 0 && rect.left <= 0 &&
-        rect.right >= document.documentElement.clientWidth &&
-        rect.bottom >= document.documentElement.clientHeight
+    return rect.top <= 1 && rect.left <= 1 &&
+        rect.right >= document.documentElement.clientWidth - 1 &&
+        rect.bottom >= document.documentElement.clientHeight - 1
 }
 
 /**
