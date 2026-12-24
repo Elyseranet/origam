@@ -1880,15 +1880,15 @@
       "source": "types"
     },
     {
-      "name": "loader",
-      "label": "loader",
-      "slotPropsType": "any",
-      "source": "types"
-    },
-    {
       "name": "activator",
       "label": "activator",
       "slotPropsType": "{ props: Record<string, unknown>; }",
+      "source": "types"
+    },
+    {
+      "name": "loader",
+      "label": "loader",
+      "slotPropsType": "any",
       "source": "types"
     },
     {
