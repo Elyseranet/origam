@@ -106,7 +106,7 @@
 	import type { IDrawerProps, IDrawerEmits, IDrawerSlots } from '../../interfaces/Drawer/drawer.interface'
 
 
-	import { focusableChildren, int } from '../../utils/Commons/commons.util'
+	import { int, trapFocus } from '../../utils/Commons/commons.util'
 
 	/*********************************************************
 	 * inheritAttrs — #916 / #853
@@ -302,21 +302,7 @@
 			isActive.value = false
 			return
 		}
-		const el = rootEl.value
-		if (e.key !== KEYBOARD_VALUES.TAB || !el) return
-
-		const focusable = focusableChildren(el)
-		const first = focusable[0] ?? el
-		const last = focusable.at(-1) ?? el
-		const outside = !el.contains(document.activeElement) || document.activeElement === el
-
-		if (e.shiftKey && (document.activeElement === first || outside)) {
-			e.preventDefault()
-			last.focus()
-		} else if (!e.shiftKey && (document.activeElement === last || (outside && !focusable.length))) {
-			e.preventDefault()
-			first.focus()
-		}
+		if (rootEl.value) trapFocus(e, rootEl.value)
 	}
 
 	if (IN_BROWSER) {

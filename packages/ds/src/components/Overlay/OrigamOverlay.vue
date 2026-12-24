@@ -461,6 +461,7 @@
 		contentEl,
 		globalTop,
 		localTop,
+		wasTopAt,
 		updateLocation,
 		filterProps,
 		css,

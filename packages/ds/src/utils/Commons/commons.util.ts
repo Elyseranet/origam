@@ -23,6 +23,7 @@ import {
 import { IN_BROWSER, ON_REGEX } from '../../consts/Commons/commons.const'
 
 import { FOCUS_LOCATION } from '../../enums/Commons/commons.enum'
+import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 
 import { TClientPosition, TFn, TFocusLocation, TNotAUnion, TSelectItemKey, TTemplateRef, TWrapInArrayResult } from '../../types/Commons/commons.type'
 import { getLifeCycleTarget } from './getCurrentInstance.util'
@@ -567,6 +568,44 @@ export function focusableChildren (el: Element, filterByTabIndex = true) {
  */
 export function ownsKey (e: Event) {
     return e.target === e.currentTarget
+}
+
+/**
+ * Keeps `Tab` inside `el`, looping in both directions. `el` itself holding the
+ * focus counts as "outside"; with nothing focusable it keeps the focus (#1454, #2051).
+ *
+ * @param e  …
+ * @param el …
+ */
+export function trapFocus (e: KeyboardEvent, el: HTMLElement) {
+    if (e.key !== KEYBOARD_VALUES.TAB) return
+
+    const focusable = focusableChildren(el)
+    const first = focusable[0] ?? el
+    const last = focusable.at(-1) ?? el
+    const outside = !el.contains(document.activeElement) || document.activeElement === el
+
+    if (e.shiftKey && (document.activeElement === first || outside)) {
+        e.preventDefault()
+        last.focus()
+    } else if (!e.shiftKey && (document.activeElement === last || (outside && !focusable.length))) {
+        e.preventDefault()
+        first.focus()
+    }
+}
+
+/**
+ * Whether a layer fills the whole viewport, i.e. is not confined to a box of
+ * the page (`contained`, or `attach` into a containing block).
+ *
+ * @param el …
+ */
+export function coversViewport (el: Element) {
+    const rect = el.getBoundingClientRect()
+
+    return rect.top <= 0 && rect.left <= 0 &&
+        rect.right >= document.documentElement.clientWidth &&
+        rect.bottom >= document.documentElement.clientHeight
 }
 
 /**
