@@ -1479,19 +1479,6 @@
       "control": "text",
       "description": "Line-height token. Maps to `--origam-font__lineHeight---{lineHeight}`\n(none 1 · tight 1.25 · snug 1.375 · normal 1.5 · relaxed 1.625 · loose 2).\nWhen unset, the component keeps its theme line-height.",
       "source": "types"
-    },
-    {
-      "name": "ripple",
-      "label": "ripple",
-      "tsType": "boolean | { class: string; } | undefined",
-      "runtimeType": [
-        "Boolean",
-        "Object"
-      ],
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
     }
   ],
   "events": [

@@ -8,13 +8,12 @@ import type {
     IFieldSlots
 } from '../Field/field.interface'
 import type {
-    IInputProps,
     IInputSlots
 } from '../Input/input.interface'
 import type { IInputVariantProps } from '../Commons/variant.interface'
 import type { ITypographyProps } from '../Commons/typography.interface'
 
-import type { TOtpInputFieldType } from '../../types/OtpInputField/otp-input-field.type'
+import type { TOtpInputFieldInputProps, TOtpInputFieldType } from '../../types/OtpInputField/otp-input-field.type'
 
 /*********************************************************
  * IOtpInputFieldProps — typography surface narrowed (issue #501)
@@ -53,7 +52,7 @@ import type { TOtpInputFieldType } from '../../types/OtpInputField/otp-input-fie
  * → `IAdjacentInnerProps`, reach `<origam-field>` via `fieldProps()`, and were
  * measured PRESENT in the same sweep.
  ********************************************************/
-export interface IOtpInputFieldProps extends Omit<IFieldProps, 'fontFamily' | 'fontWeight' | 'lineHeight' | 'letterSpacing'>, Omit<IInputProps, 'fontFamily' | 'fontWeight' | 'lineHeight' | 'letterSpacing' | 'prependIcon' | 'appendIcon' | 'prependAvatar' | 'appendAvatar' | 'prependAriaLabel' | 'appendAriaLabel'>, IInputVariantProps, Pick<ITypographyProps, 'fontSize'> {
+export interface IOtpInputFieldProps extends Omit<IFieldProps, 'fontFamily' | 'fontWeight' | 'lineHeight' | 'letterSpacing'>, TOtpInputFieldInputProps, IInputVariantProps, Pick<ITypographyProps, 'fontSize'> {
     autofocus?: boolean
     divider?: string
     focusAll?: boolean

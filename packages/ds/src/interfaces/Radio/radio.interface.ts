@@ -1,4 +1,4 @@
-import type { IActiveProps } from '../Commons/active.interface'
+import type { TRadioActiveProps } from '../../types/Radio/radio.type'
 import type { IAdjacentSlots } from '../Commons/adjacent.interface'
 import type { IBorderProps } from '../Commons/border.interface'
 import type {
@@ -19,7 +19,7 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ISelectionControlSlots } from '../SelectionControl/selection-control.interface'
 import type { TIcon } from '../../types/Icon/icon.type'
 
-export interface IRadioProps extends ICommonsComponentProps, IInputProps, IRadioBtnProps, IDensityProps, IPaddingProps, IMarginProps, IRoundedProps, IColorProps, IBorderProps, IElevationProps, IActiveProps, IHoverProps {
+export interface IRadioProps extends ICommonsComponentProps, IInputProps, IRadioBtnProps, IDensityProps, IPaddingProps, IMarginProps, IRoundedProps, IColorProps, IBorderProps, IElevationProps, TRadioActiveProps, IHoverProps {
 
 }
 

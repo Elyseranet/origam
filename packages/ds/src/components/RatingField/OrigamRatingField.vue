@@ -36,7 +36,6 @@
 
 				<div class="origam-rating-field__empty">
 					<origam-rating-field-item
-							:index="-1"
 							:length="length"
 							:show-star="false"
 							:value="0"
@@ -80,14 +79,12 @@
 							<template v-if="halfIncrements">
 								<origam-rating-field-item
 										:checked="isChecked(range - 0.5)"
-										:index="index * 2"
 										:length="length"
 										:value="range - 0.5"
 										v-bind="{...itemState[index * 2], ...eventState[(index * 2) + 1]}"
 								/>
 								<origam-rating-field-item
 										:checked="isChecked(range)"
-										:index="(index * 2) + 1"
 										:length="length"
 										:value="range"
 										v-bind="{...itemState[(index * 2) + 1], ...eventState[(index * 2) + 2]}"
@@ -96,7 +93,6 @@
 							<template v-else>
 								<origam-rating-field-item
 										:checked="isChecked(range)"
-										:index="index"
 										:length="length"
 										:value="range"
 										v-bind="{...itemState[index], ...eventState[index + 1]}"

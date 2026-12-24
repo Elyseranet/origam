@@ -15,17 +15,6 @@
       "source": "types"
     },
     {
-      "name": "index",
-      "label": "index",
-      "tsType": "number | undefined",
-      "runtimeType": "Number",
-      "required": false,
-      "defaultValue": -1,
-      "hasFactoryDefault": false,
-      "control": "number",
-      "source": "types"
-    },
-    {
       "name": "value",
       "label": "value",
       "tsType": "number",
@@ -33,16 +22,6 @@
       "required": true,
       "hasFactoryDefault": false,
       "control": "number",
-      "source": "types"
-    },
-    {
-      "name": "label",
-      "label": "label",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
       "source": "types"
     },
     {
