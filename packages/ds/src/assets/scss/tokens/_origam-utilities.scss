@@ -17,8 +17,8 @@
 /* These global helpers reference CSS variables emitted in   */
 /* primitive.css / light.css / dark.css. They are intended   */
 /* to be loaded BEFORE component-scoped SCSS so that         */
-/* `.origam-btn--variant-flat` (specificity 0,1,0) can       */
-/* override `.origam--bg-primary` (also 0,1,0) via cascade   */
+/* a component default (`.origam-btn`, specificity 0,1,0)    */
+/* overrides `.origam--bg-primary` (also 0,1,0) via cascade  */
 /* order. Bundlers preserve import order; do not move this   */
 /* import below the component layer.                         */
 

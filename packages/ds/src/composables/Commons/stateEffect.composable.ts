@@ -179,7 +179,6 @@ export function useStateEffect (
     // When a status is active, drop the consumer's foreground so the bg
     // intent auto-pairs its own contrasting text, and force the bg intent.
     const isPresetBg = computed(() => isPreset('bgColor') && baseBgColor.value === props.bgColor)
-    // A preset foreground also yields to an explicit background, which pairs its own.
     const isPresetColorYielding = computed(() => {
         return !!baseBgColor.value && !isPresetBg.value && isPreset('color') && baseColor.value === props.color
     })

@@ -12,7 +12,7 @@ import type { TOpacity } from '../../types/Commons/opacity.type'
  * primitive ladder it resolves against already existed before the
  * interface did: `--origam-opacity---{0,12,26,32,50,60,70,87,100}`,
  * declared in `assets/css/tokens/primitive.css` and its SCSS twin, and
- * already read by `OrigamBtn`'s `--variant-plain` rule
+ * already read by `OrigamBtn`'s `plain` preset
  * (`opacity: var(--origam-btn---opacity-plain, var(--origam-opacity---70))`).
  * ADR-005's D6 proposed "add `IOpacityProps` + a token group"; only the
  * first half was missing. Declaring a second ladder would have been the

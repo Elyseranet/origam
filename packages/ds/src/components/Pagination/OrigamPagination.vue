@@ -1003,43 +1003,10 @@
 			);
 		}
 
-		// The `--origam-btn---background-color` derivation above (and the
-		// hover rule before it) can NEVER visually apply in uncolored/ghost
-		// mode. The origam baseline theme (packages/ds/src/themes/
-		// origam.theme.ts, since 9a082b90) sets `'origam-btn': { variant:
-		// 'text', size: 'small' }` as the default for every Btn that doesn't
-		// receive an explicit `variant` prop — which is exactly this
-		// branch's inner buttons (`variant: baseBg ? VARIANT.FLAT :
-		// undefined`, undefined here). `.origam-btn--variant-text` then
-		// unconditionally forces `background-color: transparent !important`
-		// — a deliberate, tested contract (btn.spec.ts:591, "--variant-text:
-		// background-color declaration is transparent !important"), NOT a
-		// bug this component may work around by feeding the CSS var a
-		// different value. Confirmed: overriding
-		// `--origam-btn---background-color` here has zero visual effect
-		// on a text-variant button, on any engine.
-		//
-		// Before 9a082b90 introduced that theme default, these inner
-		// buttons had no forced variant and the color-mix background fill
-		// genuinely worked (cb10d654's commit message recorded the
-		// then-correct `color(srgb 0 0 0 / 0.3)` result for this exact
-		// case) — the theme change silently broke it, reproducing the
-		// exact "indistinguishable active page" defect this file's
-		// user-reported origin (652a770e) was fixed for.
-		//
-		// The only mechanism that CAN still paint a text-variant button is
-		// its own `.origam-btn__overlay` — a separate absolutely-positioned
-		// element Btn itself uses for native hover/active feedback, exempt
-		// from the `--variant-text` rule (which only targets `.origam-btn`
-		// itself). Its default `background-color` token
-		// (`--origam-color__overlay---scrim`) is WHITE in the light theme
-		// (verified via getComputedStyle) — useless for a darkening effect
-		// — so paint it with the same neutral-200 target color instead, at
-		// full opacity, which composites to exactly the intended
-		// rgb(230, 230, 230) over the (transparent) resting surface.
-		// #1278 — superseded: the neutral active page is a `flat` btn (see `items`), so the
-		// fill is the btn's own background and `v-contrast` measures it. The overlay no
-		// longer carries the fill.
+		// #1278 — the neutral active page is a `flat` btn (see `items`), so the fill is
+		// the btn's own background and `v-contrast` measures it. A `text` btn (the theme
+		// default) could not carry it: its variant preset keeps the background transparent
+		// whatever `--origam-btn---background-color` says. The overlay carries no fill.
 		&:not(&--colored) &__item--is-active :deep(.origam-btn) {
 			--origam-btn---background-color: var(
 				--origam-pagination__item--is-active---background-color,

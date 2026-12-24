@@ -832,6 +832,10 @@
   --origam-btn---border-width-ghost: var(--origam-border__width---thin);
   --origam-btn---border-compensation: 0px;
   --origam-btn---backdrop-filter-ghost: blur(8px);
+  --origam-btn---background-color-ghost: initial;
+  --origam-btn---border-color-ghost: initial;
+  --origam-btn---box-shadow-ghost: initial;
+  --origam-btn--ghost---color: initial;
   --origam-btn---transition-duration: var(--origam-motion__duration---slow);
   --origam-btn---transition-easing: var(--origam-motion__easing---standard);
   --origam-btn-group---border-width: var(--origam-btn---border-width, 0);

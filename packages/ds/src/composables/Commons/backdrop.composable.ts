@@ -29,7 +29,7 @@ type TResolvedBackdrop = { rung: string | null, length: string }
  * ⛔ `false` / `null` / `undefined` return `null` so NOTHING is emitted —
  * deliberately not `backdrop-filter: none`. An emitted `none` is a valid
  * declaration, so it would win the cascade over a component's own
- * `--variant-ghost` rule and ERASE a blur the component painted for
+ * rule (Btn's base rule paints the `ghost` blur) and ERASE a blur painted for
  * itself. That is the exact failure mode #813 measured on `box-shadow`,
  * where a losing-at-computed-value-time declaration destroyed the shadow
  * the component already had.

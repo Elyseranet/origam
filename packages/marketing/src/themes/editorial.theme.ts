@@ -313,10 +313,9 @@ export const editorialLightTheme: IOrigamTheme = {
         // Hooks vérifiés : OrigamPagination.vue:783-795.
         // ⚠️ CONFLIT VÉRIFIÉ (Playwright, computed-style) : le radius et la
         // couleur de texte actifs sont corrects, mais le BACKGROUND actif
-        // est intercepté par une règle GLOBALE `!important` sur
-        // `.origam-btn--variant-outlined.origam-btn--active` (OrigamBtn.vue:729,
-        // `background-color: var(--origam-btn---background-color-active, …)
-        // !important`) — la même règle qui sert le fond du toggle Light|Dark
+        // est celui du preset `outlined` à l'état actif (`BTN_VARIANT_PRESETS`,
+        // `--origam-btn---background-color-active`) — le même qui sert le fond
+        // du toggle Light|Dark
         // (cf. commentaire `--origam-btn---background-color-active` plus haut).
         // Comme editorial définit ce token = bgSubtle (tint léger), l'item
         // actif de la pagination hérite du MÊME tint léger au lieu de l'aplat

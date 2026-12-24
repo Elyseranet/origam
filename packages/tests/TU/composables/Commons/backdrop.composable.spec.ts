@@ -101,3 +101,29 @@ describe('useBackdrop — reactivity', () => {
         expect(api().backdropClasses.value).toEqual(['origam--backdrop-blur-xl'])
     })
 })
+
+describe('useBackdrop — backdropFilter, the free-form value (#1027)', () => {
+    const stylesOf = (props: IBackdropProps) => {
+        let styles: Array<string> = []
+        mount(defineComponent({
+            name: 'OrigamBackdropFilterHost',
+            setup () {
+                styles = useBackdrop(props).backdropStyles.value
+                return () => h('div')
+            }
+        }))
+
+        return styles
+    }
+
+    it('is emitted verbatim, with its -webkit- twin', () => {
+        expect(stylesOf({ backdropFilter: 'saturate(180%) blur(20px)' })).toEqual([
+            'backdrop-filter: saturate(180%) blur(20px)',
+            '-webkit-backdrop-filter: saturate(180%) blur(20px)'
+        ])
+    })
+
+    it('gives way to backdropBlur', () => {
+        expect(stylesOf({ backdropBlur: '6px', backdropFilter: 'blur(20px)' })[0]).toBe('backdrop-filter: blur(6px)')
+    })
+})

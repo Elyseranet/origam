@@ -193,6 +193,46 @@
       "source": "types"
     },
     {
+      "name": "backdropBlur",
+      "label": "backdropBlur",
+      "tsType": "TBackdropBlur | undefined",
+      "runtimeType": [
+        "Boolean",
+        "Number",
+        "String"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "description": "backdropBlur",
+      "source": "types"
+    },
+    {
+      "name": "backdropFilter",
+      "label": "backdropFilter",
+      "tsType": "string | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "description": "backdropFilter",
+      "source": "types"
+    },
+    {
+      "name": "opacity",
+      "label": "opacity",
+      "tsType": "TOpacity | undefined",
+      "runtimeType": [
+        "Number",
+        "String"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "description": "opacity",
+      "source": "types"
+    },
+    {
       "name": "border",
       "label": "border",
       "tsType": "string | number | boolean | TDirectionBoth[] | undefined",

@@ -703,7 +703,17 @@
 			min-height: var(--origam-btn---min-height, calc(var(--origam-btn---height, 36px) + var(--origam-btn---density, 0px)));
 			max-height: var(--origam-btn---max-height, 100%);
 
-			// #1027 — `--origam-btn---preset-*` : ce que pose le preset du `variant` (voir `useVariantPreset`).
+			// #1027 — what the `variant` preset paints (`useVariantPreset`). `initial`: a nested button must not inherit its parent's.
+			--origam-btn---preset-background-color: initial;
+			--origam-btn---preset-color: initial;
+			--origam-btn---preset-border-width: initial;
+			--origam-btn---preset-border-style: initial;
+			--origam-btn---preset-border-color: initial;
+			--origam-btn---preset-box-shadow: initial;
+			--origam-btn---preset-opacity: initial;
+			--origam-btn---preset-backdrop-filter: initial;
+			--origam-btn---preset-font-weight: initial;
+
 			background-color: var(--origam-btn---preset-background-color, var(--origam-btn---background-color, rgb(230, 230, 230)));
 			color: var(--origam-btn---preset-color, var(--origam-btn---color, rgba(30, 30, 30, 0.87)));
 			box-shadow: var(--origam-btn---preset-box-shadow, none);

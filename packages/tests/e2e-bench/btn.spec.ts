@@ -70,13 +70,8 @@ test.describe('OrigamBtn', () => {
             // which pins `'origam-btn': { variant: 'text', size: 'small' }`
             // (packages/ds/src/themes/origam.theme.ts, since commit 9a082b90
             // "sobre-as-default theme, per-component defaults" — dated AFTER
-            // this test was written). `.origam-btn--variant-text` forces
-            // `background-color: transparent !important` — a deliberate,
-            // older rule (2026-04-26) already guarded by the dedicated
-            // "--variant-text: background-color declaration is transparent
-            // !important" spec further down this file. So the LIVE btn is
-            // always transparent here, by design, regardless of whether the
-            // bgColor token itself resolves correctly.
+            // this test was written). An explicit `bgColor` beats that
+            // variant's preset ("Variant presets" below).
             //
             // Probe the token in isolation instead: a bare element carrying
             // only the origam--bg-primary utility class (no variant modifier)
@@ -400,80 +395,76 @@ test.describe('OrigamBtn', () => {
     })
 
     // ------------------------------------------------------------------ //
-    // VARIANT SCSS classes                                                 //
+    // VARIANT PRESETS (#1027)                                              //
     // ------------------------------------------------------------------ //
 
-    test.describe('Variant SCSS rules', () => {
-        test('--variant-outlined: adds border-style solid from the scoped rule', async ({ page }) => {
-            // The outlined rule adds border-style via the scoped CSS selector.
-            // We verify the border declaration (the reliable headless-assertable part).
-            //
-            // NOTE on background-color: the rule does declare `background-color: transparent
-            // !important`, which wins over the component's own bg rule. However,
-            // getComputedStyle() returns the resolved painted color — if the parent container
-            // has a background, "transparent" propagates the parent's color through and the
-            // computed value is NOT rgba(0,0,0,0) but the parent's bg. This is correct CSS
-            // behaviour, not a bug. Asserting the computed bg in a sandbox with an opaque
-            // parent would produce a false negative. We therefore assert border-style only.
-            const sandbox = await openBench(page, VARIANT[2])
-            const btn = sandbox.locator('.origam-btn').first()
-            await expect(btn).toBeVisible({ timeout: 12000 })
-            const borderStyle = await btn.evaluate(el => {
-                el.classList.add('origam-btn--variant-outlined')
-                return getComputedStyle(el).borderTopStyle
-            })
-            expect(borderStyle).toBe('solid')
+    test.describe('Variant presets', () => {
+        const LONGHANDS = ['background-color', 'color', 'border-top-width', 'border-top-style', 'border-top-color', 'box-shadow', 'opacity', 'font-weight', 'backdrop-filter', '-webkit-backdrop-filter', 'padding-left']
+        const read = (page: Page, id: string) => page.locator(`#${id}`).evaluate(
+            (el, keys) => Object.fromEntries(keys.map((key) => [key, getComputedStyle(el).getPropertyValue(key)])),
+            LONGHANDS
+        )
+        const scene = (id: string, props: IPlaygroundInstance['props']) => btn({ text: 'Button', id, ...props }, { id })
+
+        test('each variant paints what its preset says', async ({ page }) => {
+            await openBench(page, ['text', 'elevated', 'outlined', 'plain', 'ghost', 'flat'].map((variant) => scene(`b-${variant}`, { variant })))
+            await expect(page.locator('#b-text')).toBeVisible()
+
+            const transparent = 'rgba(0, 0, 0, 0)'
+            expect((await read(page, 'b-text'))['background-color']).toBe(transparent)
+            expect((await read(page, 'b-elevated'))['box-shadow']).not.toBe('none')
+            expect((await read(page, 'b-plain'))).toMatchObject({ 'background-color': transparent, 'opacity': '0.7' })
+            expect((await read(page, 'b-outlined'))).toMatchObject({ 'background-color': transparent, 'border-top-width': '1px', 'border-top-style': 'solid' })
+            expect((await read(page, 'b-ghost'))['box-shadow']).not.toBe('none')
+            expect((await read(page, 'b-flat'))['background-color']).not.toBe(transparent)
         })
 
-        test('--variant-outlined: background-color declaration is transparent !important (stylesheet inspection)', async ({ page }) => {
-            // Directly inspect the stylesheet to verify the SCSS compiled correctly.
-            // This tests the rule's existence and priority, not the painted color.
-            const sandbox = await openBench(page, VARIANT[2])
-            const btn = sandbox.locator('.origam-btn').first()
-            await expect(btn).toBeVisible({ timeout: 12000 })
-            const ruleCheck = await btn.evaluate(el => {
-                el.classList.add('origam-btn--variant-outlined')
-                for (const sheet of document.styleSheets) {
-                    try {
-                        for (const rule of sheet.cssRules) {
-                            if (rule.selectorText && el.matches(rule.selectorText)) {
-                                const bg = rule.style?.getPropertyValue('background-color')
-                                const priority = rule.style?.getPropertyPriority('background-color')
-                                if (bg === 'transparent' && priority === 'important') {
-                                    return true
-                                }
-                            }
-                        }
-                    } catch { /* unreadable cross-origin stylesheet — skip */ }
-                }
-                return false
-            })
-            expect(ruleCheck, 'variant-outlined rule must have background-color: transparent !important').toBe(true)
+        test('an explicit prop beats the preset', async ({ page }) => {
+            const red = 'rgb(255, 0, 0)'
+            await openBench(page, [
+                ...['text', 'tonal', 'outlined', 'plain', 'ghost'].map((variant) => scene(`bg-${variant}`, { variant, bgColor: red })),
+                scene('border', { variant: 'outlined', border: '4px dashed', borderColor: red }),
+                scene('opacity', { variant: 'plain', opacity: 0.3 }),
+                scene('shadow', { variant: 'ghost', elevation: 'none' }),
+                scene('blur', { variant: 'ghost', backdropFilter: 'blur(3px)' })
+            ])
+            await expect(page.locator('#blur')).toBeVisible()
+
+            for (const variant of ['text', 'tonal', 'outlined', 'plain', 'ghost']) {
+                expect((await read(page, `bg-${variant}`))['background-color'], variant).toBe(red)
+            }
+            expect(await read(page, 'border')).toMatchObject({ 'border-top-width': '4px', 'border-top-style': 'dashed', 'border-top-color': red })
+            expect((await read(page, 'opacity')).opacity).toBe('0.3')
+            expect((await read(page, 'shadow'))['box-shadow']).toMatch(/^(none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/)
+            const blur = await read(page, 'blur')
+            expect(blur['backdrop-filter'] || blur['-webkit-backdrop-filter']).toBe('blur(3px)')
         })
 
-        // #1222 — plus de `!important` : l'etat actif doit pouvoir peindre (btn-text-active.spec.ts).
-        test('--variant-text: background-color declaration is transparent, NOT !important (stylesheet inspection)', async ({ page }) => {
-            const sandbox = await openBench(page, VARIANT[2])
-            const btn = sandbox.locator('.origam-btn').first()
-            await expect(btn).toBeVisible({ timeout: 12000 })
-            const ruleCheck = await btn.evaluate(el => {
-                el.classList.add('origam-btn--variant-text')
-                for (const sheet of document.styleSheets) {
-                    try {
-                        for (const rule of sheet.cssRules) {
-                            if (rule.selectorText && el.matches(rule.selectorText)) {
-                                const bg = rule.style?.getPropertyValue('background-color')
-                                const priority = rule.style?.getPropertyPriority('background-color')
-                                if (bg === 'transparent' && priority === '') {
-                                    return true
-                                }
-                            }
-                        }
-                    } catch { /* unreadable cross-origin stylesheet — skip */ }
-                }
-                return false
-            })
-            expect(ruleCheck, 'variant-text rule must have background-color: transparent without !important').toBe(true)
+        test('the variant class is emitted and carries no DS style', async ({ page }) => {
+            const variants = ['flat', 'text', 'elevated', 'tonal', 'outlined', 'plain', 'ghost']
+            await openBench(page, variants.map((variant) => scene(`c-${variant}`, { variant })))
+            await expect(page.locator('#c-ghost')).toBeVisible()
+
+            for (const variant of variants) {
+                await expect(page.locator(`#c-${variant}`)).toHaveClass(new RegExp(`origam-btn--variant-${variant}`))
+                const [before, after] = await page.locator(`#c-${variant}`).evaluate((el, [name, keys]) => {
+                    const snap = () => (keys as string[]).map((key) => getComputedStyle(el).getPropertyValue(key)).join('|')
+                    const seen = snap()
+                    el.classList.remove(`origam-btn--variant-${name}`)
+
+                    return [seen, snap()]
+                }, [variant, LONGHANDS] as const)
+                expect(after, variant).toBe(before)
+            }
+        })
+
+        // A preset paints at the weight of a stylesheet default: `useStyle` would write it on `#id`.
+        test('a consumer class still restyles a preset button', async ({ page }) => {
+            await openBench(page, [scene('css', { variant: 'outlined', class: 'app-button' })])
+            await expect(page.locator('#css')).toBeVisible()
+            await page.addStyleTag({ content: '.app .app-button, body .app-button { background-color: rgb(1, 2, 3); border-color: rgb(4, 5, 6); }' })
+
+            expect(await read(page, 'css')).toMatchObject({ 'background-color': 'rgb(1, 2, 3)', 'border-top-color': 'rgb(4, 5, 6)' })
         })
     })
     // #1736 — `overlay: false` switches the state veil off (hover, focus-visible, active).

@@ -90,7 +90,7 @@
 	const slotDefaults = computed(() => ({
 		'origam-btn': omitUndefined({
 			// `variant` is the ONE deliberate exception, kept unconditional:
-			// `--variant-text` (the group's own root default, and every
+			// `text` (the group's own root default, and every
 			// child's own component default) stays transparent when active —
 			// only `outlined`/`tonal` paint a filled surface on the selected
 			// segment (see "Variant states" in OrigamBtn.vue).
@@ -269,6 +269,15 @@
 			// border.
 			box-sizing: border-box;
 			height: calc(var(--origam-btn-group---height, 36px) + var(--origam-btn-group---density, 0px));
+
+			// #1027 — what the `variant` preset paints (`useVariantPreset`); `initial`: not inherited.
+			--origam-btn-group---preset-background-color: initial;
+			--origam-btn-group---preset-color: initial;
+			--origam-btn-group---preset-border-width: initial;
+			--origam-btn-group---preset-border-style: initial;
+			--origam-btn-group---preset-border-color: initial;
+			--origam-btn-group---preset-box-shadow: initial;
+			--origam-btn-group---preset-backdrop-filter: initial;
 
 			border-width: var(--origam-btn-group---preset-border-width, var(--origam-btn-group---border-width));
 			border-style: var(--origam-btn-group---preset-border-style, var(--origam-btn-group---border-style));

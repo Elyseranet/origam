@@ -504,7 +504,7 @@
 
         /*
          * ⚠️ MEASURED DS GAP, not a preference. The DS already ships a selected
-         * state for outlined buttons (`&--variant-outlined &--active`), but it
+         * state for outlined buttons (its variant preset), but it
          * fills with `var(--origam-btn---background-color-active,
          * var(--origam-btn---background-color))`, and only `editorial` and
          * `material` declare the `-active` half. On `geek` the fallback resolves
