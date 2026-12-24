@@ -207160,35 +207160,35 @@
               {
                 "type": "color",
                 "value": "var(--origam-color__surface---default)",
-                "tokenPath": "--origam-snackbar-group__item---background-color",
+                "tokenPath": "--origam-snackbar-item---background-color",
                 "descriptionKey": "components.snackbar_item.tokens.background_color",
                 "descriptionFallback": "Default background color. Intent variants reference feedback tokens."
               },
               {
                 "type": "dimension",
                 "value": "var(--origam-radius---md)",
-                "tokenPath": "--origam-snackbar-group__item---border-radius",
+                "tokenPath": "--origam-snackbar-item---border-radius",
                 "descriptionKey": "components.snackbar_item.tokens.border_radius",
                 "descriptionFallback": "Corner radius of the item card."
               },
               {
                 "type": "shadow",
-                "value": "var(--origam-shadow---md)",
-                "tokenPath": "--origam-snackbar-group__item---box-shadow",
+                "value": "0 4px 12px rgba(0, 0, 0, 0.12)",
+                "tokenPath": "--origam-snackbar-item---box-shadow",
                 "descriptionKey": "components.snackbar_item.tokens.box_shadow",
                 "descriptionFallback": "Elevation shadow applied to the card."
               },
               {
                 "type": "fontWeight",
                 "value": "var(--origam-font__weight---semibold)",
-                "tokenPath": "--origam-snackbar-group__item---title-font-weight",
+                "tokenPath": "--origam-snackbar-item__title---font-weight",
                 "descriptionKey": "components.snackbar_item.tokens.title_font_weight",
                 "descriptionFallback": "Font weight of the title text."
               },
               {
                 "type": "number",
-                "value": "0.85",
-                "tokenPath": "--origam-snackbar-group__item---message-opacity",
+                "value": "1",
+                "tokenPath": "--origam-snackbar-item__message---opacity",
                 "descriptionKey": "components.snackbar_item.tokens.message_opacity",
                 "descriptionFallback": "Opacity of the message text."
               }
