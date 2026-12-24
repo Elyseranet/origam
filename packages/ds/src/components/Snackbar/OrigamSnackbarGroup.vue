@@ -12,6 +12,7 @@
       :style="stackStyles"
       role="region"
       v-bind="{ ...$attrs }"
+      v-on="holdListeners"
     >
       <transition-group
         :name="transitionName"
@@ -42,7 +43,7 @@
   lang="ts"
   setup
 >
-  import { computed, ref, StyleValue, watch } from 'vue'
+  import { computed, onBeforeUnmount, onMounted, ref, StyleValue, watch } from 'vue'
 
   import OrigamSnackbarItem from './OrigamSnackbarItem.vue'
 
@@ -51,6 +52,7 @@
   import { useStyle } from '../../composables/Commons/style.composable'
   import { useTeleport } from '../../composables/Commons/teleport.composable'
   import { useSnackbarGroupInternal } from '../../composables/Snackbar/snackbarGroupInternal.composable'
+  import { useSnackbarHold } from '../../composables/Snackbar/snackbarHold.composable'
 
   import { INTENT } from '../../enums/Commons/intent.enum'
   import { SNACKBAR_GROUP_DIRECTION } from '../../enums/Snackbar/snackbar-group.enum'
@@ -149,7 +151,7 @@
    * public `useSnackbarGroup({ id }).notify / dismiss /
    * dismissAll` composable — this side only reads them.
    ********************************************************/
-  const { rawItems, registerDefaultDuration } = useSnackbarGroupInternal(() => props.id)
+  const { rawItems, registerDefaultDuration, pause, resume } = useSnackbarGroupInternal(() => props.id)
 
   // Publishes `defaultDuration` into the shared store so `notify()` —
   // called from ANY `useSnackbarGroup({ id })` instance targeting this
@@ -196,6 +198,39 @@
   const resolveAriaLive = (intent?: TIntent): 'polite' | 'assertive' => {
     return intent === 'warning' || intent === 'danger' ? 'assertive' : 'polite'
   }
+
+  /*********************************************************
+   * Hold — WCAG 2.2.1
+   *
+   * @description
+   * Pointer over the stack or focus inside it holds every countdown. When the
+   * message carrying the focus is closed, the focus moves to the next one, else
+   * back where it was.
+   ********************************************************/
+  const { listeners: holdListeners, release, restoreFocus } = useSnackbarHold(pause, resume)
+
+  /*
+   * Registered at mount: watching in `setup()` would read `visibleItems`, so
+   * the store `id`, before the theme patches it (#469).
+   */
+  onMounted(() => {
+    watch(visibleItems, (items) => {
+      const item = document.activeElement?.closest('.origam-snackbar-item')
+
+      if (item && rootRef.value?.contains(item)) {
+        const keys = items.map(({ id }) => `origam-snackbar-group-item-${id}`)
+        const isKept = (el: Element) => keys.includes(el.getAttribute('data-cy') ?? '')
+        const siblings = [...item.parentElement!.children]
+
+        if (!isKept(item)) restoreFocus(item, siblings.slice(siblings.indexOf(item) + 1).filter(isKept))
+      }
+
+      // A hovered message removed under the pointer may never fire `pointerleave`.
+      if (!items.length) release()
+    })
+  })
+
+  onBeforeUnmount(release)
 
   /*********************************************************
    * Items helpers
