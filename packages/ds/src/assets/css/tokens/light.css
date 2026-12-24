@@ -302,11 +302,13 @@
   --origam-otp-input-field__cell---border-color-filled: var(--origam-color__border---strong);
   --origam-otp-input-field__cell---border-color-focused: var(--origam-color__border---focus);
   --origam-otp-input-field__cell---border-color-error: var(--origam-color__feedback--danger---border);
+  --origam-otp-input-field---error-color: var(--origam-color__feedback--danger---fgSubtle);
   --origam-selection-control---color: var(--origam-color__text---primary);
   --origam-selection-control---color-disabled: var(--origam-color__text---disabled);
   --origam-selection-control---color-error: var(--origam-color__feedback--danger---fgSubtle);
   --origam-selection-control__label---color: var(--origam-color__text---primary);
   --origam-selection-control__label---color-error: var(--origam-color__feedback--danger---fgSubtle);
+  --origam-selection-control__icon---color-error: var(--origam-color__feedback--danger---fgSubtle, #B91C1C);
   --origam-file-field__dropzone---color: var(--origam-color__border---default);
   --origam-file-field__dropzone---color-hover: var(--origam-color__border---strong);
   --origam-file-field__dropzone--dragging---background-color: var(--origam-color__feedback--info---bgSubtle);
@@ -385,6 +387,7 @@
   --origam-table__header-cell---border-bottom-color: var(--origam-color__border---default);
   --origam-table__cell---border-color: var(--origam-color__border---subtle);
   --origam-table__row---hover-background-color: var(--origam-color__surface---sunken);
+  --origam-table__caption---color: var(--origam-color__text---secondary);
   --origam-infinite-scroll__loader---color: var(--origam-color__action--primary---bg);
   --origam-infinite-scroll__empty---color: var(--origam-color__text---secondary);
   --origam-breadcrumb---color: var(--origam-color__text---primary);
@@ -733,6 +736,7 @@
   --origam-data-table-row---background-color: var(--origam-color__surface---default);
   --origam-data-table-row---color: var(--origam-color__text---primary);
   --origam-data-table-row--hover---background-color: var(--origam-color__surface---overlay);
+  --origam-select__selection---color: var(--origam-color__text---secondary);
 }
 /* #1972 — mode-independent tokens: declared on the root ONLY (see header) */
 :root {
@@ -2939,8 +2943,6 @@
   --origam-audio--compact__play-btn---size: 56px;
   --origam-audio--compact__play-btn---icon-size: 40px;
   --origam-audio--compact__progress---height: 3px;
-  --origam-audio__nav-btn---border-radius: 50%;
-  --origam-audio__transport---min-height: 48px;
   --origam-media-scrubber---track-size: 4px;
   --origam-media-scrubber---track-size-active: 6px;
   --origam-media-scrubber---thumb-diameter: 12px;
