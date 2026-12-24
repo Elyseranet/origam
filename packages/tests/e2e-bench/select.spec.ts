@@ -43,6 +43,8 @@ import type { ITransitionRecorderWindow } from '../e2e/_support/transition-recor
  *  26  → Slots - Item                     data-cy="select-slot-item"
  *  27  → Slots - Items.Prepend            data-cy="select-slot-items-prepend"
  *  28  → Slots - Items.Append             data-cy="select-slot-items-append"
+ *  30  → Slots - Message                  data-cy="select-slot-message"
+ *  31  → Slots - Messages                 data-cy="select-slot-messages"
  *  29  → Default (playground)             data-cy="select-playground"
  *
  * NE PAS utiliser waitForLoadState('networkidle') — Histoire garde un
@@ -80,7 +82,9 @@ const SCENES: Record<number, ReturnType<typeof instance>> = {
     25: instance('test:SelectScopedSlots', { kind: 'selection', 'data-cy': 'select-slot-selection' }),
     27: SEL({ label: 'Items prepend slot', 'data-cy': 'select-slot-items-prepend' }, { children: { 'items.prepend': [instance('html:div', { style: 'padding: 8px 16px; font-size: 0.75rem;' }, { id: 'start', slotContent: 'Start of list' })] } }),
     28: SEL({ label: 'Items append slot', 'data-cy': 'select-slot-items-append' }, { children: { 'items.append': [instance('html:div', { style: 'padding: 8px 16px; font-size: 0.75rem;' }, { id: 'end', slotContent: 'End of list' })] } }),
-    29: instance('test:ModelEcho', { is: 'OrigamSelect', initial: null, items: STRING_ITEMS, label: 'Select', color: 'primary', multiple: false, chips: false, closableChips: false, autocomplete: false, clearable: false, disabled: false, readonly: false, error: false, 'data-cy': 'select-playground', statusCy: 'select-playground-status' })
+    29: instance('test:ModelEcho', { is: 'OrigamSelect', initial: null, items: STRING_ITEMS, label: 'Select', color: 'primary', multiple: false, chips: false, closableChips: false, autocomplete: false, clearable: false, disabled: false, readonly: false, error: false, 'data-cy': 'select-playground', statusCy: 'select-playground-status' }),
+    30: instance('test:SelectMessageSlot', { items: STRING_ITEMS, label: 'Message slot', errorMessages: ['Pick a country', 'Required'], maxErrors: 2, 'data-cy': 'select-slot-message' }),
+    31: SEL({ label: 'Messages slot', errorMessages: ['Required'], 'data-cy': 'select-slot-messages' }, { children: { messages: [instance('html:span', {}, { id: 'messages', slotContent: 'Custom messages area' })] } })
 }
 
 test.describe('OrigamSelect', () => {
@@ -330,6 +334,19 @@ test.describe('OrigamSelect', () => {
             await expect(picked).toHaveCount(2, { timeout: 8000 })
             await expect(picked.nth(0)).toContainText('France')
             await expect(picked.nth(1)).toContainText('Germany')
+        })
+
+        test('Slots - Message — custom message slot renders each error message', async ({ page }) => {
+            const sandbox = await openBench(page, SCENES[30])
+            const items = sandbox.locator('[data-cy="select-slot-message"] [data-cy="select-slot-message-item"]')
+            await expect(items).toHaveText(['Pick a country', 'Required'], { timeout: 12000 })
+        })
+
+        test('Slots - Messages — custom messages slot replaces the message list', async ({ page }) => {
+            const sandbox = await openBench(page, SCENES[31])
+            const field = sandbox.locator('[data-cy="select-slot-messages"]')
+            await expect(field.getByText('Custom messages area')).toBeVisible({ timeout: 12000 })
+            await expect(field.locator('.origam-messages')).toHaveCount(0)
         })
 
         test('Slots - Label — custom label slot renders', async ({ page }) => {

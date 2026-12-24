@@ -2347,6 +2347,18 @@
       "label": "append",
       "slotPropsType": "any",
       "source": "types"
+    },
+    {
+      "name": "messages",
+      "label": "messages",
+      "slotPropsType": "{ hasMessages: boolean; messages: string[] | Record<string, string>; }",
+      "source": "types"
+    },
+    {
+      "name": "message",
+      "label": "message",
+      "slotPropsType": "any",
+      "source": "types"
     }
   ],
   "snippets": [],
