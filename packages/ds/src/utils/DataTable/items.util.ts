@@ -37,7 +37,7 @@ export function transformDataTableItem (
     const value = props.returnObject ? item : getPropertyFromItem(item, props.itemValue)
     const selectable = getPropertyFromItem(item, props.itemSelectable, true)
     const itemColumns = columns.reduce<Record<string, unknown>>((obj, column) => {
-        if (column.key != null) obj[column.key] = getPropertyFromItem(item, column.value!)
+        if (column.key != null) obj[column.key] = getPropertyFromItem(item, column.value)
         return obj
     }, {})
 

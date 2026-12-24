@@ -21,7 +21,6 @@ import type { IRoundedProps } from '../../interfaces/Commons/rounded.interface'
 import type { IActiveState, IHoverState } from '../../interfaces/Commons/state-effect.interface'
 
 import type { TBgFgRole, TColor } from '../../types/Commons/color.type'
-import type { TIntent } from '../../types/Commons/intent.type'
 import type { TStateEffectProps } from '../../types/Commons/state-effect.type'
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -241,7 +240,7 @@ export function useStateEffect (
         const pool = statusForcesIntent
             ? [fromStatus, baseBgColor.value, baseColor.value]
             : [baseBgColor.value, baseColor.value, fromStatus]
-        const intent = pool.find(isIntent) as TIntent | undefined
+        const intent = pool.find(isIntent)
 
         return intent ? tonalTokensForIntent(intent) : null
     })
