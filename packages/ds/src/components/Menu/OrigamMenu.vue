@@ -33,6 +33,7 @@
 							:density="density"
 							:size="size"
 							class="origam-menu__list"
+							v-bind="listProps"
 					>
 						<origam-list-subheader
 								v-if="title"
@@ -52,7 +53,10 @@
 								/>
 								<origam-menu
 										v-else
-										v-bind="{...menuItemProps(item), ...overlayProps}"
+										v-bind="{...listProps, ...rowProps, ...menuItemProps(item), ...overlayProps}"
+										:item-title="itemTitle"
+										:item-props="itemProps"
+										:expand-icon="expandIcon"
 										:items="childItems(item)"
 										:offset="[8,8]"
 										:open-on-context-menu="false"
@@ -60,7 +64,7 @@
 								>
 									<template #activator="{props}">
 										<origam-list-item
-												:append-icon="'mdi:mdi-chevron-right'"
+												:append-icon="expandIcon ?? 'mdi:mdi-chevron-right'"
 												class="origam-menu__item"
 												v-bind="{...props, ...menuItemProps(item)}"
 										/>
@@ -110,7 +114,7 @@
 	import type { TOrigamOverlay } from '../../types/Overlay/overlay.type'
 	import type { TTransitionProps } from '../../types/Transition/transition.type'
 
-	import { focusableChildren, focusChild, getNextElement, getPropertyFromItem, omit } from '../../utils/Commons/commons.util'
+	import { focusableChildren, focusChild, getNextElement, getPropertyFromItem, omit, pick } from '../../utils/Commons/commons.util'
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
 
@@ -448,6 +452,16 @@
 	 * already uses for `<origam-list>`, so both components agree on
 	 * where an item's children live.
 	 */
+	/*********************************************************
+	 * List and row props relayed to the built-in list (#752)
+	 *
+	 * @description
+	 * Only what was passed (or themed): an absent boolean is `false` in Vue
+	 * and would override the list's and the rows' own defaults and themes.
+	 ********************************************************/
+	const listProps = computed(() => pickPassed(pick(props, ['lines', 'slim', 'nav']), wasPropPassed))
+	const rowProps = computed(() => pickPassed(pick(props, ['ripple', 'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight']), wasPropPassed))
+
 	const childItems = (item: IItemProps): Array<any> => {
 		const children = getPropertyFromItem(item, props.itemChildren)
 
@@ -470,9 +484,16 @@
 	 * instead — see the template).
 	 */
 	const menuItemProps = (item: IItemProps) => {
-		return typeof props.itemChildren === 'string'
+		const row: Record<string, any> = typeof props.itemChildren === 'string'
 			? omit(item as Record<string, any>, [props.itemChildren])
-			: item
+			: item as Record<string, any>
+
+		return {
+			...rowProps.value,
+			...row,
+			...(props.itemTitle ? {title: getPropertyFromItem(item, props.itemTitle, row.title)} : {}),
+			...(props.itemProps && props.itemProps !== true ? getPropertyFromItem(item, props.itemProps) : {})
+		}
 	}
 
 	/*********************************************************
