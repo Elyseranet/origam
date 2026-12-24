@@ -48,6 +48,7 @@
 		</origam-transition>
 		<origam-overlay-scrim
 				v-if="isActive"
+				ref="scrimRef"
 				:active="isTemporary && (isDragging || isActive && !!scrim)"
 				:scrim="scrim"
 				:style="scrimStyles"
@@ -106,7 +107,8 @@
 	import type { IDrawerProps, IDrawerEmits, IDrawerSlots } from '../../interfaces/Drawer/drawer.interface'
 
 
-	import { int, trapFocus } from '../../utils/Commons/commons.util'
+	import { coversViewport, int, trapFocus } from '../../utils/Commons/commons.util'
+	import { lockScroll } from '../../utils/Commons/scroll.util'
 
 	/*********************************************************
 	 * inheritAttrs — #916 / #853
@@ -305,7 +307,14 @@
 		if (rootEl.value) trapFocus(e, rootEl.value)
 	}
 
+	// #2052 — a modal drawer filling the viewport locks the page behind it.
+	const scrimRef = ref<InstanceType<typeof OrigamOverlayScrim>>()
+
 	if (IN_BROWSER) {
+		watch(() => isModal.value ? scrimRef.value?.$el as Element | undefined : undefined, (el, _, onCleanup) => {
+			if (el instanceof Element && coversViewport(el)) onCleanup(lockScroll(document.documentElement))
+		}, {immediate: true, flush: 'post'})
+
 		watch(isModal, async val => {
 			if (val) {
 				returnFocusEl = document.activeElement as HTMLElement | null

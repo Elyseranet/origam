@@ -1,6 +1,7 @@
+import { SCROLL_LOCKS } from '../../consts/Commons/scroll-lock.const'
 import type { IScrollStrategyData, IScrollStrategyProps } from '../../interfaces/Commons/scroll.interface'
 
-import { convertToUnit } from './commons.util'
+import { convertToUnit, coversViewport } from './commons.util'
 import { requestNewFrame } from './requestNewFrame.util'
 
 import { EffectScope, onScopeDispose } from 'vue'
@@ -78,6 +79,35 @@ export function closeScrollStrategy (data: IScrollStrategyData) {
 }
 
 /**
+ * Locks the scroll of an element where it is (`overflow: hidden` keeps the
+ * position) and returns the unlock. Counted, so stacked modals release in any
+ * order. A classic scrollbar keeps its gutter, so nothing jumps sideways.
+ *
+ * @param el …
+ */
+export function lockScroll (el: HTMLElement) {
+    const lock = SCROLL_LOCKS.get(el) ?? {count: 0, overflow: el.style.overflow, scrollbarGutter: el.style.scrollbarGutter}
+
+    if (!lock.count) {
+        const width = el === document.documentElement ? window.innerWidth - el.clientWidth : el.offsetWidth - el.clientWidth
+
+        if (width > 0) el.style.scrollbarGutter = 'stable'
+        el.style.overflow = 'hidden'
+        SCROLL_LOCKS.set(el, lock)
+    }
+
+    lock.count++
+
+    return () => {
+        if (--lock.count) return
+
+        el.style.overflow = lock.overflow
+        el.style.scrollbarGutter = lock.scrollbarGutter
+        SCROLL_LOCKS.delete(el)
+    }
+}
+
+/**
  * Block scroll strategy.
  *
  * @param data  …
@@ -88,7 +118,7 @@ export function blockScrollStrategy (data: IScrollStrategyData, props: IScrollSt
     const scrollElements = [...new Set([
         ...getScrollParents(data.targetEl.value, props.contained ? offsetParent : undefined),
         ...getScrollParents(data.contentEl.value, props.contained ? offsetParent : undefined)
-    ])].filter(el => !el.classList.contains('origam-overlay--scroll-blocked'))
+    ])].filter(el => el !== document.documentElement && !el.classList.contains('origam-overlay--scroll-blocked'))
     const scrollbarWidth = window.innerWidth - document.documentElement.offsetWidth
 
     const scrollableParent = offsetParent || document.documentElement
@@ -100,14 +130,18 @@ export function blockScrollStrategy (data: IScrollStrategyData, props: IScrollSt
         el.style.setProperty('--origam-body-scroll-x', convertToUnit(-el.scrollLeft))
         el.style.setProperty('--origam-body-scroll-y', convertToUnit(-el.scrollTop))
 
-        if (el !== document.documentElement) {
-            el.style.setProperty('--origam-scrollbar-offset', convertToUnit(scrollbarWidth))
-        }
-
+        el.style.setProperty('--origam-scrollbar-offset', convertToUnit(scrollbarWidth))
         el.classList.add('origam-overlay--scroll-blocked')
     })
 
+    // #2052 — the page itself, unless the overlay is confined to a part of it.
+    // No `--origam-body-scroll-*` on it: the page does not move.
+    const unlocks = scrollElements.map(el => lockScroll(el))
+
+    if (!props.contained && coversViewport(data.root.value!)) unlocks.push(lockScroll(document.documentElement))
+
     onScopeDispose(() => {
+        unlocks.forEach(unlock => unlock())
         scrollElements.forEach((el) => {
             const x = parseFloat(el.style.getPropertyValue('--origam-body-scroll-x'))
             const y = parseFloat(el.style.getPropertyValue('--origam-body-scroll-y'))

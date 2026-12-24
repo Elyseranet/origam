@@ -200,8 +200,10 @@
 
 	import type { IRenderedGroup } from '../../interfaces/CommandPalette/command-palette-rendered-group.interface'
 
+	import { coversViewport } from '../../utils/Commons/commons.util'
 	import { consoleWarn } from '../../utils/Commons/console.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
+	import { lockScroll } from '../../utils/Commons/scroll.util'
 
 	import { fuzzyMatch, type IFuzzyMatchResult } from '../../utils/CommandPalette/fuzzy-match.util'
 
@@ -401,6 +403,19 @@
 				installed.push(cleanup)
 			})
 		}, { immediate: true })
+	}
+
+	/*********************************************************
+	 * Scroll lock — #2052
+	 *
+	 * @description
+	 * The palette is modal: the page behind it stays put, unless the palette
+	 * is confined to a part of it (`attach`).
+	 ********************************************************/
+	if (IN_BROWSER) {
+		watch(() => isActive.value ? rootRef.value : undefined, (el, _, onCleanup) => {
+			if (el && coversViewport(el)) onCleanup(lockScroll(document.documentElement))
+		}, {immediate: true, flush: 'post'})
 	}
 
 	/*********************************************************

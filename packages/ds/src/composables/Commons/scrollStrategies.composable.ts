@@ -26,18 +26,23 @@ export function useScrollStrategies (
             scope.stop()
         }
 
-        if (!(data.isActive.value && props.scrollStrategy)) return
+        // `root` is read here so a strategy set up before it was rendered (open on mount) runs once it is.
+        if (!(data.isActive.value && data.root.value && props.scrollStrategy)) return
 
-        scope = effectScope()
+        // Own handle: `scope` may already belong to a later run after the await.
+        const current = scope = effectScope()
         await nextTick()
 
-        if (!scope.active) return
+        if (!current.active) return
 
-        if (typeof props.scrollStrategy === 'function') {
-            props.scrollStrategy(data, props, scope)
-        } else {
-            SCROLL_STRATEGIES[props.scrollStrategy]?.(data, props, scope)
-        }
+        // Inside the scope, or the strategy's `onScopeDispose` never runs (nothing unlocked, #2052).
+        current.run(() => {
+            if (typeof props.scrollStrategy === 'function') {
+                props.scrollStrategy(data, props, current)
+            } else {
+                SCROLL_STRATEGIES[props.scrollStrategy!]?.(data, props, current)
+            }
+        })
     })
 
     onScopeDispose(() => {
