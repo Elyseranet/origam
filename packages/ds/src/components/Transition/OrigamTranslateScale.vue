@@ -158,11 +158,17 @@
 
 		const {x, y, sx, sy, speed} = getDimensions(props.target!, el as HTMLElement)
 
+		/*********************************************************
+		 * 200 / 150 ms
+		 *
+		 * @description
+		 * The `medium` / `normal` motion rungs, as on the CSS path (#576).
+		 ********************************************************/
 		const animation = animate(el, [
 			{transform: `translate(${x}px, ${y}px) scale(${sx}, ${sy})`, opacity: 0},
 			{}
 		], {
-			duration: 225 * speed,
+			duration: 200 * speed,
 			easing: EASING.DECELERATE
 		})
 		getChildren(el)?.forEach((el) => {
@@ -171,7 +177,7 @@
 				{opacity: 0, offset: 0.33},
 				{}
 			], {
-				duration: 225 * 2 * speed,
+				duration: 200 * 2 * speed,
 				easing: EASING.STANDARD
 			})
 		})
@@ -195,7 +201,7 @@
 			{},
 			{transform: `translate(${x}px, ${y}px) scale(${sx}, ${sy})`, opacity: 0}
 		], {
-			duration: 125 * speed,
+			duration: 150 * speed,
 			easing: EASING.ACCELERATE
 		})
 		animation.finished.then(() => done())
@@ -205,7 +211,7 @@
 				{opacity: 0, offset: 0.2},
 				{opacity: 0}
 			], {
-				duration: 125 * 2 * speed,
+				duration: 150 * 2 * speed,
 				easing: EASING.STANDARD
 			})
 		})

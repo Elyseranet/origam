@@ -33,7 +33,7 @@ import { loadScenes } from './_support/scenes'
  * `--origam-row---density: 0` (unitless) makes `calc(-4px + 0)` invalid,
  * the browser drops the declaration, and a difference-only assertion never
  * notices. So each phase pins THREE observed values against the numbers
- * measured on develop BEFORE the refactor — duration, timing-function and
+ * of the motion scale (#576) — duration, timing-function and
  * transition-property — and only then probes the token channel. A
  * tokenisation that silently retimes the family fails here rather than
  * shipping.
@@ -65,14 +65,19 @@ const EASING_PROBE_COMPUTED = 'steps(7)'
 const STANDARD = 'cubic-bezier(0.4, 0, 0.2, 1)'
 const DECELERATE = 'cubic-bezier(0, 0, 0.2, 1)'
 const ACCELERATE = 'cubic-bezier(0.4, 0, 1, 1)'
-const SWING = 'cubic-bezier(0.25, 0.8, 0.5, 1)'
+
+/** Motion scale rungs (#576), as Chromium serialises them. */
+const NORMAL = '0.15s'
+const MEDIUM = '0.2s'
+const SLOW = '0.28s'
+const XSLOW = '0.4s'
 
 interface IPhase {
     /** Class suffix, e.g. `enter-active`. */
     suffix: string
     /** Token infix — differs from `suffix` only for the ExpandX/Y misnomer. */
     token: string
-    /** Values measured on develop before the refactor. */
+    /** Expected computed values. */
     duration: string
     easing: string
     property: string
@@ -97,128 +102,128 @@ const CASES: ICase[] = [
         story: 'OrigamFade',
         root: 'origam-transition--fade',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.3s', easing: STANDARD, property: 'opacity'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.3s', easing: STANDARD, property: 'opacity'},
-            {suffix: 'move', token: 'move', duration: '0.5s', easing: STANDARD, property: 'transform'}
+            {suffix: 'enter-active', token: 'enter-active', duration: SLOW, easing: STANDARD, property: 'opacity'},
+            {suffix: 'leave-active', token: 'leave-active', duration: SLOW, easing: STANDARD, property: 'opacity'},
+            {suffix: 'move', token: 'move', duration: XSLOW, easing: STANDARD, property: 'transform'}
         ]
     },
     {
         story: 'OrigamSlideX',
         root: 'origam-transition--slide-x',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.3s', easing: STANDARD, property: 'transform, opacity'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.3s', easing: STANDARD, property: 'transform, opacity'},
-            {suffix: 'move', token: 'move', duration: '0.5s', easing: STANDARD, property: 'transform'}
+            {suffix: 'enter-active', token: 'enter-active', duration: SLOW, easing: STANDARD, property: 'transform, opacity'},
+            {suffix: 'leave-active', token: 'leave-active', duration: SLOW, easing: STANDARD, property: 'transform, opacity'},
+            {suffix: 'move', token: 'move', duration: XSLOW, easing: STANDARD, property: 'transform'}
         ]
     },
     {
         story: 'OrigamSlideY',
         root: 'origam-transition--slide-y',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.3s', easing: STANDARD, property: 'transform, opacity'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.3s', easing: STANDARD, property: 'transform, opacity'},
-            {suffix: 'move', token: 'move', duration: '0.5s', easing: STANDARD, property: 'transform'}
+            {suffix: 'enter-active', token: 'enter-active', duration: SLOW, easing: STANDARD, property: 'transform, opacity'},
+            {suffix: 'leave-active', token: 'leave-active', duration: SLOW, easing: STANDARD, property: 'transform, opacity'},
+            {suffix: 'move', token: 'move', duration: XSLOW, easing: STANDARD, property: 'transform'}
         ]
     },
     {
         story: 'OrigamScaleRotate',
         root: 'origam-transition--scale-rotate',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.3s', easing: STANDARD, property: 'transform, opacity'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.3s', easing: STANDARD, property: 'transform, opacity'},
-            {suffix: 'move', token: 'move', duration: '0.5s', easing: STANDARD, property: 'transform'}
+            {suffix: 'enter-active', token: 'enter-active', duration: SLOW, easing: STANDARD, property: 'transform, opacity'},
+            {suffix: 'leave-active', token: 'leave-active', duration: SLOW, easing: STANDARD, property: 'transform, opacity'},
+            {suffix: 'move', token: 'move', duration: XSLOW, easing: STANDARD, property: 'transform'}
         ]
     },
     {
         story: 'OrigamExpandX',
         root: 'origam-transition--expand-x',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.5s', easing: STANDARD, property: 'width'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.5s', easing: STANDARD, property: 'width'},
-            {suffix: 'move', token: 'move', duration: '0.5s', easing: STANDARD, property: 'transform'}
+            {suffix: 'enter-active', token: 'enter-active', duration: XSLOW, easing: STANDARD, property: 'width'},
+            {suffix: 'leave-active', token: 'leave-active', duration: XSLOW, easing: STANDARD, property: 'width'},
+            {suffix: 'move', token: 'move', duration: XSLOW, easing: STANDARD, property: 'transform'}
         ]
     },
     {
         story: 'OrigamExpandY',
         root: 'origam-transition--expand-y',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.5s', easing: STANDARD, property: 'height'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.5s', easing: STANDARD, property: 'height'},
-            {suffix: 'move', token: 'move', duration: '0.5s', easing: STANDARD, property: 'transform'}
+            {suffix: 'enter-active', token: 'enter-active', duration: XSLOW, easing: STANDARD, property: 'height'},
+            {suffix: 'leave-active', token: 'leave-active', duration: XSLOW, easing: STANDARD, property: 'height'},
+            {suffix: 'move', token: 'move', duration: XSLOW, easing: STANDARD, property: 'transform'}
         ]
     },
     {
         story: 'OrigamSnack',
         root: 'origam-transition--snack',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.15s', easing: DECELERATE, property: 'opacity, transform'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.15s', easing: DECELERATE, property: 'opacity'}
+            {suffix: 'enter-active', token: 'enter-active', duration: NORMAL, easing: DECELERATE, property: 'opacity, transform'},
+            {suffix: 'leave-active', token: 'leave-active', duration: NORMAL, easing: DECELERATE, property: 'opacity'}
         ]
     },
     {
         story: 'OrigamTranslateBottom',
         root: 'origam-transition--translate-bottom',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.225s', easing: DECELERATE, property: 'transform, opacity'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.125s', easing: ACCELERATE, property: 'transform, opacity'}
+            {suffix: 'enter-active', token: 'enter-active', duration: MEDIUM, easing: DECELERATE, property: 'transform, opacity'},
+            {suffix: 'leave-active', token: 'leave-active', duration: NORMAL, easing: ACCELERATE, property: 'transform, opacity'}
         ]
     },
     {
         story: 'OrigamTranslateScale',
         root: 'origam-transition--transform-scale',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.225s', easing: DECELERATE, property: 'transform, opacity'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.125s', easing: ACCELERATE, property: 'transform, opacity'}
+            {suffix: 'enter-active', token: 'enter-active', duration: MEDIUM, easing: DECELERATE, property: 'transform, opacity'},
+            {suffix: 'leave-active', token: 'leave-active', duration: NORMAL, easing: ACCELERATE, property: 'transform, opacity'}
         ]
     },
     {
         story: 'OrigamTranslatePicker',
         root: 'origam-transition--translate-picker',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.3s', easing: STANDARD, property: 'transform, opacity'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.3s', easing: STANDARD, property: 'transform, opacity'},
-            {suffix: 'move', token: 'move', duration: '0.3s', easing: STANDARD, property: 'transform'}
+            {suffix: 'enter-active', token: 'enter-active', duration: SLOW, easing: STANDARD, property: 'transform, opacity'},
+            {suffix: 'leave-active', token: 'leave-active', duration: SLOW, easing: STANDARD, property: 'transform, opacity'},
+            {suffix: 'move', token: 'move', duration: SLOW, easing: STANDARD, property: 'transform'}
         ]
     },
     {
         story: 'OrigamReverseTranslatePicker',
         root: 'origam-transition--reverse-translate-picker',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.3s', easing: STANDARD, property: 'transform, opacity'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.3s', easing: STANDARD, property: 'transform, opacity'},
-            {suffix: 'move', token: 'move', duration: '0.3s', easing: STANDARD, property: 'transform'}
+            {suffix: 'enter-active', token: 'enter-active', duration: SLOW, easing: STANDARD, property: 'transform, opacity'},
+            {suffix: 'leave-active', token: 'leave-active', duration: SLOW, easing: STANDARD, property: 'transform, opacity'},
+            {suffix: 'move', token: 'move', duration: SLOW, easing: STANDARD, property: 'transform'}
         ]
     },
     {
         story: 'OrigamWindowXTranslate',
         root: 'origam-transition--window-x-translate',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.3s', easing: SWING, property: 'all'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.3s', easing: SWING, property: 'all'}
+            {suffix: 'enter-active', token: 'enter-active', duration: SLOW, easing: STANDARD, property: 'all'},
+            {suffix: 'leave-active', token: 'leave-active', duration: SLOW, easing: STANDARD, property: 'all'}
         ]
     },
     {
         story: 'OrigamWindowYTranslate',
         root: 'origam-transition--window-y-translate',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.3s', easing: SWING, property: 'all'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.3s', easing: SWING, property: 'all'}
+            {suffix: 'enter-active', token: 'enter-active', duration: SLOW, easing: STANDARD, property: 'all'},
+            {suffix: 'leave-active', token: 'leave-active', duration: SLOW, easing: STANDARD, property: 'all'}
         ]
     },
     {
         story: 'OrigamWindowXReverseTranslate',
         root: 'origam-transition--window-x-reverse-translate',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.3s', easing: SWING, property: 'all'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.3s', easing: SWING, property: 'all'}
+            {suffix: 'enter-active', token: 'enter-active', duration: SLOW, easing: STANDARD, property: 'all'},
+            {suffix: 'leave-active', token: 'leave-active', duration: SLOW, easing: STANDARD, property: 'all'}
         ]
     },
     {
         story: 'OrigamWindowYReverseTranslate',
         root: 'origam-transition--window-y-reverse-translate',
         phases: [
-            {suffix: 'enter-active', token: 'enter-active', duration: '0.3s', easing: SWING, property: 'all'},
-            {suffix: 'leave-active', token: 'leave-active', duration: '0.3s', easing: SWING, property: 'all'}
+            {suffix: 'enter-active', token: 'enter-active', duration: SLOW, easing: STANDARD, property: 'all'},
+            {suffix: 'leave-active', token: 'leave-active', duration: SLOW, easing: STANDARD, property: 'all'}
         ]
     }
 ]
@@ -293,7 +298,7 @@ async function probe (
 for (const testCase of CASES) {
     test.describe(`${testCase.root} — token channel`, () => {
         for (const phase of testCase.phases) {
-            test(`${phase.suffix} is themable and keeps its historical timing`, async ({page}) => {
+            test(`${phase.suffix} is themable and follows the motion scale`, async ({page}) => {
                 await gotoStory(page, testCase.story)
 
                 const className = `${testCase.root}-${phase.suffix}`
@@ -304,12 +309,12 @@ for (const testCase of CASES) {
 
                 expect(
                     result.duration,
-                    `${className} changed duration — tokenisation is a refactor, not a retiming`
+                    `${className} changed duration — expected the motion scale rung (#576)`
                 ).toBe(phase.duration)
 
                 expect(
                     result.easing,
-                    `${className} changed easing — tokenisation is a refactor, not a retiming`
+                    `${className} changed easing — expected the motion scale rung (#576)`
                 ).toBe(phase.easing)
 
                 expect(
@@ -372,7 +377,7 @@ test.describe('ExpandX / ExpandY — deprecated `enter-leave` alias', () => {
             expect(
                 result.duration,
                 'the alias must not change what renders by default'
-            ).toBe('0.5s')
+            ).toBe(XSLOW)
 
             expect(
                 result.durationAfter,
