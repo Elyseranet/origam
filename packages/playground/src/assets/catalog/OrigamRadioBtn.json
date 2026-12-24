@@ -170,7 +170,12 @@
       "name": "falseIcon",
       "label": "falseIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-radiobox-blank",
       "hasFactoryDefault": false,
@@ -181,7 +186,12 @@
       "name": "trueIcon",
       "label": "trueIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-radiobox-marked",
       "hasFactoryDefault": false,

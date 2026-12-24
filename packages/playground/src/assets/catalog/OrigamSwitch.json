@@ -1189,7 +1189,12 @@
       "name": "appendIcon",
       "label": "appendIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1209,7 +1214,12 @@
       "name": "prependIcon",
       "label": "prependIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1352,7 +1362,12 @@
       "name": "falseIcon",
       "label": "falseIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1362,7 +1377,12 @@
       "name": "trueIcon",
       "label": "trueIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",

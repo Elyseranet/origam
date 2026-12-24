@@ -1179,7 +1179,12 @@
       "name": "itemValue",
       "label": "itemValue",
       "tsType": "TSelectItemKey",
-      "runtimeType": null,
+      "runtimeType": [
+        "Boolean",
+        "String",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1189,7 +1194,12 @@
       "name": "itemSelectable",
       "label": "itemSelectable",
       "tsType": "TSelectItemKey",
-      "runtimeType": null,
+      "runtimeType": [
+        "Boolean",
+        "String",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1375,7 +1385,12 @@
       "name": "sortAscIcon",
       "label": "sortAscIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-arrow-up",
       "hasFactoryDefault": false,
@@ -1386,7 +1401,12 @@
       "name": "sortDescIcon",
       "label": "sortDescIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-arrow-down",
       "hasFactoryDefault": false,
@@ -1484,7 +1504,12 @@
       "name": "prevIcon",
       "label": "prevIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1494,7 +1519,12 @@
       "name": "nextIcon",
       "label": "nextIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1504,7 +1534,12 @@
       "name": "firstIcon",
       "label": "firstIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1514,7 +1549,12 @@
       "name": "lastIcon",
       "label": "lastIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",

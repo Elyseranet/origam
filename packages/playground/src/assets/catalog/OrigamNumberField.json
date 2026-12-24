@@ -137,7 +137,12 @@
       "name": "incrementIcon",
       "label": "incrementIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-plus",
       "hasFactoryDefault": false,
@@ -148,7 +153,12 @@
       "name": "decrementIcon",
       "label": "decrementIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-minus",
       "hasFactoryDefault": false,
@@ -474,7 +484,12 @@
       "name": "appendInnerIcon",
       "label": "appendInnerIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -494,7 +509,12 @@
       "name": "prependInnerIcon",
       "label": "prependInnerIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -504,7 +524,12 @@
       "name": "clearIcon",
       "label": "clearIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1698,7 +1723,12 @@
       "name": "appendIcon",
       "label": "appendIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1718,7 +1748,12 @@
       "name": "prependIcon",
       "label": "prependIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",

@@ -121,7 +121,12 @@
       "name": "fullIcon",
       "label": "fullIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-star",
       "hasFactoryDefault": false,
@@ -132,7 +137,12 @@
       "name": "emptyIcon",
       "label": "emptyIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-star-outline",
       "hasFactoryDefault": false,

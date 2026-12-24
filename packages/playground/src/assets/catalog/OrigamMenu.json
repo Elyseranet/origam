@@ -1114,7 +1114,12 @@
       "name": "itemTitle",
       "label": "itemTitle",
       "tsType": "TSelectItemKey",
-      "runtimeType": null,
+      "runtimeType": [
+        "Boolean",
+        "String",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1124,7 +1129,12 @@
       "name": "itemValue",
       "label": "itemValue",
       "tsType": "TSelectItemKey",
-      "runtimeType": null,
+      "runtimeType": [
+        "Boolean",
+        "String",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1134,7 +1144,12 @@
       "name": "itemChildren",
       "label": "itemChildren",
       "tsType": "TSelectItemKey",
-      "runtimeType": null,
+      "runtimeType": [
+        "Boolean",
+        "String",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "children",
       "hasFactoryDefault": false,
@@ -1145,7 +1160,12 @@
       "name": "itemProps",
       "label": "itemProps",
       "tsType": "TSelectItemKey",
-      "runtimeType": null,
+      "runtimeType": [
+        "Boolean",
+        "String",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",

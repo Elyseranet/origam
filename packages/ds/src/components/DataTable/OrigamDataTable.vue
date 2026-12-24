@@ -178,9 +178,13 @@
 
 	/*********************************************************
 	 * Global
+	 *
+	 * `TSelectItemKey` contains `boolean`: the `undefined` defaults stop Vue casting an absent item key to `false`.
 	 ********************************************************/
 
 	const props = withDefaults(defineProps<IDataTableProps>(), {
+		itemValue: undefined,
+		itemSelectable: undefined,
 		page: 1,
 		itemsPerPage: 10,
 		tag: 'div',

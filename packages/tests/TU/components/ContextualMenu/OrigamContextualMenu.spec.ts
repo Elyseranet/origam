@@ -97,3 +97,16 @@ describe('OrigamContextualMenu — openOnContextMenu stays a single source of tr
         expect(wrapper.findComponent(OrigamMenu).props('openOnContextMenu')).toBe(true)
     })
 })
+
+describe('OrigamContextualMenu — item keys left unset', () => {
+    // vue >= 3.5.46 infers `boolean` from `TSelectItemKey`; an absent prop must
+    // not reach `<origam-menu>` as `false`, which would kill its submenus.
+    it('lets <origam-menu> keep its own itemChildren default', () => {
+        const wrapper = mount(OrigamContextualMenu, {
+            global: { plugins: [createOrigam()], stubs: { OrigamOverlay: OrigamOverlayStub } }
+        })
+
+        expect(wrapper.findComponent(OrigamMenu).props('itemChildren')).toBe('children')
+        expect(wrapper.findComponent(OrigamMenu).props('itemTitle')).toBeUndefined()
+    })
+})

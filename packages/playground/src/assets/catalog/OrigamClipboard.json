@@ -53,7 +53,12 @@
       "name": "icon",
       "label": "icon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-content-copy",
       "hasFactoryDefault": false,
@@ -65,7 +70,12 @@
       "name": "copiedIcon",
       "label": "copiedIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-check",
       "hasFactoryDefault": false,
