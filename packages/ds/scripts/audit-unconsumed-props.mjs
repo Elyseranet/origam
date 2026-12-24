@@ -658,13 +658,20 @@ export function scanPropReads (src, fileSrc = src) {
     return { direct, wildcard, indexed }
 }
 
-function scanComposableCalls (src) {
+/*
+ * #752 — every function handed `props`, not only `use*`: `provideX(props)`,
+ * `createX(props)`, `transformX(props, …)`, `useX(new Proxy(props, …))`.
+ * A name absent from the index is ignored by the callers unless it is `use*`.
+ */
+export function scanComposableCalls (src) {
     const calls = new Set()
     for (const p of PROP_PARAM_NAMES) {
-        for (const m of src.matchAll(new RegExp(`\\b(use[A-Z][A-Za-z0-9_]*)\\s*\\(\\s*${p}\\b`, 'g'))) calls.add(m[1])
+        for (const m of src.matchAll(new RegExp(`\\b([a-z][A-Za-z0-9_]*)\\s*\\(\\s*(?:new\\s+Proxy\\s*\\(\\s*)?${p}\\b`, 'g'))) calls.add(m[1])
     }
     return calls
 }
+
+const isHook = (fn) => /^use[A-Z]/.test(fn)
 
 /*********************************************************
  * scanPropNameArgs / propNameParamDefault — le nom de prop
@@ -730,11 +737,13 @@ function propNameParamDefault (src, from) {
 }
 
 function indexComposables () {
-    const files = walk(join(SRC, 'composables'), (f) => f.endsWith('.ts'))
+    const files = ['composables', 'utils'].flatMap((dir) => walk(join(SRC, dir), (f) => f.endsWith('.ts')))
     for (const file of files) {
         const src = stripComments(read(file))
-        for (const m of src.matchAll(/export\s+(?:async\s+)?function\s+(use[A-Z][A-Za-z0-9_]*)/g)) {
+        for (const m of src.matchAll(/^(?:export\s+)?(?:async\s+)?function\s+([a-z][A-Za-z0-9_]*)\s*(?:<[^(]*>)?\s*\(\s*([A-Za-z_$][A-Za-z0-9_$]*)?/gm)) {
             const fn = m[1]
+            // a plain function only counts when its first parameter is the props object
+            if (!isHook(fn) && !PROP_PARAM_NAMES.includes(m[2])) continue
             const body = fnBody(src, m.index)
             const { direct, wildcard, indexed } = scanPropReads(body, src)
             COMPOSABLES.set(fn, {
@@ -841,6 +850,7 @@ function composableKeys (fn, seen = new Set()) {
     const keys = new Set(def.direct)
     let wildcard = def.wildcard
     for (const child of def.calls) {
+        if (!isHook(child) && !COMPOSABLES.has(child)) continue
         const r = composableKeys(child, seen)
         for (const k of r.keys) keys.add(k)
         wildcard = wildcard || r.wildcard
@@ -1023,16 +1033,17 @@ function analyseComponent (file) {
     if (readWildcard) { wildcard = true; wildcardReasons.push('props spread / Object.keys(props) in script') }
     // Noms de prop passes explicitement en second argument, par composable.
     const propNameArgs = scanPropNameArgs(cleanScript)
-    for (const m of cleanScript.matchAll(/\b(use[A-Z][A-Za-z0-9_]*)\s*\(\s*props\b/g)) {
-        const { keys, wildcard: w } = composableKeys(m[1])
-        for (const k of keys) { forwarded.add(k); if (!forwardedBy.has(k)) forwardedBy.set(k, m[1]) }
+    for (const fn of scanComposableCalls(cleanScript)) {
+        if (!isHook(fn) && !COMPOSABLES.has(fn)) continue
+        const { keys, wildcard: w } = composableKeys(fn)
+        for (const k of keys) { forwarded.add(k); if (!forwardedBy.has(k)) forwardedBy.set(k, fn) }
 
         // Cle calculee : `(props as any)[prop]` dans le composable. Le nom lu
         // vient du site d'appel s'il en fournit un, sinon du defaut declare.
         // Crediter le defaut sans regarder l'appel serait une faute — six
         // composants appellent `useActive(props, 'modelValue')` et ne lisent
         // donc PAS `active`.
-        const def = COMPOSABLES.get(m[1])
+        const def = COMPOSABLES.get(fn)
         /*
          * A prop NAME handed as a string to a composable that also received
          * `props` IS a read, whatever that composable does internally — that
@@ -1042,15 +1053,16 @@ function analyseComponent (file) {
          * The gate stays where it belongs: on the composable's DEFAULT, which
          * only applies when the call site names nothing.
          */
-        const explicitNames = propNameArgs.get(m[1])
-        for (const k of explicitNames ?? []) { forwarded.add(k); if (!forwardedBy.has(k)) forwardedBy.set(k, m[1]) }
+        const explicitNames = propNameArgs.get(fn)
+        for (const k of explicitNames ?? []) { forwarded.add(k); if (!forwardedBy.has(k)) forwardedBy.set(k, fn) }
         if (def?.indexed && !explicitNames?.size && def.propNameDefault) {
             const k = def.propNameDefault
             forwarded.add(k)
-            if (!forwardedBy.has(k)) forwardedBy.set(k, m[1])
+            if (!forwardedBy.has(k)) forwardedBy.set(k, fn)
         }
 
-        if (w) { wildcard = true; wildcardReasons.push(`${m[1]}() forwards/enumerates props`) }
+        // a plain function never excludes a whole component: it only credits what it reads
+        if (w && isHook(fn)) { wildcard = true; wildcardReasons.push(`${fn}() forwards/enumerates props`) }
     }
     // raw spreads of props
     if (/\.\.\.\s*props\b(?!\s*[.\[?])/.test(cleanScript)) { wildcard = true; wildcardReasons.push('`...props` spread in script') }
