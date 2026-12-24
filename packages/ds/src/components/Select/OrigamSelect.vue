@@ -94,6 +94,8 @@
 							v-if="hasList"
 							:id="listboxId"
 							ref="origamListRef"
+							:aria-label="listboxName.label"
+							:aria-labelledby="listboxName.labelledby"
 							:density="density"
 							:select-strategy="multiple ? SELECT_STRATEGY.INDEPENDENT : SELECT_STRATEGY.SINGLE_INDEPENDENT"
 							:selected="selectedValues"
@@ -316,6 +318,7 @@
 		shallowRef,
 		StyleValue,
 		toRef,
+		useAttrs,
 		useSlots,
 		VNodeRef,
 		watch
@@ -424,6 +427,7 @@
 	 * (filtered because of its `$` prefix).
 	 ********************************************************/
 	const {t} = useLocale()
+	const attrs = useAttrs()
 
 	const origamTextFieldRef = ref<TOrigamTextField>()
 	const origamMenuRef = ref<TOrigamMenu>()
@@ -647,6 +651,14 @@
 				style: [menuTypographyStyles.value, consumerContentProps.style]
 			}
 		}
+	})
+
+	/* The listbox is named like the field it belongs to (WCAG 4.1.2). */
+	const listboxName = computed(() => {
+		const labelledby = attrs['aria-labelledby'] as string | undefined
+		const label = (attrs['aria-label'] as string | undefined) ?? (props.label ? t(props.label) : undefined)
+
+		return labelledby ? {labelledby} : {label}
 	})
 
 	// Computed ARIA attrs forwarded to the TextField (→ <input>).

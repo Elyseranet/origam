@@ -82,9 +82,12 @@
 									:model-value="showRequirements"
 									persistent
 									:target="(origamInputRef as any)"
+									:aria-label="t('origam.password_field.requirements')"
+									role="group"
 									content-class="origam-password-field__info"
 									v-bind="resolvedMenuProps"
 							>
+								<div :id="requirementsId">
 								<slot
 										name="info"
 										v-bind="{infos}"
@@ -100,7 +103,13 @@
 													:color="isChecked(info.key) ? 'success' : 'default'"
 													rounded="12px"
 											>
-												<div class="origam-password-field__validate">
+												<span class="origam-password-field__item-text">
+													{{ requirementState(info) }}
+												</span>
+												<div
+														aria-hidden="true"
+														class="origam-password-field__validate"
+												>
 													<origam-icon
 															:color="isChecked(info.key) ? 'success' : 'accent'"
 															:icon="isChecked(info.key) ? 'mdi:mdi-check-circle-outline' : 'mdi:mdi-close-circle-outline'"
@@ -108,6 +117,7 @@
 												</div>
 												<div
 														v-if="info.icon"
+														aria-hidden="true"
 														class="origam-password-field__icon"
 												>
 													{{ info.icon }}
@@ -116,6 +126,7 @@
 										</origam-col>
 									</origam-row>
 								</slot>
+								</div>
 							</origam-menu>
 							<slot
 									name="default"
@@ -142,7 +153,9 @@
 									:type="currentType"
 									:value="model"
 									v-bind="{ ...fieldSlotProps, ...inputAttrs }"
-									@blur="handleBlur"
+									:aria-describedby="describedBy(inputAttrs['aria-describedby'] ?? fieldSlotProps['aria-describedby'])"
+									@keydown="handleInputKeydown"
+									@blur="handleInputBlur"
 									@focus="handleFocus"
 									@input="handleInput"
 							>
@@ -309,7 +322,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, nextTick, ref, StyleValue, useAttrs, useSlots, watch } from 'vue'
+	import { computed, nextTick, ref, shallowRef, StyleValue, useAttrs, useSlots, watch } from 'vue'
 
 	import OrigamChip from '../Chip/OrigamChip.vue'
 	import OrigamCol from '../Grids/OrigamCol.vue'
@@ -344,6 +357,7 @@
 	import type { TOrigamInput } from '../../types/Input/input.type'
 	import type { TOrigamMenu } from '../../types/Menu/menu.type'
 	import { filterInputAttrs } from '../../utils/Input/input.util'
+	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 
 	/*********************************************************
@@ -522,6 +536,7 @@
 	 * descriptor). `showRequirements` gates the popup visibility.
 	 * `isChecked` evaluates each rule against the current value.
 	 ********************************************************/
+	const isDismissed = shallowRef(false)
 	const infos = computed(() => {
 		const localeInfos: { [key: string]: any } = {
 			minLength: REQUIREMENT_MIN_LENGTH(props.minLength ?? DEFAULT_MIN_LENGTH)
@@ -542,11 +557,34 @@
 		if (props.requirements !== true) return false
 		if (props.minimal) return false
 
-		return isFocused.value || props.persistentRequirements
+		return !isDismissed.value && (isFocused.value || props.persistentRequirements)
 	})
 
+	const requirementsId = `origam-password-requirements-${getUid()}`
+	const describedBy = (base: unknown) => {
+		return [base, showRequirements.value ? requirementsId : undefined].filter(Boolean).join(' ') || undefined
+	}
+	const requirementState = (info: { key: string, messageKey: string, count?: number }) => {
+		return t(isChecked(info.key) ? 'origam.password_field.requirement_met' : 'origam.password_field.requirement_unmet', {
+			requirement: t(info.messageKey, {count: info.count})
+		})
+	}
+
+	const handleInputKeydown = (e: KeyboardEvent) => {
+		if (e.key !== KEYBOARD_VALUES.ESC || props.minimal || !showRequirements.value) return
+
+		// Consumed here: a surrounding dialog must not close on the same key.
+		e.preventDefault()
+		e.stopPropagation()
+		isDismissed.value = true
+	}
+	const handleInputBlur = () => {
+		isDismissed.value = false
+		handleBlur()
+	}
+
 	const isChecked = (key: string) => {
-		return infos.value[key]?.reg.test(model.value)
+		return infos.value[key]?.reg.test(model.value ?? '')
 	}
 
 	/*********************************************************
@@ -765,6 +803,14 @@
 		lang="scss"
 		scoped
 >
+	@use '../../assets/scss/helpers' as ds;
+
+	.origam-password-field__item-text {
+		@at-root :global(#{&}) {
+			@include ds.ds-visually-hidden;
+		}
+	}
+
 	.origam-password-field {
 		$this: &;
 
