@@ -275,7 +275,7 @@
     paddingClasses, paddingStyles,
     marginClasses, marginStyles,
     elevationClasses
-  } = useStateEffect(props, undefined, undefined, undefined, undefined, undefined, undefined, false)
+  } = useStateEffect(props, undefined, undefined, undefined, undefined, undefined, {statusForcesIntent: false})
 
   const wasPropPassed = usePassedProps(props)
 

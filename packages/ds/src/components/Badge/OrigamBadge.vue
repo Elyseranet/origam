@@ -169,7 +169,7 @@
 	 * / `---color`, and an explicit `bgColor` / `color` wins.
 	 ********************************************************/
 
-	const { colorClasses, colorStyles, borderClasses, borderStyles, roundedClasses, roundedStyles, elevationClasses, elevationStyles } = useStateEffect(props, isHover, ref(false), hoverState, undefined, undefined, undefined, false)
+	const { colorClasses, colorStyles, borderClasses, borderStyles, roundedClasses, roundedStyles, elevationClasses, elevationStyles } = useStateEffect(props, isHover, ref(false), hoverState, undefined, undefined, {statusForcesIntent: false})
 
 	/*********************************************************
 	 * Composables
