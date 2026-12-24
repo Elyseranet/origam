@@ -52,9 +52,13 @@
 								@keydown.down.prevent="moveActive(1)"
 								@keydown.up.prevent="moveActive(-1)"
 								@keydown.enter.prevent="handleEnter"
-								@keydown.escape.prevent="handleEscape"
 						/>
 					</div>
+
+					<span
+							class="origam-command-palette__status"
+							role="status"
+					>{{ statusText }}</span>
 
 					<div
 							:id="listboxId"
@@ -176,7 +180,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, nextTick, ref, StyleValue, useSlots, watch } from 'vue'
+	import { computed, nextTick, ref, shallowRef, StyleValue, useSlots, watch } from 'vue'
 
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 	import OrigamKbd from '../Kbd/OrigamKbd.vue'
@@ -185,14 +189,16 @@
 
 	import { useHotkey } from '../../composables/Commons/hotkey.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
+	import { useStack } from '../../composables/Commons/stack.composable'
 	import { useTeleport } from '../../composables/Commons/teleport.composable'
 
 	import { useTypography } from '../../composables/Commons/typography.composable'
 
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
-	import { COMMAND_PALETTE_DEFAULT_HOTKEY, COMMAND_PALETTE_DEFAULT_MAX_HEIGHT, COMMAND_PALETTE_DEFAULT_WIDTH } from '../../consts/CommandPalette/command-palette.const'
+	import { COMMAND_PALETTE_DEFAULT_HOTKEY, COMMAND_PALETTE_DEFAULT_MAX_HEIGHT, COMMAND_PALETTE_DEFAULT_WIDTH, COMMAND_PALETTE_Z_INDEX } from '../../consts/CommandPalette/command-palette.const'
 	import { IN_BROWSER } from '../../consts/Commons/commons.const'
+	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 
 	import type { ICommand } from '../../interfaces/CommandPalette/command.interface'
 	import type { ICommandPaletteProps, ICommandPaletteSlots, ICommandPaletteEmits } from '../../interfaces/CommandPalette/command-palette.interface'
@@ -200,8 +206,10 @@
 
 	import type { IRenderedGroup } from '../../interfaces/CommandPalette/command-palette-rendered-group.interface'
 
+	import { coversViewport } from '../../utils/Commons/commons.util'
 	import { consoleWarn } from '../../utils/Commons/console.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
+	import { lockScroll } from '../../utils/Commons/scroll.util'
 
 	import { fuzzyMatch, type IFuzzyMatchResult } from '../../utils/CommandPalette/fuzzy-match.util'
 
@@ -304,6 +312,16 @@
 	 * IDs & refs
 	 ********************************************************/
 
+	/*********************************************************
+	 * Overlay stack — #2053
+	 *
+	 * @description
+	 * The palette is a layer like any other: while it is open, the overlay it
+	 * was opened from is no longer the top one, so it neither takes the focus
+	 * back nor closes on the palette's `Escape`.
+	 ********************************************************/
+	const {stackStyles} = useStack(isActive, shallowRef(COMMAND_PALETTE_Z_INDEX), shallowRef(false))
+
 	const uid = getUid()
 	const inputId = computed(() => `origam-command-palette-input-${uid}`)
 	const listboxId = computed(() => `origam-command-palette-listbox-${uid}`)
@@ -345,6 +363,15 @@
 	 ********************************************************/
 	const resolvedPlaceholder = computed(() => t(props.placeholder))
 	const resolvedEmptyText = computed(() => t(props.emptyText))
+
+	/*********************************************************
+	 * Announced result count — #2059 (WCAG 4.1.3)
+	 ********************************************************/
+	const statusText = computed(() => {
+		if (props.loading) return ''
+
+		return hasResults.value ? t('origam.command_palette.results_count', filtered.value.length) : resolvedEmptyText.value
+	})
 
 	const rootRef = ref<HTMLElement>()
 	const dialogRef = ref<HTMLElement>()
@@ -401,6 +428,19 @@
 				installed.push(cleanup)
 			})
 		}, { immediate: true })
+	}
+
+	/*********************************************************
+	 * Scroll lock — #2052
+	 *
+	 * @description
+	 * The palette is modal: the page behind it stays put, unless the palette
+	 * is confined to a part of it (`attach`).
+	 ********************************************************/
+	if (IN_BROWSER) {
+		watch(() => isActive.value ? rootRef.value : undefined, (el, _, onCleanup) => {
+			if (el && coversViewport(el)) onCleanup(lockScroll(document.documentElement))
+		}, {immediate: true, flush: 'post'})
 	}
 
 	/*********************************************************
@@ -584,9 +624,17 @@
 	}
 
 	function handleKeydown (e: KeyboardEvent): void {
-		// Tab key — focus trap. There is nothing else inside the dialog
-		// after the input + options + footer slot, so we keep focus on
-		// the input element so the user can keep typing.
+		/*********************************************************
+		 * Keyboard — #2053
+		 *
+		 * @description
+		 * `Escape` is taken anywhere in the palette, not only in the input.
+		 * `Tab` is trapped: nothing else in the dialog is tabbable, so focus stays on the input.
+		 ********************************************************/
+		if (e.key === KEYBOARD_VALUES.ESC) {
+			e.preventDefault()
+			handleEscape()
+		}
 		if (e.key === 'Tab') {
 			e.preventDefault()
 			inputRef.value?.focus()
@@ -680,8 +728,16 @@
 		]
 	})
 
+	/*********************************************************
+	 * Stack level — #2053
+	 *
+	 * @description
+	 * Alone, the CSS token decides; stacked over a dialog, the palette must paint above it.
+	 ********************************************************/
 	const rootStyles = computed<StyleValue>(() => {
-		return [props.style] as StyleValue
+		const stacked = stackStyles.value.zIndex > COMMAND_PALETTE_Z_INDEX
+
+		return [stacked ? stackStyles.value : undefined, props.style] as StyleValue
 	})
 
 	const dialogClasses = computed(() => {
@@ -716,6 +772,14 @@
 		lang="scss"
 		scoped
 >
+	@use '../../assets/scss/helpers' as ds;
+
+	.origam-command-palette__status {
+		@at-root :global(#{&}) {
+			@include ds.ds-visually-hidden;
+		}
+	}
+
 	.origam-command-palette {
 		@at-root :global(#{&}) {
 			position: fixed;

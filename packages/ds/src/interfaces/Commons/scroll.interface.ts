@@ -35,3 +35,15 @@ export interface IScrollStrategyData {
     isActive: Ref<boolean>
     updateLocation: Ref<((e: Event) => void) | undefined>
 }
+
+/*********************************************************
+ * IScrollLock
+ *
+ * @description
+ * One locked element: how many modals hold it, and the inline styles to give back.
+ ********************************************************/
+export interface IScrollLock {
+    count: number
+    overflow: string
+    scrollbarGutter: string
+}

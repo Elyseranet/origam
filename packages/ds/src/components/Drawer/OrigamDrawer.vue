@@ -48,6 +48,7 @@
 		</origam-transition>
 		<origam-overlay-scrim
 				v-if="isActive"
+				ref="scrimRef"
 				:active="isTemporary && (isDragging || isActive && !!scrim)"
 				:scrim="scrim"
 				:style="scrimStyles"
@@ -106,7 +107,8 @@
 	import type { IDrawerProps, IDrawerEmits, IDrawerSlots } from '../../interfaces/Drawer/drawer.interface'
 
 
-	import { focusableChildren, int } from '../../utils/Commons/commons.util'
+	import { coversViewport, int, trapFocus } from '../../utils/Commons/commons.util'
+	import { lockScroll } from '../../utils/Commons/scroll.util'
 
 	/*********************************************************
 	 * inheritAttrs — #916 / #853
@@ -302,24 +304,22 @@
 			isActive.value = false
 			return
 		}
-		const el = rootEl.value
-		if (e.key !== KEYBOARD_VALUES.TAB || !el) return
-
-		const focusable = focusableChildren(el)
-		const first = focusable[0] ?? el
-		const last = focusable.at(-1) ?? el
-		const outside = !el.contains(document.activeElement) || document.activeElement === el
-
-		if (e.shiftKey && (document.activeElement === first || outside)) {
-			e.preventDefault()
-			last.focus()
-		} else if (!e.shiftKey && (document.activeElement === last || (outside && !focusable.length))) {
-			e.preventDefault()
-			first.focus()
-		}
+		if (rootEl.value) trapFocus(e, rootEl.value)
 	}
 
+	/*********************************************************
+	 * Scroll lock — #2052
+	 *
+	 * @description
+	 * #2052 — a modal drawer filling the viewport locks the page behind it.
+	 ********************************************************/
+	const scrimRef = ref<InstanceType<typeof OrigamOverlayScrim>>()
+
 	if (IN_BROWSER) {
+		watch(() => isModal.value ? scrimRef.value?.$el as Element | undefined : undefined, (el, _, onCleanup) => {
+			if (el instanceof Element && coversViewport(el)) onCleanup(lockScroll(document.documentElement))
+		}, {immediate: true, flush: 'post'})
+
 		watch(isModal, async val => {
 			if (val) {
 				returnFocusEl = document.activeElement as HTMLElement | null

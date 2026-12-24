@@ -1,7 +1,7 @@
 import { computed, onBeforeUpdate, shallowRef, useSlots } from 'vue'
 import type { IAdjacentInnerProps } from '../../interfaces/Commons/adjacent.interface'
 import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
-import { hasEvent } from '../../utils/Commons/commons.util'
+import { hasEvent, ownsKey } from '../../utils/Commons/commons.util'
 import { useAccessibleCommand } from './accessibleCommand.composable'
 import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
 
@@ -162,8 +162,6 @@ export function useAdjacentInner (props: IAdjacentInnerProps) {
      * `useAccessibleCommand`), c'est elle la cible. Des qu'un descendant
      * focalisable a le focus, la touche lui appartient.
      ********************************************************/
-    const ownsKey = (e: KeyboardEvent) => e.target === e.currentTarget
-
     const onKeydownPrependInner = (e: KeyboardEvent) => {
         if (!isPrependInnerClickable.value) return
         if (!ownsKey(e)) return

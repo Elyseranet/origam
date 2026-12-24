@@ -13,6 +13,12 @@ import type { IScrollStrategyData, IScrollStrategyProps } from '../../interfaces
  * whenever the component becomes active.
  * Independent from `useScroll` / `useScrolling` — no shared state or
  * call dependency.
+ *
+ * @description
+ * #2052 — `data.root` is read synchronously, so a strategy set up before the
+ * root was rendered (open on mount) runs once it is. Each run keeps its own
+ * scope handle across the `await` and runs the strategy inside it, or its
+ * `onScopeDispose` never fires and nothing is released.
  ********************************************************/
 export function useScrollStrategies (
     props: IScrollStrategyProps,
@@ -26,18 +32,20 @@ export function useScrollStrategies (
             scope.stop()
         }
 
-        if (!(data.isActive.value && props.scrollStrategy)) return
+        if (!(data.isActive.value && data.root.value && props.scrollStrategy)) return
 
-        scope = effectScope()
+        const current = scope = effectScope()
         await nextTick()
 
-        if (!scope.active) return
+        if (!current.active) return
 
-        if (typeof props.scrollStrategy === 'function') {
-            props.scrollStrategy(data, props, scope)
-        } else {
-            SCROLL_STRATEGIES[props.scrollStrategy]?.(data, props, scope)
-        }
+        current.run(() => {
+            if (typeof props.scrollStrategy === 'function') {
+                props.scrollStrategy(data, props, current)
+            } else {
+                SCROLL_STRATEGIES[props.scrollStrategy!]?.(data, props, current)
+            }
+        })
     })
 
     onScopeDispose(() => {

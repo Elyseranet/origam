@@ -136,7 +136,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, mergeProps, nextTick, ref, StyleValue, useSlots, watch } from 'vue'
+	import { computed, mergeProps, nextTick, onBeforeUnmount, ref, StyleValue, useSlots, watch } from 'vue'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 	import OrigamCard from '../Card/OrigamCard.vue'
@@ -157,7 +157,7 @@
 
 	import type { TOrigamOverlay } from '../../types/Overlay/overlay.type'
 	import type { TTransitionProps } from '../../types/Transition/transition.type'
-	import { focusableChildren } from '../../utils/Commons/commons.util'
+	import { coversViewport, trapFocus } from '../../utils/Commons/commons.util'
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 
 	/*********************************************************
@@ -224,65 +224,76 @@
 	const origamOverlayRef = ref<TOrigamOverlay>()
 	
 	/*********************************************************
-	 * Focus trap
+	 * Focus
 	 *
 	 * @description
-	 * Retain keyboard focus inside the dialog while it is open.
-	 * Cycles focus between first and last focusable element when
-	 * the user tabs past either boundary.
+	 * The dialog takes the focus when it opens, keeps `Tab` inside while it
+	 * is modal (same trap as OrigamDrawer), and gives the focus back on close.
+	 *
+	 * @description
+	 * Modal = `retainFocus`, not `contained`, and covering the viewport. A
+	 * dialog embedded in a box of the page never steals the focus of the rest
+	 * of it (#1698): focus only moves in when it comes from its own activator.
+	 *
+	 * @description
+	 * Focus goes to the element carrying the dialog role, so it is announced.
+	 * The enter transition keeps the panel `visibility: hidden` for two frames,
+	 * where `focus()` is a no-op: it is retried on the next ones.
 	 ********************************************************/
+	const overlayContent = () => origamOverlayRef.value?.contentEl as HTMLElement | undefined
 
-	/*********************************************************
-	 * Event handlers
-	 ********************************************************/
+	const dialogElement = () => {
+		const content = overlayContent()
 
-	const handleFocusin = (e: FocusEvent) => {
-		const before = e.relatedTarget as HTMLElement | null
-		const after = e.target as HTMLElement | null
-
-		if (
-				before !== after &&
-				origamOverlayRef.value?.contentEl &&
-				// We're the topmost dialog
-				origamOverlayRef.value?.globalTop &&
-				// It isn't the document or the dialog body
-				![document, origamOverlayRef.value.contentEl].includes(after!) &&
-				// It isn't inside the dialog body
-				!origamOverlayRef.value.contentEl.contains(after)
-		) {
-			const focusable = focusableChildren(origamOverlayRef.value.contentEl)
-
-			if (!focusable.length) return
-
-			const firstElement = focusable[0]
-			const lastElement = focusable[focusable.length - 1]
-
-			if (before === firstElement) {
-				lastElement.focus()
-			} else {
-				firstElement.focus()
-			}
-		}
+		return content?.querySelector<HTMLElement>(':scope > [role$="dialog"]') ?? content
 	}
+
+	const isModal = () => {
+		const root = overlayContent()?.closest('.origam-overlay')
+
+		return props.retainFocus && !props.contained && !!root && coversViewport(root)
+	}
+
+	const focusDialog = (framesLeft = 5) => {
+		const el = dialogElement()
+
+		if (!isActive.value || !el || el.contains(document.activeElement)) return
+		if (!isModal() && document.activeElement !== origamOverlayRef.value?.activatorEl) return
+		if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
+
+		el.focus({preventScroll: true})
+
+		if (framesLeft && document.activeElement !== el) requestAnimationFrame(() => focusDialog(framesLeft - 1))
+	}
+
+	const handleKeydown = (e: KeyboardEvent) => {
+		const el = dialogElement()
+
+		if (el && origamOverlayRef.value?.wasTopAt(e) && isModal()) trapFocus(e, el)
+	}
+
+	let returnFocusEl: HTMLElement | null = null
 
 	if (IN_BROWSER) {
-		watch(() => isActive.value && props.retainFocus, (val) => {
-			if (val) {
-				document.addEventListener('focusin', handleFocusin)
-			} else {
-				document.removeEventListener('focusin', handleFocusin)
-			}
+		watch(isActive, (val) => {
+			if (val) returnFocusEl = document.activeElement as HTMLElement | null
+			window[val ? 'addEventListener' : 'removeEventListener']('keydown', handleKeydown as EventListener)
 		}, {immediate: true})
-	}
 
-	watch(isActive, async (val) => {
-		await nextTick()
-		if (val) {
-			origamOverlayRef.value!.contentEl?.focus({preventScroll: true})
-		} else {
-			origamOverlayRef.value!.activatorEl?.focus({preventScroll: true})
-		}
-	})
+		onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
+
+		watch(() => isActive.value ? overlayContent() : undefined, (el) => {
+			if (el) focusDialog()
+		}, {flush: 'post'})
+
+		watch(isActive, async (val) => {
+			if (val) return
+
+			await nextTick()
+			const target = origamOverlayRef.value?.activatorEl ?? returnFocusEl
+			target?.focus({preventScroll: true})
+		})
+	}
 
 	/*********************************************************
 	 * Icon & Status
@@ -417,6 +428,11 @@
 			align-items: center;
 			justify-content: center;
 			margin: auto;
+		}
+
+		// #2051 — the container takes the focus on open; a ring around the whole panel is not wanted.
+		> :deep(.origam-overlay__content) > [tabindex="-1"]:focus {
+			outline: none;
 		}
 
 		&--size-x-small  { --origam-dialog---width: var(--origam-dialog---width-xs, 320px); }
