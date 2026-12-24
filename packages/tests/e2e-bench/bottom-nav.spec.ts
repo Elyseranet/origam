@@ -289,7 +289,7 @@ test.describe('OrigamBottomNav — active indicator tokens (#277)', () => {
         }
     }))
 
-    test('unset paints nothing; a theme paints a 64x32 pill behind the active icon only, moving nothing', async ({ page }) => {
+    test('unset paints nothing; a theme paints a padded pill behind the active icon only, clear of the label', async ({ page }) => {
         await openBench(page, scene)
         await expect(page.locator('.origam-bottom-nav .origam-btn')).toHaveCount(2)
         // let the slide-in transition settle
@@ -303,13 +303,18 @@ test.describe('OrigamBottomNav — active indicator tokens (#277)', () => {
             --origam-bottom-nav__indicator---background-color: rgb(232, 222, 248);
             --origam-bottom-nav__indicator---padding-block: 4px;
             --origam-bottom-nav__indicator---padding-inline: 20px;
+            --origam-bottom-nav__indicator---gap: 4px;
+            --origam-bottom-nav---height: 80px;
         `)
         await expect.poll(async () => (await geometry(page))[0].background).toBe('rgb(232, 222, 248)')
         const after = await geometry(page)
         const [, , iconWidth, iconHeight] = after[0].icon
 
         expect(after[0].pill.slice(2)).toEqual([iconWidth + 40, iconHeight + 8])
-        expect(after.map(b => [b.icon, b.label])).toEqual(before.map(b => [b.icon, b.label]))
+        // pill bottom to label top = the gap token; both items stay aligned; icons keep their size
+        expect(after[0].label[1] - (after[0].pill[1] + after[0].pill[3])).toBe(4)
+        expect([after[1].icon[1], after[1].label[1]]).toEqual([after[0].icon[1], after[0].label[1]])
+        expect(after.map(b => b.icon.slice(2))).toEqual(before.map(b => b.icon.slice(2)))
         expect(after[1].background).toBe('rgba(0, 0, 0, 0)')
     })
 })

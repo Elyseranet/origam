@@ -408,6 +408,7 @@ export type TTokenName =
   | '--origam-bottom-nav__content---transform'
   | '--origam-bottom-nav__indicator---background-color'
   | '--origam-bottom-nav__indicator---border-radius'
+  | '--origam-bottom-nav__indicator---gap'
   | '--origam-bottom-nav__indicator---padding-block'
   | '--origam-bottom-nav__indicator---padding-inline'
   | '--origam-bottom-nav__rounded---border-radius'

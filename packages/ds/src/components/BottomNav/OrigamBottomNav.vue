@@ -592,7 +592,12 @@
 		&--shift {
 			#{$this}__content {
 				// #277 — active-item pill behind the icon (Material 3). The negative margin cancels the padding,
-				// so the box never moves; unset tokens paint nothing.
+				// so the icon box keeps its size, and the row gap (on every item, so labels stay aligned) keeps
+				// the pill clear of the label. Unset tokens paint and move nothing.
+				> :deep(.origam-btn:not(.origam-btn--stacked) .origam-btn__loader) {
+					row-gap: calc(var(--origam-bottom-nav__indicator---padding-block) + var(--origam-bottom-nav__indicator---gap));
+				}
+
 				> :deep(.origam-btn--active:not(.origam-btn--stacked) .origam-btn__prepend),
 				> :deep(.origam-btn--active:not(.origam-btn--stacked) .origam-btn__content:has(> .origam-icon:only-child)) {
 					background-color: var(--origam-bottom-nav__indicator---background-color);

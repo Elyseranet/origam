@@ -1250,6 +1250,7 @@
   --origam-bottom-nav__content---transform: none;
   --origam-bottom-nav__indicator---background-color: transparent;
   --origam-bottom-nav__indicator---border-radius: var(--origam-radius---full);
+  --origam-bottom-nav__indicator---gap: 0px;
   --origam-bottom-nav__indicator---padding-block: 0px;
   --origam-bottom-nav__indicator---padding-inline: 0px;
   --origam-toolbar---border-top-width: var(--origam-border__width---0);
