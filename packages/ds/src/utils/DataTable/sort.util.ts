@@ -86,7 +86,7 @@ export function sortItems<T extends IInternalItem> (
         [item, options?.transform ? options.transform(item) : item as never] as const)
     )
 
-    const sorted = transformedItems.sort((a, b) => {
+    transformedItems.sort((a, b) => {
         for (const sortByItem of sortByItems) {
             const result = compareBySortItem(a, b, sortByItem, options)
 
@@ -96,5 +96,5 @@ export function sortItems<T extends IInternalItem> (
         return 0
     })
 
-    return sorted.map(([item]) => item)
+    return transformedItems.map(([item]) => item)
 }

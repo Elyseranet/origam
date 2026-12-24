@@ -29,6 +29,7 @@ import type {
 } from '../../interfaces/Chart/chart.interface'
 
 import type { TChartSmoothing, TChartStacking, TChartType } from '../../types/Chart/chart.type'
+import type { TAnyString } from '../../types/Commons/commons.type'
 import type { TIntent } from '../../types/Commons/intent.type'
 
 import { CHART_SMOOTHING, CHART_STACKING, CHART_TYPE } from '../../enums/Chart/chart.enum'
@@ -898,7 +899,7 @@ const pieSliceLabel = (cats: Array<string>, i: number, entry: number | { x: numb
  * share the colour so the user instantly sees which slice corresponds to
  * which category at every depth.
  */
-const pieSliceColor = (scheme: Array<TIntent | string>, dataIdx: number, series: IChartSeries): string => {
+const pieSliceColor = (scheme: Array<TIntent | TAnyString>, dataIdx: number, series: IChartSeries): string => {
     if (series.color) return resolveColor(series.color)
     return resolveColor(scheme[dataIdx % scheme.length])
 }

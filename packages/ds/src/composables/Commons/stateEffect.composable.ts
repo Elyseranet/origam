@@ -18,10 +18,9 @@ import type { IMarginProps } from '../../interfaces/Commons/margin.interface'
 import type { IOpacityProps } from '../../interfaces/Commons/opacity.interface'
 import type { IPaddingProps } from '../../interfaces/Commons/padding.interface'
 import type { IRoundedProps } from '../../interfaces/Commons/rounded.interface'
-import type { IActiveState, IHoverState } from '../../interfaces/Commons/state-effect.interface'
+import type { IActiveState, IHoverState, IStateEffectOptions } from '../../interfaces/Commons/state-effect.interface'
 
 import type { TBgFgRole, TColor } from '../../types/Commons/color.type'
-import type { TIntent } from '../../types/Commons/intent.type'
 import type { TStateEffectProps } from '../../types/Commons/state-effect.type'
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -154,20 +153,7 @@ export function useStateEffect (
     hoverState: ComputedRef<IHoverState | undefined> = computed(() => undefined),
     activeState: ComputedRef<IActiveState | undefined> = computed(() => undefined),
     isDisabled: Ref<boolean> | ComputedRef<boolean> = noopRef,
-    /**
-     * Flat flag — when `true`, `elevationClasses` / `elevationStyles`
-     * resolve to empty (no shadow). Bridges the existing `useElevation`
-     * second-arg contract so Card / Btn can pass their `props.flat`
-     * boolean without losing the "flat overrides elevation" behaviour.
-     */
-    flat: Ref<boolean> | ComputedRef<boolean> = noopRef,
-    /**
-     * #1654 — `false` stops `status` from forcing the colour axis. The component
-     * then owns its status surface through its own `--{name}--{status}---bg/fg`
-     * tokens, and an explicit `color` / `bgColor` wins. Default `true` keeps
-     * every other consumer unchanged.
-     */
-    statusForcesIntent: boolean = true,
+    {flat = noopRef, statusForcesIntent = true}: IStateEffectOptions = {},
 ) {
     // ── Status overrides color/bgColor (non-overridable by props) ────
     // A `status` ('success' | 'info' | 'warning' | 'error') carries its
@@ -241,7 +227,7 @@ export function useStateEffect (
         const pool = statusForcesIntent
             ? [fromStatus, baseBgColor.value, baseColor.value]
             : [baseBgColor.value, baseColor.value, fromStatus]
-        const intent = pool.find(isIntent) as TIntent | undefined
+        const intent = pool.find(isIntent)
 
         return intent ? tonalTokensForIntent(intent) : null
     })

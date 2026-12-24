@@ -18,7 +18,7 @@ function mountStateEffect (props: StateEffectProps, statusForcesIntent = true) {
 
     mount(defineComponent({
         setup () {
-            api = useStateEffect(props, undefined, undefined, undefined, undefined, undefined, undefined, statusForcesIntent)
+            api = useStateEffect(props, undefined, undefined, undefined, undefined, undefined, {statusForcesIntent})
             return () => h('div')
         }
     }))

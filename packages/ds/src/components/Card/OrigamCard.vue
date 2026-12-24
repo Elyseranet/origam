@@ -342,7 +342,7 @@
 			hoverState,
 			activeState,
 			computed(() => !!props.disabled),
-			flatForElevation,
+			{flat: flatForElevation},
 	)
 
 	/*********************************************************

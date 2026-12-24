@@ -57,13 +57,13 @@ export function resolveQrColor (
     role: 'foreground' | 'background',
     fallback: string
 ): string {
-    if (value === null || value === undefined || value === '') return fallback
+    if (typeof value !== 'string' || value === '') return fallback
     if (isIntent(value)) {
         return role === 'foreground'
             ? tokenForegroundForIntent(value)
             : intentBgExpr(value, 'default')
     }
-    return String(value)
+    return value
 }
 
 /**

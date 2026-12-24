@@ -761,7 +761,10 @@ function patchThemedPropSlot (
      * #1660 — lets `usePassedProps` ask "does this key come from the theme?".
      ********************************************************/
     let themedKeys = THEME_RESOLVED_KEYS.get(instance)
-    if (!themedKeys) THEME_RESOLVED_KEYS.set(instance, themedKeys = new Map())
+    if (!themedKeys) {
+        themedKeys = new Map()
+        THEME_RESOLVED_KEYS.set(instance, themedKeys)
+    }
     themedKeys.set(key, () => !wasPassed && (
         defaults.value?.[name]?.[key] !== undefined || defaults.value?.global?.[key] !== undefined
     ))

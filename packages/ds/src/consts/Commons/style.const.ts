@@ -1,3 +1,6 @@
+const CSS_STRING_REGEX = /"(?:[^"\\\n\r\f]|\\.)*"|'(?:[^'\\\n\r\f]|\\.)*'/
+const CSS_URL_REGEX = /url\(\s*[^\s"'()\\]*\s*\)/
+
 /*********************************************************
  * CSS_LITERAL_REGEX / CSS_UNSAFE_VALUE_REGEX / CSS_PROPERTY_NAME_REGEX (#1113)
  *
@@ -21,7 +24,7 @@
  * `CSS_PROPERTY_NAME_REGEX`: a custom property (`--origam-btn---bg`) or a
  * plain / vendor-prefixed property name, nothing else.
  ********************************************************/
-export const CSS_LITERAL_REGEX = /"(?:[^"\\\n\r\f]|\\.)*"|'(?:[^'\\\n\r\f]|\\.)*'|url\(\s*[^\s"'()\\]*\s*\)/gi
+export const CSS_LITERAL_REGEX = new RegExp([CSS_STRING_REGEX.source, CSS_URL_REGEX.source].join('|'), 'gi')
 
 export const CSS_UNSAFE_VALUE_REGEX = /[;{}<>@\\\n\r\f"']|\/\*|\*\/|expression\s*\(/i
 

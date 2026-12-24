@@ -1053,12 +1053,6 @@
 			opacity: 0;
 		}
 
-		// Item text size: size-driven by default (the btn size class), overridable per
-		// pagination. The fallback is read ON the btn, where the size class declares it (#1278).
-		:deep(.origam-btn) {
-			font-size: var(--origam-pagination__item---font-size, var(--origam-btn---font-size));
-		}
-
 		// All pagination buttons (numbered pages + prev / next chevrons
 		// + ellipsis) share a single rounded-square shape (PDF spec:
 		// active "2" rendered as an ~8px-radius purple square, NOT a
@@ -1066,7 +1060,10 @@
 		// btn that received `icon: true|"mdi-…"` — producing the round
 		// page numbers + round chevrons the user reported as a mismatch
 		// against the print mockups.
+		// Item text size: size-driven by default (the btn size class), overridable per
+		// pagination. The fallback is read ON the btn, where the size class declares it (#1278).
 		:deep(.origam-btn) {
+			font-size: var(--origam-pagination__item---font-size, var(--origam-btn---font-size));
 			border-radius: var(--origam-pagination---border-radius, 8px);
 		}
 
