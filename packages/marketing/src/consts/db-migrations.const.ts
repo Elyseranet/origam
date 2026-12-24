@@ -254,3 +254,11 @@ export const STATE_FLAG_RELATED_SLUGS: ReadonlyArray<string> = ["use-state-effec
 /** `passwordStrength.composable.ts` exports `computeStrength`, no `use…`: its curated row had no `source_file` (#1772). */
 export const PASSWORD_STRENGTH_SLUG = "use-password-strength"
 export const PASSWORD_STRENGTH_SOURCE_FILE = "packages/ds/src/composables/PasswordField/passwordStrength.composable.ts"
+
+/** #2053 — `OrigamOverlay` now exposes `wasTopAt`: the `exposed` entry its catalogue row lacks (`AddOverlayWasTopAtExposed`). */
+export const OVERLAY_WAS_TOP_AT_EXPOSED = {
+    name: 'wasTopAt',
+    type: '(e: Event) => boolean',
+    descriptionKey: 'components.overlay.exposed.was_top_at',
+    descriptionFallback: 'True when this overlay was the top-most one at the moment the event was dispatched.'
+} as const
