@@ -248,7 +248,8 @@ export const materialLightTheme: IOrigamTheme = {
         // Bottom nav — IBottomNavProps extends IRoundedProps, IElevationProps.
         // Pastille d'item actif M3 (64x32, secondary-container) : jetons
         // `--origam-bottom-nav__indicator---*` dans les `cssVars` plus bas (#277).
-        'origam-bottom-nav': { rounded: 'lg', elevation: 2 },
+        // `variant: 'text'` : boutons transparents, la pastille reste visible.
+        'origam-bottom-nav': { rounded: 'lg', elevation: 2, variant: 'text' },
         // Breadcrumb — liens uniquement (pas le séparateur/chevron) : ciblé sur
         // `origam-breadcrumb-item`, PAS le container `origam-breadcrumb` (qui
         // recolorerait aussi `origam-breadcrumb-divider`).
@@ -430,11 +431,12 @@ export const materialLightTheme: IOrigamTheme = {
         '--origam-switch__thumb---size-checked': '24px',
 
         // ── Bottom nav M3 : hauteur 80px, pastille 64x32, 4px avant le libellé ──
-        // L'icône `prependIcon` rend 14x12px : le padding est calculé dessus.
+        // Icône 24px + padding 4/20 = pastille 64x32.
         '--origam-bottom-nav---height': '80px',
+        '--origam-bottom-nav__icon---size': '24px',
         '--origam-bottom-nav__indicator---background-color': 'var(--origam-color__action--secondary---bg)',
-        '--origam-bottom-nav__indicator---padding-block': '10px',
-        '--origam-bottom-nav__indicator---padding-inline': '25px',
+        '--origam-bottom-nav__indicator---padding-block': '4px',
+        '--origam-bottom-nav__indicator---padding-inline': '20px',
         '--origam-bottom-nav__indicator---gap': '4px',
 
         // ── Sheet grabber (Refs #37) — hook vérifié OrigamSheet.vue:407
@@ -677,11 +679,12 @@ export const materialDarkTheme: IOrigamTheme = {
         '--origam-switch__thumb---size-checked': '24px',
 
         // ── Bottom nav M3 : hauteur 80px, pastille 64x32, 4px avant le libellé ──
-        // L'icône `prependIcon` rend 14x12px : le padding est calculé dessus.
+        // Icône 24px + padding 4/20 = pastille 64x32.
         '--origam-bottom-nav---height': '80px',
+        '--origam-bottom-nav__icon---size': '24px',
         '--origam-bottom-nav__indicator---background-color': 'var(--origam-color__action--secondary---bg)',
-        '--origam-bottom-nav__indicator---padding-block': '10px',
-        '--origam-bottom-nav__indicator---padding-inline': '25px',
+        '--origam-bottom-nav__indicator---padding-block': '4px',
+        '--origam-bottom-nav__indicator---padding-inline': '20px',
         '--origam-bottom-nav__indicator---gap': '4px',
 
         // ── Champs OUTLINED (dark) — mêmes hooks que light, voir commentaires détaillés

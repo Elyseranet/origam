@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { hst, openFixture } from './_support/fixture'
-import { instance, openBench } from './_support/bench'
+import { instance, openBench, setProps } from './_support/bench'
 
 const themeTokens = (page: Page, css: string) => page.addStyleTag({ content: `:root, [data-theme], [data-mode] { ${css} }` })
 
@@ -338,5 +338,32 @@ test.describe('OrigamBottomNav — active indicator tokens (#277)', () => {
         await expect(contents.first()).toHaveCSS('background-color', 'rgb(232, 222, 248)')
         await expect(contents.first()).toHaveCSS('padding', '4px 20px')
         await expect(contents.nth(1)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    })
+})
+
+// ─── #277 — themable buttons and icon size ───────────────────────────────────
+
+test.describe('OrigamBottomNav — variant and icon size (#277)', () => {
+    const items = [{ prependIcon: 'mdi-home', text: 'Home', active: true }, { icon: 'mdi-heart' }]
+
+    test('variant paints the buttons only, an item variant still wins', async ({ page }) => {
+        await openBench(page, instance('OrigamBottomNav', { modelValue: true, items: [...items, { text: 'Own', variant: 'elevated' }] }))
+        const nav = page.locator('.origam-bottom-nav')
+
+        await setProps(page, 'OrigamBottomNav', { variant: 'tonal' })
+        await expect(nav.locator('.origam-btn--variant-tonal')).toHaveCount(2)
+        await expect(nav.locator('.origam-btn--variant-elevated')).toHaveCount(1)
+        await setProps(page, 'OrigamBottomNav', { variant: 'text' })
+        await expect(nav.locator('.origam-btn').first()).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    })
+
+    test('--origam-bottom-nav__icon---size sizes prepend and icon-only icons; unset changes nothing', async ({ page }) => {
+        await openBench(page, instance('OrigamBottomNav', { modelValue: true, items }))
+        const icons = page.locator('.origam-bottom-nav .origam-icon')
+
+        await expect(icons).toHaveCount(2)
+        for (const icon of await icons.all()) await expect(icon).toHaveCSS('font-size', '12px')
+        await themeTokens(page, '--origam-bottom-nav__icon---size: 24px;')
+        for (const icon of await icons.all()) await expect(icon).toHaveCSS('font-size', '24px')
     })
 })
