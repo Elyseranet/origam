@@ -159,3 +159,10 @@ describe('OrigamDatePickerMonth — multiple + ctrl/cmd + shift adds a range (#1
     })
 })
 
+
+describe('OrigamDatePickerMonth — declared emits (#2058)', () => {
+    it('declares the month and year write-backs of the keyboard grid', () => {
+        expect((OrigamDatePickerMonth as unknown as { emits: string[] }).emits)
+            .toEqual(expect.arrayContaining(['update:date', 'update:month', 'update:year']))
+    })
+})
