@@ -124,6 +124,9 @@
       "counter": "{0} files",
       "counter_size": "{0} files ({1} in total)"
     },
+    "menu": {
+        "label": "Menu"
+    },
     "password_field": {
       "show": "Show password",
       "hide": "Hide password",

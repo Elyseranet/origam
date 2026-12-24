@@ -115,7 +115,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallowRef, StyleValue, toRef, useSlots } from 'vue'
+	import { computed, defineAsyncComponent, inject, onBeforeUnmount, onMounted, ref, shallowRef, StyleValue, toRef, useSlots } from 'vue'
 	import OrigamDefaultsProvider from '../DefaultsProvider/OrigamDefaultsProvider.vue'
 	import OrigamListFrame from './OrigamListFrame'
 
@@ -135,6 +135,8 @@
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
+
+	import { ORIGAM_MENU_KEY } from '../../consts/Menu/menu.const'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
@@ -279,10 +281,18 @@
 			|| wasPropPassed('selectStrategy')
 			|| wasPropPassed('onUpdate:selected')
 	})
+	// Inside a `role="menu"` overlay the rows are menu items, not list items.
+	const menu = inject(ORIGAM_MENU_KEY, null)
+	const isMenuList = computed(() => !isSelectable.value && !!menu?.isMenu())
+
 	const listRole = computed(() => {
+		if (isMenuList.value) return LIST_ROLE.GROUP
+
 		return isSelectable.value ? LIST_ROLE.LISTBOX : LIST_ROLE.LIST
 	})
 	const itemRole = computed<TListItemRole>(() => {
+		if (isMenuList.value) return LIST_ITEM_ROLE.MENUITEM
+
 		return isSelectable.value ? LIST_ITEM_ROLE.OPTION : LIST_ITEM_ROLE.LISTITEM
 	})
 

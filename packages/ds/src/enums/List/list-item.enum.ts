@@ -15,5 +15,6 @@ export enum LIST_ITEM_TYPE {
  ********************************************************/
 export enum LIST_ITEM_ROLE {
     LISTITEM = 'listitem',
-    OPTION = 'option'
+    OPTION = 'option',
+    MENUITEM = 'menuitem'
 }
