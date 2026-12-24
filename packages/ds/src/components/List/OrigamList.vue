@@ -275,13 +275,15 @@
 	 * when a selection changes, so wiring it IS asking for selection. It
 	 * has to be read off `vnode.props` — Vue strips the listener of a
 	 * DECLARED emit out of `$attrs`, so `useAttrs()` would never see it.
+	 *
+	 * @description
+	 * Inside a `role="menu"` overlay the rows are menu items, not list items.
 	 ********************************************************/
 	const isSelectable = computed(() => {
 		return wasPropPassed('selected')
 			|| wasPropPassed('selectStrategy')
 			|| wasPropPassed('onUpdate:selected')
 	})
-	// Inside a `role="menu"` overlay the rows are menu items, not list items.
 	const menu = inject(ORIGAM_MENU_KEY, null)
 	const isMenuList = computed(() => !isSelectable.value && !!menu?.isMenu())
 

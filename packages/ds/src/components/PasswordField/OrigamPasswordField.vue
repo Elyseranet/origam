@@ -535,6 +535,9 @@
 	 * `info.key` so the menu and validation rule both see the same
 	 * descriptor). `showRequirements` gates the popup visibility.
 	 * `isChecked` evaluates each rule against the current value.
+	 *
+	 * @description
+	 * Consumed here: a surrounding dialog must not close on the same key.
 	 ********************************************************/
 	const isDismissed = shallowRef(false)
 	const infos = computed(() => {
@@ -573,7 +576,6 @@
 	const handleInputKeydown = (e: KeyboardEvent) => {
 		if (e.key !== KEYBOARD_VALUES.ESC || props.minimal || !showRequirements.value) return
 
-		// Consumed here: a surrounding dialog must not close on the same key.
 		e.preventDefault()
 		e.stopPropagation()
 		isDismissed.value = true

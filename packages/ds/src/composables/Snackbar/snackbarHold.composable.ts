@@ -17,6 +17,11 @@ import { focusableChildren } from '../../utils/Commons/commons.util'
  * const { isHeld, listeners, release, restoreFocus } = useSnackbarHold(pause, resume)
  * // <div v-on="listeners">
  * ```
+ *
+ * @description
+ * Call BEFORE `scope` leaves the DOM. A keyboard user's focus goes to the
+ * first control of `next`, else back where it was before entering; a
+ * pointer user's is only blurred, so the countdown is not held for ever.
  ********************************************************/
 export function useSnackbarHold (pause: () => void, resume: () => void) {
     const isHeld = shallowRef(false)
@@ -63,11 +68,6 @@ export function useSnackbarHold (pause: () => void, resume: () => void) {
         sync()
     }
 
-    /**
-     * Call BEFORE `scope` leaves the DOM. A keyboard user's focus goes to the
-     * first control of `next`, else back where it was before entering; a
-     * pointer user's is only blurred, so the countdown is not held for ever.
-     */
     const restoreFocus = (scope: Element | undefined = root, next: Array<Element> = []) => {
         const active = document.activeElement as HTMLElement | null
         if (!active || !scope?.contains(active)) return

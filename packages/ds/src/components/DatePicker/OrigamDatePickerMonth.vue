@@ -325,6 +325,12 @@
 	 * week, PageUp / PageDown by month (by year with Shift), skipping disabled
 	 * days in the direction of travel. Same key map as `OrigamCalendar`, whose
 	 * grid is built on `Date` events rather than on these cells.
+	 *
+	 * @description
+	 * The month transition may keep the new grid hidden for its first frames.
+	 *
+	 * @description
+	 * `[target, direction in which to look for an enabled day]`
 	 ********************************************************/
 	const focusedIso = shallowRef<string>()
 	const pendingIso = shallowRef<string>()
@@ -357,7 +363,6 @@
 
 		day.focus()
 
-		// The month transition may keep the new grid hidden for its first frames.
 		if (document.activeElement === day) pendingIso.value = undefined
 		else requestAnimationFrame(focusPending)
 	}
@@ -376,7 +381,6 @@
 		const inline = isRtl.value ? -1 : 1
 		const months = e.shiftKey ? 12 : 1
 
-		// `[target, direction in which to look for an enabled day]`
 		const moves: Record<string, () => [Date, number]> = {
 			[KEYBOARD_VALUES.LEFT]: () => [addDays(current, -inline), -inline],
 			[KEYBOARD_VALUES.RIGHT]: () => [addDays(current, inline), inline],

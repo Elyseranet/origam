@@ -639,6 +639,9 @@
 			 * The combobox ARIA lives on the <input> (`comboboxAriaAttrs`); `undefined`
 			 * suppresses the defaults. #1331: `role` below replaces the overlay's hardcoded
 			 * `role="menu"`, illegal around a listbox.
+			 *
+			 * @description
+			 * The listbox is named like the field it belongs to (WCAG 4.1.2).
 			 ********************************************************/
 			activatorProps: {
 				...MENU_WRAPPER_ARIA_RESET,
@@ -653,7 +656,6 @@
 		}
 	})
 
-	/* The listbox is named like the field it belongs to (WCAG 4.1.2). */
 	const listboxName = computed(() => {
 		const labelledby = attrs['aria-labelledby'] as string | undefined
 		const label = (attrs['aria-label'] as string | undefined) ?? (props.label ? t(props.label) : undefined)

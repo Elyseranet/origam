@@ -15,6 +15,10 @@ import type { ISnackbarGroupState } from '../../interfaces/Snackbar/snackbar-gro
  * ANY number of components/composables addressing the same stack
  * share state (notify here, dismiss there) — duplicating the `STORES`
  * map per file would break that singleton contract.
+ *
+ * @description
+ * SSR-safe — `dismiss` is part of the public API and a consumer
+ * could plausibly invoke it from a setup() block (no DOM).
  ********************************************************/
 
 const STORES = new Map<string, ISnackbarGroupState>()
@@ -71,8 +75,6 @@ export const clearTimer = (state: ISnackbarGroupState, itemId: string): void => 
     const timer = state.timers.get(itemId)
     if (!timer) return
 
-    // SSR-safe — `dismiss` is part of the public API and a consumer
-    // could plausibly invoke it from a setup() block (no DOM).
     if (typeof window !== 'undefined') window.clearTimeout(timer.handle)
     state.timers.delete(itemId)
 }

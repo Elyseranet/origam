@@ -229,6 +229,11 @@
 	 * Nested menus register with their parent via the ORIGAM_MENU_KEY
 	 * injection. The parent tracks how many sub-menus are open so it
 	 * knows when it is safe to close itself.
+	 *
+	 * @description
+	 * The keyboard contract of the APG « Menu Button » applies only while the
+	 * overlay keeps `role="menu"`: pickers (`dialog`), Select (`presentation`)
+	 * and navigation disclosures (`group`) keep their own.
 	 ********************************************************/
 	const parent = inject(ORIGAM_MENU_KEY, null)
 	const openChildren = shallowRef(0)
@@ -237,11 +242,6 @@
 	const {t} = useLocale()
 	const {isRtl} = useRtl()
 
-	/*
-	 * The keyboard contract of the APG « Menu Button » applies only while the
-	 * overlay keeps `role="menu"`: pickers (`dialog`), Select (`presentation`)
-	 * and navigation disclosures (`group`) keep their own.
-	 */
 	const isMenu = () => (attrs.role ?? 'menu') === 'menu'
 
 
@@ -357,6 +357,27 @@
 	 * moves once the content is rendered, never after a fixed delay. On close,
 	 * a focus still inside the menu goes back to the trigger, else to whatever
 	 * had it when the menu opened (context menu, field wrapper).
+	 *
+	 * @description
+	 * Other roles (pickers, Select): only what is really laid out, as `focusChild` does.
+	 *
+	 * @description
+	 * The enter transition keeps the content `visibility: hidden` for its first frames.
+	 *
+	 * @description
+	 * Last chance (late content, or a reopening that dropped the focus), then done.
+	 *
+	 * @description
+	 * Opened by a click, the trigger may take the focus after the menu did open.
+	 *
+	 * @description
+	 * Not an element until the activator has been clicked or resolved.
+	 *
+	 * @description
+	 * The menu is named by its trigger; a context menu has none, only a zone.
+	 *
+	 * @description
+	 * A context menu takes the focus however it was opened.
 	 ********************************************************/
 	const contentRef = ref<HTMLElement>()
 	const pendingFocus = shallowRef<'first' | 'last'>()
@@ -370,7 +391,6 @@
 
 		if (isMenu()) return focusable.filter(el => el.getAttribute('role') === 'menuitem')
 
-		// Other roles (pickers, Select): only what is really laid out, as `focusChild` does.
 		return focusable.filter(el => el.offsetParent !== null)
 	}
 
@@ -382,23 +402,19 @@
 
 		item.focus({preventScroll: true})
 
-		// The enter transition keeps the content `visibility: hidden` for its first frames.
 		if (document.activeElement !== item) requestAnimationFrame(focusPending)
 	}
-	// Last chance (late content, or a reopening that dropped the focus), then done.
 	const handleAfterEnter = () => {
 		focusPending()
 		pendingFocus.value = undefined
 	}
 
-	// Opened by a click, the trigger may take the focus after the menu did open.
 	const handleContentFocusin = (e: FocusEvent) => {
 		const from = e.relatedTarget as HTMLElement | null
 
 		if (from && !contentEl()?.contains(from)) previousFocus = from
 	}
 
-	// Not an element until the activator has been clicked or resolved.
 	const triggerEl = () => {
 		const el = origamOverlayRef.value?.activatorEl as unknown
 
@@ -415,7 +431,6 @@
 		else focusActivator()
 	}
 
-	/* The menu is named by its trigger; a context menu has none, only a zone. */
 	const nameMenu = () => {
 		if (!isActive.value || !isMenu() || attrs['aria-label'] || attrs['aria-labelledby']) return
 
@@ -425,7 +440,7 @@
 			trigger.id ||= `${id.value}-trigger`
 			labelAttrs.value = {'aria-labelledby': trigger.id}
 		} else {
-			labelAttrs.value = {'aria-label': props.title ?? t('origam.menu.label')}
+			labelAttrs.value = {'aria-label': String(props.title ?? t('origam.menu.label'))}
 		}
 	}
 
@@ -437,7 +452,6 @@
 	watch(isActive, (val) => {
 		if (val) {
 			previousFocus = document.activeElement as HTMLElement | null
-			// A context menu takes the focus however it was opened.
 			if (props.openOnContextMenu && !props.openOnClick) pendingFocus.value = 'first'
 
 			return
@@ -475,6 +489,25 @@
 	 * declares. Deliberately unconditional (not gated on
 	 * `openOnContextMenu`): a parent wiring "show my OWN context menu
 	 * instead" is exactly the case where `openOnContextMenu` is `false`.
+	 *
+	 * @description
+	 * A context menu does not open on arrows.
+	 *
+	 * @description
+	 * Enter / Space: the native click that follows toggles the menu; only the focus is ours.
+	 *
+	 * @description
+	 * A submenu row only opens sideways; up and down stay the parent's.
+	 *
+	 * @description
+	 * Captured before the row's own `keydown`: Enter and Space become a real
+	 * click, so they select AND close exactly like the pointer does.
+	 *
+	 * @description
+	 * A submenu row already opens through its own activator handlers.
+	 *
+	 * @description
+	 * Not prevented: the browser moves on from the trigger.
 	 ********************************************************/
 	const handleContextMenu = (e: MouseEvent) => {
 		emit('contextmenu', e)
@@ -512,17 +545,14 @@
 	}
 	const handleActivatorKeydown = (e: KeyboardEvent) => {
 		if (props.disabled) return
-		// A context menu does not open on arrows.
 		if (props.openOnContextMenu && !props.openOnClick) return
 
-		// Enter / Space: the native click that follows toggles the menu; only the focus is ours.
 		if (e.key === KEYBOARD_VALUES.ENTER || e.key === ' ') {
 			if ((e.target as Element).matches('button, a[href], [role="menuitem"]')) pendingFocus.value = 'first'
 
 			return
 		}
 
-		// A submenu row only opens sideways; up and down stay the parent's.
 		if (parent?.isMenu()) {
 			if (e.key !== (isRtl.value ? KEYBOARD_VALUES.LEFT : KEYBOARD_VALUES.RIGHT)) return
 		} else if (e.key !== KEYBOARD_VALUES.DOWN && e.key !== KEYBOARD_VALUES.UP) {
@@ -533,10 +563,6 @@
 		pendingFocus.value = e.key === KEYBOARD_VALUES.UP ? 'last' : 'first'
 		isActive.value = true
 	}
-	/*
-	 * Captured before the row's own `keydown`: Enter and Space become a real
-	 * click, so they select AND close exactly like the pointer does.
-	 */
 	const handleContentKeydown = (e: KeyboardEvent) => {
 		if (props.disabled || !isMenu() || e.ctrlKey || e.metaKey || e.altKey) return
 
@@ -544,7 +570,6 @@
 		if (item.getAttribute('role') !== 'menuitem') return
 
 		if (e.key === KEYBOARD_VALUES.ENTER || e.key === ' ') {
-			// A submenu row already opens through its own activator handlers.
 			if (item.hasAttribute('aria-haspopup')) return
 
 			e.preventDefault()
@@ -554,7 +579,6 @@
 			e.preventDefault()
 			isActive.value = false
 		} else if (e.key === KEYBOARD_VALUES.TAB) {
-			// Not prevented: the browser moves on from the trigger.
 			focusTrigger()
 			isActive.value = false
 			parent?.close()

@@ -206,13 +206,16 @@
    * Pointer over the stack or focus inside it holds every countdown. When the
    * message carrying the focus is closed, the focus moves to the next one, else
    * back where it was.
+   *
+   * @description
+   * Registered at mount: watching in `setup()` would read `visibleItems`, so
+   * the store `id`, before the theme patches it (#469).
+   *
+   * @description
+   * A hovered message removed under the pointer may never fire `pointerleave`.
    ********************************************************/
   const { listeners: holdListeners, release, restoreFocus } = useSnackbarHold(pause, resume)
 
-  /*
-   * Registered at mount: watching in `setup()` would read `visibleItems`, so
-   * the store `id`, before the theme patches it (#469).
-   */
   onMounted(() => {
     watch(visibleItems, (items) => {
       const item = document.activeElement?.closest('.origam-snackbar-item')
@@ -225,7 +228,6 @@
         if (!isKept(item)) restoreFocus(item, siblings.slice(siblings.indexOf(item) + 1).filter(isKept))
       }
 
-      // A hovered message removed under the pointer may never fire `pointerleave`.
       if (!items.length) release()
     })
   })
