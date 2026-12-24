@@ -70,6 +70,9 @@ test.describe('#752 OrigamContextualMenu', () => {
 
     test('activator binds the context menu to that element', async ({ page }) => {
         await scene(page, { activator: '#zone' })
+        await page.locator('#anchor').click({ button: 'right' })
+        await page.waitForTimeout(300)
+        await expect(page.locator('.origam-menu__content')).toHaveCount(0)
         await page.locator('#zone').click({ button: 'right' })
         await expect(page.locator('.origam-menu__content')).toBeVisible()
     })
@@ -92,6 +95,10 @@ test.describe('#752 fields', () => {
         for (const [prop, klass] of [['focused', /--focused/], ['dirty', /--dirty/]] as const) {
             test(`${component} ${prop}`, async ({ page }) => {
                 await open(page, component, { ...props, [prop]: true })
+                // a blur drops the field's own focus state: only the prop can hold it
+                const input = page.locator(`${root} input`).first()
+                await input.focus()
+                await input.blur()
                 await expect(page.locator(`${root} .origam-field`).first().or(page.locator(`.origam-field${root}`)).first()).toHaveClass(klass)
             })
         }
