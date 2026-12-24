@@ -603,6 +603,9 @@
     // sur rail sombre, sombre sur rail clair — ce que `__thumb---background-color` (fige par les marques) ne fait pas.
     .origam-selection-control--dirty #{$this}__thumb {
       background-color: var(--origam-switch__thumb---background-color-checked, var(--origam-switch__thumb---background-color, rgb(255, 255, 255)));
+      // #277 — `initial` in the sheet: unset, the checked thumb keeps the unchecked size. `--inset` keeps its own.
+      height: var(--origam-switch__thumb---size-checked, var(--origam-switch__thumb---size, 20px));
+      width: var(--origam-switch__thumb---size-checked, var(--origam-switch__thumb---size, 20px));
     }
 
     &#{$this}--inset {

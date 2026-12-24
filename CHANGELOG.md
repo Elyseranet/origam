@@ -31,7 +31,7 @@ Ils masquaient les jetons de l'item (#607). Utiliser `--origam-snackbar-item---*
 ### Added
 - `OrigamSelect` transmet les slots `#message` et `#messages` à son champ (#2043).
 - `OrigamSwitch` : le jeton `--origam-switch__thumb---size-checked` règle la taille du pouce coché. Non défini, le pouce garde sa taille (#277).
-- `OrigamBottomNav` : les jetons `--origam-bottom-nav__indicator---*` posent une pastille derrière l'icône de l'item actif, en modes `vertical` et `shift`. Rien n'est peint par défaut (#277).
+- `OrigamBottomNav` : les jetons `--origam-bottom-nav__indicator---*` posent une pastille derrière l'icône de l'item actif, en modes `vertical` et `shift`. Rien n'est peint par défaut. La pastille se voit sur des items sans fond (`variant: 'text'`) (#277).
 
 ### Fixed
 - `OrigamSnackbarGroup` n'écrase plus les jetons de ses items (#607). **Changement de rendu** : le message d'un snackbar groupé passe d'une opacité de 0.85 à 1, comme hors groupe.

@@ -1,5 +1,7 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { instance, openBench, setProps } from './_support/bench'
+
+const themeTokens = (page: Page, css: string) => page.addStyleTag({ content: `:root, [data-theme], [data-mode] { ${css} }` })
 
 /**
  * SPEC — OrigamSwitch (pattern canonique btn.spec.ts)
@@ -720,5 +722,37 @@ test.describe('OrigamSwitch', () => {
         await setProps(page, 'attrs-1905', {"aria-invalid": "true", "aria-describedby": "err"})
         await expect(el).toHaveAttribute('aria-invalid', /true/)
         await expect(el).toHaveAttribute('aria-describedby', /err/)
+    })
+})
+
+// ─── #277 — thumb size, unchecked and checked ────────────────────────────────
+
+test.describe('OrigamSwitch — thumb size tokens (#277)', () => {
+    const scene = (checked: boolean, inset = false) => instance('OrigamSwitch', { modelValue: checked, inset })
+    const thumbSize = (page: Page) => page.locator('.origam-switch__thumb').evaluate((el: HTMLElement) => `${el.offsetWidth}x${el.offsetHeight}`)
+    const m3 = `
+        --origam-switch__thumb---size: 16px;
+        --origam-switch__thumb---size-checked: 24px;
+    `
+
+    test('unset, both states keep 20px; inset keeps 24px', async ({ page }) => {
+        for (const [checked, inset, size] of [[false, false, '20x20'], [true, false, '20x20'], [true, true, '24x24']] as const) {
+            await openBench(page, scene(checked, inset))
+            expect(await thumbSize(page), `checked=${checked} inset=${inset}`).toBe(size)
+        }
+    })
+
+    test('a theme sizes the thumb per state (M3: 16 then 24px)', async ({ page }) => {
+        for (const [checked, size] of [[false, '16x16'], [true, '24x24']] as const) {
+            await openBench(page, scene(checked))
+            await themeTokens(page, m3)
+            await expect.poll(() => thumbSize(page)).toBe(size)
+        }
+    })
+
+    test('`--size` alone still drives the checked thumb', async ({ page }) => {
+        await openBench(page, scene(true))
+        await themeTokens(page, '--origam-switch__thumb---size: 12px;')
+        await expect.poll(() => thumbSize(page)).toBe('12x12')
     })
 })
