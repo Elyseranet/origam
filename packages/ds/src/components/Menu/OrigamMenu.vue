@@ -30,6 +30,7 @@
 					:class="menuContentClasses"
 					:style="[colorStyles, roundedStyles, borderStyles, elevationStyles, paddingStyles, marginStyles]"
 					@keydown.capture="handleContentKeydown"
+					@focusin="handleContentFocusin"
 			>
 				<slot name="default">
 					<origam-list
@@ -388,6 +389,13 @@
 	const handleAfterEnter = () => {
 		focusPending()
 		pendingFocus.value = undefined
+	}
+
+	// Opened by a click, the trigger may take the focus after the menu did open.
+	const handleContentFocusin = (e: FocusEvent) => {
+		const from = e.relatedTarget as HTMLElement | null
+
+		if (from && !contentEl()?.contains(from)) previousFocus = from
 	}
 
 	// Not an element until the activator has been clicked or resolved.

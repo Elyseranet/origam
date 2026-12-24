@@ -38,36 +38,49 @@
 					:key="daysInMonth?.[0]?.date?.toString()"
 					ref="daysRef"
 					class="origam-date-picker-month__days"
+					role="grid"
+					:aria-label="gridLabel"
+					:aria-multiselectable="isMultiselectable"
+					@focusin="handleFocusin"
+					@keydown="handleKeydown"
 			>
 
-				<template v-if="!hideWeekdays">
-					<template
-							v-for="(weekDay, indexWeekDay) in adapter.getWeekdays(firstDayOfWeek)"
-							:key="indexWeekDay"
-					>
-						<div
-								:id="`${indexWeekDay}-weekday`"
-								class="origam-date-picker-month__day origam-date-picker-month__weekday"
-						>
-							<span>{{ weekDay }}</span>
-						</div>
-					</template>
-				</template>
-
-				<template
-						v-for="(item, index) in daysInMonth"
-						:key="index"
+				<div
+						v-if="!hideWeekdays"
+						class="origam-date-picker-month__row"
+						role="row"
 				>
-
 					<div
+							v-for="(weekDay, indexWeekDay) in adapter.getWeekdays(firstDayOfWeek)"
+							:id="`${indexWeekDay}-weekday`"
+							:key="indexWeekDay"
+							class="origam-date-picker-month__day origam-date-picker-month__weekday"
+							role="columnheader"
+					>
+						<span>{{ weekDay }}</span>
+					</div>
+				</div>
+
+				<div
+						v-for="(week, indexRow) in weeks"
+						:key="indexRow"
+						class="origam-date-picker-month__row"
+						role="row"
+				>
+					<div
+							v-for="(item, index) in week"
+							:key="item.isoDate"
+							:aria-selected="item.isSelected"
 							:class="datePickerMonthDayClasses(item)"
+							:data-date="item.isoDate"
 							:data-v-date="!isDisabled(item) ? item.isoDate : undefined"
+							role="gridcell"
 					>
 
 						<template v-if="showAdjacentMonths || !item.isAdjacent">
 							<slot
 									name="days"
-									v-bind="{props: { onClick: (e: MouseEvent) => handleClick(e, item.date)}, item, index}"
+									v-bind="{props: { onClick: (e: MouseEvent) => handleClick(e, item.date), tabindex: dayTabindex(item)}, item, index: indexRow * week.length + index}"
 							>
 								<origam-btn
 										ref="origamBtnRef"
@@ -78,6 +91,7 @@
 										:icon="true"
 										rounded="var(--origam-btn---border-radius-icon, 50%)"
 										:ripple="false"
+										:tabindex="dayTabindex(item)"
 										:text="item.localized"
 										class="origam-date-picker-month__day-btn"
 										@click="handleClick($event, item.date)"
@@ -86,7 +100,7 @@
 						</template>
 
 					</div>
-				</template>
+				</div>
 
 			</div>
 		</origam-transition>
@@ -105,10 +119,12 @@
 	import { useDatePickerCalendar } from '../../composables/Commons/date-picker-calendar.composable'
 	import { useDate } from '../../composables/Commons/date.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
+	import { useRtl } from '../../composables/Commons/rtl.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { CALENDAR_STRATEGY } from '../../enums/Commons/calendar.enum'
 	import { DENSITY } from '../../enums/Commons/density.enum'
+	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 
 	import type { IDatePickerMonthEmits, IDatePickerMonthProps, IDatePickerMonthSlots } from '../../interfaces/DatePicker/date-picker-month.interface'
 	import type { IDay } from '../../interfaces/DatePicker/date-picker-calendar.interface'
@@ -120,6 +136,7 @@
 
 	import { isCssColor, isIntent, tokenForegroundForIntent } from '../../utils/Commons/color.util'
 	import { wrapInArray } from '../../utils/Commons/commons.util'
+	import { addDays, addMonthsKeepDay } from '../../utils/Commons/date.util'
 
 	import { computed, ref, shallowRef, StyleValue, watch } from "vue"
 
@@ -149,8 +166,9 @@
 	 * Composables
 	 ********************************************************/
 
-	const {daysInMonth, model, weekNumbers} = useDatePickerCalendar(props)
+	const {daysInMonth, isDateDisabled, model, month, weekDays, weekNumbers, year} = useDatePickerCalendar(props)
 	const adapter = useDate()
+	const {isRtl} = useRtl()
 
 	/*********************************************************
 	 * Range selection
@@ -295,6 +313,94 @@
 			handleMultipleClick(value)
 		} else {
 			model.value = [value]
+		}
+	}
+
+	/*********************************************************
+	 * Grid keyboard — APG « Date Picker Dialog » (#2058)
+	 *
+	 * @description
+	 * One tab stop: the last focused day, else the selection, else today, else
+	 * the first enabled day. Arrows move by day and week, Home / End inside the
+	 * week, PageUp / PageDown by month (by year with Shift), skipping disabled
+	 * days in the direction of travel. Same key map as `OrigamCalendar`, whose
+	 * grid is built on `Date` events rather than on these cells.
+	 ********************************************************/
+	const focusedIso = shallowRef<string>()
+	const pendingIso = shallowRef<string>()
+
+	const weeks = computed(() => {
+		const size = props.weekdays?.length || 7
+
+		return Array.from(
+				{length: Math.ceil(daysInMonth.value.length / size)},
+				(_, i) => daysInMonth.value.slice(i * size, (i + 1) * size)
+		)
+	})
+	const tabbableIso = computed(() => {
+		const days = daysInMonth.value.filter((day) => !day.isDisabled && !day.isAdjacent)
+
+		return (days.find((day) => day.isoDate === focusedIso.value)
+				?? days.find((day) => day.isSelected)
+				?? days.find((day) => day.isToday)
+				?? days[0])?.isoDate
+	})
+	const dayTabindex = (item: IDay) => item.isoDate === tabbableIso.value ? 0 : -1
+	const gridLabel = computed(() => adapter.format(month.value, 'monthAndYear'))
+	const isMultiselectable = computed(() => props.multiple || props.range ? true : undefined)
+
+	const isReachable = (date: Date) => !isDateDisabled(date) && !!weekDays.value?.includes(date.getDay())
+
+	const focusPending = () => {
+		const day = daysRef.value?.querySelector(`[data-date="${pendingIso.value}"] button`) as HTMLElement | null
+		if (!day) return
+
+		day.focus()
+
+		// The month transition may keep the new grid hidden for its first frames.
+		if (document.activeElement === day) pendingIso.value = undefined
+		else requestAnimationFrame(focusPending)
+	}
+	watch([daysRef, pendingIso], focusPending, {flush: 'post'})
+
+	const handleFocusin = (e: FocusEvent) => {
+		focusedIso.value = (e.target as HTMLElement).closest<HTMLElement>('[data-date]')?.dataset.date
+	}
+	const handleKeydown = (e: KeyboardEvent) => {
+		const iso = (e.target as HTMLElement).closest<HTMLElement>('[data-date]')?.dataset.date
+		const week = weeks.value.find((days) => days.some((day) => day.isoDate === iso))
+		if (!week) return
+
+		const current = adapter.toJsDate(week.find((day) => day.isoDate === iso)!.date) as Date
+		const inWeek = week.filter((day) => !day.isDisabled && (props.showAdjacentMonths || !day.isAdjacent))
+		const inline = isRtl.value ? -1 : 1
+		const months = e.shiftKey ? 12 : 1
+
+		// `[target, direction in which to look for an enabled day]`
+		const moves: Record<string, () => [Date, number]> = {
+			[KEYBOARD_VALUES.LEFT]: () => [addDays(current, -inline), -inline],
+			[KEYBOARD_VALUES.RIGHT]: () => [addDays(current, inline), inline],
+			[KEYBOARD_VALUES.UP]: () => [addDays(current, -7), -7],
+			[KEYBOARD_VALUES.DOWN]: () => [addDays(current, 7), 7],
+			[KEYBOARD_VALUES.HOME]: () => [adapter.toJsDate(inWeek[0].date) as Date, 1],
+			[KEYBOARD_VALUES.END]: () => [adapter.toJsDate(inWeek[inWeek.length - 1].date) as Date, -1],
+			[KEYBOARD_VALUES.PAGEUP]: () => [addMonthsKeepDay(current, -months), 1],
+			[KEYBOARD_VALUES.PAGEDOWN]: () => [addMonthsKeepDay(current, months), -1]
+		}
+		if (!moves[e.key]) return
+
+		e.preventDefault()
+
+		const [target, step] = moves[e.key]()
+		let next = target
+		for (let i = 0; i < 31 && !isReachable(next); i++) next = addDays(next, step)
+		if (!isReachable(next)) return
+
+		focusedIso.value = pendingIso.value = adapter.toISO(next)
+
+		if (!adapter.isSameMonth(next, month.value)) {
+			year.value = next
+			month.value = next
 		}
 	}
 
@@ -467,6 +573,13 @@
 			}
 		}
 
+		// Semantic rows of the grid; the cells stay items of the `__days` grid.
+		&__row {
+			@at-root :global(#{&}) {
+				display: contents;
+			}
+		}
+
 		&__days {
 			@at-root :global(#{&}) {
 				display: grid;
@@ -507,7 +620,9 @@
 					color: var(--origam-date-picker__day---color-selected, var(--origam-color__action--primary---fg));
 				}
 
-				+ #{$this}__day--selected {
+				// The second selector links a range across two rows.
+				+ #{$this}__day--selected,
+				#{$this}__row:has(> &:last-child) + #{$this}__row > &:first-child {
 					&:after {
 						content: '';
 						display: block;

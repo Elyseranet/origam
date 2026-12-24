@@ -23,6 +23,8 @@ export interface IDatePickerMonthProps extends ICommonsComponentProps, IColorPro
 export interface IDatePickerMonthDaySlot {
     props: {
         onClick: (event: MouseEvent) => void
+        /** Roving tabindex: bind it so the grid keeps a single tab stop. */
+        tabindex: number
     }
     item: IDay
     index: number
