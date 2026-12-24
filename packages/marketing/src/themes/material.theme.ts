@@ -199,10 +199,8 @@ export const materialLightTheme: IOrigamTheme = {
         // la purge mais un gap DS préexistant — track uniformément
         // `switch-track-off` quel que soit l'état, à traiter en ticket DS
         // séparé si le contraste M3 doit être restauré.
-        // Thumb 16→24px à l'ON (signature M3) : BLOQUÉ — `--origam-switch__thumb---size`
-        // est un var UNIQUE (pas de state `:checked` dédié, grep vérifié OrigamSwitch.vue)
-        // → impossible de faire varier la taille par état sans toucher le composant DS.
-        // Ticket DS à ouvrir : `--origam-switch__thumb--checked---size`.
+        // Pouce 16→24px à l'ON (signature M3) sur un rail 52x32 : jetons dans les
+        // `cssVars` light/dark plus bas (#277).
         'origam-switch': {
             rounded: 'lg',
             bgColor: 'var(--origam-material---switch-track-off)'
@@ -248,18 +246,8 @@ export const materialLightTheme: IOrigamTheme = {
         // hooks réels).
         'origam-tabs': { variant: 'underline' },
         // Bottom nav — IBottomNavProps extends IRoundedProps, IElevationProps.
-        // Pastille active PAR ITEM : BLOQUÉ — les items sont des <origam-btn> bruts
-        // fournis par le consommateur (prop `items`), sans sous-composant dédié
-        // thémable indépendamment de la pagination (même conflit documenté dans
-        // editorial.theme.ts : le seul hook est `--origam-btn---background-color-active`
-        // GLOBAL, qui écraserait aussi les vars dédiées
-        // `--origam-pagination__item--is-active---*` de la pagination — vérifié : la
-        // règle `.origam-btn--active` lit `-active` en PRIORITÉ sur le
-        // `--origam-btn---background-color` local que Pagination redéclare dans son
-        // propre scope). Choix assumé : NE PAS toucher ce var global pour ne pas casser
-        // la pagination (qui a un hook propre et correct) — la pastille active du
-        // bottom-nav reste non-thémable sans ticket DS
-        // (`--origam-bottom-bar__item--active---background-color`).
+        // Pastille d'item actif M3 (64x32, secondary-container) : jetons
+        // `--origam-bottom-nav__indicator---*` dans les `cssVars` plus bas (#277).
         'origam-bottom-nav': { rounded: 'lg', elevation: 2 },
         // Breadcrumb — liens uniquement (pas le séparateur/chevron) : ciblé sur
         // `origam-breadcrumb-item`, PAS le container `origam-breadcrumb` (qui
@@ -434,6 +422,20 @@ export const materialLightTheme: IOrigamTheme = {
         '--origam-overlay-scrim---background-color': 'rgba(0, 0, 0, 0.32)',
         '--origam-overlay-scrim---opacity': '1',
         '--origam-overlay-scrim---backdrop-filter': 'none',
+
+        // ── Switch M3 : rail 52x32, pouce 16px éteint, 24px allumé (#277) ───────
+        '--origam-switch__track---width': '52px',
+        '--origam-switch__track---height': '32px',
+        '--origam-switch__thumb---size': '16px',
+        '--origam-switch__thumb---size-checked': '24px',
+
+        // ── Bottom nav M3 : hauteur 80px, pastille 64x32, 4px avant le libellé ──
+        // L'icône `prependIcon` rend 14x12px : le padding est calculé dessus.
+        '--origam-bottom-nav---height': '80px',
+        '--origam-bottom-nav__indicator---background-color': 'var(--origam-color__action--secondary---bg)',
+        '--origam-bottom-nav__indicator---padding-block': '10px',
+        '--origam-bottom-nav__indicator---padding-inline': '25px',
+        '--origam-bottom-nav__indicator---gap': '4px',
 
         // ── Sheet grabber (Refs #37) — hook vérifié OrigamSheet.vue:407
         // (--origam-sheet__handle---color, défaut border.subtle).
@@ -667,6 +669,20 @@ export const materialDarkTheme: IOrigamTheme = {
         '--origam-material---outline-variant': '#49454f',
         '--origam-material---field-border': '#938f99',
         '--origam-material---table-header-tint': '#3a3546',
+
+        // ── Switch M3 : rail 52x32, pouce 16px éteint, 24px allumé (#277) ───────
+        '--origam-switch__track---width': '52px',
+        '--origam-switch__track---height': '32px',
+        '--origam-switch__thumb---size': '16px',
+        '--origam-switch__thumb---size-checked': '24px',
+
+        // ── Bottom nav M3 : hauteur 80px, pastille 64x32, 4px avant le libellé ──
+        // L'icône `prependIcon` rend 14x12px : le padding est calculé dessus.
+        '--origam-bottom-nav---height': '80px',
+        '--origam-bottom-nav__indicator---background-color': 'var(--origam-color__action--secondary---bg)',
+        '--origam-bottom-nav__indicator---padding-block': '10px',
+        '--origam-bottom-nav__indicator---padding-inline': '25px',
+        '--origam-bottom-nav__indicator---gap': '4px',
 
         // ── Champs OUTLINED (dark) — mêmes hooks que light, voir commentaires détaillés
         // dans materialLightTheme.cssVars.
