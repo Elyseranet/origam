@@ -231,8 +231,6 @@
 		modelValue: null,
 		appendInnerIcon: 'mdi:mdi-calendar-outline',
 		transition: () => ({component: OrigamTranslateScale}) as unknown as TTransitionProps,
-		closeText: 'origam.close',
-		openText: 'origam.open',
 		range: false,
 		closeOnSelect: true
 	})

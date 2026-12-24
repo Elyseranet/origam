@@ -4,7 +4,6 @@
         <origam-snackbar
                 v-model="stateOpen"
                 :bg-color="state.bgColor"
-                :hover="resolveHoverState(state.hover)"
                 :timeout="-1"
                 text="State demo"
         />
@@ -24,9 +23,6 @@
     import { ref, reactive, useAttrs, onBeforeUpdate } from 'vue'
 
     defineSlots<Record<string, never>>()
-
-    /** Histoire stored the control's option LABEL and resolved it back; a scene prop already carries the object. */
-    const resolveHoverState = (key: unknown) => key
 
     const stateOpen = ref(false)
 

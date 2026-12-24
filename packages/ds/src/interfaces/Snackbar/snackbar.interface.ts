@@ -1,4 +1,5 @@
-import type { IActiveProps } from '../Commons/active.interface'
+import type { TSnackbarActiveProps, TSnackbarHoverProps, TSnackbarOverlayProps } from '../../types/Snackbar/snackbar.type'
+import type { Ref } from 'vue'
 import type { ITonalProps } from '../Commons/tonal.interface'
 import type {
     IBgColorProps,
@@ -7,21 +8,18 @@ import type {
 import type { IBorderProps } from '../Commons/border.interface'
 import type {
     ICommonsComponentEmits,
-    ICommonsComponentProps,
-    ITagProps
+    ICommonsComponentProps
 } from '../Commons/commons.interface'
 import type { IElevationProps } from '../Commons/elevation.interface'
-import type { IHoverProps } from '../Commons/hover.interface'
 import type { ILocationProps } from '../Commons/location.interface'
 import type { IMarginProps } from '../Commons/margin.interface'
-import type { IOverlayProps } from '../Overlay/overlay.interface'
 import type { IPaddingProps } from '../Commons/padding.interface'
 import type { IPositionProps } from '../Commons/position.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { IStatusProps } from '../Commons/status.interface'
 import type { ITransitionComponentProps } from '../Commons/transition-component.interface'
 
-export interface ISnackbarProps extends ICommonsComponentProps, ITagProps, IStatusProps, IColorProps, IBgColorProps, IOverlayProps, IPositionProps, ILocationProps, IRoundedProps, IBorderProps, IPaddingProps, IMarginProps, IElevationProps, ITransitionComponentProps, IActiveProps, IHoverProps, ITonalProps {
+export interface ISnackbarProps extends ICommonsComponentProps, IStatusProps, IColorProps, IBgColorProps, TSnackbarOverlayProps, IPositionProps, ILocationProps, IRoundedProps, IBorderProps, IPaddingProps, IMarginProps, IElevationProps, ITransitionComponentProps, TSnackbarActiveProps, TSnackbarHoverProps, ITonalProps {
     multiLine?: boolean
     text?: string
     timer?: boolean | string
@@ -48,5 +46,5 @@ export interface ISnackbarSlots {
     text?: () => any
     message?: () => any
     default?: () => any
-    action?: (data: { isActive: boolean }) => any
+    action?: (data: { isActive: Ref<boolean> }) => any
 }

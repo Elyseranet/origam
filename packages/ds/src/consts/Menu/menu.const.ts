@@ -11,6 +11,16 @@ export const ORIGAM_MENU_KEY: InjectionKey<IMenuProvide> = Symbol.for('origam:me
  * `activator="parent"` wrapper (`.origam-field`); `undefined` suppresses them.
  * The combobox ARIA lives on the field's <input>.
  ********************************************************/
+/*********************************************************
+ * Row-only item keys (#752)
+ *
+ * @description
+ * An item may carry them for its row; a submenu declares none, so they would land on its DOM.
+ ********************************************************/
+export const MENU_ROW_ONLY_KEYS = [
+    'active', 'activeClass', 'exact', 'hover', 'hoverClass', 'href', 'link', 'replace', 'subtitle', 'tag', 'to'
+]
+
 export const MENU_WRAPPER_ARIA_RESET = {
 	'aria-haspopup': undefined,
 	'aria-expanded': undefined,

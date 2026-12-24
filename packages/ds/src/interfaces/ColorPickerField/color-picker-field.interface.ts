@@ -15,8 +15,6 @@ export interface IColorPickerFieldProps extends ITextFieldProps, ITransitionComp
     menu?: boolean,
     menuProps?: IMenuProps,
     openOnClear?: boolean
-    closeText?: string
-    openText?: string
     closeOnSelect?: boolean
 }
 
