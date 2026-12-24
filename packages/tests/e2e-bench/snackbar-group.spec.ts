@@ -367,7 +367,7 @@ test.describe('OrigamSnackbarGroup — item tokens (#607)', () => {
         await page.addInitScript(() => {
             document.addEventListener('DOMContentLoaded', () => {
                 const style = document.createElement('style')
-                style.textContent = ':root:root { --origam-snackbar-item---background-color: rgb(1, 2, 3); --origam-snackbar-item---padding: 33px; }'
+                style.textContent = ':root:root { --origam-snackbar-item---padding: 33px; --origam-snackbar-item---border-radius: 21px; }'
                 document.head.appendChild(style)
             })
         })
@@ -375,7 +375,7 @@ test.describe('OrigamSnackbarGroup — item tokens (#607)', () => {
         await notifyBtn(page).click()
 
         const item = page.locator('#origam-snackbar-group-playground .origam-snackbar-item').first()
-        await expect(item).toHaveCSS('background-color', 'rgb(1, 2, 3)', { timeout: 5000 })
-        await expect(item).toHaveCSS('padding-top', '33px')
+        await expect(item).toHaveCSS('padding-top', '33px', { timeout: 5000 })
+        await expect(item).toHaveCSS('border-top-left-radius', '21px')
     })
 })
