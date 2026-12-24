@@ -464,7 +464,9 @@ test.describe('OrigamBtn', () => {
             await expect(page.locator('#css')).toBeVisible()
             await page.addStyleTag({ content: '.app .app-button, body .app-button { background-color: rgb(1, 2, 3); border-color: rgb(4, 5, 6); }' })
 
-            expect(await read(page, 'css')).toMatchObject({ 'background-color': 'rgb(1, 2, 3)', 'border-top-color': 'rgb(4, 5, 6)' })
+            // `background-color` has a transition: `toHaveCSS` waits for the end value.
+            await expect(page.locator('#css')).toHaveCSS('background-color', 'rgb(1, 2, 3)')
+            await expect(page.locator('#css')).toHaveCSS('border-top-color', 'rgb(4, 5, 6)')
         })
     })
     // #1736 — `overlay: false` switches the state veil off (hover, focus-visible, active).
