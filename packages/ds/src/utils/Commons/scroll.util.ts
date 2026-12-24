@@ -119,11 +119,26 @@ export function lockScroll (el: HTMLElement) {
  ********************************************************/
 export function blockScrollStrategy (data: IScrollStrategyData, props: IScrollStrategyProps) {
     const offsetParent = data.root.value?.offsetParent
-    const scrollElements = [...new Set([
+    /*********************************************************
+     * Note
+     *
+     * @description
+     * A container already locked by another overlay has no scrollbar left: find it in the registry,
+     * so that every overlay holds its own count.
+     ********************************************************/
+    const lockedParents = [data.targetEl.value, data.contentEl.value].flatMap(start => {
+        const parents: Array<HTMLElement> = []
+
+        for (let el = start; el; el = el.parentElement ?? undefined) if (SCROLL_LOCKS.has(el)) parents.push(el)
+
+        return parents
+    })
+    const containers = [...new Set([
         ...getScrollParents(data.targetEl.value, props.contained ? offsetParent : undefined),
-        ...getScrollParents(data.contentEl.value, props.contained ? offsetParent : undefined)
-    ])].filter(el => el !== document.documentElement && !data.root.value!.contains(el) &&
-        !el.classList.contains('origam-overlay--scroll-blocked'))
+        ...getScrollParents(data.contentEl.value, props.contained ? offsetParent : undefined),
+        ...lockedParents
+    ])].filter(el => el !== document.documentElement && !data.root.value!.contains(el))
+    const scrollElements = containers.filter(el => !el.classList.contains('origam-overlay--scroll-blocked'))
     const scrollbarWidth = window.innerWidth - document.documentElement.offsetWidth
 
     const scrollableParent = offsetParent || document.documentElement
@@ -139,7 +154,7 @@ export function blockScrollStrategy (data: IScrollStrategyData, props: IScrollSt
         el.classList.add('origam-overlay--scroll-blocked')
     })
 
-    const unlocks = scrollElements.map(el => lockScroll(el))
+    const unlocks = containers.map(el => lockScroll(el))
 
     if (!props.contained && coversViewport(data.root.value!)) unlocks.push(lockScroll(document.documentElement))
 
