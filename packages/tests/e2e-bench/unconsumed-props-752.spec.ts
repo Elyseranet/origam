@@ -168,3 +168,39 @@ test.describe('#752 other components', () => {
         await expect(first).toHaveValue('1')
     })
 })
+
+test.describe('#752 loadingText names the loader', () => {
+    for (const [component, props] of [
+        ['OrigamBtn', { text: 'Save' }],
+        ['OrigamField', {}],
+        ['OrigamSwitch', {}],
+        ['OrigamSwitch', { loading: { type: 'line' } }],
+        ['OrigamDataTable', { headers: [{ key: 'a', title: 'A' }], items: [] }]
+    ] as const) {
+        test(`${component} ${JSON.stringify(props)}`, async ({ page }) => {
+            await open(page, component, { loading: true, ...props, loadingText: 'Saving now' })
+            await expect(page.getByRole('progressbar', { name: 'Saving now', includeHidden: false })).toHaveCount(1)
+            await expect(page.locator(component === 'OrigamDataTable' ? 'thead' : 'body').getByText('Saving now')).toHaveCount(0)
+        })
+    }
+
+    test('OrigamBtn keeps the spinner decorative without loadingText', async ({ page }) => {
+        await open(page, 'OrigamBtn', { text: 'Save', loading: true })
+        await expect(page.locator('.origam-btn__progress')).toHaveAttribute('aria-hidden', 'true')
+        await expect(page.getByRole('button', { name: 'Save', exact: true })).toHaveCount(1)
+    })
+})
+
+test.describe('#752 OrigamCarousel color', () => {
+    for (const [selector, prop] of [['.origam-carousel__controls-item', 'color'], ['.origam-window__next', 'color']] as const) {
+        test(`color paints ${selector}`, async ({ page }) => {
+            await open(page, 'test:CarouselSlides', { showArrows: true, color: 'rgb(255, 0, 128)' })
+            await expect(page.locator(selector).first()).toHaveCSS(prop, 'rgb(255, 0, 128)')
+        })
+    }
+})
+
+test('#752 OrigamRatingField leaks no removed prop as an attribute', async ({ page }) => {
+    await open(page, 'OrigamRatingField', { label: 'Note' })
+    await expect(page.locator('.origam-rating-field-item[index], .origam-rating-field-item[label]')).toHaveCount(0)
+})
