@@ -54,3 +54,42 @@ export const DB_BACKED_KEY_FIELDS_NOTE =
 // the key first) and hide every edit. Only `fr.json` carries these, so the
 // EN/FR parity check (check 2) must not report them as "only in fr" (#1739).
 export const LOCALE_ONLY_KEY_PATTERNS: RegExp[] = [/^components\.(?!detail\.)[^.]+\.anatomy\.[^.]+$/]
+
+// Names that stay in English inside a French sentence.
+export const PRODUCT_NAMES = /theme builder|open source/gi
+
+// Words a FR value may share with EN: French cognates, developer vocabulary the
+// French UI keeps on purpose, and proper nouns. Component names (folders of
+// packages/ds/src/components) and camelCase / ACRONYM words are allowed without
+// being listed. Adding a word here is the explicit justification of an identity.
+export const IDENTICAL_ALLOWED_WORDS = new Set([
+    // French words
+    'action', 'actions', 'animation', 'auto', 'cadence', 'catalogue', 'commit', 'compact', 'contact', 'cookies',
+    'danger', 'date', 'description', 'design', 'dimensions', 'directive', 'directives', 'double', 'export', 'focus',
+    'global', 'horizon', 'import', 'installation', 'interaction', 'interface', 'interfaces',
+    'internationalisation', 'introduction', 'message', 'mode', 'modifications', 'navigation', 'normal', 'note',
+    'notes', 'pages', 'patch', 'performance', 'signature', 'source', 'standard', 'structure', 'surfaces', 'type',
+    'types', 'usage', 'variable', 'variables', 'version', 'versions', 'vertical', 'horizontal', 'zone', 'zones',
+    // Developer vocabulary
+    'composable', 'composables', 'const', 'docs', 'emits', 'enum', 'enums', 'package', 'payload', 'playground',
+    'preset', 'prop', 'props', 'slot', 'slots', 'slug', 'stable', 'tag', 'tokens', 'utils', 'wireframe',
+    'wireframes', 'provide', 'inject',
+    // Proper nouns and theme names
+    'origam', 'npm', 'light', 'dark', 'brand', 'apple', 'cartoon', 'ecom', 'geek', 'glass', 'material', 'pro',
+    'px', 'vue', 'nuxt', 'ada', 'lovelace', 'alan', 'turing', 'grace', 'hopper', 'my', 'theme',
+    // Theming intents, kept as the names of the DS API
+    'primary', 'secondary', 'success', 'warning', 'info', 'neutral', 'ghost'
+])
+
+// Whole values identical on purpose, when allowing one of their words alone would be too wide.
+export const IDENTICAL_ALLOWED_VALUES = new Set(['npm install origam', 'E-commerce', 'Data Table', 'Date Picker', 'Virtual Scroll'])
+
+// English UI words with no French homograph, reported anywhere inside a FR value.
+// `modifier`, `sort`, `list` and the like are French words and must stay out, as
+// do words the DS uses as prop, slot or event names (value, close, default, …):
+// in the anatomy legends they are identifiers, not prose.
+export const ANGLICISMS = new Set([
+    'modifiers', 'settings', 'overview', 'feature', 'features', 'preview', 'loading', 'related', 'search',
+    'browse', 'showcase', 'download', 'upload', 'copied', 'next', 'previous', 'delete', 'save', 'remove',
+    'cancel', 'click', 'theme', 'themes', 'getting', 'started', 'read', 'more', 'learn', 'and', 'the', 'with', 'your'
+])

@@ -15,7 +15,12 @@
  *   1. Key referenced without a definition       (WARNING — see gating note)
  *   2. EN/FR parity: same leaf keys + same {placeholders} (WARNING)
  *   3. Zero hardcoded strings in templates        (BLOCKING)
- *   4. Hygiene: dead keys, snake_case, unescaped @ (WARNING, informational)
+ *   4. Hygiene: dead keys, snake_case, unescaped @, FR values left in English
+ *      (WARNING, informational)
+ *
+ * LIMIT
+ *   The check proves structural completeness (keys, parity, placeholders),
+ *   never translation quality: no check replaces proofreading the FR values.
  *
  * GATING (sequencing, see project ticket)
  *   Checks 1 and 2 run in WARNING mode for now: ~400 keys are missing and
@@ -73,6 +78,7 @@ import { parse as parseSFC } from '@vue/compiler-sfc'
 import { parse as parseTemplate, NodeTypes } from '@vue/compiler-dom'
 import { I18N_LOCALE_CODES } from '../src/consts/i18n-codes.const.ts'
 import { TRANSLATABLE_ATTRS, DYNAMIC_KEY_ALLOWLIST, DB_BACKED_KEY_FIELDS_NOTE, LOCALE_ONLY_KEY_PATTERNS } from '../src/consts/i18n-check.const.ts'
+import { findAnglicisms, findIdenticalValues } from './i18n-values.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const marketingRoot = path.resolve(__dirname, '..')
@@ -400,6 +406,9 @@ function main() {
         unescapedAt.push(...checkUnescapedAt(locales[code].flat, code))
     }
 
+    const identicalValues = findIdenticalValues(baseFlat, compareFlat)
+    const anglicisms = findAnglicisms(compareFlat)
+
     // -------- report --------
     const totalMissing = missingByLocale[baseCode].length + missingByLocale[compareCode].length
     const report = {
@@ -412,7 +421,9 @@ function main() {
             hardcodedStringViolations: hardcodedViolations.length,
             deadKeysByLocale: Object.fromEntries(I18N_LOCALE_CODES.map((c) => [c, deadKeys[c].length])),
             snakeCaseIssuesByLocale: Object.fromEntries(I18N_LOCALE_CODES.map((c) => [c, snakeCaseIssues[c].length])),
-            unescapedAtCount: unescapedAt.length
+            unescapedAtCount: unescapedAt.length,
+            identicalValues: identicalValues.length,
+            anglicisms: anglicisms.length
         },
         check1_missingKeys: missingByLocale,
         check2_parity: {
@@ -424,6 +435,8 @@ function main() {
             deadKeys,
             snakeCaseIssues,
             unescapedAt,
+            identicalValues,
+            anglicisms,
             note: DB_BACKED_KEY_FIELDS_NOTE
         }
     }
@@ -480,6 +493,10 @@ function printHumanReport(report) {
     console.log(`  dead keys: ${JSON.stringify(s.deadKeysByLocale)}`)
     console.log(`  snake_case issues: ${JSON.stringify(s.snakeCaseIssuesByLocale)}`)
     console.log(`  unescaped @ values: ${s.unescapedAtCount}`)
+    console.log(`  FR values identical to EN, to translate or allow: ${s.identicalValues}`)
+    for (const v of report.check4_hygiene.identicalValues) console.log(`    ${v.key}: ${JSON.stringify(v.value.slice(0, 80))}`)
+    console.log(`  FR values containing an English word: ${s.anglicisms}`)
+    for (const v of report.check4_hygiene.anglicisms) console.log(`    ${v.key}: ${v.words.join(', ')}`)
     console.log(`  note: ${report.check4_hygiene.note}`)
 
     console.log('')
