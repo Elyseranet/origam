@@ -407,9 +407,10 @@
 
 	const model = useVModel(props, 'modelValue', null,
 			val => val ?? null,
-			val => val == null
-					? val ?? null
-					: props.clamp ? clamp(Number(val), props.min, props.max) : Number(val))
+			val => {
+				if (val == null) return null
+				return props.clamp ? clamp(Number(val), props.min, props.max) : Number(val)
+			})
 
 	/*********************************************************
 	 * effectiveValidationValue (#696)
