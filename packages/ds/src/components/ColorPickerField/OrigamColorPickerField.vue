@@ -2,17 +2,18 @@
 	<origam-text-field
 			:id="id"
 			ref="origamTextFieldRef"
-			v-model:focused="isFocused"
+			:focused="isFocused || focused"
 			:aria-label="label ? t(label) : undefined"
 			:class="colorPickerFieldClasses"
 			:counter-value="counterValue"
-			:dirty="isDirty"
+			:dirty="isDirty || dirty"
 			:placeholder="placeholder"
 			:style="colorPickerFieldStyles"
 			:title="label ? t(label) : undefined"
 			:validation-value="effectiveValidationValue"
 
 			v-bind="{ ...textFieldProps, ...comboboxAriaAttrs }"
+			@update:focused="isFocused = $event"
 			@blur="handleBlur"
 			@change="handleChange"
 			@click:clear="handleClear"
@@ -76,6 +77,7 @@
 					:open-on-click="false"
 					activator="parent"
 					content-class="origam-color-picker-field__content"
+					:transition="wasPropPassed('transition') ? transition : undefined"
 					v-bind="{ ...menuProps }"
 					@after-leave="handleAfterLeave"
 			>

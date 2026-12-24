@@ -215,6 +215,8 @@ const PROVEN_CONSUMED_INDIRECTLY = new Set([
      */
     'OrigamCard.replace', 'OrigamChip.replace',
     'OrigamListItem.replace', 'OrigamBreadcrumbItem.replace',
+    // #752 — same `useLink` → `RouterLink.useLink(props)` path
+    'OrigamBtn.replace',
 
     'OrigamBracket.border', 'OrigamBracket.borderTop', 'OrigamBracket.borderRight',
     'OrigamBracket.borderBottom', 'OrigamBracket.borderLeft',

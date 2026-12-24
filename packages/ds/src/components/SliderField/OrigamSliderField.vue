@@ -952,7 +952,10 @@
 	 * OrigamTextField (ce365b10).
 	 ********************************************************/
 	const inputProps = computed(() => {
-		return pickPassed(filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'centerAffix', 'color', 'bgColor']), wasPropPassed, OrigamInput)
+		return {
+			...pickPassed(filterPropsOf(OrigamInput, props, ['modelValue', 'class', 'style', 'focused', 'centerAffix', 'color', 'bgColor']), wasPropPassed, OrigamInput),
+			...(wasPropPassed('centerAffix') ? {centerAffix: props.centerAffix} : {})
+		}
 	})
 	const trackProps = computed(() => {
 		return omit(props.trackProps ?? {}, ['class', 'start', 'stop', 'color', 'bgColor', 'disabled', 'error', 'isVertical', 'indexFromEnd', 'showTicks', 'tickSize', 'ticks', 'min', 'max'])

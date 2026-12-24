@@ -35,7 +35,7 @@
 					class="origam-btn__progress"
 					v-bind="progressProps"
 					tag="span"
-					aria-hidden="true"
+					:aria-hidden="loadingText ? undefined : 'true'"
 					:thickness="loaderKind === 'line' ? 3 : undefined"
 					:color="color"
 					:active="true"
@@ -72,7 +72,7 @@
 							class="origam-btn__progress"
 							v-bind="progressProps"
 							tag="span"
-							aria-hidden="true"
+							:aria-hidden="loadingText ? undefined : 'true'"
 							:thickness="loaderKind === 'line' ? 3 : undefined"
 							:color="color"
 							:active="true"
@@ -104,7 +104,7 @@
 							class="origam-btn__progress"
 							v-bind="progressProps"
 							tag="span"
-							aria-hidden="true"
+							:aria-hidden="loadingText ? undefined : 'true'"
 							:thickness="loaderKind === 'line' ? 3 : undefined"
 							:color="color"
 							:active="true"
@@ -476,6 +476,7 @@
 					size: '23',
 					indeterminate: cfg.indeterminate,
 					modelValue: cfg.modelValue,
+					...(props.loadingText ? {label: props.loadingText} : {}),
 					type: loaderKind.value === 'line' ? PROGRESS_TYPE.LINEAR : PROGRESS_TYPE.CIRCULAR,
 				...pickPassed(filterPropsOf(OrigamProgress, props as Partial<ExtractPropTypes<IProgressProps>>, ['class', 'style', 'id', 'tag', 'size', 'type']), wasPropPassed, OrigamProgress),
 				...cfg.overrides

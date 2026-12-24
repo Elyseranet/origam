@@ -15,7 +15,6 @@ import type {
 import type { IInputProps } from '../Input/input.interface'
 import type { IMarginProps } from '../Commons/margin.interface'
 import type { IPaddingProps } from '../Commons/padding.interface'
-import type { IRippleProps } from '../Commons/ripple.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 import type {
     ISliderFieldTrackProps,
@@ -29,7 +28,7 @@ import type {
 } from '../../types/SliderField/slider-field.type'
 import type { TSize } from '../../types/Commons/size.type'
 
-export interface ISliderFieldProps extends ICommonsComponentProps, IDensityProps, IColorProps, IInputProps, IFocusProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IRippleProps, IDirectionProps {
+export interface ISliderFieldProps extends ICommonsComponentProps, IDensityProps, IColorProps, IInputProps, IFocusProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IDirectionProps {
     disabled?: boolean
     required?: boolean
     label?: string

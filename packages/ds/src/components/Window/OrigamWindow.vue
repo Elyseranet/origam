@@ -306,6 +306,7 @@
 	const prevProps = computed(() => ({
 		icon: props.prevIcon,
 		size: SIZES.SMALL,
+		...(props.color ? {color: props.color} : {}),
 		rounded: 'var(--origam-btn---border-radius-icon, 50%)',
 		class: 'origam-window__prev',
 		onClick: group.prev,
@@ -322,6 +323,7 @@
 	const nextProps = computed(() => ({
 		icon: props.nextIcon,
 		size: SIZES.SMALL,
+		...(props.color ? {color: props.color} : {}),
 		rounded: 'var(--origam-btn---border-radius-icon, 50%)',
 		class: 'origam-window__next',
 		onClick: group.next,

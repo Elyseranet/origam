@@ -1306,16 +1306,6 @@
       "source": "types"
     },
     {
-      "name": "hideSpinButtons",
-      "label": "hideSpinButtons",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
       "name": "hint",
       "label": "hint",
       "tsType": "string | undefined",
@@ -1424,20 +1414,6 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "direction",
-      "label": "direction",
-      "tsType": "\"horizontal\" | \"vertical\" | undefined",
-      "runtimeType": null,
-      "required": false,
-      "hasFactoryDefault": false,
-      "options": [
-        "horizontal",
-        "vertical"
-      ],
-      "control": "select",
       "source": "types"
     },
     {

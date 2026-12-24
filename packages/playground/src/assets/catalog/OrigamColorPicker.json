@@ -1324,18 +1324,6 @@
       "source": "types"
     },
     {
-      "name": "colorHsv",
-      "label": "colorHsv",
-      "tsType": "THSVA | null | undefined",
-      "runtimeType": [
-        "Object"
-      ],
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "json",
-      "source": "types"
-    },
-    {
       "name": "dotSize",
       "label": "dotSize",
       "tsType": "string | number | undefined",
@@ -1357,16 +1345,6 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "hideAlpha",
-      "label": "hideAlpha",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
       "source": "types"
     },
     {
@@ -1396,6 +1374,16 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
+      "source": "types"
+    },
+    {
+      "name": "hideAlpha",
+      "label": "hideAlpha",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
       "source": "types"
     },
     {
