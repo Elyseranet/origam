@@ -572,6 +572,18 @@ export function ownsKey (e: Event) {
 }
 
 /*********************************************************
+ * tabbableChildren
+ *
+ * @description
+ * What `Tab` actually reaches among `focusableChildren`: visible, not inert,
+ * and not taken out of the tab order (`tabindex="-2"` rows, #2051).
+ ********************************************************/
+export function tabbableChildren (el: Element) {
+    return focusableChildren(el).filter(child => child.tabIndex >= 0 && !child.closest('[inert]') &&
+        (child.checkVisibility?.({visibilityProperty: true, checkVisibilityCSS: true} as CheckVisibilityOptions) ?? true))
+}
+
+/*********************************************************
  * trapFocus
  *
  * @description
@@ -581,18 +593,44 @@ export function ownsKey (e: Event) {
 export function trapFocus (e: KeyboardEvent, el: HTMLElement) {
     if (e.key !== KEYBOARD_VALUES.TAB) return
 
-    const focusable = focusableChildren(el)
+    const focusable = tabbableChildren(el)
     const first = focusable[0] ?? el
     const last = focusable.at(-1) ?? el
-    const outside = !el.contains(document.activeElement) || document.activeElement === el
+    const active = document.activeElement as HTMLElement
+    const outside = !el.contains(active) || active === el
+    /*********************************************************
+     * Note
+     *
+     * @description
+     * By document position: a roving item (`tabindex="-2"`) is not in the list, its container is.
+     ********************************************************/
+    const nothingAfter = !focusable.some(other => active.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING)
+    const nothingBefore = !focusable.some(other => {
+        const position = active.compareDocumentPosition(other)
 
-    if (e.shiftKey && (document.activeElement === first || outside)) {
+        return position & Node.DOCUMENT_POSITION_PRECEDING && !(position & Node.DOCUMENT_POSITION_CONTAINS)
+    })
+
+    if (e.shiftKey && (nothingBefore || outside)) {
         e.preventDefault()
         last.focus()
-    } else if (!e.shiftKey && (document.activeElement === last || (outside && !focusable.length))) {
+    } else if (!e.shiftKey && ((!outside && nothingAfter) || (outside && !focusable.length))) {
         e.preventDefault()
         first.focus()
     }
+}
+
+/*********************************************************
+ * holdsFocus
+ *
+ * @description
+ * Whether closing `el` should move the focus: it is still inside, or already
+ * lost on `body`. A focus the user moved elsewhere is left alone (#2051).
+ ********************************************************/
+export function holdsFocus (el?: Element | null) {
+    const active = document.activeElement
+
+    return !active || active === document.body || !!el?.contains(active)
 }
 
 /*********************************************************

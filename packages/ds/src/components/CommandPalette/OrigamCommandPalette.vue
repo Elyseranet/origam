@@ -180,11 +180,12 @@
 		lang="ts"
 		setup
 >
-	import { computed, nextTick, ref, shallowRef, StyleValue, useSlots, watch } from 'vue'
+	import { computed, nextTick, onBeforeUnmount, ref, shallowRef, StyleValue, useSlots, watch } from 'vue'
 
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 	import OrigamKbd from '../Kbd/OrigamKbd.vue'
 
+	import { useActivated } from '../../composables/Commons/activated.composable'
 	import { useCommand } from '../../composables/CommandPalette/command.composable'
 
 	import { useHotkey } from '../../composables/Commons/hotkey.composable'
@@ -206,7 +207,7 @@
 
 	import type { IRenderedGroup } from '../../interfaces/CommandPalette/command-palette-rendered-group.interface'
 
-	import { coversViewport } from '../../utils/Commons/commons.util'
+	import { coversViewport, holdsFocus } from '../../utils/Commons/commons.util'
 	import { consoleWarn } from '../../utils/Commons/console.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
 	import { lockScroll } from '../../utils/Commons/scroll.util'
@@ -437,8 +438,10 @@
 	 * The palette is modal: the page behind it stays put, unless the palette
 	 * is confined to a part of it (`attach`).
 	 ********************************************************/
+	const isActivated = useActivated()
+
 	if (IN_BROWSER) {
-		watch(() => isActive.value ? rootRef.value : undefined, (el, _, onCleanup) => {
+		watch(() => isActivated.value && isActive.value ? rootRef.value : undefined, (el, _, onCleanup) => {
 			if (el && coversViewport(el)) onCleanup(lockScroll(document.documentElement))
 		}, {immediate: true, flush: 'post'})
 	}
@@ -588,6 +591,14 @@
 
 		emit('select', cmd)
 
+		/*********************************************************
+		 * Note
+		 *
+		 * @description
+		 * Before `perform`: a dialog it opens must remember the opener, not the input about to go.
+		 ********************************************************/
+		if (props.closeOnSelect && returnFocusEl?.isConnected) returnFocusEl.focus({ preventScroll: true })
+
 		try {
 			await cmd.perform()
 		} finally {
@@ -662,9 +673,30 @@
 			await nextTick()
 			inputRef.value?.focus({ preventScroll: true })
 		} else {
-			returnFocusEl?.focus?.({ preventScroll: true })
-			returnFocusEl = null
+			giveFocusBack()
 		}
+	})
+
+	const giveFocusBack = () => {
+		if (returnFocusEl?.isConnected && holdsFocus(rootRef.value)) returnFocusEl.focus({ preventScroll: true })
+		returnFocusEl = null
+	}
+
+	onBeforeUnmount(() => {
+		if (isActive.value) giveFocusBack()
+	})
+
+	/*********************************************************
+	 * Note
+	 *
+	 * @description
+	 * The palette comes back with a `<KeepAlive>` reactivation: take the focus again.
+	 ********************************************************/
+	watch(isActivated, async (val) => {
+		if (!val || !isActive.value) return
+
+		await nextTick()
+		inputRef.value?.focus({ preventScroll: true })
 	})
 
 	/*********************************************************

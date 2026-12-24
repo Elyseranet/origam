@@ -45,6 +45,7 @@
 	import OrigamOverlay from '../Overlay/OrigamOverlay.vue'
 	import OrigamTranslateScale from '../Transition/OrigamTranslateScale.vue'
 
+	import { useActivated } from '../../composables/Commons/activated.composable'
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
@@ -144,8 +145,10 @@
 		isActive.value = false
 	}
 
+	const isActivated = useActivated()
+
 	if (IN_BROWSER) {
-		watch(isActive, (val) => {
+		watch(() => isActivated.value && isActive.value, (val) => {
 			window[val ? 'addEventListener' : 'removeEventListener']('keydown', handleEscape as EventListener, true)
 		}, {immediate: true})
 
