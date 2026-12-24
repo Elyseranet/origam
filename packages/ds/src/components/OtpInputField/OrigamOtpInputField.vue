@@ -68,6 +68,7 @@
 								:aria-invalid="cellInvalid"
 								:autofocus="i === 0 && autofocus"
 								:disabled="disabled"
+								:readonly="readonly"
 								:inputmode="type === 'number' ? 'numeric' : 'text'"
 								:maxlength="i === 0 ? length : '1'"
 								:min="type === 'number' ? 0 : undefined"
@@ -323,7 +324,7 @@
 	} = useValidation(
 		new Proxy(props, {
 			get(target, key) {
-				if (key === 'modelValue' || key === 'validationValue') {
+				if (key === 'modelValue' || (key === 'validationValue' && props.validationValue === undefined)) {
 					return otpStringValue.value
 				}
 				return (target as any)[key]
@@ -463,7 +464,7 @@
 			target = 'prev'
 		} else if (e.key === 'ArrowRight') {
 			target = 'next'
-		} else if (['Backspace', 'Delete'].includes(e.key)) {
+		} else if (!props.readonly && ['Backspace', 'Delete'].includes(e.key)) {
 			array[focusIndex.value] = ''
 
 			model.value = array
@@ -487,6 +488,8 @@
 	const handlePaste = (index: number, e: ClipboardEvent) => {
 		e.preventDefault()
 		e.stopPropagation()
+
+		if (props.readonly) return
 
 		const clipboardText = e?.clipboardData?.getData('Text').slice(0, length.value) ?? ''
 
