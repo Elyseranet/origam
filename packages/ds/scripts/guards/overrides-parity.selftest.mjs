@@ -10,9 +10,9 @@ import { checkParity } from './overrides-parity.mjs'
 
 const nested = { 'typeorm-naming-strategies': { typeorm: '^1' }, unbuild: { typescript: '$typescript' } }
 const ok = () => ({
-    pnpm: { overrides: { vue: '3.5.45', 'vite@7': '^7.3.7', 'vite@8': '^8.3.7', '@nuxt/devtools': '^3.4.4', 'tar@7': '^8.0.0' } },
-    overrides: { vue: '3.5.45', 'vite@8': '^8.3.7', '@nuxt/devtools': '^3.4.4', 'tar@7': '^8.0.0', ...nested },
-    resolutions: { vue: '3.5.45', '@nuxt/devtools': '^3.4.4', 'tar@npm:^7.4.0': '^8.0.0' }
+    pnpm: { overrides: { vue: '3.5.45', 'vite@7': '^7.3.7', 'vite@8': '^8.3.7', '@nuxt/devtools': '^3.4.4', 'tar@7': '^8.0.0', 'css-select@6': '^7.0.0' } },
+    overrides: { vue: '3.5.45', 'vite@8': '^8.3.7', '@nuxt/devtools': '^3.4.4', 'tar@7': '^8.0.0', 'css-select@6': '^7.0.0', ...nested },
+    resolutions: { vue: '3.5.45', '@nuxt/devtools': '^3.4.4', 'tar@npm:^7.4.0': '^8.0.0', 'css-select@npm:^6.0.0': '^7.0.0' }
 })
 
 assert.deepEqual(checkParity(ok()), [], 'positif : miroirs conformes, cle a plage exclue de resolutions')
