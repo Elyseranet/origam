@@ -18,7 +18,12 @@
       "name": "indeterminateIcon",
       "label": "indeterminateIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-minus-box",
       "hasFactoryDefault": false,
@@ -191,7 +196,12 @@
       "name": "falseIcon",
       "label": "falseIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-checkbox-blank-outline",
       "hasFactoryDefault": false,
@@ -202,7 +212,12 @@
       "name": "trueIcon",
       "label": "trueIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-checkbox-marked-outline",
       "hasFactoryDefault": false,

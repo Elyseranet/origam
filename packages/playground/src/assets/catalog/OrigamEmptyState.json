@@ -52,6 +52,8 @@
       "runtimeType": [
         "String",
         "Array",
+        "Object",
+        "Function",
         "Boolean"
       ],
       "required": false,

@@ -145,7 +145,12 @@
       "name": "sortAscIcon",
       "label": "sortAscIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -155,7 +160,12 @@
       "name": "sortDescIcon",
       "label": "sortDescIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",

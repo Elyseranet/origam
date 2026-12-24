@@ -119,6 +119,8 @@
 	 *
 	 * @description
 	 * Props, emits, filterProps and core refs for the Menu component.
+	 *
+	 * `TSelectItemKey` contains `boolean`: the `undefined` defaults stop Vue casting an absent item key to `false`.
 	 ********************************************************/
 	const props = withDefaults(defineProps<IMenuProps>(), {
 		closeDelay: 250,
@@ -130,6 +132,9 @@
 		location: INLINE.RIGHT,
 		scrollStrategy: SCROLL_STRATEGIES.REPOSITION,
 		offset: 8,
+		itemTitle: undefined,
+		itemValue: undefined,
+		itemProps: undefined,
 		// Matches `OrigamList`'s own default (see OrigamList.vue) so a
 		// consumer's item objects use the same nested-children key
 		// whether they render through `<origam-list>` or `<origam-menu>`.

@@ -8,7 +8,12 @@
       "name": "expandIcon",
       "label": "expandIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-chevron-down",
       "hasFactoryDefault": false,
@@ -19,7 +24,12 @@
       "name": "collapseIcon",
       "label": "collapseIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-chevron-up",
       "hasFactoryDefault": false,
@@ -937,7 +947,12 @@
       "name": "appendIcon",
       "label": "appendIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -957,7 +972,12 @@
       "name": "prependIcon",
       "label": "prependIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",

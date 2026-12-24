@@ -52,6 +52,8 @@
 	 *
 	 * @description
 	 * Props, composables and top-level refs.
+	 *
+	 * `TSelectItemKey` contains `boolean`: the `undefined` defaults stop Vue casting an absent item key to `false`.
 	 ********************************************************/
 
 	const props = withDefaults(defineProps<IContextualMenuProps>(), {
@@ -67,6 +69,10 @@
 		location: INLINE.RIGHT,
 		scrollStrategy: SCROLL_STRATEGIES.REPOSITION,
 		offset: 8,
+		itemTitle: undefined,
+		itemValue: undefined,
+		itemChildren: undefined,
+		itemProps: undefined,
 		transition: () => ({component: OrigamTranslateScale}) as unknown as TTransitionProps
 	})
 

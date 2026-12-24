@@ -18,7 +18,12 @@
       "name": "divider",
       "label": "divider",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "/",
       "hasFactoryDefault": false,
