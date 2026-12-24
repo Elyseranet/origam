@@ -89,19 +89,17 @@ export function useMargin (props: IMarginProps, name = getCurrentInstanceName())
         // below still run as additive overrides.
         if (isUtilityMarginScale(margin)) {
             styles.push(`margin: var(--origam-space---${margin}, ${Number(margin) * 4}px)`)
-        } else {
-            if (typeof margin === 'string' && margin !== '') {
-                const match = MARGIN_REGEX.exec(margin)?.groups
-                if (match) {
-                    Object.keys(match).forEach((key) => {
-                        const values = String(match[key]).split(' ')
+        } else if (typeof margin === 'string' && margin !== '') {
+            const match = MARGIN_REGEX.exec(margin)?.groups
+            if (match) {
+                Object.keys(match).forEach((key) => {
+                    const values = String(match[key]).split(' ')
 
-                        styles.push(...formatMarginStylesVar(values))
-                    })
-                }
-            } else if (typeof margin === 'number') {
-                styles.push(`margin: ${convertToUnit(margin)}`)
+                    styles.push(...formatMarginStylesVar(values))
+                })
             }
+        } else if (typeof margin === 'number') {
+            styles.push(`margin: ${convertToUnit(margin)}`)
         }
 
         // ── Rung 2: logical-axis `marginBlock` / `marginInline` ──────
