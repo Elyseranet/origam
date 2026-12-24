@@ -2,7 +2,7 @@ import type { Ref } from 'vue'
 import { SNACKBAR_GROUP_DEFAULT_ID } from '../../consts/Snackbar/snackbar-group.const'
 import type { ISnackbarGroupItem, ISnackbarGroupItemOptions } from '../../interfaces/Snackbar/snackbar-group-item.interface'
 import type { IUseSnackbarGroupOptions, IUseSnackbarGroupReturn } from '../../interfaces/Snackbar/snackbar-group.interface'
-import { clearTimer, generateId, getStore } from '../../utils/Snackbar/snackbar-group.util'
+import { armTimer, clearTimer, generateId, getStore } from '../../utils/Snackbar/snackbar-group.util'
 
 export type { IUseSnackbarGroupOptions, IUseSnackbarGroupReturn } from '../../interfaces/Snackbar/snackbar-group.interface'
 
@@ -69,11 +69,7 @@ export function useSnackbarGroup (options: IUseSnackbarGroupOptions = {}): IUseS
         if (duration <= 0) return
         if (typeof window === 'undefined') return
 
-        const handle = window.setTimeout(() => {
-            dismiss(itemId)
-        }, duration)
-
-        state.timers.set(itemId, handle)
+        armTimer(state, itemId, duration, () => dismiss(itemId))
     }
 
     const notify = (opts: ISnackbarGroupItemOptions): string => {

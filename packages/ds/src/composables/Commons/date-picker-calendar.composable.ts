@@ -178,7 +178,10 @@ export function useDatePickerCalendar (props: ICalendarProps) {
         daysInMonth,
         daysInWeek,
         genDays,
+        isDateDisabled: isDisabled,
         model,
+        month,
+        year,
         weeksInMonth,
         weekDays,
         weekNumbers

@@ -153,7 +153,7 @@
 	 ********************************************************/
 	const groupRole = computed(() => {
 		if (!list) return undefined
-		return list.itemRole.value === LIST_ITEM_ROLE.OPTION ? 'group' : LIST_ITEM_ROLE.LISTITEM
+		return list.itemRole.value === LIST_ITEM_ROLE.LISTITEM ? LIST_ITEM_ROLE.LISTITEM : 'group'
 	})
 
 	const toggleIcon = computed(() => {

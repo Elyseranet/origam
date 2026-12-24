@@ -20,9 +20,16 @@ export interface IDatePickerMonthProps extends ICommonsComponentProps, IColorPro
 /** Scope for the `days` slot — one calendar cell. `props` is pre-wired
  *  (`onClick`) so a custom render can spread it onto any element and still
  *  select the day correctly. */
+/*********************************************************
+ * IDatePickerMonthDaySlot
+ *
+ * @description
+ * Roving tabindex: bind it so the grid keeps a single tab stop.
+ *********************************************************/
 export interface IDatePickerMonthDaySlot {
     props: {
         onClick: (event: MouseEvent) => void
+        tabindex: number
     }
     item: IDay
     index: number

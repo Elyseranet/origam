@@ -20,5 +20,6 @@ export enum LINES {
  ********************************************************/
 export enum LIST_ROLE {
     LIST = 'list',
-    LISTBOX = 'listbox'
+    LISTBOX = 'listbox',
+    GROUP = 'group'
 }

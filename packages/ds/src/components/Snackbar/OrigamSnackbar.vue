@@ -87,6 +87,7 @@
     ref,
     shallowRef,
     StyleValue,
+    toHandlers,
     useSlots,
     watch,
     watchEffect
@@ -100,6 +101,7 @@
   import { usePassedProps } from '../../composables/Commons/passedProps.composable'
   import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
   import { useScopeId } from '../../composables/Commons/scopeId.composable'
+  import { useSnackbarHold } from '../../composables/Snackbar/snackbarHold.composable'
   import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
   import { useStatus } from '../../composables/Commons/status.composable'
   import { useStyle } from '../../composables/Commons/style.composable'
@@ -167,7 +169,6 @@
   const { icon, statusClasses } = useStatus(props)
 
   const origamOverlayRef = ref<TOrigamOverlay>()
-  const isHovering = shallowRef(false)
   const startY = shallowRef(0)
   const mainStyles = ref()
   const hasLayout = inject(ORIGAM_LAYOUT_KEY, undefined)
@@ -183,23 +184,48 @@
   })
 
   let activeTimeout = -1
-  const startTimeout = () => {
-    window.clearTimeout(activeTimeout)
-    const timeout = Number(props.timeout)
+  let remaining = 0
+  let startedAt = 0
 
-    if (!isActive.value || timeout === -1) return
-
-    timerKey.value++
-
-    activeTimeout = window.setTimeout(() => {
-      isActive.value = false
-    }, timeout)
-  }
   const clearTimeout = () => {
     window.clearTimeout(activeTimeout)
   }
+  const resumeTimeout = () => {
+    if (!isActive.value || Number(props.timeout) === -1) return
 
-  watch(isActive, startTimeout)
+    startedAt = Date.now()
+    activeTimeout = window.setTimeout(() => {
+      isActive.value = false
+    }, remaining)
+  }
+  const pauseTimeout = () => {
+    clearTimeout()
+    if (startedAt) remaining -= Date.now() - startedAt
+    startedAt = 0
+  }
+
+  const { isHeld, listeners: holdListeners, release, restoreFocus } = useSnackbarHold(pauseTimeout, resumeTimeout)
+
+  const startTimeout = () => {
+    clearTimeout()
+    remaining = Number(props.timeout)
+    startedAt = 0
+
+    if (!isActive.value || remaining === -1) return
+
+    timerKey.value++
+
+    if (!isHeld.value) resumeTimeout()
+  }
+
+  watch(isActive, (active) => {
+    if (!active) {
+      restoreFocus()
+      release()
+    }
+
+    startTimeout()
+  })
   watch(() => props.timeout, startTimeout)
 
   onMounted(() => {
@@ -223,17 +249,9 @@
    * Interaction
    *
    * @description
-   * Hover pause/resume, swipe-to-dismiss touch handling.
+   * Swipe-to-dismiss touch handling.
    ********************************************************/
 
-  const handlePointerenter = () => {
-    isHovering.value = true
-    clearTimeout()
-  }
-  const handlePointerleave = () => {
-    isHovering.value = false
-    startTimeout()
-  }
   const handleTouchstart = (event: TouchEvent) => {
     startY.value = event.touches[0].clientY
   }
@@ -301,8 +319,7 @@
         paddingStyles.value,
         marginStyles.value
       ],
-      onPointerenter: handlePointerenter,
-      onPointerleave: handlePointerleave
+      ...toHandlers(holdListeners)
     }, props.contentProps)
   })
 
@@ -333,7 +350,7 @@
   const snackbarTimerClasses = computed(() => {
     return [
       'origam-snackbar__timer',
-      { 'origam-snackbar__timer--paused': isHovering.value }
+      { 'origam-snackbar__timer--paused': isHeld.value }
     ]
   })
 

@@ -796,13 +796,6 @@
 	// keyframe transforms below are stomped → drawer never animates
 	// visibly.
 
-	@media (prefers-reduced-motion: reduce) {
-		.origam-transition--drawer-enter-active,
-		.origam-transition--drawer-leave-active {
-			transition-duration: 0.01ms !important;
-		}
-	}
-
 	.origam-transition--drawer {
 		&-enter-active,
 		&-leave-active {
@@ -815,6 +808,14 @@
 		&-enter-from,
 		&-leave-to {
 			transform: translateX(-100%) !important;
+		}
+	}
+
+	// After the rule above: same specificity, both `!important`, the later wins.
+	@media (prefers-reduced-motion: reduce) {
+		.origam-transition--drawer-enter-active,
+		.origam-transition--drawer-leave-active {
+			transition-duration: 0.01ms !important;
 		}
 	}
 

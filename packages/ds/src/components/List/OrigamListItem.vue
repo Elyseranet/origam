@@ -355,7 +355,7 @@
 		return isOption.value ? isSelected.value : undefined
 	})
 	const ariaDisabled = computed(() => {
-		return isOption.value ? props.disabled : undefined
+		return isOption.value || itemRole.value === LIST_ITEM_ROLE.MENUITEM ? props.disabled : undefined
 	})
 	// `isClickable` drives cursor: pointer, the ripple, the keydown
 	// handler, the `--link` modifier class, the focusable tabindex, and

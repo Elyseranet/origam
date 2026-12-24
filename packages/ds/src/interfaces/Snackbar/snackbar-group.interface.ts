@@ -97,6 +97,17 @@ export interface ISnackbarGroupEmits {}
  ********************************************************/
 export interface ISnackbarGroupSlots {}
 
+/*********************************************************
+ * @description
+ * One auto-dismiss countdown of a stack, pausable.
+ *********************************************************/
+export interface ISnackbarGroupTimer {
+    handle?: number
+    remaining: number
+    startedAt: number
+    expire: () => void
+}
+
 /**
  * Per-`id` singleton store backing `useSnackbarGroup`.
  *
@@ -104,9 +115,16 @@ export interface ISnackbarGroupSlots {}
  * of the module, so any number of components / composables addressing
  * the same `id` share state (notify here, dismiss there).
  */
+/*********************************************************
+ * ISnackbarGroupState
+ *
+ * @description
+ * True while the pointer or the focus holds the stack (WCAG 2.2.1).
+ *********************************************************/
 export interface ISnackbarGroupState {
     items: Ref<Array<ISnackbarGroupItem>>
-    timers: Map<string, number>
+    timers: Map<string, ISnackbarGroupTimer>
+    isPaused: boolean
     counter: { current: number }
     /**
      * Fallback `duration` (ms) for this stack, registered by the
