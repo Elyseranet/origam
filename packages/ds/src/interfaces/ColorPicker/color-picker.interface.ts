@@ -1,8 +1,4 @@
 import type { IBorderProps } from '../Commons/border.interface'
-import type { IColorPickerCanvasProps } from './color-picker-canvas.interface'
-import type { IColorPickerEditProps } from './color-picker-edit.interface'
-import type { IColorPickerPreviewProps } from './color-picker-preview.interface'
-import type { IColorPickerSwatchesProps } from './color-picker-swatches.interface'
 import type { IColorProps } from '../Commons/color.interface'
 import type {
     ICommonsComponentEmits,
@@ -17,7 +13,7 @@ import type {
 } from '../Picker/picker.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 
-import type { TColorModes } from '../../types/ColorPicker/color-picker.type'
+import type { TColorModes, TColorPickerPartProps } from '../../types/ColorPicker/color-picker.type'
 import type { THSVA } from '../../types/Commons/color.type'
 
 /** Shared emit shape for sub-components driving the HSVA model
@@ -34,7 +30,7 @@ export interface IColorModeEmits {
     (e: 'update:mode', value: TColorModes): void
 }
 
-export interface IColorPickerProps extends ICommonsComponentProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IPickerProps, IColorProps, IColorPickerCanvasProps, IColorPickerPreviewProps, IColorPickerEditProps, IColorPickerSwatchesProps {
+export interface IColorPickerProps extends ICommonsComponentProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IPickerProps, IColorProps, TColorPickerPartProps {
     canvasHeight?: string | number
     canvasWidth?: string | number
     hideCanvas?: boolean

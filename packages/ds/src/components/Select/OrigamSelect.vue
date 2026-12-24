@@ -2,17 +2,18 @@
 	<origam-text-field
 			:id="id"
 			ref="origamTextFieldRef"
-			v-model:focused="isFocused"
 			v-model:model-value="search"
+			:focused="isFocused || focused"
 			:aria-label="label ? t(label) : undefined"
 			:class="selectClasses"
 			:counter-value="counterValue"
-			:dirty="isDirty"
+			:dirty="isDirty || dirty"
 			:placeholder="placeholder"
 			:style="selectStyles"
 			:title="label ? t(label) : undefined"
 			:validation-value="effectiveValidationValue"
 			v-bind="{ ...textFieldProps, ...comboboxAriaAttrs }"
+			@update:focused="isFocused = $event"
 			@blur="handleBlur"
 			@change="handleChange"
 			@keydown="handleKeydown"
@@ -80,7 +81,7 @@
 					:max-height="310"
 					:offset="0"
 					:open-on-click="false"
-					:transition="{ component: OrigamExpandY }"
+					:transition="wasPropPassed('transition') ? transition : { component: OrigamExpandY }"
 					:viewport-margin="0"
 					activator="parent"
 					content-class="origam-select__content"
@@ -93,6 +94,8 @@
 							v-if="hasList"
 							:id="listboxId"
 							ref="origamListRef"
+							:aria-label="listboxName.label"
+							:aria-labelledby="listboxName.labelledby"
 							:density="density"
 							:select-strategy="multiple ? SELECT_STRATEGY.INDEPENDENT : SELECT_STRATEGY.SINGLE_INDEPENDENT"
 							:selected="selectedValues"
@@ -315,6 +318,7 @@
 		shallowRef,
 		StyleValue,
 		toRef,
+		useAttrs,
 		useSlots,
 		VNodeRef,
 		watch
@@ -401,8 +405,6 @@
 		transition: () => ({component: OrigamTranslateScale}) as unknown as TTransitionProps,
 		filterKeys: () => ['title'],
 		filterMode: FILTERS_MODE.INTERSECTION,
-		closeText: 'origam.close',
-		openText: 'origam.open',
 		noDataText: 'origam.no_data_text'
 	})
 
@@ -423,6 +425,7 @@
 	 * (filtered because of its `$` prefix).
 	 ********************************************************/
 	const {t} = useLocale()
+	const attrs = useAttrs()
 
 	const origamTextFieldRef = ref<TOrigamTextField>()
 	const origamMenuRef = ref<TOrigamMenu>()
@@ -634,6 +637,9 @@
 			 * The combobox ARIA lives on the <input> (`comboboxAriaAttrs`); `undefined`
 			 * suppresses the defaults. #1331: `role` below replaces the overlay's hardcoded
 			 * `role="menu"`, illegal around a listbox.
+			 *
+			 * @description
+			 * The listbox is named like the field it belongs to (WCAG 4.1.2).
 			 ********************************************************/
 			activatorProps: {
 				...MENU_WRAPPER_ARIA_RESET,
@@ -646,6 +652,13 @@
 				style: [menuTypographyStyles.value, consumerContentProps.style]
 			}
 		}
+	})
+
+	const listboxName = computed(() => {
+		const labelledby = attrs['aria-labelledby'] as string | undefined
+		const label = (attrs['aria-label'] as string | undefined) ?? (props.label ? t(props.label) : undefined)
+
+		return labelledby ? {labelledby} : {label}
 	})
 
 	// Computed ARIA attrs forwarded to the TextField (→ <input>).

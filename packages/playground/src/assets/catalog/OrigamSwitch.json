@@ -64,16 +64,6 @@
       "source": "runtime"
     },
     {
-      "name": "tag",
-      "label": "tag",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
       "name": "padding",
       "label": "padding",
       "tsType": "TBoxValue | undefined",
@@ -1463,19 +1453,6 @@
       "label": "loadingText",
       "tsType": "string | undefined",
       "runtimeType": "String",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "active",
-      "label": "active",
-      "tsType": "boolean | IStateEffectConfig | undefined",
-      "runtimeType": [
-        "Boolean",
-        "Object"
-      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",

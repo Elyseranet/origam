@@ -7,7 +7,8 @@
  * printed `dark: 0 vars` and exited 0 — a generator that silently empties half
  * its output is indistinguishable from one that is merely up to date. Same
  * failure family as #903 (`presets:generate`, 804 lines amputated).
- * The threshold is deliberately loose: it catches "the block was not found",
- * not "a few tokens were removed".
+ * Each mode is two blocks (`:root {` ~2400 vars, themed ~600) for ~3000 in
+ * total (#2047): the threshold sits above either one alone, so losing a block
+ * fails, while removing a few tokens does not.
  */
-export const MIN_VARS = 500
+export const MIN_VARS = 2800

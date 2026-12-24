@@ -972,6 +972,20 @@
       "source": "types"
     },
     {
+      "name": "color",
+      "label": "color",
+      "tsType": "TColor",
+      "runtimeType": [
+        "String",
+        "Object",
+        "Boolean"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
       "name": "hover",
       "label": "hover",
       "tsType": "boolean | IStateEffectConfig | undefined",

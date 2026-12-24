@@ -16,6 +16,7 @@
 							:active="true"
 							:color="color"
 							:indeterminate="loaderConfig.indeterminate"
+							:label="loadingText"
 							:model-value="loaderConfig.modelValue"
 							:type="loaderConfig.kind === 'circular' ? PROGRESS_TYPE.CIRCULAR : PROGRESS_TYPE.LINEAR"
 							:class="fieldProgressClasses"

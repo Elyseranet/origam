@@ -23,11 +23,12 @@ import type { IMarginProps } from '../Commons/margin.interface'
 import type { IPaddingProps } from '../Commons/padding.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ITransitionComponentProps } from '../Commons/transition-component.interface'
+import type { IActionVariantProps } from '../Commons/variant.interface'
 
 import type { TBottomNavPosition } from '../../types/BottomNav/bottom-nav.type'
 import type { TNavMode } from '../../types/Commons/mode.type'
 
-export interface IBottomNavProps extends ITagProps, ICommonsComponentProps, IColorProps, IBgColorProps, IPaddingProps, IBorderProps, IElevationProps, IMarginProps, IDimensionProps, IDensityProps, IRoundedProps, ILayoutItemProps, IGroupProps, IHoverProps, IActiveProps, ITransitionComponentProps {
+export interface IBottomNavProps extends ITagProps, ICommonsComponentProps, IColorProps, IBgColorProps, IPaddingProps, IBorderProps, IElevationProps, IMarginProps, IDimensionProps, IDensityProps, IRoundedProps, ILayoutItemProps, IGroupProps, IHoverProps, IActiveProps, IActionVariantProps, ITransitionComponentProps {
     grow?: boolean
     mode?: TNavMode
     items?: Array<IBtnProps>

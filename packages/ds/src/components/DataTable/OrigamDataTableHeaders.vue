@@ -52,6 +52,7 @@
 							:type="loaderConfig.kind === 'line' ? PROGRESS_TYPE.LINEAR : PROGRESS_TYPE.CIRCULAR"
 							:active="true"
 							:indeterminate="loaderConfig.indeterminate"
+							:label="loadingText"
 							:model-value="loaderConfig.modelValue"
 							thickness="2"
 							v-bind="loaderConfig.overrides"

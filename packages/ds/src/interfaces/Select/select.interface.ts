@@ -60,8 +60,6 @@ export interface ISelectProps extends ICommonsComponentProps, IColorProps, IBgCo
     clearOnSelect?: boolean
     divider?: string
     search?: string
-    closeText?: string
-    openText?: string
 }
 
 /** Emits fired by `<OrigamSelect>` — v-model + focus + menu open/close +

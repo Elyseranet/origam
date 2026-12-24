@@ -23,6 +23,7 @@ import {
 import { IN_BROWSER, ON_REGEX } from '../../consts/Commons/commons.const'
 
 import { FOCUS_LOCATION } from '../../enums/Commons/commons.enum'
+import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 
 import { TClientPosition, TFn, TFocusLocation, TNotAUnion, TSelectItemKey, TTemplateRef, TWrapInArrayResult } from '../../types/Commons/commons.type'
 import { getLifeCycleTarget } from './getCurrentInstance.util'
@@ -557,6 +558,96 @@ export function focusableChildren (el: Element, filterByTabIndex = true) {
         .map(s => `${s}${filterByTabIndex ? ':not([tabindex="-1"])' : ''}:not([disabled])`)
         .join(', ')
     return [...el.querySelectorAll(targets)] as Array<HTMLElement>
+}
+
+/*********************************************************
+ * ownsKey
+ *
+ * @description
+ * Whether the element bound to the listener is itself the target: a key that
+ * bubbles up from a focusable descendant (slot content) belongs to it (#614, #2050).
+ ********************************************************/
+export function ownsKey (e: Event) {
+    return e.target === e.currentTarget
+}
+
+/*********************************************************
+ * tabbableChildren
+ *
+ * @description
+ * What `Tab` actually reaches among `focusableChildren`: visible, not inert,
+ * and not taken out of the tab order (`tabindex="-2"` rows, #2051).
+ ********************************************************/
+export function tabbableChildren (el: Element) {
+    return focusableChildren(el).filter(child => child.tabIndex >= 0 && !child.closest('[inert]') &&
+        (child.checkVisibility?.({visibilityProperty: true, checkVisibilityCSS: true} as CheckVisibilityOptions) ?? true))
+}
+
+/*********************************************************
+ * trapFocus
+ *
+ * @description
+ * Keeps `Tab` inside `el`, looping in both directions. `el` itself holding the
+ * focus counts as "outside"; with nothing focusable it keeps the focus (#1454, #2051).
+ ********************************************************/
+export function trapFocus (e: KeyboardEvent, el: HTMLElement) {
+    if (e.key !== KEYBOARD_VALUES.TAB) return
+
+    const focusable = tabbableChildren(el)
+    const first = focusable[0] ?? el
+    const last = focusable.at(-1) ?? el
+    const active = document.activeElement as HTMLElement
+    const outside = !el.contains(active) || active === el
+    /*********************************************************
+     * Note
+     *
+     * @description
+     * By document position: a roving item (`tabindex="-2"`) is not in the list, its container is.
+     ********************************************************/
+    const nothingAfter = !focusable.some(other => active.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING)
+    const nothingBefore = !focusable.some(other => {
+        const position = active.compareDocumentPosition(other)
+
+        return position & Node.DOCUMENT_POSITION_PRECEDING && !(position & Node.DOCUMENT_POSITION_CONTAINS)
+    })
+
+    if (e.shiftKey && (nothingBefore || outside)) {
+        e.preventDefault()
+        last.focus()
+    } else if (!e.shiftKey && ((!outside && nothingAfter) || (outside && !focusable.length))) {
+        e.preventDefault()
+        first.focus()
+    }
+}
+
+/*********************************************************
+ * holdsFocus
+ *
+ * @description
+ * Whether closing `el` should move the focus: it is still inside, or already
+ * lost on `body`. A focus the user moved elsewhere is left alone (#2051).
+ ********************************************************/
+export function holdsFocus (el?: Element | null) {
+    const active = document.activeElement
+
+    return !active || active === document.body || !!el?.contains(active)
+}
+
+/*********************************************************
+ * coversViewport
+ *
+ * @description
+ * Whether a layer fills the whole viewport, i.e. is not confined to a box of
+ * the page (`contained`, or `attach` into a containing block). One pixel of
+ * slack: at a fractional device scale the rect (633.64) misses the rounded
+ * `clientHeight` (634).
+ ********************************************************/
+export function coversViewport (el: Element) {
+    const rect = el.getBoundingClientRect()
+
+    return rect.top <= 1 && rect.left <= 1 &&
+        rect.right >= document.documentElement.clientWidth - 1 &&
+        rect.bottom >= document.documentElement.clientHeight - 1
 }
 
 /**

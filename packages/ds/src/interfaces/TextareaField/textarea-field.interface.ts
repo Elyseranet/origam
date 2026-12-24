@@ -9,12 +9,10 @@ import type { IDensityProps } from '../Commons/density.interface'
 import type { IElevationProps } from '../Commons/elevation.interface'
 import type { IFocusEmits } from '../Commons/focus.interface'
 import type {
-    IFieldProps,
     IFieldSlots
 } from '../Field/field.interface'
 import type {
     IInputEmits,
-    IInputProps,
     IInputSlots
 } from '../Input/input.interface'
 import type { IMarginProps } from '../Commons/margin.interface'
@@ -24,6 +22,8 @@ import type { ITextareaToolbarSlotProps } from './textarea-field-rich-toolbar.in
 import type { ITypographyProps } from '../Commons/typography.interface'
 
 import type {
+    TTextareaFieldFieldProps,
+    TTextareaFieldInputProps,
     TTextareaMode,
     TTextareaOutput
 } from '../../types/TextareaField/textarea-field.type'
@@ -32,7 +32,7 @@ import type {
     TTextareaToolbarPosition
 } from '../../types/TextareaField/textarea-field-rich-toolbar.type'
 
-export interface ITextareaFieldProps extends ICommonsComponentProps, IColorProps, IDensityProps, IFieldProps, IInputProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IAdjacentInnerProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
+export interface ITextareaFieldProps extends ICommonsComponentProps, IColorProps, IDensityProps, TTextareaFieldFieldProps, TTextareaFieldInputProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IAdjacentInnerProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
     autoGrow?: boolean
     autofocus?: boolean
     counter?: boolean | number | string

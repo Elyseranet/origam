@@ -1,5 +1,5 @@
+import type { TCheckboxGroupInheritedProps } from '../../types/Checkbox/checkbox-group.type'
 import type { IBorderProps } from '../Commons/border.interface'
-import type { ICheckboxProps } from './checkbox.interface'
 import type {
     ICommonsComponentEmits,
     ICommonsComponentProps
@@ -38,7 +38,7 @@ import type { ISelectionControlGroupProps } from '../SelectionControl/selection-
  * "none of the above" style toggle list. Nothing forbids it; it is simply
  * not the default.
  ********************************************************/
-export interface ICheckboxGroupProps extends ICommonsComponentProps, Partial<Omit<ICheckboxProps, 'trueValue' | 'falseValue'>>, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IInputProps, Partial<ISelectionControlGroupProps> {
+export interface ICheckboxGroupProps extends ICommonsComponentProps, TCheckboxGroupInheritedProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IInputProps, Partial<ISelectionControlGroupProps> {
 
 }
 

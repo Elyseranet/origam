@@ -48,6 +48,7 @@
 		</origam-transition>
 		<origam-overlay-scrim
 				v-if="isActive"
+				ref="scrimRef"
 				:active="isTemporary && (isDragging || isActive && !!scrim)"
 				:scrim="scrim"
 				:style="scrimStyles"
@@ -80,6 +81,7 @@
 	import OrigamOverlayScrim from '../Overlay/OrigamOverlayScrim.vue'
 	import OrigamTransition from '../Transition/OrigamTransition.vue'
 
+	import { useActivated } from '../../composables/Commons/activated.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useDensity } from '../../composables/Commons/density.composable'
 	import { useLayoutItem } from '../../composables/Commons/layoutItem.composable'
@@ -106,7 +108,8 @@
 	import type { IDrawerProps, IDrawerEmits, IDrawerSlots } from '../../interfaces/Drawer/drawer.interface'
 
 
-	import { focusableChildren, int } from '../../utils/Commons/commons.util'
+	import { coversViewport, holdsFocus, int, trapFocus } from '../../utils/Commons/commons.util'
+	import { lockScroll } from '../../utils/Commons/scroll.util'
 
 	/*********************************************************
 	 * inheritAttrs — #916 / #853
@@ -285,7 +288,8 @@
 	 * closes it (top of the global stack only, same `useStack` as the
 	 * Overlay family), and focus returns to whatever held it before opening.
 	 ********************************************************/
-	const isModal = computed(() => isActive.value && isTemporary.value && !!props.scrim)
+	const isActivated = useActivated()
+	const isModal = computed(() => isActivated.value && isActive.value && isTemporary.value && !!props.scrim)
 	const {snapshotTop, wasTopAt} = useStack(isModal, shallowRef(1000), shallowRef(false))
 	let returnFocusEl: HTMLElement | null = null
 
@@ -302,24 +306,27 @@
 			isActive.value = false
 			return
 		}
-		const el = rootEl.value
-		if (e.key !== KEYBOARD_VALUES.TAB || !el) return
+		if (rootEl.value) trapFocus(e, rootEl.value)
+	}
 
-		const focusable = focusableChildren(el)
-		const first = focusable[0] ?? el
-		const last = focusable.at(-1) ?? el
-		const outside = !el.contains(document.activeElement) || document.activeElement === el
+	/*********************************************************
+	 * Scroll lock — #2052
+	 *
+	 * @description
+	 * #2052 — a modal drawer filling the viewport locks the page behind it.
+	 ********************************************************/
+	const scrimRef = ref<InstanceType<typeof OrigamOverlayScrim>>()
 
-		if (e.shiftKey && (document.activeElement === first || outside)) {
-			e.preventDefault()
-			last.focus()
-		} else if (!e.shiftKey && (document.activeElement === last || (outside && !focusable.length))) {
-			e.preventDefault()
-			first.focus()
-		}
+	const giveFocusBack = () => {
+		if (returnFocusEl?.isConnected && holdsFocus(rootEl.value)) returnFocusEl.focus({preventScroll: true})
+		returnFocusEl = null
 	}
 
 	if (IN_BROWSER) {
+		watch(() => isModal.value ? scrimRef.value?.$el as Element | undefined : undefined, (el, _, onCleanup) => {
+			if (el instanceof Element && coversViewport(el)) onCleanup(lockScroll(document.documentElement))
+		}, {immediate: true, flush: 'post'})
+
 		watch(isModal, async val => {
 			if (val) {
 				returnFocusEl = document.activeElement as HTMLElement | null
@@ -330,12 +337,12 @@
 			} else {
 				window.removeEventListener('keydown', snapshotTop, true)
 				window.removeEventListener('keydown', handleModalKeydown)
-				returnFocusEl?.focus({preventScroll: true})
-				returnFocusEl = null
+				giveFocusBack()
 			}
 		}, {immediate: true})
 
 		onBeforeUnmount(() => {
+			if (isModal.value) giveFocusBack()
 			window.removeEventListener('keydown', snapshotTop, true)
 			window.removeEventListener('keydown', handleModalKeydown)
 		})
@@ -796,13 +803,6 @@
 	// keyframe transforms below are stomped → drawer never animates
 	// visibly.
 
-	@media (prefers-reduced-motion: reduce) {
-		.origam-transition--drawer-enter-active,
-		.origam-transition--drawer-leave-active {
-			transition-duration: 0.01ms !important;
-		}
-	}
-
 	.origam-transition--drawer {
 		&-enter-active,
 		&-leave-active {
@@ -815,6 +815,14 @@
 		&-enter-from,
 		&-leave-to {
 			transform: translateX(-100%) !important;
+		}
+	}
+
+	// After the rule above: same specificity, both `!important`, the later wins.
+	@media (prefers-reduced-motion: reduce) {
+		.origam-transition--drawer-enter-active,
+		.origam-transition--drawer-leave-active {
+			transition-duration: 0.01ms !important;
 		}
 	}
 

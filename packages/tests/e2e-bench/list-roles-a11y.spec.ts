@@ -199,10 +199,10 @@ test.describe('OrigamSelect — le contrat combobox tient (mode sélection)', ()
     })
 })
 
-test.describe('OrigamMenu — la liste d\'items cesse de se dire listbox (mode liste)', () => {
+test.describe('OrigamMenu — la liste d\'items cesse de se dire listbox (mode menu)', () => {
     test.setTimeout(45000)
 
-    test('la liste du menu s\'annonce list, ses lignes listitem', async ({ page }) => {
+    test('la liste du menu s\'annonce group, ses lignes menuitem (#2056)', async ({ page }) => {
         await openBench(page, SCENES.menu)
         const sandbox = page
 
@@ -222,7 +222,7 @@ test.describe('OrigamMenu — la liste d\'items cesse de se dire listbox (mode l
          * Avant le correctif cette liste s'annonçait « list box, N items »
          * sans qu'aucune sélection n'existe.
          */
-        await expect(list).toHaveAttribute('role', 'list')
+        await expect(list).toHaveAttribute('role', 'group')
 
         const rows = content.locator('.origam-list-item')
         await expect(rows.first()).toBeVisible({ timeout: 12000 })
@@ -235,11 +235,11 @@ test.describe('OrigamMenu — la liste d\'items cesse de se dire listbox (mode l
         expect(measured.length).toBeGreaterThan(0)
         for (const row of measured) {
             /*
-             * `listitem` sur une ligne du menu ; `null` sur celle qui sert
+             * `menuitem` sur une ligne du menu ; `null` sur celle qui sert
              * d'activateur de groupe (elle n'est pas une ligne de la liste).
              * Aucune ne doit être `option`.
              */
-            expect([ 'listitem', null ]).toContain(row.role)
+            expect([ 'menuitem', null ]).toContain(row.role)
             expect(row.ariaSelected, 'aucun aria-selected hors du mode selection').toBeNull()
         }
     })

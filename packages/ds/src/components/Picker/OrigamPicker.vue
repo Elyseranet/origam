@@ -54,6 +54,7 @@
 
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { useTypography } from '../../composables/Commons/typography.composable'
 	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
@@ -106,6 +107,8 @@
 
 	const wasPropPassed = usePassedProps(props)
 
+	const {typographyStyles} = useTypography(props, 'picker-title')
+
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
@@ -122,6 +125,7 @@
 	 ********************************************************/
 	const pickerStyles = computed(() => {
 		return [
+			typographyStyles.value,
 			props.style
 		] as StyleValue
 	})

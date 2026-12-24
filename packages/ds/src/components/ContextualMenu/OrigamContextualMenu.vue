@@ -7,8 +7,8 @@
 			:open-on-click="openOnClick"
 			:open-on-context-menu="openOnContextMenu"
 			:style="contextualMenuStyles"
-			activator="cursor"
-			target="cursor"
+			:activator="activator"
+			:target="target"
 			v-bind="menuProps"
 	>
 		<template
@@ -70,7 +70,6 @@
 		scrollStrategy: SCROLL_STRATEGIES.REPOSITION,
 		offset: 8,
 		itemTitle: undefined,
-		itemValue: undefined,
 		itemChildren: undefined,
 		itemProps: undefined,
 		transition: () => ({component: OrigamTranslateScale}) as unknown as TTransitionProps

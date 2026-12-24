@@ -60,7 +60,7 @@ import { resolveThemeVars, themeSelector } from '@origam/utils/Commons/apply-the
  * (3.19 / 2.37) : le bon sens n'était NI l'un NI l'autre, mais une troisième
  * valeur. Les deux sources portent désormais la MÊME, conforme dans les deux
  * cas — `success` 5.02, `warning` 5.02, `info` 5.17 des deux côtés. Six noms
- * ont donc quitté `DIVERGENCES_CONNUES` ci-dessous, dans le sens A que #793
+ * ont donc quitté la liste des divergences connues (vide depuis #793), dans le sens A que #793
  * recommande (la feuille suit le thème). Mesures et témoins :
  * `packages/tests/e2e/token-intent-contrast.spec.ts`.
  *
@@ -73,13 +73,6 @@ import { resolveThemeVars, themeSelector } from '@origam/utils/Commons/apply-the
  * avant de mesurer est obligatoire sur toute intention dont le fond est
  * translucide.
  *
- * @description
- * ⚠️ La liste `DIVERGENCES_CONNUES` n'est PAS une permission : c'est l'état
- * mesuré au moment de #615, versé dans le dépôt pour qu'aucune NOUVELLE
- * divergence ne passe en silence. Elle doit rétrécir, jamais grossir. Le
- * chantier de fond (aligner la feuille light sur l'identité runtime, ou
- * l'inverse) est un arbitrage de tokens, pas une correction de bug — il
- * recoupe #789 (paires d'intention sous 4.5:1) et attend une décision.
  ********************************************************/
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -119,45 +112,24 @@ function resolveIn (scope: Record<string, string>, expr: string, depth = 0): str
  */
 const norm = (v: string | number) => String(v).toLowerCase().replace(/\s+/g, ' ').trim()
 
-/**
- * Noms que le thème runtime `light` pose et que la feuille `light.css` résout
- * AUTREMENT. Mesuré le 2026-09-16, après la correction de `text---primary`.
- * ⛔ Cette liste doit rétrécir. Un nom qui s'y ajoute est une régression.
- */
-const DIVERGENCES_CONNUES = new Set([
-    '--origam-color__border---default',
-    '--origam-color__border---subtle',
-    '--origam-color__border---strong',
-    '--origam-color__action--primary---bgSubtle',
-    '--origam-color__action--secondary---bg',
-    '--origam-color__action--secondary---bgHover',
-    '--origam-color__action--secondary---bgDisabled',
-    '--origam-color__action--secondary---fg',
-    '--origam-color__action--ghost---bgHover',
-    '--origam-color__feedback--success---bgSubtle',
-    '--origam-color__feedback--warning---bgSubtle',
-    '--origam-color__feedback--danger---bgSubtle',
-    '--origam-color__feedback--danger---border',
-    '--origam-color__feedback--info---bgSubtle',
-    '--origam-color__feedback--info---fgSubtle'
-])
+/*********************************************************
+ * En sombre, la page qui appelle `createOrigam()` voit le thème clair (`:root`)
+ * recouvert par le thème sombre : un nom que seul le clair pose vaut donc sa
+ * valeur claire, sauf si `dark.css` le redéclare.
+ ********************************************************/
+const MODES = [
+    { mode: 'light' as const, sheet: LIGHT, theme: resolveThemeVars(origamLightTheme) },
+    { mode: 'dark' as const, sheet: DARK, theme: { ...resolveThemeVars(origamLightTheme), ...resolveThemeVars(origamDarkTheme) } }
+]
 
-/**
- * Noms que le thème runtime pose et que la feuille ne déclare PAS du tout.
- * Le thème est alors la SEULE source : une app qui importe le CSS sans
- * `createOrigam()` n'a pas ces variables.
- */
-const ABSENTS_DE_LA_FEUILLE = new Set([
-    '--origam-color__text---tertiary',
-    '--origam-color__text---ink',
-    '--origam-color__border---subtle-alpha',
-    '--origam-color__border---ghost',
-    // Ombres propres à l'identité `origam`, jamais versées dans les feuilles.
-    '--origam-shadow---btn-primary',
-    '--origam-shadow---btn-secondary',
-    '--origam-shadow---card-elevated',
-    '--origam-shadow---glow-primary'
-])
+/** `primitive.css` compte : le thème pose aussi des noms du palier primitif. */
+const declared = (sheet: Record<string, string>, name: string) => sheet[name] ?? LIGHT[name] ?? PRIMITIVE[name]
+
+const diverging = (sheet: Record<string, string>, theme: Record<string, string | number>) =>
+    Object.keys(theme).filter((name) => {
+        const value = declared(sheet, name)
+        return value === undefined || norm(resolveIn(sheet, value)) !== norm(theme[name])
+    })
 
 describe('#615 — le thème runtime racine et les feuilles de tokens', () => {
     it('le thème light est bien injecté à `:root` (contrôle positif du harnais)', () => {
@@ -187,57 +159,7 @@ describe('#615 — le thème runtime racine et les feuilles de tokens', () => {
         expect(norm(dark)).toBe('#fafafa')
     })
 
-    it('aucune NOUVELLE divergence entre `origamLightTheme` et `light.css`', () => {
-        const themeVars = resolveThemeVars(origamLightTheme)
-        const nouvelles: string[] = []
-        const absents: string[] = []
-
-        for (const name of Object.keys(themeVars)) {
-            // ⚠️ `primitive.css` compte : le thème pose aussi des noms du palier
-            // primitif (`--origam-radius---md`, `--origam-motion__*`, …) que
-            // `light.css` ne redéclare pas. Les chercher uniquement dans
-            // `light.css` les faisait passer pour absents du dépôt.
-            const sheet = LIGHT[name] ?? PRIMITIVE[name]
-            if (sheet === undefined) {
-                if (!ABSENTS_DE_LA_FEUILLE.has(name)) absents.push(name)
-                continue
-            }
-            if (norm(resolveIn(LIGHT, sheet)) === norm(themeVars[name])) continue
-            if (!DIVERGENCES_CONNUES.has(name)) nouvelles.push(name)
-        }
-
-        expect(nouvelles, 'divergence NON répertoriée : la feuille et le thème ne disent plus la même chose').toEqual([])
-        expect(absents, 'le thème pose un token que la feuille ne déclare nulle part').toEqual([])
-    })
-
-    it('la liste des divergences connues ne contient rien de périmé', () => {
-        // Un nom qui a été corrigé doit SORTIR de la liste, sinon elle devient
-        // un catalogue de dettes imaginaires et plus personne ne la relit.
-        const themeVars = resolveThemeVars(origamLightTheme)
-        const perimes = [...DIVERGENCES_CONNUES].filter((name) => {
-            const sheet = LIGHT[name] ?? PRIMITIVE[name]
-            return sheet !== undefined && norm(resolveIn(LIGHT, sheet)) === norm(themeVars[name])
-        })
-
-        expect(perimes, 'ces noms ne divergent plus — les retirer de DIVERGENCES_CONNUES').toEqual([])
-    })
-
-    it('aucune NOUVELLE divergence entre `origamDarkTheme` et `dark.css`', () => {
-        const themeVars = resolveThemeVars(origamDarkTheme)
-        const rapport: Array<{ token: string, theme: string, feuille: string }> = []
-
-        for (const name of Object.keys(themeVars)) {
-            const sheet = DARK[name]
-            if (sheet === undefined) continue
-            const resolved = resolveIn(DARK, sheet)
-            if (norm(resolved) !== norm(themeVars[name])) {
-                rapport.push({ token: name, theme: themeVars[name], feuille: resolved })
-            }
-        }
-
-        // Le palier `text` du thème sombre est, lui, aligné sur sa feuille :
-        // la divergence de #615 était une asymétrie light-seulement.
-        const textuels = rapport.filter((r) => r.token.startsWith('--origam-color__text---'))
-        expect(textuels).toEqual([])
+    it.each(MODES)('$mode : la feuille et le thème disent la même chose', ({ sheet, theme }) => {
+        expect(diverging(sheet, theme)).toEqual([])
     })
 })

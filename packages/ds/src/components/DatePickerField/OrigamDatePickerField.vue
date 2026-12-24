@@ -2,17 +2,18 @@
 	<origam-text-field
 			:id="id"
 			ref="origamTextFieldRef"
-			v-model:focused="isFocused"
+			:focused="isFocused || focused"
 			:aria-label="label ? t(label) : undefined"
 			:class="datePickerFieldClasses"
 			:counter-value="counterValue"
-			:dirty="isDirty"
+			:dirty="isDirty || dirty"
 			:placeholder="placeholder"
 			:style="datePickerFieldStyles"
 			:title="label ? t(label) : undefined"
 			:validation-value="effectiveValidationValue"
 
 			v-bind="{ ...textFieldProps, ...comboboxAriaAttrs }"
+			@update:focused="isFocused = $event"
 			@blur="handleBlur"
 			@change="handleChange"
 			@click:clear="handleClear"
@@ -230,8 +231,6 @@
 		modelValue: null,
 		appendInnerIcon: 'mdi:mdi-calendar-outline',
 		transition: () => ({component: OrigamTranslateScale}) as unknown as TTransitionProps,
-		closeText: 'origam.close',
-		openText: 'origam.open',
 		range: false,
 		closeOnSelect: true
 	})

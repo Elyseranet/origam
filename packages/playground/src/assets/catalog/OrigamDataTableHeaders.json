@@ -92,16 +92,6 @@
       "source": "types"
     },
     {
-      "name": "tag",
-      "label": "tag",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
       "name": "disableSort",
       "label": "disableSort",
       "tsType": "boolean | undefined",

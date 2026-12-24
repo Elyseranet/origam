@@ -57,6 +57,7 @@
 	import OrigamOverlayScrim from './OrigamOverlayScrim.vue'
 	import OrigamTransition from '../Transition/OrigamTransition.vue'
 
+	import { useActivated } from '../../composables/Commons/activated.composable'
 	import { useActivator } from '../../composables/Commons/activator.composable'
 	import { useBackButton } from '../../composables/Commons/backButton.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
@@ -257,11 +258,20 @@
 			props.contentClass
 		]
 	})
+	/*********************************************************
+	 * Note
+	 *
+	 * @description
+	 * Open and on screen: a `<KeepAlive>` deactivation releases the lock and the listeners.
+	 ********************************************************/
+	const isActivated = useActivated()
+	const isShown = computed(() => isActive.value && isActivated.value)
+
 	useScrollStrategies(props, {
 		root,
 		contentEl,
 		targetEl,
-		isActive,
+		isActive: isShown,
 		updateLocation
 	})
 
@@ -321,7 +331,7 @@
 	}
 
 	if (IN_BROWSER) {
-		watch(isActive, val => {
+		watch(isShown, val => {
 			if (val) {
 				window.addEventListener('keydown', snapshotTop, true)
 				window.addEventListener('keydown', handleKeydown)
@@ -461,6 +471,7 @@
 		contentEl,
 		globalTop,
 		localTop,
+		wasTopAt,
 		updateLocation,
 		filterProps,
 		css,

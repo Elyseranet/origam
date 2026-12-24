@@ -1156,6 +1156,25 @@
       "source": "types"
     },
     {
+      "name": "variant",
+      "label": "variant",
+      "tsType": "\"text\" | \"flat\" | \"elevated\" | \"tonal\" | \"outlined\" | \"plain\" | \"ghost\" | undefined",
+      "runtimeType": null,
+      "required": false,
+      "hasFactoryDefault": false,
+      "options": [
+        "text",
+        "flat",
+        "elevated",
+        "tonal",
+        "outlined",
+        "plain",
+        "ghost"
+      ],
+      "control": "select",
+      "source": "types"
+    },
+    {
       "name": "transition",
       "label": "transition",
       "tsType": "string | boolean | TTransitionProps | undefined",

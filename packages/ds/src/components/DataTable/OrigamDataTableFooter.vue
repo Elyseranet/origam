@@ -5,7 +5,10 @@
 			:style="dataTableFooterStyles"
 	>
 		<!-- #1162 : gutter nul — la marge negative du Row rognait le libelle a gauche -->
-		<origam-row :gutters="ROW_GUTTER.NONE">
+		<origam-row
+				:gutters="ROW_GUTTER.NONE"
+				v-bind="rowProps"
+		>
 			<slot name="prepend"/>
 
 			<div class="origam-data-table-footer__items-per-page">
@@ -52,7 +55,8 @@
 
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePagination } from '../../composables/DataTable/pagination.composable'
-	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
+	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
@@ -61,6 +65,7 @@
 	import type { IDataTableFooterEmits, IDataTableFooterProps, IDataTableFooterSlots } from '../../interfaces/DataTable/footer.interface'
 
 	import { computed, StyleValue } from "vue"
+	import { pick } from '../../utils/Commons/commons.util'
 
 	/*********************************************************
 	 * Global
@@ -155,6 +160,11 @@
 	 * quatre props casserait le type d'un consommateur pour une prop qui,
 	 * elle, a manifestement un sens.
 	 ********************************************************/
+	const wasPropPassed = usePassedProps(props)
+	const rowProps = computed(() => {
+		return pickPassed(pick(props, ['align', 'alignSm', 'alignMd', 'alignLg', 'alignXl', 'alignXxl']), wasPropPassed)
+	})
+
 	const paginationProps = computed(() => {
 		return {
 			...filterPropsOf(OrigamPagination, props, ['class', 'style', 'id', 'totalVisible', 'modelValue', 'length', 'rounded', 'showFirstLastPage', 'density']),

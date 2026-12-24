@@ -34,6 +34,6 @@ export const CATALOG_RELATED_ICON_EXPANDED = 'mdi-chevron-up'
  * sémantique de bordure par défaut, celui du cadre de la liste des props
  * (`RowList`). `border-block-start` seul peindrait en `currentColor`, c'est-à-dire
  * en couleur de texte. Le jeton `subtle` a été mesuré trop pâle sous le thème
- * origam du site (`rgba(0, 0, 0, 0.04)`).
+ * origam du site quand il valait `rgba(0, 0, 0, 0.04)`, avant #793.
  */
 export const CATALOG_RELATED_RULE_COLOR = 'var(--origam-color__border---default)'

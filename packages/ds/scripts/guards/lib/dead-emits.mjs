@@ -250,7 +250,7 @@ const EXTRA_RELAYS = [
         // (deleting the write turns the spec red).
         composable: 'useDatePickerCalendar',
         callPattern: /\buseDatePickerCalendar\(\s*props\b/,
-        events: [{ name: 'update:date', handler: null }]
+        events: ['date', 'month', 'year'].map(prop => ({ name: `update:${prop}`, handler: null }))
     },
     {
         // `useProgress` calls `useVModel(props, 'modelValue')` INTERNALLY

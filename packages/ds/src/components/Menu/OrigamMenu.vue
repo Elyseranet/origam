@@ -12,7 +12,8 @@
 			:target="target"
 			absolute
 			role="menu"
-			v-bind="{...overlayProps, ...scopeId}"
+			v-bind="{...labelAttrs, ...overlayProps, ...scopeId}"
+			@after-enter="handleAfterEnter"
 			@keydown="handleKeydown"
 			@click:outside="handleClickOutside"
 	>
@@ -25,14 +26,18 @@
 
 		<template #default>
 			<div
+					ref="contentRef"
 					:class="menuContentClasses"
 					:style="[colorStyles, roundedStyles, borderStyles, elevationStyles, paddingStyles, marginStyles]"
+					@keydown.capture="handleContentKeydown"
+					@focusin="handleContentFocusin"
 			>
 				<slot name="default">
 					<origam-list
 							:density="density"
 							:size="size"
 							class="origam-menu__list"
+							v-bind="listProps"
 					>
 						<origam-list-subheader
 								v-if="title"
@@ -44,23 +49,36 @@
 									v-for="(item, index) in items"
 									:key="index"
 							>
+								<origam-divider
+										v-if="itemKind(item) === LIST_ITEM_TYPE.DIVIDER"
+										v-bind="structuralProps(item)"
+								/>
+								<origam-list-subheader
+										v-else-if="itemKind(item) === LIST_ITEM_TYPE.SUBHEADER"
+										v-bind="structuralProps(item)"
+								/>
 								<origam-list-item
-										v-if="!hasChilds(item)"
+										v-else-if="!hasChilds(item)"
 										class="origam-menu__item"
 										v-bind="menuItemProps(item)"
 										@click="handleSelect(item)"
 								/>
 								<origam-menu
 										v-else
-										v-bind="{...menuItemProps(item), ...overlayProps}"
+										v-bind="{...listProps, ...rowProps, ...submenuProps(item), ...overlayProps}"
+										:item-type="itemType"
+										:item-title="itemTitle"
+										:item-props="itemProps"
+										:expand-icon="expandIcon"
 										:items="childItems(item)"
 										:offset="[8,8]"
 										:open-on-context-menu="false"
 										open-on-click
+										@select="handleSelect"
 								>
 									<template #activator="{props}">
 										<origam-list-item
-												:append-icon="'mdi:mdi-chevron-right'"
+												:append-icon="expandIcon ?? 'mdi:mdi-chevron-right'"
 												class="origam-menu__item"
 												v-bind="{...props, ...menuItemProps(item)}"
 										/>
@@ -79,7 +97,8 @@
 		lang="ts"
 		setup
 >
-	import { computed, inject, mergeProps, nextTick, onBeforeUnmount, provide, ref, shallowRef, StyleValue, toRef, watch } from 'vue'
+	import { computed, inject, mergeProps, nextTick, onBeforeUnmount, provide, ref, shallowRef, StyleValue, toRef, useAttrs, watch } from 'vue'
+	import OrigamDivider from '../Divider/OrigamDivider.vue'
 	import OrigamList from '../List/OrigamList.vue'
 	import OrigamListGroup from '../List/OrigamListGroup.vue'
 	import OrigamListItem from '../List/OrigamListItem.vue'
@@ -88,16 +107,19 @@
 	import OrigamTranslateScale from '../Transition/OrigamTranslateScale.vue'
 
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
+	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { useRtl } from '../../composables/Commons/rtl.composable'
 	import { useScopeId } from '../../composables/Commons/scopeId.composable'
 	import { useStateEffect } from '../../composables/Commons/stateEffect.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
-	import { ORIGAM_MENU_KEY } from '../../consts/Menu/menu.const'
+	import { MENU_ROW_ONLY_KEYS, ORIGAM_MENU_KEY } from '../../consts/Menu/menu.const'
 
 	import { INLINE } from '../../enums/Commons/anchor.enum'
+	import { LIST_ITEM_TYPE } from '../../enums/List/list-item.enum'
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 	import { LOCATION_STRATEGIES } from '../../enums/Commons/location.enum'
 	import { SCROLL_STRATEGIES } from '../../enums/Commons/scroll.enum'
@@ -110,7 +132,7 @@
 	import type { TOrigamOverlay } from '../../types/Overlay/overlay.type'
 	import type { TTransitionProps } from '../../types/Transition/transition.type'
 
-	import { focusableChildren, focusChild, getNextElement, getPropertyFromItem, omit } from '../../utils/Commons/commons.util'
+	import { focusableChildren, getNextElement, getPropertyFromItem, omit, pick } from '../../utils/Commons/commons.util'
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
 
@@ -133,8 +155,8 @@
 		scrollStrategy: SCROLL_STRATEGIES.REPOSITION,
 		offset: 8,
 		itemTitle: undefined,
-		itemValue: undefined,
 		itemProps: undefined,
+		itemType: 'type',
 		// Matches `OrigamList`'s own default (see OrigamList.vue) so a
 		// consumer's item objects use the same nested-children key
 		// whether they render through `<origam-list>` or `<origam-menu>`.
@@ -218,9 +240,20 @@
 	 * Nested menus register with their parent via the ORIGAM_MENU_KEY
 	 * injection. The parent tracks how many sub-menus are open so it
 	 * knows when it is safe to close itself.
+	 *
+	 * @description
+	 * The keyboard contract of the APG « Menu Button » applies only while the
+	 * overlay keeps `role="menu"`: pickers (`dialog`), Select (`presentation`)
+	 * and navigation disclosures (`group`) keep their own.
 	 ********************************************************/
 	const parent = inject(ORIGAM_MENU_KEY, null)
 	const openChildren = shallowRef(0)
+
+	const attrs = useAttrs()
+	const {t} = useLocale()
+	const {isRtl} = useRtl()
+
+	const isMenu = () => (attrs.role ?? 'menu') === 'menu'
 
 
 	/*********************************************************
@@ -269,6 +302,12 @@
 	})
 
 	provide(ORIGAM_MENU_KEY, {
+		isMenu,
+		close () {
+			isActive.value = false
+			parent?.close()
+		},
+		focusTrigger: () => focusTrigger(),
 		register () {
 			++openChildren.value
 		},
@@ -321,6 +360,125 @@
 		}
 	}
 
+	/*********************************************************
+	 * Focus on open / on close
+	 *
+	 * @description
+	 * A keyboard opening records which end of the menu to focus; the focus
+	 * moves once the content is rendered, never after a fixed delay. On close,
+	 * a focus still inside the menu goes back to the trigger, else to whatever
+	 * had it when the menu opened (context menu, field wrapper).
+	 *
+	 * @description
+	 * Other roles (pickers, Select): only what is really laid out, as `focusChild` does.
+	 *
+	 * @description
+	 * The enter transition keeps the content `visibility: hidden` for its first frames.
+	 *
+	 * @description
+	 * Last chance (late content, or a reopening that dropped the focus), then done.
+	 *
+	 * @description
+	 * Opened by a click, the trigger may take the focus after the menu did open.
+	 *
+	 * @description
+	 * Not an element until the activator has been clicked or resolved.
+	 *
+	 * @description
+	 * The menu is named by its trigger; a context menu has none, only a zone.
+	 *
+	 * @description
+	 * A context menu takes the focus however it was opened.
+	 ********************************************************/
+	const contentRef = ref<HTMLElement>()
+	const pendingFocus = shallowRef<'first' | 'last'>()
+	const labelAttrs = shallowRef<Record<string, string>>({})
+	let previousFocus: HTMLElement | null = null
+
+	const contentEl = () => origamOverlayRef.value?.contentEl as HTMLElement | undefined
+
+	const menuItems = () => {
+		const focusable = contentEl() ? focusableChildren(contentEl()!) : []
+
+		const items = isMenu() ? focusable.filter(el => el.getAttribute('role') === 'menuitem') : []
+
+		/*********************************************************
+		 * Note
+		 *
+		 * @description
+		 * A menu of buttons, a form or `option` rows has no `menuitem`: enter by what is focusable.
+		 ********************************************************/
+		return items.length ? items : focusable.filter(el => el.offsetParent !== null)
+	}
+
+	const focusPending = () => {
+		if (!isActive.value || !pendingFocus.value || contentEl()?.contains(document.activeElement)) return
+
+		const item = menuItems().at(pendingFocus.value === 'first' ? 0 : -1)
+		if (!item) return
+
+		item.focus({preventScroll: true})
+
+		if (document.activeElement !== item) requestAnimationFrame(focusPending)
+	}
+	const handleAfterEnter = () => {
+		focusPending()
+		pendingFocus.value = undefined
+	}
+
+	const handleContentFocusin = (e: FocusEvent) => {
+		const from = e.relatedTarget as HTMLElement | null
+
+		if (from && !contentEl()?.contains(from)) previousFocus = from
+	}
+
+	const triggerEl = () => {
+		const el = origamOverlayRef.value?.activatorEl as unknown
+
+		return el instanceof HTMLElement ? el : undefined
+	}
+
+	const focusActivator = () => {
+		const trigger = triggerEl()
+		trigger?.focus()
+		if (document.activeElement !== trigger) previousFocus?.focus()
+	}
+	const focusTrigger = () => {
+		if (parent?.isMenu()) parent.focusTrigger()
+		else focusActivator()
+	}
+
+	const nameMenu = () => {
+		if (!isActive.value || !isMenu() || attrs['aria-label'] || attrs['aria-labelledby']) return
+
+		const trigger = triggerEl()
+
+		if (trigger && !props.openOnContextMenu) {
+			trigger.id ||= `${id.value}-trigger`
+			labelAttrs.value = {'aria-labelledby': trigger.id}
+		} else {
+			labelAttrs.value = {'aria-label': String(props.title ?? t('origam.menu.label'))}
+		}
+	}
+
+	watch([isActive, contentRef, pendingFocus], () => {
+		nameMenu()
+		focusPending()
+	}, {flush: 'post'})
+
+	watch(isActive, (val) => {
+		if (val) {
+			previousFocus = document.activeElement as HTMLElement | null
+			if (props.openOnContextMenu && !props.openOnClick) pendingFocus.value = 'first'
+
+			return
+		}
+
+		pendingFocus.value = undefined
+
+		if (contentEl()?.contains(document.activeElement)) focusActivator()
+	})
+
 	watch(isActive, (val) => {
 		if (val) {
 			parent?.register()
@@ -348,6 +506,25 @@
 	 * declares. Deliberately unconditional (not gated on
 	 * `openOnContextMenu`): a parent wiring "show my OWN context menu
 	 * instead" is exactly the case where `openOnContextMenu` is `false`.
+	 *
+	 * @description
+	 * A context menu does not open on arrows.
+	 *
+	 * @description
+	 * Enter / Space: the native click that follows toggles the menu; only the focus is ours.
+	 *
+	 * @description
+	 * A submenu row only opens sideways; up and down stay the parent's.
+	 *
+	 * @description
+	 * Captured before the row's own `keydown`: Enter and Space become a real
+	 * click, so they select AND close exactly like the pointer does.
+	 *
+	 * @description
+	 * A submenu row already opens through its own activator handlers.
+	 *
+	 * @description
+	 * Not prevented: the browser moves on from the trigger.
 	 ********************************************************/
 	const handleContextMenu = (e: MouseEvent) => {
 		emit('contextmenu', e)
@@ -385,22 +562,53 @@
 	}
 	const handleActivatorKeydown = (e: KeyboardEvent) => {
 		if (props.disabled) return
+		if (props.openOnContextMenu && !props.openOnClick) return
 
-		const el = origamOverlayRef.value?.contentEl
-		const keyDown = [KEYBOARD_VALUES.DOWN, KEYBOARD_VALUES.UP]
+		if (e.key === KEYBOARD_VALUES.ENTER || e.key === ' ') {
+			if ((e.target as Element).matches('button, a[href], [role="menuitem"]')) pendingFocus.value = 'first'
 
-		if (el && isActive.value) {
-			if (e.key === KEYBOARD_VALUES.DOWN) {
-				e.preventDefault()
-				focusChild(el, 'next')
-			} else if (e.key === KEYBOARD_VALUES.UP) {
-				e.preventDefault()
-				focusChild(el, 'prev')
-			}
-		} else if (keyDown.includes(e.key as typeof keyDown[number])) {
-			isActive.value = true
+			return
+		}
+
+		if (parent?.isMenu()) {
+			if (e.key !== (isRtl.value ? KEYBOARD_VALUES.LEFT : KEYBOARD_VALUES.RIGHT)) return
+		} else if (e.key !== KEYBOARD_VALUES.DOWN && e.key !== KEYBOARD_VALUES.UP) {
+			return
+		}
+
+		e.preventDefault()
+		pendingFocus.value = e.key === KEYBOARD_VALUES.UP ? 'last' : 'first'
+		isActive.value = true
+	}
+	const handleContentKeydown = (e: KeyboardEvent) => {
+		if (props.disabled || !isMenu() || e.ctrlKey || e.metaKey || e.altKey) return
+
+		const item = e.target as HTMLElement
+		if (item.getAttribute('role') !== 'menuitem') return
+
+		if (e.key === KEYBOARD_VALUES.ENTER || e.key === ' ') {
+			if (item.hasAttribute('aria-haspopup')) return
+
 			e.preventDefault()
-			scheduleTimeout(() => scheduleTimeout(() => handleActivatorKeydown(e)))
+			e.stopPropagation()
+			item.click()
+		} else if (e.key === (isRtl.value ? KEYBOARD_VALUES.RIGHT : KEYBOARD_VALUES.LEFT) && parent?.isMenu()) {
+			e.preventDefault()
+			isActive.value = false
+		} else if (e.key === KEYBOARD_VALUES.TAB) {
+			focusTrigger()
+			isActive.value = false
+			parent?.close()
+		} else if (e.key.length === 1) {
+			const items = menuItems()
+			const from = items.indexOf(item) + 1
+			const match = [...items.slice(from), ...items.slice(0, from)]
+					.find(el => el.textContent?.trim().toLocaleLowerCase().startsWith(e.key.toLocaleLowerCase()))
+
+			if (!match) return
+
+			e.preventDefault()
+			match.focus()
 		}
 	}
 
@@ -448,6 +656,16 @@
 	 * already uses for `<origam-list>`, so both components agree on
 	 * where an item's children live.
 	 */
+	/*********************************************************
+	 * List and row props relayed to the built-in list (#752)
+	 *
+	 * @description
+	 * Only what was passed (or themed): an absent boolean is `false` in Vue
+	 * and would override the list's and the rows' own defaults and themes.
+	 ********************************************************/
+	const listProps = computed(() => pickPassed(pick(props, ['lines', 'slim', 'nav']), wasPropPassed))
+	const rowProps = computed(() => pickPassed(pick(props, ['ripple', 'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight']), wasPropPassed))
+
 	const childItems = (item: IItemProps): Array<any> => {
 		const children = getPropertyFromItem(item, props.itemChildren)
 
@@ -470,9 +688,16 @@
 	 * instead — see the template).
 	 */
 	const menuItemProps = (item: IItemProps) => {
-		return typeof props.itemChildren === 'string'
+		const row: Record<string, any> = typeof props.itemChildren === 'string'
 			? omit(item as Record<string, any>, [props.itemChildren])
-			: item
+			: item as Record<string, any>
+
+		return {
+			...rowProps.value,
+			...row,
+			...(props.itemTitle ? {title: getPropertyFromItem(item, props.itemTitle, row.title)} : {}),
+			...(props.itemProps && props.itemProps !== true ? getPropertyFromItem(item, props.itemProps) : {})
+		}
 	}
 
 	/*********************************************************
@@ -481,6 +706,12 @@
 	 * @description
 	 * menuStyles and menuClasses compose the BEM root classes.
 	 ********************************************************/
+	const itemKind = (item: IItemProps) => getPropertyFromItem(item, props.itemType)
+
+	const structuralProps = (item: IItemProps) => omit(item as Record<string, any>, [String(props.itemType), String(props.itemChildren)])
+
+	const submenuProps = (item: IItemProps) => omit(menuItemProps(item), MENU_ROW_ONLY_KEYS)
+
 	const menuStyles = computed(() => {
 		return [
 			props.style

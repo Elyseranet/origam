@@ -11,10 +11,9 @@ import type {
 } from '../Input/input.interface'
 import type { IMenuProps } from '../Menu/menu.interface'
 import type { IPasswordRequirement } from './password-requirement.interface'
-import type { ITextFieldProps } from '../TextField/text-field.interface'
 
 import type { TIcon } from '../../types/Icon/icon.type'
-import type { TPasswordStrengthLevel } from '../../types/PasswordField/password-field.type'
+import type { TPasswordStrengthLevel, TPasswordFieldTextFieldProps } from '../../types/PasswordField/password-field.type'
 
 /**
  * Props for `<OrigamPasswordField>` — a TextField specialised for password
@@ -37,7 +36,7 @@ import type { TPasswordStrengthLevel } from '../../types/PasswordField/password-
  * `min` / `max` / `step` / `list` / `multiple` / `accept` n'ont aucun sens sur
  * un `<input type="password">` : ils sont omis, donc non declares (#1857).
  ********************************************************/
-export interface IPasswordFieldProps extends Omit<ITextFieldProps, 'min' | 'max' | 'step' | 'list' | 'multiple' | 'accept'> {
+export interface IPasswordFieldProps extends TPasswordFieldTextFieldProps {
     /** Icon shown when the password is HIDDEN (toggle reveals). */
     onIcon?: TIcon
     /** Icon shown when the password is VISIBLE (toggle hides). */
@@ -70,8 +69,6 @@ export interface IPasswordFieldProps extends Omit<ITextFieldProps, 'min' | 'max'
     needSpecial?: boolean
     /** Forwarded to the internal `<OrigamMenu>` (location, delays, etc.). */
     menuProps?: IMenuProps
-    /** Reserved — toggle the requirements menu programmatically. */
-    menu?: boolean
     /**
      * Renders a 4-segment strength bar under the input. Each segment fills
      * as the password gets stronger (weak → fair → good → strong) using

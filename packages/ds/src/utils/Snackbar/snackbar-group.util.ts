@@ -15,6 +15,10 @@ import type { ISnackbarGroupState } from '../../interfaces/Snackbar/snackbar-gro
  * ANY number of components/composables addressing the same stack
  * share state (notify here, dismiss there) — duplicating the `STORES`
  * map per file would break that singleton contract.
+ *
+ * @description
+ * SSR-safe — `dismiss` is part of the public API and a consumer
+ * could plausibly invoke it from a setup() block (no DOM).
  ********************************************************/
 
 const STORES = new Map<string, ISnackbarGroupState>()
@@ -26,6 +30,7 @@ export const getStore = (id: string): ISnackbarGroupState => {
         store = {
             items: ref<Array<ISnackbarGroupItem>>([]),
             timers: new Map(),
+            isPaused: false,
             counter: { current: 0 },
             defaultDuration: ref(SNACKBAR_GROUP_DEFAULT_DURATION)
         }
@@ -42,15 +47,36 @@ export const generateId = (state: ISnackbarGroupState): string => {
     return `origam-snackbar-group-item-${state.counter.current}`
 }
 
-export const clearTimer = (state: ISnackbarGroupState, itemId: string): void => {
-    const handle = state.timers.get(itemId)
+export const armTimer = (state: ISnackbarGroupState, itemId: string, remaining: number, expire: () => void): void => {
+    const handle = state.isPaused ? undefined : window.setTimeout(expire, remaining)
 
-    if (handle !== undefined) {
-        // SSR-safe — `dismiss` is part of the public API and a consumer
-        // could plausibly invoke it from a setup() block (no DOM).
-        if (typeof window !== 'undefined') window.clearTimeout(handle)
-        state.timers.delete(itemId)
-    }
+    state.timers.set(itemId, { handle, remaining, startedAt: Date.now(), expire })
+}
+
+export const pauseTimers = (state: ISnackbarGroupState): void => {
+    state.isPaused = true
+    state.timers.forEach((timer) => {
+        if (timer.handle === undefined) return
+
+        window.clearTimeout(timer.handle)
+        timer.handle = undefined
+        timer.remaining -= Date.now() - timer.startedAt
+    })
+}
+
+export const resumeTimers = (state: ISnackbarGroupState): void => {
+    if (!state.isPaused) return
+
+    state.isPaused = false
+    state.timers.forEach((timer, itemId) => armTimer(state, itemId, timer.remaining, timer.expire))
+}
+
+export const clearTimer = (state: ISnackbarGroupState, itemId: string): void => {
+    const timer = state.timers.get(itemId)
+    if (!timer) return
+
+    if (typeof window !== 'undefined') window.clearTimeout(timer.handle)
+    state.timers.delete(itemId)
 }
 
 /*********************************************************
@@ -63,7 +89,7 @@ export const clearTimer = (state: ISnackbarGroupState, itemId: string): void => 
  ********************************************************/
 export function resetSnackbarGroupForTesting (): void {
     STORES.forEach((state) => {
-        state.timers.forEach((handle) => {
+        state.timers.forEach(({ handle }) => {
             if (typeof window !== 'undefined') window.clearTimeout(handle)
         })
         state.timers.clear()

@@ -152,8 +152,8 @@ const CASES: ICase[] = [
         name: 'BoxPlot — les trois lectures renommees + la famille box',
         scene: instance('OrigamChartBoxPlot', { series: FIXTURE_API_SERIES, height: 400, boxWidth: 0.6, whiskerCapWidth: 0.4, title: 'API Response Time', subtitle: 'Distribution per endpoint (ms)', animated: false }, { id: 'c' }),
         probes: [
-            { selector: '.origam-chart__grid-line', property: 'stroke', expected: 'rgba(0, 0, 0, 0.04)' },
-            { selector: '.origam-chart__axis-line', property: 'stroke', expected: 'rgba(0, 0, 0, 0.08)' },
+            { selector: '.origam-chart__grid-line', property: 'stroke', expected: 'rgb(212, 212, 212)' },
+            { selector: '.origam-chart__axis-line', property: 'stroke', expected: 'rgb(163, 163, 163)' },
             { selector: '.origam-chart__axis-label', property: 'fill', expected: 'rgb(82, 82, 82)' },
             { selector: '.origam-chart__box-rect', property: 'fill-opacity', expected: '0.25' },
             { selector: '.origam-chart__box-rect', property: 'stroke-width', expected: '1.5px' },
@@ -198,7 +198,7 @@ const CASES: ICase[] = [
         name: 'Gauge — piste et etiquette centrale',
         scene: instance('OrigamChartGauge', { series: [{ name: 'Value', data: [62], color: 'primary' }], gaugeMin: 0, gaugeMax: 100, gaugeUnit: '%', gaugeThickness: 18, gaugeShowEndpoints: true, gaugeShowValue: true, gaugeStartAngle: -2.3561944901923448, gaugeEndAngle: 2.3561944901923448, title: 'Completion', height: 300, animated: false }, { id: 'c' }),
         probes: [
-            { selector: '.origam-chart__gauge-track', property: 'fill', expected: 'rgba(0, 0, 0, 0.04)' },
+            { selector: '.origam-chart__gauge-track', property: 'fill', expected: 'rgb(212, 212, 212)' },
             { selector: '.origam-chart__gauge-label', property: 'fill', expected: 'rgb(27, 17, 39)' },
             { selector: '.origam-chart__gauge-label', property: 'font-size', expected: '24px' },
             { selector: '.origam-chart__gauge-label', property: 'font-weight', expected: '700' }

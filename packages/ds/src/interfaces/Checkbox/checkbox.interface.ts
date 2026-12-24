@@ -1,4 +1,4 @@
-import type { IActiveProps } from '../Commons/active.interface'
+import type { TCheckboxActiveProps } from '../../types/Checkbox/checkbox.type'
 import type { IBorderProps } from '../Commons/border.interface'
 import type { ICheckboxBtnProps } from './checkbox-btn.interface'
 import type { IColorProps } from '../Commons/color.interface'
@@ -18,7 +18,7 @@ import type { ISelectionControlEmits } from '../SelectionControl/selection-contr
 import type { TColor } from '../../types/Commons/color.type'
 import type { TIcon } from '../../types/Icon/icon.type'
 
-export interface ICheckboxProps extends ICommonsComponentProps, IInputProps, ICheckboxBtnProps, IDensityProps, IPaddingProps, IMarginProps, IRoundedProps, IColorProps, IBorderProps, IElevationProps, IActiveProps, IHoverProps {
+export interface ICheckboxProps extends ICommonsComponentProps, IInputProps, ICheckboxBtnProps, IDensityProps, IPaddingProps, IMarginProps, IRoundedProps, IColorProps, IBorderProps, IElevationProps, TCheckboxActiveProps, IHoverProps {
 
 }
 

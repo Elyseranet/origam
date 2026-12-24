@@ -17,9 +17,7 @@ import type { TIcon } from '../../types/Icon/icon.type'
 
 export interface IRatingFieldItemProps extends ICommonsComponentProps, ITagProps, IColorProps, IDensityProps, IRippleProps, ISizeProps, IBorderProps, IPaddingProps, IMarginProps, IRoundedProps, IElevationProps {
     name?: string
-    index?: number
     value: number
-    label?: string
     itemAriaLabel?: string
     showStar?: boolean
     isFilled?: boolean

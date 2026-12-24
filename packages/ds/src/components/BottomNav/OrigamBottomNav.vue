@@ -141,6 +141,7 @@
 	const slotDefaults = computed(() => ({
 		'origam-btn': omitUndefined({
 			density: wasPropPassed('density') ? props.density : undefined,
+			variant: props.variant,
 			color: wasPropPassed('color') ? props.color : undefined,
 			bgColor: wasPropPassed('bgColor') ? props.bgColor : undefined,
 			// New API: forward `hover` / `active` (boolean | object)
@@ -494,6 +495,13 @@
 
 				.origam-btn__icon {
 					font-size: 1.5rem;
+				}
+
+				// #277 — item icon size, set on the wrappers so the icon inherits it. `1em` = unchanged.
+				.origam-btn__prepend,
+				.origam-btn__append,
+				.origam-btn__content:has(> .origam-icon:only-child) {
+					font-size: var(--origam-bottom-nav__icon---size, 1em);
 				}
 			}
 		}

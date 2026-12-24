@@ -1,9 +1,26 @@
+import type { TMenuListItemProps, TMenuListProps, TMenuOverlayProps } from '../../types/Menu/menu.type'
 import type { ICommonsComponentEmits } from '../Commons/commons.interface'
 import type { IListItemProps } from '../List/list-item.interface'
-import type { IListProps } from '../List/list.interface'
-import type { IOverlayProps } from '../Overlay/overlay.interface'
 
+/*********************************************************
+ * IMenuProvide
+ *
+ * @description
+ * True while the overlay keeps `role="menu"`.
+ *
+ * @description
+ * Closes this menu and every parent one.
+ *
+ * @description
+ * Gives the focus back to the trigger of the root menu.
+ *********************************************************/
 export interface IMenuProvide {
+    isMenu (): boolean
+
+    close (): void
+
+    focusTrigger (): void
+
     register (): void
 
     unregister (): void
@@ -38,7 +55,7 @@ export interface IMenuProvide {
  * `ripple`, `subtitle`, `lines`, `slim`…). Narrowing those is a separate,
  * wider decision and is deliberately NOT done in this fix.
  ********************************************************/
-export interface IMenuProps extends IOverlayProps, Omit<IListProps, 'limit' | 'expanded' | 'columns'>, Omit<IListItemProps, 'prependIcon' | 'appendIcon' | 'prependAvatar' | 'appendAvatar' | 'prependAriaLabel' | 'appendAriaLabel'> {
+export interface IMenuProps extends TMenuOverlayProps, TMenuListProps, TMenuListItemProps {
     id?: string
 }
 

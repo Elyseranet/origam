@@ -1,10 +1,10 @@
+import type { TRatingFieldLabelProps } from '../../types/RatingField/rating-field.type'
 import type { IAdjacentSlots } from '../Commons/adjacent.interface'
 import type {
     ICommonsComponentEmits,
     ITagProps
 } from '../Commons/commons.interface'
 import type { IInputProps } from '../Input/input.interface'
-import type { ILabelProps } from '../Label/label.interface'
 import type { IRippleProps } from '../Commons/ripple.interface'
 
 import type { TBlock } from '../../types/Commons/anchor.type'
@@ -25,7 +25,7 @@ import type { TIcon } from '../../types/Icon/icon.type'
  * contributes `text`, which is `<OrigamLabel>`'s OWN prop, not this
  * field's.
  ********************************************************/
-export interface IRatingFieldProps extends IInputProps, IRippleProps, ITagProps, ILabelProps {
+export interface IRatingFieldProps extends IInputProps, IRippleProps, ITagProps, TRatingFieldLabelProps {
     name?: string
     label?: string
     itemAriaLabel?: string

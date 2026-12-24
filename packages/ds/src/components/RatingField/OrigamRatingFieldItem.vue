@@ -64,7 +64,6 @@
 	 * Props, emits and filterProps for the RatingFieldItem component.
 	 ********************************************************/
 	const props = withDefaults(defineProps<IRatingFieldItemProps>(), {
-		index: -1,
 		showStar: true,
 		emptyIcon: 'mdi:mdi-star-outline',
 		fullIcon: 'mdi:mdi-star',

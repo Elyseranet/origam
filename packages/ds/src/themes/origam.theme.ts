@@ -78,7 +78,7 @@ export const origamLightTheme: IOrigamTheme = {
                     bg: '#6a56f6',
                     bgHover: '#614edd',
                     bgDisabled: '#e6e6e6',
-                    bgSubtle: 'rgba(106, 86, 246, 0.10)',
+                    bgSubtle: '#f3f1fe',
                     fg: '#ffffff',
                     fgDisabled: '#a3a3a3',
                     fgSubtle: '#614edd'
@@ -92,17 +92,17 @@ export const origamLightTheme: IOrigamTheme = {
                 },
                 ghost: {
                     bg: 'rgba(0, 0, 0, 0)',
-                    bgHover: 'rgba(0, 0, 0, 0.06)',
+                    bgHover: '#f5f5f5',
                     bgDisabled: 'rgba(0, 0, 0, 0)',
                     fg: '#614edd',
                     fgDisabled: '#a3a3a3'
                 }
             },
             border: {
-                default: 'rgba(0, 0, 0, 0.08)',
-                subtle: 'rgba(0, 0, 0, 0.04)',
+                default: '#a3a3a3',
+                subtle: '#d4d4d4',
                 'subtle-alpha': 'rgba(0, 0, 0, 0.08)',
-                strong: 'rgba(0, 0, 0, 0.16)',
+                strong: '#404040',
                 ghost: 'rgba(0, 0, 0, 0.08)',
                 focus: '#6a56f6'
             },
@@ -344,7 +344,7 @@ export const origamDarkTheme: IOrigamTheme = {
                     bg: '#6a56f6',
                     bgHover: '#614edd',
                     bgDisabled: '#262626',
-                    bgSubtle: 'rgba(106, 86, 246, 0.14)',
+                    bgSubtle: '#2f225b',
                     fg: '#ffffff',
                     fgDisabled: '#525252',
                     fgSubtle: '#9284f8'
@@ -358,7 +358,7 @@ export const origamDarkTheme: IOrigamTheme = {
                 },
                 ghost: {
                     bg: 'rgba(0, 0, 0, 0)',
-                    bgHover: 'rgba(255, 255, 255, 0.06)',
+                    bgHover: '#262626',
                     bgDisabled: 'rgba(0, 0, 0, 0)',
                     fg: '#9284f8',
                     fgDisabled: '#525252'

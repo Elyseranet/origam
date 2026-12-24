@@ -11,7 +11,7 @@ import type { Page } from '@playwright/test'
 
 const BASE_URL = process.env.MARKETING_BASE_URL ?? 'http://localhost:3000'
 
-const HAIRLINE = { light: 'rgba(0, 0, 0, 0.04)', dark: 'rgb(54, 46, 65)' } as const
+const HAIRLINE = { light: 'rgb(212, 212, 212)', dark: 'rgb(54, 46, 65)' } as const
 const RAISED = { light: 'rgb(255, 250, 247)', dark: 'rgb(36, 27, 48)' } as const
 // l'échelon none d'enso rend le mot-clé (cf. enso.theme.ts) ; l'ombre nulle transparente reste admise : aucune ne peint
 const NO_SHADOW = /^(none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/

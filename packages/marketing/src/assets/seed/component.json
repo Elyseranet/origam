@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-10T23:00:28.816Z",
-  "sourceCommit": "993536259",
+  "exportedAt": "2026-12-24T15:26:18.193Z",
+  "sourceCommit": "c22bf3bae",
   "entryCount": 216,
   "entries": [
     {
@@ -167122,6 +167122,12 @@
               "type": "Ref<boolean>",
               "descriptionKey": "components.overlay.exposed.is_loaded",
               "descriptionFallback": "True once the style sheet has been injected into the DOM."
+            },
+            {
+              "name": "wasTopAt",
+              "type": "(e: Event) => boolean",
+              "descriptionKey": "components.overlay.exposed.was_top_at",
+              "descriptionFallback": "True when this overlay was the top-most one at the moment the event was dispatched."
             }
           ],
           "playground": {

@@ -51,7 +51,7 @@ function findDescriptorInRefs (refs: Ref[], key: string) {
  ********************************************************/
 function findDescriptorInForwardedRefs (refs: Ref[], key: string) {
     for (const ref of refs) {
-        const childRefs = ref.value && ref.value[FORWARD_REFS]
+        const childRefs = ref.value?.[FORWARD_REFS]
         if (!childRefs) continue
         const queue = childRefs.slice()
         while (queue.length) {

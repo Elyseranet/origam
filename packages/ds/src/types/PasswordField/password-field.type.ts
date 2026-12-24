@@ -1,3 +1,4 @@
+import type { ITextFieldProps } from '../../interfaces/TextField/text-field.interface'
 import OrigamPasswordField from '../../components/PasswordField/OrigamPasswordField.vue'
 import { PASSWORD_STRENGTH_LEVEL } from '../../enums/PasswordField/password-field.enum'
 
@@ -20,3 +21,11 @@ export type TPasswordStrengthLevel = `${PASSWORD_STRENGTH_LEVEL}`
  * Drives how many segments of the bar are filled (0 = empty, 4 = full).
  */
 export type TPasswordStrengthScore = 0 | 1 | 2 | 3 | 4
+
+/*********************************************************
+ * Omitted props (#752)
+ *
+ * @description
+ * The omitted keys never had any effect on this component.
+ ********************************************************/
+export type TPasswordFieldTextFieldProps = Omit<ITextFieldProps, 'min' | 'max' | 'step' | 'list' | 'multiple' | 'accept' | 'mask' | 'modelModifiers'>

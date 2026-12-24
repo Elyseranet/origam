@@ -294,16 +294,6 @@
       "source": "types"
     },
     {
-      "name": "centerAffix",
-      "label": "centerAffix",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
       "name": "dirty",
       "label": "dirty",
       "tsType": "boolean | undefined",

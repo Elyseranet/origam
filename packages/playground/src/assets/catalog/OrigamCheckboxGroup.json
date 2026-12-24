@@ -1258,16 +1258,6 @@
       "source": "types"
     },
     {
-      "name": "indeterminate",
-      "label": "indeterminate",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
       "name": "indeterminateIcon",
       "label": "indeterminateIcon",
       "tsType": "TIcon | undefined",
@@ -1384,29 +1374,6 @@
       "source": "types"
     },
     {
-      "name": "hover",
-      "label": "hover",
-      "tsType": "boolean | IStateEffectConfig | undefined",
-      "runtimeType": [
-        "Boolean",
-        "Object"
-      ],
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "hoverClass",
-      "label": "hoverClass",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
       "name": "ripple",
       "label": "ripple",
       "tsType": "boolean | { class: string; } | undefined",
@@ -1414,29 +1381,6 @@
         "Boolean",
         "Object"
       ],
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "active",
-      "label": "active",
-      "tsType": "boolean | IStateEffectConfig | undefined",
-      "runtimeType": [
-        "Boolean",
-        "Object"
-      ],
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "activeClass",
-      "label": "activeClass",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",

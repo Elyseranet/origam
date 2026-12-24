@@ -1,6 +1,6 @@
 import { computed, type MaybeRefOrGetter, toValue } from 'vue'
 import { SNACKBAR_GROUP_DEFAULT_ID } from '../../consts/Snackbar/snackbar-group.const'
-import { getStore } from '../../utils/Snackbar/snackbar-group.util'
+import { getStore, pauseTimers, resumeTimers } from '../../utils/Snackbar/snackbar-group.util'
 
 /*********************************************************
  * Internal helper for the host component
@@ -64,6 +64,8 @@ export function useSnackbarGroupInternal (id: MaybeRefOrGetter<string> = SNACKBA
     return {
         rawItems: computed(() => getStore(toValue(id)).items.value),
         itemCount: computed(() => getStore(toValue(id)).items.value.length),
-        registerDefaultDuration
+        registerDefaultDuration,
+        pause: () => pauseTimers(getStore(toValue(id))),
+        resume: () => resumeTimers(getStore(toValue(id)))
     }
 }

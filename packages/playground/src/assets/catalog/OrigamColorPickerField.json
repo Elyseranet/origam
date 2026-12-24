@@ -35,28 +35,6 @@
       "source": "types"
     },
     {
-      "name": "closeText",
-      "label": "closeText",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "defaultValue": "origam.close",
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "openText",
-      "label": "openText",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "defaultValue": "origam.open",
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
       "name": "closeOnSelect",
       "label": "closeOnSelect",
       "tsType": "boolean | undefined",

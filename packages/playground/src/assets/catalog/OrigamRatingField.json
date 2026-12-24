@@ -1406,26 +1406,6 @@
       "source": "types"
     },
     {
-      "name": "text",
-      "label": "text",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "floating",
-      "label": "floating",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
       "name": "required",
       "label": "required",
       "tsType": "boolean | undefined",
@@ -1433,17 +1413,6 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "source": "types"
-    },
-    {
-      "name": "letterSpacing",
-      "label": "letterSpacing",
-      "tsType": "TLetterSpacingValue | undefined",
-      "runtimeType": null,
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "description": "Letter-spacing token. Maps to `--origam-font__letterSpacing---{letterSpacing}`\n(tight -0.025em · normal 0em · wide 0.0094em · wider 0.0125em · widest 0.0893em).\nWhen unset, the component keeps its theme letter-spacing.",
       "source": "types"
     }
   ],

@@ -15,16 +15,6 @@
       "source": "types"
     },
     {
-      "name": "absolute",
-      "label": "absolute",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
       "name": "closeOnBack",
       "label": "closeOnBack",
       "tsType": "boolean | undefined",
@@ -488,28 +478,8 @@
       "source": "types"
     },
     {
-      "name": "activeClass",
-      "label": "activeClass",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
       "name": "expandIcon",
       "label": "expandIcon",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "collapseIcon",
-      "label": "collapseIcon",
       "tsType": "string | undefined",
       "runtimeType": "String",
       "required": false,
@@ -558,6 +528,7 @@
       "tsType": "string | undefined",
       "runtimeType": "String",
       "required": false,
+      "defaultValue": "type",
       "hasFactoryDefault": false,
       "control": "text",
       "source": "types"
@@ -567,16 +538,6 @@
       "label": "gap",
       "tsType": "TGridGap | undefined",
       "runtimeType": null,
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "tag",
-      "label": "tag",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1051,56 +1012,6 @@
       "source": "types"
     },
     {
-      "name": "selectStrategy",
-      "label": "selectStrategy",
-      "tsType": "\"single-leaf\" | \"leaf\" | \"independent\" | \"single-independent\" | \"classic\" | TSelectStrategyFn | undefined",
-      "runtimeType": "Function",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "openStrategy",
-      "label": "openStrategy",
-      "tsType": "\"multiple\" | \"list\" | \"single\" | TOpenStrategyFns | undefined",
-      "runtimeType": null,
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "selected",
-      "label": "selected",
-      "tsType": "unknown[] | undefined",
-      "runtimeType": "Array",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "json",
-      "source": "types"
-    },
-    {
-      "name": "opened",
-      "label": "opened",
-      "tsType": "unknown[] | undefined",
-      "runtimeType": "Array",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "json",
-      "source": "types"
-    },
-    {
-      "name": "mandatory",
-      "label": "mandatory",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
       "name": "items",
       "label": "items",
       "tsType": "any[] | undefined",
@@ -1113,21 +1024,6 @@
     {
       "name": "itemTitle",
       "label": "itemTitle",
-      "tsType": "TSelectItemKey",
-      "runtimeType": [
-        "Boolean",
-        "String",
-        "Object",
-        "Function"
-      ],
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "itemValue",
-      "label": "itemValue",
       "tsType": "TSelectItemKey",
       "runtimeType": [
         "Boolean",
@@ -1166,26 +1062,6 @@
         "Object",
         "Function"
       ],
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "returnObject",
-      "label": "returnObject",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
-      "name": "valueComparator",
-      "label": "valueComparator",
-      "tsType": "((a: any, b: any) => boolean) | undefined",
-      "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1544,39 +1420,6 @@
       "source": "types"
     },
     {
-      "name": "active",
-      "label": "active",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
-      "name": "link",
-      "label": "link",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
-      "name": "subtitle",
-      "label": "subtitle",
-      "tsType": "string | number | undefined",
-      "runtimeType": [
-        "String",
-        "Number"
-      ],
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
       "name": "title",
       "label": "title",
       "tsType": "string | number | undefined",
@@ -1600,46 +1443,6 @@
       "source": "types"
     },
     {
-      "name": "href",
-      "label": "href",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "replace",
-      "label": "replace",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
-      "name": "to",
-      "label": "to",
-      "tsType": "RouteLocationRaw | undefined",
-      "runtimeType": null,
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "exact",
-      "label": "exact",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
       "name": "ripple",
       "label": "ripple",
       "tsType": "boolean | { class: string; } | undefined",
@@ -1647,29 +1450,6 @@
         "Boolean",
         "Object"
       ],
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "hover",
-      "label": "hover",
-      "tsType": "boolean | IStateEffectConfig | undefined",
-      "runtimeType": [
-        "Boolean",
-        "Object"
-      ],
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "hoverClass",
-      "label": "hoverClass",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
