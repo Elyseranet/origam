@@ -23,11 +23,15 @@ export function getItemIndex (items: UnwrapRef<Array<IGroupItem>>, value: unknow
  * @param items      …
  * @param modelValue …
  */
-export function getIds (items: UnwrapRef<Array<IGroupItem>>, modelValue: Array<any>) {
+export function getIds (
+    items: UnwrapRef<Array<IGroupItem>>,
+    modelValue: Array<any>,
+    comparator: (a: any, b: any) => boolean = deepEqual
+) {
     const ids: Array<number> = []
 
     modelValue.forEach(value => {
-        const item = items.find(item => deepEqual(value, item.value))
+        const item = items.find(item => comparator(value, item.value))
         const itemByIndex = items[value]
 
         if (item?.value != null) {
