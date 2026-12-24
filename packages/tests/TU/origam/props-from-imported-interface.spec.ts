@@ -96,7 +96,8 @@ describe('props declared only in an imported interface reach the runtime descrip
     // only in an imported interface reach the runtime descriptor at all —
     // which is what this whole file exists to prove.
     it.each([
-        [OrigamSliderField, 'OrigamSliderField', 112],
+        // 112 -> 111: #752 removed `ripple`, which the slider never consumed.
+        [OrigamSliderField, 'OrigamSliderField', 111],
         [OrigamVideo, 'OrigamVideo', 86],
         [OrigamTimelineItem, 'OrigamTimelineItem', 16],
         [OrigamTreeview, 'OrigamTreeview', 16],
