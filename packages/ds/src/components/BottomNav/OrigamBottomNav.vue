@@ -591,6 +591,16 @@
 		&--vertical,
 		&--shift {
 			#{$this}__content {
+				// #277 — active-item pill behind the icon (Material 3). The negative margin cancels the padding,
+				// so the box never moves; unset tokens paint nothing.
+				> :deep(.origam-btn--active:not(.origam-btn--stacked) .origam-btn__prepend),
+				> :deep(.origam-btn--active:not(.origam-btn--stacked) .origam-btn__content:has(> .origam-icon:only-child)) {
+					background-color: var(--origam-bottom-nav__indicator---background-color);
+					border-radius: var(--origam-bottom-nav__indicator---border-radius);
+					padding: var(--origam-bottom-nav__indicator---padding-block) var(--origam-bottom-nav__indicator---padding-inline);
+					margin: calc(-1 * var(--origam-bottom-nav__indicator---padding-block)) calc(-1 * var(--origam-bottom-nav__indicator---padding-inline));
+				}
+
 				> :deep(.origam-btn) {
 					.origam-btn__loader {
 						grid-template-areas: "prepend" "content" "append";

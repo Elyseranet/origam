@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import { hst, openFixture } from './_support/fixture'
+import { instance, openBench } from './_support/bench'
+
+const themeTokens = (page: Page, css: string) => page.addStyleTag({ content: `:root, [data-theme], [data-mode] { ${css} }` })
 
 const VARIANTS: Record<string, string> = {
     'Default': 'BottomNavDefault',
@@ -259,5 +262,54 @@ test.describe('OrigamBottomNav — Default', () => {
         await openVariant(page, 'Default')
         const sandbox = sandboxOf(page)
         await expect(sandbox.locator('.origam-bottom-nav').first()).toBeVisible({ timeout: 8000 })
+    })
+})
+
+// ─── #277 — active-item pill ─────────────────────────────────────────────────
+
+test.describe('OrigamBottomNav — active indicator tokens (#277)', () => {
+    const scene = instance('OrigamBottomNav', {
+        modelValue: true,
+        active: false,
+        items: [
+            { prependIcon: 'mdi-home', text: 'Home', active: true },
+            { prependIcon: 'mdi-heart', text: 'Likes' }
+        ]
+    })
+    const geometry = (page: Page) => page.locator('.origam-bottom-nav').evaluate(nav => [...nav.querySelectorAll('.origam-btn')].map((btn) => {
+        const prepend = btn.querySelector('.origam-btn__prepend') as HTMLElement
+        const box = (el: Element) => { const r = el.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round) }
+
+        return {
+            active: btn.classList.contains('origam-btn--active'),
+            background: getComputedStyle(prepend).backgroundColor,
+            pill: box(prepend),
+            icon: box(prepend.querySelector('.origam-icon') as Element),
+            label: box(btn.querySelector('.origam-btn__content') as Element)
+        }
+    }))
+
+    test('unset paints nothing; a theme paints a 64x32 pill behind the active icon only, moving nothing', async ({ page }) => {
+        await openBench(page, scene)
+        await expect(page.locator('.origam-bottom-nav .origam-btn')).toHaveCount(2)
+        // let the slide-in transition settle
+        await page.waitForTimeout(500)
+        const before = await geometry(page)
+
+        expect(before.map(b => b.active)).toEqual([true, false])
+        expect(before[0].background).toBe('rgba(0, 0, 0, 0)')
+
+        await themeTokens(page, `
+            --origam-bottom-nav__indicator---background-color: rgb(232, 222, 248);
+            --origam-bottom-nav__indicator---padding-block: 4px;
+            --origam-bottom-nav__indicator---padding-inline: 20px;
+        `)
+        await expect.poll(async () => (await geometry(page))[0].background).toBe('rgb(232, 222, 248)')
+        const after = await geometry(page)
+        const [, , iconWidth, iconHeight] = after[0].icon
+
+        expect(after[0].pill.slice(2)).toEqual([iconWidth + 40, iconHeight + 8])
+        expect(after.map(b => [b.icon, b.label])).toEqual(before.map(b => [b.icon, b.label]))
+        expect(after[1].background).toBe('rgba(0, 0, 0, 0)')
     })
 })
