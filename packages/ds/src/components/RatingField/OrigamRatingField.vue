@@ -466,7 +466,10 @@
 	const [rootAttrs, _controlAttrs] = filterInputAttrs(attrs)
 
 	const inputProps = computed(() => {
-		return pickPassed(filterPropsOf(OrigamInput, props, ['class', 'style', 'modelValue', 'id', 'focused']), wasPropPassed, OrigamInput)
+		return {
+			...pickPassed(filterPropsOf(OrigamInput, props, ['class', 'style', 'modelValue', 'id', 'focused']), wasPropPassed, OrigamInput),
+			...(wasPropPassed('focused') ? {focused: props.focused} : {})
+		}
 	})
 
 	/*********************************************************

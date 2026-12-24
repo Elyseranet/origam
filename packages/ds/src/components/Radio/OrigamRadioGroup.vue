@@ -196,7 +196,10 @@
 	 ********************************************************/
 	const [rootAttrs, controlAttrs] = filterInputAttrs(attrs)
 	const inputProps = computed(() => {
-		return filterPropsOf(OrigamInput, props, ['modelValue', 'id', 'focused', 'style', 'class'])
+		return {
+			...filterPropsOf(OrigamInput, props, ['modelValue', 'id', 'focused', 'style', 'class']),
+			...(wasPropPassed('focused') ? {focused: props.focused} : {})
+		}
 	})
 	const controlProps = computed(() => {
 		return pickPassed(filterPropsOf(OrigamSelectionControlGroup, props, ['modelValue', 'id', 'style', 'class', 'readonly', 'disabled', 'type', 'multiple', 'items']), wasPropPassed)
