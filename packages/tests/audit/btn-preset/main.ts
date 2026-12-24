@@ -97,6 +97,12 @@ Object.assign(cases, {
     'composant/clipboard': () => h(C.OrigamClipboard, { value: 'x' }),
     'composant/textarea-riche': () => h(C.OrigamTextareaField, { modelValue: 'x', mode: 'rich', toolbar: true }),
     'composant/color-picker': () => h(C.OrigamColorPicker, { modelValue: '#ff0000' }),
+    // Un parent dont la CSS vise le bouton par une classe : le retour du fil d'Ariane, `outlined`.
+    'composant/chart-retour': () => h(C.OrigamChart, {
+        type: 'column', height: 200, categories: ['Q1', 'Q2'],
+        series: [{ name: 'S', data: [{ x: 'Q1', y: 5, drilldown: { id: 'q1', name: 'Q1' } }, { x: 'Q2', y: 7 }] }],
+        drilldown: { datasets: [{ id: 'q1', name: 'Q1', categories: ['J', 'F'], series: [{ name: 'S', data: [1, 2] }] }] }
+    }),
     'composant/infinite-scroll': () => h(C.OrigamInfiniteScroll, { mode: 'manual', height: 80 }, { default: () => 'x' })
 })
 

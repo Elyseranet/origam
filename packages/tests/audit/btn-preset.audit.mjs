@@ -109,6 +109,8 @@ try {
             await page.waitForFunction(() => window.__ORIGAM_BTN_PROBE_READY__ === true)
             await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' })
             await page.waitForTimeout(400)
+            await page.evaluate(() => document.querySelector('[data-probe-case="composant/chart-retour"] rect.origam-chart__bar')?.dispatchEvent(new MouseEvent('click', { bubbles: true })))
+            await page.waitForTimeout(200)
             for (const name of await page.evaluate(() => [...document.querySelectorAll('[data-probe-case]')].filter((host) => !host.querySelector('.origam-btn')).map((host) => host.dataset.probeCase))) silent.add(`aucun bouton rendu : ${name}`)
 
             const cdp = await page.context().newCDPSession(page)
