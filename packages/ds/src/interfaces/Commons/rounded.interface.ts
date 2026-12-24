@@ -1,5 +1,6 @@
 import type { TBoxValue } from '../../types/Commons/box-value.type'
 import type { TRounded } from '../../types/Commons/rounded.type'
+import type { TAnyString } from '../../types/Commons/commons.type'
 
 /**
  * Corner-radius surface.
@@ -37,7 +38,7 @@ export interface IRoundedProps {
      *  - **CSS value** (`'4px'`, `'4px 0 4px 0'`, `100`) → emits inline
      *    `border-radius` declarations via `useRounded.roundedStyles`.
      */
-    rounded?: TBoxValue | TRounded | null
+    rounded?: boolean | number | TRounded | TAnyString | null
     /**
      * Top-right corner only. Takes the same vocabulary as `rounded`
      * (`8`, `'8px'`, `'md'`, `'large'`, `'var(…)'`), minus `shaped` /
