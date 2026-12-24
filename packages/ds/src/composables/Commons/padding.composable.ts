@@ -90,19 +90,17 @@ export function usePadding (props: IPaddingProps, name = getCurrentInstanceName(
         // below still run as additive overrides.
         if (isUtilityPaddingScale(padding)) {
             styles.push(`padding: var(--origam-space---${padding}, ${Number(padding) * 4}px)`)
-        } else {
-            if (typeof padding === 'string' && padding !== '') {
-                const match = PADDING_REGEX.exec(padding)?.groups
-                if (match) {
-                    Object.keys(match).forEach((key) => {
-                        const values = String(match[key]).split(' ')
+        } else if (typeof padding === 'string' && padding !== '') {
+            const match = PADDING_REGEX.exec(padding)?.groups
+            if (match) {
+                Object.keys(match).forEach((key) => {
+                    const values = String(match[key]).split(' ')
 
-                        styles.push(...formatPaddingStylesVar(values))
-                    })
-                }
-            } else if (typeof padding === 'number') {
-                styles.push(`padding: ${convertToUnit(padding)}`)
+                    styles.push(...formatPaddingStylesVar(values))
+                })
             }
+        } else if (typeof padding === 'number') {
+            styles.push(`padding: ${convertToUnit(padding)}`)
         }
 
         // ── Rung 2: logical-axis `paddingBlock` / `paddingInline` ────

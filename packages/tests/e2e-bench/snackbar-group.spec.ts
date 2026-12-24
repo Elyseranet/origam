@@ -361,3 +361,21 @@ test.describe('OrigamSnackbarGroup — ARIA region', () => {
         await expect(item).toHaveAttribute('aria-live', 'polite')
     })
 })
+
+test.describe('OrigamSnackbarGroup — item tokens (#607)', () => {
+    test('a theme token of the item paints a stacked item', async ({ page }) => {
+        await page.addInitScript(() => {
+            document.addEventListener('DOMContentLoaded', () => {
+                const style = document.createElement('style')
+                style.textContent = ':root:root { --origam-snackbar-item---padding: 33px; --origam-snackbar-item---border-radius: 21px; }'
+                document.head.appendChild(style)
+            })
+        })
+        await openVariant(page, 'Default')
+        await notifyBtn(page).click()
+
+        const item = page.locator('#origam-snackbar-group-playground .origam-snackbar-item').first()
+        await expect(item).toHaveCSS('padding-top', '33px', { timeout: 5000 })
+        await expect(item).toHaveCSS('border-top-left-radius', '21px')
+    })
+})

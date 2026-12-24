@@ -53,7 +53,7 @@ function mountStateEffect (
     const Host = defineComponent({
         name: 'OrigamStateEffectHost',
         setup () {
-            api = useStateEffect(props, isHover, isActive, hoverState, activeState, isDisabled, flat)
+            api = useStateEffect(props, isHover, isActive, hoverState, activeState, isDisabled, {flat})
             return () => h('div')
         }
     })

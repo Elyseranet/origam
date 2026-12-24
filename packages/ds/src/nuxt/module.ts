@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
-import { addComponent, addComponentsDir, addImports, addPlugin, addTemplate, addVitePlugin, createResolver, defineNuxtModule, tryResolveModule, updateTemplates } from '@nuxt/kit'
+import { addComponent, addComponentsDir, addImports, addPlugin, addTemplate, addVitePlugin, createResolver, defineNuxtModule, directoryToURL, tryResolveModule, updateTemplates } from '@nuxt/kit'
 // `NuxtModule` is imported from `@nuxt/schema`, not `@nuxt/kit`: kit uses the
 // type internally but does not re-export it. It is needed to ANNOTATE the
 // default export below — without the annotation TypeScript infers a type it
@@ -241,7 +241,7 @@ const origamNuxtModule: NuxtModule<IOrigamNuxtModuleOptions, IOrigamNuxtModuleOp
          * @description
          * `useCode()`'s default `import(/* @vite-ignore *\/ 'shiki')` leaves a BARE specifier in the browser bundle, which the browser cannot resolve. The client plugin hands `useCode()` an explicit loader instead, so the APP's bundler resolves `shiki`. The alias keeps `shiki` an optional peer: it points at the installed package when the app resolves it, at an empty stub otherwise.
          ********************************************************/
-        nuxt.options.alias['#origam-shiki'] = (await tryResolveModule('shiki', nuxt.options.rootDir))
+        nuxt.options.alias['#origam-shiki'] = (await tryResolveModule('shiki', directoryToURL(nuxt.options.rootDir)))
             ? 'shiki'
             : resolver.resolve('./shiki-absent')
 

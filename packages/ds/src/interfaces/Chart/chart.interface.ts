@@ -22,6 +22,7 @@ import type {
     TPathPoint
 } from '../../types/Chart/chart.type'
 import type { TIntent } from '../../types/Commons/intent.type'
+import type { TAnyString } from '../../types/Commons/commons.type'
 
 /**
  * Props accepted by `<OrigamChart>`. Single component for eight
@@ -385,7 +386,7 @@ export interface IChartPieFrame {
     plot: IChartPlotRect
     isDonut: boolean
     donutHoleSize: number
-    scheme: Array<TIntent | string>
+    scheme: Array<TIntent | TAnyString>
     hidden: Set<string>
     categories: Array<string>
 }

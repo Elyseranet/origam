@@ -37,8 +37,7 @@ function matchObjectKeys (
     keys: string[] | false,
     filter: TFilterFunction,
     options: IFilterItemsOptions | undefined,
-    customMatches: Record<string, TFilterMatch>,
-    defaultMatches: Record<string, TFilterMatch>
+    matches: Record<'custom' | 'default', Record<string, TFilterMatch>>
 ) {
     const filterKeys = keys || Object.keys(transformed)
 
@@ -51,8 +50,7 @@ function matchObjectKeys (
             : filter(value, query, item)
 
         if (isMatch(match)) {
-            if (keyFilter) customMatches[key] = match
-            else defaultMatches[key] = match
+            matches[keyFilter ? 'custom' : 'default'][key] = match
         } else if (options?.filterMode === 'every') {
             return false
         }
@@ -105,7 +103,7 @@ function matchItem (
     const defaultMatches: Record<string, TFilterMatch> = {}
 
     if (typeof item === 'object') {
-        if (!matchObjectKeys(item, transformed, query, keys, filter, options, customMatches, defaultMatches)) return null
+        if (!matchObjectKeys(item, transformed, query, keys, filter, options, {custom: customMatches, default: defaultMatches})) return null
     } else {
         const match = filter(item, query, item)
         if (isMatch(match)) defaultMatches.title = match

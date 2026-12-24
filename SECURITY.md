@@ -36,10 +36,10 @@ blocking too:
 The root `package.json` `overrides` is the source of truth. It is mirrored into
 `pnpm.overrides` and `resolutions` (yarn), and the guard `overrides-parity`
 fails when they drift. yarn cannot express an override scoped to a version
-range: a `resolutions` key only applies to an identical descriptor. The one
-case that needs it is expressed as a descriptor resolution
+range: a `resolutions` key only applies to an identical descriptor. The
+cases that need it are expressed as descriptor resolutions
 (`"tar@npm:^7.4.0": "^8.0.0"`, the exact range `@mapbox/node-pre-gyp`
-declares). Other range-scoped overrides are not mirrored for yarn, which is why
+declares, and `"css-select@npm:^6.0.0": "^7.0.0"`, the range `svgo` declares). Other range-scoped overrides are not mirrored for yarn, which is why
 the yarn audit is blocking: it is what keeps the yarn tree safe.
 `npm audit` has **no ignore list**: an advisory it reports cannot be waived in
 configuration, it must be fixed. Measured 2026-12-17 on `package-lock.json`:

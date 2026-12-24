@@ -125,7 +125,12 @@
       "name": "searchIcon",
       "label": "searchIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-magnify",
       "hasFactoryDefault": false,
@@ -136,7 +141,12 @@
       "name": "loadingIcon",
       "label": "loadingIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-loading",
       "hasFactoryDefault": false,

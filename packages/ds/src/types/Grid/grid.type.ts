@@ -2,6 +2,7 @@ import OrigamGrid from '../../components/Grid/OrigamGrid.vue'
 import { GRID_AUTO_FLOW } from '../../enums/Grid/grid.enum'
 
 import type { TAlign } from '../Commons/align.type'
+import type { TAnyString } from '../Commons/commons.type'
 import type { TJustify } from '../Commons/justify.type'
 import type { TRoundedToken } from '../Commons/rounded.type'
 
@@ -61,4 +62,4 @@ export type TGridGapSize = Exclude<TRoundedToken, 'none' | '2xl' | 'full'>
  * @description
  * A gap: a size token, any CSS length string, or a number of pixels.
  ********************************************************/
-export type TGridGap = TGridGapSize | string | number
+export type TGridGap = TGridGapSize | TAnyString | number

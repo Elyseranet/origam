@@ -53,11 +53,14 @@ function srgbToRgb (color: string): string | null {
  * null so the caller abstains.
  ********************************************************/
 function oklabToRgb (color: string): string | null {
-    const m = /^\s*(oklab|oklch)\(\s*([^\s/)]+)\s+([^\s/)]+)\s+([^\s/)]+)(?:\s*\/\s*([^\s)]+))?\s*\)\s*$/i.exec(color)
+    const m = /^(oklab|oklch)\(\s*([^\s/)]+)\s+([^\s/)]+)\s+([^\s/)]+)(?:\s*\/\s*([^\s)]+))?\s*\)$/i.exec(color.trim())
     if (!m) return null
-    const num = (v: string, pct: number): number => (/^-?[\d.]+(?:e-?\d+)?%$/i.test(v) ? parseFloat(v) / 100 * pct : /^-?[\d.]+(?:e-?\d+)?(?:deg)?$/i.test(v) ? parseFloat(v) : NaN)
+    const num = (v: string, pct: number): number => {
+        if (/^-?[\d.]+(?:e-?\d+)?%$/i.test(v)) return parseFloat(v) / 100 * pct
+        return /^-?[\d.]+(?:e-?\d+)?(?:deg)?$/i.test(v) ? parseFloat(v) : NaN
+    }
     const L = num(m[2], 1)
-    let a = num(m[3], m[1].toLowerCase() === 'oklab' ? 0.4 : 0.4)
+    let a = num(m[3], 0.4)
     let b = num(m[4], 0.4)
     const alpha = m[5] === undefined ? 1 : num(m[5], 1)
     if ([L, a, b, alpha].some(Number.isNaN)) return null

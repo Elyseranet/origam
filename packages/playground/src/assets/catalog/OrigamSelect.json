@@ -79,7 +79,12 @@
       "name": "menuIcon",
       "label": "menuIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-chevron-down",
       "hasFactoryDefault": false,
@@ -758,7 +763,12 @@
       "name": "appendInnerIcon",
       "label": "appendInnerIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -778,7 +788,12 @@
       "name": "prependInnerIcon",
       "label": "prependInnerIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -788,7 +803,12 @@
       "name": "clearIcon",
       "label": "clearIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1978,7 +1998,12 @@
       "name": "appendIcon",
       "label": "appendIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -1998,7 +2023,12 @@
       "name": "prependIcon",
       "label": "prependIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
@@ -2038,7 +2068,12 @@
       "name": "itemTitle",
       "label": "itemTitle",
       "tsType": "TSelectItemKey",
-      "runtimeType": null,
+      "runtimeType": [
+        "Boolean",
+        "String",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "title",
       "hasFactoryDefault": false,
@@ -2049,7 +2084,12 @@
       "name": "itemValue",
       "label": "itemValue",
       "tsType": "TSelectItemKey",
-      "runtimeType": null,
+      "runtimeType": [
+        "Boolean",
+        "String",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "value",
       "hasFactoryDefault": false,
@@ -2060,7 +2100,12 @@
       "name": "itemChildren",
       "label": "itemChildren",
       "tsType": "TSelectItemKey",
-      "runtimeType": null,
+      "runtimeType": [
+        "Boolean",
+        "String",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "children",
       "hasFactoryDefault": false,
@@ -2071,7 +2116,12 @@
       "name": "itemProps",
       "label": "itemProps",
       "tsType": "TSelectItemKey",
-      "runtimeType": null,
+      "runtimeType": [
+        "Boolean",
+        "String",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "props",
       "hasFactoryDefault": false,
@@ -2345,6 +2395,18 @@
     {
       "name": "append",
       "label": "append",
+      "slotPropsType": "any",
+      "source": "types"
+    },
+    {
+      "name": "messages",
+      "label": "messages",
+      "slotPropsType": "{ hasMessages: boolean; messages: string[] | Record<string, string>; }",
+      "source": "types"
+    },
+    {
+      "name": "message",
+      "label": "message",
       "slotPropsType": "any",
       "source": "types"
     }

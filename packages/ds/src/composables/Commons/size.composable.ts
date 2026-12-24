@@ -81,7 +81,7 @@ export function useSize (props: ISizeProps, name = getCurrentInstanceName(), typ
 
             // Classes-first companion: bridge the legacy enum onto the
             // typographic utility for components that opt in.
-            const utilityRung = LEGACY_SIZE_TO_UTILITY[size as string]
+            const utilityRung = LEGACY_SIZE_TO_UTILITY[size]
             if (typography && utilityRung) {
                 classes.push(`origam--text-${utilityRung}`)
             }

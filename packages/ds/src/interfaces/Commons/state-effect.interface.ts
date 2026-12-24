@@ -7,6 +7,30 @@ import type { IRoundedProps } from './rounded.interface'
 
 import type { TColor } from '../../types/Commons/color.type'
 
+import type { ComputedRef, Ref } from 'vue'
+
+/*********************************************************
+ * IStateEffectOptions
+ *
+ * @description
+ * Component-level switches of `useStateEffect`.
+ *
+ * @description
+ * `flat` — when `true`, `elevationClasses` / `elevationStyles` resolve to empty
+ * (no shadow). Bridges the `useElevation` second-arg contract so Card / Btn keep
+ * "flat overrides elevation".
+ *
+ * @description
+ * `statusForcesIntent` (#1654) — `false` stops `status` from forcing the colour
+ * axis: the component owns its status surface through its own
+ * `--{name}--{status}---bg/fg` tokens, and an explicit `color` / `bgColor` wins.
+ * Default `true`.
+ ********************************************************/
+export interface IStateEffectOptions {
+    flat?: Ref<boolean> | ComputedRef<boolean>
+    statusForcesIntent?: boolean
+}
+
 /**
  * Shared shape for state-aware visual overrides (`hover`, `active`).
  *

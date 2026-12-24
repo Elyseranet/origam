@@ -125,7 +125,8 @@ function resolveModule (from: string, spec: string): string | null {
  * Explicit code-unit comparator: same order as the default sort, without locale dependence.
  ********************************************************/
 function byCodeUnit (a: string, b: string): number {
-    return a < b ? -1 : a > b ? 1 : 0
+    if (a < b) return -1
+    return a > b ? 1 : 0
 }
 
 function buildTokenRefs (rules: ITokenRule[], isComponentHead: (head: string) => boolean): Map<string, Set<string>> {
@@ -156,7 +157,8 @@ function readUtilitiesSeeds (utilitiesPath: string): string[] {
 function assertKnownFamilies (includeTokens: string[], refs: Map<string, Set<string>>): void {
     const unknown = includeTokens.filter((head) => !refs.has(head))
     if (unknown.length) {
-        throw new Error(`[origam] \`lite.includeTokens\`: unknown token family ${unknown.map((h) => `"${h}"`).join(', ')}. Valid names: ${[...refs.keys()].sort(byCodeUnit).join(', ')}`)
+        const quoted = unknown.map((h) => `"${h}"`).join(', ')
+        throw new Error(`[origam] \`lite.includeTokens\`: unknown token family ${quoted}. Valid names: ${[...refs.keys()].sort(byCodeUnit).join(', ')}`)
     }
 }
 

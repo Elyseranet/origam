@@ -4628,7 +4628,7 @@
         },
         "label": {
             "label": "Libellé",
-            "placeholder": "My theme"
+            "placeholder": "Mon thème"
         },
         "mode": {
             "label": "Mode de couleur",
@@ -4656,7 +4656,7 @@
             "no_tokens": "Aucun token CSS éditable enregistré pour ce composant pour l'instant.",
             "tab_component_tokens": "Jetons",
             "tab_theme": "Thème",
-            "theme_intro": "Variables globales du thème — surfaces, textes, actions, arrondis… Tous les composants les lisent : la preview change d’un bloc.",
+            "theme_intro": "Variables globales du thème — surfaces, textes, actions, arrondis… Tous les composants les lisent : l’aperçu change d’un bloc.",
             "count_props": {
                 "one": "{count} prop",
                 "other": "{count} props"
@@ -4800,7 +4800,7 @@
             "title": "Partir d'un thème existant",
             "preset_label": "Initialiser depuis un preset DS",
             "import_label": "Collez un module de thème ou du JSON",
-            "import_placeholder": "Paste a theme module or a JSON object…",
+            "import_placeholder": "Collez un module de thème ou un objet JSON…",
             "import_action": "Importer",
             "import_error": "Impossible d'analyser ce thème — collez un module ou un objet JSON IOrigamTheme valide.",
             "import_dialog_title": "Importer un thème"
@@ -4886,7 +4886,7 @@
             "form": "Formulaire & Saisie",
             "data": "Affichage de données",
             "feedback": "Retour & Statut",
-            "overlay": "Overlay & Surface",
+            "overlay": "Superpositions et surfaces",
             "media": "Média",
             "utilities": "Utilitaires & Providers"
         },

@@ -96,7 +96,12 @@
       "name": "firstIcon",
       "label": "firstIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-chevron-double-left",
       "hasFactoryDefault": false,
@@ -107,7 +112,12 @@
       "name": "prevIcon",
       "label": "prevIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-chevron-left",
       "hasFactoryDefault": false,
@@ -118,7 +128,12 @@
       "name": "nextIcon",
       "label": "nextIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-chevron-right",
       "hasFactoryDefault": false,
@@ -129,7 +144,12 @@
       "name": "lastIcon",
       "label": "lastIcon",
       "tsType": "TIcon | undefined",
-      "runtimeType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Function"
+      ],
       "required": false,
       "defaultValue": "mdi:mdi-chevron-double-right",
       "hasFactoryDefault": false,

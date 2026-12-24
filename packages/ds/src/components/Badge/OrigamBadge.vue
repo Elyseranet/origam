@@ -169,7 +169,7 @@
 	 * / `---color`, and an explicit `bgColor` / `color` wins.
 	 ********************************************************/
 
-	const { colorClasses, colorStyles, borderClasses, borderStyles, roundedClasses, roundedStyles, elevationClasses, elevationStyles } = useStateEffect(props, isHover, ref(false), hoverState, undefined, undefined, undefined, false)
+	const { colorClasses, colorStyles, borderClasses, borderStyles, roundedClasses, roundedStyles, elevationClasses, elevationStyles } = useStateEffect(props, isHover, ref(false), hoverState, undefined, undefined, {statusForcesIntent: false})
 
 	/*********************************************************
 	 * Composables
@@ -197,11 +197,9 @@
 		return 0
 	}
 	const {locationStyles} = useLocation(props, true, side => {
-		const base = props.floating
-				? (props.dot ? 2 : 4)
-				: (props.dot ? 8 : 12)
+		const [dotBase, contentBase] = props.floating ? [2, 4] : [8, 12]
 
-		return base + sideOffset(side)
+		return (props.dot ? dotBase : contentBase) + sideOffset(side)
 	})
 
 	/*********************************************************

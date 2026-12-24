@@ -59,7 +59,7 @@ export const NESTED_OVERRIDES = ['typeorm-naming-strategies', 'unbuild']
 export const NPM_EXCEPTIONS = ['vite@5', 'vite@7']
 
 /** Cle pnpm a plage -> descripteur yarn exact (plage declaree par le dependant). */
-export const YARN_DESCRIPTOR_MIRRORS = { 'tar@7': 'tar@npm:^7.4.0' }
+export const YARN_DESCRIPTOR_MIRRORS = { 'tar@7': 'tar@npm:^7.4.0', 'css-select@6': 'css-select@npm:^6.0.0' }
 
 /** Une cle `nom@plage` (le `@` de tete d'un scope ne compte pas). */
 export const isRangeScoped = (key) => key.indexOf('@', 1) > 0
