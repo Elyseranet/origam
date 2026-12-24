@@ -49,13 +49,14 @@ export interface IDatePickerMonthSlots {
  * multiple / range selection) assigns `model.value = …`, which
  * `useVModel`'s setter turns into `emit('update:date', …)`.
  * @description
- * `year` and `month` are ALSO wired through `useVModel` inside the same
- * composable (so `update:year` / `update:month` exist on the emit
- * surface at the Vue runtime level), but this component only ever
- * READS `year.value` / `month.value` — it never assigns to them. They
- * are therefore deliberately left off this interface: declaring them
- * here would document an emit this component never actually fires.
+ * `update:year` / `update:month` come from the same composable: the keyboard
+ * navigation of the grid (PageUp / PageDown, arrows across a month) assigns
+ * them (#2058).
  ********************************************************/
 export interface IDatePickerMonthEmits {
     (e: 'update:date', value: ReadonlyArray<unknown> | Array<unknown>): void
+
+    (e: 'update:month', value: number): void
+
+    (e: 'update:year', value: number): void
 }
