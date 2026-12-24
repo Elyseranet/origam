@@ -104,7 +104,9 @@ test.describe('OrigamMenu — clavier #2056', () => {
         await page.keyboard.press('Enter')
         await expect(page.getByRole('menu', { name: 'File' })).toBeVisible()
         await expect(page.getByRole('menuitem')).toHaveCount(4)
-        const results = await new AxeBuilder({ page }).include('[role="menu"]').disableRules(['color-contrast']).analyze()
+        // Pendant le fondu d'ouverture, axe lit une encre à moitié opaque (#78717b, 4.33:1).
+        await page.waitForFunction(() => document.getAnimations().length === 0)
+        const results = await new AxeBuilder({ page }).include('[role="menu"]').analyze()
         expect(results.violations.map(v => v.id)).toEqual([])
         await expect(page.locator('[data-cy="plain"]')).toHaveAttribute('role', 'list')
         await expect(page.locator('[data-cy="plain"] [role="listitem"]')).toHaveCount(1)
