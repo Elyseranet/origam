@@ -7,8 +7,8 @@
 			:open-on-click="openOnClick"
 			:open-on-context-menu="openOnContextMenu"
 			:style="contextualMenuStyles"
-			activator="cursor"
-			target="cursor"
+			:activator="activator"
+			:target="target"
 			v-bind="menuProps"
 	>
 		<template
