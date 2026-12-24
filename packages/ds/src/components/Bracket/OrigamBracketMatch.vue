@@ -356,6 +356,17 @@
 	defineExpose({
 		filterProps
 	})
+
+	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-bracket-match---border-*` (per side, per axis, per
+	 * corner) and `--origam-bracket-match--hover---background-color`:
+	 * optional overrides chained physical -> logical -> axis ->
+	 * shorthand. Declaring any level at `:root` would shadow every level
+	 * below it.
+	 ********************************************************/
 </script>
 
 <style

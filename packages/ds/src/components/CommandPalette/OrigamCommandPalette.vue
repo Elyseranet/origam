@@ -789,6 +789,17 @@
 	})
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-color__action--neutral---bgSubtle` and
+	 * `--origam-color__surface---elevated`: name no sheet declares.
+	 * Declaring it (same value in light and dark) or repointing it to an
+	 * existing semantic token is an open product decision (#598); until
+	 * then the literal fallback paints.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 ********************************************************/
 

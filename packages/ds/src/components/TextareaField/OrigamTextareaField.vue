@@ -844,6 +844,19 @@
 	const { typographyStyles } = useTypography(props, 'textarea-field__rich-content')
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-input---density`: written per instance by the density
+	 * modifier classes (see OrigamField); it is instance data, not a
+	 * theme default.
+	 * `--origam-font---code`: name no sheet declares. Declaring it (same
+	 * value in light and dark) or repointing it to an existing semantic
+	 * token is an open product decision (#598); until then the literal
+	 * fallback paints.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 *
 	 * @description

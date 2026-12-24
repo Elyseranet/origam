@@ -112,6 +112,16 @@
 
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-divider---border-{top,right}-width`: written per
+	 * instance by the `thickness` prop and fall back to
+	 * `--origam-divider---thickness`; declaring them would hide that
+	 * token.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 *
 	 * @description

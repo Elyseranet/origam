@@ -1214,6 +1214,15 @@
   ] as StyleValue)
 
   /*********************************************************
+   * Undeclared CSS variables (#598)
+   *
+   * @description
+   * `--origam-calendar__toolbar---color` and
+   * `--origam-calendar__weekday---color`: fall back to `inherit` /
+   * another optional token, which only resolve on the element.
+   ********************************************************/
+
+  /*********************************************************
    * Expose
    ********************************************************/
   defineExpose({

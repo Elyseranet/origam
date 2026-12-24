@@ -679,6 +679,16 @@
 	const rootStyles = computed<StyleValue>(() => [props.style, errorTypoStyles.value, actionBtnTypoStyles.value] as StyleValue)
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-color__feedback--danger---bg-subtle`: name no sheet
+	 * declares. Declaring it (same value in light and dark) or
+	 * repointing it to an existing semantic token is an open product
+	 * decision (#598); until then the literal fallback paints.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 ********************************************************/
 	defineExpose({

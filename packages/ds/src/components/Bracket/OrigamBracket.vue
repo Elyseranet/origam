@@ -992,6 +992,20 @@
 	})
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-bracket-connector---stroke-color{,-winner}` and
+	 * `--origam-bracket-round-robin---cell-background-diag`: optional
+	 * overrides that follow another token when unset. A `:root`
+	 * declaration would freeze them.
+	 * `--origam-color__surface---elevated`: name no sheet declares.
+	 * Declaring it (same value in light and dark) or repointing it to an
+	 * existing semantic token is an open product decision (#598); until
+	 * then the literal fallback paints.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 ********************************************************/
 	defineExpose({

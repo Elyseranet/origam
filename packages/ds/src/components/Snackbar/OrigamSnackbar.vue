@@ -397,6 +397,15 @@
   const { id, css, load, isLoaded, unload } = useStyle(snackbarStyles, () => props.id)
 
   /*********************************************************
+   * Undeclared CSS variables (#598)
+   *
+   * @description
+   * `--origam-snackbar__timer---duration` is written per instance;
+   * `--origam-snackbar__timer-bar---background-color` falls back to
+   * `currentColor`.
+   ********************************************************/
+
+  /*********************************************************
    * Expose
    ********************************************************/
   defineExpose(forwardRefs({

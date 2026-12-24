@@ -205,6 +205,15 @@
 
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-input---density`: written per instance by the density
+	 * modifier classes (see OrigamField); it is instance data, not a
+	 * theme default.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 *
 	 * @description
