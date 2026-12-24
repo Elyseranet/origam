@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.50.33',
+        date: '2026-12-24',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v25033.summary',
+        summaryFallback: 'La 2.50.32 n\'a jamais été publiée sur npm : cette version contient aussi son contenu.',
+        highlights: [
+            { type: 'deprecated', textKey: 'changelog.versions.v25033.h1', textFallback: 'useStateEffect prend un objet d\'options' },
+            { type: 'deprecated', textKey: 'changelog.versions.v25033.h2', textFallback: 'les jetons --origam-snackbar-group__item---* sont supprimés' },
+            { type: 'added', textKey: 'changelog.versions.v25033.h3', textFallback: 'OrigamSelect transmet les slots #message et #messages à son champ (#2043).' },
+            { type: 'fixed', textKey: 'changelog.versions.v25033.h4', textFallback: 'OrigamSnackbarGroup n\'écrase plus les jetons de ses items (#607).' },
+            { type: 'changed', textKey: 'changelog.versions.v25033.h5', textFallback: 'La bibliothèque est compilée avec Vue 3.5.47.' },
+            { type: 'added', textKey: 'changelog.versions.v25033.h6', textFallback: 'OrigamSwitch : le jeton --origam-switch__thumb---size-checked règle la taille du pouce coché.' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.32',
         date: '2026-12-18',
         type: 'patch',

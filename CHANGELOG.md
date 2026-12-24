@@ -16,6 +16,34 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.50.33] - 2026-12-24
+
+La 2.50.32 n'a jamais été publiée sur npm : cette version contient aussi son contenu.
+
+### ⚠️ BREAKING — `useStateEffect` prend un objet d'options
+
+Les 7e et 8e arguments (`flat`, `statusForcesIntent`) deviennent un objet d'options, sans surcharge de compatibilité (#781). `useStateEffect(props, isHover, isActive, hoverState, activeState, isDisabled, { flat, statusForcesIntent })`. Nouvelle interface `IStateEffectOptions`.
+
+### ⚠️ BREAKING — les jetons `--origam-snackbar-group__item---*` sont supprimés
+
+Ils masquaient les jetons de l'item (#607). Utiliser `--origam-snackbar-item---*`, qui s'appliquent maintenant aussi dans un groupe.
+
+### Added
+- `OrigamSelect` transmet les slots `#message` et `#messages` à son champ (#2043).
+- `OrigamSwitch` : le jeton `--origam-switch__thumb---size-checked` règle la taille du pouce coché. Non défini, le pouce garde sa taille (#277).
+- `OrigamBottomNav` : les jetons `--origam-bottom-nav__indicator---*` posent une pastille derrière l'icône de l'item actif, en modes `vertical` et `shift`. Rien n'est peint par défaut (#277).
+
+### Fixed
+- `OrigamSnackbarGroup` n'écrase plus les jetons de ses items (#607). **Changement de rendu** : le message d'un snackbar groupé passe d'une opacité de 0.85 à 1, comme hors groupe.
+- `OrigamList` garde les styles scopés de la page en rendu serveur (#2041).
+- Le label flottant d'`OrigamField` garde sa transition avec Nuxt en lite (#2021).
+- `OrigamQrCode` : une couleur qui n'est pas une chaîne retombe sur la couleur par défaut au lieu d'être écrite telle quelle (#781).
+- `OrigamMenu`, `OrigamContextualMenu` et `OrigamDataTable` : une clé d'item absente reste `undefined` avec le compilateur de Vue 3.5.47, qui la convertissait en `false`.
+
+### Changed
+- La bibliothèque est compilée avec Vue 3.5.47. La plage déclarée (`^3.5.0`) ne change pas.
+- 26 issues SonarQube corrigées (#781, #1398).
+
 ## [2.50.32] - 2026-12-18
 
 ### Fixed
