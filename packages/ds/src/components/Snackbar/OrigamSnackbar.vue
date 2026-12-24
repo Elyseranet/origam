@@ -66,7 +66,7 @@
         >
           <slot
             name="action"
-            v-bind="{ isActive }"
+            v-bind="actionSlotProps"
           />
         </template>
       </origam-snackbar-item>
@@ -154,6 +154,13 @@
    ********************************************************/
 
   const isActive = useVModel(props, 'modelValue')
+  /*********************************************************
+   * Action slot props
+   *
+   * @description
+   * A plain object keeps the ref: `{ isActive }` in the template would hand the slot a boolean.
+   ********************************************************/
+  const actionSlotProps = { isActive }
 
   /*********************************************************
    * Composables

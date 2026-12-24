@@ -49,15 +49,24 @@
 									v-for="(item, index) in items"
 									:key="index"
 							>
+								<origam-divider
+										v-if="itemKind(item) === LIST_ITEM_TYPE.DIVIDER"
+										v-bind="structuralProps(item)"
+								/>
+								<origam-list-subheader
+										v-else-if="itemKind(item) === LIST_ITEM_TYPE.SUBHEADER"
+										v-bind="structuralProps(item)"
+								/>
 								<origam-list-item
-										v-if="!hasChilds(item)"
+										v-else-if="!hasChilds(item)"
 										class="origam-menu__item"
 										v-bind="menuItemProps(item)"
 										@click="handleSelect(item)"
 								/>
 								<origam-menu
 										v-else
-										v-bind="{...listProps, ...rowProps, ...menuItemProps(item), ...overlayProps}"
+										v-bind="{...listProps, ...rowProps, ...submenuProps(item), ...overlayProps}"
+										:item-type="itemType"
 										:item-title="itemTitle"
 										:item-props="itemProps"
 										:expand-icon="expandIcon"
@@ -89,6 +98,7 @@
 		setup
 >
 	import { computed, inject, mergeProps, nextTick, onBeforeUnmount, provide, ref, shallowRef, StyleValue, toRef, useAttrs, watch } from 'vue'
+	import OrigamDivider from '../Divider/OrigamDivider.vue'
 	import OrigamList from '../List/OrigamList.vue'
 	import OrigamListGroup from '../List/OrigamListGroup.vue'
 	import OrigamListItem from '../List/OrigamListItem.vue'
@@ -106,9 +116,10 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
-	import { ORIGAM_MENU_KEY } from '../../consts/Menu/menu.const'
+	import { MENU_ROW_ONLY_KEYS, ORIGAM_MENU_KEY } from '../../consts/Menu/menu.const'
 
 	import { INLINE } from '../../enums/Commons/anchor.enum'
+	import { LIST_ITEM_TYPE } from '../../enums/List/list-item.enum'
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 	import { LOCATION_STRATEGIES } from '../../enums/Commons/location.enum'
 	import { SCROLL_STRATEGIES } from '../../enums/Commons/scroll.enum'
@@ -144,8 +155,8 @@
 		scrollStrategy: SCROLL_STRATEGIES.REPOSITION,
 		offset: 8,
 		itemTitle: undefined,
-		itemValue: undefined,
 		itemProps: undefined,
+		itemType: 'type',
 		// Matches `OrigamList`'s own default (see OrigamList.vue) so a
 		// consumer's item objects use the same nested-children key
 		// whether they render through `<origam-list>` or `<origam-menu>`.
@@ -689,6 +700,12 @@
 	 * @description
 	 * menuStyles and menuClasses compose the BEM root classes.
 	 ********************************************************/
+	const itemKind = (item: IItemProps) => getPropertyFromItem(item, props.itemType)
+
+	const structuralProps = (item: IItemProps) => omit(item as Record<string, any>, [String(props.itemType), String(props.itemChildren)])
+
+	const submenuProps = (item: IItemProps) => omit(menuItemProps(item), MENU_ROW_ONLY_KEYS)
+
 	const menuStyles = computed(() => {
 		return [
 			props.style

@@ -8,7 +8,6 @@
                 :multi-line="state.multiLine"
                 :vertical="state.vertical"
                 :timer="state.timer"
-                :tag="state.tag"
         />
     </div>
 </template>

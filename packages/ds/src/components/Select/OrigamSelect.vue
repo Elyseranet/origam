@@ -405,8 +405,6 @@
 		transition: () => ({component: OrigamTranslateScale}) as unknown as TTransitionProps,
 		filterKeys: () => ['title'],
 		filterMode: FILTERS_MODE.INTERSECTION,
-		closeText: 'origam.close',
-		openText: 'origam.open',
 		noDataText: 'origam.no_data_text'
 	})
 

@@ -12,8 +12,6 @@ export interface IDatePickerFieldProps extends ITextFieldProps, ITransitionCompo
     range?: boolean
     multiple?: boolean
     openOnClear?: boolean
-    closeText?: string
-    openText?: string
     closeOnSelect?: boolean
     chipProps?: IChipProps
     closableChips?: boolean

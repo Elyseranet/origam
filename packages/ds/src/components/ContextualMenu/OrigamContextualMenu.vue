@@ -70,7 +70,6 @@
 		scrollStrategy: SCROLL_STRATEGIES.REPOSITION,
 		offset: 8,
 		itemTitle: undefined,
-		itemValue: undefined,
 		itemChildren: undefined,
 		itemProps: undefined,
 		transition: () => ({component: OrigamTranslateScale}) as unknown as TTransitionProps

@@ -188,8 +188,6 @@
 		rounded: true,
 		modelValue: null,
 		transition: () => ({component: OrigamTranslateScale}) as unknown as TTransitionProps,
-		closeText: 'origam.close',
-		openText: 'origam.open',
 		closeOnSelect: false
 	})
 

@@ -54,16 +54,6 @@
       "source": "runtime"
     },
     {
-      "name": "absolute",
-      "label": "absolute",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
       "name": "closeOnBack",
       "label": "closeOnBack",
       "tsType": "boolean | undefined",
@@ -138,26 +128,6 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "disableGlobalStack",
-      "label": "disableGlobalStack",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
-      "name": "persistent",
-      "label": "persistent",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
       "source": "types"
     },
     {

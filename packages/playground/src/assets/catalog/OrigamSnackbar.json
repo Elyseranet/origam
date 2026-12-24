@@ -101,16 +101,6 @@
       "source": "runtime"
     },
     {
-      "name": "tag",
-      "label": "tag",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
       "name": "status",
       "label": "status",
       "tsType": "\"success\" | \"info\" | \"warning\" | \"error\" | undefined",
@@ -239,16 +229,6 @@
       "source": "types"
     },
     {
-      "name": "noClickAnimation",
-      "label": "noClickAnimation",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
       "name": "modelValue",
       "label": "modelValue",
       "tsType": "boolean | undefined",
@@ -269,26 +249,6 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "disableGlobalStack",
-      "label": "disableGlobalStack",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
-      "name": "persistent",
-      "label": "persistent",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
       "source": "types"
     },
     {
@@ -552,16 +512,6 @@
       "source": "types"
     },
     {
-      "name": "scrollStrategy",
-      "label": "scrollStrategy",
-      "tsType": "\"none\" | \"block\" | \"close\" | \"reposition\" | TScrollStrategyFn | undefined",
-      "runtimeType": "Function",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
       "name": "contained",
       "label": "contained",
       "tsType": "boolean | undefined",
@@ -592,19 +542,6 @@
       ],
       "required": false,
       "hasFactoryDefault": true,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "scrim",
-      "label": "scrim",
-      "tsType": "string | boolean | undefined",
-      "runtimeType": [
-        "Boolean",
-        "String"
-      ],
-      "required": false,
-      "hasFactoryDefault": false,
       "control": "text",
       "source": "types"
     },
@@ -1474,39 +1411,6 @@
       "source": "types"
     },
     {
-      "name": "activeClass",
-      "label": "activeClass",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "hover",
-      "label": "hover",
-      "tsType": "boolean | IStateEffectConfig | undefined",
-      "runtimeType": [
-        "Boolean",
-        "Object"
-      ],
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
-      "name": "hoverClass",
-      "label": "hoverClass",
-      "tsType": "string | undefined",
-      "runtimeType": "String",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "text",
-      "source": "types"
-    },
-    {
       "name": "tonal",
       "label": "tonal",
       "tsType": "boolean | undefined",
@@ -1559,7 +1463,7 @@
     {
       "name": "action",
       "label": "action",
-      "slotPropsType": "{ isActive: boolean; }",
+      "slotPropsType": "{ isActive: Ref<boolean, boolean>; }",
       "source": "types"
     }
   ],

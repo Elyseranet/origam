@@ -15,7 +15,6 @@
                 :scroll-strategy="state.scrollStrategy"
                 :location-strategy="state.locationStrategy"
                 :scrim="state.scrim"
-                :persistent="state.persistent"
         >
             <template #activator="{ props: a }">
                 <origam-btn v-bind="a" text="Interact with me"/>
@@ -59,8 +58,7 @@
 					disabled: false,
 					scrollStrategy: 'reposition',
 					locationStrategy: 'connected',
-					scrim: false,
-					persistent: true
+					scrim: false
 				}
     const attrs = useAttrs()
     const state = reactive<Record<string, any>>({ ...INIT, ...attrs })
