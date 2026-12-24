@@ -77,12 +77,16 @@
 
 	const props = withDefaults(defineProps<ITooltipProps>(), {
 		closeOnBack: false,
+		// #2055 — WCAG 1.4.13: long enough for the pointer to cross the offset to the content.
+		closeDelay: 250,
 		location: INLINE.RIGHT,
 		locationStrategy: LOCATION_STRATEGIES.CONNECTED,
 		eager: true,
 		minWidth: 0,
 		offset: 10,
 		openOnClick: false,
+		// #2055 — `undefined`, or Vue coerces the absent boolean to `false`; see `overlayProps`.
+		openOnFocus: undefined,
 		openOnHover: true,
 		origin: 'auto',
 		scrim: false,
@@ -179,7 +183,11 @@
 	 ********************************************************/
 
 	const overlayProps = computed(() => {
-		return pickPassed(filterPropsOf(OrigamOverlay, props, ['activatorProps', 'class', 'style', 'modelValue', 'location', 'origin', 'transition', 'disableGlobalStack', 'absolute', 'persistent', 'id']), wasPropPassed, OrigamOverlay)
+		return {
+			...pickPassed(filterPropsOf(OrigamOverlay, props, ['activatorProps', 'class', 'style', 'modelValue', 'location', 'origin', 'transition', 'disableGlobalStack', 'absolute', 'persistent', 'id']), wasPropPassed, OrigamOverlay),
+			// Keyboard focus shows what hover shows, unless the consumer says otherwise.
+			openOnFocus: props.openOnFocus ?? props.openOnHover
+		}
 	})
 
 	/*********************************************************
