@@ -389,9 +389,15 @@
 	const menuItems = () => {
 		const focusable = contentEl() ? focusableChildren(contentEl()!) : []
 
-		if (isMenu()) return focusable.filter(el => el.getAttribute('role') === 'menuitem')
+		const items = isMenu() ? focusable.filter(el => el.getAttribute('role') === 'menuitem') : []
 
-		return focusable.filter(el => el.offsetParent !== null)
+		/*********************************************************
+		 * Note
+		 *
+		 * @description
+		 * A menu of buttons, a form or `option` rows has no `menuitem`: enter by what is focusable.
+		 ********************************************************/
+		return items.length ? items : focusable.filter(el => el.offsetParent !== null)
 	}
 
 	const focusPending = () => {
