@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.51.0',
+        date: '2026-12-24',
+        type: 'minor',
+        breaking: true,
+        summaryKey: 'changelog.versions.v2510.summary',
+        summaryFallback: '7 additions, 7 changes, 10 fixes and 3 breaking or removed items. See the full changelog for detail.',
+        highlights: [
+            { type: 'deprecated', textKey: 'changelog.versions.v2510.h1', textFallback: '67 props sans effet sont retirées' },
+            { type: 'deprecated', textKey: 'changelog.versions.v2510.h2', textFallback: 'le slot #action d\'OrigamSnackbar reçoit une ref' },
+            { type: 'deprecated', textKey: 'changelog.versions.v2510.h3', textFallback: 'les menus suivent le patron clavier WAI-ARIA' },
+            { type: 'added', textKey: 'changelog.versions.v2510.h4', textFallback: 'OrigamMenu rend les séparateurs et sous-titres décrits dans items (itemType), et transmet aux lignes lines, slim, nav, ripple, itemTitle, itemProps…' },
+            { type: 'fixed', textKey: 'changelog.versions.v2510.h5', textFallback: 'Entrée et Espace déclenchent un bouton placé dans un slot prepend ou append, dont le bouton de fermeture d\'OrigamDialog (#2050).' },
+            { type: 'changed', textKey: 'changelog.versions.v2510.h6', textFallback: 'Changement de rendu, mode clair' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.50.33',
         date: '2026-12-24',
         type: 'patch',

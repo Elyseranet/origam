@@ -16,6 +16,71 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.51.0] - 2026-12-24
+
+### ⚠️ BREAKING — 67 props sans effet sont retirées
+
+Elles étaient déclarées mais ne faisaient rien (#752). TypeScript signale désormais leur usage. Les retirer du code appelant ne change pas le rendu.
+
+| composant | props retirées |
+|---|---|
+| `OrigamMenu`, `OrigamContextualMenu` | `absolute`, `active`, `activeClass`, `collapseIcon`, `exact`, `hover`, `hoverClass`, `href`, `itemValue`, `link`, `mandatory`, `openStrategy`, `opened`, `replace`, `returnObject`, `selectStrategy`, `selected`, `subtitle`, `tag`, `to`, `valueComparator` |
+| `OrigamSnackbar` | `activeClass`, `disableGlobalStack`, `hover`, `hoverClass`, `noClickAnimation`, `persistent`, `scrim`, `scrollStrategy`, `tag` |
+| `OrigamTooltip` | `absolute`, `disableGlobalStack`, `persistent` |
+| `OrigamCheckboxGroup` | `active`, `activeClass`, `hover`, `hoverClass`, `indeterminate` |
+| `OrigamRadioGroup` | `active`, `activeClass`, `hover`, `hoverClass`, `multiple` |
+| `OrigamCheckbox`, `OrigamRadio` | `active` |
+| `OrigamSwitch` | `active`, `tag` |
+| `OrigamSelect`, `OrigamDatePickerField`, `OrigamColorPickerField` | `closeText`, `openText` |
+| `OrigamPasswordField` | `mask`, `menu`, `modelModifiers` |
+| `OrigamRatingField` | `floating`, `text`, `letterSpacing` |
+| `OrigamRatingFieldItem` | `index`, `label` |
+| `OrigamOtpInputField` | `direction`, `hideSpinButtons` |
+| `OrigamColorPicker` | `colorHsv` |
+| `OrigamDataTableHeaders` | `tag` |
+| `OrigamSliderField` | `ripple` |
+| `OrigamTextareaField` | `centerAffix` |
+
+Les clés d'item (`href`, `to`, `subtitle`…) restent utilisables dans `items`.
+
+### ⚠️ BREAKING — le slot `#action` d'`OrigamSnackbar` reçoit une ref
+
+`isActive.value = false` ferme le snackbar ; cette écriture faisait planter le rendu. Un slot qui lisait `isActive` comme un booléen doit lire `isActive.value` (#752).
+
+### ⚠️ BREAKING — les menus suivent le patron clavier WAI-ARIA
+
+Les lignes d'`OrigamMenu` portent `role="menuitem"` au lieu de `listitem`, et le focus entre dans le menu à l'ouverture au clavier (#2056). Un test qui cible les anciens rôles est à adapter.
+
+### Added
+- `OrigamMenu` rend les séparateurs et sous-titres décrits dans `items` (`itemType`), et transmet aux lignes `lines`, `slim`, `nav`, `ripple`, `itemTitle`, `itemProps`, `expandIcon` et la typographie (#752).
+- `loadingText` (`OrigamBtn`, `OrigamField`, `OrigamSwitch`, `OrigamDataTableHeaders`) nomme l'indicateur de chargement pour les lecteurs d'écran (#752).
+- `OrigamCarousel` : `color` colore les puces et les flèches. `OrigamWindow` reçoit la même prop (#752).
+- 25 autres props déjà déclarées agissent enfin, dont `focused` et `dirty` sur les champs, `align*` sur `OrigamDataTableFooter`, `activator` et `target` sur `OrigamContextualMenu` (#752).
+- `OrigamBottomNav` : la prop `variant` s'applique à ses boutons, et le jeton `--origam-bottom-nav__icon---size` règle la taille des icônes (#277).
+- `OrigamCommandPalette` annonce le nombre de résultats (#2059).
+- Le calendrier d'`OrigamDatePicker` se parcourt au clavier : flèches, Début, Fin, Page précédente et Page suivante (#2058).
+
+### Fixed
+- Entrée et Espace déclenchent un bouton placé dans un slot `prepend` ou `append`, dont le bouton de fermeture d'`OrigamDialog` (#2050).
+- `OrigamDialog` prend le focus à l'ouverture, le garde et le rend à la fermeture (#2051).
+- La page ne défile plus derrière un Dialog, un Drawer, un Overlay plein écran ou la palette de commandes (#2052).
+- Échap ne ferme que l'élément du dessus quand plusieurs overlays sont ouverts (#2053).
+- Le déclencheur d'`OrigamDialogConfirmation` ouvre la confirmation (#2054).
+- `OrigamTooltip` s'affiche au focus clavier, se ferme avec Échap et reste affiché quand le pointeur va dessus (#2055).
+- Un snackbar ne se ferme plus tant qu'il est survolé ou qu'il a le focus, seul ou en groupe (#2057).
+- Échap dans le popup d'`OrigamDatePickerField` ou d'`OrigamColorPickerField` rend le focus au champ (#2058).
+- `OrigamDrawer` respecte `prefers-reduced-motion`. Le popup des exigences d'`OrigamPasswordField` est relié à son champ. La liste d'`OrigamSelect` a un nom (#2059).
+- `OrigamOtpInputField` : `readonly` bloque réellement la saisie (#752).
+
+### Changed
+- **Changement de rendu, mode clair** : les bordures du thème Origam sont plus visibles (`border---default` passe de 8 % de noir à `#a3a3a3`), ainsi que les fonds `primary` subtil et `ghost` au survol. Le contraste des textes posés dessus dépasse maintenant 4,5:1 (#793).
+- **Changement de rendu sans `createOrigam()`** : les feuilles CSS reprennent les valeurs du thème pour les boutons `secondary` et les couleurs de retour (`success`, `warning`, `danger`, `info`) (#793).
+- **Changement de rythme** : les transitions utilisent l'échelle d'animation. 0,3 s devient 280 ms, 0,5 s devient 400 ms, 225 ms devient 200 ms et 125 ms devient 150 ms (#576).
+- `OrigamTooltip` : `closeDelay` vaut 250 ms par défaut, le temps d'amener le pointeur dessus (#2055).
+- `OrigamDialogConfirmation` affiche son fond et retient le focus par défaut, comme `OrigamDialog` (#2054).
+- `OrigamContextualMenu` avec `activator` ne s'ouvre plus que sur l'élément désigné (#752).
+- `OrigamDatePickerMonth` : les jours sont regroupés par ligne (`__row`), donc un sélecteur `__days > __day` ne correspond plus. Le slot `days` reçoit `tabindex` dans ses `props` (#2058).
+
 ## [2.50.33] - 2026-12-24
 
 La 2.50.32 n'a jamais été publiée sur npm : cette version contient aussi son contenu.
