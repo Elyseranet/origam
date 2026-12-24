@@ -319,6 +319,8 @@
       "aria_label": "Command palette",
       "placeholder": "Search…",
       "empty_text": "No results",
+      "results_count_one": "{count} result",
+      "results_count_other": "{count} results",
       "footer_navigate": "Navigate",
       "footer_select": "Select"
     },

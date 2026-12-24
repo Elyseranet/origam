@@ -55,6 +55,11 @@
 						/>
 					</div>
 
+					<span
+							class="origam-command-palette__status"
+							role="status"
+					>{{ statusText }}</span>
+
 					<div
 							:id="listboxId"
 							:aria-label="resolvedPlaceholder"
@@ -358,6 +363,15 @@
 	 ********************************************************/
 	const resolvedPlaceholder = computed(() => t(props.placeholder))
 	const resolvedEmptyText = computed(() => t(props.emptyText))
+
+	/*********************************************************
+	 * Announced result count — #2059 (WCAG 4.1.3)
+	 ********************************************************/
+	const statusText = computed(() => {
+		if (props.loading) return ''
+
+		return hasResults.value ? t('origam.command_palette.results_count', filtered.value.length) : resolvedEmptyText.value
+	})
 
 	const rootRef = ref<HTMLElement>()
 	const dialogRef = ref<HTMLElement>()
@@ -751,6 +765,14 @@
 		lang="scss"
 		scoped
 >
+	@use '../../assets/scss/helpers' as ds;
+
+	.origam-command-palette__status {
+		@at-root :global(#{&}) {
+			@include ds.ds-visually-hidden;
+		}
+	}
+
 	.origam-command-palette {
 		@at-root :global(#{&}) {
 			position: fixed;
