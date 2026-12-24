@@ -20,3 +20,6 @@ export const COMMAND_PALETTE_DEFAULT_MAX_HEIGHT = 480
 
 /** Default width of the palette dialog (px). */
 export const COMMAND_PALETTE_DEFAULT_WIDTH = 640
+
+/** Stack level of a lone palette: the `--origam-command-palette---z-index` default. */
+export const COMMAND_PALETTE_Z_INDEX = 1050

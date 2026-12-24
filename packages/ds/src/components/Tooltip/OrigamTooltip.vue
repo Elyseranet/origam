@@ -40,7 +40,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, mergeProps, ref, StyleValue, toRef } from 'vue'
+	import { computed, mergeProps, onBeforeUnmount, ref, StyleValue, toRef, watch } from 'vue'
 	import OrigamFade from '../Transition/OrigamFade.vue'
 	import OrigamOverlay from '../Overlay/OrigamOverlay.vue'
 	import OrigamTranslateScale from '../Transition/OrigamTranslateScale.vue'
@@ -53,8 +53,11 @@
 	import { useTypography } from '../../composables/Commons/typography.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
+	import { IN_BROWSER } from '../../consts/Commons/commons.const'
+
 	import vContrast from '../../directives/Contrast/contrast.directive'
 
+	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 	import { INLINE } from '../../enums/Commons/anchor.enum'
 	import { LOCATION_STRATEGIES } from '../../enums/Commons/location.enum'
 	import { SCROLL_STRATEGIES } from '../../enums/Commons/scroll.enum'
@@ -119,6 +122,28 @@
 	const id = computed(() => props.id || `origam-tooltip-${uid}`)
 
 	const origamOverlayRef = ref<TOrigamOverlay>()
+
+	/*********************************************************
+	 * Escape — #2053 / #2055 (WCAG 1.4.13)
+	 *
+	 * @description
+	 * The tooltip stays out of the overlay stack, so it takes `Escape` itself,
+	 * in the capture phase: the key dismisses the tooltip and nothing under it.
+	 ********************************************************/
+	const handleEscape = (e: KeyboardEvent) => {
+		if (e.key !== KEYBOARD_VALUES.ESC) return
+
+		e.stopPropagation()
+		isActive.value = false
+	}
+
+	if (IN_BROWSER) {
+		watch(isActive, (val) => {
+			window[val ? 'addEventListener' : 'removeEventListener']('keydown', handleEscape as EventListener, true)
+		}, {immediate: true})
+
+		onBeforeUnmount(() => window.removeEventListener('keydown', handleEscape as EventListener, true))
+	}
 
 	const location = computed(() => {
 		return props.location.split(' ').length > 1

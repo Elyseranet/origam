@@ -52,7 +52,6 @@
 								@keydown.down.prevent="moveActive(1)"
 								@keydown.up.prevent="moveActive(-1)"
 								@keydown.enter.prevent="handleEnter"
-								@keydown.escape.prevent="handleEscape"
 						/>
 					</div>
 
@@ -176,7 +175,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, nextTick, ref, StyleValue, useSlots, watch } from 'vue'
+	import { computed, nextTick, ref, shallowRef, StyleValue, useSlots, watch } from 'vue'
 
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 	import OrigamKbd from '../Kbd/OrigamKbd.vue'
@@ -185,14 +184,16 @@
 
 	import { useHotkey } from '../../composables/Commons/hotkey.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
+	import { useStack } from '../../composables/Commons/stack.composable'
 	import { useTeleport } from '../../composables/Commons/teleport.composable'
 
 	import { useTypography } from '../../composables/Commons/typography.composable'
 
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
-	import { COMMAND_PALETTE_DEFAULT_HOTKEY, COMMAND_PALETTE_DEFAULT_MAX_HEIGHT, COMMAND_PALETTE_DEFAULT_WIDTH } from '../../consts/CommandPalette/command-palette.const'
+	import { COMMAND_PALETTE_DEFAULT_HOTKEY, COMMAND_PALETTE_DEFAULT_MAX_HEIGHT, COMMAND_PALETTE_DEFAULT_WIDTH, COMMAND_PALETTE_Z_INDEX } from '../../consts/CommandPalette/command-palette.const'
 	import { IN_BROWSER } from '../../consts/Commons/commons.const'
+	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 
 	import type { ICommand } from '../../interfaces/CommandPalette/command.interface'
 	import type { ICommandPaletteProps, ICommandPaletteSlots, ICommandPaletteEmits } from '../../interfaces/CommandPalette/command-palette.interface'
@@ -305,6 +306,16 @@
 	/*********************************************************
 	 * IDs & refs
 	 ********************************************************/
+
+	/*********************************************************
+	 * Overlay stack — #2053
+	 *
+	 * @description
+	 * The palette is a layer like any other: while it is open, the overlay it
+	 * was opened from is no longer the top one, so it neither takes the focus
+	 * back nor closes on the palette's `Escape`.
+	 ********************************************************/
+	const {stackStyles} = useStack(isActive, shallowRef(COMMAND_PALETTE_Z_INDEX), shallowRef(false))
 
 	const uid = getUid()
 	const inputId = computed(() => `origam-command-palette-input-${uid}`)
@@ -599,6 +610,12 @@
 	}
 
 	function handleKeydown (e: KeyboardEvent): void {
+		// #2053 — anywhere in the palette, not only in the input.
+		if (e.key === KEYBOARD_VALUES.ESC) {
+			e.preventDefault()
+			handleEscape()
+		}
+
 		// Tab key — focus trap. There is nothing else inside the dialog
 		// after the input + options + footer slot, so we keep focus on
 		// the input element so the user can keep typing.
@@ -695,8 +712,11 @@
 		]
 	})
 
+	// Alone, the CSS token decides; stacked over a dialog, the palette must paint above it.
 	const rootStyles = computed<StyleValue>(() => {
-		return [props.style] as StyleValue
+		const stacked = stackStyles.value.zIndex > COMMAND_PALETTE_Z_INDEX
+
+		return [stacked ? stackStyles.value : undefined, props.style] as StyleValue
 	})
 
 	const dialogClasses = computed(() => {
