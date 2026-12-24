@@ -78,13 +78,14 @@ export function closeScrollStrategy (data: IScrollStrategyData) {
     bindScroll(data.targetEl.value ?? data.contentEl.value, onScroll)
 }
 
-/**
+/*********************************************************
+ * lockScroll
+ *
+ * @description
  * Locks the scroll of an element where it is (`overflow: hidden` keeps the
  * position) and returns the unlock. Counted, so stacked modals release in any
  * order. A classic scrollbar keeps its gutter, so nothing jumps sideways.
- *
- * @param el …
- */
+ ********************************************************/
 export function lockScroll (el: HTMLElement) {
     const lock = SCROLL_LOCKS.get(el) ?? {count: 0, overflow: el.style.overflow, scrollbarGutter: el.style.scrollbarGutter}
 
@@ -107,12 +108,14 @@ export function lockScroll (el: HTMLElement) {
     }
 }
 
-/**
- * Block scroll strategy.
+/*********************************************************
+ * blockScrollStrategy
  *
- * @param data  …
- * @param props …
- */
+ * @description
+ * Block scroll strategy: locks the scroll parents, and the page itself unless the
+ * overlay is confined to a part of it (#2052). No `--origam-body-scroll-*` on the
+ * page: it does not move.
+ ********************************************************/
 export function blockScrollStrategy (data: IScrollStrategyData, props: IScrollStrategyProps) {
     const offsetParent = data.root.value?.offsetParent
     const scrollElements = [...new Set([
@@ -134,8 +137,6 @@ export function blockScrollStrategy (data: IScrollStrategyData, props: IScrollSt
         el.classList.add('origam-overlay--scroll-blocked')
     })
 
-    // #2052 — the page itself, unless the overlay is confined to a part of it.
-    // No `--origam-body-scroll-*` on it: the page does not move.
     const unlocks = scrollElements.map(el => lockScroll(el))
 
     if (!props.contained && coversViewport(data.root.value!)) unlocks.push(lockScroll(document.documentElement))

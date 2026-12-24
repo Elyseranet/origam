@@ -624,15 +624,17 @@
 	}
 
 	function handleKeydown (e: KeyboardEvent): void {
-		// #2053 — anywhere in the palette, not only in the input.
+		/*********************************************************
+		 * Keyboard — #2053
+		 *
+		 * @description
+		 * `Escape` is taken anywhere in the palette, not only in the input.
+		 * `Tab` is trapped: nothing else in the dialog is tabbable, so focus stays on the input.
+		 ********************************************************/
 		if (e.key === KEYBOARD_VALUES.ESC) {
 			e.preventDefault()
 			handleEscape()
 		}
-
-		// Tab key — focus trap. There is nothing else inside the dialog
-		// after the input + options + footer slot, so we keep focus on
-		// the input element so the user can keep typing.
 		if (e.key === 'Tab') {
 			e.preventDefault()
 			inputRef.value?.focus()
@@ -726,7 +728,12 @@
 		]
 	})
 
-	// Alone, the CSS token decides; stacked over a dialog, the palette must paint above it.
+	/*********************************************************
+	 * Stack level — #2053
+	 *
+	 * @description
+	 * Alone, the CSS token decides; stacked over a dialog, the palette must paint above it.
+	 ********************************************************/
 	const rootStyles = computed<StyleValue>(() => {
 		const stacked = stackStyles.value.zIndex > COMMAND_PALETTE_Z_INDEX
 

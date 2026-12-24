@@ -36,7 +36,12 @@ export interface IScrollStrategyData {
     updateLocation: Ref<((e: Event) => void) | undefined>
 }
 
-/** One locked element: how many modals hold it, and the inline styles to give back. */
+/*********************************************************
+ * IScrollLock
+ *
+ * @description
+ * One locked element: how many modals hold it, and the inline styles to give back.
+ ********************************************************/
 export interface IScrollLock {
     count: number
     overflow: string

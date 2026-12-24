@@ -234,10 +234,14 @@
 	 * Modal = `retainFocus`, not `contained`, and covering the viewport. A
 	 * dialog embedded in a box of the page never steals the focus of the rest
 	 * of it (#1698): focus only moves in when it comes from its own activator.
+	 *
+	 * @description
+	 * Focus goes to the element carrying the dialog role, so it is announced.
+	 * The enter transition keeps the panel `visibility: hidden` for two frames,
+	 * where `focus()` is a no-op: it is retried on the next ones.
 	 ********************************************************/
 	const overlayContent = () => origamOverlayRef.value?.contentEl as HTMLElement | undefined
 
-	// The element that carries the dialog role, so it is announced on focus.
 	const dialogElement = () => {
 		const content = overlayContent()
 
@@ -250,8 +254,6 @@
 		return props.retainFocus && !props.contained && !!root && coversViewport(root)
 	}
 
-	// The enter transition keeps the panel `visibility: hidden` for two frames,
-	// where `focus()` is a no-op: retry on the next ones.
 	const focusDialog = (framesLeft = 5) => {
 		const el = dialogElement()
 

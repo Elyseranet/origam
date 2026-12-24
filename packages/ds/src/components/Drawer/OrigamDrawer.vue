@@ -307,7 +307,12 @@
 		if (rootEl.value) trapFocus(e, rootEl.value)
 	}
 
-	// #2052 — a modal drawer filling the viewport locks the page behind it.
+	/*********************************************************
+	 * Scroll lock — #2052
+	 *
+	 * @description
+	 * #2052 — a modal drawer filling the viewport locks the page behind it.
+	 ********************************************************/
 	const scrimRef = ref<InstanceType<typeof OrigamOverlayScrim>>()
 
 	if (IN_BROWSER) {

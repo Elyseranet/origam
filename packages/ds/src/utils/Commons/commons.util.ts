@@ -560,23 +560,24 @@ export function focusableChildren (el: Element, filterByTabIndex = true) {
     return [...el.querySelectorAll(targets)] as Array<HTMLElement>
 }
 
-/**
+/*********************************************************
+ * ownsKey
+ *
+ * @description
  * Whether the element bound to the listener is itself the target: a key that
  * bubbles up from a focusable descendant (slot content) belongs to it (#614, #2050).
- *
- * @param e …
- */
+ ********************************************************/
 export function ownsKey (e: Event) {
     return e.target === e.currentTarget
 }
 
-/**
+/*********************************************************
+ * trapFocus
+ *
+ * @description
  * Keeps `Tab` inside `el`, looping in both directions. `el` itself holding the
  * focus counts as "outside"; with nothing focusable it keeps the focus (#1454, #2051).
- *
- * @param e  …
- * @param el …
- */
+ ********************************************************/
 export function trapFocus (e: KeyboardEvent, el: HTMLElement) {
     if (e.key !== KEYBOARD_VALUES.TAB) return
 
@@ -594,12 +595,13 @@ export function trapFocus (e: KeyboardEvent, el: HTMLElement) {
     }
 }
 
-/**
+/*********************************************************
+ * coversViewport
+ *
+ * @description
  * Whether a layer fills the whole viewport, i.e. is not confined to a box of
  * the page (`contained`, or `attach` into a containing block).
- *
- * @param el …
- */
+ ********************************************************/
 export function coversViewport (el: Element) {
     const rect = el.getBoundingClientRect()
 

@@ -330,6 +330,7 @@
         "String"
       ],
       "required": false,
+      "defaultValue": 250,
       "hasFactoryDefault": false,
       "control": "text",
       "source": "types"

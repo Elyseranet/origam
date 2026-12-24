@@ -155,7 +155,12 @@
 	 * Props, emits, slots, and ref to the inner OrigamDialog.
 	 ********************************************************/
 	const props = withDefaults(defineProps<IDialogConfirmationProps>(), {
-		// #2054 — left `undefined` (not coerced to `false`) so OrigamDialog's own defaults apply.
+		/*********************************************************
+		 * Dialog booleans — #2054
+		 *
+		 * @description
+		 * #2054 — left `undefined` (not coerced to `false`) so OrigamDialog's own defaults apply.
+		 ********************************************************/
 		openOnClick: undefined,
 		scrim: undefined,
 		retainFocus: undefined,

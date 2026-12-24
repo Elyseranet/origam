@@ -73,11 +73,15 @@
 
 	/*********************************************************
 	 * Global
+	 *
+	 * @description
+	 * #2055 (WCAG 2.1.1 / 1.4.13) — `closeDelay` leaves the pointer the time to
+	 * cross the offset to the content. `openOnFocus` stays `undefined` (Vue would
+	 * coerce it to `false`) so keyboard focus shows what hover shows.
 	 ********************************************************/
 
 	const props = withDefaults(defineProps<ITooltipProps>(), {
 		closeOnBack: false,
-		// #2055 — WCAG 1.4.13: long enough for the pointer to cross the offset to the content.
 		closeDelay: 250,
 		location: INLINE.RIGHT,
 		locationStrategy: LOCATION_STRATEGIES.CONNECTED,
@@ -85,7 +89,6 @@
 		minWidth: 0,
 		offset: 10,
 		openOnClick: false,
-		// #2055 — `undefined`, or Vue coerces the absent boolean to `false`; see `overlayProps`.
 		openOnFocus: undefined,
 		openOnHover: true,
 		origin: 'auto',
@@ -185,7 +188,6 @@
 	const overlayProps = computed(() => {
 		return {
 			...pickPassed(filterPropsOf(OrigamOverlay, props, ['activatorProps', 'class', 'style', 'modelValue', 'location', 'origin', 'transition', 'disableGlobalStack', 'absolute', 'persistent', 'id']), wasPropPassed, OrigamOverlay),
-			// Keyboard focus shows what hover shows, unless the consumer says otherwise.
 			openOnFocus: props.openOnFocus ?? props.openOnHover
 		}
 	})
