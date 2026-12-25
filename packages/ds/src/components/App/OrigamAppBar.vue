@@ -297,7 +297,8 @@
 	 *
 	 * @description
 	 * Composes layout item styles and active modifier class. The layout
-	 * writes `z-index` inline, so `--origam-app-bar---z-index` is read here.
+	 * writes `z-index` inline, so `--origam-app-bar---z-index` is read here; without
+	 * a layout there is none, and the toolbar value is the fallback.
 	 ********************************************************/
 	const appBarStyles = computed(() => {
 		const itemStyles = layoutItemStyles.value as Record<string, unknown>
@@ -305,7 +306,7 @@
 		return [
 			{
 				...itemStyles,
-				'z-index': `var(--origam-app-bar---z-index, ${itemStyles['z-index']})`
+				'z-index': `var(--origam-app-bar---z-index, ${itemStyles['z-index'] ?? 'var(--origam-toolbar---z-index)'})`
 			},
 			ssrBootStyles.value,
 			props.style

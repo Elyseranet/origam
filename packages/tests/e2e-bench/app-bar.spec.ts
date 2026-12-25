@@ -37,6 +37,14 @@ test.describe('OrigamAppBar — CSS variables', () => {
 		})
 	}
 
+	test('outside a layout, an app bar keeps the toolbar z-index', async ({ page }) => {
+		await openBench(page, instance('test:AppBarOrphan'))
+		const toolbar = await read(page, '.origam-toolbar:not(.origam-app-bar)', 'z-index')
+
+		expect(toolbar).not.toBe('auto')
+		expect(await read(page, '.origam-app-bar', 'z-index')).toBe(toolbar)
+	})
+
 	test('a toolbar nested in an app bar does not take its variables', async ({ page }) => {
 		await openBench(page, instance('OrigamAppBar', { title: 'T' }))
 		await theme(page, 'background-color', 'rgb(255, 0, 0)')
