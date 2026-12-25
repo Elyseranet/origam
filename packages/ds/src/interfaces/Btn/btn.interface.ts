@@ -48,8 +48,6 @@ import type {
  *  wider than `IIconProps.icon?: TIcon`.  Pulling the two status props in
  *  directly avoids the TS2430 incompatible-extends error. */
 export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IBackdropProps, IOpacityProps, IBorderProps, IDensityProps, IDimensionProps, IElevationProps, IRoundedProps, ITagProps, ISizeProps, ILinkProps, IRippleProps, IControlLoaderProps, IPositionProps, ILocationProps, IGroupItemProps, IPaddingProps, IMarginProps, IAdjacentProps, IHoverProps, IActiveProps, IActionVariantProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
-    /** @deprecated Use `elevation="none"` instead: `flat` only removes the shadow, whatever the variant. */
-    flat?: boolean,
     /** Pass `true` to activate icon-only mode; pass a `TIcon` value to set the icon. */
     icon?: boolean | TIcon
     /*********************************************************

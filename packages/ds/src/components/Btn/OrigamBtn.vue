@@ -141,7 +141,7 @@
 		lang="ts"
 		setup
 >
-	import { computed, StyleValue, toRef, useAttrs, useSlots, watchEffect, defineAsyncComponent } from 'vue'
+	import { computed, StyleValue, useAttrs, useSlots, watchEffect, defineAsyncComponent } from 'vue'
 	import type { ComputedRef, ExtractPropTypes } from 'vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 	import OrigamProgress from '../Progress/OrigamProgress.vue'
@@ -336,7 +336,7 @@
 		paddingClasses, paddingStyles,
 		marginClasses, marginStyles,
 		opacityClasses, opacityStyles,
-	} = useStateEffect(props, isHover, isActive as ComputedRef<boolean>, hoverState, activeState, isDisabled, {flat: toRef(props, 'flat'), isPreset})
+	} = useStateEffect(props, isHover, isActive as ComputedRef<boolean>, hoverState, activeState, isDisabled, {isPreset})
 	const {backdropClasses, backdropStyles} = useBackdrop(props)
 	const {variantClasses} = useVariant(props)
 	const {
@@ -545,7 +545,6 @@
 				'origam-btn--active': isActive.value,
 				'origam-btn--block': props.block,
 				'origam-btn--disabled': isDisabled.value,
-				'origam-btn--flat': props.flat,
 				'origam-btn--icon': !!props.icon,
 				'origam-btn--no-overlay': !props.overlay,
 				[`origam-btn--spinner-${spinnerHost.value}`]: isLoading.value,

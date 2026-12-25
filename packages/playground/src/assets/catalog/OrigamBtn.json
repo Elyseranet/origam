@@ -5,16 +5,6 @@
   "label": "Btn",
   "props": [
     {
-      "name": "flat",
-      "label": "flat",
-      "tsType": "boolean | undefined",
-      "runtimeType": "Boolean",
-      "required": false,
-      "hasFactoryDefault": false,
-      "control": "switch",
-      "source": "types"
-    },
-    {
       "name": "icon",
       "label": "icon",
       "tsType": "boolean | TIcon | undefined",
