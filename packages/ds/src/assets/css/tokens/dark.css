@@ -436,6 +436,10 @@
   --origam-selection-control---color-disabled: var(--origam-color__text---disabled);
   --origam-selection-control---color-error: var(--origam-color__feedback--danger---fgSubtle);
   --origam-selection-control__label---color: var(--origam-color__text---primary);
+  --origam-radio-group--segmented---border-color: var(--origam-color__border---default);
+  --origam-radio-group__segment---background-color-checked: var(--origam-color__action--primary---bg);
+  --origam-radio-group__segment---color: var(--origam-color__text---primary);
+  --origam-radio-group__segment---color-checked: var(--origam-color__action--primary---fg);
   --origam-selection-control__label---color-error: var(--origam-color__feedback--danger---fgSubtle);
   --origam-selection-control__icon---color-error: var(--origam-color__feedback--danger---fgSubtle, #B91C1C);
   --origam-file-field__dropzone---color: var(--origam-color__border---default);
@@ -1133,6 +1137,10 @@
     --origam-selection-control---color-disabled: var(--origam-color__text---disabled);
     --origam-selection-control---color-error: var(--origam-color__feedback--danger---fgSubtle);
     --origam-selection-control__label---color: var(--origam-color__text---primary);
+    --origam-radio-group--segmented---border-color: var(--origam-color__border---default);
+    --origam-radio-group__segment---background-color-checked: var(--origam-color__action--primary---bg);
+    --origam-radio-group__segment---color: var(--origam-color__text---primary);
+    --origam-radio-group__segment---color-checked: var(--origam-color__action--primary---fg);
     --origam-selection-control__label---color-error: var(--origam-color__feedback--danger---fgSubtle);
     --origam-selection-control__icon---color-error: var(--origam-color__feedback--danger---fgSubtle, #B91C1C);
     --origam-file-field__dropzone---color: var(--origam-color__border---default);

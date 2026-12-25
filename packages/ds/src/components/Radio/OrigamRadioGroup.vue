@@ -36,6 +36,8 @@
 							v-model="model"
 							:aria-describedby="messagesId"
 							:aria-labelledby="groupLabelledBy"
+							:class="trackClasses"
+							:style="trackStyles"
 							:disabled="isDisabled"
 							:items="items"
 							:multiple="false"
@@ -75,10 +77,16 @@
 	import OrigamRadio from './OrigamRadio.vue'
 	import OrigamSelectionControlGroup from '../SelectionControl/OrigamSelectionControlGroup.vue'
 
+	import { useBorder } from '../../composables/Commons/border.composable'
+	import { useColor } from '../../composables/Commons/color.composable'
+	import { useElevation } from '../../composables/Commons/elevation.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
+	import { useRounded } from '../../composables/Commons/rounded.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
+
+	import { RADIO_GROUP_CHECKED_TOKENS, RADIO_GROUP_TRACK_PROP_REGEX, RADIO_GROUP_TRACK_TOKENS } from '../../consts/Radio/radio-group.const'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
 
@@ -89,6 +97,7 @@
 	import { filterInputAttrs } from '../../utils/Input/input.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
 	import { omitUndefined } from '../../utils/Commons/commons.util'
+	import { renameDeclarations } from '../../utils/Radio/radio-group.util'
 
 	/*********************************************************
 	 * Global
@@ -196,13 +205,17 @@
 	 ********************************************************/
 	const [rootAttrs, controlAttrs] = filterInputAttrs(attrs)
 	const inputProps = computed(() => {
+		const inherited = filterPropsOf(OrigamInput, props, ['modelValue', 'id', 'focused', 'style', 'class'])
+
 		return {
-			...filterPropsOf(OrigamInput, props, ['modelValue', 'id', 'focused', 'style', 'class']),
+			...(props.segmented ? Object.fromEntries(Object.entries(inherited).filter(([key]) => !RADIO_GROUP_TRACK_PROP_REGEX.test(key))) : inherited),
 			...(wasPropPassed('focused') ? {focused: props.focused} : {})
 		}
 	})
 	const controlProps = computed(() => {
-		return pickPassed(filterPropsOf(OrigamSelectionControlGroup, props, ['modelValue', 'id', 'style', 'class', 'readonly', 'disabled', 'type', 'multiple', 'items']), wasPropPassed)
+		const excluded = ['modelValue', 'id', 'style', 'class', 'readonly', 'disabled', 'type', 'multiple', 'items']
+
+		return pickPassed(filterPropsOf(OrigamSelectionControlGroup, props, props.segmented ? [...excluded, 'color'] : excluded), wasPropPassed)
 	})
 	// Radios inherit the group's visual props through the
 	// `<origam-defaults-provider :defaults="radioDefaults">` wrapper. Reading
@@ -223,8 +236,8 @@
 	const wasPropPassed = usePassedProps(props)
 	const radioDefaults = computed(() => ({
 		'origam-radio': omitUndefined({
-			color: wasPropPassed('color') ? props.color : undefined,
-			bgColor: wasPropPassed('bgColor') ? props.bgColor : undefined,
+			color: !props.segmented && wasPropPassed('color') ? props.color : undefined,
+			bgColor: !props.segmented && wasPropPassed('bgColor') ? props.bgColor : undefined,
 			density: wasPropPassed('density') ? props.density : undefined,
 			size: wasPropPassed('size') ? props.size : undefined
 		})
@@ -232,6 +245,41 @@
 
 	const items = computed(() => {
 		return props.items ?? []
+	})
+
+	/*********************************************************
+	 * Segmented track (#1127)
+	 *
+	 * @description
+	 * `color` tints the checked segment through tokens, so CSS alone follows the choice. `bgColor`, `border`,
+	 * `rounded` and `elevation` shape the track. Without `segmented` they stay on the field, as before.
+	 ********************************************************/
+	const {colorStyles: checkedColorStyles} = useColor(computed(() => ({background: props.color})))
+	const {colorStyles: trackColorStyles} = useColor(computed(() => ({background: props.bgColor})))
+	const {borderClasses, borderStyles} = useBorder(props)
+	const {roundedClasses, roundedStyles} = useRounded(props)
+	const {elevationClasses, elevationStyles} = useElevation(props)
+
+	const trackClasses = computed(() => {
+		if (!props.segmented) return undefined
+
+		return [
+			{'origam-radio-group__track--filled': props.bgColor},
+			borderClasses.value,
+			roundedClasses.value,
+			elevationClasses.value
+		]
+	})
+	const trackStyles = computed(() => {
+		if (!props.segmented) return undefined
+
+		return [
+			...renameDeclarations(checkedColorStyles.value, RADIO_GROUP_CHECKED_TOKENS),
+			...renameDeclarations(trackColorStyles.value, RADIO_GROUP_TRACK_TOKENS),
+			...borderStyles.value,
+			...roundedStyles.value,
+			...elevationStyles.value
+		] as StyleValue
 	})
 
 	/*********************************************************
@@ -319,6 +367,19 @@
 			border-color: var(--origam-color__feedback--danger---fgSubtle);
 		}
 
+		// `rounded` values that only emit a class
+		:deep(.origam-selection-control-group.origam-radio-group--rounded) {
+			border-radius: var(--origam-radius---md);
+		}
+
+		:deep(.origam-selection-control-group.origam-radio-group--rounded-shaped) {
+			border-radius: var(--origam-radius---xl) 0;
+		}
+
+		:deep(.origam-selection-control-group.origam-radio-group--rounded-shaped-invert) {
+			border-radius: 0 var(--origam-radius---xl);
+		}
+
 		:deep(.origam-radio) {
 			flex: 1 1 auto;
 			min-width: 0;
@@ -380,6 +441,7 @@
 
 		:deep(.origam-selection-control:has(input:checked)) {
 			background-color: var(--origam-radio-group__segment---background-color-checked);
+			background-image: var(--origam-radio-group__segment---background-image-checked);
 			color: var(--origam-radio-group__segment---color-checked);
 		}
 
@@ -389,6 +451,8 @@
 			outline-offset: calc(-2 * var(--origam-border__width---2, 2px));
 		}
 
+		// on a `bgColor` track the focus token may vanish: the paired text colour does not
+		:deep(.origam-radio-group__track--filled .origam-selection-control:has(input:focus-visible)),
 		:deep(.origam-selection-control:has(input:checked:focus-visible)) {
 			outline-color: currentColor;
 		}

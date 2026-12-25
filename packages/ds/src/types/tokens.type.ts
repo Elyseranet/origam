@@ -2582,6 +2582,7 @@ export type TTokenName =
   | '--origam-radio-group--segmented---border-color'
   | '--origam-radio-group--segmented---border-radius'
   | '--origam-radio-group__segment---background-color-checked'
+  | '--origam-radio-group__segment---background-image-checked'
   | '--origam-radio-group__segment---color'
   | '--origam-radio-group__segment---color-checked'
   | '--origam-radio-group__segment---height'
