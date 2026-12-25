@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.52.0',
+        date: '2026-12-25',
+        type: 'minor',
+        breaking: true,
+        summaryKey: 'changelog.versions.v2520.summary',
+        summaryFallback: '4 additions, 3 fixes and 2 breaking or removed items. See the full changelog for detail.',
+        highlights: [
+            { type: 'deprecated', textKey: 'changelog.versions.v2520.h1', textFallback: 'le variant d\'OrigamBtn et d\'OrigamBtnGroup est un preset de props' },
+            { type: 'deprecated', textKey: 'changelog.versions.v2520.h2', textFallback: 'trois variables CSS audio sont retirées' },
+            { type: 'added', textKey: 'changelog.versions.v2520.h3', textFallback: 'OrigamBtn : la prop opacity (#1027).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2520.h4', textFallback: 'OrigamBracket : les en-têtes, la diagonale et les survols suivent les couleurs du thème, et sont lisibles en mode sombre.' },
+            { type: 'added', textKey: 'changelog.versions.v2520.h5', textFallback: 'OrigamBtn et OrigamBtnGroup : les props backdropBlur et backdropFilter (#1027).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2520.h6', textFallback: 'La liste d\'OrigamSelect porte le nom du champ quand il vient d\'un <label for> extérieur (#2061).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.51.0',
         date: '2026-12-24',
         type: 'minor',
