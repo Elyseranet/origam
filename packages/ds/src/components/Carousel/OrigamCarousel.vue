@@ -358,7 +358,7 @@
 					onClick: () => group.select(item.id, true),
 					icon: props.delimiterIcon,
 					rounded: 'var(--origam-btn---border-radius-icon, 50%)',
-					bgColor: props.bgColor,
+					...(props.bgColor ? {bgColor: props.bgColor} : {}),
 					...(props.color ? {color: props.color} : {}),
 					size: SIZES.SMALL,
 					density: DENSITY.COMPACT
@@ -418,6 +418,14 @@
 	})
 	const {id, css, load, isLoaded, unload} = useStyle(carouselStyles, () => props.id)
 
+
+	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-carousel__controls-item---center-color`: falls back to
+	 * `currentColor`, resolved on the element.
+	 ********************************************************/
 
 	/*********************************************************
 	 * Expose

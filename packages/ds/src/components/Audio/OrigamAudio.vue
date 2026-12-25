@@ -1200,7 +1200,7 @@
 		border-radius: var(--origam-audio---border-radius, var(--origam-radius---lg, 12px));
 		color: var(--origam-audio---color, var(--origam-color__text---primary));
 		background-color: var(--origam-audio---background-color, var(--origam-color__surface---raised));
-		accent-color: var(--origam-audio---accent-color, var(--origam-color__action--primary---bg));
+		accent-color: var(--origam-audio---accent-color, var(--origam-color__accent---base));
 		border: var(--origam-audio---border-width, 1px) solid var(--origam-audio---border-color, var(--origam-color__border---subtle));
 		box-shadow: var(--origam-audio---box-shadow, 0px 1px 3px 0px rgba(0, 0, 0, 0.06), 0px 1px 2px -1px rgba(0, 0, 0, 0.06));
 
@@ -1276,9 +1276,6 @@
 		 *     declaree est une AUTRE couleur ;
 		 *   · `__body---gap` (space---3), `__compact---body-gap` (space---2) —
 		 *     aucune classe `.origam-audio__body` dans le template ;
-		 *   · `__transport---btn-icon-size` (20px) — la taille livree pour les
-		 *     boutons de la rangee est 16px (`__btn---icon-size`, cable), et le
-		 *     bloc `&__transport` est de toute facon un selecteur mort.
 		 */
 		&__cover {
 			@at-root :global(#{&}) {
@@ -1495,114 +1492,6 @@
 			color: var(--origam-audio__waveform---color, color-mix(in srgb, currentColor 50%, transparent));
 		}
 
-		/*
-		 * ⛔ #594 — SELECTEURS MORTS, mesure du 2026-09-27. Ni
-		 * `.origam-audio__transport`, ni `__nav-btn`, ni `__play-btn`, ni
-		 * `__time`, ni `__spacer`, ni `__volume`, ni `__cast`, ni `__config`
-		 * n existent dans le template : la barre de transport a ete remplacee
-		 * par `OrigamMediaController` (`.origam-audio__controller`, ligne 65),
-		 * et ces blocs sont restes. Verifie sur les 45 variants de la story
-		 * dans Chromium — `document.querySelector` renvoie `null` partout.
-		 *
-		 * Consequence pour la campagne C2 : les tokens que ces regles lisent
-		 * (`__transport---min-height`, les quatre `__nav-btn---*`,
-		 * `__play-btn---color`, `__play-btn---icon-size`, `__time---color`)
-		 * sont LAISSES non declares a dessein. Les declarer ne deplacerait
-		 * aucun pixel — precisement parce que rien ne matche — mais graverait
-		 * dans le canal public des noms qu un theme pourrait regler sans
-		 * jamais rien voir changer. Ils restent en baseline
-		 * `token-var-channels.json` jusqu a ce que ces blocs soient soit
-		 * supprimes, soit recables sur le controleur (cf. #578).
-		 *
-		 * Meme cas une trentaine de lignes plus bas pour `&__playlist-artist`.
-		 */
-		&__transport {
-			@at-root :global(#{&}) {
-				display: flex;
-				align-items: center;
-				gap: var(--origam-audio__transport---gap, 8px);
-				min-height: var(--origam-audio__transport---min-height, 48px);
-			}
-		}
-
-		&__nav-btn {
-			@at-root :global(#{&}) {
-				all: unset;
-				box-sizing: border-box;
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				width: var(--origam-audio__nav-btn---size, 32px);
-				height: var(--origam-audio__nav-btn---size, 32px);
-				border-radius: var(--origam-audio__nav-btn---border-radius, 50%);
-				cursor: pointer;
-				color: var(--origam-audio__nav-btn---color, inherit);
-				opacity: 0.85;
-				transition: background-color 120ms ease, opacity 120ms ease, transform 120ms ease;
-			}
-
-			&:hover,
-			&:focus-visible {
-				opacity: 1;
-				background-color: var(--origam-audio__nav-btn---hover-background-color, color-mix(in srgb, currentColor 8%, transparent));
-			}
-
-			&:active {
-				transform: scale(0.92);
-			}
-
-			&--active {
-				color: var(--origam-audio---accent-color, var(--origam-color__accent---base));
-				opacity: 1;
-				background-color: var(--origam-audio__nav-btn--active---background-color, color-mix(in srgb, var(--origam-audio---accent-color, var(--origam-color__accent---base)) 18%, transparent));
-				position: relative;
-
-				&::after {
-					content: '';
-					position: absolute;
-					bottom: 3px;
-					left: 50%;
-					transform: translateX(-50%);
-					width: 4px;
-					height: 4px;
-					border-radius: 50%;
-					background: var(--origam-audio---accent-color, var(--origam-color__accent---base));
-					pointer-events: none;
-				}
-			}
-
-			&--loop-one {
-				color: var(--origam-audio---accent-color, var(--origam-color__accent---base));
-			}
-		}
-
-		&__play-btn {
-			@at-root :global(#{&}) {
-				--origam-media-play-btn---size: var(--origam-audio__play-btn---size, 48px);
-				--origam-media-play-btn---icon-size: var(--origam-audio__play-btn---icon-size, 24px);
-				--origam-media-play-btn---color: var(--origam-audio__play-btn---color, var(--origam-audio---accent-color, var(--origam-color__accent---base)));
-			}
-		}
-
-		&__time {
-			@at-root :global(#{&}) {
-				--origam-media-time-label---color: var(--origam-audio__time---color, inherit);
-			}
-		}
-
-		&__spacer {
-			@at-root :global(#{&}) {
-				flex: 1 1 auto;
-				min-width: 0;
-			}
-		}
-
-		&__volume,
-		&__cast,
-		&__config {
-			flex: 0 0 auto;
-		}
-
 		&__loading {
 			@at-root :global(#{&}) {
 				display: inline-flex;
@@ -1773,24 +1662,6 @@
 				:deep(.origam-list-item__title) {
 					color: inherit;
 				}
-			}
-		}
-
-		/*
-		 * ⛔ #594 — SELECTEUR MORT : aucune `.origam-audio__playlist-artist`
-		 * dans le template (la ligne de playlist rend un `OrigamListItem`,
-		 * dont le sous-titre porte `.origam-list-item__subtitle`, cable juste
-		 * au-dessus). `--origam-audio__playlist-artist---color` reste donc non
-		 * declare, pour la meme raison que le bloc `&__transport` : un canal
-		 * qui ne peint rien ne doit pas entrer dans la feuille publique.
-		 */
-		&__playlist-artist {
-			@at-root :global(#{&}) {
-				color: var(--origam-audio__playlist-artist---color, var(--origam-color__text---secondary));
-				font-size: 12px;
-				white-space: nowrap;
-				overflow: hidden;
-				text-overflow: ellipsis;
 			}
 		}
 

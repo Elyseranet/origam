@@ -302,11 +302,13 @@
   --origam-otp-input-field__cell---border-color-filled: var(--origam-color__border---strong);
   --origam-otp-input-field__cell---border-color-focused: var(--origam-color__border---focus);
   --origam-otp-input-field__cell---border-color-error: var(--origam-color__feedback--danger---border);
+  --origam-otp-input-field---error-color: var(--origam-color__feedback--danger---fgSubtle);
   --origam-selection-control---color: var(--origam-color__text---primary);
   --origam-selection-control---color-disabled: var(--origam-color__text---disabled);
   --origam-selection-control---color-error: var(--origam-color__feedback--danger---fgSubtle);
   --origam-selection-control__label---color: var(--origam-color__text---primary);
   --origam-selection-control__label---color-error: var(--origam-color__feedback--danger---fgSubtle);
+  --origam-selection-control__icon---color-error: var(--origam-color__feedback--danger---fgSubtle, #B91C1C);
   --origam-file-field__dropzone---color: var(--origam-color__border---default);
   --origam-file-field__dropzone---color-hover: var(--origam-color__border---strong);
   --origam-file-field__dropzone--dragging---background-color: var(--origam-color__feedback--info---bgSubtle);
@@ -385,6 +387,7 @@
   --origam-table__header-cell---border-bottom-color: var(--origam-color__border---default);
   --origam-table__cell---border-color: var(--origam-color__border---subtle);
   --origam-table__row---hover-background-color: var(--origam-color__surface---sunken);
+  --origam-table__caption---color: var(--origam-color__text---secondary);
   --origam-infinite-scroll__loader---color: var(--origam-color__action--primary---bg);
   --origam-infinite-scroll__empty---color: var(--origam-color__text---secondary);
   --origam-breadcrumb---color: var(--origam-color__text---primary);
@@ -733,6 +736,7 @@
   --origam-data-table-row---background-color: var(--origam-color__surface---default);
   --origam-data-table-row---color: var(--origam-color__text---primary);
   --origam-data-table-row--hover---background-color: var(--origam-color__surface---overlay);
+  --origam-select__selection---color: var(--origam-color__text---secondary);
 }
 /* #1972 — mode-independent tokens: declared on the root ONLY (see header) */
 :root {
@@ -832,6 +836,10 @@
   --origam-btn---border-width-ghost: var(--origam-border__width---thin);
   --origam-btn---border-compensation: 0px;
   --origam-btn---backdrop-filter-ghost: blur(8px);
+  --origam-btn---background-color-ghost: initial;
+  --origam-btn---border-color-ghost: initial;
+  --origam-btn---box-shadow-ghost: initial;
+  --origam-btn--ghost---color: initial;
   --origam-btn---transition-duration: var(--origam-motion__duration---slow);
   --origam-btn---transition-easing: var(--origam-motion__easing---standard);
   --origam-btn-group---border-width: var(--origam-btn---border-width, 0);
@@ -1048,6 +1056,8 @@
   --origam-avatar__wrapper---margin-inline-end: var(--origam-space---0);
   --origam-avatar__image---width: 100%;
   --origam-avatar__image---height: 100%;
+  --origam-avatar---display: inline-flex;
+  --origam-avatar---vertical-align: middle;
   --origam-avatar-group---flex-direction: row;
   --origam-avatar-group---position: relative;
   --origam-avatar-group---density: 0px;
@@ -1177,6 +1187,7 @@
   --origam-alert__text---word-break: normal;
   --origam-alert__text---word-wrap: break-word;
   --origam-alert__underlay---border-radius: var(--origam-radius---sm);
+  --origam-alert---border-width: 0;
   --origam-snackbar---z-index: var(--origam-zIndex---toast);
   --origam-snackbar---margin: var(--origam-space---2);
   --origam-snackbar---position: fixed;
@@ -1199,6 +1210,9 @@
   --origam-snackbar--multi-line---wrapper-min-height: 68px;
   --origam-snackbar--vertical---actions-margin-bottom: var(--origam-space---2);
   --origam-snackbar--absolute---z-index: var(--origam-zIndex---raised);
+  --origam-snackbar__timer---height: 3px;
+  --origam-snackbar__timer-bar---opacity: 0.5;
+  --origam-snackbar__timer-bar---opacity-status: 0.7;
   --origam-snackbar-item---backdrop-filter: none;
   --origam-snackbar-item---gap: var(--origam-space---3);
   --origam-snackbar-item---min-width: 288px;
@@ -1484,6 +1498,8 @@
   --origam-sheet__handle---height: 4px;
   --origam-sheet__handle---border-radius: var(--origam-radius---full);
   --origam-sheet__handle---margin-block: var(--origam-space---2);
+  --origam-sheet---border-radius-rounded: 16px;
+  --origam-sheet---border-width: 0;
   --origam-system-bar---display: flex;
   --origam-system-bar---flex: 1 1 auto;
   --origam-system-bar---align-items: center;
@@ -1510,6 +1526,7 @@
   --origam-system-bar---border-start-end-radius: var(--origam-radius---none);
   --origam-system-bar---border-end-start-radius: var(--origam-radius---none);
   --origam-system-bar---border-end-end-radius: var(--origam-radius---none);
+  --origam-system-bar---box-sizing: border-box;
   --origam-confirm-wrapper---padding-start: var(--origam-space---2);
   --origam-confirm-wrapper---padding-end: var(--origam-space---2);
   --origam-confirm-wrapper---padding-top: var(--origam-space---2);
@@ -1610,6 +1627,7 @@
   --origam-label---transition-easing: var(--origam-motion__easing---standard);
   --origam-label__floating---font-size: 0.75em;
   --origam-label__floating---visibility: hidden;
+  --origam-label---transition-property: color;
   --origam-messages---color: currentColor;
   --origam-messages---font-size: 12px;
   --origam-messages---min-height: 14px;
@@ -1646,6 +1664,8 @@
   --origam-otp-input-field__cell---font-size: var(--origam-font__size---2xl);
   --origam-otp-input-field__cell---text-align: center;
   --origam-otp-input-field__cell---outline: none;
+  --origam-otp-input-field__cell---border: none;
+  --origam-otp-input-field__details---padding-inline: 4px;
   --origam-selection-control---opacity-disabled: var(--origam-opacity---50);
   --origam-selection-control---density: 0px;
   --origam-selection-control---transition-duration: var(--origam-motion__duration---medium);
@@ -1695,6 +1715,7 @@
   --origam-file-field__dropzone--has-file---gap: var(--origam-space---3);
   --origam-file-field__dropzone---padding-block: var(--origam-space---6);
   --origam-file-field__dropzone---gap-deck: var(--origam-space---2);
+  --origam-file-field---inline-counter-margin: 8px;
   --origam-file-field-dragndrop-item---gap: var(--origam-space---3);
   --origam-file-field-dragndrop-item---content-gap: var(--origam-space---1);
   --origam-file-field-dragndrop-item---actions-gap: var(--origam-space---1);
@@ -1928,6 +1949,7 @@
   --origam-dialog__fullscreen---border-radius: var(--origam-radius---none);
   --origam-dialog__fullscreen---max-width: 100%;
   --origam-dialog__fullscreen---max-height: 100%;
+  --origam-dialog---box-shadow: none;
   --origam-menu---backdrop-filter: none;
   --origam-menu---border-radius: var(--origam-radius---md);
   --origam-menu---box-shadow: var(--origam-shadow---lg);
@@ -2005,6 +2027,10 @@
   --origam-table__cell---border-bottom-width: var(--origam-table__cell---border-width);
   --origam-table__cell---border-width: var(--origam-border__width---thin);
   --origam-table__cell---border-top-width: var(--origam-border__width---0);
+  --origam-table--rounded---border-radius: 4px;
+  --origam-table__caption---font-size: 0.875rem;
+  --origam-table__caption---padding: 8px 16px;
+  --origam-table__caption---text-align: start;
   --origam-virtual-scroll---item-height: 48px;
   --origam-virtual-scroll---scroll-padding: var(--origam-space---0);
   --origam-virtual-scroll---transition-duration: var(--origam-motion__duration---fast);
@@ -2429,6 +2455,9 @@
   --origam-picker---z-index: var(--origam-zIndex---dropdown);
   --origam-picker---transition-duration: var(--origam-motion__duration---medium);
   --origam-picker---transition-timing-function: var(--origam-motion__easing---standard);
+  --origam-picker__actions---padding: 0 12px 12px;
+  --origam-picker__actions__btn---margin-inline-end: 8px;
+  --origam-picker__actions__btn---min-width: 48px;
   --origam-picker-title---color: currentColor;
   --origam-picker-title---font-size: 0.75rem;
   --origam-picker-title---font-weight: 400;
@@ -2548,6 +2577,7 @@
   --origam-slider-field--bare---track-background-color: color-mix(in srgb, currentColor 25%, transparent);
   --origam-slider-field--bare---track-thickness: 2px;
   --origam-slider-field--bare---track-thickness-active: 4px;
+  --origam-slider-field--pressed---transition: none;
   --origam-icon---color: currentColor;
   --origam-icon---transition-duration: var(--origam-motion__duration---fast);
   --origam-icon---transition-timing-function: var(--origam-motion__easing---standard);
@@ -2569,6 +2599,10 @@
   --origam-divider---opacity: var(--origam-opacity---100);
   --origam-divider__label---font-size: var(--origam-font__size---sm);
   --origam-divider__label---padding-inline: var(--origam-space---3);
+  --origam-divider---max-height: 100%;
+  --origam-divider---max-width: 100%;
+  --origam-divider--inset---margin-block-start: 8px;
+  --origam-divider--inset---margin-inline-start: 16px;
   --origam-title---font-family: var(--origam-font__family---sans);
   --origam-title---font-weight: var(--origam-font__weight---semibold);
   --origam-title---letter-spacing: var(--origam-font__letterSpacing---tight);
@@ -2620,6 +2654,9 @@
   --origam-parallax---background-color: rgba(0, 0, 0, 0);
   --origam-parallax__layer---will-change: transform;
   --origam-parallax__layer---transform-origin: center center;
+  --origam-parallax__layer---offset-x: 0px;
+  --origam-parallax__layer---offset-y: 0px;
+  --origam-parallax__layer---speed: 1;
   --origam-slide---transition-duration: var(--origam-motion__duration---medium);
   --origam-slide---transition-duration-reverse: var(--origam-motion__duration---medium);
   --origam-slide---transition-timing-function: var(--origam-motion__easing---standard);
@@ -2878,10 +2915,8 @@
   --origam-audio__title---font-weight: 700;
   --origam-audio__title---line-height: 1.25;
   --origam-audio__waveform---height: 48px;
-  --origam-audio__transport---gap: var(--origam-space---2);
-  --origam-audio__nav-btn---size: 32px;
-  --origam-audio__transport---btn-icon-size: 20px;
   --origam-audio__play-btn---size: 48px;
+  --origam-audio__play-btn---icon-size: 48px;
   --origam-audio--compact__cover---size: 48px;
   --origam-audio__compact---body-gap: var(--origam-space---2);
   --origam-audio--compact__metadata---gap: var(--origam-space---2);
@@ -2958,6 +2993,7 @@
   --origam-text-mask---font-style: initial;
   --origam-text-mask__animation---duration-default: 3s;
   --origam-text-mask__animation---easing-default: var(--origam-motion__easing---standard);
+  --origam-text-mask---letter-spacing: normal;
   --origam-empty-state---padding-block: var(--origam-space---10);
   --origam-empty-state---padding-inline: var(--origam-space---6);
   --origam-empty-state---padding-block-sm: var(--origam-space---6);
@@ -3010,6 +3046,7 @@
   --origam-calendar__agenda---padding: var(--origam-space---4);
   --origam-calendar__agenda---row-gap: var(--origam-space---3);
   --origam-calendar__agenda---day-font-weight: var(--origam-font__weight---semibold);
+  --origam-calendar__week-number---grid-template-columns: repeat(7, minmax(0, 1fr));
   --origam-chart---padding: var(--origam-space---3);
   --origam-chart---gap: var(--origam-space---3);
   --origam-chart__title---font-size: var(--origam-font__size---lg);
@@ -3257,4 +3294,6 @@
   --origam-transition--window-y-reverse-translate-enter-active---transition-timing-function: var(--origam-motion__easing---standard);
   --origam-transition--window-y-reverse-translate-leave-active---transition-duration: var(--origam-motion__duration---slow);
   --origam-transition--window-y-reverse-translate-leave-active---transition-timing-function: var(--origam-motion__easing---standard);
+  --origam-timeline-item---max-width: 240px;
+  --origam-timeline-item---min-width: 160px;
 }

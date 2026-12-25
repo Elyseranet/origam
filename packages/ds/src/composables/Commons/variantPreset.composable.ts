@@ -1,0 +1,44 @@
+import { usePassedProps } from './passedProps.composable'
+import { toDeclarations } from './style.composable'
+
+import { PRESET_DECLARATION_PROPS } from '../../consts/Commons/variant-preset.const'
+
+import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
+
+/*********************************************************
+ * useVariantPreset
+ *
+ * @description
+ * Lets a component paint a variant preset at the weight of a stylesheet rule
+ * (#1027). `useStyle` writes a `#id` rule, which outranks every class: a
+ * preset sent there would beat the CSS a wrapper or an application puts on
+ * the button, which the variant's own rule never did.
+ *
+ * @description
+ * `toPresetStyles` renames each declaration that carries a preset value to
+ * `--{name}---preset-{property}`, which the component's base rule reads. A
+ * declaration that comes from an explicit prop, a theme or a state override
+ * is left alone and stays inline.
+ *
+ * @description
+ * `isPreset(key)`: nobody passed that prop, so its value is the preset's.
+ ********************************************************/
+export function useVariantPreset (props: object, name = getCurrentInstanceName()) {
+    const wasPropPassed = usePassedProps(props)
+    const values = props as Record<string, unknown>
+
+    const isPreset = (key: string): boolean => !!values[key] && !wasPropPassed(key)
+
+    const toPresetStyles = (styles: unknown): Array<string> => toDeclarations(styles).map((declaration) => {
+        const separator = declaration.indexOf(': ')
+        const property = declaration.slice(0, separator).replace(`--${name}---`, '')
+        const value = declaration.slice(separator + 2)
+        const key = PRESET_DECLARATION_PROPS[property]
+
+        return key && isPreset(key) && String(values[key]).includes(value)
+            ? `--${name}---preset-${property}: ${value}`
+            : declaration
+    })
+
+    return {isPreset, toPresetStyles, wasPropPassed}
+}

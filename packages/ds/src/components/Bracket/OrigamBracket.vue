@@ -992,6 +992,16 @@
 	})
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-bracket-connector---stroke-color{,-winner}` and
+	 * `--origam-bracket-round-robin---cell-background-diag`: optional
+	 * overrides that follow another token when unset. A `:root`
+	 * declaration would freeze them.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 ********************************************************/
 	defineExpose({
@@ -1166,18 +1176,12 @@
 			}
 		}
 
-		// ⛔ `--origam-bracket-round-robin---header-background` and
-		// `---cell-background-diag` LEFT UNDECLARED (#592): both fall back to
-		// `--origam-color__surface---subtle`, a name no token sheet declares (the DS
-		// has `sunken`, not `subtle`), so the literal `#f5f5f5` is what paints — in
-		// dark mode too. Choosing the replacement is a design decision, not a
-		// rename; see the note in OrigamBracketMatch.vue.
-		//
-		// NOTE also: no Variant of any Bracket story renders the round-robin layout,
-		// so these two channels have never been exercised by a spec either.
+		// `--origam-bracket-round-robin---header-background` and
+		// `---cell-background-diag` stay undeclared: optional overrides that
+		// follow `--origam-color__surface---sunken` when unset (#598).
 		&__rr-corner {
 			@at-root :global(#{&}) {
-				background: var(--origam-bracket-round-robin---header-background, var(--origam-color__surface---subtle, #f5f5f5));
+				background: var(--origam-bracket-round-robin---header-background, var(--origam-color__surface---sunken, #f5f5f5));
 			}
 		}
 
@@ -1187,7 +1191,7 @@
 				align-items: center;
 				justify-content: center;
 				padding: 8px 12px;
-				background: var(--origam-bracket-round-robin---header-background, var(--origam-color__surface---subtle, #f5f5f5));
+				background: var(--origam-bracket-round-robin---header-background, var(--origam-color__surface---sunken, #f5f5f5));
 				color: var(--origam-bracket-round-robin---header-color, var(--origam-color__text---secondary, rgba(0, 0, 0, 0.66)));
 				font-size: 0.8125rem;
 				font-weight: 600;
@@ -1215,20 +1219,20 @@
 			}
 
 			&--diag {
-				background: var(--origam-bracket-round-robin---cell-background-diag, var(--origam-color__surface---subtle, #f5f5f5));
+				background: var(--origam-bracket-round-robin---cell-background-diag, var(--origam-color__surface---sunken, #f5f5f5));
 				color: var(--origam-color__text---tertiary, rgba(0, 0, 0, 0.4));
 			}
 
 			&--winner {
 				font-weight: 600;
-				color: var(--origam-color__action--primary---fg, #1976d2);
+				color: var(--origam-color__action--primary---fgSubtle, #1976d2);
 			}
 
 			&--clickable {
 				cursor: pointer;
 
 				&:hover {
-					background: var(--origam-color__surface---elevated, #fafafa);
+					background: var(--origam-color__surface---raised, #fafafa);
 				}
 			}
 		}

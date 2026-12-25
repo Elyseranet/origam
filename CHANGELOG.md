@@ -16,6 +16,31 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.52.0] - 2026-12-25
+
+### ⚠️ BREAKING — le `variant` d'`OrigamBtn` et d'`OrigamBtnGroup` est un preset de props
+
+Les classes `origam-btn--variant-*` et `origam-btn-group--variant-*` sont toujours posées, mais ne portent plus de style (#1027).
+
+- Une prop explicite (`bgColor`, `border`, `elevation`, `opacity`, `fontWeight`…) l'emporte sur le variant. `bgColor` et `status` peignent donc `tonal`, `outlined`, `plain` et `ghost`, qui les ignoraient.
+- Un thème peut redéfinir un variant par `variants`.
+- Le variant n'est appliqué que si l'application installe `createOrigam()`.
+
+### ⚠️ BREAKING — trois variables CSS audio sont retirées
+
+`--origam-audio__transport---gap`, `--origam-audio__transport---btn-icon-size` et `--origam-audio__nav-btn---size` ne réglaient aucun élément rendu (#598).
+
+### Added
+- `OrigamBtn` : la prop `opacity` (#1027).
+- `OrigamBtn` et `OrigamBtnGroup` : les props `backdropBlur` et `backdropFilter` (#1027).
+- Les jetons `--origam-btn---background-color-ghost`, `--origam-btn---border-color-ghost`, `--origam-btn---box-shadow-ghost` et `--origam-btn--ghost---color` (#1027).
+- 37 variables CSS déjà lues par les composants sont déclarées dans les feuilles et dans `TTokenName`, sans changement de rendu mesuré (#598).
+
+### Fixed
+- `OrigamBracket` : les en-têtes, la diagonale et les survols suivent les couleurs du thème, et sont lisibles en mode sombre. La cellule gagnante du round-robin est lisible en mode clair (#598).
+- La liste d'`OrigamSelect` porte le nom du champ quand il vient d'un `<label for>` extérieur (#2061).
+- Le bouton retour du fil d'Ariane des graphiques affiche son fond au survol et au focus (#1027).
+
 ## [2.51.0] - 2026-12-24
 
 ### ⚠️ BREAKING — 67 props sans effet sont retirées

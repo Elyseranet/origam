@@ -8,6 +8,7 @@ import { useOpacity } from './opacity.composable'
 import { usePadding } from './padding.composable'
 import { useRounded } from './rounded.composable'
 
+import { parseBorderPositionValue } from '../../utils/Commons/border.util'
 import { track } from '../../utils/Commons/commons.util'
 import { isIntent, tonalTokensForIntent } from '../../utils/Commons/color.util'
 import { isGradient } from '../../utils/Commons/gradient.util'
@@ -153,7 +154,7 @@ export function useStateEffect (
     hoverState: ComputedRef<IHoverState | undefined> = computed(() => undefined),
     activeState: ComputedRef<IActiveState | undefined> = computed(() => undefined),
     isDisabled: Ref<boolean> | ComputedRef<boolean> = noopRef,
-    {flat = noopRef, statusForcesIntent = true}: IStateEffectOptions = {},
+    {flat = noopRef, statusForcesIntent = true, isPreset = () => false}: IStateEffectOptions = {},
 ) {
     // ── Status overrides color/bgColor (non-overridable by props) ────
     // A `status` ('success' | 'info' | 'warning' | 'error') carries its
@@ -177,7 +178,13 @@ export function useStateEffect (
     const baseBgColor = pickEffective<TColor>(() => props.bgColor, isHover, isActive, hoverState, activeState, 'bgColor')
     // When a status is active, drop the consumer's foreground so the bg
     // intent auto-pairs its own contrasting text, and force the bg intent.
-    const color    = computed<TColor | undefined>(() => statusIntent.value ? undefined : baseColor.value)
+    const isPresetBg = computed(() => isPreset('bgColor') && baseBgColor.value === props.bgColor)
+    const isPresetColorYielding = computed(() => {
+        return !!baseBgColor.value && !isPresetBg.value && isPreset('color') && baseColor.value === props.color
+    })
+    const color    = computed<TColor | undefined>(() => {
+        return statusIntent.value || isPresetColorYielding.value ? undefined : baseColor.value
+    })
     const bgColor  = computed<TColor | undefined>(() => statusIntent.value ?? baseBgColor.value)
     const border   = pickEffective(() => props.border, isHover, isActive, hoverState, activeState, 'border')
     const rounded  = pickEffective(() => props.rounded, isHover, isActive, hoverState, activeState, 'rounded')
@@ -232,7 +239,14 @@ export function useStateEffect (
         return intent ? tonalTokensForIntent(intent) : null
     })
     // An explicit `borderColor` (prop or state override) wins over the tonal border.
-    const borderColor = computed(() => restBorderColor.value ?? tonalTokens.value?.border)
+    const borderColor = computed(() => {
+        if (isPreset('borderColor') && restBorderColor.value === props.borderColor) {
+            if (tonalTokens.value) return tonalTokens.value.border
+            if (typeof border.value === 'string' && parseBorderPositionValue(border.value)?.color) return undefined
+        }
+
+        return restBorderColor.value ?? tonalTokens.value?.border
+    })
 
     // ── Color axis (shared resolver, #541) ──────────
     // Helper: same intent on the override slot is equivalent to no
@@ -259,7 +273,9 @@ export function useStateEffect (
         const hoverHasOwnBg  = hoverState.value?.bgColor != null && !sameIntent(hoverState.value.bgColor, props.bgColor)
         const activeHasOwnBg = activeState.value?.bgColor != null && !sameIntent(activeState.value.bgColor, props.bgColor)
 
-        const bgRole = resolveBgRole(isHover.value, isActive.value, hoverHasOwnBg, activeHasOwnBg)
+        const bgRole = isPresetBg.value && !statusIntent.value
+            ? 'default'
+            : resolveBgRole(isHover.value, isActive.value, hoverHasOwnBg, activeHasOwnBg)
 
         const tonal = tonalTokens.value
         if (tonal) {

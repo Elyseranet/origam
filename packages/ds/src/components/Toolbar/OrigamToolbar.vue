@@ -199,6 +199,16 @@
 	const {id, css, load, isLoaded, unload} = useStyle(barStyles, () => props.id)
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-toolbar---btn-background-color-{hover,active}`: derived
+	 * (`color-mix`) from `--btn-bg-base`, set on the instance.
+	 * `--origam-layout---position-{left,right}`: written by the layout
+	 * (#596).
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 *
 	 * @description

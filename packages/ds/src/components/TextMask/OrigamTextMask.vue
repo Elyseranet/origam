@@ -116,6 +116,16 @@
 	})
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-text-mask---bg` and `---duration`: written per instance
+	 * from props. `---font-family`, `---font-size`, `---font-weight`,
+	 * `---line-height`: optional overrides falling back to `inherit` or
+	 * to the size default of the instance.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 ********************************************************/
 	defineExpose({

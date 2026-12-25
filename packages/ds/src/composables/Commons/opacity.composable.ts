@@ -83,7 +83,7 @@ function resolveOpacity (value: TOpacity | null | undefined): TResolvedOpacity |
  * break the prop on most components. A utility class is `(0,1,0)`; a Vue
  * scoped component rule is `.class[data-v-hash]` = `(0,2,0)` and wins
  * regardless of load order. `OrigamBtn` already declares `opacity` in its
- * own scoped SCSS (`--variant-plain`, `--disabled`), so on Btn the class
+ * own SCSS (the base rule), so on Btn the class
  * alone would paint nothing. This is the measured lesson of #514 on the
  * foreground channel, applied here before it can be re-learned.
  *
