@@ -392,11 +392,8 @@ export const ecomLightTheme: IOrigamTheme = {
         // calibrés contraste par mode) plutôt que des hex littéraux. Hooks
         // vérifiés : OrigamPagination.vue:783-795 (__item--is-active---*,
         // s'appliquent QUELLE QUE SOIT la présence du modifier `--colored`).
-        // Pas de conflit `!important` (le conflit documenté par editorial
-        // n'existe que si `origam-btn` est en `variant:'outlined'` globalement
-        // — ecom utilise `variant:'flat'`, donc la règle
-        // `.origam-btn--variant-outlined.origam-btn--active` ne matche jamais
-        // ici, vérifié par lecture d'OrigamBtn.vue:707-733).
+        // Pas de conflit avec l'état actif d'un bouton `outlined` (documenté par
+        // editorial) : ecom utilise `variant:'flat'`.
         '--origam-pagination---border-radius': '6px',
         '--origam-pagination__item--is-active---background-color': 'var(--origam-color__action--primary---bg)',
         '--origam-pagination__item--is-active---color': 'var(--origam-color__action--primary---fg)',

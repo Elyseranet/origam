@@ -37,7 +37,7 @@
 					tag="span"
 					:aria-hidden="loadingText ? undefined : 'true'"
 					:thickness="loaderKind === 'line' ? 3 : undefined"
-					:color="color"
+					:color="explicitColor"
 					:active="true"
 			/>
 		</slot>
@@ -74,7 +74,7 @@
 							tag="span"
 							:aria-hidden="loadingText ? undefined : 'true'"
 							:thickness="loaderKind === 'line' ? 3 : undefined"
-							:color="color"
+							:color="explicitColor"
 							:active="true"
 					/>
 				</slot>
@@ -106,7 +106,7 @@
 							tag="span"
 							:aria-hidden="loadingText ? undefined : 'true'"
 							:thickness="loaderKind === 'line' ? 3 : undefined"
-							:color="color"
+							:color="explicitColor"
 							:active="true"
 					/>
 				</slot>
@@ -147,6 +147,7 @@
 	import OrigamProgress from '../Progress/OrigamProgress.vue'
 
 	import { useAdjacent } from '../../composables/Commons/adjacent.composable'
+	import { useBackdrop } from '../../composables/Commons/backdrop.composable'
 	import { useDensity } from '../../composables/Commons/density.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useGroupItem } from '../../composables/Commons/groupItem.composable'
@@ -154,7 +155,6 @@
 	import { useLoader } from '../../composables/Commons/loader.composable'
 	import { useLocation } from '../../composables/Commons/location.composable'
 	import { usePosition } from '../../composables/Commons/position.composable'
-	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useSelectLink } from '../../composables/Commons/selectLink.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
@@ -164,9 +164,11 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTypography } from '../../composables/Commons/typography.composable'
 	import { useVariant } from '../../composables/Commons/variant.composable'
+	import { useVariantPreset } from '../../composables/Commons/variantPreset.composable'
 
 	import { warnMissingNativeControlName } from '../../utils/Commons/a11y.util'
 
+	import { BTN_BORDER_COMPENSATION } from '../../consts/Btn/btn.const'
 	import { ORIGAM_BTN_TOGGLE_KEY } from '../../consts/Btn/btn-toggle.const'
 
 	import vContrast from '../../directives/Contrast/contrast.directive'
@@ -176,6 +178,7 @@
 	import { LOADER_KIND } from '../../enums/Commons/loader.enum'
 	import { PROGRESS_TYPE } from '../../enums/Progress/progress.enum'
 	import { SIZES } from '../../enums/Commons/size.enum'
+	import { VARIANT } from '../../enums/Commons/variant.enum'
 
 	import type { IAdjacentProps } from '../../interfaces/Commons/adjacent.interface'
 	import type { IBtnProps, IBtnEmits, IBtnSlots } from '../../interfaces/Btn/btn.interface'
@@ -202,7 +205,10 @@
 
 	// When the consumer explicitly picks a foreground `color`, mark the element
 	// so `v-contrast` doesn't override that intentional colour for legibility.
-	const colorLocked = computed(() => (props.color ? 'true' : undefined))
+	// A colour that comes from the variant preset is not such a choice.
+	const {isPreset, toPresetStyles, wasPropPassed} = useVariantPreset(props)
+	const explicitColor = computed(() => (wasPropPassed('color') ? props.color : undefined))
+	const colorLocked = computed(() => (explicitColor.value ? 'true' : undefined))
 
 	defineEmits<IBtnEmits>()
 
@@ -329,7 +335,9 @@
 		elevationClasses, elevationStyles,
 		paddingClasses, paddingStyles,
 		marginClasses, marginStyles,
-	} = useStateEffect(props, isHover, isActive as ComputedRef<boolean>, hoverState, activeState, isDisabled, {flat: toRef(props, 'flat')})
+		opacityClasses, opacityStyles,
+	} = useStateEffect(props, isHover, isActive as ComputedRef<boolean>, hoverState, activeState, isDisabled, {flat: toRef(props, 'flat'), isPreset})
+	const {backdropClasses, backdropStyles} = useBackdrop(props)
 	const {variantClasses} = useVariant(props)
 	const {
 		hasAppend,
@@ -455,8 +463,7 @@
 	 ********************************************************/
 	const ariaBusy = computed(() => (isLoading.value ? 'true' : undefined))
 
-	const wasPropPassed = usePassedProps(props)
-
+	
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
@@ -478,7 +485,7 @@
 					modelValue: cfg.modelValue,
 					...(props.loadingText ? {label: props.loadingText} : {}),
 					type: loaderKind.value === 'line' ? PROGRESS_TYPE.LINEAR : PROGRESS_TYPE.CIRCULAR,
-				...pickPassed(filterPropsOf(OrigamProgress, props as Partial<ExtractPropTypes<IProgressProps>>, ['class', 'style', 'id', 'tag', 'size', 'type']), wasPropPassed, OrigamProgress),
+				...pickPassed(filterPropsOf(OrigamProgress, props as Partial<ExtractPropTypes<IProgressProps>>, ['class', 'style', 'id', 'tag', 'size', 'type']), wasPropPassed),
 				...cfg.overrides
 		}
 	})
@@ -486,26 +493,47 @@
 	/*********************************************************
 	 * Class & Style
 	 ********************************************************/
+	/*********************************************************
+	 * Variant preset (#1027)
+	 *
+	 * @description
+	 * What the preset's props cannot say on their own.
+	 *
+	 * @description
+	 * `disabledStyles` (#1097): the disabled tokens, not the brand colour. The fill goes through the base var, so a preset background (`text`, `outlined`, `plain`, `ghost`, `tonal`) stays. A `text` button given a `bgColor` still goes back to transparent.
+	 ********************************************************/
+	const disabledStyles = computed(() => {
+		const styles = ['--origam-btn---background-color: var(--origam-btn---background-color-disabled)', 'color: var(--origam-btn---color-disabled)']
+
+		if (isPreset('bgColor')) styles.push(`background-color: ${props.bgColor}`)
+		else if (props.variant === VARIANT.TEXT) styles.push('--origam-btn---preset-background-color: transparent')
+
+		return styles
+	})
+
+	const borderCompensationStyles = computed(() => {
+		const compensation = props.variant && BTN_BORDER_COMPENSATION[props.variant]
+
+		return compensation ? [`--origam-btn---border-compensation: ${compensation}`] : []
+	})
+
 	const btnStyles = computed(() => {
 		return [
-			borderStyles.value,
+			...toPresetStyles([
+				borderStyles.value,
+				isDisabled.value ? disabledStyles.value : colorStyles.value,
+				elevationStyles.value,
+				typographyStyles.value,
+				opacityStyles.value,
+				backdropStyles.value
+			]),
 			paddingStyles.value,
 			marginStyles.value,
-			/*********************************************************
-			 * Disabled tokens (#1097)
-			 *
-			 * @description
-			 * Disabled reads the disabled tokens, not the brand colour; the fill goes through the base var so `text` / `outlined` / `plain` / `ghost` keep their own.
-			 ********************************************************/
-			isDisabled.value
-				? ['--origam-btn---background-color: var(--origam-btn---background-color-disabled)', 'color: var(--origam-btn---color-disabled)']
-				: colorStyles.value,
 			dimensionStyles.value,
 			locationStyles.value,
 			roundedStyles.value,
 			sizeStyles.value,
-			elevationStyles.value,
-			typographyStyles.value,
+			borderCompensationStyles.value,
 			props.style
 		] as StyleValue
 	})
@@ -517,9 +545,6 @@
 				'origam-btn--active': isActive.value,
 				'origam-btn--block': props.block,
 				'origam-btn--disabled': isDisabled.value,
-				// Legacy boolean shortcut — kept in v2.x. `variantClasses`
-				// emits `origam-btn--variant-flat` when `variant="flat"`,
-				// so consumers can pick either spelling.
 				'origam-btn--flat': props.flat,
 				'origam-btn--icon': !!props.icon,
 				'origam-btn--no-overlay': !props.overlay,
@@ -543,6 +568,8 @@
 			marginClasses.value,
 			densityClasses.value,
 			elevationClasses.value,
+			opacityClasses.value,
+			backdropClasses.value,
 			loaderClasses.value,
 			positionClasses.value,
 			roundedClasses.value,
@@ -633,7 +660,7 @@
 			flex-shrink: 0;
 
 			font-size: var(--origam-btn---font-size);
-			font-weight: var(--origam-btn---font-weight);
+			font-weight: var(--origam-btn---preset-font-weight, var(--origam-btn---font-weight));
 			letter-spacing: var(--origam-btn---letter-spacing);
 			line-height: var(--origam-btn---line-height);
 			text-decoration: var(--origam-btn---text-decoration);
@@ -676,14 +703,28 @@
 			min-height: var(--origam-btn---min-height, calc(var(--origam-btn---height, 36px) + var(--origam-btn---density, 0px)));
 			max-height: var(--origam-btn---max-height, 100%);
 
-			background-color: var(--origam-btn---background-color, rgb(230, 230, 230));
-			color: var(--origam-btn---color, rgba(30, 30, 30, 0.87));
+			// #1027 — what the `variant` preset paints (`useVariantPreset`). `initial`: a nested button must not inherit its parent's.
+			--origam-btn---preset-background-color: initial;
+			--origam-btn---preset-color: initial;
+			--origam-btn---preset-border-width: initial;
+			--origam-btn---preset-border-style: initial;
+			--origam-btn---preset-border-color: initial;
+			--origam-btn---preset-box-shadow: initial;
+			--origam-btn---preset-opacity: initial;
+			--origam-btn---preset-backdrop-filter: initial;
+			--origam-btn---preset-font-weight: initial;
+
+			background-color: var(--origam-btn---preset-background-color, var(--origam-btn---background-color, rgb(230, 230, 230)));
+			color: var(--origam-btn---preset-color, var(--origam-btn---color, rgba(30, 30, 30, 0.87)));
+			box-shadow: var(--origam-btn---preset-box-shadow, none);
+			backdrop-filter: var(--origam-btn---preset-backdrop-filter, none);
+			-webkit-backdrop-filter: var(--origam-btn---preset-backdrop-filter, none);
 
 			outline: none;
 			cursor: pointer;
 
 			user-select: none;
-			opacity: var(--origam-btn---opacity, 1);
+			opacity: var(--origam-btn---preset-opacity, var(--origam-btn---opacity, 1));
 
 			// #391 — the base rule used to read `--origam-btn-group---border-*`
 			// EXCLUSIVELY, but `&--border` (below) only ever wrote
@@ -705,12 +746,12 @@
 			// bottom|left"` sub-values (useBorder's `${name}--border-{side}`
 			// classes below) can zero the other three sides — mirrors
 			// OrigamCard's identical `border-{side}-width` pattern.
-			border-color: var(--origam-btn---border-color, currentColor);
-			border-style: var(--origam-btn---border-style, solid);
-			border-top-width: var(--origam-btn---border-top-width, var(--origam-btn---border-width, 0));
-			border-right-width: var(--origam-btn---border-right-width, var(--origam-btn---border-width, 0));
-			border-bottom-width: var(--origam-btn---border-bottom-width, var(--origam-btn---border-width, 0));
-			border-left-width: var(--origam-btn---border-left-width, var(--origam-btn---border-width, 0));
+			border-color: var(--origam-btn---preset-border-color, var(--origam-btn---border-color, currentColor));
+			border-style: var(--origam-btn---preset-border-style, var(--origam-btn---border-style, solid));
+			border-top-width: var(--origam-btn---preset-border-width, var(--origam-btn---border-top-width, var(--origam-btn---border-width, 0)));
+			border-right-width: var(--origam-btn---preset-border-width, var(--origam-btn---border-right-width, var(--origam-btn---border-width, 0)));
+			border-bottom-width: var(--origam-btn---preset-border-width, var(--origam-btn---border-bottom-width, var(--origam-btn---border-width, 0)));
+			border-left-width: var(--origam-btn---preset-border-width, var(--origam-btn---border-left-width, var(--origam-btn---border-width, 0)));
 			border-radius: var(
 				--origam-btn---border-radius,
 				var(--origam-btn-group---border-radius, 4px)
@@ -943,176 +984,40 @@
 			}
 		}
 
-		&--flat,
-		&--variant-flat {
-			box-shadow: none;
+		/*********************************************************
+		 * Variant states (#1027)
+		 *
+		 * @description
+		 * The variant itself is a props preset (`BTN_VARIANT_PRESETS`). These custom properties exist only while the state holds, and each preset reads its own first. They are deliberately declared in no token sheet, nor are the tokens they read without a declaration (`-background-color-active`, `-background-color-text-active`, the `ghost` ones): their fallback follows the button's real colour (C2, #597).
+		 *
+		 * @description
+		 * Active: `text` stays transparent unless a theme opts in (#1222), `tonal` lifts to the raised surface, `outlined` fills like a default button.
+		 *
+		 * @description
+		 * `ghost`: the veil is 10 % at rest so `primary` text keeps 4.61:1 on it (#1758), 18 % on hover or without `backdrop-filter`.
+		 ********************************************************/
+		&--active {
+			--origam-btn---background-color-text-state: var(--origam-btn---background-color-text-active, transparent);
+			--origam-btn---background-color-tonal-state: var(--origam-btn---background-color-tonal-active, var(--origam-color__surface---raised, var(--origam-color__surface---overlay)));
+			--origam-btn---box-shadow-tonal-state: var(--origam-btn---box-shadow-tonal-active, var(--origam-shadow---xs));
+			--origam-btn---font-weight-tonal-state: 600;
+			--origam-btn---background-color-outlined-state: var(--origam-btn---background-color-active, var(--origam-btn---background-color));
 		}
 
-		&--variant-text {
-			background-color: transparent;
-			box-shadow: none;
-
-			// #1222 — active fill is opt-in: `-background-color-text-active` is
-			// NOT declared in the sheets (like `-background-color-active` on
-			// outlined), so the default render stays transparent.
-			&#{$this}--active {
-				background-color: var(--origam-btn---background-color-text-active, transparent);
-			}
+		@supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+			--origam-btn---background-color-ghost-state: var(--origam-btn---background-color-ghost, color-mix(in srgb, currentColor 18%, transparent));
 		}
 
-		&--variant-elevated {
-			box-shadow: var(--origam-btn---box-shadow-elevated, var(--origam-shadow---md));
-		}
-
-		&--variant-tonal {
-			background-color: var(
-				--origam-btn---background-color-tonal,
-				var(--origam-color__surface---overlay)
-			) !important;
-			box-shadow: none;
-
-			// Active / selected state (e.g. inside an OrigamBtnToggle):
-			// lift the surface to the "raised" rung so the selected
-			// button is clearly distinct from the resting siblings.
-			// Three axes change on selection:
-			//   1. background → raised surface (white in light / elevated in dark)
-			//   2. box-shadow → xs shadow (segmented-control "pill" lift)
-			//   3. font-weight → semibold (label emphasis)
-			// All three are driven by theme-overridable tokens.
-			&#{$this}--active {
-				background-color: var(
-					--origam-btn---background-color-tonal-active,
-					var(--origam-color__surface---raised, var(--origam-color__surface---overlay))
-				) !important;
-				box-shadow: var(
-					--origam-btn---box-shadow-tonal-active,
-					var(--origam-shadow---xs)
-				);
-				font-weight: 600;
-			}
-		}
-
-		&--variant-outlined {
-			--origam-btn---border-compensation: var(--origam-btn---border-width-outlined, var(--origam-border__width---thin));
-			background-color: transparent !important;
-			border-width: var(--origam-btn---border-width-outlined, var(--origam-border__width---thin));
-			border-style: solid;
-			border-color: var(--origam-btn---border-color, currentColor);
-			box-shadow: none;
-
-			// Selected state inside an OrigamBtnToggle: the active option
-			// FILLS like a real default button (using the btn's own bg/fg
-			// tokens, so it follows color/intent and theme), while the resting
-			// siblings stay outlined. This is what makes a btn-toggle read as
-			// a row of real buttons rather than a flat segmented strip.
-			//
-			// `-background-color-active` is a DEDICATED token, separate from
-			// the plain `-background-color` one: a theme is free to keep
-			// outlined buttons unfilled at rest (background-color:
-			// transparent, e.g. a print/minimalist identity) without also
-			// erasing the active/selected indicator — the two states are
-			// no longer forced to share one token. Themes that don't
-			// declare it fall straight through to the existing behaviour
-			// (their own `-background-color`), so this is additive only.
-			//
-			// ⛔ C2 (#597) — `--origam-btn---background-color-active` reste NON
-			// DECLARE, a dessein. Son repli est le bouton general
-			// `--origam-btn---background-color`, lui DECLARE dans les feuilles et
-			// surcharge par intention / variante sur l'element. Le declarer a
-			// `:root` y substituerait la couleur RACINE une fois pour toutes :
-			// l'etat actif d'un bouton `primary` repeindrait le gris secondaire.
-			// Non declare, le repli est evalue sur l'element et suit la couleur
-			// reelle du bouton — c'est une cascade voulue, pas un oubli.
-			&#{$this}--active {
-				background-color: var(--origam-btn---background-color-active, var(--origam-btn---background-color)) !important;
-				color: var(--origam-btn---color);
-				border-color: var(--origam-btn---background-color-active, var(--origam-btn---background-color));
-			}
-		}
-
-		&--variant-plain {
-			background-color: transparent !important;
-			box-shadow: none;
-			opacity: var(--origam-btn---opacity-plain, var(--origam-opacity---70));
-
-			&:hover:not(#{$this}--disabled),
-			&:focus-visible {
-				opacity: 1;
-			}
-		}
-
-		// ⛔ C2 (#597) — les 5 tokens `ghost` lus ici restent NON DECLARES, a
-		// dessein, pour DEUX raisons independantes :
-		//
-		//  1. chaque repli est un `color-mix()` relatif a `currentColor` (ou a
-		//     `white`) : il doit etre evalue SUR LE BOUTON, dont la couleur
-		//     depend de l'intention. Une declaration `:root` le figerait a la
-		//     teinte racine et le verre prendrait la meme nuance partout.
-		//  2. `--origam-btn---background-color-ghost` est lu DEUX FOIS avec DEUX
-		//     replis differents (12 % ici, 18 % dans la branche
-		//     `@supports not (backdrop-filter)` plus bas). Le declarer
-		//     imposerait une seule valeur aux deux branches : c'est un choix de
-		//     design a arbitrer, pas une correction mecanique.
-		//
-		// Les jumeaux `--origam-btn--ghost---{background-color,
-		// background-color-hover}` existent bien dans les feuilles, mais ils ne
-		// portent PAS un voile relatif : `--origam-color__action--ghost---bg` vaut
-		// `rgba(0, 0, 0, 0)` (mesure, light.css:108) et `---bgHover` un neutre
-		// OPAQUE (`neutral---100`, light.css:109). Les cabler ici supprimerait donc
-		// le voile a 12 % au repos et le remplacerait par un aplat neutre au
-		// survol : changement de rendu, pas correction. Ils restent dormants —
-		// meme arbitrage.
-		// #1758 — voile au repos 12 -> 10 % : a 12 %, le texte `primary` (primary---700) retombait a 4.48:1 sur son
-		// propre voile (< 4.5:1) ; a 10 %, 4.61:1. Le survol (18 %) reste a 4.11:1, hors du perimetre du ticket.
-		&--variant-ghost {
-			// #1098 — canal de theme du texte ghost seul. NON declare (meme raison que les 5 jetons
-			// ci-dessus : le repli suit la couleur reelle du bouton, intention comprise) ; sans theme,
-			// le rendu est celui de la regle de base.
-			color: var(--origam-btn--ghost---color, var(--origam-btn---color, rgba(30, 30, 30, 0.87)));
-			--origam-btn---border-compensation: var(--origam-btn---border-width-ghost, var(--origam-border__width---thin));
-			background-color: var(
-				--origam-btn---background-color-ghost,
-				color-mix(in srgb, currentColor 10%, transparent)
-			) !important;
-			border-width: var(--origam-btn---border-width-ghost, var(--origam-border__width---thin));
-			border-style: solid;
-			border-color: var(
-				--origam-btn---border-color-ghost,
-				color-mix(in srgb, currentColor 24%, transparent)
+		&:hover:not(#{$this}--disabled),
+		&:focus-visible {
+			--origam-btn---opacity-plain-state: 1;
+			--origam-btn---background-color-ghost-state: var(--origam-btn---background-color-ghost-hover, color-mix(in srgb, currentColor 18%, transparent));
+			--origam-btn---box-shadow-ghost-state: var(
+				--origam-btn---box-shadow-ghost-hover,
+				0 0 0 1px color-mix(in srgb, currentColor 26%, transparent),
+				0 6px 24px 0 color-mix(in srgb, currentColor 40%, transparent),
+				0 1px 0 0 color-mix(in srgb, white 45%, transparent) inset
 			);
-
-			box-shadow: var(
-				--origam-btn---box-shadow-ghost,
-				0 0 0 1px color-mix(in srgb, currentColor 18%, transparent),
-				0 4px 18px 0 color-mix(in srgb, currentColor 28%, transparent),
-				0 1px 0 0 color-mix(in srgb, white 35%, transparent) inset
-			);
-
-			@supports (backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px)) {
-				backdrop-filter: var(--origam-btn---backdrop-filter-ghost, blur(8px));
-				-webkit-backdrop-filter: var(--origam-btn---backdrop-filter-ghost, blur(8px));
-			}
-
-			@supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
-				background-color: var(
-					--origam-btn---background-color-ghost,
-					color-mix(in srgb, currentColor 18%, transparent)
-				) !important;
-			}
-
-			&:hover:not(#{$this}--disabled),
-			&:focus-visible {
-				background-color: var(
-					--origam-btn---background-color-ghost-hover,
-					color-mix(in srgb, currentColor 18%, transparent)
-				) !important;
-				box-shadow: var(
-					--origam-btn---box-shadow-ghost-hover,
-					0 0 0 1px color-mix(in srgb, currentColor 26%, transparent),
-					0 6px 24px 0 color-mix(in srgb, currentColor 40%, transparent),
-					0 1px 0 0 color-mix(in srgb, white 45%, transparent) inset
-				);
-			}
 		}
 
 		&--block {
@@ -1130,14 +1035,14 @@
 		 * Disabled (#1097)
 		 *
 		 * @description
-		 * The root keeps its pointer events so `cursor: not-allowed` can show (`pointer-events: none` hands the cursor to the parent). A native `disabled` <button> fires no click, an anchor is stopped by `handleClickCapture`, and the hover surfaces are switched off here and on the `plain` / `ghost` hover rules (`:not(--disabled)`).
+		 * The root keeps its pointer events so `cursor: not-allowed` can show (`pointer-events: none` hands the cursor to the parent). A native `disabled` <button> fires no click, an anchor is stopped by `handleClickCapture`, and the hover surfaces are switched off here and in the variant states (`:not(--disabled)`).
 		 *
 		 * @description
-		 * No opacity veil: the grey tokens carry the state (owner decision). `opacity: 1` is written directly because `plain` sets its own `opacity` (70 %). `--origam-btn---opacity-disabled` is therefore no longer read.
+		 * No opacity veil: the grey tokens carry the state (owner decision). `plain` drops its own opacity (70 %). `--origam-btn---opacity-disabled` is therefore no longer read.
 		 ********************************************************/
 		&--disabled {
 			cursor: not-allowed;
-			opacity: 1;
+			--origam-btn---opacity-plain-state: 1;
 
 			> #{$this}__overlay {
 				--origam-btn__overlay---opacity: 0;

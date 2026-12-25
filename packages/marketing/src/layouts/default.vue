@@ -558,8 +558,7 @@
         // that beats a plain `.primary-nav__link--active` custom-property
         // override regardless of source order. Setting `color` directly
         // (not through the `--origam-btn---color` token) with `!important`
-        // mirrors the DS's own pattern for the same class of problem
-        // (`&--variant-text` forces `background-color` the same way).
+        // is the only override that holds here.
         color: var(--origam-color__action--primary---fgSubtle, var(--origam-color__action--primary---bg)) !important;
         --origam-btn---font-weight: 600;
 

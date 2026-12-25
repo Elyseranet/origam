@@ -1,4 +1,5 @@
 import type { IActiveProps } from '../Commons/active.interface'
+import type { IBackdropProps } from '../Commons/backdrop.interface'
 import type { IBorderProps } from '../Commons/border.interface'
 import type { IBtnProps } from './btn.interface'
 import type {
@@ -18,7 +19,7 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ISizeProps } from '../Commons/size.interface'
 import type { IActionVariantProps } from '../Commons/variant.interface'
 
-export interface IBtnGroupProps extends ITagProps, ICommonsComponentProps, IRoundedProps, IBorderProps, IDensityProps, IElevationProps, IColorProps, IBgColorProps, IMarginProps, IPaddingProps, IHoverProps, IActiveProps, IActionVariantProps, ISizeProps {
+export interface IBtnGroupProps extends ITagProps, ICommonsComponentProps, IRoundedProps, IBackdropProps, IBorderProps, IDensityProps, IElevationProps, IColorProps, IBgColorProps, IMarginProps, IPaddingProps, IHoverProps, IActiveProps, IActionVariantProps, ISizeProps {
     divided?: boolean
     items?: Array<IBtnProps>
 }

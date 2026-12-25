@@ -13,7 +13,7 @@ import { BORDER_MATRIX } from './_support/btn-border-matrix'
  *     scoped rule (`.origam-btn[data-v-hash]`, (0,2,0)) regardless of sheet
  *     order. That is why `border="thick"` painted 1px — #391.
  *  2. `origam-utilities.css`'s own header says utilities are *"intended to be
- *     loaded BEFORE component-scoped SCSS so that `.origam-btn--variant-flat`
+ *     loaded BEFORE component-scoped SCSS so that `.origam-btn`'s own rules
  *     can override `.origam--bg-primary`"*. So component rules are SUPPOSED
  *     to win some fights.
  *
@@ -69,10 +69,8 @@ test.describe('#391 — @layer cascade probe', () => {
             const probes: Array<{ label: string, el: Element, prop: string }> = [
                 { label: 'WIN?  border=thick: utility width vs scoped base', el: make('origam-btn origam--border-thick'), prop: 'border-top-width' },
                 { label: 'WIN?  border=none: utility width vs scoped base', el: make('origam-btn origam-btn--border origam--border-none'), prop: 'border-top-width' },
-                { label: 'BREAK? variant=flat bg vs .origam--bg-primary', el: make('origam-btn origam-btn--variant-flat origam--bg-primary'), prop: 'background-color' },
-                { label: 'BREAK? variant=text bg vs .origam--bg-primary', el: make('origam-btn origam-btn--variant-text origam--bg-primary'), prop: 'background-color' },
-                { label: 'BREAK? variant=outlined bg vs .origam--bg-primary', el: make('origam-btn origam-btn--variant-outlined origam--bg-primary'), prop: 'background-color' },
-                { label: 'BREAK? variant=flat fg vs .origam--color-primary', el: make('origam-btn origam-btn--variant-flat origam--color-primary'), prop: 'color' },
+                { label: 'BREAK? base bg vs .origam--bg-primary', el: make('origam-btn origam--bg-primary'), prop: 'background-color' },
+                { label: 'BREAK? base fg vs .origam--color-primary', el: make('origam-btn origam--color-primary'), prop: 'color' },
                 { label: 'BREAK? rounded: scoped radius vs .origam--rounded-full', el: make('origam-btn origam-btn--rounded origam--rounded-full'), prop: 'border-radius' },
                 { label: 'BREAK? elevation: scoped shadow vs .origam--shadow-md', el: make('origam-btn origam--shadow-md'), prop: 'box-shadow' }
             ]

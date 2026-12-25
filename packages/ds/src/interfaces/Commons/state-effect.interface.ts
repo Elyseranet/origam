@@ -25,10 +25,17 @@ import type { ComputedRef, Ref } from 'vue'
  * axis: the component owns its status surface through its own
  * `--{name}--{status}---bg/fg` tokens, and an explicit `color` / `bgColor` wins.
  * Default `true`.
+ *
+ * @description
+ * `isPreset` (#1027) — true when nobody passed that prop, so its value comes
+ * from a variant preset. A preset paints like the CSS rule it replaced: its
+ * background is not darkened on hover / active, and its `color` /
+ * `borderColor` give way to the ones implied by an explicit prop.
  ********************************************************/
 export interface IStateEffectOptions {
     flat?: Ref<boolean> | ComputedRef<boolean>
     statusForcesIntent?: boolean
+    isPreset?: (key: string) => boolean
 }
 
 /**
