@@ -407,6 +407,8 @@ export type TTokenName =
   | '--origam-bottom-nav__content---flex-wrap'
   | '--origam-bottom-nav__content---justify-content'
   | '--origam-bottom-nav__content---transform'
+  | '--origam-bottom-nav__icon---letter-spacing'
+  | '--origam-bottom-nav__icon---margin-inline-start'
   | '--origam-bottom-nav__icon---size'
   | '--origam-bottom-nav__indicator---background-color'
   | '--origam-bottom-nav__indicator---border-radius'

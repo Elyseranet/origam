@@ -502,6 +502,10 @@
 				.origam-btn__append,
 				.origam-btn__content:has(> .origam-icon:only-child) {
 					font-size: var(--origam-bottom-nav__icon---size, 1em);
+					// #277 — the icon glyph must not take the button's text spacing. The token is `initial`
+					// by default: both declarations are then invalid and the values stay inherited.
+					letter-spacing: var(--origam-bottom-nav__icon---letter-spacing);
+					text-indent: var(--origam-bottom-nav__icon---letter-spacing);
 				}
 			}
 		}
@@ -591,28 +595,54 @@
 				> :deep(.origam-btn) {
 					.origam-btn__loader {
 						display: flex;
+						// #277 — the pill overflows sideways: reserve it inside the item and before the label.
+						column-gap: calc(var(--origam-bottom-nav__indicator---padding-inline) + var(--origam-bottom-nav__indicator---gap));
+						padding-inline: var(--origam-bottom-nav__indicator---padding-inline);
 					}
 				}
+
+				// Margins are composed with the button's own icon margins, which are not zero in a row. The start one is
+				// a percentage here (the items' height is `100%`): a theme with a pill sets it through the token.
+				> :deep(.origam-btn:not(.origam-btn--stacked) .origam-btn__prepend) {
+					margin-inline-start: var(--origam-bottom-nav__icon---margin-inline-start, var(--origam-btn__prepend---margin-inline-start));
+				}
+
+				> :deep(.origam-btn--active .origam-btn__prepend) {
+					margin-block: calc(-1 * var(--origam-bottom-nav__indicator---padding-block));
+					margin-inline-start: calc(var(--origam-bottom-nav__icon---margin-inline-start, var(--origam-btn__prepend---margin-inline-start, 0px)) - var(--origam-bottom-nav__indicator---padding-inline));
+					margin-inline-end: calc(var(--origam-btn__prepend---margin-inline-end, 0px) - var(--origam-bottom-nav__indicator---padding-inline));
+				}
+
+				> :deep(.origam-btn--active .origam-btn__content:has(> .origam-icon:only-child)) {
+					margin: calc(-1 * var(--origam-bottom-nav__indicator---padding-block)) calc(-1 * var(--origam-bottom-nav__indicator---padding-inline));
+				}
+			}
+		}
+
+		// #277 — active-item pill behind the icon (Material 3), in every mode and on stacked buttons. The negative
+		// margins cancel the padding, so the icon box keeps its size. Unset tokens paint and move nothing.
+		#{$this}__content {
+			> :deep(.origam-btn--active .origam-btn__prepend),
+			> :deep(.origam-btn--active .origam-btn__content:has(> .origam-icon:only-child)) {
+				background-color: var(--origam-bottom-nav__indicator---background-color);
+				border-radius: var(--origam-bottom-nav__indicator---border-radius);
+				padding: var(--origam-bottom-nav__indicator---padding-block) var(--origam-bottom-nav__indicator---padding-inline);
 			}
 		}
 
 		&--vertical,
 		&--shift {
 			#{$this}__content {
-				// #277 — active-item pill behind the icon (Material 3). The negative margin cancels the padding,
-				// so the icon box keeps its size; the loader's top padding and row gap (on every item, so labels
-				// stay aligned) reserve the pill's overflow, inside the item and clear of the label. Unset tokens paint and move nothing.
-				> :deep(.origam-btn:not(.origam-btn--stacked) .origam-btn__loader) {
+				// The loader's top padding and row gap (on every item, so labels stay aligned) reserve the
+				// pill's overflow, inside the item and clear of the label.
+				> :deep(.origam-btn .origam-btn__loader) {
 					row-gap: calc(var(--origam-bottom-nav__indicator---padding-block) + var(--origam-bottom-nav__indicator---gap));
 					padding-block-start: var(--origam-bottom-nav__indicator---padding-block);
 					box-sizing: border-box;
 				}
 
-				> :deep(.origam-btn--active:not(.origam-btn--stacked) .origam-btn__prepend),
-				> :deep(.origam-btn--active:not(.origam-btn--stacked) .origam-btn__content:has(> .origam-icon:only-child)) {
-					background-color: var(--origam-bottom-nav__indicator---background-color);
-					border-radius: var(--origam-bottom-nav__indicator---border-radius);
-					padding: var(--origam-bottom-nav__indicator---padding-block) var(--origam-bottom-nav__indicator---padding-inline);
+				> :deep(.origam-btn--active .origam-btn__prepend),
+				> :deep(.origam-btn--active .origam-btn__content:has(> .origam-icon:only-child)) {
 					margin: calc(-1 * var(--origam-bottom-nav__indicator---padding-block)) calc(-1 * var(--origam-bottom-nav__indicator---padding-inline));
 				}
 
@@ -626,18 +656,26 @@
 					}
 
 					.origam-btn__prepend {
-						--origam-btn__prepend---margin-inline-end: 0;
+						--origam-btn__prepend---margin-inline-end: 0px;
 					}
 
 					.origam-btn__append {
-						--origam-btn__prepend---margin-inline-start: 0;
+						--origam-btn__prepend---margin-inline-start: 0px;
 					}
 
 					.origam-btn__content {
-						--origam-btn__prepend---margin-inline-start: 0;
-						--origam-btn__prepend---margin-inline-end: 0;
+						--origam-btn__prepend---margin-inline-start: 0px;
+						--origam-btn__prepend---margin-inline-end: 0px;
 					}
 				}
+			}
+		}
+
+		// A stacked button spaces its icon by 4px below and by nothing sideways (OrigamBtn): keep both under the pill.
+		#{$this}__content {
+			> :deep(.origam-btn.origam-btn--active.origam-btn--stacked .origam-btn__loader .origam-btn__prepend) {
+				margin-inline: calc(-1 * var(--origam-bottom-nav__indicator---padding-inline));
+				margin-block-end: calc(4px - var(--origam-bottom-nav__indicator---padding-block));
 			}
 		}
 

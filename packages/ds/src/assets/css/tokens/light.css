@@ -1265,6 +1265,8 @@
   --origam-bottom-nav__content---align-items: center;
   --origam-bottom-nav__content---flex-wrap: nowrap;
   --origam-bottom-nav__content---transform: none;
+  --origam-bottom-nav__icon---letter-spacing: initial;
+  --origam-bottom-nav__icon---margin-inline-start: initial;
   --origam-bottom-nav__icon---size: 1em;
   --origam-bottom-nav__indicator---background-color: transparent;
   --origam-bottom-nav__indicator---border-radius: var(--origam-radius---full);
