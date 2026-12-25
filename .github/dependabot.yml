@@ -22,6 +22,10 @@ updates:
       - dependency-name: typescript
         update-types:
           - version-update:semver-major
+      # sass 2 stays ignored until vite and mkdist accept it as a peer (#2066); PR #2049 broke the marketing and playground builds.
+      - dependency-name: sass
+        update-types:
+          - version-update:semver-major
     groups:
       vue:
         patterns:
