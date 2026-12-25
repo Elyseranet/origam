@@ -1,9 +1,73 @@
 {
   "kind": "util",
-  "exportedAt": "2026-12-10T23:00:29.031Z",
-  "sourceCommit": "993536259",
-  "entryCount": 416,
+  "exportedAt": "2026-12-25T01:09:03.095Z",
+  "sourceCommit": "a52e26816",
+  "entryCount": 434,
   "entries": [
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "acquire-shared-style-rule",
+        "name": "acquireSharedStyleRule",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function acquireSharedStyleRule(doc: Document, css: string): () => void",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/shared-style-sheet.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "doc",
+          "type": "Document",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "css",
+          "type": "string",
+          "required": true,
+          "default_value": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "() => void",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
     {
       "entry": {
         "kind": "util",
@@ -478,6 +542,70 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "add-months-keep-day",
+        "name": "addMonthsKeepDay",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function addMonthsKeepDay(date: Date, amount: number): Date",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/date.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "date",
+          "type": "Date",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "required": true,
+          "default_value": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "Date",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
@@ -1383,6 +1511,88 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "arm-timer",
+        "name": "armTimer",
+        "category": "Snackbar",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "const armTimer: (state: ISnackbarGroupState, itemId: string, remaining: number, expire: () => void) => void",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Snackbar/snackbar-group.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "state",
+          "type": "ISnackbarGroupState",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "itemId",
+          "type": "string",
+          "required": true,
+          "default_value": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "remaining",
+          "type": "number",
+          "required": true,
+          "default_value": null,
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "expire",
+          "type": "() => void",
+          "required": true,
+          "default_value": null,
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "void",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
@@ -4021,6 +4231,61 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "covers-viewport",
+        "name": "coversViewport",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function coversViewport(el: Element): boolean",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/commons.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "el",
+          "type": "Element",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "boolean",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
@@ -10848,7 +11113,7 @@
         "description_key": "utils.catalog.get_ids.description",
         "description_fallback": "Converts an array of model values to an array of internal group item IDs, supporting both value-based lookup and index-based fallback. Used by the group selection logic (Tabs, BtnToggle, etc.).",
         "definition": null,
-        "signature": "function getIds(items: UnwrapRef<Array<IGroupItem>>, modelValue: Array<any>): number[]",
+        "signature": "function getIds(items: UnwrapRef<Array<IGroupItem>>, modelValue: Array<any>, comparator?: (a: any, b: any) => boolean = deepEqual): number[]",
         "tag": null,
         "value": null,
         "source_file": "packages/ds/src/utils/Commons/group.util.ts",
@@ -10883,6 +11148,15 @@
           "position": 1,
           "description_key": "utils.detail.get_ids.param_model_value",
           "description_fallback": "The array of selected values to resolve. Each entry is matched first by deep equality against item.value, then by array index as a fallback."
+        },
+        {
+          "name": "comparator",
+          "type": "(a: any, b: any) => boolean",
+          "required": false,
+          "default_value": "deepEqual",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
         }
       ],
       "returns": [
@@ -13346,6 +13620,61 @@
     {
       "entry": {
         "kind": "util",
+        "slug": "get-ssr-shared-css",
+        "name": "getSsrSharedCss",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function getSsrSharedCss(app: App): string",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/ssr-styles.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "app",
+          "type": "App",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "string",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
         "slug": "get-ssr-styles",
         "name": "getSsrStyles",
         "category": "Commons",
@@ -15416,6 +15745,61 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "holds-focus",
+        "name": "holdsFocus",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function holdsFocus(el?: Element | null): boolean",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/commons.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "el",
+          "type": "Element | null",
+          "required": false,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "boolean",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
@@ -20638,6 +21022,61 @@
     {
       "entry": {
         "kind": "util",
+        "slug": "keep-theme-styles-last",
+        "name": "keepThemeStylesLast",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function keepThemeStylesLast(doc: Document): MutationObserver",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/lite-style-order.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "doc",
+          "type": "Document",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "MutationObserver",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
         "slug": "keyboard-ripple-hide",
         "name": "keyboardRippleHide",
         "category": "Commons",
@@ -21413,6 +21852,61 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "lock-scroll",
+        "name": "lockScroll",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function lockScroll(el: HTMLElement): () => void",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/scroll.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "el",
+          "type": "HTMLElement",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "() => void",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
@@ -22896,6 +23390,61 @@
     {
       "entry": {
         "kind": "util",
+        "slug": "owns-key",
+        "name": "ownsKey",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function ownsKey(e: Event): boolean",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/commons.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "e",
+          "type": "Event",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "boolean",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
         "slug": "pad-end",
         "name": "padEnd",
         "category": "Commons",
@@ -24324,6 +24873,61 @@
     {
       "entry": {
         "kind": "util",
+        "slug": "pause-timers",
+        "name": "pauseTimers",
+        "category": "Snackbar",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "const pauseTimers: (state: ISnackbarGroupState) => void",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Snackbar/snackbar-group.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "state",
+          "type": "ISnackbarGroupState",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "void",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
         "slug": "pick",
         "name": "pick",
         "category": "Commons",
@@ -25580,6 +26184,70 @@
         {
           "name": null,
           "type": "ISsrStyleCollector",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "release-shared-server-rule",
+        "name": "releaseSharedServerRule",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function releaseSharedServerRule(doc: Document, selector: string): void",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/shared-style-sheet.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "doc",
+          "type": "Document",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": true,
+          "default_value": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "void",
           "position": 0,
           "description_key": null,
           "description_fallback": null
@@ -27596,6 +28264,61 @@
     {
       "entry": {
         "kind": "util",
+        "slug": "resume-timers",
+        "name": "resumeTimers",
+        "category": "Snackbar",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "const resumeTimers: (state: ISnackbarGroupState) => void",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Snackbar/snackbar-group.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "state",
+          "type": "ISnackbarGroupState",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "void",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
         "slug": "rg-bto-css",
         "name": "RGBtoCSS",
         "category": "Color",
@@ -28949,6 +29672,116 @@
     {
       "entry": {
         "kind": "util",
+        "slug": "serialise-grid-gap",
+        "name": "serialiseGridGap",
+        "category": "Grid",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function serialiseGridGap(value: TGridGap | undefined): string | undefined",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Grid/grid.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "value",
+          "type": "TGridGap | undefined",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "string | undefined",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "serialise-grid-tracks",
+        "name": "serialiseGridTracks",
+        "category": "Grid",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function serialiseGridTracks(value: TGridTracks | undefined): string | undefined",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Grid/grid.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "value",
+          "type": "TGridTracks | undefined",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "string | undefined",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
         "slug": "set-date",
         "name": "setDate",
         "category": "Commons",
@@ -29514,6 +30347,61 @@
     {
       "entry": {
         "kind": "util",
+        "slug": "shared-style-rule-texts",
+        "name": "sharedStyleRuleTexts",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function sharedStyleRuleTexts(doc: Document): string[]",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/shared-style-sheet.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "doc",
+          "type": "Document",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "string[]",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
         "slug": "smooth-path",
         "name": "smoothPath",
         "category": "Chart",
@@ -29606,7 +30494,7 @@
         "description_key": "utils.catalog.sort_items.description",
         "description_fallback": "Sort an array of internal data-table items by one or more sort keys and directions, with optional custom compare functions per key.",
         "definition": null,
-        "signature": "function sortItems(items: T[], sortByItems: Array<IDataTableSortItem>, options?: IDataTableSortItemsOptions<T>): T[]",
+        "signature": "function sortItems(items: T[], sortByItems: ReadonlyArray<IDataTableSortItem>, options?: IDataTableSortItemsOptions<T>): T[]",
         "tag": null,
         "value": null,
         "source_file": "packages/ds/src/utils/DataTable/sort.util.ts",
@@ -29635,7 +30523,7 @@
         },
         {
           "name": "sortByItems",
-          "type": "Array<IDataTableSortItem>",
+          "type": "ReadonlyArray<IDataTableSortItem>",
           "required": true,
           "default_value": null,
           "position": 1,
@@ -30910,6 +31798,61 @@
         {
           "name": null,
           "type": "string | undefined",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "tabbable-children",
+        "name": "tabbableChildren",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function tabbableChildren(el: Element): HTMLElement[]",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/commons.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "el",
+          "type": "Element",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "HTMLElement[]",
           "position": 0,
           "description_key": null,
           "description_fallback": null
@@ -32590,6 +33533,61 @@
     {
       "entry": {
         "kind": "util",
+        "slug": "track",
+        "name": "track",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function track(dep: T): T",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/commons.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "dep",
+          "type": "T",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "T",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "util",
         "slug": "transform-data-table-item",
         "name": "transformDataTableItem",
         "category": "DataTable",
@@ -32985,6 +33983,70 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "util",
+        "slug": "trap-focus",
+        "name": "trapFocus",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": null,
+        "signature": "function trapFocus(e: KeyboardEvent, el: HTMLElement): void",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/utils/Commons/commons.util.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "e",
+          "type": "KeyboardEvent",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "el",
+          "type": "HTMLElement",
+          "required": true,
+          "default_value": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [
+        {
+          "name": null,
+          "type": "void",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
