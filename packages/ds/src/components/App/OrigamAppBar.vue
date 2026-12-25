@@ -296,11 +296,17 @@
 	 * Class & Style
 	 *
 	 * @description
-	 * Composes layout item styles and active modifier class.
+	 * Composes layout item styles and active modifier class. The layout
+	 * writes `z-index` inline, so `--origam-app-bar---z-index` is read here.
 	 ********************************************************/
 	const appBarStyles = computed(() => {
+		const itemStyles = layoutItemStyles.value as Record<string, unknown>
+
 		return [
-			layoutItemStyles.value,
+			{
+				...itemStyles,
+				'z-index': `var(--origam-app-bar---z-index, ${itemStyles['z-index']})`
+			},
 			ssrBootStyles.value,
 			props.style
 		] as StyleValue
@@ -351,6 +357,28 @@
 	    --origam-toolbar__append---margin-inline-start  (default 12 px)
 	    --origam-toolbar__title---color           (default currentColor)
 
-	No AppBar-scoped CSS is necessary — the file no longer ships a
-	<style> block.
+	The only AppBar-scoped CSS wires `--origam-app-bar---*` (#2064) into the
+	toolbar's private `--_bar-*` channels. A variable left at `initial` leaves
+	the channel empty, so the toolbar value applies; modifiers that own a
+	property (compact → height, flat → shadow) keep it.
 -->
+<style
+		lang="scss"
+		scoped
+>
+	:global(.origam-toolbar.origam-app-bar) {
+		--_bar-background: var(--origam-app-bar---background-color);
+		--_bar-border-color: var(--origam-app-bar---border-color);
+		--_bar-color: var(--origam-app-bar---color);
+		--_bar-transition-duration: var(--origam-app-bar---transition-duration);
+		--_bar-transition-easing: var(--origam-app-bar---transition-easing);
+	}
+
+	:global(.origam-toolbar.origam-app-bar:not(.origam-toolbar--density-compact)) {
+		--_bar-height: var(--origam-app-bar---height);
+	}
+
+	:global(.origam-toolbar.origam-app-bar:not(.origam-toolbar--flat)) {
+		--_bar-box-shadow: var(--origam-app-bar---box-shadow);
+	}
+</style>
