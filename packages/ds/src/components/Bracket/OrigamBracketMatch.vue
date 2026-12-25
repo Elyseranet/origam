@@ -528,15 +528,9 @@
 			cursor: pointer;
 
 			&:hover {
-				// ⛔ LEFT UNDECLARED (#592). Its fallback names
-			// `--origam-color__surface---elevated`, which NO token sheet declares —
-			// the DS vocabulary has `raised` and `sunken`, not `elevated`. So the
-			// literal `#fafafa` is what paints, in dark mode too. Declaring this
-			// token means choosing a semantic token on the strength of a name, which
-			// is the mistake #550 recorded on OrigamBottomNav. Pending the
-			// arbitration on the missing `surface---elevated` / `surface---subtle` /
-			// `text---tertiary` names — 13 such reads repo-wide, 5 in this family.
-			background-color: var(--origam-bracket-match--hover---background-color, var(--origam-color__surface---elevated, #fafafa));
+				// `--origam-bracket-match--hover---background-color` stays undeclared:
+				// an optional override that follows the raised surface (#598).
+			background-color: var(--origam-bracket-match--hover---background-color, var(--origam-color__surface---raised, #fafafa));
 				border-color: var(--origam-bracket-match--hover---border-color, var(--origam-color__border---default, rgba(0, 0, 0, 0.24)));
 			}
 		}

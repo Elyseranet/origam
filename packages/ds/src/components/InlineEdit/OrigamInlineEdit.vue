@@ -679,16 +679,6 @@
 	const rootStyles = computed<StyleValue>(() => [props.style, errorTypoStyles.value, actionBtnTypoStyles.value] as StyleValue)
 
 	/*********************************************************
-	 * Undeclared CSS variables (#598)
-	 *
-	 * @description
-	 * `--origam-color__feedback--danger---bg-subtle`: name no sheet
-	 * declares. Declaring it (same value in light and dark) or
-	 * repointing it to an existing semantic token is an open product
-	 * decision (#598); until then the literal fallback paints.
-	 ********************************************************/
-
-	/*********************************************************
 	 * Expose
 	 ********************************************************/
 	defineExpose({
@@ -809,10 +799,7 @@
 			padding: var(--origam-inline-edit__error---padding-block, 4px)
 			         var(--origam-inline-edit__error---padding-inline, 8px);
 			border-radius: var(--origam-inline-edit__error---border-radius, 4px);
-			background-color: var(
-				--origam-inline-edit__error---background-color,
-				color-mix(in srgb, var(--origam-color__feedback--danger---bg-subtle, #ffe5e7) 75%, transparent)
-			);
+			background-color: var(--origam-inline-edit__error---background-color, var(--origam-color__feedback--danger---bgSubtle, #ffe5e7));
 			color: var(--origam-inline-edit__error---color, var(--origam-color__feedback--danger---fgSubtle, #b91c1c));
 			font-size: var(--origam-inline-edit__error---font-size, 0.75rem);
 			font-weight: var(--origam-inline-edit__error---font-weight, 500);

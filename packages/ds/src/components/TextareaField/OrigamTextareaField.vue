@@ -850,10 +850,9 @@
 	 * `--origam-input---density`: written per instance by the density
 	 * modifier classes (see OrigamField); it is instance data, not a
 	 * theme default.
-	 * `--origam-font---code`: name no sheet declares. Declaring it (same
-	 * value in light and dark) or repointing it to an existing semantic
-	 * token is an open product decision (#598); until then the literal
-	 * fallback paints.
+	 * `--origam-font---code`: not repointed to
+	 * `--origam-font__family---mono`, whose stack (JetBrains Mono, Fira
+	 * Code first) would change the rendered font.
 	 ********************************************************/
 
 	/*********************************************************
