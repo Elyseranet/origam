@@ -36,6 +36,7 @@
 /* when you want the on-intent foreground instead. See #818.      */
 .origam--color-primary { color: var(--origam-color__action--primary---fgSubtle); }
 .origam--color-secondary { color: var(--origam-color__action--secondary---fg); }
+.origam--color-accent { color: var(--origam-color__action--accent---fgSubtle); }
 .origam--color-success { color: var(--origam-color__feedback--success---fgSubtle); }
 .origam--color-warning { color: var(--origam-color__feedback--warning---fgSubtle); }
 .origam--color-danger { color: var(--origam-color__feedback--danger---fgSubtle); }
@@ -52,6 +53,7 @@
 /* Every pair below is >= 4.5:1 in the light token set. See #818. */
 .origam--bg-primary { background-color: var(--origam-color__action--primary---bg); color: var(--origam-color__action--primary---fg); }
 .origam--bg-secondary { background-color: var(--origam-color__action--secondary---bg); color: var(--origam-color__action--secondary---fg); }
+.origam--bg-accent { background-color: var(--origam-color__action--accent---bg); color: var(--origam-color__action--accent---fg); }
 .origam--bg-success { background-color: var(--origam-color__feedback--success---bg); color: var(--origam-color__feedback--success---fg); }
 .origam--bg-warning { background-color: var(--origam-color__feedback--warning---bg); color: var(--origam-color__feedback--warning---fg); }
 .origam--bg-danger { background-color: var(--origam-color__feedback--danger---bg); color: var(--origam-color__feedback--danger---fg); }

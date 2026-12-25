@@ -164,6 +164,7 @@
   const INTENT_ICONS: Record<TIntent, TIcon> = {
     primary: 'mdi:mdi-information',
     secondary: 'mdi:mdi-information',
+    accent: 'mdi:mdi-information',
     ghost: 'mdi:mdi-information',
     neutral: 'mdi:mdi-information',
     success: 'mdi:mdi-check-circle',
@@ -380,6 +381,16 @@
       &:focus-visible {
         outline: 2px solid currentColor;
         outline-offset: 1px;
+      }
+    }
+
+    &--intent-accent {
+      background-color: var(--origam-color__action--accent---bgSubtle, var(--origam-snackbar-item---background-color));
+      border-color: var(--origam-color__action--accent---fgSubtle, var(--origam-snackbar-item---border-color));
+      color: var(--origam-color__action--accent---fgSubtle, var(--origam-snackbar-item---color));
+
+      #{$this}__prepend {
+        color: var(--origam-color__action--accent---fgSubtle, currentColor);
       }
     }
 

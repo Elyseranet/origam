@@ -69,8 +69,8 @@ function intentTokenBase (intent: string): string {
     return `action--${intent}`
 }
 
-/** Les 8 membres de `INTENT` (`ds/src/enums/Commons/intent.enum.ts`). */
-const INTENTS = ['neutral', 'primary', 'secondary', 'ghost', 'success', 'warning', 'danger', 'info'] as const
+/** Les 9 membres de `INTENT` (`ds/src/enums/Commons/intent.enum.ts`). */
+const INTENTS = ['neutral', 'primary', 'secondary', 'accent', 'ghost', 'success', 'warning', 'danger', 'info'] as const
 
 interface IProbeConfig {
     id: string
@@ -95,6 +95,10 @@ const BRANDS: Record<string, Array<Parameters<typeof themeToCss>[0]>> = {
     glass: glassThemes,
     material: materialThemes
 }
+
+const ACCENT_TEXT_SURFACES = [
+    'surface---default', 'surface---raised', 'surface---sunken', 'surface---overlay', 'action--accent---bgSubtle'
+]
 
 /**
  * Les six etats DOM que le DS produit reellement.
@@ -159,7 +163,11 @@ function buildPage (cfg: IProbeConfig): string {
                 + ` style="background-color: var(${vb}); color: var(${vf});">Aa ${intent}</div>`
         }
         return [pair('bg', 'fg', 'bg'), pair('bgHover', 'fg', 'bgHover')]
-    }).join('\n')
+    }).concat(ACCENT_TEXT_SURFACES.map((under) =>
+        // #1522 — the accent AS TEXT, on every neutral surface of the identity and on its own tint.
+        `<div class="sw" data-key="accent|fgSubtle on ${under}" data-bgtoken="--origam-color__${under}" data-fgtoken="--origam-color__action--accent---fgSubtle"`
+        + ` style="background-color: var(--origam-color__${under}); color: var(--origam-color__action--accent---fgSubtle);">Aa</div>`
+    )).join('\n')
 
     const controls = Object.entries(CONTROLS)
         .map(([key, c]) => `<div class="ctl" data-key="${key}" style="${c.style}">Aa</div>`)
@@ -347,6 +355,7 @@ for (const cfg of CONFIGS) {
             const failures: string[] = []
             for (const s of res.swatches) {
                 if (s.absent) continue // token non declare dans cette configuration
+                if (s.key.startsWith('accent|')) console.log(`${cfg.id} ${s.key} = ${s.ratio}`)
                 if (s.ratio! < AA_TEXT) {
                     failures.push(`${s.key} = ${s.ratio}:1 (fg ${s.fg} sur bg ${s.bg})`)
                 }

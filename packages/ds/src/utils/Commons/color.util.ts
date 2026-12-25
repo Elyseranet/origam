@@ -834,7 +834,7 @@ export function intentTokenBase (intent: TIntent): string {
     if (intent === 'success' || intent === 'warning' || intent === 'danger' || intent === 'info') {
         return `feedback--${intent}`
     }
-    // primary / secondary / ghost
+    // primary / secondary / accent / ghost
     return `action--${intent}`
 }
 
@@ -950,7 +950,7 @@ export function tokenForegroundForIntent (intent: TIntent): string {
     if (intent === 'success' || intent === 'warning' || intent === 'danger' || intent === 'info') {
         return `var(--origam-color__feedback--${intent}---fgSubtle)`
     }
-    // primary → action.primary.fgSubtle (color.primary.700)
+    // primary / accent → action.{intent}.fgSubtle (the intent's own hue, dark enough for text)
     return `var(--origam-color__action--${intent}---fgSubtle)`
 }
 
@@ -999,7 +999,7 @@ export function warnLegacyColor (
     _warnedColorKeys.add(key)
     console.warn(
         `[origam] received a raw color for prop "${kind}" (value: ${value}). ` +
-        `Pass a TIntent ('primary' | 'success' | 'warning' | 'danger' | 'info' | 'secondary' | 'ghost' | 'neutral') ` +
+        `Pass a TIntent ('primary' | 'success' | 'warning' | 'danger' | 'info' | 'secondary' | 'accent' | 'ghost' | 'neutral') ` +
         `or use a :style binding for one-off custom colors. Raw color support is deprecated and will be removed in v3.0.0.`
     )
 }

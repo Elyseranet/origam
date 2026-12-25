@@ -41,12 +41,13 @@ export const THEME_BUILDER_CUSTOM_VALUE = '__custom__' as const
 export const THEME_BUILDER_UNSET_VALUE = '__unset__' as const
 
 /**
- * The 8 real `TIntent` values, in the order validated in `color-field.html`
- * (État C) — 2 rows of 4 in the swatch grid.
+ * The 9 real `TIntent` values, in the order validated in `color-field.html`
+ * (État C), `accent` (#1522) added after `secondary`.
  */
 export const THEME_BUILDER_INTENT_OPTIONS: Array<{ value: string; labelKey: string; labelFallback: string }> = [
     { value: 'primary', labelKey: 'theming.control.color.intent.primary', labelFallback: 'Primary' },
     { value: 'secondary', labelKey: 'theming.control.color.intent.secondary', labelFallback: 'Secondary' },
+    { value: 'accent', labelKey: 'theming.control.color.intent.accent', labelFallback: 'Accent' },
     { value: 'success', labelKey: 'theming.control.color.intent.success', labelFallback: 'Success' },
     { value: 'warning', labelKey: 'theming.control.color.intent.warning', labelFallback: 'Warning' },
     { value: 'danger', labelKey: 'theming.control.color.intent.danger', labelFallback: 'Danger' },

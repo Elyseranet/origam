@@ -167,7 +167,7 @@
     // matching Playwright spec under `tests/e2e-bench/utilities.spec.ts` once Phase 4
     // ships) so the visual scaffold stays accurate.
 
-    const intents = ['primary', 'secondary', 'success', 'warning', 'danger', 'info', 'neutral'] as const
+    const intents = ['primary', 'secondary', 'accent', 'success', 'warning', 'danger', 'info', 'neutral'] as const
     const shadows = ['none', 'xs', 'sm', 'md', 'lg', 'xl'] as const
     const roundeds = ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'] as const
     const borders = ['none', 'thin', 'thick'] as const

@@ -17,9 +17,9 @@ import type { IOrigamTheme } from '../interfaces/Commons/theme.interface'
  * (light text / dark page), lavender surfaces #f5edff / #e9e0ff, Sora.
  * Every value here is mirrored in light.css / dark.css (#615 parity spec).
  * @description
- * The kit's sun #ffc529 lives ONLY as the primitive ramp
- * `--origam-color__sun---*` (primitive.css), wired to no component: the
- * `accent` intent is #1522.
+ * The kit's sun #ffc529 is the `accent` action intent (#1522): ink text on
+ * the sun fill (11.48), and a dark rung (#765928) as TEXT on light surfaces,
+ * where the sun itself is 1.45:1.
  * @description
  * Violet used as TEXT is never #6a56f6 itself (4.51:1 on papier, 3.88:1 on
  * lavender, 3.70:1 on encre). Light uses #614edd (min 4.55:1 over papier,
@@ -89,6 +89,14 @@ export const origamLightTheme: IOrigamTheme = {
                     bgDisabled: '#fafafa',
                     fg: '#171717',
                     fgDisabled: '#a3a3a3'
+                },
+                accent: {
+                    bg: '#ffc529',
+                    bgHover: '#ddaa29',
+                    bgActive: '#bb8f28',
+                    bgSubtle: '#fff6dd',
+                    fg: '#1b1127',
+                    fgSubtle: '#765928'
                 },
                 ghost: {
                     bg: 'rgba(0, 0, 0, 0)',
@@ -355,6 +363,14 @@ export const origamDarkTheme: IOrigamTheme = {
                     bgDisabled: '#171717',
                     fg: '#fafafa',
                     fgDisabled: '#525252'
+                },
+                accent: {
+                    bg: '#ffc529',
+                    bgHover: '#ddaa29',
+                    bgActive: '#bb8f28',
+                    bgSubtle: 'rgba(255, 197, 41, 0.12)',
+                    fg: '#1b1127',
+                    fgSubtle: '#ffc529'
                 },
                 ghost: {
                     bg: 'rgba(0, 0, 0, 0)',

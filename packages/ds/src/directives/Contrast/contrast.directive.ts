@@ -294,6 +294,7 @@ function wcagRatio (a: [number, number, number], b: [number, number, number]): n
     return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
 }
 
+const ACCENT_FILL_CLASS = 'origam--bg-accent'
 const WHITE: [number, number, number] = [255, 255, 255]
 const BLACK: [number, number, number] = [0, 0, 0]
 
@@ -350,7 +351,9 @@ function enforceContrast (el: HTMLElement, enabled: boolean, batch?: IContrastBa
 
     // Force the black / white that maximises the WCAG ratio against the
     // surface — white only wins on dark fills, black wins on light ones.
-    const better = wcagRatio(WHITE, bg) >= wcagRatio(BLACK, bg) ? '#fff' : '#000'
+    const better = el.classList.contains(ACCENT_FILL_CLASS)
+        ? 'var(--origam-color__action--accent---fg)'
+        : wcagRatio(WHITE, bg) >= wcagRatio(BLACK, bg) ? '#fff' : '#000'
     write(() => {
         el.style.setProperty('color', better, 'important')
         el.dataset.origamContrastFixed = 'true'

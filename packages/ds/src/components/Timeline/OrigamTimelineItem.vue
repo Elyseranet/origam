@@ -129,7 +129,7 @@
 	})
 
 	function intentToBgToken(intent: string): string {
-		if (intent === 'primary' || intent === 'secondary' || intent === 'ghost' || intent === 'neutral') {
+		if (intent === 'primary' || intent === 'secondary' || intent === 'accent' || intent === 'ghost' || intent === 'neutral') {
 			return `var(--origam-color__action--${intent}---bg, var(--origam-color__action--primary---bg))`
 		}
 		if (intent === 'success' || intent === 'warning' || intent === 'danger' || intent === 'info') {
@@ -139,7 +139,7 @@
 	}
 
 	function intentToFgToken(intent: string): string {
-		if (intent === 'primary' || intent === 'secondary' || intent === 'ghost' || intent === 'neutral') {
+		if (intent === 'primary' || intent === 'secondary' || intent === 'accent' || intent === 'ghost' || intent === 'neutral') {
 			return `var(--origam-color__action--${intent}---fg, var(--origam-color__action--primary---fg))`
 		}
 		if (intent === 'success' || intent === 'warning' || intent === 'danger' || intent === 'info') {

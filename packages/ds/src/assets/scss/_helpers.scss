@@ -29,8 +29,8 @@
             background-color: var(--origam-color__action--#{$intent}---bgHover);
             color: var(--origam-color__action--#{$intent}---fg);
         } @else if $state == 'disabled' {
-            background-color: var(--origam-color__action--#{$intent}---bgDisabled);
-            color: var(--origam-color__action--#{$intent}---fgDisabled);
+            background-color: var(--origam-color__action--#{$intent}---bgDisabled, var(--origam-color__action--primary---bgDisabled));
+            color: var(--origam-color__action--#{$intent}---fgDisabled, var(--origam-color__action--primary---fgDisabled));
         }
     }
 }

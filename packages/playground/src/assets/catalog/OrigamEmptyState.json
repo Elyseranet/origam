@@ -85,7 +85,7 @@
     {
       "name": "iconColor",
       "label": "iconColor",
-      "tsType": "\"neutral\" | \"primary\" | \"secondary\" | \"ghost\" | \"success\" | \"warning\" | \"danger\" | \"info\" | undefined",
+      "tsType": "\"neutral\" | \"primary\" | \"secondary\" | \"accent\" | \"ghost\" | \"success\" | \"warning\" | \"danger\" | \"info\" | undefined",
       "runtimeType": null,
       "required": false,
       "hasFactoryDefault": false,
@@ -93,6 +93,7 @@
         "neutral",
         "primary",
         "secondary",
+        "accent",
         "ghost",
         "success",
         "warning",

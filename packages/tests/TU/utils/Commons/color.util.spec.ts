@@ -38,6 +38,7 @@ import {
     isIntent,
     isUtilityIntent,
     intentTokenBase,
+    tonalTokensForIntent,
     intentBgExpr,
     intentFgExpr,
     tokenStylesForIntent,
@@ -590,6 +591,7 @@ describe('intentTokenBase', () => {
         ['neutral',   'action--secondary'],
         ['primary',   'action--primary'],
         ['secondary', 'action--secondary'],
+        ['accent',    'action--accent'],
         ['ghost',     'action--ghost'],
         ['success',   'feedback--success'],
         ['warning',   'feedback--warning'],
@@ -872,5 +874,24 @@ describe('isCssColor — #1674', () => {
         'oklch(0.5 0.1 200 / 40%)'
     ])('accepts %s', (v) => {
         expect(isCssColor(v)).toBe(true)
+    })
+})
+
+// ─── accent (#1522) ──────────────────────────────────────────────────────────
+
+describe('accent intent (#1522)', () => {
+    it('resolves every channel to the action--accent tokens', () => {
+        expect(isIntent('accent')).toBe(true)
+        expect(isUtilityIntent('accent')).toBe(true)
+        expect(tokenStylesForIntent('accent', 'default')).toEqual({
+            'background-color': 'var(--origam-color__action--accent---bg)',
+            color: 'var(--origam-color__action--accent---fg)'
+        })
+        expect(tokenForegroundForIntent('accent')).toBe('var(--origam-color__action--accent---fgSubtle)')
+        expect(tonalTokensForIntent('accent')).toEqual({
+            bg: 'var(--origam-color__action--accent---bgSubtle)',
+            fg: 'var(--origam-color__action--accent---fgSubtle)',
+            border: 'var(--origam-color__action--accent---fgSubtle)'
+        })
     })
 })

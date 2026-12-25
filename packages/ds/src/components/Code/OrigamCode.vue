@@ -119,7 +119,8 @@
 
 	import type { ICodeEmits, ICodeProps, ICodeSlots } from '../../interfaces/Code/code.interface'
 
-	import { surfaceBackgroundFor } from '../../utils/Commons/color.util'
+	import { INTENT } from '../../enums/Commons/intent.enum'
+	import { intentFgExpr, surfaceBackgroundFor } from '../../utils/Commons/color.util'
 	import { parseHighlightLines } from '../../utils/Code/parse-highlight-lines.util'
 	import { trimBlankLines } from '../../utils/Code/trim-blank-lines.util'
 	import { warnAsyncRejection } from '../../utils/Commons/console.util'
@@ -467,7 +468,15 @@
 
 	const headerSurfaceStyles = computed(() => {
 		const bg = surfaceBackgroundFor(props.headerBgColor as string | undefined)
-		return bg ? { '--origam-code__header---background-color': bg } : {}
+		if (!bg) return {}
+		if (props.headerBgColor !== INTENT.ACCENT) return { '--origam-code__header---background-color': bg }
+		const ink = intentFgExpr(INTENT.ACCENT, 'default')
+		return {
+			'--origam-code__header---background-color': bg,
+			'--origam-code__header---color': ink,
+			'--origam-code__filename---color': ink,
+			'--origam-code__copy---color': ink
+		}
 	})
 
 	const codeStyles = computed(() => [
