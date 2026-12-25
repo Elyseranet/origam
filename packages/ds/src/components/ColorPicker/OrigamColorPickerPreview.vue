@@ -182,6 +182,14 @@
 
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-color-picker-color-hsv`: the colour picked by the
+	 * instance, not a theme value.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 *
 	 * @description

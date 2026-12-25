@@ -832,7 +832,7 @@
 				flex-direction: column;
 				width: min(var(--origam-command-palette---width, 640px), calc(100vw - 32px));
 				max-height: calc(100vh - 96px);
-				background-color: var(--origam-command-palette---background-color, var(--origam-color__surface---elevated, #fff));
+				background-color: var(--origam-command-palette---background-color, var(--origam-color__surface---raised, #fff));
 				border: var(--origam-command-palette---border-width, 1px) solid var(--origam-command-palette---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.12)));
 				border-radius: var(--origam-command-palette---border-radius, 12px);
 				box-shadow: var(--origam-command-palette---box-shadow, 0 24px 48px rgba(0, 0, 0, 0.18));
@@ -913,7 +913,7 @@
 			}
 
 			&--active {
-				background-color: var(--origam-command-palette__item---background-color-active, var(--origam-color__action--neutral---bgSubtle, rgba(0, 0, 0, 0.06)));
+				background-color: var(--origam-command-palette__item---background-color-active, var(--origam-color__action--secondary---bg, rgba(0, 0, 0, 0.06)));
 				color: var(--origam-command-palette__item---color-active, var(--origam-color__text---primary, #171717));
 			}
 

@@ -494,6 +494,14 @@
 	})
 
 	defineExpose({ rebuild, copied, codeRef })
+
+	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-code---max-height`: written per instance from the prop;
+	 * unset means no limit.
+	 ********************************************************/
 </script>
 
 <style lang="scss">

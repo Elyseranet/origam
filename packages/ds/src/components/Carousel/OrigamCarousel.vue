@@ -420,6 +420,14 @@
 
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-carousel__controls-item---center-color`: falls back to
+	 * `currentColor`, resolved on the element.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 *
 	 * @description

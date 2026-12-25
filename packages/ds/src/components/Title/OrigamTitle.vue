@@ -130,6 +130,14 @@
 
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-title---font-size`: the default depends on the heading
+	 * level of the instance.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 *
 	 * @description

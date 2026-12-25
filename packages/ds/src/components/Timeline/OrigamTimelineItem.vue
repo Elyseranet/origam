@@ -182,6 +182,15 @@
 
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-timeline-item---dot-{bg,color}`: written per instance by
+	 * the intent; unset follows the parent timeline, then the semantic
+	 * token.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 ********************************************************/
 	defineExpose({ filterProps,

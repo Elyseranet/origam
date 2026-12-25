@@ -771,6 +771,15 @@
 
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-pagination__item---font-size` follows the button size of
+	 * the instance; `--origam-pagination__item--is-active---color`
+	 * follows `--fg-base`, computed on the instance.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 *
 	 * @description

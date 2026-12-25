@@ -664,6 +664,14 @@
 
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-card__loader---overlay-background`: derived from the
+	 * card background of the instance (`color-mix`).
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 *
 	 * @description

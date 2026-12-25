@@ -1373,6 +1373,15 @@ return [ out, props.style as StyleValue ]
 		}
 		return `${ path.series.name }, ${ cat }: ${ formatY(y) }`
 	}
+
+	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-chart__axis-label---font-size`: read with two different
+	 * defaults across the chart family (see OrigamChartAxis), so a
+	 * single declaration would change one of them.
+	 ********************************************************/
 </script>
 
 <style

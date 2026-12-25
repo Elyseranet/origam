@@ -627,6 +627,14 @@
 
 
 	/*********************************************************
+	 * Undeclared CSS variables (#598)
+	 *
+	 * @description
+	 * `--origam-layout---zIndex`: nothing in the DS writes it; it is an
+	 * optional override that falls back to `--origam-drawer---z-index`.
+	 ********************************************************/
+
+	/*********************************************************
 	 * Expose
 	 *
 	 * @description
