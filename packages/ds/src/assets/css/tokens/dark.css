@@ -215,6 +215,8 @@
   --origam-color__action--accent---bgSubtle: rgba(255, 197, 41, 0.12);
   --origam-color__action--accent---fg: #1b1127;
   --origam-color__action--accent---fgSubtle: var(--origam-color__sun---500);
+  --origam-color__action--accent---indicator: var(--origam-color__sun---500);
+  --origam-color__action--accent---indicatorFg: #1b1127;
   --origam-color__action--secondary---bg: var(--origam-color__neutral---800);
   --origam-color__action--secondary---bgHover: var(--origam-color__neutral---700);
   --origam-color__action--secondary---bgDisabled: var(--origam-color__neutral---900);
@@ -918,6 +920,8 @@
     --origam-color__action--accent---bgSubtle: rgba(255, 197, 41, 0.12);
     --origam-color__action--accent---fg: #1b1127;
     --origam-color__action--accent---fgSubtle: var(--origam-color__sun---500);
+    --origam-color__action--accent---indicator: var(--origam-color__sun---500);
+    --origam-color__action--accent---indicatorFg: #1b1127;
     --origam-color__action--secondary---bg: var(--origam-color__neutral---800);
     --origam-color__action--secondary---bgHover: var(--origam-color__neutral---700);
     --origam-color__action--secondary---bgDisabled: var(--origam-color__neutral---900);

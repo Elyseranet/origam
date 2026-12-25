@@ -177,3 +177,16 @@ export const LO_CON_THRESH = 0.078
 export const LO_CON_FACTOR = 12.82051282051282
 export const LO_CON_OFFSET = 0.06
 export const LO_CLIP = 0.001
+
+/*********************************************************
+ * Accent indicator (#1522)
+ *
+ * @description
+ * Thin data-carrying marks (slider, timeline dot, gauge, chart
+ * marks) painted with `accent` need 3:1 on light surfaces, which
+ * the sun fill (1.45) does not reach. Filled buttons, chips and
+ * badges keep `action--accent---bg`.
+ ********************************************************/
+export const ACCENT_INDICATOR = 'var(--origam-color__action--accent---indicator)'
+
+export const ACCENT_INDICATOR_FG = 'var(--origam-color__action--accent---indicatorFg)'

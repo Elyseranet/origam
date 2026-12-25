@@ -201,7 +201,7 @@
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
-	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
+	import { intentIndicatorExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 	import { buildSankeyLinkSpecs, groupSankeyColumns, orderSankeyColumns, sankeyNodeHeight, sankeyRibbonPath, stackSankeyBands, sumSankeyFlows } from '../../utils/Chart/sankey-layout.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
@@ -301,7 +301,7 @@
 			return raw
 		}
 		if (isIntent(raw)) {
-			return intentBgExpr(raw as TIntent, 'default')
+			return intentIndicatorExpr(raw as TIntent)
 		}
 		return 'currentColor'
 	}

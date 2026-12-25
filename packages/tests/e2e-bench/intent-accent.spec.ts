@@ -64,11 +64,7 @@ const CASES: ICase[] = [
     { id: 'toolbar', component: 'OrigamToolbar', props: { bgColor: 'accent', title: 'Accent' }, selector: '.origam-toolbar', paints: 'surface' },
     { id: 'system-bar', component: 'OrigamSystemBar', props: { bgColor: 'accent' }, selector: '.origam-system-bar', paints: 'surface' },
     { id: 'code-header', component: 'OrigamCode', props: { headerBgColor: 'accent', code: 'a', lang: 'ts' }, selector: '.origam-code__header', paints: 'surface' },
-    { id: 'table-header', component: 'OrigamTable', props: { headerBgColor: 'accent' }, root: n('OrigamTable', { headerBgColor: 'accent' }, [h('thead', {}, [h('tr', {}, [h('th', {}, 'Accent')])])]), selector: 'th', paints: 'surface' },
-    // Indicators painted with the SURFACE rung: the sun itself, under 3:1 on light paper (#1522).
-    { id: 'slider-fill', component: 'OrigamSliderField', props: { color: 'accent', modelValue: 40 }, selector: '.origam-slider-field-track__fill', paints: 'background-color', expected: SUN },
-    { id: 'timeline-dot', component: 'OrigamTimeline', props: { items: [{ title: 'Accent', intent: 'accent' }] }, selector: '.origam-timeline-item__dot', paints: 'background-color', expected: SUN },
-    { id: 'gauge', component: 'OrigamChartGauge', props: { series: [{ name: 'a', data: [50], color: 'accent' }] }, selector: '.origam-chart__gauge-value', paints: 'fill', expected: SUN }
+    { id: 'table-header', component: 'OrigamTable', props: { headerBgColor: 'accent' }, root: n('OrigamTable', { headerBgColor: 'accent' }, [h('thead', {}, [h('tr', {}, [h('th', {}, 'Accent')])])]), selector: 'th', paints: 'surface' }
 ]
 
 const open = async (page: Page, c: ICase, mode: TMode) => {

@@ -96,7 +96,9 @@ export const origamLightTheme: IOrigamTheme = {
                     bgActive: '#bb8f28',
                     bgSubtle: '#fff6dd',
                     fg: '#1b1127',
-                    fgSubtle: '#765928'
+                    fgSubtle: '#765928',
+                    indicator: '#987428',
+                    indicatorFg: '#0a0a0a'
                 },
                 ghost: {
                     bg: 'rgba(0, 0, 0, 0)',
@@ -370,7 +372,9 @@ export const origamDarkTheme: IOrigamTheme = {
                     bgActive: '#bb8f28',
                     bgSubtle: 'rgba(255, 197, 41, 0.12)',
                     fg: '#1b1127',
-                    fgSubtle: '#ffc529'
+                    fgSubtle: '#ffc529',
+                    indicator: '#ffc529',
+                    indicatorFg: '#1b1127'
                 },
                 ghost: {
                     bg: 'rgba(0, 0, 0, 0)',

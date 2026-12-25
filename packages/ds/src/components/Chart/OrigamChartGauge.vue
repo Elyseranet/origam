@@ -139,6 +139,8 @@
 		type StyleValue
 	} from 'vue'
 
+	import { INTENT } from '../../enums/Commons/intent.enum'
+	import { ACCENT_INDICATOR } from '../../consts/Commons/color.const'
 	import { useChartGauge } from '../../composables/Chart/chart-gauge.composable'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useChartHeaderTypography } from '../../composables/Chart/chart-header-typography.composable'
@@ -303,13 +305,13 @@
 			if (/^(#|rgb|rgba|hsl|hsla|var|currentColor)/i.test(first.color)) {
 				return first.color
 			}
-			return `var(--origam-color__action--${ first.color }---bg, currentColor)`
+			return first.color === INTENT.ACCENT ? ACCENT_INDICATOR : `var(--origam-color__action--${ first.color }---bg, currentColor)`
 		}
 		const scheme = props.colorScheme
 		if (scheme.length) {
 			const c = scheme[0] as string
 			if (/^(#|rgb|rgba|hsl|hsla|var|currentColor)/i.test(c)) return c
-			return `var(--origam-color__action--${ c }---bg, currentColor)`
+			return c === INTENT.ACCENT ? ACCENT_INDICATOR : `var(--origam-color__action--${ c }---bg, currentColor)`
 		}
 		return 'var(--origam-color__action--primary---bg, currentColor)'
 	})

@@ -1,5 +1,6 @@
-import { BCO, BLK_CLMP, BLK_THRS, CIELAB_FORWARD_TRANSFORM, CIELAB_REVERSE_TRANSFORM, COLOR_ACTIVE_MIX_PCT, COLOR_DELTA_Y_MIN, COLOR_HOVER_MIX_PCT, COLOR_INTENTS, COLOR_MAPPERS, COLOR_UTILITY_INTENTS, CSS_COLOR_REGEX, CSS_NAMED_COLORS, GCO, LO_CLIP, LO_CON_FACTOR, LO_CON_OFFSET, LO_CON_THRESH, MAIN_TRC, NORM_BG, NORM_TXT, RCO, REV_BG, REV_TXT, SCALE_B_O_W, SCALE_W_O_B, SRGB_FORWARD_MATRIX, SRGB_FORWARD_TRANSFORM, SRGB_REVERSE_MATRIX, SRGB_REVERSE_TRANSFORM, TONAL_TOKENS } from '../../consts/Commons/color.const'
+import { ACCENT_INDICATOR, ACCENT_INDICATOR_FG, BCO, BLK_CLMP, BLK_THRS, CIELAB_FORWARD_TRANSFORM, CIELAB_REVERSE_TRANSFORM, COLOR_ACTIVE_MIX_PCT, COLOR_DELTA_Y_MIN, COLOR_HOVER_MIX_PCT, COLOR_INTENTS, COLOR_MAPPERS, COLOR_UTILITY_INTENTS, CSS_COLOR_REGEX, CSS_NAMED_COLORS, GCO, LO_CLIP, LO_CON_FACTOR, LO_CON_OFFSET, LO_CON_THRESH, MAIN_TRC, NORM_BG, NORM_TXT, RCO, REV_BG, REV_TXT, SCALE_B_O_W, SCALE_W_O_B, SRGB_FORWARD_MATRIX, SRGB_FORWARD_TRANSFORM, SRGB_REVERSE_MATRIX, SRGB_REVERSE_TRANSFORM, TONAL_TOKENS } from '../../consts/Commons/color.const'
 
+import { INTENT } from '../../enums/Commons/intent.enum'
 import { BG_FG_ROLE } from '../../enums/Commons/color.enum'
 
 import type { TBgFgRole, TColor, TColorType, THex, THSLA, THSVA, TLAB, TRGBA, TXYZ } from '../../types/Commons/color.type'
@@ -875,6 +876,26 @@ export function intentBgExpr (intent: TIntent, role: TBgFgRole): string {
 export function intentFgExpr (intent: TIntent, _role: TBgFgRole): string {
     const base = intentTokenBase(intent)
     return `var(--origam-color__${base}---fg)`
+}
+
+/*********************************************************
+ * Accent indicator (#1522)
+ *
+ * @description
+ * Thin marks take `bg` for every intent but `accent`, which
+ * has its own `indicator` role; labels drawn on such a mark
+ * take `indicatorFg`, other marks keep their CSS.
+ ********************************************************/
+export function intentIndicatorExpr (intent: TIntent): string {
+    return intent === INTENT.ACCENT ? ACCENT_INDICATOR : intentBgExpr(intent, 'default')
+}
+
+export function indicatorColor<T> (value: T): T | string {
+    return value === INTENT.ACCENT ? ACCENT_INDICATOR : value
+}
+
+export function indicatorLabelStyle (markColor: string | undefined): { fill: string } | undefined {
+    return markColor?.includes(ACCENT_INDICATOR) ? { fill: ACCENT_INDICATOR_FG } : undefined
 }
 
 /*********************************************************

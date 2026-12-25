@@ -83,6 +83,7 @@
 
 						<text
 								v-if="showLabel && tile.labelFits"
+								:style="indicatorLabelStyle(tile.color)"
 								class="origam-chart__treemap-label"
 								:x="tile.x + tile.width / 2"
 								:y="tile.y + tile.height / 2 - 6"
@@ -95,6 +96,7 @@
 
 						<text
 								v-if="showLabel && tile.labelFits"
+								:style="indicatorLabelStyle(tile.color)"
 								class="origam-chart__treemap-label origam-chart__treemap-label--value"
 								:x="tile.x + tile.width / 2"
 								:y="tile.y + tile.height / 2 + 10"
@@ -192,7 +194,7 @@
 	import type { IChartSeries } from '../../interfaces/Chart/chart-series.interface'
 	import type { IChartTreemapEmits, IChartTreemapProps, IChartTreemapRect, IChartTreemapSlots, IChartTreemapTile } from '../../interfaces/Chart/chart-treemap.interface'
 
-	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
+	import { indicatorLabelStyle, intentIndicatorExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
 
@@ -298,7 +300,7 @@
 			return raw
 		}
 		if (isIntent(raw)) {
-			return intentBgExpr(raw as TIntent, 'default')
+			return intentIndicatorExpr(raw as TIntent)
 		}
 		return 'currentColor'
 	}

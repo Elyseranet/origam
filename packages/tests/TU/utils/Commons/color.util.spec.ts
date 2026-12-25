@@ -46,7 +46,7 @@ import {
     tokenForegroundForIntent,
     warnLegacyColor,
     warnDeprecatedProp,
-    warnUnsupportedProp,
+    warnUnsupportedProp, indicatorColor, indicatorLabelStyle, intentIndicatorExpr
 } from '@origam/utils/Commons/color.util'
 
 import { BG_FG_ROLE } from '@origam/enums/Commons/color.enum'
@@ -893,5 +893,28 @@ describe('accent intent (#1522)', () => {
             fg: 'var(--origam-color__action--accent---fgSubtle)',
             border: 'var(--origam-color__action--accent---fgSubtle)'
         })
+    })
+})
+
+describe('accent indicator role (#1522)', () => {
+    const indicator = 'var(--origam-color__action--accent---indicator)'
+
+    it('swaps accent only, leaving every other intent on its bg rung', () => {
+        expect(intentIndicatorExpr('accent')).toBe(indicator)
+        for (const intent of ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger', 'info', 'ghost'] as const) {
+            expect(intentIndicatorExpr(intent)).toBe(intentBgExpr(intent, 'default'))
+            expect(indicatorColor(intent)).toBe(intent)
+        }
+        expect(indicatorColor('accent')).toBe(indicator)
+        expect(indicatorColor('#ff0080')).toBe('#ff0080')
+        expect(indicatorColor(undefined)).toBeUndefined()
+    })
+
+    it('inks a label only when its mark is painted with the indicator', () => {
+        const ink = { fill: 'var(--origam-color__action--accent---indicatorFg)' }
+        expect(indicatorLabelStyle(indicator)).toEqual(ink)
+        expect(indicatorLabelStyle(`color-mix(in srgb, ${indicator} 60%, white)`)).toEqual(ink)
+        expect(indicatorLabelStyle(intentBgExpr('primary', 'default'))).toBeUndefined()
+        expect(indicatorLabelStyle(undefined)).toBeUndefined()
     })
 })

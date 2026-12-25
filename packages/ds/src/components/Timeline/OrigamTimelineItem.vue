@@ -45,6 +45,8 @@
 	import type { StyleValue } from 'vue'
 
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
+	import { INTENT } from '../../enums/Commons/intent.enum'
+	import { ACCENT_INDICATOR, ACCENT_INDICATOR_FG } from '../../consts/Commons/color.const'
 	import { useDensity } from '../../composables/Commons/density.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
@@ -108,8 +110,8 @@
 
 	const dotStyles = computed(() => {
 		const intent = resolvedIntent.value
-		const intentBg = intentToBgToken(intent)
-		const intentFg = intentToFgToken(intent)
+		const intentBg = intent === INTENT.ACCENT ? ACCENT_INDICATOR : intentToBgToken(intent)
+		const intentFg = intent === INTENT.ACCENT ? ACCENT_INDICATOR_FG : intentToFgToken(intent)
 		return {
 			'--origam-timeline-item---dot-bg': intentBg,
 			'--origam-timeline-item---dot-color': intentFg

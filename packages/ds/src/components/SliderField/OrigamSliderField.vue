@@ -411,6 +411,7 @@
 		lang="ts"
 		setup
 >
+	import { indicatorColor } from '../../utils/Commons/color.util'
 	import { computed, ref, StyleValue, useSlots, WritableComputedRef } from 'vue'
 	import OrigamInput from '../Input/OrigamInput.vue'
 	import OrigamLabel from '../Label/OrigamLabel.vue'
@@ -891,7 +892,7 @@
 		return props.bgColor
 	})
 
-	const {backgroundColorClasses: thumbBgClasses, backgroundColorStyles: thumbBgStyles} = useBackgroundColor(color)
+	const {backgroundColorClasses: thumbBgClasses, backgroundColorStyles: thumbBgStyles} = useBackgroundColor(computed(() => indicatorColor(color.value)))
 	const {textColorClasses: thumbTextClasses, textColorStyles: thumbTextStyles} = useTextColor(color)
 
 	/*********************************************************

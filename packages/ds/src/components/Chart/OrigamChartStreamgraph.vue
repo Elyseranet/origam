@@ -210,7 +210,7 @@
 	import type { IChartSeries } from '../../interfaces/Chart/chart-series.interface'
 	import type { IChartStreamgraphEmits, IChartStreamgraphProps, IChartStreamgraphRibbon, IChartStreamgraphSlots } from '../../interfaces/Chart/chart-streamgraph.interface'
 
-	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
+	import { intentIndicatorExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
 
@@ -307,7 +307,7 @@
 			return raw
 		}
 		if (isIntent(raw)) {
-			return intentBgExpr(raw as TIntent, 'default')
+			return intentIndicatorExpr(raw as TIntent)
 		}
 		return 'currentColor'
 	}

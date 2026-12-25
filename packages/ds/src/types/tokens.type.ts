@@ -1093,6 +1093,8 @@ export type TTokenName =
   | '--origam-color__action--accent---bgSubtle'
   | '--origam-color__action--accent---fg'
   | '--origam-color__action--accent---fgSubtle'
+  | '--origam-color__action--accent---indicator'
+  | '--origam-color__action--accent---indicatorFg'
   | '--origam-color__action--ghost---bg'
   | '--origam-color__action--ghost---bgDisabled'
   | '--origam-color__action--ghost---bgHover'
