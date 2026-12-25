@@ -63,6 +63,7 @@
 
 	import { useLayoutItem } from '../../composables/Commons/layoutItem.composable'
 	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { useResizeObserver } from '../../composables/Commons/resizeObserver.composable'
 	import { useScroll } from '../../composables/Commons/scroll.composable'
 	import { useSsrBoot } from '../../composables/Commons/ssrBoot.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -75,12 +76,13 @@
 	import type { IAppBarProps, IAppBarEmits, IAppBarSlots } from '../../interfaces/App/app-bar.interface'
 
 
+
 	import type { TOrigamToolbar } from '../../types/Toolbar/toolbar.type'
 
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 	import { int } from '../../utils/Commons/commons.util'
 
-	import { computed, ComputedRef, ref, shallowRef, StyleValue, toRef, useSlots, watchEffect } from 'vue'
+	import { computed, ComputedRef, Ref, ref, shallowRef, StyleValue, toRef, useSlots, watchEffect } from 'vue'
 
 	/*********************************************************
 	 * Global
@@ -109,7 +111,18 @@
 	const {ssrBootStyles} = useSsrBoot()
 	const slots = useSlots()
 
-	const origamToolbarRef = ref<TOrigamToolbar>()
+	/*********************************************************
+	 * #2065 — the bar's height comes from CSS (a theme variable, the
+	 * density, its content): the layout reserves what is measured. The
+	 * measure never feeds the bar back, and stays undefined server side.
+	 * `origamToolbarRef` is that observed ref, typed as the component it
+	 * holds: `any` here would untype the exposed API.
+	 ********************************************************/
+	const measuredHeight = ref<number>()
+	const {resizeRef} = useResizeObserver(([entry]) => {
+		measuredHeight.value = entry.borderBoxSize?.[0]?.blockSize
+	})
+	const origamToolbarRef = resizeRef as unknown as Ref<TOrigamToolbar | undefined>
 
 	/*********************************************************
 	 * Forwarded props
@@ -245,7 +258,7 @@
 	const height = computed(() => {
 		if (scrollBehavior.value.hide && scrollBehavior.value.inverted) return 0
 
-		return props.height ?? 56
+		return props.height ?? measuredHeight.value ?? 56
 	})
 
 	/*********************************************************
