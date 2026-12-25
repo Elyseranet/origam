@@ -54,6 +54,7 @@ for (const mode of ['light', 'dark'] as const) {
                 await expect(el).toHaveCSS('background-color', SURFACE[mode].sunken)
                 if (selector !== '.origam-bracket__rr-corner') expect(await contrast(el)).toBeGreaterThanOrEqual(4.5)
             }
+            expect(await contrast(page.locator('.origam-bracket__rr-cell--winner').first())).toBeGreaterThanOrEqual(4.5)
             const cell = page.locator('.origam-bracket__rr-cell--clickable').first()
             await cell.hover()
             await expect(cell).toHaveCSS('background-color', SURFACE[mode].raised)

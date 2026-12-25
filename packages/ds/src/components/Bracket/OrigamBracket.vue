@@ -1225,7 +1225,7 @@
 
 			&--winner {
 				font-weight: 600;
-				color: var(--origam-color__action--primary---fg, #1976d2);
+				color: var(--origam-color__action--primary---fgSubtle, #1976d2);
 			}
 
 			&--clickable {
