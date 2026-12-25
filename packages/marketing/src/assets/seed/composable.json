@@ -1,8 +1,8 @@
 {
   "kind": "composable",
-  "exportedAt": "2026-12-18T17:55:45.872Z",
-  "sourceCommit": "f5bdaeeb2",
-  "entryCount": 145,
+  "exportedAt": "2026-12-25T01:09:02.829Z",
+  "sourceCommit": "a52e26816",
+  "entryCount": 148,
   "entries": [
     {
       "entry": {
@@ -97,6 +97,104 @@
           "to_name": "useAdjacentInner",
           "prop_name": null,
           "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ]
+    },
+    {
+      "entry": {
+        "kind": "composable",
+        "slug": "use-activated",
+        "name": "useActivated",
+        "category": "Commons",
+        "domain": "Commons",
+        "icon": null,
+        "description_key": null,
+        "description_fallback": "False while a `<KeepAlive>` ancestor keeps the component deactivated: a layer in that state must release its scroll lock, listeners and stack entry.",
+        "definition": null,
+        "signature": "function useActivated(): ShallowRef<boolean, boolean>",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/composables/Commons/activated.composable.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": [
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "command-palette",
+          "to_name": "OrigamCommandPalette",
+          "prop_name": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "dialog",
+          "to_name": "OrigamDialog",
+          "prop_name": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "drawer",
+          "to_name": "OrigamDrawer",
+          "prop_name": null,
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "overlay",
+          "to_name": "OrigamOverlay",
+          "prop_name": null,
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "tooltip",
+          "to_name": "OrigamTooltip",
+          "prop_name": null,
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "composable",
+          "to_slug": "use-stack",
+          "to_name": "useStack",
+          "prop_name": null,
+          "position": 5,
           "description_key": null,
           "description_fallback": null
         }
@@ -1189,7 +1287,7 @@
         "domain": "Commons",
         "icon": null,
         "description_key": null,
-        "description_fallback": "Translates the `backdropBlur` prop into `backdropClasses` (the global utility class, when the value lands on a token rung) AND `backdropStyles` (always a `backdrop-filter` pair). Both channels are emitted in PARALLEL — strategy A, same contract as `useElevation`.",
+        "description_fallback": "Translates `backdropBlur` (or the free-form `backdropFilter`) into `backdropClasses` (the global utility class, when the value lands on a token rung) AND `backdropStyles` (always a `backdrop-filter` pair). Both channels are emitted in PARALLEL — strategy A, same contract as `useElevation`.",
         "definition": null,
         "signature": "function useBackdrop(props: IBackdropProps | Ref<TBackdropBlur | undefined>): { backdropClasses: ComputedRef<string[]>; backdropStyles: ComputedRef<string[]>; }",
         "tag": null,
@@ -1225,7 +1323,28 @@
       "examples": [],
       "directiveArgs": [],
       "directiveModifiers": [],
-      "relations": []
+      "relations": [
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "btn",
+          "to_name": "OrigamBtn",
+          "prop_name": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "btn-group",
+          "to_name": "OrigamBtnGroup",
+          "prop_name": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ]
     },
     {
       "entry": {
@@ -3493,7 +3612,7 @@
               "returns": [
                 {
                   "name": "kind",
-                  "type": "\"arrow\" | \"label\" | \"circle\" | \"bracket\""
+                  "type": "\"label\" | \"circle\" | \"arrow\" | \"bracket\""
                 },
                 {
                   "name": "stroke",
@@ -6333,7 +6452,7 @@
               "returns": [
                 {
                   "name": "groupBy",
-                  "type": "TVModel<IDataTableGroupProps, \"groupBy\", IDataTableSortItem[]>"
+                  "type": "Ref<readonly IDataTableSortItem[], readonly IDataTableSortItem[]>"
                 }
               ],
               "examples": [
@@ -6343,7 +6462,7 @@
                   "title": ""
                 }
               ],
-              "signature": "function createGroupBy(props: IDataTableGroupProps): { groupBy: TVModel<IDataTableGroupProps, \"groupBy\", IDataTableSortItem[]>; }",
+              "signature": "function createGroupBy(props: IDataTableGroupProps): { groupBy: Ref<readonly IDataTableSortItem[], readonly IDataTableSortItem[]>; }",
               "description": "Reads the `groupBy` prop into the v-model ref `provideGroupBy` expects. Kept alongside `useGroupBy` / `provideGroupBy` in this file — all three address the same `ORIGAM_DATA_TABLE_GROUP_KEY` contract. `useGroupedItems` (own file) is the pure item-grouping sibling and does not depend on any of the three."
             },
             {
@@ -6351,7 +6470,7 @@
               "params": [
                 {
                   "name": "options",
-                  "type": "{\n    groupBy: Ref<Array<IDataTableSortItem>>,\n    sortBy: Ref<Array<IDataTableSortItem>>\n}",
+                  "type": "{\n    groupBy: Ref<ReadonlyArray<IDataTableSortItem>>,\n    sortBy: Ref<ReadonlyArray<IDataTableSortItem>>\n}",
                   "required": true,
                   "default_value": null
                 }
@@ -6378,7 +6497,7 @@
                 },
                 {
                   "name": "groupBy",
-                  "type": "Ref<IDataTableSortItem[], IDataTableSortItem[]>"
+                  "type": "Ref<readonly IDataTableSortItem[], readonly IDataTableSortItem[]>"
                 },
                 {
                   "name": "extractRows",
@@ -6396,7 +6515,7 @@
                   "title": ""
                 }
               ],
-              "signature": "function provideGroupBy(options: { groupBy: Ref<Array<IDataTableSortItem>>, sortBy: Ref<Array<IDataTableSortItem>> }): IDataTableProvideGroup",
+              "signature": "function provideGroupBy(options: { groupBy: Ref<ReadonlyArray<IDataTableSortItem>>, sortBy: Ref<ReadonlyArray<IDataTableSortItem>> }): IDataTableProvideGroup",
               "description": "Provider-side hook: derives `sortByWithGroups` plus the `toggleGroup` / `isGroupOpen` / `extractRows` helpers, and provides `ORIGAM_DATA_TABLE_GROUP_KEY` for `useGroupBy` consumers down the tree."
             }
           ]
@@ -6888,11 +7007,11 @@
                   "type": "ComputedRefImpl<any>"
                 },
                 {
-                  "name": "__@ComputedRefSymbol@186",
+                  "name": "__@ComputedRefSymbol@2307",
                   "type": "true"
                 },
                 {
-                  "name": "__@RefSymbol@189",
+                  "name": "__@RefSymbol@1125",
                   "type": "true"
                 }
               ],
@@ -6917,7 +7036,7 @@
                   "type": "IDefault"
                 },
                 {
-                  "name": "__@RefSymbol@189",
+                  "name": "__@RefSymbol@1125",
                   "type": "true"
                 }
               ],
@@ -10530,7 +10649,7 @@
         },
         {
           "name": "groupBy",
-          "type": "Ref<Array<IDataTableSortItem>>",
+          "type": "Ref<ReadonlyArray<IDataTableSortItem>>",
           "required": true,
           "default_value": null,
           "position": 1,
@@ -10819,7 +10938,7 @@
                 },
                 {
                   "name": "options",
-                  "type": "{\n        groupBy?: Ref<Array<IDataTableSortItem>>\n        showSelect?: Ref<boolean>\n        showExpand?: Ref<boolean>\n    }",
+                  "type": "{\n        groupBy?: Ref<ReadonlyArray<IDataTableSortItem>>\n        showSelect?: Ref<boolean>\n        showExpand?: Ref<boolean>\n    }",
                   "required": false,
                   "default_value": null
                 }
@@ -10860,7 +10979,7 @@
                   "title": ""
                 }
               ],
-              "signature": "function createHeaders(props: IDataTableHeaderProps, options?: { groupBy?: Ref<Array<IDataTableSortItem>> showSelect?: Ref<boolean> showExpand?: Ref<boolean> }): { headers: Ref<{ key: string; value: TSelectItemKey; sortable: boolean; fixedOffset?: number; lastFixed?: boolean; nowrap?: boolean; padding?: string | number; colspan?: number; rowspan?: number; ... 12 more ...; mobile?: boolean; }[][], IInternalDataTableHeader[][] | { ...; }[][]>; columns: Ref<...>; sortFunctions:...",
+              "signature": "function createHeaders(props: IDataTableHeaderProps, options?: { groupBy?: Ref<ReadonlyArray<IDataTableSortItem>> showSelect?: Ref<boolean> showExpand?: Ref<boolean> }): { headers: Ref<{ key: string; value: TSelectItemKey; sortable: boolean; fixedOffset?: number; lastFixed?: boolean; nowrap?: boolean; padding?: string | number; colspan?: number; rowspan?: number; ... 12 more ...; mobile?: boolean; }[][], IInternalDataTableHeader[][] | { ...; }[][]>; columns: Ref<...>; sortFunctions:...",
               "description": "Normalises the raw `headers` prop (or infers columns from the first item) into the internal multi-row header + column + sort/filter function maps, and provides `ORIGAM_DATA_TABLE_HEADERS_KEY` for `useHeaders` consumers down the tree. Kept alongside `useHeaders` in this file — the two address the same contract. `useHeadersCell` (own file) is the per-cell sort-icon sibling and depends on `useSort` instead, not on this injection."
             }
           ],
@@ -13949,10 +14068,20 @@
         {
           "rel_type": "used_by",
           "to_kind": "component",
+          "to_slug": "menu",
+          "to_name": "OrigamMenu",
+          "prop_name": null,
+          "position": 64,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
           "to_slug": "number-field",
           "to_name": "OrigamNumberField",
           "prop_name": null,
-          "position": 64,
+          "position": 65,
           "description_key": null,
           "description_fallback": null
         },
@@ -13962,7 +14091,7 @@
           "to_slug": "otp-input-field",
           "to_name": "OrigamOtpInputField",
           "prop_name": null,
-          "position": 65,
+          "position": 66,
           "description_key": null,
           "description_fallback": null
         },
@@ -13972,7 +14101,7 @@
           "to_slug": "pagination",
           "to_name": "OrigamPagination",
           "prop_name": null,
-          "position": 66,
+          "position": 67,
           "description_key": null,
           "description_fallback": null
         },
@@ -13982,7 +14111,7 @@
           "to_slug": "password-field",
           "to_name": "OrigamPasswordField",
           "prop_name": null,
-          "position": 67,
+          "position": 68,
           "description_key": null,
           "description_fallback": null
         },
@@ -13992,7 +14121,7 @@
           "to_slug": "progress-circular",
           "to_name": "OrigamProgressCircular",
           "prop_name": null,
-          "position": 68,
+          "position": 69,
           "description_key": null,
           "description_fallback": null
         },
@@ -14002,7 +14131,7 @@
           "to_slug": "progress-linear",
           "to_name": "OrigamProgressLinear",
           "prop_name": null,
-          "position": 69,
+          "position": 70,
           "description_key": null,
           "description_fallback": null
         },
@@ -14012,7 +14141,7 @@
           "to_slug": "qr-code",
           "to_name": "OrigamQrCode",
           "prop_name": null,
-          "position": 70,
+          "position": 71,
           "description_key": null,
           "description_fallback": null
         },
@@ -14022,7 +14151,7 @@
           "to_slug": "rating-field",
           "to_name": "OrigamRatingField",
           "prop_name": null,
-          "position": 71,
+          "position": 72,
           "description_key": null,
           "description_fallback": null
         },
@@ -14032,7 +14161,7 @@
           "to_slug": "rating-field-item",
           "to_name": "OrigamRatingFieldItem",
           "prop_name": null,
-          "position": 72,
+          "position": 73,
           "description_key": null,
           "description_fallback": null
         },
@@ -14042,7 +14171,7 @@
           "to_slug": "select",
           "to_name": "OrigamSelect",
           "prop_name": null,
-          "position": 73,
+          "position": 74,
           "description_key": null,
           "description_fallback": null
         },
@@ -14052,7 +14181,7 @@
           "to_slug": "sheet",
           "to_name": "OrigamSheet",
           "prop_name": null,
-          "position": 74,
+          "position": 75,
           "description_key": null,
           "description_fallback": null
         },
@@ -14062,7 +14191,7 @@
           "to_slug": "skeleton",
           "to_name": "OrigamSkeleton",
           "prop_name": null,
-          "position": 75,
+          "position": 76,
           "description_key": null,
           "description_fallback": null
         },
@@ -14072,7 +14201,7 @@
           "to_slug": "skeleton-group",
           "to_name": "OrigamSkeletonGroup",
           "prop_name": null,
-          "position": 76,
+          "position": 77,
           "description_key": null,
           "description_fallback": null
         },
@@ -14082,7 +14211,7 @@
           "to_slug": "slider-field",
           "to_name": "OrigamSliderField",
           "prop_name": null,
-          "position": 77,
+          "position": 78,
           "description_key": null,
           "description_fallback": null
         },
@@ -14092,7 +14221,7 @@
           "to_slug": "snackbar-group",
           "to_name": "OrigamSnackbarGroup",
           "prop_name": null,
-          "position": 78,
+          "position": 79,
           "description_key": null,
           "description_fallback": null
         },
@@ -14102,7 +14231,7 @@
           "to_slug": "snackbar-item",
           "to_name": "OrigamSnackbarItem",
           "prop_name": null,
-          "position": 79,
+          "position": 80,
           "description_key": null,
           "description_fallback": null
         },
@@ -14112,7 +14241,7 @@
           "to_slug": "stepper",
           "to_name": "OrigamStepper",
           "prop_name": null,
-          "position": 80,
+          "position": 81,
           "description_key": null,
           "description_fallback": null
         },
@@ -14122,7 +14251,7 @@
           "to_slug": "stepper-item",
           "to_name": "OrigamStepperItem",
           "prop_name": null,
-          "position": 81,
+          "position": 82,
           "description_key": null,
           "description_fallback": null
         },
@@ -14132,7 +14261,7 @@
           "to_slug": "textarea-field",
           "to_name": "OrigamTextareaField",
           "prop_name": null,
-          "position": 82,
+          "position": 83,
           "description_key": null,
           "description_fallback": null
         },
@@ -14142,7 +14271,7 @@
           "to_slug": "textarea-field-rich-toolbar",
           "to_name": "OrigamTextareaFieldRichToolbar",
           "prop_name": null,
-          "position": 83,
+          "position": 84,
           "description_key": null,
           "description_fallback": null
         },
@@ -14152,7 +14281,7 @@
           "to_slug": "text-field",
           "to_name": "OrigamTextField",
           "prop_name": null,
-          "position": 84,
+          "position": 85,
           "description_key": null,
           "description_fallback": null
         },
@@ -14162,7 +14291,7 @@
           "to_slug": "treeview",
           "to_name": "OrigamTreeview",
           "prop_name": null,
-          "position": 85,
+          "position": 86,
           "description_key": null,
           "description_fallback": null
         },
@@ -14172,7 +14301,7 @@
           "to_slug": "treeview-node",
           "to_name": "OrigamTreeviewNode",
           "prop_name": null,
-          "position": 86,
+          "position": 87,
           "description_key": null,
           "description_fallback": null
         },
@@ -14182,7 +14311,7 @@
           "to_slug": "video",
           "to_name": "OrigamVideo",
           "prop_name": null,
-          "position": 87,
+          "position": 88,
           "description_key": null,
           "description_fallback": null
         },
@@ -14192,7 +14321,7 @@
           "to_slug": "window",
           "to_name": "OrigamWindow",
           "prop_name": null,
-          "position": 88,
+          "position": 89,
           "description_key": null,
           "description_fallback": null
         },
@@ -14202,7 +14331,7 @@
           "to_slug": "use-accessible-command",
           "to_name": "useAccessibleCommand",
           "prop_name": null,
-          "position": 89,
+          "position": 90,
           "description_key": null,
           "description_fallback": null
         },
@@ -14212,7 +14341,7 @@
           "to_slug": "use-date",
           "to_name": "useDate",
           "prop_name": null,
-          "position": 90,
+          "position": 91,
           "description_key": null,
           "description_fallback": null
         }
@@ -16432,7 +16561,7 @@
         },
         {
           "name": "sortBy",
-          "type": "Ref<Array<IDataTableSortItem>>",
+          "type": "Ref<ReadonlyArray<IDataTableSortItem>>",
           "required": true,
           "default_value": null,
           "position": 2,
@@ -16441,7 +16570,7 @@
         },
         {
           "name": "groupBy",
-          "type": "Ref<Array<IDataTableSortItem>>",
+          "type": "Ref<ReadonlyArray<IDataTableSortItem>>",
           "required": true,
           "default_value": null,
           "position": 3,
@@ -17999,30 +18128,10 @@
         {
           "rel_type": "used_by",
           "to_kind": "component",
-          "to_slug": "btn",
-          "to_name": "OrigamBtn",
-          "prop_name": null,
-          "position": 5,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "btn-group",
-          "to_name": "OrigamBtnGroup",
-          "prop_name": null,
-          "position": 6,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
           "to_slug": "btn-toggle",
           "to_name": "OrigamBtnToggle",
           "prop_name": null,
-          "position": 7,
+          "position": 5,
           "description_key": null,
           "description_fallback": null
         },
@@ -18032,7 +18141,7 @@
           "to_slug": "carousel",
           "to_name": "OrigamCarousel",
           "prop_name": null,
-          "position": 8,
+          "position": 6,
           "description_key": null,
           "description_fallback": null
         },
@@ -18042,7 +18151,17 @@
           "to_slug": "carousel-item",
           "to_name": "OrigamCarouselItem",
           "prop_name": null,
-          "position": 9,
+          "position": 7,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "chart-map",
+          "to_name": "OrigamChartMap",
+          "prop_name": null,
+          "position": 8,
           "description_key": null,
           "description_fallback": null
         },
@@ -18052,7 +18171,7 @@
           "to_slug": "chart-pareto",
           "to_name": "OrigamChartPareto",
           "prop_name": null,
-          "position": 10,
+          "position": 9,
           "description_key": null,
           "description_fallback": null
         },
@@ -18062,7 +18181,7 @@
           "to_slug": "checkbox",
           "to_name": "OrigamCheckbox",
           "prop_name": null,
-          "position": 11,
+          "position": 10,
           "description_key": null,
           "description_fallback": null
         },
@@ -18072,7 +18191,7 @@
           "to_slug": "checkbox-btn",
           "to_name": "OrigamCheckboxBtn",
           "prop_name": null,
-          "position": 12,
+          "position": 11,
           "description_key": null,
           "description_fallback": null
         },
@@ -18082,7 +18201,7 @@
           "to_slug": "checkbox-group",
           "to_name": "OrigamCheckboxGroup",
           "prop_name": null,
-          "position": 13,
+          "position": 12,
           "description_key": null,
           "description_fallback": null
         },
@@ -18092,7 +18211,7 @@
           "to_slug": "chip-group",
           "to_name": "OrigamChipGroup",
           "prop_name": null,
-          "position": 14,
+          "position": 13,
           "description_key": null,
           "description_fallback": null
         },
@@ -18102,7 +18221,7 @@
           "to_slug": "color-picker",
           "to_name": "OrigamColorPicker",
           "prop_name": null,
-          "position": 15,
+          "position": 14,
           "description_key": null,
           "description_fallback": null
         },
@@ -18112,7 +18231,7 @@
           "to_slug": "color-picker-field",
           "to_name": "OrigamColorPickerField",
           "prop_name": null,
-          "position": 16,
+          "position": 15,
           "description_key": null,
           "description_fallback": null
         },
@@ -18122,7 +18241,7 @@
           "to_slug": "contextual-menu",
           "to_name": "OrigamContextualMenu",
           "prop_name": null,
-          "position": 17,
+          "position": 16,
           "description_key": null,
           "description_fallback": null
         },
@@ -18131,6 +18250,16 @@
           "to_kind": "component",
           "to_slug": "data-table",
           "to_name": "OrigamDataTable",
+          "prop_name": null,
+          "position": 17,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "data-table-footer",
+          "to_name": "OrigamDataTableFooter",
           "prop_name": null,
           "position": 18,
           "description_key": null,
@@ -18473,6 +18602,16 @@
           "to_name": "useDefaults",
           "prop_name": null,
           "position": 52,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "composable",
+          "to_slug": "use-variant-preset",
+          "to_name": "useVariantPreset",
+          "prop_name": null,
+          "position": 53,
           "description_key": null,
           "description_fallback": null
         }
@@ -19361,6 +19500,11 @@
                   "kind": "component",
                   "name": "OrigamDataTable",
                   "slug": "data-table"
+                },
+                {
+                  "kind": "component",
+                  "name": "OrigamDataTableFooter",
+                  "slug": "data-table-footer"
                 },
                 {
                   "kind": "component",
@@ -22831,10 +22975,20 @@
         {
           "rel_type": "used_by",
           "to_kind": "component",
+          "to_slug": "date-picker-month",
+          "to_name": "OrigamDatePickerMonth",
+          "prop_name": null,
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
           "to_slug": "field",
           "to_name": "OrigamField",
           "prop_name": null,
-          "position": 4,
+          "position": 5,
           "description_key": null,
           "description_fallback": null
         },
@@ -22844,7 +22998,17 @@
           "to_slug": "input",
           "to_name": "OrigamInput",
           "prop_name": null,
-          "position": 5,
+          "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "menu",
+          "to_name": "OrigamMenu",
+          "prop_name": null,
+          "position": 7,
           "description_key": null,
           "description_fallback": null
         },
@@ -22854,7 +23018,7 @@
           "to_slug": "overlay",
           "to_name": "OrigamOverlay",
           "prop_name": null,
-          "position": 6,
+          "position": 8,
           "description_key": null,
           "description_fallback": null
         },
@@ -22864,7 +23028,7 @@
           "to_slug": "progress-linear",
           "to_name": "OrigamProgressLinear",
           "prop_name": null,
-          "position": 7,
+          "position": 9,
           "description_key": null,
           "description_fallback": null
         },
@@ -22874,7 +23038,7 @@
           "to_slug": "slide-group",
           "to_name": "OrigamSlideGroup",
           "prop_name": null,
-          "position": 8,
+          "position": 10,
           "description_key": null,
           "description_fallback": null
         },
@@ -22884,7 +23048,7 @@
           "to_slug": "slider-field",
           "to_name": "OrigamSliderField",
           "prop_name": null,
-          "position": 9,
+          "position": 11,
           "description_key": null,
           "description_fallback": null
         },
@@ -22894,7 +23058,7 @@
           "to_slug": "toolbar",
           "to_name": "OrigamToolbar",
           "prop_name": null,
-          "position": 10,
+          "position": 12,
           "description_key": null,
           "description_fallback": null
         },
@@ -22904,7 +23068,7 @@
           "to_slug": "use-go-to",
           "to_name": "useGoTo",
           "prop_name": null,
-          "position": 11,
+          "position": 13,
           "description_key": null,
           "description_fallback": null
         }
@@ -24606,6 +24770,91 @@
     {
       "entry": {
         "kind": "composable",
+        "slug": "use-snackbar-hold",
+        "name": "useSnackbarHold",
+        "category": "Snackbar",
+        "domain": "Snackbar",
+        "icon": null,
+        "description_key": null,
+        "description_fallback": "WCAG 2.2.1 — holds an auto-dismiss countdown while the pointer is over a snackbar (or a stack) or the focus is inside it, and gives the focus back when what carried it is closed.",
+        "definition": null,
+        "signature": "function useSnackbarHold(pause: () => void, resume: () => void): { isHeld: ShallowRef<boolean, boolean>; listeners: { pointerenter: () => void; pointerleave: () => void; focusin: (event: FocusEvent) => void; focusout: (event: FocusEvent) => void; }; release: () => void; restoreFocus: (scope?: Element, next?: Element[]) => void; }",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/composables/Snackbar/snackbarHold.composable.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "pause",
+          "type": "() => void",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "resume",
+          "type": "() => void",
+          "required": true,
+          "default_value": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "position": 0,
+          "title_key": null,
+          "title_fallback": "",
+          "code": "const { isHeld, listeners, release, restoreFocus } = useSnackbarHold(pause, resume)\n// <div v-on=\"listeners\">",
+          "lang": "ts"
+        }
+      ],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": [
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "snackbar",
+          "to_name": "OrigamSnackbar",
+          "prop_name": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "snackbar-group",
+          "to_name": "OrigamSnackbarGroup",
+          "prop_name": null,
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ]
+    },
+    {
+      "entry": {
+        "kind": "composable",
         "slug": "use-sort",
         "name": "useSort",
         "category": null,
@@ -24644,7 +24893,7 @@
               "returns": [
                 {
                   "name": "sortBy",
-                  "type": "TVModel<IDataTableSortProps, \"sortBy\", IDataTableSortItem[]>"
+                  "type": "Ref<readonly IDataTableSortItem[], readonly IDataTableSortItem[]>"
                 },
                 {
                   "name": "mustSort",
@@ -24662,7 +24911,7 @@
                   "title": ""
                 }
               ],
-              "signature": "function createSort(props: IDataTableSortProps): { sortBy: TVModel<IDataTableSortProps, \"sortBy\", IDataTableSortItem[]>; mustSort: Ref<boolean, boolean>; multiSort: Ref<boolean, boolean>; }",
+              "signature": "function createSort(props: IDataTableSortProps): { sortBy: Ref<readonly IDataTableSortItem[], readonly IDataTableSortItem[]>; mustSort: Ref<boolean, boolean>; multiSort: Ref<boolean, boolean>; }",
               "description": "Reads the `sortBy` / `mustSort` / `multiSort` props into the v-model + refs shape `provideSort` expects. Kept alongside `useSort` / `provideSort` in this file — all three address the same `ORIGAM_DATA_TABLE_SORT_KEY` contract. `useSortedItems` (own file) is the pure item-sorting sibling and does not depend on any of the three."
             },
             {
@@ -24670,7 +24919,7 @@
               "params": [
                 {
                   "name": "options",
-                  "type": "{\n    sortBy: Ref<Array<IDataTableSortItem>>\n    mustSort: Ref<boolean>\n    multiSort: Ref<boolean>\n    page?: Ref<number>\n}",
+                  "type": "{\n    sortBy: Ref<ReadonlyArray<IDataTableSortItem>>\n    mustSort: Ref<boolean>\n    multiSort: Ref<boolean>\n    page?: Ref<number>\n}",
                   "required": true,
                   "default_value": null
                 }
@@ -24685,7 +24934,7 @@
               "returns": [
                 {
                   "name": "sortBy",
-                  "type": "Ref<IDataTableSortItem[], IDataTableSortItem[]>"
+                  "type": "Ref<readonly IDataTableSortItem[], readonly IDataTableSortItem[]>"
                 },
                 {
                   "name": "toggleSort",
@@ -24703,7 +24952,7 @@
                   "title": ""
                 }
               ],
-              "signature": "function provideSort(options: { sortBy: Ref<Array<IDataTableSortItem>> mustSort: Ref<boolean> multiSort: Ref<boolean> page?: Ref<number> }): IDataTableProvideSort",
+              "signature": "function provideSort(options: { sortBy: Ref<ReadonlyArray<IDataTableSortItem>> mustSort: Ref<boolean> multiSort: Ref<boolean> page?: Ref<number> }): IDataTableProvideSort",
               "description": "Provider-side hook: wires `toggleSort` / `isSorted` on top of the `sortBy` / `mustSort` / `multiSort` refs (typically built by `createSort`) and provides `ORIGAM_DATA_TABLE_SORT_KEY` for `useSort` consumers down the tree."
             }
           ],
@@ -24871,7 +25120,7 @@
         },
         {
           "name": "sortBy",
-          "type": "Ref<Array<IDataTableSortItem>>",
+          "type": "Ref<ReadonlyArray<IDataTableSortItem>>",
           "required": true,
           "default_value": null,
           "position": 2,
@@ -25196,10 +25445,20 @@
         {
           "rel_type": "used_by",
           "to_kind": "component",
+          "to_slug": "command-palette",
+          "to_name": "OrigamCommandPalette",
+          "prop_name": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
           "to_slug": "drawer",
           "to_name": "OrigamDrawer",
           "prop_name": null,
-          "position": 0,
+          "position": 1,
           "description_key": null,
           "description_fallback": null
         },
@@ -25209,7 +25468,7 @@
           "to_slug": "overlay",
           "to_name": "OrigamOverlay",
           "prop_name": null,
-          "position": 1,
+          "position": 2,
           "description_key": null,
           "description_fallback": null
         }
@@ -25325,6 +25584,15 @@
           "required": false,
           "default_value": "true",
           "position": 7,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "isPreset",
+          "type": "(key: string) => boolean",
+          "required": false,
+          "default_value": "() => false",
+          "position": 8,
           "description_key": null,
           "description_fallback": null
         }
@@ -26549,6 +26817,171 @@
         "note_fallback": "useStyle targets the injected styles with a #id selector, so only the specific DOM element with that id is affected — it is component-scoped without the overhead of a Shadow DOM. The id must be applied to the element via :id=\"id\" in the template.",
         "parent_slug": null,
         "kind_extra": {
+          "symbols": [
+            {
+              "name": "toDeclarations",
+              "params": [
+                {
+                  "name": "value",
+                  "type": "unknown",
+                  "required": true,
+                  "default_value": null
+                }
+              ],
+              "usedBy": [
+                {
+                  "kind": "composable",
+                  "name": "useVariantPreset",
+                  "slug": "use-variant-preset"
+                }
+              ],
+              "returns": [
+                {
+                  "name": "length",
+                  "type": "number"
+                },
+                {
+                  "name": "toString",
+                  "type": "() => string"
+                },
+                {
+                  "name": "toLocaleString",
+                  "type": "{ (): string; (locales: string | string[], options?: NumberFormatOptions & DateTimeFormatOptions): string; }"
+                },
+                {
+                  "name": "pop",
+                  "type": "() => string"
+                },
+                {
+                  "name": "push",
+                  "type": "(...items: string[]) => number"
+                },
+                {
+                  "name": "concat",
+                  "type": "{ (...items: ConcatArray<string>[]): string[]; (...items: (string | ConcatArray<string>)[]): string[]; }"
+                },
+                {
+                  "name": "join",
+                  "type": "(separator?: string) => string"
+                },
+                {
+                  "name": "reverse",
+                  "type": "() => string[]"
+                },
+                {
+                  "name": "shift",
+                  "type": "() => string"
+                },
+                {
+                  "name": "slice",
+                  "type": "(start?: number, end?: number) => string[]"
+                },
+                {
+                  "name": "sort",
+                  "type": "(compareFn?: (a: string, b: string) => number) => string[]"
+                },
+                {
+                  "name": "splice",
+                  "type": "{ (start: number, deleteCount?: number): string[]; (start: number, deleteCount: number, ...items: string[]): string[]; }"
+                },
+                {
+                  "name": "unshift",
+                  "type": "(...items: string[]) => number"
+                },
+                {
+                  "name": "indexOf",
+                  "type": "(searchElement: string, fromIndex?: number) => number"
+                },
+                {
+                  "name": "lastIndexOf",
+                  "type": "(searchElement: string, fromIndex?: number) => number"
+                },
+                {
+                  "name": "every",
+                  "type": "{ <S extends string>(predicate: (value: string, index: number, array: string[]) => value is S, thisArg?: any): this is S[]; (predicate: (value: string, index: number, array: string[]) => unknown, thisArg?: any): boolean; }"
+                },
+                {
+                  "name": "some",
+                  "type": "(predicate: (value: string, index: number, array: string[]) => unknown, thisArg?: any) => boolean"
+                },
+                {
+                  "name": "forEach",
+                  "type": "(callbackfn: (value: string, index: number, array: string[]) => void, thisArg?: any) => void"
+                },
+                {
+                  "name": "map",
+                  "type": "<U>(callbackfn: (value: string, index: number, array: string[]) => U, thisArg?: any) => U[]"
+                },
+                {
+                  "name": "filter",
+                  "type": "{ <S extends string>(predicate: (value: string, index: number, array: string[]) => value is S, thisArg?: any): S[]; (predicate: (value: string, index: number, array: string[]) => unknown, thisArg?: any): string[]; }"
+                },
+                {
+                  "name": "reduce",
+                  "type": "{ (callbackfn: (previousValue: string, currentValue: string, currentIndex: number, array: string[]) => string): string; (callbackfn: (previousValue: string, currentValue: string, currentIndex: number, array: string[]) => string, initialValue: string): string; <U>(callbackfn: (previousValue: U, currentValue: string, ..."
+                },
+                {
+                  "name": "reduceRight",
+                  "type": "{ (callbackfn: (previousValue: string, currentValue: string, currentIndex: number, array: string[]) => string): string; (callbackfn: (previousValue: string, currentValue: string, currentIndex: number, array: string[]) => string, initialValue: string): string; <U>(callbackfn: (previousValue: U, currentValue: string, ..."
+                },
+                {
+                  "name": "find",
+                  "type": "{ <S extends string>(predicate: (value: string, index: number, obj: string[]) => value is S, thisArg?: any): S; (predicate: (value: string, index: number, obj: string[]) => unknown, thisArg?: any): string; }"
+                },
+                {
+                  "name": "findIndex",
+                  "type": "(predicate: (value: string, index: number, obj: string[]) => unknown, thisArg?: any) => number"
+                },
+                {
+                  "name": "fill",
+                  "type": "(value: string, start?: number, end?: number) => string[]"
+                },
+                {
+                  "name": "copyWithin",
+                  "type": "(target: number, start: number, end?: number) => string[]"
+                },
+                {
+                  "name": "entries",
+                  "type": "() => ArrayIterator<[number, string]>"
+                },
+                {
+                  "name": "keys",
+                  "type": "() => ArrayIterator<number>"
+                },
+                {
+                  "name": "values",
+                  "type": "() => ArrayIterator<string>"
+                },
+                {
+                  "name": "includes",
+                  "type": "(searchElement: string, fromIndex?: number) => boolean"
+                },
+                {
+                  "name": "flatMap",
+                  "type": "<U, This = undefined>(callback: (this: This, value: string, index: number, array: string[]) => U | readonly U[], thisArg?: This) => U[]"
+                },
+                {
+                  "name": "flat",
+                  "type": "<A, D extends number = 1>(this: A, depth?: D) => FlatArray<A, D>[]"
+                },
+                {
+                  "name": "at",
+                  "type": "(index: number) => string"
+                },
+                {
+                  "name": "__@iterator@31",
+                  "type": "() => ArrayIterator<string>"
+                },
+                {
+                  "name": "__@unscopables@88",
+                  "type": "{ [x: number]: boolean; length?: boolean; toString?: boolean; toLocaleString?: boolean; pop?: boolean; push?: boolean; concat?: boolean; join?: boolean; reverse?: boolean; shift?: boolean; slice?: boolean; sort?: boolean; ... 23 more ...; readonly [Symbol.unscopables]?: boolean; }"
+                }
+              ],
+              "examples": [],
+              "signature": "function toDeclarations(value: unknown): string[]",
+              "description": ""
+            }
+          ],
           "consumedInterfaces": [
             "IStyleTagOptions"
           ]
@@ -28906,7 +29339,7 @@
                   "type": "(index: number) => string"
                 },
                 {
-                  "name": "__@iterator@223",
+                  "name": "__@iterator@31",
                   "type": "() => StringIterator<string>"
                 }
               ],
@@ -29116,7 +29549,7 @@
                   "type": "(index: number) => string"
                 },
                 {
-                  "name": "__@iterator@223",
+                  "name": "__@iterator@31",
                   "type": "() => StringIterator<string>"
                 }
               ],
@@ -29290,7 +29723,7 @@
                   "type": "boolean"
                 },
                 {
-                  "name": "__@RefSymbol@189",
+                  "name": "__@RefSymbol@1125",
                   "type": "true"
                 }
               ],
@@ -29506,7 +29939,7 @@
                   "type": "(index: number) => string"
                 },
                 {
-                  "name": "__@iterator@223",
+                  "name": "__@iterator@31",
                   "type": "() => StringIterator<string>"
                 }
               ],
@@ -29722,7 +30155,7 @@
                   "type": "(index: number) => string"
                 },
                 {
-                  "name": "__@iterator@223",
+                  "name": "__@iterator@31",
                   "type": "() => StringIterator<string>"
                 }
               ],
@@ -30709,10 +31142,20 @@
         {
           "rel_type": "used_by",
           "to_kind": "component",
+          "to_slug": "picker",
+          "to_name": "OrigamPicker",
+          "prop_name": null,
+          "position": 32,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
           "to_slug": "picker-title",
           "to_name": "OrigamPickerTitle",
           "prop_name": null,
-          "position": 32,
+          "position": 33,
           "description_key": null,
           "description_fallback": null
         },
@@ -30722,7 +31165,7 @@
           "to_slug": "snackbar-item",
           "to_name": "OrigamSnackbarItem",
           "prop_name": null,
-          "position": 33,
+          "position": 34,
           "description_key": null,
           "description_fallback": null
         },
@@ -30732,7 +31175,7 @@
           "to_slug": "system-bar",
           "to_name": "OrigamSystemBar",
           "prop_name": null,
-          "position": 34,
+          "position": 35,
           "description_key": null,
           "description_fallback": null
         },
@@ -30742,7 +31185,7 @@
           "to_slug": "tab",
           "to_name": "OrigamTab",
           "prop_name": null,
-          "position": 35,
+          "position": 36,
           "description_key": null,
           "description_fallback": null
         },
@@ -30752,7 +31195,7 @@
           "to_slug": "table",
           "to_name": "OrigamTable",
           "prop_name": null,
-          "position": 36,
+          "position": 37,
           "description_key": null,
           "description_fallback": null
         },
@@ -30762,7 +31205,7 @@
           "to_slug": "textarea-field",
           "to_name": "OrigamTextareaField",
           "prop_name": null,
-          "position": 37,
+          "position": 38,
           "description_key": null,
           "description_fallback": null
         },
@@ -30772,7 +31215,7 @@
           "to_slug": "text-mask",
           "to_name": "OrigamTextMask",
           "prop_name": null,
-          "position": 38,
+          "position": 39,
           "description_key": null,
           "description_fallback": null
         },
@@ -30782,7 +31225,7 @@
           "to_slug": "title",
           "to_name": "OrigamTitle",
           "prop_name": null,
-          "position": 39,
+          "position": 40,
           "description_key": null,
           "description_fallback": null
         },
@@ -30792,7 +31235,7 @@
           "to_slug": "toolbar",
           "to_name": "OrigamToolbar",
           "prop_name": null,
-          "position": 40,
+          "position": 41,
           "description_key": null,
           "description_fallback": null
         },
@@ -30802,7 +31245,7 @@
           "to_slug": "tooltip",
           "to_name": "OrigamTooltip",
           "prop_name": null,
-          "position": 41,
+          "position": 42,
           "description_key": null,
           "description_fallback": null
         },
@@ -30812,7 +31255,7 @@
           "to_slug": "video",
           "to_name": "OrigamVideo",
           "prop_name": null,
-          "position": 42,
+          "position": 43,
           "description_key": null,
           "description_fallback": null
         },
@@ -30822,7 +31265,7 @@
           "to_slug": "use-chart-header-typography",
           "to_name": "useChartHeaderTypography",
           "prop_name": null,
-          "position": 43,
+          "position": 44,
           "description_key": null,
           "description_fallback": null
         }
@@ -31418,6 +31861,83 @@
           "to_name": "OrigamField",
           "prop_name": null,
           "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ]
+    },
+    {
+      "entry": {
+        "kind": "composable",
+        "slug": "use-variant-preset",
+        "name": "useVariantPreset",
+        "category": "Commons",
+        "domain": "Commons",
+        "icon": null,
+        "description_key": null,
+        "description_fallback": "Lets a component paint a variant preset at the weight of a stylesheet rule (#1027). `useStyle` writes a `#id` rule, which outranks every class: a preset sent there would beat the CSS a wrapper or an application puts on the button, which the variant's own rule never did.",
+        "definition": null,
+        "signature": "function useVariantPreset(props: object, name?: string = getCurrentInstanceName()): { isPreset: (key: string) => boolean; toPresetStyles: (styles: unknown) => string[]; wasPropPassed: (key: string) => boolean; }",
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/composables/Commons/variantPreset.composable.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [
+        {
+          "name": "props",
+          "type": "object",
+          "required": true,
+          "default_value": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "default_value": "getCurrentInstanceName()",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": [
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "btn",
+          "to_name": "OrigamBtn",
+          "prop_name": null,
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "btn-group",
+          "to_name": "OrigamBtnGroup",
+          "prop_name": null,
+          "position": 1,
           "description_key": null,
           "description_fallback": null
         }

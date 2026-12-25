@@ -1,7 +1,7 @@
 {
   "kind": "enum",
-  "exportedAt": "2026-12-10T23:00:28.934Z",
-  "sourceCommit": "993536259",
+  "exportedAt": "2026-12-25T01:09:02.924Z",
+  "sourceCommit": "a52e26816",
   "entryCount": 143,
   "entries": [
     {
@@ -6339,7 +6339,7 @@
         "icon": null,
         "description_key": "enums.catalog.list_item_role.description",
         "description_fallback": "The ARIA role a row announces, chosen by its list so the container and its rows can never disagree.",
-        "definition": "export enum LIST_ITEM_ROLE {\n    LISTITEM = 'listitem',\n    OPTION = 'option'\n}",
+        "definition": "export enum LIST_ITEM_ROLE {\n    LISTITEM = 'listitem',\n    OPTION = 'option',\n    MENUITEM = 'menuitem'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -6368,6 +6368,12 @@
           "position": 1,
           "description_key": "enums.detail.list_item_role.option",
           "description_fallback": "A selectable row of a listbox. Carries aria-selected, and aria-disabled when disabled."
+        },
+        {
+          "value": "LIST_ITEM_ROLE.MENUITEM",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
         }
       ],
       "params": [],
@@ -6472,7 +6478,7 @@
         "icon": null,
         "description_key": "enums.catalog.list_role.description",
         "description_fallback": "The ARIA role OrigamList announces: a plain list, or a listbox when the consumer asks for selection.",
-        "definition": "export enum LIST_ROLE {\n    LIST = 'list',\n    LISTBOX = 'listbox'\n}",
+        "definition": "export enum LIST_ROLE {\n    LIST = 'list',\n    LISTBOX = 'listbox',\n    GROUP = 'group'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -6501,6 +6507,12 @@
           "position": 1,
           "description_key": "enums.detail.list_role.listbox",
           "description_fallback": "A selection widget. Set when the consumer passes selected or an explicit selectStrategy; its rows become options carrying aria-selected."
+        },
+        {
+          "value": "LIST_ROLE.GROUP",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
         }
       ],
       "params": [],
