@@ -1666,6 +1666,13 @@
   --origam-otp-input-field__cell---outline: none;
   --origam-otp-input-field__cell---border: none;
   --origam-otp-input-field__details---padding-inline: 4px;
+  --origam-radio-group--segmented---border-color: var(--origam-color__border---default);
+  --origam-radio-group--segmented---border-radius: var(--origam-btn---border-radius);
+  --origam-radio-group__segment---background-color-checked: var(--origam-color__action--primary---bg);
+  --origam-radio-group__segment---color: var(--origam-color__text---primary);
+  --origam-radio-group__segment---color-checked: var(--origam-color__action--primary---fg);
+  --origam-radio-group__segment---height: 36px;
+  --origam-radio-group__segment---padding-inline: var(--origam-space---4);
   --origam-selection-control---opacity-disabled: var(--origam-opacity---50);
   --origam-selection-control---density: 0px;
   --origam-selection-control---transition-duration: var(--origam-motion__duration---medium);

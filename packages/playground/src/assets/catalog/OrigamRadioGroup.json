@@ -5,6 +5,17 @@
   "label": "RadioGroup",
   "props": [
     {
+      "name": "segmented",
+      "label": "segmented",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "description": "segmented (#1127)",
+      "source": "types"
+    },
+    {
       "name": "id",
       "label": "id",
       "tsType": "string | undefined",
