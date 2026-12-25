@@ -654,9 +654,29 @@
 		}
 	})
 
+	/*********************************************************
+	 * External `<label for>` (#2061)
+	 *
+	 * @description
+	 * It names the input but not the listbox. Read from the DOM (client
+	 * only): at mount for `eager`, then on each open. The field renders its
+	 * `#label` slot twice (static + floating), hence the `Set`.
+	 ********************************************************/
+	const nativeLabelText = ref<string>()
+	const readNativeLabelText = () => {
+		const input = (vm?.proxy?.$el as HTMLElement | undefined)?.querySelector?.('input')
+		const texts = Array.from(input?.labels ?? [], (label) => label.textContent?.trim())
+
+		nativeLabelText.value = [...new Set(texts)].join(' ').trim() || undefined
+	}
+	onMounted(readNativeLabelText)
+	watch(menu, (isOpen) => {
+		if (isOpen) readNativeLabelText()
+	})
+
 	const listboxName = computed(() => {
 		const labelledby = attrs['aria-labelledby'] as string | undefined
-		const label = (attrs['aria-label'] as string | undefined) ?? (props.label ? t(props.label) : undefined)
+		const label = (attrs['aria-label'] as string | undefined) ?? (props.label ? t(props.label) : nativeLabelText.value)
 
 		return labelledby ? {labelledby} : {label}
 	})

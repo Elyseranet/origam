@@ -120,3 +120,22 @@ test('région live « aucun résultat » : texte de la locale, masquée visuelle
     await select.locator('input').fill('')
     await expect(live).toHaveText('')
 })
+
+// #2061 — the listbox is named like the field, wherever that name comes from.
+for (const eager of [false, true]) {
+    test(`<label for> extérieur : la listbox porte le même nom que le champ (eager=${eager})`, async ({ page }) => {
+        const sandbox = await openBench(page, instance('test:SelectExternalLabel', { eager }))
+        const scene = sandbox.locator('[data-cy="select-external-label"]')
+        await expect(scene.getByRole('combobox', { name: 'Country' })).toBeVisible()
+        await scene.locator('.origam-field').click()
+        await expect(sandbox.getByRole('listbox', { name: 'Country' })).toBeVisible()
+    })
+}
+
+test('aria-label et la prop label passent avant le <label for> extérieur', async ({ page }) => {
+    for (const [props, name] of [[{ label: 'Networks' }, 'Networks'], [{ label: 'Networks', 'aria-label': 'Regions' }, 'Regions']] as const) {
+        const sandbox = await openBench(page, instance('OrigamSelect', { items: STRING_ITEMS, ...props, 'data-cy': 'select-named' }))
+        await sandbox.locator('[data-cy="select-named"] .origam-field').click()
+        await expect(sandbox.getByRole('listbox', { name })).toBeVisible()
+    }
+})
