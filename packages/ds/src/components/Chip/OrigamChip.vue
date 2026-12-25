@@ -153,6 +153,8 @@
 	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTypography } from '../../composables/Commons/typography.composable'
+	import { useVariant } from '../../composables/Commons/variant.composable'
+	import { useVariantPreset } from '../../composables/Commons/variantPreset.composable'
 
 	import { ORIGAM_CHIP_GROUP_KEY } from '../../consts/Chip/chip-group.const'
 
@@ -231,6 +233,8 @@
 	const {sizeClasses, sizeStyles} = useSize(props)
 	const {dimensionStyles} = useDimension(props)
 	const {typographyStyles} = useTypography(props, 'chip')
+	const {variantClasses} = useVariant(props)
+	const {toPresetStyles} = useVariantPreset(props)
 	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
@@ -462,15 +466,15 @@
 	 ********************************************************/
 
 	const chipStyles = computed(() => {
+		const paint = [borderStyles.value, colorStyles.value, typographyStyles.value]
+
 		return [
 			sizeStyles.value,
 			dimensionStyles.value,
 			roundedStyles.value,
-			borderStyles.value,
 			paddingStyles.value,
 			marginStyles.value,
-			colorStyles.value,
-			typographyStyles.value,
+			...(props.variant ? toPresetStyles(paint) : paint),
 			props.style
 		] as StyleValue
 	})
@@ -490,6 +494,7 @@
 				'origam-chip--filter': hasFilter.value,
 				'origam-chip--pill': props.pill
 			},
+			variantClasses.value,
 			colorClasses.value,
 			borderClasses.value,
 			roundedClasses.value,
@@ -548,10 +553,20 @@
 			// regle que `---font-size`) : un token statique porteur de ce nom
 			// gagnerait toujours et figerait la valeur heritee du contexte. Sans
 			// prop, le repli `inherit` laisse le chip heriter, comme avant.
-			font-family: var(--origam-chip---font-family, inherit);
+			// #1116 — what the `variant` preset paints (`useVariantPreset`). `initial`: a nested chip must not inherit its parent's.
+			--origam-chip---preset-background-color: initial;
+			--origam-chip---preset-color: initial;
+			--origam-chip---preset-border-width: initial;
+			--origam-chip---preset-border-style: initial;
+			--origam-chip---preset-border-color: initial;
+			--origam-chip---preset-font-family: initial;
+			--origam-chip---preset-font-size: initial;
+			--origam-chip---preset-letter-spacing: initial;
+			--origam-chip---preset-text-transform: initial;
+			font-family: var(--origam-chip---preset-font-family, var(--origam-chip---font-family, inherit));
 			font-weight: var(--origam-chip---font-weight, 400);
-			letter-spacing: var(--origam-chip---letter-spacing, inherit);
-			text-transform: var(--origam-chip---text-transform, inherit);
+			letter-spacing: var(--origam-chip---preset-letter-spacing, var(--origam-chip---letter-spacing, inherit));
+			text-transform: var(--origam-chip---preset-text-transform, var(--origam-chip---text-transform, inherit));
 			max-width: 100%;
 			min-width: 0;
 			overflow: hidden;
@@ -559,13 +574,13 @@
 			text-decoration: none;
 			white-space: nowrap;
 			vertical-align: middle;
-			border-color: var(--origam-chip---border-color, currentColor);
-			border-style: var(--origam-chip---border-style, solid);
-			border-width: var(--origam-chip---border-width, 0px);
+			border-color: var(--origam-chip---preset-border-color, var(--origam-chip---border-color, currentColor));
+			border-style: var(--origam-chip---preset-border-style, var(--origam-chip---border-style, solid));
+			border-width: var(--origam-chip---preset-border-width, var(--origam-chip---border-width, 0px));
 			border-radius: var(--origam-chip---border-radius, 9999px);
 
-			background-color: var(--origam-chip---background-color);
-			color: var(--origam-chip---color);
+			background-color: var(--origam-chip---preset-background-color, var(--origam-chip---background-color));
+			color: var(--origam-chip---preset-color, var(--origam-chip---color));
 			backdrop-filter: var(--origam-chip---backdrop-filter, none);
 			-webkit-backdrop-filter: var(--origam-chip---backdrop-filter, none);
 		}
@@ -707,35 +722,35 @@
 		 * viennent d etre declares a leur valeur livree (20/24/32/38/44px).
 		 */
 		&--size-x-small {
-			font-size: var(--origam-chip---font-size, var(--origam-chip---font-size-xs, 0.625rem));
+			font-size: var(--origam-chip---preset-font-size, var(--origam-chip---font-size, var(--origam-chip---font-size-xs, 0.625rem)));
 			line-height: 1;
 			height: calc(var(--origam-chip---height-xs, 20px) + var(--origam-chip---density, 0px));
 			padding: 0 var(--origam-chip---padding-xs, 8px);
 		}
 
 		&--size-small {
-			font-size: var(--origam-chip---font-size, var(--origam-chip---font-size-sm, 0.75rem));
+			font-size: var(--origam-chip---preset-font-size, var(--origam-chip---font-size, var(--origam-chip---font-size-sm, 0.75rem)));
 			line-height: 1;
 			height: calc(var(--origam-chip---height-sm, 24px) + var(--origam-chip---density, 0px));
 			padding: 0 var(--origam-chip---padding-sm, 10px);
 		}
 
 		&--size-default {
-			font-size: var(--origam-chip---font-size, var(--origam-chip---font-size-md, 0.875rem));
+			font-size: var(--origam-chip---preset-font-size, var(--origam-chip---font-size, var(--origam-chip---font-size-md, 0.875rem)));
 			line-height: 1;
 			height: calc(var(--origam-chip---height-md, 32px) + var(--origam-chip---density, 0px));
 			padding: 0 var(--origam-chip---padding-md, 12px);
 		}
 
 		&--size-large {
-			font-size: var(--origam-chip---font-size, var(--origam-chip---font-size-lg, 1rem));
+			font-size: var(--origam-chip---preset-font-size, var(--origam-chip---font-size, var(--origam-chip---font-size-lg, 1rem)));
 			line-height: 1;
 			height: calc(var(--origam-chip---height-lg, 38px) + var(--origam-chip---density, 0px));
 			padding: 0 var(--origam-chip---padding-lg, 14px);
 		}
 
 		&--size-x-large {
-			font-size: var(--origam-chip---font-size, var(--origam-chip---font-size-xl, 1.125rem));
+			font-size: var(--origam-chip---preset-font-size, var(--origam-chip---font-size, var(--origam-chip---font-size-xl, 1.125rem)));
 			line-height: 1;
 			height: calc(var(--origam-chip---height-xl, 44px) + var(--origam-chip---density, 0px));
 			padding: 0 var(--origam-chip---padding-xl, 17px);

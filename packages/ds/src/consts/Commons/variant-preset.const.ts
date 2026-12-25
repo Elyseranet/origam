@@ -2,6 +2,7 @@ import type { TVariantPresetRegistry } from '../../types/Commons/variant-preset.
 import { BLOCKQUOTE_VARIANT_PRESETS } from '../Blockquote/blockquote.const'
 import { BTN_GROUP_VARIANT_PRESETS } from '../Btn/btn-group.const'
 import { BTN_VARIANT_PRESETS } from '../Btn/btn.const'
+import { CHIP_VARIANT_PRESETS } from '../Chip/chip.const'
 import { KBD_VARIANT_PRESETS } from '../Kbd/kbd.const'
 
 /*********************************************************
@@ -38,7 +39,11 @@ export const PRESET_DECLARATION_PROPS: Readonly<Record<string, string>> = {
     'box-shadow': 'elevation',
     'opacity': 'opacity',
     'backdrop-filter': 'backdropFilter',
-    'font-weight': 'fontWeight'
+    'font-weight': 'fontWeight',
+    'font-family': 'fontFamily',
+    'font-size': 'fontSize',
+    'letter-spacing': 'letterSpacing',
+    'text-transform': 'textTransform'
 }
 
 /*********************************************************
@@ -108,5 +113,6 @@ export const VARIANT_PRESETS: TVariantPresetRegistry = {
     'origam-blockquote': BLOCKQUOTE_VARIANT_PRESETS,
     'origam-btn': BTN_VARIANT_PRESETS,
     'origam-btn-group': BTN_GROUP_VARIANT_PRESETS,
+    'origam-chip': CHIP_VARIANT_PRESETS,
     'origam-kbd': KBD_VARIANT_PRESETS
 }

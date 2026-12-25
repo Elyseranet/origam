@@ -81,6 +81,7 @@ export * from './Bracket/bracket-round.enum'
 export * from './BottomNav/bottom-nav.enum'
 export * from './Bracket/bracket-match.enum'
 
+export * from './Chip/chip.enum'
 export * from './Card/card.enum'
 
 export * from './InfiniteScroll/infinite-scroll.enum'
