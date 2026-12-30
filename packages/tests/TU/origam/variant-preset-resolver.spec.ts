@@ -268,6 +268,22 @@ describe('variant preset — PRECEDENCE (arbitrage Q2: preset is the weakest but
 
         expect(wrapper.attributes('data-bg')).toBe('THEME_ONLY_PRESET')
     })
+
+    it('#1017 — the variants of one brand never paint another, and follow a brand switch', async () => {
+        const brand = (name: string): IOrigamTheme => ({
+            name,
+            variants: { 'preset-card': { outlined: { bgColor: `BRAND_${name}` } } },
+            vars: {}
+        })
+        const origam = createOrigam({ themes: [brand('a'), brand('b'), { name: 'plain', vars: {} }] })
+        const wrapper = mount(PresetCard, { props: { variant: 'outlined' }, global: { plugins: [origam] } })
+
+        for (const [name, expected] of [['a', 'BRAND_a'], ['b', 'BRAND_b'], ['plain', 'FROM_WITH_DEFAULTS']]) {
+            origam._defaultsRef.value = origam._activeDefaultsFor(name, 'light')
+            await nextTick()
+            expect(wrapper.attributes('data-bg')).toBe(expected)
+        }
+    })
 })
 
 // ⛔ THE SPEC FOR THE KEY-UNION ARGUMENT.

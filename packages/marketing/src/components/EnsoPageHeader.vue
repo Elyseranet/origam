@@ -91,7 +91,6 @@
             variant="flat"
             color="var(--origam-color__action--primary---fg)"
             bg-color="var(--origam-color__action--primary---bg)"
-            rounded="lg"
             size="large"
             prepend-icon="mdi-download"
             :href="localeHref(CTA_START_HREF)"

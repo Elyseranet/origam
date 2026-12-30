@@ -140,7 +140,8 @@ export const glassLightTheme: IOrigamTheme = {
             sm: 'inset 0 1px 1px rgba(255, 255, 255, 0.80), inset 1px 0 1px rgba(255, 255, 255, 0.40), 0 4px 12px -4px rgba(60, 30, 120, 0.15)',
             md: 'inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 1px 0 1px rgba(255, 255, 255, 0.50), inset 0 -1px 1px rgba(124, 58, 237, 0.10), 0 6px 20px -6px rgba(60, 30, 120, 0.25)',
             lg: 'inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 1px 0 1px rgba(255, 255, 255, 0.50), inset 0 -1px 1px rgba(124, 58, 237, 0.12), 0 10px 30px -12px rgba(60, 30, 120, 0.40)',
-            xl: 'inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 1px 0 1px rgba(255, 255, 255, 0.60), inset 0 -1px 1px rgba(124, 58, 237, 0.18), 0 16px 48px -16px rgba(60, 30, 120, 0.55), 0 4px 12px -4px rgba(60, 30, 120, 0.20)'
+            xl: 'inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 1px 0 1px rgba(255, 255, 255, 0.60), inset 0 -1px 1px rgba(124, 58, 237, 0.18), 0 16px 48px -16px rgba(60, 30, 120, 0.55), 0 4px 12px -4px rgba(60, 30, 120, 0.20)',
+            btn: 'inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 1px 0 1px rgba(255, 255, 255, 0.50), inset 0 -1px 1px rgba(124, 58, 237, 0.12), 0 10px 30px -12px rgba(60, 30, 120, 0.40)'
         }
     },
     // ⛔ PROPS D'ABORD (logique DS). Overrides glass superposés sur la baseline
@@ -172,7 +173,7 @@ export const glassLightTheme: IOrigamTheme = {
         // ── Btn family — hors périmètre SYNTHESE (non ré-spécifiée), conservée
         // telle quelle. `pill` retiré : IBtnProps n'a PAS de prop `pill`
         // (confirmé — seul IChipProps en a une) ; c'était un no-op silencieux.
-        'origam-btn': { variant: 'tonal', rounded: 'lg', elevation: 2 },
+        'origam-btn': { variant: 'tonal', rounded: 'lg' },
         'origam-btn-group': { variant: 'tonal', rounded: 'lg', elevation: 2 },
         'origam-btn-toggle': { variant: 'tonal', rounded: 'lg', elevation: 2 },
         // `origam-field` — hors périmètre SYNTHESE. `border` retiré : IFieldProps
@@ -302,6 +303,18 @@ export const glassLightTheme: IOrigamTheme = {
             accentColor: 'primary'
         }
     },
+    // #1017 — l'ombre dépend du variant : `components['origam-btn'].elevation` les écraserait toutes.
+    variants: {
+        'origam-btn': {
+            flat: { elevation: 2 },
+            text: { elevation: 2 },
+            tonal: { elevation: 2 },
+            outlined: { elevation: 2 },
+            plain: { elevation: 2 },
+            elevated: { elevation: 'var(--origam-shadow---btn)' },
+            ghost: { elevation: 'none' }
+        }
+    },
     // Overrides bruts glassmorphism non exprimables en props (bordures translucides,
     // backdrop-filter, ombres douces à reflets internes). Migrés depuis glass.css →
     // appliqués par le DS via `[data-theme="glass"]` (sous-arbre-capable).
@@ -338,8 +351,6 @@ export const glassLightTheme: IOrigamTheme = {
         '--origam-btn---border-color': 'rgba(124, 58, 237, 0.35)',
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
-        '--origam-btn---box-shadow-elevated': 'inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 1px 0 1px rgba(255, 255, 255, 0.50), inset 0 -1px 1px rgba(124, 58, 237, 0.12), 0 10px 30px -12px rgba(60, 30, 120, 0.40)',
-        '--origam-btn---box-shadow-ghost': 'none',
         '--origam-btn---backdrop-filter-ghost': 'blur(12px) saturate(1.8) brightness(1.05)',
         '--origam-code---border-radius': '16px',
         // Niveau FORT (mission de suivi #29) : blur(3px) était quasi
@@ -679,7 +690,8 @@ export const glassDarkTheme: IOrigamTheme = {
             sm: 'inset 0 1px 1px rgba(255, 255, 255, 0.18), inset 1px 0 1px rgba(255, 255, 255, 0.10), 0 4px 12px -4px rgba(0, 0, 0, 0.35)',
             md: 'inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 1.5px 0 1px rgba(255, 255, 255, 0.14), inset 0 -1px 1px rgba(0, 0, 0, 0.10), 0 8px 24px -8px rgba(0, 0, 0, 0.45)',
             lg: 'inset 0 1px 1px rgba(255, 255, 255, 0.60), inset 1.5px 0 1px rgba(255, 255, 255, 0.28), inset -1.5px 0 1px rgba(255, 255, 255, 0.14), inset 0 -10px 22px rgba(255, 255, 255, 0.05), inset 0 -1px 1px rgba(0, 0, 0, 0.20), 0 12px 34px -10px rgba(0, 0, 0, 0.50), 0 2px 6px -2px rgba(0, 0, 0, 0.30)',
-            xl: 'inset 0 1px 1px rgba(255, 255, 255, 0.70), inset 1.5px 0 1px rgba(255, 255, 255, 0.35), inset -1.5px 0 1px rgba(255, 255, 255, 0.20), inset 0 -10px 22px rgba(255, 255, 255, 0.06), inset 0 -1px 1px rgba(0, 0, 0, 0.25), 0 16px 48px -12px rgba(0, 0, 0, 0.65), 0 4px 10px -4px rgba(0, 0, 0, 0.40)'
+            xl: 'inset 0 1px 1px rgba(255, 255, 255, 0.70), inset 1.5px 0 1px rgba(255, 255, 255, 0.35), inset -1.5px 0 1px rgba(255, 255, 255, 0.20), inset 0 -10px 22px rgba(255, 255, 255, 0.06), inset 0 -1px 1px rgba(0, 0, 0, 0.25), 0 16px 48px -12px rgba(0, 0, 0, 0.65), 0 4px 10px -4px rgba(0, 0, 0, 0.40)',
+            btn: 'inset 0 1px 1px rgba(255, 255, 255, 0.60), inset 1.5px 0 1px rgba(255, 255, 255, 0.28), inset 0 -1px 1px rgba(0, 0, 0, 0.20), 0 8px 24px -6px rgba(167, 139, 250, 0.60)'
         }
     },
     cssVars: {
@@ -696,8 +708,6 @@ export const glassDarkTheme: IOrigamTheme = {
         '--origam-btn---border-color': 'rgba(255, 255, 255, 0.20)',
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
-        '--origam-btn---box-shadow-elevated': 'inset 0 1px 1px rgba(255, 255, 255, 0.60), inset 1.5px 0 1px rgba(255, 255, 255, 0.28), inset 0 -1px 1px rgba(0, 0, 0, 0.20), 0 8px 24px -6px rgba(167, 139, 250, 0.60)',
-        '--origam-btn---box-shadow-ghost': 'none',
         '--origam-btn---backdrop-filter-ghost': 'blur(12px) saturate(1.6) brightness(1.02)',
         '--origam-code---border-radius': '16px',
         '--origam-card---backdrop-filter': 'blur(28px) saturate(2.2)',

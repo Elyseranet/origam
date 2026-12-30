@@ -14,7 +14,6 @@
         v-for="group in groups"
         :key="group.id"
         :value="group.id"
-        elevation="0"
         border-color="var(--origam-color__border---default)"
         class="prop-groups__panel"
         :data-cy="`prop-group-${group.id}`"

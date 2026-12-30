@@ -1,7 +1,7 @@
 import { type App, type ComponentInternalInstance, getCurrentInstance, inject, ref, type Ref, shallowRef } from 'vue'
 
 import { ORIGAM_DEFAULTS_KEY } from '../../consts/Commons/defaults.const'
-import { VARIANT_PROP_KEY } from '../../consts/Commons/variant-preset.const'
+import { THEME_VARIANTS_KEY, VARIANT_PROP_KEY } from '../../consts/Commons/variant-preset.const'
 import type { IDefault } from '../../interfaces/DefaultsProvider/defaults-provider.interface'
 import type { TVariantPresetRegistry, TVariantPresetTable } from '../../types/Commons/variant-preset.type'
 import { THEME_RESOLVED_KEYS } from './passedProps.composable'
@@ -487,6 +487,10 @@ export function themedPropKeysUnion (themes: IDefault[]): Map<string, Set<string
  * @description
  * Pure — aucun acces Vue/DOM — donc appelee une fois, synchronement, a
  * l'installation par `createOrigam()`, comme `themedPropKeysUnion`.
+ *
+ * @description
+ * ⛔ Le resultat melange TOUTES les marques : il ne sert qu'a l'union des cles
+ * a intercepter, jamais a lire une valeur (#1017).
  ********************************************************/
 export function resolveVariantPresetRegistry (
     shipped: TVariantPresetRegistry,
@@ -694,17 +698,18 @@ function collectTargetKeys (
  * pathologique ».
  ********************************************************/
 function readVariantPreset (
+    themeTable: TVariantPresetTable | undefined,
     presetTable: TVariantPresetTable | undefined,
     rawProps: Record<string, unknown>,
     key: string
 ): unknown {
-    if (!presetTable || key === VARIANT_PROP_KEY) return undefined
+    if ((!themeTable && !presetTable) || key === VARIANT_PROP_KEY) return undefined
 
     const activeVariant = rawProps[VARIANT_PROP_KEY]
 
     if (typeof activeVariant !== 'string') return undefined
 
-    return presetTable[activeVariant]?.[key]
+    return themeTable?.[activeVariant]?.[key] ?? presetTable?.[activeVariant]?.[key]
 }
 
 /*********************************************************
@@ -878,7 +883,8 @@ function patchThemedPropSlot (
              * voir `VARIANT_PROP_KEY` dans
              * `consts/Commons/variant-preset.const.ts`.
              ********************************************************/
-            const fromPreset = readVariantPreset(presetTable, rawProps, key)
+            const themeVariants = defaults.value?.[THEME_VARIANTS_KEY] as TVariantPresetRegistry | undefined
+            const fromPreset = readVariantPreset(themeVariants?.[name], presetTable, rawProps, key)
 
             if (fromPreset !== undefined) return fromPreset
 
@@ -925,6 +931,12 @@ function patchThemedPropSlot (
  * there is nothing to do.
  *
  * @description
+ * `variantPresets` holds the VALUES the DS ships. `presetKeys` only widens the
+ * KEYS to intercept with those of every installed theme: the values of
+ * `theme.variants` are read from the active defaults, or one brand's variants
+ * would paint all the others (#1017).
+ *
+ * @description
  * The per-instance early-out inside the hook is unchanged in spirit and still
  * carries the cost argument: an instance that neither a theme nor an ancestor
  * provider names returns after a Map lookup and one property lookup.
@@ -932,7 +944,8 @@ function patchThemedPropSlot (
 export function installThemePropsResolver (
     app: App,
     themedKeysUnion: Map<string, Set<string>>,
-    variantPresets: TVariantPresetRegistry = {}
+    variantPresets: TVariantPresetRegistry = {},
+    presetKeys: TVariantPresetRegistry = variantPresets
 ): void {
     app.mixin({
         beforeCreate () {
@@ -967,7 +980,7 @@ export function installThemePropsResolver (
 
             const presetTable = variantPresets[name]
 
-            const targetKeys = collectTargetKeys(themedKeysUnion, defaults, name, presetTable)
+            const targetKeys = collectTargetKeys(themedKeysUnion, defaults, name, presetKeys[name])
             if (!targetKeys) return
 
             const rawProps = instance.props as Record<string, unknown>

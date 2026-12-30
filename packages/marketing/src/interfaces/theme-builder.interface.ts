@@ -9,7 +9,7 @@
  * adapter below, used for components that render nothing on their own.
  */
 import type { TPropGroupId, TPropValue } from '@origam/playground/types'
-import type { TMode } from 'origam/types'
+import type { TMode, TVariantPresetRegistry } from 'origam/types'
 
 import type { IComponentPlaygroundControl } from '~/interfaces/components-catalog.interface'
 import type {
@@ -99,6 +99,8 @@ export interface IThemeBuilderState {
   activeMode: TEditMode
   preset: string
   defaults: Record<string, Record<string, unknown>>
+  /** `IOrigamTheme.variants` of the seeded preset: no control edits it, the export keeps it. */
+  variants: TVariantPresetRegistry
   cssVars: Record<TEditMode, Record<string, string>>
 }
 
@@ -121,6 +123,8 @@ export interface IThemeBuilderPreset {
    * `seedPreset`, re-emitted as `IOrigamTheme.component` on export.
    */
   components?: Record<string, Record<string, unknown>>
+  /** `IOrigamTheme.variants`, seeded into `state.variants`. */
+  variants?: TVariantPresetRegistry
 }
 
 /** Host display metadata for one prop group: i18n label + MDI icon. */
@@ -430,7 +434,7 @@ export interface IThemeBuilderPreviewProps {
   scope?: TThemeBuilderScope
   /** Preview-only call-site props (never exported) — the `outlined` showcase default. */
   previewProps: Record<string, TPropValue>
-  /** The theme being built's `components` block, keyed `origam-{slug}` / `global`. */
+  /** The theme being built's `components` block, keyed `origam-{slug}` / `global`, plus its `variants`. */
   themeDefaults: Record<string, Record<string, unknown>>
   lightStyle: Record<string, string>
   darkStyle: Record<string, string>

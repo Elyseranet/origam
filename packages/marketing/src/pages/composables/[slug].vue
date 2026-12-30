@@ -36,7 +36,6 @@
         <origam-btn
           href="/composables"
           prepend-icon="mdi-arrow-left"
-          variant="tonal"
           color="primary"
           data-cy="composable-not-found-back"
         >
@@ -142,7 +141,6 @@
                 v-for="iface in displayDoc?.consumedInterfaces"
                 :key="iface"
                 size="small"
-                variant="tonal"
                 color="primary"
                 class="composable-consumed__chip"
               >

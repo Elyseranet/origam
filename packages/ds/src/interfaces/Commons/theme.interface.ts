@@ -172,9 +172,8 @@ export interface IOrigamTheme {
      * ambigu avec un prop qui s'appellerait litteralement `outlined`.
      *
      * @description
-     * Fusionne par-dessus la table livree par le DS a l'installation
-     * (`resolveVariantPresetRegistry`), avec le `mergeDeep` que
-     * `provideDefaults` utilise deja. Le preset resultant reste le rang
+     * Suit la marque et le mode ACTIFS, comme `components`, et gagne prop par
+     * prop sur la table livree par le DS (#1017). Le preset resultant reste le rang
      * LE PLUS FAIBLE de la resolution (arbitrage Q2) : un prop ecrit au
      * site d'appel, comme un defaut de `components`, le battent tous deux.
      ********************************************************/

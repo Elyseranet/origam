@@ -24,6 +24,16 @@ import { KBD_VARIANT_PRESETS } from '../Kbd/kbd.const'
 export const VARIANT_PROP_KEY = 'variant'
 
 /*********************************************************
+ * THEME_VARIANTS_KEY
+ *
+ * @description
+ * Reserved key of the `IDefault` map, next to `global`: the `variants` of the
+ * ACTIVE theme. Same map as its `components`, so a brand switch or an
+ * `<OrigamThemeProvider>` sub-tree swaps both together (#1017).
+ ********************************************************/
+export const THEME_VARIANTS_KEY = 'variants'
+
+/*********************************************************
  * PRESET_DECLARATION_PROPS
  *
  * @description

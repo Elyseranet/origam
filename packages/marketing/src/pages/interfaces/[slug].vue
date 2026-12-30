@@ -36,7 +36,6 @@
         <origam-btn
           href="/interfaces"
           prepend-icon="mdi-arrow-left"
-          variant="tonal"
           color="primary"
           data-cy="interface-not-found-back"
         >
@@ -134,7 +133,6 @@
                 <origam-chip
                   color="primary"
                   size="small"
-                  variant="tonal"
                   prepend-icon="mdi-arrow-up-thin"
                   class="interface-extends__chip"
                 >

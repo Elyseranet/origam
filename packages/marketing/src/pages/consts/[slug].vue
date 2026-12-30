@@ -36,7 +36,6 @@
         <origam-btn
           href="/consts"
           prepend-icon="mdi-arrow-left"
-          variant="tonal"
           color="primary"
           data-cy="const-not-found-back"
         >

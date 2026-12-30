@@ -15,7 +15,7 @@ import { ORIGAM_GO_TO_KEY } from './consts/Commons/goTo.const'
 import { ORIGAM_LOCALE_KEY } from './consts/Commons/locale.const'
 import { ORIGAM_SSR_STYLES_KEY } from './consts/Commons/ssr-style.const'
 import { ORIGAM_THEME_DEFAULTS_KEY, ORIGAM_THEMES_KEY } from './consts/Commons/theme.const'
-import { VARIANT_PRESETS } from './consts/Commons/variant-preset.const'
+import { THEME_VARIANTS_KEY, VARIANT_PRESETS } from './consts/Commons/variant-preset.const'
 import { ORIGAM_ICONS_KEY } from './consts/Icon/icon.const'
 
 import { setContrastConfig } from './directives/Contrast/contrast.directive'
@@ -125,11 +125,11 @@ export function createOrigamCore (origam: IOrigamOptions = {}) {
     )
 
     /*********************************************************
-     * variantPresets
+     * variantPresetKeys
      *
      * @description
-     * ADR-005 D1 + D4 — les tables de presets que le DS livre, surchargees
-     * par ce que les themes enregistres declarent sous `variants`.
+     * ADR-005 D1 + D4 — les CLES que nomment les presets du DS et les `variants`
+     * de tous les themes installes. Les valeurs viennent du theme actif (#1017).
      *
      * @description
      * Collapse une seule fois, synchronement, comme `themedKeysUnion` :
@@ -137,7 +137,7 @@ export function createOrigamCore (origam: IOrigamOptions = {}) {
      * que sur la marque active au montage — un basculement de marque a
      * l'execution doit trouver les slots deja patches.
      ********************************************************/
-    const variantPresets = resolveVariantPresetRegistry(
+    const variantPresetKeys = resolveVariantPresetRegistry(
         VARIANT_PRESETS,
         allThemes.map((theme) => theme.variants).filter((variants): variants is TVariantPresetRegistry => !!variants)
     )
@@ -217,7 +217,7 @@ export function createOrigamCore (origam: IOrigamOptions = {}) {
             // `theme-props-resolver.composable.ts` for the full mechanism;
             // this is invisible machinery, read that file before assuming a
             // resolved prop value came from `withDefaults()`.
-            installThemePropsResolver(app, themedKeysUnion, variantPresets)
+            installThemePropsResolver(app, themedKeysUnion, VARIANT_PRESETS, variantPresetKeys)
             // Resolver over the full install list so `<OrigamThemeProvider>` can
             // re-apply a named brand's default props to its sub-tree, mirroring
             // the document-root defaults collapse. Static (install-time) — no
@@ -278,7 +278,8 @@ export function createOrigamCore (origam: IOrigamOptions = {}) {
 }
 
 /**
- * Collapse the per-component DEFAULT PROPS (`theme.components`) of the themes
+ * Collapse the per-component DEFAULT PROPS (`theme.components`) — and the variant
+ * presets (`theme.variants`, under `THEME_VARIANTS_KEY`) — of the themes
  * matching the ACTIVE brand×mode into a single `IDefault`. A theme matches when
  * its `name` equals `brand` AND its `mode` is compatible with the active `mode`:
  *   - the theme is mode-agnostic (`mode` unset or `'auto'`), OR
@@ -297,14 +298,17 @@ export function activeDefaultsFor (
 ): IDefault {
     let merged: IDefault = {}
     for (const theme of themes) {
-        if (!theme.components) continue
+        if (!theme.components && !theme.variants) continue
         // A name-less theme is the ROOT baseline (`origam`) — its component
         // defaults ALWAYS apply; the active brand is layered on top.
         const brandMatches = !theme.name || theme.name === brand
         const themeModeAgnostic = theme.mode === undefined || theme.mode === 'auto'
         const modeMatches = themeModeAgnostic || mode === undefined || theme.mode === mode
         if (brandMatches && modeMatches) {
-            merged = mergeDeep(merged, theme.components) as IDefault
+            merged = mergeDeep(merged, {
+                ...theme.components,
+                ...(theme.variants && { [THEME_VARIANTS_KEY]: theme.variants })
+            }) as IDefault
         }
     }
     return merged

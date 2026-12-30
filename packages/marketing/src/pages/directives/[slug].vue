@@ -12,7 +12,6 @@
         <origam-avatar
           icon="mdi-help-circle-outline"
           color="warning"
-          rounded="lg"
           size="64"
           aria-hidden="true"
         />
@@ -37,7 +36,6 @@
         <origam-btn
           href="/directives"
           prepend-icon="mdi-arrow-left"
-          variant="tonal"
           color="primary"
           data-cy="directive-not-found-back"
         >
@@ -122,7 +120,6 @@
             :lang="displayDoc.signatureLang"
             copyable
             line-numbers
-            rounded="lg"
             class="directive-signature__code"
             :data-cy="`directive-signature-${slug}`"
           />
@@ -202,7 +199,6 @@
                 :lang="example.lang"
                 copyable
                 line-numbers
-                rounded="lg"
                 class="directive-examples__code"
               />
             </div>
@@ -238,7 +234,6 @@
                 :data-cy="`directive-related-card-${item.slug}`"
               >
                 <origam-card
-                  rounded="lg"
                   class="directive-related__card"
                 >
                   <template #default>
@@ -282,7 +277,6 @@
           data-cy="directive-no-doc"
         >
           <origam-card
-            rounded="lg"
             class="directive-no-doc__card"
           >
             <template #default>

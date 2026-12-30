@@ -205,7 +205,6 @@
               <origam-btn
                 variant="text"
                 :elevation="0"
-                rounded="small"
                 class="primary-nav__link"
                 :class="{ 'primary-nav__link--active': isSectionActive(section) }"
                 :aria-label="sectionAriaLabel(section)"
@@ -235,7 +234,6 @@
             :href="navLinkHref(NAV_THEMING_LINK)"
             variant="text"
             :elevation="0"
-            rounded="small"
             class="primary-nav__link"
             :class="{ 'primary-nav__link--active': isLinkActive(NAV_THEMING_LINK) }"
             :aria-current="isLinkActive(NAV_THEMING_LINK) ? 'page' : undefined"
@@ -272,7 +270,6 @@
 
           <origam-btn
             class="appbar-search-btn"
-            variant="outlined"
             :icon="MDI_ICONS.MAGNIFY"
             :aria-label="searchAriaLabel"
             data-cy="search-trigger-mobile"
@@ -284,7 +281,6 @@
             class="appbar-actions__btn appbar-actions__stars"
             :href="MARKETING_DEFAULTS.githubRepo"
             target="_blank"
-            variant="outlined"
             :prepend-icon="MDI_ICONS.GITHUB"
             rel="noopener noreferrer"
             :aria-label="starCountAriaLabel"
@@ -311,7 +307,6 @@
           <origam-btn
             class="appbar-actions__btn appbar-actions__btn--icon"
             :icon="themeIcon"
-            variant="outlined"
             :aria-label="themeAriaLabel"
             data-cy="nav-mode-toggle"
             @click="toggleMode"
@@ -327,7 +322,6 @@
             <template #activator="{ props }">
               <origam-btn
                 class="appbar-actions__btn appbar-actions__btn--lang"
-                variant="outlined"
                 :aria-label="languageButtonAriaLabel"
                 :prepend-icon="MDI_ICONS.TRANSLATE"
                 :text="currentLocaleLabel"
@@ -360,7 +354,6 @@
             <template #activator="{ props: menuProps }">
               <origam-btn
                 class="appbar-burger"
-                variant="outlined"
                 :icon="MDI_ICONS.MENU"
                 :aria-label="mobileMenuAriaLabel"
                 data-cy="nav-mobile-trigger"
@@ -460,7 +453,7 @@
           />
         </div>
         <span class="search-categories__hint">
-          <origam-kbd :combination="['tab']" variant="tonal"/>
+          <origam-kbd :combination="['tab']"/>
           {{ searchFilterHint }}
         </span>
       </template>

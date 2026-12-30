@@ -36,7 +36,6 @@
         <origam-btn
           :to="localeHref('/components')"
           prepend-icon="mdi-arrow-left"
-          variant="tonal"
           color="primary"
           data-cy="component-not-found-back"
         >
@@ -292,7 +291,6 @@
                     <origam-btn
                       v-if="slotZones[item.label]"
                       size="x-small"
-                      variant="tonal"
                       class="component-slots__zone"
                       :aria-pressed="activeSlot === item.label"
                       :aria-label="slotZoneAriaLabel(item.label)"
@@ -619,8 +617,6 @@
                   v-model="playgroundTheme"
                   :items="playgroundThemeItems"
                   :label="playgroundThemeLabel"
-                  density="compact"
-                  variant="outlined"
                   hide-details
                   class="component-playground__theme"
                   data-cy="component-playground-theme"
@@ -629,7 +625,6 @@
                   v-model="playgroundMode"
                   mandatory
                   divided
-                  variant="outlined"
                   size="small"
                   :aria-label="playgroundModeGroupLabel"
                   class="component-playground__mode"
