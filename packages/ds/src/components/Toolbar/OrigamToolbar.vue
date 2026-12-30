@@ -238,9 +238,20 @@
 		// deprecation warnings that were spamming `npm run story:dev`.
 
 		@at-root :global(#{&}) {
+			// #2064 — private channels, filled by OrigamAppBar on its own element
+			// from `--origam-app-bar---*`. Reset here so a toolbar nested in an
+			// app bar does not inherit them; `initial` makes the fallback apply.
+			--_bar-background: initial;
+			--_bar-border-color: initial;
+			--_bar-box-shadow: initial;
+			--_bar-color: initial;
+			--_bar-height: initial;
+			--_bar-transition-duration: initial;
+			--_bar-transition-easing: initial;
+
 			max-width: var(--origam-toolbar---max-width);
 			width: var(--origam-toolbar---width);
-			height: var(--origam-toolbar---height);
+			height: var(--_bar-height, var(--origam-toolbar---height));
 			box-sizing: var(--origam-toolbar---box-sizing);
 
 			// Default inline gutter so content (prepend / title / append)
@@ -294,11 +305,11 @@
 			z-index: var(--origam-toolbar---z-index);
 
 			transform: var(--origam-toolbar---transform);
-			transition-duration: var(--origam-toolbar---transition-duration);
+			transition-duration: var(--_bar-transition-duration, var(--origam-toolbar---transition-duration));
 			transition-property: var(--origam-toolbar---transition-property);
-			transition-timing-function: var(--origam-toolbar---transition-timing-function);
+			transition-timing-function: var(--_bar-transition-easing, var(--origam-toolbar---transition-timing-function));
 
-			border-color: var(--origam-toolbar---border-color);
+			border-color: var(--_bar-border-color, var(--origam-toolbar---border-color));
 			border-style: var(--origam-toolbar---border-style);
 			border-top-width: var(--origam-toolbar---border-top-width, 0);
 			border-right-width: var(--origam-toolbar---border-right-width, 0);
@@ -309,16 +320,16 @@
 			border-end-end-radius: var(--origam-toolbar---border-end-end-radius, 0);
 			border-end-start-radius: var(--origam-toolbar---border-end-start-radius, 0);
 
-			background: var(--origam-toolbar---background);
+			background: var(--_bar-background, var(--origam-toolbar---background));
 			// #598 — the glass effect is read from the component that paints it:
 			// `--origam-toolbar---backdrop-filter`, declared `none` in the token sheets.
 			// It used to be read as `--origam-appbar---backdrop-filter`, a name only
 			// `packages/marketing` declared, so any other consumer got `none` with no
-			// way to theme it. `--origam-app-bar---*` is a separate, still unwired family.
+			// way to theme it. The `--origam-app-bar---*` family goes through the `--_bar-*` channels.
 			backdrop-filter: var(--origam-toolbar---backdrop-filter, none);
 			-webkit-backdrop-filter: var(--origam-toolbar---backdrop-filter, none);
-			box-shadow: var(--origam-toolbar---box-shadow);
-			color: var(--origam-toolbar---color);
+			box-shadow: var(--_bar-box-shadow, var(--origam-toolbar---box-shadow));
+			color: var(--_bar-color, var(--origam-toolbar---color));
 		}
 
     &--is-rtl {
