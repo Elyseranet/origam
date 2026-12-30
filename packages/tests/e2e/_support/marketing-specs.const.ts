@@ -97,4 +97,5 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-dialog-playground-focus.spec.ts',
     '**/marketing-types-hydration.spec.ts',
     '**/catalog-fiche-404.spec.ts',
+    '**/marketing-admin-site-text.spec.ts',
 ]

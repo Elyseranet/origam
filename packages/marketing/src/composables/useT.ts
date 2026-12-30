@@ -1,5 +1,9 @@
 import { useI18n } from 'vue-i18n'
+import { SITE_TEXT_STATE_KEY } from '~/consts/site-text.const'
 import type { IPluralFallback } from '~/interfaces/i18n.interface'
+import type { TLocaleCode } from '~/types/i18n.type'
+import type { TSiteTextOverrides } from '~/types/site-text.type'
+import { interpolateSiteText } from '~/utils/site-text.util'
 
 /**
  * Thin i18n helper enforcing the `t('key', 'fallback')` contract used across
@@ -10,7 +14,15 @@ import type { IPluralFallback } from '~/interfaces/i18n.interface'
 export function useT () {
     const { t: $t, te, locale, locales } = useI18n()
 
+    const overrides = useState<TSiteTextOverrides>(SITE_TEXT_STATE_KEY, () => ({}))
+
     const t = (key: string, fallback?: string, named?: Record<string, unknown>): string => {
+        // Texte saisi en admin (#1544) : jamais passé à vue-i18n, qui compilerait ses `@`, `{` et `|`.
+        const override = overrides.value[locale.value as TLocaleCode]?.[key]
+        if (override !== undefined) {
+            return interpolateSiteText(override, named)
+        }
+
         if (te(key)) {
             return named ? $t(key, named) : $t(key)
         }

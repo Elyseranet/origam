@@ -69,6 +69,7 @@ export const DB_TABLES = Object.freeze({
     DOC_SYNC_RUN: 'doc_sync_run',
     DOC_META: 'doc_meta',
     THEME: 'theme',
+    SITE_TEXT: 'site_text',
 })
 
 /**
