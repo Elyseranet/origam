@@ -434,6 +434,8 @@ export const materialLightTheme: IOrigamTheme = {
         // Icône 24px + padding 4/20 = pastille 64x32.
         '--origam-bottom-nav---height': '80px',
         '--origam-bottom-nav__icon---size': '24px',
+        '--origam-bottom-nav__icon---letter-spacing': '0px',
+        '--origam-bottom-nav__icon---margin-inline-start': '0px',
         '--origam-bottom-nav__indicator---background-color': 'var(--origam-color__action--secondary---bg)',
         '--origam-bottom-nav__indicator---padding-block': '4px',
         '--origam-bottom-nav__indicator---padding-inline': '20px',
@@ -682,6 +684,8 @@ export const materialDarkTheme: IOrigamTheme = {
         // Icône 24px + padding 4/20 = pastille 64x32.
         '--origam-bottom-nav---height': '80px',
         '--origam-bottom-nav__icon---size': '24px',
+        '--origam-bottom-nav__icon---letter-spacing': '0px',
+        '--origam-bottom-nav__icon---margin-inline-start': '0px',
         '--origam-bottom-nav__indicator---background-color': 'var(--origam-color__action--secondary---bg)',
         '--origam-bottom-nav__indicator---padding-block': '4px',
         '--origam-bottom-nav__indicator---padding-inline': '20px',
