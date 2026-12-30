@@ -155,6 +155,8 @@ test.describe('OrigamRadioGroup — segmented (#1127)', () => {
 // Theme pairs already under 3:1, pinned so that a fix (or a new failure) shows up: these backgrounds sit
 // next to the page surface.
 const KNOWN_LOW = ['neutral indicator', 'secondary indicator', 'ghost indicator']
+// #1522, owner decision: a filled surface keeps the sun fill in light mode (1.45 on the page surface).
+const KNOWN_LOW_LIGHT = [...KNOWN_LOW, 'accent indicator']
 
 test.describe('OrigamRadioGroup — segmented, props and layout (#1127)', () => {
     test.beforeEach(async ({ page }) => { await page.emulateMedia({ reducedMotion: 'reduce' }) })
@@ -181,7 +183,7 @@ test.describe('OrigamRadioGroup — segmented, props and layout (#1127)', () => 
                 if (indicator < 3) failures.push(`${color} indicator`)
             }
             expect(fills.size).toBeGreaterThan(3)
-            expect(failures).toEqual(KNOWN_LOW)
+            expect(failures.sort()).toEqual([...(mode === 'light' ? KNOWN_LOW_LIGHT : KNOWN_LOW)].sort())
         })
     }
 

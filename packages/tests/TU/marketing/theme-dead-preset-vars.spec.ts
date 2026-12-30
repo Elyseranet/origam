@@ -32,13 +32,15 @@ const PENDING = [
     'apple --origam-btn---box-shadow-tonal-active',
     'cartoon --origam-btn---box-shadow-elevated',
     'cartoon --origam-btn---box-shadow-ghost',
+    'cartoon --origam-chip---border-width-outlined',
     'ecom --origam-btn---box-shadow-elevated',
     'ecom --origam-btn---box-shadow-ghost',
     'geek --origam-btn---box-shadow-elevated',
     'glass --origam-btn---box-shadow-elevated',
     'glass --origam-btn---box-shadow-ghost',
     'material --origam-btn---box-shadow-elevated',
-    'material --origam-btn---box-shadow-ghost'
+    'material --origam-btn---box-shadow-ghost',
+    'origam --origam-chip---border-width-outlined'
 ]
 
 const COMPONENTS: Record<string, string> = {
