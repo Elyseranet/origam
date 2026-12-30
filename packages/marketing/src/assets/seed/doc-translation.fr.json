@@ -2139,6 +2139,10 @@
     "value": "Affiché dans OrigamImg tant que l'image est en cours de chargement.",
     "sourceHash": "2426cdc1b10f"
   },
+  "components.catalog.add_more.description": {
+    "value": "Répète un champ ou un groupe de champs : ajoute et retire des occurrences entre min et max, déplace le focus et annonce chaque changement.",
+    "sourceHash": "350a485338c1"
+  },
   "components.catalog.alert.description": {
     "value": "Message de retour contextuel avec couleurs d'intention, titre facultatif, bouton de fermeture et slots d'icône.",
     "sourceHash": "db89c4597506"
@@ -2639,6 +2643,10 @@
     "value": "Fond plein écran qui assombrit le contenu derrière une boîte de dialogue, un tiroir ou un menu. Prend en charge la fermeture au clic et une couleur de fond personnalisée.",
     "sourceHash": "efb6cdb56d98"
   },
+  "components.catalog.page.description": {
+    "value": "Colonne de page avec un en-tête, une zone de contenu et un pied de page. Rend un seul repère main.",
+    "sourceHash": "19c9220f87ce"
+  },
   "components.catalog.pagination.description": {
     "value": "Contrôle de navigation entre pages avec les boutons première, précédente, suivante et dernière.",
     "sourceHash": "3395f1a23b9b"
@@ -2711,6 +2719,10 @@
     "value": "Rangée flex horizontale qui enveloppe des enfants Col, avec gouttières, alignement, justification et sens configurables. Sous-composant de la famille Grids.",
     "sourceHash": "7462f270429f"
   },
+  "components.catalog.section.description": {
+    "value": "Section de page nommée par son titre, avec quatre schémas : hero, split, centered et full-bleed.",
+    "sourceHash": "6409e0f2bcad"
+  },
   "components.catalog.select.description": {
     "value": "Contrôle de sélection en liste déroulante avec mode simple/multiple, affichage en puces, recherche/autocomplétion et habillage TextField complet (libellé, préfixe, suffixe, effaçable).",
     "sourceHash": "8e85e7a75fcf"
@@ -2728,8 +2740,8 @@
     "sourceHash": "dc6243c79118"
   },
   "components.catalog.skeleton.description": {
-    "value": "Élément de substitution pendant le chargement, avec pulsation d'opacité. Variantes texte, rectangulaire, circulaire et pilule — des primitives à composer dans un OrigamSkeletonGroup. Affiche le contenu réel via le slot par défaut quand loading=false.",
-    "sourceHash": "a40a86074eda"
+    "value": "Élément de substitution pendant le chargement, avec pulsation d'opacité. Formes texte, rectangulaire, circulaire et pilule : des primitives à composer dans un OrigamSkeletonGroup. Affiche le contenu réel via le slot par défaut quand loading=false.",
+    "sourceHash": "a6d385f622d9"
   },
   "components.catalog.skeleton_group.description": {
     "value": "Zone qui contient les blocs OrigamSkeleton d'une aire de chargement : elle fait l'unique annonce de chargement (role=\"status\", aria-busy) tandis que ses blocs sont aria-hidden, et sert d'horloge d'animation unique à tous ses blocs.",
@@ -2740,8 +2752,8 @@
     "sourceHash": "6a8c090e88d7"
   },
   "components.catalog.slider_field.description": {
-    "value": "Curseur de plage avec poignée, piste et graduations. Prend en charge les plages (double poignée), l'orientation verticale et les variantes de barre de progression média.",
-    "sourceHash": "c6a9445889b9"
+    "value": "Curseur de plage avec poignée, piste et graduations. Prend en charge les plages (double poignée), l'orientation verticale et les types barre de progression média.",
+    "sourceHash": "78e8a2f38737"
   },
   "components.catalog.slider_field_track.description": {
     "value": "Sous-composant interne de piste du SliderField. Affiche le rail de fond, la barre de remplissage et des graduations facultatives. Pas prévu pour un usage autonome.",
@@ -2894,6 +2906,10 @@
   "components.catalog.window_item.description": {
     "value": "Un volet dans une OrigamWindow. Contient le contenu d'une valeur de fenêtre et s'anime à l'entrée/la sortie avec la transition de la fenêtre (surcharge possible par élément).",
     "sourceHash": "c52d1f2d8bb1"
+  },
+  "components.catalog.wizard_form.description": {
+    "value": "Formulaire à étapes construit sur OrigamStepper et OrigamForm : chaque étape est validée avant la suivante, les valeurs survivent au retour en arrière et submit ne part qu'une fois.",
+    "sourceHash": "9a9f456f9684"
   },
   "components.chart.emits.legend_click.description": {
     "value": "Clic sur une entrée de légende. À associer à series-toggle pour gérer l'état de visibilité.",
@@ -12024,8 +12040,8 @@
     "sourceHash": "abf6ba42a529"
   },
   "components.skeleton.props.rounded.description": {
-    "value": "Surcharge du rayon de bordure. Par défaut le jeton circulaire pour variant=circular.",
-    "sourceHash": "b31d22ddbe20"
+    "value": "Surcharge du rayon de bordure. Par défaut le jeton circulaire pour shape=circular.",
+    "sourceHash": "68fe288b52c0"
   },
   "components.skeleton.props.size.description": {
     "value": "Jeton de taille appliqué au squelette (agit sur la font-size / l'échelle des dimensions).",
@@ -12208,8 +12224,8 @@
     "sourceHash": "cdb3c5fb691b"
   },
   "components.slider_field.props.variant.description": {
-    "value": "Variante visuelle. 'field' = habillage complet de formulaire (libellé, messages), 'timer' = barre de progression nue, 'audio' = barre en forme d'onde.",
-    "sourceHash": "9ae9e6cdb685"
+    "value": "Type de curseur. 'field' = habillage complet de formulaire (libellé, messages), 'timer' = barre de progression nue, 'audio' = barre en forme d'onde.",
+    "sourceHash": "8b984cee6e85"
   },
   "components.slider_field.slots.append.description": {
     "value": "Contenu placé après la piste du curseur (hors de l'habillage du champ).",
@@ -12764,8 +12780,8 @@
     "sourceHash": "bc44aa32cf78"
   },
   "components.tab.props.variant.description": {
-    "value": "Variante visuelle héritée de l'OrigamTabs parent. Détermine le rendu de l'indicateur et de la pilule.",
-    "sourceHash": "c08f4c0ffdbe"
+    "value": "Monte la barre de soulignement de l'onglet actif. Posé par l'OrigamTabs parent quand son variant est underline.",
+    "sourceHash": "386bd1619930"
   },
   "components.tab.slots.default.description": {
     "value": "Slot par défaut du libellé de l'onglet. Reçoit les props de contexte de l'élément de groupe pour un rendu personnalisé.",
@@ -14047,6 +14063,10 @@
     "value": "Le seul endroit où le design system décide si un élément non natif peut revendiquer `role=\"button\"` : il n'émet jamais un rôle ARIA qu'il ne peut pas nommer, et n'invente jamais le nom.",
     "sourceHash": "b47fbe8302d5"
   },
+  "composables.catalog.use_activated.description": {
+    "value": "Faux tant qu’un `<KeepAlive>` ancêtre garde le composant désactivé : une couche dans cet état doit rendre son verrou de défilement, ses écouteurs et sa place dans la pile.",
+    "sourceHash": "e01fac287e11"
+  },
   "composables.catalog.use_activator.description": {
     "value": "Câblage complet de l'activateur des composants flottants (Menu, Tooltip, Dialog…) : déduit des props `openOn*` les gestionnaires de clic, contextmenu, survol et focus de l'activateur, du contenu et du voile, et résout la cible de positionnement, y compris le mode `'cursor'` qui suit le dernier clic.",
     "sourceHash": "0f44acc2ea4e"
@@ -14076,8 +14096,8 @@
     "sourceHash": "5de43416e4f9"
   },
   "composables.catalog.use_backdrop.description": {
-    "value": "Traduit la prop `backdropBlur` en `backdropClasses` (la classe utilitaire globale, quand la valeur tombe sur un palier de jeton) ET en `backdropStyles` (toujours une paire `backdrop-filter`). Les deux canaux sont émis en PARALLÈLE — stratégie A, même contrat que `useElevation`.",
-    "sourceHash": "72a30f369599"
+    "value": "Traduit `backdropBlur` (ou la forme libre `backdropFilter`) en `backdropClasses` (la classe utilitaire globale, quand la valeur tombe sur un palier de jeton) ET en `backdropStyles` (toujours une paire `backdrop-filter`). Les deux canaux sont émis en PARALLÈLE — stratégie A, même contrat que `useElevation`.",
+    "sourceHash": "e7dd18eafa2d"
   },
   "composables.catalog.use_background_color.description": {
     "value": "Résout le canal de couleur de fond seul depuis une unique source de prop et délègue à `useColor` — placé dans son propre fichier pour que le découpage par hook reste un fichier par hook, sans dupliquer la logique de résolution de `useColor`.",
@@ -14499,6 +14519,10 @@
     "value": "`<OrigamSnackbarGroup>` a besoin d'une ref *modifiable* vers la liste des éléments (il les lit pour le rendu et le composable les modifie). Exposée sous un nom distinct pour que l'API publique `useSnackbarGroup` reste en lecture seule sur `items`. Les composants extérieurs à la bibliothèque ne doivent jamais l'importer.",
     "sourceHash": "107e00664e79"
   },
+  "composables.catalog.use_snackbar_hold.description": {
+    "value": "WCAG 2.2.1 — suspend le compte à rebours de fermeture automatique tant que le pointeur est sur une snackbar (ou une pile) ou que le focus est dedans, et rend le focus quand l’élément qui le portait se ferme.",
+    "sourceHash": "2e7178153d4c"
+  },
   "composables.catalog.use_sort.description": {
     "value": "Lit l'état de tri injecté fourni par `provideSort`. Indépendant de `useSortedItems` (fichier à part) — ce hook-là trie un simple tableau d'éléments et ne touche jamais à cette injection.",
     "sourceHash": "8b990060283a"
@@ -14598,6 +14622,10 @@
   "composables.catalog.use_variant.description": {
     "value": "Transforme `props.variant` (ou une ref) en une unique classe `{name}--variant-{value}`. Toute chaîne non nulle produit une classe, puisqu'il n'y a pas de liste de valeurs autorisées.",
     "sourceHash": "e571d0a737f6"
+  },
+  "composables.catalog.use_variant_preset.description": {
+    "value": "Permet à un composant de peindre un preset de variant avec le poids d’une règle de feuille de style (#1027). `useStyle` écrit une règle `#id`, plus forte que toute classe : un preset envoyé là battrait le CSS qu’un composant parent ou une application pose sur le bouton, ce que la règle du variant n’a jamais fait.",
+    "sourceHash": "eac0bcfcdd3d"
   },
   "composables.catalog.use_velocity.description": {
     "value": "Tient un historique glissant des positions tactiles par identifiant de contact et calcule une vitesse d'impulsion à partir des échantillons récents, que `useTouch` utilise pour détecter un lancer à la fin d'un geste.",
@@ -16598,6 +16626,10 @@
   "composables.detail.use_style.return_load_unload": {
     "value": "Contrôle manuel de l'injection de la balise de style. Normalement appelée automatiquement au montage et à la destruction de la portée. Appelez load() pour réinjecter après un unload() explicite.",
     "sourceHash": "de8ee79c9dc6"
+  },
+  "composables.detail.use_style.symbol_to_declarations": {
+    "value": "Aplatit une liaison de style (chaîne, objet ou tableaux imbriqués) en la liste de ses déclarations CSS littérales.",
+    "sourceHash": "e6c040012aa0"
   },
   "composables.detail.use_teleport.param_target": {
     "value": "Destination de teleport réactive. true → renvoie undefined (Teleport de Vue désactivé, rendu sur place). false → document.body. Une chaîne de sélecteur CSS → résultat de querySelector. Un Element → utilisé directement. Renvoie undefined avec un avertissement si un sélecteur ne trouve rien.",

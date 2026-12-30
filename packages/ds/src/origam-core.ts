@@ -21,7 +21,7 @@ import { ORIGAM_ICONS_KEY } from './consts/Icon/icon.const'
 import { setContrastConfig } from './directives/Contrast/contrast.directive'
 
 import type { IDefault, IDisplayInstance, INuxtAwareApp, IOrigamOptions, IOrigamTheme } from './interfaces'
-import type { TIconOptions, TModeResolved, TVariantPresetRegistry } from './types'
+import type { TIconOptions, TModeResolved } from './types'
 import { applyThemes, installedThemesFromList } from './utils/Commons/apply-theme.util'
 import { mergeDeep } from './utils/Commons/commons.util'
 import { registerSsrStyleCollector } from './utils/Commons/ssr-styles.util'
@@ -139,7 +139,7 @@ export function createOrigamCore (origam: IOrigamOptions = {}) {
      ********************************************************/
     const variantPresetKeys = resolveVariantPresetRegistry(
         VARIANT_PRESETS,
-        allThemes.map((theme) => theme.variants).filter((variants): variants is TVariantPresetRegistry => !!variants)
+        allThemes.map((theme) => theme.variants)
     )
 
     const scope = effectScope()
@@ -298,7 +298,6 @@ export function activeDefaultsFor (
 ): IDefault {
     let merged: IDefault = {}
     for (const theme of themes) {
-        if (!theme.components && !theme.variants) continue
         // A name-less theme is the ROOT baseline (`origam`) — its component
         // defaults ALWAYS apply; the active brand is layered on top.
         const brandMatches = !theme.name || theme.name === brand

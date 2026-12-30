@@ -1,8 +1,8 @@
 {
   "kind": "enum",
-  "exportedAt": "2026-12-30T13:50:08.809Z",
-  "sourceCommit": "acf9486bb",
-  "entryCount": 144,
+  "exportedAt": "2026-12-30T15:57:51.434Z",
+  "sourceCommit": "330e8cf13",
+  "entryCount": 145,
   "entries": [
     {
       "entry": {
@@ -201,6 +201,87 @@
     {
       "entry": {
         "kind": "enum",
+        "slug": "audio-layout",
+        "name": "AUDIO_LAYOUT",
+        "category": "Audio",
+        "domain": null,
+        "icon": null,
+        "description_key": "enums.catalog.audio_variant.description",
+        "description_fallback": "TypeScript enum for the layout of OrigamAudio (expanded, compact). Deprecated aliases: normal, minimal.",
+        "definition": "export enum AUDIO_LAYOUT {\n    EXPANDED = 'expanded',\n    COMPACT = 'compact',\n    /** @deprecated Use `EXPANDED` — same runtime value. */\n    NORMAL = 'normal',\n    /** @deprecated Use `COMPACT` — same runtime value. */\n    MINIMAL = 'minimal'\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/enums/Audio/audio.enum.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "AUDIO_LAYOUT.EXPANDED",
+          "position": 0,
+          "description_key": "enums.detail.audio_variant.expanded",
+          "description_fallback": "Full studio strip: 96px album cover, title/artist/album header, waveform scrubber and transport row."
+        },
+        {
+          "value": "AUDIO_LAYOUT.COMPACT",
+          "position": 1,
+          "description_key": "enums.detail.audio_variant.compact",
+          "description_fallback": "Slim transport-only dock: 48px cover, single inline metadata strip, transport row only."
+        },
+        {
+          "value": "AUDIO_LAYOUT.NORMAL",
+          "position": 2,
+          "description_key": "enums.detail.audio_variant.normal",
+          "description_fallback": "Deprecated alias for EXPANDED — same runtime value."
+        },
+        {
+          "value": "AUDIO_LAYOUT.MINIMAL",
+          "position": 3,
+          "description_key": "enums.detail.audio_variant.minimal",
+          "description_fallback": "Deprecated alias for COMPACT — same runtime value."
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [
+        {
+          "position": 0,
+          "title_key": "enums.detail.audio_variant.example",
+          "title_fallback": "Using the enum in script setup",
+          "code": "import { AUDIO_LAYOUT } from 'origam'\n\nconst variant: AUDIO_LAYOUT = AUDIO_LAYOUT.COMPACT",
+          "lang": "typescript"
+        }
+      ],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": [
+        {
+          "rel_type": "used_by",
+          "to_kind": "component",
+          "to_slug": "audio",
+          "to_name": "Audio",
+          "prop_name": "variant",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ]
+    },
+    {
+      "entry": {
+        "kind": "enum",
         "slug": "audio-loop-mode",
         "name": "AUDIO_LOOP_MODE",
         "category": "Audio",
@@ -267,87 +348,6 @@
           "to_slug": "audio",
           "to_name": "Audio",
           "prop_name": "loopMode",
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
-    },
-    {
-      "entry": {
-        "kind": "enum",
-        "slug": "audio-variant",
-        "name": "AUDIO_VARIANT",
-        "category": "Audio",
-        "domain": null,
-        "icon": null,
-        "description_key": "enums.catalog.audio_variant.description",
-        "description_fallback": "TypeScript enum for the visual variant of OrigamAudio (expanded, compact). Deprecated aliases: normal, minimal.",
-        "definition": "export enum AUDIO_VARIANT {\n    EXPANDED = 'expanded',\n    COMPACT = 'compact',\n    /** @deprecated Use `EXPANDED` — same runtime value. */\n    NORMAL = 'normal',\n    /** @deprecated Use `COMPACT` — same runtime value. */\n    MINIMAL = 'minimal'\n}",
-        "signature": null,
-        "tag": null,
-        "value": null,
-        "source_file": "packages/ds/src/enums/Audio/audio.enum.ts",
-        "package_note": null,
-        "note_key": null,
-        "note_fallback": null,
-        "parent_slug": null,
-        "kind_extra": null,
-        "svg_title_key": null,
-        "svg_title_fallback": null,
-        "svg_desc_key": null,
-        "svg_desc_fallback": null,
-        "edited_by_user": false
-      },
-      "props": [],
-      "values": [
-        {
-          "value": "AUDIO_VARIANT.EXPANDED",
-          "position": 0,
-          "description_key": "enums.detail.audio_variant.expanded",
-          "description_fallback": "Full studio strip: 96px album cover, title/artist/album header, waveform scrubber and transport row."
-        },
-        {
-          "value": "AUDIO_VARIANT.COMPACT",
-          "position": 1,
-          "description_key": "enums.detail.audio_variant.compact",
-          "description_fallback": "Slim transport-only dock: 48px cover, single inline metadata strip, transport row only."
-        },
-        {
-          "value": "AUDIO_VARIANT.NORMAL",
-          "position": 2,
-          "description_key": "enums.detail.audio_variant.normal",
-          "description_fallback": "Deprecated alias for EXPANDED — same runtime value."
-        },
-        {
-          "value": "AUDIO_VARIANT.MINIMAL",
-          "position": 3,
-          "description_key": "enums.detail.audio_variant.minimal",
-          "description_fallback": "Deprecated alias for COMPACT — same runtime value."
-        }
-      ],
-      "params": [],
-      "returns": [],
-      "emits": [],
-      "slots": [],
-      "examples": [
-        {
-          "position": 0,
-          "title_key": "enums.detail.audio_variant.example",
-          "title_fallback": "Using the enum in script setup",
-          "code": "import { AUDIO_VARIANT } from 'origam'\n\nconst variant: AUDIO_VARIANT = AUDIO_VARIANT.COMPACT",
-          "lang": "typescript"
-        }
-      ],
-      "directiveArgs": [],
-      "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "audio",
-          "to_name": "Audio",
-          "prop_name": "variant",
           "position": 0,
           "description_key": null,
           "description_fallback": null
@@ -1260,14 +1260,14 @@
     {
       "entry": {
         "kind": "enum",
-        "slug": "bracket-variant",
-        "name": "BRACKET_VARIANT",
+        "slug": "bracket-type",
+        "name": "BRACKET_TYPE",
         "category": "Data Display",
         "domain": null,
         "icon": null,
         "description_key": "enums.catalog.bracket_variant.description",
         "description_fallback": "TypeScript enum for the tournament bracket format (single-elimination, double-elimination, round-robin).",
-        "definition": "export enum BRACKET_VARIANT {\n    SINGLE_ELIMINATION = 'single-elimination',\n    DOUBLE_ELIMINATION = 'double-elimination',\n    ROUND_ROBIN = 'round-robin'\n}",
+        "definition": "export enum BRACKET_TYPE {\n    SINGLE_ELIMINATION = 'single-elimination',\n    DOUBLE_ELIMINATION = 'double-elimination',\n    ROUND_ROBIN = 'round-robin'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -1286,19 +1286,19 @@
       "props": [],
       "values": [
         {
-          "value": "BRACKET_VARIANT.SINGLE_ELIMINATION",
+          "value": "BRACKET_TYPE.SINGLE_ELIMINATION",
           "position": 0,
           "description_key": "enums.detail.bracket_variant.single_elimination",
           "description_fallback": "Single-elimination — one loss eliminates a participant."
         },
         {
-          "value": "BRACKET_VARIANT.DOUBLE_ELIMINATION",
+          "value": "BRACKET_TYPE.DOUBLE_ELIMINATION",
           "position": 1,
           "description_key": "enums.detail.bracket_variant.double_elimination",
           "description_fallback": "Double-elimination — two losses required to eliminate a participant."
         },
         {
-          "value": "BRACKET_VARIANT.ROUND_ROBIN",
+          "value": "BRACKET_TYPE.ROUND_ROBIN",
           "position": 2,
           "description_key": "enums.detail.bracket_variant.round_robin",
           "description_fallback": "Round-robin — every participant plays against every other participant."
@@ -1313,7 +1313,7 @@
           "position": 0,
           "title_key": "enums.detail.bracket_variant.example",
           "title_fallback": "Using the enum in script setup",
-          "code": "import { BRACKET_VARIANT } from 'origam'\n\nconst format: BRACKET_VARIANT = BRACKET_VARIANT.SINGLE_ELIMINATION",
+          "code": "import { BRACKET_TYPE } from 'origam'\n\nconst format: BRACKET_TYPE = BRACKET_TYPE.SINGLE_ELIMINATION",
           "lang": "typescript"
         }
       ],
@@ -5569,7 +5569,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export enum INTENT {\n    NEUTRAL = 'neutral',\n    PRIMARY = 'primary',\n    SECONDARY = 'secondary',\n    GHOST = 'ghost',\n    SUCCESS = 'success',\n    WARNING = 'warning',\n    DANGER = 'danger',\n    INFO = 'info'\n}",
+        "definition": "export enum INTENT {\n    NEUTRAL = 'neutral',\n    PRIMARY = 'primary',\n    SECONDARY = 'secondary',\n    ACCENT = 'accent',\n    GHOST = 'ghost',\n    SUCCESS = 'success',\n    WARNING = 'warning',\n    DANGER = 'danger',\n    INFO = 'info'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -5606,32 +5606,38 @@
           "description_fallback": null
         },
         {
-          "value": "INTENT.GHOST",
+          "value": "INTENT.ACCENT",
           "position": 3,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "INTENT.SUCCESS",
+          "value": "INTENT.GHOST",
           "position": 4,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "INTENT.WARNING",
+          "value": "INTENT.SUCCESS",
           "position": 5,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "INTENT.DANGER",
+          "value": "INTENT.WARNING",
           "position": 6,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "INTENT.INFO",
+          "value": "INTENT.DANGER",
           "position": 7,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "INTENT.INFO",
+          "position": 8,
           "description_key": null,
           "description_fallback": null
         }
@@ -52815,6 +52821,68 @@
     {
       "entry": {
         "kind": "enum",
+        "slug": "section-layout",
+        "name": "SECTION_LAYOUT",
+        "category": "Section",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export enum SECTION_LAYOUT {\n    HERO = 'hero',\n    SPLIT = 'split',\n    CENTERED = 'centered',\n    FULL_BLEED = 'full-bleed'\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/enums/Section/section.enum.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "SECTION_LAYOUT.HERO",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "SECTION_LAYOUT.SPLIT",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "SECTION_LAYOUT.CENTERED",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "SECTION_LAYOUT.FULL_BLEED",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "enum",
         "slug": "selected",
         "name": "SELECTED",
         "category": "Behavior",
@@ -53232,14 +53300,14 @@
     {
       "entry": {
         "kind": "enum",
-        "slug": "skeleton-variant",
-        "name": "SKELETON_VARIANT",
+        "slug": "skeleton-shape",
+        "name": "SKELETON_SHAPE",
         "category": "Skeleton",
         "domain": null,
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export enum SKELETON_VARIANT {\n    TEXT = 'text',\n    RECTANGULAR = 'rectangular',\n    CIRCULAR = 'circular',\n    PILL = 'pill'\n}",
+        "definition": "export enum SKELETON_SHAPE {\n    TEXT = 'text',\n    RECTANGULAR = 'rectangular',\n    CIRCULAR = 'circular',\n    PILL = 'pill'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -53258,25 +53326,25 @@
       "props": [],
       "values": [
         {
-          "value": "SKELETON_VARIANT.TEXT",
+          "value": "SKELETON_SHAPE.TEXT",
           "position": 0,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "SKELETON_VARIANT.RECTANGULAR",
+          "value": "SKELETON_SHAPE.RECTANGULAR",
           "position": 1,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "SKELETON_VARIANT.CIRCULAR",
+          "value": "SKELETON_SHAPE.CIRCULAR",
           "position": 2,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "SKELETON_VARIANT.PILL",
+          "value": "SKELETON_SHAPE.PILL",
           "position": 3,
           "description_key": null,
           "description_fallback": null
@@ -53294,14 +53362,14 @@
     {
       "entry": {
         "kind": "enum",
-        "slug": "slider-field-variant",
-        "name": "SLIDER_FIELD_VARIANT",
+        "slug": "slider-field-type",
+        "name": "SLIDER_FIELD_TYPE",
         "category": "Form & Input",
         "domain": null,
         "icon": null,
         "description_key": "enums.catalog.slider_field_variant.description",
-        "description_fallback": "TypeScript enum for SliderField visual variant — full form field, bare timer scrubber, or waveform audio scrubber.",
-        "definition": "export enum SLIDER_FIELD_VARIANT {\n    FIELD = 'field',\n    TIMER = 'timer',\n    AUDIO = 'audio'\n}",
+        "description_fallback": "TypeScript enum for the SliderField type — full form field, bare timer scrubber, or waveform audio scrubber.",
+        "definition": "export enum SLIDER_FIELD_TYPE {\n    FIELD = 'field',\n    TIMER = 'timer',\n    AUDIO = 'audio'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -53320,19 +53388,19 @@
       "props": [],
       "values": [
         {
-          "value": "SLIDER_FIELD_VARIANT.FIELD",
+          "value": "SLIDER_FIELD_TYPE.FIELD",
           "position": 0,
           "description_key": "enums.detail.slider_field_variant.field",
           "description_fallback": "Full form-field chrome — label, messages, prepend/append icons. Default variant."
         },
         {
-          "value": "SLIDER_FIELD_VARIANT.TIMER",
+          "value": "SLIDER_FIELD_TYPE.TIMER",
           "position": 1,
           "description_key": "enums.detail.slider_field_variant.timer",
           "description_fallback": "Bare scrubber — no input chrome; hairline rail (2 px at rest, 4 px on hover/focus), thumb hidden until hover. Used for video timelines."
         },
         {
-          "value": "SLIDER_FIELD_VARIANT.AUDIO",
+          "value": "SLIDER_FIELD_TYPE.AUDIO",
           "position": 2,
           "description_key": "enums.detail.slider_field_variant.audio",
           "description_fallback": "Like TIMER but adds a waveform background rendered from the peaks prop. Used for audio scrubbers."
@@ -53347,7 +53415,7 @@
           "position": 0,
           "title_key": "enums.detail.slider_field_variant.example",
           "title_fallback": "Using the enum in script setup",
-          "code": "import { SLIDER_FIELD_VARIANT } from 'origam'\n\nconst variant: SLIDER_FIELD_VARIANT = SLIDER_FIELD_VARIANT.TIMER",
+          "code": "import { SLIDER_FIELD_TYPE } from 'origam'\n\nconst variant: SLIDER_FIELD_TYPE = SLIDER_FIELD_TYPE.TIMER",
           "lang": "typescript"
         }
       ],

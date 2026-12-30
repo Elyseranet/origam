@@ -49,6 +49,13 @@ function toKebabCase (key: string): string {
     return key.startsWith('--') ? key : key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
 }
 
+/*********************************************************
+ * toDeclarations
+ *
+ * @description
+ * Flattens a style binding (string, object, or any nesting of arrays) into the
+ * list of its literal CSS declarations.
+ ********************************************************/
 export function toDeclarations (value: unknown): string[] {
     if (value == null || typeof value === 'boolean' || typeof value === 'number') return []
 

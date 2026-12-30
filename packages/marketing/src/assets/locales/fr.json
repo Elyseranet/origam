@@ -927,6 +927,18 @@
             },
             "window_item": {
                 "description": "Volet unique d'une OrigamWindow. Contient le contenu d'une valeur de fenêtre et s'anime en entrée et en sortie avec la transition de la fenêtre (surcharge par élément possible)."
+            },
+            "add_more": {
+                "description": "Répète un champ ou un groupe de champs : ajoute et retire des occurrences entre min et max, déplace le focus et annonce chaque changement."
+            },
+            "page": {
+                "description": "Colonne de page avec un en-tête, une zone de contenu et un pied de page. Rend un seul repère main."
+            },
+            "section": {
+                "description": "Section de page nommée par son titre, avec quatre schémas : hero, split, centered et full-bleed."
+            },
+            "wizard_form": {
+                "description": "Formulaire à étapes construit sur OrigamStepper et OrigamForm : chaque étape est validée avant la suivante, les valeurs survivent au retour en arrière et submit ne part qu'une fois."
             }
         },
         "detail": {

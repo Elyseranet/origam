@@ -494,7 +494,7 @@ export function themedPropKeysUnion (themes: IDefault[]): Map<string, Set<string
  ********************************************************/
 export function resolveVariantPresetRegistry (
     shipped: TVariantPresetRegistry,
-    themeVariants: Array<TVariantPresetRegistry>
+    themeVariants: Array<TVariantPresetRegistry | undefined>
 ): TVariantPresetRegistry {
     let out: Record<string, unknown> = { ...shipped }
 
@@ -703,13 +703,11 @@ function readVariantPreset (
     rawProps: Record<string, unknown>,
     key: string
 ): unknown {
-    if ((!themeTable && !presetTable) || key === VARIANT_PROP_KEY) return undefined
+    const activeVariant = key !== VARIANT_PROP_KEY && rawProps[VARIANT_PROP_KEY]
 
-    const activeVariant = rawProps[VARIANT_PROP_KEY]
-
-    if (typeof activeVariant !== 'string') return undefined
-
-    return themeTable?.[activeVariant]?.[key] ?? presetTable?.[activeVariant]?.[key]
+    return typeof activeVariant === 'string'
+        ? themeTable?.[activeVariant]?.[key] ?? presetTable?.[activeVariant]?.[key]
+        : undefined
 }
 
 /*********************************************************
@@ -884,11 +882,8 @@ function patchThemedPropSlot (
              * `consts/Commons/variant-preset.const.ts`.
              ********************************************************/
             const themeVariants = defaults.value?.[THEME_VARIANTS_KEY] as TVariantPresetRegistry | undefined
-            const fromPreset = readVariantPreset(themeVariants?.[name], presetTable, rawProps, key)
 
-            if (fromPreset !== undefined) return fromPreset
-
-            return fallback
+            return readVariantPreset(themeVariants?.[name], presetTable, rawProps, key) ?? fallback
         },
         set (value: unknown) {
             /*********************************************************
