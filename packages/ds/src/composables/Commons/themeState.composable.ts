@@ -105,9 +105,9 @@ export function ensureSystemPreference (): Ref<boolean> {
  * readPersisted / readPersistedModeValue
  *
  * @description
- * Lecture de la marque et du mode persistes dans `localStorage`, `'auto'`
- * par defaut ou hors navigateur (`localStorage` peut lever en navigation
- * privee). Partagees avec `theme.composable.ts`.
+ * Reads the brand and the mode persisted in `localStorage`; `'auto'` by default
+ * or outside the browser (`localStorage` can throw in private browsing).
+ * Shared with `theme.composable.ts`.
  ********************************************************/
 export function readPersisted (): TTheme {
     if (typeof window === 'undefined') return 'auto'

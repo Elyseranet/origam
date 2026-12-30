@@ -21,6 +21,10 @@ export class DocTranslation extends DocRowBase {
     @Column({ type: 'text' })
     value!: string
 
+    /** Hash of the English text `value` translates; on mismatch the English is served. */
+    @Column({ type: 'text' })
+    source_hash!: string
+
     /** Set by a manual edit: the versioned seed never overwrites such a row. */
     @Column({ type: 'boolean', default: false })
     edited_by_user!: boolean

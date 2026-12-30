@@ -20,6 +20,7 @@ export class AddDocTranslation1797100000001 implements MigrationInterface {
             key text NOT NULL,
             locale text NOT NULL,
             value text NOT NULL,
+            source_hash text NOT NULL,
             edited_by_user boolean NOT NULL DEFAULT false,
             CONSTRAINT doc_translation_key_locale_uq UNIQUE (key, locale));`)
 

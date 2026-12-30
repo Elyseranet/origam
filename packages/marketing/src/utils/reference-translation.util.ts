@@ -5,13 +5,19 @@
  *
  * The key is the row's `descriptionKey`, or, when the row has none (every
  * composable), the one of scripts/key-convention.mjs rebuilt from kind, slug and
- * name. Rows without a translation keep the English text.
+ * name. Rows without a translation, or whose English text changed since it was
+ * translated (hash mismatch), keep the English text.
  *
  * Relative imports: this util is also bundled by Nitro.
  */
 
+import { createHash } from 'node:crypto'
+
 import { KIND_NAMESPACE } from '../consts/key-convention.const'
-import type { IReferenceTranslationSlot } from '../interfaces/reference-translation.interface'
+import type { IReferenceTranslation, IReferenceTranslationSlot } from '../interfaces/reference-translation.interface'
+
+export const translationSourceHash = (english: string): string =>
+    createHash('sha1').update(english).digest('hex').slice(0, 12)
 
 function snake (name: string): string {
     return String(name)
@@ -56,10 +62,14 @@ export function referenceTranslationSlots (kind: string, doc: any): IReferenceTr
     return out
 }
 
-/** Writes each found translation in place; the others keep their English text. */
-export function applyReferenceTranslations (slots: IReferenceTranslationSlot[], translations: ReadonlyMap<string, string>): void {
-    for (const { key, target, field } of slots) {
-        const value = translations.get(key)
-        if (value) target[field] = value
-    }
+/** Writes each up-to-date translation in place; the others keep their English text. */
+export function applyReferenceTranslations (slots: IReferenceTranslationSlot[], translations: ReadonlyMap<string, IReferenceTranslation>): void {
+    // Hashes are all taken before any write: several slots can share one target.
+    const fresh = slots.flatMap(({ key, target, field }) => {
+        const found = translations.get(key)
+        return found?.value && found.sourceHash === translationSourceHash(target[field])
+            ? [{ target, field, value: found.value }]
+            : []
+    })
+    for (const { target, field, value } of fresh) target[field] = value
 }

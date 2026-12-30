@@ -4,3 +4,10 @@ export interface IReferenceTranslationSlot {
     target: Record<string, any>
     field: 'descriptionFallback' | 'description'
 }
+
+/** One translation, as stored in the versioned seed. */
+export interface IReferenceTranslation {
+    value: string
+    /** `translationSourceHash` of the English text `value` translates. */
+    sourceHash: string
+}
