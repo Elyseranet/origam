@@ -864,6 +864,12 @@
     "label": "OverlayScrim"
   },
   {
+    "name": "OrigamPage",
+    "tag": "origam-page",
+    "family": "Page",
+    "label": "Page"
+  },
+  {
     "name": "OrigamPagination",
     "tag": "origam-pagination",
     "family": "Pagination",

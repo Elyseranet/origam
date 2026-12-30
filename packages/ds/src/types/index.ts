@@ -217,6 +217,7 @@ export * from './NumberField/number-field.type'
 export * from './OtpInputField/otp-input-field.type'
 
 export * from './Overlay/overlay.type'
+export * from './Page/page.type'
 export * from './Overlay/overlay-scrim.type'
 
 export * from './Pagination/pagination.type'

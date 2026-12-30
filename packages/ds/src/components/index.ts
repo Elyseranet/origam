@@ -115,6 +115,8 @@ export * from './OtpInputField'
 
 export * from './Overlay'
 
+export * from './Page'
+
 export * from './Pagination'
 
 export * from './Parallax'
