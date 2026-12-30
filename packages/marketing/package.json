@@ -59,13 +59,13 @@
     "shiki": "^4.8.2",
     "typeorm": "^1.1.1",
     "typeorm-naming-strategies": "4.1.0",
-    "vue": "3.5.47",
+    "vue": "3.5.48",
     "vue-i18n": "^11.4.22",
     "vue-router": "^5.7.5"
   },
   "devDependencies": {
-    "@vue/compiler-dom": "3.5.47",
-    "@vue/compiler-sfc": "3.5.47",
+    "@vue/compiler-dom": "3.5.48",
+    "@vue/compiler-sfc": "3.5.48",
     "sass": "^1.102.0",
     "tsx": "^4.23.5",
     "typescript": "^6.0.3",
