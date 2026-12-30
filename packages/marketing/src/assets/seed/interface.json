@@ -1,7 +1,7 @@
 {
   "kind": "interface",
-  "exportedAt": "2026-12-10T23:00:28.972Z",
-  "sourceCommit": "993536259",
+  "exportedAt": "2026-12-25T12:01:01.405Z",
+  "sourceCommit": "d98660960",
   "entryCount": 1017,
   "entries": [
     {
@@ -10750,7 +10750,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_btn_props.description",
         "description_fallback": "Props for <OrigamBtn> — the primary action component. Supports all visual surfaces (color, bgColor, border, elevation, rounded, size, density, dimension, padding, margin), link navigation, ripple, loader, position, location, group membership, adjacent icons, status, hover, and variant.",
-        "definition": "export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IBorderProps, IDensityProps, IDimensionProps, IElevationProps, IRoundedProps, ITagProps, ISizeProps, ILinkProps, IRippleProps, IControlLoaderProps, IPositionProps, ILocationProps, IGroupItemProps, IPaddingProps, IMarginProps, IAdjacentProps, IHoverProps, IActiveProps, IActionVariantProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {\n    /** @deprecated Use `variant=\"flat\"` instead. Kept for backward compat. */\n    flat?: boolean,\n    /** Pass `true` to activate icon-only mode; pass a `TIcon` value to set the icon. */\n    icon?: boolean | TIcon\n    block?: boolean\n    slim?: boolean\n    stacked?: boolean\n    wrap?: boolean\n    text?: string\n    status?: TStatus\n    statusIconPosition?: TStatusPosition\n}",
+        "definition": "export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IBorderProps, IDensityProps, IDimensionProps, IElevationProps, IRoundedProps, ITagProps, ISizeProps, ILinkProps, IRippleProps, IControlLoaderProps, IPositionProps, ILocationProps, IGroupItemProps, IPaddingProps, IMarginProps, IAdjacentProps, IHoverProps, IActiveProps, IActionVariantProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {\n    /** Pass `true` to activate icon-only mode; pass a `TIcon` value to set the icon. */\n    icon?: boolean | TIcon\n    block?: boolean\n    slim?: boolean\n    stacked?: boolean\n    wrap?: boolean\n    text?: string\n    status?: TStatus\n    statusIconPosition?: TStatusPosition\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -10767,18 +10767,6 @@
         "edited_by_user": false
       },
       "props": [
-        {
-          "name": "flat",
-          "type_label": "boolean",
-          "type_slug": null,
-          "type_kind": null,
-          "optional": true,
-          "required": false,
-          "position": 0,
-          "default_value": null,
-          "description_key": null,
-          "description_fallback": "Deprecated — use variant=\"flat\" instead. Kept for backward compatibility."
-        },
         {
           "name": "icon",
           "type_label": "boolean | TIcon",

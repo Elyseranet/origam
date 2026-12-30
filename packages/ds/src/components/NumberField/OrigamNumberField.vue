@@ -131,7 +131,7 @@
 								:disabled="!canIncrease"
 								:icon="incrementIcon"
 								aria-hidden="true"
-								flat
+								elevation="none"
 								rounded="var(--origam-number-field__control---border-radius, 0px)"
 								size="default"
 								height="100%"
@@ -207,7 +207,7 @@
 								:disabled="!canIncrease"
 								:icon="incrementIcon"
 								aria-hidden="true"
-								flat
+								elevation="none"
 								rounded="var(--origam-number-field__control---border-radius, 0px)"
 								size="default"
 								height="auto"
@@ -230,7 +230,7 @@
 							:disabled="!canDecrease"
 							:icon="decrementIcon"
 							aria-hidden="true"
-							flat
+							elevation="none"
 							rounded="var(--origam-number-field__control---border-radius, 0px)"
 							size="default"
 							height="auto"
