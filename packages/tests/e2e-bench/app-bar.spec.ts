@@ -43,6 +43,17 @@ test.describe('OrigamAppBar — CSS variables', () => {
 
 		expect(toolbar).not.toBe('auto')
 		expect(await read(page, '.origam-app-bar', 'z-index')).toBe(toolbar)
+
+		await page.addStyleTag({ content: '.origam-app-bar.consumer-bar { z-index: 1234; }' })
+		await page.locator('.origam-app-bar').evaluate(el => el.classList.add('consumer-bar'))
+		expect(await read(page, '.origam-app-bar', 'z-index'), 'a consumer class still wins').toBe('1234')
+	})
+
+	test('outside a layout, --origam-app-bar---z-index acts', async ({ page }) => {
+		await openBench(page, instance('test:AppBarOrphan'))
+		await theme(page, 'z-index', '77')
+
+		await expect.poll(() => read(page, '.origam-app-bar', 'z-index')).toBe('77')
 	})
 
 	test('a toolbar nested in an app bar does not take its variables', async ({ page }) => {

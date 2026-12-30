@@ -311,16 +311,16 @@
 	 * @description
 	 * Composes layout item styles and active modifier class. The layout
 	 * writes `z-index` inline, so `--origam-app-bar---z-index` is read here; without
-	 * a layout there is none, and the toolbar value is the fallback.
+	 * a layout it goes through `--_bar-z-index`, which a consumer class can beat.
 	 ********************************************************/
 	const appBarStyles = computed(() => {
 		const itemStyles = layoutItemStyles.value as Record<string, unknown>
+		const layoutZIndex = itemStyles['z-index']
 
 		return [
-			{
-				...itemStyles,
-				'z-index': `var(--origam-app-bar---z-index, ${itemStyles['z-index'] ?? 'var(--origam-toolbar---z-index)'})`
-			},
+			layoutZIndex === undefined
+				? itemStyles
+				: { ...itemStyles, 'z-index': `var(--origam-app-bar---z-index, ${layoutZIndex})` },
 			ssrBootStyles.value,
 			props.style
 		] as StyleValue
@@ -386,6 +386,7 @@
 		--_bar-color: var(--origam-app-bar---color);
 		--_bar-transition-duration: var(--origam-app-bar---transition-duration);
 		--_bar-transition-easing: var(--origam-app-bar---transition-easing);
+		--_bar-z-index: var(--origam-app-bar---z-index);
 	}
 
 	:global(.origam-toolbar.origam-app-bar:not(.origam-toolbar--density-compact)) {

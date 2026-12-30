@@ -3,6 +3,9 @@
  * On lit le texte de la regle emise par `useStyle`, jamais `getComputedStyle`
  * (CLAUDE.md #398). Le rendu : `e2e-bench/chip-variant.spec.ts`.
  */
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
@@ -72,5 +75,14 @@ describe('OrigamChip — variant', () => {
 
         expect(css).toContain('--origam-chip---preset-text-transform: capitalize')
         expect(css).toContain('--origam-chip---preset-font-family: ')
+    })
+
+    it('chaque propriete qu\'un preset peut ecrire et que le chip peint est lue par son CSS', () => {
+        const source = readFileSync(resolve(__dirname, '../../../../ds/src/components/Chip/OrigamChip.vue'), 'utf8')
+
+        for (const property of ['background-color', 'color', 'border-width', 'border-style', 'border-color', 'font-weight', 'font-family', 'font-size', 'letter-spacing', 'text-transform']) {
+            expect(source, property).toContain(`var(--origam-chip---preset-${property}`)
+            expect(source, property).toContain(`--origam-chip---preset-${property}: initial`)
+        }
     })
 })

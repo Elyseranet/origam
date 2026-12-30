@@ -561,10 +561,11 @@
 			--origam-chip---preset-border-color: initial;
 			--origam-chip---preset-font-family: initial;
 			--origam-chip---preset-font-size: initial;
+			--origam-chip---preset-font-weight: initial;
 			--origam-chip---preset-letter-spacing: initial;
 			--origam-chip---preset-text-transform: initial;
 			font-family: var(--origam-chip---preset-font-family, var(--origam-chip---font-family, inherit));
-			font-weight: var(--origam-chip---font-weight, 400);
+			font-weight: var(--origam-chip---preset-font-weight, var(--origam-chip---font-weight, 400));
 			letter-spacing: var(--origam-chip---preset-letter-spacing, var(--origam-chip---letter-spacing, inherit));
 			text-transform: var(--origam-chip---preset-text-transform, var(--origam-chip---text-transform, inherit));
 			max-width: 100%;

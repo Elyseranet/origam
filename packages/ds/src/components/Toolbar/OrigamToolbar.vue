@@ -248,6 +248,7 @@
 			--_bar-height: initial;
 			--_bar-transition-duration: initial;
 			--_bar-transition-easing: initial;
+			--_bar-z-index: initial;
 
 			max-width: var(--origam-toolbar---max-width);
 			width: var(--origam-toolbar---width);
@@ -302,7 +303,7 @@
 			overflow: var(--origam-toolbar---overflow);
 
 			position: var(--origam-toolbar---position);
-			z-index: var(--origam-toolbar---z-index);
+			z-index: var(--_bar-z-index, var(--origam-toolbar---z-index));
 
 			transform: var(--origam-toolbar---transform);
 			transition-duration: var(--_bar-transition-duration, var(--origam-toolbar---transition-duration));
