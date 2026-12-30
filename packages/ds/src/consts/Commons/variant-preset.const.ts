@@ -3,6 +3,7 @@ import { BLOCKQUOTE_VARIANT_PRESETS } from '../Blockquote/blockquote.const'
 import { BTN_GROUP_VARIANT_PRESETS } from '../Btn/btn-group.const'
 import { BTN_VARIANT_PRESETS } from '../Btn/btn.const'
 import { CHIP_VARIANT_PRESETS } from '../Chip/chip.const'
+import { FIELD_VARIANT_PRESETS } from '../Field/field.const'
 import { KBD_VARIANT_PRESETS } from '../Kbd/kbd.const'
 
 /*********************************************************
@@ -36,6 +37,7 @@ export const PRESET_DECLARATION_PROPS: Readonly<Record<string, string>> = {
     'border-width': 'border',
     'border-style': 'border',
     'border-color': 'borderColor',
+    'border-radius': 'rounded',
     'box-shadow': 'elevation',
     'opacity': 'opacity',
     'backdrop-filter': 'backdropFilter',
@@ -95,6 +97,8 @@ export const PRESET_DECLARATION_PROPS: Readonly<Record<string, string>> = {
  *   `ghost` : les chaines du preset lisent donc d'abord un jeton que la
  *   feuille du composant ne pose que dans cette condition. Voir
  *   `BTN_VARIANT_PRESETS`.
+ * - `OrigamField` — PARTIEL (#1011, famille C) : fond, ombre et rayon de la
+ *   racine. Le reste vise des enfants BEM, voir `FIELD_VARIANT_PRESETS`.
  *
  * @description
  * Le pilote est `OrigamKbd`, pour une raison que D7 ne donne pas : AUCUN
@@ -114,5 +118,6 @@ export const VARIANT_PRESETS: TVariantPresetRegistry = {
     'origam-btn': BTN_VARIANT_PRESETS,
     'origam-btn-group': BTN_GROUP_VARIANT_PRESETS,
     'origam-chip': CHIP_VARIANT_PRESETS,
+    'origam-field': FIELD_VARIANT_PRESETS,
     'origam-kbd': KBD_VARIANT_PRESETS
 }

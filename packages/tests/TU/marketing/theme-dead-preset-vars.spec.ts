@@ -47,6 +47,7 @@ const COMPONENTS: Record<string, string> = {
     'origam-blockquote': 'Blockquote/OrigamBlockquote.vue',
     'origam-btn': 'Btn/OrigamBtn.vue',
     'origam-btn-group': 'Btn/OrigamBtnGroup.vue',
+    'origam-field': 'Field/OrigamField.vue',
     'origam-kbd': 'Kbd/OrigamKbd.vue'
 }
 
