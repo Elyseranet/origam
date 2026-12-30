@@ -14,7 +14,7 @@ import { h } from 'vue'
 import OrigamSkeleton from '@origam/components/Skeleton/OrigamSkeleton.vue'
 import OrigamSkeletonGroup from '@origam/components/Skeleton/OrigamSkeletonGroup.vue'
 import { createOrigam } from '@origam/origam'
-import { SKELETON_VARIANT } from '@origam/enums'
+import { SKELETON_SHAPE } from '@origam/enums'
 
 const mountSkeleton = (props: Record<string, unknown> = {}) =>
     mount(OrigamSkeleton, {props: props as never, global: {plugins: [createOrigam()]}})
@@ -48,7 +48,7 @@ describe('OrigamSkeleton — animation', () => {
     })
 
     it('no longer declares the legacy `pulse` boolean nor a spin', () => {
-        const root = mountSkeleton({variant: 'circular'}).find('.origam-skeleton')
+        const root = mountSkeleton({shape: 'circular'}).find('.origam-skeleton')
 
         expect(root.classes().some((c) => c.includes('--pulse'))).toBe(false)
         expect(OrigamSkeleton.props).not.toHaveProperty('pulse')
@@ -56,10 +56,10 @@ describe('OrigamSkeleton — animation', () => {
 })
 
 describe('OrigamSkeleton — shapes and dimension', () => {
-    it.each(['text', 'rectangular', 'circular', 'pill'])('variant %s emits its modifier class', (variant) => {
-        const root = mountSkeleton({variant}).find('.origam-skeleton')
+    it.each(['text', 'rectangular', 'circular', 'pill'])('shape %s emits its modifier class', (shape) => {
+        const root = mountSkeleton({shape}).find('.origam-skeleton')
 
-        expect(root.classes()).toContain(`origam-skeleton--${variant}`)
+        expect(root.classes()).toContain(`origam-skeleton--shape-${shape}`)
     })
 
     it('width / height go through useDimension as inline declarations', () => {
@@ -112,7 +112,7 @@ describe('OrigamSkeleton — accessibility', () => {
     })
 
     it('blocks inside a group are aria-hidden and carry no role', () => {
-        const wrapper = mountGroup({}, [{variant: 'text'}, {variant: 'circular'}, {variant: 'pill'}])
+        const wrapper = mountGroup({}, [{shape: 'text'}, {shape: 'circular'}, {shape: 'pill'}])
         const blocks = wrapper.findAll('.origam-skeleton')
 
         expect(blocks).toHaveLength(3)
@@ -124,7 +124,7 @@ describe('OrigamSkeleton — accessibility', () => {
     })
 
     it('a group makes ONE announcement for the whole zone', () => {
-        const wrapper = mountGroup({}, [{variant: 'text'}, {variant: 'text'}, {variant: 'text'}])
+        const wrapper = mountGroup({}, [{shape: 'text'}, {shape: 'text'}, {shape: 'text'}])
 
         expect(wrapper.findAll('[role="status"]')).toHaveLength(1)
         expect(wrapper.find('[role="status"]').attributes('aria-busy')).toBe('true')
@@ -132,7 +132,7 @@ describe('OrigamSkeleton — accessibility', () => {
     })
 
     it('the group label is a locale key, translated', () => {
-        const wrapper = mountGroup({label: 'origam.data_iterator.loading_text'}, [{variant: 'text'}])
+        const wrapper = mountGroup({label: 'origam.data_iterator.loading_text'}, [{shape: 'text'}])
 
         expect(wrapper.find('[role="status"]').attributes('aria-label')).toBe('Loading items...')
     })
@@ -140,20 +140,20 @@ describe('OrigamSkeleton — accessibility', () => {
 
 describe('OrigamSkeletonGroup — one animation clock', () => {
     it('pulse (default): the container carries the animation class', () => {
-        const wrapper = mountGroup({}, [{variant: 'text'}])
+        const wrapper = mountGroup({}, [{shape: 'text'}])
 
         expect(wrapper.find('.origam-skeleton-group').classes()).toContain('origam--skeleton-group-pulse')
     })
 
     it('wave / none: the container does not pulse', () => {
-        expect(mountGroup({animation: 'wave'}, [{variant: 'text'}]).find('.origam-skeleton-group').classes())
+        expect(mountGroup({animation: 'wave'}, [{shape: 'text'}]).find('.origam-skeleton-group').classes())
             .not.toContain('origam--skeleton-group-pulse')
-        expect(mountGroup({animation: 'none'}, [{variant: 'text'}]).find('.origam-skeleton-group').classes())
+        expect(mountGroup({animation: 'none'}, [{shape: 'text'}]).find('.origam-skeleton-group').classes())
             .not.toContain('origam--skeleton-group-pulse')
     })
 
     it('blocks inherit the group animation, and may override it', () => {
-        const wrapper = mountGroup({animation: 'wave'}, [{variant: 'text'}, {variant: 'text', animation: 'none'}])
+        const wrapper = mountGroup({animation: 'wave'}, [{shape: 'text'}, {shape: 'text', animation: 'none'}])
         const [inherits, overrides] = wrapper.findAll('.origam-skeleton')
 
         expect(inherits.classes()).toContain('origam--skeleton-wave')
@@ -162,16 +162,16 @@ describe('OrigamSkeletonGroup — one animation clock', () => {
     })
 })
 
-describe('OrigamSkeleton — variants (lot 3 of #1073: card / list-item removed)', () => {
+describe('OrigamSkeleton — shapes (lot 3 of #1073: card / list-item removed)', () => {
     it('exposes the four primitives and nothing else', () => {
-        expect(Object.values(SKELETON_VARIANT).sort()).toEqual(['circular', 'pill', 'rectangular', 'text'])
+        expect(Object.values(SKELETON_SHAPE).sort()).toEqual(['circular', 'pill', 'rectangular', 'text'])
     })
 
-    it.each(Object.values(SKELETON_VARIANT))('variant="%s" renders ONE block, never a composite wrapper', (variant) => {
-        const wrapper = mountSkeleton({variant})
+    it.each(Object.values(SKELETON_SHAPE))('shape="%s" renders ONE block, never a composite wrapper', (shape) => {
+        const wrapper = mountSkeleton({shape})
 
         expect(wrapper.findAll('.origam-skeleton')).toHaveLength(1)
-        expect(wrapper.find('.origam-skeleton').classes()).toContain(`origam-skeleton--${variant}`)
+        expect(wrapper.find('.origam-skeleton').classes()).toContain(`origam-skeleton--shape-${shape}`)
         expect(wrapper.find('.origam-skeleton-wrapper').exists()).toBe(false)
         expect(wrapper.find('.origam-skeleton__lines').exists()).toBe(false)
     })

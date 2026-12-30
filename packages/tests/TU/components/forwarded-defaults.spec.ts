@@ -82,7 +82,7 @@ const FORWARDERS: Array<[string, Component, string, string[]]> = [
     ['OrigamListGroup', OrigamListGroup, 'origam-list-item', ['color', 'bgColor']],
     ['OrigamItemGroup', OrigamItemGroup, 'origam-item', ['selectedClass']],
     ['OrigamRadioGroup', OrigamRadioGroup, 'origam-radio', ['color', 'bgColor', 'density', 'size']],
-    ['OrigamTabs', OrigamTabs, 'origam-tab', ['density', 'color', 'variant', 'fixed']],
+    ['OrigamTabs', OrigamTabs, 'origam-tab', ['density', 'color', 'fixed']],
     ['OrigamTabPanels', OrigamTabPanels, 'origam-tab-panel', ['transition']],
     ['OrigamExpansionPanels', OrigamExpansionPanels, 'origam-expansion-panel', ['density', 'color', 'bgColor', 'rounded', 'border']],
     ['OrigamList', OrigamList, 'origam-list-item', ['density', 'size', 'color', 'bgColor']],

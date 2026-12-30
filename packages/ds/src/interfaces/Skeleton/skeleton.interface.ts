@@ -6,19 +6,20 @@ import type { ICommonsComponentProps } from '../Commons/commons.interface'
 import type { IDimensionProps } from '../Commons/dimension.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ISizeProps } from '../Commons/size.interface'
-import type { TSkeletonAnimation, TSkeletonVariant } from '../../types/Skeleton/skeleton.type'
+import type { TSkeletonAnimation, TSkeletonShape } from '../../types/Skeleton/skeleton.type'
 import type { ISkeletonGroupProps } from './skeleton-group.interface'
 
 export interface ISkeletonProps extends ICommonsComponentProps, IColorProps, IBgColorProps, ISizeProps, IRoundedProps, IDimensionProps {
     /*********************************************************
-     * variant
+     * shape
      *
      * @description
-     * Shape of the placeholder. `circular` is structural: it always renders a circle
+     * Silhouette of the placeholder: a structural discriminant (ADR-005, family B), not a
+     * props preset, hence not named `variant`. `circular` always renders a circle
      * and ignores `rounded` and the per-corner radius props, whether set on the
      * element or by a theme (#1796).
      ********************************************************/
-    variant?: TSkeletonVariant
+    shape?: TSkeletonShape
     loading?: boolean
     /*********************************************************
      * animation

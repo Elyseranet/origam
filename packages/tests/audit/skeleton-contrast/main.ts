@@ -58,7 +58,7 @@ const origam = createOrigam({
 })
 
 const block = (key: string) => h(OrigamSkeleton, {
-    variant: 'rectangular',
+    shape: 'rectangular',
     width: 160,
     height: 40,
     animation: 'none',

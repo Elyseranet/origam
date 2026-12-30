@@ -5,8 +5,8 @@
   "label": "Skeleton",
   "props": [
     {
-      "name": "variant",
-      "label": "variant",
+      "name": "shape",
+      "label": "shape",
       "tsType": "\"text\" | \"rectangular\" | \"circular\" | \"pill\" | undefined",
       "runtimeType": null,
       "required": false,
@@ -19,7 +19,7 @@
         "pill"
       ],
       "control": "select",
-      "description": "variant",
+      "description": "shape",
       "source": "types"
     },
     {

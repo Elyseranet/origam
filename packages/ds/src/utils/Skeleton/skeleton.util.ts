@@ -38,7 +38,7 @@ export function getSkeletonHostClasses (animation: TSkeletonAnimation | undefine
  * - every PRIMITIVE owns what is per block: `color`, `bgColor`, `rounded`.
  *
  * @description
- * `variant`, `loading`, the dimension props and `size` are deliberately
+ * `shape`, `loading`, the dimension props and `size` are deliberately
  * dropped: they describe ONE block's silhouette, and applying one value to
  * every primitive of a composed silhouette would flatten it.
  ********************************************************/

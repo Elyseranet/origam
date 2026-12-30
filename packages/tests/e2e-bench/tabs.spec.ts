@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readSettledStyle } from './_support/settled-style'
+import { instance, openBench } from './_support/bench'
 import { hst, openFixture } from './_support/fixture'
 
 
@@ -159,6 +160,30 @@ test.describe('OrigamTabs', () => {
                 return el.className
             })
             expect(cls).toContain('origam-tabs--underline')
+        })
+    })
+
+    test.describe('Tab indicator', () => {
+        test('variant=underline mounts one indicator per tab, scaled on the active one', async ({ page }) => {
+            await openBench(page, instance('test:TabsDefault', { variant: 'underline' }))
+            const indicators = page.locator('.origam-tab__indicator')
+
+            await expect(indicators).toHaveCount(3)
+            await expect(indicators.nth(0)).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
+            await expect(indicators.nth(1)).toHaveCSS('transform', 'matrix(0, 0, 0, 1, 0, 0)')
+        })
+
+        test('`indicator` set on one tab mounts it on that tab only', async ({ page }) => {
+            await openBench(page, instance('OrigamTabs', { modelValue: 'a' }, {
+                children: { default: [
+                    instance('OrigamTab', { value: 'a', text: 'A', indicator: true }, { id: 'a' }),
+                    instance('OrigamTab', { value: 'b', text: 'B' }, { id: 'b' })
+                ] }
+            }))
+
+            await expect(page.locator('.origam-tab')).toHaveCount(2)
+            await expect(page.locator('.origam-tab__indicator')).toHaveCount(1)
+            await expect(page.locator('.origam-tab').first().locator('.origam-tab__indicator')).toHaveCount(1)
         })
     })
 

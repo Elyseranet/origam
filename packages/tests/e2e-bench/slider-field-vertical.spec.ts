@@ -5,7 +5,7 @@ import { instance, openBench, setProps } from './_support/bench'
 // Remplace par `writing-mode: vertical-lr` + `direction: rtl` : on verifie que le rendu
 // vertical, le sens des valeurs (haut = max) et le clavier restent identiques.
 // Variant 0 (Design) of `OrigamSliderField.story.vue`
-const SCENE = instance('OrigamSliderField', { variant: 'field', color: 'primary', direction: 'horizontal', inset: false, showThumbOnHoverOnly: false, showHoverTooltip: false, min: 0, max: 100, label: 'Slider' })
+const SCENE = instance('OrigamSliderField', { type: 'field', color: 'primary', direction: 'horizontal', inset: false, showThumbOnHoverOnly: false, showHoverTooltip: false, min: 0, max: 100, label: 'Slider' })
 
 test.describe('OrigamSliderField vertical (#1129)', () => {
     test.setTimeout(60000)

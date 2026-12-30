@@ -259,9 +259,9 @@ export const ROUND_ROBIN_4: TRound[] = [
 	}
 ]
 
-export const roundsFor = (variant: string | undefined, bigSingle = false): TRound[] => {
-    if (variant === 'double-elimination') return DOUBLE_ELIM_4
-    if (variant === 'round-robin') return ROUND_ROBIN_4
+export const roundsFor = (type: string | undefined, bigSingle = false): TRound[] => {
+    if (type === 'double-elimination') return DOUBLE_ELIM_4
+    if (type === 'round-robin') return ROUND_ROBIN_4
 
     return bigSingle ? SINGLE_ELIM_8 : SINGLE_ELIM_4
 }

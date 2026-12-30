@@ -1,6 +1,6 @@
 import OrigamAudio from '../../components/Audio/OrigamAudio.vue'
 import OrigamAudioWaveform from '../../components/Audio/OrigamAudioWaveform.vue'
-import { AUDIO_LOOP_MODE, AUDIO_VARIANT } from '../../enums/Audio/audio.enum'
+import { AUDIO_LOOP_MODE, AUDIO_LAYOUT } from '../../enums/Audio/audio.enum'
 import type { TControlsSource } from '../Commons/controls.type'
 import type { TInline } from '../Commons/anchor.type'
 
@@ -31,11 +31,11 @@ export type TAudioControls = Exclude<TControlsSource, 'none'>
 export type TAudioLoopMode = `${AUDIO_LOOP_MODE}`
 
 /**
- * String-typed equivalent of {@link AUDIO_VARIANT}. Lets callers pass
+ * String-typed equivalent of {@link AUDIO_LAYOUT}. Lets callers pass
  * literal `'normal' | 'minimal'` strings on the SFC prop API while the
  * runtime still recognises the enum members.
  */
-export type TAudioVariant = `${AUDIO_VARIANT}`
+export type TAudioLayout = `${AUDIO_LAYOUT}`
 
 /**
  * String-typed equivalent of {@link COVER_POSITION}, which itself

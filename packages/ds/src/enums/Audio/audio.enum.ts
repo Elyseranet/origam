@@ -1,11 +1,11 @@
 import { INLINE } from '../Commons/anchor.enum'
 
 /**
- * Visual variant of `<OrigamAudio>`.
+ * Layout of `<OrigamAudio>`.
  *
  * - `EXPANDED` — full Stemtracks studio strip: 96 px album cover,
  *                title / artist / album metadata header, mini waveform
- *                scrubber (variant=audio SliderField) above the
+ *                scrubber (type=audio SliderField) above the
  *                transport row. Use as the primary surface on a
  *                "Now playing" page or a podcast hero.
  * - `COMPACT`  — slim transport-only dock: 48 px cover, single inline
@@ -18,7 +18,7 @@ import { INLINE } from '../Commons/anchor.enum'
  * same runtime values as `EXPANDED` / `COMPACT` so the brief swap is
  * a pure additive change.
  */
-export enum AUDIO_VARIANT {
+export enum AUDIO_LAYOUT {
     EXPANDED = 'expanded',
     COMPACT = 'compact',
     /** @deprecated Use `EXPANDED` — same runtime value. */

@@ -5,7 +5,7 @@ import type { IRoundedProps } from '../../interfaces/Commons/rounded.interface'
 import type { TColor } from '../Commons/color.type'
 import type { TDirection } from '../Commons/direction.type'
 import type { TElevation } from '../Commons/elevation.type'
-import { BRACKET_VARIANT } from '../../enums/Bracket/bracket.enum'
+import { BRACKET_TYPE } from '../../enums/Bracket/bracket.enum'
 import OrigamBracket from '../../components/Bracket/OrigamBracket.vue'
 
 /**
@@ -51,7 +51,7 @@ export type TBracketDoubleSection = {
     rounds: IBracketRound[]
 }
 
-export type TBracketVariant = `${BRACKET_VARIANT}`
+export type TBracketType = `${BRACKET_TYPE}`
 
 export type TOrigamBracket = InstanceType<typeof OrigamBracket>
 

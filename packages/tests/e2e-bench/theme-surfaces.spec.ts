@@ -42,7 +42,7 @@ const contrast = (el: Locator) => el.evaluate((node) => {
     return (hi + 0.05) / (lo + 0.05)
 })
 
-const bracket = (variant: string, rounds: unknown) => instance('OrigamBracket', { variant, rounds, interactive: true })
+const bracket = (type: string, rounds: unknown) => instance('OrigamBracket', { type, rounds, interactive: true })
 
 for (const mode of ['light', 'dark'] as const) {
     test.describe(`surfaces du thème — ${mode}`, () => {

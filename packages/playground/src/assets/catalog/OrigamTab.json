@@ -28,19 +28,15 @@
       "source": "types"
     },
     {
-      "name": "variant",
-      "label": "variant",
-      "tsType": "\"default\" | \"pills\" | \"underline\" | undefined",
-      "runtimeType": null,
+      "name": "indicator",
+      "label": "indicator",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
       "required": false,
+      "defaultValue": false,
       "hasFactoryDefault": false,
-      "options": [
-        "default",
-        "pills",
-        "underline"
-      ],
-      "control": "select",
-      "description": "Visual treatment, mirrored down from the parent `<OrigamTabs>` (`default`, `pills`, `underline`).",
+      "control": "switch",
+      "description": "Mounts the underline bar shown under the active tab. Set by the parent\n`<OrigamTabs>` when its `variant` is `'underline'`. A structural\ndiscriminant (ADR-005, family B), not a style preset.",
       "source": "types"
     },
     {

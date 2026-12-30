@@ -14,7 +14,7 @@
             <div class="wf wf--dashboard">
               <div class="wf__sidebar">
                 <origam-skeleton
-                  variant="text"
+                  shape="text"
                   width="60%"
                   height="12px"
                   rounded="sm"
@@ -30,14 +30,14 @@
                   >
                     <template #prepend>
                       <origam-skeleton
-                        variant="circular"
+                        shape="circular"
                         width="14px"
                         rounded="full"
                         class="wf__nav-icon"
                       />
                     </template>
                     <origam-skeleton
-                      variant="text"
+                      shape="text"
                       :width="`${55 + n * 7}%`"
                       height="10px"
                       rounded="sm"
@@ -49,14 +49,14 @@
               <div class="wf__main">
                 <div class="wf__topbar">
                   <origam-skeleton
-                    variant="text"
+                    shape="text"
                     width="120px"
                     height="12px"
                     rounded="sm"
                   />
                   <origam-spacer />
                   <origam-skeleton
-                    variant="circular"
+                    shape="circular"
                     width="24px"
                     rounded="full"
                   />
@@ -80,13 +80,13 @@
                       <template #default>
                         <div class="wf__stat-inner">
                           <origam-skeleton
-                            variant="text"
+                            shape="text"
                             width="40%"
                             height="8px"
                             rounded="sm"
                           />
                           <origam-skeleton
-                            variant="text"
+                            shape="text"
                             width="55%"
                             height="18px"
                             rounded="sm"
@@ -105,7 +105,7 @@
                 >
                   <template #default>
                     <origam-skeleton
-                      variant="rectangular"
+                      shape="rectangular"
                       height="100%"
                     />
                   </template>
@@ -120,7 +120,7 @@
                 <origam-list density="compact" nav class="wf__settings-nav">
                   <origam-list-subheader>
                     <origam-skeleton
-                      variant="text"
+                      shape="text"
                       width="60%"
                       height="8px"
                       rounded="sm"
@@ -133,7 +133,7 @@
                     :class="{ 'wf__nav-item--active': n === 1 }"
                   >
                     <origam-skeleton
-                      variant="text"
+                      shape="text"
                       :width="`${50 + n * 8}%`"
                       height="10px"
                       rounded="sm"
@@ -144,7 +144,7 @@
     
               <div class="wf__settings-content">
                 <origam-skeleton
-                  variant="text"
+                  shape="text"
                   width="40%"
                   height="14px"
                   rounded="sm"
@@ -157,13 +157,13 @@
                   class="wf__settings-row"
                 >
                   <origam-skeleton
-                    variant="text"
+                    shape="text"
                     width="30%"
                     height="8px"
                     rounded="sm"
                   />
                   <origam-skeleton
-                    variant="rectangular"
+                    shape="rectangular"
                     height="22px"
                     rounded="sm"
                   />
@@ -171,13 +171,13 @@
     
                 <div class="wf__settings-toggle-row">
                   <origam-skeleton
-                    variant="text"
+                    shape="text"
                     width="50%"
                     height="9px"
                     rounded="sm"
                   />
                   <origam-skeleton
-                    variant="pill"
+                    shape="pill"
                     width="32px"
                     height="18px"
                   />
@@ -219,14 +219,14 @@
                 <template #default>
                   <div class="wf__auth-inner">
                     <origam-skeleton
-                      variant="circular"
+                      shape="circular"
                       width="36px"
                       rounded="full"
                       class="wf__auth-logo"
                     />
     
                     <origam-skeleton
-                      variant="text"
+                      shape="text"
                       width="50%"
                       height="13px"
                       rounded="sm"
@@ -240,13 +240,13 @@
                         class="wf__auth-field"
                       >
                         <origam-skeleton
-                          variant="text"
+                          shape="text"
                           width="35%"
                           height="8px"
                           rounded="sm"
                         />
                         <origam-skeleton
-                          variant="rectangular"
+                          shape="rectangular"
                           height="24px"
                           rounded="sm"
                         />
@@ -267,7 +267,7 @@
                     <origam-divider>
                       <template #default>
                         <origam-skeleton
-                          variant="text"
+                          shape="text"
                           width="24px"
                           height="8px"
                           rounded="sm"
@@ -276,7 +276,7 @@
                     </origam-divider>
     
                     <origam-skeleton
-                      variant="rectangular"
+                      shape="rectangular"
                       height="24px"
                       rounded="sm"
                       class="wf__auth-oauth"
@@ -292,7 +292,7 @@
               <origam-list density="compact" class="wf__master">
                 <origam-list-subheader>
                   <origam-skeleton
-                    variant="text"
+                    shape="text"
                     width="50%"
                     height="8px"
                     rounded="sm"
@@ -306,20 +306,20 @@
                 >
                   <template #prepend>
                     <origam-skeleton
-                      variant="circular"
+                      shape="circular"
                       width="20px"
                       rounded="full"
                     />
                   </template>
                   <div class="wf__master-item">
                     <origam-skeleton
-                      variant="text"
+                      shape="text"
                       :width="`${50 + n * 6}%`"
                       height="9px"
                       rounded="sm"
                     />
                     <origam-skeleton
-                      variant="text"
+                      shape="text"
                       width="40%"
                       height="7px"
                       rounded="sm"
@@ -332,7 +332,7 @@
     
               <div class="wf__detail">
                 <origam-skeleton
-                  variant="text"
+                  shape="text"
                   width="55%"
                   height="14px"
                   rounded="sm"
@@ -355,7 +355,7 @@
                 <origam-skeleton
                   v-for="p in 3"
                   :key="p"
-                  variant="text"
+                  shape="text"
                   :width="`${70 + p * 8}%`"
                   height="8px"
                   rounded="sm"
@@ -409,13 +409,13 @@
                         </origam-chip>
     
                         <origam-skeleton
-                          variant="text"
+                          shape="text"
                           width="50%"
                           height="10px"
                           rounded="sm"
                         />
                         <origam-skeleton
-                          variant="text"
+                          shape="text"
                           width="65%"
                           height="20px"
                           rounded="sm"
@@ -431,12 +431,12 @@
                             class="wf__pricing-feature"
                           >
                             <origam-skeleton
-                              variant="circular"
+                              shape="circular"
                               width="10px"
                               rounded="full"
                             />
                             <origam-skeleton
-                              variant="text"
+                              shape="text"
                               :width="`${55 + f * 8}%`"
                               height="8px"
                               rounded="sm"
@@ -467,14 +467,14 @@
             <div class="wf wf--landing">
               <div class="wf__landing-hero">
                 <origam-skeleton
-                  variant="text"
+                  shape="text"
                   width="55%"
                   height="18px"
                   rounded="sm"
                   class="wf__landing-headline"
                 />
                 <origam-skeleton
-                  variant="text"
+                  shape="text"
                   width="70%"
                   height="9px"
                   rounded="sm"
@@ -518,18 +518,18 @@
                     <template #default>
                       <div class="wf__landing-feature-inner">
                         <origam-skeleton
-                          variant="circular"
+                          shape="circular"
                           width="20px"
                           rounded="full"
                         />
                         <origam-skeleton
-                          variant="text"
+                          shape="text"
                           width="60%"
                           height="10px"
                           rounded="sm"
                         />
                         <origam-skeleton
-                          variant="text"
+                          shape="text"
                           width="85%"
                           height="8px"
                           rounded="sm"
@@ -548,7 +548,7 @@
                 <template #default>
                   <div class="wf__landing-cta-inner">
                     <origam-skeleton
-                      variant="text"
+                      shape="text"
                       width="50%"
                       height="12px"
                       rounded="sm"

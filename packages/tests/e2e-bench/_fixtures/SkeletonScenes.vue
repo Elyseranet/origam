@@ -2,7 +2,7 @@
     <template v-if="variant === 'design'">
         <template v-for="state in [states['design']]" :key="state">
 <origam-skeleton
-						:variant="state.variant"
+						:shape="state.shape"
 						:animation="state.animation"
 						:bg-color="state.bgColor"
 						:color="state.color"
@@ -16,29 +16,29 @@
     </template>
     <template v-if="variant === 'design-shapes-primitives'">
 <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;" data-cy="skeleton-shapes">
-				<origam-skeleton variant="text" width="160" animation="none" data-cy="skeleton-shape-text"/>
-				<origam-skeleton variant="rectangular" width="120" height="60" animation="none" data-cy="skeleton-shape-rectangular"/>
-				<origam-skeleton variant="circular" data-cy="skeleton-shape-circular"/>
-				<origam-skeleton variant="circular" width="48" animation="none" data-cy="skeleton-shape-circular-sized"/>
-				<origam-skeleton variant="pill" animation="none" data-cy="skeleton-shape-pill"/>
+				<origam-skeleton shape="text" width="160" animation="none" data-cy="skeleton-shape-text"/>
+				<origam-skeleton shape="rectangular" width="120" height="60" animation="none" data-cy="skeleton-shape-rectangular"/>
+				<origam-skeleton shape="circular" data-cy="skeleton-shape-circular"/>
+				<origam-skeleton shape="circular" width="48" animation="none" data-cy="skeleton-shape-circular-sized"/>
+				<origam-skeleton shape="pill" animation="none" data-cy="skeleton-shape-pill"/>
 			</div>
     </template>
     <template v-if="variant === 'design-animations-one-group-each'">
 <div style="display: grid; gap: 24px; width: 260px;" data-cy="skeleton-animations">
 				<origam-skeleton-group animation="pulse" data-cy="skeleton-group-pulse">
-					<origam-skeleton variant="text"/>
-					<origam-skeleton variant="text"/>
-					<origam-skeleton variant="text"/>
+					<origam-skeleton shape="text"/>
+					<origam-skeleton shape="text"/>
+					<origam-skeleton shape="text"/>
 				</origam-skeleton-group>
 				<origam-skeleton-group animation="wave" data-cy="skeleton-group-wave">
-					<origam-skeleton variant="text"/>
-					<origam-skeleton variant="text"/>
-					<origam-skeleton variant="text"/>
+					<origam-skeleton shape="text"/>
+					<origam-skeleton shape="text"/>
+					<origam-skeleton shape="text"/>
 				</origam-skeleton-group>
 				<origam-skeleton-group animation="none" data-cy="skeleton-group-none">
-					<origam-skeleton variant="text"/>
-					<origam-skeleton variant="text"/>
-					<origam-skeleton variant="text"/>
+					<origam-skeleton shape="text"/>
+					<origam-skeleton shape="text"/>
+					<origam-skeleton shape="text"/>
 				</origam-skeleton-group>
 			</div>
     </template>
@@ -47,7 +47,7 @@
 <origam-skeleton
 						:label="state.label"
 						:loading="state.loading"
-						:variant="state.variant"
+						:shape="state.shape"
 						:width="state.width"
 				>
 					<p>Content loaded</p>
@@ -73,7 +73,7 @@
 			</div>
     </template>
     <template v-if="variant === 'slots-default'">
-<origam-skeleton :loading="false" variant="text" width="200">
+<origam-skeleton :loading="false" shape="text" width="200">
 				<span>Custom slot content visible when not loading</span>
 			</origam-skeleton>
     </template>
@@ -107,9 +107,9 @@
     const useStoryInitState = <T extends object>(initial: T) => toState(initial) as T
 
     const states = {
-    "design": (() => useStoryInitState<Partial<ISkeletonProps>>({ variant: 'rectangular', animation: 'pulse', width: '200', height: '80', bgColor: undefined, color: undefined, rounded: undefined, size: undefined }))(),
-    "functional": (() => useStoryInitState<Partial<ISkeletonProps>>({ loading: true, variant: 'text', width: '200', label: 'origam.loading' }))(),
-    "default": (() => useStoryInitState<ISkeletonProps>({ variant: 'text', width: '200', loading: true, animation: 'pulse', label: 'origam.loading' }))()
+    "design": (() => useStoryInitState<Partial<ISkeletonProps>>({ shape: 'rectangular', animation: 'pulse', width: '200', height: '80', bgColor: undefined, color: undefined, rounded: undefined, size: undefined }))(),
+    "functional": (() => useStoryInitState<Partial<ISkeletonProps>>({ loading: true, shape: 'text', width: '200', label: 'origam.loading' }))(),
+    "default": (() => useStoryInitState<ISkeletonProps>({ shape: 'text', width: '200', loading: true, animation: 'pulse', label: 'origam.loading' }))()
     } as Record<string, any>
 
     /*********************************************************

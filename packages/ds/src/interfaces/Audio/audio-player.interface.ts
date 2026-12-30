@@ -27,7 +27,7 @@ import type { IVideoTrack } from '../Video/video-track.interface'
 import type {
     TAudioControls,
     TAudioLoopMode,
-    TAudioVariant,
+    TAudioLayout,
     TCoverPosition
 } from '../../types/Audio/audio.type'
 
@@ -152,7 +152,8 @@ export interface IAudioProps
         IBgColorProps,
         Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight'> {
     /**
-     * Visual variant of the audio surface.
+     * Layout of the audio surface: a structural discriminant (ADR-005,
+     * family B), not a props preset.
      *
      * - `'expanded'` — full Stemtracks studio strip: 96 px cover,
      *                  title / artist / album header, waveform mini
@@ -165,7 +166,7 @@ export interface IAudioProps
      *
      * @default 'expanded'
      */
-    variant?: TAudioVariant
+    layout?: TAudioLayout
     /**
      * Side of the surface where the album cover is painted. The
      * controller column sits on the opposite side. Swap to keep the

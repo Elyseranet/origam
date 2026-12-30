@@ -108,14 +108,13 @@
 	// `TColor` (includes `false`) and `fixed` is boolean, so Vue coerces both
 	// to a concrete `false` when unset; `omitUndefined` alone cannot see it.
 	//
-	// `variant` is kept unconditional, exactly as on `OrigamBtnGroup`: the
-	// tabs' own resolved variant (whether passed or resolved from a theme's
-	// `'origam-tabs'` block) must always reach the children, else a themed
-	// variant paints the tab bar but leaves every tab on its own default.
+	// `indicator` is unconditional: it follows the tabs' own RESOLVED variant
+	// (passed, or set by a theme's `'origam-tabs'` block), else a themed
+	// `underline` paints the tab bar but mounts no indicator.
 	const wasPropPassed = usePassedProps(props)
 	const slotDefaults = computed(() => ({
 		'origam-tab': omitUndefined({
-			variant: props.variant,
+			indicator: props.variant === TAB_VARIANT.UNDERLINE,
 			density: wasPropPassed('density') ? props.density : undefined,
 			color: wasPropPassed('color') ? props.color : undefined,
 			fixed: wasPropPassed('fixed') ? props.fixed : undefined

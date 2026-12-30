@@ -35,38 +35,38 @@
 					>
 						<origam-skeleton
 								v-if="hasAsset"
-								variant="rectangular"
+								shape="rectangular"
 								class="origam-card__skeleton-media"
 								v-bind="skeletonOverrides.block"
 						/>
 						<origam-skeleton
-								variant="text"
+								shape="text"
 								class="origam-card__skeleton-title"
 								v-bind="skeletonOverrides.block"
 						/>
 						<origam-skeleton
-								variant="text"
+								shape="text"
 								class="origam-card__skeleton-subtitle"
 								v-bind="skeletonOverrides.block"
 						/>
 						<origam-skeleton
-								variant="text"
+								shape="text"
 								class="origam-card__skeleton-line"
 								v-bind="skeletonOverrides.block"
 						/>
 						<origam-skeleton
-								variant="text"
+								shape="text"
 								class="origam-card__skeleton-line origam-card__skeleton-line--last"
 								v-bind="skeletonOverrides.block"
 						/>
 						<template v-if="hasFooter">
 							<origam-skeleton
-									variant="pill"
+									shape="pill"
 									class="origam-card__skeleton-action"
 									v-bind="skeletonOverrides.block"
 							/>
 							<origam-skeleton
-									variant="pill"
+									shape="pill"
 									class="origam-card__skeleton-action"
 									v-bind="skeletonOverrides.block"
 							/>
