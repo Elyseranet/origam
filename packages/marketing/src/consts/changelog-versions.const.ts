@@ -18,6 +18,18 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.54.1',
+        date: '2026-12-30',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2541.summary',
+        summaryFallback: '1 fix. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2541.h1', textFallback: 'Paquet : vue-tsc ne sort plus des milliers d\'erreurs venant de node_modules/origam chez les projets qui utilisent Origam.' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.54.0',
         date: '2026-12-30',
         type: 'minor',
