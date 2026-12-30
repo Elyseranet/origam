@@ -66624,7 +66624,7 @@
     "sourceHash": "c0bb906a8871"
   },
   "utils.detail.hs_vto_hsl.returns": {
-    "value": "Couleur équivalente dans l'espace HSL. h dans [0, 360], s et l dans [0, 1], a préservé.",
+    "value": "Couleur équivalente dans l'espace HSL. h dans [0, 360], s et l dans [0, 1], canal alpha `a` conservé.",
     "sourceHash": "516728a3d3ac"
   },
   "utils.detail.hs_vto_rgb.example_basic": {
