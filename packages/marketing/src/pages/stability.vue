@@ -144,9 +144,7 @@
                 <origam-list
                     tag="ol"
                     class="stability-timeline"
-                    density="compact"
                     bg-color="transparent"
-                    rounded="0"
                     data-cy="stability-timeline"
                 >
                     <origam-list-item
@@ -208,7 +206,6 @@
                     tag="ul"
                     class="stability-rules"
                     bg-color="transparent"
-                    rounded="0"
                 >
                     <origam-list-item
                         v-for="section in sections"

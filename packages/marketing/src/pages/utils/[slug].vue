@@ -36,7 +36,6 @@
         <origam-btn
           href="/utils"
           prepend-icon="mdi-arrow-left"
-          variant="tonal"
           color="primary"
           data-cy="util-not-found-back"
         >

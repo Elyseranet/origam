@@ -4,7 +4,6 @@
     class="catalog-tile"
     :class="tileClasses"
     rounded="var(--catalog-tile---radius)"
-    elevation="none"
     border
     :border-color="borderColor"
     :bg-color="backgroundColor"

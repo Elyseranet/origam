@@ -32,11 +32,9 @@
         >
           <origam-card
             :to="categoryLink(category)"
-            rounded="lg"
             border
             border-color="var(--origam-color__border---subtle)"
             bg-color="var(--origam-color__surface---raised)"
-            elevation="none"
             class="home-library__card"
             :data-cy="`library-card-${category.key}`"
           >

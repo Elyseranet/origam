@@ -55,7 +55,6 @@
             :expanded="group.isOpen"
             :columns="CATALOG_RELATED_COLUMNS"
             gap="xs"
-            density="compact"
             color="primary"
             padding="0"
             class="catalog-related__list"

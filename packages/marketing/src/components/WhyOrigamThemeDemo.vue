@@ -38,9 +38,7 @@
 
       <origam-sheet
         tag="div"
-        rounded="lg"
         border
-        elevation="md"
         class="why-demo__instrument"
         data-cy="why-demo-instrument"
       >
@@ -63,7 +61,6 @@
               role="radio"
               variant="outlined"
               size="small"
-              rounded="pill"
               class="why-demo__identity"
               :active="entry.key === selectedTheme"
               :aria-checked="entry.key === selectedTheme"
@@ -104,7 +101,6 @@
               role="radio"
               variant="outlined"
               size="small"
-              rounded="pill"
               prepend-icon="mdi-white-balance-sunny"
               class="why-demo__mode"
               :active="selectedMode === 'light'"
@@ -120,7 +116,6 @@
               role="radio"
               variant="outlined"
               size="small"
-              rounded="pill"
               prepend-icon="mdi-weather-night"
               class="why-demo__mode"
               :active="selectedMode === 'dark'"

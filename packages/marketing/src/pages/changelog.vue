@@ -165,7 +165,6 @@
             <origam-card
               flat
               border
-              rounded="lg"
               bg-color="var(--changelog-surface)"
               border-color="var(--changelog-border)"
               class="changelog-minor__card"
@@ -186,7 +185,6 @@
                 <origam-expansion-panels
                   v-if="hasMore(minor)"
                   flat
-                  rounded="lg"
                   :border="0"
                   bg-color="transparent"
                   class="changelog-minor__more"

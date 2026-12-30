@@ -55,8 +55,6 @@
                         :value="donateUrl"
                         :aria-label="qrAriaLabel"
                         :size="220"
-                        rounded="lg"
-                        border
                         padding="4"
                         data-cy="support-qr"
                     />
@@ -74,7 +72,6 @@
                             variant="flat"
                             bg-color="primary"
                             size="large"
-                            rounded="lg"
                             data-cy="support-donate-cta"
                         >
                             {{ t('support.give.cta', 'Donate via PayPal') }}
