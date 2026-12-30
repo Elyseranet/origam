@@ -2753,6 +2753,8 @@
   --origam-kbd---font-size-lg: var(--origam-font__size---lg);
   --origam-kbd---font-size-xl: var(--origam-font__size---xl);
   --origam-kbd--outlined---background-color: rgba(0, 0, 0, 0);
+  --origam-add-more---gap: var(--origam-space---4);
+  --origam-add-more__item---gap: var(--origam-space---2);
   --origam-figure__caption---font-size: var(--origam-font__size---sm);
   --origam-figure__caption---padding-block: var(--origam-space---2);
   --origam-stepper---gap: var(--origam-space---4);

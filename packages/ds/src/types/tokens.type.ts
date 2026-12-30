@@ -1742,6 +1742,8 @@ export type TTokenName =
   | '--origam-field__prefix---opacity-active'
   | '--origam-field__suffix---opacity'
   | '--origam-field__suffix---opacity-active'
+  | '--origam-add-more---gap'
+  | '--origam-add-more__item---gap'
   | '--origam-figure__caption---color'
   | '--origam-figure__caption---credit-color'
   | '--origam-figure__caption---font-size'

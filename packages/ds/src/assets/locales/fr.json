@@ -1,5 +1,14 @@
 {
   "origam": {
+    "add_more": {
+      "add": "Ajouter",
+      "remove": "Supprimer",
+      "item": "Élément {0}",
+      "numbered_item": "{0} {1}",
+      "remove_item": "{0} {1}",
+      "added": "Ajout : {0}.",
+      "removed": "Suppression : {0}."
+    },
     "badge": "Badge",
     "bottom_nav": {
       "aria_label": "Navigation inférieure"
