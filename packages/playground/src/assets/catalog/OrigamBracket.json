@@ -16,8 +16,8 @@
       "source": "types"
     },
     {
-      "name": "variant",
-      "label": "variant",
+      "name": "type",
+      "label": "type",
       "tsType": "\"single-elimination\" | \"double-elimination\" | \"round-robin\" | undefined",
       "runtimeType": null,
       "required": false,
@@ -29,7 +29,7 @@
         "round-robin"
       ],
       "control": "select",
-      "description": "Tournament shape. Single-elimination is the default.\nRound-robin renders a NxN matrix instead of a tree.",
+      "description": "Tournament format: a structural discriminant (ADR-005, family B) that\npicks the layout algorithm, not a props preset. Single-elimination is the default.\nRound-robin renders a NxN matrix instead of a tree.",
       "source": "types"
     },
     {
@@ -45,7 +45,7 @@
         "vertical"
       ],
       "control": "select",
-      "description": "Layout axis. Horizontal stacks rounds as columns (the classic\ntournament tree look). Vertical stacks rounds as rows — useful\nfor narrow viewports. Ignored when `variant === 'round-robin'`\n(the matrix layout has its own grid axis).",
+      "description": "Layout axis. Horizontal stacks rounds as columns (the classic\ntournament tree look). Vertical stacks rounds as rows — useful\nfor narrow viewports. Ignored when `type === 'round-robin'`\n(the matrix layout has its own grid axis).",
       "source": "types"
     },
     {

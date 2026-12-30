@@ -274,3 +274,51 @@ export const BTN_FLAT_ANATOMY_TEXTS: ReadonlyArray<readonly [string, string]> = 
     ['\\" flat size=', '\\" elevation=\\"none\\" size='],
     ['OrigamBtn (flat, size=', 'OrigamBtn (elevation=\\"none\\", size=']
 ]
+
+/** #1011 — the structural `variant` props are renamed (ADR-005, family B): `[component slug, new prop name]` (`RenameStructuralVariants`). */
+export const STRUCTURAL_PROP_RENAMES: ReadonlyArray<readonly [string, string]> = [
+    ['audio', 'layout'],
+    ['bracket', 'type'],
+    ['skeleton', 'shape'],
+    ['slider-field', 'type'],
+    ['tab', 'indicator']
+]
+/** Catalogue rows whose slug follows the renamed symbol: `[kind, before, after]`. */
+export const STRUCTURAL_SLUG_RENAMES: ReadonlyArray<readonly [string, string, string]> = [
+    ['enum', 'audio-variant', 'audio-layout'],
+    ['type', 'audio-variant', 'audio-layout'],
+    ['enum', 'bracket-variant', 'bracket-type'],
+    ['type', 'bracket-variant', 'bracket-type'],
+    ['const', 'bracket-variants', 'bracket-types'],
+    ['enum', 'skeleton-variant', 'skeleton-shape'],
+    ['type', 'skeleton-variant', 'skeleton-shape'],
+    ['enum', 'slider-field-variant', 'slider-field-type'],
+    ['type', 'slider-field-variant', 'slider-field-type']
+]
+/** Exported symbols, `[before, after]`. */
+export const STRUCTURAL_SYMBOL_RENAMES: ReadonlyArray<readonly [string, string]> = [
+    ['AUDIO_VARIANT', 'AUDIO_LAYOUT'],
+    ['TAudioVariant', 'TAudioLayout'],
+    ['BRACKET_VARIANT', 'BRACKET_TYPE'],
+    ['BRACKET_VARIANTS', 'BRACKET_TYPES'],
+    ['TBracketVariant', 'TBracketType'],
+    ['SKELETON_VARIANT', 'SKELETON_SHAPE'],
+    ['TSkeletonVariant', 'TSkeletonShape'],
+    ['SLIDER_FIELD_VARIANT', 'SLIDER_FIELD_TYPE'],
+    ['TSliderFieldVariant', 'TSliderFieldType']
+]
+/** Curated sentences that still call the renamed prop a variant, `[before, after]`. */
+export const STRUCTURAL_TEXTS: ReadonlyArray<readonly [string, string]> = [
+    ['circular and pill variants', 'circular and pill shapes'],
+    ['every variant (text, rectangular, circular, pill)', 'every shape (text, rectangular, circular, pill)'],
+    ['shape="avatar"', 'shape="circular"'],
+    ['the visual variant of OrigamAudio', 'the layout of OrigamAudio'],
+    ['Visual variant of OrigamAudio', 'Layout of OrigamAudio'],
+    ['valid variant values for OrigamBracket', 'valid type values for OrigamBracket'],
+    ['for SliderField visual variant', 'for the SliderField type'],
+    ['Visual and behavioural variant of OrigamSliderField', 'Type of OrigamSliderField'],
+    ['Visual variant. \'field\'', 'Slider type. \'field\''],
+    ['media-scrubber variants', 'media-scrubber types'],
+    ['Rendered only in field variant.', 'Rendered only with the field type.'],
+    ['Visual variant inherited from the parent OrigamTabs. Controls indicator and pill rendering.', 'Mounts the underline bar of the active tab. Set by the parent OrigamTabs when its variant is underline.']
+]

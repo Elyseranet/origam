@@ -89,11 +89,11 @@ describe('useLoader', () => {
         expect(cfg.indeterminate).toBe(true)
     })
 
-    it('loading={ type: "skeleton", variant: "pill" } → kind=skeleton, overrides.variant=pill', () => {
-        const { api } = mountWith({ type: 'skeleton', variant: 'pill' })
+    it('loading={ type: "skeleton", shape: "pill" } → kind=skeleton, overrides.shape=pill', () => {
+        const { api } = mountWith({ type: 'skeleton', shape: 'pill' })
         const cfg = api().loaderConfig.value
         expect(cfg.kind).toBe('skeleton')
-        expect((cfg.overrides as { variant?: string }).variant).toBe('pill')
+        expect((cfg.overrides as { shape?: string }).shape).toBe('pill')
     })
 
     it('loading={ type: "line", modelValue: 75 } → modelValue=75, determinate', () => {

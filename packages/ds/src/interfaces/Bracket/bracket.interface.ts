@@ -17,7 +17,7 @@ import type { ITypographyProps } from '../Commons/typography.interface'
 
 import type {
     TBracketConnectorPath,
-    TBracketVariant
+    TBracketType
 } from '../../types/Bracket/bracket.type'
 
 import type { IBracketCompetitor } from './bracket-competitor.interface'
@@ -45,16 +45,17 @@ export interface IBracketProps extends ICommonsComponentProps, ITagProps, IDensi
      */
     rounds: IBracketRound[]
     /**
-     * Tournament shape. Single-elimination is the default.
+     * Tournament format: a structural discriminant (ADR-005, family B) that
+     * picks the layout algorithm, not a props preset. Single-elimination is the default.
      * Round-robin renders a NxN matrix instead of a tree.
      *
      * @default 'single-elimination'
      */
-    variant?: TBracketVariant
+    type?: TBracketType
     /**
      * Layout axis. Horizontal stacks rounds as columns (the classic
      * tournament tree look). Vertical stacks rounds as rows — useful
-     * for narrow viewports. Ignored when `variant === 'round-robin'`
+     * for narrow viewports. Ignored when `type === 'round-robin'`
      * (the matrix layout has its own grid axis).
      *
      * @default 'horizontal'

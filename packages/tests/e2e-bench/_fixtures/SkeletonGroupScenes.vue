@@ -6,11 +6,11 @@
 						style="width: 320px;"
 						data-cy="skeleton-group-card"
 				>
-					<origam-skeleton variant="rectangular" height="120"/>
-					<origam-skeleton variant="text" width="70%"/>
-					<origam-skeleton variant="text"/>
-					<origam-skeleton variant="text" width="50%"/>
-					<origam-skeleton variant="pill"/>
+					<origam-skeleton shape="rectangular" height="120"/>
+					<origam-skeleton shape="text" width="70%"/>
+					<origam-skeleton shape="text"/>
+					<origam-skeleton shape="text" width="50%"/>
+					<origam-skeleton shape="pill"/>
 				</origam-skeleton-group>
         </template>
     </template>
@@ -21,16 +21,16 @@
 						style="width: 320px;"
 						data-cy="skeleton-group-announce"
 				>
-					<origam-skeleton variant="circular"/>
-					<origam-skeleton variant="text"/>
-					<origam-skeleton variant="text" width="60%"/>
+					<origam-skeleton shape="circular"/>
+					<origam-skeleton shape="text"/>
+					<origam-skeleton shape="text" width="60%"/>
 				</origam-skeleton-group>
         </template>
     </template>
     <template v-if="variant === 'slots-default'">
 <origam-skeleton-group style="width: 320px;" data-cy="skeleton-group-slot">
-				<origam-skeleton variant="text"/>
-				<origam-skeleton variant="text" width="40%"/>
+				<origam-skeleton shape="text"/>
+				<origam-skeleton shape="text" width="40%"/>
 			</origam-skeleton-group>
     </template>
     <template v-if="variant === 'default'">
@@ -39,8 +39,8 @@
 						v-bind="state"
 						style="width: 320px;"
 				>
-					<origam-skeleton variant="text"/>
-					<origam-skeleton variant="text" width="60%"/>
+					<origam-skeleton shape="text"/>
+					<origam-skeleton shape="text" width="60%"/>
 				</origam-skeleton-group>
         </template>
     </template>

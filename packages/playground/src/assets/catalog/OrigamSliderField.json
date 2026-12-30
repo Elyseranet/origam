@@ -197,8 +197,8 @@
       "source": "types"
     },
     {
-      "name": "variant",
-      "label": "variant",
+      "name": "type",
+      "label": "type",
       "tsType": "\"field\" | \"timer\" | \"audio\" | undefined",
       "runtimeType": null,
       "required": false,
@@ -210,7 +210,7 @@
         "audio"
       ],
       "control": "select",
-      "description": "Visual variant of the slider.\n\n- `'field'`  → default, wraps the slider in `<origam-input>` chrome\n              (label, messages, prepend/append). Use for form-grade\n              sliders (e.g. settings panels, ColorPicker HSL slider).\n- `'timer'`  → bare wrapper without `<origam-input>`. Hairline rail\n              (2 px at rest, 4 px on hover/focus), thumb hidden\n              until hover/focus/scrub. Use for media-scrubber-style\n              UI (video timeline, volume slider).\n- `'audio'`  → same as `timer`, plus a waveform background painted\n              from `peaks`. Use for `OrigamAudio` waveform scrubbing.",
+      "description": "Kind of slider: a structural discriminant (ADR-005, family B) that picks\nthe rendering path, not a props preset.\n\n- `'field'`  → default, wraps the slider in `<origam-input>` chrome\n              (label, messages, prepend/append). Use for form-grade\n              sliders (e.g. settings panels, ColorPicker HSL slider).\n- `'timer'`  → bare wrapper without `<origam-input>`. Hairline rail\n              (2 px at rest, 4 px on hover/focus), thumb hidden\n              until hover/focus/scrub. Use for media-scrubber-style\n              UI (video timeline, volume slider).\n- `'audio'`  → same as `timer`, plus a waveform background painted\n              from `peaks`. Use for `OrigamAudio` waveform scrubbing.",
       "source": "types"
     },
     {
@@ -233,7 +233,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "Hide the thumb at rest and only reveal it on container `:hover`,\n`:focus-within`, or during a drag. CSS-only — no JS state.\n\nFor `variant='timer'` and `variant='audio'`, this is effectively\nalways on (forced via the variant's class). For `variant='field'`,\nthe consumer must opt in explicitly.",
+      "description": "Hide the thumb at rest and only reveal it on container `:hover`,\n`:focus-within`, or during a drag. CSS-only — no JS state.\n\nFor `type='timer'` and `type='audio'`, this is effectively\nalways on (forced via the type's class). For `type='field'`,\nthe consumer must opt in explicitly.",
       "source": "types"
     },
     {
@@ -267,7 +267,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "json",
-      "description": "Waveform peaks in the range `[0, 1]`. When set with\n`variant='audio'`, peaks are painted as vertical bars BEHIND the\ntrack via inline SVG: bars left of the thumb use the active color,\nbars right use a 35 %-mixed fade. No effect for other variants.",
+      "description": "Waveform peaks in the range `[0, 1]`. When set with\n`type='audio'`, peaks are painted as vertical bars BEHIND the\ntrack via inline SVG: bars left of the thumb use the active color,\nbars right use a 35 %-mixed fade. No effect for other types.",
       "source": "types"
     },
     {

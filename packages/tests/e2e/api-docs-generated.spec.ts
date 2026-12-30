@@ -11,7 +11,7 @@ import { waitForHydration } from './_support/hydration'
  */
 
 const CASES: { path: string; title: string; expectText: string }[] = [
-    { path: '/enums/audio-variant', title: 'AUDIO_VARIANT', expectText: 'export enum AUDIO_VARIANT' },
+    { path: '/enums/audio-layout', title: 'AUDIO_LAYOUT', expectText: 'export enum AUDIO_LAYOUT' },
     { path: '/interfaces/i-active-props', title: 'IActiveProps', expectText: 'export interface IActiveProps' },
     { path: '/consts/audio-defaults', title: 'AUDIO_DEFAULTS', expectText: 'export const AUDIO_DEFAULTS' },
     { path: '/utils/add-days', title: 'addDays', expectText: 'import { addDays }' },
@@ -33,11 +33,11 @@ for (const c of CASES) {
     })
 }
 
-test('audio-variant definition keeps member @deprecated JSDoc', async ({ page }) => {
-    await page.goto('/enums/audio-variant')
+test('audio-layout definition keeps member @deprecated JSDoc', async ({ page }) => {
+    await page.goto('/enums/audio-layout')
     await waitForHydration(page)
     const def = page.locator('[data-cy="enum-definition-code"]')
     await expect(def).toContainText('@deprecated')
     await expect(def).toContainText('Use `EXPANDED`')
-    await page.screenshot({ path: 'e2e/.results-marketing/api-audio-variant-deprecated.png', fullPage: false })
+    await page.screenshot({ path: 'e2e/.results-marketing/api-audio-layout-deprecated.png', fullPage: false })
 })

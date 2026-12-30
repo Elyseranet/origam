@@ -11,7 +11,7 @@
 // The remaining question was whether the listener nonetheless reaches the
 // input through Vue's attrs fallthrough. It cannot, and the reason is plain
 // DOM: `focus` and `blur` do not bubble. The listener lands on the component
-// root (`<origam-input>`'s own root for the `field` variant, the `<section>`
+// root (`<origam-input>`'s own root for the `field` type, the `<section>`
 // for `timer` / `audio`) — two levels above the input that actually takes
 // focus — so a non-bubbling event fired on the input never reaches it.
 //
@@ -33,9 +33,9 @@ const mountSlider = (props: Record<string, unknown>) => mount(OrigamSliderField,
 })
 
 describe('OrigamSliderField — focus / blur are not part of the emit surface', () => {
-    it.each(['field', 'timer'])('a consumer @focus listener never fires (variant=%s)', async (variant) => {
+    it.each(['field', 'timer'])('a consumer @focus listener never fires (type=%s)', async (type) => {
         const onFocus = vi.fn()
-        const wrapper = mountSlider({ modelValue: 50, variant, onFocus })
+        const wrapper = mountSlider({ modelValue: 50, type, onFocus })
 
         const input = wrapper.get('input[type="range"]')
         await input.trigger('focus')
@@ -45,9 +45,9 @@ describe('OrigamSliderField — focus / blur are not part of the emit surface', 
         wrapper.unmount()
     })
 
-    it.each(['field', 'timer'])('a consumer @blur listener never fires (variant=%s)', async (variant) => {
+    it.each(['field', 'timer'])('a consumer @blur listener never fires (type=%s)', async (type) => {
         const onBlur = vi.fn()
-        const wrapper = mountSlider({ modelValue: 50, variant, onBlur })
+        const wrapper = mountSlider({ modelValue: 50, type, onBlur })
 
         const input = wrapper.get('input[type="range"]')
         await input.trigger('focus')
@@ -59,7 +59,7 @@ describe('OrigamSliderField — focus / blur are not part of the emit surface', 
     })
 
     it('neither `focus` nor `blur` appears on the emitted-events record', async () => {
-        const wrapper = mountSlider({ modelValue: 50, variant: 'timer' })
+        const wrapper = mountSlider({ modelValue: 50, type: 'timer' })
 
         const input = wrapper.get('input[type="range"]')
         await input.trigger('focus')
@@ -72,7 +72,7 @@ describe('OrigamSliderField — focus / blur are not part of the emit surface', 
     })
 
     it('`update:focused` IS emitted, in both directions — that is the real channel', async () => {
-        const wrapper = mountSlider({ modelValue: 50, variant: 'timer' })
+        const wrapper = mountSlider({ modelValue: 50, type: 'timer' })
 
         const input = wrapper.get('input[type="range"]')
         await input.trigger('focus')
@@ -85,7 +85,7 @@ describe('OrigamSliderField — focus / blur are not part of the emit surface', 
 
     it('`focusin` DOES reach the root — it bubbles, unlike `focus`', async () => {
         const onFocusin = vi.fn()
-        const wrapper = mountSlider({ modelValue: 50, variant: 'timer', onFocusin })
+        const wrapper = mountSlider({ modelValue: 50, type: 'timer', onFocusin })
 
         wrapper.get('input[type="range"]').element
             .dispatchEvent(new FocusEvent('focusin', { bubbles: true }))

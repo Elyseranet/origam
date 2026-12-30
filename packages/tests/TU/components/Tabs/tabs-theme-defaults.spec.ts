@@ -8,9 +8,11 @@
 
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { h } from 'vue'
 import { createOrigam } from '@origam/origam'
 import type { IOrigamTheme } from '@origam/interfaces'
 
+import OrigamTab from '@origam/components/Tabs/OrigamTab.vue'
 import OrigamTabs from '@origam/components/Tabs/OrigamTabs.vue'
 
 afterEach(() => {
@@ -26,7 +28,7 @@ const THEME: IOrigamTheme = {
     vars: {}
 }
 
-const mountThemedTabs = (props: Record<string, unknown> = {}) => {
+const mountThemedTabs = (props: Record<string, unknown> = {}, slots: Record<string, () => unknown> = {}) => {
     const origam = createOrigam({ themes: [THEME] })
     origam._defaultsRef.value = origam._activeDefaultsFor('tabs-defaults-theme', 'light')
 
@@ -36,7 +38,8 @@ const mountThemedTabs = (props: Record<string, unknown> = {}) => {
             plugins: [origam],
             stubs: { OrigamIcon: { template: '<span/>' } }
         },
-        props: { modelValue: 'a', ...props }
+        props: { modelValue: 'a', ...props },
+        slots
     })
 }
 
@@ -52,6 +55,19 @@ describe('OrigamTabs — theme.components["origam-tabs"] resolution (#279)', () 
         const wrapper = mountThemedTabs()
         expect(wrapper.classes()).toContain('origam-tabs--fixed')
         wrapper.unmount()
+    })
+
+    it('mounts the tab indicator from the RESOLVED variant: theme pills has none, underline has one', () => {
+        const slots = { default: () => h(OrigamTab, { value: 'a', text: 'A' }) }
+
+        const pills = mountThemedTabs({}, slots)
+        expect(pills.findAll('.origam-tab')).toHaveLength(1)
+        expect(pills.findAll('.origam-tab__indicator')).toHaveLength(0)
+        pills.unmount()
+
+        const underline = mountThemedTabs({ variant: 'underline' }, slots)
+        expect(underline.findAll('.origam-tab__indicator')).toHaveLength(1)
+        underline.unmount()
     })
 
     it('an explicit variant prop on the consumer still wins over the theme default', () => {

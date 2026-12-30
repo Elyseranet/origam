@@ -91,7 +91,7 @@ test.describe('OrigamSkeletonGroup', () => {
 
         test('the circle of a group is a true circle', async ({ page }) => {
             const sandbox = await open(page, 1)
-            const m = await sandbox.locator('.origam-skeleton--circular').evaluate((e) => {
+            const m = await sandbox.locator('.origam-skeleton--shape-circular').evaluate((e) => {
                 const box = e.getBoundingClientRect()
 
                 return { w: box.width, h: box.height, r: parseFloat(getComputedStyle(e).borderTopLeftRadius) }

@@ -31,7 +31,7 @@ const VARIANTS = ['design', 'design-shapes-primitives', 'design-animations-one-g
  * ## Histoire pins the `origam` theme
  *
  * Its `createOrigam` registers `origamTheme`, which is exactly the theme that
- * used to pin `'origam-skeleton': { variant: 'text', rounded: 'sm' }` — so
+ * used to pin `'origam-skeleton': { shape: 'text', rounded: 'sm' }` — so
  * the circle test below reproduces #1075 for real.
  */
 
@@ -79,7 +79,7 @@ test.describe('OrigamSkeleton', () => {
             const sandbox = await open(page, 0)
             const el = sandbox.locator('.origam-skeleton').first()
 
-            await expect(el).toHaveClass(/origam-skeleton--rectangular/)
+            await expect(el).toHaveClass(/origam-skeleton--shape-rectangular/)
             expect(await el.evaluate((e) => getComputedStyle(e).width)).toBe('200px')
             expect(await el.evaluate((e) => getComputedStyle(e).height)).toBe('80px')
         })
@@ -335,11 +335,11 @@ test.describe('OrigamSkeleton', () => {
             await expect(sandbox.locator('p').filter({ hasText: 'Content loaded' })).not.toBeVisible()
         })
 
-        test('variant=text carries its modifier and a token-driven height', async ({ page }) => {
+        test('shape=text carries its modifier and a token-driven height', async ({ page }) => {
             const sandbox = await open(page, 3)
             const el = sandbox.locator('.origam-skeleton').first()
 
-            await expect(el).toHaveClass(/origam-skeleton--text/)
+            await expect(el).toHaveClass(/origam-skeleton--shape-text/)
             expect(await el.evaluate((e) => getComputedStyle(e).height)).not.toBe('0px')
         })
 
@@ -442,14 +442,14 @@ test.describe('OrigamSkeleton', () => {
             const sandbox = await open(page, 6)
             const el = sandbox.locator('.origam-skeleton').first()
 
-            await expect(el).toHaveClass(/origam-skeleton--text/)
+            await expect(el).toHaveClass(/origam-skeleton--shape-text/)
             expect(await el.evaluate((e) => getComputedStyle(e).width)).toBe('200px')
             expect(await el.evaluate((e) => getComputedStyle(e, '::after').animationName)).toBe('origam-skeleton-pulse')
         })
     })
     // #1796 — a `rounded` (prop, or a theme through the props resolver) must not break the circle.
     test('circular keeps its circle whatever `rounded` says (#1796)', async ({ page }) => {
-        await openBench(page, instance('OrigamSkeleton', { variant: 'circular', width: 48, rounded: 'lg', roundedTopLeft: 'none', animation: 'none' }))
+        await openBench(page, instance('OrigamSkeleton', { shape: 'circular', width: 48, rounded: 'lg', roundedTopLeft: 'none', animation: 'none' }))
         const el = page.locator('.origam-skeleton')
         await expect(el).toBeVisible({ timeout: READY })
 

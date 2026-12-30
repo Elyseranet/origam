@@ -65,7 +65,7 @@
 	 ********************************************************/
 
 	const props = withDefaults(defineProps<ISkeletonProps>(), {
-		variant: 'rectangular',
+		shape: 'rectangular',
 		loading: true,
 		label: 'origam.loading'
 	})
@@ -144,11 +144,11 @@
 	 * `circular` is a structural shape (D5 family B): it owns its radius, so `rounded`
 	 * (prop or theme) must not reach the element, or the circle becomes a rounded square.
 	 ********************************************************/
-	const isCircular = computed(() => props.variant === 'circular')
+	const isCircular = computed(() => props.shape === 'circular')
 
 	const skeletonClasses = computed(() => [
 		'origam-skeleton',
-		`origam-skeleton--${props.variant}`,
+		`origam-skeleton--shape-${props.shape}`,
 		animationClasses.value,
 		colorClasses.value,
 		isCircular.value ? [] : roundedClasses.value,
@@ -182,26 +182,26 @@
 			border-radius: var(--origam-skeleton---border-radius);
 		}
 
-		&--text {
+		&--shape-text {
 			width: 100%;
 			height: var(--origam-skeleton---text-height);
 			margin-block: var(--origam-skeleton---text-margin-block);
 			border-radius: var(--origam-skeleton---border-radius-pill);
 		}
 
-		&--rectangular {
+		&--shape-rectangular {
 			width: 100%;
 			height: 100%;
 		}
 
-		&--circular {
+		&--shape-circular {
 			flex-shrink: 0;
 			width: var(--origam-skeleton---circular-size);
 			aspect-ratio: 1;
 			border-radius: var(--origam-skeleton---border-radius-circular);
 		}
 
-		&--pill {
+		&--shape-pill {
 			flex-shrink: 0;
 			width: var(--origam-skeleton---pill-width);
 			height: var(--origam-skeleton---pill-height);

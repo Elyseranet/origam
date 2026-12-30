@@ -24,7 +24,7 @@ import type {
 import type {
     TAlways,
     TSliderFieldValue,
-    TSliderFieldVariant
+    TSliderFieldType
 } from '../../types/SliderField/slider-field.type'
 import type { TSize } from '../../types/Commons/size.type'
 
@@ -61,7 +61,8 @@ export interface ISliderFieldProps extends ICommonsComponentProps, IDensityProps
     inset?: boolean
 
     /**
-     * Visual variant of the slider.
+     * Kind of slider: a structural discriminant (ADR-005, family B) that picks
+     * the rendering path, not a props preset.
      *
      * - `'field'`  → default, wraps the slider in `<origam-input>` chrome
      *               (label, messages, prepend/append). Use for form-grade
@@ -75,7 +76,7 @@ export interface ISliderFieldProps extends ICommonsComponentProps, IDensityProps
      *
      * @default 'field'
      */
-    variant?: TSliderFieldVariant
+    type?: TSliderFieldType
 
     /**
      * Secondary fill rendered from `min` to `buffered`, layered behind
@@ -88,8 +89,8 @@ export interface ISliderFieldProps extends ICommonsComponentProps, IDensityProps
      * Hide the thumb at rest and only reveal it on container `:hover`,
      * `:focus-within`, or during a drag. CSS-only — no JS state.
      *
-     * For `variant='timer'` and `variant='audio'`, this is effectively
-     * always on (forced via the variant's class). For `variant='field'`,
+     * For `type='timer'` and `type='audio'`, this is effectively
+     * always on (forced via the type's class). For `type='field'`,
      * the consumer must opt in explicitly.
      *
      * @default false
@@ -115,9 +116,9 @@ export interface ISliderFieldProps extends ICommonsComponentProps, IDensityProps
 
     /**
      * Waveform peaks in the range `[0, 1]`. When set with
-     * `variant='audio'`, peaks are painted as vertical bars BEHIND the
+     * `type='audio'`, peaks are painted as vertical bars BEHIND the
      * track via inline SVG: bars left of the thumb use the active color,
-     * bars right use a 35 %-mixed fade. No effect for other variants.
+     * bars right use a 35 %-mixed fade. No effect for other types.
      */
     peaks?: ReadonlyArray<number>
 }
@@ -131,8 +132,8 @@ export interface ISliderFieldEmits extends ICommonsComponentEmits, IFocusEmits {
 
 /**
  * Slot signatures for `<OrigamSliderField>`. `prepend` / `append` are
- * unscoped ("field" variant only — `hasPrepend`/`slots.append` gate
- * them). `default` is scoped when the field variant renders, `label`
+ * unscoped ("field" type only — `hasPrepend`/`slots.append` gate
+ * them). `default` is scoped when the field type renders, `label`
  * is unscoped, `item` forwards straight through to the nested
  * `<OrigamSliderFieldTrack>`'s own `item` slot.
  */

@@ -7,7 +7,7 @@
 			:style="rootStyles"
 			role="region"
 	>
-		<template v-if="variant === BRACKET_VARIANT.ROUND_ROBIN">
+		<template v-if="type === BRACKET_TYPE.ROUND_ROBIN">
 			<div
 					class="origam-bracket__round-robin"
 					data-cy="origam-bracket-round-robin"
@@ -63,7 +63,7 @@
 			</div>
 		</template>
 
-		<template v-else-if="variant === BRACKET_VARIANT.DOUBLE_ELIMINATION">
+		<template v-else-if="type === BRACKET_TYPE.DOUBLE_ELIMINATION">
 			<div
 					ref="doubleRef"
 					class="origam-bracket__double"
@@ -261,7 +261,7 @@
 	import { BRACKET_DEFAULT_MATCH_GAP, BRACKET_DEFAULT_MATCH_HEIGHT, BRACKET_DEFAULT_ROUND_GAP } from '../../consts/Bracket/bracket.const'
 
 	import { BRACKET_ROUND_SIDE } from '../../enums/Bracket/bracket-round.enum'
-	import { BRACKET_VARIANT } from '../../enums/Bracket/bracket.enum'
+	import { BRACKET_TYPE } from '../../enums/Bracket/bracket.enum'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
 
 	import {
@@ -287,7 +287,7 @@
 	 ********************************************************/
 	const props = withDefaults(defineProps<IBracketProps>(), {
 		tag: 'div',
-		variant: BRACKET_VARIANT.SINGLE_ELIMINATION,
+		type: BRACKET_TYPE.SINGLE_ELIMINATION,
 		direction: DIRECTION.HORIZONTAL,
 		showRoundTitles: true,
 		connectors: true,
@@ -375,7 +375,7 @@
 	 * order within each group.
 	 ********************************************************/
 	const displayRounds = computed<IBracketRound[]>(() => {
-		if (props.variant !== BRACKET_VARIANT.DOUBLE_ELIMINATION) return props.rounds
+		if (props.type !== BRACKET_TYPE.DOUBLE_ELIMINATION) return props.rounds
 
 		const winners = props.rounds.filter(r => r.side === BRACKET_ROUND_SIDE.WINNER || r.side === undefined)
 		const losers = props.rounds.filter(r => r.side === BRACKET_ROUND_SIDE.LOSER)
@@ -553,7 +553,7 @@
 	const verticalRoundThickness = 120
 
 	const showConnectors = computed<boolean>(() => {
-		if (!props.connectors || props.variant === BRACKET_VARIANT.ROUND_ROBIN) return false
+		if (!props.connectors || props.type === BRACKET_TYPE.ROUND_ROBIN) return false
 
 		return displayRounds.value.length > 1
 	})
@@ -740,13 +740,13 @@
 	}
 
 	const measureConnectors = (): void => {
-		if (props.variant === BRACKET_VARIANT.DOUBLE_ELIMINATION) {
+		if (props.type === BRACKET_TYPE.DOUBLE_ELIMINATION) {
 			measureDoubleConnectors()
 
 			return
 		}
 
-		if (props.variant === BRACKET_VARIANT.ROUND_ROBIN) {
+		if (props.type === BRACKET_TYPE.ROUND_ROBIN) {
 			connectorPaths.value = []
 
 			return
@@ -756,7 +756,7 @@
 	}
 
 	const connectorContainer = (): HTMLElement | null => {
-		return props.variant === BRACKET_VARIANT.DOUBLE_ELIMINATION ? doubleRef.value : treeRef.value
+		return props.type === BRACKET_TYPE.DOUBLE_ELIMINATION ? doubleRef.value : treeRef.value
 	}
 
 	let connectorResizeObserver: ResizeObserver | null = null
@@ -785,7 +785,7 @@
 	})
 
 	watch(
-		() => props.variant,
+		() => props.type,
 		() => nextTick(() => {
 			attachConnectorObserver()
 			measureConnectors()
@@ -841,7 +841,7 @@
 	// intent (warning, success, …) white is unreadable. Since the surface
 	// resolves to a theme var we cannot WCAG-test it in JS — so we measure
 	// the painted match card at runtime and pick the better of black /
-	// white. Reactive: re-measured on mount, on bgColor / variant change.
+	// white. Reactive: re-measured on mount, on bgColor / type change.
 	const autoTextColor = ref<string | null>(null)
 
 	const measureContrast = (): void => {
@@ -932,7 +932,7 @@
 	}
 
 	watch(
-		[() => props.bgColor, () => props.variant, displayRounds],
+		[() => props.bgColor, () => props.type, displayRounds],
 		scheduleContrast,
 		{flush: 'post'}
 	)
@@ -974,7 +974,7 @@
 	const rootClasses = computed(() => {
 		return [
 			'origam-bracket',
-			`origam-bracket--variant-${props.variant}`,
+			`origam-bracket--type-${props.type}`,
 			`origam-bracket--direction-${props.direction}`,
 			`origam-bracket--density-${props.density ?? 'default'}`,
 			`origam-bracket--color-${props.color}`,

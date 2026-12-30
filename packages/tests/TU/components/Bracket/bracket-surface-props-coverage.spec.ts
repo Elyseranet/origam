@@ -28,7 +28,7 @@ import { mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import OrigamBracket from '@origam/components/Bracket/OrigamBracket.vue'
-import { BRACKET_VARIANT } from '@origam/enums'
+import { BRACKET_TYPE } from '@origam/enums'
 import type { IBracketRound } from '@origam/interfaces'
 import { createOrigam } from '@origam/origam'
 
@@ -50,7 +50,7 @@ function mountBracket (props: Record<string, any> = {}) {
     return mount(OrigamBracket, {
         props: {
             rounds: SINGLE_ELIM_FIXTURE,
-            variant: BRACKET_VARIANT.SINGLE_ELIMINATION,
+            type: BRACKET_TYPE.SINGLE_ELIMINATION,
             ...props
         },
         attachTo: document.body,

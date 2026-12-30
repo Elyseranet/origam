@@ -792,10 +792,10 @@
                 "description": "Conteneur de surface généraliste avec geste optionnel de feuille inférieure à tirer pour agrandir. Sert de couche de base à Dialog, Picker, ColorPickerField et d'autres composants de surimpression."
             },
             "skeleton": {
-                "description": "Espace réservé de chargement avec pulsation d'opacité. Prend en charge les variantes texte, rectangulaire, circulaire et pilule : des primitives à composer dans un OrigamSkeletonGroup. Rend le vrai contenu via le slot par défaut quand loading=false."
+                "description": "Espace réservé de chargement avec pulsation d'opacité. Prend en charge les formes texte, rectangulaire, circulaire et pilule : des primitives à composer dans un OrigamSkeletonGroup. Rend le vrai contenu via le slot par défaut quand loading=false."
             },
             "slider_field": {
-                "description": "Curseur de plage avec poignée, piste et graduations. Prend en charge la plage (double poignée), l'orientation verticale et les variantes de curseur média."
+                "description": "Curseur de plage avec poignée, piste et graduations. Prend en charge la plage (double poignée), l'orientation verticale et les types de curseur média."
             },
             "slider_field_track": {
                 "description": "Sous-composant de piste interne de SliderField. Rend le rail de fond, la barre de remplissage et les graduations optionnelles. Non destiné à un usage autonome."
@@ -2930,7 +2930,7 @@
         },
         "skeleton": {
             "anatomy": {
-                "standalone": "L'élément en un seul bloc affiché pour chaque variante (text, rectangular, circular, pill). Dans un OrigamSkeletonGroup, il est aria-hidden et le groupe fait l'unique annonce.",
+                "standalone": "L'élément en un seul bloc affiché pour chaque forme (shape : text, rectangular, circular, pill). Dans un OrigamSkeletonGroup, il est aria-hidden et le groupe fait l'unique annonce.",
                 "figcaption": "Anatomie de <code>&lt;origam-skeleton&gt;</code> — 1 partie : le bloc d'espace réservé ①.",
                 "svg_title": "Anatomie de OrigamSkeleton",
                 "svg_desc": "Schéma du composant Skeleton avec 1 partie numérotée : le bloc d'espace réservé."
@@ -2967,8 +2967,8 @@
         "slider_field": {
             "anatomy": {
                 "fill": "Barre de remplissage active. Largeur/hauteur proportionnelle à modelValue entre min et max.",
-                "label": "Zone du slot de libellé. Affichée uniquement dans la variante field.",
-                "root": "Conteneur racine. Enveloppé dans l'habillage OrigamInput lorsque variant=\"field\".",
+                "label": "Zone du slot de libellé. Affichée uniquement avec le type field.",
+                "root": "Conteneur racine. Enveloppé dans l'habillage OrigamInput lorsque type=\"field\".",
                 "thumb": "Poignée déplaçable. S'agrandit au survol/à l'activation. Masquée au repos lorsque showThumbOnHoverOnly=true.",
                 "tick": "Points de repère affichés lorsque showTicks est défini. Un point par incrément de pas.",
                 "figcaption": "Anatomie de <code>&lt;origam-slider-field&gt;</code> — 5 parties internes : racine ①, libellé ②, remplissage de la piste ③, poignée ④ et graduations ⑤.",
@@ -3053,7 +3053,7 @@
         "tab": {
             "anatomy": {
                 "append": "Zone d'icône de fin. Affichée avec <code>v-if=\"appendIcon\"</code>.",
-                "indicator": "Indicateur de soulignement en position absolue. Visible uniquement si <code>variant=\"underline\"</code>. Passe de 0 à 1 sur <code>--active</code> par transformation CSS.",
+                "indicator": "Indicateur de soulignement en position absolue. Visible uniquement si <code>indicator</code> est vrai, ce que OrigamTabs pose en <code>variant=\"underline\"</code>. Passe de 0 à 1 sur <code>--active</code> par transformation CSS.",
                 "label": "Zone du libellé. Contient le slot par défaut (repli sur la prop <code>text</code>).",
                 "prepend": "Zone d'icône de début. Affichée avec <code>v-if=\"icon\"</code>. Enveloppe un <code>&lt;OrigamIcon&gt;</code>.",
                 "root": "Élément racine. Rendu en <code>&lt;button&gt;</code> par défaut. Porte <code>role=\"tab\"</code>, <code>aria-selected</code>, <code>aria-controls</code> et un <code>tabindex</code> géré.",

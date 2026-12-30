@@ -1,12 +1,12 @@
 /*********************************************************
- * SKELETON_VARIANT
+ * SKELETON_SHAPE
  *
  * @description
- * Shape presets for `<OrigamSkeleton>`. `text`, `rectangular`, `circular`
+ * Silhouettes of `<OrigamSkeleton>`. `text`, `rectangular`, `circular`
  * and `pill` are the PRIMITIVES — the bricks a component assembles to mimic
  * its own anatomy, inside an `<OrigamSkeletonGroup>`.
  ********************************************************/
-export enum SKELETON_VARIANT {
+export enum SKELETON_SHAPE {
     TEXT = 'text',
     RECTANGULAR = 'rectangular',
     CIRCULAR = 'circular',
