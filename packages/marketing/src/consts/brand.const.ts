@@ -2,19 +2,18 @@ import type { IBrandLogoSource } from '../interfaces/brand.interface'
 
 /**
  * Logo horizontal du kit de marque A1, affiché à 40 px de haut (#1554 T10).
- * Le seul fichier assez grand est le 172x64 : il est servi à toutes les densités
- * (réduit en 1x, net ; agrandi de 1,26 en 2x, limite tant que #1520 n'a pas
- * livré un vrai vecteur). Le 86x32 agrandi à 40 px serait flou.
+ * SVG vectoriel (#1520), un seul fichier : le fragment `#dark` y active les
+ * couleurs du mode sombre. Le symbole seul est dans `/brand/origam-symbol.svg`.
  */
 export const BRAND_LOGO_WIDTH = 108
 export const BRAND_LOGO_HEIGHT = 40
 
 export const BRAND_LOGO_LIGHT: IBrandLogoSource = {
-    src: '/brand/origam-horizontal-light-2x.avif'
+    src: '/brand/origam-horizontal.svg'
 }
 
 export const BRAND_LOGO_DARK: IBrandLogoSource = {
-    src: '/brand/origam-horizontal-dark-2x.avif'
+    src: '/brand/origam-horizontal.svg#dark'
 }
 
 /**
