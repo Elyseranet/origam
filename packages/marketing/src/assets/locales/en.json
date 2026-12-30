@@ -6,9 +6,6 @@
         "star_count": "GitHub stars",
         "language": "Change language",
         "language_current": "{lang}, change language",
-        "showcase_grid": "Component showcase",
-        "showcase_chip_list": "Chip intents",
-        "playground_toolbar": "Editor toolbar",
         "themes_tooling": "Tooling compatibility",
         "themes_preview_tiles": "Theme preview tiles",
         "donate_qr": "QR code linking to the donation page",
@@ -36,7 +33,7 @@
                 "type": "Types",
                 "util": "Utils"
             },
-            "home_text": "Home page texts"
+            "texts": "Page texts"
         },
         "login": {
             "title": "Admin area",
@@ -121,7 +118,7 @@
             "no_runs": "No sync runs yet."
         },
         "site_text": {
-            "title": "Home page texts",
+            "title": "Texts: {page}",
             "subtitle": "A saved text replaces the one from the language file, for that language only.",
             "save": "Save",
             "save_label": "Save {field}",
@@ -134,12 +131,27 @@
             "error_empty": "The text cannot be empty.",
             "error_too_long": "The text is limited to 1000 characters.",
             "error_placeholder_missing": "Keep every value in braces from the original text.",
-            "error_server": "Saving failed. Try again."
+            "error_server": "Saving failed. Try again.",
+            "filter": "Filter by key or text",
+            "count": "{shown} of {total} texts",
+            "page": {
+                "home": "Home",
+                "why_origam": "Why origam?",
+                "theming": "Theming",
+                "installation": "Installation",
+                "stability": "Stability",
+                "roadmap": "Roadmap",
+                "support": "Support",
+                "contact": "Contact",
+                "enso": "Enso",
+                "legal": "Legal notice",
+                "privacy": "Privacy",
+                "common": "Header and footer"
+            }
         }
     },
     "brand": {
-        "name": "origam",
-        "tagline": "The Vue 3 design system that just works."
+        "name": "origam"
     },
     "catalog_index": {
         "count": {
@@ -332,12 +344,10 @@
     },
     "chrome": {
         "search_placeholder": "Search…",
-        "search_shortcut": "⌘K",
         "search_empty": "No results",
         "search_filter_label": "Filter by category",
         "search_filter_all": "All",
         "search_filter_hint": "switch category",
-        "search_loading": "Loading the catalogue…",
         "search_group_pages": "Pages",
         "search_page_installation": "Getting started — install origam in your project",
         "search_page_changelog": "Release history and migration notes",
@@ -1243,9 +1253,6 @@
             "tag_required": "Required",
             "tag_optional": "Optional",
             "table_caption": "Peer dependencies",
-            "col_pkg": "Package",
-            "col_required": "Required",
-            "col_used_by": "Used by",
             "vue_used_by": "Always — core runtime",
             "vue_i18n_used_by": "Optional — locale composable",
             "vue_router_used_by": "Optional — link components",
@@ -2044,8 +2051,7 @@
             "cadence": {
                 "title": "Why releases are frequent",
                 "p1": "Every merged change to the published package gets its own patch release. Changes are not held back to be batched into a weekly or monthly release, so the patch number climbs quickly.",
-                "p2": "A patch is a bug fix. A minor is a medium feature with limited impact on existing usage. Changes that do not touch the published package, such as this site, the documentation, the tests or the tooling, produce no release at all.",
-                "eyebrow": "Cadence"
+                "p2": "A patch is a bug fix. A minor is a medium feature with limited impact on existing usage. Changes that do not touch the published package, such as this site, the documentation, the tests or the tooling, produce no release at all."
             },
             "breaking": {
                 "title": "How breaking changes ship",
@@ -2060,19 +2066,16 @@
                 "title": "What 3.0.0 will be",
                 "p1": "3.0.0 is reserved for splitting the package into modules. It will be the first announced major breaking release.",
                 "p2": "Nothing else ships under that number: not a batch of bug fixes, not a dependency upgrade. This page gives no date for it.",
-                "cta": "See the roadmap",
-                "eyebrow": "Next major"
+                "cta": "See the roadmap"
             },
             "deprecation": {
                 "title": "Deprecation policy",
                 "p1": "There is no long deprecation cycle. At the current stage of the project the clean break is preferred to a compatibility layer: a deprecated API is removed as soon as someone gets to it, in a minor release, and the removal is written in the CHANGELOG.",
-                "p2": "Deprecations that were announced for the next major are not held back until 3.0.0. This is a rule for the current stage of the project, not a permanent guarantee.",
-                "eyebrow": "Deprecation"
+                "p2": "Deprecations that were announced for the next major are not held back until 3.0.0. This is a rule for the current stage of the project, not a permanent guarantee."
             },
             "limits": {
                 "title": "What this page does not promise",
                 "p1": "This page describes how versions are numbered and announced. origam publishes no long-term-support line, no support window and no guaranteed response time.",
-                "eyebrow": "Limits",
                 "p2": "I am the only maintainer of origam."
             }
         },
@@ -2120,44 +2123,32 @@
             "title": "Theme builder",
             "description": "Configure a default origam theme visually — edit component props and CSS tokens with a live preview, then export a ready-to-use theme module."
         },
-        "eyebrow": "Theme Builder",
         "title": "Theme Builder",
         "lead": "Pick a component, tune its props and CSS tokens, watch the preview update, then export a ready-to-register theme module.",
         "name": {
-            "label": "Name",
-            "placeholder": "my-theme"
+            "label": "Name"
         },
         "label": {
-            "label": "Label",
-            "placeholder": "My theme"
+            "label": "Label"
         },
         "mode": {
             "label": "Color mode",
             "light": "Light",
-            "dark": "Dark",
-            "auto": "Auto",
-            "edit": "EDIT",
-            "view": "VIEW",
-            "tab_label": "Edit color mode"
+            "dark": "Dark"
         },
         "split": {
-            "toggle": "Split",
-            "switch_mode": "Switch to {mode} mode"
+            "toggle": "Split"
         },
         "controls": {
-            "heading": "Controls — {component} ({mode})",
             "panel_label": "Component controls",
             "tabs_label": "Controls view",
             "tab_props": "Props",
-            "tab_tokens": "CSS Tokens",
             "reset": "reset",
             "reset_prop": "Reset {label}",
             "edited": "Edited",
             "no_props": "This component exposes no themable props.",
             "no_tokens": "No editable CSS tokens registered for this component yet.",
             "tab_component_tokens": "Tokens",
-            "tab_theme": "Theme",
-            "theme_intro": "Global variables of the theme — surfaces, text, actions, radii… Every component reads them, so the preview updates as a whole.",
             "count_props": {
                 "one": "{count} prop",
                 "other": "{count} props"
@@ -2165,10 +2156,6 @@
             "count_tokens": {
                 "one": "{count} token",
                 "other": "{count} tokens"
-            },
-            "count_vars": {
-                "one": "{count} variable",
-                "other": "{count} variables"
             }
         },
         "control": {
@@ -2178,11 +2165,9 @@
             "bool_false": "False",
             "color": {
                 "inherit": "Inherit from theme",
-                "inherited": "Inherited from theme",
                 "intent_group": "Colour intent",
                 "back": "Back to theme colours",
                 "custom_label": "Custom colour",
-                "custom_value": "{value} (custom)",
                 "intent": {
                     "primary": "Primary",
                     "secondary": "Secondary",
@@ -2201,7 +2186,6 @@
                 "comfortable": "Comfortable"
             },
             "rounded": {
-                "none": "None",
                 "x_small": "X-Small",
                 "small": "Small",
                 "default": "Default",
@@ -2211,7 +2195,6 @@
                 "shaped": "Shaped",
                 "shaped_invert": "Shaped invert",
                 "custom_legend": "Custom corners",
-                "custom_value": "Custom — {tl} / {tr} / {bl} / {br}",
                 "corner_top_left": "Top-left corner",
                 "corner_top_right": "Top-right corner",
                 "corner_bottom_left": "Bottom-left corner",
@@ -2219,14 +2202,11 @@
                 "link_corners": "Link the 4 corners"
             },
             "elevation": {
-                "none": "None",
                 "xs": "XS",
                 "sm": "SM",
                 "md": "Default",
                 "lg": "LG",
                 "xl": "XL",
-                "custom_depth_value": "Custom — depth {depth}",
-                "custom_shadow_value": "Custom shadow",
                 "mode_group": "Custom shadow mode",
                 "mode_depth": "Depth",
                 "mode_shadow": "Shadow",
@@ -2239,7 +2219,6 @@
                 "opacity": "Opacity"
             },
             "border": {
-                "width_none": "None",
                 "width_thin": "Thin",
                 "width_thick": "Thick",
                 "style_solid": "Solid",
@@ -2255,8 +2234,6 @@
                 "width_legend": "Border — Width",
                 "style_legend": "Border — Style",
                 "color_legend": "Border — Colour",
-                "custom_width_value": "{width}px",
-                "custom_sides_value": "{tl}/{tr}/{bl}/{br}px",
                 "uniform_width": "All sides (px)",
                 "link_sides": "Link the 4 sides",
                 "color_per_side": "Colour per side",
@@ -2284,8 +2261,6 @@
             }
         },
         "reset": "Reset",
-        "validate": "Validate & export",
-        "export_json": "Export JSON",
         "preset": {
             "origam": "Origam",
             "cartoon": "Cartoon",
@@ -2299,8 +2274,6 @@
             "none": "— none —"
         },
         "seed": {
-            "title": "Start from an existing theme",
-            "preset_label": "Seed from a DS preset",
             "import_label": "Paste a theme module or JSON",
             "import_placeholder": "Paste a theme module or a JSON object…",
             "import_action": "Import",
@@ -2314,24 +2287,10 @@
             "total": "{count} components",
             "cat_other": "Other"
         },
-        "props": {
-            "legend": "Default props",
-            "global": "global"
-        },
-        "tokens": {
-            "legend": "CSS tokens",
-            "legend_light": "CSS tokens — Light",
-            "legend_dark": "CSS tokens — Dark"
-        },
         "preview": {
-            "unavailable": "Live preview unavailable for this component. Edit its props and CSS tokens — they still export to your theme.",
-            "light_label": "Light",
-            "dark_label": "Dark",
-            "label": "Live preview",
-            "error": "Preview failed to render with the current props."
+            "label": "Live preview"
         },
         "output": {
-            "title": "Generated theme",
             "download_ts": "Download {file}",
             "download_json": "JSON",
             "download_json_label": "Download {file}",
@@ -2355,18 +2314,11 @@
                 "other": "{count} component tokens"
             },
             "detail_modes": "light and dark",
-            "code_mode": "Mode shown",
-            "close": "Close"
-        },
-        "export": {
-            "filename": "Downloads {file}"
+            "code_mode": "Mode shown"
         },
         "topbar": {
-            "label": "Theme builder toolbar",
-            "badge": "TB"
+            "label": "Theme builder toolbar"
         },
-        "mods": "modifications",
-        "export_ts": "Export .ts",
         "group": {
             "color": "Color",
             "size": "Size & density",
@@ -2689,7 +2641,6 @@
         },
         "strengths": {
             "eyebrow": "WHAT WE DO WELL",
-            "title": "Built for Vue 3. From the ground up.",
             "title_line1": "Built for Vue 3.",
             "title_line2": "From the ground up.",
             "subtitle": "Every API, every composable, every prop — designed for Composition API and TypeScript from day one.",
@@ -2737,7 +2688,6 @@
         },
         "weaknesses": {
             "eyebrow": "WHAT IS MISSING",
-            "title": "Where we're still growing.",
             "title_line1": "Where we're",
             "title_line2": "still growing.",
             "subtitle": "origam is young. That's a strength in terms of API freshness — and a constraint in terms of maturity.",

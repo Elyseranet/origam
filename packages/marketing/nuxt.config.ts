@@ -316,6 +316,12 @@ export default defineNuxtConfig({
         ]
     },
 
+    // #1544 — ancienne adresse de l'écran des textes de l'accueil.
+    routeRules: {
+        '/admin/home': { redirect: '/admin/texts/home' },
+        '/fr/admin/home': { redirect: '/fr/admin/texts/home' }
+    },
+
     i18n: {
         locales: I18N_LOCALES,
         defaultLocale: 'en',
