@@ -119,6 +119,11 @@ export interface IOrigamTheme {
      * that has no group slot in `vars`. Wins over `vars` on key collision.
      *
      *   cssVars: { '--origam-some-unmapped-var': '...' }
+     *
+     * ⚠️ A component var is only INHERITED, so it loses to a prop: once
+     * `components` sets the prop, or a `variant` preset paints it without
+     * reading that var, the var is ignored without a warning (#1017).
+     * Write the look in `components` or `variants` instead.
      */
     cssVars?: TThemeVars
 
