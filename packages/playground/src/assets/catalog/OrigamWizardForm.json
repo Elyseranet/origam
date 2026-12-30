@@ -1,0 +1,242 @@
+{
+  "name": "OrigamWizardForm",
+  "tag": "origam-wizard-form",
+  "family": "WizardForm",
+  "label": "WizardForm",
+  "props": [
+    {
+      "name": "modelValue",
+      "label": "modelValue",
+      "tsType": "TWizardFormValues | undefined",
+      "runtimeType": "Object",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "json",
+      "source": "types"
+    },
+    {
+      "name": "step",
+      "label": "step",
+      "tsType": "number | undefined",
+      "runtimeType": "Number",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "number",
+      "source": "types"
+    },
+    {
+      "name": "id",
+      "label": "id",
+      "tsType": "string | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "class",
+      "label": "class",
+      "tsType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "runtime"
+    },
+    {
+      "name": "style",
+      "label": "style",
+      "tsType": null,
+      "runtimeType": [
+        "String",
+        "Array",
+        "Object",
+        "Boolean"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "runtime"
+    },
+    {
+      "name": "loading",
+      "label": "loading",
+      "tsType": "TLoadingValue | undefined",
+      "runtimeType": [
+        "Boolean",
+        "Number",
+        "Object"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "items",
+      "label": "items",
+      "tsType": "IStepperItem[] | undefined",
+      "runtimeType": "Array",
+      "required": false,
+      "hasFactoryDefault": true,
+      "control": "json",
+      "source": "types"
+    },
+    {
+      "name": "clickable",
+      "label": "clickable",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "defaultValue": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
+    },
+    {
+      "name": "orientation",
+      "label": "orientation",
+      "tsType": "\"horizontal\" | \"vertical\" | undefined",
+      "runtimeType": "String",
+      "required": false,
+      "defaultValue": "horizontal",
+      "hasFactoryDefault": false,
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "control": "select",
+      "source": "types"
+    },
+    {
+      "name": "showConnectors",
+      "label": "showConnectors",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "defaultValue": true,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
+    },
+    {
+      "name": "color",
+      "label": "color",
+      "tsType": "TColor",
+      "runtimeType": [
+        "String",
+        "Object",
+        "Boolean"
+      ],
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "size",
+      "label": "size",
+      "tsType": "number | \"small\" | \"default\" | \"x-small\" | \"large\" | \"x-large\" | undefined",
+      "runtimeType": null,
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "text",
+      "source": "types"
+    },
+    {
+      "name": "density",
+      "label": "density",
+      "tsType": "\"default\" | \"compact\" | \"comfortable\" | undefined",
+      "runtimeType": null,
+      "required": false,
+      "hasFactoryDefault": false,
+      "options": [
+        "default",
+        "compact",
+        "comfortable"
+      ],
+      "control": "select",
+      "source": "types"
+    },
+    {
+      "name": "disabled",
+      "label": "disabled",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
+    },
+    {
+      "name": "readonly",
+      "label": "readonly",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
+    },
+    {
+      "name": "validateOn",
+      "label": "validateOn",
+      "tsType": "\"blur\" | \"input\" | \"submit\" | \"lazy blur\" | \"lazy input\" | \"lazy submit\" | \"blur lazy\" | \"input lazy\" | \"submit lazy\" | \"lazy\" | undefined",
+      "runtimeType": null,
+      "required": false,
+      "hasFactoryDefault": false,
+      "options": [
+        "blur",
+        "input",
+        "submit",
+        "lazy blur",
+        "lazy input",
+        "lazy submit",
+        "blur lazy",
+        "input lazy",
+        "submit lazy",
+        "lazy"
+      ],
+      "control": "select",
+      "source": "types"
+    },
+    {
+      "name": "fastFail",
+      "label": "fastFail",
+      "tsType": "boolean | undefined",
+      "runtimeType": "Boolean",
+      "required": false,
+      "hasFactoryDefault": false,
+      "control": "switch",
+      "source": "types"
+    }
+  ],
+  "events": [
+    {
+      "name": "update:modelValue",
+      "label": "update:modelValue",
+      "payloadType": "[value: TWizardFormValues]",
+      "source": "types"
+    },
+    {
+      "name": "submit",
+      "label": "submit",
+      "payloadType": "[value: TWizardFormValues]",
+      "source": "types"
+    },
+    {
+      "name": "update:step",
+      "label": "update:step",
+      "payloadType": "[value: number]",
+      "source": "types"
+    }
+  ],
+  "slots": [],
+  "snippets": [],
+  "requiresParent": false
+}

@@ -370,3 +370,4 @@ export * from './Chart/chart-tooltip.type'
 export * from './Chart/chart-variwide.type'
 
 
+export * from './WizardForm/wizard-form.type'

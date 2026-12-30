@@ -174,6 +174,7 @@ export * from './Skeleton'
 export * from './Kbd'
 
 export * from './Stepper'
+export * from './WizardForm'
 
 export * from './Timeline'
 

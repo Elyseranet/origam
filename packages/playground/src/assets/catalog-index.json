@@ -1294,5 +1294,11 @@
     "tag": "origam-window-y-translate",
     "family": "Transition",
     "label": "WindowYTranslate"
+  },
+  {
+    "name": "OrigamWizardForm",
+    "tag": "origam-wizard-form",
+    "family": "WizardForm",
+    "label": "WizardForm"
   }
 ]
