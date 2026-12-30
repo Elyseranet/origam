@@ -550,6 +550,8 @@ export function mapDirectiveDoc (entry: any, ch: IDirectiveChildren): IDirective
 
 export function mapEnumDoc (entry: any, ch: IEnumChildren): IEnumDoc {
     const usedByRels = ch.relations.filter((r: any) => r.rel_type === 'used_by')
+    // Parsed once: per row, a 7 000-value enum costs seconds.
+    const memberValues = enumMemberValues(entry.definition ?? '')
 
     return {
         slug: entry.slug,
@@ -558,7 +560,7 @@ export function mapEnumDoc (entry: any, ch: IEnumChildren): IEnumDoc {
         category: entry.category ?? '',
         descriptionKey: entry.description_key ?? '',
         descriptionFallback: entry.description_fallback ?? '',
-        values: ch.values.map((r: any) => mapEnumValue(r, enumMemberValues(entry.definition ?? ''))),
+        values: ch.values.map((r: any) => mapEnumValue(r, memberValues)),
         usedBy: usedByRels.map((r: any): IEnumUsedByEntry => ({
             slug: r.to_slug ?? '',
             name: r.to_name ?? '',

@@ -9,30 +9,34 @@
 import fs from 'node:fs'
 
 import { DOC_TRANSLATION_LOCALES } from '../src/consts/db.const.ts'
-import * as mappers from '../src/utils/reference-mappers.util.ts'
-import { referenceTranslationSlots, translationSourceHash } from '../src/utils/reference-translation.util.ts'
+import { seedTranslationTexts } from '../src/utils/reference-seed-slots.util.ts'
+import { sharedTranslationKey, translationSourceHash } from '../src/utils/reference-translation.util.ts'
 
-const readSeed = name => JSON.parse(fs.readFileSync(new URL(`../src/assets/seed/${name}.json`, import.meta.url), 'utf8'))
+const readJson = path => JSON.parse(fs.readFileSync(new URL(`../src/assets/${path}.json`, import.meta.url), 'utf8'))
 
-const english = new Map()
-for (const [kind, mapDoc] of [['component', mappers.mapComponentDoc], ['composable', mappers.mapComposableDoc]]) {
-    const { entries } = readSeed(kind)
-    const descriptionsBySlug = new Map(entries.map(e => [e.entry.slug, e.entry]))
-    for (const f of entries) {
-        const doc = mapDoc(f.entry, { ...f, examples: [], relations: f.relations ?? [], descriptionsBySlug })
-        for (const slot of referenceTranslationSlots(kind, doc)) english.set(slot.key, slot.target[slot.field])
-    }
-}
+const flatKeys = (node, prefix = '') => new Set(Object.entries(node).flatMap(([k, v]) =>
+    typeof v === 'string' ? [prefix + k] : [...flatKeys(v, `${prefix}${k}.`)]))
+
+const texts = seedTranslationTexts(kind => readJson(`seed/${kind}`))
 
 for (const locale of DOC_TRANSLATION_LOCALES) {
-    const translations = readSeed(`doc-translation.${locale}`)
-    const missing = [...english.keys()].filter(key => !translations[key]?.value)
-    const stale = [...english].filter(([key, text]) =>
-        translations[key]?.value && translations[key].sourceHash !== translationSourceHash(text),
-    ).map(([key]) => key)
+    const translations = readJson(`seed/doc-translation.${locale}`)
+    // A key of the locale file is translated by the page itself: no row needed.
+    const inLocaleFile = flatKeys(readJson(`locales/${locale}`))
+    const missing = new Set()
+    const stale = new Set()
+    let total = 0
+
+    for (const { key, english } of texts) {
+        if (inLocaleFile.has(key)) continue
+        total++
+        const found = translations[sharedTranslationKey(key, english)] ?? translations[key]
+        if (!found?.value) missing.add(key)
+        else if (found.sourceHash !== translationSourceHash(english)) stale.add(key)
+    }
 
     for (const [label, keys] of [['périmée(s)', stale], ['manquante(s)', missing]]) {
-        console.log(`[${locale}] ${keys.length} traduction(s) ${label} sur ${english.size} clés visibles`)
+        console.log(`[${locale}] ${keys.size} traduction(s) ${label} sur ${total} textes visibles`)
         for (const key of keys) console.log(`  ${key}`)
     }
 }

@@ -11,9 +11,9 @@ import { DB_TABLES } from '../consts/db.const'
 import { DEFAULT_LOCALE } from '../consts/reference-locale.const'
 import type { TLocaleCode } from '../types/i18n.type'
 import type { IReferenceTranslation } from '../interfaces/reference-translation.interface'
-import { applyReferenceTranslations, referenceTranslationSlots } from './reference-translation.util'
+import { applyReferenceTranslations, referenceTranslationSlots, sharedTranslationKey } from './reference-translation.util'
 
-/** Translates the descriptions of `docs` (entries, full docs or cards of `kind`) in place. */
+/** Translates the texts of `docs` (entries, full docs or cards of `kind`) in place. */
 export async function localizeReference<T> (db: DataSource, kind: string, docs: T[], locale: TLocaleCode): Promise<T[]> {
     if (locale === DEFAULT_LOCALE) return docs
 
@@ -21,7 +21,7 @@ export async function localizeReference<T> (db: DataSource, kind: string, docs: 
     if (slots.length === 0) return docs
 
     const found = await db.getRepository(DocTranslation).find({
-        where: { locale, key: In([...new Set(slots.map(s => s.key))]) },
+        where: { locale, key: In([...new Set(slots.flatMap(s => [s.key, sharedTranslationKey(s.key, s.target[s.field])]))]) },
     })
     applyReferenceTranslations(slots, new Map(found.map(t => [t.key, { value: t.value, sourceHash: t.source_hash }])))
 
