@@ -45,8 +45,9 @@ for (const { name, mode } of THEMES) {
       const themeBtn = page.locator('[data-cy="nav-mode-toggle"]')
       await themeBtn.waitFor({ state: 'visible' })
 
-      const computed = await themeBtn.evaluate(el => getComputedStyle(el).borderWidth)
-      expect(computed).not.toBe('0px')
+      const computed = await themeBtn.evaluate(el => getComputedStyle(el).backgroundColor)
+      // #310 — le thème enso donne aux boutons un fond teinté, sans bordure.
+      expect(computed).not.toBe('rgba(0, 0, 0, 0)')
     })
 
     test('active vs inactive links pass WCAG AA color-contrast (axe-core)', async ({ page }) => {

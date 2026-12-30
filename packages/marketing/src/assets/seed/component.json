@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-30T15:57:51.270Z",
-  "sourceCommit": "330e8cf13",
+  "exportedAt": "2026-12-30T16:30:17.588Z",
+  "sourceCommit": "23a3d1ee0",
   "entryCount": 220,
   "entries": [
     {
@@ -4366,7 +4366,7 @@
                 "src": "/audio/sample.mp3",
                 "title": "Sample Track",
                 "artist": "Artist",
-                "variant": "expanded"
+                "layout": "expanded"
               }
             },
             {
@@ -4375,7 +4375,7 @@
                 "src": "/audio/sample.mp3",
                 "title": "Compact Mode",
                 "artist": "Artist",
-                "variant": "compact"
+                "layout": "compact"
               }
             },
             {
@@ -4384,7 +4384,7 @@
                 "src": "/audio/sample.mp3",
                 "color": "primary",
                 "title": "Primary Color",
-                "variant": "expanded"
+                "layout": "expanded"
               }
             }
           ]
@@ -13279,19 +13279,19 @@
             {
               "label": "single-elimination",
               "props": {
-                "variant": "single-elimination"
+                "type": "single-elimination"
               }
             },
             {
               "label": "round-robin",
               "props": {
-                "variant": "round-robin"
+                "type": "round-robin"
               }
             },
             {
               "label": "with scores",
               "props": {
-                "variant": "single-elimination",
+                "type": "single-elimination",
                 "showSeed": true,
                 "showScores": true
               }
@@ -200783,23 +200783,23 @@
             {
               "label": "text",
               "props": {
-                "width": 200,
-                "variant": "text"
+                "shape": "text",
+                "width": 200
               }
             },
             {
               "label": "rectangular",
               "props": {
+                "shape": "rectangular",
                 "width": 200,
-                "height": 80,
-                "variant": "rectangular"
+                "height": 80
               }
             },
             {
               "label": "circular",
               "props": {
-                "width": 48,
-                "variant": "circular"
+                "shape": "circular",
+                "width": 48
               }
             }
           ]

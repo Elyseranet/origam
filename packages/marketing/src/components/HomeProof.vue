@@ -157,7 +157,7 @@ defineExpose({})
     }
 
     &__seal-value {
-        font-size: 25cqi;
+        font-size: 22cqi;
         font-weight: var(--origam-font__weight---bold, 700);
         letter-spacing: -0.05em;
         line-height: 1;

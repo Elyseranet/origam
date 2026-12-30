@@ -77,6 +77,14 @@ export class RenameStructuralVariants1797100000001 implements MigrationInterface
              AND NOT EXISTS (SELECT 1 FROM ${DB_TABLES.DOC_PROP} AS t WHERE t.entry_id = p.entry_id AND t.name = $4)`,
             [slug, `i-${slug}-props`, from, to]
         )
+        // Les aperçus de la fiche passent leurs props telles quelles au composant.
+        await q.query(
+            `UPDATE ${DB_TABLES.DOC_ENTRY}
+             SET kind_extra = jsonb_set(kind_extra, '{previewVariants}',
+                 replace((kind_extra->'previewVariants')::text, '"' || $2::text || '": ', '"' || $3::text || '": ')::jsonb)
+             WHERE kind = 'component' AND slug = $1 AND strpos((kind_extra->'previewVariants')::text, '"' || $2::text || '": ') > 0`,
+            [slug, from, to]
+        )
     }
 
     /** Regex replacement over every column that carries code or curated prose. */
