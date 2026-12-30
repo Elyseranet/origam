@@ -321,7 +321,6 @@ export const geekLightTheme: IOrigamTheme = {
         // (`OrigamPagination.vue:970`, `OrigamToolbar.vue:509`), qui gagne.
         '--origam-btn---border-radius-icon': '8px',
         '--origam-btn---box-shadow-elevated': '0 4px 14px -4px rgba(124, 58, 237, 0.30), 0 1px 3px -1px rgba(124, 58, 237, 0.15)',
-        '--origam-btn---box-shadow-ghost': 'rgba(217, 70, 239, 0.35) 0px 0px 10px -4px',
         '--origam-card---box-shadow': '0 1px 3px rgba(124, 58, 237, 0.06), 0 8px 24px -16px rgba(124, 58, 237, 0.20)',
         '--origam-code---border-color': 'rgba(168, 85, 247, 0.28)',
         '--origam-code---border-width': '1px',
@@ -588,7 +587,6 @@ export const geekDarkTheme: IOrigamTheme = {
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
         '--origam-btn---box-shadow-elevated': '0 8px 24px -8px rgba(0, 240, 255, 0.50), 0 0 32px -8px rgba(199, 125, 255, 0.35)',
-        '--origam-btn---box-shadow-ghost': 'rgba(0, 240, 255, 0.25) 0px 0px 12px -4px',
         '--origam-card---box-shadow': 'inset 0 1px 0 rgba(199, 125, 255, 0.08), 0 8px 28px -12px rgba(0, 0, 0, 0.80), 0 0 0 1px rgba(0, 240, 255, 0.04)',
         '--origam-code---border-color': 'rgba(124, 77, 255, 0.28)',
         '--origam-code---border-width': '1px',

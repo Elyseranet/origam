@@ -210,8 +210,6 @@ export const editorialLightTheme: IOrigamTheme = {
         '--origam-list-item---padding-inline-end': '12px',
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
-        '--origam-btn---box-shadow-elevated': 'none',
-        '--origam-btn---box-shadow-ghost': 'none',
         '--origam-btn---border-radius': '0px',
         // Editorial keeps buttons unfilled at rest (btn-secondary-bg above
         // is 'transparent', by design — a print/minimalist surface). But
@@ -540,8 +538,6 @@ export const editorialDarkTheme: IOrigamTheme = {
         '--origam-list-item---padding-inline-end': '12px',
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
-        '--origam-btn---box-shadow-elevated': 'none',
-        '--origam-btn---box-shadow-ghost': 'none',
         '--origam-btn---border-radius': '0px',
         // See the matching comment in editorialLightTheme — same rationale,
         // dark-mode accent tint.

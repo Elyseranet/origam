@@ -41,13 +41,30 @@
  * (`useColorEffect` emits no utility class then — CLAUDE.md
  * "Classes-first", rule 4); and `fgDecl`, which is always inline (#514).
  *
- * ⛔ AND WHY IT IS NOT NEEDED ANY MORE — the point that matters. Once the
- * variant is a props PRESET resolved at the prop tier, the preset and the
- * consumer's value are THE SAME CHANNEL: exactly one declaration ever
- * reaches the DOM. The cascade battle does not need winning by other
- * means — it no longer takes place. An `!important` reappearing here is
- * therefore evidence that something went back to emitting CSS per
- * variant, not that a cascade needed arbitrating.
+ * ⛔ AND WHY IT IS NOT NEEDED ANY MORE. For a consumer writing a PROP, the
+ * preset and the prop are the same channel: the resolver keeps one value,
+ * so there is nothing left to arbitrate. An `!important` reappearing here
+ * is evidence that something went back to emitting CSS per variant.
+ *
+ * ⛔ FOR A THEME AUTHOR WRITING `cssVars` / `vars`, THE BATTLE IS NOT OVER,
+ * IT HAS MOVED (#1017, measured in Chromium). A preset paints on the element
+ * (inline for Kbd and Blockquote, `--{component}---preset-*` read by the base
+ * rule for Btn and BtnGroup, #1027); a component token declared on the theme
+ * selector is only inherited. So:
+ *
+ *   - the preset value chains through the token, `var(--token, …)`
+ *       -> the theme's token WINS;
+ *   - the preset paints that property without naming the token (semantic
+ *     rung, literal, another token) -> the theme's token is SILENTLY DEAD
+ *     under that variant (`--origam-btn---background-color` under `text`,
+ *     `--origam-blockquote---font-size` under `pull`);
+ *   - the theme also sets the PROP (`components['origam-btn'].elevation`)
+ *     -> the prop beats the preset, and a token only the preset read is dead
+ *     everywhere (`--origam-btn---box-shadow-elevated`).
+ *
+ * The way out is PROPS-FIRST: write the intent in `theme.components` or
+ * `theme.variants`, both of which beat the DS preset. The third case is
+ * pinned by `packages/tests/TU/marketing/theme-dead-preset-vars.spec.ts`.
  *
  * This is also, independently, why ADR-005 rejected its own alternative
  * A1 ("keep the variant CSS, just drop the `!important`"): per the table
@@ -56,13 +73,10 @@
  *
  * WHAT COUNTS AS "IN CURRENT SCOPE" TODAY (documented, not silent)
  * -------------------------------------------------------------------
- * As of this guard's introduction, ADR-005's migration has NOT landed on
- * `develop` yet (only the ADR itself, and the guard, have). `OrigamBtn`,
- * `OrigamBtnGroup` and `OrigamKbd` (the ADR's own pilot!) all still carry
- * `&--variant-*` blocks. Those are grandfathered in the baseline — this
- * guard does not perform or claim to perform the migration; it only stops
- * the debt from growing while ADR-005 D7's migration is executed
- * component by component.
+ * The ADR-005 conversions of `OrigamKbd`, `OrigamBlockquote`, `OrigamBtn`
+ * and `OrigamBtnGroup` have landed; what is still grandfathered is whatever
+ * `baseline/no-variant-css.json` lists. This guard performs no migration, it
+ * only stops the debt from growing.
  *
  * DETECTION — see lib/scss-scan.mjs for the "why not a bare regex" story
  * (SCSS `#{$this}` interpolation braces would desync a naive brace
