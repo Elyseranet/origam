@@ -138,7 +138,7 @@
     "qrcode-generator": "^2.0.4"
   },
   "peerDependencies": {
-    "shiki": "^4.3.1",
+    "shiki": "^4.8.2",
     "vue": "^3.5.0",
     "vue-i18n": "^11.0.0",
     "vue-router": "^4.5.0 || ^5.0.0"
