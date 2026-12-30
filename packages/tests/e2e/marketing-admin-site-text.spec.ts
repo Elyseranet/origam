@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 
+import { waitForHydration } from './_support/hydration'
+
 /**
  * #1544 — textes de la page d'accueil modifiables depuis /admin. Il faut la base (migrations appliquées) et le
  * mot de passe posé par playwright.marketing.config.ts.
@@ -42,7 +44,7 @@ test('un texte modifié est rendu au SSR en texte brut, puis réinitialisé', as
 
     // La session admin côté client ne survit pas à un rechargement : on passe par le formulaire.
     await page.goto('/admin')
-    await page.waitForLoadState('networkidle')
+    await waitForHydration(page)
     await page.locator('input[type="password"]').fill(password)
     await page.locator('input[type="password"]').press('Enter')
     await page.locator('[data-cy="admin-nav-home-text"]').click()
