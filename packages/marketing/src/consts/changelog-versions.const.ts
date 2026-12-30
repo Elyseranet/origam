@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.54.0',
+        date: '2026-12-30',
+        type: 'minor',
+        breaking: true,
+        summaryKey: 'changelog.versions.v2540.summary',
+        summaryFallback: '5 additions, 2 fixes and 2 breaking or removed items. See the full changelog for detail.',
+        highlights: [
+            { type: 'deprecated', textKey: 'changelog.versions.v2540.h1', textFallback: 'cinq props variant structurelles sont renommées' },
+            { type: 'deprecated', textKey: 'changelog.versions.v2540.h2', textFallback: 'les variants d\'un thème ne valent plus que pour ce thème' },
+            { type: 'added', textKey: 'changelog.versions.v2540.h3', textFallback: 'OrigamPage : une colonne avec en-tête, contenu et pied de page, et un seul repère main (#1713).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2540.h4', textFallback: 'OrigamForm : disabled et readonly atteignent les champs du formulaire (#1712).' },
+            { type: 'added', textKey: 'changelog.versions.v2540.h5', textFallback: 'OrigamSection : une section nommée par son titre, avec les schémas hero, split, centered et full-bleed (#1714).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2540.h6', textFallback: 'OrigamMain : placé dans un autre main, il rend une div.' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.53.0',
         date: '2026-12-30',
         type: 'minor',
