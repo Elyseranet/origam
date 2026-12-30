@@ -12,7 +12,15 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ISelectionControlGroupProps } from '../SelectionControl/selection-control-group.interface'
 
 export interface IRadioGroupProps extends ICommonsComponentProps, TRadioGroupInheritedProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IInputProps, Partial<Omit<ISelectionControlGroupProps, 'multiple'>> {
-
+    /*********************************************************
+     * segmented (#1127)
+     *
+     * @description
+     * Segmented look: the radios sit side by side in one bordered track and the checked segment is filled.
+     * A layout discriminant, not a `variant` preset: it hides the radio glyph and lays the group out in a row.
+     * CSS only (`:has(:checked)`), the native `<input type="radio">` stays.
+     ********************************************************/
+    segmented?: boolean
 }
 
 /* `<OrigamRadioGroup>` ne déclarait AUCUN emit alors que son
