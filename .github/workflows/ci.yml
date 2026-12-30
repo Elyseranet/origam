@@ -469,6 +469,10 @@ jobs:
           dts=$(find packages/ds/dist/src -name '*.vue.d.ts' | wc -l)
           [ "$vue" -gt 0 ] && [ "$vue" -eq "$dts" ] \
             || { echo "::error::dist ships $vue .vue but $dts .vue.d.ts"; exit 1; }
+          # #2077 — vue-tsc reads `.d.vue.ts`, not `.vue.d.ts`: both must ship.
+          dvue=$(find packages/ds/dist/src -name '*.d.vue.ts' | wc -l)
+          [ "$vue" -eq "$dvue" ] \
+            || { echo "::error::dist ships $vue .vue but $dvue .d.vue.ts"; exit 1; }
 
       - name: Upload library dist
         uses: actions/upload-artifact@v7

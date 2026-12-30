@@ -67,6 +67,14 @@ export default defineBuildConfig({
                 fs.cpSync('./src/nuxt/module.d.ts', './dist/src/nuxt/module.d.ts')
             }
 
+            // #2077 — vue-tsc resolves an SFC's types through `X.d.vue.ts`; without it, it type-checks
+            // the shipped `.vue` sources. The mkdist bundled by unbuild only emits `X.vue.d.ts`.
+            for (const file of fs.readdirSync('./dist/src', {recursive: true, encoding: 'utf-8'})) {
+                if (!file.endsWith('.vue.d.ts')) continue
+                const source = path.join('./dist/src', file)
+                fs.copyFileSync(source, source.replace(/\.vue\.d\.ts$/, '.d.vue.ts'))
+            }
+
             // ----------------------------------------------------------
             // Restore `lang="ts"` on dist SFC <script setup> tags.
             //
