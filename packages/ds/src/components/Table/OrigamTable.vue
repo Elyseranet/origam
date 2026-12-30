@@ -53,7 +53,8 @@
 	import { useTypography } from '../../composables/Commons/typography.composable'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
-	import { surfaceBackgroundFor } from '../../utils/Commons/color.util'
+	import { INTENT } from '../../enums/Commons/intent.enum'
+	import { intentFgExpr, surfaceBackgroundFor } from '../../utils/Commons/color.util'
 
 	import type {
 		ITableEmits,
@@ -114,7 +115,11 @@
 
 	const headerSurfaceStyles = computed(() => {
 		const bg = surfaceBackgroundFor(props.headerBgColor as string | undefined)
-		return bg ? { '--origam-table__header-cell---background-color': bg } : {}
+		if (!bg) return {}
+		return {
+			'--origam-table__header-cell---background-color': bg,
+			...(props.headerBgColor === INTENT.ACCENT && { '--origam-table__header-cell---color': intentFgExpr(INTENT.ACCENT, 'default') })
+		}
 	})
 
 	const tableStyles = computed(() => {

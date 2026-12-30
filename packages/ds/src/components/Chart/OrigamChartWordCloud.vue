@@ -136,6 +136,7 @@
 		lang="ts"
 		setup
 >
+	import { INTENT } from '../../enums/Commons/intent.enum'
 	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,
@@ -171,7 +172,7 @@
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
-	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
+	import { intentIndicatorExpr, isChartRawColor, isIntent, tokenForegroundForIntent } from '../../utils/Commons/color.util'
 
 	import type { TChartWordCloudRawDatum } from '../../types/Chart/chart-word-cloud.type'
 	import type { TIntent } from '../../types/Commons/intent.type'
@@ -312,7 +313,7 @@
 			return raw
 		}
 		if (isIntent(raw)) {
-			return intentBgExpr(raw as TIntent, 'default')
+			return raw === INTENT.ACCENT ? tokenForegroundForIntent(raw as TIntent) : intentIndicatorExpr(raw as TIntent)
 		}
 		return 'currentColor'
 	}

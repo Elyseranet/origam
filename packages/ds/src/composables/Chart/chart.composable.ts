@@ -90,7 +90,7 @@ import {
     CHART_Y_TICK_COUNT
 } from '../../consts/Chart/chart.const'
 
-import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
+import { intentIndicatorExpr, isChartRawColor, isIntent, tokenForegroundForIntent } from '../../utils/Commons/color.util'
 
 // Every literal this engine used to inline lives in `src/consts/Chart/chart.const.ts`.
 
@@ -121,7 +121,7 @@ const resolveColor = (raw: TIntent | string | undefined): string => {
     // `feedback--*---bg` tokens rather than the non-existent
     // `action--success---bg`.
     if (isIntent(raw)) {
-        return intentBgExpr(raw, 'default')
+        return intentIndicatorExpr(raw)
     }
     return CHART_COLOR_FALLBACK
 }
@@ -194,7 +194,7 @@ export const computePlotBandGeometry = (
     const axis = band.axis ?? 'y'
     const fill = resolveColor(band.color ?? INTENT.WARNING)
     const opacity = band.opacity ?? CHART_PLOT_BAND_DEFAULT_OPACITY
-    const labelColor = resolveColor(band.labelColor ?? undefined)
+    const labelColor = band.labelColor === INTENT.ACCENT ? tokenForegroundForIntent(INTENT.ACCENT) : resolveColor(band.labelColor ?? undefined)
 
     if (axis === 'y') {
         const fromPx = scales.y(Number(band.from))

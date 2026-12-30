@@ -36,13 +36,14 @@
   "dependencies": {
     "@mdi/font": "^7.4.47",
     "origam": "*",
-    "vue": "3.5.47"
+    "vue": "3.5.48"
   },
   "devDependencies": {
     "@types/node": "^26.1.0",
     "@vitejs/plugin-vue": "^6.1.2",
+    "sass": "^1.102.0",
     "typescript": "^6.0.3",
-    "vite": "^8.3.8",
+    "vite": "^8.4.6",
     "vue-component-meta": "3.4.3",
     "vue-tsc": "^3.3.14"
   }

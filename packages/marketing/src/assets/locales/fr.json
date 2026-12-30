@@ -4685,6 +4685,7 @@
                 "intent": {
                     "primary": "Primary",
                     "secondary": "Secondary",
+                    "accent": "Accent",
                     "success": "Success",
                     "warning": "Warning",
                     "danger": "Danger",

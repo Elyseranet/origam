@@ -14,6 +14,7 @@ export enum INTENT {
     NEUTRAL = 'neutral',
     PRIMARY = 'primary',
     SECONDARY = 'secondary',
+    ACCENT = 'accent',
     GHOST = 'ghost',
     SUCCESS = 'success',
     WARNING = 'warning',

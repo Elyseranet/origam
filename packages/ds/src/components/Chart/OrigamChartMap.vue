@@ -241,7 +241,7 @@
 		IChartMapSlots
 	} from '../../interfaces/Chart/chart-map.interface'
 
-	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
+	import { intentIndicatorExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import { CHART_MAP_MODE } from '../../enums/Chart/chart-map.enum'
 
@@ -372,7 +372,7 @@
 			return raw
 		}
 		if (isIntent(raw)) {
-			return intentBgExpr(raw as TIntent, 'default')
+			return intentIndicatorExpr(raw as TIntent)
 		}
 		return 'currentColor'
 	}

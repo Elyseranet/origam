@@ -52,6 +52,7 @@
 		lang="ts"
 		setup
 >
+	import { indicatorColor } from '../../utils/Commons/color.util'
 	import { computed, StyleValue, useSlots } from 'vue'
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
@@ -121,8 +122,8 @@
 	const {
 		backgroundColorClasses: trackFillColorClasses,
 		backgroundColorStyles: trackFillColorStyles
-	} = useBackgroundColor(color)
-	const {backgroundColorClasses, backgroundColorStyles} = useBackgroundColor(bgColor)
+	} = useBackgroundColor(computed(() => indicatorColor(color.value)))
+	const {backgroundColorClasses, backgroundColorStyles} = useBackgroundColor(computed(() => indicatorColor(bgColor.value)))
 
 	const startDir = computed(() => `inset-${props.isVertical ? 'block' : 'inline'}-${props.indexFromEnd ? 'end' : 'start'}`)
 	const endDir = computed(() => props.isVertical ? 'height' : 'width')

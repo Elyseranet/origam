@@ -43,9 +43,9 @@
     "test:vrt:docker:update": "bash vrt/vrt-docker.sh update"
   },
   "dependencies": {
-    "@vue/server-renderer": "^3.5.47",
+    "@vue/server-renderer": "^3.5.48",
     "origam": "*",
-    "vue": "3.5.47"
+    "vue": "3.5.48"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
@@ -57,8 +57,8 @@
     "happy-dom": "^21.0.4",
     "jsdom": "^31.0.1",
     "sass": "^1.102.0",
-    "shiki": "^4.3.1",
-    "vite": "^8.2.1",
+    "shiki": "^4.8.2",
+    "vite": "^8.4.6",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.0",
     "vue-i18n": "^11.4.22",

@@ -367,3 +367,51 @@ test.describe('OrigamBottomNav — variant and icon size (#277)', () => {
         for (const icon of await icons.all()) await expect(icon).toHaveCSS('font-size', '24px')
     })
 })
+
+// ─── #277 — pill in horizontal mode and on stacked buttons, exact width ──────
+
+test.describe('OrigamBottomNav — pill in every layout (#277)', () => {
+    const PILL = `
+        --origam-bottom-nav__indicator---background-color: rgb(232, 222, 248);
+        --origam-bottom-nav__indicator---padding-block: 4px;
+        --origam-bottom-nav__indicator---padding-inline: 20px;
+        --origam-bottom-nav__indicator---gap: 4px;
+        --origam-bottom-nav__icon---size: 24px;
+        --origam-bottom-nav__icon---letter-spacing: 0px;
+        --origam-bottom-nav__icon---margin-inline-start: 0px;
+        --origam-bottom-nav---height: 80px;
+    `
+
+    for (const [mode, stacked] of [['vertical', false], ['vertical', true], ['horizontal', false], ['horizontal', true], ['shift', true]] as const) {
+        test(`${mode}${stacked ? ' stacked' : ''}: 64x32 pill behind the active icon, inside its item and clear of the label`, async ({ page }) => {
+            await openBench(page, instance('OrigamBottomNav', {
+                modelValue: true,
+                active: false,
+                mode,
+                items: [
+                    { prependIcon: 'mdi-home', text: 'Home', active: true, stacked },
+                    { prependIcon: 'mdi-heart', text: 'Likes', stacked }
+                ]
+            }))
+            await themeTokens(page, PILL)
+            const buttons = page.locator('.origam-bottom-nav .origam-btn')
+            const pill = buttons.first().locator('.origam-btn__prepend')
+
+            await expect(pill).toHaveCSS('background-color', 'rgb(232, 222, 248)')
+            await expect(buttons.nth(1).locator('.origam-btn__prepend')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+            // let the slide-in and height transitions settle
+            await page.waitForTimeout(800)
+
+            const [item, box, label] = await Promise.all([buttons.first(), pill, buttons.first().locator('.origam-btn__content')].map(async l => (await l.boundingBox())!))
+
+            expect([Math.round(box.width), Math.round(box.height)]).toEqual([64, 32])
+            expect(box.x).toBeGreaterThanOrEqual(item.x)
+            expect(box.x + box.width).toBeLessThanOrEqual(item.x + item.width)
+            expect(box.y).toBeGreaterThanOrEqual(item.y)
+            expect(box.y + box.height).toBeLessThanOrEqual(item.y + item.height)
+            // `shift` hides and translates the inactive labels only, the active one stays put
+            const clear = mode === 'horizontal' ? label.x - (box.x + box.width) : label.y - (box.y + box.height)
+            expect(Math.round(clear)).toBeGreaterThanOrEqual(4)
+        })
+    }
+})

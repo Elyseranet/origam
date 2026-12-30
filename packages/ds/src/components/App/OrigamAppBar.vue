@@ -63,6 +63,7 @@
 
 	import { useLayoutItem } from '../../composables/Commons/layoutItem.composable'
 	import { filterPropsOf, useProps } from '../../composables/Commons/props.composable'
+	import { useResizeObserver } from '../../composables/Commons/resizeObserver.composable'
 	import { useScroll } from '../../composables/Commons/scroll.composable'
 	import { useSsrBoot } from '../../composables/Commons/ssrBoot.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
@@ -75,12 +76,13 @@
 	import type { IAppBarProps, IAppBarEmits, IAppBarSlots } from '../../interfaces/App/app-bar.interface'
 
 
+
 	import type { TOrigamToolbar } from '../../types/Toolbar/toolbar.type'
 
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'
 	import { int } from '../../utils/Commons/commons.util'
 
-	import { computed, ComputedRef, ref, shallowRef, StyleValue, toRef, useSlots, watchEffect } from 'vue'
+	import { computed, ComputedRef, Ref, ref, shallowRef, StyleValue, toRef, useSlots, watchEffect } from 'vue'
 
 	/*********************************************************
 	 * Global
@@ -109,7 +111,18 @@
 	const {ssrBootStyles} = useSsrBoot()
 	const slots = useSlots()
 
-	const origamToolbarRef = ref<TOrigamToolbar>()
+	/*********************************************************
+	 * #2065 — the bar's height comes from CSS (a theme variable, the
+	 * density, its content): the layout reserves what is measured. The
+	 * measure never feeds the bar back, and stays undefined server side.
+	 * `origamToolbarRef` is that observed ref, typed as the component it
+	 * holds: `any` here would untype the exposed API.
+	 ********************************************************/
+	const measuredHeight = ref<number>()
+	const {resizeRef} = useResizeObserver(([entry]) => {
+		measuredHeight.value = entry.borderBoxSize?.[0]?.blockSize
+	})
+	const origamToolbarRef = resizeRef as unknown as Ref<TOrigamToolbar | undefined>
 
 	/*********************************************************
 	 * Forwarded props
@@ -245,7 +258,7 @@
 	const height = computed(() => {
 		if (scrollBehavior.value.hide && scrollBehavior.value.inverted) return 0
 
-		return props.height ?? 56
+		return props.height ?? measuredHeight.value ?? 56
 	})
 
 	/*********************************************************
@@ -296,11 +309,18 @@
 	 * Class & Style
 	 *
 	 * @description
-	 * Composes layout item styles and active modifier class.
+	 * Composes layout item styles and active modifier class. The layout
+	 * writes `z-index` inline, so `--origam-app-bar---z-index` is read here; without
+	 * a layout it goes through `--_bar-z-index`, which a consumer class can beat.
 	 ********************************************************/
 	const appBarStyles = computed(() => {
+		const itemStyles = layoutItemStyles.value as Record<string, unknown>
+		const layoutZIndex = itemStyles['z-index']
+
 		return [
-			layoutItemStyles.value,
+			layoutZIndex === undefined
+				? itemStyles
+				: { ...itemStyles, 'z-index': `var(--origam-app-bar---z-index, ${layoutZIndex})` },
 			ssrBootStyles.value,
 			props.style
 		] as StyleValue
@@ -351,6 +371,29 @@
 	    --origam-toolbar__append---margin-inline-start  (default 12 px)
 	    --origam-toolbar__title---color           (default currentColor)
 
-	No AppBar-scoped CSS is necessary — the file no longer ships a
-	<style> block.
+	The only AppBar-scoped CSS wires `--origam-app-bar---*` (#2064) into the
+	toolbar's private `--_bar-*` channels. A variable left at `initial` leaves
+	the channel empty, so the toolbar value applies; modifiers that own a
+	property (compact → height, flat → shadow) keep it.
 -->
+<style
+		lang="scss"
+		scoped
+>
+	:global(.origam-toolbar.origam-app-bar) {
+		--_bar-background: var(--origam-app-bar---background-color);
+		--_bar-border-color: var(--origam-app-bar---border-color);
+		--_bar-color: var(--origam-app-bar---color);
+		--_bar-transition-duration: var(--origam-app-bar---transition-duration);
+		--_bar-transition-easing: var(--origam-app-bar---transition-easing);
+		--_bar-z-index: var(--origam-app-bar---z-index);
+	}
+
+	:global(.origam-toolbar.origam-app-bar:not(.origam-toolbar--density-compact)) {
+		--_bar-height: var(--origam-app-bar---height);
+	}
+
+	:global(.origam-toolbar.origam-app-bar:not(.origam-toolbar--flat)) {
+		--_bar-box-shadow: var(--origam-app-bar---box-shadow);
+	}
+</style>

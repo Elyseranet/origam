@@ -262,3 +262,15 @@ export const OVERLAY_WAS_TOP_AT_EXPOSED = {
     descriptionKey: 'components.overlay.exposed.was_top_at',
     descriptionFallback: 'True when this overlay was the top-most one at the moment the event was dispatched.'
 } as const
+
+/** #2063 — `OrigamBtn.flat` is removed: the two rows that list it, and the texts that still write it (`RemoveBtnFlatProp`). */
+export const BTN_FLAT_PROP_NAME = 'flat'
+export const BTN_FLAT_ENTRIES: ReadonlyArray<{ kind: string, slug: string }> = [{ kind: 'component', slug: 'btn' }, { kind: 'interface', slug: 'i-btn-props' }]
+/** The declaration inside `IBtnProps.definition`, matched with its JSDoc. */
+export const BTN_FLAT_DEFINITION_PATTERN = '\\n[ \\t]*/\\*\\*[^/]*\\*/\\n[ \\t]*flat\\?: boolean,'
+export const BTN_FLAT_ANATOMY_SLUGS: ReadonlyArray<string> = ['file-field-list-item', 'file-field-drag-n-drop-item']
+/** `[before, after]`, as they read in `kind_extra::text` (quotes escaped). */
+export const BTN_FLAT_ANATOMY_TEXTS: ReadonlyArray<readonly [string, string]> = [
+    ['\\" flat size=', '\\" elevation=\\"none\\" size='],
+    ['OrigamBtn (flat, size=', 'OrigamBtn (elevation=\\"none\\", size=']
+]

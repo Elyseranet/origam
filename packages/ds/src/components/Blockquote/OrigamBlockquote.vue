@@ -416,6 +416,12 @@
 		--origam-blockquote---resolved-author-color: var(--origam-color__action--secondary---fgSubtle);
 	}
 
+	.origam-blockquote--accent-accent {
+		--origam-blockquote---resolved-accent-color: var(--origam-color__action--accent---fgSubtle);
+		--origam-blockquote---resolved-quote-mark-color: var(--origam-color__action--accent---fgSubtle);
+		--origam-blockquote---resolved-author-color: var(--origam-color__action--accent---fgSubtle);
+	}
+
 	.origam-blockquote--accent-success {
 		--origam-blockquote---resolved-accent-color: var(--origam-color__feedback--success---bg);
 		--origam-blockquote---resolved-quote-mark-color: var(--origam-color__feedback--success---bg);
@@ -460,6 +466,11 @@
 	.origam-blockquote--color-secondary {
 		--origam-blockquote---color: var(--origam-color__action--secondary---fgSubtle);
 		--origam-blockquote__source---color: var(--origam-color__action--secondary---fgSubtle);
+	}
+
+	.origam-blockquote--color-accent {
+		--origam-blockquote---color: var(--origam-color__action--accent---fgSubtle);
+		--origam-blockquote__source---color: var(--origam-color__action--accent---fgSubtle);
 	}
 
 	.origam-blockquote--color-success {

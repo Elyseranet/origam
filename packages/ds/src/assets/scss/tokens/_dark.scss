@@ -209,6 +209,14 @@
   --origam-color__action--primary---fg: var(--origam-color__neutral---0);
   --origam-color__action--primary---fgSubtle: var(--origam-color__primary---400);
   --origam-color__action--primary---fgDisabled: var(--origam-color__neutral---600);
+  --origam-color__action--accent---bg: var(--origam-color__sun---500);
+  --origam-color__action--accent---bgHover: var(--origam-color__sun---600);
+  --origam-color__action--accent---bgActive: var(--origam-color__sun---700);
+  --origam-color__action--accent---bgSubtle: rgba(255, 197, 41, 0.12);
+  --origam-color__action--accent---fg: #1b1127;
+  --origam-color__action--accent---fgSubtle: var(--origam-color__sun---500);
+  --origam-color__action--accent---indicator: var(--origam-color__sun---500);
+  --origam-color__action--accent---indicatorFg: #1b1127;
   --origam-color__action--secondary---bg: var(--origam-color__neutral---800);
   --origam-color__action--secondary---bgHover: var(--origam-color__neutral---700);
   --origam-color__action--secondary---bgDisabled: var(--origam-color__neutral---900);
@@ -396,9 +404,6 @@
      OrigamToolbar.vue. */
   --origam-app---background-color: var(--origam-color__surface---default);
   --origam-app---color: var(--origam-color__text---primary);
-  --origam-app-bar---background-color: var(--origam-color__surface---raised);
-  --origam-app-bar---color: var(--origam-color__text---primary);
-  --origam-app-bar---border-color: var(--origam-color__border---subtle);
   --origam-layout---background-color: var(--origam-color__surface---default);
   --origam-main---background-color: var(--origam-color__surface---default);
   --origam-main---color: var(--origam-color__text---primary);
@@ -436,6 +441,10 @@
   --origam-selection-control---color-disabled: var(--origam-color__text---disabled);
   --origam-selection-control---color-error: var(--origam-color__feedback--danger---fgSubtle);
   --origam-selection-control__label---color: var(--origam-color__text---primary);
+  --origam-radio-group--segmented---border-color: var(--origam-color__border---default);
+  --origam-radio-group__segment---background-color-checked: var(--origam-color__action--primary---bg);
+  --origam-radio-group__segment---color: var(--origam-color__text---primary);
+  --origam-radio-group__segment---color-checked: var(--origam-color__action--primary---fg);
   --origam-selection-control__label---color-error: var(--origam-color__feedback--danger---fgSubtle);
   --origam-selection-control__icon---color-error: var(--origam-color__feedback--danger---fgSubtle, #B91C1C);
   --origam-file-field__dropzone---color: var(--origam-color__border---default);
@@ -906,6 +915,14 @@
     --origam-color__action--primary---fg: var(--origam-color__neutral---0);
     --origam-color__action--primary---fgSubtle: var(--origam-color__primary---400);
     --origam-color__action--primary---fgDisabled: var(--origam-color__neutral---600);
+    --origam-color__action--accent---bg: var(--origam-color__sun---500);
+    --origam-color__action--accent---bgHover: var(--origam-color__sun---600);
+    --origam-color__action--accent---bgActive: var(--origam-color__sun---700);
+    --origam-color__action--accent---bgSubtle: rgba(255, 197, 41, 0.12);
+    --origam-color__action--accent---fg: #1b1127;
+    --origam-color__action--accent---fgSubtle: var(--origam-color__sun---500);
+    --origam-color__action--accent---indicator: var(--origam-color__sun---500);
+    --origam-color__action--accent---indicatorFg: #1b1127;
     --origam-color__action--secondary---bg: var(--origam-color__neutral---800);
     --origam-color__action--secondary---bgHover: var(--origam-color__neutral---700);
     --origam-color__action--secondary---bgDisabled: var(--origam-color__neutral---900);
@@ -1093,9 +1110,6 @@
        OrigamToolbar.vue. */
     --origam-app---background-color: var(--origam-color__surface---default);
     --origam-app---color: var(--origam-color__text---primary);
-    --origam-app-bar---background-color: var(--origam-color__surface---raised);
-    --origam-app-bar---color: var(--origam-color__text---primary);
-    --origam-app-bar---border-color: var(--origam-color__border---subtle);
     --origam-layout---background-color: var(--origam-color__surface---default);
     --origam-main---background-color: var(--origam-color__surface---default);
     --origam-main---color: var(--origam-color__text---primary);
@@ -1133,6 +1147,10 @@
     --origam-selection-control---color-disabled: var(--origam-color__text---disabled);
     --origam-selection-control---color-error: var(--origam-color__feedback--danger---fgSubtle);
     --origam-selection-control__label---color: var(--origam-color__text---primary);
+    --origam-radio-group--segmented---border-color: var(--origam-color__border---default);
+    --origam-radio-group__segment---background-color-checked: var(--origam-color__action--primary---bg);
+    --origam-radio-group__segment---color: var(--origam-color__text---primary);
+    --origam-radio-group__segment---color-checked: var(--origam-color__action--primary---fg);
     --origam-selection-control__label---color-error: var(--origam-color__feedback--danger---fgSubtle);
     --origam-selection-control__icon---color-error: var(--origam-color__feedback--danger---fgSubtle, #B91C1C);
     --origam-file-field__dropzone---color: var(--origam-color__border---default);

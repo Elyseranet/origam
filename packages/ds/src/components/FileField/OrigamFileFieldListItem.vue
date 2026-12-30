@@ -38,7 +38,7 @@
             :icon="downloadIcon"
             rounded="var(--origam-btn---border-radius-icon, 50%)"
             data-cy="file-field-item-download"
-            flat
+            elevation="none"
             size="small"
             :disabled="disabled"
             @click.stop="handleDownload"
@@ -47,7 +47,7 @@
             :aria-label="removeAriaLabel"
             :icon="removeIcon"
             rounded="var(--origam-btn---border-radius-icon, 50%)"
-            flat
+            elevation="none"
             size="small"
             :disabled="disabled || readonly"
             @click.stop="handleRemove"

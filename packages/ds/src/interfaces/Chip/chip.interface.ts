@@ -33,6 +33,7 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ISizeProps } from '../Commons/size.interface'
 import type { ITypographyProps } from '../Commons/typography.interface'
 
+import type { TChipVariant } from '../../types/Chip/chip.type'
 import type { TIcon } from '../../types/Icon/icon.type'
 
 export interface IChipProps extends ICommonsComponentProps, IAdjacentProps, ITagProps, IColorProps, IBgColorProps, IRippleProps, IBorderProps, IRoundedProps, IPaddingProps, IMarginProps, IDensityProps, IDimensionProps, IGroupItemProps, ILinkProps, ISizeProps, IElevationProps, IActiveProps, IHoverProps, Pick<ITypographyProps, 'fontFamily' | 'fontSize' | 'fontWeight' | 'letterSpacing' | 'textTransform'>, ITonalProps {
@@ -47,6 +48,14 @@ export interface IChipProps extends ICommonsComponentProps, IAdjacentProps, ITag
     pill?: boolean
     text?: string
     modelValue?: boolean
+    /*********************************************************
+     * variant
+     *
+     * @description
+     * A props preset (`CHIP_VARIANT_PRESETS`): explicit props and theme
+     * defaults win over it. Unset, the chip renders as without the prop.
+     ********************************************************/
+    variant?: TChipVariant
 }
 
 /** Emits fired by `<OrigamChip>` — generic click, close button, group

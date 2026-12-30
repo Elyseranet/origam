@@ -306,6 +306,10 @@
 		--origam-empty-state---resolved-icon-color: var(--origam-color__text---secondary);
 	}
 
+	.origam-empty-state--intent-accent {
+		--origam-empty-state---resolved-icon-color: var(--origam-color__action--accent---fgSubtle);
+	}
+
 	.origam-empty-state--intent-success {
 		--origam-empty-state---resolved-icon-color: var(--origam-color__feedback--success---bg);
 	}
