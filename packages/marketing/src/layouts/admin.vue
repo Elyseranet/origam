@@ -84,6 +84,14 @@ async function handleLogout () {
                         data-cy="admin-nav-dashboard"
                     />
 
+                    <origam-list-item
+                        :title="t('admin.nav.home_text', 'Home page texts')"
+                        :prepend-icon="MDI_ICONS.PENCIL"
+                        :active="route.path === '/admin/home'"
+                        to="/admin/home"
+                        data-cy="admin-nav-home-text"
+                    />
+
                     <origam-divider class="admin-nav__divider" />
 
                     <origam-list-item

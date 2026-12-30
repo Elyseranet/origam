@@ -18,9 +18,10 @@ import { DocCategory } from '../server/db/entities/doc-category.entity'
 import { DocSyncRun } from '../server/db/entities/doc-sync-run.entity'
 import { DocMeta } from '../server/db/entities/doc-meta.entity'
 import { Theme } from '../server/db/entities/theme.entity'
+import { SiteText } from '../server/db/entities/site-text.entity'
 
 export const ENTITIES = [
     DocEntry, DocProp, DocValue, DocParam, DocReturn, DocEmit, DocSlot,
     DocExample, DocDirectiveArg, DocDirectiveModifier, DocRelation,
-    DocCategory, DocSyncRun, DocMeta, Theme,
+    DocCategory, DocSyncRun, DocMeta, Theme, SiteText,
 ]
