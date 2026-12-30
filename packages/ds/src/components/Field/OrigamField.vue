@@ -176,7 +176,6 @@
 	import { useDensity } from '../../composables/Commons/density.composable'
 	import { useLoader } from '../../composables/Commons/loader.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
-	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
 	import { useRtl } from '../../composables/Commons/rtl.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
@@ -185,6 +184,7 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTypography } from '../../composables/Commons/typography.composable'
 	import { useVariant } from '../../composables/Commons/variant.composable'
+	import { useVariantPreset } from '../../composables/Commons/variantPreset.composable'
 
 	import { IN_BROWSER } from '../../consts/Commons/commons.const'
 
@@ -398,14 +398,23 @@
 		return !props.singleLine && !!(props.label || slots.label)
 	})
 
-	const wasPropPassed = usePassedProps(props)
+	const {isPreset, toPresetStyles, wasPropPassed} = useVariantPreset(props)
+
+	/*********************************************************
+	 * Label excludes (#1011)
+	 *
+	 * @description
+	 * The variant preset's background belongs to the field surface: relayed to
+	 * the label, `filled` would paint its tint a second time behind the text.
+	 ********************************************************/
+	const labelExcludes = computed(() => ['text', 'class', 'style', 'id', ...(isPreset('bgColor') ? ['bgColor'] : [])])
 
 	/*********************************************************
 	 * Forwarded props
 	 ********************************************************/
 
 	const labelProps = computed(() => {
-		const defaultLabelProps = pickPassed(filterPropsOf(OrigamLabel, props, ['text', 'class', 'style', 'id']), wasPropPassed, OrigamLabel)
+		const defaultLabelProps = pickPassed(filterPropsOf(OrigamLabel, props, labelExcludes.value), wasPropPassed, OrigamLabel)
 
 		return {
 			class: ['origam-field__label'],
@@ -441,7 +450,7 @@
 		return !props.singleLine && !!(props.label || slots.floatingLabel)
 	})
 	const floatingLabelProps = computed(() => {
-		const defaultFloatingLabelProps = pickPassed(filterPropsOf(OrigamLabel, props, ['text', 'class', 'style', 'id']), wasPropPassed, OrigamLabel)
+		const defaultFloatingLabelProps = pickPassed(filterPropsOf(OrigamLabel, props, labelExcludes.value), wasPropPassed, OrigamLabel)
 
 		return {
 			class: ['origam-field__label', 'origam-field__label--floating'],
@@ -675,17 +684,22 @@
 	const {variantClasses} = useVariant(props)
 	const {sizeClasses} = useSize(props, 'origam-field', false)
 
-	// The `rounded` prop rounds the OUTER box (inline `border-radius` via
-	// useStyle), but the field's inner chrome (outline legs, per-corner radii)
-	// reads `--origam-field---border-radius` — which the prop never touched, so
-	// the outline corners stayed at the default and mismatched the box (themes
-	// had to force the var with `!important` hacks). Mirror the radius already
-	// resolved by `roundedStyles` into the component var so both stay in sync.
-	// (`shaped`/`shaped-invert` emit nothing here and stay SCSS-owned.)
+	/*********************************************************
+	 * fieldRadiusVarStyles
+	 *
+	 * @description
+	 * The `rounded` prop rounds the OUTER box (inline `border-radius` via
+	 * useStyle), but the field's inner chrome (outline legs, per-corner radii)
+	 * reads `--origam-field---border-radius`. Mirror the resolved radius into
+	 * that var so both stay in sync. (`shaped` / `shaped-invert` emit nothing
+	 * here and stay SCSS-owned.)
+	 *
+	 * @description
+	 * A preset radius (`filled`) is built FROM that var: `toPresetStyles`
+	 * renames it, so it is never mirrored back into its own input.
+	 ********************************************************/
 	const fieldRadiusVarStyles = computed(() => {
-		const declarations = roundedStyles.value as string[]
-		if (!Array.isArray(declarations)) return []
-		const radius = declarations.find(declaration => declaration.startsWith('border-radius:'))
+		const radius = toPresetStyles(roundedStyles.value).find(declaration => declaration.startsWith('border-radius:'))
 		if (!radius) return []
 		return [`--origam-field---border-radius: ${radius.slice('border-radius:'.length).trim()}`]
 	})
@@ -759,13 +773,25 @@
 		return vars
 	})
 
+	/*********************************************************
+	 * Variant preset (#1011)
+	 *
+	 * @description
+	 * What `FIELD_VARIANT_PRESETS` sets is written in
+	 * `--origam-field---preset-*` and painted by the base rule, at the weight
+	 * of a stylesheet. `color` stays inline: the base rule declares none.
+	 ********************************************************/
+	const surfaceStyles = computed(() => {
+		return colorStyles.value.flatMap(declaration => declaration.startsWith('color:') ? declaration : toPresetStyles(declaration))
+	})
+
 	const fieldStyles = computed(() => {
 		return [
-			colorStyles.value,
-			roundedStyles.value,
+			surfaceStyles.value,
+			toPresetStyles(roundedStyles.value),
 			fieldRadiusVarStyles.value,
 			fieldBorderVarStyles.value,
-			elevationStyles.value,
+			toPresetStyles(elevationStyles.value),
 			props.style
 		] as StyleValue
 	})
@@ -785,7 +811,7 @@
 				'origam-field--disabled': props.disabled,
 				'origam-field--dirty': props.dirty,
 				'origam-field--error': props.error,
-				'origam-field--has-background': !!props.bgColor,
+				'origam-field--has-background': !!props.bgColor && !isPreset('bgColor'),
 				'origam-field--inline': props.inline,
 				'origam-field--persistent-clear': props.persistentClear,
 				'origam-field--prepended': hasPrependInner.value,
@@ -902,7 +928,13 @@
 			font-size: var(--origam-field---font-size, 16px);
 			letter-spacing: var(--origam-field---letter-spacing, 0.009375em);
 			max-width: 100%;
-			border-radius: var(--origam-field---border-radius, 8px);
+			// #1011 — what the `variant` preset paints (`useVariantPreset`). `initial`: a nested field must not inherit its parent's.
+			--origam-field---preset-background-color: initial;
+			--origam-field---preset-border-radius: initial;
+			--origam-field---preset-box-shadow: initial;
+			background-color: var(--origam-field---preset-background-color, transparent);
+			border-radius: var(--origam-field---preset-border-radius, var(--origam-field---border-radius, 8px));
+			box-shadow: var(--origam-field---preset-box-shadow, none);
 			contain: layout;
 			flex: 1 0;
 			grid-area: control;
@@ -1345,9 +1377,9 @@
 		}
 
 		&--inline {
-			background-color: transparent;
+			background-color: var(--origam-field---preset-background-color, transparent);
 			padding-inline: var(--origam-field--inline---padding-inline, 4px);
-			border-radius: 0;
+			border-radius: var(--origam-field---preset-border-radius, 0);
 
 			#{$this}__outlines {
 				display: none;
@@ -1365,7 +1397,7 @@
 				min-height: unset;
 			}
 
-			box-shadow: none;
+			box-shadow: var(--origam-field---preset-box-shadow, none);
 
 			@media (hover: hover) {
 				&:hover:not(#{$this}--focused):not(#{$this}--disabled) {
@@ -1380,27 +1412,11 @@
 
 		&--variant {
 			&-solo {
-				/*
-				 * #595 — EFFONDREMENT d un repli fantome. Cette ligne lisait
-				 * `var(--origam-theme---elevation, var(RUNG2, ...))`. Mesure du
-				 * 2026-09-29 : `--origam-theme---elevation` a UNE SEULE
-				 * occurrence dans tout le depot — ce site de lecture. Aucune
-				 * feuille ne la declare, aucun composant ne l ecrit, et la
-				 * matrice runtime (`apply-theme.util.ts`) ne l emet pas non
-				 * plus. Le nom n est d ailleurs pas grammatical : `--origam-theme`
-				 * n est pas un bloc de composant. RUNG2
-				 * (`--origam-field--variant-solo---box-shadow`) est lui declare
-				 * light ET dark a `var(--origam-shadow---sm)` : c est lui qui
-				 * peignait, et qui peint toujours. Zero pixel deplace.
-				 */
-				box-shadow: var(--origam-field--variant-solo---box-shadow, var(--origam-shadow---sm));
 				border-color: transparent;
 				--origam-field__input---padding-top: var(--origam-field__input---padding-block-solo);
 			}
 
 			&-filled {
-				background: var(--origam-field--variant-filled---background-color, color-mix(in srgb, currentColor 12%, transparent));
-				border-radius: var(--origam-field---border-radius, 8px) var(--origam-field---border-radius, 8px) 0 0;
 				--origam-field__input---padding-top: var(--origam-field__input---padding-block-filled);
 
 				// #818 — meme correctif que les variantes `outlined` /
@@ -1437,7 +1453,6 @@
 			}
 
 			&-plain {
-				background: transparent;
 				--origam-field---border-width: 0px;
 
 				#{$this}__outlines {
@@ -1452,7 +1467,6 @@
 			&-outlined {
 				--origam-field---border-width: var(--origam-field---border-width-outlined, 1px);
 				--origam-field---border-opacity: var(--origam-field---border-opacity-outlined, .38);
-				background: var(--origam-field---background-color, var(--origam-field---variant-outlined-background-color, transparent));
 
 				#{$this}__outline {
 					/*********************************************************

@@ -19,6 +19,7 @@
     "audit:focus-ring": "node audit/focus-ring.audit.mjs",
     "audit:kbd-preset": "node audit/kbd-preset.audit.mjs",
     "audit:btn-preset": "node audit/btn-preset.audit.mjs",
+    "audit:field-preset": "node audit/field-preset.audit.mjs",
     "audit:btn-height": "node audit/btn-height.audit.mjs",
     "audit:blockquote-preset": "node audit/blockquote-preset.audit.mjs",
     "audit:skeleton-contrast": "node audit/skeleton-contrast.audit.mjs",

@@ -1708,6 +1708,7 @@ export type TTokenName =
   | '--origam-field--inline---padding-inline'
   | '--origam-field--variant-filled---background-color'
   | '--origam-field--variant-filled---border-opacity'
+  | '--origam-field--variant-filled---border-radius'
   | '--origam-field__clearable---margin-inline'
   | '--origam-field__clearable---opacity'
   | '--origam-field__clearable---opacity-visible'

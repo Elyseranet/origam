@@ -1574,6 +1574,8 @@
   --origam-field--inline---padding-inline: var(--origam-space---1);
   --origam-field--variant-filled---background-color: color-mix(in srgb, currentColor 12%, transparent);
   --origam-field--variant-filled---border-opacity: 0.42;
+  /* #1011 — `initial` : le repli par instance (`FIELD_VARIANT_PRESETS`) s'applique, un theme peut le surcharger. */
+  --origam-field--variant-filled---border-radius: initial;
   --origam-field---variant-outlined-background-color: rgba(0, 0, 0, 0);
   --origam-field__overlay---opacity: var(--origam-opacity---0);
   --origam-field__overlay---position: absolute;
