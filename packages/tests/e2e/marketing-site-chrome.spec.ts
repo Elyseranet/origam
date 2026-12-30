@@ -26,7 +26,11 @@ test.describe('chrome du site — desktop (#1516)', () => {
     await expect(page.locator('[data-cy="nav-mobile-trigger"]')).toBeHidden()
   })
 
-  test('le logo est servi en AVIF (fichier 2x pour toutes les densités), un seul est affiché et il suit le mode', async ({ page }) => {
+  test('le logo est un SVG vectoriel, un seul est affiché et ses couleurs suivent le mode', async ({ page, request }) => {
+    const svg = await (await request.get(`${BASE_URL}/brand/origam-horizontal.svg`)).text()
+    expect(svg).toContain('<path')
+    expect(svg).not.toMatch(/<image|base64/)
+
     for (const mode of ['light', 'dark'] as const) {
       await page.context().addCookies([{ name: 'origam-mode', value: mode, url: BASE_URL }])
       await page.goto(`${BASE_URL}/installation`, { waitUntil: 'load' })
@@ -38,8 +42,21 @@ test.describe('chrome du site — desktop (#1516)', () => {
       )
 
       expect(shown, `un seul logo visible en ${mode}`).toHaveLength(1)
-      expect(shown[0].src).toContain(`origam-horizontal-${mode}-2x.avif`)
+      expect(shown[0].src).toBe(`/brand/origam-horizontal.svg${mode === 'dark' ? '#dark' : ''}`)
       expect(shown[0].alt).toBeTruthy()
+
+      // Le fragment `#dark` doit vraiment recolorer : on lit un pixel du « O ».
+      const ink = await page.evaluate(async (src) => {
+        const img = new Image()
+        img.src = src
+        await img.decode()
+        const canvas = Object.assign(document.createElement('canvas'), { width: 855, height: 320 })
+        const ctx = canvas.getContext('2d')!
+        ctx.drawImage(img, 0, 0, 855, 320)
+        return [...ctx.getImageData(358, 122, 1, 1).data]
+      }, shown[0].src!)
+      expect(ink[3]).toBe(255)
+      expect(ink[0], `encre du logo en ${mode}`)[mode === 'dark' ? 'toBeGreaterThan' : 'toBeLessThan'](mode === 'dark' ? 230 : 60)
     }
   })
 
