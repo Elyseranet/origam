@@ -13,10 +13,10 @@
  * `related` ne lit QUE des relations stockées (`doc_relation`), dans les deux
  * sens — jamais de rapprochement par ressemblance de nom.
  *
- * Pas de `?locale=` : noms et slugs sont des identifiants de code, rien de
- * traduisible, donc rien à ajouter à la clé de cache.
+ * `?locale=` : la description des voisins prev / next est traduite côté
+ * serveur (#325), la locale entre donc dans la clé de cache.
  *
- * Cache : 5 min par kind:slug, comme les autres routes /api/reference/**.
+ * Cache : 5 min par kind:slug:locale, comme les autres routes /api/reference/**.
  */
 
 import { DocEntry } from '../../../../db/entities'
@@ -37,6 +37,8 @@ import {
 import type { ICatalogNeighbours } from '../../../../../interfaces/catalog-neighbours.interface'
 import type { TReferenceKind } from '../../../../../types/api-reference.type'
 
+import { localizeReference } from '../../../../../utils/doc-translation.util'
+import { resolveLocale } from '../../../../../utils/reference-locale.util'
 import { useDb } from '../../../../../utils/db.util'
 import { assertKind, assertSlug } from '../../../../../utils/reference-validation.util'
 export default defineCachedEventHandler(
@@ -72,12 +74,14 @@ export default defineCachedEventHandler(
         // La catégorie effective de la fiche (celle de l'index), pas la catégorie source.
         const category = groupOf(categoryKind, rows.find(r => r.slug === slug) ?? entry)
 
+        await localizeReference(db, kind, [prev, next].filter(card => card !== null), resolveLocale(getQuery(event).locale))
+
         return { category, prev, next, related }
     },
     {
         maxAge: REFERENCE_CACHE_TTL_SECONDS,
         name: REFERENCE_CACHE_NAMES.neighbours,
         getKey: (event) =>
-            referenceNeighboursCacheKey(getRouterParam(event, 'kind') ?? '', getRouterParam(event, 'slug') ?? ''),
+            referenceNeighboursCacheKey(getRouterParam(event, 'kind') ?? '', getRouterParam(event, 'slug') ?? '', resolveLocale(getQuery(event).locale)),
     },
 )

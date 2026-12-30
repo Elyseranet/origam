@@ -30,9 +30,10 @@
 //   - NON-FATAL : une base non configurée ou injoignable ne fait pas planter le
 //     serveur — le site tourne et /api/health reflète l'état (db.ok).
 
-import { BOOTSTRAP_LOCK_KEY, DB_ENV, DOC_KINDS, DOC_META_KEYS, DOC_SAMPLE } from '../../consts/db.const'
+import { BOOTSTRAP_LOCK_KEY, DB_ENV, DOC_KINDS, DOC_META_KEYS, DOC_SAMPLE, DOC_TRANSLATION_LOCALES } from '../../consts/db.const'
 import { DocSyncRun } from '../db/entities'
 import { fixtureHash, readMeta, syncDocCategories, syncFixtures, writeMeta } from '../../utils/doc-fixture-sync.util'
+import { seedDocTranslations } from '../../utils/doc-translation.util'
 import { resolveSamplePercent, sampleFixtureRecords } from '../../utils/doc-fixture-sample.util'
 
 import { ensureDatabase, resolveWorktreeDb } from '../db/worktree-db.mjs'
@@ -86,6 +87,19 @@ export default defineNitroPlugin(async () => {
         if (!reg[0].t) {
             console.info('[db-bootstrap] schéma pas encore prêt (init concurrente) — une autre instance s\'en charge.')
             return
+        }
+
+        // Traductions de la doc (#325) : upsert idempotent à chaque boot, hors du gate par hash (qui ne
+        // couvre que les fixtures) ; un échec ne bloque pas le sync.
+        for (const locale of DOC_TRANSLATION_LOCALES) {
+            try {
+                const text = toText(await useStorage('assets:db-seed').getItemRaw(`doc-translation.${locale}.json`))
+                if (!text) continue
+                const written = await seedDocTranslations(ds, locale, JSON.parse(text))
+                if (written) console.info(`[db-bootstrap] traductions ${locale} : ${written} ligne(s) écrite(s).`)
+            } catch (err) {
+                console.error(`[db-bootstrap] traductions ${locale} non chargées :`, err instanceof Error ? err.message : err)
+            }
         }
 
         // ── Gate par hash de contenu des fixtures embarquées ─────────────────

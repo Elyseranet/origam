@@ -19,6 +19,7 @@
     "docs:dump": "tsx --tsconfig ./tsconfig.typeorm.json scripts/dump-db-fixture.mjs",
     "docs:dump:sql": "tsx --tsconfig ./tsconfig.typeorm.json scripts/dump-db-seed-sql.mjs",
     "docs:playgrounds": "tsx --tsconfig ./tsconfig.typeorm.json scripts/generate-playgrounds.mjs",
+    "docs:translations": "tsx --tsconfig ./tsconfig.typeorm.json scripts/report-doc-translations.mjs",
     "docs:seed": "tsx --tsconfig ./tsconfig.typeorm.json scripts/generate-api-docs.mjs --seed",
     "db:import": "npm run db:migrate && tsx --tsconfig ./tsconfig.typeorm.json scripts/generate-api-docs.mjs --seed --sample=100",
     "db:import:dev": "npm run db:migrate && tsx --tsconfig ./tsconfig.typeorm.json scripts/generate-api-docs.mjs --seed --sample=20",

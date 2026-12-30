@@ -7,10 +7,9 @@ import { onBeforeUpdate, ref } from 'vue'
  * useRefs
  *
  * @description
- * Collecte un tableau de template refs pour une liste `v-for` (`:ref`
- * pointant vers `(e) => updateRef(e, index)`) — pattern standard pour
- * recuperer les instances/elements enfants d'une boucle dans un ordre
- * stable.
+ * Collects an array of template refs for a `v-for` list (`:ref` pointing to
+ * `(e) => updateRef(e, index)`) — the standard pattern to retrieve the child
+ * instances or elements of a loop in a stable order.
  *
  * @description
  * Le tableau est REINITIALISE a vide a chaque `onBeforeUpdate`, puis Vue

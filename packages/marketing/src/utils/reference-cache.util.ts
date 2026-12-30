@@ -58,8 +58,8 @@ export function referenceCategoryTilesCacheKey (kind: string): string {
 }
 
 /** Clé de `reference-neighbours`. */
-export function referenceNeighboursCacheKey (kind: string, slug: string): string {
-    return `${REFERENCE_CACHE_FORMAT_VERSION}:neighbours:${kind}:${slug}`
+export function referenceNeighboursCacheKey (kind: string, slug: string, locale: string): string {
+    return `${REFERENCE_CACHE_FORMAT_VERSION}:neighbours:${kind}:${slug}:${locale}`
 }
 
 /**

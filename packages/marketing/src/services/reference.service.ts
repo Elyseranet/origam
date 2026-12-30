@@ -22,8 +22,8 @@ export class ReferenceService extends BaseService {
         return this.request<string[]>(`/reference/categories/${kind}`)
     }
 
-    getNeighbours (kind: TReferenceKind, slug: string): Promise<ICatalogNeighbours> {
-        return this.request<ICatalogNeighbours>(`/reference/neighbours/${kind}/${slug}`)
+    getNeighbours (kind: TReferenceKind, slug: string, query: TServiceQuery = {}): Promise<ICatalogNeighbours> {
+        return this.request<ICatalogNeighbours>(`/reference/neighbours/${kind}/${slug}`, { query })
     }
 }
 

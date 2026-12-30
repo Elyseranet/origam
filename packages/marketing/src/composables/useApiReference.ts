@@ -194,19 +194,21 @@ export function useReferenceCategoryTiles(kind: TReferenceKind) {
  * ne se rendent pas — la fiche, elle, reste lisible. La clé est partagée par
  * tous les blocs de la page : un seul aller-réseau.
  *
- * Ne transmet PAS `?locale=` : noms et slugs sont des identifiants de code.
+ * `?locale=` : la description des voisins arrive traduite (#325).
  */
 export function useCatalogNeighbours(
     kind: TReferenceKind,
     slug: Ref<string | null | undefined> | ComputedRef<string | null | undefined>,
 ) {
+    const { locale } = useI18n()
+
     return useAsyncData<ICatalogNeighbours | null>(
-        () => `neighbours:${kind}:${slug.value ?? '__skip'}`,
+        () => `neighbours:${kind}:${slug.value ?? '__skip'}:${locale.value}`,
         async () => {
             if (!slug.value) return null
 
-            return await referenceService.getNeighbours(kind, slug.value)
+            return await referenceService.getNeighbours(kind, slug.value, { locale: locale.value })
         },
-        { watch: [slug], default: () => null },
+        { watch: [slug, locale], default: () => null },
     )
 }

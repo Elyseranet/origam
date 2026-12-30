@@ -20,8 +20,7 @@
  *   ?locale=<string>          locale for descriptionFallback resolution (ADR #325).
  *                             Validated against I18N_LOCALE_CODES; missing/unknown
  *                             values silently fall back to DEFAULT_LOCALE — never a 4xx.
- *                             Reaches reference-mappers.ts (signature only for now —
- *                             resolving the translated value is ticket 4, not this one).
+ *                             Descriptions are translated from doc_translation (#325).
  *
  * Every entry (all kinds) also carries ICatalogEntryExtras (#1680, mosaic lists): effective
  * `category` (derived for composables), `tileCols` / `tileRows`, distinct `usedByComponentCount`,
@@ -53,9 +52,9 @@ import { CATALOG_DERIVED_CATEGORY_KINDS } from '../../../consts/catalog-api-cate
 import { resolveEntryCategory } from '../../../utils/catalog-category.util'
 import { buildEntryExtras } from '../../../utils/catalog-entry-extras.util'
 import { resolveLocale } from '../../../utils/reference-locale.util'
+import { localizeReference } from '../../../utils/doc-translation.util'
 import { mapComponentEntry, mapComposableEntry, mapConstEntry, mapDirectiveCatalogEntry, mapEnumEntry, mapInterfaceEntry, mapTypeEntry, mapUtilEntry } from '../../../utils/reference-mappers.util'
 import type { TDescriptionsBySlug } from '../../../types/api-reference.type'
-import type { TLocaleCode } from '../../../types/i18n.type'
 
 import { useDb } from '../../../utils/db.util'
 import { assertKind } from '../../../utils/reference-validation.util'
@@ -99,10 +98,10 @@ export default defineCachedEventHandler(
         // ─── Kinds with relation data in the catalog ───────────────────────
 
         if (kind === 'component' && includePropSurface) {
-            return buildComponentThemeCatalog(db, entries)
+            return localizeReference(db, kind, await buildComponentThemeCatalog(db, entries), locale)
         }
 
-        const mapped = await buildCatalog(db, kind, entries, locale)
+        const mapped = await localizeReference(db, kind, await buildCatalog(db, kind, entries), locale)
         const measures = await fetchCatalogMeasures(db, kind, entries)
         const componentCategories = CATALOG_DERIVED_CATEGORY_KINDS.includes(kind) ? await fetchComponentCategoryMap(db) : new Map<string, string>()
 
@@ -137,18 +136,18 @@ export default defineCachedEventHandler(
 )
 
 /** Entrées mappées, dans l'ordre de `entries` — l'index sert à rapprocher chaque ligne de ses mesures. */
-async function buildCatalog (db: any, kind: string, entries: any[], locale: TLocaleCode): Promise<any[]> {
-    if (kind === 'component') return buildComponentCatalog(db, entries, locale)
-    if (kind === 'composable') return buildRelatedCatalog(db, entries, mapComposableEntry, locale) as Promise<any[]>
-    if (kind === 'util') return buildRelatedCatalog(db, entries, mapUtilEntry, locale) as Promise<any[]>
+async function buildCatalog (db: any, kind: string, entries: any[]): Promise<any[]> {
+    if (kind === 'component') return buildComponentCatalog(db, entries)
+    if (kind === 'composable') return buildRelatedCatalog(db, entries, mapComposableEntry) as Promise<any[]>
+    if (kind === 'util') return buildRelatedCatalog(db, entries, mapUtilEntry) as Promise<any[]>
 
     return entries.map((e: any) => {
         switch (kind) {
-            case 'const': return mapConstEntry(e, locale)
-            case 'directive': return mapDirectiveCatalogEntry(e, locale)
-            case 'enum': return mapEnumEntry(e, locale)
-            case 'interface': return mapInterfaceEntry(e, locale)
-            case 'type': return mapTypeEntry(e, locale)
+            case 'const': return mapConstEntry(e)
+            case 'directive': return mapDirectiveCatalogEntry(e)
+            case 'enum': return mapEnumEntry(e)
+            case 'interface': return mapInterfaceEntry(e)
+            case 'type': return mapTypeEntry(e)
             default: return { slug: e.slug, name: e.name }
         }
     })
@@ -160,7 +159,7 @@ async function buildCatalog (db: any, kind: string, entries: any[], locale: TLoc
  * Component catalog: includes IComponentFamilyMember[] for each entry.
  * Two extra queries: family relations + family member descriptions.
  */
-async function buildComponentCatalog (db: any, entries: any[], locale: TLocaleCode) {
+async function buildComponentCatalog (db: any, entries: any[]) {
     const ids = entries.map((e: any) => e.id as string)
 
     const familyRels: any[] = ids.length > 0
@@ -205,7 +204,7 @@ async function buildComponentCatalog (db: any, entries: any[], locale: TLocaleCo
     }
 
     return entries.map((e: any) =>
-        mapComponentEntry(e, familyByEntryId.get(e.id) ?? [], locale),
+        mapComponentEntry(e, familyByEntryId.get(e.id) ?? []),
     )
 }
 
@@ -339,8 +338,7 @@ async function resolvePropTypeValues (db: any, propRows: any[]): Promise<Map<str
 async function buildRelatedCatalog (
     db: any,
     entries: any[],
-    mapper: (row: any, related: string[], locale: TLocaleCode) => unknown,
-    locale: TLocaleCode,
+    mapper: (row: any, related: string[]) => unknown,
 ) {
     const ids = entries.map((e: any) => e.id as string)
 
@@ -360,5 +358,5 @@ async function buildRelatedCatalog (
         relatedByEntryId.set(rel.entry_id, list)
     }
 
-    return entries.map((e: any) => mapper(e, relatedByEntryId.get(e.id) ?? [], locale))
+    return entries.map((e: any) => mapper(e, relatedByEntryId.get(e.id) ?? []))
 }
