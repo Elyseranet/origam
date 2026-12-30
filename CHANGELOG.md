@@ -16,6 +16,30 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.53.0] - 2026-12-30
+
+### ⚠️ BREAKING — la prop `flat` d'`OrigamBtn` est retirée
+
+`flat` était dépréciée. Elle disparaît avec la classe `origam-btn--flat` (#2063). Utiliser `elevation="none"`, qui retire l'ombre sans changer le variant.
+
+### ⚠️ BREAKING — trois variables CSS de l'image d'`OrigamAppBar` sont retirées
+
+`--origam-app-bar__img---height`, `--origam-app-bar__img---width` et `--origam-app-bar__img---object-fit` ne réglaient aucun élément rendu (#2064).
+
+### Added
+- `OrigamRadioGroup` : la prop `segmented` affiche les choix côte à côte dans une piste, en CSS seul. Les radios natives restent, donc le choix marche avant l'hydratation et sans JavaScript (#1127).
+- `OrigamChip` : la prop `variant` (`flat`, `tonal`, `outlined`, `text`, `status`), un preset de props qu'un thème peut redéfinir. Sans elle, le rendu ne change pas (#1116).
+- L'intention `accent` (soleil `#FFC529`) et les utilitaires `.origam--color-accent` et `.origam--bg-accent`. En mode clair, les marques fines (slider, timeline, jauge, graphiques) prennent l'or foncé `#987428` (#1522).
+- `OrigamBottomNav` : les jetons `--origam-bottom-nav__icon---letter-spacing` et `--origam-bottom-nav__icon---margin-inline-start` (#277).
+
+### Fixed
+- `OrigamAppBar` : les variables `--origam-app-bar---*` agissent (#2064).
+- `OrigamAppBar` : le layout réserve la hauteur réelle de la barre, quelle que soit la façon de la régler. Avant, il réservait toujours 56 px (#2065).
+- `OrigamBottomNav` : la pastille de l'item actif s'affiche aussi en mode `horizontal` et sur les boutons `stacked`, en 64x32 px (#277).
+
+### Changed
+- La bibliothèque est compilée avec Vue 3.5.48. La plage déclarée (`^3.5.0`) ne change pas.
+
 ## [2.52.0] - 2026-12-25
 
 ### ⚠️ BREAKING — le `variant` d'`OrigamBtn` et d'`OrigamBtnGroup` est un preset de props

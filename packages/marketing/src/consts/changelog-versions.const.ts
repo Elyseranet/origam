@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.53.0',
+        date: '2026-12-30',
+        type: 'minor',
+        breaking: true,
+        summaryKey: 'changelog.versions.v2530.summary',
+        summaryFallback: '4 additions, 1 change, 3 fixes and 2 breaking or removed items. See the full changelog for detail.',
+        highlights: [
+            { type: 'deprecated', textKey: 'changelog.versions.v2530.h1', textFallback: 'la prop flat d\'OrigamBtn est retirée' },
+            { type: 'deprecated', textKey: 'changelog.versions.v2530.h2', textFallback: 'trois variables CSS de l\'image d\'OrigamAppBar sont retirées' },
+            { type: 'added', textKey: 'changelog.versions.v2530.h3', textFallback: 'OrigamRadioGroup : la prop segmented affiche les choix côte à côte dans une piste, en CSS seul.' },
+            { type: 'fixed', textKey: 'changelog.versions.v2530.h4', textFallback: 'OrigamAppBar : les variables --origam-app-bar---* agissent (#2064).' },
+            { type: 'changed', textKey: 'changelog.versions.v2530.h5', textFallback: 'La bibliothèque est compilée avec Vue 3.5.48.' },
+            { type: 'added', textKey: 'changelog.versions.v2530.h6', textFallback: 'OrigamChip : la prop variant (flat, tonal, outlined, text, status), un preset de props qu\'un thème peut redéfinir.' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.52.0',
         date: '2026-12-25',
         type: 'minor',
