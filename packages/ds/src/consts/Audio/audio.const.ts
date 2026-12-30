@@ -1,4 +1,4 @@
-import { AUDIO_VARIANT, COVER_POSITION } from '../../enums/Audio/audio.enum'
+import { AUDIO_LAYOUT, COVER_POSITION } from '../../enums/Audio/audio.enum'
 import { POSITION } from '../../enums/Commons/position.enum'
 
 /*********************************************************
@@ -36,7 +36,7 @@ export const AUDIO_ANALYSER_FFT_SIZE = 256
  ********************************************************/
 export const AUDIO_DEFAULTS = {
     tag: 'div',
-    variant: AUDIO_VARIANT.EXPANDED,
+    layout: AUDIO_LAYOUT.EXPANDED,
     coverPosition: COVER_POSITION.LEFT,
     position: POSITION.RELATIVE,
     autoplay: false,

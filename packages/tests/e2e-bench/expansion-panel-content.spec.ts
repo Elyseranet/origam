@@ -203,7 +203,7 @@ test.describe('OrigamExpansionPanelContent — loading skeleton (#1073 lot 2b, V
         await expect(content).toBeVisible({ timeout: 12000 })
 
         await expect(content.locator('.origam-skeleton-group')).toHaveCount(1)
-        await expect(content.locator('.origam-skeleton--text')).toHaveCount(3)
+        await expect(content.locator('.origam-skeleton--shape-text')).toHaveCount(3)
         await expect(content.locator('[role="status"]')).toHaveCount(1)
         const hidden = await content.locator('.origam-skeleton').evaluateAll(
             (els) => els.every((el) => el.getAttribute('aria-hidden') === 'true')

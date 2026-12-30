@@ -35,7 +35,8 @@
                 "interface": "Interfaces",
                 "type": "Types",
                 "util": "Utils"
-            }
+            },
+            "home_text": "Home page texts"
         },
         "login": {
             "title": "Admin area",
@@ -118,6 +119,22 @@
             "status_success": "Success",
             "status_failed": "Failed",
             "no_runs": "No sync runs yet."
+        },
+        "site_text": {
+            "title": "Home page texts",
+            "subtitle": "A saved text replaces the one from the language file, for that language only.",
+            "save": "Save",
+            "save_label": "Save {field}",
+            "reset": "Reset",
+            "reset_label": "Reset {field} to the original text",
+            "saved": "Saved",
+            "restored": "Original text restored",
+            "error_load": "The texts could not be loaded. Check the database and your session.",
+            "error_unknown_key": "This text can no longer be edited. Reload the page.",
+            "error_empty": "The text cannot be empty.",
+            "error_too_long": "The text is limited to 1000 characters.",
+            "error_placeholder_missing": "Keep every value in braces from the original text.",
+            "error_server": "Saving failed. Try again."
         }
     },
     "brand": {
@@ -1093,9 +1110,7 @@
             "description": "97 component families, from forms to charts, and a Nuxt module in the same package. A theme is one object: written once, applied to the whole catalogue.",
             "cta_start": "Install",
             "cta_github": "View on GitHub",
-            "ctas_label": "Hero calls to action",
-            "proof": "MIT license · Vue 3.5+ · Nuxt module included",
-            "install": "npm i origam"
+            "ctas_label": "Hero calls to action"
         },
         "benefits": {
             "label": "Why Origam",
@@ -1147,13 +1162,10 @@
             "chip_material": "Material",
             "chip_ecom": "Ecom",
             "chip_apple": "Apple",
-            "tooling_label": "Tooling",
             "tooling_theming": "→ props first, whole catalogue",
             "tooling_tokens": "→ plain CSS/SCSS tokens, no build step",
             "preview_light": "light.json",
             "preview_dark": "dark.json",
-            "preview_brand_a": "brand-a.json",
-            "preview_brand_b": "brand-b.json",
             "preview_open": "Customize",
             "preview_open_aria": "Customize the {theme} theme in the Theme Builder",
             "actions_label": "Open the Theme Builder",

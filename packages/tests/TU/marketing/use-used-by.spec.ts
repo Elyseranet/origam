@@ -4,13 +4,16 @@
  * n'est couverte que par une donnée fabriquée ici.
  */
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, nextTick, ref } from 'vue'
 import { createI18n } from 'vue-i18n'
 
 import en from '../../../marketing/src/assets/locales/en.json'
 import fr from '../../../marketing/src/assets/locales/fr.json'
 import { useUsedBy } from '~/composables/useUsedBy'
+
+// `useT` lit les textes surchargés (#1544) dans un `useState` de Nuxt, absent hors Nuxt.
+vi.stubGlobal('useState', (_key: string, init: () => unknown) => ref(init()))
 
 const make = (n: number) => ref(Array.from({ length: n }, (_, i) => i))
 

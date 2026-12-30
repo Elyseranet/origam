@@ -15,7 +15,6 @@
 
       <origam-sheet
         tag="div"
-        rounded="2xl"
         bg-color="var(--origam-color__surface---sunken)"
         class="home-playground__block"
       >
@@ -26,7 +25,6 @@
           <origam-code
             :code="snippet"
             lang="vue"
-            rounded="xl"
             class="home-playground__code"
             data-cy="playground-code"
           >
@@ -56,8 +54,6 @@
 
         <origam-sheet
           tag="div"
-          rounded="2xl"
-          elevation="sm"
           bg-color="var(--origam-color__surface---raised)"
           class="home-playground__variants"
           data-cy="playground-preview"

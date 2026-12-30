@@ -5,8 +5,8 @@
   "label": "Audio",
   "props": [
     {
-      "name": "variant",
-      "label": "variant",
+      "name": "layout",
+      "label": "layout",
       "tsType": "\"expanded\" | \"compact\" | \"normal\" | \"minimal\" | undefined",
       "runtimeType": null,
       "required": false,
@@ -19,7 +19,7 @@
         "minimal"
       ],
       "control": "select",
-      "description": "Visual variant of the audio surface.\n\n- `'expanded'` — full Stemtracks studio strip: 96 px cover,\n                 title / artist / album header, waveform mini\n                 scrubber above the transport row.\n- `'compact'`  — slim transport-only dock: 48 px cover, inline\n                 metadata, no waveform, transport row only.\n\nLegacy `'normal'` / `'minimal'` alias values remain accepted for\nbackward compatibility and resolve to `'expanded'` / `'compact'`.",
+      "description": "Layout of the audio surface: a structural discriminant (ADR-005,\nfamily B), not a props preset.\n\n- `'expanded'` — full Stemtracks studio strip: 96 px cover,\n                 title / artist / album header, waveform mini\n                 scrubber above the transport row.\n- `'compact'`  — slim transport-only dock: 48 px cover, inline\n                 metadata, no waveform, transport row only.\n\nLegacy `'normal'` / `'minimal'` alias values remain accepted for\nbackward compatibility and resolve to `'expanded'` / `'compact'`.",
       "source": "types"
     },
     {

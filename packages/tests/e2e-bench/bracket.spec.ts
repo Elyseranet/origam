@@ -3,13 +3,13 @@ import { benchEvents, instance, openBench, setProps } from './_support/bench'
 import { DOUBLE_ELIM_4, ROUND_ROBIN_4, SINGLE_ELIM_4, SINGLE_ELIM_8 } from './_support/bracket-data'
 
 /**
- * OrigamBracket — runtime probes for every prop / variant exposed by the story.
+ * OrigamBracket — runtime probes for every prop / type exposed by the story.
  * Each block targets one orthogonal facet:
  *
  *   - Default: the bracket mounts with the ARIA contract (`role="region"`,
  *     `aria-label`, each round becomes a `role="group"` with `aria-labelledby`
  *     pointing at its title heading).
- *   - Variant: the tree DOM (`__tree`) for tree variants vs the table DOM
+ *   - Type: the tree DOM (`__tree`) for tree types vs the table DOM
  *     (`__round-robin`) for round-robin.
  *   - Direction / Density: the modifier class flips with the prop.
  *   - Slot — match / competitor: custom DOM emitted by the consumer appears in
@@ -25,7 +25,7 @@ import { DOUBLE_ELIM_4, ROUND_ROBIN_4, SINGLE_ELIM_4, SINGLE_ELIM_8 } from './_s
 const SHELL = 'display: flex; flex-direction: column; gap: 24px; padding: 16px; overflow: auto'
 
 const designScene = () => instance('OrigamBracket', {
-    rounds: DOUBLE_ELIM_4, variant: 'double-elimination', direction: 'horizontal', color: 'primary',
+    rounds: DOUBLE_ELIM_4, type: 'double-elimination', direction: 'horizontal', color: 'primary',
     showRoundTitles: true, showScores: true, showSeed: false
 }, { id: 'bracket' })
 
@@ -33,7 +33,7 @@ const playgroundScene = () => instance('html:div', { style: SHELL, 'data-cy': 'b
     id: 'shell',
     children: {
         default: [instance('OrigamBracket', {
-            rounds: SINGLE_ELIM_8, variant: 'single-elimination', direction: 'horizontal', density: 'default', color: 'primary',
+            rounds: SINGLE_ELIM_8, type: 'single-elimination', direction: 'horizontal', density: 'default', color: 'primary',
             showRoundTitles: true, showScores: true, showSeed: false, interactive: true, 'data-cy': 'bracket-playground-host'
         }, { id: 'bracket' })]
     }
@@ -91,34 +91,34 @@ test.describe('OrigamBracket — ARIA contract (Playground)', () => {
     })
 })
 
-// "variant" / "direction" / "density" are single dynamic controls on the "Design"
+// "type" / "direction" / "density" are single dynamic controls on the "Design"
 // Variant (one bracket rendered at a time): each test drives the prop through its
 // values sequentially, on the mounted instance, using the structural `.origam-bracket` anchor.
 
-test.describe('OrigamBracket — variant', () => {
+test.describe('OrigamBracket — type', () => {
     test('tree DOM for single/double-elim, table DOM for round-robin', async ({ page }) => {
         await openBench(page, designScene())
         const bracket = page.locator('.origam-bracket').first()
 
-        await setProps(page, 'bracket', { variant: 'single-elimination', rounds: SINGLE_ELIM_4 })
+        await setProps(page, 'bracket', { type: 'single-elimination', rounds: SINGLE_ELIM_4 })
         await expect(bracket).toBeVisible()
-        await expect.poll(() => classOf(page)).toContain('origam-bracket--variant-single-elimination')
+        await expect.poll(() => classOf(page)).toContain('origam-bracket--type-single-elimination')
         await expect(bracket.locator('.origam-bracket__tree')).toHaveCount(1)
 
-        await setProps(page, 'bracket', { variant: 'double-elimination', rounds: DOUBLE_ELIM_4 })
-        await expect.poll(() => classOf(page)).toContain('origam-bracket--variant-double-elimination')
+        await setProps(page, 'bracket', { type: 'double-elimination', rounds: DOUBLE_ELIM_4 })
+        await expect.poll(() => classOf(page)).toContain('origam-bracket--type-double-elimination')
         // Double-elimination's own wrapper is `.origam-bracket__double`, NOT
         // `.origam-bracket__tree`: the Histoire test never asserted the `__tree` count on double.
 
-        await setProps(page, 'bracket', { variant: 'round-robin', rounds: ROUND_ROBIN_4 })
-        await expect.poll(() => classOf(page)).toContain('origam-bracket--variant-round-robin')
+        await setProps(page, 'bracket', { type: 'round-robin', rounds: ROUND_ROBIN_4 })
+        await expect.poll(() => classOf(page)).toContain('origam-bracket--type-round-robin')
         // Round-robin uses a table-like DOM (no tree wrapper).
         await expect(bracket.locator('.origam-bracket__tree')).toHaveCount(0)
         await expect(bracket.locator('.origam-bracket__round-robin')).toHaveCount(1)
     })
 
     test('double-elimination groups winner / loser / grand-final in order', async ({ page }) => {
-        // "Design"'s init-state already sets variant: DOUBLE_ELIMINATION.
+        // "Design"'s init-state already sets type: DOUBLE_ELIMINATION.
         await openBench(page, designScene())
 
         const bracket = page.locator('.origam-bracket').first()

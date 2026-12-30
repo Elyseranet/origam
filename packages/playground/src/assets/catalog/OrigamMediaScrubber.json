@@ -345,15 +345,15 @@
   ],
   "events": [
     {
-      "name": "hover",
-      "label": "hover",
-      "payloadType": "[value: number | null]",
-      "source": "types"
-    },
-    {
       "name": "update:modelValue",
       "label": "update:modelValue",
       "payloadType": "[value: number]",
+      "source": "types"
+    },
+    {
+      "name": "hover",
+      "label": "hover",
+      "payloadType": "[value: number | null]",
       "source": "types"
     },
     {

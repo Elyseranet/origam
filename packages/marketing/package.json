@@ -19,6 +19,7 @@
     "docs:dump": "tsx --tsconfig ./tsconfig.typeorm.json scripts/dump-db-fixture.mjs",
     "docs:dump:sql": "tsx --tsconfig ./tsconfig.typeorm.json scripts/dump-db-seed-sql.mjs",
     "docs:playgrounds": "tsx --tsconfig ./tsconfig.typeorm.json scripts/generate-playgrounds.mjs",
+    "docs:translations": "tsx --tsconfig ./tsconfig.typeorm.json scripts/report-doc-translations.mjs",
     "docs:seed": "tsx --tsconfig ./tsconfig.typeorm.json scripts/generate-api-docs.mjs --seed",
     "db:import": "npm run db:migrate && tsx --tsconfig ./tsconfig.typeorm.json scripts/generate-api-docs.mjs --seed --sample=100",
     "db:import:dev": "npm run db:migrate && tsx --tsconfig ./tsconfig.typeorm.json scripts/generate-api-docs.mjs --seed --sample=20",
@@ -61,7 +62,7 @@
     "typeorm-naming-strategies": "4.1.0",
     "vue": "3.5.48",
     "vue-i18n": "^11.4.22",
-    "vue-router": "^5.7.5"
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
     "@vue/compiler-dom": "3.5.48",

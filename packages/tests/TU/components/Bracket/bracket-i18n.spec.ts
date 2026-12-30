@@ -24,7 +24,7 @@ import OrigamBracketMatch from '@origam/components/Bracket/OrigamBracketMatch.vu
 import { createOrigam } from '@origam/origam'
 
 import { BRACKET_MATCH_STATUS } from '@origam/enums'
-import { BRACKET_VARIANT } from '@origam/enums'
+import { BRACKET_TYPE } from '@origam/enums'
 
 function mountCompetitor (props: Record<string, unknown>, locale = 'en') {
     return mount(OrigamBracketCompetitor, {
@@ -130,7 +130,7 @@ describe('OrigamBracketMatch — libellés de statut traduits (C8)', () => {
     })
 })
 
-// Trouvé en réparant, absent du classeur : `describeRoundRobinCell` (variant
+// Trouvé en réparant, absent du classeur : `describeRoundRobinCell` (type
 // round-robin) construit trois libellés d'aria-label directement en anglais
 // en dur — non couverts par le correctif #388 ci-dessus, qui ne portait que
 // sur `OrigamBracket` (aria-label racine + labels winners/losers),
@@ -154,7 +154,7 @@ describe('OrigamBracket (round-robin) — libellés de cellule traduits (C8, hor
     ]
 
     it('la cellule diagonale (compétiteur contre lui-même) est traduite', () => {
-        const fr = mountBracket({ variant: BRACKET_VARIANT.ROUND_ROBIN, rounds: ROUND_ROBIN_ROUNDS }, 'fr')
+        const fr = mountBracket({ type: BRACKET_TYPE.ROUND_ROBIN, rounds: ROUND_ROBIN_ROUNDS }, 'fr')
         const diag = fr.find('.origam-bracket__rr-cell--diag')
 
         expect(diag.attributes('aria-label')).toBe('Alice contre soi-même, non applicable')
@@ -163,7 +163,7 @@ describe('OrigamBracket (round-robin) — libellés de cellule traduits (C8, hor
 
     it('la cellule sans match est traduite', () => {
         const fr = mountBracket({
-            variant: BRACKET_VARIANT.ROUND_ROBIN,
+            type: BRACKET_TYPE.ROUND_ROBIN,
             rounds: [{
                 id: 'r1',
                 title: 'Round robin',
@@ -182,7 +182,7 @@ describe('OrigamBracket (round-robin) — libellés de cellule traduits (C8, hor
     })
 
     it('la cellule avec match rendu (score compris) est traduite', () => {
-        const fr = mountBracket({ variant: BRACKET_VARIANT.ROUND_ROBIN, rounds: ROUND_ROBIN_ROUNDS }, 'fr')
+        const fr = mountBracket({ type: BRACKET_TYPE.ROUND_ROBIN, rounds: ROUND_ROBIN_ROUNDS }, 'fr')
         const cells = fr.findAll('.origam-bracket__rr-cell')
         const scored = cells.find(c => c.attributes('aria-label')?.includes('score 2'))
 

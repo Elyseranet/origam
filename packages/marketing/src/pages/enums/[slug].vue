@@ -36,7 +36,6 @@
         <origam-btn
           href="/enums"
           prepend-icon="mdi-arrow-left"
-          variant="tonal"
           color="primary"
           data-cy="enum-not-found-back"
         >
@@ -154,7 +153,6 @@
               <origam-chip
                 v-if="item.value"
                 size="x-small"
-                variant="tonal"
                 color="primary"
                 :border="0"
                 class="enum-values__value"

@@ -108,14 +108,15 @@ export const ecomLightTheme: IOrigamTheme = {
             sm: '0px 2px 4px 0px rgba(225, 29, 72, 0.08), 0px 1px 2px -1px rgba(0, 0, 0, 0.04)',
             md: '0px 4px 12px 0px rgba(225, 29, 72, 0.10), 0px 1px 3px 0px rgba(0, 0, 0, 0.06)',
             lg: '0px 8px 20px 0px rgba(225, 29, 72, 0.12), 0px 2px 6px -1px rgba(0, 0, 0, 0.08)',
-            xl: '0px 12px 32px 0px rgba(225, 29, 72, 0.15), 0px 4px 10px -2px rgba(0, 0, 0, 0.10)'
+            xl: '0px 12px 32px 0px rgba(225, 29, 72, 0.15), 0px 4px 10px -2px rgba(0, 0, 0, 0.10)',
+            btn: '0 2px 0 rgba(225, 29, 72, 0.20), 0 4px 12px -2px rgba(225, 29, 72, 0.35)'
         }
     },
     // ⛔ PROPS D'ABORD (logique DS). Overrides ecom superposés sur la baseline
     // `origam` (deep-merge). Identité e-commerce (AliExpress / Ant Design) :
     // arrondi modéré (sm/md), boutons flat d'action, cartes propres avec ombre légère.
     components: {
-        'origam-btn': { variant: 'flat', rounded: 'sm', elevation: 1 },
+        'origam-btn': { variant: 'flat', rounded: 'sm' },
         'origam-btn-group': { variant: 'flat', rounded: 'sm', elevation: 1 },
         'origam-btn-toggle': { variant: 'flat', rounded: 'sm', elevation: 1 },
         'origam-card': { rounded: 'md', border: true, flat: false, elevation: 1 },
@@ -241,6 +242,18 @@ export const ecomLightTheme: IOrigamTheme = {
         'origam-breadcrumb-item': { color: 'var(--origam-color__action--primary---fgSubtle)' },
         'origam-snackbar': { rounded: 'sm', border: true, elevation: 2 }
     },
+    // #1017 — l'ombre dépend du variant : `components['origam-btn'].elevation` les écraserait toutes.
+    variants: {
+        'origam-btn': {
+            flat: { elevation: 1 },
+            text: { elevation: 1 },
+            tonal: { elevation: 1 },
+            outlined: { elevation: 1 },
+            plain: { elevation: 1 },
+            elevated: { elevation: 'var(--origam-shadow---btn)' },
+            ghost: { elevation: 'none' }
+        }
+    },
     cssVars: {
         "--origam-font-family---heading": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
         "--origam-title---font-family": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
@@ -256,7 +269,6 @@ export const ecomLightTheme: IOrigamTheme = {
         '--origam-list-item---padding-inline-end': '12px',
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
-        '--origam-btn---box-shadow-ghost': 'none',
         '--origam-card---border-style': 'solid',
         '--origam-card---border-top-width': '1px',
         '--origam-card---border-right-width': '1px',
@@ -277,7 +289,6 @@ export const ecomLightTheme: IOrigamTheme = {
         '--origam-appbar---bg': 'color-mix(in srgb, #fff7f0 72%, transparent)',
         '--origam-menu---box-shadow': '0 1px 3px rgba(225, 29, 72, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 0 1px var(--origam-color__border---default)',
         '--origam-btn---border-color': '#fed7aa',
-        '--origam-btn---box-shadow-elevated': '0 2px 0 rgba(225, 29, 72, 0.20), 0 4px 12px -2px rgba(225, 29, 72, 0.35)',
         '--origam-card---background': '#ffffff',
         '--origam-card---border-color': '#fed7aa',
         '--origam-card---box-shadow': '0 1px 3px rgba(225, 29, 72, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06)',
@@ -603,7 +614,8 @@ export const ecomDarkTheme: IOrigamTheme = {
             sm: '0px 2px 4px 0px rgba(225, 29, 72, 0.14), 0px 1px 2px -1px rgba(0, 0, 0, 0.20)',
             md: '0px 4px 12px 0px rgba(225, 29, 72, 0.16), 0px 1px 3px 0px rgba(0, 0, 0, 0.30)',
             lg: '0px 8px 20px 0px rgba(225, 29, 72, 0.18), 0px 2px 6px -1px rgba(0, 0, 0, 0.40)',
-            xl: '0px 12px 32px 0px rgba(225, 29, 72, 0.22), 0px 4px 10px -2px rgba(0, 0, 0, 0.50)'
+            xl: '0px 12px 32px 0px rgba(225, 29, 72, 0.22), 0px 4px 10px -2px rgba(0, 0, 0, 0.50)',
+            btn: '0 2px 0 rgba(244, 63, 94, 0.25), 0 4px 12px -2px rgba(244, 63, 94, 0.40)'
         }
     },
     // ⛔ PROPS D'ABORD — overrides dark-only. Le reste des `components`
@@ -639,7 +651,6 @@ export const ecomDarkTheme: IOrigamTheme = {
         '--origam-list-item---padding-inline-end': '12px',
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
-        '--origam-btn---box-shadow-ghost': 'none',
         '--origam-card---border-style': 'solid',
         '--origam-card---border-top-width': '1px',
         '--origam-card---border-right-width': '1px',
@@ -660,7 +671,6 @@ export const ecomDarkTheme: IOrigamTheme = {
         '--origam-appbar---bg': 'color-mix(in srgb, #1a0f0a 72%, transparent)',
         '--origam-menu---box-shadow': '0 4px 24px -4px rgba(0, 0, 0, 0.60), 0 0 0 1px var(--origam-color__border---default)',
         '--origam-btn---border-color': 'rgba(251, 146, 60, 0.30)',
-        '--origam-btn---box-shadow-elevated': '0 2px 0 rgba(244, 63, 94, 0.25), 0 4px 12px -2px rgba(244, 63, 94, 0.40)',
         '--origam-card---background': '#2e1b14',
         '--origam-card---border-color': 'rgba(251, 146, 60, 0.20)',
         '--origam-card---box-shadow': '0 1px 3px rgba(225, 29, 72, 0.12), 0 1px 2px rgba(0, 0, 0, 0.30)',

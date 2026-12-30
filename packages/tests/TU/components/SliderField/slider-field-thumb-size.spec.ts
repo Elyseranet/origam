@@ -19,7 +19,7 @@
 // "never inline" here; (2) rename every SCSS/JS reference from the dead flat
 // name to the real BEM token name the token pipeline already emits.
 //
-// SCOPE CAVEAT: this changes the FIELD-variant's unthemed default thumb size
+// SCOPE CAVEAT: this changes the FIELD-type's unthemed default thumb size
 // from 20px (dead, JS-forced) to 16px (the real token value) — a small
 // visible delta, not a null-op. TU proves what it *can* prove (see the
 // breadcrumb precedent's own caveat: jsdom does not resolve `var(...)` at
@@ -64,7 +64,7 @@ function mountBareSlider () {
                 OrigamIcon: {template: '<i/>'}
             }
         },
-        props: {variant: 'timer', modelValue: 0}
+        props: {type: 'timer', modelValue: 0}
     })
 }
 

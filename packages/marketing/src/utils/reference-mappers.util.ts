@@ -58,7 +58,6 @@ import type {
 import type { IComponentChildren, IComposableChildren, IConstChildren, IDirectiveChildren, IEnumChildren, IInterfaceChildren, ITypeChildren, IUtilChildren } from '../interfaces/reference-mappers.interface'
 import type { IReferenceRow } from '../interfaces/reference-row.interface'
 import type { TDescriptionsBySlug } from '../types/api-reference.type'
-import type { TLocaleCode } from '../types/i18n.type'
 import { enumMemberValues } from './enum-member-values.util'
 
 // ─── Shared child-row mappers ──────────────────────────────────────────────
@@ -261,18 +260,11 @@ function mapDirectiveModifier (row: any): IReferenceRow {
 
 // ─── Catalog entry mappers ─────────────────────────────────────────────────
 //
-// Every exported mapper below accepts a trailing `_locale?: TLocaleCode`
-// parameter (ADR #325, task 3 — locale transport only). It reaches this
-// module so task 4 (locale-aware descriptionFallback resolution via the
-// doc_translation table) has it available at the call site without another
-// signature change. It is intentionally UNUSED here (underscore-prefixed
-// per the lint no-unused-vars rule) — resolving the translated value is
-// task 4's responsibility, not this ticket's.
+// Mappers return the English text; utils/doc-translation.util.ts translates the result.
 
 export function mapComponentEntry (
     row: any,
     family: IComponentFamilyMember[] = [],
-    _locale?: TLocaleCode,
 ): IComponentEntry {
     return {
         slug: row.slug,
@@ -286,7 +278,7 @@ export function mapComponentEntry (
     }
 }
 
-export function mapComposableEntry (row: any, related: string[] = [], _locale?: TLocaleCode): IComposableEntry {
+export function mapComposableEntry (row: any, related: string[] = []): IComposableEntry {
     return {
         slug: row.slug,
         name: row.name,
@@ -298,7 +290,7 @@ export function mapComposableEntry (row: any, related: string[] = [], _locale?: 
     }
 }
 
-export function mapConstEntry (row: any, _locale?: TLocaleCode): IConstEntry {
+export function mapConstEntry (row: any): IConstEntry {
     return {
         slug: row.slug,
         name: row.name,
@@ -309,7 +301,7 @@ export function mapConstEntry (row: any, _locale?: TLocaleCode): IConstEntry {
     }
 }
 
-export function mapEnumEntry (row: any, _locale?: TLocaleCode): IEnumEntry {
+export function mapEnumEntry (row: any): IEnumEntry {
     return {
         slug: row.slug,
         name: row.name,
@@ -320,7 +312,7 @@ export function mapEnumEntry (row: any, _locale?: TLocaleCode): IEnumEntry {
     }
 }
 
-export function mapInterfaceEntry (row: any, _locale?: TLocaleCode): IInterfaceEntry {
+export function mapInterfaceEntry (row: any): IInterfaceEntry {
     return {
         slug: row.slug,
         name: row.name,
@@ -331,7 +323,7 @@ export function mapInterfaceEntry (row: any, _locale?: TLocaleCode): IInterfaceE
     }
 }
 
-export function mapTypeEntry (row: any, _locale?: TLocaleCode): ITypeEntry {
+export function mapTypeEntry (row: any): ITypeEntry {
     return {
         slug: row.slug,
         name: row.name,
@@ -343,7 +335,7 @@ export function mapTypeEntry (row: any, _locale?: TLocaleCode): ITypeEntry {
     }
 }
 
-export function mapUtilEntry (row: any, related: string[] = [], _locale?: TLocaleCode): IUtilEntry {
+export function mapUtilEntry (row: any, related: string[] = []): IUtilEntry {
     return {
         slug: row.slug,
         name: row.name,
@@ -356,7 +348,7 @@ export function mapUtilEntry (row: any, related: string[] = [], _locale?: TLocal
 }
 
 /** Directive catalog — lightweight form for the index page. */
-export function mapDirectiveCatalogEntry (row: any, _locale?: TLocaleCode): {
+export function mapDirectiveCatalogEntry (row: any): {
     slug: string
     name: string
     icon: string
@@ -384,7 +376,7 @@ function pickDesc (rel: any, descMap: TDescriptionsBySlug, slug: string) {
     }
 }
 
-export function mapComponentDoc (entry: any, ch: IComponentChildren, _locale?: TLocaleCode): IComponentDoc {
+export function mapComponentDoc (entry: any, ch: IComponentChildren): IComponentDoc {
     const kindExtra = (entry.kind_extra ?? {}) as Record<string, unknown>
 
     const familyRels = ch.relations.filter((r: any) => r.rel_type === 'family')
@@ -431,7 +423,7 @@ export function mapComponentDoc (entry: any, ch: IComponentChildren, _locale?: T
     }
 }
 
-export function mapComposableDoc (entry: any, ch: IComposableChildren, _locale?: TLocaleCode): IComposableDoc {
+export function mapComposableDoc (entry: any, ch: IComposableChildren): IComposableDoc {
     const kindExtra = (entry.kind_extra ?? {}) as Record<string, unknown>
     const relatedRels = ch.relations.filter((r: any) => r.rel_type === 'related')
 
@@ -487,7 +479,7 @@ function mapComposableSymbol (s: any): IComposableSymbol {
     }
 }
 
-export function mapConstDoc (entry: any, ch: IConstChildren, _locale?: TLocaleCode): IConstDoc {
+export function mapConstDoc (entry: any, ch: IConstChildren): IConstDoc {
     const usedByRels = ch.relations.filter((r: any) => r.rel_type === 'used_by')
 
     return {
@@ -521,7 +513,7 @@ export function mapConstDoc (entry: any, ch: IConstChildren, _locale?: TLocaleCo
     }
 }
 
-export function mapDirectiveDoc (entry: any, ch: IDirectiveChildren, _locale?: TLocaleCode): IDirectiveDoc {
+export function mapDirectiveDoc (entry: any, ch: IDirectiveChildren): IDirectiveDoc {
     const kindExtra = (entry.kind_extra ?? {}) as Record<string, unknown>
     const relatedRels = ch.relations.filter((r: any) => r.rel_type === 'related')
 
@@ -556,7 +548,7 @@ export function mapDirectiveDoc (entry: any, ch: IDirectiveChildren, _locale?: T
     }
 }
 
-export function mapEnumDoc (entry: any, ch: IEnumChildren, _locale?: TLocaleCode): IEnumDoc {
+export function mapEnumDoc (entry: any, ch: IEnumChildren): IEnumDoc {
     const usedByRels = ch.relations.filter((r: any) => r.rel_type === 'used_by')
 
     return {
@@ -584,7 +576,7 @@ export function mapEnumDoc (entry: any, ch: IEnumChildren, _locale?: TLocaleCode
     }
 }
 
-export function mapInterfaceDoc (entry: any, ch: IInterfaceChildren, _locale?: TLocaleCode): IInterfaceDoc {
+export function mapInterfaceDoc (entry: any, ch: IInterfaceChildren): IInterfaceDoc {
     const extendsRels = ch.relations.filter((r: any) => r.rel_type === 'extends')
     const usedByRels = ch.relations.filter((r: any) => r.rel_type === 'used_by')
 
@@ -614,7 +606,7 @@ export function mapInterfaceDoc (entry: any, ch: IInterfaceChildren, _locale?: T
     }
 }
 
-export function mapTypeDoc (entry: any, ch: ITypeChildren, _locale?: TLocaleCode): ITypeDoc {
+export function mapTypeDoc (entry: any, ch: ITypeChildren): ITypeDoc {
     const kindExtra = (entry.kind_extra ?? {}) as Record<string, unknown>
     const usedByRels = ch.relations.filter((r: any) => r.rel_type === 'used_by')
 
@@ -648,7 +640,7 @@ export function mapTypeDoc (entry: any, ch: ITypeChildren, _locale?: TLocaleCode
     }
 }
 
-export function mapUtilDoc (entry: any, ch: IUtilChildren, _locale?: TLocaleCode): IUtilDoc {
+export function mapUtilDoc (entry: any, ch: IUtilChildren): IUtilDoc {
     const relatedRels = ch.relations.filter((r: any) => r.rel_type === 'related')
     const returnRow = ch.returns[0]
 

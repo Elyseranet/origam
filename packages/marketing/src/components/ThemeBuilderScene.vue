@@ -12,7 +12,6 @@
       <template #default>
         <origam-text-field
           :label="t('theming.scene.field', 'Full name')"
-          variant="outlined"
           hide-details
         />
         <div class="tb-scene__actions">

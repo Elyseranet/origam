@@ -1574,6 +1574,8 @@
   --origam-field--inline---padding-inline: var(--origam-space---1);
   --origam-field--variant-filled---background-color: color-mix(in srgb, currentColor 12%, transparent);
   --origam-field--variant-filled---border-opacity: 0.42;
+  /* #1011 — `initial` : le repli par instance (`FIELD_VARIANT_PRESETS`) s'applique, un theme peut le surcharger. */
+  --origam-field--variant-filled---border-radius: initial;
   --origam-field---variant-outlined-background-color: rgba(0, 0, 0, 0);
   --origam-field__overlay---opacity: var(--origam-opacity---0);
   --origam-field__overlay---position: absolute;
@@ -2753,6 +2755,8 @@
   --origam-kbd---font-size-lg: var(--origam-font__size---lg);
   --origam-kbd---font-size-xl: var(--origam-font__size---xl);
   --origam-kbd--outlined---background-color: rgba(0, 0, 0, 0);
+  --origam-add-more---gap: var(--origam-space---4);
+  --origam-add-more__item---gap: var(--origam-space---2);
   --origam-figure__caption---font-size: var(--origam-font__size---sm);
   --origam-figure__caption---padding-block: var(--origam-space---2);
   --origam-stepper---gap: var(--origam-space---4);
@@ -3015,6 +3019,21 @@
   --origam-empty-state---padding-block-md: var(--origam-space---10);
   --origam-empty-state---padding-block-lg: var(--origam-space---16);
   --origam-empty-state---gap: var(--origam-space---4);
+  --origam-page---gap: var(--origam-space---0);
+  --origam-page---min-height: 100%;
+  --origam-page---padding-block: var(--origam-space---0);
+  --origam-page---padding-inline: var(--origam-space---0);
+  --origam-page---margin-block: var(--origam-space---0);
+  --origam-page---margin-inline: var(--origam-space---0);
+  --origam-section---background-color: transparent;
+  --origam-section---color: currentColor;
+  --origam-section---padding-block: clamp(var(--origam-space---8), 6vw, var(--origam-space---16));
+  --origam-section---padding-inline: clamp(var(--origam-space---4), 4vw, var(--origam-space---8));
+  --origam-section---margin-block: var(--origam-space---0);
+  --origam-section---max-width: 75rem;
+  --origam-section---gap: var(--origam-space---6);
+  --origam-section--hero---padding-block: clamp(var(--origam-space---12), 12vw, 8rem);
+  --origam-section--centered---max-width: 45rem;
   --origam-empty-state---gap-sm: var(--origam-space---3);
   --origam-empty-state---gap-md: var(--origam-space---4);
   --origam-empty-state---gap-lg: var(--origam-space---6);

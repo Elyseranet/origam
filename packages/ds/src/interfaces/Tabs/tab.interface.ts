@@ -11,7 +11,6 @@ import type {
 import type { ITypographyProps } from '../Commons/typography.interface'
 
 import type { TIcon } from '../../types/Icon/icon.type'
-import type { TTabVariant } from '../../types/Tabs/tab.type'
 
 /**
  * Props for `<OrigamTab>` — a single registered tab inside an
@@ -36,8 +35,14 @@ export interface ITabProps extends ICommonsComponentProps, ITagProps, IGroupItem
     tag?: string
     /** Text label — used when the `default` slot is not provided. */
     text?: string
-    /** Visual treatment, mirrored down from the parent `<OrigamTabs>` (`default`, `pills`, `underline`). */
-    variant?: TTabVariant
+    /**
+     * Mounts the underline bar shown under the active tab. Set by the parent
+     * `<OrigamTabs>` when its `variant` is `'underline'`. A structural
+     * discriminant (ADR-005, family B), not a style preset.
+     *
+     * @default false
+     */
+    indicator?: boolean
     /**
      * @deprecated Use `prependIcon` instead — same leading-icon position,
      * kept for backward compatibility. Ignored when `prependIcon` is set.

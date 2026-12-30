@@ -27,8 +27,8 @@ const mountSlider = (props: Record<string, unknown>) => mount(OrigamSliderField,
 })
 
 describe('OrigamSliderField — start / end fire on pointerdown / pointerup (#465)', () => {
-    it.each(['field', 'timer'])('pointerdown on the native input emits `start` with the current value (variant=%s)', async (variant) => {
-        const wrapper = mountSlider({ modelValue: 42, variant })
+    it.each(['field', 'timer'])('pointerdown on the native input emits `start` with the current value (type=%s)', async (type) => {
+        const wrapper = mountSlider({ modelValue: 42, type })
 
         const input = wrapper.get('input[type="range"]')
         await input.trigger('pointerdown')
@@ -38,8 +38,8 @@ describe('OrigamSliderField — start / end fire on pointerdown / pointerup (#46
         wrapper.unmount()
     })
 
-    it.each(['field', 'timer'])('pointerup on the native input emits `end` with the current value (variant=%s)', async (variant) => {
-        const wrapper = mountSlider({ modelValue: 42, variant })
+    it.each(['field', 'timer'])('pointerup on the native input emits `end` with the current value (type=%s)', async (type) => {
+        const wrapper = mountSlider({ modelValue: 42, type })
 
         const input = wrapper.get('input[type="range"]')
         await input.trigger('pointerup')
@@ -50,7 +50,7 @@ describe('OrigamSliderField — start / end fire on pointerdown / pointerup (#46
     })
 
     it('a full press-drag-release sequence emits start once, then end once, in order', async () => {
-        const wrapper = mountSlider({ modelValue: 10, variant: 'field' })
+        const wrapper = mountSlider({ modelValue: 10, type: 'field' })
         const input = wrapper.get('input[type="range"]')
 
         await input.trigger('pointerdown')
@@ -66,7 +66,7 @@ describe('OrigamSliderField — start / end fire on pointerdown / pointerup (#46
     })
 
     it('disabled suppresses both `start` and `end` — jsdom does not dispatch pointer events on a disabled form control', async () => {
-        const wrapper = mountSlider({ modelValue: 10, variant: 'field', disabled: true })
+        const wrapper = mountSlider({ modelValue: 10, type: 'field', disabled: true })
         const input = wrapper.get('input[type="range"]')
 
         await input.trigger('pointerdown')
@@ -83,7 +83,7 @@ describe('OrigamSliderField — start / end fire on pointerdown / pointerup (#46
     })
 
     it('readonly does NOT disable the input — `start` short-circuits via handleStart\'s own guard, `end` still fires', async () => {
-        const wrapper = mountSlider({ modelValue: 10, variant: 'field', readonly: true })
+        const wrapper = mountSlider({ modelValue: 10, type: 'field', readonly: true })
         const input = wrapper.get('input[type="range"]')
 
         await input.trigger('pointerdown')

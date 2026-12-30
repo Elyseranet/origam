@@ -1,3 +1,4 @@
+export * from './AddMore/add-more.interface'
 export * from './Alert/alert.interface'
 
 export * from './App/app.interface'
@@ -249,6 +250,8 @@ export * from './NumberField/number-field.interface'
 export * from './OtpInputField/otp-input-field.interface'
 
 export * from './Overlay/overlay.interface'
+export * from './Page/page.interface'
+export * from './Section/section.interface'
 export * from './Overlay/overlay-scrim.interface'
 
 export * from './Pagination/pagination.interface'
@@ -414,3 +417,4 @@ export * from './Chart/chart-bullet.interface'
 export * from './Chart/chart-pareto.interface'
 export * from './Chart/chart-map.interface'
 export * from './Chart/chart-sparkline.interface'
+export * from './WizardForm/wizard-form.interface'

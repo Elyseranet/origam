@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { randomBytes, scryptSync } from 'node:crypto'
 import { MARKETING_SPEC_PATTERNS } from './e2e/_support/marketing-specs.const'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -19,6 +20,12 @@ const HEAVY = process.env.MARKETING_HEAVY
 
 const MARKETING_BASE_URL = process.env.MARKETING_BASE_URL ?? 'http://localhost:3000'
 
+// #1544 — mot de passe admin du serveur de test, tiré au sort (les workers héritent de `process.env`).
+// Un serveur déjà lancé garde le sien : le passer alors dans `MARKETING_ADMIN_PASSWORD`.
+process.env.MARKETING_ADMIN_PASSWORD ??= randomBytes(16).toString('hex')
+const ADMIN_SALT = randomBytes(16).toString('hex')
+const ADMIN_PASSWORD_HASH = `${ ADMIN_SALT }:${ scryptSync(process.env.MARKETING_ADMIN_PASSWORD, ADMIN_SALT, 64).toString('hex') }`
+
 /**
  * Specs verified green AND stable (5+ consecutive local runs, no flake) on
  * this config. CI runs ONLY these (`MARKETING_GREEN_ONLY=1`) — same pattern
@@ -33,6 +40,9 @@ const MARKETING_GREEN_SPECS = [
 
     // #1582 #1606 #1071 — en-tete : aucun role=menu ne contient une liste, nom accessible de la langue = texte visible, reglages atteignables sous 600 px.
     'marketing-header-a11y.spec.ts',
+
+    // #1544 — textes de l'accueil modifiés depuis /admin : 401 sans session, rendu SSR, réinitialisation.
+    'marketing-admin-site-text.spec.ts',
 
     'nav-link-availability.spec.ts',
 
@@ -440,6 +450,10 @@ export default defineConfig({
         // and measure a neighbour's build. Same trap as the :6006 Histoire
         // one documented in CLAUDE.md. #836.
         url: MARKETING_BASE_URL,
+        env: {
+            NUXT_ADMIN_PASSWORD_HASH: process.env.NUXT_ADMIN_PASSWORD_HASH ?? ADMIN_PASSWORD_HASH,
+            NUXT_SESSION_PASSWORD: process.env.NUXT_SESSION_PASSWORD ?? randomBytes(32).toString('hex')
+        },
         reuseExistingServer: true,
         timeout: 120_000
     }

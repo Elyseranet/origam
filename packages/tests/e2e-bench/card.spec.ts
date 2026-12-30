@@ -745,8 +745,8 @@ test.describe('OrigamCard — loading skeleton (#1073 lot 2b, Variant 22)', () =
         await expect(full.locator('[role="status"]')).toHaveCount(1)
         // media + title + subtitle + 2 lines + 2 actions
         await expect(full.locator('.origam-skeleton')).toHaveCount(7)
-        await expect(full.locator('.origam-skeleton--rectangular')).toHaveCount(1)
-        await expect(full.locator('.origam-skeleton--pill')).toHaveCount(2)
+        await expect(full.locator('.origam-skeleton--shape-rectangular')).toHaveCount(1)
+        await expect(full.locator('.origam-skeleton--shape-pill')).toHaveCount(2)
         // every primitive is out of the accessibility tree
         const hidden = await full.locator('.origam-skeleton').evaluateAll(
             (els) => els.every((el) => el.getAttribute('aria-hidden') === 'true')
@@ -767,8 +767,8 @@ test.describe('OrigamCard — loading skeleton (#1073 lot 2b, Variant 22)', () =
         const minimal = sandbox.locator('[data-cy="card-skeleton-minimal"]')
 
         await expect(minimal.locator('.origam-skeleton')).toHaveCount(4)
-        await expect(minimal.locator('.origam-skeleton--rectangular')).toHaveCount(0)
-        await expect(minimal.locator('.origam-skeleton--pill')).toHaveCount(0)
+        await expect(minimal.locator('.origam-skeleton--shape-rectangular')).toHaveCount(0)
+        await expect(minimal.locator('.origam-skeleton--shape-pill')).toHaveCount(0)
         await expect(minimal.locator('[role="status"]')).toHaveCount(1)
     })
 

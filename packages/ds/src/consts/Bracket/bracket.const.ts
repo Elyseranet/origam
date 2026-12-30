@@ -1,15 +1,15 @@
 import { BRACKET_MATCH_STATUS } from '../../enums/Bracket/bracket-match.enum'
-import { BRACKET_VARIANT } from '../../enums/Bracket/bracket.enum'
+import { BRACKET_TYPE } from '../../enums/Bracket/bracket.enum'
 
 import type { TBracketMatchStatus } from '../../types/Bracket/bracket-match.type'
-import type { TBracketVariant } from '../../types/Bracket/bracket.type'
+import type { TBracketType } from '../../types/Bracket/bracket.type'
 
 /**
- * Closed list of valid `variant` values for `OrigamBracket`. Exposed so
+ * Closed list of valid `type` values for `OrigamBracket`. Exposed so
  * stories / consumers can iterate the matrix (e.g. for a `HstSelect`)
  * without duplicating string literals.
  */
-export const BRACKET_VARIANTS: ReadonlyArray<TBracketVariant> = Object.values(BRACKET_VARIANT)
+export const BRACKET_TYPES: ReadonlyArray<TBracketType> = Object.values(BRACKET_TYPE)
 
 /**
  * Closed list of valid `status` values for `IBracketMatch.status`.

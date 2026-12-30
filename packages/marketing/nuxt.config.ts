@@ -306,6 +306,10 @@ export default defineNuxtConfig({
                 dir: fileURLToPath(new URL('./src/assets/seed', import.meta.url))
             },
             {
+                baseName: 'locales',
+                dir: fileURLToPath(new URL('./src/assets/locales', import.meta.url))
+            },
+            {
                 baseName: 'sql',
                 dir: fileURLToPath(new URL('./src/assets/sql', import.meta.url))
             }

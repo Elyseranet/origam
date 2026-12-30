@@ -1,5 +1,14 @@
 {
   "origam": {
+    "add_more": {
+      "add": "Add more",
+      "remove": "Remove",
+      "item": "Item {0}",
+      "numbered_item": "{0} {1}",
+      "remove_item": "{0} {1}",
+      "added": "{0} added.",
+      "removed": "{0} removed."
+    },
     "badge": "Badge",
     "bottom_nav": {
       "aria_label": "Bottom navigation"
@@ -227,6 +236,9 @@
       "prev": "Previous",
       "progress_steps": "Progress steps",
       "step_aria_label": "Step {0}: {1}"
+    },
+    "wizard_form": {
+      "finish": "Finish"
     },
     "data_table_row": {
       "expand_row": "Expand row",

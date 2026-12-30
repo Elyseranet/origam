@@ -16,6 +16,40 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.54.0] - 2026-12-30
+
+### ⚠️ BREAKING — cinq props `variant` structurelles sont renommées
+
+Elles choisissaient une structure, pas un style. `variant` reste réservé aux presets de props (#1011). Aucun alias.
+
+| Composant | Avant | Après |
+|---|---|---|
+| `OrigamSkeleton` | `variant` | `shape` |
+| `OrigamBracket` | `variant` | `type` |
+| `OrigamSliderField` | `variant` | `type` |
+| `OrigamAudio` | `variant` | `layout` |
+| `OrigamTab` | `variant` | `indicator` (booléen, posé par `OrigamTabs`) |
+
+- Les enums, types et constantes suivent leur prop : `SKELETON_SHAPE`, `BRACKET_TYPE`, `BRACKET_TYPES`, `SLIDER_FIELD_TYPE`, `AUDIO_LAYOUT`, `TSkeletonShape`, `TBracketType`, `TSliderFieldType`, `TAudioLayout`.
+- Les classes CSS deviennent `origam-skeleton--shape-*`, `origam-bracket--type-*` et `origam-slider-field--type-*`.
+- `--origam-slider-field--variant--field---track-thickness` et `…-track-thickness-active` deviennent `--origam-slider-field--type--field---track-thickness` et `…-track-thickness-active`.
+- `OrigamTabs` garde `variant`.
+
+### ⚠️ BREAKING — les `variants` d'un thème ne valent plus que pour ce thème
+
+Ils étaient fusionnés entre tous les thèmes installés. Ils suivent maintenant la marque et le mode actifs, comme `components` (#1017).
+
+### Added
+- `OrigamPage` : une colonne avec en-tête, contenu et pied de page, et un seul repère `main` (#1713).
+- `OrigamSection` : une section nommée par son titre, avec les schémas `hero`, `split`, `centered` et `full-bleed` (#1714).
+- `OrigamAddMore` : répète un champ ou un groupe de champs entre `min` et `max` (#1711).
+- `OrigamWizardForm` : un formulaire à étapes, validé étape par étape (#1712).
+- `OrigamField` : le fond, l'ombre et le rayon de `outlined`, `filled` et `solo` sont des presets de props, qu'un thème peut redéfinir. Le rendu ne change pas (#1011).
+
+### Fixed
+- `OrigamForm` : `disabled` et `readonly` atteignent les champs du formulaire (#1712).
+- `OrigamMain` : placé dans un autre `main`, il rend une `div`. Une page ne porte plus deux repères `main` (#1713).
+
 ## [2.53.0] - 2026-12-30
 
 ### ⚠️ BREAKING — la prop `flat` d'`OrigamBtn` est retirée

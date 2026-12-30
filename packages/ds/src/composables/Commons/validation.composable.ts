@@ -65,10 +65,10 @@ export function useValidation (props: IValidationProps, name = getCurrentInstanc
         )
     })
     const isDisabled = computed(() => {
-        return !!(props.disabled ?? form?.isDisabled.value)
+        return !!(props.disabled || form?.isDisabled.value)
     })
     const isReadonly = computed(() => {
-        return !!(props.readonly ?? form?.isReadonly.value)
+        return !!(props.readonly || form?.isReadonly.value)
     })
     const maxErrors = computed(() => {
         return props.maxErrors ?? 1

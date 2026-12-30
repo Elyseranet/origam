@@ -91,30 +91,30 @@ describe('accessible names resolve through the locale layer (#450, #451, #462)',
 
     describe('OrigamSkeleton (#462)', () => {
         // The three literals lived on three different branches of a v-if
-        // chain, so a fix applied to one variant would leave the other two
-        // untouched. Each variant is asserted separately on purpose.
+        // chain, so a fix applied to one shape would leave the other two
+        // untouched. Each shape is asserted separately on purpose.
         it.each([
             ['rectangular'],
-            ['card'],
-            ['list-item']
-        ])('variant %s exposes a translated accessible name', (variant) => {
-            const wrapper = mountWith(OrigamSkeleton, {variant, loading: true})
+            ['text'],
+            ['circular']
+        ])('shape %s exposes a translated accessible name', (shape) => {
+            const wrapper = mountWith(OrigamSkeleton, {shape, loading: true})
 
             expect(ariaLabelOf(wrapper, '[role="status"]')).toBe('Loading...')
         })
 
         it.each([
             ['rectangular'],
-            ['card'],
-            ['list-item']
-        ])('variant %s follows the active locale', (variant) => {
-            const wrapper = mountWith(OrigamSkeleton, {variant, loading: true}, 'fr')
+            ['text'],
+            ['circular']
+        ])('shape %s follows the active locale', (shape) => {
+            const wrapper = mountWith(OrigamSkeleton, {shape, loading: true}, 'fr')
 
             expect(ariaLabelOf(wrapper, '[role="status"]')).toBe('Chargement...')
         })
 
         it('accepts a consumer override — the channel that did not exist before', () => {
-            const wrapper = mountWith(OrigamSkeleton, {variant: 'text', loading: true, label: 'origam.close'})
+            const wrapper = mountWith(OrigamSkeleton, {shape: 'text', loading: true, label: 'origam.close'})
 
             expect(ariaLabelOf(wrapper, '[role="status"]')).toBe('Close')
         })

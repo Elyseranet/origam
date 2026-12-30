@@ -1,5 +1,6 @@
 export * from './Transition'
 
+export * from './AddMore'
 export * from './Alert'
 
 export * from './App'
@@ -115,6 +116,8 @@ export * from './OtpInputField'
 
 export * from './Overlay'
 
+export * from './Page'
+
 export * from './Pagination'
 
 export * from './Parallax'
@@ -130,6 +133,8 @@ export * from './Radio'
 export * from './RatingField'
 
 export * from './Responsive'
+
+export * from './Section'
 
 export * from './Select'
 
@@ -174,6 +179,7 @@ export * from './Skeleton'
 export * from './Kbd'
 
 export * from './Stepper'
+export * from './WizardForm'
 
 export * from './Timeline'
 

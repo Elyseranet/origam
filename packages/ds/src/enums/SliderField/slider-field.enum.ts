@@ -1,5 +1,5 @@
 /**
- * Visual variants of `<OrigamSliderField>`.
+ * Kinds of `<OrigamSliderField>`.
  *
  * - `FIELD` (default) — current behaviour with the full `<origam-input>`
  *                       chrome (label + messages + prepend/append).
@@ -14,7 +14,7 @@
  *                       painted from the `peaks` prop. Used by
  *                       `OrigamAudio` (Phase 3) for its waveform scrubber.
  */
-export enum SLIDER_FIELD_VARIANT {
+export enum SLIDER_FIELD_TYPE {
     FIELD = 'field',
     TIMER = 'timer',
     AUDIO = 'audio'

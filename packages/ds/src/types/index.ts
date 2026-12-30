@@ -1,3 +1,4 @@
+export * from './AddMore/add-more.type'
 export * from './Alert/alert.type'
 
 export * from './App/app.type'
@@ -217,6 +218,8 @@ export * from './NumberField/number-field.type'
 export * from './OtpInputField/otp-input-field.type'
 
 export * from './Overlay/overlay.type'
+export * from './Page/page.type'
+export * from './Section/section.type'
 export * from './Overlay/overlay-scrim.type'
 
 export * from './Pagination/pagination.type'
@@ -370,3 +373,4 @@ export * from './Chart/chart-tooltip.type'
 export * from './Chart/chart-variwide.type'
 
 
+export * from './WizardForm/wizard-form.type'

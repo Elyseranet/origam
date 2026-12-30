@@ -1,6 +1,6 @@
 <template>
 	<component
-			:is="tag"
+			:is="resolvedTag"
 			:id="id"
 			:class="mainClasses"
 			:style="mainStyles"
@@ -18,12 +18,13 @@
 		lang="ts"
 		setup
 >
-	import { computed, StyleValue, toRef } from 'vue'
+	import { computed, inject, provide, ref, StyleValue, toRef } from 'vue'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
 	import { useElevation } from '../../composables/Commons/elevation.composable'
 	import { LAYOUT_DEFAULT_OFFSET } from '../../consts/Commons/layout.const'
+	import { ORIGAM_MAIN_LANDMARK_KEY } from '../../consts/Main/main.const'
 	import { useLayoutMain } from '../../composables/Commons/layout.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
@@ -48,6 +49,18 @@
 	defineEmits<IMainEmits>()
 
 	defineSlots<ICommonsComponentSlots>()
+
+	/*********************************************************
+	 * Main landmark
+	 *
+	 * @description
+	 * Nested under another `main` (an `OrigamPage` content, typically),
+	 * renders a `div`: a document carries one `main`.
+	 ********************************************************/
+	const insideMain = inject(ORIGAM_MAIN_LANDMARK_KEY, ref(false))
+	const resolvedTag = computed(() => insideMain.value && props.tag === 'main' ? 'div' : props.tag)
+
+	provide(ORIGAM_MAIN_LANDMARK_KEY, computed(() => insideMain.value || props.tag === 'main'))
 
 	/*********************************************************
 	 * Layout & decorators

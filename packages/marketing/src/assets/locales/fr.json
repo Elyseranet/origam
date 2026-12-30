@@ -35,7 +35,8 @@
                 "interface": "Interfaces",
                 "type": "Types",
                 "util": "Utilitaires"
-            }
+            },
+            "home_text": "Textes de l’accueil"
         },
         "login": {
             "title": "Espace d'administration",
@@ -118,6 +119,22 @@
             "status_success": "Succès",
             "status_failed": "Échec",
             "no_runs": "Aucune synchronisation pour l'instant."
+        },
+        "site_text": {
+            "title": "Textes de la page d’accueil",
+            "subtitle": "Un texte enregistré remplace celui du fichier de langue, pour cette langue seulement.",
+            "save": "Enregistrer",
+            "save_label": "Enregistrer {field}",
+            "reset": "Réinitialiser",
+            "reset_label": "Rétablir le texte d’origine de {field}",
+            "saved": "Enregistré",
+            "restored": "Texte d’origine rétabli",
+            "error_load": "Impossible de charger les textes. Vérifiez la base de données et votre session.",
+            "error_unknown_key": "Ce texte n’est plus modifiable. Rechargez la page.",
+            "error_empty": "Le texte ne peut pas être vide.",
+            "error_too_long": "Le texte est limité à 1000 caractères.",
+            "error_placeholder_missing": "Conservez toutes les valeurs entre accolades du texte d’origine.",
+            "error_server": "L’enregistrement a échoué. Réessayez."
         }
     },
     "brand": {
@@ -792,10 +809,10 @@
                 "description": "Conteneur de surface généraliste avec geste optionnel de feuille inférieure à tirer pour agrandir. Sert de couche de base à Dialog, Picker, ColorPickerField et d'autres composants de surimpression."
             },
             "skeleton": {
-                "description": "Espace réservé de chargement avec pulsation d'opacité. Prend en charge les variantes texte, rectangulaire, circulaire et pilule : des primitives à composer dans un OrigamSkeletonGroup. Rend le vrai contenu via le slot par défaut quand loading=false."
+                "description": "Espace réservé de chargement avec pulsation d'opacité. Prend en charge les formes texte, rectangulaire, circulaire et pilule : des primitives à composer dans un OrigamSkeletonGroup. Rend le vrai contenu via le slot par défaut quand loading=false."
             },
             "slider_field": {
-                "description": "Curseur de plage avec poignée, piste et graduations. Prend en charge la plage (double poignée), l'orientation verticale et les variantes de curseur média."
+                "description": "Curseur de plage avec poignée, piste et graduations. Prend en charge la plage (double poignée), l'orientation verticale et les types de curseur média."
             },
             "slider_field_track": {
                 "description": "Sous-composant de piste interne de SliderField. Rend le rail de fond, la barre de remplissage et les graduations optionnelles. Non destiné à un usage autonome."
@@ -910,6 +927,18 @@
             },
             "window_item": {
                 "description": "Volet unique d'une OrigamWindow. Contient le contenu d'une valeur de fenêtre et s'anime en entrée et en sortie avec la transition de la fenêtre (surcharge par élément possible)."
+            },
+            "add_more": {
+                "description": "Répète un champ ou un groupe de champs : ajoute et retire des occurrences entre min et max, déplace le focus et annonce chaque changement."
+            },
+            "page": {
+                "description": "Colonne de page avec un en-tête, une zone de contenu et un pied de page. Rend un seul repère main."
+            },
+            "section": {
+                "description": "Section de page nommée par son titre, avec quatre schémas : hero, split, centered et full-bleed."
+            },
+            "wizard_form": {
+                "description": "Formulaire à étapes construit sur OrigamStepper et OrigamForm : chaque étape est validée avant la suivante, les valeurs survivent au retour en arrière et submit ne part qu'une fois."
             }
         },
         "detail": {
@@ -2930,7 +2959,7 @@
         },
         "skeleton": {
             "anatomy": {
-                "standalone": "L'élément en un seul bloc affiché pour chaque variante (text, rectangular, circular, pill). Dans un OrigamSkeletonGroup, il est aria-hidden et le groupe fait l'unique annonce.",
+                "standalone": "L'élément en un seul bloc affiché pour chaque forme (shape : text, rectangular, circular, pill). Dans un OrigamSkeletonGroup, il est aria-hidden et le groupe fait l'unique annonce.",
                 "figcaption": "Anatomie de <code>&lt;origam-skeleton&gt;</code> — 1 partie : le bloc d'espace réservé ①.",
                 "svg_title": "Anatomie de OrigamSkeleton",
                 "svg_desc": "Schéma du composant Skeleton avec 1 partie numérotée : le bloc d'espace réservé."
@@ -2967,8 +2996,8 @@
         "slider_field": {
             "anatomy": {
                 "fill": "Barre de remplissage active. Largeur/hauteur proportionnelle à modelValue entre min et max.",
-                "label": "Zone du slot de libellé. Affichée uniquement dans la variante field.",
-                "root": "Conteneur racine. Enveloppé dans l'habillage OrigamInput lorsque variant=\"field\".",
+                "label": "Zone du slot de libellé. Affichée uniquement avec le type field.",
+                "root": "Conteneur racine. Enveloppé dans l'habillage OrigamInput lorsque type=\"field\".",
                 "thumb": "Poignée déplaçable. S'agrandit au survol/à l'activation. Masquée au repos lorsque showThumbOnHoverOnly=true.",
                 "tick": "Points de repère affichés lorsque showTicks est défini. Un point par incrément de pas.",
                 "figcaption": "Anatomie de <code>&lt;origam-slider-field&gt;</code> — 5 parties internes : racine ①, libellé ②, remplissage de la piste ③, poignée ④ et graduations ⑤.",
@@ -3053,7 +3082,7 @@
         "tab": {
             "anatomy": {
                 "append": "Zone d'icône de fin. Affichée avec <code>v-if=\"appendIcon\"</code>.",
-                "indicator": "Indicateur de soulignement en position absolue. Visible uniquement si <code>variant=\"underline\"</code>. Passe de 0 à 1 sur <code>--active</code> par transformation CSS.",
+                "indicator": "Indicateur de soulignement en position absolue. Visible uniquement si <code>indicator</code> est vrai, ce que OrigamTabs pose en <code>variant=\"underline\"</code>. Passe de 0 à 1 sur <code>--active</code> par transformation CSS.",
                 "label": "Zone du libellé. Contient le slot par défaut (repli sur la prop <code>text</code>).",
                 "prepend": "Zone d'icône de début. Affichée avec <code>v-if=\"icon\"</code>. Enveloppe un <code>&lt;OrigamIcon&gt;</code>.",
                 "root": "Élément racine. Rendu en <code>&lt;button&gt;</code> par défaut. Porte <code>role=\"tab\"</code>, <code>aria-selected</code>, <code>aria-controls</code> et un <code>tabindex</code> géré.",
@@ -3604,9 +3633,7 @@
             "description": "97 familles de composants, des formulaires aux graphiques, et un module Nuxt dans le même paquet. Un thème est un objet : une seule écriture pour tout le catalogue.",
             "cta_start": "Installer",
             "cta_github": "Voir sur GitHub",
-            "ctas_label": "Appels à l'action du hero",
-            "proof": "Licence MIT · Vue 3.5+ · Module Nuxt inclus",
-            "install": "npm i origam"
+            "ctas_label": "Appels à l'action du hero"
         },
         "benefits": {
             "label": "Pourquoi Origam",
@@ -3658,13 +3685,10 @@
             "chip_material": "Material",
             "chip_ecom": "Ecom",
             "chip_apple": "Apple",
-            "tooling_label": "Outillage",
             "tooling_theming": "→ les props d'abord, tout le catalogue",
             "tooling_tokens": "→ tokens en CSS/SCSS simples, sans étape de build",
             "preview_light": "light.json",
             "preview_dark": "dark.json",
-            "preview_brand_a": "brand-a.json",
-            "preview_brand_b": "brand-b.json",
             "preview_open": "Personnaliser",
             "preview_open_aria": "Personnaliser le thème {theme} dans le Theme Builder",
             "actions_label": "Ouvrir le Theme Builder",

@@ -37,6 +37,7 @@ const components = {
     'origam-card': { ...PAPER_SURFACE, bgColor: RAISED },
     'origam-sheet': PAPER_SURFACE,
     'origam-code': PAPER_SURFACE,
+    'origam-qr-code': { rounded: 'lg', border: true },
     'origam-table': PAPER_SURFACE,
     'origam-expansion-panel': { ...PAPER_SURFACE, bgColor: RAISED }, // le PANEL, pas le groupe : les props du groupe n'atteignent pas les panneaux
     'origam-toolbar': { ...PAPER_SURFACE, bgColor: RAISED },

@@ -47,7 +47,6 @@
                     >
                         <origam-sheet
                             tag="section"
-                            rounded="lg"
                             border
                             border-color="var(--origam-color__border---subtle)"
                             class="contact-block__card"
@@ -71,7 +70,6 @@
                                 variant="flat"
                                 bg-color="primary"
                                 size="large"
-                                rounded="lg"
                                 class="contact-block__cta"
                                 data-cy="contact-issues-cta"
                             >
@@ -85,7 +83,6 @@
                     >
                         <origam-sheet
                             tag="section"
-                            rounded="lg"
                             border
                             border-color="var(--origam-color__border---subtle)"
                             class="contact-block__card"
@@ -108,7 +105,6 @@
                                 rel="noopener noreferrer"
                                 variant="outlined"
                                 size="large"
-                                rounded="lg"
                                 class="contact-block__cta"
                                 data-cy="contact-discussions-cta"
                             >
@@ -122,7 +118,6 @@
                     >
                         <origam-sheet
                             tag="section"
-                            rounded="lg"
                             border
                             border-color="var(--origam-color__border---subtle)"
                             class="contact-block__card"
@@ -144,7 +139,6 @@
                                 variant="text"
                                 padding-inline-start="0"
                                 size="large"
-                                rounded="lg"
                                 class="contact-block__cta"
                                 data-cy="contact-support-cta"
                             >
@@ -158,7 +152,6 @@
                     >
                         <origam-sheet
                             tag="section"
-                            rounded="lg"
                             border
                             border-color="var(--origam-color__border---subtle)"
                             class="contact-block__card"

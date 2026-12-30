@@ -1,7 +1,6 @@
 <template>
   <origam-clipboard
     size="x-small"
-    elevation="0"
     :value="value"
   >
     <template #default="{ copy, copied }">

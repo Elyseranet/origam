@@ -98,7 +98,6 @@
               <origam-tabs
                 v-if="step.hasTabs"
                 v-model="activeValues[step.id]"
-                variant="underline"
                 color="primary"
                 class="installation-band__tabs"
                 :aria-label="t(step.tabsLabelKey ?? '', step.tabsLabelFallback)"
@@ -170,16 +169,13 @@
             :data-cy="`peer-dep-${ dep.pkg }`"
           >
             <origam-card
-              rounded="lg"
               border
               border-color="var(--origam-color__border---subtle)"
               bg-color="var(--origam-color__surface---raised)"
-              elevation="none"
               class="installation-peer-deps__card"
             >
               <origam-chip
                 size="small"
-                variant="outlined"
                 :color="dep.mandatory ? 'primary' : undefined"
                 class="installation-peer-deps__tag"
               >

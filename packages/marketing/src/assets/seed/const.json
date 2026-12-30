@@ -1,9 +1,83 @@
 {
   "kind": "const",
-  "exportedAt": "2026-12-30T13:50:08.755Z",
-  "sourceCommit": "acf9486bb",
-  "entryCount": 460,
+  "exportedAt": "2026-12-30T16:30:17.683Z",
+  "sourceCommit": "23a3d1ee0",
+  "entryCount": 491,
   "entries": [
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "accent-indicator",
+        "name": "ACCENT_INDICATOR",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const ACCENT_INDICATOR = 'var(--origam-color__action--accent---indicator)'",
+        "signature": null,
+        "tag": null,
+        "value": "'var(--origam-color__action--accent---indicator)'",
+        "source_file": "packages/ds/src/consts/Commons/color.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "accent-indicator-fg",
+        "name": "ACCENT_INDICATOR_FG",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const ACCENT_INDICATOR_FG = 'var(--origam-color__action--accent---indicatorFg)'",
+        "signature": null,
+        "tag": null,
+        "value": "'var(--origam-color__action--accent---indicatorFg)'",
+        "source_file": "packages/ds/src/consts/Commons/color.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
     {
       "entry": {
         "kind": "const",
@@ -575,7 +649,7 @@
         "icon": null,
         "description_key": "consts.catalog.audio_defaults.description",
         "description_fallback": "Canonical default prop values for OrigamAudio. Exported for story-side iteration and consumer reference. Never referenced from withDefaults() itself — the Vue SFC compiler only resolves inline literals there.",
-        "definition": "export const AUDIO_DEFAULTS = {\n    tag: 'div',\n    variant: AUDIO_VARIANT.EXPANDED,\n    coverPosition: COVER_POSITION.LEFT,\n    position: POSITION.RELATIVE,\n    autoplay: false,\n    muted: false,\n    loop: false,\n    preload: 'metadata',\n    controls: 'custom',\n    playbackRates: [0.5, 0.75, 1, 1.25, 1.5, 2] as ReadonlyArray<number>,\n    playbackRate: 1,\n    allowRemotePlayback: false,\n    downloadable: false,\n    waveform: false,\n    waveformColor: 'currentColor'\n} as const",
+        "definition": "export const AUDIO_DEFAULTS = {\n    tag: 'div',\n    layout: AUDIO_LAYOUT.EXPANDED,\n    coverPosition: COVER_POSITION.LEFT,\n    position: POSITION.RELATIVE,\n    autoplay: false,\n    muted: false,\n    loop: false,\n    preload: 'metadata',\n    controls: 'custom',\n    playbackRates: [0.5, 0.75, 1, 1.25, 1.5, 2] as ReadonlyArray<number>,\n    playbackRate: 1,\n    allowRemotePlayback: false,\n    downloadable: false,\n    waveform: false,\n    waveformColor: 'currentColor'\n} as const",
         "signature": null,
         "tag": null,
         "value": null,
@@ -600,10 +674,10 @@
           "description_fallback": "Root HTML element."
         },
         {
-          "value": "variant: AUDIO_VARIANT.EXPANDED",
+          "value": "layout: AUDIO_LAYOUT.EXPANDED",
           "position": 1,
-          "description_key": "consts.detail.audio_defaults.variant",
-          "description_fallback": "Full-width expanded layout."
+          "description_key": null,
+          "description_fallback": null
         },
         {
           "value": "coverPosition: COVER_POSITION.LEFT",
@@ -2682,17 +2756,17 @@
     {
       "entry": {
         "kind": "const",
-        "slug": "bracket-variants",
-        "name": "BRACKET_VARIANTS",
+        "slug": "bracket-types",
+        "name": "BRACKET_TYPES",
         "category": "Components",
         "domain": null,
         "icon": null,
         "description_key": "consts.catalog.bracket_variants.description",
-        "description_fallback": "Closed list of valid variant values for OrigamBracket. Exposed so stories and consumers can iterate the matrix without duplicating string literals.",
-        "definition": "export const BRACKET_VARIANTS: ReadonlyArray<TBracketVariant> = Object.values(BRACKET_VARIANT)",
+        "description_fallback": "Closed list of valid type values for OrigamBracket. Exposed so stories and consumers can iterate the matrix without duplicating string literals.",
+        "definition": "export const BRACKET_TYPES: ReadonlyArray<TBracketType> = Object.values(BRACKET_TYPE)",
         "signature": null,
         "tag": null,
-        "value": "Object.values(BRACKET_VARIANT)",
+        "value": "Object.values(BRACKET_TYPE)",
         "source_file": "packages/ds/src/consts/Bracket/bracket.const.ts",
         "package_note": null,
         "note_key": null,
@@ -2715,8 +2789,8 @@
         {
           "position": 0,
           "title_key": "consts.detail.bracket_variants.example",
-          "title_fallback": "Building a variant picker from BRACKET_VARIANTS",
-          "code": "import { BRACKET_VARIANTS } from 'origam'\n\n// Iterate to build a select options list\nBRACKET_VARIANTS.forEach(v => console.log(v))\n// 'single-elimination', 'double-elimination', 'round-robin'",
+          "title_fallback": "Building a variant picker from BRACKET_TYPES",
+          "code": "import { BRACKET_TYPES } from 'origam'\n\n// Iterate to build a select options list\nBRACKET_TYPES.forEach(v => console.log(v))\n// 'single-elimination', 'double-elimination', 'round-robin'",
           "lang": "typescript"
         }
       ],
@@ -2831,6 +2905,216 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "btn-border-compensation",
+        "name": "BTN_BORDER_COMPENSATION",
+        "category": "Btn",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const BTN_BORDER_COMPENSATION: Partial<Record<string, string>> = {\n    outlined: 'var(--origam-btn---border-width-outlined, var(--origam-border__width---thin))',\n    ghost: 'var(--origam-btn---border-width-ghost, var(--origam-border__width---thin))'\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Btn/btn.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "outlined: 'var(--origam-btn---border-width-outlined, var(--origam-border__width---thin))'",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "ghost: 'var(--origam-btn---border-width-ghost, var(--origam-border__width---thin))'",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "btn-group-variant-presets",
+        "name": "BTN_GROUP_VARIANT_PRESETS",
+        "category": "Btn",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const BTN_GROUP_VARIANT_PRESETS: TVariantPresets<TVariant, IBtnGroupProps> = {\n    flat: {},\n    text: { bgColor: 'transparent' },\n    elevated: { elevation: 'var(--origam-btn---box-shadow-elevated, var(--origam-shadow---md))' },\n    tonal: { bgColor: 'var(--origam-btn---background-color-tonal, var(--origam-color__surface---overlay))' },\n    outlined: {\n        bgColor: 'transparent',\n        border: 'var(--origam-btn---border-width-outlined,1px) solid',\n        borderColor: 'var(--origam-btn---border-color, currentColor)'\n    },\n    plain: { bgColor: 'transparent' },\n    ghost: {\n        bgColor: 'var(--origam-btn---background-color-ghost, color-mix(in srgb, currentColor 12%, transparent))',\n        border: 'var(--origam-btn---border-width-ghost,1px) solid',\n        borderColor: 'var(--origam-btn---border-color-ghost, color-mix(in srgb, currentColor 24%, transparent))',\n        elevation: 'var(--origam-btn---box-shadow-ghost, 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent), 0 4px 18px 0 color-mix(in srgb, currentColor 28%, transparent), 0 1px 0 0 color-mix(in srgb, white 35%, transparent) inset)',\n        backdropFilter: 'var(--origam-btn---backdrop-filter-ghost, blur(8px))'\n    }\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Btn/btn-group.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "flat: {}",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "text: { bgColor: 'transparent' }",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "elevated: { elevation: 'var(--origam-btn---box-shadow-elevated, var(--origam-shadow---md))' }",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "tonal: { bgColor: 'var(--origam-btn---background-color-tonal, var(--origam-color__surface---overlay))' }",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "outlined: { bgColor: 'transparent', border: 'var(--origam-btn---border-width-outlined,1px) solid', borderColor: 'var(--origam-btn---border-color, currentColor)' }",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "plain: { bgColor: 'transparent' }",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "ghost: { bgColor: 'var(--origam-btn---background-color-ghost, color-mix(in srgb, currentColor 12%, transparent))', border: 'var(--origam-btn---border-width-ghost,1px) solid', borderColor: 'var(--origam-btn---border-color-ghost, color-mix(in srgb, currentColor 24%, transparent))', elevation: 'var(--origam-btn---box-shadow-ghost, 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent), 0 4px 18px 0 color-mix(in srgb, currentColor 28%, transparent), 0 1px 0 0 color-mix(in srgb, white 35%, transparent) inset)', backdropFilter: 'var(--origam-btn---backdrop-filter-ghost, blur(8px))' }",
+          "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "btn-variant-presets",
+        "name": "BTN_VARIANT_PRESETS",
+        "category": "Btn",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const BTN_VARIANT_PRESETS: TVariantPresets<TVariant, IBtnProps> = {\n    flat: {},\n    text: {\n        bgColor: 'var(--origam-btn---background-color-text-state, transparent)'\n    },\n    elevated: {\n        elevation: 'var(--origam-btn---box-shadow-elevated, var(--origam-shadow---md))'\n    },\n    tonal: {\n        bgColor: 'var(--origam-btn---background-color-tonal-state, var(--origam-btn---background-color-tonal, var(--origam-color__surface---overlay)))',\n        elevation: 'var(--origam-btn---box-shadow-tonal-state, none)',\n        fontWeight: 'var(--origam-btn---font-weight-tonal-state, var(--origam-btn---font-weight))'\n    },\n    outlined: {\n        bgColor: 'var(--origam-btn---background-color-outlined-state, transparent)',\n        border: 'var(--origam-btn---border-width-outlined,1px) solid',\n        borderColor: 'var(--origam-btn---background-color-outlined-state, var(--origam-btn---border-color, currentColor))'\n    },\n    plain: {\n        bgColor: 'transparent',\n        opacity: 'var(--origam-btn---opacity-plain-state, var(--origam-btn---opacity-plain, var(--origam-opacity---70)))'\n    },\n    ghost: {\n        color: 'var(--origam-btn--ghost---color, var(--origam-btn---color, rgba(30, 30, 30, 0.87)))',\n        bgColor: 'var(--origam-btn---background-color-ghost-state, var(--origam-btn---background-color-ghost, color-mix(in srgb, currentColor 10%, transparent)))',\n        border: 'var(--origam-btn---border-width-ghost,1px) solid',\n        borderColor: 'var(--origam-btn---border-color-ghost, color-mix(in srgb, currentColor 24%, transparent))',\n        elevation: 'var(--origam-btn---box-shadow-ghost-state, var(--origam-btn---box-shadow-ghost, 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent), 0 4px 18px 0 color-mix(in srgb, currentColor 28%, transparent), 0 1px 0 0 color-mix(in srgb, white 35%, transparent) inset))',\n        backdropFilter: 'var(--origam-btn---backdrop-filter-ghost, blur(8px))'\n    }\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Btn/btn.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "flat: {}",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "text: { bgColor: 'var(--origam-btn---background-color-text-state, transparent)' }",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "elevated: { elevation: 'var(--origam-btn---box-shadow-elevated, var(--origam-shadow---md))' }",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "tonal: { bgColor: 'var(--origam-btn---background-color-tonal-state, var(--origam-btn---background-color-tonal, var(--origam-color__surface---overlay)))', elevation: 'var(--origam-btn---box-shadow-tonal-state, none)', fontWeight: 'var(--origam-btn---font-weight-tonal-state, var(--origam-btn---font-weight))' }",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "outlined: { bgColor: 'var(--origam-btn---background-color-outlined-state, transparent)', border: 'var(--origam-btn---border-width-outlined,1px) solid', borderColor: 'var(--origam-btn---background-color-outlined-state, var(--origam-btn---border-color, currentColor))' }",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "plain: { bgColor: 'transparent', opacity: 'var(--origam-btn---opacity-plain-state, var(--origam-btn---opacity-plain, var(--origam-opacity---70)))' }",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "ghost: { color: 'var(--origam-btn--ghost---color, var(--origam-btn---color, rgba(30, 30, 30, 0.87)))', bgColor: 'var(--origam-btn---background-color-ghost-state, var(--origam-btn---background-color-ghost, color-mix(in srgb, currentColor 10%, transparent)))', border: 'var(--origam-btn---border-width-ghost,1px) solid', borderColor: 'var(--origam-btn---border-color-ghost, color-mix(in srgb, currentColor 24%, transparent))', elevation: 'var(--origam-btn---box-shadow-ghost-state, var(--origam-btn---box-shadow-ghost, 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent), 0 4px 18px 0 color-mix(in srgb, currentColor 28%, transparent), 0 1px 0 0 color-mix(in srgb, white 35%, transparent) inset))', backdropFilter: 'var(--origam-btn---backdrop-filter-ghost, blur(8px))' }",
+          "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
@@ -6361,6 +6645,74 @@
     {
       "entry": {
         "kind": "const",
+        "slug": "chip-variant-presets",
+        "name": "CHIP_VARIANT_PRESETS",
+        "category": "Chip",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const CHIP_VARIANT_PRESETS: TVariantPresets<TChipVariant, IChipProps> = {\n    flat: {\n        borderColor: 'transparent'\n    },\n    tonal: {\n        tonal: true,\n        borderColor: 'transparent'\n    },\n    outlined: {\n        bgColor: 'var(--origam-chip--outlined---background-color, transparent)',\n        border: 'var(--origam-chip---border-width-outlined,1px) solid'\n    },\n    text: {\n        bgColor: 'transparent',\n        borderColor: 'transparent'\n    },\n    status: {\n        fontFamily: 'var(--origam-font__family---mono, monospace)',\n        fontSize: 'var(--origam-chip---font-size-xs, 0.625rem)',\n        letterSpacing: 'var(--origam-font__letterSpacing---widest, 0.0893em)',\n        textTransform: 'uppercase'\n    }\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Chip/chip.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "flat: { borderColor: 'transparent' }",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "tonal: { tonal: true, borderColor: 'transparent' }",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "outlined: { bgColor: 'var(--origam-chip--outlined---background-color, transparent)', border: 'var(--origam-chip---border-width-outlined,1px) solid' }",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "text: { bgColor: 'transparent', borderColor: 'transparent' }",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "status: { fontFamily: 'var(--origam-font__family---mono, monospace)', fontSize: 'var(--origam-chip---font-size-xs, 0.625rem)', letterSpacing: 'var(--origam-font__letterSpacing---widest, 0.0893em)', textTransform: 'uppercase' }",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
         "slug": "cielab-forward-transform",
         "name": "CIELAB_FORWARD_TRANSFORM",
         "category": "Color",
@@ -7950,6 +8302,43 @@
     {
       "entry": {
         "kind": "const",
+        "slug": "command-palette-z-index",
+        "name": "COMMAND_PALETTE_Z_INDEX",
+        "category": "CommandPalette",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const COMMAND_PALETTE_Z_INDEX = 1050",
+        "signature": null,
+        "tag": null,
+        "value": "1050",
+        "source_file": "packages/ds/src/consts/CommandPalette/command-palette.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
         "slug": "composition-ignore-keys",
         "name": "COMPOSITION_IGNORE_KEYS",
         "category": "Input",
@@ -8373,10 +8762,10 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export const CSS_LITERAL_REGEX = /\"(?:[^\"\\\\\\n\\r\\f]|\\\\.)*\"|'(?:[^'\\\\\\n\\r\\f]|\\\\.)*'|url\\(\\s*[^\\s\"'()\\\\]*\\s*\\)/gi",
+        "definition": "export const CSS_LITERAL_REGEX = new RegExp([CSS_STRING_REGEX.source, CSS_URL_REGEX.source].join('|'), 'gi')",
         "signature": null,
         "tag": null,
-        "value": "/\"(?:[^\"\\\\\\n\\r\\f]|\\\\.)*\"|'(?:[^'\\\\\\n\\r\\f]|\\\\.)*'|url\\(\\s*[^\\s\"'()\\\\]*\\s*\\)/gi",
+        "value": "new RegExp([CSS_STRING_REGEX.source, CSS_URL_REGEX.source].join('|'), 'gi')",
         "source_file": "packages/ds/src/consts/Commons/style.const.ts",
         "package_note": null,
         "note_key": null,
@@ -10722,10 +11111,10 @@
         "icon": null,
         "description_key": "consts.catalog.feature_queries.description",
         "description_fallback": "Catalogue of CSS feature-detection queries consumed by useCssSupport. Each key is a stable feature name mapped to the exact string passed to CSS.supports(). 20 entries covering grid, container queries, :has(), color-mix, anchor positioning, scroll-driven animations, and more.",
-        "definition": "export const FEATURE_QUERIES = {\n    grid:                 'display: grid',\n    subgrid:              'grid-template-columns: subgrid',\n    flexGap:              'gap: 1px',\n    containerQueries:     '(container-type: inline-size)',\n    has:                  'selector(:has(*))',\n    aspectRatio:          'aspect-ratio: 1',\n    colorMix:             'color: color-mix(in srgb, red, blue)',\n    accentColor:          'accent-color: red',\n    minMaxClamp:          'width: min(10px, 20px)',\n    mathFunctions:        'width: calc(min(10px, 20px) + max(5px, 8px))',\n    anchorPositioning:    'anchor-name: --foo',\n    scrollDrivenAnims:    'animation-timeline: scroll()',\n    viewTransitions:      'view-transition-name: foo',\n    nestedSelectors:      'selector(& > a)',\n    individualTransforms: 'translate: 1px 1px',\n    logicalProperties:    'margin-inline: 1px',\n    backdropFilter:       'backdrop-filter: blur(1px)',\n    fieldSizing:          'field-sizing: content',\n    textWrapBalance:      'text-wrap: balance',\n    contentVisibility:    'content-visibility: auto',\n    masonry:              'grid-template-rows: masonry'\n} as const satisfies Record<string, string>",
+        "definition": "export const FEATURE_QUERIES = {\n    grid:                 'display: grid',\n    subgrid:              'grid-template-columns: subgrid',\n    flexGap:              'gap: 1px',\n    containerQueries:     '(container-type: inline-size)',\n    has:                  'selector(:has(*))',\n    aspectRatio:          'aspect-ratio: 1',\n    colorMix:             'color: color-mix(in srgb, red, blue)',\n    accentColor:          'accent-color: red',\n    minMaxClamp:          'width: min(10px, 20px)',\n    mathFunctions:        'width: calc(min(10px, 20px) + max(5px, 8px))',\n    anchorPositioning:    'anchor-name: --foo',\n    scrollDrivenAnims:    'animation-timeline: scroll()',\n    viewTransitions:      'view-transition-name: foo',\n    nestedSelectors:      'selector(& > a)',\n    individualTransforms: 'translate: 1px 1px',\n    logicalProperties:    'margin-inline: 1px',\n    backdropFilter:       'backdrop-filter: blur(1px)',\n    fieldSizing:          'field-sizing: content',\n    textWrapBalance:      'text-wrap: balance',\n    contentVisibility:    'content-visibility: auto',\n    masonry:              'grid-template-rows: masonry',\n    startingStyle:        'at-rule(@starting-style)'\n} as const satisfies Record<string, string>",
         "signature": null,
         "tag": null,
-        "value": "{ grid: 'display: grid', subgrid: 'grid-template-columns: subgrid', flexGap: 'gap: 1px', containerQueries: '(container-type: inline-size)', has: 'selector(:has(*))', aspectRatio: 'aspect-ratio: 1', colorMix: 'color: color-mix(in srgb, red, blue)', accentColor: 'accent-color: red', minMaxClamp: 'width: min(10px, 20px)', mathFunctions: 'width: calc(min(10px, 20px) + max(5px, 8px))', anchorPositioning: 'anchor-name: --foo', scrollDrivenAnims: 'animation-timeline: scroll()', viewTransitions: 'view-transition-name: foo', nestedSelectors: 'selector(& > a)', individualTransforms: 'translate: 1px 1px', logicalProperties: 'margin-inline: 1px', backdropFilter: 'backdrop-filter: blur(1px)', fieldSizing: 'field-sizing: content', textWrapBalance: 'text-wrap: balance', contentVisibility: 'content-visibility: auto', masonry: 'grid-template-rows: masonry' } as const satisfies Record<string, string>",
+        "value": "{ grid: 'display: grid', subgrid: 'grid-template-columns: subgrid', flexGap: 'gap: 1px', containerQueries: '(container-type: inline-size)', has: 'selector(:has(*))', aspectRatio: 'aspect-ratio: 1', colorMix: 'color: color-mix(in srgb, red, blue)', accentColor: 'accent-color: red', minMaxClamp: 'width: min(10px, 20px)', mathFunctions: 'width: calc(min(10px, 20px) + max(5px, 8px))', anchorPositioning: 'anchor-name: --foo', scrollDrivenAnims: 'animation-timeline: scroll()', viewTransitions: 'view-transition-name: foo', nestedSelectors: 'selector(& > a)', individualTransforms: 'translate: 1px 1px', logicalProperties: 'margin-inline: 1px', backdropFilter: 'backdrop-filter: blur(1px)', fieldSizing: 'field-sizing: content', textWrapBalance: 'text-wrap: balance', contentVisibility: 'content-visibility: auto', masonry: 'grid-template-rows: masonry', startingStyle: 'at-rule(@starting-style)' } as const satisfies Record<string, string>",
         "source_file": "packages/ds/src/consts/Commons/css-support.const.ts",
         "package_note": null,
         "note_key": null,
@@ -10767,6 +11156,74 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "field-variant-presets",
+        "name": "FIELD_VARIANT_PRESETS",
+        "category": "Field",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const FIELD_VARIANT_PRESETS: TVariantPresets<TVariantInput, IFieldProps> = {\n    outlined: {\n        bgColor: 'var(--origam-field---background-color, var(--origam-field---variant-outlined-background-color, transparent))'\n    },\n    filled: {\n        bgColor: 'var(--origam-field--variant-filled---background-color, color-mix(in srgb, currentColor 12%, transparent))',\n        rounded: 'var(--origam-field--variant-filled---border-radius, var(--origam-field---border-radius, 8px) var(--origam-field---border-radius, 8px) 0 0)'\n    },\n    solo: {\n        elevation: 'var(--origam-field--variant-solo---box-shadow, var(--origam-shadow---sm))'\n    },\n    underlined: {},\n    plain: {}\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Field/field.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "outlined: { bgColor: 'var(--origam-field---background-color, var(--origam-field---variant-outlined-background-color, transparent))' }",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "filled: { bgColor: 'var(--origam-field--variant-filled---background-color, color-mix(in srgb, currentColor 12%, transparent))', rounded: 'var(--origam-field--variant-filled---border-radius, var(--origam-field---border-radius, 8px) var(--origam-field---border-radius, 8px) 0 0)' }",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "solo: { elevation: 'var(--origam-field--variant-solo---box-shadow, var(--origam-shadow---sm))' }",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "underlined: {}",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "plain: {}",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
@@ -14161,6 +14618,537 @@
     {
       "entry": {
         "kind": "const",
+        "slug": "lite-theme-style-selector",
+        "name": "LITE_THEME_STYLE_SELECTOR",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_THEME_STYLE_SELECTOR = 'style[data-origam-theme]'",
+        "signature": null,
+        "tag": null,
+        "value": "'style[data-origam-theme]'",
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "lite-tokens-baseline-file",
+        "name": "LITE_TOKENS_BASELINE_FILE",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_TOKENS_BASELINE_FILE = 'origam-tokens-baseline.css'",
+        "signature": null,
+        "tag": null,
+        "value": "'origam-tokens-baseline.css'",
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "lite-tokens-comment-regex",
+        "name": "LITE_TOKENS_COMMENT_REGEX",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_TOKENS_COMMENT_REGEX = /\\/\\*[\\s\\S]*?\\*\\//g",
+        "signature": null,
+        "tag": null,
+        "value": "/\\/\\*[\\s\\S]*?\\*\\//g",
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "lite-tokens-component-file-regex",
+        "name": "LITE_TOKENS_COMPONENT_FILE_REGEX",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_TOKENS_COMPONENT_FILE_REGEX = /^Origam(\\w+)\\.vue$/",
+        "signature": null,
+        "tag": null,
+        "value": "/^Origam(\\w+)\\.vue$/",
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "lite-tokens-head-separator",
+        "name": "LITE_TOKENS_HEAD_SEPARATOR",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_TOKENS_HEAD_SEPARATOR = /__|--/",
+        "signature": null,
+        "tag": null,
+        "value": "/__|--/",
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "lite-tokens-import-regex",
+        "name": "LITE_TOKENS_IMPORT_REGEX",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_TOKENS_IMPORT_REGEX = /(?:from|import)\\s*\\(?\\s*['\"](\\.{1,2}\\/[^'\"]+)['\"]/g",
+        "signature": null,
+        "tag": null,
+        "value": "/(?:from|import)\\s*\\(?\\s*['\"](\\.{1,2}\\/[^'\"]+)['\"]/g",
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "lite-tokens-line-comment-regex",
+        "name": "LITE_TOKENS_LINE_COMMENT_REGEX",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_TOKENS_LINE_COMMENT_REGEX = /(^|[^:'\"`])\\/\\/.*$/gm",
+        "signature": null,
+        "tag": null,
+        "value": "/(^|[^:'\"`])\\/\\/.*$/gm",
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "lite-tokens-module-extensions",
+        "name": "LITE_TOKENS_MODULE_EXTENSIONS",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_TOKENS_MODULE_EXTENSIONS = ['', '.ts', '.js', '.mjs', '/index.ts', '/index.js']",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "''",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'.ts'",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'.js'",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'.mjs'",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'/index.ts'",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'/index.js'",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "lite-tokens-name-regex",
+        "name": "LITE_TOKENS_NAME_REGEX",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_TOKENS_NAME_REGEX = /--origam-[\\w-]+/g",
+        "signature": null,
+        "tag": null,
+        "value": "/--origam-[\\w-]+/g",
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "lite-tokens-prefix",
+        "name": "LITE_TOKENS_PREFIX",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_TOKENS_PREFIX = '--origam-'",
+        "signature": null,
+        "tag": null,
+        "value": "'--origam-'",
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "lite-tokens-sheets",
+        "name": "LITE_TOKENS_SHEETS",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_TOKENS_SHEETS = ['light.css', 'dark.css']",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "'light.css'",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'dark.css'",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "lite-tokens-utilities-sheet",
+        "name": "LITE_TOKENS_UTILITIES_SHEET",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_TOKENS_UTILITIES_SHEET = 'origam-utilities.css'",
+        "signature": null,
+        "tag": null,
+        "value": "'origam-utilities.css'",
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "lite-tokens-virtual-prefix",
+        "name": "LITE_TOKENS_VIRTUAL_PREFIX",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const LITE_TOKENS_VIRTUAL_PREFIX = 'virtual:origam-tokens/'",
+        "signature": null,
+        "tag": null,
+        "value": "'virtual:origam-tokens/'",
+        "source_file": "packages/ds/src/consts/Commons/lite-tokens.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
         "slug": "locale-rtl-default",
         "name": "LOCALE_RTL_DEFAULT",
         "category": "Internals",
@@ -16227,6 +17215,110 @@
     {
       "entry": {
         "kind": "const",
+        "slug": "menu-row-only-keys",
+        "name": "MENU_ROW_ONLY_KEYS",
+        "category": "Menu",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const MENU_ROW_ONLY_KEYS = [\n    'active', 'activeClass', 'exact', 'hover', 'hoverClass', 'href', 'link', 'replace', 'subtitle', 'tag', 'to'\n]",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Menu/menu.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "'active'",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'activeClass'",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'exact'",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'hover'",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'hoverClass'",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'href'",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'link'",
+          "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'replace'",
+          "position": 7,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'subtitle'",
+          "position": 8,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'tag'",
+          "position": 9,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'to'",
+          "position": 10,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
         "slug": "menu-wrapper-aria-reset",
         "name": "MENU_WRAPPER_ARIA_RESET",
         "category": "Menu",
@@ -17574,7 +18666,7 @@
         "icon": null,
         "description_key": "consts.catalog.origam_data_table_group_key.description",
         "description_fallback": "Vue provide/inject symbol that exposes the row-grouping API (opened set, toggleGroup, isGroupOpen, sortByWithGroups, groupBy, extractRows) from OrigamDataTable to its group-header subcomponents.",
-        "definition": "export const ORIGAM_DATA_TABLE_GROUP_KEY: InjectionKey<{\n    opened: Ref<Set<string>>\n    toggleGroup: (group: IDataTableGroup) => void\n    isGroupOpen: (group: IDataTableGroup) => boolean\n    sortByWithGroups: Ref<Array<IDataTableSortItem>>\n    groupBy: Ref<Array<IDataTableSortItem>>\n    extractRows: (items: Array<IDataTableItem | IDataTableGroup<IDataTableItem>>) => Array<IDataTableItem>\n}> = Symbol.for('origam:data-table-group')",
+        "definition": "export const ORIGAM_DATA_TABLE_GROUP_KEY: InjectionKey<{\n    opened: Ref<Set<string>>\n    toggleGroup: (group: IDataTableGroup) => void\n    isGroupOpen: (group: IDataTableGroup) => boolean\n    sortByWithGroups: Ref<Array<IDataTableSortItem>>\n    groupBy: Ref<ReadonlyArray<IDataTableSortItem>>\n    extractRows: (items: Array<IDataTableItem | IDataTableGroup<IDataTableItem>>) => Array<IDataTableItem>\n}> = Symbol.for('origam:data-table-group')",
         "signature": null,
         "tag": null,
         "value": "Symbol.for('origam:data-table-group')",
@@ -17934,7 +19026,7 @@
         "icon": null,
         "description_key": "consts.catalog.origam_data_table_sort_key.description",
         "description_fallback": "Vue provide/inject symbol that exposes the sorting API (sortBy array, toggleSort callback, isSorted predicate) from OrigamDataTable to its column-header subcomponents.",
-        "definition": "export const ORIGAM_DATA_TABLE_SORT_KEY: InjectionKey<{\n    sortBy: Ref<Array<IDataTableSortItem>>\n    toggleSort: (column: IInternalDataTableHeader) => void\n    isSorted: (column: IInternalDataTableHeader) => boolean\n}> = Symbol.for('origam:data-table-sort')",
+        "definition": "export const ORIGAM_DATA_TABLE_SORT_KEY: InjectionKey<{\n    sortBy: Ref<ReadonlyArray<IDataTableSortItem>>\n    toggleSort: (column: IInternalDataTableHeader) => void\n    isSorted: (column: IInternalDataTableHeader) => boolean\n}> = Symbol.for('origam:data-table-sort')",
         "signature": null,
         "tag": null,
         "value": "Symbol.for('origam:data-table-sort')",
@@ -18953,6 +20045,43 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "origam-main-landmark-key",
+        "name": "ORIGAM_MAIN_LANDMARK_KEY",
+        "category": "Main",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const ORIGAM_MAIN_LANDMARK_KEY: InjectionKey<Ref<boolean>> = Symbol.for('origam:main-landmark')",
+        "signature": null,
+        "tag": null,
+        "value": "Symbol.for('origam:main-landmark')",
+        "source_file": "packages/ds/src/consts/Main/main.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
@@ -23023,6 +24152,128 @@
     {
       "entry": {
         "kind": "const",
+        "slug": "preset-declaration-props",
+        "name": "PRESET_DECLARATION_PROPS",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const PRESET_DECLARATION_PROPS: Readonly<Record<string, string>> = {\n    'background-color': 'bgColor',\n    'color': 'color',\n    'border-width': 'border',\n    'border-style': 'border',\n    'border-color': 'borderColor',\n    'border-radius': 'rounded',\n    'box-shadow': 'elevation',\n    'opacity': 'opacity',\n    'backdrop-filter': 'backdropFilter',\n    'font-weight': 'fontWeight',\n    'font-family': 'fontFamily',\n    'font-size': 'fontSize',\n    'letter-spacing': 'letterSpacing',\n    'text-transform': 'textTransform'\n}",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Commons/variant-preset.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "'background-color': 'bgColor'",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'color': 'color'",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'border-width': 'border'",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'border-style': 'border'",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'border-color': 'borderColor'",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'border-radius': 'rounded'",
+          "position": 5,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'box-shadow': 'elevation'",
+          "position": 6,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'opacity': 'opacity'",
+          "position": 7,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'backdrop-filter': 'backdropFilter'",
+          "position": 8,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'font-weight': 'fontWeight'",
+          "position": 9,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'font-family': 'fontFamily'",
+          "position": 10,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'font-size': 'fontSize'",
+          "position": 11,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'letter-spacing': 'letterSpacing'",
+          "position": 12,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'text-transform': 'textTransform'",
+          "position": 13,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
         "slug": "qr-code-default-background",
         "name": "QR_CODE_DEFAULT_BACKGROUND",
         "category": "QrCode",
@@ -23671,6 +24922,143 @@
           "description_fallback": null
         }
       ]
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "radio-group-checked-tokens",
+        "name": "RADIO_GROUP_CHECKED_TOKENS",
+        "category": "Radio",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const RADIO_GROUP_CHECKED_TOKENS = {\n    'background-color': '--origam-radio-group__segment---background-color-checked',\n    'background-image': '--origam-radio-group__segment---background-image-checked',\n    color: '--origam-radio-group__segment---color-checked'\n} as const",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Radio/radio-group.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "'background-color': '--origam-radio-group__segment---background-color-checked'",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'background-image': '--origam-radio-group__segment---background-image-checked'",
+          "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "color: '--origam-radio-group__segment---color-checked'",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "radio-group-track-prop-regex",
+        "name": "RADIO_GROUP_TRACK_PROP_REGEX",
+        "category": "Radio",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const RADIO_GROUP_TRACK_PROP_REGEX = /^(color|bgColor|elevation|border|rounded)/",
+        "signature": null,
+        "tag": null,
+        "value": "/^(color|bgColor|elevation|border|rounded)/",
+        "source_file": "packages/ds/src/consts/Radio/radio-group.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "radio-group-track-tokens",
+        "name": "RADIO_GROUP_TRACK_TOKENS",
+        "category": "Radio",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const RADIO_GROUP_TRACK_TOKENS = {\n    color: '--origam-radio-group__segment---color'\n} as const",
+        "signature": null,
+        "tag": null,
+        "value": null,
+        "source_file": "packages/ds/src/consts/Radio/radio-group.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [
+        {
+          "value": "color: '--origam-radio-group__segment---color'",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": null
+        }
+      ],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
     },
     {
       "entry": {
@@ -25017,6 +26405,43 @@
     {
       "entry": {
         "kind": "const",
+        "slug": "scroll-locks",
+        "name": "SCROLL_LOCKS",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const SCROLL_LOCKS = new WeakMap<HTMLElement, IScrollLock>()",
+        "signature": null,
+        "tag": null,
+        "value": "new WeakMap<HTMLElement, IScrollLock>()",
+        "source_file": "packages/ds/src/consts/Commons/scroll-lock.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
         "slug": "scroll-strategies",
         "name": "SCROLL_STRATEGIES",
         "category": "Overlay & Positioning",
@@ -25247,6 +26672,43 @@
         "tag": null,
         "value": "'origam--shadow-'",
         "source_file": "packages/ds/src/consts/Commons/elevation.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
+        "slug": "shared-style-tag-id",
+        "name": "SHARED_STYLE_TAG_ID",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const SHARED_STYLE_TAG_ID = `${SSR_STYLE_TAG_PREFIX}shared`",
+        "signature": null,
+        "tag": null,
+        "value": "`${SSR_STYLE_TAG_PREFIX}shared`",
+        "source_file": "packages/ds/src/consts/Commons/ssr-style.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -26463,6 +27925,43 @@
     {
       "entry": {
         "kind": "const",
+        "slug": "ssr-adopted-style-tag-id",
+        "name": "SSR_ADOPTED_STYLE_TAG_ID",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const SSR_ADOPTED_STYLE_TAG_ID = `${SSR_STYLE_TAG_PREFIX}server`",
+        "signature": null,
+        "tag": null,
+        "value": "`${SSR_STYLE_TAG_PREFIX}server`",
+        "source_file": "packages/ds/src/consts/Commons/ssr-style.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
         "slug": "ssr-style-tag-prefix",
         "name": "SSR_STYLE_TAG_PREFIX",
         "category": "Commons",
@@ -26951,6 +28450,43 @@
     {
       "entry": {
         "kind": "const",
+        "slug": "theme-variants-key",
+        "name": "THEME_VARIANTS_KEY",
+        "category": "Commons",
+        "domain": null,
+        "icon": null,
+        "description_key": null,
+        "description_fallback": null,
+        "definition": "export const THEME_VARIANTS_KEY = 'variants'",
+        "signature": null,
+        "tag": null,
+        "value": "'variants'",
+        "source_file": "packages/ds/src/consts/Commons/variant-preset.const.ts",
+        "package_note": null,
+        "note_key": null,
+        "note_fallback": null,
+        "parent_slug": null,
+        "kind_extra": null,
+        "svg_title_key": null,
+        "svg_title_fallback": null,
+        "svg_desc_key": null,
+        "svg_desc_fallback": null,
+        "edited_by_user": false
+      },
+      "props": [],
+      "values": [],
+      "params": [],
+      "returns": [],
+      "emits": [],
+      "slots": [],
+      "examples": [],
+      "directiveArgs": [],
+      "directiveModifiers": [],
+      "relations": []
+    },
+    {
+      "entry": {
+        "kind": "const",
         "slug": "timeline-context-key",
         "name": "TIMELINE_CONTEXT_KEY",
         "category": "Injection Keys",
@@ -27024,7 +28560,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export const TONAL_TOKENS: Readonly<Record<string, ITonalTokens>> = {\n    primary: {\n        bg: 'var(--origam-color__action--primary---bgSubtle)',\n        fg: 'var(--origam-color__action--primary---fgSubtle)',\n        border: 'var(--origam-color__action--primary---fgSubtle)'\n    },\n    success: {\n        bg: 'var(--origam-color__feedback--success---bgSubtle)',\n        fg: 'var(--origam-color__feedback--success---fgSubtle)',\n        border: 'var(--origam-color__feedback--success---border)'\n    },\n    warning: {\n        bg: 'var(--origam-color__feedback--warning---bgSubtle)',\n        fg: 'var(--origam-color__feedback--warning---fgSubtle)',\n        border: 'var(--origam-color__feedback--warning---border)'\n    },\n    danger: {\n        bg: 'var(--origam-color__feedback--danger---bgSubtle)',\n        fg: 'var(--origam-color__feedback--danger---fgSubtle)',\n        border: 'var(--origam-color__feedback--danger---border)'\n    },\n    info: {\n        bg: 'var(--origam-color__feedback--info---bgSubtle)',\n        fg: 'var(--origam-color__feedback--info---fgSubtle)',\n        border: 'var(--origam-color__feedback--info---border)'\n    }\n}",
+        "definition": "export const TONAL_TOKENS: Readonly<Record<string, ITonalTokens>> = {\n    primary: {\n        bg: 'var(--origam-color__action--primary---bgSubtle)',\n        fg: 'var(--origam-color__action--primary---fgSubtle)',\n        border: 'var(--origam-color__action--primary---fgSubtle)'\n    },\n    accent: {\n        bg: 'var(--origam-color__action--accent---bgSubtle)',\n        fg: 'var(--origam-color__action--accent---fgSubtle)',\n        border: 'var(--origam-color__action--accent---fgSubtle)'\n    },\n    success: {\n        bg: 'var(--origam-color__feedback--success---bgSubtle)',\n        fg: 'var(--origam-color__feedback--success---fgSubtle)',\n        border: 'var(--origam-color__feedback--success---border)'\n    },\n    warning: {\n        bg: 'var(--origam-color__feedback--warning---bgSubtle)',\n        fg: 'var(--origam-color__feedback--warning---fgSubtle)',\n        border: 'var(--origam-color__feedback--warning---border)'\n    },\n    danger: {\n        bg: 'var(--origam-color__feedback--danger---bgSubtle)',\n        fg: 'var(--origam-color__feedback--danger---fgSubtle)',\n        border: 'var(--origam-color__feedback--danger---border)'\n    },\n    info: {\n        bg: 'var(--origam-color__feedback--info---bgSubtle)',\n        fg: 'var(--origam-color__feedback--info---fgSubtle)',\n        border: 'var(--origam-color__feedback--info---border)'\n    }\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -27049,26 +28585,32 @@
           "description_fallback": null
         },
         {
-          "value": "success: { bg: 'var(--origam-color__feedback--success---bgSubtle)', fg: 'var(--origam-color__feedback--success---fgSubtle)', border: 'var(--origam-color__feedback--success---border)' }",
+          "value": "accent: { bg: 'var(--origam-color__action--accent---bgSubtle)', fg: 'var(--origam-color__action--accent---fgSubtle)', border: 'var(--origam-color__action--accent---fgSubtle)' }",
           "position": 1,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "warning: { bg: 'var(--origam-color__feedback--warning---bgSubtle)', fg: 'var(--origam-color__feedback--warning---fgSubtle)', border: 'var(--origam-color__feedback--warning---border)' }",
+          "value": "success: { bg: 'var(--origam-color__feedback--success---bgSubtle)', fg: 'var(--origam-color__feedback--success---fgSubtle)', border: 'var(--origam-color__feedback--success---border)' }",
           "position": 2,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "danger: { bg: 'var(--origam-color__feedback--danger---bgSubtle)', fg: 'var(--origam-color__feedback--danger---fgSubtle)', border: 'var(--origam-color__feedback--danger---border)' }",
+          "value": "warning: { bg: 'var(--origam-color__feedback--warning---bgSubtle)', fg: 'var(--origam-color__feedback--warning---fgSubtle)', border: 'var(--origam-color__feedback--warning---border)' }",
           "position": 3,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "info: { bg: 'var(--origam-color__feedback--info---bgSubtle)', fg: 'var(--origam-color__feedback--info---fgSubtle)', border: 'var(--origam-color__feedback--info---border)' }",
+          "value": "danger: { bg: 'var(--origam-color__feedback--danger---bgSubtle)', fg: 'var(--origam-color__feedback--danger---fgSubtle)', border: 'var(--origam-color__feedback--danger---border)' }",
           "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "info: { bg: 'var(--origam-color__feedback--info---bgSubtle)', fg: 'var(--origam-color__feedback--info---fgSubtle)', border: 'var(--origam-color__feedback--info---border)' }",
+          "position": 5,
           "description_key": null,
           "description_fallback": null
         }
@@ -27584,7 +29126,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": null,
-        "definition": "export const VARIANT_PRESETS: TVariantPresetRegistry = {\n    'origam-blockquote': BLOCKQUOTE_VARIANT_PRESETS,\n    'origam-kbd': KBD_VARIANT_PRESETS\n}",
+        "definition": "export const VARIANT_PRESETS: TVariantPresetRegistry = {\n    'origam-blockquote': BLOCKQUOTE_VARIANT_PRESETS,\n    'origam-btn': BTN_VARIANT_PRESETS,\n    'origam-btn-group': BTN_GROUP_VARIANT_PRESETS,\n    'origam-chip': CHIP_VARIANT_PRESETS,\n    'origam-field': FIELD_VARIANT_PRESETS,\n    'origam-kbd': KBD_VARIANT_PRESETS\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -27609,8 +29151,32 @@
           "description_fallback": null
         },
         {
-          "value": "'origam-kbd': KBD_VARIANT_PRESETS",
+          "value": "'origam-btn': BTN_VARIANT_PRESETS",
           "position": 1,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'origam-btn-group': BTN_GROUP_VARIANT_PRESETS",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'origam-chip': CHIP_VARIANT_PRESETS",
+          "position": 3,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'origam-field': FIELD_VARIANT_PRESETS",
+          "position": 4,
+          "description_key": null,
+          "description_fallback": null
+        },
+        {
+          "value": "'origam-kbd': KBD_VARIANT_PRESETS",
+          "position": 5,
           "description_key": null,
           "description_fallback": null
         }

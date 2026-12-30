@@ -57,7 +57,7 @@
 		</span>
 
 		<span
-				v-if="hasIndicator"
+				v-if="indicator"
 				class="origam-tab__indicator"
 				aria-hidden="true"
 		/>
@@ -99,7 +99,7 @@
 		tag: 'button',
 		value: undefined,
 		text: '',
-		variant: undefined
+		indicator: false
 	})
 
 	defineEmits<ITabEmits>()
@@ -231,11 +231,6 @@
 		event.preventDefault()
 		groupItem!.select(true)
 	}
-
-	/*********************************************************
-	 * Indicator (only on variant=underline)
-	 ********************************************************/
-	const hasIndicator = computed(() => props.variant === 'underline')
 
 	/*********************************************************
 	 * Typography

@@ -214,7 +214,7 @@ export const origamLightTheme: IOrigamTheme = {
 
     components: {
         'origam-alert': { tag: 'div', density: 'default' },
-        'origam-audio': { tag: 'article', variant: 'expanded', position: 'relative' },
+        'origam-audio': { tag: 'article', layout: 'expanded', position: 'relative' },
         /*********************************************************
          * origam-avatar — no forced `color` (#530)
          *
@@ -231,7 +231,7 @@ export const origamLightTheme: IOrigamTheme = {
         'origam-badge': { tag: 'div', location: 'top right' },
         'origam-blockquote': { tag: 'blockquote', variant: 'default' },
         'origam-bottom-nav': { tag: 'nav', position: 'start' },
-        'origam-bracket': { tag: 'div', variant: 'single-elimination', color: 'primary' },
+        'origam-bracket': { tag: 'div', type: 'single-elimination', color: 'primary' },
         'origam-breadcrumb': { tag: 'nav', density: 'default' },
         'origam-btn': { variant: 'text', size: 'small' },
         'origam-btn-group': { variant: 'text', size: 'small' },
@@ -273,8 +273,8 @@ export const origamLightTheme: IOrigamTheme = {
         'origam-rating-field': { tag: 'div', size: 'default' },
         'origam-select': { border: true, rounded: true, variant: 'outlined', density: 'compact' },
         'origam-sheet': { border: true, borderColor: 'var(--origam-color__border---default)' },
-        'origam-skeleton': { variant: 'text' },
-        'origam-slider-field': { variant: 'field' },
+        'origam-skeleton': { shape: 'text' },
+        'origam-slider-field': { type: 'field' },
         'origam-snackbar': { location: 'bottom', border: true, rounded: true, elevation: 1 },
         'origam-stepper': { size: 'default' },
         'origam-switch': { density: 'compact' },
@@ -411,7 +411,7 @@ export const origamDarkTheme: IOrigamTheme = {
 
     components: {
         'origam-alert': { tag: 'div', density: 'default' },
-        'origam-audio': { tag: 'article', variant: 'expanded', position: 'relative' },
+        'origam-audio': { tag: 'article', layout: 'expanded', position: 'relative' },
         /*********************************************************
          * origam-avatar — no forced `color` (#530)
          *
@@ -428,7 +428,7 @@ export const origamDarkTheme: IOrigamTheme = {
         'origam-badge': { tag: 'div', location: 'top right' },
         'origam-blockquote': { tag: 'blockquote', variant: 'default' },
         'origam-bottom-nav': { tag: 'nav', position: 'start' },
-        'origam-bracket': { tag: 'div', variant: 'single-elimination', color: 'primary' },
+        'origam-bracket': { tag: 'div', type: 'single-elimination', color: 'primary' },
         'origam-breadcrumb': { tag: 'nav', density: 'default' },
         'origam-btn': { variant: 'text', size: 'small' },
         'origam-btn-group': { variant: 'text', size: 'small' },
@@ -470,8 +470,8 @@ export const origamDarkTheme: IOrigamTheme = {
         'origam-rating-field': { tag: 'div', size: 'default' },
         'origam-select': { border: true, rounded: true, variant: 'outlined', density: 'compact' },
         'origam-sheet': { border: true, borderColor: 'var(--origam-color__border---default)' },
-        'origam-skeleton': { variant: 'text' },
-        'origam-slider-field': { variant: 'field' },
+        'origam-skeleton': { shape: 'text' },
+        'origam-slider-field': { type: 'field' },
         'origam-snackbar': { location: 'bottom', border: true, rounded: true, elevation: 1 },
         'origam-stepper': { size: 'default' },
         'origam-switch': { density: 'compact' },

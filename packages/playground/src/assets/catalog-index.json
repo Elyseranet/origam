@@ -1,5 +1,11 @@
 [
   {
+    "name": "OrigamAddMore",
+    "tag": "origam-add-more",
+    "family": "AddMore",
+    "label": "AddMore"
+  },
+  {
     "name": "OrigamAlert",
     "tag": "origam-alert",
     "family": "Alert",
@@ -864,6 +870,12 @@
     "label": "OverlayScrim"
   },
   {
+    "name": "OrigamPage",
+    "tag": "origam-page",
+    "family": "Page",
+    "label": "Page"
+  },
+  {
     "name": "OrigamPagination",
     "tag": "origam-pagination",
     "family": "Pagination",
@@ -982,6 +994,12 @@
     "tag": "origam-scale-rotate",
     "family": "Transition",
     "label": "ScaleRotate"
+  },
+  {
+    "name": "OrigamSection",
+    "tag": "origam-section",
+    "family": "Section",
+    "label": "Section"
   },
   {
     "name": "OrigamSelect",
@@ -1294,5 +1312,11 @@
     "tag": "origam-window-y-translate",
     "family": "Transition",
     "label": "WindowYTranslate"
+  },
+  {
+    "name": "OrigamWizardForm",
+    "tag": "origam-wizard-form",
+    "family": "WizardForm",
+    "label": "WizardForm"
   }
 ]

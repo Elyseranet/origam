@@ -233,7 +233,6 @@
                         <origam-card
                             flat
                             border
-                            rounded="lg"
                             :to="componentsHref"
                             bg-color="var(--roadmap-tile-bg)"
                             border-color="var(--roadmap-tile-border)"
@@ -252,7 +251,6 @@
                         <origam-card
                             flat
                             border
-                            rounded="lg"
                             :to="componentsHref"
                             class="roadmap-catalogue__tile"
                             data-cy="roadmap-catalogue-browse"

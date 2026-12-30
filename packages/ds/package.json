@@ -1,6 +1,6 @@
 {
   "name": "origam",
-  "version": "2.53.0",
+  "version": "2.54.0",
   "type": "module",
   "description": "origam — a Vue 3 design system with multi-theme design tokens, CSS-first components and TypeScript types.",
   "keywords": [
@@ -167,7 +167,7 @@
     "vite": "^8.4.6",
     "vite-tsconfig-paths": "^6.1.1",
     "vue": "3.5.48",
-    "vue-router": "^5.7.5",
+    "vue-router": "^5.7.7",
     "vue-sfc-transformer": "^0.3.3",
     "vue-tsc": "^3.3.14"
   }

@@ -14,9 +14,9 @@
 				<template v-if="loaderConfig.isActive && loaderConfig.kind === 'skeleton'">
 					<slot name="loader">
 						<origam-skeleton-group v-bind="skeletonOverrides.group">
-							<origam-skeleton variant="text" v-bind="skeletonOverrides.block"/>
-							<origam-skeleton variant="text" v-bind="skeletonOverrides.block"/>
-							<origam-skeleton variant="text" class="origam-expansion-panel-content__skeleton-line--last" v-bind="skeletonOverrides.block"/>
+							<origam-skeleton shape="text" v-bind="skeletonOverrides.block"/>
+							<origam-skeleton shape="text" v-bind="skeletonOverrides.block"/>
+							<origam-skeleton shape="text" class="origam-expansion-panel-content__skeleton-line--last" v-bind="skeletonOverrides.block"/>
 						</origam-skeleton-group>
 					</slot>
 				</template>

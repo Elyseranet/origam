@@ -173,7 +173,7 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
             const next = page.locator('[data-cy="catalog-next"]')
             const prev = page.locator('[data-cy="catalog-prev"]')
 
-            await expect(prev).toHaveAttribute('href', '/components/snackbar')
+            await expect(prev).toHaveAttribute('href', '/components/add-more')
             await expect(next).toHaveAttribute('href', '/components/checkbox')
             await expect(next).toHaveAttribute('rel', 'next')
 
@@ -315,11 +315,11 @@ test.describe('Navigation des fiches de détail (#1032)', () => {
 
 test.describe('En-tête et navigation des pages de feature (#1700)', () => {
     test('l’API des voisins renvoie le groupe d’index et la description de chaque voisin', async ({ request }) => {
-        const body: INeighbours = await (await request.get('/api/reference/neighbours/component/btn')).json()
+        const body: INeighbours = await (await request.get('/api/reference/neighbours/component/add-more')).json()
 
         expect(body.category).toBe('Form & Input')
         expect(body.prev).toMatchObject({ slug: 'snackbar', category: 'Feedback & Status' })
-        expect(body.next).toMatchObject({ slug: 'checkbox', category: 'Form & Input' })
+        expect(body.next).toMatchObject({ slug: 'btn', category: 'Form & Input' })
         expect(body.next?.descriptionFallback?.length).toBeGreaterThan(10)
 
         // Un composable est groupé par DOMAINE, pas par catégorie.
@@ -329,7 +329,7 @@ test.describe('En-tête et navigation des pages de feature (#1700)', () => {
     })
 
     test('fiche : le nav dit « dans les composants », jamais « famille », et chaque cellule est UN lien', async ({ page }) => {
-        await page.goto('/components/btn')
+        await page.goto('/components/add-more')
         await waitForHydration(page)
 
         const nav = page.locator('[data-cy="catalog-prev-next"]')
@@ -344,23 +344,23 @@ test.describe('En-tête et navigation des pages de feature (#1700)', () => {
             await expect(cell.locator('a')).toHaveCount(0)
             // Le nom accessible est le texte visible (label-content-name-mismatch) : pas d'aria-label.
             await expect(cell).not.toHaveAttribute('aria-label', /.*/)
-            await expect(cell).toContainText(/Snackbar|Checkbox/)
+            await expect(cell).toContainText(/Snackbar|Btn/)
             await expect(cell.locator('.catalog-prev-next__category')).not.toBeEmpty()
             await expect(cell.locator('.catalog-prev-next__description')).not.toBeEmpty()
         }
 
-        // Snackbar est d’un autre groupe que Btn, Checkbox du même.
+        // Snackbar est d’un autre groupe qu’AddMore, Btn du même.
         await expect(page.locator('[data-cy="catalog-prev"] [data-cy="catalog-other-category"]')).toBeVisible()
         await expect(page.locator('[data-cy="catalog-next"] [data-cy="catalog-other-category"]')).toHaveCount(0)
     })
 
     test('fiche : <link rel="prev|next"> dans le head, les mêmes que les liens de la page', async ({ page }) => {
-        await page.goto('/components/btn')
+        await page.goto('/components/add-more')
         await waitForHydration(page)
 
         const heads = await page.evaluate(() => ['prev', 'next'].map(rel => document.head.querySelector(`link[rel="${rel}"]`)?.getAttribute('href') ?? null))
 
-        expect(heads).toEqual(['/components/snackbar', '/components/checkbox'])
+        expect(heads).toEqual(['/components/snackbar', '/components/btn'])
         await expect(page.locator('[data-cy="catalog-prev"]')).toHaveAttribute('href', heads[0]!)
         await expect(page.locator('[data-cy="catalog-next"]')).toHaveAttribute('href', heads[1]!)
     })

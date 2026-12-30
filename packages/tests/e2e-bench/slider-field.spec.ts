@@ -7,7 +7,7 @@ import { benchEvents, instance, openBench } from './_support/bench'
 const SLIDER = (props: Record<string, unknown>, extra: Record<string, unknown> = {}) => instance('OrigamSliderField', { color: 'primary', min: 0, max: 100, ...props }, { id: 'slider', ...extra })
 const VALUE_P = (value: number) => instance('html:p', {}, { id: 'value', slotContent: `value = ${value}` })
 const SF = [
-    SLIDER({ variant: 'field', direction: 'horizontal', inset: false, showThumbOnHoverOnly: false, showHoverTooltip: false, modelValue: 50, label: 'Slider' }),
+    SLIDER({ type: 'field', direction: 'horizontal', inset: false, showThumbOnHoverOnly: false, showHoverTooltip: false, modelValue: 50, label: 'Slider' }),
     [SLIDER({ label: 'Slider', disabled: false, readonly: false, error: false, required: false, focused: false, range: false, reverse: false, step: 1, modelValue: 40 }), VALUE_P(40)],
     [SLIDER({ label: 'Move the slider', modelValue: 50 }), VALUE_P(50)],
     SLIDER({ label: 'Drag to fire start', modelValue: 50 }),
@@ -18,7 +18,7 @@ const SF = [
     SLIDER({ label: 'With prepend', modelValue: 50 }, { children: { prepend: [instance('OrigamIcon', { icon: MDI_ICONS.VOLUME_HIGH }, { id: 'icon' })] } }),
     SLIDER({ label: 'With append', modelValue: 50 }, { children: { append: [instance('OrigamIcon', { icon: MDI_ICONS.VOLUME_HIGH }, { id: 'icon' })] } }),
     instance('test:SliderFieldItemSlot', { color: 'primary', min: 0, max: 100, step: 25, showTicks: 'always', label: 'Custom tick item', modelValue: 50 }),
-    [SLIDER({ label: 'Slider', variant: 'field', step: 1, range: false, reverse: false, disabled: false, readonly: false, error: false, showThumbOnHoverOnly: false, showHoverTooltip: false, modelValue: 50 }), VALUE_P(50)]
+    [SLIDER({ label: 'Slider', type: 'field', step: 1, range: false, reverse: false, disabled: false, readonly: false, error: false, showThumbOnHoverOnly: false, showHoverTooltip: false, modelValue: 50 }), VALUE_P(50)]
 ]
 
 // Variant index map (0-based, <Variant> order in the story file — StoryGroup ≠ Variant)
@@ -40,7 +40,7 @@ test.describe('OrigamSliderField', () => {
 
     // ------------------------------------------------------------------ //
     // DESIGN (index 0)                                                     //
-    // init: { variant: 'field', color: 'primary', direction: 'horizontal' }//
+    // init: { type: 'field', color: 'primary', direction: 'horizontal' }//
     // ------------------------------------------------------------------ //
     test.describe('Design', () => {
         test('renders the slider root with BEM class', async ({ page }) => {
@@ -55,12 +55,23 @@ test.describe('OrigamSliderField', () => {
             await expect(sandbox.locator('.origam-slider-field__track').first()).toBeVisible()
         })
 
-        test('field variant wraps inside origam-input', async ({ page }) => {
+        test('field type wraps inside origam-input', async ({ page }) => {
             const sandbox = await openBench(page, SF[0])
             await expect(sandbox.locator('.origam-slider-field').first()).toBeVisible({ timeout: 12000 })
-            // The field variant renders via <origam-input> which carries the class
+            // The field type renders via <origam-input> which carries the class
             await expect(sandbox.locator('.origam-input').first()).toBeVisible()
         })
+
+        for (const type of ['timer', 'audio']) {
+            test(`type=${type} drops origam-input for a bare rail`, async ({ page }) => {
+                await openBench(page, instance('OrigamSliderField', { type, modelValue: 50, label: 'Slider', peaks: [0.2, 0.8, 0.5] }))
+                const root = page.locator('.origam-slider-field').first()
+
+                await expect(root).toHaveClass(new RegExp(`origam-slider-field--type-${type}`))
+                await expect(page.locator('.origam-input')).toHaveCount(0)
+                expect(await root.locator('.origam-slider-field__container').evaluate((e) => getComputedStyle(e).height)).toBe(type === 'audio' ? '48px' : '14px')
+            })
+        }
 
         test('native input type=range is present', async ({ page }) => {
             const sandbox = await openBench(page, SF[0])

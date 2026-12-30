@@ -5,7 +5,7 @@ import { instance, openBench, setProps } from './_support/bench'
  * <OrigamAudio> — runtime probes for the Stemtracks-style audio shell built directly from the
  * atomic media sub-components (OrigamMediaPlayBtn, OrigamMediaVolumeControl, OrigamMediaTimeLabel,
  * OrigamMediaCastBtn, OrigamMediaConfigMenu) and two OrigamSliderField scrubbers
- * (`variant="audio"` for the waveform, `variant="timer"` for the inline transport scrubber).
+ * (`type="audio"` for the waveform, `type="timer"` for the inline transport scrubber).
  *
  * Caveats — Chromium's autoplay policy blocks `audio.play()` without a prior user gesture in
  * headless mode. The specs click the play button to satisfy the gesture requirement before
@@ -46,11 +46,11 @@ const audio = (props: Record<string, unknown>, extra: Record<string, unknown> = 
 const TRACK = { src: SOUND_HELIX_TRACK, title: 'Daydream', artist: 'Origam DS Cast', album: 'Season 3', cover: PICSUM_COVER }
 
 const DEFAULT_PROPS = {
-    ...TRACK, variant: 'expanded', coverPosition: 'left', controls: 'custom', preload: 'metadata', playbackRate: 1, loopMode: 'none',
+    ...TRACK, layout: 'expanded', coverPosition: 'left', controls: 'custom', preload: 'metadata', playbackRate: 1, loopMode: 'none',
     waveform: true, autoplay: false, muted: false, loop: false, shuffle: false, downloadable: false, allowRemotePlayback: false
 }
 
-const DESIGN_PROPS = { ...TRACK, variant: 'expanded', coverPosition: 'left', waveform: true }
+const DESIGN_PROPS = { ...TRACK, layout: 'expanded', coverPosition: 'left', waveform: true }
 
 const FUNCTIONAL_PROPS = {
     ...TRACK, controls: 'custom', preload: 'metadata', playbackRate: 1, loopMode: 'none', autoplay: false, muted: false, loop: false,
@@ -234,20 +234,35 @@ test.describe('OrigamAudio — Remote Playback availability gate (headless cavea
     })
 })
 
-test.describe('OrigamAudio — variant routing', () => {
-    test('expanded variant renders the waveform mini scrubber', async ({ page }) => {
+test.describe('OrigamAudio — layout routing', () => {
+    test('expanded layout renders the waveform mini scrubber', async ({ page }) => {
         const host = await open(page, audio(DESIGN_PROPS))
 
         await expect(host.locator('[data-cy="origam-audio-waveform-slider"]')).toBeVisible()
     })
 
-    test('compact variant hides the waveform mini scrubber', async ({ page }) => {
-        test.fail(true, 'DS BUG: compact variant does NOT hide the waveform slider — OrigamAudio injects the OrigamSliderField unconditionally into the #waveform slot of OrigamMediaController regardless of isCompactVariant. In compact mode the slider switches to variant="timer" but stays in the DOM (data-cy="origam-audio-waveform-slider" toHaveCount(1), not 0). Fix: add v-if="!isCompactVariant" on the OrigamSliderField inside the #waveform slot in OrigamAudio.vue.')
+    test('compact layout hides the waveform mini scrubber', async ({ page }) => {
+        test.fail(true, 'DS BUG: compact layout does NOT hide the waveform slider — OrigamAudio injects the OrigamSliderField unconditionally into the #waveform slot of OrigamMediaController regardless of isCompactLayout. In compact mode the slider switches to type="timer" but stays in the DOM (data-cy="origam-audio-waveform-slider" toHaveCount(1), not 0). Fix: add v-if="!isCompactLayout" on the OrigamSliderField inside the #waveform slot in OrigamAudio.vue.')
 
         const host = await open(page, audio(DESIGN_PROPS))
-        await setProps(page, 'audio', { variant: 'compact' })
+        await setProps(page, 'audio', { layout: 'compact' })
 
         await expect(host.locator('[data-cy="origam-audio-waveform-slider"]')).toHaveCount(0)
+    })
+
+    test('layout=compact shrinks the cover to 48px and swaps the waveform for the timer rail', async ({ page }) => {
+        const host = await open(page, audio(DESIGN_PROPS))
+        const slider = host.locator('.origam-slider-field[data-type]').first()
+
+        await expect(slider).toHaveAttribute('data-type', 'audio')
+        await expect(host).toHaveClass(/origam-audio--expanded/)
+        await expect(host.locator('.origam-audio__cover').first()).toHaveCSS('width', '96px')
+
+        await setProps(page, 'audio', { layout: 'compact' })
+
+        await expect(slider).toHaveAttribute('data-type', 'timer')
+        await expect(host).toHaveClass(/origam-audio--compact/)
+        await expect(host.locator('.origam-audio__cover').first()).toHaveCSS('width', '48px')
     })
 
     test('cover-position=right swaps the grid columns', async ({ page }) => {
@@ -300,7 +315,7 @@ test.describe('OrigamAudio — scrubber drag fluidity', () => {
 
     test('the inline timer scrubber sustains ≤ 50 ms/event under sustained drag', async ({ page }) => {
         await open(page, audio(DESIGN_PROPS))
-        await setProps(page, 'audio', { variant: 'compact' })
+        await setProps(page, 'audio', { layout: 'compact' })
 
         const scrubber = page.locator('[data-cy="origam-audio-waveform-slider"]').first()
         await expect(scrubber).toBeVisible()

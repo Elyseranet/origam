@@ -99,7 +99,7 @@ for (const mode of ['light', 'dark'] as const) {
     })
 
     test('Skeleton : fond surface.overlay, variante circulaire intacte', async ({ page }) => {
-      await open(page, 'skeleton', '.origam-skeleton--rectangular', null)
+      await open(page, 'skeleton', '.origam-skeleton--shape-rectangular', null)
       const m = await page.evaluate(() => {
         const h = document.documentElement
         const probe = document.createElement('i')
@@ -107,8 +107,8 @@ for (const mode of ['light', 'dark'] as const) {
         document.body.append(probe)
         const overlay = getComputedStyle(probe).backgroundColor
         probe.remove()
-        const c = getComputedStyle(document.querySelector('.origam-skeleton--rectangular')!)
-        const round = getComputedStyle(document.querySelector('.origam-skeleton--circular')!)
+        const c = getComputedStyle(document.querySelector('.origam-skeleton--shape-rectangular')!)
+        const round = getComputedStyle(document.querySelector('.origam-skeleton--shape-circular')!)
         return { theme: h.getAttribute('data-theme'), mode: h.getAttribute('data-mode'), bg: c.backgroundColor, overlay, circularRadius: round.borderTopLeftRadius }
       })
       expect([m.theme, m.mode]).toEqual(['enso', mode])
