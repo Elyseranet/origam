@@ -18,3 +18,9 @@ export interface ISiteTextPatch {
     /** `null` revient au texte d'origine. */
     value: string | null
 }
+
+export interface ISiteTextPage {
+    labelKey: string
+    labelFallback: string
+    prefixes: readonly string[]
+}

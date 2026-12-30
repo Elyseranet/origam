@@ -4,6 +4,7 @@ import { MDI_ICONS } from 'origam/enums'
 import { useT } from '~/composables/useT'
 import { useAdminReference } from '~/composables/useAdminReference'
 import { ADMIN_NAV_KINDS } from '~/consts/admin.const'
+import { SITE_TEXT_PAGES } from '~/consts/site-text.const'
 
 const { t } = useT()
 const { logout } = useAdminReference()
@@ -84,12 +85,18 @@ async function handleLogout () {
                         data-cy="admin-nav-dashboard"
                     />
 
+                    <origam-divider class="admin-nav__divider" />
+
+                    <origam-list-subheader :title="t('admin.nav.texts', 'Page texts')" />
+
                     <origam-list-item
-                        :title="t('admin.nav.home_text', 'Home page texts')"
+                        v-for="(textPage, slug) in SITE_TEXT_PAGES"
+                        :key="slug"
+                        :title="t(textPage.labelKey, textPage.labelFallback)"
                         :prepend-icon="MDI_ICONS.PENCIL"
-                        :active="route.path === '/admin/home'"
-                        to="/admin/home"
-                        data-cy="admin-nav-home-text"
+                        :active="route.path === `/admin/texts/${slug}`"
+                        :to="`/admin/texts/${slug}`"
+                        :data-cy="`admin-nav-text-${slug}`"
                     />
 
                     <origam-divider class="admin-nav__divider" />
