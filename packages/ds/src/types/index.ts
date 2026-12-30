@@ -1,3 +1,4 @@
+export * from './AddMore/add-more.type'
 export * from './Alert/alert.type'
 
 export * from './App/app.type'

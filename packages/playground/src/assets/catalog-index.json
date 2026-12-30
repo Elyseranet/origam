@@ -1,5 +1,11 @@
 [
   {
+    "name": "OrigamAddMore",
+    "tag": "origam-add-more",
+    "family": "AddMore",
+    "label": "AddMore"
+  },
+  {
     "name": "OrigamAlert",
     "tag": "origam-alert",
     "family": "Alert",

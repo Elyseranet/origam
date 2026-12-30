@@ -1,5 +1,6 @@
 export * from './Transition'
 
+export * from './AddMore'
 export * from './Alert'
 
 export * from './App'

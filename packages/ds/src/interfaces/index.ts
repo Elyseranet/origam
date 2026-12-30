@@ -1,3 +1,4 @@
+export * from './AddMore/add-more.interface'
 export * from './Alert/alert.interface'
 
 export * from './App/app.interface'
