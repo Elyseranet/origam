@@ -26,6 +26,7 @@
 					tabindex="-1"
 					:aria-label="t('origam.stepper.step_aria_label', index + 1, item.title)"
 					:data-cy="`wizard-step-${index}`"
+					@keydown.enter="handleEnter"
 			>
 				<origam-form
 						:ref="(el) => setForm(el, index)"
@@ -58,8 +59,8 @@
 								data-cy="wizard-next"
 								:color="color"
 								:loading="busy"
-								:disabled="isLast && isSubmitted"
 								:text="isLast ? t('origam.wizard_form.finish') : t('origam.stepper.next')"
+								@click="handleSubmitClick"
 						/>
 					</template>
 				</origam-form>
@@ -127,21 +128,6 @@
 	const busy = computed(() => isPending.value || !!props.loading)
 
 	/*********************************************************
-	 * Double submission
-	 *
-	 * @description
-	 * Once `submit` has fired, it cannot fire again for the same data: the
-	 * lock is released when the values or the step change, or when `loading`
-	 * falls back to false (the parent's request has ended).
-	 ********************************************************/
-	const isSubmitted = shallowRef(false)
-
-	watch([values, activeStep], () => isSubmitted.value = false)
-	watch(() => props.loading, (loading) => {
-		if (!loading) isSubmitted.value = false
-	})
-
-	/*********************************************************
 	 * Validation & Focus
 	 *
 	 * @description
@@ -190,6 +176,11 @@
 	 * @description
 	 * `handleSubmit` calls `preventDefault` before any `await`: otherwise
 	 * `OrigamForm` submits the native form, which reloads the page.
+	 *
+	 * @description
+	 * One gesture, one submission: the second click of a double click
+	 * (`detail > 1`) and the auto-repeat of a held Enter are cancelled before
+	 * they reach the form. Keyboard clicks have a `detail` of 0.
 	 ********************************************************/
 	const goTo = async (target: number) => {
 		if (busy.value || target === activeStep.value) return
@@ -220,10 +211,18 @@
 		goTo(activeStep.value - 1)
 	}
 
+	const handleSubmitClick = (e: MouseEvent) => {
+		if (e.detail > 1) e.preventDefault()
+	}
+
+	const handleEnter = (e: KeyboardEvent) => {
+		if (e.repeat && !(e.target instanceof HTMLTextAreaElement) && !(e.target as HTMLElement).isContentEditable) e.preventDefault()
+	}
+
 	const handleSubmit = async (index: number, e: ISubmitEventPromise) => {
 		e.preventDefault()
 
-		if (busy.value || isSubmitted.value || index !== activeStep.value) return
+		if (busy.value || index !== activeStep.value) return
 
 		isPending.value = true
 
@@ -238,7 +237,6 @@
 				const invalid = await firstInvalidStep(index)
 
 				if (invalid === undefined) {
-					isSubmitted.value = true
 					emits('submit', values.value)
 				} else {
 					stepModel.value = invalid

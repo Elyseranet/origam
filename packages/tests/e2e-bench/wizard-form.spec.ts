@@ -38,7 +38,7 @@ test.describe('OrigamWizardForm', () => {
         await expect(events(page, 'update:step')).toHaveCount(0)
     })
 
-    test('forward, back and submit: values survive, focus follows, one submit', async ({ page }) => {
+    test('forward, back and submit: values survive, focus follows', async ({ page }) => {
         await open(page)
         await fillFirstStep(page)
         await input(page, 'email').press('Enter')
@@ -56,11 +56,71 @@ test.describe('OrigamWizardForm', () => {
         await expect(page.locator('[data-cy="summary"]')).toHaveText('Ada / Engines')
 
         await expect(next(page, 2)).toHaveText('Finish')
-        await next(page, 2).dblclick()
-        await expect(next(page, 2)).toBeDisabled()
+        await next(page, 2).click()
+        await expect(next(page, 2)).toHaveAttribute('aria-busy', 'true')
         await expect(events(page, 'submit')).toHaveCount(1)
         await expect(events(page, 'submit')).toHaveAttribute('data-payload', /"company":"Engines"/)
         await expect(events(page, 'update:modelValue').first()).toHaveAttribute('data-payload', /"name":"Ada"/)
+    })
+
+    /* Sync rules on purpose: with an async one the second click would be swallowed by `busy`. */
+    const openLastStep = async (page: Page) => {
+        await open(page, { syncRules: true })
+        await fillFirstStep(page)
+        await next(page, 0).click()
+        await input(page, 'company').fill('Engines')
+        await next(page, 1).click()
+        await expect(step(page, 2)).toBeFocused()
+    }
+
+    test('a double click moves one step and submits once', async ({ page }) => {
+        await open(page, { syncRules: true })
+        await fillFirstStep(page)
+        await next(page, 0).dblclick()
+        await expect(step(page, 1)).toBeVisible()
+        await expect(events(page, 'update:step')).toHaveCount(1)
+
+        await openLastStep(page)
+        await next(page, 2).dblclick()
+        await expect(events(page, 'submit')).toHaveCount(1)
+    })
+
+    test('two separate clicks without loading submit twice', async ({ page }) => {
+        await openLastStep(page)
+        await next(page, 2).evaluate((button) => button.addEventListener('click', (e) => {
+            button.dataset.details = `${button.dataset.details ?? ''}${(e as MouseEvent).detail}`
+        }))
+        await next(page, 2).click()
+        await expect(events(page, 'submit')).toHaveCount(1)
+        await next(page, 2).click()
+        await expect(events(page, 'submit')).toHaveCount(2)
+        await expect(next(page, 2)).toHaveAttribute('data-details', '11')
+    })
+
+    test('keyboard: Enter and Space submit, a held Enter submits once', async ({ page }) => {
+        await openLastStep(page)
+        await next(page, 2).focus()
+        await page.keyboard.down('Enter')
+        await page.keyboard.down('Enter')
+        await page.keyboard.down('Enter')
+        await page.keyboard.up('Enter')
+        await expect(events(page, 'submit')).toHaveCount(1)
+        await page.keyboard.press('Space')
+        await expect(events(page, 'submit')).toHaveCount(2)
+        await page.keyboard.press('Enter')
+        await expect(events(page, 'submit')).toHaveCount(3)
+    })
+
+    test('loading: nothing is submitted, by click or keyboard', async ({ page }) => {
+        await openLastStep(page)
+        await hst(page, 'loading', true)
+        await expect(next(page, 2)).toHaveAttribute('aria-busy', 'true')
+        await next(page, 2).click({ force: true })
+        await next(page, 2).press('Enter')
+        await next(page, 2).press('Space')
+        await hst(page, 'loading', false)
+        await expect(next(page, 2)).not.toHaveAttribute('aria-busy', 'true')
+        await expect(events(page, 'submit')).toHaveCount(0)
     })
 
     test('an async rule blocks until it resolves', async ({ page }) => {

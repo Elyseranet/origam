@@ -57,16 +57,17 @@
 
     defineOptions({ inheritAttrs: false })
     defineSlots<Record<string, never>>()
-    const props = defineProps<{ step?: number }>()
+    const props = defineProps<{ step?: number, syncRules?: boolean }>()
 
     const items = [{ title: 'Account' }, { title: 'Company' }, { title: 'Summary' }]
     const values = ref<Record<string, any>>({})
     const activeStep = ref(props.step ?? 0)
 
     const required = (value: string) => !!value || 'Required'
-    const available = (value: string) => new Promise<boolean | string>(resolve => {
-        setTimeout(() => resolve(value && value !== 'taken' ? true : 'Already taken'), 300)
-    })
+    const check = (value: string) => value && value !== 'taken' ? true : 'Already taken'
+    const available = (value: string) => props.syncRules
+        ? check(value)
+        : new Promise<boolean | string>(resolve => setTimeout(() => resolve(check(value)), 300))
 
     const events = ref<{ name: string, payload: string }[]>([])
     const logEvent = (name: string, payload?: unknown) => {

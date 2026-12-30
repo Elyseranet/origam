@@ -55,7 +55,7 @@ describe('OrigamWizardForm', () => {
         expect(document.activeElement).toBe(wrapper.find('[data-cy="wizard-step-0"] input').element)
     })
 
-    it('advances, keeps values going back and submits once', async () => {
+    it('advances, keeps values going back, ignores a double click', async () => {
         const { wrapper, submits, next, type, visible } = mountWizard()
         await type(0, 'x')
         await next(0)
@@ -69,7 +69,8 @@ describe('OrigamWizardForm', () => {
         await next(0)
         await type(1, 'y')
         await next(1)
-        await next(1)
+        await wrapper.find('[data-cy="wizard-step-1"] [data-cy="wizard-next"]').trigger('click', { detail: 2 })
+        await flushPromises()
         expect(submits).toEqual([{ a: 'x', b: 'y' }])
     })
 
@@ -93,7 +94,7 @@ describe('OrigamWizardForm', () => {
         expect(submits).toHaveLength(1)
         await next(1)
         await settle()
-        expect(submits).toHaveLength(1)
+        expect(submits).toHaveLength(2)
         expect(visible()).toBe(1)
     })
 

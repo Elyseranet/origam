@@ -12,7 +12,12 @@ import type { TWizardFormValues } from '../../types/WizardForm/wizard-form.type'
  * and one `<OrigamForm>` per step (validation). `items`, `clickable`,
  * `orientation`... go to the stepper, `disabled`, `validateOn`... to every form.
  * `modelValue` aggregates the values of all steps; the active step is `step`.
- * `loading` marks the submission as in flight (the parent's server call).
+ *
+ * @description
+ * `loading` marks the parent's request as in flight: the actions are busy and
+ * `submit` cannot fire. Without it, the finish button is usable again as soon
+ * as validation ends, so the same values can be sent again after a failure;
+ * set it while sending to prevent a second request.
  ********************************************************/
 export interface IWizardFormProps extends
     ICommonsComponentProps,
