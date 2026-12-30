@@ -76,6 +76,7 @@
 					<text
 							v-for="node in inlineOrRotatedLabelNodes"
 							:key="`label-${ node.id }`"
+							:style="indicatorLabelStyle(node.color)"
 							class="origam-chart__sunburst-label"
 							:class="`origam-chart__sunburst-label--${ node.labelMode }`"
 							text-anchor="middle"
@@ -203,7 +204,7 @@
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
-	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
+	import { indicatorLabelStyle, intentIndicatorExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
 
@@ -302,7 +303,7 @@
 			return raw
 		}
 		if (isIntent(raw)) {
-			return intentBgExpr(raw as TIntent, 'default')
+			return intentIndicatorExpr(raw as TIntent)
 		}
 		return 'currentColor'
 	}

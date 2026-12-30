@@ -113,7 +113,7 @@ export const COLOR_UTILITY_INTENTS: ReadonlySet<string> = new Set(
  * #1744 — the tonal form of each intent that declares a `bgSubtle` rung:
  * pale surface, matching text, matching border. Written out in full (not
  * assembled from the intent name) so `ts-token-refs` checks each name against
- * the sheets. `primary` declares no `border` rung, so its border takes `fgSubtle`.
+ * the sheets. `primary` and `accent` declare no `border` rung: their border takes `fgSubtle`.
  *
  * @description
  * `secondary`, `neutral` and `ghost` have no `bgSubtle` rung: they are absent
@@ -124,6 +124,11 @@ export const TONAL_TOKENS: Readonly<Record<string, ITonalTokens>> = {
         bg: 'var(--origam-color__action--primary---bgSubtle)',
         fg: 'var(--origam-color__action--primary---fgSubtle)',
         border: 'var(--origam-color__action--primary---fgSubtle)'
+    },
+    accent: {
+        bg: 'var(--origam-color__action--accent---bgSubtle)',
+        fg: 'var(--origam-color__action--accent---fgSubtle)',
+        border: 'var(--origam-color__action--accent---fgSubtle)'
     },
     success: {
         bg: 'var(--origam-color__feedback--success---bgSubtle)',
@@ -172,3 +177,16 @@ export const LO_CON_THRESH = 0.078
 export const LO_CON_FACTOR = 12.82051282051282
 export const LO_CON_OFFSET = 0.06
 export const LO_CLIP = 0.001
+
+/*********************************************************
+ * Accent indicator (#1522)
+ *
+ * @description
+ * Thin data-carrying marks (slider, timeline dot, gauge, chart
+ * marks) painted with `accent` need 3:1 on light surfaces, which
+ * the sun fill (1.45) does not reach. Filled buttons, chips and
+ * badges keep `action--accent---bg`.
+ ********************************************************/
+export const ACCENT_INDICATOR = 'var(--origam-color__action--accent---indicator)'
+
+export const ACCENT_INDICATOR_FG = 'var(--origam-color__action--accent---indicatorFg)'

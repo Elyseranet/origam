@@ -78,7 +78,7 @@ export const IDENTICAL_ALLOWED_WORDS = new Set([
     'origam', 'npm', 'light', 'dark', 'brand', 'apple', 'cartoon', 'ecom', 'geek', 'glass', 'material', 'pro',
     'px', 'vue', 'nuxt', 'ada', 'lovelace', 'alan', 'turing', 'grace', 'hopper', 'my', 'theme',
     // Theming intents, kept as the names of the DS API
-    'primary', 'secondary', 'success', 'warning', 'info', 'neutral', 'ghost'
+    'primary', 'secondary', 'accent', 'success', 'warning', 'info', 'neutral', 'ghost'
 ])
 
 // Whole values identical on purpose, when allowing one of their words alone would be too wide.

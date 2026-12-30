@@ -371,6 +371,7 @@
   import {
     getForeground,
     isCssColor,
+    intentFgExpr,
     surfaceBackgroundFor,
     isIntent,
     parseColor,
@@ -848,7 +849,8 @@
     if (!c) return {}
     return {
       'background-color': c,
-      'border-color': c
+      'border-color': c,
+      ...(c.includes('action--accent---bg') ? { color: intentFgExpr(INTENT.ACCENT, 'default') } : {})
     }
   }
 

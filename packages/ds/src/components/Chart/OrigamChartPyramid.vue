@@ -87,6 +87,7 @@
 					<text
 							v-for="slice in visibleSlices"
 							:key="`label-${ slice.index }`"
+							:style="effectiveLabelPlacement(slice) === 'inside' ? indicatorLabelStyle(slice.color) : undefined"
 							class="origam-chart__pyramid-label"
 							:class="{
 								'origam-chart__pyramid-label--inside': effectiveLabelPlacement(slice) === 'inside',
@@ -186,7 +187,7 @@
 	import type { IChartPyramidEmits, IChartPyramidProps, IChartPyramidSlice, IChartPyramidSlots } from '../../interfaces/Chart/chart-pyramid.interface'
 	import type { IChartSeries } from '../../interfaces/Chart/chart-series.interface'
 
-	import { intentBgExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
+	import { indicatorLabelStyle, intentIndicatorExpr, isChartRawColor, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
 
@@ -277,7 +278,7 @@
 			return raw
 		}
 		if (isIntent(raw)) {
-			return intentBgExpr(raw as TIntent, 'default')
+			return intentIndicatorExpr(raw as TIntent)
 		}
 		return 'currentColor'
 	}

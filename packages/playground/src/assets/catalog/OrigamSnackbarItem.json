@@ -7,7 +7,7 @@
     {
       "name": "intent",
       "label": "intent",
-      "tsType": "\"neutral\" | \"primary\" | \"secondary\" | \"ghost\" | \"success\" | \"warning\" | \"danger\" | \"info\" | undefined",
+      "tsType": "\"neutral\" | \"primary\" | \"secondary\" | \"accent\" | \"ghost\" | \"success\" | \"warning\" | \"danger\" | \"info\" | undefined",
       "runtimeType": null,
       "required": false,
       "defaultValue": "info",
@@ -16,6 +16,7 @@
         "neutral",
         "primary",
         "secondary",
+        "accent",
         "ghost",
         "success",
         "warning",

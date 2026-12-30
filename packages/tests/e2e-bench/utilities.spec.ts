@@ -43,7 +43,7 @@ const VARIANTS = {
 } as const
 
 // Mirrors the constants in OrigamUtilities.story.vue
-const INTENTS   = ['primary', 'secondary', 'success', 'warning', 'danger', 'info', 'neutral'] as const
+const INTENTS   = ['primary', 'secondary', 'accent', 'success', 'warning', 'danger', 'info', 'neutral'] as const
 const SHADOWS   = ['none', 'xs', 'sm', 'md', 'lg', 'xl'] as const
 const ROUNDEDS  = ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'] as const
 const BORDERS   = ['none', 'thin', 'thick'] as const

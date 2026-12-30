@@ -187,7 +187,7 @@
 	import type { IChartPoint } from '../../interfaces/Chart/chart-point.interface'
 	import type { IChartSparklineEmits, IChartSparklineKind, IChartSparklineProps, IChartSparklineSlots } from '../../interfaces/Chart/chart-sparkline.interface'
 
-	import { intentBgExpr, isIntent } from '../../utils/Commons/color.util'
+	import { intentIndicatorExpr, isIntent } from '../../utils/Commons/color.util'
 
 	import type { TIntent } from '../../types/Commons/intent.type'
 
@@ -271,7 +271,7 @@
 	 * Colour resolution — intent token or raw CSS.
 	 ********************************************************/
 	const resolveColor = (raw: TIntent | string): string => {
-		if (isIntent(raw)) return intentBgExpr(raw as TIntent, 'default')
+		if (isIntent(raw)) return intentIndicatorExpr(raw as TIntent)
 		if (/^(#|rgb|hsl|var|currentColor|transparent)/i.test(raw)) return raw
 		return 'currentColor'
 	}
