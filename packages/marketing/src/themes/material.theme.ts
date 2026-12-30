@@ -130,7 +130,7 @@ export const materialLightTheme: IOrigamTheme = {
     // (`vars.color.action.primary.*`) ou vers un token d'aide `--origam-material---*`
     // déclaré dans les blocs `cssVars` light/dark plus bas.
     components: {
-        'origam-btn': { variant: 'elevated', rounded: 'lg', elevation: 1 },
+        'origam-btn': { variant: 'elevated', rounded: 'lg' },
         'origam-btn-group': { variant: 'elevated', rounded: 'lg', elevation: 1 },
         'origam-btn-toggle': { variant: 'tonal', rounded: 'lg', elevation: 1 },
         'origam-card': { rounded: 'lg', flat: false, border: false, elevation: 1 },
@@ -342,6 +342,18 @@ export const materialLightTheme: IOrigamTheme = {
             rounded: 'lg'
         }
     },
+    // #1017 — l'ombre dépend du variant : `components['origam-btn'].elevation` les écraserait toutes.
+    variants: {
+        'origam-btn': {
+            flat: { elevation: 1 },
+            text: { elevation: 1 },
+            tonal: { elevation: 1 },
+            outlined: { elevation: 1 },
+            plain: { elevation: 1 },
+            elevated: { elevation: 1 },
+            ghost: { elevation: 'none' }
+        }
+    },
     cssVars: {
         "--origam-font-family---heading": "'Roboto', 'Inter', -apple-system, sans-serif",
         "--origam-title---font-family": "'Roboto', 'Inter', -apple-system, sans-serif",
@@ -370,8 +382,6 @@ export const materialLightTheme: IOrigamTheme = {
         '--origam-btn---border-color': 'var(--origam-color__border---default)',
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
-        '--origam-btn---box-shadow-elevated': '0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15)',
-        '--origam-btn---box-shadow-ghost': 'none',
         '--origam-code---border-radius': '12px',
         '--origam-code---border-width': '0',
         '--origam-alert---border-radius': 'var(--origam-radius---lg, 12px)',
@@ -654,8 +664,6 @@ export const materialDarkTheme: IOrigamTheme = {
         '--origam-btn---border-color': 'var(--origam-color__border---default)',
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
-        '--origam-btn---box-shadow-elevated': '0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15)',
-        '--origam-btn---box-shadow-ghost': 'none',
         '--origam-code---border-radius': '12px',
         '--origam-code---border-width': '0',
         '--origam-alert---border-radius': 'var(--origam-radius---lg, 12px)',

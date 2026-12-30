@@ -102,7 +102,8 @@ export const appleLightTheme: IOrigamTheme = {
             sm: '0 2px 6px rgba(0, 0, 0, 0.06)',
             md: '0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04)',
             lg: '0 8px 20px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04)',
-            xl: '0 12px 32px rgba(0, 0, 0, 0.10), 0 4px 8px rgba(0, 0, 0, 0.04)'
+            xl: '0 12px 32px rgba(0, 0, 0, 0.10), 0 4px 8px rgba(0, 0, 0, 0.04)',
+            btn: '0 2px 8px rgba(0, 113, 227, 0.25)'
         }
     },
     // ⛔ PROPS D'ABORD (logique DS). Overrides apple superposés sur la baseline
@@ -110,7 +111,7 @@ export const appleLightTheme: IOrigamTheme = {
     // arrondis modérés, bordures minimales, elevation subtile via ombres douces.
     // Mode-agnostic : s'applique aux deux modes (light + dark).
     components: {
-        'origam-btn': { variant: 'flat', rounded: 'md', elevation: 1 },
+        'origam-btn': { variant: 'flat', rounded: 'md' },
         'origam-btn-group': { variant: 'flat', rounded: 'md', elevation: 1 },
         'origam-btn-toggle': { variant: 'flat', rounded: 'md', elevation: 1 },
         'origam-card': { rounded: 'md', flat: false, elevation: 2, border: false },
@@ -145,6 +146,18 @@ export const appleLightTheme: IOrigamTheme = {
         // keyword) to get the exact solid #0071e3 / #0a84ff swatch.
         'origam-breadcrumb-item': { color: 'var(--origam-color__action--primary---bg)' }
     },
+    // #1017 — l'ombre dépend du variant : `components['origam-btn'].elevation` les écraserait toutes.
+    // `tonal` absent : le preset du DS, plat au repos, relevé à l'état actif par `--origam-btn---box-shadow-tonal-active`.
+    variants: {
+        'origam-btn': {
+            flat: { elevation: 1 },
+            text: { elevation: 1 },
+            outlined: { elevation: 1 },
+            plain: { elevation: 1 },
+            elevated: { elevation: 'var(--origam-shadow---btn)' },
+            ghost: { elevation: 'none' }
+        }
+    },
     cssVars: {
         "--origam-font-family---heading": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif",
         "--origam-title---font-family": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif",
@@ -159,7 +172,6 @@ export const appleLightTheme: IOrigamTheme = {
         '--origam-list-item---padding-inline-end': '12px',
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
-        '--origam-btn---box-shadow-ghost': 'none',
         '--origam-code---border-radius': '12px',
         '--origam-appbar---bg': 'color-mix(in srgb, #ffffff 80%, transparent)',
         // ⛔ vibrancy iOS/macOS HIG (Refs #33) — chrome flottant : saturate(180%) blur(20px).
@@ -169,7 +181,6 @@ export const appleLightTheme: IOrigamTheme = {
         '--origam-menu---background': 'color-mix(in srgb, var(--origam-color__surface---raised) 80%, transparent)',
         '--origam-menu---box-shadow': '0 4px 16px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 0 0.5px var(--origam-color__border---default)',
         '--origam-btn---border-color': '#d2d2d7',
-        '--origam-btn---box-shadow-elevated': '0 2px 8px rgba(0, 113, 227, 0.25)',
 
         // ── Sheet (Refs #33) — vibrancy + translucent surface + top-only radius.
         // Hooks vérifiés : OrigamSheet.vue:294-298 (background/backdrop-filter/border-radius).
@@ -364,7 +375,8 @@ export const appleDarkTheme: IOrigamTheme = {
             sm: '0 2px 6px rgba(0, 0, 0, 0.30)',
             md: '0 4px 12px rgba(0, 0, 0, 0.40), 0 1px 3px rgba(0, 0, 0, 0.20)',
             lg: '0 8px 20px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25)',
-            xl: '0 12px 32px rgba(0, 0, 0, 0.50), 0 4px 8px rgba(0, 0, 0, 0.30)'
+            xl: '0 12px 32px rgba(0, 0, 0, 0.50), 0 4px 8px rgba(0, 0, 0, 0.30)',
+            btn: '0 2px 8px rgba(10, 132, 255, 0.30)'
         }
     },
     cssVars: {
@@ -381,7 +393,6 @@ export const appleDarkTheme: IOrigamTheme = {
         '--origam-list-item---padding-inline-end': '12px',
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
-        '--origam-btn---box-shadow-ghost': 'none',
         '--origam-code---border-radius': '12px',
         '--origam-appbar---bg': 'color-mix(in srgb, #000000 80%, transparent)',
         // ⛔ vibrancy (Refs #33) — même traitement que light : voir commentaire détaillé
@@ -391,7 +402,6 @@ export const appleDarkTheme: IOrigamTheme = {
         '--origam-menu---background': 'color-mix(in srgb, var(--origam-color__surface---raised) 80%, transparent)',
         '--origam-menu---box-shadow': '0 4px 24px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.40), 0 0 0 0.5px var(--origam-color__border---default)',
         '--origam-btn---border-color': '#38383a',
-        '--origam-btn---box-shadow-elevated': '0 2px 8px rgba(10, 132, 255, 0.30)',
 
         // ── Tooltip (Refs #33, dark) — light chip inversé. Hooks : OrigamTooltip.vue:198-205.
         '--origam-tooltip---background-color': 'color-mix(in srgb, #e5e5e7 94%, transparent)',

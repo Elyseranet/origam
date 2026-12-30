@@ -108,6 +108,26 @@ describe('theme-builder emission — "— none —" = undefined', () => {
     })
 })
 
+describe('#1017 — the `variants` of a seeded brand reach the preview and the export', () => {
+    it('previews, exports, re-imports and clears them', () => {
+        const tb = useThemeBuilder()
+        tb.seedPreset('cartoon')
+        const variants = tb.themeObjects.value[0].variants
+
+        expect(variants?.['origam-btn'].elevated).toEqual({ elevation: 'md' })
+        expect(tb.themeDefaults.value.variants).toEqual(variants)
+
+        expect(tb.generatedCode.value).toContain('variants: {')
+
+        const other = useThemeBuilder()
+        other.importTheme(tb.generatedJson.value)
+        expect(other.themeObjects.value[0].variants).toEqual(variants)
+
+        tb.resetComponent('btn')
+        expect(tb.themeObjects.value[0].variants).toBeUndefined()
+    })
+})
+
 describe('#1055 — components emitted BEFORE cssVars (PROPS-FIRST)', () => {
     it('JSON object and generated TS both list components first', () => {
         const tb = useThemeBuilder()

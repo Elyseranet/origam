@@ -42,6 +42,9 @@ const origam = createOrigam(cfg.identity === 'sans-theme' ? {} : {
     ]
 })
 
+// Hors Nuxt, `createOrigam` seme les props du PREMIER theme : meme reaffectation que `nuxt/plugin.client.ts`, sinon les `components` de la marque ne s'appliquent pas (#1017).
+if (cfg.identity !== 'sans-theme') origam._defaultsRef.value = origam._activeDefaultsFor(cfg.identity === 'native' ? '' : cfg.identity, cfg.mode as 'light' | 'dark')
+
 const C = components as unknown as Record<string, Component>
 const btn = (props: Record<string, unknown>) => h(C.OrigamBtn, { text: 'Bouton', ...props })
 

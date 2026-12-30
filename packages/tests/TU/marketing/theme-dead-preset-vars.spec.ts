@@ -11,10 +11,12 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { BTN_BORDER_COMPENSATION } from '../../../ds/src/consts/Btn/btn.const'
-import { VARIANT_PRESETS } from '../../../ds/src/consts/Commons/variant-preset.const'
+import { THEME_VARIANTS_KEY, VARIANT_PRESETS } from '../../../ds/src/consts/Commons/variant-preset.const'
 import { activeDefaultsFor } from '../../../ds/src/origam-core'
+import type { TVariantPresetRegistry } from '../../../ds/src/types/Commons/variant-preset.type'
 import { origamTheme } from '../../../ds/src/themes/origam.theme'
 
+import { ORIGAM_COMPONENT_RESET_LIGHT } from '../../../marketing/src/consts/origam-reset.const'
 import { appleThemes } from '../../../marketing/src/themes/apple.theme'
 import { cartoonThemes } from '../../../marketing/src/themes/cartoon.theme'
 import { ecomThemes } from '../../../marketing/src/themes/ecom.theme'
@@ -24,24 +26,6 @@ import { geekThemes } from '../../../marketing/src/themes/geek.theme'
 import { glassThemes } from '../../../marketing/src/themes/glass.theme'
 import { materialThemes } from '../../../marketing/src/themes/material.theme'
 import { origamThemes } from '../../../marketing/src/themes/origam.theme'
-
-// Dead today, kept until the owner decides what the brand wants (#1017). Shrinks only.
-const PENDING = [
-    'apple --origam-btn---box-shadow-elevated',
-    'apple --origam-btn---box-shadow-ghost',
-    'apple --origam-btn---box-shadow-tonal-active',
-    'cartoon --origam-btn---box-shadow-elevated',
-    'cartoon --origam-btn---box-shadow-ghost',
-    'cartoon --origam-chip---border-width-outlined',
-    'ecom --origam-btn---box-shadow-elevated',
-    'ecom --origam-btn---box-shadow-ghost',
-    'geek --origam-btn---box-shadow-elevated',
-    'glass --origam-btn---box-shadow-elevated',
-    'glass --origam-btn---box-shadow-ghost',
-    'material --origam-btn---box-shadow-elevated',
-    'material --origam-btn---box-shadow-ghost',
-    'origam --origam-chip---border-width-outlined'
-]
 
 const COMPONENTS: Record<string, string> = {
     'origam-blockquote': 'Blockquote/OrigamBlockquote.vue',
@@ -61,38 +45,41 @@ const readByCss = new Set([
     ...names(Object.values(BTN_BORDER_COMPENSATION).join(' '))
 ])
 
-/** token -> the `component.prop` presets that are its only readers */
+/** token -> the `component.variant.prop` presets that are its only readers */
 const presetReaders = new Map<string, Set<string>>()
 for (const [component, table] of Object.entries(VARIANT_PRESETS)) {
-    for (const preset of Object.values(table)) {
+    for (const [variant, preset] of Object.entries(table)) {
         for (const [prop, value] of Object.entries(preset)) {
             const direct = names(String(value))
             const relayed = relays.filter(([, state]) => direct.includes(state)).map(([, , token]) => token)
             for (const token of [...direct, ...relayed]) {
                 if (readByCss.has(token)) continue
-                presetReaders.set(token, (presetReaders.get(token) ?? new Set()).add(`${component}.${prop}`))
+                presetReaders.set(token, (presetReaders.get(token) ?? new Set()).add(`${component}.${variant}.${prop}`))
             }
         }
     }
 }
 
 describe('#1017 — no theme token is left dead behind a variant preset', () => {
-    it('lists exactly the pending cases', () => {
+    it('finds none', () => {
         const brands = [appleThemes, cartoonThemes, ecomThemes, editorialThemes, ensoThemes, geekThemes, glassThemes, materialThemes, origamThemes].flat()
         const dead = new Set<string>()
 
         for (const theme of brands) {
             const defaults = activeDefaultsFor([...origamTheme, ...brands], theme.name!, theme.mode as 'light' | 'dark')
+            const variants = defaults[THEME_VARIANTS_KEY] as TVariantPresetRegistry | undefined
             for (const token of Object.keys(theme.cssVars ?? {})) {
+                // The `origam` preview reset re-declares the whole DS sheet on purpose.
+                if (theme.name === 'origam' && token in ORIGAM_COMPONENT_RESET_LIGHT) continue
                 const readers = presetReaders.get(token)
                 const beaten = readers && [...readers].every((reader) => {
-                    const [component, prop] = reader.split('.')
-                    return defaults[component]?.[prop] !== undefined
+                    const [component, variant, prop] = reader.split('.')
+                    return (defaults[component]?.[prop] ?? variants?.[component]?.[variant]?.[prop]) !== undefined
                 })
                 if (beaten) dead.add(`${theme.name} ${token}`)
             }
         }
 
-        expect([...dead].sort()).toEqual(PENDING)
+        expect([...dead].sort()).toEqual([])
     })
 })

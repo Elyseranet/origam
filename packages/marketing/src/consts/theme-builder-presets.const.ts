@@ -70,7 +70,8 @@ function presetFromThemes (key: string, labelFallback: string, themes: IOrigamTh
         labelFallback,
         light: lightVars,
         dark: { ...lightVars, ...(resolveThemeVars(dark) as Record<string, string>) },
-        components: mergeThemeComponents(light.components, dark.components)
+        components: mergeThemeComponents(light.components, dark.components),
+        variants: light.variants
     }
 }
 

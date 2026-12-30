@@ -297,7 +297,7 @@
           :split="split"
           :scope="scope"
           :preview-props="activePreviewProps"
-          :theme-defaults="state.defaults"
+          :theme-defaults="themeDefaults"
           :light-style="lightStyle"
           :dark-style="darkStyle"
           @update:active-mode="state.activeMode = $event"
@@ -371,6 +371,7 @@
     tokenValue,
     setToken,
     previewProps,
+    themeDefaults,
     previewStyle,
     isPropEdited,
     isTokenEdited,

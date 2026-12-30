@@ -10,6 +10,7 @@ import {
 import { THEME_BUILDER_PRESETS } from '~/consts/theme-builder-presets.const'
 import { buildThemeVars, splitThemeOverrides, themeVarSections } from '~/utils/theme-builder-vars.util'
 import { origamDarkTheme, origamLightTheme } from 'origam/themes'
+import { THEME_VARIANTS_KEY } from 'origam/consts'
 import { themeVarsToVars } from 'origam/utils'
 import { THEME_BUILDER_UNSET_VALUE } from '~/consts/theme-builder-controls.const'
 import { useThemeBuilderCatalog } from '~/composables/useThemeBuilderCatalog'
@@ -96,6 +97,7 @@ export function useThemeBuilder () {
         activeMode: 'light',
         preset: '',
         defaults: {},
+        variants: {},
         cssVars: { light: {}, dark: {} }
     })
 
@@ -210,6 +212,7 @@ export function useThemeBuilder () {
     /** Wipe prop/token overrides + the active preset marker, keep name/label/mode. */
     const clearPreset = (): void => {
         Object.keys(state.defaults).forEach(k => delete state.defaults[k])
+        state.variants = {}
         Object.keys(state.cssVars.light).forEach(k => delete state.cssVars.light[k])
         Object.keys(state.cssVars.dark).forEach(k => delete state.cssVars.dark[k])
         state.preset = ''
@@ -244,6 +247,9 @@ export function useThemeBuilder () {
         const outlined = variantCtrl?.options?.find(o => o.value === 'outlined')
         return outlined ? { variant: outlined.value } : {}
     }
+
+    /** The defaults map the preview provides: `components` + `variants`, as `createOrigam` collapses them. */
+    const themeDefaults = computed(() => ({ ...state.defaults, [THEME_VARIANTS_KEY]: state.variants }))
 
     /**
      * Scoped CSS-var overrides applied to a mode's preview canvas.
@@ -311,6 +317,7 @@ export function useThemeBuilder () {
             defaultEntries.forEach(([compKey, props]) => { component[compKey] = { ...props } })
             theme.components = component
         }
+        if (mode === 'light' && Object.keys(state.variants).length) theme.variants = state.variants
         // §6.1-b — les variables du thème repartent dans `vars` ; seuls les jetons
         // de composant (sans place dans `vars`) restent dans l'échappatoire `cssVars`.
         const { vars, cssVars } = splitThemeOverrides(state.cssVars[mode], themeVars)
@@ -363,9 +370,9 @@ export function useThemeBuilder () {
                     })
                     block.push('        }')
                     blocks.push(block)
-                } else if (key === 'vars' && entry.vars) {
-                    const json = JSON.stringify(entry.vars, null, 4).split('\n')
-                    blocks.push([`        vars: ${json[0]}`, ...json.slice(1).map(line => `        ${line}`)])
+                } else if ((key === 'vars' || key === 'variants') && entry[key]) {
+                    const json = JSON.stringify(entry[key], null, 4).split('\n')
+                    blocks.push([`        ${key}: ${json[0]}`, ...json.slice(1).map(line => `        ${line}`)])
                 } else if (key === 'cssVars' && entry.cssVars) {
                     const vars = Object.entries(entry.cssVars)
                     blocks.push([
@@ -441,6 +448,8 @@ export function useThemeBuilder () {
             }
         }
 
+        if (theme.variants && typeof theme.variants === 'object') state.variants = theme.variants
+
         if (theme.components && typeof theme.components === 'object') {
             for (const [compKey, props] of Object.entries(theme.components as Record<string, unknown>)) {
                 if (!props || typeof props !== 'object') continue
@@ -506,6 +515,7 @@ export function useThemeBuilder () {
         for (const [compKey, props] of Object.entries(preset.components ?? {})) {
             state.defaults[compKey] = { ...props }
         }
+        state.variants = preset.variants ?? {}
     }
 
     const presets: IThemeBuilderPreset[] = THEME_BUILDER_PRESETS
@@ -557,6 +567,7 @@ export function useThemeBuilder () {
                     if (v && typeof v === 'object') state.defaults[k] = { ...v as Record<string, unknown> }
                 }
             }
+            if (saved.variants && typeof saved.variants === 'object') state.variants = saved.variants
             if (saved.cssVars && typeof saved.cssVars === 'object') {
                 const rawVars = saved.cssVars as Record<string, unknown>
                 Object.keys(state.cssVars.light).forEach(k => delete state.cssVars.light[k])
@@ -633,6 +644,8 @@ export function useThemeBuilder () {
     /** Reset every prop + token override for a single component. */
     const resetComponent = (slug: string): void => {
         delete state.defaults[`origam-${slug}`]
+        const { [`origam-${slug}`]: _, ...otherVariants } = state.variants
+        state.variants = otherVariants
         const entry = entries.value.find(e => e.slug === slug)
         if (!entry) return
         for (const tok of entry.tokens) {
@@ -661,6 +674,7 @@ export function useThemeBuilder () {
         tokenValue,
         setToken,
         previewProps,
+        themeDefaults,
         previewStyle,
         isPropEdited,
         isTokenEdited,

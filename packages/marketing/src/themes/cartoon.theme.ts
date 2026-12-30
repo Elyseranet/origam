@@ -136,7 +136,7 @@ export const cartoonLightTheme: IOrigamTheme = {
     // + hard-shadows via la prop `elevation`. Seuls l'épaisseur 3px + la couleur
     // de bordure #171717 (non exprimables en props) restent dans `vars`.
     components: {
-        'origam-btn': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2 },
+        'origam-btn': { variant: 'outlined', rounded: 'lg', border: true },
         'origam-btn-group': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2 },
         'origam-btn-toggle': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2 },
         'origam-card': { rounded: 'lg', border: true, flat: false, elevation: 4 },
@@ -144,7 +144,7 @@ export const cartoonLightTheme: IOrigamTheme = {
         // GAGNE sur la migration lossless #122-126 (qui avait posé
         // rounded:'lg' + pill:false, sans elevation). `pill:false` reste
         // conservé (pas couvert par l'arbitrage, pas de raison de l'enlever).
-        'origam-chip': { rounded: 'md', border: true, pill: false, elevation: 1 },
+        'origam-chip': { rounded: 'md', border: '3px solid', pill: false, elevation: 1 },
         'origam-alert': { rounded: 'lg', border: true, elevation: 2 },
         'origam-field': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2 },
         'origam-text-field': { variant: 'outlined', rounded: 'lg', border: true, elevation: 2 },
@@ -263,6 +263,18 @@ export const cartoonLightTheme: IOrigamTheme = {
         'origam-list-item': { rounded: 'sm', paddingInline: 12 },
         'origam-blockquote': { variant: 'default', rounded: 'lg', border: true, accentColor: 'primary' }
     },
+    // #1017 — l'ombre dépend du variant : `components['origam-btn'].elevation` les écraserait toutes.
+    variants: {
+        'origam-btn': {
+            flat: { elevation: 2 },
+            text: { elevation: 2 },
+            tonal: { elevation: 2 },
+            outlined: { elevation: 2 },
+            plain: { elevation: 2 },
+            elevated: { elevation: 'md' },
+            ghost: { elevation: 'md' }
+        }
+    },
     // Overrides bruts non exprimables en props (couleur + épaisseur de bordure,
     // hard-shadow de bouton). Migrés depuis cartoon.css → appliqués par le DS via
     // `[data-theme="cartoon"]` (sous-arbre-capable).
@@ -270,8 +282,6 @@ export const cartoonLightTheme: IOrigamTheme = {
         '--origam-btn---border-color': '#171717',
         '--origam-btn---border-width-outlined': '3px',
         '--origam-btn---border-width-ghost': '3px',
-        '--origam-btn---box-shadow-elevated': '4px 4px 0 #171717',
-        '--origam-btn---box-shadow-ghost': '4px 4px 0 #171717',
         '--origam-card---border-color': 'var(--origam-color__border---default)',
         '--origam-card---border-style': 'solid',
         '--origam-card---border-top-width': '3px',
@@ -283,7 +293,6 @@ export const cartoonLightTheme: IOrigamTheme = {
         '--origam-chip---border-color': '#171717',
         '--origam-chip---border-style': 'solid',
         '--origam-chip---border-width': '3px',
-        '--origam-chip---border-width-outlined': '3px',
         '--origam-code---border-width': '3px',
         '--origam-code---border-color': '#171717',
         '--origam-menu---background': 'var(--origam-color__surface---default)',
@@ -471,8 +480,6 @@ export const cartoonDarkTheme: IOrigamTheme = {
         '--origam-btn---border-color': '#fffefb',
         '--origam-btn---border-width-outlined': '3px',
         '--origam-btn---border-width-ghost': '3px',
-        '--origam-btn---box-shadow-elevated': '4px 4px 0 #fffefb',
-        '--origam-btn---box-shadow-ghost': '4px 4px 0 #fffefb',
         '--origam-card---border-color': 'var(--origam-color__border---default)',
         '--origam-card---border-style': 'solid',
         '--origam-card---border-top-width': '3px',
@@ -484,7 +491,6 @@ export const cartoonDarkTheme: IOrigamTheme = {
         '--origam-chip---border-color': '#fffefb',
         '--origam-chip---border-style': 'solid',
         '--origam-chip---border-width': '3px',
-        '--origam-chip---border-width-outlined': '3px',
         '--origam-code---border-width': '3px',
         '--origam-code---border-color': '#fffefb',
         '--origam-menu---background': 'var(--origam-color__surface---default)',

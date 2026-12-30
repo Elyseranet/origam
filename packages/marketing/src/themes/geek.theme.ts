@@ -146,7 +146,8 @@ export const geekLightTheme: IOrigamTheme = {
             sm: 'rgba(217, 70, 239, 0.35) 0px 0px 10px -4px',
             md: '0 4px 12px -4px rgba(124, 58, 237, 0.30), 0 0 16px -4px rgba(8, 145, 178, 0.20)',
             lg: 'inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px -8px rgba(124, 58, 237, 0.55), 0 0 32px -8px rgba(8, 145, 178, 0.30)',
-            xl: 'rgba(217, 70, 239, 0.50) 0px 0px 18px -4px, rgba(8, 145, 178, 0.40) 0px 0px 30px -8px, rgba(255, 255, 255, 0.40) 0px 1px 0px 0px inset'
+            xl: 'rgba(217, 70, 239, 0.50) 0px 0px 18px -4px, rgba(8, 145, 178, 0.40) 0px 0px 30px -8px, rgba(255, 255, 255, 0.40) 0px 1px 0px 0px inset',
+            btn: '0 4px 14px -4px rgba(124, 58, 237, 0.30), 0 1px 3px -1px rgba(124, 58, 237, 0.15)'
         }
     },
     // ⛔ PROPS D'ABORD (logique DS). Overrides geek superposés sur la baseline
@@ -198,7 +199,7 @@ export const geekLightTheme: IOrigamTheme = {
         // ⛔ Jamais `'sm'` : il épinglait le bouton sur 4px (retrait délibéré, décision propriétaire).
         // Sans prop, le bouton retombait sur `--origam-btn---border-radius` = `--origam-radius---lg`
         // du DS (12px, #1555) : mesuré 12px clair et sombre (#1659, #1788).
-        'origam-btn': { variant: 'outlined', rounded: 'md', border: true, elevation: 2 },
+        'origam-btn': { variant: 'outlined', rounded: 'md', border: true },
         // `rounded: 'md'` (8px) : même valeur que `origam-btn`, le groupe/toggle suit le bouton.
         'origam-btn-group': { variant: 'outlined', rounded: 'md', border: true, elevation: 2 },
         'origam-btn-toggle': { variant: 'outlined', rounded: 'md', border: true, elevation: 2 },
@@ -261,6 +262,18 @@ export const geekLightTheme: IOrigamTheme = {
             accentColor: 'primary'
         }
     },
+    // #1017 — l'ombre dépend du variant : `components['origam-btn'].elevation` les écraserait toutes.
+    variants: {
+        'origam-btn': {
+            flat: { elevation: 2 },
+            text: { elevation: 2 },
+            tonal: { elevation: 2 },
+            outlined: { elevation: 2 },
+            plain: { elevation: 2 },
+            elevated: { elevation: 'var(--origam-shadow---btn)' },
+            ghost: { elevation: 2 }
+        }
+    },
     // ⛔ Overrides bruts geek non exprimables en props (états actifs/focus/erreur,
     // respiration des items, néons). Migrés depuis les asks SYNTHESE §4 —
     // APPLIQUÉS seulement quand un hook CSS réel existe dans le composant DS
@@ -320,7 +333,6 @@ export const geekLightTheme: IOrigamTheme = {
         // re-déclarent ce token localement sur leur propre sous-arbre
         // (`OrigamPagination.vue:970`, `OrigamToolbar.vue:509`), qui gagne.
         '--origam-btn---border-radius-icon': '8px',
-        '--origam-btn---box-shadow-elevated': '0 4px 14px -4px rgba(124, 58, 237, 0.30), 0 1px 3px -1px rgba(124, 58, 237, 0.15)',
         '--origam-card---box-shadow': '0 1px 3px rgba(124, 58, 237, 0.06), 0 8px 24px -16px rgba(124, 58, 237, 0.20)',
         '--origam-code---border-color': 'rgba(168, 85, 247, 0.28)',
         '--origam-code---border-width': '1px',
@@ -557,7 +569,8 @@ export const geekDarkTheme: IOrigamTheme = {
             sm: 'rgba(0, 240, 255, 0.25) 0px 0px 12px -4px',
             md: '0 4px 12px -4px rgba(124, 77, 255, 0.40), 0 0 20px -6px rgba(0, 240, 255, 0.25)',
             lg: 'inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 24px -8px rgba(0, 240, 255, 0.50), 0 0 32px -8px rgba(199, 125, 255, 0.35)',
-            xl: 'rgba(0, 240, 255, 0.50) 0px 0px 18px -2px, rgba(199, 125, 255, 0.45) 0px 0px 32px -6px, rgba(255, 255, 255, 0.40) 0px 1px 0px 0px inset'
+            xl: 'rgba(0, 240, 255, 0.50) 0px 0px 18px -2px, rgba(199, 125, 255, 0.45) 0px 0px 32px -6px, rgba(255, 255, 255, 0.40) 0px 1px 0px 0px inset',
+            btn: '0 8px 24px -8px rgba(0, 240, 255, 0.50), 0 0 32px -8px rgba(199, 125, 255, 0.35)'
         }
     },
     // ⛔ Overrides dark — l'accent VIRE CYAN sur tous les états "actif"
@@ -586,7 +599,6 @@ export const geekDarkTheme: IOrigamTheme = {
         '--origam-btn---border-color': 'rgba(0, 240, 255, 0.40)',
         '--origam-btn---border-width-outlined': '1px',
         '--origam-btn---border-width-ghost': '1px',
-        '--origam-btn---box-shadow-elevated': '0 8px 24px -8px rgba(0, 240, 255, 0.50), 0 0 32px -8px rgba(199, 125, 255, 0.35)',
         '--origam-card---box-shadow': 'inset 0 1px 0 rgba(199, 125, 255, 0.08), 0 8px 28px -12px rgba(0, 0, 0, 0.80), 0 0 0 1px rgba(0, 240, 255, 0.04)',
         '--origam-code---border-color': 'rgba(124, 77, 255, 0.28)',
         '--origam-code---border-width': '1px',
