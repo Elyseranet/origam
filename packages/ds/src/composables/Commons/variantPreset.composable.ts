@@ -22,6 +22,10 @@ import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.u
  *
  * @description
  * `isPreset(key)`: nobody passed that prop, so its value is the preset's.
+ *
+ * @description
+ * A preset `tonal` paints a fill and a text derived from an intent, which no
+ * prop value holds: both follow the preset unless their prop was passed.
  ********************************************************/
 export function useVariantPreset (props: object, name = getCurrentInstanceName()) {
     const wasPropPassed = usePassedProps(props)
@@ -35,7 +39,9 @@ export function useVariantPreset (props: object, name = getCurrentInstanceName()
         const value = declaration.slice(separator + 2)
         const key = PRESET_DECLARATION_PROPS[property]
 
-        return key && isPreset(key) && String(values[key]).includes(value)
+        const isTonalPaint = (key === 'bgColor' || key === 'color') && isPreset('tonal') && !wasPropPassed(key)
+
+        return key && (isTonalPaint || (isPreset(key) && String(values[key]).includes(value)))
             ? `--${name}---preset-${property}: ${value}`
             : declaration
     })

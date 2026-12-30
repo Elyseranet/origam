@@ -129,6 +129,24 @@
       "source": "types"
     },
     {
+      "name": "variant",
+      "label": "variant",
+      "tsType": "\"flat\" | \"tonal\" | \"outlined\" | \"text\" | \"status\" | undefined",
+      "runtimeType": null,
+      "required": false,
+      "hasFactoryDefault": false,
+      "options": [
+        "flat",
+        "tonal",
+        "outlined",
+        "text",
+        "status"
+      ],
+      "control": "select",
+      "description": "variant",
+      "source": "types"
+    },
+    {
       "name": "id",
       "label": "id",
       "tsType": "string | undefined",

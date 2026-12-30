@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-25T12:01:01.236Z",
-  "sourceCommit": "d98660960",
+  "exportedAt": "2026-12-30T13:50:08.668Z",
+  "sourceCommit": "acf9486bb",
   "entryCount": 216,
   "entries": [
     {
@@ -2270,35 +2270,35 @@
             "excerpt": [
               {
                 "type": "color",
-                "value": "var(--origam-color__surface---raised)",
+                "value": "initial",
                 "tokenPath": "--origam-app-bar---background-color",
                 "descriptionKey": "components.app_bar.tokens.background_color",
                 "descriptionFallback": "Default bar background."
               },
               {
                 "type": "dimension",
-                "value": "64px",
+                "value": "initial",
                 "tokenPath": "--origam-app-bar---height",
                 "descriptionKey": "components.app_bar.tokens.height",
                 "descriptionFallback": "Default bar height registered with the layout engine."
               },
               {
                 "type": "shadow",
-                "value": "var(--origam-shadow---sm)",
+                "value": "initial",
                 "tokenPath": "--origam-app-bar---box-shadow",
                 "descriptionKey": "components.app_bar.tokens.box_shadow",
                 "descriptionFallback": "Resting elevation."
               },
               {
                 "type": "number",
-                "value": "var(--origam-zIndex---fixed)",
+                "value": "initial",
                 "tokenPath": "--origam-app-bar---z-index",
                 "descriptionKey": "components.app_bar.tokens.z_index",
                 "descriptionFallback": "Z-index above page content."
               },
               {
                 "type": "duration",
-                "value": "var(--origam-motion__duration---medium)",
+                "value": "initial",
                 "tokenPath": "--origam-app-bar---transition-duration",
                 "descriptionKey": "components.app_bar.tokens.transition_duration",
                 "descriptionFallback": "Duration of scroll-driven animations."
