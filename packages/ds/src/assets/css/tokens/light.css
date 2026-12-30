@@ -3021,6 +3021,15 @@
   --origam-page---padding-inline: var(--origam-space---0);
   --origam-page---margin-block: var(--origam-space---0);
   --origam-page---margin-inline: var(--origam-space---0);
+  --origam-section---background-color: transparent;
+  --origam-section---color: currentColor;
+  --origam-section---padding-block: clamp(var(--origam-space---8), 6vw, var(--origam-space---16));
+  --origam-section---padding-inline: clamp(var(--origam-space---4), 4vw, var(--origam-space---8));
+  --origam-section---margin-block: var(--origam-space---0);
+  --origam-section---max-width: 75rem;
+  --origam-section---gap: var(--origam-space---6);
+  --origam-section--hero---padding-block: clamp(var(--origam-space---12), 12vw, 8rem);
+  --origam-section--centered---max-width: 45rem;
   --origam-empty-state---gap-sm: var(--origam-space---3);
   --origam-empty-state---gap-md: var(--origam-space---4);
   --origam-empty-state---gap-lg: var(--origam-space---6);

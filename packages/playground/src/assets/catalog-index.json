@@ -990,6 +990,12 @@
     "label": "ScaleRotate"
   },
   {
+    "name": "OrigamSection",
+    "tag": "origam-section",
+    "family": "Section",
+    "label": "Section"
+  },
+  {
     "name": "OrigamSelect",
     "tag": "origam-select",
     "family": "Select",

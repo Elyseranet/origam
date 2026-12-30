@@ -250,6 +250,7 @@ export * from './OtpInputField/otp-input-field.interface'
 
 export * from './Overlay/overlay.interface'
 export * from './Page/page.interface'
+export * from './Section/section.interface'
 export * from './Overlay/overlay-scrim.interface'
 
 export * from './Pagination/pagination.interface'
