@@ -10,7 +10,7 @@ export interface ICatalogNeighbourLink {
 export interface ICatalogNeighbourCard extends ICatalogNeighbourLink {
     /** Groupe d'index du voisin (`domain` pour un composable) ; `null` hors groupe. */
     category: string | null
-    /** Clé et repli de sa description : la page les traduit, le serveur ne connaît pas la locale. */
+    /** Clé et repli de sa description ; le repli arrive déjà dans la locale demandée (#325). */
     descriptionKey: string | null
     descriptionFallback: string | null
 }

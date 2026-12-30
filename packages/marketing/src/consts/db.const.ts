@@ -68,6 +68,7 @@ export const DB_TABLES = Object.freeze({
     DOC_CATEGORY: 'doc_category',
     DOC_SYNC_RUN: 'doc_sync_run',
     DOC_META: 'doc_meta',
+    DOC_TRANSLATION: 'doc_translation',
     THEME: 'theme',
 })
 
@@ -82,6 +83,9 @@ export const DOC_META_KEYS = Object.freeze({
     /** Sample percent the DB was seeded with (#1351) — absent = full import. */
     SEED_SAMPLE_PERCENT: 'seed_sample_percent',
 })
+
+/** Locales with a versioned seed of doc translations (`src/assets/seed/doc-translation.<locale>.json`). */
+export const DOC_TRANSLATION_LOCALES = Object.freeze(['fr'] as const)
 
 /** TypeORM migrations bookkeeping table. */
 export const MIGRATIONS_TABLE = 'doc_typeorm_migrations'

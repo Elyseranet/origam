@@ -53,6 +53,7 @@ import { MergeStateFlagCatalogue1796700000001 } from './migrations/1796700000001
 import { AddDocPropDeclaredIn1796800000001 } from './migrations/1796800000001-AddDocPropDeclaredIn'
 import { AddOverlayWasTopAtExposed1796900000001 } from './migrations/1796900000001-AddOverlayWasTopAtExposed'
 import { RemoveBtnFlatProp1797000000001 } from './migrations/1797000000001-RemoveBtnFlatProp'
+import { AddDocTranslation1797100000001 } from './migrations/1797100000001-AddDocTranslation'
 
 /** Build the DataSource options from the environment (throws if unconfigured). */
 export function buildDataSourceOptions (env: NodeJS.ProcessEnv = process.env): DataSourceOptions {
@@ -60,7 +61,7 @@ export function buildDataSourceOptions (env: NodeJS.ProcessEnv = process.env): D
         type: 'postgres',
         ...resolveConnection(env),
         entities: ENTITIES,
-        migrations: [InitDocReference1719600000001, AddDocMeta1782000000001, AddDocEntrySvgKeys1785400000001, FixDocReferenceDataQuality1786000000001, FixAlertDismissableDemo1786100000001, DropDocEntryDocUrl1796300000001, DropDocEntryStoryUrl1796400000001, FixCatalogueContentGaps1796500000001, SettleComponentKindExtra1796600000001, MergeStateFlagCatalogue1796700000001, AddDocPropDeclaredIn1796800000001, AddOverlayWasTopAtExposed1796900000001, RemoveBtnFlatProp1797000000001],
+        migrations: [InitDocReference1719600000001, AddDocMeta1782000000001, AddDocEntrySvgKeys1785400000001, FixDocReferenceDataQuality1786000000001, FixAlertDismissableDemo1786100000001, DropDocEntryDocUrl1796300000001, DropDocEntryStoryUrl1796400000001, FixCatalogueContentGaps1796500000001, SettleComponentKindExtra1796600000001, MergeStateFlagCatalogue1796700000001, AddDocPropDeclaredIn1796800000001, AddOverlayWasTopAtExposed1796900000001, RemoveBtnFlatProp1797000000001, AddDocTranslation1797100000001],
         migrationsTableName: MIGRATIONS_TABLE,
         namingStrategy: new SnakeNamingStrategy(),
         synchronize: false,

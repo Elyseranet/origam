@@ -59,6 +59,7 @@ export function buildPgDumpArgs () {
         '--no-owner',
         '--no-acl',
         '--exclude-table=*migrations*',
+        '--exclude-table=doc_translation',
     ]
 
     if (databaseUrl) {
@@ -156,6 +157,7 @@ export function regenerateDbSeedSql () {
             'pg_dump',
             '--data-only', '--column-inserts', '--no-owner', '--no-acl',
             '--exclude-table=*migrations*',
+            '--exclude-table=doc_translation',
             '-U', user, dbName,
         ]
 

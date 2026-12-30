@@ -20,8 +20,7 @@
  *   ?locale=<string>  locale for descriptionFallback resolution (ADR #325).
  *                     Validated against I18N_LOCALE_CODES; missing/unknown
  *                     values silently fall back to DEFAULT_LOCALE — never a 4xx.
- *                     Reaches reference-mappers.ts (signature only for now —
- *                     resolving the translated value is ticket 4, not this one).
+ *                     Descriptions are translated from doc_translation (#325).
  *
  * Cache: 5 min per kind:slug:LOCALE combination — the locale is part of the cache
  * key precisely because it changes the response content (descriptionFallback), so
@@ -38,12 +37,12 @@ import {
 import { REFERENCE_CACHE_NAMES, REFERENCE_CACHE_TTL_SECONDS } from '../../../../consts/cache.const'
 import { referenceDocCacheKey } from '../../../../utils/reference-cache.util'
 import { resolveLocale } from '../../../../utils/reference-locale.util'
+import { localizeReference } from '../../../../utils/doc-translation.util'
 import { dropDeadTypeRef, mapComponentDoc, mapComposableDoc, mapConstDoc, mapDirectiveDoc, mapEnumDoc, mapInterfaceDoc, mapTypeDoc, mapUtilDoc } from '../../../../utils/reference-mappers.util'
 import type { IComponentChildren, IComposableChildren, IConstChildren, IDirectiveChildren, IEnumChildren, IInterfaceChildren, ITypeChildren, IUtilChildren } from '../../../../interfaces/reference-mappers.interface'
 import type { TDescriptionsBySlug, TReferenceKind } from '../../../../types/api-reference.type'
 import { CATALOG_EXPORTS } from '../../../../consts/catalog-exports.const'
 import { catalogImportStatement } from '../../../../utils/catalog-import.util'
-import type { TLocaleCode } from '../../../../types/i18n.type'
 
 import { useDb } from '../../../../utils/db.util'
 import { assertKind, assertSlug } from '../../../../utils/reference-validation.util'
@@ -81,7 +80,8 @@ export default defineCachedEventHandler(
 
         // ─── 2. Fetch child tables in parallel based on kind ─────────────
 
-        const doc = await buildDoc(db, kind, entry, entryId, valuesLimit, locale)
+        const doc = await buildDoc(db, kind, entry, entryId, valuesLimit)
+        await localizeReference(db, kind, [doc], locale)
 
         // §5.1 — ligne d'import vérifiée contre le baril du sous-chemin (null si non exporté).
         return { ...doc, importStatement: catalogImportStatement(kind as TReferenceKind, entry.name, CATALOG_EXPORTS[kind as TReferenceKind] ?? []) }
@@ -239,16 +239,16 @@ async function fetchLiveTypeRefs (db: any, refs: Array<[unknown, unknown]>): Pro
     return new Set(rows.map(row => `${ row.kind }:${ row.slug }`))
 }
 
-function buildDoc (db: any, kind: string, entry: any, entryId: string, valuesLimit: number | undefined, locale: TLocaleCode) {
+function buildDoc (db: any, kind: string, entry: any, entryId: string, valuesLimit: number | undefined) {
     switch (kind) {
-        case 'component': return buildComponentDoc(db, entry, entryId, locale)
-        case 'composable': return buildComposableDoc(db, entry, entryId, locale)
-        case 'const': return buildConstDoc(db, entry, entryId, valuesLimit, locale)
-        case 'directive': return buildDirectiveDoc(db, entry, entryId, locale)
-        case 'enum': return buildEnumDoc(db, entry, entryId, valuesLimit, locale)
-        case 'interface': return buildInterfaceDoc(db, entry, entryId, locale)
-        case 'type': return buildTypeDoc(db, entry, entryId, valuesLimit, locale)
-        case 'util': return buildUtilDoc(db, entry, entryId, locale)
+        case 'component': return buildComponentDoc(db, entry, entryId)
+        case 'composable': return buildComposableDoc(db, entry, entryId)
+        case 'const': return buildConstDoc(db, entry, entryId, valuesLimit)
+        case 'directive': return buildDirectiveDoc(db, entry, entryId)
+        case 'enum': return buildEnumDoc(db, entry, entryId, valuesLimit)
+        case 'interface': return buildInterfaceDoc(db, entry, entryId)
+        case 'type': return buildTypeDoc(db, entry, entryId, valuesLimit)
+        case 'util': return buildUtilDoc(db, entry, entryId)
         default:
             throw createError({ statusCode: 500, statusMessage: 'Unhandled kind' })
     }
@@ -256,7 +256,7 @@ function buildDoc (db: any, kind: string, entry: any, entryId: string, valuesLim
 
 // ─── Kind-specific doc builders ────────────────────────────────────────────
 
-async function buildComponentDoc (db: any, entry: any, entryId: string, locale: TLocaleCode) {
+async function buildComponentDoc (db: any, entry: any, entryId: string) {
     const [props, emits, slots, examples, relations] = await Promise.all([
         fetchProps(db, entryId),
         fetchEmits(db, entryId),
@@ -291,10 +291,10 @@ async function buildComponentDoc (db: any, entry: any, entryId: string, locale: 
         relations,
         descriptionsBySlug
     }
-    return mapComponentDoc(entry, ch, locale)
+    return mapComponentDoc(entry, ch)
 }
 
-async function buildComposableDoc (db: any, entry: any, entryId: string, locale: TLocaleCode) {
+async function buildComposableDoc (db: any, entry: any, entryId: string) {
     const [params, returns, examples, relations] = await Promise.all([
         fetchParams(db, entryId),
         fetchReturns(db, entryId),
@@ -302,20 +302,20 @@ async function buildComposableDoc (db: any, entry: any, entryId: string, locale:
         fetchRelations(db, entryId),
     ])
     const ch: IComposableChildren = { params, returns, examples, relations }
-    return mapComposableDoc(entry, ch, locale)
+    return mapComposableDoc(entry, ch)
 }
 
-async function buildConstDoc (db: any, entry: any, entryId: string, valuesLimit: number | undefined, locale: TLocaleCode) {
+async function buildConstDoc (db: any, entry: any, entryId: string, valuesLimit: number | undefined) {
     const [values, examples, relations] = await Promise.all([
         fetchValues(db, entryId, valuesLimit),
         fetchExamples(db, entryId),
         fetchRelations(db, entryId),
     ])
     const ch: IConstChildren = { values, examples, relations }
-    return mapConstDoc(entry, ch, locale)
+    return mapConstDoc(entry, ch)
 }
 
-async function buildDirectiveDoc (db: any, entry: any, entryId: string, locale: TLocaleCode) {
+async function buildDirectiveDoc (db: any, entry: any, entryId: string) {
     const [args, modifiers, examples, relations] = await Promise.all([
         fetchDirectiveArgs(db, entryId),
         fetchDirectiveModifiers(db, entryId),
@@ -334,40 +334,40 @@ async function buildDirectiveDoc (db: any, entry: any, entryId: string, locale: 
     )
 
     const ch: IDirectiveChildren = { args, modifiers, examples, relations, descriptionsBySlug }
-    return mapDirectiveDoc(entry, ch, locale)
+    return mapDirectiveDoc(entry, ch)
 }
 
-async function buildEnumDoc (db: any, entry: any, entryId: string, valuesLimit: number | undefined, locale: TLocaleCode) {
+async function buildEnumDoc (db: any, entry: any, entryId: string, valuesLimit: number | undefined) {
     const [values, examples, relations] = await Promise.all([
         fetchValues(db, entryId, valuesLimit),
         fetchExamples(db, entryId),
         fetchRelations(db, entryId),
     ])
     const ch: IEnumChildren = { values, examples, relations }
-    return mapEnumDoc(entry, ch, locale)
+    return mapEnumDoc(entry, ch)
 }
 
-async function buildInterfaceDoc (db: any, entry: any, entryId: string, locale: TLocaleCode) {
+async function buildInterfaceDoc (db: any, entry: any, entryId: string) {
     const [props, examples, relations] = await Promise.all([
         fetchProps(db, entryId),
         fetchExamples(db, entryId),
         fetchRelations(db, entryId),
     ])
     const ch: IInterfaceChildren = { props, examples, relations }
-    return mapInterfaceDoc(entry, ch, locale)
+    return mapInterfaceDoc(entry, ch)
 }
 
-async function buildTypeDoc (db: any, entry: any, entryId: string, valuesLimit: number | undefined, locale: TLocaleCode) {
+async function buildTypeDoc (db: any, entry: any, entryId: string, valuesLimit: number | undefined) {
     const [values, examples, relations] = await Promise.all([
         fetchValues(db, entryId, valuesLimit),
         fetchExamples(db, entryId),
         fetchRelations(db, entryId),
     ])
     const ch: ITypeChildren = { values, examples, relations }
-    return mapTypeDoc(entry, ch, locale)
+    return mapTypeDoc(entry, ch)
 }
 
-async function buildUtilDoc (db: any, entry: any, entryId: string, locale: TLocaleCode) {
+async function buildUtilDoc (db: any, entry: any, entryId: string) {
     const [params, returns, examples, relations] = await Promise.all([
         fetchParams(db, entryId),
         fetchReturns(db, entryId),
@@ -375,5 +375,5 @@ async function buildUtilDoc (db: any, entry: any, entryId: string, locale: TLoca
         fetchRelations(db, entryId),
     ])
     const ch: IUtilChildren = { params, returns, examples, relations }
-    return mapUtilDoc(entry, ch, locale)
+    return mapUtilDoc(entry, ch)
 }
