@@ -110,6 +110,7 @@ export * from './InlineEdit/inline-edit.enum'
 export * from './Stepper/stepper.enum'
 
 export * from './Kbd/kbd.enum'
+export * from './Section/section.enum'
 
 export * from './Video/video.enum'
 

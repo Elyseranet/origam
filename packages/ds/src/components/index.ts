@@ -115,6 +115,8 @@ export * from './OtpInputField'
 
 export * from './Overlay'
 
+export * from './Page'
+
 export * from './Pagination'
 
 export * from './Parallax'
@@ -130,6 +132,8 @@ export * from './Radio'
 export * from './RatingField'
 
 export * from './Responsive'
+
+export * from './Section'
 
 export * from './Select'
 

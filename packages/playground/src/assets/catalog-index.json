@@ -864,6 +864,12 @@
     "label": "OverlayScrim"
   },
   {
+    "name": "OrigamPage",
+    "tag": "origam-page",
+    "family": "Page",
+    "label": "Page"
+  },
+  {
     "name": "OrigamPagination",
     "tag": "origam-pagination",
     "family": "Pagination",
@@ -982,6 +988,12 @@
     "tag": "origam-scale-rotate",
     "family": "Transition",
     "label": "ScaleRotate"
+  },
+  {
+    "name": "OrigamSection",
+    "tag": "origam-section",
+    "family": "Section",
+    "label": "Section"
   },
   {
     "name": "OrigamSelect",
