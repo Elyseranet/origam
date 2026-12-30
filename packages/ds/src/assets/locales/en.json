@@ -228,6 +228,9 @@
       "progress_steps": "Progress steps",
       "step_aria_label": "Step {0}: {1}"
     },
+    "wizard_form": {
+      "finish": "Finish"
+    },
     "data_table_row": {
       "expand_row": "Expand row",
       "collapse_row": "Collapse row"

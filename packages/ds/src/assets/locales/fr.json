@@ -228,6 +228,9 @@
       "progress_steps": "Étapes de progression",
       "step_aria_label": "Étape {0} : {1}"
     },
+    "wizard_form": {
+      "finish": "Terminer"
+    },
     "data_table_row": {
       "expand_row": "Développer la ligne",
       "collapse_row": "Réduire la ligne"
