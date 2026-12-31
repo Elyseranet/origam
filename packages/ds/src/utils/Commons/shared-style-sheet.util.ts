@@ -44,8 +44,6 @@ interface IServerSheet {
     el: HTMLStyleElement
 
     bySelector: Map<string, CSSStyleRule[]> | null
-
-    left: number
 }
 
 interface IServerState {
@@ -120,7 +118,7 @@ function adoptServerSheets (doc: Document): IServerSheet[] {
 
         state.count++
         el.id = state.count === 1 ? SSR_ADOPTED_STYLE_TAG_ID : `${SSR_ADOPTED_STYLE_TAG_ID}-${state.count}`
-        state.list.push({ el, bySelector: null, left: 0 })
+        state.list.push({ el, bySelector: null })
     })
 
     return state.list
@@ -130,29 +128,12 @@ function indexServerRules (server: IServerSheet): Map<string, CSSStyleRule[]> {
     const index = new Map<string, CSSStyleRule[]>()
 
     for (const rule of Array.from(server.el.sheet?.cssRules ?? []) as CSSStyleRule[]) {
-        if (!rule.selectorText) continue
-
-        server.left++
-
-        for (const selector of rule.selectorText.split(', ')) {
+        rule.selectorText?.split(', ').forEach((selector) => {
             index.set(selector, [...index.get(selector) ?? [], rule])
-        }
+        })
     }
 
     return index
-}
-
-function dropSelector (server: IServerSheet, rule: CSSStyleRule, selector: string): void {
-    const others = rule.selectorText.split(', ').filter((listed) => listed !== selector)
-
-    if (others.length > 0) {
-        rule.selectorText = others.join(', ')
-
-        return
-    }
-
-    rule.style.cssText = ''
-    server.left--
 }
 
 /*********************************************************
@@ -167,16 +148,16 @@ function dropSelector (server: IServerSheet, rule: CSSStyleRule, selector: strin
  ********************************************************/
 export function releaseSharedServerRule (doc: Document, selector: string): void {
     for (const server of adoptServerSheets(doc)) {
-        server.bySelector ??= indexServerRules(server)
+        const index = server.bySelector ??= indexServerRules(server)
 
-        const rules = server.bySelector.get(selector)
+        index.get(selector)?.forEach((rule) => {
+            const others = rule.selectorText.split(', ').filter((listed) => listed !== selector)
 
-        if (!rules) continue
+            if (others.length) rule.selectorText = others.join(', ')
+            else rule.style.cssText = ''
+        })
 
-        server.bySelector.delete(selector)
-        rules.forEach((rule) => dropSelector(server, rule, selector))
-
-        if (server.left <= 0) server.el.remove()
+        if (index.delete(selector) && !index.size) server.el.remove()
     }
 }
 

@@ -240,7 +240,6 @@ export * from './Progress/progress-linear.type'
 export * from './Radio/radio.type'
 export * from './Radio/radio-btn.type'
 export * from './Radio/radio-group.type'
-export * from './Radio/radio-group-segmented.type'
 
 export * from './RatingField/rating-field.type'
 export * from './RatingField/rating-field-item.type'

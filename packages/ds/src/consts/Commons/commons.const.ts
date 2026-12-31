@@ -84,7 +84,8 @@ export const INTERNAL_COMPONENTS = [
     'OrigamVirtualScrollItem',
     'OrigamDataTableGroupHeaderRow',
     'OrigamDataTableHeadersCellMobile',
-    'OrigamListChildren'
+    'OrigamListChildren',
+    'OrigamRadioGroupSegmented'
 ] as const
 
 /*********************************************************
