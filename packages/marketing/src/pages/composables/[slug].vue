@@ -23,7 +23,7 @@
           {{ t('composables.detail.not_found.title', 'Composable not found') }}
         </origam-title>
 
-        <p class="composable-detail-not-found__desc">
+        <div class="composable-detail-not-found__desc">
           {{ t('composables.detail.not_found.desc', 'No composable matches the slug') }}
           <origam-code
             :code="slug"
@@ -31,7 +31,7 @@
             compact
             class="composable-detail-not-found__slug-code"
           />
-        </p>
+        </div>
 
         <origam-btn
           href="/composables"

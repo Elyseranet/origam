@@ -61,6 +61,8 @@ const MARKETING_GREEN_SPECS = [
     'catalog-fiche-a11y.spec.ts',
     // #1950 — une fiche absente repond 404 au SSR (8 kinds), une fiche existante 200.
     'catalog-fiche-404.spec.ts',
+    // #2085 #310 — défauts visuels mesurés : règles de /stability empilées à 390 et 768 px, sélecteur de mode du playground.
+    'marketing-visual-defects.spec.ts',
     // #1698 — le dialog de demonstration (apercu, playground) ne vole pas le focus du reste de la fiche.
     'marketing-dialog-playground-focus.spec.ts',
     // #1634 — /types/always : aucun avertissement d'hydratation, liste « Used by » identique cote serveur et hydratee.

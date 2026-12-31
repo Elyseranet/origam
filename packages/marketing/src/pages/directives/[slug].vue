@@ -23,7 +23,7 @@
           {{ t('directives.detail.not_found.title', 'Directive not found') }}
         </origam-title>
 
-        <p class="directive-detail-not-found__desc">
+        <div class="directive-detail-not-found__desc">
           {{ t('directives.detail.not_found.desc', 'No directive matches the slug') }}
           <origam-code
             :code="slug"
@@ -31,7 +31,7 @@
             compact
             class="directive-detail-not-found__slug-code"
           />
-        </p>
+        </div>
 
         <origam-btn
           href="/directives"

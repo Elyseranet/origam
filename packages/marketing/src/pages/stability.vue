@@ -551,6 +551,8 @@
 
         &__item {
             display: grid;
+            // OrigamListItem nomme trois zones : sans cela, la grille garde trois colonnes et les règles ci-dessous n'ont pas effet.
+            grid-template-areas: none;
             grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
             gap: 8px 28px;
             align-items: start;

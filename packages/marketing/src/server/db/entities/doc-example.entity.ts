@@ -1,7 +1,8 @@
 /**
  * doc-example.entity.ts — a runnable example row of any entry (doc_example).
- * Position-addressed: natural key per entry is (entry_id, position). No
- * `orphaned_at` — examples are fully editorial and reconciled by position.
+ * Position-addressed: natural key per entry is (entry_id, position). A source
+ * example that vanished is hidden with `orphaned_at`; an `edited_by_user` row
+ * (created or edited in /admin) is never rewritten nor hidden by a sync.
  */
 
 import { Column, Entity, Index, Unique } from 'typeorm'
@@ -36,4 +37,7 @@ export class DocExample extends DocRowBase {
 
     @Column({ type: 'timestamptz', nullable: true })
     editorial_locked_at!: Date | null
+
+    @Column({ type: 'timestamptz', nullable: true })
+    orphaned_at!: Date | null
 }

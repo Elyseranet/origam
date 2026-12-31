@@ -164,7 +164,8 @@ Each table that carries editorial (`[ÉDIT]`) columns has a **row-level
 editorial lock** (`edited_by_user` + `editorial_locked_at`). The re-sync
 (ticket B) only ever writes source (`[SRC]`) columns and never touches a locked
 row's editorial fields. Items removed from the DS source are flagged via
-`orphaned_at`, never hard-deleted.
+`orphaned_at`, never hard-deleted. An example created or edited in `/admin`
+(`edited_by_user`) is never rewritten nor orphaned.
 
 `created_at` / `updated_at` are present on every table; `updated_at` is kept
 current automatically by the shared `doc_set_updated_at` trigger.

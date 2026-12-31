@@ -23,7 +23,7 @@
           {{ t('consts.detail.not_found.title', 'Constant not found') }}
         </origam-title>
 
-        <p class="const-detail-not-found__desc">
+        <div class="const-detail-not-found__desc">
           {{ t('consts.detail.not_found.desc', 'No constant matches the slug') }}
           <origam-code
             :code="slug"
@@ -31,7 +31,7 @@
             compact
             class="const-detail-not-found__slug-code"
           />
-        </p>
+        </div>
 
         <origam-btn
           href="/consts"

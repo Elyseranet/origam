@@ -33,7 +33,7 @@ import type { TReferenceKind } from '../types/api-reference.type'
 import { buildCategoryRows } from './catalog-category.util'
 import { fetchEffectiveCategories } from './catalog-queries.util'
 
-const SYNC_ALGORITHM = 'sync-orphan-absent-entries-v1'
+const SYNC_ALGORITHM = 'sync-orphan-absent-examples-v1'
 
 const blank = (): IFixtureSyncCounts => ({ created: 0, updated: 0, unchanged: 0, orphaned: 0 })
 
