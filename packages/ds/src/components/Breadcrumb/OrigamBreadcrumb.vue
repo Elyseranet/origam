@@ -320,8 +320,11 @@
 		&__items {
 			@at-root :global(#{&}) {
 				display: flex;
+				flex-wrap: wrap;
 				align-items: center;
 				gap: var(--origam-breadcrumb---gap);
+				// a name longer than the line breaks: `anywhere` also lowers the min-content width of the flex boxes inside
+				overflow-wrap: anywhere;
 				line-height: var(--origam-breadcrumb---line-height, 1.6);
 				list-style: none;
 				margin-block: 0;

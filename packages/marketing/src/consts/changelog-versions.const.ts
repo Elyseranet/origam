@@ -18,6 +18,20 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.54.2',
+        date: '2026-12-31',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2542.summary',
+        summaryFallback: '3 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2542.h1', textFallback: 'Rendu serveur : les pages avec plusieurs boutons sont plus légères.' },
+            { type: 'fixed', textKey: 'changelog.versions.v2542.h2', textFallback: 'OrigamBreadcrumb : le fil d\'Ariane passe à la ligne sur un écran étroit au lieu de sortir de l\'écran (#2086).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2542.h3', textFallback: 'Types : charger les styles avec import(\'origam/styles\') ou import(\'origam/tokens/css/light\') ne donne plus d\'erreur TypeScript (#2083).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.54.1',
         date: '2026-12-30',
         type: 'patch',

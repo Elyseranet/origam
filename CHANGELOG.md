@@ -16,6 +16,14 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.54.2] - 2026-12-31
+
+### Fixed
+
+- Rendu serveur : les pages avec plusieurs boutons sont plus légères. Les réglages communs à plusieurs composants sont écrits une seule fois, et le style du mode `segmented` d'`OrigamRadioGroup` n'est envoyé que s'il est utilisé (#2081).
+- `OrigamBreadcrumb` : le fil d'Ariane passe à la ligne sur un écran étroit au lieu de sortir de l'écran (#2086).
+- Types : charger les styles avec `import('origam/styles')` ou `import('origam/tokens/css/light')` ne donne plus d'erreur TypeScript (#2083).
+
 ## [2.54.1] - 2026-12-30
 
 ### Fixed

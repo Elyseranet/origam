@@ -1,7 +1,8 @@
 import type { App } from 'vue'
 
-import { SHARED_STYLE_TAG_ID } from '../../consts/Commons/ssr-style.const'
+import { SHARED_STYLE_TAG_ID, SSR_STYLE_MAX_SELECTORS } from '../../consts/Commons/ssr-style.const'
 import type { ISsrStyleCollector, ISsrStyleEntry } from '../../interfaces/Commons/style.interface'
+import { toSafeCssDeclarations } from './style.util'
 
 /*********************************************************
  * ssr-styles
@@ -71,15 +72,83 @@ export function getSsrStyles (app: App): ISsrStyleEntry[] {
 }
 
 /*********************************************************
+ * groupSsrRules (#2081)
+ *
+ * @description
+ * Writes a declaration block carried by several instances ONCE, under the
+ * list of their ids: ten `outlined` buttons used to repeat the same preset
+ * variables ten times. The specificity of each id is unchanged.
+ *
+ * @description
+ * When the whole block differs but its custom properties are the same as a
+ * neighbour's, only those are shared; they never depend on the order of the
+ * plain declarations. An id targeted by several rules keeps them untouched,
+ * in order: between those, the last one wins.
+ ********************************************************/
+function groupSsrRules (rules: string[]): string[] {
+    const count = new Map<string, number>()
+    const bump = (key: string) => count.set(key, (count.get(key) ?? 0) + 1)
+
+    const parsed = rules.map((css) => {
+        const start = css.indexOf(' {')
+        const selector = css.slice(0, start)
+        const body = css.slice(start + 2, -1)
+        const declarations = toSafeCssDeclarations(body)
+        const custom = declarations.filter((declaration) => declaration.startsWith('--')).join(';')
+        const plain = declarations.filter((declaration) => !declaration.startsWith('--')).join(';')
+
+        bump(selector)
+        bump(body)
+        if (custom && custom !== body) bump(custom)
+
+        return { css, selector, body, custom, plain }
+    })
+
+    const selectors = new Map<string, string[]>()
+    const alone: string[] = []
+
+    for (const { css, selector, body, custom, plain } of parsed) {
+        if (count.get(selector)! > 1) {
+            alone.push(css)
+            continue
+        }
+
+        const isSplit = custom && count.get(custom)! > count.get(body)!
+
+        for (const block of isSplit ? [custom, plain] : [body]) {
+            if (!block) continue
+
+            const list = selectors.get(block)
+
+            if (list) list.push(selector)
+            else selectors.set(block, [selector])
+        }
+    }
+
+    const grouped = [...selectors].flatMap(([block, list]) => {
+        const chunks: string[] = []
+
+        for (let i = 0; i < list.length; i += SSR_STYLE_MAX_SELECTORS) {
+            chunks.push(`${list.slice(i, i + SSR_STYLE_MAX_SELECTORS).join(', ')} {${block}}`)
+        }
+
+        return chunks
+    })
+
+    return [...grouped, ...alone]
+}
+
+/*********************************************************
  * getSsrSharedCss (#1904)
  *
  * @description
  * Every rule of the render as ONE stylesheet text, deduplicated by text (the
  * key the client's shared sheet uses): one `<style id="origam-style-shared">`
- * instead of one tag per instance (~4 800 on a large page).
+ * instead of one tag per instance (~4 800 on a large page). Blocks shared by
+ * several instances are written once (#2081).
  ********************************************************/
 export function getSsrSharedCss (app: App): string {
-    return [...new Set(getSsrStyles(app).map(({ css }) => css))].join('\n')
+    return groupSsrRules([...new Set(getSsrStyles(app).map(({ css }) => css))]).join('\n')
 }
 
 export function renderSsrStyles (app: App): string {

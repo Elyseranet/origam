@@ -151,6 +151,7 @@
 				color var(--origam-breadcrumb-divider---transition-duration-color) var(--origam-breadcrumb-divider---transition-timing-function);
 
 			display: inline-block;
+			flex-shrink: 0;
 			vertical-align: middle;
 
 			transition: var(--origam-breadcrumb-divider---transition);

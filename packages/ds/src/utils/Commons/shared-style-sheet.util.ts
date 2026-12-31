@@ -37,14 +37,13 @@ const sheets = new WeakMap<Document, ISharedStyleSheet>()
  * client renames it, keeps painting from it until each instance has written
  * its own rule into the client sheet, then neutralises that instance's rule
  * there (same task, so no frame without it) and drops the tag when none is
- * left. Every server tag is adopted (one per app). Rules are found by selector: `#<id> {…}` is unique per instance.
+ * left. Every server tag is adopted (one per app). Rules are found by selector: `#<id>` belongs to one instance, and a rule
+ * may list several (#2081).
  ********************************************************/
 interface IServerSheet {
     el: HTMLStyleElement
 
-    bySelector: Map<string, CSSStyleRule> | null
-
-    left: number
+    bySelector: Map<string, CSSStyleRule[]> | null
 }
 
 interface IServerState {
@@ -119,10 +118,22 @@ function adoptServerSheets (doc: Document): IServerSheet[] {
 
         state.count++
         el.id = state.count === 1 ? SSR_ADOPTED_STYLE_TAG_ID : `${SSR_ADOPTED_STYLE_TAG_ID}-${state.count}`
-        state.list.push({ el, bySelector: null, left: 0 })
+        state.list.push({ el, bySelector: null })
     })
 
     return state.list
+}
+
+function indexServerRules (server: IServerSheet): Map<string, CSSStyleRule[]> {
+    const index = new Map<string, CSSStyleRule[]>()
+
+    for (const rule of Array.from(server.el.sheet?.cssRules ?? []) as CSSStyleRule[]) {
+        rule.selectorText?.split(', ').forEach((selector) => {
+            index.set(selector, [...index.get(selector) ?? [], rule])
+        })
+    }
+
+    return index
 }
 
 /*********************************************************
@@ -132,28 +143,21 @@ function adoptServerSheets (doc: Document): IServerSheet[] {
  * Neutralises the server's copy of `selector` (`#<id>`), whatever the client
  * wrote for that instance (a new rule, a shared one, or nothing at all when
  * its rule is empty). `useStyle()` calls it at load, AFTER the client rule is
- * in place.
+ * in place. In a rule shared by several ids (#2081) only this one leaves the
+ * list: the others may hydrate much later.
  ********************************************************/
 export function releaseSharedServerRule (doc: Document, selector: string): void {
     for (const server of adoptServerSheets(doc)) {
-        if (!server.bySelector) {
-            server.bySelector = new Map()
+        const index = server.bySelector ??= indexServerRules(server)
 
-            for (const rule of Array.from(server.el.sheet?.cssRules ?? [])) {
-                if ('selectorText' in rule) server.bySelector.set((rule as CSSStyleRule).selectorText, rule as CSSStyleRule)
-            }
+        index.get(selector)?.forEach((rule) => {
+            const others = rule.selectorText.split(', ').filter((listed) => listed !== selector)
 
-            server.left = server.bySelector.size
-        }
+            if (others.length) rule.selectorText = others.join(', ')
+            else rule.style.cssText = ''
+        })
 
-        const rule = server.bySelector.get(selector)
-
-        if (!rule) continue
-
-        server.bySelector.delete(selector)
-        rule.style.cssText = ''
-
-        if (--server.left <= 0) server.el.remove()
+        if (index.delete(selector) && !index.size) server.el.remove()
     }
 }
 

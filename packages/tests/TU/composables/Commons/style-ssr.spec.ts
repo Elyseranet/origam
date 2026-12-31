@@ -17,7 +17,7 @@ import { describe, expect, it } from 'vitest'
 import { OrigamAvatar, OrigamBtn, OrigamChip } from '@origam/components'
 import { createOrigam } from '@origam/origam'
 import { origamTheme } from '@origam/themes'
-import { getSsrStyles, renderSsrStyles } from '@origam/utils/Commons/ssr-styles.util'
+import { getSsrSharedCss, getSsrStyles, renderSsrStyles } from '@origam/utils/Commons/ssr-styles.util'
 import { useStyle } from '@origam/composables/Commons/style.composable'
 import { computed } from 'vue'
 
@@ -115,6 +115,62 @@ describe('useStyle on the server (#1092)', () => {
         expect(out.match(/<style/g)).toHaveLength(1)
         expect(out).toMatch(/^<style id="origam-style-shared">/)
         expect(out.match(/#origam-btn-[^ ]+ \{/g)).toHaveLength(4)
+    })
+
+    /** One `[selector, declarations]` pair per id, whatever the rules it is spread over. */
+    const byId = (css: string) => {
+        const map = new Map<string, string[]>()
+
+        for (const [, list, body] of css.matchAll(/^(#.+?) \{(.*)\}$/gm)) {
+            for (const id of list.split(', ')) map.set(id, [...map.get(id) ?? [], ...body.split(';')])
+        }
+
+        return new Map([...map].map(([id, declarations]) => [id, declarations.sort()]))
+    }
+
+    const buttons = (count: number, props: (i: number) => Record<string, unknown>) =>
+        ssrApp(() => h('div', Array.from({ length: count }, (_, i) => h(OrigamBtn, { key: i, ...props(i) }, () => 'x'))))
+
+    it('ten buttons of one variant weigh one preset block plus their ids (#2081)', async () => {
+        const [one, ten] = [buttons(1, () => ({ variant: 'ghost' })), buttons(10, () => ({ variant: 'ghost' }))]
+
+        await renderToString(one)
+        await renderToString(ten)
+
+        expect(getSsrSharedCss(ten).match(/--origam-btn---preset-box-shadow:/g)).toHaveLength(1)
+        expect(getSsrSharedCss(ten).length - getSsrSharedCss(one).length).toBeLessThan(9 * 30)
+    })
+
+    it('grouping never loses nor adds a declaration, own ones included (#2081)', async () => {
+        const app = buttons(12, (i) => ({
+            variant: ['ghost', 'outlined', 'tonal'][i % 3],
+            ...(i > 5 ? { rounded: i > 8 ? 'xl' : 4 } : {}),
+            ...(i === 11 ? { bgColor: 'rgb(255, 0, 0)' } : {})
+        }))
+
+        await renderToString(app)
+
+        const flat = getSsrStyles(app).map(({ css }) => css).join('\n')
+
+        expect(byId(flat).size).toBe(12)
+        expect(byId(getSsrSharedCss(app))).toEqual(byId(flat))
+    })
+
+    it('two different rules for ONE id keep their order (#2081)', async () => {
+        const rule = (color: string) => defineComponent({
+            name: 'OrigamSameId',
+            setup () {
+                useStyle(computed(() => ({ color })), () => 'same')
+
+                return () => h('div', { id: 'same' })
+            }
+        })
+        const [red, blue] = [rule('red'), rule('blue')]
+        const app = ssrApp(() => h('div', [h(red), h(blue)]))
+
+        await renderToString(app)
+
+        expect(getSsrSharedCss(app)).toBe('#same {color: red}\n#same {color: blue}')
     })
 
     it('keeps the registries of two apps apart (persistent server, many requests)', async () => {

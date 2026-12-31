@@ -40,3 +40,12 @@ export const SHARED_STYLE_TAG_ID = `${SSR_STYLE_TAG_PREFIX}shared`
  * writes itself can take `SHARED_STYLE_TAG_ID`.
  ********************************************************/
 export const SSR_ADOPTED_STYLE_TAG_ID = `${SSR_STYLE_TAG_PREFIX}server`
+
+/*********************************************************
+ * SSR_STYLE_MAX_SELECTORS (#2081)
+ *
+ * @description
+ * Ids one server rule may list. Hydration rewrites the list each time an
+ * instance leaves it, so an unbounded one would cost n² on a large page.
+ ********************************************************/
+export const SSR_STYLE_MAX_SELECTORS = 50
