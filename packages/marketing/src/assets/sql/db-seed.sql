@@ -48296,7 +48296,7 @@ const roundTrip = XyzToRgb(RgbtoXyz(original))
 -- Data for Name: doc_meta; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-INSERT INTO public.doc_meta (id, created_at, updated_at, key, value) VALUES ('5b087839-ef4d-4bfa-9608-89a21e234b78', '2026-12-30 17:28:14.312923+00', '2026-12-30 17:28:14.312923+00', 'seed_fixture_hash', 'd196cc7b9f30e038f28561a9c9d5914ac418bc0332cf712594cb1c79e9106d28');
+INSERT INTO public.doc_meta (id, created_at, updated_at, key, value) VALUES ('5b087839-ef4d-4bfa-9608-89a21e234b78', '2026-12-30 17:28:14.312923+00', '2026-12-30 17:28:14.312923+00', 'seed_fixture_hash', '9750d76acf7c2c37d968a1740e40eef359d528b6560bc23444de7734c8181d23');
 INSERT INTO public.doc_meta (id, created_at, updated_at, key, value) VALUES ('68a02b13-2b20-4023-88a3-4c85b1956aed', '2026-12-30 17:28:14.315058+00', '2026-12-30 17:28:14.315058+00', 'seed_sample_percent', '100');
 
 

@@ -23,7 +23,7 @@
           {{ t('interfaces.detail.not_found.title', 'Interface not found') }}
         </origam-title>
 
-        <p class="interface-detail-not-found__desc">
+        <div class="interface-detail-not-found__desc">
           {{ t('interfaces.detail.not_found.desc', 'No interface matches the slug') }}
           <origam-code
             :code="slug"
@@ -31,7 +31,7 @@
             compact
             class="interface-detail-not-found__slug-code"
           />
-        </p>
+        </div>
 
         <origam-btn
           href="/interfaces"

@@ -138,13 +138,12 @@ function byEntry (rows) {
 
 // ─── Bulk child query (PostgreSQL ANY array, orphaned rows excluded) ──────────
 
-async function queryChildren (db, table, entryIds, hasOrphanedAt = true) {
+async function queryChildren (db, table, entryIds) {
     if (!entryIds.length) return []
-    const orphanFilter = hasOrphanedAt ? 'AND orphaned_at IS NULL' : ''
     const tiebreak = CHILD_TIEBREAK[table]
     const order = `ORDER BY entry_id, position${tiebreak ? `, ${tiebreak}` : ''}, id`
     return db.query(
-        `SELECT * FROM ${table} WHERE entry_id = ANY($1::uuid[]) ${orphanFilter} ${order}`,
+        `SELECT * FROM ${table} WHERE entry_id = ANY($1::uuid[]) AND orphaned_at IS NULL ${order}`,
         [entryIds],
     )
 }
@@ -172,7 +171,7 @@ async function dumpKind (db, kind) {
         queryChildren(db, 'doc_return', ids),
         queryChildren(db, 'doc_emit', ids),
         queryChildren(db, 'doc_slot', ids),
-        queryChildren(db, 'doc_example', ids, false),
+        queryChildren(db, 'doc_example', ids),
         queryChildren(db, 'doc_directive_arg', ids),
         queryChildren(db, 'doc_directive_modifier', ids),
         queryChildren(db, 'doc_relation', ids),

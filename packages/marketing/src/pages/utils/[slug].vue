@@ -23,7 +23,7 @@
           {{ t('utils.detail.not_found.title', 'Util not found') }}
         </origam-title>
 
-        <p class="util-detail-not-found__desc">
+        <div class="util-detail-not-found__desc">
           {{ t('utils.detail.not_found.desc', 'No util matches the slug') }}
           <origam-code
             :code="slug"
@@ -31,7 +31,7 @@
             compact
             class="util-detail-not-found__slug-code"
           />
-        </p>
+        </div>
 
         <origam-btn
           href="/utils"

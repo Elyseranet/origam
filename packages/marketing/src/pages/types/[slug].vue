@@ -23,7 +23,7 @@
           {{ t('types.detail.not_found.title', 'Type not found') }}
         </origam-title>
 
-        <p class="type-detail-not-found__desc">
+        <div class="type-detail-not-found__desc">
           {{ t('types.detail.not_found.desc', 'No type matches the slug') }}
           <origam-code
             :code="slug"
@@ -31,7 +31,7 @@
             compact
             class="type-detail-not-found__slug-code"
           />
-        </p>
+        </div>
 
         <origam-btn
           href="/types"
