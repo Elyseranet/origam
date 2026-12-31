@@ -93,9 +93,9 @@ describe('entrée masquée (orphaned_at) présente en base', () => {
 
 describe('élément retiré du DS (orphaned_at sur une table fille) — #2079', () => {
     it.each([
-        ['component', ['DocProp', 'DocEmit', 'DocSlot']],
+        ['component', ['DocProp', 'DocEmit', 'DocSlot', 'DocExample']],
         ['interface', ['DocProp']],
-        ['composable', ['DocParam', 'DocReturn']],
+        ['composable', ['DocParam', 'DocReturn', 'DocExample']],
         ['util', ['DocParam', 'DocReturn']],
         ['directive', ['DocDirectiveArg', 'DocDirectiveModifier']],
         ['const', ['DocValue']],
@@ -103,7 +103,7 @@ describe('élément retiré du DS (orphaned_at sur une table fille) — #2079', 
         ['type', ['DocValue']]
     ])('la fiche %s sert l\'élément vivant et jamais l\'élément retiré', async (kind, entities) => {
         dbState.rows = [{ id: 'e1', kind, slug: 'x', name: 'x', definition: '', orphaned_at: null }]
-        const row = (text: string, orphaned_at: Date | null) => ({ entry_id: 'e1', name: text, slot: text, event: text, value: text, type_label: text, orphaned_at })
+        const row = (text: string, orphaned_at: Date | null) => ({ entry_id: 'e1', name: text, code: text, slot: text, event: text, value: text, type_label: text, orphaned_at })
         dbState.children = Object.fromEntries(entities.map(e => [e, [row(`live${ e }`, null), row(`removed${ e }`, new Date('2026-12-07'))]]))
 
         const handler = await load('doc')

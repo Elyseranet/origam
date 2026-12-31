@@ -103,7 +103,7 @@ export default defineCachedEventHandler(
 
 // ─── Helpers: ordered child-table queries ──────────────────────────────────
 
-// #2079 — the sync flags items removed from the DS with `orphaned_at`: a fiche never serves them (DocExample has no such column).
+// #2079 — the sync flags items removed from the DS with `orphaned_at`: a fiche never serves them.
 async function fetchProps (db: any, entryId: string) {
     return db
         .getRepository(DocProp)
@@ -139,6 +139,7 @@ async function fetchExamples (db: any, entryId: string) {
         .getRepository(DocExample)
         .createQueryBuilder('r')
         .where('r.entry_id = :id', { id: entryId })
+        .andWhere('r.orphaned_at IS NULL')
         .orderBy('r.position', 'ASC')
         .getMany()
 }

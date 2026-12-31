@@ -25,6 +25,7 @@ export const ENTRY_EDIT = [
  *   src   — [SRC] columns (written by both seed and re-sync)
  *   edit  — [ÉDIT] columns (written only by seed, and only when unlocked)
  *   orphan— whether the table has an `orphaned_at` soft-delete column
+ *   keepEdited— a row written in /admin (`edited_by_user`) is never orphaned
  */
 export const CHILD_SPECS = {
     props: { entity: DocProp, key: ['name'], src: ['type_label', 'optional', 'required', 'declared_in', 'position'], edit: ['type_slug', 'type_kind', 'default_value', 'description_key', 'description_fallback'], orphan: true },
@@ -33,7 +34,7 @@ export const CHILD_SPECS = {
     returns: { entity: DocReturn, key: ['name'], src: ['type', 'position'], edit: ['description_key', 'description_fallback'], orphan: true },
     emits: { entity: DocEmit, key: ['event'], src: ['payload_label', 'position'], edit: ['payload_slug', 'payload_kind', 'description_key', 'description_fallback'], orphan: true },
     slots: { entity: DocSlot, key: ['slot'], src: ['slot_props', 'position'], edit: ['description_key', 'description_fallback'], orphan: true },
-    examples: { entity: DocExample, key: ['position'], src: [], edit: ['title_key', 'title_fallback', 'code', 'lang'], orphan: false },
+    examples: { entity: DocExample, key: ['position'], src: [], edit: ['title_key', 'title_fallback', 'code', 'lang'], orphan: true, keepEdited: true },
     directiveArgs: { entity: DocDirectiveArg, key: ['name'], src: ['type', 'required', 'position'], edit: ['description_key', 'description_fallback'], orphan: true },
     directiveModifiers: { entity: DocDirectiveModifier, key: ['name'], src: ['type', 'required', 'position'], edit: ['description_key', 'description_fallback'], orphan: true },
     relations: { entity: DocRelation, key: ['rel_type', 'to_kind', 'to_slug', 'to_name', 'prop_name'], src: ['position'], edit: ['description_key', 'description_fallback'], orphan: true },

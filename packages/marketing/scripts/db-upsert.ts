@@ -168,7 +168,7 @@ async function reconcile (manager, specName, entryId, rows, mask, relTypeScope) 
     // Rows present in DB but absent from the source → orphan (never delete).
     for (const [k, ex] of existingByKey) {
         if (seen.has(k)) continue
-        if (spec.orphan && ex.orphaned_at === null) {
+        if (spec.orphan && ex.orphaned_at === null && !(spec.keepEdited && ex.edited_by_user)) {
             await manager.update(spec.entity, { id: ex.id }, { orphaned_at: new Date() })
             counts.orphaned++
         }
@@ -178,8 +178,9 @@ async function reconcile (manager, specName, entryId, rows, mask, relTypeScope) 
 
 /**
  * The examples of an entry are REPLACED by the source ones (JSDoc `@example`, #602): same position is updated in
- * place, a missing position is inserted, a surplus position is deleted. Called only when the source has at least one
- * example, so an entry whose JSDoc carries none keeps the curated rows of the seed.
+ * place, a missing position is inserted, a surplus position is orphaned. A row written in /admin (`edited_by_user`)
+ * is left as is. Called only when the source has at least one example, so an entry whose JSDoc carries none keeps
+ * the curated rows of the seed.
  */
 async function replaceExamples (manager: EntityManager, entryId: string, rows) {
     const counts = blankCounts()
@@ -191,17 +192,19 @@ async function replaceExamples (manager: EntityManager, entryId: string, rows) {
             counts.created++
             continue
         }
-        const patch = diffPatch(row, ex, ['title_key', 'title_fallback', 'code', 'lang'])
+        existing.delete(row.position)
+        const patch = ex.edited_by_user ? {} : diffPatch(row, ex, ['title_key', 'title_fallback', 'code', 'lang'])
+        if (!ex.edited_by_user && ex.orphaned_at !== null) patch.orphaned_at = null
         if (Object.keys(patch).length) {
             await manager.update(DocExample, { id: ex.id }, patch)
             counts.updated++
         } else {
             counts.unchanged++
         }
-        existing.delete(row.position)
     }
     for (const ex of existing.values()) {
-        await manager.delete(DocExample, { id: ex.id })
+        if (ex.edited_by_user || ex.orphaned_at !== null) continue
+        await manager.update(DocExample, { id: ex.id }, { orphaned_at: new Date() })
         counts.orphaned++
     }
     return counts
