@@ -16,6 +16,12 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.54.1] - 2026-12-30
+
+### Fixed
+
+- Paquet : `vue-tsc` ne sort plus des milliers d'erreurs venant de `node_modules/origam` chez les projets qui utilisent Origam. Les fichiers `*.d.vue.ts`, retirés en 2.50.25, sont de nouveau publiés (#2077).
+
 ## [2.54.0] - 2026-12-30
 
 ### ⚠️ BREAKING — cinq props `variant` structurelles sont renommées
