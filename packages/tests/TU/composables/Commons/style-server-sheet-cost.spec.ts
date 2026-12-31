@@ -67,4 +67,20 @@ describe('server sheet adoption (#1932)', () => {
 
         expect(new Set(ids).size).toBe(ids.length)
     })
+
+    it('a rule shared by several ids loses one id at a time and goes with the last (#2081)', () => {
+        const server = serverTag('#a, #b, #c {color: red}\n#a {margin: 0}')
+        const rules = () => Array.from(server.sheet!.cssRules).map((rule) => (rule as CSSStyleRule).cssText)
+
+        releaseSharedServerRule(document, '#b')
+        expect(rules()[0]).toBe('#a, #c { color: red; }')
+
+        releaseSharedServerRule(document, '#a')
+        expect(rules()[0]).toBe('#c { color: red; }')
+        expect(rules()[1]).not.toContain('margin')
+        expect(server.isConnected).toBe(true)
+
+        releaseSharedServerRule(document, '#c')
+        expect(server.isConnected).toBe(false)
+    })
 })
