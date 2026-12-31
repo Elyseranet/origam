@@ -48,7 +48,7 @@
 
 	import type { TOrigamBtnGroup } from '../../types/Btn/btn-group.type'
 
-	import { computed, ref, StyleValue, useSlots } from 'vue'
+	import { computed, provide, ref, StyleValue, useSlots } from 'vue'
 
 	/*********************************************************
 	 * Global
@@ -68,7 +68,16 @@
 	 * Composables
 	 ********************************************************/
 
-	const {isSelected, next, prev, select, selected} = useGroup(props, ORIGAM_BTN_TOGGLE_KEY)
+	const group = useGroup(props, ORIGAM_BTN_TOGGLE_KEY)
+	const {isSelected, next, prev, select, selected} = group
+
+	/*********************************************************
+	 * isToggle (#2090)
+	 *
+	 * @description
+	 * OrigamBottomNav shares the key but navigates: only a toggle makes its buttons announce `aria-pressed`.
+	 ********************************************************/
+	provide(ORIGAM_BTN_TOGGLE_KEY, {...group, isToggle: true})
 
 	const slots = useSlots()
 
