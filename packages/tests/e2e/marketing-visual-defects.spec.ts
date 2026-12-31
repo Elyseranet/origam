@@ -28,3 +28,18 @@ for (const width of [390, 768]) {
         for (const rule of rules) expect(rule).toEqual({ overlaps: false, misaligned: false, overflows: false })
     })
 }
+
+test('playground d’une fiche : le sélecteur de mode a un cadre et le choix a son propre fond (#310)', async ({ page }) => {
+    await page.goto('/components/btn', { waitUntil: 'load' })
+    await waitForHydration(page)
+    const group = page.locator('[data-cy="component-playground-mode"]')
+    await group.scrollIntoViewIfNeeded()
+    await page.locator('[data-cy="component-playground-mode-dark"]').click()
+    await page.mouse.move(0, 0)
+
+    const background = (mode: string) => page.locator(`[data-cy="component-playground-mode-${ mode }"]`)
+        .evaluate(el => [el, ...el.querySelectorAll('*')].map(n => getComputedStyle(n).backgroundColor + ' ' + getComputedStyle(n).opacity).join('|'))
+
+    await expect(group).not.toHaveCSS('border-top-width', '0px')
+    await expect.poll(async () => await background('dark') === await background('light')).toBe(false)
+})

@@ -625,6 +625,7 @@
                   v-model="playgroundMode"
                   mandatory
                   divided
+                  variant="outlined"
                   size="small"
                   :aria-label="playgroundModeGroupLabel"
                   class="component-playground__mode"
