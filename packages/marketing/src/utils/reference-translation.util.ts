@@ -1,12 +1,14 @@
 /**
  * reference-translation.util.ts — server-side translation of the reference
- * descriptions (#325). Pure: it lists the translatable descriptions of a mapped
- * entry and writes the translations over the English `descriptionFallback`.
+ * texts (#325). Pure: it lists every translatable text of a mapped entry (each
+ * `<x>Fallback`, symbol descriptions, anatomy drawing texts) and writes the
+ * translations over the English.
  *
- * The key is the row's `descriptionKey`, or, when the row has none (every
- * composable), the one of scripts/key-convention.mjs rebuilt from kind, slug and
- * name. Rows without a translation, or whose English text changed since it was
- * translated (hash mismatch), keep the English text.
+ * The key is the sibling `<x>Key`; without one, the convention of
+ * scripts/key-convention.mjs rebuilt from kind, slug and name, else the kind,
+ * slug, field and hash of the text. A key shared by several English texts is
+ * stored once per text as `<key>~<hash>`. Texts without a translation, or whose
+ * English changed since it was translated (hash mismatch), stay in English.
  *
  * Relative imports: this util is also bundled by Nitro.
  */
@@ -31,13 +33,16 @@ function snake (name: string): string {
 const catalogKey = (kind: string, slug: string) =>
     `${KIND_NAMESPACE[kind as keyof typeof KIND_NAMESPACE]}.catalog.${snake(slug)}.description`
 
+/** `bgColor~1a2b…`: the row of a key that several English texts share. */
+export const sharedTranslationKey = (key: string, english: string): string => `${key}~${translationSourceHash(english)}`
+
 /** Accepts a catalog entry, a full doc or a neighbour card of `kind`. */
 export function referenceTranslationSlots (kind: string, doc: any): IReferenceTranslationSlot[] {
     const out: IReferenceTranslationSlot[] = []
     const ns = KIND_NAMESPACE[kind as keyof typeof KIND_NAMESPACE]
     const slug = snake(doc.slug)
 
-    const add = (target: any, key: string, field: IReferenceTranslationSlot['field'] = 'descriptionFallback') => {
+    const add = (target: any, key: string, field = 'descriptionFallback') => {
         if (target[field]) out.push({ key: target.descriptionKey || key, target, field })
     }
     // `returns` is a list everywhere but on a util, where it is a single row.
@@ -59,6 +64,29 @@ export function referenceTranslationSlots (kind: string, doc: any): IReferenceTr
         addRows(symbol.returns, name => `${base}_return_${name}`)
     }
 
+    // The anatomy drawing texts have no key column; the page asks `t()` for these.
+    if (doc.anatomy) {
+        for (const [field, part] of [['svgTitle', 'svg_title'], ['svgDesc', 'svg_desc'], ['figcaption', 'figcaption']] as const) {
+            if (doc.anatomy[field]) out.push({ key: `${ns}.${slug}.anatomy.${part}`, target: doc.anatomy, field })
+        }
+    }
+
+    // Every other `<x>Fallback` of the entry, wherever it sits.
+    const listed = new Map(out.map(slot => [slot.target, slot.field]))
+    const walk = (node: any): void => {
+        if (!node || typeof node !== 'object') return
+        for (const [field, value] of Object.entries(node)) {
+            const pair = /^(?:(.+)F|f)allback$/.exec(field)
+            if (!pair) walk(value)
+            else if (typeof value === 'string' && value && listed.get(node) !== field) {
+                const key = node[pair[1] ? `${pair[1]}Key` : 'key']
+                    || `${ns}.detail.${slug}.${snake(pair[1] ?? 'text')}_${translationSourceHash(value)}`
+                out.push({ key, target: node, field })
+            }
+        }
+    }
+    walk(doc)
+
     return out
 }
 
@@ -66,10 +94,10 @@ export function referenceTranslationSlots (kind: string, doc: any): IReferenceTr
 export function applyReferenceTranslations (slots: IReferenceTranslationSlot[], translations: ReadonlyMap<string, IReferenceTranslation>): void {
     // Hashes are all taken before any write: several slots can share one target.
     const fresh = slots.flatMap(({ key, target, field }) => {
-        const found = translations.get(key)
-        return found?.value && found.sourceHash === translationSourceHash(target[field])
-            ? [{ target, field, value: found.value }]
-            : []
+        const hash = translationSourceHash(target[field])
+        const found = [translations.get(sharedTranslationKey(key, target[field])), translations.get(key)]
+            .find(t => t?.value && t.sourceHash === hash)
+        return found ? [{ target, field, value: found.value }] : []
     })
     for (const { target, field, value } of fresh) target[field] = value
 }

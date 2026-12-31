@@ -2,6 +2,8 @@
  * reference-translation.spec.ts — traduction serveur de la référence d'API (#325) :
  * clés par ligne (portées ou dérivées), repli anglais (absente ou périmée), seed FR complet.
  */
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 
 // Les décorateurs TypeORM ne s'évaluent pas sous vitest : le barrel est simulé.
@@ -9,8 +11,9 @@ vi.mock('../../../marketing/src/server/db/entities', () => ({ DocTranslation: cl
 
 import frSeed from '../../../marketing/src/assets/seed/doc-translation.fr.json'
 import { localizeReference, seedDocTranslations } from '~/utils/doc-translation.util'
+import { seedTranslationTexts } from '~/utils/reference-seed-slots.util'
 import { mapCssVarRow } from '~/utils/reference-mappers.util'
-import { applyReferenceTranslations, referenceTranslationSlots, translationSourceHash } from '~/utils/reference-translation.util'
+import { applyReferenceTranslations, referenceTranslationSlots, sharedTranslationKey, translationSourceHash } from '~/utils/reference-translation.util'
 
 const component = () => ({
     slug: 'date-picker',
@@ -84,6 +87,63 @@ describe('applyReferenceTranslations', () => {
         applyReferenceTranslations([slot!], new Map([[slot!.key, of('Vertical density.', 'Densité verticale.')]]))
 
         expect(row.descriptionFallback).toBe('Densité verticale.')
+    })
+})
+
+describe('tout couple <x>Key / <x>Fallback d\'une fiche', () => {
+    const rich = () => ({
+        slug: 'date-picker',
+        examples: [{ titleKey: '', titleFallback: 'Range.' }],
+        noteFallback: 'Note.',
+        anatomy: { svgTitle: 'Anatomy.', figcaption: 'Caption.', legend: [{ descriptionKey: 'l.key', descriptionFallback: 'Root.' }] },
+        a11y: { keyboard: [{ actionKey: 'a.key', actionFallback: 'Opens.' }], notes: [{ key: 'n.key', fallback: 'Inert.' }] },
+        playground: { controls: [{ labelKey: 'p.key', labelFallback: 'Disabled' }] },
+        family: [{ slug: 'btn', descriptionKey: '', descriptionFallback: 'A button.' }],
+    })
+
+    it('est listé avec sa clé, ou une clé dérivée du champ et du texte', () => {
+        expect(referenceTranslationSlots('component', rich()).map(s => s.key).sort()).toEqual([
+            'a.key',
+            'components.date_picker.anatomy.figcaption',
+            'components.date_picker.anatomy.svg_title',
+            `components.detail.date_picker.description_${translationSourceHash('A button.')}`,
+            `components.detail.date_picker.note_${translationSourceHash('Note.')}`,
+            `components.detail.date_picker.title_${translationSourceHash('Range.')}`,
+            'l.key',
+            'n.key',
+            'p.key',
+        ])
+    })
+
+    it('couvre les 8 kinds du seed : aucun `*Fallback` ni description de symbole oublié', () => {
+        // Lu sur disque : transformer 20 Mo de JSON par Vite dépasse le délai.
+        const read = (kind: string) => JSON.parse(readFileSync(resolve(__dirname, `../../../marketing/src/assets/seed/${kind}.json`), 'utf8'))
+        const listed = new Set(seedTranslationTexts(read).map(t => t.english))
+        const forgotten: string[] = []
+        const walk = (node: any, kind: string) => {
+            if (!node || typeof node !== 'object') return
+            for (const [field, value] of Object.entries(node)) {
+                // Colonnes du seed que la fiche affiche sous `<x>Fallback`.
+                if (/_fallback$|Fallback$/.test(field) && typeof value === 'string' && value && !listed.has(value)) forgotten.push(`${kind} ${field}: ${value}`)
+                walk(value, kind)
+            }
+        }
+        for (const kind of ['component', 'composable', 'const', 'directive', 'enum', 'interface', 'type', 'util']) {
+            // Les relations autres que family / related ne sont pas affichées.
+            walk(read(kind).entries.map((f: any) => ({ ...f, relations: [] })), kind)
+        }
+
+        expect(forgotten).toEqual([])
+    })
+
+    it('clé partagée par deux textes : chaque texte a sa ligne `<clé>~<hash>`', () => {
+        const doc = { slug: 'x', props: [{ descriptionKey: 'k', descriptionFallback: 'One.' }, { descriptionKey: 'k', descriptionFallback: 'Two.' }, { descriptionKey: 'k', descriptionFallback: 'Three.' }] }
+        applyReferenceTranslations(referenceTranslationSlots('component', doc), new Map([
+            ['k', of('One.', 'Un.')],
+            [sharedTranslationKey('k', 'Two.'), of('Two.', 'Deux.')],
+        ]))
+
+        expect(doc.props.map(p => p.descriptionFallback)).toEqual(['Un.', 'Deux.', 'Three.'])
     })
 })
 

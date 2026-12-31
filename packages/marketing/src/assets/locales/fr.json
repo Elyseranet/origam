@@ -6,9 +6,6 @@
         "star_count": "Étoiles GitHub",
         "language": "Changer de langue",
         "language_current": "{lang}, changer de langue",
-        "showcase_grid": "Vitrine des composants",
-        "showcase_chip_list": "Intentions des chips",
-        "playground_toolbar": "Barre d'outils de l'éditeur",
         "themes_tooling": "Compatibilité des outils",
         "themes_preview_tiles": "Aperçus des thèmes",
         "donate_qr": "Code QR menant à la page de dons",
@@ -36,7 +33,7 @@
                 "type": "Types",
                 "util": "Utilitaires"
             },
-            "home_text": "Textes de l’accueil"
+            "texts": "Textes des pages"
         },
         "login": {
             "title": "Espace d'administration",
@@ -121,7 +118,7 @@
             "no_runs": "Aucune synchronisation pour l'instant."
         },
         "site_text": {
-            "title": "Textes de la page d’accueil",
+            "title": "Textes : {page}",
             "subtitle": "Un texte enregistré remplace celui du fichier de langue, pour cette langue seulement.",
             "save": "Enregistrer",
             "save_label": "Enregistrer {field}",
@@ -134,12 +131,27 @@
             "error_empty": "Le texte ne peut pas être vide.",
             "error_too_long": "Le texte est limité à 1000 caractères.",
             "error_placeholder_missing": "Conservez toutes les valeurs entre accolades du texte d’origine.",
-            "error_server": "L’enregistrement a échoué. Réessayez."
+            "error_server": "L’enregistrement a échoué. Réessayez.",
+            "filter": "Filtrer par clé ou par texte",
+            "count": "{shown} textes sur {total}",
+            "page": {
+                "home": "Accueil",
+                "why_origam": "Pourquoi origam ?",
+                "theming": "Theming",
+                "installation": "Installation",
+                "stability": "Stabilité",
+                "roadmap": "Feuille de route",
+                "support": "Soutenir",
+                "contact": "Contact",
+                "enso": "Enso",
+                "legal": "Mentions légales",
+                "privacy": "Confidentialité",
+                "common": "En-tête et pied de page"
+            }
         }
     },
     "brand": {
-        "name": "origam",
-        "tagline": "Le design system Vue 3 qui marche, tout simplement."
+        "name": "origam"
     },
     "catalog_index": {
         "count": {
@@ -332,12 +344,10 @@
     },
     "chrome": {
         "search_placeholder": "Rechercher…",
-        "search_shortcut": "⌘K",
         "search_empty": "Aucun résultat",
         "search_filter_label": "Filtrer par catégorie",
         "search_filter_all": "Tout",
         "search_filter_hint": "changer de catégorie",
-        "search_loading": "Chargement du catalogue…",
         "search_group_pages": "Pages",
         "search_page_installation": "Démarrage — installer origam dans votre projet",
         "search_page_changelog": "Historique des versions et notes de migration",
@@ -3766,9 +3776,6 @@
             "tag_required": "Obligatoire",
             "tag_optional": "Optionnel",
             "table_caption": "Dépendances pairs",
-            "col_pkg": "Package",
-            "col_required": "Requis",
-            "col_used_by": "Utilisé par",
             "vue_used_by": "Toujours — runtime de base",
             "vue_i18n_used_by": "Optionnel — composable locale",
             "vue_router_used_by": "Optionnel — composants lien",
@@ -4567,8 +4574,7 @@
             "cadence": {
                 "title": "Pourquoi les releases sont fréquentes",
                 "p1": "Chaque changement fusionné dans le paquet publié obtient sa propre release corrective. Les changements ne sont pas retenus pour être groupés dans une release hebdomadaire ou mensuelle : le numéro de correctif grimpe donc vite.",
-                "p2": "Un correctif est une correction de bug. Une mineure est une fonctionnalité de taille moyenne, à impact limité sur l’usage existant. Les changements qui ne touchent pas le paquet publié, comme ce site, la documentation, les tests ou l’outillage, ne produisent aucune release.",
-                "eyebrow": "Cadence"
+                "p2": "Un correctif est une correction de bug. Une mineure est une fonctionnalité de taille moyenne, à impact limité sur l’usage existant. Les changements qui ne touchent pas le paquet publié, comme ce site, la documentation, les tests ou l’outillage, ne produisent aucune release."
             },
             "breaking": {
                 "title": "Comment sortent les ruptures",
@@ -4583,19 +4589,16 @@
                 "title": "Ce que sera la 3.0.0",
                 "p1": "La 3.0.0 est réservée à la séparation du paquet en modules. Ce sera la première rupture majeure annoncée.",
                 "p2": "Rien d’autre ne sort sous ce numéro : ni un lot de corrections de bugs, ni une mise à jour de dépendance. Cette page ne donne pas de date.",
-                "cta": "Voir la roadmap",
-                "eyebrow": "Prochaine majeure"
+                "cta": "Voir la roadmap"
             },
             "deprecation": {
                 "title": "Politique de dépréciation",
                 "p1": "Il n’y a pas de long cycle de dépréciation. Au stade actuel du projet, la rupture nette est préférée à une couche de compatibilité : une API dépréciée est retirée dès que quelqu’un s’en occupe, dans une version mineure, et le retrait est consigné dans le CHANGELOG.",
-                "p2": "Les dépréciations annoncées pour la prochaine majeure ne sont pas retenues jusqu’à la 3.0.0. C’est une règle pour le stade actuel du projet, pas une garantie permanente.",
-                "eyebrow": "Dépréciation"
+                "p2": "Les dépréciations annoncées pour la prochaine majeure ne sont pas retenues jusqu’à la 3.0.0. C’est une règle pour le stade actuel du projet, pas une garantie permanente."
             },
             "limits": {
                 "title": "Ce que cette page ne promet pas",
                 "p1": "Cette page décrit comment les versions sont numérotées et annoncées. origam ne publie aucune ligne à support long terme, aucune fenêtre de support et aucun délai de réponse garanti.",
-                "eyebrow": "Limites",
                 "p2": "Je suis l'unique mainteneur d'origam."
             }
         },
@@ -4643,44 +4646,32 @@
             "title": "Theme builder",
             "description": "Configurez visuellement un thème origam par défaut — éditez les props et les tokens CSS des composants avec un aperçu en direct, puis exportez un module de thème prêt à l'emploi."
         },
-        "eyebrow": "Theme Builder",
         "title": "Theme Builder",
         "lead": "Choisissez un composant, ajustez ses props et ses tokens CSS, observez l'aperçu se mettre à jour, puis exportez un module de thème prêt à enregistrer.",
         "name": {
-            "label": "Nom",
-            "placeholder": "my-theme"
+            "label": "Nom"
         },
         "label": {
-            "label": "Libellé",
-            "placeholder": "Mon thème"
+            "label": "Libellé"
         },
         "mode": {
             "label": "Mode de couleur",
             "light": "Clair",
-            "dark": "Sombre",
-            "auto": "Auto",
-            "edit": "ÉDITER",
-            "view": "VOIR",
-            "tab_label": "Éditer le mode couleur"
+            "dark": "Sombre"
         },
         "split": {
-            "toggle": "Côte à côte",
-            "switch_mode": "Passer en mode {mode}"
+            "toggle": "Côte à côte"
         },
         "controls": {
-            "heading": "Contrôles — {component} ({mode})",
             "panel_label": "Contrôles du composant",
             "tabs_label": "Vue des contrôles",
             "tab_props": "Props",
-            "tab_tokens": "Tokens CSS",
             "reset": "réinit.",
             "reset_prop": "Réinitialiser {label}",
             "edited": "Modifié",
             "no_props": "Ce composant n'expose aucune prop thémable.",
             "no_tokens": "Aucun token CSS éditable enregistré pour ce composant pour l'instant.",
             "tab_component_tokens": "Jetons",
-            "tab_theme": "Thème",
-            "theme_intro": "Variables globales du thème — surfaces, textes, actions, arrondis… Tous les composants les lisent : l’aperçu change d’un bloc.",
             "count_props": {
                 "one": "{count} prop",
                 "other": "{count} props"
@@ -4688,10 +4679,6 @@
             "count_tokens": {
                 "one": "{count} jeton",
                 "other": "{count} jetons"
-            },
-            "count_vars": {
-                "one": "{count} variable",
-                "other": "{count} variables"
             }
         },
         "control": {
@@ -4701,11 +4688,9 @@
             "bool_false": "Faux",
             "color": {
                 "inherit": "Hériter du thème",
-                "inherited": "Hérité du thème",
                 "intent_group": "Intent de couleur",
                 "back": "Retour aux couleurs du thème",
                 "custom_label": "Couleur personnalisée",
-                "custom_value": "{value} (personnalisé)",
                 "intent": {
                     "primary": "Primary",
                     "secondary": "Secondary",
@@ -4724,7 +4709,6 @@
                 "comfortable": "Confortable"
             },
             "rounded": {
-                "none": "Aucun",
                 "x_small": "Très petit",
                 "small": "Petit",
                 "default": "Par défaut",
@@ -4734,7 +4718,6 @@
                 "shaped": "Galbé",
                 "shaped_invert": "Galbé inversé",
                 "custom_legend": "Coins personnalisés",
-                "custom_value": "Personnalisé — {tl} / {tr} / {bl} / {br}",
                 "corner_top_left": "Coin haut-gauche",
                 "corner_top_right": "Coin haut-droit",
                 "corner_bottom_left": "Coin bas-gauche",
@@ -4742,14 +4725,11 @@
                 "link_corners": "Lier les 4 coins"
             },
             "elevation": {
-                "none": "Aucune",
                 "xs": "XS",
                 "sm": "SM",
                 "md": "Par défaut",
                 "lg": "LG",
                 "xl": "XL",
-                "custom_depth_value": "Personnalisé — profondeur {depth}",
-                "custom_shadow_value": "Ombre personnalisée",
                 "mode_group": "Mode d'ombre personnalisée",
                 "mode_depth": "Profondeur",
                 "mode_shadow": "Ombre",
@@ -4762,7 +4742,6 @@
                 "opacity": "Opacité"
             },
             "border": {
-                "width_none": "Aucune",
                 "width_thin": "Fine",
                 "width_thick": "Épaisse",
                 "style_solid": "Continu",
@@ -4778,8 +4757,6 @@
                 "width_legend": "Bordure — Largeur",
                 "style_legend": "Bordure — Style",
                 "color_legend": "Bordure — Couleur",
-                "custom_width_value": "{width}px",
-                "custom_sides_value": "{tl}/{tr}/{bl}/{br}px",
                 "uniform_width": "Tous les côtés (px)",
                 "link_sides": "Lier les 4 côtés",
                 "color_per_side": "Couleur par côté",
@@ -4807,8 +4784,6 @@
             }
         },
         "reset": "Réinitialiser",
-        "validate": "Valider et exporter",
-        "export_json": "Exporter en JSON",
         "preset": {
             "origam": "Origam",
             "cartoon": "Cartoon",
@@ -4822,8 +4797,6 @@
             "none": "— aucun —"
         },
         "seed": {
-            "title": "Partir d'un thème existant",
-            "preset_label": "Initialiser depuis un preset DS",
             "import_label": "Collez un module de thème ou du JSON",
             "import_placeholder": "Collez un module de thème ou un objet JSON…",
             "import_action": "Importer",
@@ -4837,24 +4810,10 @@
             "total": "{count} composants",
             "cat_other": "Autres"
         },
-        "props": {
-            "legend": "Props par défaut",
-            "global": "global"
-        },
-        "tokens": {
-            "legend": "Tokens CSS",
-            "legend_light": "Tokens CSS — Clair",
-            "legend_dark": "Tokens CSS — Sombre"
-        },
         "preview": {
-            "unavailable": "Aperçu en direct indisponible pour ce composant. Modifiez ses props et tokens CSS — ils sont quand même exportés dans votre thème.",
-            "light_label": "Clair",
-            "dark_label": "Sombre",
-            "label": "Aperçu en direct",
-            "error": "Le rendu de l'aperçu a échoué avec les props actuelles."
+            "label": "Aperçu en direct"
         },
         "output": {
-            "title": "Thème généré",
             "download_ts": "Télécharger {file}",
             "download_json": "JSON",
             "download_json_label": "Télécharger {file}",
@@ -4878,18 +4837,11 @@
                 "other": "{count} jetons de composant"
             },
             "detail_modes": "clair et sombre",
-            "code_mode": "Mode affiché",
-            "close": "Fermer"
-        },
-        "export": {
-            "filename": "Télécharge {file}"
+            "code_mode": "Mode affiché"
         },
         "topbar": {
-            "label": "Barre d'outils du theme builder",
-            "badge": "TB"
+            "label": "Barre d'outils du theme builder"
         },
-        "mods": "modifications",
-        "export_ts": "Export .ts",
         "group": {
             "color": "Couleur",
             "size": "Taille & densité",
@@ -5212,7 +5164,6 @@
         },
         "strengths": {
             "eyebrow": "CE QUE NOUS FAISONS BIEN",
-            "title": "Conçu pour Vue 3. Depuis la base.",
             "title_line1": "Conçu pour Vue 3.",
             "title_line2": "Depuis la base.",
             "subtitle": "Chaque API, chaque composable, chaque prop — pensés pour la Composition API et TypeScript dès le premier jour.",
@@ -5260,7 +5211,6 @@
         },
         "weaknesses": {
             "eyebrow": "CE QUI MANQUE",
-            "title": "Là où nous progressons encore.",
             "title_line1": "Là où nous",
             "title_line2": "progressons encore.",
             "subtitle": "origam est jeune. C'est un atout en termes de fraîcheur d'API — et une contrainte en termes de maturité.",

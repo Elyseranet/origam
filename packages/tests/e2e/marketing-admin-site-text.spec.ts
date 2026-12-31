@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { waitForHydration } from './_support/hydration'
 
 /**
- * #1544 — textes de la page d'accueil modifiables depuis /admin. Il faut la base (migrations appliquées) et le
+ * #1544 — textes des pages éditoriales modifiables depuis /admin. Il faut la base (migrations appliquées) et le
  * mot de passe posé par playwright.marketing.config.ts.
  */
 
@@ -47,8 +47,10 @@ test('un texte modifié est rendu au SSR en texte brut, puis réinitialisé', as
     await waitForHydration(page)
     await page.locator('input[type="password"]').fill(password)
     await page.locator('input[type="password"]').press('Enter')
-    await page.locator('[data-cy="admin-nav-home-text"]').click()
+    await page.locator('[data-cy="admin-nav-text-home"]').click()
 
+    // Les champs sont montés à l'approche : le filtre amène celui du test à l'écran.
+    await page.locator('[data-cy="site-text-filter"] input').fill(KEY)
     const field = page.getByRole('textbox', { name: FIELD })
     const form = page.locator(`[data-cy="site-text-${ KEY }-fr"]`)
     await expect(field).toHaveValue(original)
@@ -74,4 +76,32 @@ test('un texte modifié est rendu au SSR en texte brut, puis réinitialisé', as
     expect((await page.request.put(API, { data: { locale: 'fr', key: KEY, value: null } })).status()).toBe(200)
     await page.goto('/fr')
     await expect(page.locator('.home-hero__tagline')).toHaveText(original)
+})
+
+test('une autre page : menu, filtre, texte rendu en public, /admin/home conservé', async ({ page }) => {
+    const password = process.env.MARKETING_ADMIN_PASSWORD!
+    const key = 'why_origam.hero.title_line1'
+    const edited = 'Pourquoi origam, édité'
+
+    await page.goto('/admin')
+    await waitForHydration(page)
+    await page.locator('input[type="password"]').fill(password)
+    await page.locator('input[type="password"]').press('Enter')
+    await page.locator('[data-cy="admin-nav-text-why-origam"]').click()
+
+    const form = page.locator(`[data-cy="site-text-${ key }-fr"]`)
+    await page.locator('[data-cy="site-text-filter"] input').fill('hero.title')
+    await expect(form).toBeVisible()
+    await expect(page.locator('[data-cy="site-text-why_origam.meta.title-fr"]')).toBeHidden()
+
+    await form.getByRole('textbox').fill(edited)
+    await form.locator('[data-cy="site-text-save"]').click()
+    await expect(form.locator('.admin-site-text-field__status')).not.toBeEmpty()
+
+    await page.goto('/fr/why-origam')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(edited)
+
+    expect((await page.request.put('/api/admin/site-text/why-origam', { data: { locale: 'fr', key, value: null } })).status()).toBe(200)
+
+    expect((await page.request.get('/admin/home', { maxRedirects: 0 })).headers().location).toBe('/admin/texts/home')
 })
