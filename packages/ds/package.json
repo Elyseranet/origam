@@ -49,19 +49,41 @@
       "default": "./dist/src/origam.js"
     },
     "./styles": {
+      "types": "./dist/src/assets/css/stylesheet.d.ts",
       "scss": "./dist/src/assets/scss/main.scss",
       "style": "./dist/src/assets/css/main.css",
       "import": "./dist/src/assets/css/main.css",
       "require": "./dist/src/assets/css/main.css",
       "default": "./dist/src/assets/css/main.css"
     },
-    "./tokens/css": "./dist/src/assets/css/tokens/primitive.css",
-    "./tokens/css/primitive": "./dist/src/assets/css/tokens/primitive.css",
-    "./tokens/css/light": "./dist/src/assets/css/tokens/light.css",
-    "./tokens/css/dark": "./dist/src/assets/css/tokens/dark.css",
-    "./tokens/css/dark-pinned": "./dist/src/assets/css/tokens/dark-pinned.css",
-    "./tokens/css/dark-system": "./dist/src/assets/css/tokens/dark-system.css",
-    "./tokens/css/utilities": "./dist/src/assets/css/tokens/origam-utilities.css",
+    "./tokens/css": {
+      "types": "./dist/src/assets/css/stylesheet.d.ts",
+      "default": "./dist/src/assets/css/tokens/primitive.css"
+    },
+    "./tokens/css/primitive": {
+      "types": "./dist/src/assets/css/stylesheet.d.ts",
+      "default": "./dist/src/assets/css/tokens/primitive.css"
+    },
+    "./tokens/css/light": {
+      "types": "./dist/src/assets/css/stylesheet.d.ts",
+      "default": "./dist/src/assets/css/tokens/light.css"
+    },
+    "./tokens/css/dark": {
+      "types": "./dist/src/assets/css/stylesheet.d.ts",
+      "default": "./dist/src/assets/css/tokens/dark.css"
+    },
+    "./tokens/css/dark-pinned": {
+      "types": "./dist/src/assets/css/stylesheet.d.ts",
+      "default": "./dist/src/assets/css/tokens/dark-pinned.css"
+    },
+    "./tokens/css/dark-system": {
+      "types": "./dist/src/assets/css/stylesheet.d.ts",
+      "default": "./dist/src/assets/css/tokens/dark-system.css"
+    },
+    "./tokens/css/utilities": {
+      "types": "./dist/src/assets/css/stylesheet.d.ts",
+      "default": "./dist/src/assets/css/tokens/origam-utilities.css"
+    },
     "./tokens/scss": "./dist/src/assets/scss/tokens/_primitive.scss",
     "./tokens/scss/primitive": "./dist/src/assets/scss/tokens/_primitive.scss",
     "./tokens/scss/light": "./dist/src/assets/scss/tokens/_light.scss",
