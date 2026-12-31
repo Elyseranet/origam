@@ -7,6 +7,8 @@
 
 import { expect, test, type Page } from '@playwright/test'
 
+import { waitForHydration } from './_support/hydration'
+
 const FAMILIES = [
     { route: 'components', kind: 'component', slug: 'btn' },
     { route: 'composables', kind: 'composable', slug: 'use-color-effect' },
@@ -31,7 +33,8 @@ test('/admin/dashboard sans session : redirigé vers la connexion par le serveur
     expect(res.headers().location).toBe('/admin')
 
     const errors = hydrationErrors(page)
-    await page.goto('/admin/dashboard', { waitUntil: 'networkidle' })
+    await page.goto('/admin/dashboard', { waitUntil: 'load' })
+    await waitForHydration(page)
     await expect(page.locator('[data-cy="admin-password"]')).toBeVisible()
     expect(errors).toEqual([])
 })
@@ -40,7 +43,8 @@ for (const f of FAMILIES) {
     test.describe(`/${ f.route }/<slug>`, () => {
         test('slug absent : HTTP 404 et état « introuvable » visible', async ({ page }) => {
             const errors = hydrationErrors(page)
-            const res = await page.goto(`/${ f.route }/zzz-does-not-exist`, { waitUntil: 'networkidle' })
+            const res = await page.goto(`/${ f.route }/zzz-does-not-exist`, { waitUntil: 'load' })
+            await waitForHydration(page)
             expect(res?.status()).toBe(404)
             await expect(page.locator(`[data-cy="${ f.kind }-not-found"]`)).toBeVisible()
             expect(errors).toEqual([])
