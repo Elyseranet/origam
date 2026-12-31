@@ -103,11 +103,13 @@ export default defineCachedEventHandler(
 
 // ─── Helpers: ordered child-table queries ──────────────────────────────────
 
+// #2079 — the sync flags items removed from the DS with `orphaned_at`: a fiche never serves them (DocExample has no such column).
 async function fetchProps (db: any, entryId: string) {
     return db
         .getRepository(DocProp)
         .createQueryBuilder('r')
         .where('r.entry_id = :id', { id: entryId })
+        .andWhere('r.orphaned_at IS NULL')
         .orderBy('r.position', 'ASC')
         .getMany()
 }
@@ -117,6 +119,7 @@ async function fetchEmits (db: any, entryId: string) {
         .getRepository(DocEmit)
         .createQueryBuilder('r')
         .where('r.entry_id = :id', { id: entryId })
+        .andWhere('r.orphaned_at IS NULL')
         .orderBy('r.position', 'ASC')
         .getMany()
 }
@@ -126,6 +129,7 @@ async function fetchSlots (db: any, entryId: string) {
         .getRepository(DocSlot)
         .createQueryBuilder('r')
         .where('r.entry_id = :id', { id: entryId })
+        .andWhere('r.orphaned_at IS NULL')
         .orderBy('r.position', 'ASC')
         .getMany()
 }
@@ -144,6 +148,7 @@ async function fetchValues (db: any, entryId: string, limit?: number) {
         .getRepository(DocValue)
         .createQueryBuilder('r')
         .where('r.entry_id = :id', { id: entryId })
+        .andWhere('r.orphaned_at IS NULL')
         .orderBy('r.position', 'ASC')
     if (limit) qb = qb.limit(limit)
     return qb.getMany()
@@ -154,6 +159,7 @@ async function fetchParams (db: any, entryId: string) {
         .getRepository(DocParam)
         .createQueryBuilder('r')
         .where('r.entry_id = :id', { id: entryId })
+        .andWhere('r.orphaned_at IS NULL')
         .orderBy('r.position', 'ASC')
         .getMany()
 }
@@ -163,6 +169,7 @@ async function fetchReturns (db: any, entryId: string) {
         .getRepository(DocReturn)
         .createQueryBuilder('r')
         .where('r.entry_id = :id', { id: entryId })
+        .andWhere('r.orphaned_at IS NULL')
         .orderBy('r.position', 'ASC')
         .getMany()
 }
@@ -182,6 +189,7 @@ async function fetchDirectiveArgs (db: any, entryId: string) {
         .getRepository(DocDirectiveArg)
         .createQueryBuilder('r')
         .where('r.entry_id = :id', { id: entryId })
+        .andWhere('r.orphaned_at IS NULL')
         .orderBy('r.position', 'ASC')
         .getMany()
 }
@@ -191,6 +199,7 @@ async function fetchDirectiveModifiers (db: any, entryId: string) {
         .getRepository(DocDirectiveModifier)
         .createQueryBuilder('r')
         .where('r.entry_id = :id', { id: entryId })
+        .andWhere('r.orphaned_at IS NULL')
         .orderBy('r.position', 'ASC')
         .getMany()
 }
