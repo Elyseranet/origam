@@ -54,7 +54,7 @@
           </p>
 
           <p class="home-hero__description">
-            {{ t('home.hero.description', '97 component families, from forms to charts, and a Nuxt module in the same package. A theme is one object: written once, applied to the whole catalogue.') }}
+            {{ t('home.hero.description', `${ BUILD_STATS.componentFamilies } component families, from forms to charts, and a Nuxt module in the same package. A theme is one object: written once, applied to the whole catalogue.`, { families: BUILD_STATS.componentFamilies }) }}
           </p>
         </header>
 
@@ -101,6 +101,7 @@
 </template>
 
 <script setup lang="ts">
+import { BUILD_STATS } from '~/consts/build-stats.const'
 import { useT } from '~/composables/useT'
 import { CTA_START_HREF } from '~/consts/cta.const'
 import {

@@ -17,7 +17,7 @@
         </div>
 
         <p class="home-library__text">
-          {{ t('home.library.text', '97 component families in one package, charts included: no separate library to wire in.') }}
+          {{ t('home.library.text', `${ BUILD_STATS.componentFamilies } component families in one package, charts included: no separate library to wire in.`, { families: BUILD_STATS.componentFamilies }) }}
         </p>
       </header>
 
@@ -59,6 +59,7 @@
 </template>
 
 <script setup lang="ts">
+import { BUILD_STATS } from '~/consts/build-stats.const'
 import { useT } from '~/composables/useT'
 import { HOME_LIBRARY_CATEGORIES } from '~/consts/home-library.const'
 import type { IHomeLibraryCategory } from '~/interfaces/home-library.interface'
