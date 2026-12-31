@@ -23,7 +23,7 @@
           {{ t('components.detail.not_found.title', 'Component not found') }}
         </origam-title>
 
-        <p class="component-detail-not-found__desc">
+        <div class="component-detail-not-found__desc">
           {{ t('components.detail.not_found.desc', 'No component matches the slug') }}
           <origam-code
             :code="slug"
@@ -31,7 +31,7 @@
             compact
             class="component-detail-not-found__slug-code"
           />
-        </p>
+        </div>
 
         <origam-btn
           :to="localeHref('/components')"

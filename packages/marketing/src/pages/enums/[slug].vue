@@ -23,7 +23,7 @@
           {{ t('enums.detail.not_found.title', 'Enum not found') }}
         </origam-title>
 
-        <p class="enum-detail-not-found__desc">
+        <div class="enum-detail-not-found__desc">
           {{ t('enums.detail.not_found.desc', 'No enum matches the slug') }}
           <origam-code
             :code="slug"
@@ -31,7 +31,7 @@
             compact
             class="enum-detail-not-found__slug-code"
           />
-        </p>
+        </div>
 
         <origam-btn
           href="/enums"
