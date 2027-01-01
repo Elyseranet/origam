@@ -30,17 +30,13 @@ import type { IMediaPlayerMethods, IMediaPlayerState, IUseMediaPlayerOptions } f
 import { noop } from '../../utils/Commons/commons.util'
 import { prefersReducedMotion } from '../../utils/Commons/animation.util'
 
-// `MEDIA_DEFAULT_VOLUME` lives in `src/consts/Media/media.const.ts`.
-// SFC `withDefaults(...)` blocks in `<OrigamVideo>` / `<OrigamAudio>`
-// keep the literal inline (cf. CLAUDE.md "inline literals only" rule).
-
-/**
- * Resolve the end of the buffered range to a single number. The native
- * `TimeRanges` API exposes potentially-disjoint chunks (browsers may
- * pre-fetch a few seconds before the playhead AND a chunk at the end
- * of the stream); for a progress UI we only care about the right edge
- * of the latest contiguous chunk, which is `end(length - 1)`.
- */
+/*********************************************************
+ * readBufferedEnd
+ *
+ * @description
+ * `TimeRanges` can hold several separate chunks. A progress bar only needs the
+ * end of the last one.
+ ********************************************************/
 function readBufferedEnd (media: HTMLMediaElement): number {
     if (!media.buffered || media.buffered.length === 0) return 0
     try {
@@ -128,10 +124,20 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
     const ready: Ref<boolean> = ref(false)
     const loading: Ref<boolean> = ref(false)
     const error: Ref<MediaError | Error | null> = ref(null)
-    /** Current playback rate. 1 = normal speed. */
+    /*********************************************************
+     * playbackRate
+     *
+     * @description
+     * 1 is the normal speed.
+     ********************************************************/
     const playbackRate: Ref<number> = ref(MEDIA_DEFAULT_PLAYBACK_RATE)
-    /** Remote Playback availability + connection state. Backed by the
-     *  browser's `HTMLMediaElement.remote` (RemotePlayback API). */
+    /*********************************************************
+     * remoteAvailable and remoteState
+     *
+     * @description
+     * Availability and state of the Remote Playback API
+     * (`HTMLMediaElement.remote`).
+     ********************************************************/
     const remoteAvailable: Ref<boolean> = ref(false)
     const remoteState: Ref<'disconnected' | 'connecting' | 'connected'> = ref('disconnected')
 
@@ -173,11 +179,13 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
         if (!el) return
         const clamped = Math.max(MEDIA_MIN_VOLUME, Math.min(MEDIA_MAX_VOLUME, value))
         el.volume = clamped
-        // Native browsers do NOT auto-unmute when you raise the volume
-        // — they keep `muted=true` until the user toggles it. We mirror
-        // that behaviour so the inline volume slider doesn't appear to
-        // do nothing when the player is muted (and surface a UX hint
-        // by clearing muted when the volume is raised from zero).
+        /*********************************************************
+         * Unmuting
+         *
+         * @description
+         * Browsers keep `muted` when the volume goes up. It is cleared here,
+         * otherwise the volume slider would seem to do nothing.
+         ********************************************************/
         if (clamped > MEDIA_MIN_VOLUME && el.muted) {
             el.muted = false
         }
@@ -193,59 +201,85 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
         mediaRef.value?.load()
     }
 
-    /** Jump backward by `seconds`, clamped to [0, duration]. */
+    /*********************************************************
+     * skipBackward
+     *
+     * @description
+     * Clamped to the start of the media.
+     ********************************************************/
     const skipBackward = (seconds: number): void => {
         const el = mediaRef.value
         if (!el) return
         seek(el.currentTime - seconds)
     }
 
-    /** Jump forward by `seconds`, clamped to [0, duration]. */
+    /*********************************************************
+     * skipForward
+     *
+     * @description
+     * Clamped to the duration.
+     ********************************************************/
     const skipForward = (seconds: number): void => {
         const el = mediaRef.value
         if (!el) return
         seek(el.currentTime + seconds)
     }
 
-    /** Change the playback rate. Clamped to a sensible range so the
-     *  consumer doesn't shoot themselves in the foot (negative rates
-     *  reverse-play in some engines but are unsupported across the
-     *  board; rates > 4 are typically inaudible). */
+    /*********************************************************
+     * setPlaybackRate
+     *
+     * @description
+     * Clamped to a usable range: negative rates are not supported everywhere,
+     * and very fast ones are inaudible.
+     ********************************************************/
     const setPlaybackRate = (rate: number): void => {
         const el = mediaRef.value
         if (!el) return
         const clamped = Math.max(MEDIA_MIN_PLAYBACK_RATE, Math.min(MEDIA_MAX_PLAYBACK_RATE, rate))
         el.playbackRate = clamped
-        // Sync state immediately (the native `ratechange` event fires
-        // asynchronously and we want consumers to see the new value on
-        // the next tick).
+        /*********************************************************
+         * Immediate value
+         *
+         * @description
+         * The native `ratechange` event is asynchronous, so the ref is set at
+         * once.
+         ********************************************************/
         playbackRate.value = clamped
     }
 
-    /** Open the native cast/AirPlay picker via the Remote Playback API.
-     *  Resolves silently if the API is missing or the user cancels. */
+    /*********************************************************
+     * requestRemotePlayback
+     *
+     * @description
+     * Opens the native cast or AirPlay picker. Does nothing when the API is
+     * missing or the user cancels.
+     ********************************************************/
     const requestRemotePlayback = async (): Promise<void> => {
         const el = mediaRef.value as unknown as { remote?: { prompt?: () => Promise<void> } } | null
         if (!el?.remote?.prompt) return
         try {
             await el.remote.prompt()
         } catch (err) {
-            // User dismissed the picker, or no devices found — neither
-            // is an error worth surfacing in `error.value` (that ref is
-            // reserved for media failures).
+            /*********************************************************
+             * Picker dismissed
+             *
+             * @description
+             * Neither a cancel nor the absence of devices is an error:
+             * `error.value` is kept for media failures.
+             ********************************************************/
             if (err instanceof Error && err.name !== 'NotAllowedError' && err.name !== 'NotFoundError') {
                 error.value = err
             }
         }
     }
 
-    /** Force-disconnect the current Remote Playback session. No-op
-     *  when no session is active. The standard `RemotePlayback`
-     *  surface does not expose a programmatic `disconnect()`; pause
-     *  is the closest portable contract — Safari + Chromium both
-     *  drop the cast handshake when the underlying element stops
-     *  playing for long enough. We use pause as a soft stop and let
-     *  the OS-level UX handle the disconnect prompt. */
+    /*********************************************************
+     * stopRemotePlayback
+     *
+     * @description
+     * The API has no `disconnect()`. Pausing is the closest portable
+     * equivalent, and the system handles the disconnection itself.
+     ********************************************************/
     const stopRemotePlayback = async (): Promise<void> => {
         const el = mediaRef.value
         if (!el) return
@@ -319,10 +353,13 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
         if (!el) return
         playbackRate.value = el.playbackRate
     }
-    // Remote Playback API — `connect` / `disconnect` / `connecting`
-    // mirror the standard `RemotePlayback` events. `availability` is
-    // tracked via `watchAvailability` so the consumer can hide the
-    // cast button when no devices are reachable.
+    /*********************************************************
+     * Remote Playback listeners
+     *
+     * @description
+     * They mirror the native events. Availability is watched too, so the cast
+     * button can be hidden when no device is reachable.
+     ********************************************************/
     let _remoteAvailabilityCallbackId: number | null = null
     const onRemoteConnecting = () => { remoteState.value = 'connecting' }
     const onRemoteConnect = () => { remoteState.value = 'connected' }
@@ -342,9 +379,12 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
         el.addEventListener('error', onError)
         el.addEventListener('ratechange', onRateChange)
 
-        // Remote Playback API — observe device availability + connection
-        // state. Both are optional features; we feature-detect and
-        // silently skip if absent (Firefox desktop, e.g.).
+        /*********************************************************
+         * Optional API
+         *
+         * @description
+         * Skipped when the browser lacks it.
+         ********************************************************/
         const remote = (el as unknown as { remote?: {
             state?: 'disconnected' | 'connecting' | 'connected'
             watchAvailability?: (cb: (available: boolean) => void) => Promise<number>
@@ -358,14 +398,24 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
             if (typeof remote.watchAvailability === 'function') {
                 remote.watchAvailability((available) => { remoteAvailable.value = available })
                     .then((id) => { _remoteAvailabilityCallbackId = id })
-                    .catch(() => { /* not supported on this device, leave false */ })
+                    .catch(() => {
+                        /*********************************************************
+                         * Not supported
+                         *
+                         * @description
+                         * The device cannot watch availability: the ref stays `false`.
+                         ********************************************************/
+                    })
             }
         }
 
-        // Hydrate the initial state from whatever the element already
-        // has — typical reason: SSR rendered the media tag with src
-        // and the browser pre-fetched metadata before our composable
-        // attached.
+        /*********************************************************
+         * Initial state
+         *
+         * @description
+         * The browser may have loaded the metadata of a server-rendered tag
+         * before this composable attached.
+         ********************************************************/
         volume.value = el.volume
         muted.value = el.muted || Boolean(toValue(options.muted))
         paused.value = el.paused
@@ -375,12 +425,14 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
             ready.value = true
         }
 
-        // Apply autoplay — but only when the OS hasn't asked for
-        // reduced motion. The native `autoplay` attribute is set on
-        // the element by the host component when this flag is true,
-        // so we don't need to call `play()` ourselves; the branch is
-        // here to log a one-time warning that the consumer's intent
-        // was overridden.
+        /*********************************************************
+         * Autoplay and reduced motion
+         *
+         * @description
+         * The host component sets the native `autoplay` attribute, so `play()`
+         * is not called here. This branch only warns that the request was
+         * overridden.
+         ********************************************************/
         if (toValue(options.autoplay) && prefersReducedMotion()) {
             console.warn(MEDIA_AUTOPLAY_SUPPRESSED_WARNING)
         }
@@ -478,10 +530,3 @@ export function shouldSuppressAutoplay (): boolean {
     return prefersReducedMotion()
 }
 
-/**
- * Default preload value re-exported so the host components can mirror
- * it in `withDefaults()` without duplicating the literal string.
- * Inline-literal-only constraint on `withDefaults` does not apply here
- * because the SFC inlines the literal at the call-site and only uses
- * this constant in JSDoc.
- */

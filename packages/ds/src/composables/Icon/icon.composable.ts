@@ -95,9 +95,13 @@ export const useIcon = (props: Ref<TIcon | undefined>) => {
             }
         }
 
-        // Detect raw SVG path data: strings that start with an SVG path command
-        // letter (M/m/L/l/C/c/…) followed by a space or digit are path data, not
-        // icon set references. Route them directly to OrigamSvgIcon.
+        /*********************************************************
+         * Raw SVG path
+         *
+         * @description
+         * A string that starts with a path command followed by a space or a
+         * digit is path data, not the name of an icon.
+         ********************************************************/
         if (/^[MmLlHhVvCcSsQqTtAaZz][\s\d,.-]/.test(icon)) {
             return {
                 component: OrigamSvgIcon,

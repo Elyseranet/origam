@@ -25,39 +25,39 @@ import type { IQrCodeResolvedOptions, IUseQrCodeOptions } from '../../interfaces
 
 import type { TQrCodeErrorCorrectionLevel } from '../../types/QrCode/qr-code.type'
 
-/**
- * Module-level LRU keyed on the serialised payload + options. Reuse
- * across renders is the cheap path — encoding dominates SVG-string
- * build. Capacity bound (`QR_CODE_LRU_CAPACITY`) lives in
- * `src/consts/QrCode/qr-code.const.ts`.
- */
+/*********************************************************
+ * matrixCache
+ *
+ * @description
+ * Encoding costs more than building the SVG, so matrices are reused, up to
+ * `QR_CODE_LRU_CAPACITY`.
+ ********************************************************/
 const matrixCache = new Map<string, boolean[][]>()
 
-/**
- * Pull a (cached or freshly built) module matrix for the requested
- * payload + ECC level. The matrix is a square `N×N` boolean grid
- * where `true === dark module`.
+/*********************************************************
+ * buildMatrix
  *
- * @internal exposed for tests via the public `useQrCode` only.
- */
+ * @description
+ * The square grid of the payload at this correction level, where `true` is a
+ * dark module.
+ ********************************************************/
 function buildMatrix (value: string, ecc: TQrCodeErrorCorrectionLevel): boolean[][] {
     const cacheKey = `${ecc}::${value}`
 
     const hit = matrixCache.get(cacheKey)
     if (hit !== undefined) {
-        // LRU bump — re-insert to mark as most-recently-used.
         matrixCache.delete(cacheKey)
         matrixCache.set(cacheKey, hit)
         return hit
     }
 
-    /*
-     * `typeNumber = 0` lets the library auto-select the smallest matrix
-     * that fits the payload + redundancy budget. We use Byte mode (the
-     * default) — Numeric / Alphanumeric mode would be denser but only
-     * accept restricted character sets, which makes the API surface
-     * harder to reason about for a generic component.
-     */
+    /*********************************************************
+     * Automatic size
+     *
+     * @description
+     * `0` lets the library pick the smallest matrix that fits. Byte mode is
+     * kept: the denser modes only accept restricted characters.
+     ********************************************************/
     const qr = qrcode(0, ecc)
     qr.addData(value)
     qr.make()
@@ -83,12 +83,13 @@ function buildMatrix (value: string, ecc: TQrCodeErrorCorrectionLevel): boolean[
     return matrix
 }
 
-/**
- * Escape the four characters that break out of double-quoted XML
- * attributes. Used on every user-controlled value (`foreground`,
- * `background`, `logo.src`, …) so the emitted SVG is safe to drop
- * into `innerHTML` / `v-html` without further sanitisation.
- */
+/*********************************************************
+ * escapeXmlAttr
+ *
+ * @description
+ * ⛔ Applied to every value the consumer controls, because the SVG string goes
+ * into `v-html` without any other sanitising.
+ ********************************************************/
 function escapeXmlAttr (raw: string): string {
     return raw
         .replace(/&/g, '&amp;')
@@ -98,17 +99,14 @@ function escapeXmlAttr (raw: string): string {
         .replace(/'/g, '&apos;')
 }
 
-/**
- * Render the matrix as an SVG string. Each dark module becomes a
- * `<rect>` with `width=1, height=1` in the viewBox's coordinate
- * system — the viewport scales the matrix as a whole, so consumers
- * can pick any physical size without re-running the encoder.
+/*********************************************************
+ * buildSvg
  *
- * `<rect>` over `<path>` is intentional: the file size cost is
- * negligible at typical QR densities (<100×100 modules) and the
- * per-module `<rect>` lets a consumer style individual cells via
- * `[data-row][data-col]` selectors if they really need to.
- */
+ * @description
+ * One `<rect>` of one unit per dark module; the viewBox scales the whole at
+ * any size. Separate rects rather than one path let a consumer style a cell
+ * with `[data-row][data-col]`.
+ ********************************************************/
 function buildSvg (
     matrix: boolean[][],
     options: IQrCodeResolvedOptions
@@ -147,18 +145,14 @@ function buildSvg (
         const logoX = options.margin + (count - logoBoxSize) / 2
         const logoY = options.margin + (count - logoBoxSize) / 2
 
-        /*
-         * Padding is configured in pixels but the SVG viewBox is in
-         * module units — we cannot resolve the pixel→module ratio at
-         * build time (it depends on the final rendered size). Instead
-         * we paint the backdrop as a fraction of the logo box and let
-         * `vector-effect="non-scaling-stroke"` keep the borderless
-         * surface crisp at any zoom.
+        /*********************************************************
+         * Logo padding
          *
-         * For consumers who need an exact pixel padding, the
-         * `<image>` slot in the component template provides a runtime
-         * escape hatch — see `IQrCodeSlots.center`.
-         */
+         * @description
+         * Given in pixels while the viewBox counts modules, and the ratio
+         * depends on the rendered size. It is therefore an approximation; the
+         * `center` slot is the way to an exact padding.
+         ********************************************************/
         const paddingUnits = padding / QR_CODE_LOGO_PADDING_PX_PER_MODULE
         const bdX = logoX - paddingUnits
         const bdY = logoY - paddingUnits

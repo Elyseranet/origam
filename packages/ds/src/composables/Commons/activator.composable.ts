@@ -71,7 +71,13 @@ export function useActivator (props: IActivatorProps, {isActive, isTop}: {
 
     const {runOpenDelay, runCloseDelay} = useDelay(props, delayCallback)
 
-    // EVENTS
+    /*********************************************************
+     * Events
+     *
+     * @description
+     * Handlers bound to the activator, for the open-on-click, hover and focus
+     * modes.
+     ********************************************************/
 
     const cursorTarget = ref<[x: number, y: number]>()
 
@@ -247,7 +253,12 @@ export function useActivator (props: IActivatorProps, {isActive, isTop}: {
         }
     })
 
-    // ACTIVATOR TARGET
+    /*********************************************************
+     * Activator target
+     *
+     * @description
+     * The element the overlay is anchored to.
+     ********************************************************/
 
     const activatorRef = ref<HTMLElement>()
 
@@ -271,7 +282,13 @@ export function useActivator (props: IActivatorProps, {isActive, isTop}: {
             : target.value
     })
 
-    // SCOPE
+    /*********************************************************
+     * Scope
+     *
+     * @description
+     * Listeners set on an external activator live in their own effect scope,
+     * so they can be stopped when that activator changes.
+     ********************************************************/
 
     let scope: EffectScope
 

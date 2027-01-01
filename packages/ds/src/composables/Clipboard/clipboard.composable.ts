@@ -9,20 +9,17 @@ import { CLIPBOARD_DEFAULT_FEEDBACK_DURATION_MS as DEFAULT_FEEDBACK_DURATION_MS 
 
 import type { IUseClipboardOptions } from '../../interfaces/Clipboard/clipboard.interface'
 
-// `DEFAULT_FEEDBACK_DURATION_MS` lives in
-// `src/consts/Clipboard/clipboard.const.ts` (exported as
-// `CLIPBOARD_DEFAULT_FEEDBACK_DURATION_MS`).
-
-/**
- * Writes `text` to the system clipboard using the modern
- * `navigator.clipboard.writeText` API when available, and falls back
- * to a hidden-textarea + `document.execCommand('copy')` path for
- * pre-permissions Safari, embedded WebViews and any non-HTTPS context
- * where the modern API is blocked.
+/*********************************************************
+ * writeToClipboard
  *
- * Returns `true` on success, `false` on failure. Never throws — callers
- * branch on the boolean.
- */
+ * @description
+ * Uses `navigator.clipboard.writeText`, and falls back to a hidden textarea
+ * with `document.execCommand('copy')` where the modern API is blocked: older
+ * Safari, embedded WebViews, pages without HTTPS.
+ *
+ * @description
+ * Returns `true` on success and `false` on failure. Never throws.
+ ********************************************************/
 async function writeToClipboard (text: string): Promise<boolean> {
     if (typeof navigator === 'undefined' || typeof document === 'undefined') {
         return false
@@ -33,9 +30,14 @@ async function writeToClipboard (text: string): Promise<boolean> {
             await navigator.clipboard.writeText(text)
             return true
         } catch {
-            // Fall through to the execCommand path — Safari sometimes
-            // rejects the modern API even on secure contexts when the
-            // call is not user-gesture-bound.
+            /*********************************************************
+             * Modern API refused
+             *
+             * @description
+             * Safari can reject it even in a secure context, when the call
+             * does not come from a user gesture. The `execCommand` path below
+             * takes over.
+             ********************************************************/
         }
     }
 

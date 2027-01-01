@@ -51,13 +51,13 @@ export function useAdjacent (props: IAdjacentProps, prependIcon?: Ref | Computed
 
     const slots = useSlots()
 
-    // The icon Refs are optional — when omitted, fall back to the
-    // matching prop. Pre-fix every consumer was forced to pass either a
-    // toRef(props,'prependIcon') OR a derived computed (e.g. status-aware
-    // icon swap), and forgetting one (as `<OrigamConfirmWrapper>` did)
-    // crashed at render with "Cannot read properties of undefined
-    // (reading 'value')". Resolving here keeps the simple
-    // `useAdjacent(props)` form valid.
+    /*********************************************************
+     * Icon refs are optional
+     *
+     * @description
+     * Without them, the matching prop is read, which keeps the plain
+     * `useAdjacent(props)` form valid.
+     ********************************************************/
     const hasPrependMedia = computed(() => {
         const icon = prependIcon ? prependIcon.value : props.prependIcon
         return !!(props.prependAvatar || icon)

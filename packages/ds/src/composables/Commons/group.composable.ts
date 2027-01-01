@@ -46,7 +46,6 @@ export function useGroup (
     const groupVm = getCurrentInstance('useGroup')
 
     const register = (item: IGroupItem, vm: ComponentInternalInstance) => {
-        // Is there a better way to fix this typing?
         const unwrapped = item as unknown as UnwrapRef<IGroupItem>
 
         instances.set(unwrapped.id, vm)
@@ -82,14 +81,26 @@ export function useGroup (
         const index = items.findIndex(item => item.id === id)
         items.splice(index, 1)
 
-        // Only a mandatory group must always hold a selection: drop the removed id, then pick another item (#1411).
+        /*********************************************************
+         * Removing an item of a mandatory group
+         *
+         * @description
+         * Only a mandatory group must always hold a selection: the removed id
+         * is dropped, then another item is picked (#1411).
+         ********************************************************/
         if (props.mandatory) {
             selected.value = selected.value.filter(v => v !== id)
             forceMandatoryValue()
         }
     }
 
-    // If mandatory and nothing is selected, then select first non-disabled item
+    /*********************************************************
+     * forceMandatoryValue
+     *
+     * @description
+     * When a mandatory group holds nothing, selects its first item that is not
+     * disabled.
+     ********************************************************/
     const forceMandatoryValue = () => {
         const item = items.find(item => !item.disabled)
         if (item && props.mandatory && !selected.value.length) {
@@ -112,17 +123,24 @@ export function useGroup (
         const isSelected = ~index
         const newValue = value ?? !isSelected
 
-        // We can't remove value if group is
-        // mandatory, value already exists,
-        // and it is the only value
+        /*********************************************************
+         * Mandatory
+         *
+         * @description
+         * The only selected value of a mandatory group cannot be removed.
+         ********************************************************/
         if (
             isSelected &&
             props.mandatory &&
             internalValue.length <= 1
         ) return
 
-        // We can't add value if it would
-        // cause max limit to be exceeded
+        /*********************************************************
+         * Max
+         *
+         * @description
+         * A value that would exceed `max` is not added.
+         ********************************************************/
         if (
             !isSelected &&
             props.max != null &&
@@ -182,7 +200,13 @@ export function useGroup (
      * seul candidat desactive. L'appelant ne doit alors rien focaliser.
      ********************************************************/
     const step = (offset: number): number | undefined => {
-        // getting an offset from selected value obviously won't work with multiple values
+        /*********************************************************
+         * Single selection only
+         *
+         * @description
+         * An offset from the selected value has no meaning with several
+         * values.
+         ********************************************************/
         if (props.multiple) consoleWarn('This method is not supported when using "multiple" prop')
 
         if (!selected.value.length) {

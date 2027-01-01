@@ -46,15 +46,24 @@ export function useItems (props: IItemProps & { itemType?: string }) {
 
     const transformIn = (value: Array<unknown>): IInternalListItem[] => {
         if (!hasNullItem.value) {
-            // When the model value is null, return an InternalItem
-            // based on null only if null is one of the items
+            /*********************************************************
+             * Null model value
+             *
+             * @description
+             * `null` gives an item only when `null` is one of the items.
+             ********************************************************/
             value = value.filter(v => v !== null)
         }
 
         return value.map((v) => {
             if (props.returnObject && typeof v === 'string') {
-                // String model value means value is a custom input value from combobox
-                // Don't look up existing items if the model value is a string
+                /*********************************************************
+                 * String model value
+                 *
+                 * @description
+                 * With `returnObject`, a string is a custom value typed in a
+                 * combobox: no existing item is looked up.
+                 ********************************************************/
                 return transformListItem(props, v)
             }
 

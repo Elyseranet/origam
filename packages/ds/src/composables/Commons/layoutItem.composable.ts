@@ -31,11 +31,13 @@ export function useLayoutItem (options: {
 }) {
     const layout = inject(ORIGAM_LAYOUT_KEY)
 
-    // No layout provider in the tree: fall back to inert styles so the
-    // component (BottomNav, AppBar, …) still renders standalone — useful
-    // in stories, modal previews, or tests that don't bother wrapping
-    // the component in an OrigamLayout. Throwing here used to crash the
-    // entire sandbox.
+    /*********************************************************
+     * Without a layout provider
+     *
+     * @description
+     * Inert styles are returned, so a component such as `OrigamAppBar` still
+     * renders on its own.
+     ********************************************************/
     if (!layout) {
         return {
             layoutItemStyles: computed<CSSProperties>(() => ({})),

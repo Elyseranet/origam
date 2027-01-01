@@ -5,9 +5,13 @@ import type { TColor } from '../../types/Commons/color.type'
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
 import { computed } from 'vue'
 
-// A `status` carries its own semantic surface colour. It maps to the
-// matching feedback intent — `error` becomes the `danger` intent
-// (TStatus uses `error`, TIntent uses `danger`); the others map 1:1.
+/*********************************************************
+ * STATUS_TO_INTENT
+ *
+ * @description
+ * A status takes the surface colour of its feedback intent. `error` becomes
+ * `danger`; the others keep their name.
+ ********************************************************/
 const STATUS_TO_INTENT: Record<string, TColor> = {
     success: 'success',
     info: 'info',
@@ -41,20 +45,24 @@ export function useStatus (props: IStatusProps & IAdjacentProps, name = getCurre
         return `$${props.status}`
     })
 
-    // Intent forced by `status`, overriding any `color` / `bgColor` the
-    // consumer passed (status colours are NOT overridable — otherwise the
-    // status would be pointless). Undefined when no status is set.
+    /*********************************************************
+     * statusIntent
+     *
+     * @description
+     * Overrides any `color` or `bgColor` of the consumer: a status whose
+     * colour could be changed would mean nothing. Undefined without a status.
+     ********************************************************/
     const statusIntent = computed<TColor | undefined>(() => {
         return props.status ? (STATUS_TO_INTENT[props.status] ?? (props.status as TColor)) : undefined
     })
 
-    // Default position when `statusIconPosition` is unset: PREPEND.
-    // The previous logic treated `undefined` as "render at every slot",
-    // so passing `status="info"` painted the icon at BOTH the prepend
-    // AND the append — a visible duplicate inside `OrigamAlert`. Now
-    // omitting the prop yields a single prepend icon, which is the
-    // common-case Material/Bootstrap pattern; consumers can opt into
-    // 'append' / 'both' / 'replace' explicitly.
+    /*********************************************************
+     * effectivePosition
+     *
+     * @description
+     * Without `statusIconPosition`, one icon is rendered, at the start. ⛔
+     * Treating `undefined` as every slot would paint it twice.
+     ********************************************************/
     const effectivePosition = computed(() => {
         return props.statusIconPosition ?? `${STATUS_POSITION.PREPEND}`
     })

@@ -36,21 +36,23 @@ export function pickColumnsForWidth (
     return resolved
 }
 
-/**
- * Pure bucket-fill algorithm. Given an ordered list of item heights, a
- * container width, a gap in px, and a column count, returns the layout
- * coordinates of every item and the final container height.
+/*********************************************************
+ * Bucket-fill layout
  *
- * Algorithm:
- *   1. Compute item width  = (containerWidth - (cols - 1) * gap) / cols.
- *   2. Track `columnHeights[i]` — running sum of item heights + gaps.
- *   3. For each item, place it in the column with the SMALLEST current
- *      height (ties → leftmost column). Update that column's height.
- *   4. `containerHeight` = max(columnHeights).
+ * @description
+ * Gives the coordinates of every item and the height of the container. Each
+ * item goes to the shortest column, the leftmost one on a tie.
  *
- * No DOM access. Fully deterministic. Easy to unit-test.
- */
-/** Index of the shortest column (ties → leftmost — `<` not `<=`). */
+ * @description
+ * Pure and without DOM access.
+ ********************************************************/
+/*********************************************************
+ * shortestColumn
+ *
+ * @description
+ * ⛔ The comparison is `<` and not `<=`, so that ties go to the leftmost
+ * column.
+ ********************************************************/
 function shortestColumn (columnHeights: ReadonlyArray<number>): number {
     let col = 0
     let min = columnHeights[0]
@@ -63,16 +65,22 @@ function shortestColumn (columnHeights: ReadonlyArray<number>): number {
     return col
 }
 
-/** Column height without its trailing gap (an empty column stays 0). */
+/*********************************************************
+ * columnContentHeight
+ *
+ * @description
+ * Height of a column without its trailing gap. An empty column stays at 0.
+ ********************************************************/
 function columnContentHeight (columnHeight: number, gap: number): number {
     return columnHeight > 0 ? columnHeight - gap : 0
 }
 
-/**
- * Centre alignment: shift each column's items by half the unused
- * height. Computed per-column because columns rarely have the same
- * accumulated height.
- */
+/*********************************************************
+ * centerColumns
+ *
+ * @description
+ * Shifts the items of each column by half of its unused height.
+ ********************************************************/
 function centerColumns (items: IMasonryItemRect[], columnHeights: ReadonlyArray<number>, gap: number, maxHeight: number): void {
     const columnUsed = new Array<number>(columnHeights.length).fill(0)
     for (const item of items) {
@@ -130,13 +138,21 @@ export function bucketFill (
             height,
             column: col
         })
-        // Stack the item + a gap, but only if there was a previous item
-        // in this column (avoid trailing gap on empty column).
+        /*********************************************************
+         * Item and gap
+         *
+         * @description
+         * The trailing gap is removed below.
+         ********************************************************/
         columnHeights[col] = top + height + gap
     }
 
-    // Subtract the trailing gap (one per non-empty column) so the
-    // container hugs the last item.
+    /*********************************************************
+     * Container height
+     *
+     * @description
+     * Without the trailing gap, so the container hugs the last item.
+     ********************************************************/
     const maxHeight = columnHeights.reduce((max, h) => {
         const content = columnContentHeight(h, gap)
         return content > max ? content : max
@@ -153,10 +169,13 @@ export function bucketFill (
     }
 }
 
-/**
- * SSR-safe `ResizeObserver` factory. Returns `null` on the server side
- * — the composable falls back to a one-shot measurement on `onMounted`.
- */
+/*********************************************************
+ * createResizeObserver
+ *
+ * @description
+ * Returns `null` on the server, where a single measurement at mount replaces
+ * it.
+ ********************************************************/
 function createResizeObserver (schedule: (cb: () => void) => void, callback: () => void): ResizeObserver | null {
     if (typeof window === 'undefined' || typeof ResizeObserver === 'undefined') {
         return null
@@ -296,12 +315,21 @@ export function useMasonry (options: IUseMasonryOptions) {
 
     const measureHeights = (): number[] => {
         const heights: number[] = []
-        // Items are keyed by render index — collect them in ascending
-        // order so the algorithm sees the original DOM order.
+        /*********************************************************
+         * Order of the items
+         *
+         * @description
+         * They are keyed by render index, so sorting gives the DOM order back.
+         ********************************************************/
         const sorted = Array.from(items.entries()).sort((a, b) => a[0] - b[0])
         for (const [, el] of sorted) {
-            // `offsetHeight` includes border + padding, matches the
-            // child's painted height. Read once per pass.
+            /*********************************************************
+             * offsetHeight
+             *
+             * @description
+             * Includes border and padding, like the painted height. Read once
+             * per pass.
+             ********************************************************/
             heights.push(el.offsetHeight)
         }
         return heights
@@ -312,8 +340,12 @@ export function useMasonry (options: IUseMasonryOptions) {
         if (!container) return
         const width = container.clientWidth
         if (width <= 0) {
-            // Container not yet laid out (display: none, detached, …).
-            // Bail out — next ResizeObserver tick will retry.
+            /*********************************************************
+             * Container not laid out
+             *
+             * @description
+             * Hidden or detached: the next resize will retry.
+             ********************************************************/
             return
         }
         const cols = pickColumnsForWidth(
@@ -326,23 +358,22 @@ export function useMasonry (options: IUseMasonryOptions) {
         layout.value = bucketFill(heights, width, options.gapRef.value, cols, align)
     }
 
-    // Watch containerRef instead of relying on onMounted: the composable's
-    // onMounted fires BEFORE the component's own onMounted, so containerRef
-    // is still null at that point (the component assigns it in its own
-    // onMounted). By watching the ref we install the observers as soon as
-    // the component sets containerRef.value = rootEl, regardless of the
-    // hook execution order.
+    /*********************************************************
+     * Watching containerRef
+     *
+     * @description
+     * ⛔ Not `onMounted`: the hook of the composable runs before the one of the
+     * component, which is where the ref is set. The ref would still be null.
+     ********************************************************/
     watch(
         containerRef,
         (container, previous) => {
-            // Tear down observers for the previous element (if any).
             if (previous) {
                 containerObserver?.unobserve(previous)
             }
 
             if (!container) return
 
-            // Lazily create observers on first non-null container.
             if (!containerObserver) {
                 containerObserver = createResizeObserver(scheduleFrame, relayout)
             }
@@ -355,8 +386,12 @@ export function useMasonry (options: IUseMasonryOptions) {
                 for (const el of items.values()) itemObserver.observe(el)
             }
 
-            // First-paint measurement. Wait one frame so the children have
-            // had time to lay out (especially images / web fonts).
+            /*********************************************************
+             * First measurement
+             *
+             * @description
+             * Waits one frame, so that the children are laid out.
+             ********************************************************/
             if (typeof window !== 'undefined') {
                 scheduleFrame(relayout)
             } else {
@@ -380,7 +415,12 @@ export function useMasonry (options: IUseMasonryOptions) {
         items.clear()
     })
 
-    // React to prop changes without waiting for a resize event.
+    /*********************************************************
+     * Prop changes
+     *
+     * @description
+     * Applied without waiting for a resize.
+     ********************************************************/
     watch(
         () => [options.columnsRef.value, options.gapRef.value, options.alignRef?.value, options.breakpointsRef?.value],
         () => relayout(),

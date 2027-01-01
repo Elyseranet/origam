@@ -10,13 +10,6 @@ import { useMediaPlayer } from '../Media/use-media-player.composable'
 import type { IUseVideoPlayerOptions, IVideoPlayerMethods, IVideoPlayerState } from '../../interfaces/Video/video.interface'
 
 /**
- * Inline default kept for the SFC `withDefaults` host — see CLAUDE.md
- * "withDefaults inline literals only" rule. The constant is exported
- * so consumers can reference the canonical default in docs/tests
- * without re-typing the literal.
- */
-
-/**
  * Headless video player composable. Composes the media-shared
  * `useMediaPlayer` base and layers on the video-only state
  * (`fullscreen`, `pip`) + methods (`enterFullscreen`,
@@ -70,11 +63,13 @@ export function useVideoPlayer (options: IUseVideoPlayerOptions = {}): {
 } {
     const videoRef: Ref<HTMLVideoElement | null> = options.videoRef ?? ref(null)
 
-    // The base composable types its ref against the common ancestor
-    // (HTMLMediaElement). We hand it the video-typed ref directly —
-    // structural compatibility lets it bind the listeners that apply
-    // to BOTH element kinds without losing video-specific typing on
-    // the public return.
+    /*********************************************************
+     * Shared player
+     *
+     * @description
+     * `useMediaPlayer` types its ref as `HTMLMediaElement`. The video ref is
+     * passed as it is, and keeps its own type in what this composable returns.
+     ********************************************************/
     const {
         state: baseState,
         methods: baseMethods
@@ -102,9 +97,13 @@ export function useVideoPlayer (options: IUseVideoPlayerOptions = {}): {
             if (typeof el.requestFullscreen === 'function') {
                 await el.requestFullscreen()
             } else {
-                // iOS Safari only exposes `webkitEnterFullscreen` on the
-                // `<video>` element itself — the standard
-                // `requestFullscreen` Promise either rejects or no-ops.
+                /*********************************************************
+                 * iOS Safari
+                 *
+                 * @description
+                 * Only the `<video>` element itself can go full screen there,
+                 * through `webkitEnterFullscreen`.
+                 ********************************************************/
                 const legacy = el as unknown as { webkitEnterFullscreen?: () => void }
                 legacy.webkitEnterFullscreen?.()
             }

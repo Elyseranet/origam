@@ -69,10 +69,13 @@ export function usePadding (props: IPaddingProps, name = getCurrentInstanceName(
             classes.push(`${name}--padded`)
         }
 
-        // Classes-first companion: opt-in scale step via string form.
-        // Directional props have NO utility-class family in the Phase 1
-        // manifest (no `.origam--pt-4`), so they are inline-style only —
-        // see `paddingStyles` below.
+        /*********************************************************
+         * Scale step
+         *
+         * @description
+         * Only the shorthand has a utility class. The directional props have
+         * none and are inline only, see `paddingStyles`.
+         ********************************************************/
         if (isUtilityPaddingScale(padding)) {
             classes.push(`origam--p-${padding}`)
         }
@@ -84,10 +87,14 @@ export function usePadding (props: IPaddingProps, name = getCurrentInstanceName(
         const padding = props.padding
         const styles: Array<string> = []
 
-        // ── Rung 1: global `padding` shorthand ───────────────────────
-        // Scale form: the utility class AND an inline copy (#2025 — the class
-        // ties with a (0,1,0) component default rule). The directional rungs
-        // below still run as additive overrides.
+        /*********************************************************
+         * Rung 1: the padding shorthand
+         *
+         * @description
+         * A scale step emits the utility class and an inline copy, because the
+         * class ties with a (0,1,0) default rule of the component (#2025). The
+         * directional rungs below still apply on top.
+         ********************************************************/
         if (isUtilityPaddingScale(padding)) {
             styles.push(`padding: var(--origam-space---${padding}, ${Number(padding) * 4}px)`)
         } else if (typeof padding === 'string' && padding !== '') {
@@ -103,12 +110,13 @@ export function usePadding (props: IPaddingProps, name = getCurrentInstanceName(
             styles.push(`padding: ${convertToUnit(padding)}`)
         }
 
-        // ── Rung 2: logical-axis `paddingBlock` / `paddingInline` ────
-        // Declared on `IPaddingProps` but never read until now — the same
-        // "half-implemented surface" bug `useBorder` carried for its own
-        // logical-axis props. Pushed AFTER the global shorthand and
-        // BEFORE the physical per-side loop, so `paddingTop` still wins
-        // over `paddingBlock` for the top edge.
+        /*********************************************************
+         * Rung 2: paddingBlock and paddingInline
+         *
+         * @description
+         * Pushed after the shorthand and before the sides, so `paddingTop`
+         * wins over `paddingBlock` for the top edge.
+         ********************************************************/
         PADDING_LOGICAL_AXIS_MAP.forEach(({axis, prop}) => {
             const resolved = resolveSpacingValue(props[prop])
 
@@ -134,7 +142,12 @@ export function usePadding (props: IPaddingProps, name = getCurrentInstanceName(
             if (resolved) styles.push(`padding-${side}: ${resolved}`)
         })
 
-        // ── Rung 4: physical per-side ────────────────────────────────
+        /*********************************************************
+         * Rung 4: physical sides
+         *
+         * @description
+         * Pushed last: the most specific value wins.
+         ********************************************************/
         PADDING_POSITION_MAP.forEach(({side, prop}) => {
             const resolved = resolveSpacingValue(props[prop])
 

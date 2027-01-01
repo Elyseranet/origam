@@ -2,9 +2,13 @@ import { nextTick, onScopeDispose } from 'vue'
 import type { Router } from 'vue-router'
 import { IN_BROWSER } from '../../consts/Commons/commons.const'
 
-// Module-scoped, shared across every `useBackButton` call site (there is
-// only ever one physical back button / popstate listener per app) — NOT
-// a per-hook-instance flag, so it stays a plain module `let`, not a ref.
+/*********************************************************
+ * inTransition
+ *
+ * @description
+ * Module-scoped and shared by every `useBackButton` call: an app has one back
+ * button and one `popstate` listener.
+ ********************************************************/
 let inTransition = false
 
 /*********************************************************

@@ -22,13 +22,18 @@ export function createLocale (options?: ILocaleOptions & IRtlOptions) {
     const merged = mergeDeep({
         locale: 'en',
         fallbackLocale: 'en',
-        messages: JSON.parse(JSON.stringify(origamMessages)) // Fix problems with json file imported
+        messages: JSON.parse(JSON.stringify(origamMessages))
     }, options as unknown as Record<string, unknown>)
 
-    // `vue-i18n` est un peer OPTIONNEL : le chemin par defaut ne doit jamais
-    // l'importer. Un consommateur qui veut vue-i18n passe son propre
-    // adaptateur, construit avec `createVueI18nAdapter({i18n, useI18n})` —
-    // c'est lui qui possede la dependance, pas le DS.
+    /*********************************************************
+     * vue-i18n est un peer OPTIONNEL
+     *
+     * @description
+     * ⛔ Le chemin par défaut ne doit jamais l'importer. Un consommateur qui le
+     * veut passe son propre adaptateur, construit avec
+     * `createVueI18nAdapter({i18n, useI18n})` : c'est lui qui possède la
+     * dépendance.
+     ********************************************************/
     const locale = (options as ILocaleOptions & { adapter?: ILocaleInstance })?.adapter
         ?? createBuiltinAdapter({
             current: ref(merged.locale as string),
