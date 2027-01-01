@@ -4,8 +4,7 @@ import type {
 } from '../Commons/color.interface'
 import type { IBorderProps } from '../Commons/border.interface'
 import type {
-    ICommonsComponentProps,
-    ICommonsComponentSlots
+    ICommonsComponentProps
 } from '../Commons/commons.interface'
 import type { IElevationProps } from '../Commons/elevation.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
@@ -107,7 +106,7 @@ export interface ISwitchTrackSlotsProps {
     isValid: boolean | null
 }
 
-export interface ISwitchTrackSlots extends ICommonsComponentSlots {
+export interface ISwitchTrackSlots {
     'track.true'?: (props: ISwitchTrackSlotsProps) => any
     'track.false'?: (props: ISwitchTrackSlotsProps) => any
     /**

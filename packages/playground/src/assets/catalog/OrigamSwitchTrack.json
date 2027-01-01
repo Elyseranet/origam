@@ -618,12 +618,6 @@
       "slotPropsType": "ISwitchTrackSlotsProps",
       "description": "Free-form overlay rendered inside the track AFTER the\n`track.true` / `track.false` half-labels. Used by `OrigamSwitch`\nto host a linear progress bar when `loading={ type: 'line' }`,\nbut consumers can put any absolute-positioned decoration here\n(gradient sweep, sparkles, …) without subclassing the track.",
       "source": "types"
-    },
-    {
-      "name": "default",
-      "label": "default",
-      "slotPropsType": "any",
-      "source": "types"
     }
   ],
   "snippets": [],

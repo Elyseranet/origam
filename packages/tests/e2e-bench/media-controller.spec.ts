@@ -266,3 +266,24 @@ test.describe('OrigamMediaController — tokens déclarés (#429)', () => {
         expect(painted.sep).not.toBe(painted.current)
     })
 })
+
+test.describe('OrigamMediaController — #configExtra (#2109)', () => {
+    test('the slot shows in the settings menu and closeMenu closes it', async ({ page }) => {
+        await openBench(page, instance('test:MediaControllerConfigExtra'))
+
+        await page.locator('[data-cy="origam-media-controller-config-btn"]').click()
+        const row = page.locator('[data-cy="media-controller-config-extra-row"]')
+        await expect(row).toBeVisible()
+
+        // arrow keys are the menu's keyboard model (Tab closes it): the row has to be on that path
+        await page.keyboard.press('Escape')
+        await page.locator('[data-cy="origam-media-controller-config-btn"]').focus()
+        await page.keyboard.press('ArrowDown')
+        await expect(page.locator('[role="menu"] [role="menuitem"]').first()).toBeFocused()
+        await page.keyboard.press('End')
+        await expect(row).toBeFocused()
+
+        await page.keyboard.press('Enter')
+        await expect(row).toBeHidden()
+    })
+})

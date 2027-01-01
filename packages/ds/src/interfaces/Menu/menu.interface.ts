@@ -82,4 +82,5 @@ export interface IMenuEmits extends ICommonsComponentEmits {
 export interface IMenuSlots {
     activator?: (data: { props: Record<string, unknown> }) => any
     default?: () => any
+    append?: () => any
 }

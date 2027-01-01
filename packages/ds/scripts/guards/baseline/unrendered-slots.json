@@ -1,0 +1,11 @@
+[
+    "OrigamChartPyramid#slice-label",
+    "OrigamChartSankey#node-label",
+    "OrigamChartTreemap#tile-label",
+    "OrigamOtpInputField#append",
+    "OrigamOtpInputField#details",
+    "OrigamOtpInputField#field",
+    "OrigamOtpInputField#message",
+    "OrigamOtpInputField#messages",
+    "OrigamOtpInputField#prepend"
+]

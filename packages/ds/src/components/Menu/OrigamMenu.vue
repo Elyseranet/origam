@@ -86,6 +86,7 @@
 								</origam-menu>
 							</template>
 						</origam-list-group>
+						<slot name="append"/>
 					</origam-list>
 				</slot>
 			</div>
