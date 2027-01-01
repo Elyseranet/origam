@@ -284,7 +284,7 @@
 
 	import { BORDER_PROP_KEYS } from '../../consts/Commons/border.const'
 	import { DEFAULT_TOOLBAR } from '../../consts/TextareaField/textarea-field.const'
-	import { FIELD_CLOSE_CIRCLE_OUTLINE_ICON } from '../../consts/Field/field.const'
+	import { CLOSE_CIRCLE_OUTLINE_ICON } from '../../consts/Commons/icon-path.const'
 
 	import vIntersect from '../../directives/Intersect/intersect.directive'
 
@@ -312,7 +312,7 @@
 
 	const props = withDefaults(defineProps<ITextareaFieldProps>(), {
 		density: DENSITY.DEFAULT,
-		clearIcon: FIELD_CLOSE_CIRCLE_OUTLINE_ICON,
+		clearIcon: CLOSE_CIRCLE_OUTLINE_ICON,
 		rounded: true,
 		rows: 3,
 		mode: TEXTAREA_MODE.PLAIN,

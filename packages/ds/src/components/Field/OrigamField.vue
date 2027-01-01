@@ -187,7 +187,7 @@
 	import { useVariantPreset } from '../../composables/Commons/variantPreset.composable'
 
 	import { IN_BROWSER } from '../../consts/Commons/commons.const'
-	import { FIELD_CLOSE_CIRCLE_OUTLINE_ICON } from '../../consts/Field/field.const'
+	import { CLOSE_CIRCLE_OUTLINE_ICON } from '../../consts/Commons/icon-path.const'
 
 	import vContrast from '../../directives/Contrast/contrast.directive'
 
@@ -215,7 +215,7 @@
 		variant: VARIANT_INPUT.OUTLINED,
 		density: DENSITY.DEFAULT,
 		centerAffix: true,
-		clearIcon: FIELD_CLOSE_CIRCLE_OUTLINE_ICON
+		clearIcon: CLOSE_CIRCLE_OUTLINE_ICON
 	})
 	defineEmits<IFieldEmits>()
 
