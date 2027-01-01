@@ -1390,19 +1390,19 @@
     {
       "name": "timeupdate",
       "label": "timeupdate",
-      "payloadType": "[event: Event]",
+      "payloadType": "[domEvent: Event]",
       "source": "types"
     },
     {
       "name": "volumechange",
       "label": "volumechange",
-      "payloadType": "[event: Event]",
+      "payloadType": "[domEvent: Event]",
       "source": "types"
     },
     {
       "name": "loadedmetadata",
       "label": "loadedmetadata",
-      "payloadType": "[event: Event]",
+      "payloadType": "[domEvent: Event]",
       "source": "types"
     },
     {

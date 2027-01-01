@@ -1184,7 +1184,7 @@
     {
       "name": "update:active",
       "label": "update:active",
-      "payloadType": "[event: any]",
+      "payloadType": "[value: any]",
       "source": "types"
     },
     {

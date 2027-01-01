@@ -17,8 +17,8 @@ export interface IScrimProps {
  *  surface to the parent overlay (so it can close on backdrop click
  *  or pause its auto-close timer while the pointer is over the scrim). */
 export interface IOverlayScrimEmits extends IClickEmits {
-    (e: 'mouseenter', event: MouseEvent): void
-    (e: 'mouseleave', event: MouseEvent): void
+    (e: 'mouseenter', domEvent: MouseEvent): void
+    (e: 'mouseleave', domEvent: MouseEvent): void
 }
 
 /*********************************************************

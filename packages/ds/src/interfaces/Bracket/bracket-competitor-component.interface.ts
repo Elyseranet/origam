@@ -99,7 +99,7 @@ export interface IBracketCompetitorProps extends ICommonsComponentProps, ITagPro
  * ⛔ #1152 — idem pour `update:hover` : `set()` / `unset()` cables sur
  * `@mouseenter` / `@mouseleave`, prouve dans le meme fichier. */
 export interface IBracketCompetitorEmits extends IActiveEmits, IHoverEmits {
-    (e: 'click', event: MouseEvent | KeyboardEvent): void
+    (e: 'click', domEvent: MouseEvent | KeyboardEvent): void
 }
 
 /*********************************************************

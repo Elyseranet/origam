@@ -47,7 +47,7 @@ export interface ISelectionControlProps extends ICommonsComponentProps, IColorPr
 }
 
 export interface ISelectionControlEmits extends ICommonsComponentEmits {
-    (e: 'click:label', event: MouseEvent): void
+    (e: 'click:label', domEvent: MouseEvent): void
 }
 
 export interface ISelectionControlSlots {

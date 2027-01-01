@@ -4,5 +4,5 @@ export interface IFocusProps {
 
 /** Emit signature for components that propagate focus state changes. */
 export interface IFocusEmits {
-    (e: 'update:focused', event: any): void
+    (e: 'update:focused', value: any): void
 }

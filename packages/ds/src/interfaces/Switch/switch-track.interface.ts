@@ -81,7 +81,7 @@ export interface ISwitchTrackProps extends ICommonsComponentProps, IColorProps, 
  * swallowed by a declaration that lied about firing it.
  ********************************************************/
 export interface ISwitchTrackEmits {
-    (e: 'click', event: MouseEvent): void
+    (e: 'click', domEvent: MouseEvent): void
 }
 
 /*********************************************************

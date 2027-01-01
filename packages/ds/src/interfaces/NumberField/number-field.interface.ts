@@ -72,9 +72,9 @@ export interface INumberFieldProps extends IFieldProps, IInputProps, IInputVaria
  * `unemitted-declarations`, `NumberField:update:active`).
  ********************************************************/
 export interface INumberFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
-    (e: 'click:control', event: MouseEvent): void
-    (e: 'mousedown:control', event: MouseEvent): void
-    (e: 'click:clear', event: MouseEvent): void
+    (e: 'click:control', domEvent: MouseEvent): void
+    (e: 'mousedown:control', domEvent: MouseEvent): void
+    (e: 'click:clear', domEvent: MouseEvent): void
     (e: 'increment', value: number | null): void
     (e: 'decrement', value: number | null): void
 }

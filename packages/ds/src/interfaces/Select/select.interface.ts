@@ -66,8 +66,8 @@ export interface ISelectProps extends ICommonsComponentProps, IColorProps, IBgCo
  *  click handlers on the control surface and the adjacent slots
  *  (prepend / append / prependInner / appendInner / clear). */
 export interface ISelectEmits extends ICommonsComponentEmits, IFocusEmits, IAdjacentEmits, IAdjacentInnerEmits {
-    (e: 'click:control', event: MouseEvent): void
-    (e: 'mousedown:control', event: MouseEvent): void
+    (e: 'click:control', domEvent: MouseEvent): void
+    (e: 'mousedown:control', domEvent: MouseEvent): void
     (e: 'update:menu', value: boolean): void
 }
 

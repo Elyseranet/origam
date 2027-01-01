@@ -30,7 +30,7 @@ export interface IOverlayProps extends ICommonsComponentProps, IDimensionProps, 
 export interface IOverlayEmits extends ICommonsComponentEmits, IClickOutsideEmits {
     (e: 'afterEnter'): void
     (e: 'afterLeave'): void
-    (e: 'keydown', event: KeyboardEvent): void
+    (e: 'keydown', domEvent: KeyboardEvent): void
 }
 
 /** Slot signatures for `<OrigamOverlay>`. */

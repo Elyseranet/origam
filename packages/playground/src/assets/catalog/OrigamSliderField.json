@@ -1486,7 +1486,7 @@
     {
       "name": "update:modelValue",
       "label": "update:modelValue",
-      "payloadType": "[event: any]",
+      "payloadType": "[value: any]",
       "source": "types"
     },
     {
@@ -1504,7 +1504,7 @@
     {
       "name": "update:focused",
       "label": "update:focused",
-      "payloadType": "[event: any]",
+      "payloadType": "[value: any]",
       "source": "types"
     }
   ],

@@ -1834,19 +1834,19 @@
     {
       "name": "update:modelValue",
       "label": "update:modelValue",
-      "payloadType": "[event: any]",
+      "payloadType": "[value: any]",
       "source": "types"
     },
     {
       "name": "validate",
       "label": "validate",
-      "payloadType": "[event?: MouseEvent | undefined]",
+      "payloadType": "[domEvent?: MouseEvent | undefined]",
       "source": "types"
     },
     {
       "name": "cancel",
       "label": "cancel",
-      "payloadType": "[event?: MouseEvent | undefined]",
+      "payloadType": "[domEvent?: MouseEvent | undefined]",
       "source": "types"
     }
   ],
