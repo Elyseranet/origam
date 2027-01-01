@@ -228,6 +228,18 @@
 		setup
 >
 	import {
+		VIDEO_ALERT_CIRCLE_ICON,
+		VIDEO_CHEVRON_LEFT_ICON,
+		VIDEO_CHEVRON_RIGHT_ICON,
+		VIDEO_CLOSED_CAPTION_ICON,
+		VIDEO_FULLSCREEN_EXIT_ICON,
+		VIDEO_FULLSCREEN_ICON,
+		VIDEO_LOADING_ICON,
+		VIDEO_PAUSE_ICON,
+		VIDEO_PICTURE_IN_PICTURE_BOTTOM_RIGHT_ICON,
+		VIDEO_PLAY_ICON
+	} from '../../consts/Video/video.const'
+	import {
 		computed,
 		onBeforeUnmount,
 		ref,
@@ -321,16 +333,16 @@
 	 * Icon refs — single source of truth for the toolbar glyphs.
 	 ********************************************************/
 	const ICONS = {
-		PLAY: 'mdi:mdi-play',
-		PAUSE: 'mdi:mdi-pause',
-		LOADING: 'mdi:mdi-loading',
-		ALERT: 'mdi:mdi-alert-circle',
-		CAPTIONS: 'mdi:mdi-closed-caption',
-		PIP: 'mdi:mdi-picture-in-picture-bottom-right',
-		FULLSCREEN: 'mdi:mdi-fullscreen',
-		FULLSCREEN_EXIT: 'mdi:mdi-fullscreen-exit',
-		CHEVRON_LEFT: 'mdi:mdi-chevron-left',
-		CHEVRON_RIGHT: 'mdi:mdi-chevron-right'
+		PLAY: VIDEO_PLAY_ICON,
+		PAUSE: VIDEO_PAUSE_ICON,
+		LOADING: VIDEO_LOADING_ICON,
+		ALERT: VIDEO_ALERT_CIRCLE_ICON,
+		CAPTIONS: VIDEO_CLOSED_CAPTION_ICON,
+		PIP: VIDEO_PICTURE_IN_PICTURE_BOTTOM_RIGHT_ICON,
+		FULLSCREEN: VIDEO_FULLSCREEN_ICON,
+		FULLSCREEN_EXIT: VIDEO_FULLSCREEN_EXIT_ICON,
+		CHEVRON_LEFT: VIDEO_CHEVRON_LEFT_ICON,
+		CHEVRON_RIGHT: VIDEO_CHEVRON_RIGHT_ICON
 	}
 
 	/*********************************************************
