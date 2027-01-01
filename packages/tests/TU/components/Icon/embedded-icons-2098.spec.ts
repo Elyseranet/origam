@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 
 import { OrigamAlert } from '../../../../ds/src/components/Alert/index'
 import { OrigamTextareaFieldRichToolbar } from '../../../../ds/src/components/TextareaField/index'
+import { TEXTAREA_TOOLBAR_COMMAND } from '../../../../ds/src/enums/TextareaField/textarea-field-rich-toolbar.enum'
 import { createOrigam } from '../../../../ds/src/origam'
 import { createOrigamCore } from '../../../../ds/src/origam-core'
 
@@ -42,13 +43,18 @@ describe('icons set by the components (#2098)', () => {
         expect(wrapper.find('.mdi').exists()).toBe(false)
     })
 
-    it('the rich toolbar shows one icon per command', () => {
+    it('the rich toolbar shows one icon and one name per command', () => {
+        const items = Object.values(TEXTAREA_TOOLBAR_COMMAND)
         const wrapper = mount(OrigamTextareaFieldRichToolbar, {
-            props: { items: ['bold', 'italic'], active: {} } as never,
+            props: { items, active: {} } as never,
             global: { plugins: [createOrigamCore()] }
         })
 
-        expect(wrapper.findAll('.origam-icon__svg path')).toHaveLength(2)
+        const names = wrapper.findAll('button').map(button => button.attributes('aria-label'))
+
+        expect(wrapper.findAll('.origam-icon__svg path')).toHaveLength(items.length)
+        expect(new Set(names).size).toBe(items.length)
+        expect(names.every(name => name && !name.startsWith('origam.'))).toBe(true)
     })
 
     it('an icon set by the developer keeps its set', () => {
