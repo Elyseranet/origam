@@ -1,7 +1,7 @@
 {
   "kind": "util",
-  "exportedAt": "2026-12-30T17:28:47.079Z",
-  "sourceCommit": "e9f8fb6b8",
+  "exportedAt": "2027-01-01T16:34:21.940Z",
+  "sourceCommit": "7585cba31",
   "entryCount": 438,
   "entries": [
     {
@@ -13,7 +13,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Adds a CSS rule to the document's shared stylesheet, reusing identical ones, and returns the function that releases it.",
         "definition": null,
         "signature": "function acquireSharedStyleRule(doc: Document, css: string): () => void",
         "tag": null,
@@ -40,7 +40,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Target document."
         },
         {
           "name": "css",
@@ -49,7 +49,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Text of one CSS rule."
         }
       ],
       "returns": [
@@ -58,7 +58,7 @@
           "type": "() => void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Function that releases the rule."
         }
       ],
       "emits": [],
@@ -552,7 +552,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Same day of the month `amount` months away, clamped to that month's length (31 January + 1 → 28 February), unlike `addMonths` which lands on the 1st.",
         "definition": null,
         "signature": "function addMonthsKeepDay(date: Date, amount: number): Date",
         "tag": null,
@@ -579,7 +579,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Start date."
         },
         {
           "name": "amount",
@@ -588,7 +588,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Number of months, possibly negative."
         }
       ],
       "returns": [
@@ -597,7 +597,7 @@
           "type": "Date",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The new date."
         }
       ],
       "emits": [],
@@ -1521,7 +1521,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Starts the dismiss timer of a snackbar, or stores it while the group is paused.",
         "definition": null,
         "signature": "const armTimer: (state: ISnackbarGroupState, itemId: string, remaining: number, expire: () => void) => void",
         "tag": null,
@@ -1548,7 +1548,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Snackbar group state."
         },
         {
           "name": "itemId",
@@ -1557,7 +1557,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Snackbar id."
         },
         {
           "name": "remaining",
@@ -1566,7 +1566,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Time left in milliseconds."
         },
         {
           "name": "expire",
@@ -1575,7 +1575,7 @@
           "default_value": null,
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Called when the time is up."
         }
       ],
       "returns": [
@@ -1584,7 +1584,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing."
         }
       ],
       "emits": [],
@@ -2381,7 +2381,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Builds the drawing data of each Sankey link: band heights at both ends and color, defaulting to the source node color.",
         "definition": null,
         "signature": "function buildSankeyLinkSpecs(data: ReadonlyArray<IChartSankeyDatum>, nodeMap: Map<string, IChartSankeyNode>, sums: { incomingSum: Map<string, number>, outgoingSum: Map<string, number> }, resolveColor: (raw: IChartSankeyDatum['color']) => string): Array<TChartSankeyLinkSpec>",
         "tag": null,
@@ -2408,7 +2408,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Links with their source, target and value."
         },
         {
           "name": "nodeMap",
@@ -2417,7 +2417,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Laid-out nodes by name."
         },
         {
           "name": "sums",
@@ -2426,7 +2426,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Incoming and outgoing totals of each node."
         },
         {
           "name": "resolveColor",
@@ -2435,7 +2435,7 @@
           "default_value": null,
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Turns a link color into CSS."
         }
       ],
       "returns": [
@@ -2444,7 +2444,7 @@
           "type": "Array<TChartSankeyLinkSpec>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "One spec per link whose two nodes exist."
         }
       ],
       "emits": [],
@@ -2817,7 +2817,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Converts a `kebab-case` name to `camelCase`.",
         "definition": null,
         "signature": "function camelize(str: string): string",
         "tag": null,
@@ -2844,7 +2844,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`kebab-case` name."
         }
       ],
       "returns": [
@@ -2853,7 +2853,7 @@
           "type": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The `camelCase` name."
         }
       ],
       "emits": [],
@@ -2872,7 +2872,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Numeric value of a series entry given as a number or a `{ y }` point; `null` and `undefined` give 0.",
         "definition": null,
         "signature": "function chartPointValue(raw: unknown): number",
         "tag": null,
@@ -2899,7 +2899,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Number or `{ y }` point."
         }
       ],
       "returns": [
@@ -2908,7 +2908,7 @@
           "type": "number",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The numeric value."
         }
       ],
       "emits": [],
@@ -2927,7 +2927,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Like `chartPointValue`, but non-finite and negative values also give 0.",
         "definition": null,
         "signature": "function chartSafeValue(raw: unknown): number",
         "tag": null,
@@ -2954,7 +2954,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Number or `{ y }` point."
         }
       ],
       "returns": [
@@ -2963,7 +2963,7 @@
           "type": "number",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A finite, non-negative number."
         }
       ],
       "emits": [],
@@ -3581,7 +3581,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Cancels the dismiss timer of one snackbar.",
         "definition": null,
         "signature": "const clearTimer: (state: ISnackbarGroupState, itemId: string) => void",
         "tag": null,
@@ -3608,7 +3608,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Snackbar group state."
         },
         {
           "name": "itemId",
@@ -3617,7 +3617,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Snackbar id."
         }
       ],
       "returns": [
@@ -3626,7 +3626,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing."
         }
       ],
       "emits": [],
@@ -3719,7 +3719,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Runs validation rules on a value and returns the error messages, up to `maxErrors`.",
         "definition": null,
         "signature": "function collectRuleErrors(rules: Array<TValidationRule> | undefined, value: unknown, maxErrors?: number = 1): Promise<Array<string>>",
         "tag": null,
@@ -3746,7 +3746,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Validation rules to run in order."
         },
         {
           "name": "value",
@@ -3755,7 +3755,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Value to validate."
         },
         {
           "name": "maxErrors",
@@ -3764,7 +3764,7 @@
           "default_value": "1",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Maximum number of messages; 1 by default."
         }
       ],
       "returns": [
@@ -3773,7 +3773,7 @@
           "type": "Promise<Array<string>>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Resolves with the error messages, empty when valid."
         }
       ],
       "emits": [],
@@ -4241,7 +4241,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Whether a layer fills the whole viewport rather than a box inside the page.",
         "definition": null,
         "signature": "function coversViewport(el: Element): boolean",
         "tag": null,
@@ -4268,7 +4268,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Layer to measure."
         }
       ],
       "returns": [
@@ -4277,7 +4277,7 @@
           "type": "boolean",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`true` when it fills the viewport."
         }
       ],
       "emits": [],
@@ -4296,7 +4296,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Creates the built-in locale adapter: translation with fallback language, parameters and plurals.",
         "definition": null,
         "signature": "function createBuiltinAdapter(data: { current: Ref<string> fallback: Ref<string> messages: ComputedRef<ILocaleMessages> }): ILocaleInstance",
         "tag": null,
@@ -4323,7 +4323,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Refs of the current locale, fallback locale and messages."
         }
       ],
       "returns": [
@@ -4332,7 +4332,7 @@
           "type": "ILocaleInstance",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The locale instance."
         }
       ],
       "emits": [],
@@ -4664,7 +4664,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Creates the collector that gathers style rules during a server render.",
         "definition": null,
         "signature": "function createSsrStyleCollector(): ISsrStyleCollector",
         "tag": null,
@@ -4690,7 +4690,7 @@
           "type": "ISsrStyleCollector",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A new collector."
         }
       ],
       "emits": [],
@@ -5085,7 +5085,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Marks which X-axis labels to show, keeping one label in N so that neighbouring labels never overlap.",
         "definition": null,
         "signature": "function decimateAxisTicks(ticks: Array<IChartTick>, format: (value: number | string) => string, measured: number | null): Array<IChartAxisLabelSlot>",
         "tag": null,
@@ -5112,7 +5112,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Axis ticks with their positions."
         },
         {
           "name": "format",
@@ -5121,7 +5121,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Formats a tick value into its label."
         },
         {
           "name": "measured",
@@ -5130,7 +5130,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Measured width of the longest label, or `null` to estimate it."
         }
       ],
       "returns": [
@@ -5139,7 +5139,7 @@
           "type": "Array<IChartAxisLabelSlot>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Each tick with its index and whether its label is shown."
         }
       ],
       "emits": [],
@@ -6424,7 +6424,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Escapes a string for use as a CSS identifier, with or without `CSS.escape`.",
         "definition": null,
         "signature": "function escapeCssIdent(value: string): string",
         "tag": null,
@@ -6451,7 +6451,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Raw identifier."
         }
       ],
       "returns": [
@@ -6460,7 +6460,7 @@
           "type": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The escaped identifier."
         }
       ],
       "emits": [],
@@ -6656,7 +6656,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Text content of a child's default slot, used when the block gives its code in the slot rather than in the `code` prop (same rule as `<OrigamCode>`: leading and trailing blank lines dropped).",
         "definition": null,
         "signature": "function extractCodeGroupText(node: VNode): string",
         "tag": null,
@@ -6683,7 +6683,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Child VNode of the code group."
         }
       ],
       "returns": [
@@ -6692,7 +6692,7 @@
           "type": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Its slot text without leading and trailing blank lines."
         }
       ],
       "emits": [],
@@ -7249,7 +7249,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "The item whose `value` is the active one, the first item when none matches.",
         "definition": null,
         "signature": "function findCodeGroupItem(items: ICodeGroupRenderedItem[], value: unknown): ICodeGroupRenderedItem | undefined",
         "tag": null,
@@ -7276,7 +7276,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Rendered items."
         },
         {
           "name": "value",
@@ -7285,7 +7285,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active value."
         }
       ],
       "returns": [
@@ -7294,7 +7294,7 @@
           "type": "ICodeGroupRenderedItem | undefined",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The matching item, else the first one."
         }
       ],
       "emits": [],
@@ -7313,7 +7313,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Walks a default-slot vnode list, going through fragments (`v-for`), and returns the component vnodes only: comments and whitespace text are the template's noise, not tabs.",
         "definition": null,
         "signature": "function flattenCodeGroupVNodes(nodes: VNode[] | undefined): VNode[]",
         "tag": null,
@@ -7340,7 +7340,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default slot VNodes."
         }
       ],
       "returns": [
@@ -7349,7 +7349,7 @@
           "type": "VNode[]",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The component VNodes, without comments or text."
         }
       ],
       "emits": [],
@@ -8077,7 +8077,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Builds the CSS border declarations of one side or logical axis from its width, style and color.",
         "definition": null,
         "signature": "function formatBorderPositionStylesVar(position: TDirectionBoth | TBorderLogicalAxis | TLogicalSide, facets: { width?: string, style?: string, color?: string }): Array<string>",
         "tag": null,
@@ -8104,7 +8104,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Side or logical axis, such as `top` or `inline-start`."
         },
         {
           "name": "facets",
@@ -8113,7 +8113,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Width, style and color to declare."
         }
       ],
       "returns": [
@@ -8122,7 +8122,7 @@
           "type": "Array<string>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "One declaration per provided facet."
         }
       ],
       "emits": [],
@@ -8354,7 +8354,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Date to format."
         },
         {
           "name": "locale",
@@ -8372,7 +8372,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`Intl.DateTimeFormat` options."
         }
       ],
       "returns": [
@@ -9026,7 +9026,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component refs whose members are exposed on the target."
         }
       ],
       "returns": [
@@ -9239,7 +9239,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Returns the next unique item id of a snackbar group.",
         "definition": null,
         "signature": "const generateId: (state: ISnackbarGroupState) => string",
         "tag": null,
@@ -9266,7 +9266,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Snackbar group state."
         }
       ],
       "returns": [
@@ -9275,7 +9275,7 @@
           "type": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The new id."
         }
       ],
       "emits": [],
@@ -9499,7 +9499,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Name of the active breakpoint from the exclusive per-breakpoint flags (`xxl` when none of the smaller ones matches).",
         "definition": null,
         "signature": "function getBreakpointName(flags: Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', boolean>): TBreakpoint",
         "tag": null,
@@ -9526,7 +9526,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "One flag per breakpoint from `xs` to `xl`."
         }
       ],
       "returns": [
@@ -9535,7 +9535,7 @@
           "type": "TBreakpoint",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The first breakpoint whose flag is set, else `xxl`."
         }
       ],
       "emits": [],
@@ -11156,7 +11156,7 @@
           "default_value": "deepEqual",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Compares a model value with an item value; deep equality by default."
         }
       ],
       "returns": [
@@ -13516,7 +13516,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Placeholder shape of a table cell: control for select and expand columns, end-aligned value or text.",
         "definition": null,
         "signature": "function getSkeletonCellShape(column: Pick<IInternalDataTableHeader, 'key' | 'align'>): DATATABLE_SKELETON_CELL",
         "tag": null,
@@ -13543,7 +13543,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Column key and alignment."
         }
       ],
       "returns": [
@@ -13552,7 +13552,7 @@
           "type": "DATATABLE_SKELETON_CELL",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The cell shape."
         }
       ],
       "emits": [],
@@ -13571,7 +13571,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Classes that turn any element into a skeleton placeholder with the given animation.",
         "definition": null,
         "signature": "function getSkeletonHostClasses(animation: TSkeletonAnimation | undefined): Array<string | Record<string, boolean>>",
         "tag": null,
@@ -13598,7 +13598,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Skeleton animation."
         }
       ],
       "returns": [
@@ -13607,7 +13607,7 @@
           "type": "Array<string | Record<string, boolean>>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Classes to bind on the element."
         }
       ],
       "emits": [],
@@ -13626,7 +13626,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "All server-rendered style rules of an app as one deduplicated stylesheet text.",
         "definition": null,
         "signature": "function getSsrSharedCss(app: App): string",
         "tag": null,
@@ -13653,7 +13653,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Application instance."
         }
       ],
       "returns": [
@@ -13662,7 +13662,7 @@
           "type": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The stylesheet text."
         }
       ],
       "emits": [],
@@ -13681,7 +13681,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Style rules collected during the server render of an app.",
         "definition": null,
         "signature": "function getSsrStyles(app: App): ISsrStyleEntry[]",
         "tag": null,
@@ -13708,7 +13708,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Application instance."
         }
       ],
       "returns": [
@@ -13717,7 +13717,7 @@
           "type": "ISsrStyleEntry[]",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "One entry per style id, or an empty array."
         }
       ],
       "emits": [],
@@ -13736,7 +13736,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Returns the shared state of a snackbar group, creating it on first use.",
         "definition": null,
         "signature": "const getStore: (id: string) => ISnackbarGroupState",
         "tag": null,
@@ -13763,7 +13763,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Snackbar group id."
         }
       ],
       "returns": [
@@ -13772,7 +13772,7 @@
           "type": "ISnackbarGroupState",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The group state."
         }
       ],
       "emits": [],
@@ -14981,7 +14981,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Groups the Sankey node names by column index.",
         "definition": null,
         "signature": "function groupSankeyColumns(columns: Map<string, number>): Map<number, Array<string>>",
         "tag": null,
@@ -15008,7 +15008,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Column index of each node."
         }
       ],
       "returns": [
@@ -15017,7 +15017,7 @@
           "type": "Map<number, Array<string>>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Node names by column index."
         }
       ],
       "emits": [],
@@ -15755,7 +15755,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Whether closing an element should move focus: focus is still inside it or was lost.",
         "definition": null,
         "signature": "function holdsFocus(el?: Element | null): boolean",
         "tag": null,
@@ -15782,7 +15782,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Element being closed."
         }
       ],
       "returns": [
@@ -15791,7 +15791,7 @@
           "type": "boolean",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`true` when focus should be moved."
         }
       ],
       "emits": [],
@@ -17015,7 +17015,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Replaces `accent` with its indicator color and returns other values unchanged.",
         "definition": null,
         "signature": "function indicatorColor(value: T): T | string",
         "tag": null,
@@ -17042,7 +17042,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color or intent."
         }
       ],
       "returns": [
@@ -17051,7 +17051,7 @@
           "type": "T | string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The indicator color for `accent`, else the value."
         }
       ],
       "emits": [],
@@ -17070,7 +17070,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Text color style for a label drawn on an accent data mark, otherwise `undefined`.",
         "definition": null,
         "signature": "function indicatorLabelStyle(markColor: string | undefined): { fill: string } | undefined",
         "tag": null,
@@ -17097,7 +17097,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the mark carrying the label."
         }
       ],
       "returns": [
@@ -17106,7 +17106,7 @@
           "type": "{ fill: string } | undefined",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A `fill` style, or `undefined`."
         }
       ],
       "emits": [],
@@ -17431,7 +17431,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "State role; all roles give the same color."
         }
       ],
       "returns": [
@@ -17488,7 +17488,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Color of a thin data mark for an intent; `accent` uses its darker indicator color.",
         "definition": null,
         "signature": "function intentIndicatorExpr(intent: TIntent): string",
         "tag": null,
@@ -17515,7 +17515,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Intent of the mark."
         }
       ],
       "returns": [
@@ -17524,7 +17524,7 @@
           "type": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A CSS color expression."
         }
       ],
       "emits": [],
@@ -18084,7 +18084,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Whether a chart color is a ready-to-use CSS value rather than an intent name.",
         "definition": null,
         "signature": "function isChartRawColor(raw: string): boolean",
         "tag": null,
@@ -18111,7 +18111,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color or intent name."
         }
       ],
       "returns": [
@@ -18120,7 +18120,7 @@
           "type": "boolean",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`true` for a CSS value."
         }
       ],
       "emits": [],
@@ -18139,7 +18139,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Like `isCssColor`, but a hex value must have 3, 4, 6 or 8 digits. Use it before committing a typed color.",
         "definition": null,
         "signature": "function isCompleteCssColor(color: string): boolean",
         "tag": null,
@@ -18166,7 +18166,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Typed color."
         }
       ],
       "returns": [
@@ -18175,7 +18175,7 @@
           "type": "boolean",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`true` when the color is syntactically complete."
         }
       ],
       "emits": [],
@@ -18426,7 +18426,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Whether a string is a free-form `box-shadow` value rather than a shadow size.",
         "definition": null,
         "signature": "function isCustomBoxShadow(value: string): boolean",
         "tag": null,
@@ -18453,7 +18453,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Value to test."
         }
       ],
       "returns": [
@@ -18462,7 +18462,7 @@
           "type": "boolean",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`true` for a free-form shadow."
         }
       ],
       "emits": [],
@@ -18555,7 +18555,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Whether an entry of a grouped list is a group rather than an item.",
         "definition": null,
         "signature": "function isDataTableGroup(item: unknown): item is IDataTableGroup<T>",
         "tag": null,
@@ -18582,7 +18582,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Entry of a grouped list."
         }
       ],
       "returns": [
@@ -18591,7 +18591,7 @@
           "type": "item is IDataTableGroup<T>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`true` for a group."
         }
       ],
       "emits": [],
@@ -18610,7 +18610,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Whether a slot name is a per-column header slot (`header.*`), excluding `header.mobile` and `header.loader`.",
         "definition": null,
         "signature": "function isDataTableHeaderColumnSlot(name: string): name is TDataTableHeaderColumnSlotName",
         "tag": null,
@@ -18637,7 +18637,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot name."
         }
       ],
       "returns": [
@@ -18646,7 +18646,7 @@
           "type": "name is TDataTableHeaderColumnSlotName",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`true` for a column header slot."
         }
       ],
       "emits": [],
@@ -18665,7 +18665,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Whether a slot name is a per-column cell slot (`item.*`).",
         "definition": null,
         "signature": "function isDataTableItemColumnSlot(name: string): name is TDataTableItemColumnSlotName",
         "tag": null,
@@ -18692,7 +18692,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot name."
         }
       ],
       "returns": [
@@ -18701,7 +18701,7 @@
           "type": "name is TDataTableItemColumnSlotName",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`true` for a column cell slot."
         }
       ],
       "emits": [],
@@ -19633,7 +19633,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Whether the color mode is fixed to `light` or `dark` by the visitor cookie or the configured default, rather than left to the system.",
         "definition": null,
         "signature": "function isModePinned(cookieValue: string | null | undefined, defaultMode: string | undefined): boolean",
         "tag": null,
@@ -19660,7 +19660,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Value of the mode cookie."
         },
         {
           "name": "defaultMode",
@@ -19669,7 +19669,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Configured default mode."
         }
       ],
       "returns": [
@@ -19678,7 +19678,7 @@
           "type": "boolean",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`true` when either is `light` or `dark`."
         }
       ],
       "emits": [],
@@ -21193,7 +21193,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Keeps the theme `<style>` blocks at the end of `<head>` when stylesheets are added later, so theme overrides still win. Returns the observer.",
         "definition": null,
         "signature": "function keepThemeStylesLast(doc: Document): MutationObserver",
         "tag": null,
@@ -21220,7 +21220,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Document to observe."
         }
       ],
       "returns": [
@@ -21229,7 +21229,7 @@
           "type": "MutationObserver",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The observer, to disconnect when done."
         }
       ],
       "emits": [],
@@ -21544,7 +21544,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Returns the brand cookie value only when it is `auto` or the name of an installed theme, otherwise `null`.",
         "definition": null,
         "signature": "function knownBrand(value: string | null | undefined, themes: readonly { name?: string }[] | undefined): string | null",
         "tag": null,
@@ -21571,7 +21571,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Brand cookie value."
         },
         {
           "name": "themes",
@@ -21580,7 +21580,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Installed themes."
         }
       ],
       "returns": [
@@ -21589,7 +21589,7 @@
           "type": "string | null",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The brand, or `null` when unknown."
         }
       ],
       "emits": [],
@@ -22027,7 +22027,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Locks the scroll of an element where it is (`overflow: hidden` keeps the position) and returns the unlock. Counted, so stacked modals release in any order. A classic scrollbar keeps its gutter, so nothing jumps sideways.",
         "definition": null,
         "signature": "function lockScroll(el: HTMLElement): () => void",
         "tag": null,
@@ -22054,7 +22054,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Element whose scroll is locked."
         }
       ],
       "returns": [
@@ -22063,7 +22063,7 @@
           "type": "() => void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Function that releases the lock."
         }
       ],
       "emits": [],
@@ -22175,7 +22175,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Measured width of the longest X-axis label under `root`, or `null` when it cannot be measured (server rendering, no labels).",
         "definition": null,
         "signature": "function measureWidestAxisLabel(root: ParentNode | null): number | null",
         "tag": null,
@@ -22202,7 +22202,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Element containing the X-axis labels."
         }
       ],
       "returns": [
@@ -22211,7 +22211,7 @@
           "type": "number | null",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The width in SVG units, or `null`."
         }
       ],
       "emits": [],
@@ -23073,7 +23073,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "`createOrigam()` options built from the Nuxt module `icons` setting.",
         "definition": null,
         "signature": "function nuxtIconsOptions(config: Pick<IOrigamNuxtRuntimeConfig, 'icons'>): Pick<IOrigamOptions, 'icons'>",
         "tag": null,
@@ -23100,7 +23100,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Module runtime config."
         }
       ],
       "returns": [
@@ -23109,7 +23109,7 @@
           "type": "Pick<IOrigamOptions, 'icons'>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Options with `icons`, or an empty object."
         }
       ],
       "emits": [],
@@ -23128,7 +23128,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "`createOrigam()` options built from the Nuxt module `locale` setting.",
         "definition": null,
         "signature": "function nuxtLocaleOptions(config: Pick<IOrigamNuxtRuntimeConfig, 'locale'>): Pick<IOrigamOptions, 'locale'>",
         "tag": null,
@@ -23155,7 +23155,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Module runtime config."
         }
       ],
       "returns": [
@@ -23164,7 +23164,7 @@
           "type": "Pick<IOrigamOptions, 'locale'>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Options with `locale`, or an empty object."
         }
       ],
       "emits": [],
@@ -23266,7 +23266,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Returns a copy without the keys whose value is `undefined`, so they do not override theme defaults when merged.",
         "definition": null,
         "signature": "function omitUndefined(obj: T): Partial<T>",
         "tag": null,
@@ -23293,7 +23293,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Object to filter."
         }
       ],
       "returns": [
@@ -23302,7 +23302,7 @@
           "type": "Partial<T>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A copy without `undefined` values."
         }
       ],
       "emits": [],
@@ -23488,7 +23488,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Reorders the nodes of each Sankey column, in place, according to the position of their neighbours.",
         "definition": null,
         "signature": "function orderSankeyColumns(byColumn: Map<number, Array<string>>, edges: ReadonlyArray<{ from: string, to: string }>, nodeNames: ReadonlyArray<string>): void",
         "tag": null,
@@ -23515,7 +23515,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Node names by column, reordered in place."
         },
         {
           "name": "edges",
@@ -23524,7 +23524,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Links between the nodes."
         },
         {
           "name": "nodeNames",
@@ -23533,7 +23533,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "All node names."
         }
       ],
       "returns": [
@@ -23542,7 +23542,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing; `byColumn` is modified."
         }
       ],
       "emits": [],
@@ -23561,7 +23561,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Whether the element listening to a keyboard event is its target, rather than a focusable descendant.",
         "definition": null,
         "signature": "function ownsKey(e: Event): boolean",
         "tag": null,
@@ -23588,7 +23588,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Keyboard event."
         }
       ],
       "returns": [
@@ -23597,7 +23597,7 @@
           "type": "boolean",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`true` when the event targets the listening element."
         }
       ],
       "emits": [],
@@ -23894,7 +23894,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Parses a single-side border value into width, style and color; style defaults to `solid`. Returns `null` when nothing can be read.",
         "definition": null,
         "signature": "function parseBorderPositionValue(value: string): { width: string, style: string, color: string } | null",
         "tag": null,
@@ -23921,7 +23921,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Border value such as `2px dashed red`."
         }
       ],
       "returns": [
@@ -23930,7 +23930,7 @@
           "type": "{ width: string, style: string, color: string } | null",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Width, style and color, or `null`."
         }
       ],
       "emits": [],
@@ -25044,7 +25044,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Pauses all dismiss timers of a snackbar group, keeping the remaining time.",
         "definition": null,
         "signature": "const pauseTimers: (state: ISnackbarGroupState) => void",
         "tag": null,
@@ -25071,7 +25071,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Snackbar group state."
         }
       ],
       "returns": [
@@ -25080,7 +25080,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing."
         }
       ],
       "emits": [],
@@ -25192,7 +25192,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Keeps only the per-column header slot names.",
         "definition": null,
         "signature": "function pickDataTableHeaderColumnSlotNames(names: Array<string>): Array<TDataTableHeaderColumnSlotName>",
         "tag": null,
@@ -25219,7 +25219,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot names."
         }
       ],
       "returns": [
@@ -25228,7 +25228,7 @@
           "type": "Array<TDataTableHeaderColumnSlotName>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The header slot names."
         }
       ],
       "emits": [],
@@ -25247,7 +25247,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Keeps only the per-column cell slot names.",
         "definition": null,
         "signature": "function pickDataTableItemColumnSlotNames(names: Array<string>): Array<TDataTableItemColumnSlotName>",
         "tag": null,
@@ -25274,7 +25274,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot names."
         }
       ],
       "returns": [
@@ -25283,7 +25283,7 @@
           "type": "Array<TDataTableItemColumnSlotName>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The cell slot names."
         }
       ],
       "emits": [],
@@ -25302,7 +25302,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Keeps the slot names that the table rows component renders.",
         "definition": null,
         "signature": "function pickDataTableRowsSlotNames(names: Array<string>): Array<TDataTableRowsSlotName>",
         "tag": null,
@@ -25329,7 +25329,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot names."
         }
       ],
       "returns": [
@@ -25338,7 +25338,7 @@
           "type": "Array<TDataTableRowsSlotName>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The names to forward to the rows."
         }
       ],
       "emits": [],
@@ -25934,7 +25934,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Whether the user asked the system to reduce motion; `false` during server rendering.",
         "definition": null,
         "signature": "function prefersReducedMotion(): boolean",
         "tag": null,
@@ -25960,7 +25960,7 @@
           "type": "boolean",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`true` when reduced motion is requested."
         }
       ],
       "emits": [],
@@ -26166,7 +26166,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Cached `CSS.supports()` that returns `false` during server rendering or when unsupported.",
         "definition": null,
         "signature": "function rawSupports(query: string): boolean",
         "tag": null,
@@ -26193,7 +26193,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Query accepted by `CSS.supports`."
         }
       ],
       "returns": [
@@ -26202,7 +26202,7 @@
           "type": "boolean",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Whether the browser supports it."
         }
       ],
       "emits": [],
@@ -26315,7 +26315,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Creates a style collector and attaches it to the app.",
         "definition": null,
         "signature": "function registerSsrStyleCollector(app: App): ISsrStyleCollector",
         "tag": null,
@@ -26342,7 +26342,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Application instance."
         }
       ],
       "returns": [
@@ -26351,7 +26351,7 @@
           "type": "ISsrStyleCollector",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The collector."
         }
       ],
       "emits": [],
@@ -26370,7 +26370,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Removes the server-rendered copy of one instance's style rule once the client rule is in place.",
         "definition": null,
         "signature": "function releaseSharedServerRule(doc: Document, selector: string): void",
         "tag": null,
@@ -26397,7 +26397,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Target document."
         },
         {
           "name": "selector",
@@ -26406,7 +26406,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`#id` selector of the instance."
         }
       ],
       "returns": [
@@ -26415,7 +26415,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing."
         }
       ],
       "emits": [],
@@ -26434,7 +26434,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Renames the property of each `prop: value` declaration found in `names`, leaves the others as they are.",
         "definition": null,
         "signature": "function renameDeclarations(declarations: Array<string>, names: Readonly<Record<string, string>>): Array<string>",
         "tag": null,
@@ -26461,7 +26461,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`property: value` declarations."
         },
         {
           "name": "names",
@@ -26470,7 +26470,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "New name of each property to rename."
         }
       ],
       "returns": [
@@ -26479,7 +26479,7 @@
           "type": "Array<string>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The renamed declarations."
         }
       ],
       "emits": [],
@@ -26498,7 +26498,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "The `<style>` tag to put in the server-rendered `<head>`, or an empty string when there are no rules.",
         "definition": null,
         "signature": "function renderSsrStyles(app: App): string",
         "tag": null,
@@ -26525,7 +26525,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Application instance."
         }
       ],
       "returns": [
@@ -26534,7 +26534,7 @@
           "type": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The `<style>` tag, or an empty string."
         }
       ],
       "emits": [],
@@ -26553,7 +26553,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Server-side theme CSS for one page, limited to the active brand and mode, to put in `<head>` and avoid a flash.",
         "definition": null,
         "signature": "function renderThemeCss(themes: readonly IOrigamTheme[], options?: IRenderThemeCssOptions = {}): string",
         "tag": null,
@@ -26580,7 +26580,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Installed themes."
         },
         {
           "name": "options",
@@ -26589,7 +26589,7 @@
           "default_value": "{}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active `theme` and `mode`."
         }
       ],
       "returns": [
@@ -26598,7 +26598,7 @@
           "type": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS text."
         }
       ],
       "emits": [],
@@ -26833,7 +26833,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Clears all snackbar group state and timers; meant for tests.",
         "definition": null,
         "signature": "function resetSnackbarGroupForTesting(): void",
         "tag": null,
@@ -26859,7 +26859,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing."
         }
       ],
       "emits": [],
@@ -26878,7 +26878,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Clears the `CSS.supports` result cache; meant for tests.",
         "definition": null,
         "signature": "function resetSupportsCache(): void",
         "tag": null,
@@ -26904,7 +26904,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing."
         }
       ],
       "emits": [],
@@ -26923,7 +26923,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Resolves an intent or CSS color into a border color; returns `null` for gradients and unknown values.",
         "definition": null,
         "signature": "function resolveBorderSideColor(value: TColor): string | null",
         "tag": null,
@@ -26950,7 +26950,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Intent or CSS color."
         }
       ],
       "returns": [
@@ -26959,7 +26959,7 @@
           "type": "string | null",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS color, or `null`."
         }
       ],
       "emits": [],
@@ -27582,7 +27582,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Builds the items of `<OrigamCodeGroup>` from the code blocks of its default slot, or from `items` when the slot is empty, each with the code block to render.",
         "definition": null,
         "signature": "function resolveCodeGroupItems(items: readonly unknown[], nodes: VNode[] | undefined, options: ICodeGroupResolveOptions): ICodeGroupRenderedItem[]",
         "tag": null,
@@ -27609,7 +27609,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Items given through the prop."
         },
         {
           "name": "nodes",
@@ -27618,7 +27618,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default slot VNodes."
         },
         {
           "name": "options",
@@ -27627,7 +27627,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Code component, group label, translate function and display options."
         }
       ],
       "returns": [
@@ -27636,7 +27636,7 @@
           "type": "ICodeGroupRenderedItem[]",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The items, each with the VNode to render."
         }
       ],
       "emits": [],
@@ -27655,7 +27655,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Builds the tabs of the slot form. The label is the child's `label`, else its `filename`, else its position, so a block is never left without a tab.",
         "definition": null,
         "signature": "function resolveCodeGroupSlotItems(nodes: VNode[] | undefined): ICodeGroupResolvedItem[]",
         "tag": null,
@@ -27682,7 +27682,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default slot VNodes."
         }
       ],
       "returns": [
@@ -27691,7 +27691,7 @@
           "type": "ICodeGroupResolvedItem[]",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "One item per code block, with its label, value, code and VNode."
         }
       ],
       "emits": [],
@@ -27710,7 +27710,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Utility classes of the resting state for intent values of `color` and `bgColor`.",
         "definition": null,
         "signature": "function resolveColorClasses(color: TColor | undefined, bgColor: TColor | undefined): string[]",
         "tag": null,
@@ -27737,7 +27737,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Text color."
         },
         {
           "name": "bgColor",
@@ -27746,7 +27746,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background color."
         }
       ],
       "returns": [
@@ -27755,7 +27755,7 @@
           "type": "string[]",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Utility classes for the intent values."
         }
       ],
       "emits": [],
@@ -27774,7 +27774,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "CSS declarations of a `color` and `bgColor` pair for a given state, including gradient text.",
         "definition": null,
         "signature": "function resolveColorStyles(color: TColor | undefined, bgColor: TColor | undefined, bgRole: TBgFgRole): string[]",
         "tag": null,
@@ -27801,7 +27801,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Text color."
         },
         {
           "name": "bgColor",
@@ -27810,7 +27810,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background color."
         },
         {
           "name": "bgRole",
@@ -27819,7 +27819,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "State whose color tokens are used."
         }
       ],
       "returns": [
@@ -27828,7 +27828,7 @@
           "type": "string[]",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS declarations."
         }
       ],
       "emits": [],
@@ -28221,7 +28221,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Resolves one corner radius value to CSS, accepting the same values as `rounded`. Returns `null` for booleans and shaped variants.",
         "definition": null,
         "signature": "function resolveRoundedCornerValue(value: boolean | number | string | null | undefined): string | null",
         "tag": null,
@@ -28248,7 +28248,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Radius size, number or CSS value."
         }
       ],
       "returns": [
@@ -28257,7 +28257,7 @@
           "type": "string | null",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS value, or `null`."
         }
       ],
       "emits": [],
@@ -28276,7 +28276,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Resolves one spacing value to CSS: a number is pixels, a scale step such as `\"4\"` is a token, other strings are kept. Returns `null` for booleans, empty and unknown steps.",
         "definition": null,
         "signature": "function resolveSpacingValue(value: boolean | number | string | null | undefined): string | null",
         "tag": null,
@@ -28303,7 +28303,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Spacing step, number or CSS value."
         }
       ],
       "returns": [
@@ -28312,7 +28312,7 @@
           "type": "string | null",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS value, or `null`."
         }
       ],
       "emits": [],
@@ -28499,7 +28499,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Restarts the dismiss timers of a paused snackbar group.",
         "definition": null,
         "signature": "const resumeTimers: (state: ISnackbarGroupState) => void",
         "tag": null,
@@ -28526,7 +28526,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Snackbar group state."
         }
       ],
       "returns": [
@@ -28535,7 +28535,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing."
         }
       ],
       "emits": [],
@@ -29559,7 +29559,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Height of a Sankey node, proportional to its share of the column total; equal shares when the total is zero.",
         "definition": null,
         "signature": "function sankeyNodeHeight(value: number, columnTotal: number, availableHeight: number, nodeCount: number): number",
         "tag": null,
@@ -29586,7 +29586,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Value of the node."
         },
         {
           "name": "columnTotal",
@@ -29595,7 +29595,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Total value of its column."
         },
         {
           "name": "availableHeight",
@@ -29604,7 +29604,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Height shared by the column."
         },
         {
           "name": "nodeCount",
@@ -29613,7 +29613,7 @@
           "default_value": null,
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Number of nodes in the column."
         }
       ],
       "returns": [
@@ -29622,7 +29622,7 @@
           "type": "number",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The node height."
         }
       ],
       "emits": [],
@@ -29641,7 +29641,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "SVG path of the curved ribbon joining a source band to a target band.",
         "definition": null,
         "signature": "function sankeyRibbonPath(x0: number, x1: number, source: { yTop: number, bandH: number }, target: { yTop: number, bandH: number }): string",
         "tag": null,
@@ -29668,7 +29668,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Horizontal position of the source end."
         },
         {
           "name": "x1",
@@ -29677,7 +29677,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Horizontal position of the target end."
         },
         {
           "name": "source",
@@ -29686,7 +29686,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top and height of the band at the source."
         },
         {
           "name": "target",
@@ -29695,7 +29695,7 @@
           "default_value": null,
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top and height of the band at the target."
         }
       ],
       "returns": [
@@ -29704,7 +29704,7 @@
           "type": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The SVG path data."
         }
       ],
       "emits": [],
@@ -29723,7 +29723,7 @@
         "domain": null,
         "icon": "mdi-function",
         "description_key": "",
-        "description_fallback": "Scroll to.",
+        "description_fallback": "Animates the scroll of a container to a target.",
         "definition": null,
         "signature": "function scrollTo(_target: ComponentPublicInstance | HTMLElement | number | string, _options: Partial<IGoToOptions>, horizontal?: boolean, goTo?: IGoToInstance, signal?: AbortSignal): Promise<unknown>",
         "tag": null,
@@ -29750,7 +29750,7 @@
           "default_value": null,
           "position": 0,
           "description_key": "",
-          "description_fallback": ""
+          "description_fallback": "Component, element, selector or position to scroll to."
         },
         {
           "name": "_options",
@@ -29759,7 +29759,7 @@
           "default_value": null,
           "position": 1,
           "description_key": "",
-          "description_fallback": ""
+          "description_fallback": "Scroll options such as `duration`, `easing` and `offset`."
         },
         {
           "name": "horizontal",
@@ -29768,7 +29768,7 @@
           "default_value": null,
           "position": 2,
           "description_key": "",
-          "description_fallback": ""
+          "description_fallback": "Scroll horizontally instead of vertically."
         },
         {
           "name": "goTo",
@@ -29777,7 +29777,7 @@
           "default_value": null,
           "position": 3,
           "description_key": "",
-          "description_fallback": ""
+          "description_fallback": "Injected scroll defaults and RTL state."
         },
         {
           "name": "signal",
@@ -29786,7 +29786,7 @@
           "default_value": null,
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Aborts the scroll."
         }
       ],
       "returns": [
@@ -29795,7 +29795,7 @@
           "type": "Promise<unknown>",
           "position": 0,
           "description_key": "",
-          "description_fallback": ""
+          "description_fallback": "Resolves with the final scroll position."
         }
       ],
       "emits": [],
@@ -29907,7 +29907,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Converts a gap value to CSS: a number is pixels, a size name is a token, other strings are kept.",
         "definition": null,
         "signature": "function serialiseGridGap(value: TGridGap | undefined): string | undefined",
         "tag": null,
@@ -29934,7 +29934,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Number, size name or CSS length."
         }
       ],
       "returns": [
@@ -29943,7 +29943,7 @@
           "type": "string | undefined",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS gap, or `undefined`."
         }
       ],
       "emits": [],
@@ -29962,7 +29962,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Converts a tracks value to CSS: a number repeats equal columns, an array is joined.",
         "definition": null,
         "signature": "function serialiseGridTracks(value: TGridTracks | undefined): string | undefined",
         "tag": null,
@@ -29989,7 +29989,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Column count, track list or CSS string."
         }
       ],
       "returns": [
@@ -29998,7 +29998,7 @@
           "type": "string | undefined",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS template, or `undefined`."
         }
       ],
       "emits": [],
@@ -30582,7 +30582,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Text of the rules in the document's shared stylesheet, as they were written.",
         "definition": null,
         "signature": "function sharedStyleRuleTexts(doc: Document): string[]",
         "tag": null,
@@ -30609,7 +30609,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Target document."
         }
       ],
       "returns": [
@@ -30618,7 +30618,7 @@
           "type": "string[]",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Rule texts in sheet order."
         }
       ],
       "emits": [],
@@ -30980,7 +30980,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Splits the skeleton options of `loading` between the group (animation, label) and each block (color, background, radius).",
         "definition": null,
         "signature": "function splitSkeletonOverrides(overrides: unknown, loadingText?: string): ISkeletonOverrides",
         "tag": null,
@@ -31007,7 +31007,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Skeleton options taken from `loading`."
         },
         {
           "name": "loadingText",
@@ -31016,7 +31016,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default announcement label."
         }
       ],
       "returns": [
@@ -31025,7 +31025,7 @@
           "type": "ISkeletonOverrides",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Group props and per-block props."
         }
       ],
       "emits": [],
@@ -31044,7 +31044,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Stacks the link bands along their source or target node and returns the top and height of each.",
         "definition": null,
         "signature": "function stackSankeyBands(specs: ReadonlyArray<TChartSankeyLinkSpec>, nodeMap: Map<string, IChartSankeyNode>, side: 'source' | 'target'): Map<number, { yTop: number, bandH: number }>",
         "tag": null,
@@ -31071,7 +31071,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Link specs to stack."
         },
         {
           "name": "nodeMap",
@@ -31080,7 +31080,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Laid-out nodes by name."
         },
         {
           "name": "side",
@@ -31089,7 +31089,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Whether to stack on the source or the target nodes."
         }
       ],
       "returns": [
@@ -31098,7 +31098,7 @@
           "type": "Map<number, { yTop: number, bandH: number }>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top and band height of each link, by index."
         }
       ],
       "emits": [],
@@ -31929,7 +31929,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Total incoming and outgoing flow of each node of a Sankey chart.",
         "definition": null,
         "signature": "function sumSankeyFlows(data: ReadonlyArray<Pick<IChartSankeyDatum, 'from' | 'to' | 'value'>>, names: Iterable<string>): { incomingSum: Map<string, number>, outgoingSum: Map<string, number> }",
         "tag": null,
@@ -31956,7 +31956,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Links of the chart."
         },
         {
           "name": "names",
@@ -31965,7 +31965,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Node names to initialise."
         }
       ],
       "returns": [
@@ -31974,7 +31974,7 @@
           "type": "{ incomingSum: Map<string, number>, outgoingSum: Map<string, number> }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Incoming and outgoing totals by node."
         }
       ],
       "emits": [],
@@ -31993,7 +31993,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Resolve the background a colour prop paints on a surface: the intent's default background token, the raw CSS colour, or `undefined`.",
         "definition": null,
         "signature": "function surfaceBackgroundFor(value?: string | null): string | undefined",
         "tag": null,
@@ -32020,7 +32020,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Intent or CSS color."
         }
       ],
       "returns": [
@@ -32029,7 +32029,7 @@
           "type": "string | undefined",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The background value, or `undefined`."
         }
       ],
       "emits": [],
@@ -32048,7 +32048,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Descendants of an element that `Tab` can actually reach.",
         "definition": null,
         "signature": "function tabbableChildren(el: Element): HTMLElement[]",
         "tag": null,
@@ -32075,7 +32075,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Container element."
         }
       ],
       "returns": [
@@ -32084,7 +32084,7 @@
           "type": "HTMLElement[]",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Its tabbable descendants."
         }
       ],
       "emits": [],
@@ -32365,7 +32365,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "CSS of a light or dark theme for a page with no forced mode, applied according to the system color scheme. Empty for a theme with no mode.",
         "definition": null,
         "signature": "function themeToUnpinnedCss(theme: IOrigamTheme): string",
         "tag": null,
@@ -32392,7 +32392,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Theme to serialize."
         }
       ],
       "returns": [
@@ -32401,7 +32401,7 @@
           "type": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS, or an empty string for a theme with no mode."
         }
       ],
       "emits": [],
@@ -33315,7 +33315,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Tonal color tokens of an intent, or `null` for `secondary`, `neutral` and `ghost`.",
         "definition": null,
         "signature": "function tonalTokensForIntent(intent: TIntent): ITonalTokens | null",
         "tag": null,
@@ -33342,7 +33342,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Intent to look up."
         }
       ],
       "returns": [
@@ -33351,7 +33351,7 @@
           "type": "ITonalTokens | null",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Its tonal tokens, or `null`."
         }
       ],
       "emits": [],
@@ -33370,7 +33370,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Returns `name: value` when both stay inside one CSS declaration, otherwise `null`.",
         "definition": null,
         "signature": "function toSafeCssDeclaration(name: string, value: string): string | null",
         "tag": null,
@@ -33397,7 +33397,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS property name."
         },
         {
           "name": "value",
@@ -33406,7 +33406,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value."
         }
       ],
       "returns": [
@@ -33415,7 +33415,7 @@
           "type": "string | null",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The declaration, or `null`."
         }
       ],
       "emits": [],
@@ -33434,7 +33434,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Splits an inline style string into its declarations and keeps only the safe ones.",
         "definition": null,
         "signature": "function toSafeCssDeclarations(style: string): string[]",
         "tag": null,
@@ -33461,7 +33461,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline style string."
         }
       ],
       "returns": [
@@ -33470,7 +33470,7 @@
           "type": "string[]",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The safe declarations."
         }
       ],
       "emits": [],
@@ -33768,7 +33768,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Returns its argument unchanged; call it to register a reactive dependency inside a computed.",
         "definition": null,
         "signature": "function track(dep: T): T",
         "tag": null,
@@ -33795,7 +33795,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Reactive value read."
         }
       ],
       "returns": [
@@ -33804,7 +33804,7 @@
           "type": "T",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The same value."
         }
       ],
       "emits": [],
@@ -34222,7 +34222,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Keeps `Tab` and `Shift+Tab` focus looping inside an element.",
         "definition": null,
         "signature": "function trapFocus(e: KeyboardEvent, el: HTMLElement): void",
         "tag": null,
@@ -34249,7 +34249,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Keydown event."
         },
         {
           "name": "el",
@@ -34258,7 +34258,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Element that keeps the focus."
         }
       ],
       "returns": [
@@ -34267,7 +34267,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing; moves focus when needed."
         }
       ],
       "emits": [],
@@ -34286,7 +34286,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Drops the leading and trailing line breaks of a code block given in a slot.",
         "definition": null,
         "signature": "function trimBlankLines(text: string): string",
         "tag": null,
@@ -34313,7 +34313,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Code text."
         }
       ],
       "returns": [
@@ -34322,7 +34322,7 @@
           "type": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The text without leading and trailing line breaks."
         }
       ],
       "emits": [],
@@ -35331,7 +35331,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Logs the rejection of a fire-and-forget promise as a development warning; autoplay blocks and interrupted playback stay silent.",
         "definition": null,
         "signature": "function warnAsyncRejection(context: string, err: unknown): void",
         "tag": null,
@@ -35358,7 +35358,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Where the promise came from."
         },
         {
           "name": "err",
@@ -35367,7 +35367,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Rejection reason."
         }
       ],
       "returns": [
@@ -35376,7 +35376,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing; logs the warning."
         }
       ],
       "emits": [],
@@ -35477,7 +35477,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Warn (once per component / old-prop) that the consumer passed a deprecated prop name where the design system now expects the renamed one. The deprecated prop keeps working (alias) until the removal version.",
         "definition": null,
         "signature": "function warnDeprecatedProp(component: string, oldProp: string, newProp: string, removalVersion?: string = 'v3.0.0'): void",
         "tag": null,
@@ -35504,7 +35504,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component name shown in the warning."
         },
         {
           "name": "oldProp",
@@ -35513,7 +35513,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Deprecated prop name."
         },
         {
           "name": "newProp",
@@ -35522,7 +35522,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Replacement prop name."
         },
         {
           "name": "removalVersion",
@@ -35531,7 +35531,7 @@
           "default_value": "'v3.0.0'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Version that removes the old prop."
         }
       ],
       "returns": [
@@ -35540,7 +35540,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing; logs the warning once."
         }
       ],
       "emits": [],
@@ -35559,7 +35559,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Warns once in development when `v-intersect` is bound to an array, which never calls the handler.",
         "definition": null,
         "signature": "function warnIntersectTupleBinding(el: HTMLElement, value: unknown): void",
         "tag": null,
@@ -35586,7 +35586,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Element carrying the directive."
         },
         {
           "name": "value",
@@ -35595,7 +35595,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Directive binding value."
         }
       ],
       "returns": [
@@ -35604,7 +35604,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing; logs the warning."
         }
       ],
       "emits": [],
@@ -35706,7 +35706,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Warns once in development that a clickable zone has no accessible name, so it is not exposed as a button.",
         "definition": null,
         "signature": "function warnMissingAccessibleName(component: string, zone: string, prop: string): void",
         "tag": null,
@@ -35733,7 +35733,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component name shown in the warning."
         },
         {
           "name": "zone",
@@ -35742,7 +35742,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Clickable zone concerned."
         },
         {
           "name": "prop",
@@ -35751,7 +35751,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Prop that provides the name."
         }
       ],
       "returns": [
@@ -35760,7 +35760,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing; logs the warning."
         }
       ],
       "emits": [],
@@ -35779,7 +35779,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Warns once in development that a component has no accessible name, so it does not declare its landmark role.",
         "definition": null,
         "signature": "function warnMissingLandmarkName(component: string, role: string, roleDescription: string): void",
         "tag": null,
@@ -35806,7 +35806,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component name shown in the warning."
         },
         {
           "name": "role",
@@ -35815,7 +35815,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Landmark role that was not set."
         },
         {
           "name": "roleDescription",
@@ -35824,7 +35824,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Role description that was not set."
         }
       ],
       "returns": [
@@ -35833,7 +35833,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing; logs the warning."
         }
       ],
       "emits": [],
@@ -35852,7 +35852,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Warns once in development that a native button or link has no accessible name.",
         "definition": null,
         "signature": "function warnMissingNativeControlName(component: string, hint: string): void",
         "tag": null,
@@ -35879,7 +35879,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component name shown in the warning."
         },
         {
           "name": "hint",
@@ -35888,7 +35888,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Which control has no name."
         }
       ],
       "returns": [
@@ -35897,7 +35897,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing; logs the warning."
         }
       ],
       "emits": [],
@@ -35916,7 +35916,7 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": null,
+        "description_fallback": "Warn (once per component / prop, dev builds only) that a prop was passed but has no effect on this particular component. `reason` should name the mechanism that makes the prop inapplicable (e.g. \"binary colour model via bullishColor/bearishColor\").",
         "definition": null,
         "signature": "function warnUnsupportedProp(component: string, prop: string, reason: string): void",
         "tag": null,
@@ -35943,7 +35943,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component name shown in the warning."
         },
         {
           "name": "prop",
@@ -35952,7 +35952,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Prop with no effect."
         },
         {
           "name": "reason",
@@ -35961,7 +35961,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Why it has no effect."
         }
       ],
       "returns": [
@@ -35970,7 +35970,7 @@
           "type": "void",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nothing; logs the warning once."
         }
       ],
       "emits": [],

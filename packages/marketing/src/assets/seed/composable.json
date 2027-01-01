@@ -1,7 +1,7 @@
 {
   "kind": "composable",
-  "exportedAt": "2026-12-30T17:28:46.807Z",
-  "sourceCommit": "e9f8fb6b8",
+  "exportedAt": "2027-01-01T16:34:21.472Z",
+  "sourceCommit": "7585cba31",
   "entryCount": 148,
   "entries": [
     {
@@ -40,7 +40,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component, zone and prop names used in the warning, whether the command is active, and a getter of its label."
         }
       ],
       "returns": [],
@@ -758,7 +758,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inner adjacent props: prepend and append inner icons or avatars, and `clearable`."
         }
       ],
       "returns": [],
@@ -1220,7 +1220,7 @@
         "domain": "Commons",
         "icon": null,
         "description_key": null,
-        "description_fallback": "Wires a `popstate` listener + router navigation guard so a consumer (e.g. a Dialog / Sheet / Bottom-sheet) can intercept the native back-button gesture and run its own close callback instead of letting the browser navigate away. `cb` suit la convention des gardes vue-router : elle renvoie `false` pour ANNULER la navigation, toute autre valeur la laisse passer (plus de `next`). Independent from `useRoute` / `useRouter` / `useLink` — does not delegate to any of them.",
+        "description_fallback": "Wires a `popstate` listener + router navigation guard so a consumer (e.g. a Dialog / Sheet / Bottom-sheet) can intercept the native back-button gesture and run its own close callback instead of letting the browser navigate away. `cb` follows the vue-router guard convention: returning `false` cancels the navigation, any other value lets it through. Independent from `useRoute` / `useRouter` / `useLink` — does not delegate to any of them.",
         "definition": null,
         "signature": "function useBackButton(router: Router | undefined, cb: (next: NavigationGuardNext) => void): void",
         "tag": null,
@@ -1247,7 +1247,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Router whose navigation is guarded; without one only `popstate` is listened to."
         },
         {
           "name": "cb",
@@ -1256,7 +1256,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Called on a back navigation; return `false` to cancel it."
         }
       ],
       "returns": [],
@@ -1314,7 +1314,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Backdrop props, or a ref of the blur value."
         }
       ],
       "returns": [],
@@ -2577,7 +2577,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props object or ref providing the background color."
         },
         {
           "name": "colorProps",
@@ -2586,7 +2586,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props object or ref providing the text color."
         },
         {
           "name": "name",
@@ -2595,7 +2595,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Key read on each props object; not needed when refs are passed."
         }
       ],
       "returns": [],
@@ -3878,7 +3878,7 @@
         "domain": "Chart",
         "icon": null,
         "description_key": null,
-        "description_fallback": "Resolves the `--origam-chart---animation-duration` inline style. Every `OrigamChart*.vue` used to write `` out['--origam-chart---animation-duration'] = `${props.animationDuration}ms` `` UNCONDITIONALLY. That looks harmless because `props.animationDuration` carries a `withDefaults()` default of `600`, but Vue resolves an UNSET prop to that default too — so the assignment fired on every render whether anything ever touched the prop or not, and an inline style ALWAYS outranks a `[data-theme] { --origam-chart---animation-duration: … }` rule set through the `vars`/`cssVars` escape hatch. The token was reachable in the generated CSS but never actually applied — the component itself permanently shadowed it. See #505.",
+        "description_fallback": "Returns the inline style carrying `--origam-chart---animation-duration`, set only when the prop was passed or its value differs from the static default, so that a theme stylesheet can otherwise set it.",
         "definition": null,
         "signature": "function useChartAnimationStyle(props: Pick<IChartBaseProps, 'animationDuration'>): ComputedRef<Record<string, string>>",
         "tag": null,
@@ -3905,7 +3905,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Chart props carrying `animationDuration`."
         }
       ],
       "returns": [],
@@ -4250,7 +4250,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Typography props applied to the chart title and subtitle."
         }
       ],
       "returns": [],
@@ -4568,7 +4568,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Template ref of the chart `<svg>`."
         }
       ],
       "returns": [],
@@ -4824,7 +4824,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Width and height used until the drawing surface is measured."
         },
         {
           "name": "options",
@@ -4833,7 +4833,7 @@
           "default_value": "{}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`aspectRatio` (height / width) keeps the drawing area at that ratio."
         }
       ],
       "returns": [],
@@ -5089,7 +5089,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`dataLength` returns the number of categories."
         }
       ],
       "returns": [
@@ -5967,7 +5967,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props carrying `contentDisplay` and `contentGap`."
         }
       ],
       "returns": [],
@@ -6035,7 +6035,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`id`, `overlaps` and `fullHeight` of the layout."
         }
       ],
       "returns": [],
@@ -6093,7 +6093,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "ARIA role of the rows of this list; inherited from the parent list when omitted."
         }
       ],
       "returns": [],
@@ -6277,7 +6277,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Feature name known to `useCssSupport`, or a raw `CSS.supports` query."
         },
         {
           "name": "options",
@@ -6286,7 +6286,7 @@
           "default_value": "{}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`defaultValue` is returned before mount; `false` by default."
         }
       ],
       "returns": [],
@@ -6341,7 +6341,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Transition props."
         }
       ],
       "returns": [],
@@ -6622,7 +6622,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Table props providing `items` and how to read them."
         },
         {
           "name": "columns",
@@ -6631,7 +6631,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Columns, used to extract one value per column."
         }
       ],
       "returns": [],
@@ -9632,7 +9632,7 @@
         "domain": "Commons",
         "icon": "mdi-ear-hearing",
         "description_key": "",
-        "description_fallback": "Forme courte : sans premier argument cible, attache sur `window` (ou ne fait rien en SSR, ou `window` n'existe pas). Voir la banniere de l'implementation ci-dessous pour le comportement complet.",
+        "description_fallback": "Short form: without a target as first argument, listens on `window`, and does nothing during SSR.",
         "definition": null,
         "signature": "// Overload 1 — explicit target\nfunction useEventListener(\n  target: MaybeRef<EventTarget | null | undefined>,\n  events: string | string[],\n  listeners: EventListener | EventListener[],\n  options?: AddEventListenerOptions\n): () => void\n\n// Overload 2 — window implicit target\nfunction useEventListener(\n  events: string | string[],\n  listeners: EventListener | EventListener[],\n  options?: AddEventListenerOptions\n): () => void",
         "tag": null,
@@ -10007,7 +10007,7 @@
           "default_value": null,
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`transform` maps an item before matching; `customKeyFilter` adds per-key filter functions."
         }
       ],
       "returns": [
@@ -10320,7 +10320,7 @@
           "default_value": "{}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default scroll options, merged with those of each call."
         }
       ],
       "returns": [
@@ -10705,7 +10705,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Items to group."
         },
         {
           "name": "groupBy",
@@ -10714,7 +10714,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Grouping keys."
         },
         {
           "name": "opened",
@@ -10723,7 +10723,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Ids of the expanded groups."
         }
       ],
       "returns": [],
@@ -10789,7 +10789,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Item props: `value`, `disabled` and `selectedClass`."
         },
         {
           "name": "injectKey",
@@ -10798,7 +10798,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Injection key of the parent group."
         },
         {
           "name": "required",
@@ -10807,7 +10807,7 @@
           "default_value": "true",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Throw when no parent group is found; `true` by default."
         }
       ],
       "returns": [],
@@ -10898,7 +10898,7 @@
         "domain": "Commons",
         "icon": null,
         "description_key": null,
-        "description_fallback": "Vue's `provide` / `inject` only crosses the ANCESTOR chain — two components declared as SIBLINGS under a common parent (e.g. the documented `<OrigamTabs>` / `<OrigamTabPanels>` usage, #441) can never `inject()` each other directly: the sibling never appears in either one's ancestor chain, so the lookup always resolves to `null`, no matter how the injection key is built.",
+        "description_fallback": "Finds the `useGroup` state of a sibling component under the same parent (such as `<OrigamTabs>` and `<OrigamTabPanels>`), which `inject` cannot reach. The returned ref is `null` until mount: read it inside a `computed`.",
         "definition": null,
         "signature": "function useGroupSiblingLink(ownKey: InjectionKey<IGroupProvide>, siblingKey: InjectionKey<IGroupProvide>): Ref<IGroupProvide | null>",
         "tag": null,
@@ -10925,7 +10925,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Injection key of the caller's own group."
         },
         {
           "name": "siblingKey",
@@ -10934,7 +10934,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Injection key of the sibling group to find."
         }
       ],
       "returns": [],
@@ -11197,7 +11197,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Header cell props providing the sort icons."
         }
       ],
       "returns": [],
@@ -11246,7 +11246,7 @@
         "domain": "NumberField",
         "icon": "mdi-timer-play-outline",
         "description_key": "",
-        "description_fallback": "`holdRepeat` / `holdDelay` accept `MaybeRefOrGetter<number>` (a plain number still works) and are read via `toValue()` inside `holdStart` — at the moment a NEW hold sequence begins — rather than once when `useHold()` itself is called. The caller (`OrigamNumberField.vue`) passes `() => props.holdRepeat` / `() => props.holdDelay`, so a prop change reaching the component after mount is honoured by the next press-and-hold, instead of being silently frozen for the component's whole lifetime (#487).",
+        "description_fallback": "Press-and-hold repetition: one step at once, then repeated steps. `holdRepeat` and `holdDelay` accept a number, a ref or a getter, and are read when a hold starts.",
         "definition": null,
         "signature": "function useHold(\n  { toggleUpDown }: { toggleUpDown: (increment: boolean) => void },\n  holdRepeat?: number,\n  holdDelay?: number\n): {\n  holdStart: (value: 'up' | 'down') => void\n  holdStop: () => void\n}",
         "tag": null,
@@ -11742,7 +11742,7 @@
         "domain": "Icon",
         "icon": null,
         "description_key": null,
-        "description_fallback": "⛔ issue #427 / #653 — shared accessibility contract for every icon leaf (`OrigamIcon`, `OrigamClassIcon`, `OrigamComponentIcon`, `OrigamLigatureIcon`). A glyph is decorative by default (`aria-hidden=\"true\"`).",
+        "description_fallback": "Accessibility contract shared by the icon components: an icon is hidden from assistive technologies unless a click listener is attached; in development, a clickable icon without an accessible name triggers a warning.",
         "definition": null,
         "signature": "function useIconAccessibility(): { isClickable: ComputedRef<boolean>; ariaHidden: ComputedRef<boolean>; hasAccessibleName: ComputedRef<boolean>; }",
         "tag": null,
@@ -11865,7 +11865,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon options, merged over the default MDI aliases."
         }
       ],
       "returns": [],
@@ -12429,7 +12429,7 @@
         "domain": "Commons",
         "icon": "mdi-page-layout-header-footer",
         "description_key": "",
-        "description_fallback": "⛔ RENOMME depuis `useLayout`, qui ECRASAIT le composable natif de Nuxt. Nuxt expose `useLayout` en auto-import (`#app/composables/layout`) ; le nôtre portant le même nom, c'est LE NOTRE QUI GAGNAIT et celui du framework qui était ignoré. Relevé sur le serveur de dev de l'utilisateur : WARN [NUXT_B6002] useLayout is already auto-imported by Nuxt as a built-in, and overriding it will likely cause issues. WARN Duplicated imports \"useLayout\", the one from \"#app/composables/layout\" has been ignored Ce n'était pas cosmétique : notre version LEVE une exception sans provider Origam, donc tout code Nuxt attendant `useLayout` plantait au lieu de recevoir le composable du framework. Le nom `useLayoutMain` dit ce qu'il fait — il expose la zone MAIN — et s'aligne sur `useLayoutItem`.",
+        "description_fallback": "Returns the main-area rectangle and styles of the nearest layout. Throws when no layout provider is found.",
         "definition": null,
         "signature": "function useLayout(): {\n  getLayoutItem: (id: string) => ILayoutItem | undefined\n  mainRect: ComputedRef<{ top: number; left: number; right: number; bottom: number }>\n  mainStyles: ComputedRef<CSSProperties>\n  mainId: ComputedRef<string>\n}",
         "tag": null,
@@ -12580,7 +12580,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Reactive description of the item: id, order, position, sizes and active state."
         }
       ],
       "returns": [],
@@ -12824,7 +12824,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Link and tag props: `href`, `to`, `exact` and `tag`."
         },
         {
           "name": "attrs",
@@ -12833,7 +12833,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component attributes, searched for a click listener."
         }
       ],
       "returns": [],
@@ -13397,7 +13397,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Throw when no locale instance is injected; `true` by default."
         }
       ],
       "returns": [
@@ -14637,7 +14637,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Location strategy props of the floating component."
         },
         {
           "name": "data",
@@ -14646,7 +14646,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state and elements used to position the content."
         }
       ],
       "returns": [],
@@ -15794,7 +15794,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Reactive layout settings such as the column count."
         }
       ],
       "returns": [
@@ -16383,7 +16383,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Id of the node; a unique one is generated when `undefined`."
         },
         {
           "name": "isGroup",
@@ -16392,7 +16392,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Whether the node can hold children."
         }
       ],
       "returns": [],
@@ -16586,7 +16586,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Opacity props, or a ref of the opacity value."
         }
       ],
       "returns": [],
@@ -17584,7 +17584,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Refs of the items, start and stop indexes and items per page."
         }
       ],
       "returns": [],
@@ -17928,7 +17928,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Reactive settings and hooks of the parallax, such as `easing` and `origin`."
         }
       ],
       "returns": [
@@ -18176,7 +18176,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props of the current component, used to type the keys."
         },
         {
           "name": "instanceLabel",
@@ -18185,7 +18185,7 @@
           "default_value": "'usePassedProps'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Name used in the error thrown outside a component setup."
         }
       ],
       "returns": [],
@@ -18865,7 +18865,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component name, used to build the menu id."
         },
         {
           "name": "label",
@@ -18874,7 +18874,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Getter of the dialog's accessible label."
         },
         {
           "name": "expanded",
@@ -18883,7 +18883,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Whether the menu is open."
         }
       ],
       "returns": [],
@@ -23092,7 +23092,7 @@
           "default_value": "getCurrentInstanceName()",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Class prefix; defaults to the current component name."
         }
       ],
       "returns": [],
@@ -23599,7 +23599,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Ref of the list that scrolls."
         },
         {
           "name": "textFieldRef",
@@ -23608,7 +23608,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Ref of the text field the list belongs to."
         }
       ],
       "returns": [],
@@ -23666,7 +23666,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Scroll strategy props of the floating component."
         },
         {
           "name": "data",
@@ -23675,7 +23675,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state and elements the strategy works on."
         }
       ],
       "returns": [],
@@ -24281,7 +24281,7 @@
           "default_value": "true",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Also add the matching text size utility class; `true` by default."
         }
       ],
       "returns": [
@@ -24907,7 +24907,7 @@
           "default_value": "SNACKBAR_GROUP_DEFAULT_ID",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Id of the snackbar group."
         }
       ],
       "returns": [],
@@ -24973,7 +24973,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Pauses the dismiss countdown."
         },
         {
           "name": "resume",
@@ -24982,7 +24982,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Resumes the dismiss countdown."
         }
       ],
       "returns": [],
@@ -25277,7 +25277,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props providing `customKeySort` compare functions."
         },
         {
           "name": "items",
@@ -25286,7 +25286,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Items to sort."
         },
         {
           "name": "sortBy",
@@ -25295,7 +25295,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Sort keys and their order."
         },
         {
           "name": "options",
@@ -25304,7 +25304,7 @@
           "default_value": null,
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Optional value transform, extra compare functions and sort locale."
         }
       ],
       "returns": [],
@@ -25513,7 +25513,7 @@
         "domain": "Commons",
         "icon": "mdi-layers-outline",
         "description_key": "",
-        "description_fallback": "⛔ ADR-005 — `disableGlobalStack` used to arrive as a plain `boolean` (`props.disableGlobalStack`, read once by the caller's setup() body). A value set via `theme.components['origam-overlay'].disableGlobalStack` is only patched onto `instance.props` in the `beforeCreate` hook the theme-props-resolver installs — a read taken before that hook runs (a plain top-level `const`) can never see it.",
+        "description_fallback": "Gives an overlay its place in the shared stack: a `z-index` above the previously opened one, and flags telling whether it is the top one.",
         "definition": null,
         "signature": "function useStack(\n  isActive: Readonly<Ref<boolean>>,\n  zIndex: Readonly<Ref<string | number>>,\n  disableGlobalStack: boolean\n): {\n  globalTop: Readonly<ShallowRef<boolean>>\n  localTop: ComputedRef<boolean>\n  stackStyles: ComputedRef<{ zIndex: number }>\n}",
         "tag": null,
@@ -25755,7 +25755,7 @@
           "default_value": "true",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Let the `status` prop override the colors; `true` by default."
         },
         {
           "name": "isPreset",
@@ -25764,7 +25764,7 @@
           "default_value": "() => false",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Tells whether a prop value comes from a variant preset."
         }
       ],
       "returns": [
@@ -26220,7 +26220,7 @@
         "domain": "Commons",
         "icon": null,
         "description_key": "",
-        "description_fallback": "`useHover` and `useActive` were the same algorithm written twice: 33 of their 49 lines were byte-identical once the domain word was normalised, and their config types (`IHoverState` / `IActiveState`) were already both aliases of `IStateEffectConfig`. This is the merge — one implementation, driven by `options.state` (`'hover' | 'active' | 'focus'`). `useFocus` was the third copy of the same pattern and is folded in too (#542): `focus` is called with `source: 'focused'` (the legacy prop) and emits `{name}--focused`.",
+        "description_fallback": "Drives the `hover`, `active` or `focus` state of a component. Its prop can be absent (the state is toggled by the component), `true` (forced on) or an object of overrides applied while it is on.",
         "definition": null,
         "signature": "function useStateFlag(props: object, options: IStateFlagOptions<S>): IStateFlagReturn",
         "tag": null,
@@ -26904,7 +26904,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Ref of the element to keep in view."
         },
         {
           "name": "isSticky",
@@ -26913,7 +26913,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Enables the sticky behaviour."
         },
         {
           "name": "layoutItemStyles",
@@ -26922,7 +26922,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Styles of the surrounding layout item, used for its top offset."
         }
       ],
       "returns": [
@@ -26976,7 +26976,7 @@
         "domain": "Commons",
         "icon": "mdi-code-tags",
         "description_key": "",
-        "description_fallback": "Serialises a reactive style bag into a scoped `#id { … }` rule and writes it into the document's ONE shared sheet (`shared-style-sheet.util.ts`, #1904), never into a `<style>` of its own: the tag count no longer grows with the number of instances. A rule with no declaration is not written.",
+        "description_fallback": "Serialises a reactive style object into a `#id { … }` rule, written into the one sheet shared by the document. A rule with no declaration is not written.",
         "definition": null,
         "signature": "function useStyle(\n  styles: ComputedRef,\n  uniq?: string,\n  name?: string\n): {\n  id: ComputedRef<string>\n  styleTagId: string\n  css: ShallowRef<string>\n  load: () => void\n  unload: () => void\n  isLoaded: Readonly<ShallowRef<boolean>>\n}\n\nfunction useStyleTag(\n  css: MaybeRef<string>,\n  options?: IStyleTagOptions\n): {\n  id: string\n  css: ShallowRef<string>\n  load: () => void\n  unload: () => void\n  isLoaded: Readonly<ShallowRef<boolean>>\n}",
         "tag": null,
@@ -28672,7 +28672,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS text of the `<style>` tag, plain or reactive."
         },
         {
           "name": "options",
@@ -28681,7 +28681,7 @@
           "default_value": "{}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`id`, `media`, `document`, `immediate` and `manual` settings."
         }
       ],
       "returns": [],
@@ -28851,7 +28851,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Ref of the field whose typography is measured."
         },
         {
           "name": "isOpen",
@@ -28860,7 +28860,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Open state of the teleported surface; measuring runs when it opens."
         },
         {
           "name": "extraVars",
@@ -28869,7 +28869,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Builds additional styles from the measured font size."
         },
         {
           "name": "measureSelector",
@@ -28878,7 +28878,7 @@
           "default_value": "TELEPORT_TYPOGRAPHY_MEASURE_SELECTOR",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Selector of the measured element inside the field."
         },
         {
           "name": "neutralFontSize",
@@ -28887,7 +28887,7 @@
           "default_value": "TELEPORT_TYPOGRAPHY_NEUTRAL_FONT_SIZE",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Font size meaning nothing needs to be copied."
         }
       ],
       "returns": [],
@@ -30990,7 +30990,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Typography props to translate."
         },
         {
           "name": "varPrefix",
@@ -30999,7 +30999,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component prefix of the emitted CSS variables."
         }
       ],
       "returns": [],
@@ -31497,7 +31497,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component name shown in the warning."
         },
         {
           "name": "prop",
@@ -31506,7 +31506,7 @@
           "default_value": null,
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Name of the prop that has no effect."
         },
         {
           "name": "reason",
@@ -31515,7 +31515,7 @@
           "default_value": null,
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Why the prop has no effect."
         },
         {
           "name": "isPassed",
@@ -31524,7 +31524,7 @@
           "default_value": null,
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Returns whether the prop was passed."
         }
       ],
       "returns": [],
@@ -32075,7 +32075,7 @@
         "domain": "Commons",
         "icon": null,
         "description_key": null,
-        "description_fallback": "Lets a component paint a variant preset at the weight of a stylesheet rule (#1027). `useStyle` writes a `#id` rule, which outranks every class: a preset sent there would beat the CSS a wrapper or an application puts on the button, which the variant's own rule never did.",
+        "description_fallback": "Paints a variant preset at the weight of a stylesheet rule, so that consumer CSS can still override it. Values coming from a prop, a theme or a state stay inline.",
         "definition": null,
         "signature": "function useVariantPreset(props: object, name?: string = getCurrentInstanceName()): { isPreset: (key: string) => boolean; toPresetStyles: (styles: unknown) => string[]; wasPropPassed: (key: string) => boolean; }",
         "tag": null,
@@ -32102,7 +32102,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component props."
         },
         {
           "name": "name",
@@ -32111,7 +32111,7 @@
           "default_value": "getCurrentInstanceName()",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Class prefix; defaults to the current component name."
         }
       ],
       "returns": [],
@@ -33524,7 +33524,7 @@
           "default_value": null,
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Transition props."
         }
       ],
       "returns": [],
