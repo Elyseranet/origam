@@ -104,6 +104,12 @@ describe('découpage des feuilles de jetons (#1911)', () => {
         expect(checked).toBeGreaterThan(0)
     })
 
+    it('un composant à préréglages ne tire pas les jetons des autres (#2081)', () => {
+        expect(index.headsFor(resolve(COMPONENTS, 'Btn/OrigamBtn.vue'))).toEqual(['btn', 'btn-group'])
+        expect(index.headsFor(resolve(COMPONENTS, 'Chip/OrigamChip.vue'))).not.toContain('kbd')
+        expect(index.headsFor(resolve(COMPONENTS, 'Field/OrigamField.vue'))).not.toContain('blockquote')
+    })
+
     it('les jetons que lit la feuille utilitaire restent dans la baseline (.origam--skeleton)', () => {
         const baselineNames = new Set(parseTokenSheet(index.baseline).flatMap((r) => r.decls.map(([n]) => n)))
         const declared = new Set(['light', 'dark'].flatMap((s) => parseTokenSheet(read(s)).flatMap((r) => r.decls.map(([n]) => n))))
