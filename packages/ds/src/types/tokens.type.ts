@@ -577,6 +577,8 @@ export type TTokenName =
   | '--origam-btn--warning---color'
   | '--origam-btn-group---border-color'
   | '--origam-btn-group---border-radius'
+  | '--origam-btn-group__btn---border-radius'
+  | '--origam-btn-group---height'
   | '--origam-btn-group---border-style'
   | '--origam-btn-group---border-width'
   | '--origam-btn__progress---linear-height'
