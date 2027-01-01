@@ -854,6 +854,8 @@
   --origam-btn-group---border-style: var(--origam-btn---border-style, solid);
   --origam-btn-group---border-color: var(--origam-btn---border-color, currentColor);
   --origam-btn-group---border-radius: var(--origam-btn---border-radius); /* #1555 #1875 — le rayon du bouton, une seule déclaration */
+  --origam-btn-group---height: initial; /* #2095 — initial : la taille (`size`) décide */
+  --origam-btn-group__btn---border-radius: 0; /* #2095 */
   --origam-card---display: block;
   --origam-card---overflow: hidden;
   --origam-card---overflow-wrap: break-word;

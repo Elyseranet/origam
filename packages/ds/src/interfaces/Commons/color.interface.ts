@@ -74,6 +74,11 @@ export interface IColorProps {
  * silent, and nothing in the type system reveals it.
  */
 export interface IBgColorProps {
+    /*********************************************************
+     * Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it.
+     * To paint the exact colour, pass a CSS colour to both: `:active="{ bgColor, color }"`. An intent
+     * (`'primary'`, …) keeps its darker active shade.
+     ********************************************************/
     bgColor?: TColor
 }
 

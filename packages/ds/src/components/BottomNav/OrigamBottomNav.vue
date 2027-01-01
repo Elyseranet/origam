@@ -77,7 +77,7 @@
 
 	import { convertToUnit, int, omitUndefined } from '../../utils/Commons/commons.util'
 
-	import { computed, ref, StyleValue, toRef } from 'vue'
+	import { computed, provide, ref, StyleValue, toRef } from 'vue'
 	import type { ComputedRef } from 'vue'
 
 	/*********************************************************
@@ -326,7 +326,15 @@
 		return props.items as Array<IBreadcrumbItemProps>
 	})
 
-	useGroup(props, ORIGAM_BTN_TOGGLE_KEY)
+	const group = useGroup(props, ORIGAM_BTN_TOGGLE_KEY)
+
+	/*********************************************************
+	 * aria-current (#2093)
+	 *
+	 * @description
+	 * Follows the selection (the router drives it for `to` links). A forced `active` is styling: never announced.
+	 ********************************************************/
+	provide(ORIGAM_BTN_TOGGLE_KEY, {...group, itemAria: selected => selected ? {'aria-current': 'page'} : undefined})
 
 	/*********************************************************
 	 * Class & Style

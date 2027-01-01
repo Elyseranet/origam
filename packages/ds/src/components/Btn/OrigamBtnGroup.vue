@@ -268,7 +268,8 @@
 			// border, exactly like a btn's own content sits inside its own
 			// border.
 			box-sizing: border-box;
-			height: calc(var(--origam-btn-group---height, 36px) + var(--origam-btn-group---density, 0px));
+			// #2095 — the size classes set `---size-height`, so that `---height` can be set from any rule or ancestor.
+			height: calc(var(--origam-btn-group---height, var(--origam-btn-group---size-height, 36px)) + var(--origam-btn-group---density, 0px));
 
 			// #1027 — what the `variant` preset paints (`useVariantPreset`); `initial`: not inherited.
 			--origam-btn-group---preset-background-color: initial;
@@ -339,23 +340,23 @@
 		// one — a themed `<origam-btn-toggle size="small">` must resolve to
 		// the exact height a standalone `size="small"` Btn does.
 		&--size-x-small {
-			--origam-btn-group---height: 20px;
+			--origam-btn-group---size-height: 20px;
 		}
 
 		&--size-small {
-			--origam-btn-group---height: 28px;
+			--origam-btn-group---size-height: 28px;
 		}
 
 		&--size-default {
-			--origam-btn-group---height: 36px;
+			--origam-btn-group---size-height: 36px;
 		}
 
 		&--size-large {
-			--origam-btn-group---height: 44px;
+			--origam-btn-group---size-height: 44px;
 		}
 
 		&--size-x-large {
-			--origam-btn-group---height: 52px;
+			--origam-btn-group---size-height: 52px;
 		}
 
 		// A btnGroup/btnToggle reads as ONE button with internal
@@ -386,7 +387,8 @@
 		:deep(.origam-btn) {
 			border-width: 0 !important;
 			border-style: none !important;
-			border-radius: 0 !important;
+			// #2095 — square by default; the group clips them to its own curvature.
+			border-radius: var(--origam-btn-group__btn---border-radius, 0) !important;
 			box-shadow: none !important;
 			// `auto` releases the child's own explicit height so
 			// `align-items: stretch` fills the group's content box —
