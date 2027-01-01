@@ -1,12 +1,22 @@
 import { LITE_THEME_STYLE_SELECTOR } from '../../consts/Commons/lite-tokens.const'
 
 /*********************************************************
- * keepThemeStylesLast (#1911)
+ * keepThemeStylesLast
  *
  * @description
- * In Nuxt `lite` a component's token block arrives with its chunk, AFTER the runtime theme `<style>` blocks. A sheet selector and a theme selector of equal specificity (`[data-mode="light"]` vs a sub-tree brand `[data-theme="X"]`, both (0,1,0)) are then decided by source order, and the sheet wins: measured, a brand's `--origam-btn---box-shadow-elevated` was lost on a lazy route.
- * @description
- * Full mode loads every token in the entry sheet, before the themes. This observer restores that order: whenever another stylesheet joins `<head>`, the theme blocks move back to the end. Moving a `<style>` re-parses its text, no network.
+ * Keeps the theme `<style>` blocks at the end of `<head>` when
+ * stylesheets are added later, so theme overrides still win. Returns
+ * the observer.
+ *
+ * @param doc Document to observe.
+ * @returns The observer, to disconnect when done.
+ *
+ * @remarks
+ * In Nuxt `lite` a component's token block arrives with its chunk, after the
+ * theme blocks; equal-specificity selectors (`[data-mode="light"]` and a
+ * sub-tree `[data-theme="X"]`) then let the sheet win over the brand. Full
+ * mode loads all tokens before the themes. Moving a `<style>` re-parses it,
+ * no network.
  ********************************************************/
 export function keepThemeStylesLast (doc: Document): MutationObserver {
     const isOtherSheet = (node: Node) => node instanceof doc.defaultView!.HTMLElement

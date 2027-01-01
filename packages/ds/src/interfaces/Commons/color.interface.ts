@@ -23,6 +23,12 @@ import type { TColor } from '../../types/Commons/color.type'
  *     <Btn :active="{ color: 'success' }" />         (was active-color)
  */
 export interface IColorProps {
+    /*********************************************************
+     * color
+     *
+     * @description
+     * Color of the component: an intent or a CSS colour.
+     ********************************************************/
     color?: TColor
 }
 
@@ -104,5 +110,11 @@ export interface IBgColorProps {
  * `src/utils/Commons/color.util.ts`. Removal targeted for v3.0.0.
  */
 export interface IAccentColorProps {
+    /*********************************************************
+     * accentColor
+     *
+     * @description
+     * Accent color of the component.
+     ********************************************************/
     accentColor?: TColor
 }

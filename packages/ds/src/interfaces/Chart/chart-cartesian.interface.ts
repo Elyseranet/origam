@@ -110,19 +110,8 @@ export interface IChartCartesianProps extends IChartBaseProps {
      * zoomResetLabel
      *
      * @description
-     * Name of the "Reset zoom" control shown when `zoomable` is active
-     * and the plot is currently zoomed. Drives BOTH the `aria-label`
-     * and the VISIBLE text of the button — until #764 the visible text
-     * was a hardcoded English literal, so a French consumer read
-     * "Reset zoom" on a control whose accessible name already said
-     * "Réinitialiser le zoom".
-     * Carries a locale key, not final text — it is resolved through the
-     * DS `t()` mechanism. Defaults to `'origam.chart.zoom.reset_aria_label'`
-     * (#477).
-     * @description
-     * A raw string that matches no key is returned unchanged, so
-     * `zoomResetLabel="Reset the view"` still works for consumers who
-     * prefer to translate on their side.
+     * Text and accessible name of the button that resets the zoom: a translation key
+     * or plain text. Defaults to a localised label.
      ********************************************************/
     zoomResetLabel?: string
     /**

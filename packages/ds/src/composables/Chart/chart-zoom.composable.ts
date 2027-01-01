@@ -5,7 +5,7 @@ import {
     CHART_ZOOM_WHEEL_STEP
 } from '../../consts/Chart/chart-cartesian.const'
 
-/**
+/*********************************************************
  * Manages interactive zoom and pan state for `<OrigamChartCartesian>` as a closed range of
  * category indices, kept inside clamping invariants.
  *
@@ -80,7 +80,9 @@ import {
  * panBy(1) // now shows [3, 6]
  * </script>
  * ```
- */
+ *
+ * @param options `dataLength` returns the number of categories.
+ ********************************************************/
 export function useChartZoom(options: { dataLength: () => number }) {
     const zoomStart = ref<number>(0)
     const zoomEnd = ref<number>(Infinity)

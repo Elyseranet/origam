@@ -4443,6 +4443,7 @@
     },
     "reference": {
         "row_list": {
+            "embedded_svg": "(SVG intégré)",
             "required": "requis",
             "copy_label": "Copier",
             "copied_label": "Copié",

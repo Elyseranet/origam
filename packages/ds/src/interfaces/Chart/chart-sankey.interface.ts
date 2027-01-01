@@ -122,9 +122,13 @@ export type IChartSankeyEmits = IChartBaseEmits
 
 /** Slot signatures exposed by `<OrigamChartSankey>`. */
 export interface IChartSankeySlots extends IChartBaseSlots {
-    /**
-     * Replace the label rendered beside each node.
-     */
+    /*********************************************************
+     * node-label
+     *
+     * @description
+     * Replaces the label of each node. Receives its name, value, formatted value,
+     * colour and column.
+     ********************************************************/
     'node-label'?: (bindings: {
         name: string
         value: number

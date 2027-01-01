@@ -1,8 +1,9 @@
-/**
- * Top-level view modes supported by `<OrigamCalendar>`. See
- * `TCalendarView` (types/Calendar/calendar.type.ts) for the per-value
- * rendering rationale.
- */
+/*********************************************************
+ * CALENDAR_VIEW
+ *
+ * @description
+ * Top-level view modes of `<OrigamCalendar>`: month, week, day or agenda.
+ ********************************************************/
 export enum CALENDAR_VIEW {
     MONTH = 'month',
     WEEK = 'week',

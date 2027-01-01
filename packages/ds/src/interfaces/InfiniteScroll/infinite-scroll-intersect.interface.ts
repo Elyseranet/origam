@@ -21,6 +21,13 @@ export interface IInfiniteScrollIntersectProps extends ICommonsComponentProps {
 /** Emits fired by `<OrigamInfiniteScrollIntersect>` — the lower-level
  *  sentinel that just bubbles its IntersectionObserver entries. */
 export interface IInfiniteScrollIntersectEmits {
+    /*********************************************************
+     * intersect
+     *
+     * @description
+     * Fired each time the sentinel's IntersectionObserver entry changes. Carries the side and the current
+     * isIntersecting state.
+     ********************************************************/
     (e: 'intersect', value: { isIntersecting: boolean, side: TInfiniteScrollSide }): void
 }
 

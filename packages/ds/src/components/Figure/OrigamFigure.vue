@@ -29,6 +29,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamFigure
+	 *
+	 * @description
+	 * `<figure>` with its media and an optional caption, placed above or
+	 * below.
+	 ********************************************************/
+
 	import { computed, StyleValue, toRef, useSlots } from 'vue'
 
 	import { useBorder } from '../../composables/Commons/border.composable'

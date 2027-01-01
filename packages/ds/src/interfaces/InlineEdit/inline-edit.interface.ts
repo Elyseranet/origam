@@ -280,6 +280,13 @@ export interface IUseInlineEditOptions {
      * free of `useLocale()`, and therefore usable without `createOrigam()`.
      */
     validate?: TInlineEditValidator
+    /*****************************************************
+     * invalidMessage
+     *
+     * @description
+     * Error message used when a validator rejects a value without giving its
+     * own.
+     ****************************************************/
     invalidMessage?: string
     /**
      * Strip surrounding whitespace before running the validator and

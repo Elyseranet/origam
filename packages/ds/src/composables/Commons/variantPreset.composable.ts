@@ -9,23 +9,27 @@ import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.u
  * useVariantPreset
  *
  * @description
+ * Paints a variant preset at the weight of a stylesheet rule, so that consumer CSS can still override
+ * it. Values coming from a prop, a theme or a state stay inline.
+ *
+ * @remarks
  * Lets a component paint a variant preset at the weight of a stylesheet rule
  * (#1027). `useStyle` writes a `#id` rule, which outranks every class: a
  * preset sent there would beat the CSS a wrapper or an application puts on
  * the button, which the variant's own rule never did.
  *
- * @description
  * `toPresetStyles` renames each declaration that carries a preset value to
  * `--{name}---preset-{property}`, which the component's base rule reads. A
  * declaration that comes from an explicit prop, a theme or a state override
  * is left alone and stays inline.
  *
- * @description
  * `isPreset(key)`: nobody passed that prop, so its value is the preset's.
  *
- * @description
  * A preset `tonal` paints a fill and a text derived from an intent, which no
  * prop value holds: both follow the preset unless their prop was passed.
+ *
+ * @param props Component props.
+ * @param name Class prefix; defaults to the current component name.
  ********************************************************/
 export function useVariantPreset (props: object, name = getCurrentInstanceName()) {
     const wasPropPassed = usePassedProps(props)

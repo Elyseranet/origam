@@ -37,6 +37,11 @@ import { warnUnsupportedProp } from '../../utils/Commons/color.util'
  * #1483 — l'evaluation attend `onBeforeMount` : setup() s'execute AVANT le
  * `beforeCreate` ou le resolveur de theme (ADR-005) ecrit `instance.props`,
  * donc une valeur posee par `theme.components` n'y serait jamais vue.
+ *
+ * @param component Component name shown in the warning.
+ * @param prop Name of the prop that has no effect.
+ * @param reason Why the prop has no effect.
+ * @param isPassed Returns whether the prop was passed.
  ********************************************************/
 export function useUnsupportedProp (
     component: string,

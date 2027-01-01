@@ -26,6 +26,9 @@ import { filterItems } from '../../utils/Commons/filters.util'
  * (ex. un champ derive) plutot que l'item brut, et `options.customKeyFilter`
  * se fusionne PAR-DESSUS `props.customKeyFilter` — la valeur passee en
  * options gagne sur celle de la prop en cas de cle en commun.
+ *
+ * @param options `transform` maps an item before matching;
+ * `customKeyFilter` adds per-key filter functions.
  ********************************************************/
 export function useFilter<T extends IInternalItem> (
     props: IFiltersProps,

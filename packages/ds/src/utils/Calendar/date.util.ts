@@ -121,10 +121,13 @@ export function formatTime (date: Date, format: '12h' | '24h', locale?: string):
     return new Intl.DateTimeFormat(locale, options).format(date)
 }
 
-/**
+/*********************************************************
  * Locale-aware date formatter. Thin wrapper over `Intl.DateTimeFormat`
  * — kept here so callers don't have to repeat the locale fallback.
- */
+ *
+ * @param date Date to format.
+ * @param options `Intl.DateTimeFormat` options.
+ ********************************************************/
 export function formatDate (date: Date, locale: string, options: Intl.DateTimeFormatOptions): string {
     return new Intl.DateTimeFormat(locale, options).format(date)
 }

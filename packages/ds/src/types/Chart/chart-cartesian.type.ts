@@ -21,4 +21,10 @@ import { CHART_CARTESIAN_KIND } from '../../enums/Chart/chart-cartesian.enum'
  */
 export type TChartCartesianKind = `${CHART_CARTESIAN_KIND}`
 
+/*********************************************************
+ * TOrigamChartCartesian
+ *
+ * @description
+ * Instance type of `<OrigamChartCartesian>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamChartCartesian = InstanceType<typeof OrigamChartCartesian>

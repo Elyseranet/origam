@@ -1,8 +1,10 @@
-/**
- * Animation strategy applied to the background painted under the
- * `background-clip: text` mask of `<OrigamTextMask>`. See
- * `TTextMaskAnimation` for the per-value rationale.
- */
+/*********************************************************
+ * TEXT_MASK_ANIMATION
+ *
+ * @description
+ * Animation of the background painted inside the text of `<OrigamTextMask>`:
+ * pan, rotate, pulse or zoom.
+ ********************************************************/
 export enum TEXT_MASK_ANIMATION {
     PAN = 'pan',
     ROTATE = 'rotate',

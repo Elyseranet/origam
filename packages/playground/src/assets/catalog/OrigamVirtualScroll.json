@@ -32,6 +32,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -74,6 +75,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "height",
       "source": "types"
     },
     {
@@ -87,6 +89,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxHeight",
       "source": "types"
     },
     {
@@ -100,6 +103,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxWidth",
       "source": "types"
     },
     {
@@ -113,6 +117,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minHeight",
       "source": "types"
     },
     {
@@ -126,6 +131,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minWidth",
       "source": "types"
     },
     {
@@ -139,6 +145,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "width",
       "source": "types"
     },
     {
@@ -183,12 +190,14 @@
       "name": "item",
       "label": "item",
       "slotPropsType": "IVirtualScrollFallbackItemSlotProps",
+      "description": "item",
       "source": "types"
     },
     {
       "name": "item.renderless",
       "label": "item.renderless",
       "slotPropsType": "IVirtualScrollRenderlessFallbackItemSlotProps",
+      "description": "item.renderless",
       "source": "types"
     }
   ],

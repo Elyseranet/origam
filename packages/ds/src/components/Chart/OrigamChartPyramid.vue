@@ -159,6 +159,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamChartPyramid
+	 *
+	 * @description
+	 * Funnel or pyramid chart: one series drawn as stacked trapezoid
+	 * slices sized by value.
+	 ********************************************************/
+
 	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,

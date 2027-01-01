@@ -8,10 +8,22 @@ export interface IColorPickerCanvasProps extends ICommonsComponentProps, IDimens
     colorHsv?: THSVA | null
     disabled?: boolean
     dotSize?: string | number
+    /*********************************************************
+     * ariaLabel
+     *
+     * @description
+     * Accessible name of the colour area.
+     ********************************************************/
     ariaLabel?: string
 }
 
 /** Emits fired by `<OrigamColorPickerCanvas>` — drag/click updates the HSVA. */
 export interface IColorPickerCanvasEmits extends IColorHsvEmits {}
 
+/*********************************************************
+ * IColorPickerCanvasSlots
+ *
+ * @description
+ * `<OrigamColorPickerCanvas>` has no slot.
+ ********************************************************/
 export interface IColorPickerCanvasSlots {}

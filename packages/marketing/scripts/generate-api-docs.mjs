@@ -75,6 +75,7 @@ import { DocEntry, DocSyncRun } from '../src/server/db/entities/index.ts'
 import { fixtureHash, syncDocCategories, syncFixtures, writeMeta } from '../src/utils/doc-fixture-sync.util.ts'
 import { parseSamplePercent, sampleFixtureRecords } from '../src/utils/doc-fixture-sample.util.ts'
 import { jsDocLede } from '../src/utils/jsdoc-block.util.ts'
+import { parseBorrowed, serializeBorrowed } from '../src/utils/jsdoc-borrow.util.ts'
 import { ROLLBACK, RESYNC_POLICY, FILE_DOMAINS } from '../src/consts/doc-sync.const.ts'
 
 const { getInternalComponentNames, pascalToKebab } = await import(
@@ -96,6 +97,9 @@ const samplePercent = parseSamplePercent(sampleRaw ?? process.env[DB_ENV.SEED_SA
 
 const mktConsts = path.join(repoRoot, 'packages', 'marketing', 'src', 'consts')
 const mktSeed   = path.join(repoRoot, 'packages', 'marketing', 'src', 'assets', 'seed')
+// Written by the re-sync only, read by nothing at runtime (#1687).
+const borrowedPath = path.join(mktSeed, 'jsdoc-borrowed.json')
+const borrowed = parseBorrowed(fs.existsSync(borrowedPath) ? fs.readFileSync(borrowedPath, 'utf-8') : '')
 
 const blank = () => ({ created: 0, updated: 0, unchanged: 0, orphaned: 0 })
 const add = (a, b) => { a.created += b.created; a.updated += b.updated; a.unchanged += b.unchanged; a.orphaned += b.orphaned }
@@ -250,7 +254,7 @@ async function runResync (manager) {
                 }
             }
             const record = mapDoc(kind, doc)
-            const r = await ingestSrc(manager, record, opts)
+            const r = await ingestSrc(manager, record, { ...opts, borrowed })
             add(c, r); add(total, r)
             if (verboseFlag) console.log(`  ${kind}/${record.entry.slug}: +${r.created} ~${r.updated} =${r.unchanged} ⌀${r.orphaned}`)
         }
@@ -360,6 +364,7 @@ async function runDb () {
     )
 
     if (!checkFlag) {
+        if (!seedFlag) fs.writeFileSync(borrowedPath, serializeBorrowed(borrowed))
         await recordRun(db, { domain: domainArg, counts, status: 'success' })
         if (seedFlag) await recordSeedMeta(db)
         await reportKindCounts(db)

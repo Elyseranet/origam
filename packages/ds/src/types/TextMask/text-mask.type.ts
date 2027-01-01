@@ -1,6 +1,12 @@
 import OrigamTextMask from '../../components/TextMask/OrigamTextMask.vue'
 import { TEXT_MASK_ANIMATION } from '../../enums/TextMask/text-mask.enum'
 
+/*********************************************************
+ * TOrigamTextMask
+ *
+ * @description
+ * Instance type of `<OrigamTextMask>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamTextMask = InstanceType<typeof OrigamTextMask>
 
 

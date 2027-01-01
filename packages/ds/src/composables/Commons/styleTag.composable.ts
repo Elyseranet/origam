@@ -24,6 +24,10 @@ let _id = 0
  * with the reactive `css` source. `useStyle` (own file) builds a
  * per-instance rule ON TOP of this primitive rather than duplicating
  * the head-injection logic.
+ *
+ * @param css CSS text of the `<style>` tag, plain or reactive.
+ * @param options `id`, `media`, `document`, `immediate` and `manual`
+ * settings.
  ********************************************************/
 export function useStyleTag (
     css: MaybeRef<string>,

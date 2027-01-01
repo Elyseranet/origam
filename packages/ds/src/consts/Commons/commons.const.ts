@@ -35,13 +35,14 @@ export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
  * REDUCED_MOTION_ANIMATION_DURATION
  *
  * @description
- * The WAAPI (`el.animate()`) twin of the `0.01ms` duration every
- * `@include ds.ds-reduced-motion { transition-duration: 0.01ms !important }`
- * block in the DS's SCSS uses (see `assets/scss/_helpers.scss`). Kept as a
- * near-zero duration rather than `0` on purpose: `Animation.finished` must
- * keep resolving so `done()` callbacks in Vue `<transition>` hooks still
- * fire — skipping `el.animate()` outright (as a naive "respect reduced
- * motion" fix would) leaves any code awaiting `.finished` hanging forever.
+ * Animation duration, in milliseconds, used when the user prefers
+ * reduced motion. Not `0`, so that end-of-animation callbacks still
+ * fire.
+ *
+ * @remarks
+ * The `el.animate()` twin of the `0.01ms` duration of the reduced-motion
+ * SCSS blocks. Skipping `el.animate()` instead would leave code awaiting
+ * `.finished` (Vue transition `done()`) hanging.
  ********************************************************/
 export const REDUCED_MOTION_ANIMATION_DURATION = 0.01
 
@@ -49,14 +50,12 @@ export const REDUCED_MOTION_ANIMATION_DURATION = 0.01
  * NAME_ATTR_TAGS
  *
  * @description
- * The elements the HTML Living Standard allows a `name` content
- * attribute on. Any other element — `<label>`, `<div>`, `<span>`, … —
- * only accepts global attributes, so a bound `name` lands in the DOM,
- * is ignored by the browser, and fails W3C validation on every page
- * that renders it (issue #458).
- * @description
- * Components whose `tag` is consumer-controlled must gate the binding
- * on this set rather than emitting `name` unconditionally.
+ * HTML elements that accept a `name` attribute; components with a
+ * configurable `tag` only set `name` on these.
+ *
+ * @remarks
+ * On other elements the browser ignores `name` and the page fails W3C
+ * validation.
  ********************************************************/
 export const NAME_ATTR_TAGS: ReadonlySet<string> = new Set([
     'button',
@@ -69,14 +68,16 @@ export const NAME_ATTR_TAGS: ReadonlySet<string> = new Set([
 ])
 
 /*********************************************************
- * INTERNAL_COMPONENTS (#1249)
+ * INTERNAL_COMPONENTS
  *
  * @description
- * Components that exist as `.vue` files but are NOT part of the public catalogue: never exported,
- * never documented, never in the playground. The ONE list read by every tool that enumerates
- * `components/**\/*.vue` as the public surface (guards, doc sync extractor, playground catalogue).
- * `scripts/guards/lib/components.mjs` reads this array literal as text: keep it a plain array of
- * string literals.
+ * Components that are internal building blocks and not part of the
+ * public catalog.
+ *
+ * @remarks
+ * Never exported, documented or shown in the playground. Every tool that
+ * lists components reads this; `scripts/guards/lib/components.mjs` parses
+ * the array literal as text, so keep it a plain array of string literals.
  ********************************************************/
 export const INTERNAL_COMPONENTS = [
     'OrigamListItemWrapper',
@@ -89,13 +90,16 @@ export const INTERNAL_COMPONENTS = [
 ] as const
 
 /*********************************************************
- * BASE_COMPONENTS (#1716)
+ * BASE_COMPONENTS
  *
  * @description
- * Foundation bricks other families build on, keyed by the module each one is the BASE of (ADR-006
- * taxonomy). Classification only: no file moves before the 3.0.0 split (#1708). Not a global
- * "commons": each brick belongs to its target module. Re-derived by
- * `TU/origam/base-components-1716.spec.ts`, which fails if this drifts.
+ * Foundation components of each module, on which its other
+ * components are built.
+ *
+ * @remarks
+ * Classification only (ADR-006 taxonomy): each brick belongs to its target
+ * module, not to a global commons. `TU/origam/base-components-1716.spec.ts`
+ * re-derives the list and fails if it drifts.
  ********************************************************/
 export const BASE_COMPONENTS: Record<TComponentModule, readonly string[]> = {
     core: [],

@@ -13,5 +13,12 @@
  * symbols in this file that were NOT transverse.
  ********************************************************/
 export interface ILazyProps {
+    /*********************************************************
+     * eager
+     *
+     * @description
+     * Renders the content at once and keeps it, instead of waiting for the first
+     * opening.
+     ********************************************************/
     eager?: boolean
 }

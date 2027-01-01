@@ -9,14 +9,21 @@ import OrigamChartWordCloud from '../../components/Chart/OrigamChartWordCloud.vu
  */
 export type TChartWordCloudRotation = `${CHART_WORD_CLOUD_ROTATION}`
 
+/*********************************************************
+ * TOrigamChartWordCloud
+ *
+ * @description
+ * Instance type of `<OrigamChartWordCloud>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamChartWordCloud = InstanceType<typeof OrigamChartWordCloud>
 
-/**
- * Raw datum shape accepted from `series[0].data` before placement.
- * Moved out of `OrigamChartWordCloud.vue` (was a `type` declared
- * inside the `placedWords` computed) so the `.vue` file only imports
- * it, per the "no declarations in .vue" rule.
- */
+/*********************************************************
+ * TChartWordCloudRawDatum
+ *
+ * @description
+ * Word accepted in `series[0].data` of `<OrigamChartWordCloud>`: its text,
+ * weight and optional colour.
+ ********************************************************/
 export type TChartWordCloudRawDatum = {
     text: string
     value: number

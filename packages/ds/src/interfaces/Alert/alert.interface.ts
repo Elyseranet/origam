@@ -48,8 +48,32 @@ export interface IAlertEmits extends ICommonsComponentEmits, IClickCloseEmits, I
 export interface IAlertSlots extends IAdjacentSlots {
     /** Overrides the whole prepend/content/append layout. */
     wrapper?: () => any
+    /*********************************************************
+     * title
+     *
+     * @description
+     * Replaces the title.
+     ********************************************************/
     title?: () => any
+    /*********************************************************
+     * text
+     *
+     * @description
+     * Replaces the text.
+     ********************************************************/
     text?: () => any
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Content placed after the text.
+     ********************************************************/
     default?: () => any
+    /*********************************************************
+     * close
+     *
+     * @description
+     * Replaces the close button.
+     ********************************************************/
     close?: () => any
 }

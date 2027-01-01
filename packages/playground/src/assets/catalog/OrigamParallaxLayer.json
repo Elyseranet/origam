@@ -48,7 +48,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "mouseX / mouseY",
+      "description": "mouseX",
       "source": "types"
     },
     {
@@ -59,6 +59,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
+      "description": "mouseY",
       "source": "types"
     },
     {
@@ -80,6 +81,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -120,6 +122,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     }
   ],
@@ -129,6 +132,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
+      "description": "default",
       "source": "types"
     }
   ],

@@ -18,12 +18,15 @@ export const MDI: IIconSet = {
 }
 
 /*********************************************************
- * MDI_CORE_ALIASES (#1384)
+ * MDI_CORE_ALIASES
  *
  * @description
- * The ~45 semantic aliases (`$loading`, `$close`, ...) the components rely on.
+ * Semantic icon aliases (`$close`, `$loading`, ...) used by the
+ * components, mapped to Material Design Icons.
+ *
+ * @remarks
  * Kept apart from the 7 000-entry `MDI_ICONS` enum so the lightweight entry
- * (`createOrigamCore`) can carry them without the enum.
+ * (`createOrigamCore`) carries them without it.
  *
  * The four statuses are set by the components themselves (`useStatus`): they are
  * SVG paths so they show without the MDI font (#2098). Paths from @mdi/js 7.4.47

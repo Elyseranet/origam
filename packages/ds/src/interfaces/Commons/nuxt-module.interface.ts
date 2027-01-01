@@ -124,18 +124,15 @@ export interface IOrigamNuxtModuleOptions {
     includeUtilities?: boolean
 
     /*********************************************************
-     * lite (#1384)
+     * lite
      *
      * @description
-     * Build the app with `createOrigamCore` instead of `createOrigam`: no `import *` of the components and directives, no MDI stylesheet. Themes, PROPS-FIRST, locale, display and SSR styles are unchanged; components come from Nuxt's on-demand auto-import, so only the ones a template uses are bundled.
-     * @description
-     * The icons components set themselves are embedded SVG. To use your own `mdi-*` names, add `@mdi/font/css/materialdesignicons.css` to `css` yourself, or pass SVG icons.
-     * @description
-     * #1911 — the entry stylesheet carries only the baseline tokens (semantic, primitive, and the component tokens the utilities sheet reads); each origam component brings its own component tokens with it, found in its SFC and in the DS modules it imports.
-     * @description
-     * Consequence: application CSS that reads a component token (`var(--origam-card---padding)`) on a page that never renders that component gets nothing, and its `var()` fallback applies. List the family in `lite: { includeTokens: ['card'] }` to keep it in the entry stylesheet; an unknown family fails the build.
-     * @description
-     * #1130 — `lite` is the DEFAULT. Set `lite: false` to get the previous full build: every component, every directive (globally registered) and the MDI stylesheet in the entry.
+     * Builds the app with `createOrigamCore` (default `true`): only the components the
+     * templates use are bundled, and each one brings its own tokens. Icons that components set
+     * themselves are embedded SVG; to use your own `mdi-*` names, add the MDI stylesheet to `css`. App CSS that reads the
+     * token of a component never rendered on the page gets its `var()` fallback,
+     * unless the family is listed in `lite.includeTokens`. Set `false` to register
+     * every component and directive and load the MDI stylesheet.
      *
      * @default true
      ********************************************************/
@@ -174,13 +171,63 @@ export interface IOrigamNuxtRuntimeConfig {
      * from this payload.
      */
     themes: IOrigamTheme[]
+    /*********************************************************
+     * defaultTheme
+     *
+     * @description
+     * Theme applied when no theme cookie is set; `'auto'` renders no `data-theme`
+     * attribute.
+     ********************************************************/
     defaultTheme: string
+    /*********************************************************
+     * modes
+     *
+     * @description
+     * Colour modes accepted when resolving the active mode.
+     ********************************************************/
     modes: string[]
+    /*********************************************************
+     * defaultMode
+     *
+     * @description
+     * Colour mode applied when no mode cookie is set; `'auto'` follows the system
+     * preference.
+     ********************************************************/
     defaultMode: string
+    /*********************************************************
+     * cookieName
+     *
+     * @description
+     * Name of the cookie that stores the chosen theme.
+     ********************************************************/
     cookieName: string
+    /*********************************************************
+     * modeCookieName
+     *
+     * @description
+     * Name of the cookie that stores the chosen colour mode.
+     ********************************************************/
     modeCookieName: string
+    /*********************************************************
+     * cookieMaxAge
+     *
+     * @description
+     * Lifetime of both cookies, in seconds.
+     ********************************************************/
     cookieMaxAge: number
+    /*********************************************************
+     * locale
+     *
+     * @description
+     * Locale options passed to `createOrigam` by the plugins.
+     ********************************************************/
     locale?: ILocaleOptions
+    /*********************************************************
+     * icons
+     *
+     * @description
+     * Icon options passed to `createOrigam` by the plugins.
+     ********************************************************/
     icons?: TNuxtIconOptions
     /*********************************************************
      * lite (#1911)
@@ -195,13 +242,23 @@ export interface IOrigamNuxtRuntimeConfig {
  * IOrigamNuxtProvide
  *
  * @description
- * Shape of what the Nuxt plugins `provide` under `nuxtApp.$origam`.
- * @description
- * `mode` is `'auto'` when the colour mode is NOT pinned (#1103), otherwise the
- * pinned concrete mode.
+ * Object the Nuxt plugins expose as `nuxtApp.$origam`. Its `mode` is `'auto'` while no
+ * colour mode is pinned.
  ********************************************************/
 export interface IOrigamNuxtProvide {
+    /*********************************************************
+     * theme
+     *
+     * @description
+     * Active theme.
+     ********************************************************/
     theme: TTheme
+    /*********************************************************
+     * mode
+     *
+     * @description
+     * Active colour mode, or `'auto'`.
+     ********************************************************/
     mode: TMode
 }
 
@@ -214,5 +271,12 @@ export interface IOrigamNuxtProvide {
  * `includeTokens`: component token families (the prefix after `--origam-`: `'card'`, `'btn-group'`) kept in the entry stylesheet even when no rendered component reads them. An unknown family fails the build and lists the valid names.
  ********************************************************/
 export interface IOrigamLiteOptions {
+    /*********************************************************
+     * includeTokens
+     *
+     * @description
+     * Component token families, such as `'card'` or `'btn-group'`, kept in the entry
+     * stylesheet. An unknown name fails the build.
+     ********************************************************/
     includeTokens?: string[]
 }

@@ -23,6 +23,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "retainFocus",
       "source": "types"
     },
     {
@@ -63,6 +64,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -102,6 +104,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "absolute",
       "source": "types"
     },
     {
@@ -112,6 +115,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "closeOnBack",
       "source": "types"
     },
     {
@@ -125,6 +129,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "contentClass",
       "source": "types"
     },
     {
@@ -135,6 +140,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "contentProps",
       "source": "types"
     },
     {
@@ -145,6 +151,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -155,6 +162,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "noClickAnimation",
       "source": "types"
     },
     {
@@ -165,6 +173,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "modelValue",
       "source": "types"
     },
     {
@@ -179,6 +188,7 @@
       "defaultValue": 2400,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "zIndex",
       "source": "types"
     },
     {
@@ -189,6 +199,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disableGlobalStack",
       "source": "types"
     },
     {
@@ -199,6 +210,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "persistent",
       "source": "types"
     },
     {
@@ -212,6 +224,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "height",
       "source": "types"
     },
     {
@@ -225,6 +238,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxHeight",
       "source": "types"
     },
     {
@@ -238,6 +252,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxWidth",
       "source": "types"
     },
     {
@@ -251,6 +266,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minHeight",
       "source": "types"
     },
     {
@@ -264,6 +280,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minWidth",
       "source": "types"
     },
     {
@@ -277,6 +294,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "width",
       "source": "types"
     },
     {
@@ -287,6 +305,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "target",
       "source": "types"
     },
     {
@@ -297,6 +316,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "activator",
       "source": "types"
     },
     {
@@ -307,6 +327,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "activatorProps",
       "source": "types"
     },
     {
@@ -318,6 +339,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "openOnClick",
       "source": "types"
     },
     {
@@ -328,6 +350,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "openOnContextMenu",
       "source": "types"
     },
     {
@@ -338,6 +361,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "openOnHover",
       "source": "types"
     },
     {
@@ -348,6 +372,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "openOnFocus",
       "source": "types"
     },
     {
@@ -358,6 +383,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "closeOnContentClick",
       "source": "types"
     },
     {
@@ -371,6 +397,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "closeDelay",
       "source": "types"
     },
     {
@@ -384,6 +411,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "openDelay",
       "source": "types"
     },
     {
@@ -394,6 +422,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "locationStrategy",
       "source": "types"
     },
     {
@@ -424,6 +453,7 @@
         "right center"
       ],
       "control": "select",
+      "description": "location",
       "source": "alias"
     },
     {
@@ -435,6 +465,7 @@
       "defaultValue": "center center",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "origin",
       "source": "types"
     },
     {
@@ -449,6 +480,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "offset",
       "source": "types"
     },
     {
@@ -471,6 +503,7 @@
       "defaultValue": "block",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "scrollStrategy",
       "source": "types"
     },
     {
@@ -481,6 +514,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "contained",
       "source": "types"
     },
     {
@@ -491,6 +525,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "eager",
       "source": "types"
     },
     {
@@ -505,6 +540,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "text",
+      "description": "transition",
       "source": "types"
     },
     {
@@ -519,6 +555,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "scrim",
       "source": "types"
     },
     {
@@ -532,6 +569,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "attach",
       "source": "types"
     },
     {
@@ -542,6 +580,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "flat",
       "source": "types"
     },
     {
@@ -552,6 +591,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "image",
       "source": "types"
     },
     {
@@ -562,6 +602,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "link",
       "source": "types"
     },
     {
@@ -633,6 +674,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -648,6 +690,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "border",
       "source": "types"
     },
     {
@@ -662,6 +705,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderTop",
       "source": "types"
     },
     {
@@ -676,6 +720,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderLeft",
       "source": "types"
     },
     {
@@ -690,6 +735,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderBottom",
       "source": "types"
     },
     {
@@ -704,6 +750,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderRight",
       "source": "types"
     },
     {
@@ -718,7 +765,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical-axis shorthand for the block-start + block-end edges (top +\nbottom in the default horizontal-tb writing mode). Resolves to the\nnative CSS `border-block-{width,style,color}` properties — same\nvalue grammar as `borderTop` / `borderRight` / `borderBottom` /\n`borderLeft` (boolean opt-in, bare width number, or a free-form\n`\"width style color\"` string). Precedence: beats the global `border`\nshorthand for the edges it targets, but a physical `borderTop` /\n`borderBottom` still wins over it for that specific edge — see\n`useBorder` JSDoc for the full precedence table.",
+      "description": "borderBlock",
       "source": "types"
     },
     {
@@ -733,7 +780,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical-axis shorthand for the inline-start + inline-end edges (left\n+ right in LTR). Same grammar and precedence rules as `borderBlock`,\nmapped onto `border-inline-{width,style,color}`.",
+      "description": "borderInline",
       "source": "types"
     },
     {
@@ -804,6 +851,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderColor",
       "source": "types"
     },
     {
@@ -814,6 +862,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderStyle",
       "source": "types"
     },
     {
@@ -828,7 +877,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Per-side color override (issue #215). Additive: absent by default,\nno behaviour change for existing consumers.\n\nPrecedence (specific > global): `borderTopColor` wins over any\ncolor implied by `borderTop` (e.g. `borderTop=\"2px dashed red\"`),\nwhich itself wins over the global `borderColor` / `border` shorthand\nfor the top side. See `useBorder` JSDoc for the full precedence\ntable.\n\nAccepts a {@link TColor} (semantic intent, raw CSS color, or falsy\nto opt out) — same input family as `color` / `bgColor`. Gradients\nare NOT supported on border colors (CSS `border-color` has no\ngradient form) and are silently ignored.",
+      "description": "borderTopColor",
       "source": "types"
     },
     {
@@ -843,6 +892,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderRightColor",
       "source": "types"
     },
     {
@@ -857,6 +907,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderBottomColor",
       "source": "types"
     },
     {
@@ -871,6 +922,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderLeftColor",
       "source": "types"
     },
     {
@@ -945,6 +997,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {
@@ -975,6 +1028,7 @@
         "comfortable"
       ],
       "control": "select",
+      "description": "density",
       "source": "types"
     },
     {
@@ -989,6 +1043,7 @@
       "defaultValue": "xl",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "elevation",
       "source": "types"
     },
     {
@@ -1003,6 +1058,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "loading",
       "source": "types"
     },
     {
@@ -1013,6 +1069,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "loadingText",
       "source": "types"
     },
     {
@@ -1030,6 +1087,7 @@
         "sticky"
       ],
       "control": "select",
+      "description": "position",
       "source": "types"
     },
     {
@@ -1043,6 +1101,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "top",
       "source": "types"
     },
     {
@@ -1056,6 +1115,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "bottom",
       "source": "types"
     },
     {
@@ -1069,6 +1129,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "left",
       "source": "types"
     },
     {
@@ -1082,6 +1143,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "right",
       "source": "types"
     },
     {
@@ -1171,7 +1233,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-corner radius — rung 2 (issue #1013)",
+      "description": "roundedStartStart",
       "source": "types"
     },
     {
@@ -1186,6 +1248,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedStartEnd",
       "source": "types"
     },
     {
@@ -1200,6 +1263,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndStart",
       "source": "types"
     },
     {
@@ -1214,6 +1278,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndEnd",
       "source": "types"
     },
     {
@@ -1348,6 +1413,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginInlineEnd",
       "source": "types"
     },
     {
@@ -1362,6 +1428,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockStart",
       "source": "types"
     },
     {
@@ -1376,6 +1443,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockEnd",
       "source": "types"
     },
     {
@@ -1510,6 +1578,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingInlineEnd",
       "source": "types"
     },
     {
@@ -1524,6 +1593,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockStart",
       "source": "types"
     },
     {
@@ -1538,6 +1608,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockEnd",
       "source": "types"
     },
     {
@@ -1548,6 +1619,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "href",
       "source": "types"
     },
     {
@@ -1558,6 +1630,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "replace",
       "source": "types"
     },
     {
@@ -1568,6 +1641,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "to",
       "source": "types"
     },
     {
@@ -1578,6 +1652,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "exact",
       "source": "types"
     },
     {
@@ -1591,6 +1666,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "ripple",
       "source": "types"
     },
     {
@@ -1601,6 +1677,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "appendAvatar",
       "source": "types"
     },
     {
@@ -1616,6 +1693,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "appendIcon",
       "source": "types"
     },
     {
@@ -1626,6 +1704,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prependAvatar",
       "source": "types"
     },
     {
@@ -1641,6 +1720,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prependIcon",
       "source": "types"
     },
     {
@@ -1651,6 +1731,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prependAriaLabel",
       "source": "types"
     },
     {
@@ -1661,6 +1742,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "appendAriaLabel",
       "source": "types"
     },
     {
@@ -1685,6 +1767,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "activeClass",
       "source": "types"
     },
     {
@@ -1698,6 +1781,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "hover",
       "source": "types"
     },
     {
@@ -1708,6 +1792,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "hoverClass",
       "source": "types"
     },
     {
@@ -1755,6 +1840,7 @@
         "error"
       ],
       "control": "select",
+      "description": "status",
       "source": "types"
     },
     {
@@ -1771,6 +1857,7 @@
         "both"
       ],
       "control": "select",
+      "description": "statusIconPosition",
       "source": "types"
     },
     {
@@ -1786,6 +1873,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "icon",
       "source": "types"
     }
   ],
@@ -1814,78 +1902,91 @@
       "name": "activator",
       "label": "activator",
       "slotPropsType": "{ props: Record<string, unknown>; }",
+      "description": "activator",
       "source": "types"
     },
     {
       "name": "default",
       "label": "default",
       "slotPropsType": "{ isActive: boolean; }",
+      "description": "default",
       "source": "types"
     },
     {
       "name": "loader",
       "label": "loader",
       "slotPropsType": "any",
+      "description": "loader",
       "source": "types"
     },
     {
       "name": "header",
       "label": "header",
       "slotPropsType": "any",
+      "description": "header",
       "source": "types"
     },
     {
       "name": "header-append",
       "label": "header-append",
       "slotPropsType": "any",
+      "description": "header-append",
       "source": "types"
     },
     {
       "name": "header-prepend",
       "label": "header-prepend",
       "slotPropsType": "any",
+      "description": "header-prepend",
       "source": "types"
     },
     {
       "name": "header-title",
       "label": "header-title",
       "slotPropsType": "{ titleId: string; }",
+      "description": "header-title",
       "source": "types"
     },
     {
       "name": "header-subtitle",
       "label": "header-subtitle",
       "slotPropsType": "any",
+      "description": "header-subtitle",
       "source": "types"
     },
     {
       "name": "header-content",
       "label": "header-content",
       "slotPropsType": "any",
+      "description": "header-content",
       "source": "types"
     },
     {
       "name": "asset",
       "label": "asset",
       "slotPropsType": "any",
+      "description": "asset",
       "source": "types"
     },
     {
       "name": "text",
       "label": "text",
       "slotPropsType": "any",
+      "description": "text",
       "source": "types"
     },
     {
       "name": "content",
       "label": "content",
       "slotPropsType": "any",
+      "description": "content",
       "source": "types"
     },
     {
       "name": "footer",
       "label": "footer",
       "slotPropsType": "any",
+      "description": "footer",
       "source": "types"
     }
   ],

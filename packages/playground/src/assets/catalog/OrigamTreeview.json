@@ -77,6 +77,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "mandatory",
       "source": "types"
     },
     {
@@ -120,6 +121,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -163,6 +165,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {
@@ -189,6 +192,7 @@
       "defaultValue": "default",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "size",
       "source": "types"
     },
     {
@@ -205,6 +209,7 @@
         "comfortable"
       ],
       "control": "select",
+      "description": "density",
       "source": "types"
     }
   ],
@@ -239,6 +244,7 @@
       "name": "node",
       "label": "node",
       "slotPropsType": "{ node: ITreeviewNode; depth: number; isExpanded: boolean; isSelected: boolean; }",
+      "description": "node",
       "source": "types"
     }
   ],

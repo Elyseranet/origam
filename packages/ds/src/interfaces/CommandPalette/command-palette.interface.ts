@@ -31,14 +31,18 @@ export interface ICommandPaletteProps extends ICommonsComponentProps, Pick<ITypo
      */
     commands?: ReadonlyArray<ICommand>
     /*********************************************************
-     * filter (#1184)
+     * filter
      *
      * @description
-     * Comment `commands` est filtré selon la requête. `true` (défaut) : fuzzy match intégré, qui garde les sous-séquences et re-trie par score.
-     * @description
-     * `false` : `commands` affichées telles quelles, dans l'ordre fourni (liste déjà filtrée/classée par un serveur ou un moteur plein-texte, alimentée via l'event `query`).
-     * @description
-     * Fonction `(commands, query) => commands` : affiche ce qu'elle renvoie, dans son ordre. Dans les deux modes non défaut, la liste est plate (sans en-tête de groupe) tant que la requête est non vide, aucun match n'est surligné, et `commands` est honorée même vide (pas de repli sur le registre `useCommand()`).
+     * How `commands` are filtered by the query. `true` (default): built-in fuzzy match
+     * sorted by score. `false`: shown as given, for lists already filtered elsewhere.
+     * A function `(commands, query)`: shows what it returns. Outside the default,
+     * results are a flat list without highlighting while a query is typed.
+     *
+     * @remarks
+     * With `false` or a function, `commands` is honoured even when empty (no
+     * fallback to the `useCommand()` registry). A server or full-text engine
+     * feeds it from the `query` event.
      ********************************************************/
     filter?: TCommandPaletteFilter
     /** Placeholder of the search input (already-translated string). */
@@ -51,7 +55,19 @@ export interface ICommandPaletteProps extends ICommonsComponentProps, Pick<ITypo
     width?: number | string
     /** Display a loader inside the result list (use during async fetches). */
     loading?: boolean
+    /*********************************************************
+     * searchIcon
+     *
+     * @description
+     * Icon of the search field.
+     ********************************************************/
     searchIcon?: TIcon
+    /*********************************************************
+     * loadingIcon
+     *
+     * @description
+     * Icon shown while `loading`.
+     ********************************************************/
     loadingIcon?: TIcon
     /** Close the palette automatically when a command is selected. */
     closeOnSelect?: boolean
@@ -62,8 +78,26 @@ export interface ICommandPaletteProps extends ICommonsComponentProps, Pick<ITypo
 }
 
 export interface ICommandPaletteEmits {
+    /*********************************************************
+     * update:modelValue
+     *
+     * @description
+     * The palette was opened or closed.
+     ********************************************************/
     (e: 'update:modelValue', value: boolean): void
+    /*********************************************************
+     * select
+     *
+     * @description
+     * A command was chosen.
+     ********************************************************/
     (e: 'select', command: ICommand): void
+    /*********************************************************
+     * query
+     *
+     * @description
+     * Fired on every keystroke as the search query changes. Use for async command fetching.
+     ********************************************************/
     (e: 'query', text: string): void
 }
 
@@ -75,7 +109,19 @@ export interface ICommandPaletteSlotProps {
 export interface ICommandPaletteSlots {
     item?: (props: ICommandPaletteSlotProps) => any
     empty?: () => any
+    /*********************************************************
+     * search-icon
+     *
+     * @description
+     * Replaces the icon of the search field.
+     ********************************************************/
     'search-icon'?: () => any
+    /*********************************************************
+     * loading
+     *
+     * @description
+     * Replaces the loading state.
+     ********************************************************/
     loading?: () => any
     footer?: () => any
 }

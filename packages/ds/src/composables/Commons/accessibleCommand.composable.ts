@@ -72,6 +72,9 @@ import { warnMissingAccessibleName } from '../../utils/Commons/a11y.util'
  * not-a-link for the three `useLink` ones, whose `<a>` root forbids a
  * descendant tab stop. `label` is a GETTER, not a value, precisely so the
  * read stays inside the computed.
+ *
+ * @param options Component, zone and prop names used in the warning,
+ * whether the command is active, and a getter of its label.
  ********************************************************/
 export function useAccessibleCommand (options: {
     component: string

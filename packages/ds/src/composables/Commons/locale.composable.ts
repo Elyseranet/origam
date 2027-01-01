@@ -57,6 +57,9 @@ export function createLocale (options?: ILocaleOptions & IRtlOptions) {
  * another component's unconditionally-rendered tree, so simply mounting
  * that parent must not hard-fail) — the caller then gets `null` back and
  * is responsible for its own fallback (issue #444, `OrigamLoader`).
+ *
+ * @param strict Throw when no locale instance is injected; `true` by
+ * default.
  ********************************************************/
 export function useLocale (strict?: true): ILocaleInstance
 /*********************************************************

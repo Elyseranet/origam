@@ -121,15 +121,22 @@ export const DATA_TABLE_ROWS_SLOT_NAMES = [
 ] as const
 
 /*********************************************************
- * DATA_TABLE_ITEM_SLOT_PREFIX / DATA_TABLE_HEADER_SLOT_PREFIX
+ * DATA_TABLE_ITEM_SLOT_PREFIX
  *
  * @description
- * Prefixes of the two COLUMN-DRIVEN slot families. Their full names
- * (`item.commits`, `header.commits`, …) are only known at runtime — one
- * per column definition — so every relay in the chain matches on the
- * prefix instead of an enumerated list.
+ * Prefix of the per-column cell slots, such as `item.name`.
+ *
+ * @remarks
+ * Column slot names are only known at runtime, one per column, so
+ * every relay matches on the prefix instead of an enumerated list.
  ********************************************************/
 export const DATA_TABLE_ITEM_SLOT_PREFIX = 'item.'
+/*********************************************************
+ * DATA_TABLE_HEADER_SLOT_PREFIX
+ *
+ * @description
+ * Prefix of the per-column header slots, such as `header.name`.
+ ********************************************************/
 export const DATA_TABLE_HEADER_SLOT_PREFIX = 'header.'
 
 /*********************************************************

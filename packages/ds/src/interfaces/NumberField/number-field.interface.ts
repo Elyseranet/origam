@@ -18,8 +18,26 @@ export interface INumberFieldProps extends IFieldProps, IInputProps, IInputVaria
     autofocus?: boolean
     placeholder?: string
     persistentPlaceholder?: boolean
+    /*********************************************************
+     * role
+     *
+     * @description
+     * ARIA role of the component.
+     ********************************************************/
     role?: string
+    /*********************************************************
+     * modelModifiers
+     *
+     * @description
+     * Modifiers of the `v-model`.
+     ********************************************************/
     modelModifiers?: string | boolean
+    /*********************************************************
+     * inset
+     *
+     * @description
+     * Applies the inset style to the control buttons.
+     ********************************************************/
     inset?: boolean
     hideInput?: boolean
     modelValue?: number | null
@@ -52,6 +70,12 @@ export interface INumberFieldProps extends IFieldProps, IInputProps, IInputVaria
      * 'origam.number_field.aria_label.increment'.
      ********************************************************/
     decrementAriaLabel?: string
+    /*********************************************************
+     * incrementAriaLabel
+     *
+     * @description
+     * Locale key of the accessible name of the increment button.
+     ********************************************************/
     incrementAriaLabel?: string
 }
 
@@ -72,15 +96,69 @@ export interface INumberFieldProps extends IFieldProps, IInputProps, IInputVaria
  * `unemitted-declarations`, `NumberField:update:active`).
  ********************************************************/
 export interface INumberFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
+    /*********************************************************
+     * click:control
+     *
+     * @description
+     * The field control was clicked.
+     ********************************************************/
     (e: 'click:control', domEvent: MouseEvent): void
+    /*********************************************************
+     * mousedown:control
+     *
+     * @description
+     * The mouse button was pressed on the field control.
+     ********************************************************/
     (e: 'mousedown:control', domEvent: MouseEvent): void
+    /*********************************************************
+     * click:clear
+     *
+     * @description
+     * The clear button was clicked.
+     ********************************************************/
     (e: 'click:clear', domEvent: MouseEvent): void
+    /*********************************************************
+     * increment
+     *
+     * @description
+     * Fired after each increment step, carrying the new value.
+     ********************************************************/
     (e: 'increment', value: number | null): void
+    /*********************************************************
+     * decrement
+     *
+     * @description
+     * Fired after each decrement step, carrying the new value.
+     ********************************************************/
     (e: 'decrement', value: number | null): void
 }
 
+/*********************************************************
+ * INumberFieldSlots
+ *
+ * @description
+ * Slots of `<OrigamNumberField>`: those of the field and of the input.
+ ********************************************************/
 export interface INumberFieldSlots extends IFieldSlots, Omit<IInputSlots, 'default'> {
+    /*********************************************************
+     * field
+     *
+     * @description
+     * Replaces the input of the field.
+     ********************************************************/
     field?: (data: { id: string, isDisabled: boolean, isDirty: boolean, isValid: boolean | undefined, isReadonly: boolean }) => any
+    /*********************************************************
+     * increment
+     *
+     * @description
+     * Replaces the increment control.
+     ********************************************************/
     increment?: (data: { canIncrease: boolean, onControlClick: () => void, onUpControlMousedown: () => void, onControlMouseup: () => void }) => any
+    /*********************************************************
+     * decrement
+     *
+     * @description
+     * Replaces the decrement control.
+     ********************************************************/
     decrement?: (data: { canDecrease: boolean, onControlClick: () => void, onDownControlMousedown: () => void, onControlMouseup: () => void }) => any
 }

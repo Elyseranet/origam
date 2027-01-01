@@ -57,6 +57,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
+      "description": "transition",
       "source": "types"
     },
     {
@@ -67,6 +68,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
+      "description": "reverseTransition",
       "source": "types"
     },
     {
@@ -77,6 +79,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -120,6 +123,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {
@@ -133,6 +137,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "allowedDates",
       "source": "types"
     },
     {
@@ -143,6 +148,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -153,6 +159,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "displayValue",
       "source": "types"
     },
     {
@@ -163,6 +170,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "json",
+      "description": "date",
       "source": "types"
     },
     {
@@ -173,6 +181,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
+      "description": "month",
       "source": "types"
     },
     {
@@ -203,6 +212,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "showAdjacentMonths",
       "source": "types"
     },
     {
@@ -213,6 +223,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
+      "description": "year",
       "source": "types"
     },
     {
@@ -223,6 +234,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
+      "description": "weekdays",
       "source": "types"
     },
     {
@@ -238,6 +250,7 @@
         "static"
       ],
       "control": "select",
+      "description": "weeksInMonth",
       "source": "types"
     },
     {
@@ -248,6 +261,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
+      "description": "firstDayOfWeek",
       "source": "types"
     }
   ],
@@ -276,6 +290,7 @@
       "name": "days",
       "label": "days",
       "slotPropsType": "IDatePickerMonthDaySlot",
+      "description": "days",
       "source": "types"
     }
   ],

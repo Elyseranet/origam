@@ -39,6 +39,11 @@ let _groupItemId = 0
  * Independent from `useGroup` at the call level (no direct function
  * dependency) — the two only share the `injectKey` provide/inject
  * contract.
+ *
+ * @param props Item props: `value`, `disabled` and `selectedClass`.
+ * @param injectKey Injection key of the parent group.
+ * @param required Throw when no parent group is found; `true` by
+ * default.
  ********************************************************/
 export function useGroupItem (
     props: IGroupItemProps,

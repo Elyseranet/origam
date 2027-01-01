@@ -42,7 +42,20 @@ export interface IDialogConfirmationProps extends IDialogProps {
  * Emits fired by `<OrigamDialogConfirmation>` — confirm/cancel buttons.
  ********************************************************/
 export interface IDialogConfirmationEmits extends ICommonsComponentEmits {
+    /*********************************************************
+     * validate
+     *
+     * @description
+     * Fired when the user clicks the Validate button (only possible after isRead=true). The dialog closes
+     * automatically.
+     ********************************************************/
     (e: 'validate', domEvent?: MouseEvent): void
+    /*********************************************************
+     * cancel
+     *
+     * @description
+     * The confirmation was cancelled.
+     ********************************************************/
     (e: 'cancel', domEvent?: MouseEvent): void
 }
 
@@ -59,6 +72,18 @@ export interface IDialogConfirmationEmits extends ICommonsComponentEmits {
  * d'`<OrigamDialog>`.
  ********************************************************/
 export interface IDialogConfirmationSlots extends Omit<IDialogSlots, 'default' | 'header-title'> {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Body of the dialog.
+     ********************************************************/
     default?: () => any
+    /*********************************************************
+     * header-title
+     *
+     * @description
+     * Title of the dialog header.
+     ********************************************************/
     'header-title'?: () => any
 }

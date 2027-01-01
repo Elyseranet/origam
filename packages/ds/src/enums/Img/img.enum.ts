@@ -21,6 +21,13 @@ export enum IMG_STATE {
     ERROR = 'error'
 }
 
+/*********************************************************
+ * FETCH_PRIORITY
+ *
+ * @description
+ * Values of the native `fetchpriority` attribute of an image: high, low or
+ * auto.
+ ********************************************************/
 export enum FETCH_PRIORITY {
     HIGH = 'high',
     LOW = 'low',

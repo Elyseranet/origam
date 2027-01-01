@@ -35,6 +35,18 @@ export interface IColProps extends IColorProps, IBgColorProps, ICommonsComponent
     orderXxl?: number
 }
 
+/*********************************************************
+ * IColEmits
+ *
+ * @description
+ * `<OrigamCol>` emits no events.
+ ********************************************************/
 export interface IColEmits {}
 
+/*********************************************************
+ * IColSlots
+ *
+ * @description
+ * Slots of `<OrigamCol>`: the default slot holds the column content.
+ ********************************************************/
 export interface IColSlots extends ICommonsComponentSlots {}

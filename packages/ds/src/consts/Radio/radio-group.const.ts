@@ -2,7 +2,8 @@
  * RADIO_GROUP_TRACK_PROP_REGEX
  *
  * @description
- * Props a segmented RadioGroup applies to its track (or checked segment) instead of the whole field (#1127).
+ * Matches the props a segmented RadioGroup applies to its track or
+ * checked segment rather than to the whole field.
  ********************************************************/
 export const RADIO_GROUP_TRACK_PROP_REGEX = /^(color|bgColor|elevation|border|rounded)/
 
@@ -10,7 +11,8 @@ export const RADIO_GROUP_TRACK_PROP_REGEX = /^(color|bgColor|elevation|border|ro
  * RADIO_GROUP_CHECKED_TOKENS
  *
  * @description
- * CSS declarations of a colour prop → the segmented tokens of the checked segment.
+ * Maps CSS color declarations to the CSS variables of the checked
+ * segment of a segmented RadioGroup.
  ********************************************************/
 export const RADIO_GROUP_CHECKED_TOKENS = {
     'background-color': '--origam-radio-group__segment---background-color-checked',
@@ -22,7 +24,8 @@ export const RADIO_GROUP_CHECKED_TOKENS = {
  * RADIO_GROUP_TRACK_TOKENS
  *
  * @description
- * The track is painted directly; only the text of its unchecked segments goes through a token.
+ * CSS variable used for the text color of the unchecked segments of
+ * a segmented RadioGroup.
  ********************************************************/
 export const RADIO_GROUP_TRACK_TOKENS = {
     color: '--origam-radio-group__segment---color'

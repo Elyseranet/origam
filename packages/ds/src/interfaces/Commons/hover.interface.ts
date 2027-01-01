@@ -31,7 +31,20 @@ import type { IStateEffectConfig } from './state-effect.interface'
  * accepted the mapped-type version fine). See `state-flag.type.ts`.
  */
 export interface IHoverProps {
+    /*********************************************************
+     * hover
+     *
+     * @description
+     * Forces the hover look with `true`, or an object sets the colours and other
+     * surface props applied on hover.
+     ********************************************************/
     hover?: boolean | IStateEffectConfig
+    /*********************************************************
+     * hoverClass
+     *
+     * @description
+     * Extra CSS class applied while hovered.
+     ********************************************************/
     hoverClass?: string
 }
 
@@ -78,5 +91,11 @@ export interface IHoverHtmlElementHover {
 
 /** Emit signature for components that propagate their hover state. */
 export interface IHoverEmits {
+    /*********************************************************
+     * update:hover
+     *
+     * @description
+     * The hover state changed.
+     ********************************************************/
     (e: 'update:hover', value: boolean): void
 }

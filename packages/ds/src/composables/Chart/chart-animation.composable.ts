@@ -7,10 +7,14 @@ import { CHART_ANIMATION_DURATION_DEFAULT } from '../../consts/Chart/chart.const
 
 import { usePassedProps } from '../Commons/passedProps.composable'
 
-/**
+/*********************************************************
  * useChartAnimationStyle
  *
  * @description
+ * Returns the inline style carrying `--origam-chart---animation-duration`, set only when the prop was
+ * passed or its value differs from the static default, so that a theme stylesheet can otherwise set it.
+ *
+ * @remarks
  * Resolves the `--origam-chart---animation-duration` inline style. Every
  * `OrigamChart*.vue` used to write
  * `` out['--origam-chart---animation-duration'] = `${props.animationDuration}ms` ``
@@ -23,7 +27,6 @@ import { usePassedProps } from '../Commons/passedProps.composable'
  * reachable in the generated CSS but never actually applied — the
  * component itself permanently shadowed it. See #505.
  *
- * @description
  * ⛔ A plain `usePassedProps('animationDuration')` gate is NOT enough on
  * its own, and shipping it as the only condition would be a REGRESSION,
  * not a fix. ADR-005 lets a theme set this exact prop via
@@ -39,7 +42,6 @@ import { usePassedProps } from '../Commons/passedProps.composable'
  * on `usePassedProps` alone would silently drop that value from the CSS
  * var — the opposite of "theme applies" — while `props.animationDuration`
  * itself stayed right.
- * @description
  * The distinguishing test is therefore: did the value that reached this
  * render differ from the component's OWN static default
  * (`CHART_ANIMATION_DURATION_DEFAULT`, mirrored in every `withDefaults()`
@@ -61,7 +63,9 @@ import { usePassedProps } from '../Commons/passedProps.composable'
  * const chartAnimationStyle = useChartAnimationStyle(props)
  * // merge into the root styles computed, alongside the other entries:
  * Object.assign(out, chartAnimationStyle.value)
- */
+ *
+ * @param props Chart props carrying `animationDuration`.
+ ********************************************************/
 export function useChartAnimationStyle (props: Pick<IChartBaseProps, 'animationDuration'>): ComputedRef<Record<string, string>> {
     const wasPropPassed = usePassedProps(props, 'useChartAnimationStyle')
 

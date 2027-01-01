@@ -1,5 +1,12 @@
 import type { TSemanticLeaf } from '../../types/Commons/semantic-tree.type'
 
+/*********************************************************
+ * ISemanticTree
+ *
+ * @description
+ * Nested object of design token values: each leaf becomes a CSS variable named after
+ * its path.
+ ********************************************************/
 export interface ISemanticTree {
   [key: string]: TSemanticLeaf | ISemanticTree
 }
@@ -22,11 +29,54 @@ export interface ISemanticTree {
  * gradient). Plain JSON — fully serialisable for Theme-Builder round-trips.
  */
 export interface IThemeVars {
+  /*********************************************************
+   * color
+   *
+   * @description
+   * Colour tokens, emitted as `--origam-color-*`. A leaf accepts a CSS colour or a
+   * gradient.
+   ********************************************************/
   color?: ISemanticTree
+  /*********************************************************
+   * rounded
+   *
+   * @description
+   * Corner radius tokens, emitted as `--origam-radius-*`.
+   ********************************************************/
   rounded?: ISemanticTree
+  /*********************************************************
+   * border
+   *
+   * @description
+   * Border tokens, emitted as `--origam-border-*`.
+   ********************************************************/
   border?: ISemanticTree
+  /*********************************************************
+   * typo
+   *
+   * @description
+   * Typography tokens, emitted as `--origam-font-*`.
+   ********************************************************/
   typo?: ISemanticTree
+  /*********************************************************
+   * shadow
+   *
+   * @description
+   * Shadow tokens, emitted as `--origam-shadow-*`.
+   ********************************************************/
   shadow?: ISemanticTree
+  /*********************************************************
+   * spacing
+   *
+   * @description
+   * Spacing tokens, emitted as `--origam-space-*`.
+   ********************************************************/
   spacing?: ISemanticTree
+  /*********************************************************
+   * motion
+   *
+   * @description
+   * Motion tokens (durations, easings), emitted as `--origam-motion-*`.
+   ********************************************************/
   motion?: ISemanticTree
 }

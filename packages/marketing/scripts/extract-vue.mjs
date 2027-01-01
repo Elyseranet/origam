@@ -53,11 +53,13 @@
  * the fix moves a blocking CI guard and belongs in its own change.
  */
 
+import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 
 import { dsSrc, repoRoot, relSourcePath } from './extract.mjs'
 import { NO_PAYLOAD, NO_SLOT_PROPS } from '../src/consts/doc-extract.const.ts'
+import { parseJsDocBlock } from '../src/utils/jsdoc-block.util.ts'
 
 /** @type {import('typescript')} */
 const ts = createRequire(import.meta.url)('typescript')
@@ -113,6 +115,18 @@ function declaringInterfaceOf (decl) {
     return null
 }
 
+/** The description of a member's JSDoc, '' without one. */
+function jsDocOf (node) {
+    const block = node && ts.getJSDocCommentsAndTags(node).find(c => ts.isJSDoc(c))
+    return block ? parseJsDocBlock(block.getText()).description : ''
+}
+
+/** The banner titled `Origam{Name}` of the SFC: the description of the component itself. */
+function componentJsDoc (file, pascalName) {
+    const raw = fs.readFileSync(file, 'utf8').match(new RegExp(`/\\*{5,}\\r?\\n[ \\t]*\\* Origam${pascalName}[ \\t]*\\r?\\n[\\s\\S]*?\\*/`))
+    return raw ? parseJsDocBlock(raw[0]).description : ''
+}
+
 /**
  * Property members of an interface, `extends` / `Pick` / `Omit` resolved by
  * TypeScript. Returns [{ name, type, optional }].
@@ -129,6 +143,7 @@ function propertyMembers (checker, entry) {
         out.push({
             name: sym.getName(),
             declaredIn: declaringInterfaceOf(d),
+            jsdoc: jsDocOf(d),
             type: oneLine(written ?? checker.typeToString(checker.getTypeOfSymbolAtLocation(sym, entry.decl))),
             optional: !!(sym.flags & ts.SymbolFlags.Optional),
         })
@@ -153,7 +168,7 @@ function emitSignatures (checker, entry) {
             const d = p.valueDeclaration
             return oneLine(d?.type ? d.type.getText() : checker.typeToString(checker.getTypeOfSymbolAtLocation(p, entry.decl)))
         })
-        out.push({ event: first.type.literal.text, payload: payload.join(', ') || NO_PAYLOAD })
+        out.push({ event: first.type.literal.text, payload: payload.join(', ') || NO_PAYLOAD, jsdoc: jsDocOf(sig.declaration) })
     }
     return out
 }
@@ -169,6 +184,7 @@ function slotMembers (checker, entry) {
         const param = fn && (ts.isFunctionTypeNode(fn) ? fn.parameters[0] : null)
         return {
             slot: sym.getName(),
+            jsdoc: jsDocOf(d),
             slotProps: param?.type ? oneLine(param.type.getText()) : NO_SLOT_PROPS,
         }
     })
@@ -222,6 +238,7 @@ export function extractComponents (program, checker) {
             name: cmp.pascalName,
             tag: `origam-${cmp.kebabName}`,
             sourceFile: relSourcePath(cmp.file),
+            jsdoc: componentJsDoc(cmp.file, cmp.pascalName),
             parentSlug: parentSlugOf(cmp.file, cmp.kebabName, heads),
             props: props
                 ? propertyMembers(checker, props).map((p) => ({
@@ -229,12 +246,14 @@ export function extractComponents (program, checker) {
                     type: { label: p.type },
                     required: !p.optional,
                     declaredIn: p.declaredIn,
+                    jsdoc: p.jsdoc,
                 }))
                 : [],
             emits: emits
                 ? emitSignatures(checker, emits).map((e) => ({
                     event: e.event,
                     payload: { label: e.payload },
+                    jsdoc: e.jsdoc,
                 }))
                 : [],
             slots: slots ? slotMembers(checker, slots) : [],

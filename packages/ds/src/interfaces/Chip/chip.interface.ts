@@ -76,5 +76,11 @@ export interface IChipSlots extends IAdjacentSlots {
         value: unknown
         disabled: boolean | undefined
     }) => any
+    /*********************************************************
+     * close
+     *
+     * @description
+     * Replaces the close button. Receives `closeIcon`.
+     ********************************************************/
     close?: (data: { closeIcon: TIcon | undefined }) => any
 }

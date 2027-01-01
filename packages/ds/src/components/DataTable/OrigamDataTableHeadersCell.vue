@@ -40,6 +40,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamDataTableHeadersCell
+	 *
+	 * @description
+	 * Header rows of a data table, one `<tr>` per level of column
+	 * headers.
+	 ********************************************************/
+
 	import OrigamDataTableHeaderCell from './OrigamDataTableHeaderCell.vue'
 
 	import { useProps } from '../../composables/Commons/props.composable'

@@ -1,9 +1,10 @@
 import type { IScrollLock } from '../../interfaces/Commons/scroll.interface'
 
 /*********************************************************
- * Scroll locks
+ * SCROLL_LOCKS
  *
  * @description
- * Elements whose scroll is currently locked, shared by every stacked modal (#2052).
+ * Elements whose scroll is currently locked, shared by all stacked
+ * modals.
  ********************************************************/
 export const SCROLL_LOCKS = new WeakMap<HTMLElement, IScrollLock>()

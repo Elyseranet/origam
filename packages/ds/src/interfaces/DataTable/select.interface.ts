@@ -10,6 +10,12 @@ export interface IDataTableSelectProps {
     showSelect?: boolean
     selectStrategy?: TDataTableSelectStrategy
     modelValue?: Array<any>
+    /*****************************************************
+     * valueComparator
+     *
+     * @description
+     * Compares a selected value with an item value; defaults to deep equality.
+     ****************************************************/
     valueComparator?: (a: any, b: any) => boolean
 }
 

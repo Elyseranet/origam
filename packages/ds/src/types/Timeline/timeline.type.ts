@@ -3,8 +3,26 @@ import type OrigamTimelineItem from '../../components/Timeline/OrigamTimelineIte
 import { TIMELINE_SIDE } from '../../enums/Timeline/timeline.enum'
 import type { TDirection } from '../Commons/direction.type'
 
+/*********************************************************
+ * TOrigamTimeline
+ *
+ * @description
+ * Instance type of `<OrigamTimeline>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamTimeline = InstanceType<typeof OrigamTimeline>
+/*********************************************************
+ * TOrigamTimelineItem
+ *
+ * @description
+ * Instance type of `<OrigamTimelineItem>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamTimelineItem = InstanceType<typeof OrigamTimelineItem>
+/*********************************************************
+ * TTimelineSide
+ *
+ * @description
+ * Side of the track for timeline content: start, end or alternating.
+ ********************************************************/
 export type TTimelineSide = `${TIMELINE_SIDE}`
 
 /**

@@ -12,6 +12,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamWindowXReverseTranslate
+	 *
+	 * @description
+	 * Window transition sliding horizontally: new content enters from
+	 * the left, old content leaves to the right.
+	 ********************************************************/
+
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useWindowTransition } from '../../composables/Transition/windowTransition.composable'
 

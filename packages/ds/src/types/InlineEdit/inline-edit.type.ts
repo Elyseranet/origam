@@ -2,6 +2,12 @@ import OrigamInlineEdit from '../../components/InlineEdit/OrigamInlineEdit.vue'
 
 import type { TTextFieldType } from '../TextField/text-field.type'
 
+/*********************************************************
+ * TOrigamInlineEdit
+ *
+ * @description
+ * Instance type of `<OrigamInlineEdit>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamInlineEdit = InstanceType<typeof OrigamInlineEdit>
 
 /**

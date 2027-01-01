@@ -13,6 +13,9 @@ import { tryOnScopeDispose } from '../../utils/Commons/commons.util'
  * moves until the scroll settles.
  * Independent from `useScroll` / `useScrollStrategies` — no shared
  * state or call dependency.
+ *
+ * @param listRef Ref of the list that scrolls.
+ * @param textFieldRef Ref of the text field the list belongs to.
  ********************************************************/
 export function useScrolling (listRef: Ref<TOrigamList | undefined>, textFieldRef: Ref<TOrigamTextField | undefined>) {
     const isScrolling = shallowRef(false)

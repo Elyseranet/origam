@@ -35,6 +35,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -74,6 +75,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "mobileBreakpoint",
       "source": "types"
     }
   ],
@@ -96,12 +98,14 @@
       "name": "item.data-table-select",
       "label": "item.data-table-select",
       "slotPropsType": "IDataTableItemKey<any>",
+      "description": "item.data-table-select",
       "source": "types"
     },
     {
       "name": "item.data-table-expand",
       "label": "item.data-table-expand",
       "slotPropsType": "IDataTableItemKey<any>",
+      "description": "item.data-table-expand",
       "source": "types"
     }
   ],

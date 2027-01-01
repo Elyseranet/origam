@@ -29,6 +29,8 @@ export const INPUT_TEXT_FIELD_TYPE: Partial<Array<TTextFieldType>> = [
  * `creditcard`, `date:iso`), matching the public string
  * literals exposed via `TBuiltInPattern`.
  *
+ * IBAN accepts up to 34 alphanumeric characters, checked with mod-97.
+ *
  * The `pattern` strings use the token-walker syntax:
  *   `#` digit · `A` letter · `*` any · everything else
  *   is a literal copied verbatim.

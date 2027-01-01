@@ -158,7 +158,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "Toggle the legend block. Default `true`.\n\n⛔ #545 — has **no effect** on `OrigamChartGauge`: a gauge is a\nsingle-value visualisation (only `series[0].data[0]` is read, extra\nseries are ignored) with no legend markup in its template at all.\nPassing it warns once in dev builds (see `useUnsupportedProp`)\ninstead of silently doing nothing — same treatment as `colorScheme`\non Bullet/Candlestick/Heatmap/Map (#426).",
+      "description": "showLegend",
       "source": "types"
     },
     {
@@ -176,7 +176,7 @@
         "right"
       ],
       "control": "select",
-      "description": "Anchor of the legend block. Default `'bottom'`.\n\n⛔ #545 — has **no effect** on `OrigamChartGauge`, for the same\nreason as `showLegend` just above: no legend exists to anchor.",
+      "description": "legendPosition",
       "source": "alias"
     },
     {
@@ -188,7 +188,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "Toggle the hover tooltip. Default `true`.\n\n⛔ #545 — has **no effect** on `OrigamChartGauge`: no tooltip markup\nexists in its template, and `IChartGaugeSlots` deliberately `Omit`s\nthe `tooltip` slot the base family would otherwise expose. Passing\nit warns once in dev builds — same treatment as `colorScheme` (#426).",
+      "description": "showTooltip",
       "source": "types"
     },
     {
@@ -200,7 +200,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "Animate paths / bars / slices on first paint and on data\nchanges. Respects `prefers-reduced-motion`. Default `true`.",
+      "description": "animated",
       "source": "types"
     },
     {
@@ -223,7 +223,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
-      "description": "Palette used when a series does not pin its own `color`.\nPass intent strings (cycled in order) or raw CSS colours.\nDefault cycles through the 8 origam intents.\n\n⛔ #426 — has **no effect** on `OrigamChartBullet`,\n`OrigamChartCandlestick`, `OrigamChartHeatmap`: each has its own\ncolour model (uniform fill + range palette, binary bullish/bearish,\nor continuous gradient). Passing it on those warns once in dev builds\n(see `useUnsupportedProp`) instead of silently doing nothing.\n\n#1766 — `OrigamChartMap` reads it: first two entries become the\nchoropleth `colorRange`, first entry the `lineColor`, unless those\nprops are passed explicitly.",
+      "description": "colorScheme",
       "source": "types"
     },
     {
@@ -245,6 +245,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -288,6 +289,7 @@
       "defaultValue": 400,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "height",
       "source": "types"
     },
     {
@@ -301,6 +303,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxHeight",
       "source": "types"
     },
     {
@@ -314,6 +317,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxWidth",
       "source": "types"
     },
     {
@@ -327,6 +331,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minHeight",
       "source": "types"
     },
     {
@@ -340,6 +345,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minWidth",
       "source": "types"
     },
     {
@@ -353,6 +359,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "width",
       "source": "types"
     },
     {
@@ -487,6 +494,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginInlineEnd",
       "source": "types"
     },
     {
@@ -501,6 +509,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockStart",
       "source": "types"
     },
     {
@@ -515,6 +524,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockEnd",
       "source": "types"
     },
     {
@@ -649,6 +659,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingInlineEnd",
       "source": "types"
     },
     {
@@ -663,6 +674,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockStart",
       "source": "types"
     },
     {
@@ -677,6 +689,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockEnd",
       "source": "types"
     },
     {
@@ -692,6 +705,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "border",
       "source": "types"
     },
     {
@@ -706,6 +720,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderTop",
       "source": "types"
     },
     {
@@ -720,6 +735,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderLeft",
       "source": "types"
     },
     {
@@ -734,6 +750,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderBottom",
       "source": "types"
     },
     {
@@ -748,6 +765,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderRight",
       "source": "types"
     },
     {
@@ -762,7 +780,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical-axis shorthand for the block-start + block-end edges (top +\nbottom in the default horizontal-tb writing mode). Resolves to the\nnative CSS `border-block-{width,style,color}` properties — same\nvalue grammar as `borderTop` / `borderRight` / `borderBottom` /\n`borderLeft` (boolean opt-in, bare width number, or a free-form\n`\"width style color\"` string). Precedence: beats the global `border`\nshorthand for the edges it targets, but a physical `borderTop` /\n`borderBottom` still wins over it for that specific edge — see\n`useBorder` JSDoc for the full precedence table.",
+      "description": "borderBlock",
       "source": "types"
     },
     {
@@ -777,7 +795,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical-axis shorthand for the inline-start + inline-end edges (left\n+ right in LTR). Same grammar and precedence rules as `borderBlock`,\nmapped onto `border-inline-{width,style,color}`.",
+      "description": "borderInline",
       "source": "types"
     },
     {
@@ -848,6 +866,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderColor",
       "source": "types"
     },
     {
@@ -858,6 +877,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderStyle",
       "source": "types"
     },
     {
@@ -872,7 +892,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Per-side color override (issue #215). Additive: absent by default,\nno behaviour change for existing consumers.\n\nPrecedence (specific > global): `borderTopColor` wins over any\ncolor implied by `borderTop` (e.g. `borderTop=\"2px dashed red\"`),\nwhich itself wins over the global `borderColor` / `border` shorthand\nfor the top side. See `useBorder` JSDoc for the full precedence\ntable.\n\nAccepts a {@link TColor} (semantic intent, raw CSS color, or falsy\nto opt out) — same input family as `color` / `bgColor`. Gradients\nare NOT supported on border colors (CSS `border-color` has no\ngradient form) and are silently ignored.",
+      "description": "borderTopColor",
       "source": "types"
     },
     {
@@ -887,6 +907,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderRightColor",
       "source": "types"
     },
     {
@@ -901,6 +922,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderBottomColor",
       "source": "types"
     },
     {
@@ -915,6 +937,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderLeftColor",
       "source": "types"
     },
     {
@@ -1064,7 +1087,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-corner radius — rung 2 (issue #1013)",
+      "description": "roundedStartStart",
       "source": "types"
     },
     {
@@ -1079,6 +1102,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedStartEnd",
       "source": "types"
     },
     {
@@ -1093,6 +1117,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndStart",
       "source": "types"
     },
     {
@@ -1107,6 +1132,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndEnd",
       "source": "types"
     },
     {
@@ -1120,6 +1146,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "elevation",
       "source": "types"
     },
     {
@@ -1145,7 +1172,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Font size token. Maps to `--origam-font__size---{fontSize}`\n(xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl). Any other value is a\nfree CSS length (`0.9375rem`) emitted verbatim — also settable from a\ntheme's `components` block (#1104).\nWhen unset, the component keeps its theme / density font-size.",
+      "description": "fontSize",
       "source": "types"
     },
     {
@@ -1185,14 +1212,14 @@
       "name": "tile-label",
       "label": "tile-label",
       "slotPropsType": "{ name: string; value: number | undefined; color: string; x: number; y: number; index: number; }",
-      "description": "Replace the label rendered inside each tile.\nReceives the tile's `name`, `value`, resolved `color`, and grid position.",
+      "description": "tile-label",
       "source": "types"
     },
     {
       "name": "tooltip",
       "label": "tooltip",
       "slotPropsType": "any",
-      "description": "Replace the default tooltip body.\nSub-chart interfaces extend this with a narrower binding signature;\nthe parameter is typed `any` here so those overrides satisfy the\nTypeScript function-parameter assignability check (TS2430).",
+      "description": "tooltip",
       "source": "types"
     },
     {

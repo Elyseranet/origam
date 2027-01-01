@@ -50,10 +50,22 @@ export interface ITabsEmits extends ICommonsComponentEmits {}
  *  mirroring `IItemGroupSlots`). `items` is unwrapped from the
  *  `ComputedRef` returned by `useGroup` into the plain array. */
 export interface ITabsSlotProps extends Pick<IGroupProvide, 'isSelected' | 'select' | 'next' | 'prev' | 'selected'> {
+    /*********************************************************
+     * items
+     *
+     * @description
+     * Tabs registered in the group.
+     ********************************************************/
     items: IGroupProvide['items']['value']
 }
 
 /** Slot signatures for `<OrigamTabs>`. */
 export interface ITabsSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Tabs of the list; receives the selection API of the group.
+     ********************************************************/
     default?: (data: ITabsSlotProps) => any
 }

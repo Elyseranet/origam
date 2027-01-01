@@ -24,14 +24,20 @@ export interface IItemGroupItemProps extends ICommonsComponentProps, ITagProps, 
  * IItemGroupItemEmits
  *
  * @description
- * Emits fired by `<OrigamItemGroupItem>`. `group:selected` is real, not a
- * documentation guess: `useGroupItem` (`composables/Commons/groupItem.
- * composable.ts`) watches its own computed `isSelected` and calls
- * `vm.emit('group:selected', {value})` on the CALLING component's
- * instance — i.e. on `<OrigamItemGroupItem>` itself — every time the group
- * toggles this item's selection state.
+ * Events of `<OrigamItemGroupItem>`: `group:selected` whenever its selection
+ * state changes.
+ *
+ * @remarks
+ * Emitted by `useGroupItem` on the calling component instance, each
+ * time the group toggles this item.
  ********************************************************/
 export interface IItemGroupItemEmits {
+    /*********************************************************
+     * group:selected
+     *
+     * @description
+     * The item was selected or unselected in its group.
+     ********************************************************/
     (e: 'group:selected', value: { value: boolean }): void
 }
 
@@ -43,11 +49,47 @@ export interface IItemGroupItemEmits {
  * selection state from the enclosing `<OrigamItemGroup>`.
  ********************************************************/
 export interface IItemGroupItemSlotProps {
+    /*****************************************************
+     * isSelected
+     *
+     * @description
+     * Whether the item is selected.
+     ****************************************************/
     isSelected: boolean
+    /*****************************************************
+     * selectedClass
+     *
+     * @description
+     * Classes to apply while selected.
+     ****************************************************/
     selectedClass: Array<string | undefined> | false
+    /*****************************************************
+     * toggle
+     *
+     * @description
+     * Toggles the selection of the item.
+     ****************************************************/
     toggle: () => void
+    /*****************************************************
+     * select
+     *
+     * @description
+     * Selects or unselects the item.
+     ****************************************************/
     select: (value: boolean) => void
+    /*****************************************************
+     * value
+     *
+     * @description
+     * Value of the item in the group.
+     ****************************************************/
     value: unknown
+    /*****************************************************
+     * disabled
+     *
+     * @description
+     * Whether the item is disabled.
+     ****************************************************/
     disabled: boolean | undefined
 }
 
@@ -58,5 +100,11 @@ export interface IItemGroupItemSlotProps {
  * Slot signatures for `<OrigamItemGroupItem>`.
  ********************************************************/
 export interface IItemGroupItemSlots {
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Content of the item; receives its selection state and actions.
+     ****************************************************/
     default?: (data: IItemGroupItemSlotProps) => any
 }

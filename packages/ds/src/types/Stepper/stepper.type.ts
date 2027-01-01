@@ -3,7 +3,19 @@ import type OrigamStepperItem from '../../components/Stepper/OrigamStepperItem.v
 import { STEPPER_ITEM_STATUS } from '../../enums/Stepper/stepper.enum'
 import type { TDirection } from '../Commons/direction.type'
 
+/*********************************************************
+ * TOrigamStepper
+ *
+ * @description
+ * Instance type of `<OrigamStepper>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamStepper = InstanceType<typeof OrigamStepper>
+/*********************************************************
+ * TOrigamStepperItem
+ *
+ * @description
+ * Instance type of `<OrigamStepperItem>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamStepperItem = InstanceType<typeof OrigamStepperItem>
 
 /**

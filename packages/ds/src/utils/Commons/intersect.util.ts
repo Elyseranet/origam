@@ -20,12 +20,18 @@ const _warnedIntersectTupleTags = new Set<string>()
  * warnIntersectTupleBinding
  *
  * @description
- * Dev-only warning (#1205, once per element tag) when `v-intersect` is bound
- * to an ARRAY. The `withDirectives` tuple `[{ handler, options }, null,
- * ['once']]` is not a valid binding VALUE: the directive reads `.handler` /
- * `.options` off it, gets `undefined`, never calls the handler and never
- * reads the `once`. The correct form is `v-intersect.once="{ handler,
- * options }"`. Gated on `import.meta.env.DEV`, like `warnUnsupportedProp`.
+ * Warns once in development when `v-intersect` is bound to an array,
+ * which never calls the handler.
+ *
+ * @param el Element carrying the directive.
+ * @param value Directive binding value.
+ * @returns Nothing; logs the warning.
+ *
+ * @remarks
+ * The `withDirectives` tuple `[{ handler, options }, null, ['once']]` is not
+ * a binding value: the directive reads `.handler` / `.options` off it and
+ * gets `undefined`, and `once` is never read. Use `v-intersect.once="{
+ * handler, options }"`.
  ********************************************************/
 export function warnIntersectTupleBinding (el: HTMLElement, value: unknown): void {
     if (!Array.isArray(value)) return

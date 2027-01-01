@@ -148,6 +148,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamChartRadar
+	 *
+	 * @description
+	 * Radar chart plotting each series as a polygon on axes radiating
+	 * from the center.
+	 ********************************************************/
+
 	import { CHART_ASPECT_RATIO, CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,

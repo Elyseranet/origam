@@ -51,6 +51,7 @@ import { fetchCatalogMeasures, fetchComponentCategoryMap, fetchSoleComponentUser
 import { CATALOG_DERIVED_CATEGORY_KINDS } from '../../../consts/catalog-api-category.const'
 import { resolveEntryCategory } from '../../../utils/catalog-category.util'
 import { buildEntryExtras } from '../../../utils/catalog-entry-extras.util'
+import { EMBEDDED_SVG_SUFFIX } from '../../../consts/doc-extract.const'
 import { resolveLocale } from '../../../utils/reference-locale.util'
 import { localizeReference } from '../../../utils/doc-translation.util'
 import { mapComponentEntry, mapComposableEntry, mapConstEntry, mapDirectiveCatalogEntry, mapEnumEntry, mapInterfaceEntry, mapTypeEntry, mapUtilEntry } from '../../../utils/reference-mappers.util'
@@ -256,7 +257,7 @@ async function buildComponentThemeCatalog (db: any, entries: any[]) {
                 values: valuesByTypeRef.get(typeRefKey(p.type_kind, p.type_slug)),
             },
             required: p.required ?? false,
-            defaultValue: p.default_value ?? '',
+            defaultValue: (p.default_value ?? '').replace(EMBEDDED_SVG_SUFFIX, ''),
         })),
     }))
 }

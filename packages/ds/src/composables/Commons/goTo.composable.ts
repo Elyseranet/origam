@@ -50,6 +50,9 @@ export function createGoTo (
  * plutot que de ne lire que l'instance injectee au niveau app : un
  * `<OrigamThemeProvider>` local peut inverser le RTL pour un sous-arbre
  * sans que l'instance globale de `createGoTo()` le sache.
+ *
+ * @param _options Default scroll options, merged with those of each
+ * call.
  ********************************************************/
 export function useGoTo (_options: Partial<IGoToOptions> = {}) {
     const goToInstance = inject(ORIGAM_GO_TO_KEY)

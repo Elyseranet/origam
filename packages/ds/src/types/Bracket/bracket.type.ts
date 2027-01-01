@@ -53,6 +53,12 @@ export type TBracketDoubleSection = {
 
 export type TBracketType = `${BRACKET_TYPE}`
 
+/*********************************************************
+ * TOrigamBracket
+ *
+ * @description
+ * Instance type of `<OrigamBracket>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamBracket = InstanceType<typeof OrigamBracket>
 
 /**

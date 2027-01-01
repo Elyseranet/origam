@@ -25,12 +25,12 @@ function callI18nT (
     return fn(key, list)
 }
 
-/**
- * Create vue i 18 n adapter.
+/*********************************************************
+ * Creates a locale adapter backed by `vue-i18n`.
  *
- * @param options …
- * @returns …
- */
+ * @param {i18n, useI18n} Your `vue-i18n` instance and its `useI18n`
+ * function.
+ ********************************************************/
 export function createVueI18nAdapter ({i18n, useI18n}: ILocaleI18n): ILocaleInstance {
     const current = i18n.global.locale
     const fallback = i18n.global.fallbackLocale as Ref<string>
@@ -295,6 +295,17 @@ function resolvePlural (
     return interpolate(template, [named])
 }
 
+/*********************************************************
+ * createBuiltinAdapter
+ *
+ * @description
+ * Creates the built-in locale adapter: translation with fallback
+ * language, parameters and plurals.
+ *
+ * @param data Refs of the current locale, fallback locale and
+ * messages.
+ * @returns The locale instance.
+ ********************************************************/
 export function createBuiltinAdapter (data: {
     current: Ref<string>
     fallback: Ref<string>

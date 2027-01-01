@@ -5,6 +5,13 @@ import type {
 } from '../../types/Commons/display.type'
 
 export interface IDisplayProps {
+    /*********************************************************
+     * mobileBreakpoint
+     *
+     * @description
+     * Width below which the component uses its mobile layout: a number of pixels or a
+     * breakpoint name. Defaults to the application setting.
+     ********************************************************/
     mobileBreakpoint?: number | TBreakpoint
 }
 
@@ -55,6 +62,12 @@ export interface IDisplayInstance {
     /** @internal */
     ssr: boolean
 
+    /*********************************************************
+     * update
+     *
+     * @description
+     * Reads the viewport again and refreshes the breakpoint flags.
+     ********************************************************/
     update (): void
 }
 

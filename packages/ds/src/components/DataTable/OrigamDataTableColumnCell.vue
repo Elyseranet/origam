@@ -14,6 +14,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamDataTableColumnCell
+	 *
+	 * @description
+	 * Table cell of a data table column, handling alignment, dimensions
+	 * and padding.
+	 ********************************************************/
+
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
 	import { useProps } from '../../composables/Commons/props.composable'

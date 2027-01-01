@@ -90,6 +90,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamTextareaFieldRichToolbar
+	 *
+	 * @description
+	 * Formatting toolbar of the rich textarea field: text styles, links,
+	 * lists and headings.
+	 ********************************************************/
+
 	import {
 		TEXTAREA_FIELD_RICH_TOOLBAR_CODE_TAGS_ICON,
 		TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_BOLD_ICON,

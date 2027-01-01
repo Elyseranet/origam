@@ -12,6 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "fullscreen",
       "source": "types"
     },
     {
@@ -26,6 +27,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "loading",
       "source": "types"
     },
     {
@@ -37,6 +39,7 @@
       "defaultValue": "origam.loading",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "loadingText",
       "source": "types"
     },
     {
@@ -47,6 +50,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -87,6 +91,7 @@
       "defaultValue": "span",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -101,6 +106,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     }
   ],
@@ -110,12 +116,14 @@
       "name": "loader",
       "label": "loader",
       "slotPropsType": "any",
+      "description": "loader",
       "source": "types"
     },
     {
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
+      "description": "default",
       "source": "types"
     }
   ],

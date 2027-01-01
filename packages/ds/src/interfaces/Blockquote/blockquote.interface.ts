@@ -117,39 +117,16 @@ export interface IBlockquoteProps extends ICommonsComponentProps, ITagProps, ICo
      * quoteMark
      *
      * @description
-     * Monte le glyphe d'ouverture decoratif en filigrane de fond
-     * (`<span class="origam-blockquote__mark--bg">`), avec la paire de
-     * guillemets que `lang` selectionne.
+     * Draws a large decorative quote mark behind the text, with the glyphs chosen by
+     * `lang`. The `quoted` variant turns it on; other variants need `padding-top` to
+     * leave it room.
      *
-     * @description
-     * ⛔ ADR-005 D7 — EXEMPTION « FAMILLE B », DOCUMENTEE ICI ET NON
-     * IMPLICITEMENT. Ce prop existe parce que `quoted` ne se reduit PAS a
-     * des props de peinture : il MONTE UN ELEMENT. D7 interdit de laisser
-     * cet effet accroche au variant et exige que l'exemption soit ecrite
-     * sur la prop — c'est ce paragraphe.
-     *
-     * @description
-     * Le glyphe est donc pilote par `quoteMark`, et
-     * `BLOCKQUOTE_VARIANT_PRESETS.quoted` le pose a `true`. Deux
-     * consequences voulues : `quoted` reste le raccourci qu'il a toujours
-     * ete, et le glyphe devient atteignable sur N'IMPORTE QUEL variant
-     * (`<origam-blockquote variant="pull" quote-mark>`), ce que le modele
-     * SCSS rendait impossible.
-     *
-     * @description
-     * Les deux regles d'empilement que `quoted` portait (`position:
-     * relative; z-index: 1` sur `__body` et `__attribution`, pour que le
-     * texte passe devant le glyphe) suivent desormais la PRESENCE DU
-     * GLYPHE et non le variant : ce sont des selecteurs de voisinage
-     * (`__mark--bg + __body`, `__mark--bg ~ __attribution`), donc ils se
-     * declenchent exactement quand il y a quelque chose a surmonter, et
-     * laissent zero ecart de style calcule sur les quatre autres variants.
-     *
-     * @description
-     * ⚠️ Le sur-remplissage haut qui laisse de la place au glyphe
-     * (`paddingTop`) reste porte par le preset de `quoted`, pas par ce
-     * prop. `quote-mark` sur un autre variant rend donc le glyphe sans ce
-     * supplement — passer `padding-top` soi-meme le retablit.
+     * @remarks
+     * A prop rather than part of the variant paint because it mounts an
+     * element. The rules that stack the body and attribution above the
+     * glyph are sibling selectors, so they follow the glyph, not the
+     * variant. The extra top padding belongs to the `quoted` preset, not
+     * to this prop.
      *
      * @default false
      ********************************************************/
