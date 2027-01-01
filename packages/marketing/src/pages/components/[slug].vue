@@ -968,7 +968,7 @@
   import type { IPlaygroundHostEntry } from '~/interfaces/playground-host.interface'
   import { withVariant } from '~/utils/playground-host.util'
   import { referenceTypePath } from '~/utils/reference-row.util'
-  import { anatomyMarkerNums, anatomySlotZones } from '~/utils/anatomy-slot.util'
+  import { anatomyMarkerNums, anatomySlotZones, sanitizeAnatomyHtml } from '~/utils/anatomy-slot.util'
   import { useLocaleHref } from '~/composables/useLocaleHref'
   import { githubSourceUrl } from '~/utils/github-source.util'
   import type { IComponentDoc } from '~/interfaces/components-catalog.interface'
@@ -1170,9 +1170,6 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
 
   const anatomyTitle = computed(() => t(anatomyKey('svg_title'), displayDoc.value?.anatomy?.svgTitle ?? `Anatomy of Origam${componentName.value}`))
   const anatomyDesc = computed(() => t(anatomyKey('svg_desc'), displayDoc.value?.anatomy?.svgDesc ?? ''))
-
-  const sanitizeAnatomyHtml = (html: string) =>
-    html.replace(/<(?!\/?code>)/gi, '&lt;')
 
   /* ── Bandes de la fiche ───────────────────────────────────────────── */
   const hasApi = computed(() => hasProps.value || hasSlots.value || hasEmits.value || hasExposed.value || hasComposable.value)

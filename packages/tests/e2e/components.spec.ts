@@ -138,7 +138,7 @@ test.describe('/components/btn — page détail', () => {
         expect(count).toBeGreaterThan(5)
     })
 
-    test('§4.2 — les props sont rangées par interface déclarante, les non documentées repliées en une ligne (#1632)', async ({ page }) => {
+    test('§4.2 — les props sont rangées par interface déclarante, toutes décrites depuis #1687 (#1632)', async ({ page }) => {
         const groups = page.locator('[data-cy^="prop-group-"]')
         expect(await groups.count()).toBeGreaterThanOrEqual(5)
 
@@ -148,13 +148,13 @@ test.describe('/components/btn — page détail', () => {
         await expect(page.locator('[data-cy="prop-group-IBorderProps"] .prop-list__item').first()).toBeHidden()
         await expect(page.locator('[data-cy="prop-group-IBorderProps"]')).toContainText('IBorderProps')
 
-        // `IRoundedProps` : une prop documentée, les autres nommées dans un seul repli au lieu de « Not documented yet » répété.
+        // Chaque prop a sa description : ni repli, ni « Not documented yet ».
         const shape = page.locator('[data-cy="prop-group-IRoundedProps"]')
         await shape.getByRole('button').first().click()
         await expect(shape.locator('[data-cy="prop-row-rounded"]')).toBeVisible()
+        await expect(shape.locator('[data-cy="prop-row-roundedTopLeft"]')).toBeVisible()
         await expect(shape.locator('.prop-list__undocumented')).toHaveCount(0)
-        await expect(shape.locator('[data-cy="prop-row-undocumented"]')).toBeVisible()
-        await expect(shape.locator('[data-cy="prop-row-roundedTopLeft"]')).toBeAttached()
+        await expect(shape.locator('[data-cy="prop-row-undocumented"]')).toHaveCount(0)
     })
 
     test('la prop-list Emits est présente et non vide', async ({ page }) => {

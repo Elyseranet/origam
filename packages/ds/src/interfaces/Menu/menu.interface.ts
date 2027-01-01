@@ -147,7 +147,7 @@ export interface IMenuSlots {
      * append
      *
      * @description
-     * Content after the menu content.
+     * Content added after the items, inside the menu list.
      ********************************************************/
     append?: () => any
 }

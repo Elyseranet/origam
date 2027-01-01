@@ -1,7 +1,7 @@
 {
   "kind": "interface",
-  "exportedAt": "2027-01-01T21:56:20.731Z",
-  "sourceCommit": "bc3ec2a4c",
+  "exportedAt": "2027-01-01T21:56:40.871Z",
+  "sourceCommit": "3b917da1e",
   "entryCount": 1040,
   "entries": [
     {
@@ -3086,7 +3086,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_audio_props.description",
         "description_fallback": "Full props contract for <OrigamAudio> — composes useAudioPlayer with OrigamMediaController to paint an opinionated audio card (cover + title/artist + transport bar). Exposes variant, cover, playlist, loop mode, shuffle, waveform, playback rates and the full design surface.",
-        "definition": "export interface IAudioProps\n    extends ICommonsComponentProps,\n        ITagProps,\n        IRoundedProps,\n        IBorderProps,\n        IDimensionProps,\n        IMarginProps,\n        IPaddingProps,\n        IElevationProps,\n        IPositionProps,\n        IColorProps,\n        IBgColorProps,\n        Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight'> {\n    layout?: TAudioLayout\n    coverPosition?: TCoverPosition\n    src: string | IAudioSource | Array<IAudioSource>\n    tracks?: Array<IVideoTrack>\n    title?: string\n    artist?: string\n    album?: string\n    cover?: string | ISrcObject\n    waveform?: boolean | 'auto'\n    waveformColor?: string\n    autoplay?: boolean\n    muted?: boolean\n    loop?: boolean\n    loopMode?: TAudioLoopMode\n    shuffle?: boolean\n    playlist?: Array<IAudioTrack>\n    currentTrackIndex?: number\n    preload?: 'none' | 'metadata' | 'auto'\n    crossorigin?: string\n    controls?: TAudioControls\n    playbackRates?: ReadonlyArray<number>\n    playbackRate?: number\n    allowRemotePlayback?: boolean\n    downloadable?: boolean\n    downloadFilename?: string\n}",
+        "definition": "export interface IAudioProps\n    extends ICommonsComponentProps,\n        ITagProps,\n        IRoundedProps,\n        IBorderProps,\n        IDimensionProps,\n        IMarginProps,\n        IPaddingProps,\n        IElevationProps,\n        IPositionProps,\n        IColorProps,\n        IBgColorProps,\n        Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight'> {\n    layout?: TAudioLayout\n    coverPosition?: TCoverPosition\n    src: string | IAudioSource | Array<IAudioSource>\n    tracks?: Array<IVideoTrack>\n    title?: string\n    artist?: string\n    album?: string\n    cover?: string | ISrcObject\n    waveform?: boolean | 'auto'\n    waveformColor?: string\n    autoplay?: boolean\n    muted?: boolean\n    /** @deprecated Use `loopMode` instead. */\n    loop?: boolean\n    loopMode?: TAudioLoopMode\n    shuffle?: boolean\n    playlist?: Array<IAudioTrack>\n    currentTrackIndex?: number\n    preload?: 'none' | 'metadata' | 'auto'\n    crossorigin?: string\n    controls?: TAudioControls\n    playbackRates?: ReadonlyArray<number>\n    playbackRate?: number\n    allowRemotePlayback?: boolean\n    downloadable?: boolean\n    downloadFilename?: string\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -79369,7 +79369,7 @@
           "position": 2,
           "default_value": null,
           "description_key": null,
-          "description_fallback": "Content after the menu content."
+          "description_fallback": "Content added after the items, inside the menu list."
         }
       ],
       "values": [],
@@ -85541,7 +85541,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_parallax_props.description",
         "description_fallback": "Full props contract for <OrigamParallax>. Extends common component, color, spacing, border, dimension and audio contracts, plus parallax-specific controls for easing, speed, direction, event type and threshold.",
-        "definition": "export interface IParallaxProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IDimensionProps, IUseAudioProps {\n    animationDuration?: number\n    easing?: TParallaxEasing | string\n    perspective?: number\n    event?: TParallaxEvent\n    active?: boolean\n    duration?: number\n\n    direction?: TParallaxDirection\n\n    origin?: TParallaxOrigin\n\n    speed?: number\n\n    disabled?: boolean\n\n    threshold?: number\n}",
+        "definition": "export interface IParallaxProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IDimensionProps, IUseAudioProps {\n    /** @deprecated Use `duration` instead. */\n    animationDuration?: number\n    easing?: TParallaxEasing | string\n    perspective?: number\n    event?: TParallaxEvent\n    active?: boolean\n    duration?: number\n\n    direction?: TParallaxDirection\n\n    origin?: TParallaxOrigin\n\n    speed?: number\n\n    disabled?: boolean\n\n    threshold?: number\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -104615,7 +104615,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_tab_props.description",
         "description_fallback": "Props for <OrigamTab> — a single registered tab inside an <OrigamTabs> tablist. Supports optional leading icon and trailing appendIcon. ARIA wiring (role=tab, aria-selected, tabindex) is computed automatically.",
-        "definition": "export interface ITabProps extends ICommonsComponentProps, ITagProps, IGroupItemProps, IColorProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'letterSpacing' | 'lineHeight'>, IAdjacentProps {\n    tag?: string\n    text?: string\n    indicator?: boolean\n    icon?: TIcon\n}",
+        "definition": "export interface ITabProps extends ICommonsComponentProps, ITagProps, IGroupItemProps, IColorProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'letterSpacing' | 'lineHeight'>, IAdjacentProps {\n    tag?: string\n    text?: string\n    indicator?: boolean\n    /** @deprecated Use `prependIcon` instead — same leading-icon position, kept for backward compatibility. Ignored when `prependIcon` is set. */\n    icon?: TIcon\n}",
         "signature": null,
         "tag": null,
         "value": null,

@@ -102184,7 +102184,7 @@
     "sourceHash": "3e533bfcb745"
   },
   "interfaces.i_otp_input_field_slots.props.field.description": {
-    "value": "Remplace toutes les cellules.",
+    "value": "Remplace toutes les cases.",
     "sourceHash": "8d9a871e678b"
   },
   "interfaces.i_overlay_props.props.absolute.description": {
@@ -120395,6 +120395,22 @@
     "value": "Icône d'un groupe fermé de la liste.",
     "sourceHash": "0dcba5052924"
   },
+  "components.menu.slots.append.description": {
+    "value": "Contenu ajouté après les éléments, dans la liste du menu.",
+    "sourceHash": "c43fd20d6a37"
+  },
+  "interfaces.i_menu_slots.props.append.description": {
+    "value": "Contenu ajouté après les éléments, dans la liste du menu.",
+    "sourceHash": "c43fd20d6a37"
+  },
+  "components.textarea_field_rich_toolbar.slots.toolbar_item.description": {
+    "value": "Remplace un bouton de la barre d'outils. `icon` est le tracé SVG du bouton.",
+    "sourceHash": "6689d4a24024"
+  },
+  "interfaces.i_textarea_field_rich_toolbar_slots.props.toolbar_item.description": {
+    "value": "Remplace un bouton de la barre d'outils. `icon` est le tracé SVG du bouton.",
+    "sourceHash": "6689d4a24024"
+  },
   "components.color_picker_field.slots.clear.description": {
     "value": "Contenu de la commande qui efface la valeur.",
     "sourceHash": "0a32b7f8bd35"
@@ -120470,22 +120486,6 @@
   "components.text_field.slots.append_inner.description": {
     "value": "Contenu dans le champ, après la valeur.",
     "sourceHash": "3530e3c3675c"
-  },
-  "components.menu.slots.append.description": {
-    "value": "Contenu après le contenu du menu.",
-    "sourceHash": "3f0e47ef9276"
-  },
-  "interfaces.i_menu_slots.props.append.description": {
-    "value": "Contenu après le contenu du menu.",
-    "sourceHash": "3f0e47ef9276"
-  },
-  "components.textarea_field_rich_toolbar.slots.toolbar_item.description": {
-    "value": "Remplace un bouton de la barre d'outils. `icon` est le chemin SVG du bouton.",
-    "sourceHash": "6689d4a24024"
-  },
-  "interfaces.i_textarea_field_rich_toolbar_slots.props.toolbar_item.description": {
-    "value": "Remplace un bouton de la barre d'outils. `icon` est le chemin SVG du bouton.",
-    "sourceHash": "6689d4a24024"
   },
   "consts.detail.allowed_attributes.description_d12e61b57783": {
     "value": "Attributs conservés sur l'élément ul : class.",

@@ -32,6 +32,27 @@ describe('withoutComments', () => {
         expect(strip(source)).toBe('export interface A {\n    x?: string\n\n    y: number\n    z: 1\n}')
     })
 
+    it('garde `@deprecated`, sur une ligne et sans le reste du commentaire', () => {
+        const source = [
+            'export enum A {',
+            '    /** @deprecated Use `B` — same value. */',
+            '    X = \'x\',',
+            '    /****************',
+            '     * y',
+            '     *',
+            '     * @deprecated Use `Z` instead,',
+            '     * kept for now.',
+            '     *',
+            '     * @remarks',
+            '     * internal',
+            '     ****************/',
+            '    Y = \'y\'',
+            '}',
+        ].join('\n')
+
+        expect(strip(source)).toBe('export enum A {\n    /** @deprecated Use `B` — same value. */\n    X = \'x\',\n    /** @deprecated Use `Z` instead, kept for now. */\n    Y = \'y\'\n}')
+    })
+
     it('garde `//` et `/*` dans une chaîne ou un type littéral de gabarit', () => {
         const source = 'export type A = \'https://x\' | \'/* kept */\' | `${string}//${number}/*` | `a${\n    // gone\n    string}// kept`'
 

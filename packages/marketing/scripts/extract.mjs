@@ -185,20 +185,19 @@ export function createProgram () {
 const printer = ts.createPrinter({ removeComments: true })
 
 /**
- * VERBATIM declaration text — a byte-exact mirror of the DS source, INCLUDING
- * member-level JSDoc (`@deprecated`, …), original alignment and semicolons.
+ * Declaration text as written in the DS source (alignment, semicolons), without
+ * its comments except `@deprecated`.
  *
  * `node.getText(sf)` starts after the node's own leading trivia, so the
  * declaration's *own* preceding JSDoc (which already feeds `descriptionFallback`)
- * is excluded, while internal member comments and the original formatting are
- * preserved. DS declarations are top-level (flush-left), so no dedent is needed.
+ * is excluded and the original formatting is preserved. DS declarations are top-level (flush-left), so no dedent is needed.
  */
 function verbatimDefinition (sf, node) {
     return withoutComments(sf, node)
 }
 
 /**
- * The declaration text without its comments (#1687: `@remarks` is not for the page). Comments are
+ * The declaration text without its comments, `@deprecated` aside (#1687: `@remarks` is not for the page). Comments are
  * read from the trivia of each token, so a `//` inside a string or a template literal stays.
  */
 export function withoutComments (sf, node) {
@@ -209,6 +208,10 @@ export function withoutComments (sf, node) {
             // A line break inside a comment stays, marked, so that its blank lines go too.
             if (i >= start && i < node.end) chars[i - start] = sf.text[i] === '\n' ? '\0\n' : '\0'
         }
+        // A deprecation is for the reader: it stays, on one line, without the rest of its comment.
+        const text = sf.text.slice(range.pos, range.end).replace(/^\/\*+|\*+\/$/g, '').split('\n').map(line => line.replace(/^\s*\*+/, '').trim()).join('\n')
+        const deprecated = text.match(/@deprecated.*(?:\n[^@\n].*)*/)?.[0].replaceAll('\n', ' ')
+        if (deprecated && range.pos >= start) chars[range.pos - start] = `/** ${deprecated} */`
     }
     const visit = (child) => {
         if (ts.isJSDoc(child)) return
