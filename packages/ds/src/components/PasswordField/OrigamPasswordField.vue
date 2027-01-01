@@ -112,7 +112,7 @@
 												>
 													<origam-icon
 															:color="isChecked(info.key) ? 'success' : 'accent'"
-															:icon="isChecked(info.key) ? 'mdi:mdi-check-circle-outline' : 'mdi:mdi-close-circle-outline'"
+															:icon="isChecked(info.key) ? PASSWORD_FIELD_CHECK_CIRCLE_OUTLINE_ICON : PASSWORD_FIELD_CLOSE_CIRCLE_OUTLINE_ICON"
 													/>
 												</div>
 												<div
@@ -270,7 +270,7 @@
 							>
 								<origam-icon
 										class="origam-password-field__requirement-icon"
-										:icon="isRuleSatisfied(rule) ? 'mdi:mdi-check-circle-outline' : 'mdi:mdi-close-circle-outline'"
+										:icon="isRuleSatisfied(rule) ? PASSWORD_FIELD_CHECK_CIRCLE_OUTLINE_ICON : PASSWORD_FIELD_CLOSE_CIRCLE_OUTLINE_ICON"
 								/>
 								<span class="origam-password-field__requirement-label">{{ ruleLabel(rule) }}</span>
 							</li>
@@ -287,7 +287,7 @@
 											isRuleSatisfied(rule) ? 'origam-password-field__requirement-chip--satisfied' : 'origam-password-field__requirement-chip--pending'
 										]"
 									:bg-color="isRuleSatisfied(rule) ? 'success' : undefined"
-									:prepend-icon="isRuleSatisfied(rule) ? 'mdi:mdi-check-circle-outline' : 'mdi:mdi-close-circle-outline'"
+									:prepend-icon="isRuleSatisfied(rule) ? PASSWORD_FIELD_CHECK_CIRCLE_OUTLINE_ICON : PASSWORD_FIELD_CLOSE_CIRCLE_OUTLINE_ICON"
 									:text="ruleLabel(rule)"
 									:data-requirement-id="rule.id"
 									:data-satisfied="isRuleSatisfied(rule) ? 'true' : 'false'"
@@ -344,7 +344,19 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { BORDER_PROP_KEYS } from '../../consts/Commons/border.const'
-	import { DEFAULT_MIN_LENGTH, DEFAULT_PASSWORD_REQUIREMENTS, REQUIREMENT_MIN_LENGTH, REQUIREMENT_NUMBER, REQUIREMENT_SPECIAL, REQUIREMENT_TINY, REQUIREMENT_UPPERCASE } from '../../consts/PasswordField/password-field.const'
+	import {
+		DEFAULT_MIN_LENGTH,
+		DEFAULT_PASSWORD_REQUIREMENTS,
+		PASSWORD_FIELD_CHECK_CIRCLE_OUTLINE_ICON,
+		PASSWORD_FIELD_CLOSE_CIRCLE_OUTLINE_ICON,
+		PASSWORD_FIELD_EYE_OFF_ICON,
+		PASSWORD_FIELD_EYE_OUTLINE_ICON,
+		REQUIREMENT_MIN_LENGTH,
+		REQUIREMENT_NUMBER,
+		REQUIREMENT_SPECIAL,
+		REQUIREMENT_TINY,
+		REQUIREMENT_UPPERCASE
+	} from '../../consts/PasswordField/password-field.const'
 	import vIntersect from '../../directives/Intersect/intersect.directive'
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
@@ -375,8 +387,8 @@
 	const props = withDefaults(defineProps<IPasswordFieldProps>(), {
 		eager: true,
 		spellcheck: undefined,
-		offIcon: 'mdi:mdi-eye-off',
-		onIcon: 'mdi:mdi-eye-outline',
+		offIcon: PASSWORD_FIELD_EYE_OFF_ICON,
+		onIcon: PASSWORD_FIELD_EYE_OUTLINE_ICON,
 		menuProps: () => ({
 			closeDelay: 250,
 			closeOnContentClick: true,

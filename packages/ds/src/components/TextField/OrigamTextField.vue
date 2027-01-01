@@ -217,6 +217,7 @@
 
 	import { BORDER_PROP_KEYS } from '../../consts/Commons/border.const'
 	import { ACTIVE_TEXT_FIELD_TYPE, INPUT_TEXT_FIELD_TYPE } from '../../consts/TextField/text-field.const'
+	import { FIELD_CLOSE_CIRCLE_OUTLINE_ICON } from '../../consts/Field/field.const'
 
 	import vIntersect from '../../directives/Intersect/intersect.directive'
 
@@ -271,7 +272,7 @@
 		centerAffix: true,
 		direction: DIRECTION.HORIZONTAL,
 		density: DENSITY.DEFAULT,
-		clearIcon: 'mdi:mdi-close-circle-outline',
+		clearIcon: FIELD_CLOSE_CIRCLE_OUTLINE_ICON,
 		rounded: true
 	})
 	const emits = defineEmits<ITextFieldEmits>()

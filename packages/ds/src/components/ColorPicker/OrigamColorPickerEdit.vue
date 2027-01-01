@@ -23,7 +23,7 @@
 			<origam-btn
 					:aria-label="cycleModeAriaLabel"
 					:disabled="disabled"
-					:icon="'mdi:mdi-unfold-less-horizontal'"
+					:icon="COLOR_PICKER_UNFOLD_LESS_HORIZONTAL_ICON"
 					rounded="var(--origam-btn---border-radius-icon, 50%)"
 					size="x-small"
 					@click="handleUpdateMode"
@@ -42,7 +42,11 @@
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
-	import { COLOR_NULL, COLOR_PICKER_MODES } from '../../consts/ColorPicker/color-picker.const'
+	import {
+		COLOR_NULL,
+		COLOR_PICKER_MODES,
+		COLOR_PICKER_UNFOLD_LESS_HORIZONTAL_ICON
+	} from '../../consts/ColorPicker/color-picker.const'
 
 	import { COLOR_MODES_NAMES } from '../../enums/ColorPicker/color-picker.enum'
 

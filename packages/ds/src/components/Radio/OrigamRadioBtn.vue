@@ -44,6 +44,7 @@
 		lang="ts"
 		setup
 >
+	import { RADIO_BTN_RADIOBOX_BLANK_ICON, RADIO_BTN_RADIOBOX_MARKED_ICON } from '../../consts/Radio/radio-btn.const'
 	import { computed, ref, StyleValue, useSlots } from 'vue'
 	import OrigamSelectionControl from '../SelectionControl/OrigamSelectionControl.vue'
 
@@ -67,8 +68,8 @@
 	 ********************************************************/
 	const props = withDefaults(defineProps<IRadioBtnProps>(), {
 		density: DENSITY.DEFAULT,
-		trueIcon: 'mdi:mdi-radiobox-marked',
-		falseIcon: 'mdi:mdi-radiobox-blank'
+		trueIcon: RADIO_BTN_RADIOBOX_MARKED_ICON,
+		falseIcon: RADIO_BTN_RADIOBOX_BLANK_ICON
 	})
 
 	const emits = defineEmits<IRadioBtnEmits>()
