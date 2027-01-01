@@ -26,76 +26,76 @@ export const MENU_ROW_ONLY_KEYS = [
      * The active item key applies to the menu row only and is not passed to its submenu.
      ********************************************************/
     'active',
-        /*********************************************************
-         * 'activeClass'
-         *
-         * @description
-         * The activeClass item key applies to the menu row only and is not passed to its submenu.
-         ********************************************************/
-        'activeClass',
-        /*********************************************************
-         * 'exact'
-         *
-         * @description
-         * The exact item key applies to the menu row only and is not passed to its submenu.
-         ********************************************************/
-        'exact',
-        /*********************************************************
-         * 'hover'
-         *
-         * @description
-         * The hover item key applies to the menu row only and is not passed to its submenu.
-         ********************************************************/
-        'hover',
-        /*********************************************************
-         * 'hoverClass'
-         *
-         * @description
-         * The hoverClass item key applies to the menu row only and is not passed to its submenu.
-         ********************************************************/
-        'hoverClass',
-        /*********************************************************
-         * 'href'
-         *
-         * @description
-         * The href item key applies to the menu row only and is not passed to its submenu.
-         ********************************************************/
-        'href',
-        /*********************************************************
-         * 'link'
-         *
-         * @description
-         * The link item key applies to the menu row only and is not passed to its submenu.
-         ********************************************************/
-        'link',
-        /*********************************************************
-         * 'replace'
-         *
-         * @description
-         * The replace item key applies to the menu row only and is not passed to its submenu.
-         ********************************************************/
-        'replace',
-        /*********************************************************
-         * 'subtitle'
-         *
-         * @description
-         * The subtitle item key applies to the menu row only and is not passed to its submenu.
-         ********************************************************/
-        'subtitle',
-        /*********************************************************
-         * 'tag'
-         *
-         * @description
-         * The tag item key applies to the menu row only and is not passed to its submenu.
-         ********************************************************/
-        'tag',
-        /*********************************************************
-         * 'to'
-         *
-         * @description
-         * The to item key applies to the menu row only and is not passed to its submenu.
-         ********************************************************/
-        'to'
+    /*********************************************************
+     * 'activeClass'
+     *
+     * @description
+     * The activeClass item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'activeClass',
+    /*********************************************************
+     * 'exact'
+     *
+     * @description
+     * The exact item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'exact',
+    /*********************************************************
+     * 'hover'
+     *
+     * @description
+     * The hover item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'hover',
+    /*********************************************************
+     * 'hoverClass'
+     *
+     * @description
+     * The hoverClass item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'hoverClass',
+    /*********************************************************
+     * 'href'
+     *
+     * @description
+     * The href item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'href',
+    /*********************************************************
+     * 'link'
+     *
+     * @description
+     * The link item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'link',
+    /*********************************************************
+     * 'replace'
+     *
+     * @description
+     * The replace item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'replace',
+    /*********************************************************
+     * 'subtitle'
+     *
+     * @description
+     * The subtitle item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'subtitle',
+    /*********************************************************
+     * 'tag'
+     *
+     * @description
+     * The tag item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'tag',
+    /*********************************************************
+     * 'to'
+     *
+     * @description
+     * The to item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'to'
 ]
 
 /*********************************************************
