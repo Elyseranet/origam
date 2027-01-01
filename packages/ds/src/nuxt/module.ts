@@ -163,10 +163,12 @@ function collectVueFiles (dir: string, files: Map<string, string>): void {
 /**
  * include (#1384): in lite mode only the listed components are known to Nuxt,
  * and bundled when a template uses them.
+ *
+ * `.vue` only (#2099): each folder also ships `index.js` + `index.cjs`, two files Nuxt reads as one component.
  */
 function registerComponents (componentsRoot: string, lite: boolean, include: string[]): void {
     if (!(lite && include.length)) {
-        addComponentsDir({path: componentsRoot, prefix: '', pathPrefix: false, global: false})
+        addComponentsDir({path: componentsRoot, prefix: '', pathPrefix: false, global: false, extensions: ['vue']})
         return
     }
 
