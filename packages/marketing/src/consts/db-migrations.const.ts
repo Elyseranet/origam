@@ -322,3 +322,32 @@ export const STRUCTURAL_TEXTS: ReadonlyArray<readonly [string, string]> = [
     ['Rendered only in field variant.', 'Rendered only with the field type.'],
     ['Visual variant inherited from the parent OrigamTabs. Controls indicator and pill rendering.', 'Mounts the underline bar of the active tab. Set by the parent OrigamTabs when its variant is underline.']
 ]
+
+/** #1687 — false reference texts, replaced only where the row still holds them. `[kind, slug, old, new]`. */
+export const REFERENCE_TEXT_ENTRY_FIXES = [
+    ['enum', 'density', 'Camelcase editorial update', 'Vertical spacing of a component: default, compact or comfortable.'],
+    ['util', 'scroll-to', 'Scroll to.', 'Animates the scroll of a container to a target.']
+] as const
+
+/** Same, for text held inside `kind_extra` (theming tables, CSS variables, accessibility notes). */
+export const REFERENCE_TEXT_EXTRA_FIXES = [
+    ['component', 'bottom-nav', 'Compact density offset (+8 px reduction).', 'Compact density offset token. In compact density the component takes 8px off its height and padding, and does not read this token.'],
+    ['component', 'fade', '--origam-transition---default-duration', '--origam-transition--fade-enter-active---transition-duration'],
+    ['component', 'fade', '{motion.duration.medium}', '{motion.duration.slow}'],
+    ['component', 'fade', 'Fade enter/leave duration (300 ms). Hardcoded in the SCSS block as 0.3s; override via the token rebuild.', 'Duration of the fade-in (280 ms). The fade-out has its own variable, `--origam-transition--fade-leave-active---transition-duration`.'],
+    ['component', 'fade', '--origam-transition---default-easing', '--origam-transition--fade-enter-active---transition-timing-function'],
+    ['component', 'fade', 'Easing function for both enter and leave phases: cubic-bezier(0.4, 0, 0.2, 1).', 'Easing of the fade-in: cubic-bezier(0.4, 0, 0.2, 1). The fade-out has its own variable, `--origam-transition--fade-leave-active---transition-timing-function`.'],
+    ['component', 'tab-panel', 'Inactive panels use v-show (not v-if) after first mount, so content remains in the DOM. Assistive technologies may still reach it via search — the v-show="false" (display: none) does hide it from AT per ARIA spec.', 'After their first mount, inactive panels are hidden with v-show (display: none): their content stays in the DOM, but assistive technologies do not read it.']
+] as const
+
+/** #2096 — what `bgColor` and `active` do on a button. `[slug, prop, old, new]`; a null `old` is an empty description. */
+export const REFERENCE_TEXT_PROP_FIXES = [
+    ['btn', 'bgColor', 'Background color override, independent of the intent color.', 'Background colour, independent of the intent color. In the active state it is darkened. To paint the exact colour, pass a CSS colour to both: `:active="{ bgColor, color }"`. An intent (`\'primary\'`, …) keeps its darker active shade.'],
+    ['btn', 'active', 'Forces the button into its active/pressed visual state.', 'Active state: `true` forces it, an object overrides props while it is engaged. `bgColor` is darkened in this state; `{ bgColor, color }` with a CSS colour paints the exact one, while an intent keeps its darker shade.'],
+    ['btn-toggle', 'bgColor', 'Background color propagated to all child buttons.', 'Background colour propagated to all child buttons. The selected one darkens it. To paint the exact colour, pass a CSS colour to both: `:active="{ bgColor, color }"`. An intent (`\'primary\'`, …) keeps its darker active shade.'],
+    ['btn-toggle', 'active', null, 'Active state: `true` forces it, an object overrides props while it is engaged. `bgColor` is darkened in this state; `{ bgColor, color }` with a CSS colour paints the exact one, while an intent keeps its darker shade.']
+] as const
+
+/** Test data left on the `density` enum page. */
+export const REFERENCE_TEXT_DENSITY_VALUE = ['Camel item description', 'Standard padding.'] as const
+export const REFERENCE_TEXT_DENSITY_EXAMPLE = 'Camel example'
