@@ -37,7 +37,7 @@ export function anatomyMarkerOverlaps (svg: string, legend: readonly IComponentA
 }
 
 /** `.a__header / origam-a-header` nomme deux classes : chacune doit retrouver la zone. */
-const legendClasses = (cls: string) => cls.split(/[\s/()]+/).map(part => part.replace(/^\./, '')).filter(Boolean)
+export const anatomyLegendClasses = (cls: string) => cls.split(/[\s/()]+/).map(part => part.replace(/^\./, '')).filter(Boolean)
 
 /** Numéros des pastilles réellement dessinées dans le schéma SVG. */
 export function anatomyMarkerNums (svg: string): Set<number> {
@@ -56,7 +56,7 @@ export function anatomyMarkerNums (svg: string): Set<number> {
  * on ne promet pas un surlignage que personne ne verrait.
  */
 export function anatomySlotZones (code: string, legend: readonly IComponentAnatomyLegendItem[], markers?: ReadonlySet<number>): Record<string, number[]> {
-    const numByClass = new Map(legend.flatMap(item => legendClasses(item.cls).map((cls): [string, number] => [cls, item.num])))
+    const numByClass = new Map(legend.flatMap(item => anatomyLegendClasses(item.cls).map((cls): [string, number] => [cls, item.num])))
     const stack: Array<{ tag: string, num?: number }> = []
     const zones: Record<string, number[]> = {}
 

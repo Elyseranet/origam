@@ -1,3 +1,4 @@
+import { anatomyLegendClasses } from './anatomy-slot.util.ts'
 import { ANATOMY_LABEL, ANATOMY_MARKER, ANATOMY_ZONE_STYLE } from '../consts/anatomy-zone.const.ts'
 
 import type { IAnatomyMarker, IAnatomySpec, IAnatomyZone } from '../interfaces/anatomy-zone.interface.ts'
@@ -72,7 +73,7 @@ export function buildAnatomy (anatomy: IComponentAnatomy, spec: IAnatomySpec): I
 
     let drawing = ''
     for (const zone of spec.zones) {
-        let item = legend.find(entry => entry.cls === zone.cls)
+        let item = legend.find(entry => entry.cls === zone.cls || anatomyLegendClasses(entry.cls).includes(zone.cls.replace(/^\./, '')))
         if (!item) {
             if (!zone.description) throw new Error(`${spec.slug}: ${zone.cls} needs a description`)
             item = { num: ++next, cls: zone.cls, descriptionKey: `${key}.${zone.cls.replace(/^\./, '').replace(/\W+/g, '_')}`, descriptionFallback: zone.description }
